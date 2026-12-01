@@ -833,6 +833,15 @@ export const dict = {
   "prompt.loading": "Prompt ýüklenýär ...",
   "terminal.loading": "Terminal ýüklenýär ...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Terminal girişi",
+  "terminal.input.instructions":
+    "Tab we Shift+Tab terminaldaky programma iberilýär. Terminal girişinden çykmak we ünsi «Çykyşy oka» düwmesine geçirmek üçin Ctrl+Shift+F6 basyň.",
+  "terminal.output.read": "Çykyşy oka",
+  "terminal.output.title": "Terminal çykyşy",
+  "terminal.output.description":
+    "Terminalyň häzirki ekranynyň we elýeterli öňki çykyşyň diňe okamak üçin nusgasy. Has täze çykyşy goşmak üçin täzeläň.",
+  "terminal.output.refresh": "Çykyşy täzele",
+  "terminal.output.failed": "Terminalyň çykyşyny okap bolmady",
   "terminal.title.numbered": "{{number}} terminaly",
   "terminal.close": "Terminaly ýapyň",
   "terminal.connectionLost.title": "Baglanyşyk ýitdi",

@@ -20,37 +20,20 @@ import { migrateLegacySessionStateKeys, ServerScope, SessionStateKey } from "@/u
 import { createSessionKeyReader, ensureSessionKey, pruneSessionKeys } from "./layout-helpers"
 import { type DraftTab, useTabs } from "./tabs"
 import { currentRoute } from "./layout-route"
+import { AVATAR_COLOR_KEYS, type AvatarColorKey } from "./layout-avatar"
 import { closeSessionTab, openSessionTab, previewSessionTab, type SessionTabs } from "./layout-tabs"
 
 export { createSessionKeyReader, ensureSessionKey, pruneSessionKeys }
 
 export type { ProjectAvatarVariant }
+export { getProjectAvatarVariant } from "./layout-avatar"
+export type { AvatarColorKey } from "./layout-avatar"
 
-const AVATAR_COLOR_KEYS = ["pink", "mint", "orange", "purple", "cyan", "lime"] as const
 const DEFAULT_SIDEBAR_WIDTH = 344
 const DEFAULT_FILE_TREE_WIDTH = 200
 const DEFAULT_SESSION_WIDTH = 600
 const DEFAULT_TERMINAL_HEIGHT = 280
 const DEFAULT_REVIEW_PANEL_OPENED = false
-export type AvatarColorKey = (typeof AVATAR_COLOR_KEYS)[number]
-
-export function getProjectAvatarVariant(key?: string): ProjectAvatarVariant {
-  if (key === "mint") return "cyan"
-  if (key === "lime") return "green"
-  if (
-    key === "orange" ||
-    key === "yellow" ||
-    key === "cyan" ||
-    key === "green" ||
-    key === "red" ||
-    key === "pink" ||
-    key === "blue" ||
-    key === "purple" ||
-    key === "gray"
-  )
-    return key
-  return "gray"
-}
 
 type SessionView = {
   scroll: Record<string, SessionScroll>
@@ -544,13 +527,27 @@ export const { use: useLayout, provider: LayoutProvider } = createSimpleContext(
       if (sessionTimer !== undefined) window.clearTimeout(sessionTimer)
     })
 
+    const selectionGuards = new Set<(apply: () => void) => boolean>()
+
     return {
       route,
       ready,
       home: {
         selection: createMemo(() => store.home.selection),
-        setSelection(selection: HomeProjectSelection) {
-          setStore("home", "selection", reconcile(selection))
+        beforeSelection(guard: (apply: () => void) => boolean) {
+          selectionGuards.add(guard)
+          return () => selectionGuards.delete(guard)
+        },
+        setSelection(selection: HomeProjectSelection, onSelect?: () => void) {
+          const apply = () => {
+            setStore("home", "selection", reconcile(selection))
+            onSelect?.()
+          }
+          if (
+            (selection.server !== store.home.selection.server || selection.directory !== store.home.selection.directory) &&
+            [...selectionGuards].some((guard) => !guard(apply))
+          ) return
+          apply()
         },
       },
       handoff: {

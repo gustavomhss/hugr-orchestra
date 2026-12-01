@@ -837,6 +837,15 @@ export const dict = {
   "prompt.loading": "Načítání výzvy...",
   "terminal.loading": "Načítání terminálu...",
   "terminal.title": "Terminál",
+  "terminal.input.label": "Vstup terminálu",
+  "terminal.input.instructions":
+    "Tab a Shift+Tab se odesílají programu v terminálu. Stisknutím Ctrl+Shift+F6 opustíte vstup terminálu a přesunete fokus na „Číst výstup“.",
+  "terminal.output.read": "Číst výstup",
+  "terminal.output.title": "Výstup terminálu",
+  "terminal.output.description":
+    "Kopie aktuální obrazovky terminálu a dostupné historie výstupu pouze ke čtení. Obnovením zahrnete novější výstup.",
+  "terminal.output.refresh": "Obnovit výstup",
+  "terminal.output.failed": "Výstup terminálu se nepodařilo přečíst",
   "terminal.title.numbered": "Terminál {{number}}",
   "terminal.close": "Zavřete terminál",
   "terminal.connectionLost.title": "Připojení ztraceno",

@@ -388,11 +388,14 @@ function ScheduleScreen(props: ChapterPageProps & { source: () => ScheduleSource
             <Match when={current.type === "remove" && current}>
               {(remove) => (
                 <ScheduleDialog
-                  title={language.t("orchestra.schedule.confirm.title")}
+                  title={language.t("orchestra.schedule.confirm.title", {
+                    name: `\u2068${source.tasks().find((task) => task.id === remove().id)?.name ?? remove().id}\u2069`,
+                  })}
                   subtitle={language.t("orchestra.schedule.confirm.subtitle")}
                   closeLabel={language.t("orchestra.schedule.dialog.close")}
                   cancel={language.t("orchestra.schedule.cancel")}
                   submit={language.t("orchestra.schedule.confirm.submit")}
+                  destructive
                   onSubmit={() => source.remove(remove().id)}
                   onClose={() => hide(current.key)}
                 >
@@ -425,16 +428,23 @@ function ScheduleDialog(props: {
   closeLabel: string
   cancel: string
   submit: string
+  destructive?: boolean
   // Resolves with a message to show, or nothing to close the dialog.
   onSubmit: (form: FormData) => Promise<string | undefined>
   onClose: () => void
   children: JSX.Element
 }) {
+  const language = useLanguage()
   const [error, setError] = createSignal("")
   const [pending, setPending] = createSignal(false)
   const id = createUniqueId()
   let dialog!: HTMLDialogElement
-  const backdrop = backdropDismiss((target) => target.close())
+  const lifetime = { active: true }
+  onCleanup(() => { lifetime.active = false })
+  const dismiss = () => {
+    if (!pending()) dialog.close()
+  }
+  const backdrop = backdropDismiss(dismiss)
   onMount(() => dialog.showModal())
   return (
     <dialog
@@ -446,7 +456,11 @@ function ScheduleDialog(props: {
       on:keydown={(event) => {
         if (event.key !== "Escape" || event.defaultPrevented) return
         event.preventDefault()
-        dialog.close()
+        dismiss()
+      }}
+      onCancel={(event) => {
+        event.preventDefault()
+        dismiss()
       }}
       onClose={() => props.onClose()}
       onPointerDown={backdrop.onPointerDown}
@@ -454,17 +468,26 @@ function ScheduleDialog(props: {
     >
       <form
         autocomplete="off"
+        aria-busy={pending()}
         onSubmit={(event) => {
           event.preventDefault()
           if (pending()) return
+          const form = new FormData(event.currentTarget)
           setPending(true)
+          setError("")
           void props
-            .onSubmit(new FormData(event.currentTarget))
+            .onSubmit(form)
             .then((message) => {
+              if (!lifetime.active) return
               if (message) return setError(message)
               dialog.close()
             })
-            .finally(() => setPending(false))
+            .catch(() => {
+              if (lifetime.active) setError(language.t("common.requestFailed"))
+            })
+            .finally(() => {
+              if (lifetime.active) setPending(false)
+            })
         }}
       >
         <header class="mx-dialog-head">
@@ -472,7 +495,7 @@ function ScheduleDialog(props: {
             <h2 id={id}>{props.title}</h2>
             <p>{props.subtitle}</p>
           </div>
-          <button type="button" class="mx-link" aria-label={props.closeLabel} onClick={() => dialog.close()}>
+          <button type="button" class="mx-link" aria-label={props.closeLabel} disabled={pending()} onClick={dismiss}>
             <svg class="schedule-ic" viewBox="0 0 16 16" aria-hidden="true">
               <path d="m4 4 8 8m0-8-8 8" />
             </svg>
@@ -482,14 +505,14 @@ function ScheduleDialog(props: {
           <p class="mx-error" role="alert" hidden={!error()}>
             {error()}
           </p>
-          {props.children}
+          <fieldset class="contents" disabled={pending()}>{props.children}</fieldset>
         </div>
         <footer class="mx-dialog-foot">
-          <button type="button" class="mx-btn" onClick={() => dialog.close()}>
+          <button type="button" class="mx-btn" autofocus={props.destructive} disabled={pending()} onClick={dismiss}>
             {props.cancel}
           </button>
-          <button type="submit" class="mx-btn primary" disabled={pending()}>
-            {props.submit}
+          <button type="submit" class={props.destructive ? "mx-btn danger" : "mx-btn primary"} disabled={pending()}>
+            {pending() ? language.t("orchestra.schedule.pending") : props.submit}
           </button>
         </footer>
       </form>

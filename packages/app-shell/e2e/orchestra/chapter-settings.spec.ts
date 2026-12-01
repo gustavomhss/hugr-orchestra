@@ -35,6 +35,105 @@ function fixture() {
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" })
 
+test("General selects expose their field names and shell help to assistive technology", async ({ page }) => {
+  await setup(page, fixture())
+  await page.goto("/orchestra/settings?section=general", { waitUntil: "domcontentloaded" })
+  const view = page.locator('[data-mx-page="settings"]')
+  const control = (name: string) =>
+    view.getByRole("button", { name: new RegExp(`^${name}\\b`) }).and(view.locator('[aria-haspopup="listbox"]'))
+  for (const name of ["Language", "Terminal shell", "Agent", "Permissions", "Errors"]) {
+    const select = control(name)
+    await expect(select).toHaveAccessibleName(new RegExp(name))
+    await select.focus()
+    await expect(select).toBeFocused()
+  }
+  await expect(control("Terminal shell")).toHaveAccessibleDescription(/shell/i)
+  await control("Language").press("Enter")
+  const listbox = page.getByRole("listbox")
+  const options = listbox.getByRole("option")
+  const portuguese = listbox.getByRole("option", { name: "Português (Brasil)", exact: true })
+  await expect(portuguese).toBeVisible()
+  // A visible menu can still be transferring focus. Confirm keyboard ownership before navigating.
+  await expect(listbox.getByRole("option", { name: "English", exact: true })).toBeFocused()
+  const index = (await options.allTextContents()).findIndex((label) => label.trim() === "Português (Brasil)")
+  expect(index).toBeGreaterThanOrEqual(0)
+  await page.keyboard.press("Home")
+  await expect(options.nth(0)).toBeFocused()
+  for (let step = 0; step < index; step++) {
+    await page.keyboard.press("ArrowDown")
+    await expect(options.nth(step + 1)).toBeFocused()
+  }
+  await expect(portuguese).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(page.getByRole("option")).toHaveCount(0)
+  const language = control("Idioma")
+  await expect(language).toHaveAccessibleName(/Idioma.*Português \(Brasil\)/)
+  await expect(language).toBeFocused()
+})
+
+test("Models reports a failed scoped catalog and retries it without claiming there are no models", async ({ page }) => {
+  await setup(page, fixture())
+  const state = { fail: true, directories: [] as string[] }
+  await page.route("**/api/model?**", (route) => {
+    const scope = new URL(route.request().url()).searchParams.get("location[directory]")
+    if (scope !== directory) return route.fallback()
+    state.directories.push(scope)
+    if (state.fail) return route.fulfill({ status: 503, json: { message: "Catalog unavailable" } })
+    return route.fallback()
+  })
+  await page.goto("/orchestra/settings?section=models", { waitUntil: "domcontentloaded" })
+  const view = page.locator('[data-mx-page="settings"]')
+  await expect(view.getByRole("alert")).toContainText("Could not load models")
+  await expect(view.getByText("No models yet. Connect a provider to choose its models.")).toHaveCount(0)
+  await expect(view.getByRole("button", { name: "Connect provider", exact: true })).toHaveCount(0)
+  state.fail = false
+  await view.getByRole("button", { name: "Retry loading models", exact: true }).click()
+  await expect(view.locator('[data-model="openai/gpt-5"]')).toBeVisible()
+  await expect(view.getByRole("alert")).toHaveCount(0)
+  expect(state.directories.length).toBeGreaterThan(1)
+  expect(new Set(state.directories)).toEqual(new Set([directory]))
+})
+
+test("an empty successful model catalog offers the provider connection path", async ({ page }) => {
+  await setup(page, fixture())
+  await page.route(
+    (url) => url.pathname === "/api/model",
+    (route) => json(route, { location: { directory, project: { id: "settings", directory } }, data: [] }),
+  )
+  await page.goto("/orchestra/settings?section=models", { waitUntil: "domcontentloaded" })
+  const view = page.locator('[data-mx-page="settings"]')
+  await expect(view.locator(".mx-empty")).toContainText("No models yet. Connect a provider to choose its models.")
+  await expect(view.getByRole("alert")).toHaveCount(0)
+  await view.getByRole("button", { name: "Connect provider", exact: true }).click()
+  await expect(page).toHaveURL(/section=providers/)
+  await view.getByRole("button", { name: "Connect provider", exact: true }).click()
+  await expect(page.getByRole("dialog").locator('[data-provider-id="anthropic"]')).toBeVisible()
+})
+
+test("a blank server address is explained on click or Enter and retains the optional fields", async ({ page }) => {
+  await setup(page, fixture())
+  await page.goto("/orchestra/settings?section=servers", { waitUntil: "domcontentloaded" })
+  await page.getByRole("button", { name: "Add server", exact: true }).click()
+  const dialog = page.getByRole("dialog", { name: "Add server", exact: true })
+  await dialog.getByLabel("Server name (optional)", { exact: true }).fill("Retained connection")
+  await dialog.getByLabel("Username (optional)", { exact: true }).fill("operator")
+  await dialog.getByLabel("Password (optional)", { exact: true }).fill("fixture-password")
+  const address = dialog.getByLabel("Server address", { exact: true })
+  for (const method of ["click", "Enter"]) {
+    await address.fill("")
+    await address.fill("   ")
+    await expect(dialog.getByRole("alert")).toBeHidden()
+    if (method === "click") await dialog.getByRole("button", { name: "Add server", exact: true }).click()
+    if (method === "Enter") await address.press("Enter")
+    await expect(dialog.getByRole("alert")).toHaveText("Enter a server URL.")
+    await expect(address).toBeFocused()
+    await expect(address).toHaveAccessibleDescription("Enter a server URL.")
+    await expect(dialog.getByLabel("Server name (optional)", { exact: true })).toHaveValue("Retained connection")
+    await expect(dialog.getByLabel("Username (optional)", { exact: true })).toHaveValue("operator")
+    await expect(dialog.getByLabel("Password (optional)", { exact: true })).toHaveValue("fixture-password")
+  }
+})
+
 test("the sidebar opens the routed view with the mock's masthead, sections and deep links", async ({ page }) => {
   await setup(page, fixture())
   await page.goto("/", { waitUntil: "domcontentloaded" })

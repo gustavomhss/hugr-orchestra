@@ -1,6 +1,6 @@
 # Actions
 
-Actions is the page for a project's automation: the GitHub Actions workflows or GitLab CI pipelines of its repository, their runs and logs, and a list of pipelines you keep for running commands on the server. Its sidebar entry is **Actions**; the page header reads **CI/CD**.
+Actions is the page for a project's automation: the GitHub Actions workflows or GitLab CI pipelines of its repository, their runs and logs, and a list of pipelines you keep for running commands on the server. Its sidebar entry and remote page header read **Actions**. The local command list has one **Local pipelines** header, with the selected project and server execution context.
 
 ## Where it lives
 
@@ -12,7 +12,7 @@ Open **Actions** in the sidebar. It needs a project. The top of the page has fiv
 - **Resources**: artifacts, environments, secrets and variables, runners, caches and schedules.
 - **Settings**: the connection, what you can do through it, and policy.
 
-**Refresh** reloads the page's data. **Local pipelines**, at the bottom of the left rail, opens the separate list described at the end of this guide.
+**Refresh** reloads the page's data. **Local pipelines**, at the bottom of the left rail, opens the separate list described at the end of this guide. Its search and **New pipeline** action sit together above the list. The remote provider strip and tabs give way to links in the rail; **All workflows**, **All runs**, **Guardrails**, resources and settings remain available.
 
 ## Connect a repository
 

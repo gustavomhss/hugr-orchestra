@@ -67,13 +67,16 @@ export function DelegateSheet(props: AtlasSheetProps<"iv-delegate">) {
     <AtDialog
       title={language.plural("orchestra.atlas.sheets.delegate.title", picked().length, { n: num(picked().length) })}
       text={language.t("orchestra.atlas.sheets.delegate.text")}
+      error={atlas.controller.state.error}
       onClose={props.onClose}
       footer={
         <AtDialogFoot
-          label={language.t(pending() ? "orchestra.atlas.sheets.delegate.running" : "orchestra.atlas.sheets.delegate.confirm")}
+          label={language.t(
+            pending() ? "orchestra.atlas.sheets.delegate.running" : "orchestra.atlas.sheets.delegate.confirm",
+          )}
           disabled={!chosen() || !picked().length || pending()}
           onCancel={props.onClose}
-          onConfirm={() => void run()}
+          onConfirm={run}
         />
       }
     >
@@ -119,7 +122,10 @@ export function DelegateSheet(props: AtlasSheetProps<"iv-delegate">) {
       <p class="mx-note">{language.t("orchestra.atlas.sheets.delegate.note")}</p>
       <Tech
         rows={[
-          [language.t("orchestra.atlas.sheets.delegate.tech.runs"), language.t("orchestra.atlas.sheets.delegate.tech.runs.value")],
+          [
+            language.t("orchestra.atlas.sheets.delegate.tech.runs"),
+            language.t("orchestra.atlas.sheets.delegate.tech.runs.value"),
+          ],
           [
             language.t("orchestra.atlas.sheets.delegate.tech.writes"),
             language.t("orchestra.atlas.sheets.delegate.tech.writes.value"),

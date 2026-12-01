@@ -70,6 +70,7 @@ const STEP_ENTRIES = WORKFLOW_ENTRIES.filter((entry) => entry.key !== "phase" &&
 // layout, so switching to the canvas shows the same order.
 export function PlanView(props: Props) {
   const copy = useRelayCopy()
+  let root: HTMLDivElement | undefined
   const [state, setState] = createStore({
     picker: undefined as string | undefined,
     protocol: undefined as string | undefined,
@@ -150,11 +151,17 @@ export function PlanView(props: Props) {
     props.onOpen(step ?? placed.id)
   }
 
-  // N adds a step, Alt+arrows move the open step and Cmd+D duplicates it, whenever no text field has focus.
+  // These shortcuts belong to this plan, not to the shell or a menu opened from it.
   const keydown = (event: KeyboardEvent) => {
     if (event.defaultPrevented || props.readOnly || modalActive()) return
     const target = event.target instanceof HTMLElement ? event.target : undefined
-    if (target?.closest("input,textarea,select,[contenteditable],.wf-canvas")) return
+    if (!target || !root?.contains(target)) return
+    if (
+      target.closest(
+        'input,textarea,select,[contenteditable],[role="menu"],[role="listbox"],[role="dialog"],.wf-canvas',
+      )
+    )
+      return
     const mod = event.metaKey || event.ctrlKey
     const open = props.open && order().some((node) => node.id === props.open) ? props.open : undefined
     if (!mod && !event.altKey && event.key.toLowerCase() === "n") {
@@ -420,6 +427,7 @@ export function PlanView(props: Props) {
 
   return (
     <div
+      ref={root}
       class="wf-plan"
       classList={{ "wf-studio": !!studio }}
       data-component="relay-plan"

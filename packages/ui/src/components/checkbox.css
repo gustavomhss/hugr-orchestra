@@ -88,7 +88,7 @@
     background-color: var(--surface-hover);
   }
 
-  &:not([data-readonly]) [data-slot="checkbox-checkbox-input"]:focus-visible + [data-slot="checkbox-checkbox-control"] {
+  & [data-slot="checkbox-checkbox-input"]:focus-visible + [data-slot="checkbox-checkbox-control"] {
     border-color: var(--border-focus);
     box-shadow: var(--shadow-xs-border-focus);
   }
@@ -127,5 +127,11 @@
   &[data-readonly] {
     cursor: default;
     pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="checkbox"] :is([data-slot="checkbox-checkbox-control"], [data-slot="checkbox-checkbox-indicator"]) {
+    transition: none;
   }
 }

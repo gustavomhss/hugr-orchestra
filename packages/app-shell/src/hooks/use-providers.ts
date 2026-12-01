@@ -16,6 +16,11 @@ export function useProviders(directory?: Accessor<string | null | undefined>) {
   const language = useLanguage()
   const params = useParams()
   const dir = () => (directory ? directory() : params.dir === undefined ? null : decode64(params.dir))
+  const status = () => {
+    const value = dir()
+    if (value === undefined) return
+    return value ? serverSync().child(value)[0] : serverSync().data
+  }
   const providers = () => {
     const value = dir()
     const projectStore = value ? serverSync().child(value)[0] : undefined
@@ -35,6 +40,9 @@ export function useProviders(directory?: Accessor<string | null | undefined>) {
 
   return {
     directory: dir,
+    ready: () => status()?.provider_ready === true,
+    failed: () => status()?.provider_failed === true,
+    fetching: () => status()?.provider_fetching === true,
     refresh: async () => {
       const value = dir()
       if (value !== null && !value) throw new Error(language.t("common.requestFailed"))

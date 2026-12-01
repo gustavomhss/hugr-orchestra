@@ -168,6 +168,26 @@
   font-weight: 560;
 }
 
+.orchestra-dock-state-details {
+  max-inline-size: 100%;
+  text-align: start;
+}
+
+.orchestra-dock-state-details summary {
+  padding-block: 4px;
+  cursor: pointer;
+}
+
+.orchestra-dock-state-details pre {
+  max-block-size: 9rem;
+  margin-block-start: 8px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font: inherit;
+  font-family: var(--font-family-mono);
+}
+
 :is(.orchestra-dock-state, .orchestra-dock-note) button,
 .orchestra-dock-link {
   min-block-size: 28px;

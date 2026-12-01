@@ -44,6 +44,9 @@ export default function Skills(props: ChapterPageProps) {
   const [state, setState] = createStore({
     status: (warmed ? "ready" : "loading") as "loading" | "ready" | "error" | "unavailable",
     cause: undefined as unknown,
+    known: warmed !== undefined,
+    refreshing: false,
+    readError: undefined as { skill: SkillCatalogEntry; cause: unknown } | undefined,
     skills: warmed ?? ([] as SkillCatalogEntry[]),
     query: "",
     // A saved file the server has not listed yet (its configuration predates the skill folder).
@@ -52,7 +55,7 @@ export default function Skills(props: ChapterPageProps) {
   // A signal, not a store field: setting a store path to an object merges into the previous object, so the keyed
   // dialog would not remount and the previous dialog's pending close event would clear the next one.
   const [dialog, setDialog] = createSignal<SkillDialogState>()
-  const [opening, setOpening] = createSignal(false)
+  const [opening, setOpening] = createSignal<SkillCatalogEntry>()
   const close = (current: SkillDialogState) => {
     if (dialog() === current) setDialog(undefined)
   }
@@ -83,38 +86,73 @@ export default function Skills(props: ChapterPageProps) {
     const entries = await serverSDK().ready.then(async () => {
       if (abort.signal.aborted) return []
       return skillReply(
-        async () => (await sdk().orchestra.skills.catalog({ location: { directory: props.directory } }, { signal: abort.signal })).data,
-        async () => (await serverSDK().currentApi.skill.list({ location: { directory: props.directory } }, { signal: abort.signal })).data,
+        async () =>
+          (await sdk().orchestra.skills.catalog({ location: { directory: props.directory } }, { signal: abort.signal }))
+            .data,
+        async () =>
+          (
+            await serverSDK().currentApi.skill.list(
+              { location: { directory: props.directory } },
+              { signal: abort.signal },
+            )
+          ).data,
       )
     })
     if (abort.signal.aborted) return
     const skills = sortSkills(listedSkills(readSkillCatalog(entries)), props.directory)
     warm.write(warmKey, skills)
-    setState({ skills, status: "ready" })
+    setState({ skills, status: "ready", known: true, cause: undefined })
   }
 
   async function open(selected: SkillCatalogEntry) {
     if (opening()) return
-    setOpening(true)
+    setState("readError", undefined)
+    setOpening(selected)
     const result = await skillReply(
-      async () => (await sdk().orchestra.skills.get({ name: selected.name, location: { directory: props.directory } }, { signal: abort.signal })).data,
-      async () => readSkills((await serverSDK().currentApi.skill.list({ location: { directory: props.directory } }, { signal: abort.signal })).data)
-        .find((skill) => skill.name === selected.name),
-    ).then((value) => ({ skill: readSkill(value, selected) })).catch((cause: unknown) => ({ cause }))
+      async () =>
+        (
+          await sdk().orchestra.skills.get(
+            { name: selected.name, location: { directory: props.directory } },
+            { signal: abort.signal },
+          )
+        ).data,
+      async () =>
+        readSkills(
+          (
+            await serverSDK().currentApi.skill.list(
+              { location: { directory: props.directory } },
+              { signal: abort.signal },
+            )
+          ).data,
+        ).find((skill) => skill.name === selected.name),
+    )
+      .then((value) => ({ skill: readSkill(value, selected) }))
+      .catch((cause: unknown) => ({ cause }))
     if (abort.signal.aborted) return
-    setOpening(false)
-    if ("cause" in result) return setState({ status: "error", cause: result.cause })
+    setOpening(undefined)
+    if ("cause" in result) {
+      console.error("failed to read skill", result.cause)
+      return setState("readError", { skill: selected, cause: result.cause })
+    }
     setDialog({ type: "edit", skill: result.skill, access: skillAccess(result.skill.location, props.directory) })
   }
 
-  function refresh(quiet = false) {
-    if (!quiet) setState("status", "loading")
-    void load().catch((error: unknown) => {
-      if (abort.signal.aborted) return
-      const cause = error instanceof Error ? error.cause : undefined
-      const status = cause && typeof cause === "object" && "status" in cause ? cause.status : undefined
-      setState({ status: status === 404 || status === 405 || status === 501 ? "unavailable" : "error", cause: error })
-    })
+  async function refresh(quiet = false) {
+    if (state.refreshing) return
+    setState({ refreshing: true, cause: undefined })
+    if (!quiet && !state.known) setState("status", "loading")
+    await load()
+      .catch((error: unknown) => {
+        if (abort.signal.aborted) return
+        console.error("failed to refresh skill catalog", error)
+        const cause = error instanceof Error ? error.cause : undefined
+        const status = cause && typeof cause === "object" && "status" in cause ? cause.status : undefined
+        setState({
+          status: state.known ? "ready" : status === 404 || status === 405 || status === 501 ? "unavailable" : "error",
+          cause: error,
+        })
+      })
+      .finally(() => !abort.signal.aborted && setState("refreshing", false))
   }
 
   async function save(current: SkillDialogState, input: SkillSaveInput) {
@@ -128,7 +166,7 @@ export default function Skills(props: ChapterPageProps) {
     if (abort.signal.aborted) return
     close(current)
     setState("pending", result.saved.data.location)
-    await load().catch(() => refresh())
+    await refresh(true)
   }
 
   async function remove(current: SkillDialogState, skill: SkillEntry) {
@@ -142,16 +180,19 @@ export default function Skills(props: ChapterPageProps) {
     if (abort.signal.aborted) return
     close(current)
     setState("pending", undefined)
-    await load().catch(() => refresh())
+    await refresh(true)
   }
 
   // An undeclared answer throws a ClientError with its status and no message worth showing.
   function writeFailure(error: unknown) {
+    console.error("failed to change skill", error)
     const status = errorStatus(error)
     if (status === 404 || status === 405 || status === 501) return language.t("orchestra.skills.writeUnavailable")
-    return (error instanceof ClientError ? undefined : skillErrorMessage(error)) ?? language.t("orchestra.skills.writeFailed")
+    return (
+      (error instanceof ClientError ? undefined : skillErrorMessage(error)) ??
+      language.t("orchestra.skills.writeFailed")
+    )
   }
-
 
   onMount(() => refresh(warmed !== undefined))
   onCleanup(() => abort.abort())
@@ -166,7 +207,7 @@ export default function Skills(props: ChapterPageProps) {
         <button
           type="button"
           class="mx-btn primary"
-          disabled={state.status !== "ready" || opening()}
+          disabled={!state.known || !!opening()}
           onClick={() => setDialog({ type: "add" })}
         >
           {language.t("orchestra.skills.add")}
@@ -180,31 +221,66 @@ export default function Skills(props: ChapterPageProps) {
           aria-label={language.t("orchestra.skills.search")}
           placeholder={language.t("orchestra.skills.search")}
           value={state.query}
-          disabled={state.status !== "ready"}
+          disabled={!state.known}
           onInput={(event) => setState("query", event.currentTarget.value)}
         />
         <MxBadge>
           <bdi>{profile()}</bdi>
         </MxBadge>
       </div>
+      <Show when={state.readError}>
+        {(failure) => (
+          <div class="mx-error" role="alert">
+            <p>
+              {withServerReason(
+                language.t("orchestra.skills.readFailed", { name: failure().skill.name }),
+                failure().cause,
+              )}
+            </p>
+            <button type="button" class="mx-btn" disabled={!!opening()} onClick={() => void open(failure().skill)}>
+              {language.t("orchestra.skills.retry")}
+            </button>
+          </div>
+        )}
+      </Show>
+      <Show when={state.known && state.cause}>
+        <div class="mx-error" role="alert">
+          <p>{language.t("orchestra.skills.refreshFailed")}</p>
+          <button type="button" class="mx-btn" disabled={state.refreshing} onClick={() => void refresh(true)}>
+            {language.t("orchestra.skills.retry")}
+          </button>
+        </div>
+      </Show>
       <div role="status" aria-live="polite">
+        <Show when={opening()}>
+          {(skill) => <p class="mx-note">{language.t("orchestra.skills.opening", { name: skill().name })}</p>}
+        </Show>
         <Show when={message()}>
           <p class="mx-empty orchestra-skills-empty">{message()}</p>
         </Show>
       </div>
       <Show when={state.status === "error" || state.status === "unavailable"}>
-        <button type="button" class="mx-btn orchestra-skills-retry" onClick={() => refresh()}>
+        <button
+          type="button"
+          class="mx-btn orchestra-skills-retry"
+          disabled={state.refreshing}
+          onClick={() => void refresh()}
+        >
           {language.t("orchestra.skills.retry")}
         </button>
       </Show>
-      <Show when={state.status === "ready" && filtered().length}>
+      <Show when={state.known && filtered().length}>
         <ul class="mx-grid orchestra-skills-grid" aria-label={language.t("orchestra.skills.catalog")}>
           <For each={filtered()}>
             {(skill) => {
               const source = () => skillSource(skill.location, props.directory)
               const access = () => skillAccess(skill.location, props.directory)
               return (
-                <li class="mx-card skills-card" data-skill-location={skill.location}>
+                <li
+                  class="mx-card skills-card"
+                  data-skill-location={skill.location}
+                  aria-busy={opening()?.location === skill.location}
+                >
                   <div class="mx-card-top">
                     <span class="mx-mark">
                       <svg class="orchestra-skills-ic" viewBox="0 0 16 16" aria-hidden="true">
@@ -225,7 +301,8 @@ export default function Skills(props: ChapterPageProps) {
                     <button
                       type="button"
                       class="mx-btn"
-                      disabled={opening()}
+                      disabled={!!opening() && opening()?.location !== skill.location}
+                      aria-disabled={opening()?.location === skill.location}
                       onClick={() => void open(skill)}
                     >
                       {language.t(access() === "edit" ? "orchestra.skills.read" : "orchestra.skills.readOnly")}

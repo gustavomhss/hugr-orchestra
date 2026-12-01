@@ -1,5 +1,5 @@
 import { getFilename } from "@orchestra/core/util/path"
-import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
+import { Icon } from "@orchestra/ui/icon"
 import { useNavigate } from "@solidjs/router"
 import { createMemo, Show, startTransition } from "solid-js"
 import { useLanguage } from "@/context/language"
@@ -39,7 +39,9 @@ export function OrchestraHome(props: { home: HomeController }) {
             sdk={owner.ctx.sdk}
             queryClient={owner.ctx.queryClient}
             name={project() ? displayName(project()!) : getFilename(owner.directory)}
-            title={(sessionID, fallback) => sessionTitle(owner.ctx.sync.session.peek(sessionID)?.title || fallback) ?? fallback}
+            title={(sessionID, fallback) =>
+              sessionTitle(owner.ctx.sync.session.peek(sessionID)?.title || fallback) ?? fallback
+            }
             running={(sessionID) => (owner.ctx.sync.session.data.session_status[sessionID]?.type ?? "idle") !== "idle"}
             openProviders={() => navigate("/orchestra/providers")}
             extra={<HomeFlightCard sdk={owner.ctx.sdk} directory={owner.directory} />}
@@ -78,18 +80,23 @@ function ChooseProjectHome(props: { home: HomeController }) {
           <div>
             <div class="home-kicker">{language.t("orchestra.home.eyebrowEmpty")}</div>
             <h1>
-              {language.t("orchestra.home.titleLead")}
+              <bdi>{language.t("orchestra.home.titleLead")}</bdi>
               <br />
-              <span>{language.t("orchestra.home.titleTail")}</span>
+              <span>
+                <bdi>{language.t("orchestra.home.titleTail")}</bdi>
+              </span>
             </h1>
           </div>
         </header>
-        <p class="home-status">{language.t("orchestra.home.empty")}</p>
+        <p class="home-status">
+          <bdi>{language.t("orchestra.home.empty")}</bdi>
+        </p>
         <Show when={props.home.server.focused()}>
           {(conn) => (
-            <ButtonV2 class="mt-3" variant="contrast" icon="plus" onClick={() => props.home.project.choose(conn())}>
+            <button type="button" class="mx-btn primary mt-3" onClick={() => props.home.project.choose(conn())}>
+              <Icon name="plus" size="small" style={{ color: "var(--mx-primary-text)" }} />
               {language.t("command.project.open")}
-            </ButtonV2>
+            </button>
           )}
         </Show>
       </div>

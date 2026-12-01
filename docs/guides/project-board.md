@@ -4,6 +4,12 @@
 
 With no projects, the screen says **No projects yet**: ask Maestro to plan a project and it shows up as soon as it has a board.
 
+## Open a notification and recover incomplete reads
+
+Inbox links carry the project key and the question or issue identity. A decision opens **Needs you** with that question expanded; a delivery opens its issue. Reloading preserves the target. **Back to Inbox** returns to the Inbox; if the target was removed or resolved, the board explains that state instead of silently showing the project list.
+
+**Needs you** announces that it is checking projects while loading. If a project cannot be read, the count is marked incomplete and the last available questions remain visible. It claims that nothing is waiting only after every project has been checked. A failure to refresh answered history keeps the loaded history and offers **Retry**. Retrying history reads only the failed projects or missing answer details; the open questions and their confirmed count stay in place.
+
 ## The projects list
 
 The first screen lists your projects. Filter with **All**, **Running**, **Shipped** or **Archived**. Each project shows its health, "N of M shipped", its target date and a forecast. Health is one of **On track**, **At risk**, **Waiting on you** or **Paused**. **Archive** and **Unarchive** move a project in and out of the archived list; **Open** opens it.
@@ -30,6 +36,9 @@ Choose **Board**, **Timeline** or **List** under **View**.
 A card shows its seat, step progress ("Step 2 of 5"), an estimate, the CI result ("3 of 4 checks passed") and badges such as **Paused** or **Held before merge**. The strip above the columns shows the project's health, how many agents are on it and, if the project is paused, why.
 
 **Timeline** draws each epic against the project's target date, with a forecast range (`P50` to `P85`) and a **Scope and progress** chart. It says "Maestro has not split this project into epics yet." until epics exist. An epic's own page has **Issues** and **Timeline** tabs and what it **Waits on**.
+
+Completed-work bars show their count when the full label fits. Very short bars leave the label beside the epic,
+where the shipped and total counts always remain visible.
 
 **List** shows issues in a table (**ID**, **Title**, **Seat**, **Progress**, **Size**, **Age**, **PR**). **Filter issues** with **All** or **Needs you**. **Group** by **Epic** or **Stage**.
 

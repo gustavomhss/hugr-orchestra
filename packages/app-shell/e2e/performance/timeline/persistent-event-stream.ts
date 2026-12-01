@@ -64,6 +64,12 @@ export async function createPersistentEventStream() {
   return {
     origin: `http://127.0.0.1:${address.port}`,
     heartbeat,
+    publish(events: readonly unknown[]) {
+      if (responses.size !== 1) return false
+      const data = events.map((event) => `data: ${JSON.stringify(event)}\n\n`).join("")
+      responses.forEach((response) => response.write(data))
+      return true
+    },
     snapshot: () => ({ ...state, active: responses.size, sockets: sockets.size, heartbeats: heartbeats.size, listening: server.listening }),
     assertSingleConnection() {
       if (state.connections !== 1 || state.peak !== 1)

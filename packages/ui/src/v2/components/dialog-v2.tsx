@@ -15,6 +15,7 @@ export interface DialogProps extends ParentProps {
 export interface DialogHeaderProps extends ParentProps {
   closeLabel?: string
   hideClose?: boolean
+  closeDisabled?: boolean
 }
 
 export interface DialogTitleGroupProps {
@@ -53,14 +54,18 @@ export function DialogTitleGroup(props: DialogTitleGroupProps) {
 
 export function DialogHeader(props: DialogHeaderProps) {
   const i18n = useI18n()
-  const [local] = splitProps(props, ["closeLabel", "hideClose", "children"])
+  const [local] = splitProps(props, ["closeLabel", "hideClose", "closeDisabled", "children"])
   const hideClose = () => local.hideClose === true
 
   return (
     <div data-slot="dialog-header" data-hide-close={hideClose() ? "" : undefined}>
       {local.children}
       {!hideClose() && (
-        <Kobalte.CloseButton data-slot="dialog-close-button" aria-label={local.closeLabel ?? i18n.t("ui.common.close")}>
+        <Kobalte.CloseButton
+          data-slot="dialog-close-button"
+          aria-label={local.closeLabel ?? i18n.t("ui.common.close")}
+          disabled={local.closeDisabled}
+        >
           <svg
             width="16"
             height="16"

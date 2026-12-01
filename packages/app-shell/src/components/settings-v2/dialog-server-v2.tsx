@@ -21,6 +21,11 @@ export const DialogServerV2: Component<{
     navigateOnAdd: false,
   })
   const [opened, setOpened] = createSignal(false)
+  let url: HTMLInputElement | undefined
+  dialog.preventClose(controller.formBusy)
+  createEffect(() => {
+    if (controller.formError()) url?.focus()
+  })
 
   onMount(() => {
     if (props.mode === "add") controller.startAdd()
@@ -35,6 +40,7 @@ export const DialogServerV2: Component<{
   createEffect(() => {
     if (!opened()) return
     if (controller.isFormMode()) return
+    if (controller.formBusy()) return
     dialog.close()
   })
 
@@ -66,6 +72,7 @@ export const DialogServerV2: Component<{
               {language.t("dialog.server.add.url")}
             </label>
             <TextInputV2
+              ref={url}
               id={`${id}-url`}
               aria-describedby={controller.formError() ? `${id}-error` : undefined}
               aria-invalid={!!controller.formError()}

@@ -1,0 +1,1905 @@
+{
+  "schema_version": 1,
+  "scope": "Timestamped source reviews retain their original observations. Later scoped CI receipts below resolve historical pending-runtime notes; they do not rewrite a reviewer's earlier snapshot. Platform and partial-acceptance limits remain in status.json.",
+  "reviews": [
+    {
+      "source_snapshot": "final-independent-review-flows.json",
+      "source_sha256": "6d824d7c0915791ac28788c886cd85e604fc593fdac649ef7dbdcd611bf2f803",
+      "review": {
+        "schema_version": 1,
+        "reviewer": "/root/ux_flows_audit",
+        "created_at": "2026-11-30T04:36:59.671878+00:00",
+        "review_type": "Revisão independente final de fonte, oráculos e rastreabilidade; sem execução local de testes ou mudanças no produto",
+        "repository": "https://github.com/gustavomhss/hugr-orchestra",
+        "integrated_head_at_review": "ae613bc20aa004fedb2fcae574a69ef638018c59",
+        "verdict": {
+          "new_concrete_blockers": 0,
+          "decision": "Nenhum bloqueador aberto identificado nos ajustes examinados. VIS-04 critério3 foi corrigido e qualificado; Provider/Dialog/paleta/teclado e pintura têm resoluções documentadas. After5 qualifica a fonte final dentro dos gates de conclusão/coleta. Full epic, consolidação editorial e merge pertencem ao root; limites nativos continuam explícitos.",
+          "all_49_runtime_verified": false
+        },
+        "areas": [
+          {
+            "area": "Checkbox readonly e Reduce Motion",
+            "audit_ids": [
+              "INT-07",
+              "RT-04"
+            ],
+            "source_commits": [
+              "d7d78c6da9dafe1ba370324d4aadb976e5011997",
+              "f7b815dc358aa2abb3a78ce4b41087fa0009e337"
+            ],
+            "integrated_commits": [
+              "f0d1de9ab1dc1051e7ad9487cbbcff2fd8846ede",
+              "a44b927242d5c71ecaa2295cb3a6269d9b5432e8"
+            ],
+            "paths": [
+              "packages/ui/src/components/checkbox.tsx",
+              "packages/ui/src/components/checkbox.css",
+              "packages/app-shell/e2e/regression/interaction-polish.spec.ts"
+            ],
+            "conclusion": "Sem defeito concreto adicional identificado por leitura. O cancelamento de click se aplica apenas a readonly, incluindo a ativação nativa por Space que limpava indeterminate. A indicação de foco continua no controle adjacente. O media query remove as transições tanto do controle como do indicador, sem esconder estado.",
+            "counterproofs": [
+              "O readonly já possui pointer-events:none; remover da regressão um click de ponteiro na label respeita esse contrato. O caminho de teclado permanece verificado pelo teste.",
+              "A regressão exige mixed antes e depois de Space e checked no item concluído; não verifica somente o atributo visual do wrapper.",
+              "A regressão alterna reduce → no-preference → reduce e verifica duração e pulso em cada estado."
+            ],
+            "runtime_status": "Int3 inspecionado: cenário readonly todo focus is visible and its progress stops pulsing with reduced motion passou, sem retry. Preserva mixed/checked após Space e verifica reduce/no-preference/reduce. O run agregado teve três falhas de oráculo em outras áreas."
+          },
+          {
+            "area": "Composer estreito e ordem de foco",
+            "audit_ids": [
+              "INT-08",
+              "RT-01"
+            ],
+            "source_commits": [
+              "d313cab6ff53a3b1f2ea9d8a09e64be98fc90407"
+            ],
+            "integrated_commits": [
+              "d313cab6ff53a3b1f2ea9d8a09e64be98fc90407"
+            ],
+            "paths": [
+              "packages/app-shell/src/orchestra/composer.css",
+              "packages/session-ui/src/v2/components/prompt-input/index.tsx",
+              "packages/app-shell/src/pages/session/composer/session-composer-region.tsx",
+              "packages/app-shell/e2e/regression/composer-reflow.spec.ts"
+            ],
+            "conclusion": "Sem defeito concreto adicional identificado. O container query alcança os descendentes reais de session-prompt-dock; os gutters respondem à largura do painel. Flex wrap e margem lógica ms-auto mantêm ordem DOM e suporte RTL. O diff não altera handlers do editor, envio ou Stop.",
+            "counterproofs": [
+              "session-composer-container é filho direto do elemento que declara container: session-composer / inline-size.",
+              "O teste verifica Tab e Shift+Tab, bounds e pares sem sobreposição; 360×250 é explicitamente viewport CSS, distinto de zoom nativo."
+            ],
+            "runtime_status": "Int3 inspecionado: os seis cenários composer-reflow passaram, sem retry, incluindo 360×250 e CSS zoom 2×/4×. Não é prova de zoom nativo/OS."
+          },
+          {
+            "area": "Board: cancelamento, cache parcial e Retry",
+            "audit_ids": [
+              "UX-FLOW-07"
+            ],
+            "source_commits": [
+              "61a0c69e4e2f9590281f687b67b302bb56c5bbaa",
+              "354ff548c2d458419c448212bf9c1abe20d62f0f",
+              "0684b792ca4973a502b68e879d91d0fc4a245a8d",
+              "91f8e3decb0be3024e86be40f77fd501c4e4d63c",
+              "2b95a1531687bf85571e3715b22ed6c9520c1729"
+            ],
+            "paths": [
+              "packages/app-shell/src/orchestra/chapters/board/inbox.tsx",
+              "packages/app-shell/src/orchestra/chapters/board/model.ts",
+              "packages/app-shell/src/orchestra/chapters/board/board.tsx",
+              "packages/app-shell/src/orchestra/chapter-route.tsx",
+              "packages/app-shell/e2e/orchestra/inbox-recovery.spec.ts"
+            ],
+            "conclusion": "Revisão anterior confirmada, sem bloqueador adicional: controladores abortados no próximo load e no cleanup; publish e foco tardios verificam cancelamento. Retry consulta somente recursos falhos. Activity reconcile por key e clone somente do fallback falho evitam mutação de alias quando projetos mudam de ordem.",
+            "counterproofs": [
+              "O cliente é capturado no início de loadHistory e o owner do capítulo é recriado na troca de perfil.",
+              "A restauração de foco após Retry conserva uma movimentação deliberada do usuário e remove o listener pelo AbortController.",
+              "O cenário de falha não confunde contagem desconhecida com zero confirmado; reordenação com erro retém o snapshot correto."
+            ],
+            "runtime_status": "web3 inspecionado: 37 executados, 37 aprovados, 0 skip, 0 flaky, 0 retry, incluindo a suíte Inbox/Board. Não houve teste local."
+          },
+          {
+            "area": "Superfície do Dialog legado",
+            "audit_ids": [
+              "DS-05",
+              "VIS-02"
+            ],
+            "source_commits": [
+              "ca35198de765f6e692254f53ff9edd9682714d74"
+            ],
+            "integrated_commits": [
+              "56bc2d8df493f856b77c51753d7aa71db8310286"
+            ],
+            "paths": [
+              "packages/app-shell/src/orchestra/theme.css",
+              "packages/ui/src/components/dialog.css",
+              "packages/ui/src/components/dialog.tsx",
+              "packages/ui/src/context/dialog.tsx",
+              "packages/app-shell/e2e/orchestra/chapter-kpis.spec.ts"
+            ],
+            "conclusion": "A causa do retângulo extra é compatível com fonte e captura: o wrapper de posicionamento mantém 512px enquanto o conteúdo pode ter apenas o mínimo de 280px. Pintar o conteúdo remove a área vazia opaca sem modificar layout, overlay, close guards, id da camada ou cleanup.",
+            "counterproofs": [
+              "O diff CSS mantém o seletor V2 existente; não há alteração em context/dialog.tsx nem na lógica do componente.",
+              "O E2E testa wrapper transparente, sem imagem/sombra/blur, conteúdo com superfície e radius, em Dark/Light/GitHub.",
+              "A captura anterior foi inspecionada com animações desabilitadas; a sobra não foi atribuída a um frame intermediário."
+            ],
+            "runtime_status": "A correção requer as novas capturas da rodada final; a revisão desta etapa é de fonte e da causa observada anteriormente."
+          },
+          {
+            "area": "Atlas: tinta de status e superfícies das paletas",
+            "audit_ids": [
+              "DS-01",
+              "DS-02",
+              "DS-04",
+              "VIS-02"
+            ],
+            "source_commits": [
+              "f313a8b7e088af93d3ce1f1e82f25898a6e09c5e",
+              "cd8f9a5083196618c15e542a4522cedc07599cf5"
+            ],
+            "integrated_commits": [
+              "7b3cee97fba95f0e35d9f01512ffb30bcebe1698",
+              "ae613bc20aa004fedb2fcae574a69ef638018c59"
+            ],
+            "paths": [
+              "packages/app-shell/src/orchestra/chapters/atlas/atlas.css",
+              "packages/app-shell/src/orchestra/chapters/kit.css",
+              "packages/app-shell/src/orchestra/palette/generate.ts",
+              "packages/app-shell/src/orchestra/palette/palette.test.ts",
+              "packages/app-shell/src/orchestra/palette/generated/palette-amoled.css",
+              "packages/app-shell/src/orchestra/palette/generated/palette-github.css",
+              "packages/app-shell/src/orchestra/palette/generated/palette-graphite.css",
+              "packages/app-shell/src/orchestra/palette/generated/palette-gruvbox.css",
+              "packages/app-shell/src/orchestra/palette/generated/palette-nord.css",
+              "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+              "packages/app-shell/src/orchestra/DESIGN.md"
+            ],
+            "conclusion": "Sem bloqueador de fonte. mx-modal deixa de ser usado como tinta; blue/warm/good possuem pares explícitos, inclusive as variantes memory/human. O gerador qualifica strong/dim sobre modal opaco e campo composto, além do painel, e a regressão negativa rejeita o modal claro com texto claro.",
+            "counterproofs": [
+              "A mudança é de tokens, paleta, estilo e oráculos; não altera fluxo ou lifetime.",
+              "Os cinco CSS gerados contêm pares publicados coerentes: cálculo independente das 25 combinações opacas examinadas apresenta mínimo 5,263874:1.",
+              "O E2E adicional cobre sete paletas e mede texto do modal/campos a partir de computed styles; esses resultados ainda não foram presumidos."
+            ],
+            "runtime_status": "CI e novas imagens ainda pendentes no instante da revisão. Cálculo sobre declarações CSS não equivale a computed style, screenshot nem prova de todas as composições."
+          },
+          {
+            "area": "Schedule pt-BR e toast do terminal",
+            "audit_ids": [
+              "VIS-01",
+              "VIS-04"
+            ],
+            "source_commits": [
+              "92af01541b4a8f26f3c46944129e8777076381b1",
+              "c1f9cd4bf1308b7ac143de9b77d19b3155d73416"
+            ],
+            "integrated_commits": [
+              "ec1f72f0b94e78e82e8e099fa07a9c7ddcffd24e",
+              "ec266104daf12dc3eab7d3a8563e387438714654"
+            ],
+            "paths": [
+              "packages/app-shell/src/i18n/orchestra-chapters/schedule.ts",
+              "packages/app-shell/src/context/terminal.tsx",
+              "packages/app-shell/e2e/orchestra/chapter-schedule.spec.ts",
+              "packages/app-shell/e2e/orchestra/terminal-create.spec.ts"
+            ],
+            "conclusion": "Capturas flows3 confirmam identificação por projeto/nome longo, botões contidos a 520px e erro do terminal com mensagem humana/ação. O microajuste pt-BR troca pronome ambíguo por “configuração da tarefa”; integração realizada, nova captura final ainda necessária.",
+            "runtime_status": "Flows3 aprovado. A captura anterior foi preservada com seu SHA real e não foi representada como tendo a nova microcopy.",
+            "counterproofs": []
+          },
+          {
+            "area": "Provider Connect: complemento VIS-02",
+            "audit_ids": [
+              "VIS-02"
+            ],
+            "source_commits": [
+              "4b6674ab6ab0e601e0b0fe58cbbbb492dd24ab73"
+            ],
+            "paths": [
+              "packages/app-shell/src/components/dialog-connect-provider.tsx",
+              "packages/app-shell/e2e/orchestra/chapter-providers.spec.ts",
+              "packages/app-shell/src/orchestra/chapters/kit.css",
+              "packages/ui/src/v2/components/button-v2.tsx",
+              "packages/ui/src/v2/components/button-v2.css",
+              "packages/app-shell/src/app.tsx"
+            ],
+            "conclusion": "Sem bloqueador de fonte na microcorreção. Os três submits equivalentes (prompt de texto, API key e OAuth code) passam a button nativo .mx-btn.primary. A variante contrast deixa de participar da cascata. O diff mantém type=submit, disabled, texto de progresso, handlers e contrato de fechamento. Retry/Back e outras ações continuam com seus componentes existentes.",
+            "counterproofs": [
+              "app.tsx mantém data-new-layout=true globalmente; o import explícito de kit.css disponibiliza os tokens também em entradas de autenticação fora do capítulo Providers.",
+              "Sem mudanças em mutation, requests(), formStore.pending, goBack, close ou identidade do diálogo.",
+              "Os testes medem preenchimento/tinta computados, ausência de gradiente/sombra/filtro, geometria, AA e foco; o cenário OAuth conserva a requisição retida, recusa e recuperação.",
+              "A captura de flows3 que mostrou o primário preto foi preservada como evidência anterior à correção."
+            ],
+            "runtime_status": "Diff revisado; root coordena CI e novas capturas. A inspeção estática não antecipa sucesso dos novos oráculos."
+          }
+        ],
+        "static_contrast_analysis": {
+          "method": "Leitura das declarações hex opacas publicadas nos cinco CSS gerados; luminância relativa sRGB e razão (Lmaior+0,05)/(Lmenor+0,05). Não executa código do produto nem teste; não cobre herança/composição computada.",
+          "minimum": 5.263874,
+          "count": 25,
+          "pairs": [
+            {
+              "palette": "amoled",
+              "foreground_token": "--mx-on-blue",
+              "background_token": "--mx-blue",
+              "foreground": "#171717",
+              "background": "#80b2fb",
+              "ratio": 8.26303
+            },
+            {
+              "palette": "amoled",
+              "foreground_token": "--mx-on-warm",
+              "background_token": "--orchestra-warm",
+              "foreground": "#171717",
+              "background": "#ffea00",
+              "ratio": 14.53105
+            },
+            {
+              "palette": "amoled",
+              "foreground_token": "--mx-on-good",
+              "background_token": "--mx-good",
+              "foreground": "#171717",
+              "background": "#00ff7e",
+              "ratio": 13.322325
+            },
+            {
+              "palette": "amoled",
+              "foreground_token": "--mx-strong",
+              "background_token": "--mx-modal",
+              "foreground": "#f6f6f6",
+              "background": "#171717",
+              "ratio": 16.588918
+            },
+            {
+              "palette": "amoled",
+              "foreground_token": "--mx-dim",
+              "background_token": "--mx-modal",
+              "foreground": "#d7d7d7",
+              "background": "#171717",
+              "ratio": 12.456306
+            },
+            {
+              "palette": "github",
+              "foreground_token": "--mx-on-blue",
+              "background_token": "--mx-blue",
+              "foreground": "#ffffff",
+              "background": "#004da7",
+              "ratio": 8.016629
+            },
+            {
+              "palette": "github",
+              "foreground_token": "--mx-on-warm",
+              "background_token": "--orchestra-warm",
+              "foreground": "#ffffff",
+              "background": "#6e4800",
+              "ratio": 8.10828
+            },
+            {
+              "palette": "github",
+              "foreground_token": "--mx-on-good",
+              "background_token": "--mx-good",
+              "foreground": "#ffffff",
+              "background": "#005e15",
+              "ratio": 8.040093
+            },
+            {
+              "palette": "github",
+              "foreground_token": "--mx-strong",
+              "background_token": "--mx-modal",
+              "foreground": "#454c55",
+              "background": "#ffffff",
+              "ratio": 8.684886
+            },
+            {
+              "palette": "github",
+              "foreground_token": "--mx-dim",
+              "background_token": "--mx-modal",
+              "foreground": "#48515b",
+              "background": "#ffffff",
+              "ratio": 8.065812
+            },
+            {
+              "palette": "graphite",
+              "foreground_token": "--mx-on-blue",
+              "background_token": "--mx-blue",
+              "foreground": "#1b1c1e",
+              "background": "#a9b6c5",
+              "ratio": 8.270263
+            },
+            {
+              "palette": "graphite",
+              "foreground_token": "--mx-on-warm",
+              "background_token": "--orchestra-warm",
+              "foreground": "#1b1c1e",
+              "background": "#c8b893",
+              "ratio": 8.716044
+            },
+            {
+              "palette": "graphite",
+              "foreground_token": "--mx-on-good",
+              "background_token": "--mx-good",
+              "foreground": "#1b1c1e",
+              "background": "#9dbda9",
+              "ratio": 8.352399
+            },
+            {
+              "palette": "graphite",
+              "foreground_token": "--mx-strong",
+              "background_token": "--mx-modal",
+              "foreground": "#dfe0e0",
+              "background": "#1b1c1e",
+              "ratio": 12.892284
+            },
+            {
+              "palette": "graphite",
+              "foreground_token": "--mx-dim",
+              "background_token": "--mx-modal",
+              "foreground": "#afb0b3",
+              "background": "#1b1c1e",
+              "ratio": 7.863778
+            },
+            {
+              "palette": "gruvbox",
+              "foreground_token": "--mx-on-blue",
+              "background_token": "--mx-blue",
+              "foreground": "#353431",
+              "background": "#92b5a9",
+              "ratio": 5.575038
+            },
+            {
+              "palette": "gruvbox",
+              "foreground_token": "--mx-on-warm",
+              "background_token": "--orchestra-warm",
+              "foreground": "#353431",
+              "background": "#fabd2f",
+              "ratio": 7.341698
+            },
+            {
+              "palette": "gruvbox",
+              "foreground_token": "--mx-on-good",
+              "background_token": "--mx-good",
+              "foreground": "#353431",
+              "background": "#bbba00",
+              "ratio": 6.00888
+            },
+            {
+              "palette": "gruvbox",
+              "foreground_token": "--mx-strong",
+              "background_token": "--mx-modal",
+              "foreground": "#e4d5ad",
+              "background": "#353431",
+              "ratio": 8.548059
+            },
+            {
+              "palette": "gruvbox",
+              "foreground_token": "--mx-dim",
+              "background_token": "--mx-modal",
+              "foreground": "#ccbf9c",
+              "background": "#353431",
+              "ratio": 6.817057
+            },
+            {
+              "palette": "nord",
+              "foreground_token": "--mx-on-blue",
+              "background_token": "--mx-blue",
+              "foreground": "#3a404c",
+              "background": "#8ac1d2",
+              "ratio": 5.27316
+            },
+            {
+              "palette": "nord",
+              "foreground_token": "--mx-on-warm",
+              "background_token": "--orchestra-warm",
+              "foreground": "#3a404c",
+              "background": "#f2a68e",
+              "ratio": 5.263874
+            },
+            {
+              "palette": "nord",
+              "foreground_token": "--mx-on-good",
+              "background_token": "--mx-good",
+              "foreground": "#3a404c",
+              "background": "#a1c37f",
+              "ratio": 5.267533
+            },
+            {
+              "palette": "nord",
+              "foreground_token": "--mx-strong",
+              "background_token": "--mx-modal",
+              "foreground": "#dfe3ea",
+              "background": "#3a404c",
+              "ratio": 8.085405
+            },
+            {
+              "palette": "nord",
+              "foreground_token": "--mx-dim",
+              "background_token": "--mx-modal",
+              "foreground": "#c8ccd4",
+              "background": "#3a404c",
+              "ratio": 6.464878
+            }
+          ]
+        },
+        "audit_mapping": {
+          "audit_findings": 42,
+          "runtime_investigations": 7,
+          "expected_total": 49,
+          "unique_mapped": 49,
+          "missing": [],
+          "extra": [],
+          "duplicate_owners": {},
+          "mapping": {
+            "UX-FLOW-01": [
+              "root-implementation.json"
+            ],
+            "UX-FLOW-02": [
+              "root-implementation.json"
+            ],
+            "UX-FLOW-03": [
+              "root-implementation.json"
+            ],
+            "UX-FLOW-04": [
+              "root-implementation.json"
+            ],
+            "UX-FLOW-05": [
+              "root-implementation.json"
+            ],
+            "UX-FLOW-06": [
+              "root-implementation.json"
+            ],
+            "UX-FLOW-07": [
+              "root-implementation.json"
+            ],
+            "UX-FLOW-08": [
+              "flows-implementation.json"
+            ],
+            "UX-FLOW-09": [
+              "flows-implementation.json"
+            ],
+            "UX-FLOW-10": [
+              "flows-implementation.json"
+            ],
+            "UX-FLOW-11": [
+              "flows-implementation.json"
+            ],
+            "GAP-DS-01": [
+              "flows-implementation.json"
+            ],
+            "GAP-DS-02": [
+              "flows-implementation.json"
+            ],
+            "GAP-DS-03": [
+              "flows-implementation.json"
+            ],
+            "GAP-DS-04": [
+              "flows-implementation.json"
+            ],
+            "GAP-UX-01": [
+              "flows-implementation.json"
+            ],
+            "GAP-UX-02": [
+              "flows-implementation.json"
+            ],
+            "GAP-UX-03": [
+              "flows-implementation.json"
+            ],
+            "GAP-UX-04": [
+              "flows-implementation.json"
+            ],
+            "GAP-UX-05": [
+              "flows-implementation.json"
+            ],
+            "VIS-01": [
+              "flows-implementation.json"
+            ],
+            "VIS-04": [
+              "flows-implementation.json"
+            ],
+            "INT-01": [
+              "interaction-implementation.json"
+            ],
+            "INT-02": [
+              "interaction-implementation.json"
+            ],
+            "INT-03": [
+              "interaction-implementation.json"
+            ],
+            "INT-04": [
+              "interaction-implementation.json"
+            ],
+            "INT-05": [
+              "interaction-implementation.json"
+            ],
+            "INT-06": [
+              "interaction-implementation.json"
+            ],
+            "INT-07": [
+              "interaction-implementation.json"
+            ],
+            "INT-08": [
+              "interaction-implementation.json"
+            ],
+            "INT-09": [
+              "interaction-implementation.json"
+            ],
+            "GAP-INT-02": [
+              "interaction-implementation.json"
+            ],
+            "RT-01": [
+              "interaction-implementation.json"
+            ],
+            "RT-02": [
+              "interaction-implementation.json"
+            ],
+            "RT-03": [
+              "interaction-implementation.json"
+            ],
+            "RT-04": [
+              "interaction-implementation.json"
+            ],
+            "GAP-INT-01": [
+              "interaction-implementation.json"
+            ],
+            "DS-01": [
+              "visual-implementation.json"
+            ],
+            "DS-02": [
+              "visual-implementation.json"
+            ],
+            "DS-03": [
+              "visual-implementation.json"
+            ],
+            "DS-04": [
+              "visual-implementation.json"
+            ],
+            "DS-05": [
+              "visual-implementation.json"
+            ],
+            "VIS-02": [
+              "visual-implementation.json"
+            ],
+            "VIS-03": [
+              "visual-implementation.json"
+            ],
+            "VIS-05": [
+              "visual-implementation.json"
+            ],
+            "VIS-06": [
+              "visual-implementation.json"
+            ],
+            "INT-10": [
+              "visual-implementation.json"
+            ],
+            "DS-06": [
+              "visual-implementation.json"
+            ],
+            "DS-07": [
+              "visual-implementation.json"
+            ]
+          },
+          "conclusion": "Todos os 49 IDs têm dono e implementação/testes referenciados. Mapeamento completo não é afirmação de aceitação integral."
+        },
+        "observed_ci_reports": [
+          {
+            "label": "flows3",
+            "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/flows3/packages/app-shell/e2e/test-results/stability.json",
+            "sha256": "9881e423c3a4f107fd6825e91d05d345e0e1a19d605d093dcbf866464aece42f",
+            "result": "clean",
+            "admitted": true,
+            "executed": 77,
+            "skipped": 1,
+            "flaky": 0,
+            "retried": 0,
+            "sourceSha": "63ca80feb98e63326b07190f5fa2a80da9a1a235",
+            "runId": 46352134810
+          },
+          {
+            "label": "web3",
+            "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/web3/packages/app-shell/e2e/test-results/stability.json",
+            "sha256": "561541019688f0ba76e8fb7aaa95156b00dfa98ed2cdcc370dfcf3a834897795",
+            "result": "clean",
+            "admitted": true,
+            "executed": 37,
+            "skipped": 0,
+            "flaky": 0,
+            "retried": 0,
+            "sourceSha": "b351d748e5ca85422a51d3fd29f90bd5d1f411d7",
+            "runId": 46352140711
+          },
+          {
+            "label": "int3",
+            "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/int3/test-ci-evidence/playwright-runtime.json",
+            "sha256": "928ee12910b5ba028ffcd6ae4097edf7860460e16bb31eb2ff4d0c642bf1639a",
+            "sourceSha": "a84487f19c16a3bfa00dd23ad172914325851257",
+            "runId": 46354006380,
+            "passed": 36,
+            "failed": 3,
+            "result": "failed",
+            "admitted": false,
+            "skipped": 0,
+            "flaky": 0,
+            "retried": 0,
+            "nonpassing": [
+              {
+                "title": "Hook condition typing keeps the same input, cursor and complete saved value",
+                "ok": false,
+                "results": [
+                  {
+                    "status": "timedOut",
+                    "retry": 0
+                  }
+                ]
+              },
+              {
+                "title": "review and file-tree separators keep their panels and reset reachable in ltr",
+                "ok": false,
+                "results": [
+                  {
+                    "status": "failed",
+                    "retry": 0
+                  }
+                ]
+              },
+              {
+                "title": "review and file-tree separators keep their panels and reset reachable in rtl",
+                "ok": false,
+                "results": [
+                  {
+                    "status": "failed",
+                    "retry": 0
+                  }
+                ]
+              }
+            ],
+            "artifact_reported_by_root": {
+              "id": 15346804539,
+              "sha256": "b8489e23b3b51d8cfaa9cf7203ec5501941318eef1acae0a577478d3227de3a8",
+              "size": 31954429
+            }
+          }
+        ],
+        "closure_followups": [
+          {
+            "kind": "new_visual_followup",
+            "scope": "VIS-02: primário habilitado em Provider Connect",
+            "action": "Microcorreção 4b6674ab6 revisada: três submits nativos .mx-btn.primary com comportamento preservado. Vincular nova rodada/captura ao head que contém o commit; a imagem flows3 continua sendo evidência anterior à correção.",
+            "product_defect": true,
+            "severity": "Refinamento visual/editorial já pertencente a VIS-02; sem severidade nova",
+            "source_remediation": "4b6674ab6ab0e601e0b0fe58cbbbb492dd24ab73"
+          },
+          {
+            "kind": "evidence_pending",
+            "scope": "Últimos commits Checkbox/Dialog/paleta/Schedule pt-BR e expansão de interação",
+            "action": "Anexar resultados da rodada final no head integrado e inspecionar as imagens reais antes de marcar fechamento visual.",
+            "product_defect": false
+          },
+          {
+            "kind": "ledger_stale",
+            "scope": "docs/qa/ux-ui-design/2026-11-29/status.json",
+            "action": "Substituir baseline antigo/falho 46344656553 pelo admitido 46346129104 (18/18), atualizar SHAs, gates e resultado de merge. Root manifest já registra o baseline correto.",
+            "product_defect": false
+          },
+          {
+            "kind": "ledger_stale",
+            "scope": "coverage-review.json, root-implementation.json e visual-implementation.json",
+            "action": "Preservar as revisões históricas, mas suplementar o fechamento com flows3/web3 e rodada final. Os três gaps antigos de loading Skills, foco MCP e retry Board já têm correção e evidência web3; não devem reaparecer como defeitos abertos por leitura de snapshot antigo.",
+            "product_defect": false
+          },
+          {
+            "kind": "integration_gates",
+            "scope": "Full epic, performance-after, typechecks finais e merge dev",
+            "action": "Root coordena os gates. Esta revisão não antecipa nem substitui esses resultados.",
+            "product_defect": false
+          },
+          {
+            "kind": "native_acceptance_limit",
+            "scope": "RT-03, RT-01 e limites físicos de INT-02/RT-02/GAP-INT-01",
+            "action": "Registrar VoiceOver/macOS, zoom nativo/OS, touch/caneta físicos e IME do SO como não exercitados. Evidência Chromium AX, CSS zoom, pointercancel e composição sintética não deve ser promovida a prova dessas plataformas.",
+            "product_defect": false
+          },
+          {
+            "kind": "baseline_evidence_repackaged",
+            "scope": "docs/qa/ux-ui-design/2026-11-29/performance-before.json",
+            "action": "Root informa ter removido .raw.log vedado pelo guard e preservado 120 registros exatos, delimitadores e SHA em diagnostics do JSON; atualizar links ao consolidar o ledger. Nenhum guard/ignore alterado.",
+            "product_defect": false
+          }
+        ],
+        "limits": [
+          "Não executou testes, build, runtime ou navegador local; respeitou política CI Linux.",
+          "Não editou código do produto nem os manifests dos outros donos.",
+          "Não ampliou escopo cosmético nem criou finding a partir de ausência de evidência.",
+          "Cálculos de contraste estático não substituem as medições runtime e a revisão das composições reais.",
+          "O skip Agents no flows3 é fixme preexistente de tooltip WIP não exposto em produção, não um cenário aprovado."
+        ],
+        "input_digests": [
+          {
+            "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/root-implementation.json",
+            "sha256": "2677ac9c4a80d10d76338459ab6b9ef6614416be447f31d4b7e02f6ddbc4728c"
+          },
+          {
+            "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/flows-implementation.json",
+            "sha256": "64b75e31194e25854191940538725e316b6f7f97293fc35b2bd1ddededa1c339"
+          },
+          {
+            "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/interaction-implementation.json",
+            "sha256": "007d360bfd144f800fd374f3aea7c6d1713f2d68c3558b66e4032f2020dc9c6b"
+          },
+          {
+            "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/visual-implementation.json",
+            "sha256": "5d521dc2e2bce6805bacebca5d3eaa7ec706d73d11baa65ae4974040b753a590"
+          },
+          {
+            "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/coverage-review.json",
+            "sha256": "bebab5ed2671398e40236a450d0348b0fee1c65d3ffc55dd8b0d080e297b0448"
+          },
+          {
+            "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/hugr-orchestra-backlog-ux-ui-design.json",
+            "sha256": "f95a30d54d768d0896d16985d5fa9f471769e63f39403d66b99c376b6daf807b"
+          }
+        ],
+        "parent_reported_gates": [
+          {
+            "received_at": "2026-11-30",
+            "head": "a1685366",
+            "equivalent_local_head": "ae613bc20",
+            "equivalence": "Tree local ae613 confirmado em 0861c1ed7bd2bce532e4b9ffad5e1a5e3bca52d6; equivalência com remoto a1685366 reportada pelo root (objeto remoto não presente nesta leitura)",
+            "app_typecheck": "passed",
+            "ui_typecheck": "passed",
+            "palette_gate": {
+              "run_id": 46354010883,
+              "passed": 25,
+              "failed": 0
+            },
+            "provenance": "Mensagem do root; não tratado como log/artifact inspecionado por esta revisão"
+          }
+        ],
+        "provider_visual_followup": {
+          "before": {
+            "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/flows3/packages/app-shell/e2e/test-results/orchestra-chapter-provider-3d887-tial-removal-key-and-picker-chromium/provider-primary-light-focus.png",
+            "sha256": "eac7d776d8d7e9fda9eaac063b2d35ecf69d066ad66a8345917765f6d4ea39ae",
+            "head": "63ca80feb98e63326b07190f5fa2a80da9a1a235",
+            "run_id": 46352134810,
+            "inspection": "Imagem real inspecionada nesta revisão: Continue habilitado, preto com gradiente, foco visível; divergência visual de VIS-02 confirmada. Não é falha de operação do formulário."
+          },
+          "status": "microcorreção revisada, sem bloqueador de fonte; CI e capturas posteriores ainda pendentes",
+          "scope": "Submits de API key, OAuth code e prompt de texto equivalentes; Cancel/Retry/destrutivos preservados.",
+          "commit": "4b6674ab6ab0e601e0b0fe58cbbbb492dd24ab73",
+          "reviewed_files": [
+            "packages/app-shell/src/components/dialog-connect-provider.tsx",
+            "packages/app-shell/e2e/orchestra/chapter-providers.spec.ts"
+          ]
+        },
+        "updated_at": "2026-11-30T06:12:20.273661+00:00",
+        "ci_oracle_supplement": {
+          "commit": "c23251444b50d218be6199d34fcae9814d46b568",
+          "base": "5048c230476558ced615c8520c676ae95c5470cd",
+          "branch": "ux-int3-review",
+          "worktree": "/workspace/scratch/d5ef65e7ea29/ux-int3-review",
+          "scope": "Somente os dois specs cedidos pelo root; nenhum arquivo de produto ou fixture compartilhada alterado.",
+          "files": [
+            "packages/app-shell/e2e/orchestra/interaction-accessibility.spec.ts",
+            "packages/app-shell/e2e/regression/interaction-polish.spec.ts"
+          ],
+          "causes": [
+            {
+              "test": "Hook condition typing keeps the same input, cursor and complete saved value",
+              "evidence": "Snapshot int3 mostra Delete If it matches; o locator procurava /^Remove /.",
+              "change": "Usa nome acessível exato dentro da condição recém-adicionada; conserva identidade dos dois inputs, typing/cursor, composição, AND/OR, save/reload."
+            },
+            {
+              "test": "review and file-tree separators keep their panels and reset reachable in ltr/rtl",
+              "evidence": "Snapshot mostra Review 0 / No file changes yet; review.css oculta o sidebar em data-empty e seu resize na composição compacta (<600px).",
+              "change": "Mock de um diff antes de abrir Review, readiness por Review 1; Home no separador Session amplia o rail, exige ausência de data-compact e presença do arquivo. Mantém todos os oráculos de orientação, min/step/max/reset/foco e file tree LTR/RTL."
+            }
+          ],
+          "local_validation": {
+            "diff_check": "passed",
+            "guards": {
+              "rules": 78,
+              "changed_paths": 196,
+              "gate": 0,
+              "warn": 0,
+              "errors": 0
+            },
+            "tests": "Não executados localmente; CI com root.",
+            "typecheck": "Root valida no integrado."
+          },
+          "status": "Commit entregue ao root; rodada corrigida pendente."
+        },
+        "keyboard_acceptance_supplement": {
+          "commit": "4a8199eb0a1082435b9d4e49ba1dbcdd83aa29c0",
+          "base": "69fcf7246aa9fafce07b8c1f1811be9c155ee2a3",
+          "branch": "ux-keyboard-review",
+          "worktree": "/workspace/scratch/d5ef65e7ea29/ux-keyboard-review",
+          "scope": "Somente ações e oráculos adicionais nos cenários existentes; sem fixture nova, produto ou ampliação de matriz.",
+          "items": [
+            {
+              "id": "INT-04",
+              "file": "packages/app-shell/e2e/orchestra/interaction-accessibility.spec.ts",
+              "change": "Tab real desde Open Workflows entra no tab selecionado Hooks; Tab seguinte sai para o primeiro Hook da lista; Shift+Tab retorna ao tab selecionado. Mantidas todas as asserções de tabIndex, seleção automática, setas, Home/End e LTR/RTL."
+            },
+            {
+              "id": "INT-05",
+              "file": "packages/app-shell/e2e/regression/interaction-polish.spec.ts",
+              "change": "Jump oculto: Shift+Tab/Tab percorre a posição de foco adjacente sem parar no botão; elementFromPoint no centro atinge elemento real fora do botão/wrapper. Estado visível: mesmo hit test atinge o botão. Reduce Motion: transition-duration 0s nos estados oculto/visível e nenhum keyframe transform/translate/scale ativo. Mantido Enter, retorno do foco ao viewport e chegada ao fim."
+            }
+          ],
+          "local_validation": {
+            "diff_check": "passed",
+            "guards": {
+              "rules": 78,
+              "changed_paths": 196,
+              "gate": 0,
+              "warn": 0,
+              "errors": 0
+            },
+            "worktree": "clean",
+            "tests": "Não executados localmente; root coordena rodada final."
+          },
+          "status": "Entregue ao root; aceitação runtime aguarda CI."
+        },
+        "session_paint_followup": {
+          "source_commits": [
+            "69d105bc2f6307f51990757985ba5920cc67d78e",
+            "703a0ca8b0c05d81e1883f55bfacaed2356c0787"
+          ],
+          "integrated_commit_reported_by_parent": "1c36d2a18f",
+          "paths": [
+            "packages/app-shell/src/pages/new-session/new-session-view.tsx",
+            "packages/app-shell/src/pages/session/session-fallback.tsx",
+            "packages/app-shell/src/orchestra/session.css",
+            "packages/app-shell/e2e/orchestra/visual-finish.spec.ts"
+          ],
+          "source_conclusion": "Sem bloqueador no hunk. São quatro wrappers elevados a relative z-[1], conforme o contrato de camada já aplicado a timeline/dock/side-panel. Tinta V2 nos ramos de recuperação, eventos, Retry/Close Tab, alert/status, conteúdo e lifetime preservados.",
+          "concrete_counterproof": "session.css:204–219 pinta ::before absoluto com z-index: 0. Somente três slots tinham relative e z-index: 1 em 331–340. Os wrappers de nova sessão e recuperação/loading não eram elevados. A contraprova PNG de close2 identifica contraste pintado máximo entre 1,12 e 1,63, apesar da previsão CSS entre 9,41 e 15,59.",
+          "counterproof_artifact": "/workspace/scratch/d5ef65e7ea29/ux-campaign/glass-paint-counterproof.json",
+          "oracle_review": "A forma corrigida normaliza RGB, amostra tinta máxima da ROI contra os dois fundos adjacentes e impede razões >21. Reproduzi exatamente os 12 valores de Close3 com PNGs e fundos relidos: 8,497–15,282. Detecta o washout concreto; não é garantia de contraste em cada pixel/glyph/ponto do gradiente.",
+          "runtime_status": "Close3: imagens e recálculo independente 12 regiões válidos; números paintedInk originais inválidos. Close4 run46361385372/head a63d3cd: 27/27 sem retry com oráculo corrigido, resultado lido independentemente.",
+          "benchmark_status": "After4 mede a árvore com a correção de camada. Virou intermediário somente porque o ajuste posterior VIS-04 exige after5.",
+          "test_only_correction": {
+            "commit": "8866afaef833e671ea33851e2129887c5b885a0a",
+            "error": "O primeiro oráculo passou canais de screenshot 0–255 para contrast que exige 0–1, produzindo razões impossíveis. Essas razões não são evidência válida.",
+            "correction": "Cores são convertidas para hex e normalizadas por parseColor; além de >=4,5, o teste exige <=21. Produto inalterado.",
+            "reviewer_miss": "Minha revisão inicial do escopo do oráculo não identificou a incompatibilidade de unidades; esta atualização corrige explicitamente aquela omissão."
+          },
+          "independent_pixel_review": {
+            "count": 12,
+            "minimum": 8.49714326734322,
+            "maximum": 15.282067638061452,
+            "max_absolute_difference": 0.0,
+            "all_hashes_match": true,
+            "all_background_samples_match": true,
+            "all_between_4_5_and_21": true
+          },
+          "independent_pixel_artifact": "/workspace/scratch/d5ef65e7ea29/ux-campaign/glass-paint-review-flows.json"
+        },
+        "performance_review": {
+          "report": "/workspace/scratch/d5ef65e7ea29/ux-campaign/performance-independent/performance-independent-review.md",
+          "data": "/workspace/scratch/d5ef65e7ea29/ux-campaign/performance-independent/metrics-comparison.json",
+          "source_review": "/workspace/scratch/d5ef65e7ea29/ux-campaign/performance-independent/source-review.json",
+          "status": "Concluído: 7 jobs e todos os registros verificados. Final after5 18/18; baseline, controle e after1–4 preservados. Median3 principal e pooled15 explícitas. Sem threshold novo, causalidade ou equivalência declarada.",
+          "compact": "/workspace/scratch/d5ef65e7ea29/ux-campaign/performance-independent/performance-comparison.json",
+          "narrative": "/workspace/scratch/d5ef65e7ea29/ux-campaign/performance-independent/narrative.md",
+          "final_receipt": {
+            "label": "after5",
+            "scope": "production_performance_current_renderer",
+            "run": 46362703262,
+            "job": 141661242135,
+            "source_sha": "5eac5fe2023dedc87f58ba2e72f327f1cb95883d",
+            "product_sha": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+            "product_tree": "6e322008e7be2b570f01a531095e255c91e38d9a",
+            "artifact_id": 15352075180,
+            "artifact_sha256": "8ea4cfd47f948de1227106f69f86c9df62757f527bcfba7032411fdb2060ebda",
+            "passed": 18,
+            "failed": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "retried": 0,
+            "record_count": 18,
+            "page_record_count": 102,
+            "raw_sha256": "2ffb8c8b5fe95aff0d74709da179d86fca6a84cc084d9ee8bb1a650e6864db9d",
+            "runtime": "/workspace/scratch/d5ef65e7ea29/ux-campaign/after5/test-ci-evidence/playwright-runtime.json",
+            "runtime_sha256": "2373472756b0ae29938bd6b85d6bfbc98a2024e3238954478845d5feeb71d56b",
+            "canonical_documents_checked": [
+              {
+                "path": "/workspace/scratch/d5ef65e7ea29/hugr-orchestra/docs/qa/ux-ui-design/2026-11-29/performance-after.json",
+                "sha256": "5629818e603c799e614e4a7ead083498f095b82e5e1318f63cfe2043f71e46d2",
+                "metrics_equal_by_identity": true,
+                "diagnostic_record_count": 120,
+                "diagnostic_bytes_sha256_valid": true,
+                "diagnostic_bytes_match_source": true
+              }
+            ],
+            "qualified_by": "independent artifact/log/hash/source comparison",
+            "interpretation": "Completion/metrics gates only; no universal no-regression or causal claim."
+          },
+          "english_summary": "/workspace/scratch/d5ef65e7ea29/ux-campaign/performance-final-summary.md"
+        },
+        "historical_snapshot_note": "areas, closure_followups e observed_ci_reports preservam os estados observados na revisão inicial. As resoluções atuais estão em followup_resolutions e review_updates; nenhuma falha anterior foi reclassificada retroativamente como passagem.",
+        "latest_reviewed_product": {
+          "remote_commit": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+          "local_commit": "6efbc330f47aaac9cbb861f2fe0d589d0f0003fd",
+          "tree": "6e322008e7be2b570f01a531095e255c91e38d9a",
+          "qualification": "Fonte final congelada; terminal-final4/4 e After5 18/18 qualificados. Full epic e merge dev ainda são gates do root."
+        },
+        "review_updates": [
+          {
+            "label": "close1",
+            "run": 46356448933,
+            "source_sha": "3720bab5eb0791c950cf8e42921973d91da2115b",
+            "result": "failed",
+            "passed": 83,
+            "failed": 2,
+            "skipped": 0,
+            "retried": 0,
+            "stability": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close1/packages/app-shell/e2e/test-results/stability.json",
+            "stability_sha256": "a535d9fb62ebff1c13e14618ffb516266c40787f3f03608a367ad6ee814a3591",
+            "runtime": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close1/test-ci-evidence/playwright-runtime.json",
+            "runtime_sha256": "b148eda4920b955b0c8b492724e7acbe4ccce6b8aca400c557e7b205a9dc9419",
+            "qualification": "Fonte do resultado lida independentemente; não equivale a inspeção de todas as imagens. 83 passaram e 2 falharam por oráculos Hook/Jump; casos de Provider/picker e demais casos aprovados permanecem qualificados individualmente."
+          },
+          {
+            "label": "close2",
+            "run": 46358715367,
+            "source_sha": "f5836ffe6c3d6db08affadc9d4e51ad5d49b75d1",
+            "result": "clean",
+            "passed": 41,
+            "failed": 0,
+            "skipped": 0,
+            "retried": 0,
+            "stability": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close2/packages/app-shell/e2e/test-results/stability.json",
+            "stability_sha256": "468e95ca4a32d40ab53f782993c007f14b4bafac7e1baacc91947fbde472762b",
+            "runtime": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close2/test-ci-evidence/playwright-runtime.json",
+            "runtime_sha256": "0f0c946a16fd16a885d2b8fbdc156990ee49242bf161ba33282421c79248c2f0",
+            "qualification": "Fonte do resultado lida independentemente; não equivale a inspeção de todas as imagens."
+          },
+          {
+            "label": "close3",
+            "run": 46360114947,
+            "source_sha": "5b77c085dced4be6d7daa2c4005d50b66ff47885",
+            "result": "clean",
+            "passed": 40,
+            "failed": 0,
+            "skipped": 0,
+            "retried": 0,
+            "stability": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/packages/app-shell/e2e/test-results/stability.json",
+            "stability_sha256": "acd5d4f6d1a4e3fa0d544b5e0c567a8ed947f461e9ed3d0bd7bf494a1a059a53",
+            "runtime": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3/test-ci-evidence/playwright-runtime.json",
+            "runtime_sha256": "615b6145e39bb516f257e5074396c6ddeb424e7f8c5a06512dcb4f79f352bdb5",
+            "qualification": "Fonte do resultado lida independentemente; não equivale a inspeção de todas as imagens. paintedInk do primeiro oráculo tem unidades inválidas e foi rejeitado como prova numérica; imagens originais e outros oráculos permanecem válidos."
+          },
+          {
+            "label": "close4",
+            "run": 46361385372,
+            "source_sha": "a63d3cd01759a17e008aaf3082ee93ac1cad536a",
+            "result": "clean",
+            "passed": 27,
+            "failed": 0,
+            "skipped": 0,
+            "retried": 0,
+            "stability": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/packages/app-shell/e2e/test-results/stability.json",
+            "stability_sha256": "33166ad1c6353756271dd3ba73c0a1b26821a3b27602df5e8e799e8af830133d",
+            "runtime": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close4/test-ci-evidence/playwright-runtime.json",
+            "runtime_sha256": "5a34f91b04fcf02fbe8d8469cb19ae5789e4ef6d9b1a082a61daf84e7a53d739",
+            "qualification": "Fonte do resultado lida independentemente; não equivale a inspeção de todas as imagens. 27/27 com oráculo de tinta corrigido; não revalida retroativamente os números impossíveis do close3."
+          },
+          {
+            "label": "scroll4",
+            "run": 46358721122,
+            "source_sha": "5c3e1132d3db3aa65da3f924bdf22651833d0d3c",
+            "result": "clean",
+            "passed": 21,
+            "failed": 0,
+            "skipped": 0,
+            "retried": 0,
+            "stability": "/workspace/scratch/d5ef65e7ea29/ux-campaign/scroll4/packages/app-shell/e2e/test-results/stability.json",
+            "stability_sha256": "837fa7e1bc804d4bbad6ebad767f70cb72c496414795447590eb55f1d7ce7345",
+            "runtime": "/workspace/scratch/d5ef65e7ea29/ux-campaign/scroll4/test-ci-evidence/playwright-runtime.json",
+            "runtime_sha256": "59535d4e958f7219595f342d86d2ee667aed58ce7e19970e2c7752c20871f2ed",
+            "qualification": "Fonte do resultado lida independentemente; não equivale a inspeção de todas as imagens."
+          },
+          {
+            "label": "terminal-final",
+            "run": 46362698041,
+            "job": 141661224719,
+            "source_sha": "8f86b918a8f6b47d0367b270609cb20279465f2d",
+            "product_sha": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+            "artifact_id": 15350528387,
+            "artifact_sha256": "0469f25baf18b4202500215176beb603c606fbd41f5da8144cfb8ee90bff1e0a",
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "retried": 0,
+            "admitted": true,
+            "runtime": "/workspace/scratch/d5ef65e7ea29/ux-campaign/terminal-final/test-ci-evidence/playwright-runtime.json",
+            "runtime_sha256": "51c42d7bc53a109ff3f75c32e988bf049faf14b9f7641c034299758266304fa4",
+            "stability": "/workspace/scratch/d5ef65e7ea29/ux-campaign/terminal-final/packages/app-shell/e2e/test-results/stability.json",
+            "stability_sha256": "1b7075b33a545870c228c971c3c9ba3af27c107b66b020b5349aad68d56308ef",
+            "verified_by": "ux_flows_audit independent read/hash"
+          },
+          {
+            "label": "after5",
+            "scope": "production_performance_current_renderer",
+            "run": 46362703262,
+            "job": 141661242135,
+            "source_sha": "5eac5fe2023dedc87f58ba2e72f327f1cb95883d",
+            "product_sha": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+            "product_tree": "6e322008e7be2b570f01a531095e255c91e38d9a",
+            "artifact_id": 15352075180,
+            "artifact_sha256": "8ea4cfd47f948de1227106f69f86c9df62757f527bcfba7032411fdb2060ebda",
+            "passed": 18,
+            "failed": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "retried": 0,
+            "record_count": 18,
+            "page_record_count": 102,
+            "raw_sha256": "2ffb8c8b5fe95aff0d74709da179d86fca6a84cc084d9ee8bb1a650e6864db9d",
+            "runtime": "/workspace/scratch/d5ef65e7ea29/ux-campaign/after5/test-ci-evidence/playwright-runtime.json",
+            "runtime_sha256": "2373472756b0ae29938bd6b85d6bfbc98a2024e3238954478845d5feeb71d56b",
+            "canonical_documents_checked": [
+              {
+                "path": "/workspace/scratch/d5ef65e7ea29/hugr-orchestra/docs/qa/ux-ui-design/2026-11-29/performance-after.json",
+                "sha256": "5629818e603c799e614e4a7ead083498f095b82e5e1318f63cfe2043f71e46d2",
+                "metrics_equal_by_identity": true,
+                "diagnostic_record_count": 120,
+                "diagnostic_bytes_sha256_valid": true,
+                "diagnostic_bytes_match_source": true
+              }
+            ],
+            "qualified_by": "independent artifact/log/hash/source comparison",
+            "interpretation": "Completion/metrics gates only; no universal no-regression or causal claim."
+          }
+        ],
+        "followup_resolutions": [
+          {
+            "prior_scope": "Provider Connect VIS-02",
+            "status": "resolved_scoped_source_runtime_and_peer_visual",
+            "source_commit": "4b6674ab6ab0e601e0b0fe58cbbbb492dd24ab73",
+            "runtime": "11 casos de chapter-providers no Close1 passaram sem retry; o run agregado teve duas falhas em outros specs, preservadas como históricas.",
+            "visual_review": {
+              "reviewer": "/root/design_system_audit",
+              "manifest": "/workspace/scratch/d5ef65e7ea29/ux-campaign/visual-review-agent.json",
+              "manifest_sha256_at_review": "2433d7f3a3d94b07d8d7e739e9e8d5357729d2cc827bd4dcc82e0b71c4ecf457",
+              "images": [
+                {
+                  "name": "provider-primary-light-focus",
+                  "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close1/packages/app-shell/e2e/test-results/orchestra-chapter-provider-3d887-tial-removal-key-and-picker-chromium/provider-primary-light-focus.png",
+                  "sha256": "a1664f71028ea95f8d6af6da228de5bc8aa8b59913e2504421c929da594df438",
+                  "run_id": 46356448933,
+                  "source_head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+                  "judgment": "The enabled submit uses the shared flat primary family. Label, compact geometry and visible focus remain legible and contained. The dialog keeps its rounded glass surface without an extra backing rectangle.",
+                  "limit": "The connection methods use the existing mocked provider flows, not real credentials. The Light disconnected toast is the expected result of an earlier action in the same scenario. The synthetic OAuth method label does not qualify provider-generated copy generally."
+                },
+                {
+                  "name": "provider-primary-light",
+                  "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close1/packages/app-shell/e2e/test-results/orchestra-chapter-provider-3d887-tial-removal-key-and-picker-chromium/provider-primary-light.png",
+                  "sha256": "f07beaf90bb21cf1c0329335b0b8d1912f84196bde7a20fcf6fb6f14f12b0cbe",
+                  "run_id": 46356448933,
+                  "source_head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+                  "judgment": "The enabled submit uses the shared flat primary family. Label, compact geometry and visible focus remain legible and contained. The dialog keeps its rounded glass surface without an extra backing rectangle.",
+                  "limit": "The connection methods use the existing mocked provider flows, not real credentials. The Light disconnected toast is the expected result of an earlier action in the same scenario. The synthetic OAuth method label does not qualify provider-generated copy generally."
+                },
+                {
+                  "name": "provider-primary-github-focus",
+                  "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close1/packages/app-shell/e2e/test-results/orchestra-chapter-provider-7d802-nd-keyboard-focus-in-github-chromium/provider-primary-github-focus.png",
+                  "sha256": "aa7374338bc636793a1c14f08967cae490ff3c128c09dfa7b687c5257980ffd0",
+                  "run_id": 46356448933,
+                  "source_head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+                  "judgment": "The enabled submit uses the shared flat primary family. Label, compact geometry and visible focus remain legible and contained. The dialog keeps its rounded glass surface without an extra backing rectangle.",
+                  "limit": "The connection methods use the existing mocked provider flows, not real credentials. The Light disconnected toast is the expected result of an earlier action in the same scenario. The synthetic OAuth method label does not qualify provider-generated copy generally."
+                },
+                {
+                  "name": "provider-primary-nord-focus",
+                  "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close1/packages/app-shell/e2e/test-results/orchestra-chapter-provider-e8b6f--and-keyboard-focus-in-nord-chromium/provider-primary-nord-focus.png",
+                  "sha256": "66575c9c3655e695a83bb2a9b2f15efd5078620c0ddafc8f8341b8c1906f36d1",
+                  "run_id": 46356448933,
+                  "source_head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+                  "judgment": "The enabled submit uses the shared flat primary family. Label, compact geometry and visible focus remain legible and contained. The dialog keeps its rounded glass surface without an extra backing rectangle.",
+                  "limit": "The connection methods use the existing mocked provider flows, not real credentials. The Light disconnected toast is the expected result of an earlier action in the same scenario. The synthetic OAuth method label does not qualify provider-generated copy generally."
+                },
+                {
+                  "name": "provider-primary-dark-focus",
+                  "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close1/packages/app-shell/e2e/test-results/orchestra-chapter-provider-97e06--and-keyboard-focus-in-dark-chromium/provider-primary-dark-focus.png",
+                  "sha256": "a8bfc1e048bdce20f47a06d67cc78365ae65ae602b266d61fdaf8eb311ff5f3a",
+                  "run_id": 46356448933,
+                  "source_head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+                  "judgment": "The enabled submit uses the shared flat primary family. Label, compact geometry and visible focus remain legible and contained. The dialog keeps its rounded glass surface without an extra backing rectangle.",
+                  "limit": "The connection methods use the existing mocked provider flows, not real credentials. The Light disconnected toast is the expected result of an earlier action in the same scenario. The synthetic OAuth method label does not qualify provider-generated copy generally."
+                },
+                {
+                  "name": "provider-oauth-primary-dark-focus",
+                  "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close1/packages/app-shell/e2e/test-results/orchestra-chapter-provider-d45d4-ains-the-code-after-refusal-chromium/provider-oauth-primary-dark-focus.png",
+                  "sha256": "6b7860417ba53e4256b7a6a24185f984ea7306bd5e64307e4cf7ae4eaa48c076",
+                  "run_id": 46356448933,
+                  "source_head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+                  "judgment": "The enabled submit uses the shared flat primary family. Label, compact geometry and visible focus remain legible and contained. The dialog keeps its rounded glass surface without an extra backing rectangle.",
+                  "limit": "The connection methods use the existing mocked provider flows, not real credentials. The Light disconnected toast is the expected result of an earlier action in the same scenario. The synthetic OAuth method label does not qualify provider-generated copy generally."
+                },
+                {
+                  "name": "provider-prompt-primary-dark",
+                  "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close1/packages/app-shell/e2e/test-results/orchestra-chapter-provider-bff20-mpted-and-unsafe-link-flows-chromium/provider-prompt-primary-dark.png",
+                  "sha256": "ac2b7fe136233632329b34153ab3375b0ebbaa1ac7f852e994ffb5eebf9789d2",
+                  "run_id": 46356448933,
+                  "source_head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+                  "judgment": "The enabled submit uses the shared flat primary family. Label, compact geometry and visible focus remain legible and contained. The dialog keeps its rounded glass surface without an extra backing rectangle.",
+                  "limit": "The connection methods use the existing mocked provider flows, not real credentials. The Light disconnected toast is the expected result of an earlier action in the same scenario. The synthetic OAuth method label does not qualify provider-generated copy generally."
+                }
+              ]
+            },
+            "limit": "Imagens foram inspecionadas pela frente design; minha revisão independente confirmou fonte, resultados e rastreabilidade, sem reivindicar que eu abri as sete."
+          },
+          {
+            "prior_scope": "Dialog legado ca351",
+            "status": "resolved_scoped_source_runtime_and_peer_visual",
+            "source_commit": "ca35198de765f6e692254f53ff9edd9682714d74",
+            "visual_review": {
+              "reviewer": "/root/design_system_audit",
+              "images": [
+                {
+                  "name": "project-picker-tracking-light",
+                  "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close1/agent-extracted/project-picker-tracking-light.png",
+                  "sha256": "55a57d004e536cf7cce328639be76d95e652ac8e28d2e2787c85c3a4c95ddae5",
+                  "run_id": 46356448933,
+                  "source_head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+                  "judgment": "Dark, Light and GitHub recaptures have readable titles, rounded content paint and no excess square-ended backing layer. The invalid filesystem fixture toast is absent.",
+                  "limit": "The fixture returns coherent empty find/list arrays. This proves the captured geometry and clean empty state, not a complete native filesystem operation."
+                },
+                {
+                  "name": "project-picker-tracking-dark",
+                  "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close1/agent-extracted/project-picker-tracking-dark.png",
+                  "sha256": "e50bc34373fee3ef654e2bef0b35275b228ef0d2f04454c230820bdc5d490dc0",
+                  "run_id": 46356448933,
+                  "source_head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+                  "judgment": "Dark, Light and GitHub recaptures have readable titles, rounded content paint and no excess square-ended backing layer. The invalid filesystem fixture toast is absent.",
+                  "limit": "The fixture returns coherent empty find/list arrays. This proves the captured geometry and clean empty state, not a complete native filesystem operation."
+                },
+                {
+                  "name": "project-picker-tracking-github",
+                  "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close1/agent-extracted/project-picker-tracking-github.png",
+                  "sha256": "5863009c6754dba2cc9fb6e763f381f41bdb4a313182e6f310325e4b1108cfe0",
+                  "run_id": 46356448933,
+                  "source_head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+                  "judgment": "Dark, Light and GitHub recaptures have readable titles, rounded content paint and no excess square-ended backing layer. The invalid filesystem fixture toast is absent.",
+                  "limit": "The fixture returns coherent empty find/list arrays. This proves the captured geometry and clean empty state, not a complete native filesystem operation."
+                }
+              ]
+            },
+            "conclusion": "Três recapturas limpas Dark/Light/GitHub qualificam o conteúdo arredondado sem backing opaco excedente. Pending-close e lifetime não foram alterados."
+          },
+          {
+            "prior_scope": "Checkbox/Atlas/paleta e complemento de teclado",
+            "status": "resolved_in_examined_browser_scope",
+            "evidence": [
+              "Close2 41/41 inclui Hook, tablist Tab real, Jump hit-test/Tab/Reduce Motion, readonly e separadores",
+              "Close4 27/27 inclui visual-finish com raster normalizado",
+              "Scroll4 21/21 qualifica os sete cenários de estabilidade em três repetições"
+            ],
+            "limit": "Não transforma resultados Chromium/sintéticos em VoiceOver, zoom/IME nativo ou dispositivos físicos."
+          },
+          {
+            "prior_scope": "Schedule pt-BR",
+            "status": "source_copy_corrected_geometry_previously_qualified",
+            "source_commit": "92af01541b4a8f26f3c46944129e8777076381b1",
+            "evidence": "/workspace/scratch/d5ef65e7ea29/ux-campaign/visual-review-flows.json",
+            "limit": "As imagens flows3 de 520px/light/pt-BR precedem o microajuste do pronome e continuam identificadas assim. Nome longo/projeto distinto/ações foram visualmente qualificados; a redação final foi conferida em fonte, sem fingir nova imagem."
+          },
+          {
+            "prior_scope": "Baseline e preservação raw",
+            "status": "resolved",
+            "evidence": "status.json atual já aponta baseline admitido 46346129104/42a8083, 18/18. Cada performance-*.json preserva 18 métricas e 120 diagnósticos; métricas conferem com artefatos por identidade. O .raw.log vedado não foi reintroduzido."
+          },
+          {
+            "prior_scope": "Ledger/fechamento do snapshot final",
+            "status": "root_final_consolidation_pending",
+            "evidence": "Revisão dos dados e resoluções concluída; root consolida documentos/estado da fonte final e qualifica full epic/merge. O status antigo de after3 era snapshot editorial histórico."
+          },
+          {
+            "prior_scope": "VIS-04 critério 3",
+            "status": "resolved_scoped_source_runtime_visual",
+            "evidence": "/workspace/scratch/d5ef65e7ea29/ux-campaign/visual-review-flows.json",
+            "observed": "Capture flows3 legível, porém toast e inline repetem orientação integral. Reabri o original e confirmei a duplicação; não considerei o critério integralmente aceito.",
+            "owner": "/root/interaction_audit",
+            "source_review": "Diff da worktree ux-terminal-copy revisto: hasInlineRecovery consultado somente na falha, ownership.current invalida retorno de view desmontada, ramos de erro/active/bottom terminal preservam full toast quando inline não aparecerá. Legacy e close mantidos.",
+            "source_commit": "6efbc330f47aaac9cbb861f2fe0d589d0f0003fd",
+            "review": "/workspace/scratch/d5ef65e7ea29/ux-campaign/terminal-copy-source-review.json",
+            "ci": {
+              "label": "terminal-final",
+              "run": 46362698041,
+              "job": 141661224719,
+              "source_sha": "8f86b918a8f6b47d0367b270609cb20279465f2d",
+              "product_sha": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+              "artifact_id": 15350528387,
+              "artifact_sha256": "0469f25baf18b4202500215176beb603c606fbd41f5da8144cfb8ee90bff1e0a",
+              "passed": 4,
+              "failed": 0,
+              "skipped": 0,
+              "flaky": 0,
+              "retried": 0,
+              "admitted": true,
+              "runtime": "/workspace/scratch/d5ef65e7ea29/ux-campaign/terminal-final/test-ci-evidence/playwright-runtime.json",
+              "runtime_sha256": "51c42d7bc53a109ff3f75c32e988bf049faf14b9f7641c034299758266304fa4",
+              "stability": "/workspace/scratch/d5ef65e7ea29/ux-campaign/terminal-final/packages/app-shell/e2e/test-results/stability.json",
+              "stability_sha256": "1b7075b33a545870c228c971c3c9ba3af27c107b66b020b5349aad68d56308ef",
+              "verified_by": "ux_flows_audit independent read/hash"
+            },
+            "visual": {
+              "id": "VIS-04",
+              "file": "/workspace/scratch/d5ef65e7ea29/ux-campaign/terminal-final/packages/app-shell/e2e/test-results/orchestra-terminal-create--69176--without-duplicate-requests-chromium/terminal-create-failed.png",
+              "sha256": "d37793364ea973dd14a9c4046a88867f330187cdd5622ad0f7dbf3a728e80f36",
+              "size": [
+                1440,
+                900
+              ],
+              "run": 46362698041,
+              "source_sha": "8f86b918a8f6b47d0367b270609cb20279465f2d",
+              "inspection": "Original PNG aberto em tamanho nativo pelo revisor; nenhum recorte, edição ou geração.",
+              "observations": [
+                "Após dismiss, a mensagem persistente continua visível no Dock com orientação integral e Retry.",
+                "Technical details permanece recolhido; a classificação técnica não ocupa a mensagem principal.",
+                "Não há toast na imagem porque o cenário o dispensou antes da captura; conteúdo e compositor permanecem legíveis e sem sobreposição."
+              ],
+              "runtime_complement": "O mesmo cenário exige título correto e data-description ausente antes do dismiss, orientação visível antes/depois e Retry funcional; quatro cenários passaram sem retry.",
+              "limit": "Não há trace de caso aprovado nem frame original simultâneo toast curto+inline no artefato. Não se alega screenshot dessa coexistência; ela é provada pelos oráculos DOM e pela fonte."
+            }
+          },
+          {
+            "prior_scope": "Performance e integração",
+            "status": "performance_complete_full_epic_merge_pending",
+            "evidence": "/workspace/scratch/d5ef65e7ea29/ux-campaign/performance-independent/performance-comparison.json",
+            "limit": "Final after5 não repete grandes atrasos de after1/3; não prova equivalência/causalidade. Todas sete observações e controle estão preservados. Root coordena full epic/merge."
+          }
+        ]
+      }
+    },
+    {
+      "source_snapshot": "short-viewport-source-review.json",
+      "source_sha256": "91e4f585fc3e930b2d42b58c0f8e01e2450e10528a71d1bce67767240c543b64",
+      "review": {
+        "reviewer": "design_system_audit",
+        "commit": "bc45b59a615f9307c574d2054a5425ef05c7ff33",
+        "scope": "Independent source/CSS review only; no local tests or rendering.",
+        "verdict": "source_review_passed_after_dependent_offset_followup; runtime_pending",
+        "checks": [
+          {
+            "contract": "Shared breakpoint",
+            "result": "pass_source",
+            "detail": "createMediaQuery max-height:500px and composer @media max-height:500px share inclusive CSS-pixel boundary. Neither applies when height >500px."
+          },
+          {
+            "contract": "Virtual padding matches painted spacer",
+            "result": "pass_source",
+            "detail": "bottomPadding() is the sole value:8 at short height,64 otherwise. virtualizer paddingEnd getter, spacer height, and spacer total-size-minus-padding transform all consume it. The installed Solid adapter reads option getters within createComputed and refreshes totalSize."
+          },
+          {
+            "contract": "Header and fade restore",
+            "result": "pass_source",
+            "detail": "Short mode replaces sticky top-0 with relative and sets mask-image:none on transcript. Above500, sticky top-0 returns and undefined removes inline mask-image so existing session.css gradient applies. syncContentMask writes only maskPosition, so it does not override mask-image."
+          },
+          {
+            "contract": "Normal-size composition",
+            "result": "pass_source",
+            "detail": "At >500, paddingEnd64 and spacer64 are numerically equal to previous fixed64/h-16. The existing class sets and CSS composer padding remain unchanged; composer.css imports after session.css and its new declaration is scoped to short-height new-layout session-prompt-dock."
+          },
+          {
+            "contract": "Scroll and anchor ownership",
+            "result": "pass_source",
+            "detail": "No changes to key projection, range extractor, anchorTo, followOnAppend, scrollEndThreshold, measured scrollMargin, input gesture handlers, prepend anchoring, bottom-anchored resize, or jump callback. Geometry changes can still exercise those paths and require CI."
+          }
+        ],
+        "followups": [
+          {
+            "id": "short-diff-header-offset",
+            "severity": "P2",
+            "confirmation": "static_contract_mismatch; visual impact not yet rendered",
+            "evidence": [
+              {
+                "path": "packages/app-shell/src/pages/session/timeline/message-timeline.tsx",
+                "lines": [
+                  1165,
+                  1167
+                ],
+                "detail": "sticky-accordion base remains headerHeight+18 when title becomes relative and fade becomes none."
+              },
+              {
+                "path": "packages/session-ui/src/components/session-turn.css",
+                "lines": [
+                  96,
+                  107
+                ],
+                "detail": "DiffSummary group title is sticky at inherited base."
+              },
+              {
+                "path": "packages/app-shell/src/pages/session/timeline/timeline-diff-summary-row.tsx",
+                "lines": [
+                  49,
+                  62
+                ],
+                "detail": "Expanded file accordion adds44px local offset."
+              },
+              {
+                "path": "packages/ui/src/components/sticky-accordion-header.css",
+                "lines": [
+                  1,
+                  6
+                ],
+                "detail": "File heading is sticky at base+local offset."
+              }
+            ],
+            "proposal": "Set only --sticky-accordion-top base to0 when shortViewport() or header absent. Keep measured virtualizer scrollMargin and local44px group offset intact.",
+            "coordination": "Parent and interaction agent notified; no product changes by reviewer.",
+            "resolution": {
+              "integrated_commit": "dcea2ae53",
+              "reviewed_diff": "Only --sticky-accordion-top base becomes0atshortheight; measuredscrollMargin,headerHeightandlocal44offsetunchanged. No remaining sourceblocker."
+            }
+          }
+        ],
+        "runtime_limits": [
+          "Source review does not qualify actual reply visibility, CSS mask removal/reinstatement, scroll bottom continuity, user anchor stability, or physical accessibility.",
+          "New regression and performance scenario cover360→640→360; explicit500/501 boundary and short expanded-diff state are not yet runtime evidence.",
+          "Final production CI, direct screenshot review, and performance-after at integrated head remain required."
+        ],
+        "updated_at": "2026-11-30T05:05:02.593399+00:00",
+        "final_gates": [
+          "scroll3run46356452318",
+          "after2run46356455850",
+          "close1run46356448933"
+        ]
+      }
+    },
+    {
+      "source_snapshot": "keyboard-scroll-source-review.json",
+      "source_sha256": "bcc6bfcd46f2f6d77c0b235888e5e1ea15d59d22f29a1e6d43b4a9808f8e121b",
+      "review": {
+        "reviewer": "/root/design_system_audit",
+        "review_type": "independent_source_review",
+        "updated_at": "2026-11-30T05:21:37.991288+00:00",
+        "commits": [
+          "4cf023f8508f569dfb5e23b50c48d25e30703322",
+          "d677a6a25475b166e7b445ef72992bf3f2b6330b"
+        ],
+        "integrated_commits": [
+          "e9b3017047",
+          "99dc73a94b"
+        ],
+        "integrated_head": "99dc73a94bbb2f6e5d6ece927dcbd4ba703c9b85",
+        "tests_executed_locally": false,
+        "result": "No remaining source blocker after the bounded-offset correction. Runtime and benchmark qualification remain pending.",
+        "checks": [
+          {
+            "scope": "Optional API and unchanged default",
+            "paths": [
+              "packages/ui/src/components/scroll-view.tsx"
+            ],
+            "finding": "onScrollRequest is typed, optional and excluded from DOM props by splitProps. Only the timeline supplies it. Without the callback, scrollBy and start/end scrollTo calls retain the previous amounts and motion preference."
+          },
+          {
+            "scope": "Key ownership and gesture handling",
+            "paths": [
+              "packages/ui/src/components/scroll-view.tsx",
+              "packages/app-shell/src/pages/session/timeline/message-timeline.tsx"
+            ],
+            "finding": "The edit-target guards, key classifier, nested-scroll owner, preventDefault and existing gesture callback order are unchanged. The callback delegates the actual timeline movement to its existing virtualizer."
+          },
+          {
+            "scope": "Reachable start, end and relative targets",
+            "paths": [
+              "packages/app-shell/src/pages/session/timeline/message-timeline.tsx"
+            ],
+            "finding": "Home requests offset zero. End uses the last-item end API, which resolves the actual DOM maximum. Relative commands now request scrollToOffset(current DOM scrollTop plus delta), so getOffsetForAlignment clamps the target before storing smooth state."
+          },
+          {
+            "scope": "Concrete review correction",
+            "paths": [
+              "packages/app-shell/src/pages/session/timeline/message-timeline.tsx",
+              "node_modules/.bun/@tanstack+virtual-core@3.17.3/node_modules/@tanstack/virtual-core/src/index.ts"
+            ],
+            "finding": "The first diff used virtualizer.scrollBy, whose installed implementation stores an unbounded target. A command beyond an edge could retain unreachable smooth state until its five-second safety valve. The author corrected the one-line delegation in d677a6a254; source confirms the target is now bounded."
+          },
+          {
+            "scope": "Cleanup and lifetime",
+            "paths": [
+              "packages/ui/src/components/scroll-view.tsx",
+              "packages/app-shell/src/pages/session/timeline/message-timeline.tsx"
+            ],
+            "finding": "No product listener, timer or owner is added. Existing virtualizer cleanup cancels its reconciliation RAF and clears scrollState; existing session cleanup and anchor callbacks are unchanged."
+          },
+          {
+            "scope": "Regression scope",
+            "paths": [
+              "packages/app-shell/e2e/regression/interaction-polish.spec.ts",
+              "packages/app-shell/e2e/regression/session-short-viewport.spec.ts"
+            ],
+            "finding": "The request oracle records synchronous native calls during the key event, excluding later measurements. A separate real-scroll test checks Home and End within one pixel after 360 to 640 to 360 height changes under both reduced and normal motion. These tests have not yet passed at this source head."
+          }
+        ],
+        "limits": [
+          "This is a source review, not an executed browser or benchmark result.",
+          "Motion preference changes during a command and arbitrary native input devices are not independently qualified by this review."
+        ]
+      }
+    },
+    {
+      "source_snapshot": "painted-ink-source-review-interaction.json",
+      "source_sha256": "ccc98c7007dccdbd1fcad1ca404c42c887bb94dc52dd1c3a2b53508db6b6abbc",
+      "review": {
+        "schema_version": 1,
+        "reviewer": "interaction_audit",
+        "reviewed_at": "2026-11-30T05:45:48.688645+00:00",
+        "kind": "Independent read-only source review; no tests executed",
+        "status": "no_source_blocker_for_test_oracle_correction; corrected CI pending",
+        "original_commit": "8866afaef833e671ea33851e2129887c5b885a0a",
+        "integrated_commit": "36c51f1e947d8ac713097d8fe280f724418bee56",
+        "product_local_commit": "1c36d2a18fb247338dde06fcea50e88cf9e721c9",
+        "qualification_head_prefix_reported_by_root": "eb08acb",
+        "qualification_tree_prefix_reported_by_root": "c617",
+        "corrected_ci_head_prefix_reported_by_root": "a63d3cd",
+        "changed_files": [
+          "packages/app-shell/e2e/orchestra/visual-finish.spec.ts"
+        ],
+        "unchanged_product": true,
+        "blob_identity": "Both original and integrated spec blobs are a5d0759d559035159e916feed09e61f193d7b660; product-to-integrated diff is 4 additions and 1 deletion in this test file only.",
+        "checks": [
+          {
+            "subject": "Normalization",
+            "result": "Correct by source inspection",
+            "evidence": [
+              {
+                "path": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+                "lines": [
+                  114,
+                  119
+                ]
+              },
+              {
+                "path": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+                "lines": [
+                  132,
+                  138
+                ]
+              },
+              {
+                "path": "packages/app-shell/src/orchestra/palette/color.ts",
+                "lines": [
+                  10,
+                  16
+                ]
+              }
+            ],
+            "reason": "The RGB byte tuple is packed into a positive 24-bit value, serialized as exactly six hexadecimal digits, then parsed by the existing CSS color parser. Each RGB channel is divided by 255 before luminance/contrast. The generated six-digit input is valid for this parser."
+          },
+          {
+            "subject": "Physical bound",
+            "result": "Correct and strengthens the oracle",
+            "evidence": [
+              {
+                "path": "packages/app-shell/src/orchestra/palette/color.ts",
+                "lines": [
+                  67,
+                  75
+                ]
+              },
+              {
+                "path": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+                "lines": [
+                  137,
+                  138
+                ]
+              }
+            ],
+            "reason": "Normalized sRGB yields relative luminance in 0..1. The maximum of this contrast formula is (1 + 0.05)/(0 + 0.05) = 21. The added <=21 assertion rejects the old impossible byte-unit outputs, while the >=4.5 requirement remains unchanged."
+          },
+          {
+            "subject": "Image/coordinate scope",
+            "result": "Coherent for the current fixtures",
+            "evidence": [
+              {
+                "path": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+                "lines": [
+                  65,
+                  88
+                ]
+              },
+              {
+                "path": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+                "lines": [
+                  99,
+                  113
+                ]
+              },
+              {
+                "path": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+                "lines": [
+                  506,
+                  541
+                ]
+              }
+            ],
+            "reason": "The helper waits for fonts, takes an animations-disabled screenshot at CSS scale, and samples recorded DOM bounds. Its current callers select project/branch text and four exact fallback labels in dark and light; 12 label areas total. No product source, fixture workload, minimum ratio, or runtime dependency changes in this commit."
+          }
+        ],
+        "blockers": [],
+        "sampling_limits": [
+          "The raster statistic is max over colors in the label bounds of min contrast against the two sampled backgrounds. It proves that a sufficiently contrasting color exists in that area. It is not the minimum contrast of every glyph or every raster pixel.",
+          "The area is not segmented into a glyph mask; it can include background or other paint. Exact text locators narrow the current fixture areas, but a future highly contrasting non-text pixel could satisfy the raster predicate.",
+          "Two horizontal samples at the label midpoint do not represent every point of a photograph or glass gradient. This is a regression check for the observed full-label washout, not an exhaustive text-contrast or WCAG certification.",
+          "The CSS prediction composites the text color and ancestor opacity. The separate raster sample is needed because this prediction alone does not account for an overlay painted above the text.",
+          "The PNG area is encoded as opaque RGB. This matches the currently composited page screenshots; the helper does not claim general transparent-image qualification.",
+          "textOnGlass computes from its own screenshot; capture() attaches a fresh screenshot afterward. Current fixtures are stabilized and disable animations, but these are separate captures. The test JSON must not be represented as an independent recalculation of the exact attached PNG bytes."
+        ],
+        "evidence_disposition": {
+          "close3_automatic_paintedInk": "Rejected as numerical contrast evidence: raw byte channels were passed where normalized channels were required. The original CI pass does not validate these ratios.",
+          "close3_original_images": "Remain valid images for direct inspection; this source review does not replace that inspection.",
+          "close3_independent_png_report": {
+            "path": "/workspace/scratch/d5ef65e7ea29/ux-campaign/close3-painted-ink-independent.json",
+            "scope": "Read as separate evidence, not rerun in this review. It reports normalized calculations from the original attached PNG bytes using the recorded bounds, with a range of 8.49714326734322..15.282067638061452 across 12 label areas. Its strongest-pixel/two-background scope remains explicit."
+          },
+          "close4": "Corrected automatic oracle is pending CI at the time of this review; no green runtime claim is made here."
+        },
+        "work_performed": "Read commit diffs, integrated blob identity, color helper, call-site selectors, independent PNG report, and before-fix counterproof report. No product edits, no test execution, no app restart."
+      }
+    },
+    {
+      "source_snapshot": "terminal-copy-source-review.json",
+      "source_sha256": "f439184b3b954b7474b91094b1d89054544829242fcee7d0fb1ae45909003d5f",
+      "review": {
+        "schema_version": 1,
+        "reviewer": "/root/ux_flows_audit",
+        "updated_at": "2026-11-30T06:12:20.273661+00:00",
+        "source_commit": "6efbc330f47aaac9cbb861f2fe0d589d0f0003fd",
+        "product_commit": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+        "product_tree": "6e322008e7be2b570f01a531095e255c91e38d9a",
+        "scope": "VIS-04 critério3: reduzir toast somente quando o Dock atual ainda pode exibir recuperação persistente; fonte, lifetime, consumidores e regressões.",
+        "method": "Leitura do diff exato integrado e caminhos consumidores. Nenhum teste/aplicação local executado; nenhum código de produto alterado por este revisor.",
+        "verdict": "Sem bloqueador concreto no diff examinado. Qualificação escopada concluída: terminal-final 4/4, sem retry, mais captura final do recovery persistente pós-dismiss. Mensagem curta é aplicada apenas quando o Dock atual pode exibir orientação; legacy/falha tardia/close preservados.",
+        "evidence": [
+          {
+            "path": "packages/app-shell/src/context/terminal.tsx",
+            "lines": [
+              30,
+              35
+            ],
+            "detail": "Opção hasInlineRecovery é callback, não um booleano capturado no momento inicial; permite reavaliar a view no instante da falha.",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3f2e62b8735e8cf691db58f793408064444fcf3f/packages/app-shell/src/context/terminal.tsx#L30-L35"
+          },
+          {
+            "path": "packages/app-shell/src/context/terminal.tsx",
+            "lines": [
+              353,
+              401
+            ],
+            "detail": "Callback consultado nos dois ramos de falha: resposta sem ID e catch de criação. Caminho de sucesso, cancelamento de focus e resultado discriminado permanecem. Não há efeito/observer novo ou trabalho por delta.",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3f2e62b8735e8cf691db58f793408064444fcf3f/packages/app-shell/src/context/terminal.tsx#L353-L401"
+          },
+          {
+            "path": "packages/app-shell/src/pages/session/orchestra-evidence-terminal.tsx",
+            "lines": [
+              34,
+              57
+            ],
+            "detail": "A mesma captura de ownership protege a escolha de mensagem e a atualização posterior. attempt.current() vem antes dos getters por curto-circuito; bottom panel aberto, erro de conexão ou terminal ativo conservam mensagem completa.",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3f2e62b8735e8cf691db58f793408064444fcf3f/packages/app-shell/src/pages/session/orchestra-evidence-terminal.tsx#L34-L57"
+          },
+          {
+            "path": "packages/app-shell/src/pages/session/session-ownership.ts",
+            "lines": [
+              1,
+              34
+            ],
+            "detail": "Geração aumenta em mudança de sessionKey e cleanup. current()/run() comparam a geração capturada, impedindo usar resultado tardio como erro da view remontada.",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3f2e62b8735e8cf691db58f793408064444fcf3f/packages/app-shell/src/pages/session/session-ownership.ts#L1-L34"
+          },
+          {
+            "path": "packages/app-shell/src/pages/session/orchestra-evidence-terminal.tsx",
+            "lines": [
+              59,
+              127
+            ],
+            "detail": "Flags do callback correspondem aos ramos Show que antecedem o recovery persistente. A readiness vem da hidratação do workspace; criação só é acionável no ramo pronto.",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3f2e62b8735e8cf691db58f793408064444fcf3f/packages/app-shell/src/pages/session/orchestra-evidence-terminal.tsx#L59-L127"
+          },
+          {
+            "path": "packages/app-shell/src/context/terminal.tsx",
+            "lines": [
+              547,
+              565
+            ],
+            "detail": "Só create+inlineRecovery remove description. Create sem inline mantém withServerReason; close mantém formato/ausência anteriores. Título, variante, duração e dismiss não mudam.",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3f2e62b8735e8cf691db58f793408064444fcf3f/packages/app-shell/src/context/terminal.tsx#L547-L565"
+          },
+          {
+            "path": "packages/app-shell/src/context/terminal.tsx",
+            "lines": [
+              606,
+              615
+            ],
+            "detail": "Forwarder passa as opções ao workspace atual. Os consumidores legados não fornecem hasInlineRecovery e continuam com descrição completa.",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3f2e62b8735e8cf691db58f793408064444fcf3f/packages/app-shell/src/context/terminal.tsx#L606-L615"
+          },
+          {
+            "path": "packages/app-shell/src/pages/session/terminal-panel-v2.tsx",
+            "lines": [
+              74,
+              81
+            ],
+            "detail": "Consumidor legacy de criação continua sem callback de inline.",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3f2e62b8735e8cf691db58f793408064444fcf3f/packages/app-shell/src/pages/session/terminal-panel-v2.tsx#L74-L81"
+          },
+          {
+            "path": "packages/app-shell/src/pages/session/use-session-commands.tsx",
+            "lines": [
+              230,
+              236
+            ],
+            "detail": "Comando de nova aba continua com focus apenas; não ganha política curta de erro por acidente.",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3f2e62b8735e8cf691db58f793408064444fcf3f/packages/app-shell/src/pages/session/use-session-commands.tsx#L230-L236"
+          },
+          {
+            "path": "packages/ui/src/v2/components/toast-v2.tsx",
+            "lines": [
+              49,
+              65
+            ],
+            "detail": "closeButtonAriaLabel usa ui.common.dismiss; o seletor Dismiss da regressão corresponde à API real.",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3f2e62b8735e8cf691db58f793408064444fcf3f/packages/ui/src/v2/components/toast-v2.tsx#L49-L65"
+          },
+          {
+            "path": "packages/app-shell/e2e/orchestra/terminal-create.spec.ts",
+            "lines": [
+              25,
+              81
+            ],
+            "detail": "Caso principal conserva held request/dedup e Retry; exige ausência de descrição no toast, orientação visível, dismiss e persistência da orientação após o toast desaparecer.",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3f2e62b8735e8cf691db58f793408064444fcf3f/packages/app-shell/e2e/orchestra/terminal-create.spec.ts#L25-L81"
+          },
+          {
+            "path": "packages/app-shell/e2e/orchestra/terminal-create.spec.ts",
+            "lines": [
+              85,
+              177
+            ],
+            "detail": "Resposta sem PTY ID usa toast curto; falha após remount e legacy exigem descrição completa. Oráculos operam componentes e requests reais da fixture, sem espelhar somente a função nova.",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3f2e62b8735e8cf691db58f793408064444fcf3f/packages/app-shell/e2e/orchestra/terminal-create.spec.ts#L85-L177"
+          }
+        ],
+        "counterproofs": [
+          "O booleano não foi calculado antes do request; uma view desmontada deixa attempt.current() falso.",
+          "Não se removeu descrição de todos os consumidores de terminal.new: apenas Dock opta pela política curta quando seu recovery pode continuar visível.",
+          "Falha tardia continua sem contaminar o novo pane e continua explicada no toast.",
+          "API PTY, reconexão, Ghostty, writer, streaming SSE e política de focus no sucesso não foram alterados."
+        ],
+        "ci": {
+          "terminal_final": {
+            "label": "terminal-final",
+            "run": 46362698041,
+            "job": 141661224719,
+            "source_sha": "8f86b918a8f6b47d0367b270609cb20279465f2d",
+            "product_sha": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+            "artifact_id": 15350528387,
+            "artifact_sha256": "0469f25baf18b4202500215176beb603c606fbd41f5da8144cfb8ee90bff1e0a",
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "retried": 0,
+            "admitted": true,
+            "runtime": "/workspace/scratch/d5ef65e7ea29/ux-campaign/terminal-final/test-ci-evidence/playwright-runtime.json",
+            "runtime_sha256": "51c42d7bc53a109ff3f75c32e988bf049faf14b9f7641c034299758266304fa4",
+            "stability": "/workspace/scratch/d5ef65e7ea29/ux-campaign/terminal-final/packages/app-shell/e2e/test-results/stability.json",
+            "stability_sha256": "1b7075b33a545870c228c971c3c9ba3af27c107b66b020b5349aad68d56308ef",
+            "verified_by": "ux_flows_audit independent read/hash",
+            "status": "passed"
+          },
+          "after5": {
+            "label": "after5",
+            "scope": "production_performance_current_renderer",
+            "run": 46362703262,
+            "job": 141661242135,
+            "source_sha": "5eac5fe2023dedc87f58ba2e72f327f1cb95883d",
+            "product_sha": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+            "product_tree": "6e322008e7be2b570f01a531095e255c91e38d9a",
+            "artifact_id": 15352075180,
+            "artifact_sha256": "8ea4cfd47f948de1227106f69f86c9df62757f527bcfba7032411fdb2060ebda",
+            "passed": 18,
+            "failed": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "retried": 0,
+            "record_count": 18,
+            "page_record_count": 102,
+            "raw_sha256": "2ffb8c8b5fe95aff0d74709da179d86fca6a84cc084d9ee8bb1a650e6864db9d",
+            "runtime": "/workspace/scratch/d5ef65e7ea29/ux-campaign/after5/test-ci-evidence/playwright-runtime.json",
+            "runtime_sha256": "2373472756b0ae29938bd6b85d6bfbc98a2024e3238954478845d5feeb71d56b",
+            "canonical_documents_checked": [
+              {
+                "path": "/workspace/scratch/d5ef65e7ea29/hugr-orchestra/docs/qa/ux-ui-design/2026-11-29/performance-after.json",
+                "sha256": "5629818e603c799e614e4a7ead083498f095b82e5e1318f63cfe2043f71e46d2",
+                "metrics_equal_by_identity": true,
+                "diagnostic_record_count": 120,
+                "diagnostic_bytes_sha256_valid": true,
+                "diagnostic_bytes_match_source": true
+              }
+            ],
+            "qualified_by": "independent artifact/log/hash/source comparison",
+            "interpretation": "Completion/metrics gates only; no universal no-regression or causal claim.",
+            "status": "passed"
+          },
+          "app_typecheck": "PASS informado pelo root sobre snapshot final; não executado por este revisor"
+        },
+        "limits": [
+          "A screenshot existente no cenário final ocorre após dismiss e prova o recovery persistente. A coexistência toast curto+inline será qualificada pelos oráculos DOM e, se houver trace original disponível, por esse frame; não se alegará imagem que não foi capturada.",
+          "O root congelou a fonte após dispatch; a sugestão opcional de screenshot adicional foi recusada sem alterar o contrato testado. Nenhuma nova matriz é necessária para os critérios de comportamento existentes.",
+          "Não há teste físico de leitor de tela ou integração com PTY remoto real neste suplemento."
+        ],
+        "visual_evidence": {
+          "id": "VIS-04",
+          "file": "/workspace/scratch/d5ef65e7ea29/ux-campaign/terminal-final/packages/app-shell/e2e/test-results/orchestra-terminal-create--69176--without-duplicate-requests-chromium/terminal-create-failed.png",
+          "sha256": "d37793364ea973dd14a9c4046a88867f330187cdd5622ad0f7dbf3a728e80f36",
+          "size": [
+            1440,
+            900
+          ],
+          "run": 46362698041,
+          "source_sha": "8f86b918a8f6b47d0367b270609cb20279465f2d",
+          "inspection": "Original PNG aberto em tamanho nativo pelo revisor; nenhum recorte, edição ou geração.",
+          "observations": [
+            "Após dismiss, a mensagem persistente continua visível no Dock com orientação integral e Retry.",
+            "Technical details permanece recolhido; a classificação técnica não ocupa a mensagem principal.",
+            "Não há toast na imagem porque o cenário o dispensou antes da captura; conteúdo e compositor permanecem legíveis e sem sobreposição."
+          ],
+          "runtime_complement": "O mesmo cenário exige título correto e data-description ausente antes do dismiss, orientação visível antes/depois e Retry funcional; quatro cenários passaram sem retry.",
+          "limit": "Não há trace de caso aprovado nem frame original simultâneo toast curto+inline no artefato. Não se alega screenshot dessa coexistência; ela é provada pelos oráculos DOM e pela fonte."
+        }
+      }
+    }
+  ],
+  "followup_qualification": [
+    {
+      "key": "ux-close1",
+      "head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+      "productHead": "1e171fe55a6707f0c48ec478076dec5ebfb00967",
+      "run": 46356448933,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46356448933",
+      "status": "completed",
+      "conclusion": "failure",
+      "passed": 83,
+      "failed": 2,
+      "skipped": null,
+      "note": "All visual finish, provider primary, picker, Atlas singular counts, terminal hit areas and normal short-viewport cases passed. Two test-only oracle issues: duplicate header/footer save-status locator, and transition-duration asserted despite effective transition-property:none. Corrections retain saved-value/reload and no-animation oracles.",
+      "artifacts": [
+        {
+          "id": 15348458158,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:5e5296cf17d03ff4d979bbcbd7c148723ea3825e1b0e42637b5db22b1309a2dd",
+          "size_in_bytes": 71418478
+        }
+      ]
+    },
+    {
+      "key": "ux-close2",
+      "head": "f5836ffe6c3d6db08affadc9d4e51ad5d49b75d1",
+      "productHead": "f5642f788b231172336adcdfbc7432f598152c7d",
+      "run": 46358715367,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46358715367",
+      "status": "completed",
+      "conclusion": "success",
+      "passed": 41,
+      "failed": 0,
+      "skipped": 0,
+      "note": "All 41 cases passed with no skips/retries: Hook identity/edit/save/reload, real Hooks Tab navigation, Jump hidden hit-testing/focus/motion, live keyboard scrolling policy, both short-viewport motion modes and palette/title cases. Later image inspection found a real glass-paint overlay not detected by the CSS-only contrast oracle; fixed on final product and visually confirmed in close3. Correct normalized pixel regression is qualified separately in close4.",
+      "artifacts": [
+        {
+          "id": 15349542870,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:461102aa11e871b703dd9e4184444d2f2d631655f83cc69ed7b766cb5084a4a9",
+          "size_in_bytes": 44916539
+        }
+      ]
+    },
+    {
+      "key": "ux-scroll4",
+      "head": "5c3e1132d3db3aa65da3f924bdf22651833d0d3c",
+      "productHead": "f5642f788b231172336adcdfbc7432f598152c7d",
+      "run": 46358721122,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46358721122",
+      "status": "completed",
+      "conclusion": "success",
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "note": "All seven stability scenarios passed three repeats, with no retries: wheel, drag selection, keyboard/nested ownership, Jump after offscreen growth, tall-row live resize and smooth Home/End. Includes the virtualizer keyboard-owner and clamped-destination correction.",
+      "artifacts": [
+        {
+          "id": 15348814730,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:f6d2097cf37898d4741b1523e7ec7879d3a68f595705a08dbf939a8709ac5583",
+          "size_in_bytes": 920664
+        }
+      ]
+    },
+    {
+      "key": "ux-close3",
+      "head": "5b77c085dced4be6d7daa2c4005d50b66ff47885",
+      "productHead": "c4dc84c54b5e40d5e7f67951af8c9ba899954fe9",
+      "run": 46360114947,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46360114947",
+      "status": "completed",
+      "conclusion": "success",
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "note": "All 40 cases completed. Visual inspection confirms corrected glass paint order, with an independent normalized PNG calculation. The paintedInk numeric CI oracle was invalid because PNG bytes were not normalized; this part is not accepted until corrected close4. Other assertions remain valid.",
+      "artifacts": [
+        {
+          "id": 15350148011,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:2d5cb0f62c1a08a4bf924dda8e4c8073bedc8653017da1c07c945709da333fbb",
+          "size_in_bytes": 45665874
+        }
+      ]
+    },
+    {
+      "key": "ux-close4",
+      "head": "a63d3cd01759a17e008aaf3082ee93ac1cad536a",
+      "productHead": "c4dc84c54b5e40d5e7f67951af8c9ba899954fe9",
+      "run": 46361385372,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46361385372",
+      "status": "completed",
+      "conclusion": "success",
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "note": "Corrected normalized painted-ink oracle and all visual-finish cases passed. Source product unchanged from after4; 36c51/eb08 changes only this test. Physical contrast bound <=21 and minimum >=4.5 are enforced; sampling proves the observed label washout is corrected, not exhaustive all-pixel accessibility.",
+      "artifacts": [
+        {
+          "id": 15350866058,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:fd945e277cd46fa6541e8b30d0935927bd690f365ea51183072767e407fa8002",
+          "size_in_bytes": 44445461
+        }
+      ]
+    },
+    {
+      "key": "ux-terminal-final",
+      "head": "8f86b918a8f6b47d0367b270609cb20279465f2d",
+      "productHead": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+      "run": 46362698041,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46362698041",
+      "status": "completed",
+      "conclusion": "success",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "note": "All four terminal creation cases passed: concise Dock toast plus persistent inline recovery after dismissal, invalid-response failure, late/unmounted failure with full toast guidance, and legacy caller guidance/retry. No duplicate requests; close behavior unchanged. Screenshot captures persistent inline recovery after the toast is dismissed; assertions qualify the preceding no-dup state.",
+      "artifacts": [
+        {
+          "id": 15350528387,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:0469f25baf18b4202500215176beb603c606fbd41f5da8144cfb8ee90bff1e0a",
+          "size_in_bytes": 546162
+        }
+      ]
+    },
+    {
+      "key": "ux-after5",
+      "head": "5eac5fe2023dedc87f58ba2e72f327f1cb95883d",
+      "productHead": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+      "run": 46362703262,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46362703262",
+      "status": "completed",
+      "conclusion": "success",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "note": "Final frozen product production benchmark. All six scenarios passed three repeats (18 executions), with raw metrics retained. This is the designated final after; original before, unchanged control and every earlier after remain separate for comparison. No timing threshold invented.",
+      "artifacts": [
+        {
+          "id": 15352075180,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:8ea4cfd47f948de1227106f69f86c9df62757f527bcfba7032411fdb2060ebda",
+          "size_in_bytes": 290197
+        }
+      ]
+    }
+  ],
+  "full_epic_and_merge": "Recorded after this evidence snapshot on https://github.com/gustavomhss/hugr-orchestra/pull/1769"
+}

@@ -17,6 +17,7 @@ type Config = {
   exitCode?: number
   output?: "stdout" | "stderr"
   mib?: number
+  startFile?: string
   waitFile?: string
   produced?: string
   treeArgs?: string[]
@@ -52,6 +53,7 @@ writeFileSync(path.join(process.env.npm_config_cache, "..", "call.json"), JSON.s
   notifier: process.env.npm_config_update_notifier, inherited: process.env.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER,
 }))
 appendFileSync(path.join(process.env.npm_config_cache, "..", "starts.log"), process.pid + "\\n")
+const run = () => {
 if (config.diagnosticSecret) {
   process.stdout.write("ghp_" + "x".repeat(36) + "\\n" + " harmless".repeat(2000))
   process.stderr.write("fixture installer failure\\n")
@@ -59,7 +61,11 @@ if (config.diagnosticSecret) {
 if (config.output) {
   const fd = config.output === "stdout" ? 1 : 2
   const chunk = Buffer.alloc(1024 * 1024, 120)
-  for (let i = 0; i < config.mib; i++) require("node:fs").writeSync(fd, chunk)
+  for (let i = 0; i < config.mib; i++) {
+    for (let offset = 0; offset < chunk.length;) {
+      offset += require("node:fs").writeSync(fd, chunk, offset, chunk.length - offset)
+    }
+  }
 }
 if (config.produced) writeFileSync(config.produced, "")
 if (config.treeArgs) {
@@ -74,6 +80,9 @@ if (config.treeArgs) {
   const poll = () => existsSync(config.waitFile) ? process.exit(0) : setTimeout(poll, 25)
   poll()
 } else process.exit(config.exitCode ?? 0)
+}
+const start = () => config.startFile && !existsSync(config.startFile) ? setTimeout(start, 25) : run()
+start()
 `,
     )
     await writeFile(path.join(home, ".complete"), "")
@@ -111,18 +120,30 @@ if (config.treeArgs) {
     directory,
     install,
     /**
-     * An install whose installer outlives its own output: the child stops writing, the host drains every byte the
-     * child produced, and only then is it released to exit. A child that exits with output still in flight loses
-     * the tail (omni keeps 16 MiB per stream for a consumer, native/omni/docs/api-contract.md §4), which would put
-     * the 64 MiB cap out of reach and let that loss stand in for it.
+     * Gate the large output until the host has claimed the consumer. Then keep the child alive after its writes
+     * until the parent releases it. `produced` witnesses completed child writes, not a fully drained host fold:
+     * the install result still has to prove the exact cap error, and a transport gap must fail that assertion.
      */
     drained: (config: Config) =>
       Effect.gen(function* () {
+        const start = path.join(root, "start")
         const produced = path.join(root, "produced")
         const release = path.join(root, "release")
-        const attempt = yield* Effect.forkScoped(install({ ...config, produced, waitFile: release }))
-        // Writing 64+ MiB through the pipe can take well over 20s on a loaded runner; the bound must stay inside the test timeout.
-        yield* Effect.promise(() => until(() => Bun.file(produced).exists(), 90_000))
+        const attempt = yield* Effect.forkScoped(install({ ...config, startFile: start, produced, waitFile: release }))
+        // Keep the existing 90s bound across both witnesses; the poll is interruptible if the install fails first.
+        const deadline = Date.now() + 90_000
+        const observed = (file: string) => Effect.gen(function* () {
+          while (!(yield* Effect.promise(() => Bun.file(file).exists()))) {
+            if (Date.now() > deadline) throw new Error("condition not reached within the bound")
+            yield* Effect.sleep(25)
+          }
+        }).pipe(Effect.raceFirst(Fiber.join(attempt)))
+        // Omni starts the child before returning, so a fast writer can exhaust its unclaimed 1 MiB budget.
+        // spawn -> output[Symbol.asyncIterator]() claims synchronously in one JS stack. This async file read
+        // cannot resume until that stack returned, so releasing start here orders the writes after the claim.
+        yield* observed(path.join(root, "cache", "call.json"))
+        yield* Effect.promise(() => writeFile(start, ""))
+        yield* observed(produced)
         yield* Effect.promise(() => writeFile(release, ""))
         return yield* Fiber.join(attempt)
       }),

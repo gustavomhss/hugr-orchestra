@@ -1,0 +1,1322 @@
+{
+  "schema_version": 1,
+  "record_type": "recovery_followup_repair_and_publication_evidence",
+  "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+  "source_tree": "80bc15ae364060abd60376a3fdfa3461c2ce621e",
+  "serialization_note": "This aggregate preserves the parsed JSON values of each listed frozen source receipt. The source hashes identify the original serialized files; the aggregate is a new serialization and is not described as a byte-exact copy. Historical pending statuses describe when each source review was frozen; later CI outcomes are in the linked follow-up summary.",
+  "records": [
+    {
+      "source_receipt": "final-core3-packaging-independent-review.json",
+      "source_bytes": 9114,
+      "source_sha256": "fe5ab89ae4538a2946e245f2ef2681b5b5676977acec77d1dc454a40e6459605",
+      "object_values_preserved": true,
+      "record": {
+        "schema_version": 1,
+        "record_type": "independent historical-log evidence packaging review",
+        "reviewer": "recover_structure",
+        "reviewed_at_utc": "2026-11-30T19:17:03.148897+00:00",
+        "verdict": "PASS",
+        "blockers": [],
+        "review_scope": "Read-only provenance, immutable source binding, exact-byte log reconstruction, receipt structural preservation, manifest/copy claims and unchanged guards. No local tests or production edits.",
+        "reviewed_parent": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+        "reviewed_patch": {
+          "files": [
+            {
+              "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/docs/qa/ux-ui-design/2026-11-29/README.md",
+              "bytes": 27826,
+              "sha256": "6b759fe414326791bc5ca2b05344e7c368c246b2810debfb0be81f35dfc2e6b9"
+            },
+            {
+              "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json",
+              "bytes": 366049,
+              "sha256": "feb3dc881c5f252724d7ebab0d72a932dc5d49cfc8922cf1f1b87e6f972c3c30"
+            },
+            {
+              "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/docs/qa/ux-ui-design/2026-11-29/recovery-integration-summary.json",
+              "bytes": 15177,
+              "sha256": "2979c2b52434559b0e3979a3c275ad22a1c9ce7fc97f7175d7638a4eb3c5f7e4"
+            }
+          ],
+          "git_diff_binary_sha256": "336a556e90892c65e0b37641cdfa2ef350f5ad2a65c7072d12ee867beb0e4455",
+          "source_files_changed": false,
+          "changed_documents": 3
+        },
+        "observed_failure": {
+          "run_id": 46490169555,
+          "job_id": 142101639002,
+          "head": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+          "base": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+          "merge_checkout": "d1488c4a79098fdddb8ecc131dfb04c84c7d5e53",
+          "error": "OMNI_SCOPE_UNLEDGERED: docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json",
+          "file": "packages/core/test/test-omni-control.test.ts",
+          "line": 185,
+          "counts": {
+            "pass": 324,
+            "skip": 2,
+            "fail": 1
+          },
+          "log": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-test-logs/job-142101639002.log",
+            "bytes": 100804,
+            "sha256": "624ffe8dd74aea1c99c7458bc1430df4e40d07864b3910806d5a154b0260b23f"
+          },
+          "scope": "Current failed full-run job remains failed; this review does not convert it to success."
+        },
+        "detector_review": {
+          "source": "packages/core/test/test-omni-control.test.ts",
+          "pattern_definition_line": 137,
+          "loader_line": 263,
+          "inventory_check_line": 273,
+          "reads_all_tracked_regular_files": true,
+          "encoding": "latin1",
+          "extension_filter": false,
+          "finding": "A tracked .log would still be scanned. Exact historical bytes therefore remain outside the tracked checkout, with durable recovery through the immutable original JSON.",
+          "static_inventory": {
+            "matched_files_before": 18,
+            "matched_files_after": 17,
+            "only_removed_file": "docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json",
+            "added_files": [],
+            "method": "Read-only git grep of tracked source bytes using the existing detector expression, including binary files as text. This is not execution of the canonical Bun test."
+          }
+        },
+        "authenticity": {
+          "original_receipt": {
+            "commit": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+            "path": "docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json",
+            "blob": "d5d31c358cce35101f2c5eff94f48d844d7dda8d",
+            "bytes": 482742,
+            "sha256": "13827a5a7ee98dbce16e22fb2ea48391451561f6fa0486b4b468165b4c4a2ca3",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json"
+          },
+          "json_pointer": "/failures/0/log",
+          "job_id": 142053498795,
+          "job_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843744/job/142053498795",
+          "raw_log": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/historical-logs/job-142053498795.log",
+            "bytes": 110618,
+            "sha256": "43cae3905919261855eb5c063cee4b9ae9c77931d4f7546a5735a77d68e088ef"
+          },
+          "raw_equals_original_JSON_string_UTF8": true,
+          "utf8_bom_preserved": true,
+          "crlf_sequences_preserved": 1086,
+          "bare_lf_preserved": 12,
+          "extra_newline_added_to_log": false,
+          "local_log_outside_checkout": true,
+          "original_source_is_durable_reconstruction_path": "Git commit/path/JSON pointer; scratch materialization is additional convenience, not the sole recovery source.",
+          "limit": "Exact bytes are reconstructed from the immutable retained decoded log string. No separate claim about a transport ZIP or HTTP content encoding is made."
+        },
+        "receipt_preservation": {
+          "only_semantic_delta": "/failures/0/log string replaced by explicit reference object",
+          "all_other_JSON_values_unchanged": true,
+          "restoring_log_recreates_original_JSON_structure": true,
+          "byte_exact_original_receipt_roundtrip": true,
+          "roundtrip_serialization": "Original indent2, literal Unicode representation and original two trailing LF bytes outside the JSON object were retained for the byte comparison. This does not add any newline to the raw log.",
+          "historical_failures_cancellations_and_case_counts_unchanged": true
+        },
+        "manifest_review": {
+          "entries_checked": 9,
+          "current_file_hashes_and_sizes_match": true,
+          "unchanged_source_copies_verified": 8,
+          "transformed_entry_copied_without_modification": false,
+          "original_and_repackaged_hashes_explicit": true,
+          "immutable_source_and_pointer_consistent": true,
+          "old_snapshot_hashes": "References in unchanged historical qualification/review receipts continue to name the original scratch receipt and immutable source hash; they do not claim the repackaged document has that old hash."
+        },
+        "documentation_review": {
+          "README": "Links directly to the original receipt at the immutable commit, names the JSON pointer, explains exact UTF8 reconstruction and the changed packaging, and keeps the full gate required.",
+          "status_and_qualification": "Backlinks remain valid; neither file claimed a byte-identical current copy. Both are unchanged.",
+          "independent_source_review": "Its code-preservation claims are unrelated to log packaging and remain unchanged.",
+          "audit": "Byte-identical to reviewed parent; existing49IDs/185criteria preservation is unaffected."
+        },
+        "unchanged_evidence": [
+          {
+            "file": "packages/core/test/test-omni-control.test.ts",
+            "bytes": 29183,
+            "sha256": "20c6e653a4dc853ffa8cc01e8f400a6a0b48b0d5203600624f3d44dcdb3fe7fb"
+          },
+          {
+            "file": "script/test-omni-control.ts",
+            "bytes": 5231,
+            "sha256": "424dbd75b6ec0965d64685b1d054c2a50fc853b434d3a6e7cb437ffa27536065"
+          },
+          {
+            "file": "script/spawn-allowlist.json",
+            "bytes": 4984,
+            "sha256": "2131adbaf9b4d012543c3e5cbd6c112397cb86a876d30ba6b83f1215cf898278"
+          },
+          {
+            "file": "docs/qa/ux-ui-design/2026-11-29/audit.json",
+            "bytes": 371831,
+            "sha256": "f95a30d54d768d0896d16985d5fa9f471769e63f39403d66b99c376b6daf807b"
+          },
+          {
+            "file": "docs/qa/ux-ui-design/2026-11-29/status.json",
+            "bytes": 270811,
+            "sha256": "d49c9aae8adbd79b865797e74771015f8c0da275630557b880e47f5a6b52079e"
+          },
+          {
+            "file": "docs/qa/ux-ui-design/2026-11-29/recovery-qualification.json",
+            "bytes": 39703,
+            "sha256": "26d7a547850a27bc77d74d63d8c66b3652b9bda76b902152a28ed7c16b5106c1"
+          },
+          {
+            "file": "docs/qa/ux-ui-design/2026-11-29/recovery-integration-repairs.json",
+            "bytes": 152392,
+            "sha256": "bc48895e147d4bb80f04ecfcf54a3440d0f54fec550cb48470bdfbbb0c6cc1c8"
+          },
+          {
+            "file": "docs/qa/ux-ui-design/2026-11-29/recovery-repair-ci-qualification.json",
+            "bytes": 35197,
+            "sha256": "dace06654ca6732a502d0b1d13416a9535a93626493d5cb3c2c53454185d4f13"
+          },
+          {
+            "file": "docs/qa/ux-ui-design/2026-11-29/recovery-repair-source-review.json",
+            "bytes": 8234,
+            "sha256": "e9947f2e86a95b1a5dd7328a5a195061ce7255a53be1afdf7b436b84d1cf2fd6"
+          }
+        ],
+        "oracles_preserved": {
+          "scope_inventory_source": true,
+          "scope_mentions_ledger": true,
+          "spawn_allowlist": true,
+          "runtime_code": true,
+          "tests": true,
+          "skips_retries_timeouts_budgets": true,
+          "token_encoding_or_redaction": false
+        },
+        "author_diagnostic_receipt": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-core3-evidence-packaging-repair.json",
+          "bytes": 9553,
+          "sha256": "3bf2f707190bda3d1568eec73cac53834280f1f1181f8f676bfc8c24888b4d65"
+        },
+        "next_required_evidence": [
+          "Publish reviewed document patch and run the authorized focused canonical scope test through GitHub Actions.",
+          "Continue the current full run to collect other failures; it remains tied to the pre-repair head.",
+          "A later complete gate for the final combined head is still required."
+        ],
+        "operations": {
+          "source_edits_by_reviewer": false,
+          "local_tests_executed": false,
+          "commits_or_pushes_by_reviewer": false,
+          "receipt_written_outside_checkout": true
+        }
+      }
+    },
+    {
+      "source_receipt": "final-e2e7-profile-repair.json",
+      "source_bytes": 23171,
+      "source_sha256": "e38f41a7a5fb34a5260e8990cf595cac130cb703e00f4e84776097c44f62bd41",
+      "object_values_preserved": true,
+      "record": {
+        "schemaVersion": 1,
+        "kind": "author_diagnostic_and_minimal_repair",
+        "status": "PATCH_PREPARED_REMOTE_VALIDATION_PENDING",
+        "createdAt": "2026-11-30T19:37:27.866665+00:00",
+        "author": "recover_structure",
+        "sourceScope": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "fullRun": 46490169555,
+          "job": 142101494237,
+          "jobURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46490169555/job/142101494237",
+          "head": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+          "base": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+          "actualCheckout": "d1488c4a79098fdddb8ecc131dfb04c84c7d5e53",
+          "tree": "bd4b26868bb67e2dd70c55eb260fa5da61f33bc0",
+          "patchBase": "0ba67495d6b33cb5e6be402cccc545eccb107bde"
+        },
+        "observed": {
+          "case": {
+            "id": "6c4f537c2c4b0f999f46-a33aaf7df7eb1992b816",
+            "title": "edited environment values survive back, replacement and profile changes until an explicit choice",
+            "file": "packages/app-shell/e2e/orchestra/chapter-env.spec.ts",
+            "declaredLine": 298,
+            "failedActionLine": 323,
+            "outcome": "flaky",
+            "results": [
+              {
+                "retry": 0,
+                "status": "failed",
+                "duration_ms": 13584,
+                "startTime": "2026-11-30T19:11:18.380Z"
+              },
+              {
+                "retry": 1,
+                "status": "passed",
+                "duration_ms": 4705,
+                "startTime": "2026-11-30T19:11:32.817Z"
+              }
+            ]
+          },
+          "shard": {
+            "result": "unstable",
+            "admitted": false,
+            "executed": 93,
+            "skipped": 0,
+            "flaky": 1,
+            "retried": 1,
+            "attempts": 94
+          },
+          "reused": false,
+          "passed_without_retry": 92,
+          "terminal_failed_cases": 0,
+          "failure": "The second profile-trigger click timed out after the unchanged 10000ms action timeout because an expanded shared dialog overlay intercepted pointer events. Screenshot and accessibility context show Keep your environment changes? open with Keep editing active.",
+          "trace_limit": "Only successful retry1 has a trace. Failure0 has HTML-report action timing, video, screenshot, error context and job log; they do not directly record the callback identity or every scheduling edge.",
+          "timing": "On failure0, Env A2 click ended19:11:21.556Z, Keep editing ran19:11:21.560Z–19:11:21.620Z(60ms), and the blocked profile click began19:11:21.626Z. Retry1 Keep editing took241ms. This timing is observed; callback order is inferred from source plus the failure state.",
+          "step_receipts": [
+            {
+              "attempt": 0,
+              "attempt_status": "failed",
+              "title": "Click getByRole('dialog', { name: 'Keep your environment changes?' }).getByRole('button', { name: 'Keep editing', exact: true })",
+              "startTime": "2026-11-30T19:11:20.791Z",
+              "duration_ms": 152,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 308,
+                "column": 74
+              }
+            },
+            {
+              "attempt": 0,
+              "attempt_status": "failed",
+              "title": "Expect \"toHaveURL\"",
+              "startTime": "2026-11-30T19:11:20.944Z",
+              "duration_ms": 1,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 309,
+                "column": 22
+              }
+            },
+            {
+              "attempt": 0,
+              "attempt_status": "failed",
+              "title": "Set input files getByLabel('Open .env', { exact: true })",
+              "startTime": "2026-11-30T19:11:20.946Z",
+              "duration_ms": 9,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 310,
+                "column": 3
+              }
+            },
+            {
+              "attempt": 0,
+              "attempt_status": "failed",
+              "title": "Expect \"toBeVisible\" getByRole('dialog', { name: 'Keep your environment changes?' })",
+              "startTime": "2026-11-30T19:11:20.955Z",
+              "duration_ms": 9,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 313,
+                "column": 23
+              }
+            },
+            {
+              "attempt": 0,
+              "attempt_status": "failed",
+              "title": "Click getByRole('dialog', { name: 'Keep your environment changes?' }).getByRole('button', { name: 'Keep editing', exact: true })",
+              "startTime": "2026-11-30T19:11:20.965Z",
+              "duration_ms": 216,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 314,
+                "column": 74
+              }
+            },
+            {
+              "attempt": 0,
+              "attempt_status": "failed",
+              "title": "Click locator('[data-slot=\"orchestra-profile\"]')",
+              "startTime": "2026-11-30T19:11:21.187Z",
+              "duration_ms": 226,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 317,
+                "column": 57
+              }
+            },
+            {
+              "attempt": 0,
+              "attempt_status": "failed",
+              "title": "Click getByRole('menuitemradio', { name: 'Env A2', exact: true })",
+              "startTime": "2026-11-30T19:11:21.414Z",
+              "duration_ms": 142,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 318,
+                "column": 74
+              }
+            },
+            {
+              "attempt": 0,
+              "attempt_status": "failed",
+              "title": "Expect \"toBeVisible\" getByRole('dialog', { name: 'Keep your environment changes?' })",
+              "startTime": "2026-11-30T19:11:21.557Z",
+              "duration_ms": 2,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 319,
+                "column": 23
+              }
+            },
+            {
+              "attempt": 0,
+              "attempt_status": "failed",
+              "title": "Click getByRole('dialog', { name: 'Keep your environment changes?' }).getByRole('button', { name: 'Keep editing', exact: true })",
+              "startTime": "2026-11-30T19:11:21.560Z",
+              "duration_ms": 60,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 320,
+                "column": 74
+              }
+            },
+            {
+              "attempt": 0,
+              "attempt_status": "failed",
+              "title": "Expect \"toContainText\" locator('[data-slot=\"orchestra-profile\"]')",
+              "startTime": "2026-11-30T19:11:21.621Z",
+              "duration_ms": 2,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 321,
+                "column": 65
+              }
+            },
+            {
+              "attempt": 0,
+              "attempt_status": "failed",
+              "title": "Expect \"toBeVisible\" locator('[data-env-key=\"TOKEN\"]')",
+              "startTime": "2026-11-30T19:11:21.624Z",
+              "duration_ms": 1,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 322,
+                "column": 56
+              }
+            },
+            {
+              "attempt": 0,
+              "attempt_status": "failed",
+              "title": "Click locator('[data-slot=\"orchestra-profile\"]')",
+              "startTime": "2026-11-30T19:11:21.626Z",
+              "duration_ms": 10002,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 323,
+                "column": 57
+              }
+            },
+            {
+              "attempt": 1,
+              "attempt_status": "passed",
+              "title": "Click getByRole('dialog', { name: 'Keep your environment changes?' }).getByRole('button', { name: 'Keep editing', exact: true })",
+              "startTime": "2026-11-30T19:11:35.878Z",
+              "duration_ms": 177,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 308,
+                "column": 74
+              }
+            },
+            {
+              "attempt": 1,
+              "attempt_status": "passed",
+              "title": "Expect \"toHaveURL\"",
+              "startTime": "2026-11-30T19:11:36.055Z",
+              "duration_ms": 6,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 309,
+                "column": 22
+              }
+            },
+            {
+              "attempt": 1,
+              "attempt_status": "passed",
+              "title": "Set input files getByLabel('Open .env', { exact: true })",
+              "startTime": "2026-11-30T19:11:36.062Z",
+              "duration_ms": 20,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 310,
+                "column": 3
+              }
+            },
+            {
+              "attempt": 1,
+              "attempt_status": "passed",
+              "title": "Expect \"toBeVisible\" getByRole('dialog', { name: 'Keep your environment changes?' })",
+              "startTime": "2026-11-30T19:11:36.083Z",
+              "duration_ms": 9,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 313,
+                "column": 23
+              }
+            },
+            {
+              "attempt": 1,
+              "attempt_status": "passed",
+              "title": "Click getByRole('dialog', { name: 'Keep your environment changes?' }).getByRole('button', { name: 'Keep editing', exact: true })",
+              "startTime": "2026-11-30T19:11:36.093Z",
+              "duration_ms": 106,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 314,
+                "column": 74
+              }
+            },
+            {
+              "attempt": 1,
+              "attempt_status": "passed",
+              "title": "Click locator('[data-slot=\"orchestra-profile\"]')",
+              "startTime": "2026-11-30T19:11:36.214Z",
+              "duration_ms": 180,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 317,
+                "column": 57
+              }
+            },
+            {
+              "attempt": 1,
+              "attempt_status": "passed",
+              "title": "Click getByRole('menuitemradio', { name: 'Env A2', exact: true })",
+              "startTime": "2026-11-30T19:11:36.395Z",
+              "duration_ms": 103,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 318,
+                "column": 74
+              }
+            },
+            {
+              "attempt": 1,
+              "attempt_status": "passed",
+              "title": "Expect \"toBeVisible\" getByRole('dialog', { name: 'Keep your environment changes?' })",
+              "startTime": "2026-11-30T19:11:36.499Z",
+              "duration_ms": 7,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 319,
+                "column": 23
+              }
+            },
+            {
+              "attempt": 1,
+              "attempt_status": "passed",
+              "title": "Click getByRole('dialog', { name: 'Keep your environment changes?' }).getByRole('button', { name: 'Keep editing', exact: true })",
+              "startTime": "2026-11-30T19:11:36.507Z",
+              "duration_ms": 241,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 320,
+                "column": 74
+              }
+            },
+            {
+              "attempt": 1,
+              "attempt_status": "passed",
+              "title": "Expect \"toContainText\" locator('[data-slot=\"orchestra-profile\"]')",
+              "startTime": "2026-11-30T19:11:36.749Z",
+              "duration_ms": 8,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 321,
+                "column": 65
+              }
+            },
+            {
+              "attempt": 1,
+              "attempt_status": "passed",
+              "title": "Expect \"toBeVisible\" locator('[data-env-key=\"TOKEN\"]')",
+              "startTime": "2026-11-30T19:11:36.758Z",
+              "duration_ms": 7,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 322,
+                "column": 56
+              }
+            },
+            {
+              "attempt": 1,
+              "attempt_status": "passed",
+              "title": "Click locator('[data-slot=\"orchestra-profile\"]')",
+              "startTime": "2026-11-30T19:11:36.766Z",
+              "duration_ms": 85,
+              "location": {
+                "file": "orchestra/chapter-env.spec.ts",
+                "line": 323,
+                "column": 57
+              }
+            }
+          ]
+        },
+        "sourceAnalysis": {
+          "facts": [
+            "RadioItem originally called layout.home.setSelection immediately, then queued selectProject through afterProfileClose. selectProject called setSelection again.",
+            "createMenuDismissController.afterClose waits for menu disconnection then schedules its callback through two animation frames.",
+            "setSelection returned without applying when a beforeSelection guard rejected the choice, but the original selectProject continued to open/touch the project and resolve or select a tab.",
+            "Keep editing calls dialog.close. The dialog provider disposes the root after its closing timer; useUnsavedNavigation clears pending.current in that root cleanup.",
+            "The existing test awaited URL/text/visible rows that could already be true; it did not await disposal after its three Keep editing decisions."
+          ],
+          "inference": "A fast Keep editing can clear the first guarded intent before the delayed duplicate selection runs, allowing one user gesture to reopen confirmation and update lastProject despite rejection. The 60ms failure decision and241ms retry decision fit this race. Remote negative control with the added regression is required to verify the causal mechanism; the original failure trace is unavailable.",
+          "classification": "product continuation ownership race, with additional fixture readiness gaps"
+        },
+        "minimalRepair": {
+          "files": [
+            {
+              "path": "packages/app-shell/src/context/layout.tsx",
+              "before": {
+                "commit": "0ba67495d6b33cb5e6be402cccc545eccb107bde",
+                "bytes": 34652,
+                "sha256": "98454c3a166a064900d54f96d7c41aaad7c7a4b89efca07fefc6b15c05e01886"
+              },
+              "after": {
+                "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/packages/app-shell/src/context/layout.tsx",
+                "bytes": 34726,
+                "sha256": "a042ac0d8b5afb90b679f2b985d9188428dfb6a87736990ca8fd5add5678ba75"
+              },
+              "nonblank_after": 923,
+              "nonblank_origin_dev": 926
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/sidebar.tsx",
+              "before": {
+                "commit": "0ba67495d6b33cb5e6be402cccc545eccb107bde",
+                "bytes": 33418,
+                "sha256": "9ce9a6c60fdd2d48b2d6590e51f75ec44389a43b9328f3aeab396fe1caa1dc8d"
+              },
+              "after": {
+                "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/packages/app-shell/src/orchestra/sidebar.tsx",
+                "bytes": 33657,
+                "sha256": "7d9496b5bdf4a26e3fb072fc1ab9a9753e837c23667ad9c1e27ef70b237c4ccd"
+              },
+              "nonblank_after": 677,
+              "nonblank_origin_dev": 663
+            },
+            {
+              "path": "packages/app-shell/e2e/orchestra/chapter-env.spec.ts",
+              "before": {
+                "commit": "0ba67495d6b33cb5e6be402cccc545eccb107bde",
+                "bytes": 30232,
+                "sha256": "74cef8e5d6bf64c1b1f86d221a3dd5e4c9b0d68beef49c522de06c7b6db2d62b"
+              },
+              "after": {
+                "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/packages/app-shell/e2e/orchestra/chapter-env.spec.ts",
+                "bytes": 33818,
+                "sha256": "ba04148e1a5a1399db9c67cf897ef0a1967d430d0de8ed98d5fd0242c8aa959e"
+              },
+              "nonblank_after": 603,
+              "nonblank_origin_dev": 470
+            }
+          ],
+          "changes": [
+            "Home setSelection now accepts an optional continuation that runs only inside the accepted apply after the store changes. Existing one-argument callers retain their call shape.",
+            "Sidebar requests selection once. Only the accepted apply may open/touch the selected project immediately, preserving rapid profile-to-chapter navigation. That apply alone schedules projectTab and focus after menu closure. A shared local predicate checks request lifetime, disposal and exact current selection before accepted effects, before delayed lookup and after its await; health also fences immediate accepted effects, and route identity fences both delayed stages. Existing session and draft branches remain.",
+            "The RadioItem gesture alone closes its menu. selectProject does not close a menu reopened while an asynchronous directory choice resolves.",
+            "The original env test adds explicit shared-layer disposal checks after three Keep editing choices and Download and continue, retaining all former assertions and actions.",
+            "The new regression holds the real menu exit in a paused CSSAnimation, cancels the choice while that menu remains connected, waits for dialog-root disposal, finishes the native animation, then verifies editor access, retained bytes, unchanged lastProject and current profile. Style and handle cleanup run in finally."
+          ]
+        },
+        "preservedOracles": {
+          "original_case_exact_after_removing_only_new_layer_locator_and_four_assertions": true,
+          "old_test_titles_removed": false,
+          "new_test_title": "Keep editing cancels a profile choice before its menu-close continuation",
+          "new_case_scope": "The full chapter-env spec had13cases in the failed shard; this adds1case. Existing cases and old title-derived IDs are retained.",
+          "action_timeout_ms": 10000,
+          "budgets_retries_skips_unchanged": true,
+          "no_force_click_no_sleep_no_state_changing_retry": true,
+          "audit": {
+            "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/docs/qa/ux-ui-design/2026-11-29/audit.json",
+            "bytes": 371831,
+            "sha256": "f95a30d54d768d0896d16985d5fa9f471769e63f39403d66b99c376b6daf807b"
+          },
+          "audit_byte_identical_to_8a": true,
+          "audit_ids": 49,
+          "audit_acceptance_criteria": 185
+        },
+        "validation": {
+          "local_tests_executed": false,
+          "local_diff_check": "PASS",
+          "local_typecheck": "Root initial app typecheck reported TS2339 on the test style handle Node.remove. Cleanup corrected to parentNode?.removeChild(element); follow-up root typecheck pending.",
+          "independent_review": "recover_local reviewing the latest sidebar revision; root additionally required the same selection identity check before and after delayed lookup, protecting callers that change HomeSelection without changing sidebar request or route.",
+          "remote_negative_control": {
+            "status": "in_progress_parent_reported",
+            "run": 46497843389,
+            "scope": "new chapter-env and visual-finish tests on product0ba without the product fixes",
+            "result": "pending"
+          },
+          "remote_candidate": "PENDING: root will publish and run focused affected suites",
+          "full_gate": "This receipt qualifies only E2E Linux7/9. That shard remains unstable. Core3 and any other full-run failures are outside this repair receipt; no whole-gate success or admission is claimed.",
+          "canonical_static_gates_root_reported": {
+            "guards": "78rules/322paths/0findings",
+            "boundaries": "0new/0stale",
+            "godfile": "exit0",
+            "source": "parent message; raw logs owned by root"
+          }
+        },
+        "evidenceFiles": [
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-test-logs/job-142101494237.log",
+            "bytes": 112757,
+            "sha256": "8a6973fe5b4e9c103069bac857880d81c278bc73e359713dad0a13b900b16705"
+          },
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-test-artifacts/playwright-shard7-15413900040.zip",
+            "bytes": 11986938,
+            "sha256": "2d07ff429da425d36a2b6e20ccfb9643c49c2fe8f3c4feeb2eb21b41c699e7c3"
+          },
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-test-artifacts/stability/15412109328-e2e-stability-linux-7of9.json",
+            "bytes": 29282,
+            "sha256": "f0a91491e2132defc0ba6cac406cb3e96519411a052e66352a3cb8b4390bb59a"
+          },
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-e2e-shard7/test-results/orchestra-chapter-env-edit-59e91-es-until-an-explicit-choice-chromium/error-context.md",
+            "bytes": 23170,
+            "sha256": "772581f6e4d38bb3239b96b32feacd29b654319fe08afe787b5484f60f7d46d7"
+          },
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-e2e-shard7/test-results/orchestra-chapter-env-edit-59e91-es-until-an-explicit-choice-chromium/test-failed-1.png",
+            "bytes": 280200,
+            "sha256": "1fd5b64c8d8806855b153dd3cea8e0a8bd507f2a4a0ad2f793beee014bee6428"
+          },
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-e2e-shard7/test-results/orchestra-chapter-env-edit-59e91-es-until-an-explicit-choice-chromium/video.webm",
+            "bytes": 378265,
+            "sha256": "c816b257a2e301f000e912974c126039057e8789b8e63f956bab8d746199cb8d"
+          },
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-e2e-shard7/test-results/orchestra-chapter-env-edit-59e91-es-until-an-explicit-choice-chromium-retry1/trace.zip",
+            "bytes": 1750963,
+            "sha256": "d96dda62e63fb6aa462cf4912cfb76965be7abff5d5634a1ecfa51a1ec4ff7ea"
+          },
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-e2e7-inspection/report-env.json",
+            "bytes": 802608,
+            "sha256": "2e5fcdfdba01851ffe2d03520129a2b8e1c6669c037149d858c46825fb1a2c0c"
+          },
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-e2e7-inspection/initial-sequence.png",
+            "bytes": 645725,
+            "sha256": "2ca9804fd20da6ad2f5f767cdff9ea9a32aabbfd6898087791797d869fbd2981"
+          },
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-e2e7-inspection/profile-sequence.png",
+            "bytes": 384796,
+            "sha256": "b3f4d08f07b577f7cefc4238a18ca0dcce79a656758941ed2f7b92a04057fb24"
+          },
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-e2e7-profile-repair.patch",
+            "bytes": 11907,
+            "sha256": "b4c4bbed9dde379772da3fef527acfcb1d24fdcbeff86c27bb84e027f278e9b4"
+          }
+        ],
+        "instructionSources": [
+          "AGENTS.md",
+          "packages/app-shell/AGENTS.md",
+          "packages/app-shell/e2e/AGENTS.md",
+          ".orchestra/skills/settings-chapters-maintenance/SKILL.md",
+          ".orchestra/skills/app-shell-layout-maintenance/SKILL.md"
+        ],
+        "implementationSources": [
+          "packages/app-shell/src/hooks/use-unsaved-navigation.tsx",
+          "packages/ui/src/context/dialog.tsx",
+          "packages/app-shell/src/utils/menu-dismiss-controller.ts",
+          "packages/app-shell/src/context/server.tsx",
+          "packages/app-shell/src/orchestra/sidebar.tsx",
+          "packages/app-shell/src/context/layout.tsx",
+          "@kobalte/core0.13.11 menu createPresence wiring; solid-presence0.1.8 animationend/animationcancel handlers"
+        ],
+        "officialSources": [
+          "https://playwright.dev/docs/best-practices",
+          "https://playwright.dev/docs/actionability",
+          "https://playwright.dev/docs/test-assertions",
+          "https://playwright.dev/docs/locators",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Animation/finish",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Animation/finished",
+          "https://drafts.csswg.org/css-animations-2/#event-dispatch"
+        ],
+        "limits": [
+          "No local test or browser session was launched. ffmpeg extracts and JSON/hash comparisons inspect existing CI evidence only.",
+          "Artifact screenshots/video establish visible state; successful retry trace cannot prove failure0 callback order.",
+          "No new production benchmark was run for these repairs. Existing production performance receipts qualify their original source trees only; no timing improvement or unchanged performance is asserted here.",
+          "No native VoiceOver, physical touch/pen, native OSIME or native zoom claim follows from this Chromium regression.",
+          "Raw logs and diagnostic receipts remain outside the tracked checkout. Other agent Atlas changes were not edited or qualified here."
+        ]
+      }
+    },
+    {
+      "source_receipt": "profile-selection-independent-review.json",
+      "source_bytes": 7769,
+      "source_sha256": "85b1e5c5bf2b313c8d97544404c5b6dfd55b4b1cf34642162797e39b346b4f9a",
+      "object_values_preserved": true,
+      "record": {
+        "schema": "xinelo-profile-selection-independent-review/v1",
+        "generated_at": "2026-11-30T19:42:31.533596+00:00",
+        "reviewer": "recover_local",
+        "author": "recover_structure",
+        "independent_of_patch_author": true,
+        "result": "PASS_STATIC_REVIEW_REMOTE_QUALIFICATION_PENDING",
+        "base_product": "0ba67495d6b33cb5e6be402cccc545eccb107bde",
+        "reviewed_files": [
+          {
+            "path": "packages/app-shell/src/context/layout.tsx",
+            "bytes": 34726,
+            "sha256": "a042ac0d8b5afb90b679f2b985d9188428dfb6a87736990ca8fd5add5678ba75"
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/sidebar.tsx",
+            "bytes": 33657,
+            "sha256": "7d9496b5bdf4a26e3fb072fc1ab9a9753e837c23667ad9c1e27ef70b237c4ccd"
+          },
+          {
+            "path": "packages/app-shell/e2e/orchestra/chapter-env.spec.ts",
+            "bytes": 33818,
+            "sha256": "ba04148e1a5a1399db9c67cf897ef0a1967d430d0de8ed98d5fd0242c8aa959e"
+          }
+        ],
+        "findings_resolved_before_publication": [
+          {
+            "issue": "A route fence before all delayed effects could skip open/touch after a clean choice followed immediately by a chapter navigation, despite HomeSelection already changing.",
+            "resolution": "Open/touch now run synchronously inside the accepted apply callback. Only tab lookup/focus/new-draft work waits for menu disposal and checks the captured route. No readiness delay was added to fixture setup to hide the window."
+          },
+          {
+            "issue": "Other one-argument setSelection callers can change HomeSelection without changing sidebar request generation or route.",
+            "resolution": "isCurrent checks disposal, request generation and exact selected server/directory in accepted apply, before deferred projectTab, and after await; deferred boundaries also check captured route identity."
+          }
+        ],
+        "source_checks": [
+          {
+            "contract": "Clean choice applies and remembers immediately",
+            "result": "PASS",
+            "evidence": "layout.home.setSelection applies reconciliation and then onSelect synchronously; sidebar callback checks disposal/request/selection identity/server health before open/touch."
+          },
+          {
+            "contract": "Rejected choice has no side effects or duplicate continuation",
+            "result": "PASS",
+            "evidence": "The menu RadioItem calls selectProject once; afterClose is scheduled only from accepted apply. useUnsavedNavigation drops pending request on Keep editing/dialog disposal."
+          },
+          {
+            "contract": "Accepted Download/Discard completes the pending choice",
+            "result": "PASS",
+            "evidence": "UnsavedDialog claims the pending request before close, then invokes selection once; the callback performs open/touch and schedules later tab work. The save-failure/busy paths remain unchanged."
+          },
+          {
+            "contract": "Stale asynchronous tab resolution does not steal a newer route",
+            "result": "PASS",
+            "evidence": "The shared isCurrent predicate checks disposal, request generation, and exact HomeSelection server/directory at accepted apply, before projectTab, and after await. Both deferred boundaries additionally compare captured route identity. Existing projectTab missing-session eviction, server/directory matching, selected tab and draft creation logic remain unchanged."
+          },
+          {
+            "contract": "Picker result does not close a menu opened later",
+            "result": "PASS_STATIC",
+            "evidence": "selectProject does not set profileOpen. The clicked RadioItem closes its own menu; chooseProject retains picker-time request/route/profile fences and post-add request/route fences."
+          },
+          {
+            "contract": "Optional layout callback preserves existing callers",
+            "result": "PASS",
+            "evidence": "Other setSelection callers pass one argument and retain the same guard/apply behavior. beforeSelection and pending-choice guard implementation are unchanged."
+          }
+        ],
+        "regression_review": {
+          "new_case": "Keep editing cancels a profile choice before its menu-close continuation",
+          "css_animation": "A single finite 1s CSSAnimation on the real closed menu is paused; the test checks its exact name and paused state, rejects the choice, confirms dialog-layer disposal, then finishes the same native animation and awaits its finished promise and menu unmount.",
+          "presence_primary_source": "node_modules/.bun/solid-presence@0.1.8+95b571dd5236cc92/node_modules/solid-presence/dist/index.jsx",
+          "presence_contract": "Presence remains hiding for changed animationName, and accepts matching target animationend/animationcancel to unmount. The test does not synthesize animation events or mock the controller.",
+          "oracles": [
+            "No second unsaved dialog may block opening the editor after menu unmount.",
+            "Edited value remains exact.",
+            "Remembered project stays the original directory.",
+            "Downloaded bytes retain the edited value.",
+            "Displayed profile remains Env A.",
+            "Existing request/storage privacy assertions remain."
+          ],
+          "cleanup": "Style element is removed via parentNode?.removeChild(element) and handle disposed in finally; root-identified Node typing correction reviewed.",
+          "negative_control": "Pending remote run with baseline source plus new spec must reject the old duplicate continuation; this review does not claim it has run.",
+          "timeouts_retries_skips_waivers_added": false
+        },
+        "scoped_recommendations": [
+          {
+            "path": "packages/app-shell/e2e/orchestra/chapter-kpis.spec.ts",
+            "focus": "opening a chapter right after choosing a profile replaces Home while activity loads; server/worktree profile switches mid-load"
+          },
+          {
+            "path": "packages/app-shell/e2e/orchestra/compact-navigation.spec.ts",
+            "focus": "profile RadioItem selection, exact menu unmount, focus return and keyboard navigation"
+          },
+          {
+            "path": "packages/app-shell/e2e/regression/cross-server-tab-close.spec.ts",
+            "focus": "existing-session tab selection and same-directory server identity"
+          },
+          {
+            "path": "packages/app-shell/e2e/orchestra/project-git-init.spec.ts",
+            "focus": "directory picker result, asynchronous add/git confirmation, and selected project after completion"
+          },
+          {
+            "path": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+            "focus": "additional direct keyboard/focus coverage in dark/light/RTL if included in the coordinated scope"
+          }
+        ],
+        "coverage_limits": [
+          "No explicit existing E2E case for a late native picker result combined with a reopened profile menu was found in repository test/spec searches. Static guards are reviewed; native timing is not runtime-qualified here.",
+          "The reviewed tests and CSSAnimation controls have not been executed locally; root owns remote negative and positive controls and final full gate.",
+          "This is an independent review of the three profile files only; reviewer authored the separate Atlas repair and does not claim independent review of that change."
+        ],
+        "sources": [
+          "https://playwright.dev/docs/best-practices",
+          "https://playwright.dev/docs/actionability",
+          "https://playwright.dev/docs/test-assertions",
+          "https://drafts.csswg.org/web-animations-1/#finishing-an-animation-section",
+          "https://drafts.csswg.org/css-animations-2/#animation-events"
+        ],
+        "local_tests_executed": false,
+        "source_files_modified_by_reviewer": false,
+        "external_mutations_by_reviewer": false,
+        "frozen": true,
+        "review_revisions": {
+          "superseded_sidebar_sha256": "d71070cdc260a23d7dc0298b1640394c4df77960ad6ca658043403f05ac387ea",
+          "final_sidebar_sha256": "7d9496b5bdf4a26e3fb072fc1ab9a9753e837c23667ad9c1e27ef70b237c4ccd",
+          "final_change_reviewed": "Reusable exact-identity predicate at all three effect boundaries; no other behavior changed."
+        }
+      }
+    },
+    {
+      "source_receipt": "atlas-wheel-repair-diagnosis.json",
+      "source_bytes": 7662,
+      "source_sha256": "2ca5ae259c5cadd17fc4d502a57005e5065dbc2e54b2208f448639447935406a",
+      "object_values_preserved": true,
+      "record": {
+        "schema": "xinelo-atlas-wheel-repair/v1",
+        "generated_at": "2026-11-30T19:32:37.974040+00:00",
+        "status": "SOURCE_REPAIR_FROZEN_REMOTE_NEGATIVE_AND_POSITIVE_PENDING",
+        "failure": {
+          "run_id": 46490169555,
+          "head": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+          "tested_merge": "d1488c4a79098fdddb8ecc131dfb04c84c7d5e53",
+          "job_id": 142101494145,
+          "job_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46490169555/job/142101494145",
+          "spec": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+          "test": {
+            "id": "075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711",
+            "file": "e2e/orchestra/visual-finish.spec.ts",
+            "title": "Atlas unit file graph repaints its labels without resetting its zoom",
+            "critical": false,
+            "outcome": "flaky",
+            "attempts": 3
+          },
+          "line_in_failed_snapshot": 433,
+          "before_transform": [
+            2.540235996246338,
+            2.540235996246338,
+            453.8037109375,
+            189.15318298339844
+          ],
+          "after_transform": [
+            3,
+            3,
+            453.9491882324219,
+            189.0508270263672
+          ],
+          "attempt_outcomes": [
+            "failed",
+            "failed",
+            "passed"
+          ],
+          "shard_summary": {
+            "result": "unstable",
+            "admitted": false,
+            "executed": 93,
+            "skipped": 0,
+            "flaky": 1,
+            "retried": 1,
+            "attempts": 95
+          },
+          "failed_history_preserved": true
+        },
+        "diagnosis": {
+          "classification": "Viewer wheel input fails to disable automatic graph fitting because the child library stops event propagation.",
+          "event_chain": [
+            "force-graph 1.43.5 attaches d3-zoom to the canvas, a descendant of the Atlas host.",
+            "d3-zoom 3.0.0 handles wheel on that canvas, invokes noevent, and updates the zoom transform synchronously.",
+            "noevent calls preventDefault and stopImmediatePropagation, so the host bubbling wheel listener never marks state.touched.",
+            "Atlas fit callbacks scheduled at 60, 700 and 1600 ms, plus onEngineStop, remain eligible to reset the viewer-selected view to zoomToFit capped at 3."
+          ],
+          "numeric_crosscheck": {
+            "formula": "3 * 2 ** (-120 * 0.002)",
+            "double": 2.5402359370875813,
+            "float32": 2.540235996246338,
+            "matches_observed_scale_after_wheel": true
+          },
+          "limits": "The captured trace and source establish the suppressed bubbling listener and consistent reset mechanism; the trace did not instrument state.touched or identify which fit callback fired. Remote negative/positive control remains necessary. This is not diagnosed as an incomplete wheel tween."
+        },
+        "repair": {
+          "base_product": "0ba67495d6b33cb5e6be402cccc545eccb107bde",
+          "paths": [
+            "packages/app-shell/src/orchestra/chapters/atlas/views/graph.ts",
+            "packages/app-shell/e2e/orchestra/visual-finish.spec.ts"
+          ],
+          "production": "Register wheel and pointerdown intent on the host in capture phase; retain passive wheel handling; remove the same callbacks with capture:true during disposal. No event is cancelled by Atlas.",
+          "regression": "Strengthen the existing case, retaining its title and original theme/color/identity assertions: install clock before app code; pause before lazy graph mount; render through virtual 50 ms and require painted labels; wheel once and require transform change; advance 2000 ms across all automatic fit timers; require exact transform and same canvas; resume clock and exercise theme repaint.",
+          "expected_negative_control": "Old production source with this strengthened test must fail the exact transform assertion after 2000 virtual ms, before any theme action.",
+          "oracles_preserved": [
+            "Initial wheel transform must differ from initial view.",
+            "Exact array equality of scale and translation, without tolerance.",
+            "Canvas DOM identity.",
+            "Real painted labels and changed label ink after theme toggle.",
+            "All other PNG, contrast, selected-unit, theme/palette and live reduced-motion tests unchanged."
+          ],
+          "test_cases_added_or_removed": 0,
+          "budgets_retries_timeouts_skips_changed": false,
+          "production_dependency_versions_changed": false,
+          "other_agents_paths_untouched": true
+        },
+        "review": {
+          "author": "recover_local",
+          "independent_source_reviewer": "root",
+          "root_review": "Approved frozen patch and clock regression; synchronous d3 canvas transform update permits wheel observation with clock paused.",
+          "local_validation": [
+            "git diff --check: exit 0"
+          ],
+          "local_repository_tests_executed": false,
+          "typecheck": "Deferred to root for one canonical app-shell typecheck after both coordinated repairs freeze.",
+          "remote_validation": "Root owns dispatch and will perform negative control on source0ba plus updated tests, positive scoped production qualification on the repair snapshot, and a renewed full gate."
+        },
+        "instructions_read": [
+          "AGENTS.md",
+          "packages/app-shell/AGENTS.md",
+          "packages/app-shell/e2e/AGENTS.md",
+          ".orchestra/skills/app-shell-maintenance/SKILL.md"
+        ],
+        "official_guides_read": [
+          "https://playwright.dev/docs/best-practices",
+          "https://playwright.dev/docs/actionability",
+          "https://playwright.dev/docs/test-assertions",
+          "https://playwright.dev/docs/locators",
+          "https://playwright.dev/docs/clock"
+        ],
+        "evidence_manifest": [
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-test-logs/job-142101494145.log",
+            "bytes": 117389,
+            "sha256": "4d99af67b11b3c677dcfcfcc3ee3e533388088a8ce852952bfa003330e7a1649"
+          },
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/final-test-artifacts/stability/15413970751-e2e-stability-linux-8of9.json",
+            "bytes": 28905,
+            "sha256": "7773c1f23920bc9534f185fccaf98f055920645468753ae4a2c5d1f382e8ef06"
+          },
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/atlas-wheel-repair.patch",
+            "bytes": 3871,
+            "sha256": "09bdbf7cad034938c621d1bd7f450e6040117ff055d9144df303e494cb211c2a"
+          },
+          {
+            "name": "graph",
+            "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/packages/app-shell/src/orchestra/chapters/atlas/views/graph.ts",
+            "bytes": 14029,
+            "sha256": "5f75b3e2533bbb5e31736d50b1f4bf75836fbbc90ab938b4813bc2f6d66d82aa"
+          },
+          {
+            "name": "unit_map",
+            "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/packages/app-shell/src/orchestra/chapters/atlas/views/unit-map.tsx",
+            "bytes": 4792,
+            "sha256": "0f07e81977df7acf0dcace1849bc0bc117576c3d985f3f53c0f490c9a7315614"
+          },
+          {
+            "name": "force_graph_1.43.5",
+            "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/node_modules/.bun/force-graph@1.43.5/node_modules/force-graph/src/force-graph.js",
+            "bytes": 22945,
+            "sha256": "2b1b6d70715fecf5db41db25cc747f3b2b4716a0eda157b36cb6b850989eaee1"
+          },
+          {
+            "name": "d3_zoom_3.0.0",
+            "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/node_modules/.bun/d3-zoom@3.0.0/node_modules/d3-zoom/src/zoom.js",
+            "bytes": 15672,
+            "sha256": "15894ee80608d5194df74289c0101d188eab418c74f6a10837fb802d3922371a"
+          },
+          {
+            "name": "d3_noevent_3.0.0",
+            "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/node_modules/.bun/d3-zoom@3.0.0/node_modules/d3-zoom/src/noevent.js",
+            "bytes": 175,
+            "sha256": "dbdf91066b91fed98fcbd24ea377ff711d7b7b01743c3eec08c56282c90cde0f"
+          },
+          {
+            "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+            "bytes": 29448,
+            "sha256": "c5a6ac7ceba28ef77ce6e057a9ce0d5cfad43de357dab8b0e439439e6dee55a6"
+          }
+        ]
+      }
+    },
+    {
+      "source_receipt": "evidence-keyboard-repair-diagnosis.json",
+      "source_bytes": 4563,
+      "source_sha256": "9b767208c879da2338651d260c16b35b21395cd771be009c14128de48841e1a0",
+      "object_values_preserved": true,
+      "record": {
+        "schema_version": 1,
+        "recorded_at": "2026-11-30T20:02:49.574810+00:00",
+        "result": "PATCH_FROZEN_REMOTE_QUALIFICATION_PENDING",
+        "source_commit": "ace22a509c4d3066a3037b56683499a74165f620",
+        "failed_run": 46498910490,
+        "failed_job": 142131202531,
+        "failed_case_id": "7842c0c7cacc40c3bf48-b92390237b9d677ea50d",
+        "failure_receipt": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive-qualification.json",
+          "bytes": 24114,
+          "sha256": "4f1a87e6cb62230b64390d9e2d0d027bf6cca8c570ce0215f442eb4ad07a302e"
+        },
+        "observed": {
+          "failure_location": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts:327:32",
+          "expected": "Prepare a pull request appended to existing composer draft",
+          "received": "Keep this draft",
+          "assertion_budget_ms": 10000,
+          "test_passed": 87,
+          "test_failed": 1,
+          "retries": 0,
+          "cleanup": "success",
+          "evidence_notes": [
+            "The requested Add to draft locator resolved and locator.press Enter completed.",
+            "The dialog disappeared and the final snapshot marked Prepare pull request trigger active; draft stayed unchanged.",
+            "The click-listener frame callback returned null, not prompt-input.",
+            "The exact session-changed toast text was absent from all captured raw DOM snapshots. The session URL stayed unchanged and no pageError was recorded."
+          ]
+        },
+        "diagnosis": {
+          "classification": "Keyboard test readiness race supported by pinned dependency source and trace; no demonstrated production callback defect",
+          "mechanism": "Kobalte schedules initial focus via setTimeout(..., 0) to firstTabbable; AppendDialog first button is Cancel. The final opening did not await that initial focus before locator.press focused Add then sent Enter. Delayed initial autofocus can intervene between those two steps.",
+          "inference_limit": "The trace does not instrument the actual keydown/click target or owner.current result. Cancel activation is an inference, not a directly observed event target.",
+          "primary_sources": [
+            {
+              "path": "packages/app-shell/src/pages/session/orchestra-evidence-actions.tsx",
+              "detail": "AppendDialog Cancel is first; Add onConfirm closes then calls preparePullRequest; refusal shows explicit session-changed toast."
+            },
+            {
+              "path": "packages/app-shell/src/pages/session/composer/session-evidence-actions.ts",
+              "detail": "preparePullRequest verifies owner/session/mode, appends preserving draft, triggers input.focus."
+            },
+            {
+              "path": "node_modules/.bun/@kobalte+core@0.13.11+95b571dd5236cc92/node_modules/@kobalte/core/src/primitives/create-focus-scope/create-focus-scope.tsx",
+              "detail": "Mount autofocus setTimeout unconditionally focuses firstTabbable when mount event was not prevented."
+            }
+          ],
+          "trace_observations": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive/keyboard-failure-trace-observations.json",
+            "bytes": 890,
+            "sha256": "ac6eb6f77a1716229cec08a668051e67503b2ac2a494ec7f936b6f1846e54bb3"
+          }
+        },
+        "change": {
+          "files": [
+            "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts"
+          ],
+          "production_changes": 0,
+          "before_sha256": "dde7a5e7652fa44f2bc1193a6bdb6fecb421bf41fb81f99fda3db47b1a31edd1",
+          "after_sha256": "6babb62652870f7053e7725f40d4a0751c4fecf0be517a3e0fd4b67b41348f5c",
+          "after_bytes": 35467,
+          "patch": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard-repair.patch",
+            "bytes": 1633,
+            "sha256": "0fdde02ec29cf6378610fb29cdadb0da78139b1b2f4e765a593a49fc6e7a27e3"
+          },
+          "description": "Wait for Cancel to receive the initial dialog focus, press Tab once, assert Add to draft focus, then press Enter once through page.keyboard.",
+          "preserved": [
+            "Original draft-text assertion",
+            "Original settled callback and exact prompt-input result",
+            "Original composer focus assertion",
+            "All accessibility, contrast, keyboard ordering and return-focus assertions",
+            "All existing test and assertion timeouts",
+            "Case counts, retries, tags and selection scope"
+          ],
+          "no_sleeps_retries_force_click_or_timeout_changes": true
+        },
+        "validation": {
+          "git_diff_check_exit": 0,
+          "local_repository_tests_run": false,
+          "local_typecheck_run": false,
+          "remote_requalification": "pending root dispatch"
+        },
+        "authorship": "recover_local authored this one-spec synchronization patch; root reviews and owns publication."
+      }
+    },
+    {
+      "source_receipt": "evidence-packaging-publication.json",
+      "source_bytes": 1124,
+      "source_sha256": "5faa812a2e4379e6f07c059f2640ba1772eb9d9183015124c609bb7468ed2861",
+      "object_values_preserved": true,
+      "record": {
+        "parent": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+        "base_tree": "bd4b26868bb67e2dd70c55eb260fa5da61f33bc0",
+        "tree": "ce7beac4645b8e6cd4572cfeab8fe020ed4b0a3f",
+        "files": [
+          {
+            "path": "docs/qa/ux-ui-design/2026-11-29/README.md",
+            "sha": "4a4c7a9c483b65c2e2373cd86d6fdcad75fbc9c6",
+            "bytes": 27826,
+            "chars": 27802,
+            "sha256": "6b759fe414326791bc5ca2b05344e7c368c246b2810debfb0be81f35dfc2e6b9"
+          },
+          {
+            "path": "docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json",
+            "sha": "5fc4aab926bc66e1bdabc36374f13777b5821cea",
+            "bytes": 366049,
+            "chars": 366045,
+            "sha256": "feb3dc881c5f252724d7ebab0d72a932dc5d49cfc8922cf1f1b87e6f972c3c30"
+          },
+          {
+            "path": "docs/qa/ux-ui-design/2026-11-29/recovery-integration-summary.json",
+            "sha": "b2451069655a5b70075578eb064061fc7fa0982c",
+            "bytes": 15177,
+            "chars": 15177,
+            "sha256": "2979c2b52434559b0e3979a3c275ad22a1c9ce7fc97f7175d7638a4eb3c5f7e4"
+          }
+        ],
+        "commit": "0ba67495d6b33cb5e6be402cccc545eccb107bde",
+        "remoteTreeVerified": true,
+        "allRemoteBlobsVerified": true
+      }
+    },
+    {
+      "source_receipt": "interface-negative-publication.json",
+      "source_bytes": 923,
+      "source_sha256": "5653226547ffbb8f0cecace2a94b6ec507c73459a7585e3cdbc1d461191ce0d5",
+      "object_values_preserved": true,
+      "record": {
+        "parent": "0ba67495d6b33cb5e6be402cccc545eccb107bde",
+        "base_tree": "ce7beac4645b8e6cd4572cfeab8fe020ed4b0a3f",
+        "purpose": "negative control: new regression tests on preceding unfixed product",
+        "files": [
+          {
+            "path": "packages/app-shell/e2e/orchestra/chapter-env.spec.ts",
+            "sha": "cf8fae8751d1b39fcc8fb8880555f08f7bff3328",
+            "sha256": "ba04148e1a5a1399db9c67cf897ef0a1967d430d0de8ed98d5fd0242c8aa959e",
+            "bytes": 33818,
+            "chars": 33766
+          },
+          {
+            "path": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+            "sha": "63b1aa2e19f74bedb908ec6256d50f35879098ef",
+            "sha256": "c5a6ac7ceba28ef77ce6e057a9ce0d5cfad43de357dab8b0e439439e6dee55a6",
+            "bytes": 29448,
+            "chars": 29441
+          }
+        ],
+        "tree": "17dbc1f50efa9a356b63c5bc3afb23f1c75b6568",
+        "commit": "4db1da962899393995240721b16888cb1afdbfdd",
+        "remoteTreeVerified": true,
+        "allBlobsVerified": true
+      }
+    },
+    {
+      "source_receipt": "interface-product-publication.json",
+      "source_bytes": 1723,
+      "source_sha256": "a1f6038bfcb8dc9e54345c68db03d56ebdb89acae54bf78a9c4d75344fc19a51",
+      "object_values_preserved": true,
+      "record": {
+        "parent": "4db1da962899393995240721b16888cb1afdbfdd",
+        "base_tree": "17dbc1f50efa9a356b63c5bc3afb23f1c75b6568",
+        "tree": "527527d7291efb9c12f09e7d8a635e018ac15406",
+        "tests_in_parent": [
+          "packages/app-shell/e2e/orchestra/chapter-env.spec.ts",
+          "packages/app-shell/e2e/orchestra/visual-finish.spec.ts"
+        ],
+        "files": [
+          {
+            "path": "packages/app-shell/src/context/layout.tsx",
+            "sha": "15178b1ca63079a2dac5acedf28c7c82ab8df3d4",
+            "sha256": "a042ac0d8b5afb90b679f2b985d9188428dfb6a87736990ca8fd5add5678ba75",
+            "bytes": 34726,
+            "chars": 34726
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/sidebar.tsx",
+            "sha": "6f7e81c25514a67d4375c919211dc0236ce6e11a",
+            "sha256": "7d9496b5bdf4a26e3fb072fc1ab9a9753e837c23667ad9c1e27ef70b237c4ccd",
+            "bytes": 33657,
+            "chars": 33654
+          },
+          {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/views/graph.ts",
+            "sha": "40358f72a24b1fb1cdd44d7e6e1ad33d24f30727",
+            "sha256": "5f75b3e2533bbb5e31736d50b1f4bf75836fbbc90ab938b4813bc2f6d66d82aa",
+            "bytes": 14029,
+            "chars": 14029
+          },
+          {
+            "path": "docs/guides/environment.md",
+            "sha": "b6d889035f22de584c3056a47ab0b0a2d598bf08",
+            "sha256": "cf7dcb55b8051702350690c485802293047547125225806b14afd3689486e266",
+            "bytes": 5687,
+            "chars": 5687
+          },
+          {
+            "path": "docs/guides/atlas-screen.md",
+            "sha": "38c16e9584a2cdbdb6fc886cbf9936fbff826167",
+            "sha256": "f7b1957e50825b47d2f8316bfd4cde984bdcdd2ec7a7b547bbb68b6836512372",
+            "bytes": 7591,
+            "chars": 7579
+          }
+        ],
+        "commit": "ace22a509c4d3066a3037b56683499a74165f620",
+        "remoteTreeVerified": true,
+        "allBlobsVerified": true
+      }
+    },
+    {
+      "source_receipt": "evidence-keyboard-publication.json",
+      "source_bytes": 540,
+      "source_sha256": "139240bd121bfbc0bc417941b9b70d87539b95f7b276bb18fb788fd53abea4ed",
+      "object_values_preserved": true,
+      "record": {
+        "parent": "ace22a509c4d3066a3037b56683499a74165f620",
+        "base_tree": "527527d7291efb9c12f09e7d8a635e018ac15406",
+        "tree": "80bc15ae364060abd60376a3fdfa3461c2ce621e",
+        "file": {
+          "path": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+          "sha": "a31ebe53cba85ffa42e3e2b2fc44ddaf4c4b0730",
+          "sha256": "6babb62652870f7053e7725f40d4a0751c4fecf0be517a3e0fd4b67b41348f5c",
+          "bytes": 35467
+        },
+        "commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+        "remoteTreeVerified": true,
+        "allBlobsVerified": true
+      }
+    }
+  ],
+  "local_checks": [
+    {
+      "receipt": "interface-repair-app-typecheck-final.log",
+      "bytes": 63,
+      "sha256": "fe1eb7a8a82996f06851ad529892fb4341539dcd0e8c51adc9ff1960360cb76c",
+      "result": "PASS: canonical app typecheck including E2E"
+    },
+    {
+      "receipt": "evidence-keyboard-app-typecheck.log",
+      "bytes": 63,
+      "sha256": "fe1eb7a8a82996f06851ad529892fb4341539dcd0e8c51adc9ff1960360cb76c",
+      "result": "PASS: canonical app typecheck including E2E after keyboard fix"
+    },
+    {
+      "receipt": "evidence-keyboard-guards.log",
+      "bytes": 124,
+      "sha256": "9ecfd92a1b6c10e6ded51d38b1ae887e8ec0b6d4ba150dff1c8b09140d0f722b",
+      "result": "PASS: 78 rules,322 changed paths,0 gate/warn/errors"
+    },
+    {
+      "receipt": "interface-repair-godfile.log",
+      "bytes": 36379,
+      "sha256": "e1338787847fbc229d4b4628f93c40a4910cca4157e8a5a790747ba5df48f756",
+      "result": "PASS:6567 source files,353 existing/allowed warnings,0 errors"
+    },
+    {
+      "receipt": "interface-repair-boundaries.log",
+      "bytes": 170,
+      "sha256": "3aa5aba747672e533566bcaf5847aa7703917febd70c8e51ce91d7d0cd60811a",
+      "result": "PASS:6465 files,6515 edges,90 ledgered,0 new/stale"
+    }
+  ],
+  "no_local_tests": true,
+  "prior_invocation_error": "The first keyboard typecheck/guards invocation lacked bun on PATH and exited127 before checks ran. Those invocation-error logs are retained separately; only the corrected canonical commands with exit0 are counted above."
+}

@@ -4,10 +4,9 @@
    tiles with a label below, thin wires and small port dots. */
 
 html[data-color-scheme] body[data-new-layout] {
-  --mx-warm: #c9b78f;
   --wf-warm-card: linear-gradient(180deg, rgba(48, 42, 32, 0.72), rgba(30, 28, 25, 0.8));
-  --wf-warm-line: rgba(201, 183, 143, 0.3);
-  --wf-warm-title: #f0e4cc;
+  --wf-warm-line: color-mix(in srgb, var(--mx-warm) 30%, transparent);
+  --wf-warm-title: var(--mx-warm);
   --cv-field: rgba(7, 11, 16, 0.34);
   --cv-dot: rgba(166, 189, 211, 0.15);
   --cv-group-head: rgba(23, 33, 44, 0.82);
@@ -17,11 +16,11 @@ html[data-color-scheme] body[data-new-layout] {
   --cv-node-line: rgba(166, 189, 211, 0.24);
   --cv-node-hover: rgba(166, 189, 211, 0.42);
   --cv-wire: rgba(166, 189, 211, 0.36);
-  --cv-port: #8d9cab;
-  --cv-label: #c7d0d9;
-  --kind-step: #9abfe5;
-  --kind-gate: #92bea7;
-  --kind-warm: #c9b78f;
+  --cv-port: var(--mx-dim);
+  --cv-label: var(--orchestra-body);
+  --kind-step: var(--mx-blue);
+  --kind-gate: var(--mx-good);
+  --kind-warm: var(--mx-warm);
   --wf-tile-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
   --wf-drag-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
   --wf-drawer-shadow: -18px 0 40px rgba(0, 0, 0, 0.22);
@@ -37,10 +36,7 @@ html[data-color-scheme] body[data-new-layout] {
   --wf-run-accent: #65aef2;
 }
 html[data-color-scheme="light"] body[data-new-layout] {
-  --mx-warm: #846f45;
   --wf-warm-card: linear-gradient(180deg, rgba(255, 253, 248, 0.96), rgba(250, 247, 240, 0.94));
-  --wf-warm-line: rgba(160, 130, 80, 0.34);
-  --wf-warm-title: #4a3a1c;
   --cv-field: rgba(255, 255, 255, 0.3);
   --cv-dot: rgba(65, 86, 107, 0.2);
   --cv-group-head: rgba(255, 255, 255, 0.78);
@@ -50,11 +46,6 @@ html[data-color-scheme="light"] body[data-new-layout] {
   --cv-node-line: rgba(65, 86, 107, 0.24);
   --cv-node-hover: rgba(65, 86, 107, 0.45);
   --cv-wire: rgba(65, 86, 107, 0.42);
-  --cv-port: #5d6672;
-  --cv-label: #263341;
-  --kind-step: #376ea5;
-  --kind-gate: #3d7e5e;
-  --kind-warm: #846f45;
   --wf-drawer-shadow: -18px 0 40px rgba(28, 46, 65, 0.12);
   --wf-wait-shadow:
     inset 0 1px 0 #fff,
@@ -81,7 +72,6 @@ html[data-color-scheme="light"] body[data-new-layout] {
 }
 .wf-scope .mx-btn.primary:hover {
   border-color: var(--mx-blue);
-  filter: brightness(1.06);
 }
 .wf-scope .mx-btn:active:not(:disabled) {
   transform: translateY(0.5px);

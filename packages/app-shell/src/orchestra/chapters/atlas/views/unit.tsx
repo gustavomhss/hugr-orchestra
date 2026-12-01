@@ -172,14 +172,14 @@ function UnitPage(props: AtlasViewProps & { path: string }) {
         <Kpi
           label={language.t("orchestra.atlas.unit.kpi.facts")}
           value={num(here().length)}
-          foot={language.t("orchestra.atlas.unit.kpi.ratified", { count: here().filter((x) => props.model.governing(x)).length })}
+          foot={language.plural("orchestra.atlas.unit.kpi.ratified", here().filter((x) => props.model.governing(x)).length)}
         />
         <Kpi
           label={language.t("orchestra.atlas.unit.kpi.fresh")}
           value={language.t("orchestra.atlas.unit.kpi.percent", { value: percent(fresh(), here().length) })}
           foot={
             here().length - fresh()
-              ? language.t("orchestra.atlas.unit.kpi.changed", { count: here().length - fresh() })
+              ? language.plural("orchestra.atlas.unit.kpi.changed", here().length - fresh())
               : language.t("orchestra.atlas.unit.kpi.unchanged")
           }
           tone={here().length - fresh() ? "warn" : undefined}
@@ -313,7 +313,7 @@ function UnitPage(props: AtlasViewProps & { path: string }) {
           icon="graph"
           title={language.t("orchestra.atlas.unit.map")}
           purpose={language.t("orchestra.atlas.unit.map.purpose")}
-          summary={language.t("orchestra.atlas.unit.map.files", { count: props.model.fileGraph(path).files.length })}
+          summary={language.plural("orchestra.atlas.unit.map.files", props.model.fileGraph(path).files.length)}
         >
           <UnitMap model={props.model} path={path} />
         </Acc>

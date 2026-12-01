@@ -808,6 +808,15 @@ export const dict = {
   "prompt.loading": "Ładowanie promptu...",
   "terminal.loading": "Ładowanie terminala...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Wejście terminala",
+  "terminal.input.instructions":
+    "Tab i Shift+Tab są przekazywane do programu w terminalu. Naciśnij Ctrl+Shift+F6, aby opuścić wejście terminala i przenieść fokus na „Odczytaj wyjście”.",
+  "terminal.output.read": "Odczytaj wyjście",
+  "terminal.output.title": "Wyjście terminala",
+  "terminal.output.description":
+    "Kopia bieżącego ekranu terminala i dostępnej historii wyjścia, tylko do odczytu. Odśwież, aby uwzględnić nowsze dane wyjściowe.",
+  "terminal.output.refresh": "Odśwież wyjście",
+  "terminal.output.failed": "Nie udało się odczytać wyjścia terminala",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Zamknij terminal",
   "terminal.connectionLost.title": "Utracono połączenie",

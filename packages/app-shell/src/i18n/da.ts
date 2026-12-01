@@ -744,6 +744,15 @@ export const dict = {
   "prompt.loading": "Indlæser prompt...",
   "terminal.loading": "Indlæser terminal...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Terminalinput",
+  "terminal.input.instructions":
+    "Tab og Shift+Tab sendes til programmet i terminalen. Tryk på Ctrl+Shift+F6 for at forlade terminalinput og flytte fokus til »Læs output«.",
+  "terminal.output.read": "Læs output",
+  "terminal.output.title": "Terminaloutput",
+  "terminal.output.description":
+    "En skrivebeskyttet kopi af terminalens aktuelle skærm og tilgængelige tidligere output. Opdater for at medtage nyere output.",
+  "terminal.output.refresh": "Opdater output",
+  "terminal.output.failed": "Kunne ikke læse terminaloutput",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Luk terminal",
 

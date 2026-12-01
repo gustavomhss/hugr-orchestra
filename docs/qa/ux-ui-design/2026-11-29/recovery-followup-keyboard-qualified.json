@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-30T20:12:56.360490+00:00",
+  "result": "PASS_SCOPED_PRODUCTION_BROWSER_QUALIFICATION",
+  "repository": "gustavomhss/hugr-orchestra",
+  "run_id": 46502676579,
+  "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46502676579",
+  "run_attempt": 1,
+  "conclusion": "success",
+  "completed_at": "2026-11-30T20:11:00Z",
+  "summary": "All 12 accessibility cases passed once after synchronizing initial dialog focus before keyboard confirmation. Selection, runtime, stability and predecessor case identities match exactly; the earlier 87/88 run remains failed and unchanged.",
+  "identity": {
+    "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+    "source_tree": "80bc15ae364060abd60376a3fdfa3461c2ce621e",
+    "source_parent": "ace22a509c4d3066a3037b56683499a74165f620",
+    "ci_commit": "1656d991b22955726959858a4ae3f3736d86302c",
+    "ci_tree": "59e7a1408a6e9523482b1bec2932f8971dcdace6",
+    "ci_parent": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+    "ci_delta": [
+      {
+        "filename": ".ci-run.json",
+        "status": "added",
+        "sha": "1f1c415bca80ce523c3ceb4a18c089e85c7bb960"
+      }
+    ],
+    "source_delta": [
+      {
+        "filename": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+        "status": "modified",
+        "additions": 6,
+        "deletions": 1,
+        "sha": "a31ebe53cba85ffa42e3e2b2fc44ddaf4c4b0730"
+      }
+    ],
+    "source_file_manifest": {
+      "source_commit": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+      "source_file": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+      "source_bytes": 35467,
+      "source_sha256": "6babb62652870f7053e7725f40d4a0751c4fecf0be517a3e0fd4b67b41348f5c",
+      "expected_prior_cases": 12,
+      "expected_prior_cases_file": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/expected-predecessor-cases.json",
+      "expected_prior_cases_sha256": "40ed0696aa635910ce5953424d810c42357772f9bf3fa970e45f15705120efb7"
+    }
+  },
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "runner": "playwright",
+    "args": [
+      "e2e/regression/orchestra-accessibility.spec.ts"
+    ],
+    "config": "e2e/playwright.production.config.ts",
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    }
+  },
+  "normalized_request_matches": true,
+  "jobs": [
+    {
+      "id": 142144581377,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T20:07:31Z",
+      "completed_at": "2026-11-30T20:10:54Z",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46502676579/job/142144581377"
+    },
+    {
+      "id": 142146763937,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T20:10:56Z",
+      "completed_at": "2026-11-30T20:10:59Z",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46502676579/job/142146763937"
+    }
+  ],
+  "runtime": {
+    "selected_cases": 12,
+    "runtime_cases": 12,
+    "unique_ids": 12,
+    "selection_runtime_stability_predecessor_ids_equal": true,
+    "selected_files": [
+      "e2e/regression/orchestra-accessibility.spec.ts"
+    ],
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "retried_cases": 0,
+    "attempts": 12,
+    "all_attempts_retry_zero": true,
+    "workers": 1,
+    "actual_workers": 1,
+    "configured_retries": 0,
+    "repeat_each": 1,
+    "bundle": "production",
+    "stats": {
+      "startTime": "2026-11-30T20:08:52.722Z",
+      "duration": 116965.426,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "global_errors": [],
+    "stability": {
+      "schemaVersion": 1,
+      "result": "clean",
+      "admitted": true,
+      "executed": 12,
+      "skipped": 0,
+      "flaky": 0,
+      "retried": 0,
+      "attempts": 12,
+      "unapproved": [],
+      "sourceSha": "1656d991b22955726959858a4ae3f3736d86302c",
+      "runId": 46502676579,
+      "runAttempt": 1,
+      "shard": "local"
+    },
+    "case_manifest": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/case-identities.json",
+      "bytes": 4497,
+      "sha256": "6b7349da764ac3091f067342dd0928cd3341931a19543971691a936962827ae3"
+    }
+  },
+  "previous_failure": {
+    "run_id": 46498910490,
+    "conclusion": "failure",
+    "receipt_preserved_byte_exact": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-positive-qualification.json",
+      "bytes": 24114,
+      "sha256": "4f1a87e6cb62230b64390d9e2d0d027bf6cca8c570ce0215f442eb4ad07a302e"
+    },
+    "case_now_passed": {
+      "id": "7842c0c7cacc40c3bf48-b92390237b9d677ea50d",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "light: evidence card and its replay and prepare-PR dialogs return focus and meet contrast",
+      "line": 284,
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4224
+        }
+      ]
+    },
+    "comparison_limit": "The 12 cases are a subset of the prior 88-case run. Counts are not added across runs; the predecessor is not relabeled successful."
+  },
+  "repair": {
+    "kind": "test keyboard-readiness synchronization",
+    "production_changes": 0,
+    "details": "Wait for Cancel initial autofocus, Tab once, assert Add to draft focus, then Enter once. Original draft-content, settled callback, composer-focus and contrast assertions remain.",
+    "diagnosis": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard-repair-diagnosis.json",
+      "bytes": 4563,
+      "sha256": "9b767208c879da2338651d260c16b35b21395cd771be009c14128de48841e1a0"
+    },
+    "diagnostic_limit": "Cancel activation in the failed trace remains inference; the actual click target was not instrumented."
+  },
+  "artifact": {
+    "artifact_id": 15417534341,
+    "zip_path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/artifact-15417534341.zip",
+    "zip_bytes": 292117,
+    "zip_sha256": "8a95660e1453cfd04d37f6d7393ae45bcfcb134ae1d71433bb352ecbe85a5486",
+    "entries": 14,
+    "file_count": 14,
+    "safe_extraction": true
+  },
+  "artifact_manifest": {
+    "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/artifact-manifest.json",
+    "bytes": 3680,
+    "sha256": "8e01d91cca56e7e16dec8559e564321ff860a9d5aba97d8935ee9154a3c75c24"
+  },
+  "contrast": {
+    "reports": 8,
+    "targets": 152,
+    "all_at_or_above_required": true,
+    "minimum_margin": 0.23000000000000043,
+    "manifest": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/contrast-manifest.json",
+      "bytes": 3482,
+      "sha256": "b8885fb64d67d654681af44ac1b6577e388650e1d30bc1c30f4d66f7f73177f3"
+    },
+    "reports_including_light_evidence": [
+      {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/sidebar-light-contrast.json",
+        "bytes": 2902,
+        "sha256": "65df62d926e61c3e3ec4bf61349308be87baced61fcc127703fc138c285cd324",
+        "targets": 21,
+        "all_at_or_above_required": true,
+        "minimum_margin": 0.23000000000000043
+      },
+      {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-3d782-turns-it-and-meets-contrast-chromium/governance-light-contrast.json",
+        "bytes": 2343,
+        "sha256": "fbfc7639d95ae01b753812664333173733faa24158e5db67f6547f4ccfb9073a",
+        "targets": 17,
+        "all_at_or_above_required": true,
+        "minimum_margin": 6.0
+      },
+      {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-4399b-turns-it-and-meets-contrast-chromium/governance-dark-contrast.json",
+        "bytes": 2333,
+        "sha256": "70f26a4b16c764316dafa0fd98bd95b4846c2fc580eb57f49fa9e830858eccfa",
+        "targets": 17,
+        "all_at_or_above_required": true,
+        "minimum_margin": 3.710000000000001
+      },
+      {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-55762-reachable-and-meet-contrast-chromium/cockpit-light-contrast.json",
+        "bytes": 2753,
+        "sha256": "0e255057a748fb1bd1ae293902931d2511f108b53346767f63957166bec97f82",
+        "targets": 20,
+        "all_at_or_above_required": true,
+        "minimum_margin": 0.8300000000000001
+      },
+      {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/evidence-light-contrast.json",
+        "bytes": 2533,
+        "sha256": "0942b0f1d62fc86e9625332cd585452b2bbccbd85037290b68ec02080538d7af",
+        "targets": 18,
+        "all_at_or_above_required": true,
+        "minimum_margin": 0.41999999999999993
+      },
+      {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/sidebar-dark-contrast.json",
+        "bytes": 2900,
+        "sha256": "60c3ae6ab267bfc726109314a397101b87485d22cee2003f289a07fac04ddf0c",
+        "targets": 21,
+        "all_at_or_above_required": true,
+        "minimum_margin": 0.4400000000000004
+      },
+      {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-dd790-reachable-and-meet-contrast-chromium/cockpit-dark-contrast.json",
+        "bytes": 2748,
+        "sha256": "e4dc5c876e5314015d3de530beb3d80ddd088a30d83220f935d75c097b83e58e",
+        "targets": 20,
+        "all_at_or_above_required": true,
+        "minimum_margin": 0.33999999999999986
+      },
+      {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-e7793-urn-focus-and-meet-contrast-chromium/evidence-dark-contrast.json",
+        "bytes": 2522,
+        "sha256": "22b2df91e8afbdda23642778ea096f1c1a8cab1d22c9dcd216c8b94919d32978",
+        "targets": 18,
+        "all_at_or_above_required": true,
+        "minimum_margin": 0.4400000000000004
+      }
+    ]
+  },
+  "visual_evidence": {
+    "png_count": 0,
+    "video_count": 0,
+    "trace_count": 0,
+    "runtime_attachments": 0,
+    "note": "This successful spec writes computed contrast JSON and retains failure media only. The artifact has no new screenshots or traces. Do not present an old failure screenshot as this run visual approval."
+  },
+  "raw_evidence": [
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/api-final-run.json",
+      "bytes": 14129,
+      "sha256": "036fb4b43c2c424856d6a949e11c7f97ae943eb970067058582a4c27f011cd81"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/api-final-jobs.json",
+      "bytes": 11039,
+      "sha256": "d874cc4035bad63f2daf755ea34065c513c8c4f2e3f4c14f8339223f47939fdd"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/api-artifacts.json",
+      "bytes": 872,
+      "sha256": "e699350b73e1b67bf9088b136b6817d368b9e1b67f27dd880dea3d8c0ae17575"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/api-source.json",
+      "bytes": 1347,
+      "sha256": "4fe0f42fae3933a09e6b4f88b62fccb1f37b980d9455da46a6e818f76c91182a"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/api-ci.json",
+      "bytes": 1334,
+      "sha256": "e3301ca9e9a18b43c8d290cd101ea3803b3334468fe47267c28c0cd5cb640d83"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/api-ci-compare.json",
+      "bytes": 14108,
+      "sha256": "cfbc427b44fdb17ca9ae93bea0d1ac436030e7b750d094db3700031fde92c3d5"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/api-source-compare.json",
+      "bytes": 15416,
+      "sha256": "08ee66bd15c0a35136c5f2e4df677809cc252eb2e5ad7be205d6e2e59f214754"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/ci-request.json",
+      "bytes": 255,
+      "sha256": "e5aaff1c0927707887c69f775f145454de4a719af8592480c5e2079a41fc9157"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/job-142144581377.log",
+      "bytes": 104600,
+      "sha256": "9269b34d82152a517ed068894f2c04301cbe299357544545c6443c4a3425a441"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/job-142146763937.log",
+      "bytes": 2302,
+      "sha256": "1bd64431fa628c0900f1ac4bd781a6c148f86eee7687992e959e4a597789f002"
+    }
+  ],
+  "report_evidence": [
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/extracted/test-ci-evidence/playwright-selection.json",
+      "bytes": 9966,
+      "sha256": "45df77ad731cf4b52ab52b0ba6d500e963b94d892cfada7483fe34281514b00d"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/extracted/test-ci-evidence/playwright-runtime.json",
+      "bytes": 17580,
+      "sha256": "b76b7d9ba894604df53c301757a1201b469d1cb1a41fb8b89edc2331e9b860db"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/extracted/test-ci-evidence/request.json",
+      "bytes": 305,
+      "sha256": "06b9a4289a7f8f49a57b100974ceb5a13f8c25db003aaf37613ca03b0458f4bc"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-keyboard/extracted/packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 3936,
+      "sha256": "b6e803150b71c7e24db46d68a65c72be838fb20cb0674654c800b2553141fe74"
+    }
+  ],
+  "limits": [
+    "No local repository tests, reruns, source edits, stage, commit, push or PR mutations were performed during this qualification.",
+    "This is a successful 12-case scoped Chromium production run, not a completed renewed full matrix or merge authorization.",
+    "Browser keyboard/focus and computed contrast evidence does not establish native screen-reader, IME, touch or desktop OS accessibility behavior.",
+    "No new human visual PASS is claimed; no screenshots were produced in this successful run.",
+    "Raw logs are preserved outside the checkout with exact UTF-8 byte hashes; the receipt uses references, not inline log copies."
+  ]
+}

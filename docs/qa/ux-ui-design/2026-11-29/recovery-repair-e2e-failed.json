@@ -1,0 +1,4374 @@
+{
+  "schemaVersion": 1,
+  "qualifiedAt": "2026-11-30T18:30:12.027967+00:00",
+  "outcome": "failure",
+  "scope": "Two complete Playwright specs on the production web bundle; Chromium on ubuntu-24.04. This is a failed corrective run, not a green product qualification.",
+  "repository": "gustavomhss/hugr-orchestra",
+  "run": {
+    "id": 46483007202,
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483007202",
+    "head_sha": "405f92839e0ccd3b773c21d2439008c370a50032",
+    "head_branch": "ci-run-linux-xinelo-e2efix-405f928",
+    "event": "push",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-30T18:19:23Z",
+    "run_started_at": "2026-11-30T18:19:23Z",
+    "updated_at": "2026-11-30T18:25:46Z"
+  },
+  "jobs": [
+    {
+      "id": 142075061214,
+      "name": "test (ubuntu-24.04)",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483007202/job/142075061214",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-11-30T18:19:26Z",
+      "completed_at": "2026-11-30T18:24:27Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T18:19:26Z",
+          "completed_at": "2026-11-30T18:19:28Z"
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T18:19:28Z",
+          "completed_at": "2026-11-30T18:19:36Z"
+        },
+        {
+          "name": "Assert Linux ARM64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3,
+          "started_at": "2026-11-30T18:19:36Z",
+          "completed_at": "2026-11-30T18:19:36Z"
+        },
+        {
+          "name": "Assert macOS arm64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-11-30T18:19:36Z",
+          "completed_at": "2026-11-30T18:19:36Z"
+        },
+        {
+          "name": "Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-30T18:19:36Z",
+          "completed_at": "2026-11-30T18:19:40Z"
+        },
+        {
+          "name": "Read request",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-30T18:19:40Z",
+          "completed_at": "2026-11-30T18:19:41Z"
+        },
+        {
+          "name": "Setup Java for the ORT evaluator fixture",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-11-30T18:19:41Z",
+          "completed_at": "2026-11-30T18:19:41Z"
+        },
+        {
+          "name": "Fetch source history for Script fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-30T18:19:41Z",
+          "completed_at": "2026-11-30T18:19:41Z"
+        },
+        {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-30T18:19:41Z",
+          "completed_at": "2026-11-30T18:20:21Z"
+        },
+        {
+          "name": "ripgrep",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-30T18:20:21Z",
+          "completed_at": "2026-11-30T18:20:21Z"
+        },
+        {
+          "name": "Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-30T18:20:21Z",
+          "completed_at": "2026-11-30T18:20:22Z"
+        },
+        {
+          "name": "Install Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-30T18:20:22Z",
+          "completed_at": "2026-11-30T18:20:50Z"
+        },
+        {
+          "name": "Linux sandbox dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-30T18:20:50Z",
+          "completed_at": "2026-11-30T18:20:55Z"
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-11-30T18:20:55Z",
+          "completed_at": "2026-11-30T18:20:55Z"
+        },
+        {
+          "name": "Install Python test dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-11-30T18:20:55Z",
+          "completed_at": "2026-11-30T18:20:55Z"
+        },
+        {
+          "name": "Configure git identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-30T18:20:55Z",
+          "completed_at": "2026-11-30T18:20:55Z"
+        },
+        {
+          "name": "Export requested environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-30T18:20:55Z",
+          "completed_at": "2026-11-30T18:20:55Z"
+        },
+        {
+          "name": "omni binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-30T18:20:55Z",
+          "completed_at": "2026-11-30T18:20:56Z"
+        },
+        {
+          "name": "Rust toolchain (rust-toolchain.toml)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19,
+          "started_at": "2026-11-30T18:20:56Z",
+          "completed_at": "2026-11-30T18:20:56Z"
+        },
+        {
+          "name": "Omni control nonce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-11-30T18:20:56Z",
+          "completed_at": "2026-11-30T18:20:56Z"
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 21,
+          "started_at": "2026-11-30T18:20:56Z",
+          "completed_at": "2026-11-30T18:24:23Z"
+        },
+        {
+          "name": "Upload Client generation qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 22,
+          "started_at": "2026-11-30T18:24:23Z",
+          "completed_at": "2026-11-30T18:24:23Z"
+        },
+        {
+          "name": "Upload Atlas boundary qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 23,
+          "started_at": "2026-11-30T18:24:23Z",
+          "completed_at": "2026-11-30T18:24:23Z"
+        },
+        {
+          "name": "Upload configuration schema qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24,
+          "started_at": "2026-11-30T18:24:23Z",
+          "completed_at": "2026-11-30T18:24:23Z"
+        },
+        {
+          "name": "Upload Lean dashboard previews (extension)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25,
+          "started_at": "2026-11-30T18:24:23Z",
+          "completed_at": "2026-11-30T18:24:23Z"
+        },
+        {
+          "name": "Upload Playwright evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-11-30T18:24:23Z",
+          "completed_at": "2026-11-30T18:24:25Z"
+        },
+        {
+          "name": "Post Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 49,
+          "started_at": "2026-11-30T18:24:25Z",
+          "completed_at": "2026-11-30T18:24:25Z"
+        },
+        {
+          "name": "Post Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 50,
+          "started_at": "2026-11-30T18:24:25Z",
+          "completed_at": "2026-11-30T18:24:25Z"
+        },
+        {
+          "name": "Post Setup request validator Node",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 51,
+          "started_at": "2026-11-30T18:24:25Z",
+          "completed_at": "2026-11-30T18:24:25Z"
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52,
+          "started_at": "2026-11-30T18:24:25Z",
+          "completed_at": "2026-11-30T18:24:26Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 53,
+          "started_at": "2026-11-30T18:24:26Z",
+          "completed_at": "2026-11-30T18:24:26Z"
+        }
+      ]
+    },
+    {
+      "id": 142078337914,
+      "name": "cleanup",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483007202/job/142078337914",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T18:25:42Z",
+      "completed_at": "2026-11-30T18:25:45Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T18:25:42Z",
+          "completed_at": "2026-11-30T18:25:42Z"
+        },
+        {
+          "name": "Delete the snapshot branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T18:25:42Z",
+          "completed_at": "2026-11-30T18:25:43Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-30T18:25:43Z",
+          "completed_at": "2026-11-30T18:25:43Z"
+        }
+      ]
+    }
+  ],
+  "identity": {
+    "productCommit": "c4e1ffc11206ce9d8255e12549faecb4cb2a817f",
+    "productTree": "ec857f83736d2c0a80818b161f58ccb052fd81f7",
+    "ciCommit": "405f92839e0ccd3b773c21d2439008c370a50032",
+    "ciTree": "c87ba589dc1781dd9b162964f2fc9060a4297c8f",
+    "ciParents": [
+      "c4e1ffc11206ce9d8255e12549faecb4cb2a817f"
+    ],
+    "ciDiffOnly": [
+      {
+        "path": ".ci-run.json",
+        "status": "added",
+        "blob": "91dd6fd6512dc9793c6d8b68a507f1d605020323"
+      }
+    ],
+    "ahead": 1,
+    "behind": 0,
+    "proof": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/api-evidence.json",
+      "bytes": 43351,
+      "sha256": "0ffdd7fd8ad503984412e4c6fbac8ad87ddce640e4bef58c88d0903c1f52a665"
+    }
+  },
+  "request": {
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "runner": "playwright",
+      "args": [
+        "e2e/regression/orchestra-accessibility.spec.ts",
+        "e2e/orchestra/visual-finish.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "sha": "405f92839e0ccd3b773c21d2439008c370a50032"
+  },
+  "selection": {
+    "files": [
+      "orchestra/visual-finish.spec.ts",
+      "regression/orchestra-accessibility.spec.ts"
+    ],
+    "count": 39,
+    "runtimeMatchesSelectedTestIds": true,
+    "perFile": {
+      "orchestra/visual-finish.spec.ts": {
+        "expected": 27
+      },
+      "regression/orchestra-accessibility.spec.ts": {
+        "unexpected": 2,
+        "expected": 10
+      }
+    }
+  },
+  "runtime": {
+    "stats": {
+      "startTime": "2026-11-30T18:20:59.416Z",
+      "duration": 203285.981,
+      "expected": 37,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0
+    },
+    "workers": 1,
+    "actualWorkers": 1,
+    "version": "1.59.1",
+    "bundle": "production",
+    "projects": [
+      {
+        "name": "chromium",
+        "retries": 0,
+        "repeatEach": 1
+      }
+    ],
+    "attempts": 39,
+    "nonzeroRetries": 0,
+    "globalErrors": []
+  },
+  "failures": [
+    {
+      "id": "7842c0c7cacc40c3bf48-89262627a37e09464d4e",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "dark: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast",
+      "line": 39,
+      "column": 3,
+      "ok": false,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "unexpected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "failed",
+          "duration": 4632,
+          "error": {
+            "message": "Error: page.evaluate: Error: No visible text under WIP mark ([data-component=\"orchestra-sidebar\"] [data-slot=\"orchestra-nav-wip\"])\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30",
+            "stack": "Error: page.evaluate: Error: No visible text under WIP mark ([data-component=\"orchestra-sidebar\"] [data-slot=\"orchestra-nav-wip\"])\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureContrast (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/utils/a11y.ts:267:15)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts:54:27",
+            "location": {
+              "file": "eval at evaluate (:302:30), <anonymous>",
+              "column": 38,
+              "line": 371
+            }
+          },
+          "errors": [
+            {
+              "location": {
+                "file": "eval at evaluate (:302:30), <anonymous>",
+                "column": 38,
+                "line": 371
+              },
+              "message": "Error: page.evaluate: Error: No visible text under WIP mark ([data-component=\"orchestra-sidebar\"] [data-slot=\"orchestra-nav-wip\"])\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureContrast (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/utils/a11y.ts:267:15)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts:54:27"
+            }
+          ],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:23:25.601Z",
+          "annotations": [],
+          "errorLocation": {
+            "file": "eval at evaluate (:302:30), <anonymous>",
+            "column": 38,
+            "line": 371
+          },
+          "attachments": [
+            {
+              "name": "screenshot",
+              "contentType": "image/png",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+                "bytes": 459020,
+                "sha256": "abbfe8a4ba699b38299fb2248019f63f7adc8b93a11ad72599ea2ffadfed8385"
+              }
+            },
+            {
+              "name": "video",
+              "contentType": "video/webm",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/video.webm",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/video.webm",
+                "bytes": 180852,
+                "sha256": "83f3fe35e18ab83dcea06f79d58a7eb3cbb479c777c3f4006bad8aa463f0da84"
+              }
+            },
+            {
+              "name": "error-context",
+              "contentType": "text/markdown",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/error-context.md",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/error-context.md",
+                "bytes": 8798,
+                "sha256": "a9c98d39f0229b5f6037fe74322cee18e9e5b12f5ee90e57494851323bc6915c"
+              }
+            },
+            {
+              "name": "trace",
+              "contentType": "application/zip",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/trace.zip",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/trace.zip",
+                "bytes": 2367026,
+                "sha256": "920810e17b5e3b137a6893bdeb5a49b64bde6e0e594b4c373fe1fb71c1da3082"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-028c22223bc5e2915629",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "light: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast",
+      "line": 39,
+      "column": 3,
+      "ok": false,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "unexpected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 1,
+          "parallelIndex": 0,
+          "status": "failed",
+          "duration": 5085,
+          "error": {
+            "message": "Error: page.evaluate: Error: No visible text under WIP mark ([data-component=\"orchestra-sidebar\"] [data-slot=\"orchestra-nav-wip\"])\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30",
+            "stack": "Error: page.evaluate: Error: No visible text under WIP mark ([data-component=\"orchestra-sidebar\"] [data-slot=\"orchestra-nav-wip\"])\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureContrast (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/utils/a11y.ts:267:15)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts:54:27",
+            "location": {
+              "file": "eval at evaluate (:302:30), <anonymous>",
+              "column": 38,
+              "line": 371
+            }
+          },
+          "errors": [
+            {
+              "location": {
+                "file": "eval at evaluate (:302:30), <anonymous>",
+                "column": 38,
+                "line": 371
+              },
+              "message": "Error: page.evaluate: Error: No visible text under WIP mark ([data-component=\"orchestra-sidebar\"] [data-slot=\"orchestra-nav-wip\"])\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureContrast (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/utils/a11y.ts:267:15)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts:54:27"
+            }
+          ],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:23:31.444Z",
+          "annotations": [],
+          "errorLocation": {
+            "file": "eval at evaluate (:302:30), <anonymous>",
+            "column": 38,
+            "line": 371
+          },
+          "attachments": [
+            {
+              "name": "screenshot",
+              "contentType": "image/png",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+                "bytes": 584249,
+                "sha256": "533b5e62afdce7ce799b4e342cd21dd7c209cf1b5ec9b9be42f97a8977cec4f4"
+              }
+            },
+            {
+              "name": "video",
+              "contentType": "video/webm",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/video.webm",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/video.webm",
+                "bytes": 193876,
+                "sha256": "daa00dad34b69e128497cb0eeb898a26d6e03d7c75bd0530a783171336926e7b"
+              }
+            },
+            {
+              "name": "error-context",
+              "contentType": "text/markdown",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/error-context.md",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/error-context.md",
+                "bytes": 8798,
+                "sha256": "b83d2eefe0cdba06f9d107050a5c20ef52eeac3067eaada4f643920b806d8d85"
+              }
+            },
+            {
+              "name": "trace",
+              "contentType": "application/zip",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/trace.zip",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/trace.zip",
+                "bytes": 2625291,
+                "sha256": "a4b70ae8050a7dbbfd49c3d505c91068a5efa042f3b8a7a1a53adaddaa04c382"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "075ae1c04b70d39ee1df-19621964ee0da56e2b8d",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Atlas selected controls keep readable ink in dark",
+      "line": 152,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 5044,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:21:39.583Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "atlas-dark-read",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 568084,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-dark-read.png",
+                "bytes": 426061,
+                "sha256": "d146c18e8220e900e842e8e89089165d61af2d3f6f495ab000d956836a8848e0"
+              }
+            },
+            {
+              "name": "atlas-dark-read-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 412,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-dark-read-computed.json",
+                "bytes": 308,
+                "sha256": "c5ac41406214f66199654fedd0465b6f7a457f716b450561cd29821f4e9235c4"
+              }
+            },
+            {
+              "name": "atlas-dark-follow-fact",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 543136,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-dark-follow-fact.png",
+                "bytes": 407350,
+                "sha256": "7a61f0bcd5276d79bc495b9f7b3008b58fddda961aeb264b83f9416bd048bfd8"
+              }
+            },
+            {
+              "name": "atlas-dark-briefing",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 567228,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-dark-briefing.png",
+                "bytes": 425420,
+                "sha256": "cd2c34f184e9c35701204a5774fb62f8a98a524ce3da8a2b1a9e131b8caa2350"
+              }
+            },
+            {
+              "name": "atlas-dark-briefing-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 168,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-dark-briefing-computed.json",
+                "bytes": 125,
+                "sha256": "312ae0475b89b1ec70b55b7c2d353521e93039133eb01fa03507335e047b4364"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-9057594fe734273a16c4",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Atlas selected controls keep readable ink in light",
+      "line": 152,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 5226,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:21:44.833Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "atlas-light-read",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 627880,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-light-read.png",
+                "bytes": 470909,
+                "sha256": "ed2747ca42720cc5e8e6d4d5c1b88e5c1b31d5acea22135eb84b071806e6f2ab"
+              }
+            },
+            {
+              "name": "atlas-light-read-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 416,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-light-read-computed.json",
+                "bytes": 310,
+                "sha256": "e1be8f4331f48ba24d96ca1be522499391b11cb5bf88ef70913cc8aef13d39ad"
+              }
+            },
+            {
+              "name": "atlas-light-follow-fact",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 595492,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-light-follow-fact.png",
+                "bytes": 446619,
+                "sha256": "cbda090c4dcbca4279e3a2904148cabc8a16b325845cf64976a8e1ca488b1a74"
+              }
+            },
+            {
+              "name": "atlas-light-briefing",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 605676,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-light-briefing.png",
+                "bytes": 454256,
+                "sha256": "e940489c9b871390c0a0e90814e0c710e877b1392fb097bae7f6e53603a27724"
+              }
+            },
+            {
+              "name": "atlas-light-briefing-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 164,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-light-briefing-computed.json",
+                "bytes": 122,
+                "sha256": "08944acfe9ac07d79e468ffd4bafeabb0bc88ffc3646c562f03096639d19e806"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-faae355b8203fcfe26ce",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Atlas selected controls keep readable ink in gruvbox",
+      "line": 152,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 4598,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:21:50.069Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "atlas-gruvbox-read",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 566464,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-gruvbox-read.png",
+                "bytes": 424846,
+                "sha256": "06246262d0cb5bebf92e9e491e27c67ec38d50341efd17ea559ecfc5f675160e"
+              }
+            },
+            {
+              "name": "atlas-gruvbox-read-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 412,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-gruvbox-read-computed.json",
+                "bytes": 308,
+                "sha256": "973a986c0b8568cf237546a1375592c3caeacd1ad81c7bcc93bb3a4610bfc743"
+              }
+            },
+            {
+              "name": "atlas-gruvbox-follow-fact",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 542692,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-gruvbox-follow-fact.png",
+                "bytes": 407017,
+                "sha256": "1a95b5ff6d7909e00ce7692095b938b63908d4c7ed448196ee0e1338bdf5330e"
+              }
+            },
+            {
+              "name": "atlas-gruvbox-briefing",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 564608,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-gruvbox-briefing.png",
+                "bytes": 423456,
+                "sha256": "6178367021e507e8bd484a3e787c889e31b1c842a03985a735dc3f16ac7b3f44"
+              }
+            },
+            {
+              "name": "atlas-gruvbox-briefing-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 168,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-gruvbox-briefing-computed.json",
+                "bytes": 125,
+                "sha256": "1bae70b32d96018f6853abc356a43de4843886fb1e1796a497d57427e1c272fa"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-f90abd9e1a02b7c5d6e1",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Atlas selected controls keep readable ink in nord",
+      "line": 152,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 4777,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:21:54.675Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "atlas-nord-read",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 565272,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-nord-read.png",
+                "bytes": 423954,
+                "sha256": "1b1bd763186b18dedaf2d7f77e7a2817b87eda356d47ecd44ca19c4ce103d294"
+              }
+            },
+            {
+              "name": "atlas-nord-read-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 412,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-nord-read-computed.json",
+                "bytes": 308,
+                "sha256": "0ae56b396c89dc974ec3443a20aab563da0ff51c8f7b3da83e45b7acc531c581"
+              }
+            },
+            {
+              "name": "atlas-nord-follow-fact",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 540852,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-nord-follow-fact.png",
+                "bytes": 405638,
+                "sha256": "877a00c2d7957f9b70da31e42194cf3772d2e6986b3966866ee3267a41a71692"
+              }
+            },
+            {
+              "name": "atlas-nord-briefing",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 563864,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-nord-briefing.png",
+                "bytes": 422897,
+                "sha256": "39307ee5037bf6d80154cb0098fb1605bbe1228ba432d1caa98748b28bfb6ebd"
+              }
+            },
+            {
+              "name": "atlas-nord-briefing-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 168,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-nord-briefing-computed.json",
+                "bytes": 125,
+                "sha256": "8923214e2e2ad3f53f087dad4c8e458a337be95a9f502693a908c4b4ffdac255"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-72f2198794b5ee36eb95",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Atlas selected controls keep readable ink in amoled",
+      "line": 152,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 4517,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:21:59.461Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "atlas-amoled-read",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 202436,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-amoled-read.png",
+                "bytes": 151825,
+                "sha256": "3913c9f7421d9e7dee11fd145dabe6157950d04185e7648aceecdb4021b532af"
+              }
+            },
+            {
+              "name": "atlas-amoled-read-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 412,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-amoled-read-computed.json",
+                "bytes": 308,
+                "sha256": "886c93e3c66979cd76bb3bb58eedf725d1ab51a84d9f52dbc2456de54de70e98"
+              }
+            },
+            {
+              "name": "atlas-amoled-follow-fact",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 191732,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-amoled-follow-fact.png",
+                "bytes": 143799,
+                "sha256": "0f1e8f7993ff29c8ea30cf61124d6de402356e917e57fcb0fe81fccb475b07c2"
+              }
+            },
+            {
+              "name": "atlas-amoled-briefing",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 214012,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-amoled-briefing.png",
+                "bytes": 160507,
+                "sha256": "b4a2a22712399fc8d4b16840cd09bbb3cf5a7a9d5e98fc8475170517775a1729"
+              }
+            },
+            {
+              "name": "atlas-amoled-briefing-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 168,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-amoled-briefing-computed.json",
+                "bytes": 125,
+                "sha256": "d566c8b094c180d04972b3a09c138d7fe914de263fd4684c0b9d9cc5e41ecdde"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-fa73fcd2e2bef8587333",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Atlas selected controls keep readable ink in graphite",
+      "line": 152,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 4509,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:03.986Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "atlas-graphite-read",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 555892,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-graphite-read.png",
+                "bytes": 416917,
+                "sha256": "96490d950009ab1cca37105cf748401b3efd5ab5b06b23502c31e4f2aaebe12f"
+              }
+            },
+            {
+              "name": "atlas-graphite-read-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 408,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-graphite-read-computed.json",
+                "bytes": 306,
+                "sha256": "23a1ff6a6ad63e22e7430677dbbf2a45819cd31df0121ef7dd9c64d87b6283eb"
+              }
+            },
+            {
+              "name": "atlas-graphite-follow-fact",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 530472,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-graphite-follow-fact.png",
+                "bytes": 397852,
+                "sha256": "2d577f5a96d407a420ac470bf75f3ad06065db8150f26bcc3b3eafc4527a7c34"
+              }
+            },
+            {
+              "name": "atlas-graphite-briefing",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 544572,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-graphite-briefing.png",
+                "bytes": 408428,
+                "sha256": "48d0915d75c9cce5e959c980d1617ab75f9241fbc5c09d010edde3af42c97718"
+              }
+            },
+            {
+              "name": "atlas-graphite-briefing-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 168,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-graphite-briefing-computed.json",
+                "bytes": 125,
+                "sha256": "017e09fb4f7712537c2e8ab27c9706ad4a481cb54a13894d20030f548e191610"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-ba4020ae6dcdc57b29c0",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Atlas selected controls keep readable ink in github",
+      "line": 152,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 4808,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:08.504Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "atlas-github-read",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 524804,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-github-read.png",
+                "bytes": 393603,
+                "sha256": "7578f4df1e2079d4f5fa5ce81c27840e942ec5d6a6d13d8620b7f2474da2b0ff"
+              }
+            },
+            {
+              "name": "atlas-github-read-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 412,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-github-read-computed.json",
+                "bytes": 308,
+                "sha256": "701e76c467bc789c8dbcc43582b5b7d7ce8616e01e7da771a6a275fd7c069e11"
+              }
+            },
+            {
+              "name": "atlas-github-follow-fact",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 493500,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-github-follow-fact.png",
+                "bytes": 370123,
+                "sha256": "ca4cf60c1e10caa127110c9619eec73a09b465a8fdc8676fbf704ff97627544f"
+              }
+            },
+            {
+              "name": "atlas-github-briefing",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 507684,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-github-briefing.png",
+                "bytes": 380761,
+                "sha256": "76565a5890137c78c5dad14bfd1d0558289639a3b345d525d0d0b2fae83cd444"
+              }
+            },
+            {
+              "name": "atlas-github-briefing-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 164,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-github-briefing-computed.json",
+                "bytes": 122,
+                "sha256": "79ac13e4740d585d7d798d14d0486414356dc689b1916683e19dc41686a58c18"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-c66394ffe86fe540ed09",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "primary action and modal text hold AA on GitHub",
+      "line": 218,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 5080,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:13.319Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "primary-github-modal-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 3296,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-github-modal-computed.json",
+                "bytes": 2470,
+                "sha256": "e2161dcc9ded32a9ea555725cc1b9eb5a248a2b4de785abd81e23d32cbf2b384"
+              }
+            },
+            {
+              "name": "primary-github",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 368500,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-github.png",
+                "bytes": 276374,
+                "sha256": "3a5b4db771a8608a6556e7069d6db3b0d40a1e66e02141862342543522803e52"
+              }
+            },
+            {
+              "name": "primary-github-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-github-computed.json",
+                "bytes": 146,
+                "sha256": "9a61eaeaf745ff9aee192b8b48fa4b39ec675024a04a16a67ef5e834bd661297"
+              }
+            },
+            {
+              "name": "primary-github-hover",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 368500,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-github-hover.png",
+                "bytes": 276374,
+                "sha256": "3a5b4db771a8608a6556e7069d6db3b0d40a1e66e02141862342543522803e52"
+              }
+            },
+            {
+              "name": "primary-github-hover-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-github-hover-computed.json",
+                "bytes": 146,
+                "sha256": "9a61eaeaf745ff9aee192b8b48fa4b39ec675024a04a16a67ef5e834bd661297"
+              }
+            },
+            {
+              "name": "primary-github-pressed",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 368252,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-github-pressed.png",
+                "bytes": 276189,
+                "sha256": "b14c91fd157216139bc7738279376e06ad7cb2eb442be16c011c24023af061b3"
+              }
+            },
+            {
+              "name": "primary-github-pressed-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-github-pressed-computed.json",
+                "bytes": 146,
+                "sha256": "9a61eaeaf745ff9aee192b8b48fa4b39ec675024a04a16a67ef5e834bd661297"
+              }
+            },
+            {
+              "name": "primary-github-focus",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 369364,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-github-focus.png",
+                "bytes": 277021,
+                "sha256": "9a6518321061dbc4dacc7a42caa095017fa71657dc52e6621906e79ea83d20e0"
+              }
+            },
+            {
+              "name": "primary-github-focus-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-github-focus-computed.json",
+                "bytes": 146,
+                "sha256": "9a61eaeaf745ff9aee192b8b48fa4b39ec675024a04a16a67ef5e834bd661297"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-ba6c901e16a3d516715a",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "primary action and modal text hold AA on Nord",
+      "line": 218,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 4451,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:18.407Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "primary-nord-modal-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 4028,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-nord-modal-computed.json",
+                "bytes": 3019,
+                "sha256": "088caa5ab50fb604840630ec491b050e60a2aa37649a5e4524a88c275a6f254c"
+              }
+            },
+            {
+              "name": "primary-nord",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 257428,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-nord.png",
+                "bytes": 193069,
+                "sha256": "8766cf275db9b30e95ce50ca43c9bb8b59d9c4d23d5cdc660b4133194d210140"
+              }
+            },
+            {
+              "name": "primary-nord-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-nord-computed.json",
+                "bytes": 145,
+                "sha256": "920087af3c25522a7547348ee8a0aa7b6a5b9f7e478ad56078c29ec6935f03e7"
+              }
+            },
+            {
+              "name": "primary-nord-hover",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 257428,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-nord-hover.png",
+                "bytes": 193069,
+                "sha256": "8766cf275db9b30e95ce50ca43c9bb8b59d9c4d23d5cdc660b4133194d210140"
+              }
+            },
+            {
+              "name": "primary-nord-hover-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-nord-hover-computed.json",
+                "bytes": 145,
+                "sha256": "920087af3c25522a7547348ee8a0aa7b6a5b9f7e478ad56078c29ec6935f03e7"
+              }
+            },
+            {
+              "name": "primary-nord-pressed",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 257312,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-nord-pressed.png",
+                "bytes": 192983,
+                "sha256": "591925fc6f3a008ea617714b2d28392761a8f37b48d55b6f366f6b555fc7f0da"
+              }
+            },
+            {
+              "name": "primary-nord-pressed-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-nord-pressed-computed.json",
+                "bytes": 145,
+                "sha256": "920087af3c25522a7547348ee8a0aa7b6a5b9f7e478ad56078c29ec6935f03e7"
+              }
+            },
+            {
+              "name": "primary-nord-focus",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 258452,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-nord-focus.png",
+                "bytes": 193837,
+                "sha256": "5c42aee73eae13dfaf4c9798c79aa13fd10ddd2668f3f32f99e93be441391fd2"
+              }
+            },
+            {
+              "name": "primary-nord-focus-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-nord-focus-computed.json",
+                "bytes": 145,
+                "sha256": "920087af3c25522a7547348ee8a0aa7b6a5b9f7e478ad56078c29ec6935f03e7"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-38219d68ecacfa2a84c1",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "primary action and modal text hold AA on Light",
+      "line": 218,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 4787,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:22.867Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "primary-light-modal-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 3992,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-light-modal-computed.json",
+                "bytes": 2994,
+                "sha256": "0619c2ba70207e75eb44ba5d4eb9786bc2ec4a0d3eda6b188648699941317bb8"
+              }
+            },
+            {
+              "name": "primary-light",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 377244,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-light.png",
+                "bytes": 282933,
+                "sha256": "0a9ade0a0efa77fcbd257737f8c897a51f7a8cf76712cf9d7e170dcb61fff6c4"
+              }
+            },
+            {
+              "name": "primary-light-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-light-computed.json",
+                "bytes": 147,
+                "sha256": "2fc6312e51c269f458355cee96dc34edf57af20727eecc25cf28dee476650770"
+              }
+            },
+            {
+              "name": "primary-light-hover",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 377244,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-light-hover.png",
+                "bytes": 282933,
+                "sha256": "0a9ade0a0efa77fcbd257737f8c897a51f7a8cf76712cf9d7e170dcb61fff6c4"
+              }
+            },
+            {
+              "name": "primary-light-hover-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-light-hover-computed.json",
+                "bytes": 147,
+                "sha256": "2fc6312e51c269f458355cee96dc34edf57af20727eecc25cf28dee476650770"
+              }
+            },
+            {
+              "name": "primary-light-pressed",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 377144,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-light-pressed.png",
+                "bytes": 282858,
+                "sha256": "389609206ccc18bc160f164dbc421f0616a4e9692e9460dfc128b98d263b7f28"
+              }
+            },
+            {
+              "name": "primary-light-pressed-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-light-pressed-computed.json",
+                "bytes": 147,
+                "sha256": "2fc6312e51c269f458355cee96dc34edf57af20727eecc25cf28dee476650770"
+              }
+            },
+            {
+              "name": "primary-light-focus",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 378336,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-light-focus.png",
+                "bytes": 283751,
+                "sha256": "da8b50b14ee5c6c7b50cad82604e762f2fdaf10a2f1c8352428c4469fa7375c1"
+              }
+            },
+            {
+              "name": "primary-light-focus-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-light-focus-computed.json",
+                "bytes": 147,
+                "sha256": "2fc6312e51c269f458355cee96dc34edf57af20727eecc25cf28dee476650770"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-877370dd5280503c7580",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "primary action and modal text hold AA on Dark",
+      "line": 218,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 4307,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:27.662Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "primary-dark-modal-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 4040,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-dark-modal-computed.json",
+                "bytes": 3029,
+                "sha256": "9b793404fd7c4680facb2d04255510000b5dc5a06391fa1f121a427f5b30da6e"
+              }
+            },
+            {
+              "name": "primary-dark",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 254484,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-dark.png",
+                "bytes": 190862,
+                "sha256": "69f9f7f79199dbe21f0b4003d216f94935c4ccc01675355e9b97f2fd90c1dda4"
+              }
+            },
+            {
+              "name": "primary-dark-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-dark-computed.json",
+                "bytes": 147,
+                "sha256": "2fc6312e51c269f458355cee96dc34edf57af20727eecc25cf28dee476650770"
+              }
+            },
+            {
+              "name": "primary-dark-hover",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 254484,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-dark-hover.png",
+                "bytes": 190862,
+                "sha256": "69f9f7f79199dbe21f0b4003d216f94935c4ccc01675355e9b97f2fd90c1dda4"
+              }
+            },
+            {
+              "name": "primary-dark-hover-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-dark-hover-computed.json",
+                "bytes": 147,
+                "sha256": "2fc6312e51c269f458355cee96dc34edf57af20727eecc25cf28dee476650770"
+              }
+            },
+            {
+              "name": "primary-dark-pressed",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 254340,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-dark-pressed.png",
+                "bytes": 190755,
+                "sha256": "b743e1503876b3bd87f48ae12f61555f31e201675b9b668f616b8d6b29d9d354"
+              }
+            },
+            {
+              "name": "primary-dark-pressed-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-dark-pressed-computed.json",
+                "bytes": 147,
+                "sha256": "2fc6312e51c269f458355cee96dc34edf57af20727eecc25cf28dee476650770"
+              }
+            },
+            {
+              "name": "primary-dark-focus",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 255544,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-dark-focus.png",
+                "bytes": 191658,
+                "sha256": "4a1a11a784d11ddecb2b83fb9d2728c0b09a08abdd385d280a66ba0200791274"
+              }
+            },
+            {
+              "name": "primary-dark-focus-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-dark-focus-computed.json",
+                "bytes": 147,
+                "sha256": "2fc6312e51c269f458355cee96dc34edf57af20727eecc25cf28dee476650770"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-5342b2c8c76c04caf9e3",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "primary action and modal text hold AA on Gruvbox",
+      "line": 218,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 4299,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:31.977Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "primary-gruvbox-modal-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 4036,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-gruvbox-modal-computed.json",
+                "bytes": 3025,
+                "sha256": "086e57d1281da000e3836a230619a0e7c136a7967c7457b23bec68a33a6ab6cf"
+              }
+            },
+            {
+              "name": "primary-gruvbox",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 243920,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-gruvbox.png",
+                "bytes": 182938,
+                "sha256": "5f1034eca56264aee7a64139c110a99fe9f925d130e79424235c88afad38b426"
+              }
+            },
+            {
+              "name": "primary-gruvbox-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-gruvbox-computed.json",
+                "bytes": 145,
+                "sha256": "5b34984d05f4b8dbb1213bb850f02bc14af16409234807bdeb0e228a98a2e6a8"
+              }
+            },
+            {
+              "name": "primary-gruvbox-hover",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 243920,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-gruvbox-hover.png",
+                "bytes": 182938,
+                "sha256": "5f1034eca56264aee7a64139c110a99fe9f925d130e79424235c88afad38b426"
+              }
+            },
+            {
+              "name": "primary-gruvbox-hover-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-gruvbox-hover-computed.json",
+                "bytes": 145,
+                "sha256": "5b34984d05f4b8dbb1213bb850f02bc14af16409234807bdeb0e228a98a2e6a8"
+              }
+            },
+            {
+              "name": "primary-gruvbox-pressed",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 243852,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-gruvbox-pressed.png",
+                "bytes": 182887,
+                "sha256": "4dcfdc66a42bf0415e5dda68be10567d86a76247353f528a956be174b1dbb5e1"
+              }
+            },
+            {
+              "name": "primary-gruvbox-pressed-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-gruvbox-pressed-computed.json",
+                "bytes": 145,
+                "sha256": "5b34984d05f4b8dbb1213bb850f02bc14af16409234807bdeb0e228a98a2e6a8"
+              }
+            },
+            {
+              "name": "primary-gruvbox-focus",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 245076,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-gruvbox-focus.png",
+                "bytes": 183807,
+                "sha256": "4c8216b41cdfcf87cb84b74b4f7b34e5ec62c50578c86df9b623773733d3ac8f"
+              }
+            },
+            {
+              "name": "primary-gruvbox-focus-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-gruvbox-focus-computed.json",
+                "bytes": 145,
+                "sha256": "5b34984d05f4b8dbb1213bb850f02bc14af16409234807bdeb0e228a98a2e6a8"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-6ef174a1b4bac62c36f9",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "primary action and modal text hold AA on AMOLED",
+      "line": 218,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 3895,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:36.284Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "primary-amoled-modal-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 4052,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-amoled-modal-computed.json",
+                "bytes": 3039,
+                "sha256": "771134b0061478de7cd78474277e58a56cc3230a7c91d987d00fcb277ae2dbd2"
+              }
+            },
+            {
+              "name": "primary-amoled",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 121740,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-amoled.png",
+                "bytes": 91303,
+                "sha256": "e7acb62683b480038a47b9c8b8f86b1467c412272d5710e2f01d86a8baa9813c"
+              }
+            },
+            {
+              "name": "primary-amoled-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 192,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-amoled-computed.json",
+                "bytes": 144,
+                "sha256": "d3e266195f3e135f860f8b8097a149759301dba6f44282ec3b41b5dbf2c93e02"
+              }
+            },
+            {
+              "name": "primary-amoled-hover",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 121740,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-amoled-hover.png",
+                "bytes": 91303,
+                "sha256": "e7acb62683b480038a47b9c8b8f86b1467c412272d5710e2f01d86a8baa9813c"
+              }
+            },
+            {
+              "name": "primary-amoled-hover-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 192,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-amoled-hover-computed.json",
+                "bytes": 144,
+                "sha256": "d3e266195f3e135f860f8b8097a149759301dba6f44282ec3b41b5dbf2c93e02"
+              }
+            },
+            {
+              "name": "primary-amoled-pressed",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 121656,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-amoled-pressed.png",
+                "bytes": 91242,
+                "sha256": "eeca78ee797c557e2964e335af752c4f7771357635c44e0d8a8dc151c9c3a6ad"
+              }
+            },
+            {
+              "name": "primary-amoled-pressed-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 192,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-amoled-pressed-computed.json",
+                "bytes": 144,
+                "sha256": "d3e266195f3e135f860f8b8097a149759301dba6f44282ec3b41b5dbf2c93e02"
+              }
+            },
+            {
+              "name": "primary-amoled-focus",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 122584,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-amoled-focus.png",
+                "bytes": 91936,
+                "sha256": "0aac3de4f902f9b0c35eadda3a577f855fe64047037471eb8ab6c487098a80b2"
+              }
+            },
+            {
+              "name": "primary-amoled-focus-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 192,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-amoled-focus-computed.json",
+                "bytes": 144,
+                "sha256": "d3e266195f3e135f860f8b8097a149759301dba6f44282ec3b41b5dbf2c93e02"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-cd58aba41fe563f235a3",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "primary action and modal text hold AA on Graphite",
+      "line": 218,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 4522,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:40.191Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "primary-graphite-modal-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 4056,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-graphite-modal-computed.json",
+                "bytes": 3042,
+                "sha256": "5ddfc6ee9e71758df621098029831d90e8ad416ec8d0337442eb6802f83d49b4"
+              }
+            },
+            {
+              "name": "primary-graphite",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 245156,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-graphite.png",
+                "bytes": 183866,
+                "sha256": "e4a393fa5603f5a67c2330543480f3294c6cb76055502c4e9f14d57ebd811761"
+              }
+            },
+            {
+              "name": "primary-graphite-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-graphite-computed.json",
+                "bytes": 146,
+                "sha256": "adf4fcf3aea79505e402a186a90ab77171e1cd01b4a88f515027b6db5d6ff51d"
+              }
+            },
+            {
+              "name": "primary-graphite-hover",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 245156,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-graphite-hover.png",
+                "bytes": 183866,
+                "sha256": "e4a393fa5603f5a67c2330543480f3294c6cb76055502c4e9f14d57ebd811761"
+              }
+            },
+            {
+              "name": "primary-graphite-hover-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-graphite-hover-computed.json",
+                "bytes": 146,
+                "sha256": "adf4fcf3aea79505e402a186a90ab77171e1cd01b4a88f515027b6db5d6ff51d"
+              }
+            },
+            {
+              "name": "primary-graphite-pressed",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 245056,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-graphite-pressed.png",
+                "bytes": 183792,
+                "sha256": "5781ee1fe62ee33711ce81a375c1aa314ddb2393a2124768aa08e548552156c1"
+              }
+            },
+            {
+              "name": "primary-graphite-pressed-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-graphite-pressed-computed.json",
+                "bytes": 146,
+                "sha256": "adf4fcf3aea79505e402a186a90ab77171e1cd01b4a88f515027b6db5d6ff51d"
+              }
+            },
+            {
+              "name": "primary-graphite-focus",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 246140,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-graphite-focus.png",
+                "bytes": 184605,
+                "sha256": "d3eb87c89f56891b16cc9507b0180aba6012cd8666e4703f696d7d11d6c30417"
+              }
+            },
+            {
+              "name": "primary-graphite-focus-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-graphite-focus-computed.json",
+                "bytes": 146,
+                "sha256": "adf4fcf3aea79505e402a186a90ab77171e1cd01b4a88f515027b6db5d6ff51d"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-d2aa63f4d57092ec9809",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Board shipped count holds AA in dark",
+      "line": 263,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 1996,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:44.721Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "board-dark-timeline",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 503816,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/board-dark-timeline.png",
+                "bytes": 377862,
+                "sha256": "6900a720effa67f84214d63586893f948c567d2dde342714719192b6b7e3b4d6"
+              }
+            },
+            {
+              "name": "board-dark-timeline-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 424,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/board-dark-timeline-computed.json",
+                "bytes": 318,
+                "sha256": "44c7b4fc1d6463e0def999e5e4660c7ebaa336b9aa98ad4e5833cfb5703dda8a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-3d372b54b3a10ebe9ce8",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Board shipped count holds AA in light",
+      "line": 263,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 1982,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:46.724Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "board-light-timeline",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 556816,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/board-light-timeline.png",
+                "bytes": 417610,
+                "sha256": "ef466aa8af4c4efd31e4a9fdfe409493b1ba217902ee26cc1ff253a7de3c410c"
+              }
+            },
+            {
+              "name": "board-light-timeline-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 428,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/board-light-timeline-computed.json",
+                "bytes": 320,
+                "sha256": "7dca7a56382f1603a44c76ef1dd6c567b115a13040f50aa0b950f0c9bb364dcb"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-e85ed7a75da5babd3d3f",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Board shipped count holds AA in amoled",
+      "line": 263,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 1682,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:48.715Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "board-amoled-timeline",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 139016,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/board-amoled-timeline.png",
+                "bytes": 104262,
+                "sha256": "ccab1ec693ad78a14956238c1ee2d7153525d245b7813ebc1a44b3e07e17cb63"
+              }
+            },
+            {
+              "name": "board-amoled-timeline-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 424,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/board-amoled-timeline-computed.json",
+                "bytes": 318,
+                "sha256": "780b5545152fd89dc5cdc1cfd20d5ecc6d7b2b75a0f12dbd096c32ccc50e03d1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-db2f87e2a8d150149531",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Board shipped count holds AA in github",
+      "line": 263,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 1848,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:50.405Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "board-github-timeline",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 459940,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/board-github-timeline.png",
+                "bytes": 344955,
+                "sha256": "a30e65e51d1cadb562695c4e8c90b0cb2997eb9d6f7e52c640f893aba9cd703b"
+              }
+            },
+            {
+              "name": "board-github-timeline-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 424,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/board-github-timeline-computed.json",
+                "bytes": 318,
+                "sha256": "9713b3a4189905410cb06e134f4a81eb217d563aadc0dad4067124ae56e1187f"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-27290d47f6f45805034e",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Inbox primary preserves its contrast through hover in GitHub",
+      "line": 315,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 3506,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:52.261Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "inbox-primary-github",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 485288,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-primary-github.png",
+                "bytes": 363964,
+                "sha256": "4e414e560316418c321c14711495ddebac96bd15847740758aeeddbef7a18fd6"
+              }
+            },
+            {
+              "name": "inbox-primary-github-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 200,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-primary-github-computed.json",
+                "bytes": 150,
+                "sha256": "920b39f5f709b1cef50135a8d82142bd573ca564e518c7a3a2814e54ac1ab2dc"
+              }
+            },
+            {
+              "name": "inbox-primary-github-hover",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 485252,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-primary-github-hover.png",
+                "bytes": 363939,
+                "sha256": "538b345691aea7db28200136b819e587f86b41afac0b839c7e563fe1107e354e"
+              }
+            },
+            {
+              "name": "inbox-primary-github-hover-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 200,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-primary-github-hover-computed.json",
+                "bytes": 150,
+                "sha256": "920b39f5f709b1cef50135a8d82142bd573ca564e518c7a3a2814e54ac1ab2dc"
+              }
+            },
+            {
+              "name": "inbox-confirm-github-hover",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 495932,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-confirm-github-hover.png",
+                "bytes": 371948,
+                "sha256": "20803f4d6368e6b1f7d62e030011589ac69fa95136a955c302d60d60481bdc53"
+              }
+            },
+            {
+              "name": "inbox-confirm-github-hover-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 200,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-confirm-github-hover-computed.json",
+                "bytes": 148,
+                "sha256": "07d38fd8bd73359d858b49fe35c3e990f524f57a99ec1caffa758981cb70943f"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-8a012de611415f81bd34",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Inbox primary preserves its contrast through hover in Nord",
+      "line": 315,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 3390,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:55.779Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "inbox-primary-nord",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 509984,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-primary-nord.png",
+                "bytes": 382486,
+                "sha256": "18347bc36f69a29ebee9b504855f9150dbbcead4062b5f44f5aff56818890b21"
+              }
+            },
+            {
+              "name": "inbox-primary-nord-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 200,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-primary-nord-computed.json",
+                "bytes": 149,
+                "sha256": "0adea4e4931e186b6c280f45764e344977e3949fab77a22c134191a673525704"
+              }
+            },
+            {
+              "name": "inbox-primary-nord-hover",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 510028,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-primary-nord-hover.png",
+                "bytes": 382521,
+                "sha256": "24dee6d102a7f3cf70ee66e7629e0a3f1facb05ff80b3cf4bcfdf6ebfd47fc84"
+              }
+            },
+            {
+              "name": "inbox-primary-nord-hover-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 200,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-primary-nord-hover-computed.json",
+                "bytes": 149,
+                "sha256": "0adea4e4931e186b6c280f45764e344977e3949fab77a22c134191a673525704"
+              }
+            },
+            {
+              "name": "inbox-confirm-nord-hover",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 516188,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-confirm-nord-hover.png",
+                "bytes": 387141,
+                "sha256": "eace03c79e2fc678e3f6115dad5651dcdda847b99b214e3d5621b4f6d80e6a7b"
+              }
+            },
+            {
+              "name": "inbox-confirm-nord-hover-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-confirm-nord-hover-computed.json",
+                "bytes": 147,
+                "sha256": "bd1dd06a8172ce2f8375528443aa4e131719d685480dcd52602f681a837d25c2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-ff1e935b89a186790969",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Atlas canvas follows scheme and palette changes without losing its selected unit or view",
+      "line": 363,
+      "column": 1,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 5830,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:22:59.175Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "atlas-canvas-light",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 735596,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-canvas-light.png",
+                "bytes": 551695,
+                "sha256": "ad00a71d1453eebae14a2b6eaf342de09246429b722d76c757ab3af2dbfae756"
+              }
+            },
+            {
+              "name": "atlas-canvas-light-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 244,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-canvas-light-computed.json",
+                "bytes": 183,
+                "sha256": "9e91bd491baa02405f62f3ef6d090eda923aee7104d99f2eabd8f88f36857cea"
+              }
+            },
+            {
+              "name": "atlas-canvas-gruvbox",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 745184,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-canvas-gruvbox.png",
+                "bytes": 558887,
+                "sha256": "b7fa4be021ab5e600a43dc65eb96449705f632bfd675e49416bc1228ba76f201"
+              }
+            },
+            {
+              "name": "atlas-canvas-gruvbox-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 248,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-canvas-gruvbox-computed.json",
+                "bytes": 186,
+                "sha256": "1afdd98dacedcc3066ecbba60c0f67ab29b5275a3f200a19ed824490a10ad31d"
+              }
+            },
+            {
+              "name": "atlas-canvas-nord",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 760848,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-canvas-nord.png",
+                "bytes": 570634,
+                "sha256": "63ec4a86c76e62dc02b3a4f11699980d0ba009f43b42ffcb760f6de8150661d4"
+              }
+            },
+            {
+              "name": "atlas-canvas-nord-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 248,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-canvas-nord-computed.json",
+                "bytes": 186,
+                "sha256": "0d586ab980c5c4022b52dbc8f13179c42307742e50640be4cbfd5f99a0e836b6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Atlas unit file graph repaints its labels without resetting its zoom",
+      "line": 412,
+      "column": 1,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 2425,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:23:05.012Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "atlas-unit-map-live-theme",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 546660,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-unit-map-live-theme.png",
+                "bytes": 409994,
+                "sha256": "56be5c4240d672531db89e610863853bbcac4106fb0d8dc5e40d178a300a9fbe"
+              }
+            },
+            {
+              "name": "atlas-unit-map-live-theme-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 196,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-unit-map-live-theme-computed.json",
+                "bytes": 147,
+                "sha256": "7ce9a7f752301ec97176eafe4c7a380f7fe0613b18dbd33ec2a51d9ad2dbec85"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-c91311311bbb5edde692",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Atlas count labels use the singular in en",
+      "line": 457,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 3252,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:23:07.446Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "atlas-counts-en",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 697568,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-counts-en.png",
+                "bytes": 523174,
+                "sha256": "d1d21587d0d191e6f77b932ca8fae55caa164ab7cf51e1fd5b29d9e6c1713fcc"
+              }
+            },
+            {
+              "name": "atlas-file-count-en",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 537672,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-file-count-en.png",
+                "bytes": 403254,
+                "sha256": "1ee62af6e222feb31c9a60e135c67075061963a19437160c891a43a1d096e87a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-65146782e70d2c4e4678",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Atlas count labels use the singular in br",
+      "line": 457,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 3447,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:23:10.706Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "atlas-counts-br",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 720496,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-counts-br.png",
+                "bytes": 540370,
+                "sha256": "b6d1d7d7a2f934b8a297699a279e41057d8b88de0eefa3a9beb2ba05ec40cdce"
+              }
+            },
+            {
+              "name": "atlas-file-count-br",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 553640,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-file-count-br.png",
+                "bytes": 415230,
+                "sha256": "a03efb886ffb4e915e3c112928ad8edd763fd6a39393e628daaf35f8e8b0f07a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-48ae656cb6f875c66514",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "tracking tokens remain valid and the live session title does not clip in dark",
+      "line": 476,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 3124,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:23:14.160Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "current-new-session-typography-dark",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 337284,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/current-new-session-typography-dark.png",
+                "bytes": 252963,
+                "sha256": "84dd0895f9e1218a3bedd53851fcf0afbc826b7ee41649076869e2a5e6eeff44"
+              }
+            },
+            {
+              "name": "current-new-session-typography-dark-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 2108,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/current-new-session-typography-dark-computed.json",
+                "bytes": 1581,
+                "sha256": "3360e8e492200743ce85004355d413912ae64623147dd9e891f7d0209e9e8e4d"
+              }
+            },
+            {
+              "name": "session-fallback-tracking-dark",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 339868,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/session-fallback-tracking-dark.png",
+                "bytes": 254899,
+                "sha256": "9c38362c4bd7d76ca5d49fd705979e0949e0c608537aa03bbd887590830cb7c1"
+              }
+            },
+            {
+              "name": "session-fallback-tracking-dark-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 3496,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/session-fallback-tracking-dark-computed.json",
+                "bytes": 2622,
+                "sha256": "4314d7fd6c93f37417def76aedc4f9c9c138aca301aca9b186b6ee48e124ea30"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-4d244b45b765d2aa4bec",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "tracking tokens remain valid and the live session title does not clip in light",
+      "line": 476,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 2994,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:23:17.293Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "current-new-session-typography-light",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 425940,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/current-new-session-typography-light.png",
+                "bytes": 319453,
+                "sha256": "464a6d1e5142e1d5ceb14e568da2577413919a2a3ab474450552050562769b74"
+              }
+            },
+            {
+              "name": "current-new-session-typography-light-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 2112,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/current-new-session-typography-light-computed.json",
+                "bytes": 1584,
+                "sha256": "98a42c1843f6eaa5b6038e224a58c9b39bc16cbf28dd9d5e47fd8ae469ea076c"
+              }
+            },
+            {
+              "name": "session-fallback-tracking-light",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 433700,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/session-fallback-tracking-light.png",
+                "bytes": 325274,
+                "sha256": "7e0aee140745e86b08bfc03e1860414e3ad79fe500bb081b633405d8a9981973"
+              }
+            },
+            {
+              "name": "session-fallback-tracking-light-computed",
+              "contentType": "application/json",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 3532,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/session-fallback-tracking-light-computed.json",
+                "bytes": 2648,
+                "sha256": "e06930a0d300f4f794369581580146cbdd0b763c2649886643193284a832e259"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-8b2d3e37472c8798440d",
+      "file": "orchestra/visual-finish.spec.ts",
+      "title": "Atlas respects live Reduce Motion changes, including particles and zoom",
+      "line": 568,
+      "column": 1,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "orchestra/visual-finish.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 5263,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:23:20.295Z",
+          "annotations": [],
+          "attachments": [
+            {
+              "name": "atlas-reduced-motion",
+              "contentType": "image/png",
+              "materializedFrom": "runtime JSON base64 body",
+              "bodyBase64Length": 753360,
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-reduced-motion.png",
+                "bytes": 565019,
+                "sha256": "93f143fad6fb98909b7f071d530698d49f316d6072ed6db8b32555bdb2f05732"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-89262627a37e09464d4e",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "dark: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast",
+      "line": 39,
+      "column": 3,
+      "ok": false,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "unexpected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 0,
+          "parallelIndex": 0,
+          "status": "failed",
+          "duration": 4632,
+          "error": {
+            "message": "Error: page.evaluate: Error: No visible text under WIP mark ([data-component=\"orchestra-sidebar\"] [data-slot=\"orchestra-nav-wip\"])\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30",
+            "stack": "Error: page.evaluate: Error: No visible text under WIP mark ([data-component=\"orchestra-sidebar\"] [data-slot=\"orchestra-nav-wip\"])\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureContrast (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/utils/a11y.ts:267:15)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts:54:27",
+            "location": {
+              "file": "eval at evaluate (:302:30), <anonymous>",
+              "column": 38,
+              "line": 371
+            }
+          },
+          "errors": [
+            {
+              "location": {
+                "file": "eval at evaluate (:302:30), <anonymous>",
+                "column": 38,
+                "line": 371
+              },
+              "message": "Error: page.evaluate: Error: No visible text under WIP mark ([data-component=\"orchestra-sidebar\"] [data-slot=\"orchestra-nav-wip\"])\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureContrast (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/utils/a11y.ts:267:15)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts:54:27"
+            }
+          ],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:23:25.601Z",
+          "annotations": [],
+          "errorLocation": {
+            "file": "eval at evaluate (:302:30), <anonymous>",
+            "column": 38,
+            "line": 371
+          },
+          "attachments": [
+            {
+              "name": "screenshot",
+              "contentType": "image/png",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+                "bytes": 459020,
+                "sha256": "abbfe8a4ba699b38299fb2248019f63f7adc8b93a11ad72599ea2ffadfed8385"
+              }
+            },
+            {
+              "name": "video",
+              "contentType": "video/webm",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/video.webm",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/video.webm",
+                "bytes": 180852,
+                "sha256": "83f3fe35e18ab83dcea06f79d58a7eb3cbb479c777c3f4006bad8aa463f0da84"
+              }
+            },
+            {
+              "name": "error-context",
+              "contentType": "text/markdown",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/error-context.md",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/error-context.md",
+                "bytes": 8798,
+                "sha256": "a9c98d39f0229b5f6037fe74322cee18e9e5b12f5ee90e57494851323bc6915c"
+              }
+            },
+            {
+              "name": "trace",
+              "contentType": "application/zip",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/trace.zip",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/trace.zip",
+                "bytes": 2367026,
+                "sha256": "920810e17b5e3b137a6893bdeb5a49b64bde6e0e594b4c373fe1fb71c1da3082"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-028c22223bc5e2915629",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "light: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast",
+      "line": 39,
+      "column": 3,
+      "ok": false,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "unexpected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 1,
+          "parallelIndex": 0,
+          "status": "failed",
+          "duration": 5085,
+          "error": {
+            "message": "Error: page.evaluate: Error: No visible text under WIP mark ([data-component=\"orchestra-sidebar\"] [data-slot=\"orchestra-nav-wip\"])\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30",
+            "stack": "Error: page.evaluate: Error: No visible text under WIP mark ([data-component=\"orchestra-sidebar\"] [data-slot=\"orchestra-nav-wip\"])\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureContrast (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/utils/a11y.ts:267:15)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts:54:27",
+            "location": {
+              "file": "eval at evaluate (:302:30), <anonymous>",
+              "column": 38,
+              "line": 371
+            }
+          },
+          "errors": [
+            {
+              "location": {
+                "file": "eval at evaluate (:302:30), <anonymous>",
+                "column": 38,
+                "line": 371
+              },
+              "message": "Error: page.evaluate: Error: No visible text under WIP mark ([data-component=\"orchestra-sidebar\"] [data-slot=\"orchestra-nav-wip\"])\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureText (eval at evaluate (:302:30), <anonymous>:371:38)\n    at eval (eval at evaluate (:302:30), <anonymous>:422:129)\n    at async <anonymous>:328:30\n    at measureContrast (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/utils/a11y.ts:267:15)\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts:54:27"
+            }
+          ],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:23:31.444Z",
+          "annotations": [],
+          "errorLocation": {
+            "file": "eval at evaluate (:302:30), <anonymous>",
+            "column": 38,
+            "line": 371
+          },
+          "attachments": [
+            {
+              "name": "screenshot",
+              "contentType": "image/png",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+                "bytes": 584249,
+                "sha256": "533b5e62afdce7ce799b4e342cd21dd7c209cf1b5ec9b9be42f97a8977cec4f4"
+              }
+            },
+            {
+              "name": "video",
+              "contentType": "video/webm",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/video.webm",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/video.webm",
+                "bytes": 193876,
+                "sha256": "daa00dad34b69e128497cb0eeb898a26d6e03d7c75bd0530a783171336926e7b"
+              }
+            },
+            {
+              "name": "error-context",
+              "contentType": "text/markdown",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/error-context.md",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/error-context.md",
+                "bytes": 8798,
+                "sha256": "b83d2eefe0cdba06f9d107050a5c20ef52eeac3067eaada4f643920b806d8d85"
+              }
+            },
+            {
+              "name": "trace",
+              "contentType": "application/zip",
+              "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/trace.zip",
+              "local": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/trace.zip",
+                "bytes": 2625291,
+                "sha256": "a4b70ae8050a7dbbfd49c3d505c91068a5efa042f3b8a7a1a53adaddaa04c382"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-01c6180c32b9bc7a343b",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "Arabic RTL: sidebar keyboard order and profile focus return",
+      "line": 118,
+      "column": 1,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 2,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 3232,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:23:37.701Z",
+          "annotations": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-f3537929153c30abf887",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "dark: cockpit Dock, Tasks and Activity are named, keyboard-reachable and meet contrast",
+      "line": 144,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 2,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 12712,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:23:41.020Z",
+          "annotations": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-8624a8a821ff9f193e8e",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "light: cockpit Dock, Tasks and Activity are named, keyboard-reachable and meet contrast",
+      "line": 144,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 2,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 6426,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:23:53.742Z",
+          "annotations": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-81192cc879303c82463a",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "dark: Maestro governance dialog traps focus, returns it and meets contrast",
+      "line": 203,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 2,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 2971,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:24:00.176Z",
+          "annotations": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-83dbb26a3884c8a6d956",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "light: Maestro governance dialog traps focus, returns it and meets contrast",
+      "line": 203,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 2,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 3203,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:24:03.156Z",
+          "annotations": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-c4164bfb6a7dc821052b",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "Arabic RTL: governance focus trap and return",
+      "line": 241,
+      "column": 1,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 2,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 2750,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:24:06.367Z",
+          "annotations": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-5e856ea9b2caba275377",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "dark: evidence card and its replay and prepare-PR dialogs return focus and meet contrast",
+      "line": 269,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 2,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 3657,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:24:09.126Z",
+          "annotations": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-b92390237b9d677ea50d",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "light: evidence card and its replay and prepare-PR dialogs return focus and meet contrast",
+      "line": 269,
+      "column": 3,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 2,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 3640,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:24:12.791Z",
+          "annotations": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-38b3cb24f3dd6fd20994",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "Arabic RTL: evidence card keyboard order and dialog focus return",
+      "line": 319,
+      "column": 1,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 2,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 2930,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:24:16.439Z",
+          "annotations": [],
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "id": "7842c0c7cacc40c3bf48-af5e344011b16ecc2710",
+      "file": "regression/orchestra-accessibility.spec.ts",
+      "title": "reduced motion stills Orchestra transitions and animations",
+      "line": 341,
+      "column": 1,
+      "ok": true,
+      "tags": [],
+      "suiteTitles": [
+        "regression/orchestra-accessibility.spec.ts"
+      ],
+      "projectId": "chromium",
+      "expectedStatus": "passed",
+      "status": "expected",
+      "annotations": [],
+      "results": [
+        {
+          "workerIndex": 2,
+          "parallelIndex": 0,
+          "status": "passed",
+          "duration": 3179,
+          "errors": [],
+          "stdout": [],
+          "stderr": [],
+          "retry": 0,
+          "startTime": "2026-11-30T18:24:19.377Z",
+          "annotations": [],
+          "attachments": []
+        }
+      ]
+    }
+  ],
+  "sourceDiagnosis": {
+    "classification": "test fixture assumes development-only WIP marks exist in the production bundle",
+    "evidence": [
+      "src/orchestra/navigation.ts showWip returns import.meta.env.DEV && isWip(id)",
+      "sidebar.tsx and chapter-route.tsx render WIP marks through showWip",
+      "playwright.production.config.ts identifies the built bundle with metadata.bundle=production",
+      "The two sidebar cases fail at their unconditional WIP contrast measurement before their remaining sidebar/profile assertions run"
+    ],
+    "channelCaveat": "This behavior follows build mode (import.meta.env.DEV), independently of ORCHESTRA_CHANNEL.",
+    "productionCodeChanged": false
+  },
+  "artifact": {
+    "id": 15408408562,
+    "name": "playwright-ubuntu-24.04-1",
+    "archive": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/e2e-repair-46483007202.zip",
+      "bytes": 57461356,
+      "sha256": "3b3a5a37192ad10b5d1e7618e586effa0ce5163fdb01562bff2f4bf92bd2b617"
+    },
+    "githubDigestVerified": true,
+    "zipEntries": 109,
+    "safeExtraction": "All names checked for absolute paths, parent traversal, Windows drive paths, backslashes and symlink entries; bounded entry and expanded-byte counts before extraction.",
+    "manifest": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted-file-manifest.json",
+      "bytes": 31305,
+      "sha256": "076bea7fa443dbce1eae4c6d27d1abac92e2a7a67e842952d49029d672dc4723"
+    }
+  },
+  "rawEvidence": {
+    "job-142075061214.log": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/job-142075061214.log",
+      "bytes": 115088,
+      "sha256": "2d235d50bee6d8d1333db2f383a7d4b340dd1dbd62fba2131b842bd6ce36672b"
+    },
+    "request.json": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/test-ci-evidence/request.json",
+      "bytes": 343,
+      "sha256": "8caab93014bb99e454c9bce35d8faee83b9203a43192a5925fb1a7b4fbee319b"
+    },
+    "playwright-selection.json": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/test-ci-evidence/playwright-selection.json",
+      "bytes": 26644,
+      "sha256": "265b9cbb4f11e3b6418053348a095dd56552b6081c3f2bef9761b09d2629427a"
+    },
+    "playwright-runtime.json": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/test-ci-evidence/playwright-runtime.json",
+      "bytes": 30479894,
+      "sha256": "5d6ee57facf8ff14db7c2e0b01eb806f7fa3c828021a142396ecde542949a925"
+    },
+    "zip-inventory.json": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/zip-inventory.json",
+      "bytes": 17834,
+      "sha256": "019130150e35f270db3af2105a04f2790ec975ea7a11aa74b62aa0f1ca78b862"
+    }
+  },
+  "screenshots": [
+    {
+      "testId": "075ae1c04b70d39ee1df-19621964ee0da56e2b8d",
+      "title": "Atlas selected controls keep readable ink in dark",
+      "name": "atlas-dark-read",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-dark-read.png",
+        "bytes": 426061,
+        "sha256": "d146c18e8220e900e842e8e89089165d61af2d3f6f495ab000d956836a8848e0"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-19621964ee0da56e2b8d",
+      "title": "Atlas selected controls keep readable ink in dark",
+      "name": "atlas-dark-follow-fact",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-dark-follow-fact.png",
+        "bytes": 407350,
+        "sha256": "7a61f0bcd5276d79bc495b9f7b3008b58fddda961aeb264b83f9416bd048bfd8"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-19621964ee0da56e2b8d",
+      "title": "Atlas selected controls keep readable ink in dark",
+      "name": "atlas-dark-briefing",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-dark-briefing.png",
+        "bytes": 425420,
+        "sha256": "cd2c34f184e9c35701204a5774fb62f8a98a524ce3da8a2b1a9e131b8caa2350"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-9057594fe734273a16c4",
+      "title": "Atlas selected controls keep readable ink in light",
+      "name": "atlas-light-read",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-light-read.png",
+        "bytes": 470909,
+        "sha256": "ed2747ca42720cc5e8e6d4d5c1b88e5c1b31d5acea22135eb84b071806e6f2ab"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-9057594fe734273a16c4",
+      "title": "Atlas selected controls keep readable ink in light",
+      "name": "atlas-light-follow-fact",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-light-follow-fact.png",
+        "bytes": 446619,
+        "sha256": "cbda090c4dcbca4279e3a2904148cabc8a16b325845cf64976a8e1ca488b1a74"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-9057594fe734273a16c4",
+      "title": "Atlas selected controls keep readable ink in light",
+      "name": "atlas-light-briefing",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-light-briefing.png",
+        "bytes": 454256,
+        "sha256": "e940489c9b871390c0a0e90814e0c710e877b1392fb097bae7f6e53603a27724"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-faae355b8203fcfe26ce",
+      "title": "Atlas selected controls keep readable ink in gruvbox",
+      "name": "atlas-gruvbox-read",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-gruvbox-read.png",
+        "bytes": 424846,
+        "sha256": "06246262d0cb5bebf92e9e491e27c67ec38d50341efd17ea559ecfc5f675160e"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-faae355b8203fcfe26ce",
+      "title": "Atlas selected controls keep readable ink in gruvbox",
+      "name": "atlas-gruvbox-follow-fact",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-gruvbox-follow-fact.png",
+        "bytes": 407017,
+        "sha256": "1a95b5ff6d7909e00ce7692095b938b63908d4c7ed448196ee0e1338bdf5330e"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-faae355b8203fcfe26ce",
+      "title": "Atlas selected controls keep readable ink in gruvbox",
+      "name": "atlas-gruvbox-briefing",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-gruvbox-briefing.png",
+        "bytes": 423456,
+        "sha256": "6178367021e507e8bd484a3e787c889e31b1c842a03985a735dc3f16ac7b3f44"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-f90abd9e1a02b7c5d6e1",
+      "title": "Atlas selected controls keep readable ink in nord",
+      "name": "atlas-nord-read",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-nord-read.png",
+        "bytes": 423954,
+        "sha256": "1b1bd763186b18dedaf2d7f77e7a2817b87eda356d47ecd44ca19c4ce103d294"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-f90abd9e1a02b7c5d6e1",
+      "title": "Atlas selected controls keep readable ink in nord",
+      "name": "atlas-nord-follow-fact",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-nord-follow-fact.png",
+        "bytes": 405638,
+        "sha256": "877a00c2d7957f9b70da31e42194cf3772d2e6986b3966866ee3267a41a71692"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-f90abd9e1a02b7c5d6e1",
+      "title": "Atlas selected controls keep readable ink in nord",
+      "name": "atlas-nord-briefing",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-nord-briefing.png",
+        "bytes": 422897,
+        "sha256": "39307ee5037bf6d80154cb0098fb1605bbe1228ba432d1caa98748b28bfb6ebd"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-72f2198794b5ee36eb95",
+      "title": "Atlas selected controls keep readable ink in amoled",
+      "name": "atlas-amoled-read",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-amoled-read.png",
+        "bytes": 151825,
+        "sha256": "3913c9f7421d9e7dee11fd145dabe6157950d04185e7648aceecdb4021b532af"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-72f2198794b5ee36eb95",
+      "title": "Atlas selected controls keep readable ink in amoled",
+      "name": "atlas-amoled-follow-fact",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-amoled-follow-fact.png",
+        "bytes": 143799,
+        "sha256": "0f1e8f7993ff29c8ea30cf61124d6de402356e917e57fcb0fe81fccb475b07c2"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-72f2198794b5ee36eb95",
+      "title": "Atlas selected controls keep readable ink in amoled",
+      "name": "atlas-amoled-briefing",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-amoled-briefing.png",
+        "bytes": 160507,
+        "sha256": "b4a2a22712399fc8d4b16840cd09bbb3cf5a7a9d5e98fc8475170517775a1729"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-fa73fcd2e2bef8587333",
+      "title": "Atlas selected controls keep readable ink in graphite",
+      "name": "atlas-graphite-read",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-graphite-read.png",
+        "bytes": 416917,
+        "sha256": "96490d950009ab1cca37105cf748401b3efd5ab5b06b23502c31e4f2aaebe12f"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-fa73fcd2e2bef8587333",
+      "title": "Atlas selected controls keep readable ink in graphite",
+      "name": "atlas-graphite-follow-fact",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-graphite-follow-fact.png",
+        "bytes": 397852,
+        "sha256": "2d577f5a96d407a420ac470bf75f3ad06065db8150f26bcc3b3eafc4527a7c34"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-fa73fcd2e2bef8587333",
+      "title": "Atlas selected controls keep readable ink in graphite",
+      "name": "atlas-graphite-briefing",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-graphite-briefing.png",
+        "bytes": 408428,
+        "sha256": "48d0915d75c9cce5e959c980d1617ab75f9241fbc5c09d010edde3af42c97718"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-ba4020ae6dcdc57b29c0",
+      "title": "Atlas selected controls keep readable ink in github",
+      "name": "atlas-github-read",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-github-read.png",
+        "bytes": 393603,
+        "sha256": "7578f4df1e2079d4f5fa5ce81c27840e942ec5d6a6d13d8620b7f2474da2b0ff"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-ba4020ae6dcdc57b29c0",
+      "title": "Atlas selected controls keep readable ink in github",
+      "name": "atlas-github-follow-fact",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-github-follow-fact.png",
+        "bytes": 370123,
+        "sha256": "ca4cf60c1e10caa127110c9619eec73a09b465a8fdc8676fbf704ff97627544f"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-ba4020ae6dcdc57b29c0",
+      "title": "Atlas selected controls keep readable ink in github",
+      "name": "atlas-github-briefing",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-github-briefing.png",
+        "bytes": 380761,
+        "sha256": "76565a5890137c78c5dad14bfd1d0558289639a3b345d525d0d0b2fae83cd444"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-c66394ffe86fe540ed09",
+      "title": "primary action and modal text hold AA on GitHub",
+      "name": "primary-github",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-github.png",
+        "bytes": 276374,
+        "sha256": "3a5b4db771a8608a6556e7069d6db3b0d40a1e66e02141862342543522803e52"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-c66394ffe86fe540ed09",
+      "title": "primary action and modal text hold AA on GitHub",
+      "name": "primary-github-hover",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-github-hover.png",
+        "bytes": 276374,
+        "sha256": "3a5b4db771a8608a6556e7069d6db3b0d40a1e66e02141862342543522803e52"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-c66394ffe86fe540ed09",
+      "title": "primary action and modal text hold AA on GitHub",
+      "name": "primary-github-pressed",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-github-pressed.png",
+        "bytes": 276189,
+        "sha256": "b14c91fd157216139bc7738279376e06ad7cb2eb442be16c011c24023af061b3"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-c66394ffe86fe540ed09",
+      "title": "primary action and modal text hold AA on GitHub",
+      "name": "primary-github-focus",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-github-focus.png",
+        "bytes": 277021,
+        "sha256": "9a6518321061dbc4dacc7a42caa095017fa71657dc52e6621906e79ea83d20e0"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-ba6c901e16a3d516715a",
+      "title": "primary action and modal text hold AA on Nord",
+      "name": "primary-nord",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-nord.png",
+        "bytes": 193069,
+        "sha256": "8766cf275db9b30e95ce50ca43c9bb8b59d9c4d23d5cdc660b4133194d210140"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-ba6c901e16a3d516715a",
+      "title": "primary action and modal text hold AA on Nord",
+      "name": "primary-nord-hover",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-nord-hover.png",
+        "bytes": 193069,
+        "sha256": "8766cf275db9b30e95ce50ca43c9bb8b59d9c4d23d5cdc660b4133194d210140"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-ba6c901e16a3d516715a",
+      "title": "primary action and modal text hold AA on Nord",
+      "name": "primary-nord-pressed",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-nord-pressed.png",
+        "bytes": 192983,
+        "sha256": "591925fc6f3a008ea617714b2d28392761a8f37b48d55b6f366f6b555fc7f0da"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-ba6c901e16a3d516715a",
+      "title": "primary action and modal text hold AA on Nord",
+      "name": "primary-nord-focus",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-nord-focus.png",
+        "bytes": 193837,
+        "sha256": "5c42aee73eae13dfaf4c9798c79aa13fd10ddd2668f3f32f99e93be441391fd2"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-38219d68ecacfa2a84c1",
+      "title": "primary action and modal text hold AA on Light",
+      "name": "primary-light",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-light.png",
+        "bytes": 282933,
+        "sha256": "0a9ade0a0efa77fcbd257737f8c897a51f7a8cf76712cf9d7e170dcb61fff6c4"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-38219d68ecacfa2a84c1",
+      "title": "primary action and modal text hold AA on Light",
+      "name": "primary-light-hover",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-light-hover.png",
+        "bytes": 282933,
+        "sha256": "0a9ade0a0efa77fcbd257737f8c897a51f7a8cf76712cf9d7e170dcb61fff6c4"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-38219d68ecacfa2a84c1",
+      "title": "primary action and modal text hold AA on Light",
+      "name": "primary-light-pressed",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-light-pressed.png",
+        "bytes": 282858,
+        "sha256": "389609206ccc18bc160f164dbc421f0616a4e9692e9460dfc128b98d263b7f28"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-38219d68ecacfa2a84c1",
+      "title": "primary action and modal text hold AA on Light",
+      "name": "primary-light-focus",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-light-focus.png",
+        "bytes": 283751,
+        "sha256": "da8b50b14ee5c6c7b50cad82604e762f2fdaf10a2f1c8352428c4469fa7375c1"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-877370dd5280503c7580",
+      "title": "primary action and modal text hold AA on Dark",
+      "name": "primary-dark",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-dark.png",
+        "bytes": 190862,
+        "sha256": "69f9f7f79199dbe21f0b4003d216f94935c4ccc01675355e9b97f2fd90c1dda4"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-877370dd5280503c7580",
+      "title": "primary action and modal text hold AA on Dark",
+      "name": "primary-dark-hover",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-dark-hover.png",
+        "bytes": 190862,
+        "sha256": "69f9f7f79199dbe21f0b4003d216f94935c4ccc01675355e9b97f2fd90c1dda4"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-877370dd5280503c7580",
+      "title": "primary action and modal text hold AA on Dark",
+      "name": "primary-dark-pressed",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-dark-pressed.png",
+        "bytes": 190755,
+        "sha256": "b743e1503876b3bd87f48ae12f61555f31e201675b9b668f616b8d6b29d9d354"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-877370dd5280503c7580",
+      "title": "primary action and modal text hold AA on Dark",
+      "name": "primary-dark-focus",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-dark-focus.png",
+        "bytes": 191658,
+        "sha256": "4a1a11a784d11ddecb2b83fb9d2728c0b09a08abdd385d280a66ba0200791274"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-5342b2c8c76c04caf9e3",
+      "title": "primary action and modal text hold AA on Gruvbox",
+      "name": "primary-gruvbox",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-gruvbox.png",
+        "bytes": 182938,
+        "sha256": "5f1034eca56264aee7a64139c110a99fe9f925d130e79424235c88afad38b426"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-5342b2c8c76c04caf9e3",
+      "title": "primary action and modal text hold AA on Gruvbox",
+      "name": "primary-gruvbox-hover",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-gruvbox-hover.png",
+        "bytes": 182938,
+        "sha256": "5f1034eca56264aee7a64139c110a99fe9f925d130e79424235c88afad38b426"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-5342b2c8c76c04caf9e3",
+      "title": "primary action and modal text hold AA on Gruvbox",
+      "name": "primary-gruvbox-pressed",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-gruvbox-pressed.png",
+        "bytes": 182887,
+        "sha256": "4dcfdc66a42bf0415e5dda68be10567d86a76247353f528a956be174b1dbb5e1"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-5342b2c8c76c04caf9e3",
+      "title": "primary action and modal text hold AA on Gruvbox",
+      "name": "primary-gruvbox-focus",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-gruvbox-focus.png",
+        "bytes": 183807,
+        "sha256": "4c8216b41cdfcf87cb84b74b4f7b34e5ec62c50578c86df9b623773733d3ac8f"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-6ef174a1b4bac62c36f9",
+      "title": "primary action and modal text hold AA on AMOLED",
+      "name": "primary-amoled",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-amoled.png",
+        "bytes": 91303,
+        "sha256": "e7acb62683b480038a47b9c8b8f86b1467c412272d5710e2f01d86a8baa9813c"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-6ef174a1b4bac62c36f9",
+      "title": "primary action and modal text hold AA on AMOLED",
+      "name": "primary-amoled-hover",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-amoled-hover.png",
+        "bytes": 91303,
+        "sha256": "e7acb62683b480038a47b9c8b8f86b1467c412272d5710e2f01d86a8baa9813c"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-6ef174a1b4bac62c36f9",
+      "title": "primary action and modal text hold AA on AMOLED",
+      "name": "primary-amoled-pressed",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-amoled-pressed.png",
+        "bytes": 91242,
+        "sha256": "eeca78ee797c557e2964e335af752c4f7771357635c44e0d8a8dc151c9c3a6ad"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-6ef174a1b4bac62c36f9",
+      "title": "primary action and modal text hold AA on AMOLED",
+      "name": "primary-amoled-focus",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-amoled-focus.png",
+        "bytes": 91936,
+        "sha256": "0aac3de4f902f9b0c35eadda3a577f855fe64047037471eb8ab6c487098a80b2"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-cd58aba41fe563f235a3",
+      "title": "primary action and modal text hold AA on Graphite",
+      "name": "primary-graphite",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-graphite.png",
+        "bytes": 183866,
+        "sha256": "e4a393fa5603f5a67c2330543480f3294c6cb76055502c4e9f14d57ebd811761"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-cd58aba41fe563f235a3",
+      "title": "primary action and modal text hold AA on Graphite",
+      "name": "primary-graphite-hover",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-graphite-hover.png",
+        "bytes": 183866,
+        "sha256": "e4a393fa5603f5a67c2330543480f3294c6cb76055502c4e9f14d57ebd811761"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-cd58aba41fe563f235a3",
+      "title": "primary action and modal text hold AA on Graphite",
+      "name": "primary-graphite-pressed",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-graphite-pressed.png",
+        "bytes": 183792,
+        "sha256": "5781ee1fe62ee33711ce81a375c1aa314ddb2393a2124768aa08e548552156c1"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-cd58aba41fe563f235a3",
+      "title": "primary action and modal text hold AA on Graphite",
+      "name": "primary-graphite-focus",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/primary-graphite-focus.png",
+        "bytes": 184605,
+        "sha256": "d3eb87c89f56891b16cc9507b0180aba6012cd8666e4703f696d7d11d6c30417"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-d2aa63f4d57092ec9809",
+      "title": "Board shipped count holds AA in dark",
+      "name": "board-dark-timeline",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/board-dark-timeline.png",
+        "bytes": 377862,
+        "sha256": "6900a720effa67f84214d63586893f948c567d2dde342714719192b6b7e3b4d6"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-3d372b54b3a10ebe9ce8",
+      "title": "Board shipped count holds AA in light",
+      "name": "board-light-timeline",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/board-light-timeline.png",
+        "bytes": 417610,
+        "sha256": "ef466aa8af4c4efd31e4a9fdfe409493b1ba217902ee26cc1ff253a7de3c410c"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-e85ed7a75da5babd3d3f",
+      "title": "Board shipped count holds AA in amoled",
+      "name": "board-amoled-timeline",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/board-amoled-timeline.png",
+        "bytes": 104262,
+        "sha256": "ccab1ec693ad78a14956238c1ee2d7153525d245b7813ebc1a44b3e07e17cb63"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-db2f87e2a8d150149531",
+      "title": "Board shipped count holds AA in github",
+      "name": "board-github-timeline",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/board-github-timeline.png",
+        "bytes": 344955,
+        "sha256": "a30e65e51d1cadb562695c4e8c90b0cb2997eb9d6f7e52c640f893aba9cd703b"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-27290d47f6f45805034e",
+      "title": "Inbox primary preserves its contrast through hover in GitHub",
+      "name": "inbox-primary-github",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-primary-github.png",
+        "bytes": 363964,
+        "sha256": "4e414e560316418c321c14711495ddebac96bd15847740758aeeddbef7a18fd6"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-27290d47f6f45805034e",
+      "title": "Inbox primary preserves its contrast through hover in GitHub",
+      "name": "inbox-primary-github-hover",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-primary-github-hover.png",
+        "bytes": 363939,
+        "sha256": "538b345691aea7db28200136b819e587f86b41afac0b839c7e563fe1107e354e"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-27290d47f6f45805034e",
+      "title": "Inbox primary preserves its contrast through hover in GitHub",
+      "name": "inbox-confirm-github-hover",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-confirm-github-hover.png",
+        "bytes": 371948,
+        "sha256": "20803f4d6368e6b1f7d62e030011589ac69fa95136a955c302d60d60481bdc53"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-8a012de611415f81bd34",
+      "title": "Inbox primary preserves its contrast through hover in Nord",
+      "name": "inbox-primary-nord",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-primary-nord.png",
+        "bytes": 382486,
+        "sha256": "18347bc36f69a29ebee9b504855f9150dbbcead4062b5f44f5aff56818890b21"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-8a012de611415f81bd34",
+      "title": "Inbox primary preserves its contrast through hover in Nord",
+      "name": "inbox-primary-nord-hover",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-primary-nord-hover.png",
+        "bytes": 382521,
+        "sha256": "24dee6d102a7f3cf70ee66e7629e0a3f1facb05ff80b3cf4bcfdf6ebfd47fc84"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-8a012de611415f81bd34",
+      "title": "Inbox primary preserves its contrast through hover in Nord",
+      "name": "inbox-confirm-nord-hover",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/inbox-confirm-nord-hover.png",
+        "bytes": 387141,
+        "sha256": "eace03c79e2fc678e3f6115dad5651dcdda847b99b214e3d5621b4f6d80e6a7b"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-ff1e935b89a186790969",
+      "title": "Atlas canvas follows scheme and palette changes without losing its selected unit or view",
+      "name": "atlas-canvas-light",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-canvas-light.png",
+        "bytes": 551695,
+        "sha256": "ad00a71d1453eebae14a2b6eaf342de09246429b722d76c757ab3af2dbfae756"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-ff1e935b89a186790969",
+      "title": "Atlas canvas follows scheme and palette changes without losing its selected unit or view",
+      "name": "atlas-canvas-gruvbox",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-canvas-gruvbox.png",
+        "bytes": 558887,
+        "sha256": "b7fa4be021ab5e600a43dc65eb96449705f632bfd675e49416bc1228ba76f201"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-ff1e935b89a186790969",
+      "title": "Atlas canvas follows scheme and palette changes without losing its selected unit or view",
+      "name": "atlas-canvas-nord",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-canvas-nord.png",
+        "bytes": 570634,
+        "sha256": "63ec4a86c76e62dc02b3a4f11699980d0ba009f43b42ffcb760f6de8150661d4"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711",
+      "title": "Atlas unit file graph repaints its labels without resetting its zoom",
+      "name": "atlas-unit-map-live-theme",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-unit-map-live-theme.png",
+        "bytes": 409994,
+        "sha256": "56be5c4240d672531db89e610863853bbcac4106fb0d8dc5e40d178a300a9fbe"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-c91311311bbb5edde692",
+      "title": "Atlas count labels use the singular in en",
+      "name": "atlas-counts-en",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-counts-en.png",
+        "bytes": 523174,
+        "sha256": "d1d21587d0d191e6f77b932ca8fae55caa164ab7cf51e1fd5b29d9e6c1713fcc"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-c91311311bbb5edde692",
+      "title": "Atlas count labels use the singular in en",
+      "name": "atlas-file-count-en",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-file-count-en.png",
+        "bytes": 403254,
+        "sha256": "1ee62af6e222feb31c9a60e135c67075061963a19437160c891a43a1d096e87a"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-65146782e70d2c4e4678",
+      "title": "Atlas count labels use the singular in br",
+      "name": "atlas-counts-br",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-counts-br.png",
+        "bytes": 540370,
+        "sha256": "b6d1d7d7a2f934b8a297699a279e41057d8b88de0eefa3a9beb2ba05ec40cdce"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-65146782e70d2c4e4678",
+      "title": "Atlas count labels use the singular in br",
+      "name": "atlas-file-count-br",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-file-count-br.png",
+        "bytes": 415230,
+        "sha256": "a03efb886ffb4e915e3c112928ad8edd763fd6a39393e628daaf35f8e8b0f07a"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-48ae656cb6f875c66514",
+      "title": "tracking tokens remain valid and the live session title does not clip in dark",
+      "name": "current-new-session-typography-dark",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/current-new-session-typography-dark.png",
+        "bytes": 252963,
+        "sha256": "84dd0895f9e1218a3bedd53851fcf0afbc826b7ee41649076869e2a5e6eeff44"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-48ae656cb6f875c66514",
+      "title": "tracking tokens remain valid and the live session title does not clip in dark",
+      "name": "session-fallback-tracking-dark",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/session-fallback-tracking-dark.png",
+        "bytes": 254899,
+        "sha256": "9c38362c4bd7d76ca5d49fd705979e0949e0c608537aa03bbd887590830cb7c1"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-4d244b45b765d2aa4bec",
+      "title": "tracking tokens remain valid and the live session title does not clip in light",
+      "name": "current-new-session-typography-light",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/current-new-session-typography-light.png",
+        "bytes": 319453,
+        "sha256": "464a6d1e5142e1d5ceb14e568da2577413919a2a3ab474450552050562769b74"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-4d244b45b765d2aa4bec",
+      "title": "tracking tokens remain valid and the live session title does not clip in light",
+      "name": "session-fallback-tracking-light",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/session-fallback-tracking-light.png",
+        "bytes": 325274,
+        "sha256": "7e0aee140745e86b08bfc03e1860414e3ad79fe500bb081b633405d8a9981973"
+      }
+    },
+    {
+      "testId": "075ae1c04b70d39ee1df-8b2d3e37472c8798440d",
+      "title": "Atlas respects live Reduce Motion changes, including particles and zoom",
+      "name": "atlas-reduced-motion",
+      "result": "passed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/attachments/atlas-reduced-motion.png",
+        "bytes": 565019,
+        "sha256": "93f143fad6fb98909b7f071d530698d49f316d6072ed6db8b32555bdb2f05732"
+      }
+    },
+    {
+      "testId": "7842c0c7cacc40c3bf48-89262627a37e09464d4e",
+      "title": "dark: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast",
+      "name": "screenshot",
+      "result": "failed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-cbb51-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+        "bytes": 459020,
+        "sha256": "abbfe8a4ba699b38299fb2248019f63f7adc8b93a11ad72599ea2ffadfed8385"
+      }
+    },
+    {
+      "testId": "7842c0c7cacc40c3bf48-028c22223bc5e2915629",
+      "title": "light: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast",
+      "name": "screenshot",
+      "result": "failed",
+      "local": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-0b985-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+        "bytes": 584249,
+        "sha256": "533b5e62afdce7ce799b4e342cd21dd7c209cf1b5ec9b9be42f97a8977cec4f4"
+      }
+    }
+  ],
+  "visualReview": {
+    "status": "pending-owner-review",
+    "imagesInspectedByThisAgent": 0,
+    "notImpliedByPassingTests": "37 passing tests and successful attachment generation do not certify visual quality.",
+    "priorityNames": [
+      "screenshot (both failed sidebar cases)",
+      "atlas-reduced-motion",
+      "atlas-canvas-light",
+      "atlas-canvas-gruvbox",
+      "atlas-canvas-nord"
+    ]
+  },
+  "limits": [
+    "39 selected cases ran once with zero retries; two failed, zero skipped and zero flaky.",
+    "Passing Replay dark/light focus/contrast cases and the live Reduce Motion case are narrower evidence than a fully green run.",
+    "This browser artifact does not certify native desktop, OS screen readers, IME, touch or persisted cross-window behavior.",
+    "No local tests were executed."
+  ]
+}

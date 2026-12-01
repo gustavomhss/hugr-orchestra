@@ -69,6 +69,16 @@
   min-inline-size: 0;
 }
 
+.board-link-context {
+  padding-block: 24px 0;
+  gap: 12px;
+  justify-items: start;
+}
+
+.board-link-context ~ .board-page {
+  padding-block-start: 24px;
+}
+
 .board-mono,
 .board-id {
   font-family: var(--mx-mono);

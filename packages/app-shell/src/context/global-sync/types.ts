@@ -40,6 +40,8 @@ export type State = {
   projectMeta: ProjectMeta | undefined
   icon: string | undefined
   provider_ready: boolean
+  provider_failed?: boolean
+  provider_fetching?: boolean
   provider: NormalizedProviderListResponse
   config: Config
   path: Path

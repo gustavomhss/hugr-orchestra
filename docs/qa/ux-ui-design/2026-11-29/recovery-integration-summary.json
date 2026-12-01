@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "record_type": "Final candidate evidence prepared before its complete epic gate. Historical failures and cancellations remain explicit; the exact final gate/merge receipt is authoritative on PR1769.",
+  "prepared_at_utc": "2026-11-30T18:50:41.019516+00:00",
+  "repository": "gustavomhss/hugr-orchestra",
+  "session": "xinelo",
+  "pull_request": "https://github.com/gustavomhss/hugr-orchestra/pull/1769",
+  "target": "dev",
+  "production_release_in_scope": false,
+  "candidate": {
+    "product_head": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+    "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+    "integrated_dev": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+    "tree_identical_to_focused_e2e_product": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+    "history_merge_parents": [
+      "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+      "b93b5163afa98296b3682cbdac7159d5cd2df70c"
+    ],
+    "previous_dev": "75d8bd7e7bad7976936e35d729ea6d01169b9754",
+    "previous_and_current_dev_tree": "d9a4a5080f6726a79187044c82c9877221dd2263",
+    "history_change": "Three upstream commits, zero changed files; independently checked Git trees and git merge-tree."
+  },
+  "preserved_full_gate": {
+    "run": 46476843744,
+    "conclusion": "failure",
+    "head": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+    "base": "75d8bd7e7bad7976936e35d729ea6d01169b9754",
+    "checkout": "887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+    "tree": "e8482fe1206dbee3f8a6d730da2a3b8ac6ca9930",
+    "jobs": 98,
+    "job_outcomes": {
+      "success": 89,
+      "failure": 6,
+      "skipped": 1,
+      "cancelled": 2
+    },
+    "e2e": {
+      "expected_shards": 9,
+      "collected": 9,
+      "unique_shards": 9,
+      "identity_and_counts_valid": true,
+      "clean": false,
+      "clean_shards": 8,
+      "failed_shards": [
+        "e2e-linux-8of9"
+      ],
+      "reused_shards": 0,
+      "executed": 697,
+      "passed": 694,
+      "skipped": 3,
+      "failed": 2,
+      "flaky": 1,
+      "retried": 3,
+      "attempts": 702,
+      "total_cases": 700
+    },
+    "receipt": "recovery-full-gate-failed.json",
+    "other_gates": "recovery-full-other-gates.json"
+  },
+  "repair_commits": [
+    {
+      "commit": "d64dea3329b8dc692b91d8ec2964d6feb4e4acac",
+      "purpose": "Bind activity test observations to a unique new record UUID, with deterministic repeated-PID counterproof."
+    },
+    {
+      "commit": "c4e1ffc11206ce9d8255e12549faecb4cb2a817f",
+      "purpose": "Use actual Replay buttons, wait for native live-media change delivery, and separate current eight-file inventory from retained seven-file/74-case timing evidence."
+    },
+    {
+      "commit": "3356c0918aa72c75697ea84e9b96d5ba1b63e8a7",
+      "purpose": "Assign Atlas Genesis ownership, reexport existing PermissionSaved binding through its public facade, retarget CLI and remove one obsolete ledger entry."
+    },
+    {
+      "commit": "414b48132710ab3e18f3acdaad20746963864ef5",
+      "purpose": "Prepare exclusive cache and installed-package launcher fixtures before execution; retain exit/version/service/foreground assertions."
+    },
+    {
+      "commit": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+      "purpose": "Verify dev-only WIP presence/contrast in development and explicit absence in the production bundle, keeping the full sidebar interaction audit."
+    },
+    {
+      "commit": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+      "purpose": "Integrate current dev history with no product-tree change."
+    }
+  ],
+  "focused_results": [
+    {
+      "scope": "Activity observations",
+      "run": 46481982073,
+      "result": "success",
+      "linux": {
+        "passed": 11,
+        "skipped": 1,
+        "failed": 0
+      },
+      "windows": {
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0
+      },
+      "skip": "Owned Windows Job observation is Windows-only."
+    },
+    {
+      "scope": "Exact original 57-file Windows Core11 selection",
+      "run": 46481991474,
+      "result": "success",
+      "passed": 550,
+      "skipped": 22,
+      "failed": 0,
+      "omni_spawns": 988
+    },
+    {
+      "scope": "Planner Linux",
+      "run": 46483014437,
+      "result": "success",
+      "passed": 28,
+      "skipped": 0,
+      "failed": 0
+    },
+    {
+      "scope": "Planner Windows/current dev history",
+      "run": 46486613796,
+      "result": "success",
+      "passed": 28,
+      "skipped": 0,
+      "failed": 0
+    },
+    {
+      "scope": "CLI public permission entrypoint and server lifecycle",
+      "run": 46483212870,
+      "result": "success",
+      "linux_passed": 3,
+      "windows_passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "Compiled Windows CLI launcher/runtime",
+      "run": 46483708440,
+      "result": "success",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "First corrective production E2E, retained as failed predecessor",
+      "run": 46483007202,
+      "result": "failure",
+      "passed": 37,
+      "failed": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0,
+      "cause": "Two sidebar tests unconditionally measured a dev-only WIP mark in the production bundle."
+    },
+    {
+      "scope": "Final two-spec production E2E",
+      "run": 46485553622,
+      "result": "success",
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0,
+      "attempts": 39,
+      "workers": 1
+    },
+    {
+      "scope": "Originally cancelled Windows Maestro1, unchanged test file",
+      "run": 46485560723,
+      "result": "success",
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 210.13,
+      "omni_spawns": 5119
+    },
+    {
+      "scope": "Originally cancelled Windows Maestro2, unchanged test file",
+      "run": 46485569666,
+      "result": "success",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 235.39,
+      "omni_spawns": 2592
+    }
+  ],
+  "accounting": "Do not add repeated full/focused executions or harness wrappers as unique campaign coverage.",
+  "cancellation_interpretation": "The original two cancelled jobs followed slow dependency installations and reached approximately the configured ten-minute job budget. Logs do not establish a hung test or the exact cancellation mechanism. Unchanged files passed scoped CI; its existing 45-minute budget does not qualify full-lane timing. The unchanged full gate remains required.",
+  "source_review": {
+    "files_changed_since_previous_full_head": 11,
+    "production_files": [
+      "packages/core/src/permission.ts",
+      "apps/cli/src/commands/handlers/serve-runtime.ts"
+    ],
+    "source_review": "recovery-repair-source-review.json",
+    "detailed_review": "recovery-integration-repairs.json",
+    "audit_sha256": "f95a30d54d768d0896d16985d5fa9f471769e63f39403d66b99c376b6daf807b",
+    "audit_ids": 49,
+    "acceptance_criteria": 185,
+    "new_waivers": 0,
+    "ledger_entries_removed": 1,
+    "local_tests_run": false
+  },
+  "visual_review": {
+    "receipt": "recovery-repair-visual-review.json",
+    "personally_viewed_unique_images": 8,
+    "contrast_report_files": 8,
+    "contrast_target_records": 152,
+    "all_reported_targets_meet_recorded_minimum": true,
+    "automated_e2e_receipt": "recovery-repair-e2e-qualified.json",
+    "still_images_do_not_prove_motion_or_keyboard_behavior": true
+  },
+  "local_checks": {
+    "app_including_e2e_typecheck": "passed",
+    "script_typecheck": "passed",
+    "core_typecheck": "SIGKILL without TypeScript diagnostics; not qualified locally",
+    "cli_typecheck": "SIGKILL without TypeScript diagnostics; not qualified locally",
+    "boundaries": "6465 files,6515 edges,90 ledgered violations,0new,0stale; no waiver added",
+    "source_guards": "78 rules,311 changed paths,0gate/0warn/0errors at414b481",
+    "godfile": "6567 files,353 existing/allowed warnings,0errors at414b481",
+    "final_document_head_guards": "Run after this documentation snapshot; exact result recorded on PR1769."
+  },
+  "performance": {
+    "receipt": "recovery-performance-review.md",
+    "frontend_renderer_benchmark_and_lock_unchanged_by_integration_repairs": true,
+    "interpretation": "The existing 18/18 matched pair remains the scoped frontend observation. Historical unfavorable comparisons and infrastructure limits remain; no new causal speedup or universal no-regression claim."
+  },
+  "proof_limits": {
+    "all_native_acceptance_verified": false,
+    "native": "macOS VoiceOver, OS IME, physical touch/pen and native OS/browser zoom remain unqualified; native large-font/zoom terminal cursor-grid alignment is missing platform proof.",
+    "p1": "Real disk-read failure browser injection and full application close/reopen retain their documented partial boundaries.",
+    "full_suite_skips": [
+      "Agents Escape with WIP navigation tooltip",
+      "Workspaces Escape with WIP navigation tooltip",
+      "Cold workflow review/run history"
+    ],
+    "translations": "Not native-speaker certification."
+  },
+  "next_full_gate": {
+    "required": true,
+    "completed_in_this_snapshot": false,
+    "authoritative_receipt": "https://github.com/gustavomhss/hugr-orchestra/pull/1769",
+    "expected_jobs": 98,
+    "expected_conditional_skip": "Atlas, when scope remains unchanged",
+    "expected_other_gates": [
+      "typecheck",
+      "native",
+      "storybook",
+      "nix-eval",
+      "guards",
+      "atlas-guard"
+    ],
+    "e2e_rule": "All nine stability receipts must be clean. Any input-verified reuse, original source checkout, skips and retries remain explicit.",
+    "merge_rule": "Merge into dev only after all applicable gates pass for the exact current head/base/checkout."
+  },
+  "receipt_manifest": [
+    {
+      "file": "recovery-full-gate-failed.json",
+      "source_receipt": "full-test-qualification.json",
+      "sha256": "feb3dc881c5f252724d7ebab0d72a932dc5d49cfc8922cf1f1b87e6f972c3c30",
+      "bytes": 366049,
+      "copied_without_modification": false,
+      "source_sha256": "13827a5a7ee98dbce16e22fb2ea48391451561f6fa0486b4b468165b4c4a2ca3",
+      "source_bytes": 482742,
+      "transformation": {
+        "json_pointer": "/failures/0/log",
+        "from": "inline UTF-8 historical log string",
+        "to": "explicit external log reference with immutable source pointer",
+        "log_sha256": "43cae3905919261855eb5c063cee4b9ae9c77931d4f7546a5735a77d68e088ef",
+        "log_bytes": 110618,
+        "immutable_source": {
+          "repository": "gustavomhss/hugr-orchestra",
+          "commit": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+          "path": "docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json",
+          "json_pointer": "/failures/0/log",
+          "receipt_sha256": "13827a5a7ee98dbce16e22fb2ea48391451561f6fa0486b4b468165b4c4a2ca3",
+          "receipt_bytes": 482742,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/blob/ae949d3dcdfda5847d8d37f32becb670e6dfc70f/docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json"
+        },
+        "other_json_values_unchanged": true
+      }
+    },
+    {
+      "file": "recovery-full-other-gates.json",
+      "source_receipt": "full-other-gates.json",
+      "sha256": "0c52a74c7359cf5ae16aaf2cde029ab829cc710b0457ffa9093e761605a1f3a4",
+      "bytes": 91260,
+      "copied_without_modification": true
+    },
+    {
+      "file": "recovery-repair-ci-qualification.json",
+      "source_receipt": "full-test-corrective-qualification.json",
+      "sha256": "dace06654ca6732a502d0b1d13416a9535a93626493d5cb3c2c53454185d4f13",
+      "bytes": 35197,
+      "copied_without_modification": true
+    },
+    {
+      "file": "recovery-repair-e2e-failed.json",
+      "source_receipt": "focused-e2e-repair-qualification.json",
+      "sha256": "8515de1e5fa744e3a0b780cc1b9bf98d2bb3c491c1f10f0789c073e0adb91eab",
+      "bytes": 178489,
+      "copied_without_modification": true
+    },
+    {
+      "file": "recovery-repair-e2e-qualified.json",
+      "source_receipt": "focused-e2e-wip-qualification.json",
+      "sha256": "00b65f8e996740ceb30a4f0fa365c4a50288fe458d6799bcbe307605c1a2be90",
+      "bytes": 190761,
+      "copied_without_modification": true
+    },
+    {
+      "file": "recovery-maestro-qualification.json",
+      "source_receipt": "maestro-corrective-qualification.json",
+      "sha256": "30eba13c9f3e369a18ae6063f4bdf01d19d87801b16bfecc10ed3709a52b99cc",
+      "bytes": 46930,
+      "copied_without_modification": true
+    },
+    {
+      "file": "recovery-integration-repairs.json",
+      "source_receipt": "integration-repairs-review.json",
+      "sha256": "bc48895e147d4bb80f04ecfcf54a3440d0f54fec550cb48470bdfbbb0c6cc1c8",
+      "bytes": 152392,
+      "copied_without_modification": true
+    },
+    {
+      "file": "recovery-repair-source-review.json",
+      "source_receipt": "final-repair-source-review.json",
+      "sha256": "e9947f2e86a95b1a5dd7328a5a195061ce7255a53be1afdf7b436b84d1cf2fd6",
+      "bytes": 8234,
+      "copied_without_modification": true
+    },
+    {
+      "file": "recovery-repair-visual-review.json",
+      "source_receipt": "repair-visual-review-root.json",
+      "sha256": "03667d5fd607a00ec4be514a15a45b11534ad4f84cc63ddb49ee0030b7be8408",
+      "bytes": 36845,
+      "copied_without_modification": true
+    }
+  ],
+  "publication_delta_from_candidate": {
+    "scope": "Documentation plus one non-executing test comment rewording",
+    "path": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+    "reason": "Guardrail wip-marker treats a comment beginning with the product term WIP as an unfinished-work marker. The explanatory sentence was reworded; rule, assertions and executable code were not changed.",
+    "finding_line": 56,
+    "rule": "wip-marker",
+    "failed_local_gate_log_sha256": "b7f04614702827a28b2e07994a94e6f899c0fa701909b7280dec54829e5c7760",
+    "no_waiver_or_approval_added": true,
+    "final_full_gate_still_required": true
+  },
+  "evidence_packaging_followup": {
+    "observed_at_utc": "2026-11-30T19:12:44.129336+00:00",
+    "publication_head": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+    "triggering_run": 46490169555,
+    "triggering_job": 142101639002,
+    "job_result": "failure",
+    "test_file": "packages/core/test/test-omni-control.test.ts",
+    "test_line": 185,
+    "error": "OMNI_SCOPE_UNLEDGERED: docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json",
+    "cause": "The source-inventory test scans every tracked file as raw bytes. An inline historical workflow log in this JSON receipt contains a closed-ledger control-scope name. This is evidence packaging, not a runtime scope assignment.",
+    "repair": "Reference that historical log by its exact bytes/digest and immutable Git commit/path/JSON pointer; keep the extracted .log outside the tracked checkout. No textual encoding, scope-inventory rule, ledger, oracle, skip, retry or budget was changed.",
+    "original_receipt_sha256": "13827a5a7ee98dbce16e22fb2ea48391451561f6fa0486b4b468165b4c4a2ca3",
+    "current_receipt_sha256": "feb3dc881c5f252724d7ebab0d72a932dc5d49cfc8922cf1f1b87e6f972c3c30",
+    "full_gate_still_required": true,
+    "full_workflow_completion_not_claimed": true
+  }
+}

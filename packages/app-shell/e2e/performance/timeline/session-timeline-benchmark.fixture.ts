@@ -3,6 +3,8 @@ import type { Page } from "@playwright/test"
 import { mockOrchestraServer } from "../../utils/mock-server"
 import { expectAppVisible, expectSessionTitle } from "../../utils/waits"
 import { expect } from "../benchmark"
+import { registerPageResource } from "../page-resources"
+import { createPersistentEventStream } from "./persistent-event-stream"
 
 const directory = "C:/Orchestra/TimelineStateRegression"
 const projectID = "proj_timeline_state_regression"
@@ -97,6 +99,7 @@ export async function setupTimelineBenchmark(
 ) {
   const events: EventPayload[] = []
   let eventBatch = options.eventBatch
+  let eventSequence = 0
   const currentUserMessage = options.turnDiffs
     ? { ...userMessage, info: { ...userMessage.info, summary: { diffs: options.turnDiffs } } }
     : userMessage
@@ -117,8 +120,6 @@ export async function setupTimelineBenchmark(
       messageID === userMessageID
         ? (options.turnDiffs ?? []).map((diff) => ({ ...diff, path: diff.file, status: "modified" }))
         : [],
-    events: () => events.splice(0, eventBatch),
-    eventRetry: 16,
   })
   // The build retains the base config's default backend port while performance workers mock the app port.
   // Bridge that authority through the shared mock so failed health probes cannot select a different server.
@@ -136,6 +137,31 @@ export async function setupTimelineBenchmark(
       },
     )
   }
+  // A finite SSE response sends EOF. Every reconnect then advertises server.connected and correctly
+  // reloads history, replacing the just-streamed text with this fixture's pre-stream snapshot.
+  // Keep one real subscription, as the tab-switch benchmark does. The batch size, payloads and
+  // effective 250 ms delivery cadence are unchanged from the SDK's former reconnect-driven pump.
+  const stream = await createPersistentEventStream()
+  const pump = setInterval(() => {
+    if (!events.length) return
+    const batch = events.slice(0, eventBatch).map((event) => ({
+      id: `evt_timeline_benchmark_${++eventSequence}`,
+      created: Date.now(),
+      type: event.payload.type,
+      data: event.payload.properties ?? {},
+      location: { directory: event.directory },
+    }))
+    if (stream.publish(batch)) events.splice(0, batch.length)
+  }, 250)
+  registerPageResource(page, async () => {
+    clearInterval(pump)
+    await stream.close()
+    stream.assertSingleConnection()
+  })
+  await page.route(
+    (url) => url.origin === mock.origin && url.pathname === "/api/event",
+    (route) => route.continue({ url: `${stream.origin}/api/event` }),
+  )
   await page.addInitScript(() => {
     localStorage.setItem(
       "settings.v3",
@@ -151,7 +177,8 @@ export async function setupTimelineBenchmark(
   await page.setViewportSize({ width: 1366, height: 768 })
   const scroller = page.locator(".scroll-view__viewport", { has: page.locator("[data-timeline-row]") })
   const text = page.locator(`[data-timeline-part-id="${textPartID}"]`).first()
-  await page.goto(`/${base64Encode(directory)}/session/${sessionID}`)
+  // Target the mocked server directly; the legacy directory route depends on the active-server selection.
+  await page.goto(`/server/${base64Encode(mock.origin)}/session/${sessionID}`)
   await expectSessionTitle(page, title)
   await expectAppVisible(scroller)
   return {

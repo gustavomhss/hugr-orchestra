@@ -829,6 +829,15 @@ export const dict = {
   "prompt.loading": "កំពុង​ផ្ទុក​ប្រអប់បញ្ចូល...",
   "terminal.loading": "កំពុងផ្ទុកស្ថានីយ...",
   "terminal.title": "ស្ថានីយ",
+  "terminal.input.label": "ការបញ្ចូលក្នុងស្ថានីយ",
+  "terminal.input.instructions":
+    "Tab និង Shift+Tab ត្រូវបានផ្ញើទៅកម្មវិធីក្នុងស្ថានីយ។ ចុច Ctrl+Shift+F6 ដើម្បីចាកចេញពីការបញ្ចូលក្នុងស្ថានីយ ហើយផ្លាស់ទីការផ្តោតទៅ «អានលទ្ធផល»។",
+  "terminal.output.read": "អានលទ្ធផល",
+  "terminal.output.title": "លទ្ធផលស្ថានីយ",
+  "terminal.output.description":
+    "ច្បាប់ចម្លងសម្រាប់តែអាននៃអេក្រង់ស្ថានីយបច្ចុប្បន្ន និងប្រវត្តិលទ្ធផលដែលមាន។ ធ្វើឱ្យស្រស់ដើម្បីរួមបញ្ចូលលទ្ធផលថ្មីជាងនេះ។",
+  "terminal.output.refresh": "ធ្វើឱ្យលទ្ធផលស្រស់",
+  "terminal.output.failed": "មិនអាចអានលទ្ធផលស្ថានីយបានទេ",
   "terminal.title.numbered": "ស្ថានីយ {{number}}",
   "terminal.close": "បិទស្ថានីយ",
   "terminal.connectionLost.title": "ការតភ្ជាប់បាត់",

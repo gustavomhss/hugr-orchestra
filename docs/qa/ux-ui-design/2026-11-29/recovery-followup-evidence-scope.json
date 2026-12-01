@@ -1,0 +1,679 @@
+{
+  "schema": "xinelo-evidence-packaging-ci-qualification/v1",
+  "generated_at": "2026-11-30T19:27:05.852Z",
+  "repository": "gustavomhss/hugr-orchestra",
+  "pull_request": 1769,
+  "result": "PASS_SCOPED_BOTH",
+  "scope": "Exact test-omni-control.test.ts regression for evidence-packaging repair; not a final full-suite qualification or merge authorization.",
+  "identity": {
+    "product_commit": "0ba67495d6b33cb5e6be402cccc545eccb107bde",
+    "product_tree": "ce7beac4645b8e6cd4572cfeab8fe020ed4b0a3f",
+    "product_parents": [
+      "ae949d3dcdfda5847d8d37f32becb670e6dfc70f"
+    ],
+    "ci_commit": "2fd9da2fdc8e5198536327bdbd97180c26f26e09",
+    "ci_tree": "bc4d107907508480b491142c49f5236bbd80b8f5",
+    "ci_parent": "0ba67495d6b33cb5e6be402cccc545eccb107bde",
+    "ci_delta": {
+      "ahead_by": 1,
+      "behind_by": 0,
+      "changed_files": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "git_blob_sha": "3afc97cdfdab189cf86d1425e549d1956135c27a"
+        }
+      ],
+      "only_request_added": true
+    },
+    "product_delta_paths": [
+      "docs/qa/ux-ui-design/2026-11-29/README.md",
+      "docs/qa/ux-ui-design/2026-11-29/recovery-full-gate-failed.json",
+      "docs/qa/ux-ui-design/2026-11-29/recovery-integration-summary.json"
+    ],
+    "no_source_guard_or_ledger_changes": true
+  },
+  "request": {
+    "package": "core",
+    "directory": "packages/core",
+    "runner": "bun",
+    "args": [
+      "./test/test-omni-control.test.ts",
+      "--timeout",
+      "120000"
+    ],
+    "env": {},
+    "path": "evidence-packaging-ci/ci-request.json",
+    "git_blob_sha": "3afc97cdfdab189cf86d1425e549d1956135c27a",
+    "timeout_ms": 120000,
+    "timeout_basis": "Existing canonical test-ci default; no source timeout or budget changed."
+  },
+  "run": {
+    "id": 46493523997,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46493523997",
+    "workflow": "test-ci",
+    "event": "push",
+    "head_sha": "2fd9da2fdc8e5198536327bdbd97180c26f26e09",
+    "head_branch": "ci-run-both-xinelo-scope-2fd9da2",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T19:17:09Z",
+    "completed_updated_at": "2026-11-30T19:22:49Z",
+    "jobs": [
+      {
+        "id": 142112149635,
+        "name": "test (windows-latest)",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46493523997/job/142112149635",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-30T19:17:54Z",
+        "completed_at": "2026-11-30T19:22:39Z",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Assert Linux ARM64",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Assert macOS arm64",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Setup request validator Node",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Read request",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Setup Java for the ORT evaluator fixture",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Fetch source history for Script fixtures",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Setup Bun",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "ripgrep",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Setup Playwright Node",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Install Chromium",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Linux sandbox dependencies",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Setup Python",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Install Python test dependencies",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Configure git identity",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Export requested environment",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "omni binaries",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Rust toolchain (rust-toolchain.toml)",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Omni control nonce",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Upload Client generation qualification evidence",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Upload Atlas boundary qualification evidence",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Upload configuration schema qualification evidence",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Upload Lean dashboard previews (extension)",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Upload Playwright evidence",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Setup Bun",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Setup request validator Node",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 142112150215,
+        "name": "test (ubuntu-24.04)",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46493523997/job/142112150215",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-30T19:17:11Z",
+        "completed_at": "2026-11-30T19:18:49Z",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Assert Linux ARM64",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Assert macOS arm64",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Setup request validator Node",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Read request",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Setup Java for the ORT evaluator fixture",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Fetch source history for Script fixtures",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Setup Bun",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "ripgrep",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Setup Playwright Node",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Install Chromium",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Linux sandbox dependencies",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Setup Python",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Install Python test dependencies",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Configure git identity",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Export requested environment",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "omni binaries",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Rust toolchain (rust-toolchain.toml)",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Omni control nonce",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Upload Client generation qualification evidence",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Upload Atlas boundary qualification evidence",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Upload configuration schema qualification evidence",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Upload Lean dashboard previews (extension)",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Upload Playwright evidence",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Setup Bun",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Setup request validator Node",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 142115724997,
+        "name": "cleanup",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46493523997/job/142115724997",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-11-30T19:22:41Z",
+        "completed_at": "2026-11-30T19:22:48Z",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Delete the snapshot branch",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "os": "linux",
+      "job_id": 142112150215,
+      "result": "success",
+      "pass": 14,
+      "fail": 0,
+      "skip": 0,
+      "observed_case_result_lines": 14,
+      "unique_case_names": 14,
+      "retries_observed": 0,
+      "cases": [
+        {
+          "name": "declared: a run in which no declaring test ran and nothing spawned is not applicable and passes",
+          "duration_ms": 142.52,
+          "outcome": "passed"
+        },
+        {
+          "name": "declared: a declaring test that made no omni spawn fails the run and names its file",
+          "duration_ms": 108.55,
+          "outcome": "passed"
+        },
+        {
+          "name": "declared: another file's spawn does not satisfy a declaring test that made none",
+          "duration_ms": 107.8,
+          "outcome": "passed"
+        },
+        {
+          "name": "declared: a declaring test that spawned passes",
+          "duration_ms": 107.22,
+          "outcome": "passed"
+        },
+        {
+          "name": "declared: a -t filter or skipIf that leaves a file's declaring tests unrun leaves nothing expected",
+          "duration_ms": 216.02,
+          "outcome": "passed"
+        },
+        {
+          "name": "declared: a delegation without any omni spawn fails even when nothing is declared",
+          "duration_ms": 103.59,
+          "outcome": "passed"
+        },
+        {
+          "name": "suite (unset, as in test.yml and whole-package test:ci): a run that made no omni spawn fails",
+          "duration_ms": 108.99,
+          "outcome": "passed"
+        },
+        {
+          "name": "suite: a declaring test that made no omni spawn fails even though another test spawned",
+          "duration_ms": 104.81,
+          "outcome": "passed"
+        },
+        {
+          "name": "the nonce tags exactly one verdict line and is gone from the environment before any test loads",
+          "duration_ms": 213.41,
+          "outcome": "passed"
+        },
+        {
+          "name": "an invalid scope or nonce fails the run before a test starts",
+          "duration_ms": 51.96,
+          "outcome": "passed"
+        },
+        {
+          "name": "legacy rollback checks nothing and says so",
+          "duration_ms": 108.18,
+          "outcome": "passed"
+        },
+        {
+          "name": "only the ledgered files mention the control's scope variable, and test-ci.yml sets it only from the request",
+          "duration_ms": 212.69,
+          "outcome": "passed"
+        },
+        {
+          "name": "native scope and strict-mode mutations of real source fail by exact path",
+          "duration_ms": 66.91,
+          "outcome": "passed"
+        },
+        {
+          "name": "scope extraction has known-file controls and rejects empty, missing, unledgered and stale sources",
+          "duration_ms": 1.31,
+          "outcome": "passed"
+        }
+      ],
+      "files": 1,
+      "duration_seconds": 2.25,
+      "selected_files": [
+        "packages/core/test/test-omni-control.test.ts"
+      ],
+      "checkout_exact_sha_observed": true,
+      "omni_control": {
+        "announced_nonce": "fdf28e4a2784dfb4c7cd072b4f2beeb0",
+        "verdict_lines": 1,
+        "nonce_matches": true,
+        "verdict": "not applicable",
+        "message": "not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni.",
+        "limit": "Focused control tests passed; the outer run made no native Omni spawn and delegated none, so this is not native spawning coverage."
+      }
+    },
+    {
+      "os": "windows",
+      "job_id": 142112149635,
+      "result": "success",
+      "pass": 14,
+      "fail": 0,
+      "skip": 0,
+      "observed_case_result_lines": 14,
+      "unique_case_names": 14,
+      "retries_observed": 0,
+      "cases": [
+        {
+          "name": "declared: a run in which no declaring test ran and nothing spawned is not applicable and passes",
+          "duration_ms": 322.85,
+          "outcome": "passed"
+        },
+        {
+          "name": "declared: a declaring test that made no omni spawn fails the run and names its file",
+          "duration_ms": 302.96,
+          "outcome": "passed"
+        },
+        {
+          "name": "declared: another file's spawn does not satisfy a declaring test that made none",
+          "duration_ms": 275.66,
+          "outcome": "passed"
+        },
+        {
+          "name": "declared: a declaring test that spawned passes",
+          "duration_ms": 286.25,
+          "outcome": "passed"
+        },
+        {
+          "name": "declared: a -t filter or skipIf that leaves a file's declaring tests unrun leaves nothing expected",
+          "duration_ms": 567.48,
+          "outcome": "passed"
+        },
+        {
+          "name": "declared: a delegation without any omni spawn fails even when nothing is declared",
+          "duration_ms": 267.93,
+          "outcome": "passed"
+        },
+        {
+          "name": "suite (unset, as in test.yml and whole-package test:ci): a run that made no omni spawn fails",
+          "duration_ms": 282.24,
+          "outcome": "passed"
+        },
+        {
+          "name": "suite: a declaring test that made no omni spawn fails even though another test spawned",
+          "duration_ms": 279.82,
+          "outcome": "passed"
+        },
+        {
+          "name": "the nonce tags exactly one verdict line and is gone from the environment before any test loads",
+          "duration_ms": 556.33,
+          "outcome": "passed"
+        },
+        {
+          "name": "an invalid scope or nonce fails the run before a test starts",
+          "duration_ms": 232.9,
+          "outcome": "passed"
+        },
+        {
+          "name": "legacy rollback checks nothing and says so",
+          "duration_ms": 293.53,
+          "outcome": "passed"
+        },
+        {
+          "name": "only the ledgered files mention the control's scope variable, and test-ci.yml sets it only from the request",
+          "duration_ms": 1347.47,
+          "outcome": "passed"
+        },
+        {
+          "name": "native scope and strict-mode mutations of real source fail by exact path",
+          "duration_ms": 140.88,
+          "outcome": "passed"
+        },
+        {
+          "name": "scope extraction has known-file controls and rejects empty, missing, unledgered and stale sources",
+          "duration_ms": 3.3,
+          "outcome": "passed"
+        }
+      ],
+      "files": 1,
+      "duration_seconds": 6.44,
+      "selected_files": [
+        "packages/core/test/test-omni-control.test.ts"
+      ],
+      "checkout_exact_sha_observed": true,
+      "omni_control": {
+        "announced_nonce": "4b8dae584b8facc7beca29b9ad396cf5",
+        "verdict_lines": 1,
+        "nonce_matches": true,
+        "verdict": "not applicable",
+        "message": "not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni.",
+        "limit": "Focused control tests passed; the outer run made no native Omni spawn and delegated none, so this is not native spawning coverage."
+      }
+    }
+  ],
+  "coverage_counting": {
+    "distinct_source_cases": 14,
+    "platforms": 2,
+    "do_not_sum_repeated_cases": true,
+    "each_platform_passed_all_14": true,
+    "unique_source_file_count": 1,
+    "artifacts_returned_by_api": 0
+  },
+  "preservation": {
+    "failed_full_gate_run": 46490169555,
+    "failed_full_gate_head": "ae949d3dcdfda5847d8d37f32becb670e6dfc70f",
+    "failed_job": 142101639002,
+    "failed_evidence_retained": true,
+    "repository_tests_executed_locally": false,
+    "reruns_dispatched_by_reviewer": false,
+    "external_mutations_by_reviewer": false
+  },
+  "limitations": [
+    "This scoped qualification does not establish that the remaining full workflow is green.",
+    "Outer Omni verdict was not applicable on both systems, as expected for this focused control file; native spawning is not proved.",
+    "No source/test changes, guard waivers, ledger changes, retries, or timeout changes were made for this qualification."
+  ],
+  "evidence_manifest": [
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-packaging-ci/api-ci-compare.json",
+      "bytes": 14043,
+      "sha256": "36fde5c4b0aeb5b162dcfd6ed6f6c47e893bcf00bbd6ef759d77478b6c91ddf3"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-packaging-ci/api-jobs.json",
+      "bytes": 19618,
+      "sha256": "4081f454755980cb1da3b35495e88909a3ad3758f4a2aa248f3aa63dce1ee58e"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-packaging-ci/api-product-commit.json",
+      "bytes": 1353,
+      "sha256": "eba9bf9fb97c76e5f95e9954d0d84089a11d2e8624aa2ebc48e4c584ad57e63e"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-packaging-ci/api-product-diff-normalized.json",
+      "bytes": 15594,
+      "sha256": "0bf7fb8d671a87d181f05ad6f37222af27221018413404a83aec2049710bb606"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-packaging-ci/api-run.json",
+      "bytes": 14143,
+      "sha256": "40f2f0aec47198824e85d07192eca70bfd6dd66a0e02d052a8df134db66bb799"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-packaging-ci/ci-request.json",
+      "bytes": 175,
+      "sha256": "59da77c4dc8120f916da7acc2633dc261a759cfe66cc467c90b0cb9839fe510b"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-packaging-ci/job-142112149635-windows.log",
+      "bytes": 70439,
+      "sha256": "fe72ed91b2b03564fc353c45c15db41decf5478de19cc22dd707b92079edd5e1"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-packaging-ci/job-142112150215-linux.log",
+      "bytes": 70450,
+      "sha256": "1b75b194dadc4e3113aa6ea2cac0f12bb81ae8c8d09d569ea258f522cbfd30c2"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/evidence-packaging-ci/job-142115724997-cleanup.log",
+      "bytes": 2299,
+      "sha256": "9b976d6db01bee758ee48cd3099704c71eb31182f824ddb5ac1ea81351bb7d7d"
+    }
+  ]
+}

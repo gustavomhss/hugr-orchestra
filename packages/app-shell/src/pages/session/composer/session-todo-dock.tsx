@@ -24,7 +24,7 @@ function createReducedMotion() {
   return reduced
 }
 
-function dot(status: Todo["status"]) {
+function dot(status: Todo["status"], reduced: boolean) {
   if (status !== "in_progress") return undefined
   return (
     <svg
@@ -40,7 +40,7 @@ function dot(status: Todo["status"]) {
         cy="6"
         r="3"
         style={{
-          animation: "var(--animate-pulse-scale)",
+          animation: reduced ? "none" : "var(--animate-pulse-scale)",
           "transform-origin": "center",
           "transform-box": "fill-box",
         }}
@@ -231,7 +231,7 @@ function TodoList(props: { todos: Todo[] }) {
               indeterminate={todo().status === "in_progress"}
               data-in-progress={todo().status === "in_progress" ? "" : undefined}
               data-state={todo().status}
-              icon={dot(todo().status)}
+              icon={dot(todo().status, reduced())}
               style={{
                 "--checkbox-align": "flex-start",
                 "--checkbox-offset": "1px",

@@ -1,6 +1,6 @@
 import { getFilename } from "@orchestra/core/util/path"
 import { useQuery } from "@tanstack/solid-query"
-import { createMemo, For, Match, Show, Switch } from "solid-js"
+import { createMemo, For, Match, onCleanup, Show, Switch } from "solid-js"
 import { toggleMcp } from "@/context/global-sync/mcp"
 import { createStore } from "solid-js/store"
 import { useGlobal } from "@/context/global"
@@ -93,8 +93,45 @@ export default function McpPage(props: ChapterPageProps) {
   const actions = createMcpActions()
   const [state, setState] = createStore({
     search: "",
+    retrying: false,
     dialog: undefined as { type: "edit" | "tools" | "remove"; name?: string } | undefined,
   })
+  let searchInput: HTMLInputElement | undefined
+  let retryButton: HTMLButtonElement | undefined
+  let cancelRetryFocus: VoidFunction | undefined
+  onCleanup(() => cancelRetryFocus?.())
+  const retry = async () => {
+    if (status.isFetching || state.retrying) return
+    const button = retryButton
+    let restore = document.activeElement === button
+    const moved = (event: FocusEvent) => {
+      if (event.target !== button) restore = false
+    }
+    document.addEventListener("focusin", moved)
+    const cancel = () => {
+      restore = false
+      document.removeEventListener("focusin", moved)
+    }
+    cancelRetryFocus = cancel
+    setState("retrying", true)
+    try {
+      await refresh()
+      // Query rendering can remove Retry before observers run. Remember who started the request,
+      // but cancel the handoff if focus moved elsewhere or this page was disposed while it loaded.
+      if (
+        restore &&
+        status.isSuccess &&
+        (document.activeElement === button || document.activeElement === document.body) &&
+        searchInput?.isConnected
+      ) {
+        searchInput.focus({ preventScroll: true })
+      }
+    } finally {
+      cancel()
+      if (cancelRetryFocus === cancel) cancelRetryFocus = undefined
+      setState("retrying", false)
+    }
+  }
   const profile = createMemo(() => {
     const project = global
       .ensureServerCtx(props.server)
@@ -104,10 +141,10 @@ export default function McpPage(props: ChapterPageProps) {
   })
   const cards = createMemo(() =>
     mcpCards(
-      status.isPending || status.isError ? {} : (status.data ?? {}),
-      config.isPending || config.isError ? undefined : config.data,
-      entries.isPending || entries.isError ? undefined : entries.data,
-      tools.isPending || tools.isError ? undefined : tools.data,
+      status.isPending ? {} : (status.data ?? {}),
+      config.isPending ? undefined : config.data,
+      entries.isPending ? undefined : entries.data,
+      tools.isPending ? undefined : tools.data,
     ),
   )
   const byName = createMemo(() => new Map(cards().map((card) => [card.name, card])))
@@ -129,9 +166,7 @@ export default function McpPage(props: ChapterPageProps) {
     void source
       .approveTrust()
       .then(() => Promise.all([trust.refetch(), refresh()]))
-      .catch((error: unknown) =>
-        setTrusting({ error: mcpErrorDetail(error) ?? language.t("common.requestFailed") }),
-      )
+      .catch((error: unknown) => setTrusting({ error: mcpErrorDetail(error) ?? language.t("common.requestFailed") }))
       .finally(() => setTrusting("busy", false))
   }
   const label = (card: McpCard) => language.t(mcpBadges[card.status.status].label)
@@ -183,6 +218,7 @@ export default function McpPage(props: ChapterPageProps) {
     >
       <div class="mx-toolbar">
         <input
+          ref={searchInput}
           class="mx-search"
           type="search"
           placeholder={language.t("orchestra.mcp.searchPlaceholder")}
@@ -205,21 +241,30 @@ export default function McpPage(props: ChapterPageProps) {
           </Show>
         </div>
       </Show>
+      <Show when={status.isError}>
+        <div class="mx-empty orchestra-mcp-message" role="alert">
+          <p>{language.t(status.data === undefined ? "orchestra.mcp.loadFailed" : "orchestra.mcp.refreshFailed")}</p>
+          <p>{mcpErrorDetail(status.error)}</p>
+          <button
+            ref={retryButton}
+            type="button"
+            class="mx-btn"
+            classList={{ "opacity-60": status.isFetching || state.retrying }}
+            aria-disabled={status.isFetching || state.retrying}
+            aria-busy={status.isFetching || state.retrying}
+            onClick={() => void retry()}
+          >
+            {language.t("orchestra.mcp.retry")}
+          </button>
+        </div>
+      </Show>
       <Switch>
         <Match when={status.isPending}>
           <div class="mx-empty" role="status">
             {language.t("orchestra.mcp.loading")}
           </div>
         </Match>
-        <Match when={status.isError}>
-          <div class="mx-empty orchestra-mcp-message" role="alert">
-            <p>{language.t("orchestra.mcp.loadFailed")}</p>
-            <p>{mcpErrorDetail(status.error)}</p>
-            <button type="button" class="mx-btn" disabled={status.isFetching} onClick={() => void status.refetch()}>
-              {language.t("orchestra.mcp.retry")}
-            </button>
-          </div>
-        </Match>
+        <Match when={status.isError && status.data === undefined}>{null}</Match>
         <Match when={!cards().length}>
           <div class="mx-empty" role="status">
             <strong>{language.t("orchestra.mcp.empty")}</strong>

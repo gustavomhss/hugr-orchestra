@@ -1,6 +1,8 @@
 import { Dialog } from "@kobalte/core/dialog"
 import { DialogHeader, DialogV2 } from "@orchestra/ui/v2/dialog-v2"
+import { useDialog } from "@orchestra/ui/context/dialog"
 import { For, Show, type JSX } from "solid-js"
+import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { CAVEMAN_ID, INTENSITIES, intensity, seedText, type LlmBehavior } from "@/utils/llm-behaviors"
 import { uuid } from "@/utils/uuid"
@@ -17,9 +19,8 @@ export function PluginIcon() {
 export function BehaviorDialog(props: {
   behavior?: LlmBehavior
   applied: boolean
-  onSave: (next: LlmBehavior) => void
+  onSave: (next: LlmBehavior) => Promise<void>
   onRemove: (id: string) => void
-  onCancel: () => void
 }) {
   const language = useLanguage()
   const id = props.behavior?.id ?? uuid()
@@ -47,7 +48,6 @@ export function BehaviorDialog(props: {
         props.applied ? "orchestra.plugins.dialog.subtitle" : "orchestra.plugins.dialog.subtitleSaved",
       )}
       submit={language.t("orchestra.plugins.save")}
-      onCancel={props.onCancel}
       onSubmit={(data) =>
         props.onSave({
           id,
@@ -94,14 +94,13 @@ export function BehaviorDialog(props: {
   )
 }
 
-export function RemoveDialog(props: { profile: string; onConfirm: () => void; onCancel: () => void }) {
+export function RemoveDialog(props: { profile: string; onConfirm: () => Promise<void> }) {
   const language = useLanguage()
   return (
     <PluginsDialog
       title={language.t("orchestra.plugins.removeTitle")}
       subtitle={language.t("orchestra.plugins.removeSubtitle")}
       submit={language.t("orchestra.plugins.confirm")}
-      onCancel={props.onCancel}
       onSubmit={props.onConfirm}
     >
       <p class="mx-note">{language.t("orchestra.plugins.removeNote", { profile: props.profile })}</p>
@@ -115,33 +114,51 @@ function PluginsDialog(props: {
   title: string
   subtitle: string
   submit: string
-  onSubmit: (data: FormData) => void
-  onCancel: () => void
+  onSubmit: (data: FormData) => Promise<void>
   children: JSX.Element
 }) {
   const language = useLanguage()
+  const dialog = useDialog()
+  const [state, setState] = createStore({ pending: false, failed: false })
+  dialog.preventClose(() => state.pending)
   return (
     <DialogV2 fit containerClass="mx-dialog plugins-dialog">
       <form
         autocomplete="off"
-        onSubmit={(event) => {
+        aria-busy={state.pending}
+        onSubmit={async (event) => {
           event.preventDefault()
-          props.onSubmit(new FormData(event.currentTarget))
+          if (state.pending) return
+          const data = new FormData(event.currentTarget)
+          setState({ pending: true, failed: false })
+          try {
+            await props.onSubmit(data)
+            setState("pending", false)
+            dialog.close()
+          } catch (error) {
+            console.error("failed to save plugin catalog", error)
+            setState({ pending: false, failed: true })
+          }
         }}
       >
-        <DialogHeader>
+        <DialogHeader closeDisabled={state.pending}>
           <div>
             <Dialog.Title>{props.title}</Dialog.Title>
             <Dialog.Description>{props.subtitle}</Dialog.Description>
           </div>
         </DialogHeader>
-        <div class="mx-dialog-body">{props.children}</div>
+        <fieldset class="mx-dialog-body" disabled={state.pending}>
+          {props.children}
+          <Show when={state.failed}>
+            <p class="mx-error" role="alert">{language.t("orchestra.plugins.writeFailed")}</p>
+          </Show>
+        </fieldset>
         <footer class="mx-dialog-foot">
-          <button type="button" class="mx-btn" onClick={props.onCancel}>
+          <button type="button" class="mx-btn" disabled={state.pending} onClick={() => dialog.close()}>
             {language.t("orchestra.plugins.cancel")}
           </button>
-          <button type="submit" class="mx-btn primary">
-            {props.submit}
+          <button type="submit" class="mx-btn primary" disabled={state.pending}>
+            {state.pending ? language.t("orchestra.plugins.saving") : props.submit}
           </button>
         </footer>
       </form>

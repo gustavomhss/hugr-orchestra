@@ -13346,6 +13346,7 @@ export type ServerInboxListOutput = {
     readonly personId?: string
     readonly commitmentId?: string
     readonly waiting: boolean
+    readonly draft?: string
   }>
 }
 
@@ -13588,6 +13589,7 @@ export type ServerInboxUpsertOutput = {
     readonly personId?: string
     readonly commitmentId?: string
     readonly waiting: boolean
+    readonly draft?: string
   }
 }
 
@@ -13631,6 +13633,7 @@ export type ServerInboxArchiveOutput = {
     readonly personId?: string
     readonly commitmentId?: string
     readonly waiting: boolean
+    readonly draft?: string
   }
 }
 
@@ -13674,6 +13677,7 @@ export type ServerInboxReadOutput = {
     readonly personId?: string
     readonly commitmentId?: string
     readonly waiting: boolean
+    readonly draft?: string
   }
 }
 
@@ -13717,6 +13721,7 @@ export type ServerInboxRemindOutput = {
     readonly personId?: string
     readonly commitmentId?: string
     readonly waiting: boolean
+    readonly draft?: string
   }
 }
 
@@ -13761,6 +13766,7 @@ export type ServerInboxDraftOutput = {
     readonly personId?: string
     readonly commitmentId?: string
     readonly waiting: boolean
+    readonly draft?: string
   }
 }
 

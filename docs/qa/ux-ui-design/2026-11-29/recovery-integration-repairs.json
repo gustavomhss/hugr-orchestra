@@ -1,0 +1,3329 @@
+{
+  "schema_version": 1,
+  "record_type": "Draft factual integration repair review; not final full-suite or merge qualification.",
+  "created_at_utc": "2026-11-30T18:27:25.078791+00:00",
+  "reviewer": "/root/recover_structure",
+  "repository": "gustavomhss/hugr-orchestra",
+  "pull_request": 1769,
+  "reviewed_committed_head": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+  "actual_head_at_generation": "414b48132710ab3e18f3acdaad20746963864ef5",
+  "full_gate": {
+    "run_id": 46476843744,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843744",
+    "workflow": ".github/workflows/test.yml",
+    "head": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+    "base": "75d8bd7e7bad7976936e35d729ea6d01169b9754",
+    "merge_checkout": "887dc1d7fb6ce8fdea5f14a4e664278d4bd91228",
+    "merge_tree": "e8482fe1206dbee3f8a6d730da2a3b8ac6ca9930",
+    "merge_parents": [
+      "75d8bd7e7bad7976936e35d729ea6d01169b9754",
+      "8a5afb3bd343d4b3624be1401b35c00c6fdc199f"
+    ],
+    "identity_from_collector": {
+      "run_head_matches": true,
+      "scope_source_matches_merge": true,
+      "scope_run_matches": true,
+      "scope_attempt_matches": true,
+      "scope_full_packages": true,
+      "scope_e2e_shards_match": true,
+      "scope_platforms_match": true,
+      "scope_zip_digest_verified": true,
+      "checkout_merge_evidence": [
+        "2026-11-30T17:45:32.6189880Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +887dc1d7fb6ce8fdea5f14a4e664278d4bd91228:refs/remotes/pull/1769/merge",
+        "2026-11-30T17:45:37.1695132Z  * [new ref]           887dc1d7fb6ce8fdea5f14a4e664278d4bd91228 -> pull/1769/merge",
+        "2026-11-30T17:45:38.4237117Z HEAD is now at 887dc1d7 Merge 8a5afb3bd343d4b3624be1401b35c00c6fdc199f into 75d8bd7e7bad7976936e35d729ea6d01169b9754",
+        "2026-11-30T17:45:38.4576638Z 887dc1d7fb6ce8fdea5f14a4e664278d4bd91228"
+      ]
+    },
+    "collector_observed_at": "2026-11-30 18:38:47 UTC",
+    "collector_phase": "completed_failure",
+    "job_counts_at_snapshot": {
+      "success": 89,
+      "failure": 6,
+      "skipped": 1,
+      "cancelled": 2
+    },
+    "observed_failed_lanes": 6,
+    "qualification_clean": false,
+    "original_failure_preserved": true,
+    "e2e_summary": {
+      "expected_shards": 9,
+      "collected": 9,
+      "unique_shards": 9,
+      "identity_and_counts_valid": true,
+      "clean": false,
+      "clean_shards": 8,
+      "failed_shards": [
+        "e2e-linux-8of9"
+      ],
+      "reused_shards": 0,
+      "executed": 697,
+      "passed": 694,
+      "skipped": 3,
+      "failed": 2,
+      "flaky": 1,
+      "retried": 3,
+      "attempts": 702,
+      "total_cases": 700
+    },
+    "snapshot_caveat": "Original full run is complete:89success,6failure,2cancelled,1expectedskip. Six failed jobs form five problem groups because the planner fixture fails on both Linux and Windows. Later focused passes do not rewrite this result.",
+    "non_test_gates_receipt": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-other-gates.json",
+      "sha256": "0c52a74c7359cf5ae16aaf2cde029ab829cc710b0457ffa9093e761605a1f3a4",
+      "bytes": 91260
+    },
+    "non_test_gates_limit": "Successful non-test workflows apply to the original recorded merge checkout and do not qualify subsequent repair commits.",
+    "cancelled_jobs_reported": [
+      {
+        "job_id": 142053511842,
+        "name": "unit (windows maestro 1/13)",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843744/job/142053511842",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "step": "Run unit tests",
+        "step_conclusion": "cancelled",
+        "file": "modules/maestro/coordination/test/v2-reservation-currency.test.ts",
+        "job_started_at": "2026-11-30T18:17:49Z",
+        "job_completed_at": "2026-11-30T18:28:03Z",
+        "observed_counts": {
+          "passed": 26,
+          "failed": 0,
+          "final_summary_present": false
+        },
+        "last_observed_pass": "currency control: concurrent exact first consumes publish one immutable receipt",
+        "next_defined_case": "currency control: a conflicting existing receipt is refused and never cleared or overwritten",
+        "next_defined_case_line": 223,
+        "next_case_observed_started": false,
+        "timings": {
+          "job_duration_seconds": 614,
+          "setup_bun_seconds": 297,
+          "unit_step_seconds": 263,
+          "job_budget_minutes": 10,
+          "unit_step_budget_minutes": 8
+        },
+        "cause_inference": "Consistent with total 10-minute job budget including setup; no failing assertion or evidence of a hung case in available log. GitHub check annotations unavailable to connector.",
+        "log_file": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/job-142053511842.log",
+        "log_file_sha256": "40a5e99b81415fc477930778a775a58ea84151505e984e18936d096fdbc2d1e0",
+        "log_file_bytes": 203750,
+        "observed_log_command": [
+          "2026-11-30T18:23:35.1574102Z @orchestra/maestro:test: $ bun test --timeout 30000 \"./test/v2-reservation-currency.test.ts\""
+        ],
+        "cancellation_log_line": "2026-11-30T18:27:56.9109618Z ##[error]The operation was canceled.",
+        "pass_lines": [
+          "2026-11-30T18:23:48.6509076Z @orchestra/maestro:test: (pass) currency control: real grounded approval reserves and first beforeTurn consumes unchanged evidence [10493.90ms]",
+          "2026-11-30T18:23:58.2865573Z @orchestra/maestro:test: (pass) currency control: exact consumed receipt and reservation replay survive legitimate tracked edits [9635.61ms]",
+          "2026-11-30T18:24:09.2197655Z @orchestra/maestro:test: (pass) currency control: excluded Memory append leaves real evidence current through reserve and consume [10932.98ms]",
+          "2026-11-30T18:24:18.4737218Z @orchestra/maestro:test: (pass) currency control: existing dispatch refuses the real approval after an untracked mutation [9254.10ms]",
+          "2026-11-30T18:24:27.1216363Z @orchestra/maestro:test: (pass) currency fault: tracked mutation before reserve publishes no new reservation [8647.89ms]",
+          "2026-11-30T18:24:38.3889922Z @orchestra/maestro:test: (pass) currency fault: tracked mutation after reserve refuses actual first beforeTurn without a receipt [11267.43ms]",
+          "2026-11-30T18:24:46.7943235Z @orchestra/maestro:test: (pass) currency fault: untracked mutation before reserve publishes no new reservation [8405.30ms]",
+          "2026-11-30T18:24:56.0015902Z @orchestra/maestro:test: (pass) currency fault: untracked mutation after reserve refuses actual first beforeTurn without a receipt [9207.16ms]",
+          "2026-11-30T18:25:04.4623967Z @orchestra/maestro:test: (pass) currency fault: head mutation before reserve publishes no new reservation [8460.83ms]",
+          "2026-11-30T18:25:13.7149667Z @orchestra/maestro:test: (pass) currency fault: head mutation after reserve refuses actual first beforeTurn without a receipt [9252.46ms]",
+          "2026-11-30T18:25:23.3516344Z @orchestra/maestro:test: (pass) currency fault: grounding mutation before reserve publishes no new reservation [9636.69ms]",
+          "2026-11-30T18:25:34.2573755Z @orchestra/maestro:test: (pass) currency fault: grounding mutation after reserve refuses actual first beforeTurn without a receipt [10905.78ms]",
+          "2026-11-30T18:25:43.8022014Z @orchestra/maestro:test: (pass) currency fault: an unconsumed reservation may reconcile after mutation but cannot first consume [9544.77ms]",
+          "2026-11-30T18:25:51.4216091Z @orchestra/maestro:test: (pass) currency fault: missing bound context refuses reserve without a consumed receipt [7619.32ms]",
+          "2026-11-30T18:26:00.2341282Z @orchestra/maestro:test: (pass) currency fault: validation session binding mismatch refuses reserve [8812.52ms]",
+          "2026-11-30T18:26:10.6649543Z @orchestra/maestro:test: (pass) currency fault: validation project binding mismatch refuses reserve [10430.80ms]",
+          "2026-11-30T18:26:21.4862534Z @orchestra/maestro:test: (pass) currency fault: validation plan binding mismatch refuses reserve [10821.27ms]",
+          "2026-11-30T18:26:32.5490154Z @orchestra/maestro:test: (pass) currency fault: validation hash binding mismatch refuses reserve [11062.64ms]",
+          "2026-11-30T18:26:44.7433547Z @orchestra/maestro:test: (pass) currency fault: unreadable actual grounded skill refuses reserve [12194.39ms]",
+          "2026-11-30T18:26:53.1343061Z @orchestra/maestro:test: (pass) currency fault: missing bound context refuses consume without a consumed receipt [8390.94ms]",
+          "2026-11-30T18:27:02.2832536Z @orchestra/maestro:test: (pass) currency fault: validation session binding mismatch refuses consume [9148.84ms]",
+          "2026-11-30T18:27:11.4076312Z @orchestra/maestro:test: (pass) currency fault: validation project binding mismatch refuses consume [9124.46ms]",
+          "2026-11-30T18:27:20.6478739Z @orchestra/maestro:test: (pass) currency fault: validation plan binding mismatch refuses consume [9240.18ms]",
+          "2026-11-30T18:27:29.7744322Z @orchestra/maestro:test: (pass) currency fault: validation hash binding mismatch refuses consume [9126.56ms]",
+          "2026-11-30T18:27:38.9225152Z @orchestra/maestro:test: (pass) currency fault: unreadable actual grounded skill refuses consume [9148.09ms]",
+          "2026-11-30T18:27:48.2357873Z @orchestra/maestro:test: (pass) currency control: concurrent exact first consumes publish one immutable receipt [9313.17ms]"
+        ],
+        "failure_lines": [],
+        "seconds_from_last_pass_to_cancellation": 8.675174,
+        "seconds_from_job_start_to_cancellation": 607.910961,
+        "node_modules_restore": "miss",
+        "node_modules_key": "Windows-X64-modules-v5-0b48b2e35ff353c50ed0e37f92625a7f72332eb661a9d1a5a18a9b07008d83d0",
+        "node_modules_save": "skipped",
+        "installation_step_seconds": 275.661,
+        "scope_limit": "No final Bun summary or Omni verdict; observed passes are partial, not a completed qualification.",
+        "repair_commits_present": false
+      },
+      {
+        "job_id": 142053513178,
+        "name": "unit (windows maestro 2/13)",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843744/job/142053513178",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "step": "Run unit tests",
+        "step_conclusion": "cancelled",
+        "file": "modules/maestro/coordination/test/lucy-fix-review-evidence.test.ts",
+        "job_started_at": "2026-11-30T18:18:24Z",
+        "job_completed_at": "2026-11-30T18:28:38Z",
+        "observed_counts": {
+          "passed": 1,
+          "failed": 0,
+          "final_summary_present": false
+        },
+        "last_observed_pass": "F4 canonical rehash cannot make a forged fix disposition agree with the independently retained native reply",
+        "last_pass_at": "2026-11-30T18:24:10.8183549Z",
+        "last_pass_duration_ms": 40921.86,
+        "next_defined_case": "F6 importing real predecessor bodies shares the 256-descriptor quota instead of opening a second evidence allowance",
+        "next_defined_case_line": 73,
+        "next_case_timeout_ms": 300000,
+        "next_case_observed_started": false,
+        "last_observed_new_fixture_boot_at": "2026-11-30T18:24:12.738Z",
+        "timings": {
+          "job_duration_seconds": 614,
+          "setup_bun_seconds": 249,
+          "unit_step_seconds": 308,
+          "planned_test_file_seconds": 311,
+          "job_budget_minutes": 10,
+          "unit_step_budget_minutes": 8
+        },
+        "cause_inference": "Consistent with total 10-minute job budget including setup. Only one case completed; the next case has a 300-second timeout, so a slow or stalled case remains unresolved by this log. No assertion failure or final test summary.",
+        "log_file": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/job-142053513178.log",
+        "log_file_sha256": "acd31c80a941ae002ec3b6bcbe9a0e9e017be1f087cea8d27b5eecf0c1c1197e",
+        "log_file_bytes": 203124,
+        "observed_log_command": [
+          "2026-11-30T18:23:25.8188424Z @orchestra/maestro:test: $ bun test --timeout 30000 ./test/lucy-fix-review-evidence.test.ts"
+        ],
+        "cancellation_log_line": "2026-11-30T18:28:31.8278432Z ##[error]The operation was canceled.",
+        "pass_lines": [
+          "2026-11-30T18:24:10.8183549Z @orchestra/maestro:test: (pass) F4 canonical rehash cannot make a forged fix disposition agree with the independently retained native reply [40921.86ms]"
+        ],
+        "failure_lines": [],
+        "seconds_from_last_pass_to_cancellation": 261.009489,
+        "seconds_from_job_start_to_cancellation": 607.827843,
+        "node_modules_restore": "miss",
+        "node_modules_key": "Windows-X64-modules-v5-0b48b2e35ff353c50ed0e37f92625a7f72332eb661a9d1a5a18a9b07008d83d0",
+        "node_modules_save": "skipped",
+        "installation_step_seconds": 230.659,
+        "scope_limit": "No final Bun summary or Omni verdict; observed passes are partial, not a completed qualification.",
+        "repair_commits_present": false
+      }
+    ],
+    "observed_cancelled_jobs": 2,
+    "cancellation_timestamp_correction": "Initial parent observation time18:28:29Z was not the job completed_at. API job times and timestamped log cancellation lines are preserved here.",
+    "later_collector_snapshot": {
+      "observed_at": "2026-11-30 18:38:47 UTC",
+      "phase": "completed_failure",
+      "job_counts": {
+        "success": 89,
+        "failure": 6,
+        "skipped": 1,
+        "cancelled": 2
+      },
+      "qualification_clean": false
+    },
+    "observed_failed_jobs": 6,
+    "distinct_failure_problem_groups": 5,
+    "all_jobs_completed": true,
+    "observed_jobs": 98,
+    "run_outcome": "failure"
+  },
+  "repair_commits": [
+    {
+      "commit": "d64dea3329b8dc692b91d8ec2964d6feb4e4acac",
+      "tree": "2b3e6f529d35c1175b2d02db3fba6642e70740dd",
+      "expected_tree_matches": true,
+      "parents": [
+        "8a5afb3bd343d4b3624be1401b35c00c6fdc199f"
+      ],
+      "subject": "test(activity): bind spawn observations to stable record identities",
+      "files": [
+        "packages/core/test/activity-monitor.test.ts",
+        "packages/core/test/effect/activity-spawner.test.ts"
+      ],
+      "diff_sha256": "007ef3d0e162cc89d2157536607467c663d5f39fbed52cb029ee5896d062bef3",
+      "lanes": [
+        "windows-core-11"
+      ]
+    },
+    {
+      "commit": "c4e1ffc11206ce9d8255e12549faecb4cb2a817f",
+      "tree": "ec857f83736d2c0a80818b161f58ccb052fd81f7",
+      "expected_tree_matches": true,
+      "parents": [
+        "d64dea3329b8dc692b91d8ec2964d6feb4e4acac"
+      ],
+      "subject": "test(ci): align boundary fixtures and observe live media changes",
+      "files": [
+        "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+        "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+        "packages/script/test/test-plan.test.ts"
+      ],
+      "diff_sha256": "aa0d11f7bf8c25b60add5483c433fd2adbbc206be881ca2a3fe8e51000bbef62",
+      "lanes": [
+        "linux-e2e-8",
+        "linux-script-planner"
+      ]
+    },
+    {
+      "commit": "3356c0918aa72c75697ea84e9b96d5ba1b63e8a7",
+      "tree": "a24ab13e8bdc1e01424deb2d149a7f63059e5310",
+      "expected_tree_matches": true,
+      "parents": [
+        "c4e1ffc11206ce9d8255e12549faecb4cb2a817f"
+      ],
+      "subject": "fix(boundaries): expose saved permissions and own Atlas Genesis",
+      "files": [
+        "apps/cli/src/commands/handlers/serve-runtime.ts",
+        "packages/core/README.md",
+        "packages/core/src/permission.ts",
+        "script/boundary-ledger.json",
+        "script/module-architecture.json"
+      ],
+      "diff_sha256": "15813a372112a238b1e0534b8db53b52085c4044184457258db4fdec23a80711",
+      "lanes": [
+        "linux-module-boundaries"
+      ]
+    },
+    {
+      "commit": "414b48132710ab3e18f3acdaad20746963864ef5",
+      "tree": "4466798802cbba82d54e5a23acb8ff42a2efb79c",
+      "expected_tree_matches": true,
+      "parents": [
+        "3356c0918aa72c75697ea84e9b96d5ba1b63e8a7"
+      ],
+      "subject": "test(cli): isolate cached and installed launcher fixtures",
+      "files": [
+        "apps/cli/test/build-runtime.test.ts"
+      ],
+      "diff_sha256": "b35cd55989be809ec18555edc9502d6935f386297d31f7d863fef3f64f17c1be",
+      "lanes": [
+        "windows-cli"
+      ]
+    },
+    {
+      "commit": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+      "tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+      "expected_tree_matches": true,
+      "parents": [
+        "414b48132710ab3e18f3acdaad20746963864ef5"
+      ],
+      "subject": "test(a11y): verify WIP visibility by bundle contract",
+      "files": [
+        "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts"
+      ],
+      "role": "additional E2E fixture repair",
+      "source_api_receipt": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-api-evidence.json",
+        "bytes": 89592,
+        "sha256": "0c663d93e19401f17e47f920a9dd7f45f067dd79a6515c8a7c038fc75e7f2294"
+      },
+      "diff_sha256": "010a7d26b4998c7122c950bb2bcec4b9bc54d1f87bcef06c0d3c7cf8feb9cf82"
+    },
+    {
+      "commit": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+      "tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+      "expected_tree_matches": true,
+      "parents": [
+        "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+        "b93b5163afa98296b3682cbdac7159d5cd2df70c"
+      ],
+      "subject": "chore(ux): align final qualification with current dev history",
+      "files": [],
+      "role": "history-only integration of current dev",
+      "source_api_receipt": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-api-evidence.json",
+        "bytes": 89592,
+        "sha256": "0c663d93e19401f17e47f920a9dd7f45f067dd79a6515c8a7c038fc75e7f2294"
+      },
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "lanes": [
+    {
+      "id": "windows-core-11",
+      "observed": {
+        "job_id": 142053498795,
+        "name": "unit (windows core 11/16)",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843744/job/142053498795",
+        "conclusion": "failure",
+        "step": "Run unit tests",
+        "test": "real spawns retain invocation provenance without inferring a session name",
+        "file": "packages/core/test/effect/activity-spawner.test.ts",
+        "line": 33,
+        "assertion": {
+          "expected": "ses_observed",
+          "received": "undefined",
+          "expression": "row?.sessionID"
+        },
+        "counts": {
+          "passed": 549,
+          "skipped": 22,
+          "failed": 1,
+          "total": 572,
+          "files": 57,
+          "duration_seconds": 229.74
+        },
+        "cache": {
+          "tasks": 1,
+          "cached": 0
+        },
+        "omni_control": {
+          "result": "pass",
+          "spawns": 988,
+          "delegated": 0
+        },
+        "log": {
+          "container_file": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-qualification.json",
+          "json_pointer": "/failures/0/log",
+          "decoded_utf8_sha256": "43cae3905919261855eb5c063cee4b9ae9c77931d4f7546a5735a77d68e088ef",
+          "decoded_utf8_bytes": 110618,
+          "preservation": "Unmodified decoded log text in collector JSON; original CRLF and BOM remain in the string."
+        }
+      },
+      "inference": {
+        "assessment": "PID-only lookup can select an older retained UUID record for a reused PID. This explains undefined provenance without establishing that the newly spawned record was missing.",
+        "confidence": "Source-supported attribution hazard; the failing log does not identify the selected UUID, so PID reuse in that exact execution remains inferred.",
+        "evidence": [
+          "ActivityMonitor retains records under UUID identity; the test selected the first row matching PID.",
+          "The real provenance fixture already stays alive with setInterval after printing ready.",
+          "The repair adds a deterministic same-PID/two-record control with distinct UUIDs."
+        ],
+        "production_bug_established": false
+      },
+      "minimal_repair": {
+        "commit": "d64dea3329b8dc692b91d8ec2964d6feb4e4acac",
+        "files": [
+          "packages/core/test/activity-monitor.test.ts",
+          "packages/core/test/effect/activity-spawner.test.ts"
+        ],
+        "changes": [
+          "Capture existing record IDs before spawning; identify exactly one newly registered row by new UUID plus the spawned PID.",
+          "Inspect and assert using that exact recordID in both provenance and retained-child-inventory tests.",
+          "Observe one real child twice in the monitor test and prove PID-only first-match can select the earlier provenance-free row."
+        ]
+      },
+      "oracles_preserved": [
+        "Expected sessionID, agentID, callID, tool and absence of inferred session name remain asserted.",
+        "Real spawned child, ready handshake, inspection, scope cleanup and native Omni path remain.",
+        "Retained-child inventory still asserts alive state, member presence and absence of the exited root PID.",
+        "Selection does not filter on the expected provenance values.",
+        "No sleeps, retries or timeout expansion; production monitor/spawner unchanged."
+      ],
+      "qualification": "Focused observation and exact Windows core11 receipts may qualify only their recorded product snapshot; they do not convert the original full run to success."
+    },
+    {
+      "id": "linux-e2e-8",
+      "observed": {
+        "job_id": 142053335285,
+        "name": "e2e (linux 8/9)",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843744/job/142053335285",
+        "conclusion": "failure",
+        "step": "Run app e2e tests",
+        "counts": {
+          "passed": 90,
+          "failed": 2,
+          "flaky": 1,
+          "skipped": 0,
+          "total": 93,
+          "retried": 3,
+          "attempts": 98
+        },
+        "issues": [
+          {
+            "file": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+            "line": 269,
+            "variants": [
+              "dark",
+              "light"
+            ],
+            "outcome": "unexpected",
+            "attempts_each": 3,
+            "error": "No visible text under replay buttons ([role=\"dialog\"] [data-slot=\"dialog-footer\"] [data-component=\"button-v2\"])",
+            "helper": "expectDialogReturn:523 -> measureContrast:a11y.ts:267"
+          },
+          {
+            "file": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+            "line": 544,
+            "title": "Atlas respects live Reduce Motion changes, including particles and zoom",
+            "outcome": "flaky",
+            "attempts": 2,
+            "error": "PNG canvas data URL changed during toBe comparison; second attempt passed."
+          }
+        ],
+        "artifact": {
+          "id": 15407545671,
+          "node_id": "MDg6QXJ0aWZhY3QxNTQwNzU0NTY3MQ==",
+          "name": "playwright-linux-8-1",
+          "size_in_bytes": 50485201,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15407545671",
+          "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15407545671/zip",
+          "expired": false,
+          "digest": "sha256:21e618fe9208a0c557c4b8bc9c2948bb329d28dff8739ad1f18f865753f5818b",
+          "created_at": "2026-11-30T18:02:35Z",
+          "updated_at": "2026-11-30T18:02:35Z",
+          "expires_at": "2026-12-07T18:02:32Z",
+          "workflow_run": {
+            "id": 46476843744,
+            "repository_id": 1405035578,
+            "head_repository_id": 1405035578,
+            "head_branch": "ux-campaign",
+            "head_sha": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f"
+          }
+        },
+        "artifact_local_directory": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-e2e-shard8",
+        "log": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-e2e-shard8/job-142053335285.log",
+          "sha256": "3399d02aae1f9b67ce34d98fa0092aec51893b811526bcbdf2359abc181e0d38",
+          "bytes": 348852,
+          "collector_digest_matches": true
+        }
+      },
+      "inference": {
+        "replay_selectors": {
+          "assessment": "Confirmed selector mismatch: ReplayDialog has native footer buttons, while the text and focus-ring selectors required data-component=button-v2. Empty text selection caused both failures.",
+          "confidence": "Confirmed by source and repeated errors; no failed contrast ratio was measured for the missing selection."
+        },
+        "atlas_motion": {
+          "assessment": "Missing native media-change delivery handshake lets virtual animation time advance before the graph handles the preference change.",
+          "confidence": "Mechanism supported by source and exact failure pixels; event order in the original failure was not recorded. The available trace is retry1, which passed.",
+          "pixel_comparison": {
+            "width": 906,
+            "height": 710,
+            "changed_pixels": 66,
+            "changed_bbox_inclusive": [
+              384,
+              410,
+              537,
+              436
+            ],
+            "location": "Link particles; node positions, labels and zoom unchanged in the two PNGs."
+          },
+          "mechanism": [
+            "Playwright emulateMedia sends the emulation request without an application MediaQueryList change-event receipt.",
+            "Graph motionChanged synchronously reapplies force-graph linkDirectionalParticles; the setter removes retained photon arrays when reduced motion is active.",
+            "CSSOM specifies media-query change delivery in creation order, so a query created after the mounted graph can witness delivery after the graph query."
+          ]
+        },
+        "production_bug_established": false
+      },
+      "minimal_repair": {
+        "commit": "c4e1ffc11206ce9d8255e12549faecb4cb2a817f",
+        "files": [
+          "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+          "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts"
+        ],
+        "changes": [
+          "Target actual footer button elements in the two accessibility selectors.",
+          "For the two live motion toggles, create a later MediaQueryList and register before emulateMedia; await the exact change.matches value; remove listener and dispose handle in finally."
+        ]
+      },
+      "oracles_preserved": [
+        "Contrast measurement, thresholds, Escape/Close/Cancel paths, focus trapping and focus return unchanged.",
+        "Initial reduced-motion emulation remains before navigation.",
+        "Every virtual clock input, exact PNG equality/inequality and zoom transform assertion unchanged.",
+        "Polling checks only delivery of the native change event; no pixel stabilization polling, new tolerance, sleep or retry action.",
+        "The initial flaky result remains a failure of clean qualification despite its retry passing."
+      ],
+      "static_oracle_check": {
+        "motion_before": {
+          "clock_run_for_ms": [
+            1000,
+            1000,
+            1000,
+            1000,
+            2000,
+            200,
+            1000,
+            1000
+          ],
+          "pixel_assertions": [
+            "expect(await pixels()).toBe(still)",
+            "expect(await pixels()).toBe(zoomed)",
+            "expect(await pixels()).not.toBe(moving)",
+            "expect(await pixels()).toBe(reduced)"
+          ],
+          "zoom_transform_assertions": [
+            "expect((await canvasInk(canvas)).transform).not.toEqual(before.transform)"
+          ]
+        },
+        "motion_after": {
+          "clock_run_for_ms": [
+            1000,
+            1000,
+            1000,
+            1000,
+            2000,
+            200,
+            1000,
+            1000
+          ],
+          "pixel_assertions": [
+            "expect(await pixels()).toBe(still)",
+            "expect(await pixels()).toBe(zoomed)",
+            "expect(await pixels()).not.toBe(moving)",
+            "expect(await pixels()).toBe(reduced)"
+          ],
+          "zoom_transform_assertions": [
+            "expect((await canvasInk(canvas)).transform).not.toEqual(before.transform)"
+          ]
+        },
+        "motion_contract_identical": true,
+        "a11y_only_two_footer_selector_substitutions": true
+      },
+      "qualification": {
+        "run_id": 46485553622,
+        "outcome": "success",
+        "passed": 39,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retried": 0,
+        "attempts": 39,
+        "workers": 1,
+        "bundle": "production",
+        "receipt": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/focused-e2e-wip-qualification.json",
+          "bytes": 190761,
+          "sha256": "00b65f8e996740ceb30a4f0fa365c4a50288fe458d6799bcbe307605c1a2be90"
+        },
+        "same_selected_ids_as_failed_attempt": true,
+        "former_replay_and_atlas_cases": "Passed once in the full two-spec selection.",
+        "scope": "Two complete specs; does not turn original700-case E2E gate or full run green."
+      },
+      "corrective_failure_observation": {
+        "run_id": 46483007202,
+        "job_id": 142075061214,
+        "job_completed_at": "2026-11-30T18:24:27Z",
+        "conclusion": "failure",
+        "artifact_id": 15408408562,
+        "source": "Parent/root observed run/job result; detailed log and ZIP analysis delegated to recover_local.",
+        "cause": null
+      },
+      "corrective_attempt_failed": {
+        "run_id": 46483007202,
+        "outcome": "failure",
+        "passed": 37,
+        "failed": 2,
+        "receipt": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/focused-e2e-repair-qualification.json",
+          "bytes": 178489,
+          "sha256": "8515de1e5fa744e3a0b780cc1b9bf98d2bb3c491c1f10f0789c073e0adb91eab"
+        },
+        "cause": "Production bundle intentionally omits WIP markers, but old sidebar expectations required WIP visibility/text. Original Replay selectors and Atlas live-motion checks passed in this corrective attempt."
+      },
+      "additional_minimal_repair": {
+        "commit": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+        "file": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+        "changes": [
+          "Read production mode from Playwright configuration metadata.bundle, matching the existing import.meta.env.DEV visibility contract.",
+          "In production, assert zero navigation WIP elements globally and zero page WIP elements after the real MCP level-one heading is visible.",
+          "Retain development WIP visibility and contrast measurements in the development branch.",
+          "Keep all remaining keyboard, focus, names, dialog, text/focus contrast and pixel-motion assertions."
+        ],
+        "no_product_changes": true,
+        "new_limit": "The production scoped run does not execute the development-only WIP branch."
+      }
+    },
+    {
+      "id": "linux-script-planner",
+      "observed": {
+        "job_id": 142053505414,
+        "name": "unit (linux other packages)",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843744/job/142053505414",
+        "conclusion": "failure",
+        "step": "Run unit tests",
+        "package": "@orchestra/script",
+        "test": "Windows Boundary partitions all seven files and retained 74-case evidence exactly once",
+        "file": "packages/script/test/test-plan.test.ts",
+        "line": 226,
+        "assertion": {
+          "expression": "expect(files).toHaveLength(7)",
+          "expected": 7,
+          "received": 8
+        },
+        "counts": {
+          "passed": 331,
+          "failed": 1,
+          "total": 332,
+          "files": 31,
+          "duration_seconds": 36.15
+        },
+        "lane_tasks": {
+          "successful": 10,
+          "total": 11,
+          "cached": 0
+        },
+        "log": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/job-142053505414.log",
+          "sha256": "342ecbd7cb2adacdb26335bf87c63d7310227df669eedc424b26fbe25aa42971",
+          "bytes": 372008,
+          "collector_digest_matches": true
+        }
+      },
+      "inference": {
+        "assessment": "Current Atlas Boundary inventory has eight test files, including genesis-knowledge.test.ts, while retained timing evidence covers seven files and 74 historical cases. The fixture conflated current inventory with historical evidence.",
+        "confidence": "Confirmed source inventory and exact failed count; no evidence that planner omitted or duplicated a file.",
+        "production_bug_established": false
+      },
+      "minimal_repair": {
+        "commit": "c4e1ffc11206ce9d8255e12549faecb4cb2a817f",
+        "files": [
+          "packages/script/test/test-plan.test.ts"
+        ],
+        "changes": [
+          "Enumerate all eight current test paths exactly.",
+          "Retain exact Windows two-bin/Linux one-bin planning, once-only coverage and deterministic partition.",
+          "Bind historical evidence to the exact seven previously measured files, explicitly identify Genesis as the only unmeasured file, and preserve historical bin totals [1,73]."
+        ]
+      },
+      "oracles_preserved": [
+        "No invented Genesis timing or case count.",
+        "No change to planner implementation, timing JSON, workflow execution budgets or package test timeout.",
+        "The new file must be present in current coverage exactly once and absent from historical observed timing evidence."
+      ],
+      "qualification": {
+        "linux_focused": {
+          "key": "plannerfix",
+          "run_id": 46483014437,
+          "ci_sha": "9865844da5a7ed420ed0b09d80e6867e60ca8c60",
+          "branch": "ci-run-linux-xinelo-plannerfix-9865844",
+          "source_sha": "c4e1ffc11206ce9d8255e12549faecb4cb2a817f",
+          "product_tree": "ec857f83736d2c0a80818b161f58ccb052fd81f7",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483014437",
+          "ci_identity": {
+            "parent_sha": [
+              "c4e1ffc11206ce9d8255e12549faecb4cb2a817f"
+            ],
+            "changed_files": [
+              ".ci-run.json"
+            ],
+            "only_request_diff": true
+          },
+          "request": {
+            "package": "script",
+            "directory": "packages/script",
+            "runner": "bun",
+            "args": [
+              "./test/test-plan.test.ts",
+              "--timeout",
+              "5000"
+            ],
+            "env": {}
+          },
+          "jobs": [
+            {
+              "id": 142075088222,
+              "name": "test (ubuntu-24.04)",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483014437/job/142075088222"
+            },
+            {
+              "id": 142076710847,
+              "name": "cleanup",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483014437/job/142076710847"
+            }
+          ],
+          "outcome": {
+            "status": "completed",
+            "conclusion": "success",
+            "test_result": "success",
+            "run_attempt": 1,
+            "platforms": [
+              {
+                "os": "linux",
+                "job_id": 142075088222,
+                "passed": 28,
+                "skipped": 0,
+                "failed": 0,
+                "total": 28,
+                "files": 1,
+                "duration_seconds": 0.11,
+                "log": {
+                  "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-plannerfix.log",
+                  "sha256": "0512853778882ec640f3173e7c6d6486c0e580ed14d867dc97cfb391fd85c51a",
+                  "bytes": 187667
+                }
+              }
+            ]
+          },
+          "artifacts": []
+        },
+        "windows_focused_snapshot": {
+          "key": "plannerwin",
+          "run_id": 46486613796,
+          "ci_sha": "574e7579b944c3ebe06bb69a5dcab8f0cd1591b5",
+          "branch": "ci-run-windows-xinelo-plannerwin-574e757",
+          "source_sha": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+          "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46486613796",
+          "ci_identity": {
+            "parent_sha": [
+              "9cbc959a8447f8a71db23e84c463a44a6b93dc6d"
+            ],
+            "changed_files": [
+              ".ci-run.json"
+            ],
+            "only_request_diff": true
+          },
+          "request": {
+            "package": "script",
+            "directory": "packages/script",
+            "runner": "bun",
+            "args": [
+              "./test/test-plan.test.ts",
+              "--timeout",
+              "5000"
+            ],
+            "env": {}
+          },
+          "jobs": [
+            {
+              "id": 142087768174,
+              "name": "test (windows-latest)",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46486613796/job/142087768174"
+            },
+            {
+              "id": 142091749152,
+              "name": "cleanup",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46486613796/job/142091749152"
+            }
+          ],
+          "outcome": {
+            "status": "completed",
+            "conclusion": "success",
+            "test_result": "success",
+            "run_attempt": 1,
+            "platforms": [
+              {
+                "os": "windows",
+                "job_id": 142087768174,
+                "passed": 28,
+                "failed": 0,
+                "skipped": 0,
+                "total": 28,
+                "files": 1,
+                "duration_seconds": 0.37,
+                "log": {
+                  "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-plannerwin.log",
+                  "sha256": "fc0cbccfa5a863a9b03845e5da163fdd4e550cdd09a94b9f30d7d7dd3e0867d3",
+                  "bytes": 185994
+                }
+              }
+            ]
+          },
+          "artifacts": []
+        },
+        "parent_latest_observation": {
+          "source": "root message after collector snapshot",
+          "result": "28/28 Windows planner cases passed; cleanup finalizing at the time reported."
+        },
+        "limit": "Full combined gate remains pending; parent observation does not replace the final workflow receipt."
+      },
+      "also_observed_on_windows": {
+        "job_id": 142053517052,
+        "name": "unit (windows script)",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843744/job/142053517052",
+        "status": "completed",
+        "conclusion": "failure",
+        "step": "Run unit tests",
+        "package": "@orchestra/script",
+        "test": "Windows Boundary partitions all seven files and retained 74-case evidence exactly once",
+        "file": "packages/script/test/test-plan.test.ts",
+        "line": 226,
+        "assertion": {
+          "expression": "expect(files).toHaveLength(7)",
+          "expected": 7,
+          "received": 8
+        },
+        "counts": {
+          "passed": 330,
+          "skipped": 1,
+          "failed": 1,
+          "total": 332,
+          "files": 31,
+          "duration_seconds": 295.2
+        },
+        "skip_case": "restore rejects symlink payload, manifest and destination",
+        "shared_cause_with_job": 142053505414,
+        "log_file": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/job-142053517052.log",
+        "log_file_sha256": "cc18d1cd1b3b410211308ac1898c2454899b9f12f390b9246a669b457605205d",
+        "log_file_bytes": 273858
+      },
+      "failure_group_scope": "Same obsolete7-file fixture assertion in Linux other-packages and Windows script jobs; one existing c4e1ffc repair addresses both source oracles."
+    },
+    {
+      "id": "linux-module-boundaries",
+      "observed": {
+        "job_id": 142053507458,
+        "name": "unit (linux gates, relay)",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843744/job/142053507458",
+        "status": "completed",
+        "conclusion": "failure",
+        "step": "Run module-boundary gate",
+        "step_conclusion": "failure",
+        "issues": [
+          {
+            "state": "NEW",
+            "rule": "R12",
+            "file": "packages/core/src/atlas-genesis.ts",
+            "message": "No domain owns this file"
+          },
+          {
+            "state": "NEW",
+            "rule": "R7",
+            "file": "apps/cli/src/commands/handlers/serve-runtime.ts",
+            "import": "@orchestra/core/permission/saved",
+            "message": "Deep import into a cohesive module of core; import its entry"
+          },
+          {
+            "state": "STALE",
+            "rule": "R7",
+            "file": "apps/cli/src/commands/handlers/serve.ts",
+            "import": "@orchestra/core/permission/saved",
+            "message": "Violation no longer occurs; remove its ledger entry"
+          }
+        ],
+        "gate_counts": {
+          "files": 6465,
+          "cross_package_edges": 6515,
+          "violations": 92,
+          "ledgered": 90,
+          "new": 2,
+          "stale": 1
+        },
+        "relay_step": "success",
+        "log": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/job-142053507458.log",
+          "sha256": "838471c5c6243065c9194df5c8742af5d1d69cbfcfdf6bc1f46ffba95e8d1719",
+          "bytes": 265540,
+          "collector_digest_matches": true
+        }
+      },
+      "inference": {
+        "assessment": "Atlas Genesis lacked a domain pattern; moving serve composition carried an existing deep permission import to a new source path and left the old path ledger entry stale.",
+        "confidence": "Confirmed by canonical static gate and source. Atlas Genesis source is byte-identical between integrated dev and full head and entered via 0d6d9a29 (#1774).",
+        "production_bug_established": "Architecture contract violations confirmed; no permission behavior failure established."
+      },
+      "minimal_repair": {
+        "commit": "3356c0918aa72c75697ea84e9b96d5ba1b63e8a7",
+        "files": [
+          "apps/cli/src/commands/handlers/serve-runtime.ts",
+          "packages/core/README.md",
+          "packages/core/src/permission.ts",
+          "script/boundary-ledger.json",
+          "script/module-architecture.json"
+        ],
+        "changes": [
+          "Add only src/atlas-genesis.ts to the existing core atlas domain patterns.",
+          "Regenerate the Core README contract from module-architecture.json.",
+          "Reexport the already imported PermissionSaved binding from the public permission facade.",
+          "Retarget only serve-runtime.ts to that public facade.",
+          "Remove only the stale serve.ts ledger entry after correcting its moved source import."
+        ]
+      },
+      "oracles_preserved": [
+        "No new waiver, wildcard expansion, rule relaxation or ledger count growth.",
+        "Same PermissionSaved Service and node identities; no new layer or permission policy.",
+        "Legacy saved-permission exports and unrelated ledger entries retained.",
+        "Canonical base comparison, stale-entry checking and README contract checking retained."
+      ],
+      "static_result": {
+        "command": "bun run check:boundaries --base origin/dev",
+        "exit_code": 0,
+        "files": 6465,
+        "cross_package_edges": 6515,
+        "violations": 90,
+        "ledgered": 90,
+        "new": 0,
+        "stale": 0,
+        "ledger_delta": -1,
+        "removed_entries": [
+          {
+            "rule": "R7",
+            "file": "apps/cli/src/commands/handlers/serve.ts",
+            "specifier": "@orchestra/core/permission/saved",
+            "reason": "D8: deep import into a cohesive module; retargets are optional later work"
+          }
+        ],
+        "added_entries": [],
+        "log": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/boundaries-repair-pass.log",
+          "sha256": "3aa5aba747672e533566bcaf5847aa7703917febd70c8e51ce91d7d0cd60811a",
+          "bytes": 170
+        }
+      },
+      "qualification": "Canonical static gate PASS; focused installation/serve run46483212870 passed3/3 on Linux and3/3 on Windows at3356c09. Local CLI typecheck remains SIGKILL, not PASS; final combined full gate remains pending."
+    },
+    {
+      "id": "windows-cli",
+      "observed": {
+        "job_id": 142053508814,
+        "name": "unit (windows cli)",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843744/job/142053508814",
+        "status": "completed",
+        "conclusion": "failure",
+        "step": "Run unit tests",
+        "test": "compiled native CLI exposes owned help/version and isolated service/serve lifecycle",
+        "file": "apps/cli/test/build-runtime.test.ts",
+        "line": 116,
+        "error": {
+          "code": "EBUSY",
+          "syscall": "rename",
+          "message": "resource busy or locked",
+          "source": "launcher/bin/.orchestra",
+          "destination": "launcher/node_modules/@humanguardrail/cli-windows-x64/bin/orchestra.exe"
+        },
+        "counts": {
+          "passed": 380,
+          "skipped": 52,
+          "failed": 1,
+          "total": 433,
+          "files": 55,
+          "duration_seconds": 180.64
+        },
+        "cache": {
+          "tasks": 1,
+          "cached": 0
+        },
+        "log": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/job-142053508814.log",
+          "sha256": "511f210f72acff56cadecbfcced8082d2ffd5e49d78cc6a36a58063086d28212",
+          "bytes": 291306,
+          "collector_digest_matches": true
+        }
+      },
+      "inference": {
+        "assessment": "The fixture renames a just-executed cached executable to prepare an unrelated package-resolution case. The rename lock owner is not identified. Separate fixture roots remove that incidental mutation while exercising both real launch paths.",
+        "confidence": "Rename failure and completed version assertion observed. A live child, launcher leak, OS/runtime transient or scanning process as lock owner is not established.",
+        "launcher_review": [
+          "Launcher uses direct child_process.spawn with inherited stdio and exits on the child exit event.",
+          "The fixture run helper already awaits stdout EOF, stderr EOF and wrapper child.exited.",
+          "Node exit establishes child termination; close additionally establishes stdio closure, not freedom from all file-system handles.",
+          "Compiled --version prints the embedded version and returns before loading Omni or the command graph.",
+          "Windows sharing restrictions on rename can remain associated with open handles; the log contains no handle/PID trace identifying the holder."
+        ],
+        "production_fix_required_by_observed_evidence": false
+      },
+      "minimal_repair": {
+        "commit": "414b48132710ab3e18f3acdaad20746963864ef5",
+        "ci": {
+          "run_id": 46483708440,
+          "ci_sha": "96e62b9e92ce9b3fbc64c583a3f090c2ed871c75",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483708440",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        "status": "Published repair; focused Windows native compiled-CLI CI pending.",
+        "owner": "/root/recover_local",
+        "files": [
+          "apps/cli/test/build-runtime.test.ts"
+        ],
+        "reviewed_file": {
+          "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/apps/cli/test/build-runtime.test.ts",
+          "sha256": "dcc44b001fa2e02f390e4129284818f0f29996a42b54d188ff75f93f2ad9a0ee",
+          "bytes": 31049
+        },
+        "changes": [
+          "Prepare independent launcher-cache and launcher-package roots and binary copies before any native executions.",
+          "Cache root has only bin/.orchestra; package root has only node_modules/@humanguardrail/cli-native/bin/orchestra[.exe].",
+          "Execute both actual launchers and assert exit code 0 plus the exact embedded version.",
+          "Remove the post-execution rename and its unused import."
+        ],
+        "tree": "4466798802cbba82d54e5a23acb8ff42a2efb79c",
+        "diff_against_parent_sha256": "b35cd55989be809ec18555edc9502d6935f386297d31f7d863fef3f64f17c1be"
+      },
+      "oracles_preserved": [
+        "Both actual resolution paths remain exclusive; a remaining cache cannot accidentally satisfy the package case.",
+        "Direct binary identity, help, environment override, manifest, authenticated service lifecycle, foreground serve and cleanup remain.",
+        "No production launcher change, sleeps, retries, skips or timeout increase.",
+        "Service/serve assertions after the failed rename were not reached in the original failing attempt and must be requalified."
+      ],
+      "static_oracle_check": {
+        "rest_of_test_and_following_file_after_manifest_identical": true,
+        "run_helper_unchanged": true
+      },
+      "qualification": {
+        "run_id": 46483708440,
+        "outcome": "success",
+        "windows": {
+          "os": "windows",
+          "job_id": 142077528934,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "total": 5,
+          "files": 1,
+          "duration_seconds": 103.29,
+          "log": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-clifix.log",
+            "sha256": "64269b64f5db778615593438ac6ff5590ac856437f3aac1833b54d031e844798",
+            "bytes": 69990
+          }
+        },
+        "scope": "All5cases in build-runtime.test.ts passed on Windows, including compiled help/version, both launcher sources and isolated service/serve lifecycle. Full combined gate remains pending."
+      }
+    },
+    {
+      "id": "windows-maestro-cancelled",
+      "classification": "Two cancelled original jobs, no observed assertion failures; separately qualified exact-file focused executions.",
+      "observed": {
+        "run_id": 46476843744,
+        "jobs": [
+          {
+            "job_id": 142053511842,
+            "name": "unit (windows maestro 1/13)",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843744/job/142053511842",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "step": "Run unit tests",
+            "step_conclusion": "cancelled",
+            "file": "modules/maestro/coordination/test/v2-reservation-currency.test.ts",
+            "job_started_at": "2026-11-30T18:17:49Z",
+            "job_completed_at": "2026-11-30T18:28:03Z",
+            "observed_counts": {
+              "passed": 26,
+              "failed": 0,
+              "final_summary_present": false
+            },
+            "last_observed_pass": "currency control: concurrent exact first consumes publish one immutable receipt",
+            "next_defined_case": "currency control: a conflicting existing receipt is refused and never cleared or overwritten",
+            "next_defined_case_line": 223,
+            "next_case_observed_started": false,
+            "timings": {
+              "job_duration_seconds": 614,
+              "setup_bun_seconds": 297,
+              "unit_step_seconds": 263,
+              "job_budget_minutes": 10,
+              "unit_step_budget_minutes": 8
+            },
+            "cause_inference": "Consistent with total 10-minute job budget including setup; no failing assertion or evidence of a hung case in available log. GitHub check annotations unavailable to connector.",
+            "log_file": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/job-142053511842.log",
+            "log_file_sha256": "40a5e99b81415fc477930778a775a58ea84151505e984e18936d096fdbc2d1e0",
+            "log_file_bytes": 203750,
+            "observed_log_command": [
+              "2026-11-30T18:23:35.1574102Z @orchestra/maestro:test: $ bun test --timeout 30000 \"./test/v2-reservation-currency.test.ts\""
+            ],
+            "cancellation_log_line": "2026-11-30T18:27:56.9109618Z ##[error]The operation was canceled.",
+            "pass_lines": [
+              "2026-11-30T18:23:48.6509076Z @orchestra/maestro:test: (pass) currency control: real grounded approval reserves and first beforeTurn consumes unchanged evidence [10493.90ms]",
+              "2026-11-30T18:23:58.2865573Z @orchestra/maestro:test: (pass) currency control: exact consumed receipt and reservation replay survive legitimate tracked edits [9635.61ms]",
+              "2026-11-30T18:24:09.2197655Z @orchestra/maestro:test: (pass) currency control: excluded Memory append leaves real evidence current through reserve and consume [10932.98ms]",
+              "2026-11-30T18:24:18.4737218Z @orchestra/maestro:test: (pass) currency control: existing dispatch refuses the real approval after an untracked mutation [9254.10ms]",
+              "2026-11-30T18:24:27.1216363Z @orchestra/maestro:test: (pass) currency fault: tracked mutation before reserve publishes no new reservation [8647.89ms]",
+              "2026-11-30T18:24:38.3889922Z @orchestra/maestro:test: (pass) currency fault: tracked mutation after reserve refuses actual first beforeTurn without a receipt [11267.43ms]",
+              "2026-11-30T18:24:46.7943235Z @orchestra/maestro:test: (pass) currency fault: untracked mutation before reserve publishes no new reservation [8405.30ms]",
+              "2026-11-30T18:24:56.0015902Z @orchestra/maestro:test: (pass) currency fault: untracked mutation after reserve refuses actual first beforeTurn without a receipt [9207.16ms]",
+              "2026-11-30T18:25:04.4623967Z @orchestra/maestro:test: (pass) currency fault: head mutation before reserve publishes no new reservation [8460.83ms]",
+              "2026-11-30T18:25:13.7149667Z @orchestra/maestro:test: (pass) currency fault: head mutation after reserve refuses actual first beforeTurn without a receipt [9252.46ms]",
+              "2026-11-30T18:25:23.3516344Z @orchestra/maestro:test: (pass) currency fault: grounding mutation before reserve publishes no new reservation [9636.69ms]",
+              "2026-11-30T18:25:34.2573755Z @orchestra/maestro:test: (pass) currency fault: grounding mutation after reserve refuses actual first beforeTurn without a receipt [10905.78ms]",
+              "2026-11-30T18:25:43.8022014Z @orchestra/maestro:test: (pass) currency fault: an unconsumed reservation may reconcile after mutation but cannot first consume [9544.77ms]",
+              "2026-11-30T18:25:51.4216091Z @orchestra/maestro:test: (pass) currency fault: missing bound context refuses reserve without a consumed receipt [7619.32ms]",
+              "2026-11-30T18:26:00.2341282Z @orchestra/maestro:test: (pass) currency fault: validation session binding mismatch refuses reserve [8812.52ms]",
+              "2026-11-30T18:26:10.6649543Z @orchestra/maestro:test: (pass) currency fault: validation project binding mismatch refuses reserve [10430.80ms]",
+              "2026-11-30T18:26:21.4862534Z @orchestra/maestro:test: (pass) currency fault: validation plan binding mismatch refuses reserve [10821.27ms]",
+              "2026-11-30T18:26:32.5490154Z @orchestra/maestro:test: (pass) currency fault: validation hash binding mismatch refuses reserve [11062.64ms]",
+              "2026-11-30T18:26:44.7433547Z @orchestra/maestro:test: (pass) currency fault: unreadable actual grounded skill refuses reserve [12194.39ms]",
+              "2026-11-30T18:26:53.1343061Z @orchestra/maestro:test: (pass) currency fault: missing bound context refuses consume without a consumed receipt [8390.94ms]",
+              "2026-11-30T18:27:02.2832536Z @orchestra/maestro:test: (pass) currency fault: validation session binding mismatch refuses consume [9148.84ms]",
+              "2026-11-30T18:27:11.4076312Z @orchestra/maestro:test: (pass) currency fault: validation project binding mismatch refuses consume [9124.46ms]",
+              "2026-11-30T18:27:20.6478739Z @orchestra/maestro:test: (pass) currency fault: validation plan binding mismatch refuses consume [9240.18ms]",
+              "2026-11-30T18:27:29.7744322Z @orchestra/maestro:test: (pass) currency fault: validation hash binding mismatch refuses consume [9126.56ms]",
+              "2026-11-30T18:27:38.9225152Z @orchestra/maestro:test: (pass) currency fault: unreadable actual grounded skill refuses consume [9148.09ms]",
+              "2026-11-30T18:27:48.2357873Z @orchestra/maestro:test: (pass) currency control: concurrent exact first consumes publish one immutable receipt [9313.17ms]"
+            ],
+            "failure_lines": [],
+            "seconds_from_last_pass_to_cancellation": 8.675174,
+            "seconds_from_job_start_to_cancellation": 607.910961,
+            "node_modules_restore": "miss",
+            "node_modules_key": "Windows-X64-modules-v5-0b48b2e35ff353c50ed0e37f92625a7f72332eb661a9d1a5a18a9b07008d83d0",
+            "node_modules_save": "skipped",
+            "installation_step_seconds": 275.661,
+            "scope_limit": "No final Bun summary or Omni verdict; observed passes are partial, not a completed qualification.",
+            "repair_commits_present": false
+          },
+          {
+            "job_id": 142053513178,
+            "name": "unit (windows maestro 2/13)",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46476843744/job/142053513178",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "step": "Run unit tests",
+            "step_conclusion": "cancelled",
+            "file": "modules/maestro/coordination/test/lucy-fix-review-evidence.test.ts",
+            "job_started_at": "2026-11-30T18:18:24Z",
+            "job_completed_at": "2026-11-30T18:28:38Z",
+            "observed_counts": {
+              "passed": 1,
+              "failed": 0,
+              "final_summary_present": false
+            },
+            "last_observed_pass": "F4 canonical rehash cannot make a forged fix disposition agree with the independently retained native reply",
+            "last_pass_at": "2026-11-30T18:24:10.8183549Z",
+            "last_pass_duration_ms": 40921.86,
+            "next_defined_case": "F6 importing real predecessor bodies shares the 256-descriptor quota instead of opening a second evidence allowance",
+            "next_defined_case_line": 73,
+            "next_case_timeout_ms": 300000,
+            "next_case_observed_started": false,
+            "last_observed_new_fixture_boot_at": "2026-11-30T18:24:12.738Z",
+            "timings": {
+              "job_duration_seconds": 614,
+              "setup_bun_seconds": 249,
+              "unit_step_seconds": 308,
+              "planned_test_file_seconds": 311,
+              "job_budget_minutes": 10,
+              "unit_step_budget_minutes": 8
+            },
+            "cause_inference": "Consistent with total 10-minute job budget including setup. Only one case completed; the next case has a 300-second timeout, so a slow or stalled case remains unresolved by this log. No assertion failure or final test summary.",
+            "log_file": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/job-142053513178.log",
+            "log_file_sha256": "acd31c80a941ae002ec3b6bcbe9a0e9e017be1f087cea8d27b5eecf0c1c1197e",
+            "log_file_bytes": 203124,
+            "observed_log_command": [
+              "2026-11-30T18:23:25.8188424Z @orchestra/maestro:test: $ bun test --timeout 30000 ./test/lucy-fix-review-evidence.test.ts"
+            ],
+            "cancellation_log_line": "2026-11-30T18:28:31.8278432Z ##[error]The operation was canceled.",
+            "pass_lines": [
+              "2026-11-30T18:24:10.8183549Z @orchestra/maestro:test: (pass) F4 canonical rehash cannot make a forged fix disposition agree with the independently retained native reply [40921.86ms]"
+            ],
+            "failure_lines": [],
+            "seconds_from_last_pass_to_cancellation": 261.009489,
+            "seconds_from_job_start_to_cancellation": 607.827843,
+            "node_modules_restore": "miss",
+            "node_modules_key": "Windows-X64-modules-v5-0b48b2e35ff353c50ed0e37f92625a7f72332eb661a9d1a5a18a9b07008d83d0",
+            "node_modules_save": "skipped",
+            "installation_step_seconds": 230.659,
+            "scope_limit": "No final Bun summary or Omni verdict; observed passes are partial, not a completed qualification.",
+            "repair_commits_present": false
+          }
+        ],
+        "configuration": {
+          "job_minutes": 10,
+          "unit_step_minutes": 8,
+          "bun_default_timeout_ms": 30000,
+          "maestro_matrix_budget_override": null,
+          "workflow_paths": [
+            ".github/workflows/test.yml",
+            "packages/script/src/test-plan.ts"
+          ]
+        },
+        "second_file_case_timeout_ms": 300000,
+        "first_file_last_completed_case": "currency control: concurrent exact first consumes publish one immutable receipt",
+        "second_file_last_completed_case": "F4 canonical rehash cannot make a forged fix disposition agree with the independently retained native reply"
+      },
+      "inference": {
+        "supported": "Both cancellation log timestamps fall about608seconds after job start. Long dependency installation consumed a material share of the unchanged10minute total budget; this is consistent with job-budget cancellation before the8minute test-step deadline.",
+        "not_proven": [
+          "The API/log does not identify a specific cancellation annotation; the precise trigger remains inferred from timing and workflow configuration.",
+          "No test-start marker identifies the in-flight case by name. Source order and the second fixture bootstrap suggest F6 in shard2, but the log only proves one completed case.",
+          "No assertion failed. The F6 fixture had not exceeded its explicit300000ms per-case timeout when cancellation occurred. The log does not prove a deadlock or runtime correctness bug."
+        ],
+        "cost_reading": "F6 produces125 real native code_locate calls across three native producers (45+42+38) and asserts125 code operations,125 result descriptors,125 snapshot descriptors and254 retained artifacts. Full closure validation occurs on manifest/page reads. This explains substantial expected work but does not measure which operation consumed the interrupted interval."
+      },
+      "minimal_repair": {
+        "code_changes": [],
+        "configuration_changes": [],
+        "action": "Two separate focused Windows test-ci requests preserve the exact original files and30000ms default timeout. No retries, sleeps, timeout increases, assertion weakening or budget edits."
+      },
+      "oracles_preserved": [
+        "Complete currency file, including final conflicting-receipt refusal and immutable-receipt checks.",
+        "Complete Lucy fix-review evidence file, including125 real native call provenance,254artifact accounting,256descriptor quota refusal, replay and corruption controls.",
+        "Existing per-case explicit timeouts and Omni control preloads.",
+        "Full gate remains subject to its10minute job and8minute unit-step limits."
+      ],
+      "qualification": {
+        "status": "Both exact-file scoped Windows runs passed; original full cancellations remain preserved.",
+        "receipt": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-qualification.json",
+          "bytes": 46930,
+          "sha256": "30eba13c9f3e369a18ae6063f4bdf01d19d87801b16bfecc10ed3709a52b99cc"
+        },
+        "runs": [
+          {
+            "run_id": 46485560723,
+            "ci_commit": "f6ee635c7e450b5b9a1821566661fa5f0d605c1f",
+            "product_commit": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+            "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+            "conclusion": "success",
+            "result": {
+              "passed": 27,
+              "failed": 0,
+              "skipped": 0,
+              "total": 27,
+              "files": 1,
+              "assertions": 165,
+              "duration_seconds": 210.13,
+              "omni": {
+                "scope": "declared",
+                "declared_tests": 27,
+                "file": "test/v2-reservation-currency.test.ts",
+                "spawns": 5119,
+                "delegated": 0,
+                "nonce_matches_announcement": true,
+                "verdict_line": "omni positive control [9995007f73598cc38448d2f55e0f1497]: pass (declared: 27 test(s) in test/v2-reservation-currency.test.ts); 5119 omni spawn(s), 0 delegated."
+              },
+              "case_results": [
+                {
+                  "title": "currency control: real grounded approval reserves and first beforeTurn consumes unchanged evidence",
+                  "duration_ms": 8909.04,
+                  "log_line": "2026-11-30T18:38:30.6418515Z (pass) currency control: real grounded approval reserves and first beforeTurn consumes unchanged evidence [8909.04ms]"
+                },
+                {
+                  "title": "currency control: exact consumed receipt and reservation replay survive legitimate tracked edits",
+                  "duration_ms": 8069.79,
+                  "log_line": "2026-11-30T18:38:38.7117081Z (pass) currency control: exact consumed receipt and reservation replay survive legitimate tracked edits [8069.79ms]"
+                },
+                {
+                  "title": "currency control: excluded Memory append leaves real evidence current through reserve and consume",
+                  "duration_ms": 8720.53,
+                  "log_line": "2026-11-30T18:38:47.4323043Z (pass) currency control: excluded Memory append leaves real evidence current through reserve and consume [8720.53ms]"
+                },
+                {
+                  "title": "currency control: existing dispatch refuses the real approval after an untracked mutation",
+                  "duration_ms": 6815.77,
+                  "log_line": "2026-11-30T18:38:54.2481922Z (pass) currency control: existing dispatch refuses the real approval after an untracked mutation [6815.77ms]"
+                },
+                {
+                  "title": "currency fault: tracked mutation before reserve publishes no new reservation",
+                  "duration_ms": 6955.56,
+                  "log_line": "2026-11-30T18:39:01.2037591Z (pass) currency fault: tracked mutation before reserve publishes no new reservation [6955.56ms]"
+                },
+                {
+                  "title": "currency fault: tracked mutation after reserve refuses actual first beforeTurn without a receipt",
+                  "duration_ms": 7674.11,
+                  "log_line": "2026-11-30T18:39:08.8779492Z (pass) currency fault: tracked mutation after reserve refuses actual first beforeTurn without a receipt [7674.11ms]"
+                },
+                {
+                  "title": "currency fault: untracked mutation before reserve publishes no new reservation",
+                  "duration_ms": 7307.74,
+                  "log_line": "2026-11-30T18:39:16.1857279Z (pass) currency fault: untracked mutation before reserve publishes no new reservation [7307.74ms]"
+                },
+                {
+                  "title": "currency fault: untracked mutation after reserve refuses actual first beforeTurn without a receipt",
+                  "duration_ms": 7853.8,
+                  "log_line": "2026-11-30T18:39:24.0395980Z (pass) currency fault: untracked mutation after reserve refuses actual first beforeTurn without a receipt [7853.80ms]"
+                },
+                {
+                  "title": "currency fault: head mutation before reserve publishes no new reservation",
+                  "duration_ms": 7289.22,
+                  "log_line": "2026-11-30T18:39:31.3288618Z (pass) currency fault: head mutation before reserve publishes no new reservation [7289.22ms]"
+                },
+                {
+                  "title": "currency fault: head mutation after reserve refuses actual first beforeTurn without a receipt",
+                  "duration_ms": 8060.38,
+                  "log_line": "2026-11-30T18:39:39.3892952Z (pass) currency fault: head mutation after reserve refuses actual first beforeTurn without a receipt [8060.38ms]"
+                },
+                {
+                  "title": "currency fault: grounding mutation before reserve publishes no new reservation",
+                  "duration_ms": 7593.98,
+                  "log_line": "2026-11-30T18:39:46.9833370Z (pass) currency fault: grounding mutation before reserve publishes no new reservation [7593.98ms]"
+                },
+                {
+                  "title": "currency fault: grounding mutation after reserve refuses actual first beforeTurn without a receipt",
+                  "duration_ms": 8317.65,
+                  "log_line": "2026-11-30T18:39:55.3010814Z (pass) currency fault: grounding mutation after reserve refuses actual first beforeTurn without a receipt [8317.65ms]"
+                },
+                {
+                  "title": "currency fault: an unconsumed reservation may reconcile after mutation but cannot first consume",
+                  "duration_ms": 7883.35,
+                  "log_line": "2026-11-30T18:40:03.1844875Z (pass) currency fault: an unconsumed reservation may reconcile after mutation but cannot first consume [7883.35ms]"
+                },
+                {
+                  "title": "currency fault: missing bound context refuses reserve without a consumed receipt",
+                  "duration_ms": 6444.42,
+                  "log_line": "2026-11-30T18:40:09.6289616Z (pass) currency fault: missing bound context refuses reserve without a consumed receipt [6444.42ms]"
+                },
+                {
+                  "title": "currency fault: validation session binding mismatch refuses reserve",
+                  "duration_ms": 7000.95,
+                  "log_line": "2026-11-30T18:40:16.6299836Z (pass) currency fault: validation session binding mismatch refuses reserve [7000.95ms]"
+                },
+                {
+                  "title": "currency fault: validation project binding mismatch refuses reserve",
+                  "duration_ms": 6931.07,
+                  "log_line": "2026-11-30T18:40:23.5610770Z (pass) currency fault: validation project binding mismatch refuses reserve [6931.07ms]"
+                },
+                {
+                  "title": "currency fault: validation plan binding mismatch refuses reserve",
+                  "duration_ms": 7055.86,
+                  "log_line": "2026-11-30T18:40:30.6170170Z (pass) currency fault: validation plan binding mismatch refuses reserve [7055.86ms]"
+                },
+                {
+                  "title": "currency fault: validation hash binding mismatch refuses reserve",
+                  "duration_ms": 6961.13,
+                  "log_line": "2026-11-30T18:40:37.5781877Z (pass) currency fault: validation hash binding mismatch refuses reserve [6961.13ms]"
+                },
+                {
+                  "title": "currency fault: unreadable actual grounded skill refuses reserve",
+                  "duration_ms": 7092.65,
+                  "log_line": "2026-11-30T18:40:44.6708624Z (pass) currency fault: unreadable actual grounded skill refuses reserve [7092.65ms]"
+                },
+                {
+                  "title": "currency fault: missing bound context refuses consume without a consumed receipt",
+                  "duration_ms": 7036.98,
+                  "log_line": "2026-11-30T18:40:51.7079783Z (pass) currency fault: missing bound context refuses consume without a consumed receipt [7036.98ms]"
+                },
+                {
+                  "title": "currency fault: validation session binding mismatch refuses consume",
+                  "duration_ms": 8098.52,
+                  "log_line": "2026-11-30T18:40:59.8065376Z (pass) currency fault: validation session binding mismatch refuses consume [8098.52ms]"
+                },
+                {
+                  "title": "currency fault: validation project binding mismatch refuses consume",
+                  "duration_ms": 7747.35,
+                  "log_line": "2026-11-30T18:41:07.5539671Z (pass) currency fault: validation project binding mismatch refuses consume [7747.35ms]"
+                },
+                {
+                  "title": "currency fault: validation plan binding mismatch refuses consume",
+                  "duration_ms": 8875.18,
+                  "log_line": "2026-11-30T18:41:16.4291957Z (pass) currency fault: validation plan binding mismatch refuses consume [8875.18ms]"
+                },
+                {
+                  "title": "currency fault: validation hash binding mismatch refuses consume",
+                  "duration_ms": 8340.5,
+                  "log_line": "2026-11-30T18:41:24.7697914Z (pass) currency fault: validation hash binding mismatch refuses consume [8340.50ms]"
+                },
+                {
+                  "title": "currency fault: unreadable actual grounded skill refuses consume",
+                  "duration_ms": 8489.05,
+                  "log_line": "2026-11-30T18:41:33.2588943Z (pass) currency fault: unreadable actual grounded skill refuses consume [8489.05ms]"
+                },
+                {
+                  "title": "currency control: concurrent exact first consumes publish one immutable receipt",
+                  "duration_ms": 8098.92,
+                  "log_line": "2026-11-30T18:41:41.3578770Z (pass) currency control: concurrent exact first consumes publish one immutable receipt [8098.92ms]"
+                },
+                {
+                  "title": "currency control: a conflicting existing receipt is refused and never cleared or overwritten",
+                  "duration_ms": 8192.47,
+                  "log_line": "2026-11-30T18:41:49.5504098Z (pass) currency control: a conflicting existing receipt is refused and never cleared or overwritten [8192.47ms]"
+                }
+              ]
+            },
+            "log": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-job-142084055606.log",
+              "bytes": 71711,
+              "sha256": "7b8ec2439f9e5bb70723ee79a1b3036a15b211f67c12a392fcd65a55a1074651"
+            }
+          },
+          {
+            "run_id": 46485569666,
+            "ci_commit": "e964ac2c5258f2106a058ccf2cf5fc8703357f96",
+            "product_commit": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+            "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+            "conclusion": "success",
+            "result": {
+              "passed": 6,
+              "failed": 0,
+              "skipped": 0,
+              "total": 6,
+              "files": 1,
+              "assertions": 6657,
+              "duration_seconds": 235.39,
+              "omni": {
+                "scope": "declared",
+                "declared_tests": 6,
+                "file": "test/lucy-fix-review-evidence.test.ts",
+                "spawns": 2592,
+                "delegated": 0,
+                "nonce_matches_announcement": true,
+                "verdict_line": "omni positive control [3a546bf89152f102fd24d785302bed95]: pass (declared: 6 test(s) in test/lucy-fix-review-evidence.test.ts); 2592 omni spawn(s), 0 delegated."
+              },
+              "case_results": [
+                {
+                  "title": "F4 canonical rehash cannot make a forged fix disposition agree with the independently retained native reply",
+                  "duration_ms": 19172.65,
+                  "log_line": "2026-11-30T18:39:44.9167889Z (pass) F4 canonical rehash cannot make a forged fix disposition agree with the independently retained native reply [19172.65ms]"
+                },
+                {
+                  "title": "F6 importing real predecessor bodies shares the 256-descriptor quota instead of opening a second evidence allowance",
+                  "duration_ms": 123286.0,
+                  "log_line": "2026-11-30T18:41:48.2050381Z (pass) F6 importing real predecessor bodies shares the 256-descriptor quota instead of opening a second evidence allowance [123286.00ms]"
+                },
+                {
+                  "title": "F4 missing and corrupt current or imported required bodies fail replay without repair or a new execution",
+                  "duration_ms": 18663.87,
+                  "log_line": "2026-11-30T18:42:06.8692129Z (pass) F4 missing and corrupt current or imported required bodies fail replay without repair or a new execution [18663.87ms]"
+                },
+                {
+                  "title": "historical v1 ordinary bytes remain exact while fix eligibility respects its retained evidence",
+                  "duration_ms": 6591.72,
+                  "log_line": "2026-11-30T18:42:13.4611121Z (pass) historical v1 ordinary bytes remain exact while fix eligibility respects its retained evidence [6591.72ms]"
+                },
+                {
+                  "title": "historical v2 ordinary bytes remain exact while fix eligibility respects its retained evidence",
+                  "duration_ms": 19313.26,
+                  "log_line": "2026-11-30T18:42:32.7748222Z (pass) historical v2 ordinary bytes remain exact while fix eligibility respects its retained evidence [19313.26ms]"
+                },
+                {
+                  "title": "a real audit variant predecessor is imported intact and does not schedule fresh variants during fix",
+                  "duration_ms": 46280.26,
+                  "log_line": "2026-11-30T18:43:19.0558432Z (pass) a real audit variant predecessor is imported intact and does not schedule fresh variants during fix [46280.26ms]"
+                }
+              ]
+            },
+            "log": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-job-142084087830.log",
+              "bytes": 75368,
+              "sha256": "3543c0f539d33ace4cbf2f0795d7c1c5a32d9818c810322a0a8282923253e884"
+            }
+          }
+        ],
+        "same_product_tree_as_latest_merge": true,
+        "does_not_replace_full_gate": true
+      },
+      "focused_diagnosis": {
+        "original_full_observation": "One F4 case passed in40921.86ms; source-order F6 had no recorded result before global cancellation about259s after its new fixture boot.",
+        "focused_observation": {
+          "first_F4_ms": 19172.65,
+          "F6_ms": 123286.0,
+          "all_six_passed": true
+        },
+        "inference": "This focused result does not reproduce a hang or assertion failure. Both first-case and F6 elapsed times vary materially between runs; log evidence does not identify the cause of the variation.",
+        "no_source_or_timeout_changes": true,
+        "full_gate_budget_unqualified": true
+      },
+      "historical_comparison": {
+        "run_id": 46113766819,
+        "job_id": 140882967722,
+        "checkout": "3aaa5e0645f99940b66ee90d28aef93166f09ab1",
+        "file": "modules/maestro/coordination/test/v2-reservation-currency.test.ts",
+        "file_blob": "36b5342866ebc9daf325c7fbb2a0c69c85c3ee4d",
+        "file_unchanged_to_product414": true,
+        "passed": 27,
+        "failed": 0,
+        "duration_seconds": 187.25,
+        "node_modules_cache": "HIT",
+        "log": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-historical-job-140882967722.log",
+          "bytes": 164220,
+          "sha256": "5fd4a0dfd8280edfe6c2dc65879043a71b035f4043c0556e7e51f630166912d6"
+        },
+        "limit": "Historical job had a different product/dependency tree and cache-key version; same test-file blob alone does not establish matched conditions or causal performance improvement."
+      }
+    }
+  ],
+  "local_static_validation": [
+    {
+      "name": "app including E2E typecheck",
+      "directory": "packages/app-shell",
+      "command": "bun typecheck",
+      "status": "passed",
+      "exit_code": 0,
+      "status_source": "Root task confirmation; log records canonical E2E and app commands.",
+      "log": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair-typecheck.log",
+        "sha256": "fe1eb7a8a82996f06851ad529892fb4341539dcd0e8c51adc9ff1960360cb76c",
+        "bytes": 63
+      }
+    },
+    {
+      "name": "script typecheck",
+      "directory": "packages/script",
+      "command": "bun typecheck",
+      "status": "passed",
+      "exit_code": 0,
+      "status_source": "Root task confirmation; canonical command log.",
+      "log": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/planner-repair-typecheck.log",
+        "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+        "bytes": 16
+      }
+    },
+    {
+      "name": "core typecheck",
+      "directory": "packages/core",
+      "command": "bun typecheck",
+      "status": "blocked_SIGKILL",
+      "exit_code": 1,
+      "compiler_signal": "SIGKILL",
+      "typescript_diagnostics_emitted": false,
+      "interpretation": "Not a typecheck pass and not a reported TypeScript diagnostic; cause of SIGKILL not established. Not repeated.",
+      "log": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/core-repair-typecheck.log",
+        "sha256": "82284dd349619f2c96f0f3bb6aa78b0279582e8915f4034867255ea29a8fb32c",
+        "bytes": 1074
+      }
+    },
+    {
+      "name": "cli typecheck",
+      "directory": "apps/cli",
+      "command": "bun typecheck",
+      "status": "blocked_SIGKILL",
+      "exit_code": 1,
+      "compiler_signal": "SIGKILL",
+      "typescript_diagnostics_emitted": false,
+      "interpretation": "Not a typecheck pass and not a reported TypeScript diagnostic; cause of SIGKILL not established. Not repeated.",
+      "log": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/cli-typecheck-boundaries-sigkill.log",
+        "sha256": "460c3eee8fda662bf4a5b882216d973c02997c3f4ff1c294d8a7ea54744cf166",
+        "bytes": 1074
+      }
+    },
+    {
+      "name": "module boundaries",
+      "directory": ".",
+      "command": "bun run check:boundaries --base origin/dev",
+      "status": "passed",
+      "exit_code": 0,
+      "counts": {
+        "files": 6465,
+        "cross_package_edges": 6515,
+        "violations": 90,
+        "ledgered": 90,
+        "new": 0,
+        "stale": 0
+      },
+      "initial_invocation_issue": "First attempt exited127 before scanning because nested bun was absent from PATH. Prepending installed Bun runtime fixed command lookup; the unchanged canonical command then passed.",
+      "log": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/boundaries-repair-pass.log",
+        "sha256": "3aa5aba747672e533566bcaf5847aa7703917febd70c8e51ce91d7d0cd60811a",
+        "bytes": 170
+      }
+    },
+    {
+      "name": "Core module README generation",
+      "command": "bun run script/module-readme.ts core --write",
+      "status": "passed",
+      "exit_code": 0,
+      "readmes_checked": 1,
+      "readmes_written": 1
+    },
+    {
+      "name": "repair diff whitespace",
+      "command": "git diff --check -- [approved repair files]",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "name": "source guardrails after CLI fixture repair",
+      "command": "bun run check:guards --base origin/dev",
+      "status": "passed",
+      "exit_code": 0,
+      "head": "414b48132710ab3e18f3acdaad20746963864ef5",
+      "rules": 78,
+      "changed_paths": 311,
+      "gate_findings": 0,
+      "warn_findings": 0,
+      "errors": 0,
+      "log": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/repair-source-guards.log",
+        "sha256": "6dad77594e0d24f7fb04982e1eec6c7506a60b9d14a7dea498a6c1de9d515031",
+        "bytes": 124
+      }
+    },
+    {
+      "name": "godfile after CLI fixture repair",
+      "command": "bun run check:godfile --base origin/dev",
+      "status": "passed_with_existing_warnings",
+      "exit_code": 0,
+      "head": "414b48132710ab3e18f3acdaad20746963864ef5",
+      "source_files": 6567,
+      "warnings": 353,
+      "errors": 0,
+      "log": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/repair-source-godfile.log",
+        "sha256": "d92e69a1432f4e9c1295bde37a4c77c3cbf5678bfb953add477f17f9fe7b315e",
+        "bytes": 36379
+      },
+      "scope_note": "Exit status reported by root; log retains353warnings, including the CLI fixture target-size warning. No suppressions or threshold changes."
+    }
+  ],
+  "corrective_ci_snapshot": {
+    "source_receipt": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-corrective-qualification.json",
+      "bytes": 38990,
+      "sha256": "75fed2acb17f223ba2166d67c0c7e94ffd731b353acbdfa4ba8c585cd2141b8b"
+    },
+    "observed_at": "2026-11-30 18:47:24 UTC",
+    "runs": [
+      {
+        "key": "observation",
+        "run_id": 46481982073,
+        "ci_sha": "fd6a766fdfb5f05d7c3f2d590e89d5d688704026",
+        "branch": "ci-run-both-xinelo-observation-fd6a766",
+        "source_sha": "d64dea3329b8dc692b91d8ec2964d6feb4e4acac",
+        "product_tree": "2b3e6f529d35c1175b2d02db3fba6642e70740dd",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481982073",
+        "ci_identity": {
+          "parent_sha": [
+            "d64dea3329b8dc692b91d8ec2964d6feb4e4acac"
+          ],
+          "changed_files": [
+            ".ci-run.json"
+          ],
+          "only_request_diff": true
+        },
+        "jobs": [
+          {
+            "id": 142071465557,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481982073/job/142071465557"
+          },
+          {
+            "id": 142071465921,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481982073/job/142071465921"
+          },
+          {
+            "id": 142074225000,
+            "name": "cleanup",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481982073/job/142074225000"
+          }
+        ],
+        "outcome": {
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "artifacts": [],
+          "platforms": [
+            {
+              "os": "linux",
+              "job_id": 142071465557,
+              "passed": 11,
+              "skipped": 1,
+              "failed": 0,
+              "total": 12,
+              "files": 2,
+              "duration_seconds": 0.83,
+              "skip_reason": "manual inventory reads the owned Windows Job through Omni; Windows-only",
+              "log": {
+                "key": "obs_linux",
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-obs_linux.log",
+                "sha256": "e73333117ee048d6eaecf48a2e10ead25de0679715dab7c4afbf10954313b01d",
+                "bytes": 72564
+              }
+            },
+            {
+              "os": "windows",
+              "job_id": 142071465921,
+              "passed": 12,
+              "skipped": 0,
+              "failed": 0,
+              "total": 12,
+              "files": 2,
+              "duration_seconds": 5.13,
+              "log": {
+                "key": "obs_windows",
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-obs_windows.log",
+                "sha256": "15b48926c3ddff1846f0e54c956ddb8308f23527f31b3774b19c78f06774f196",
+                "bytes": 69282
+              }
+            }
+          ]
+        },
+        "request": {
+          "package": "core",
+          "directory": "packages/core",
+          "runner": "bun",
+          "args": [
+            "./test/activity-monitor.test.ts",
+            "./test/effect/activity-spawner.test.ts",
+            "--timeout",
+            "30000"
+          ],
+          "env": {}
+        }
+      },
+      {
+        "key": "core11",
+        "run_id": 46481991474,
+        "ci_sha": "c7d5dd1cb0635f1aaa05cf203603c45f4817725b",
+        "branch": "ci-run-windows-xinelo-core11fix-c7d5dd1",
+        "source_sha": "d64dea3329b8dc692b91d8ec2964d6feb4e4acac",
+        "product_tree": "2b3e6f529d35c1175b2d02db3fba6642e70740dd",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481991474",
+        "ci_identity": {
+          "parent_sha": [
+            "d64dea3329b8dc692b91d8ec2964d6feb4e4acac"
+          ],
+          "changed_files": [
+            ".ci-run.json"
+          ],
+          "only_request_diff": true
+        },
+        "jobs": [
+          {
+            "id": 142071499155,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481991474/job/142071499155"
+          },
+          {
+            "id": 142076270992,
+            "name": "cleanup",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481991474/job/142076270992"
+          }
+        ],
+        "request": {
+          "package": "core",
+          "directory": "packages/core",
+          "runner": "bun",
+          "args": [
+            "--timeout",
+            "30000",
+            "--only-failures",
+            "--preload",
+            "./test/file-start.ts",
+            "./test/actions/authoring-base.test.ts",
+            "./test/actions/github-read-identity.test.ts",
+            "./test/actions/operations-lifetime.test.ts",
+            "./test/activity-cpu.test.ts",
+            "./test/activity-stop-credential.test.ts",
+            "./test/atlas-generated-artifact.test.ts",
+            "./test/backend-toolkit-floors.test.ts",
+            "./test/board-lanes.test.ts",
+            "./test/capability-artifact-bootstrap.test.ts",
+            "./test/capability-artifacts-lifecycle.test.ts",
+            "./test/capability-children.test.ts",
+            "./test/capability-connection-setup-bot.test.ts",
+            "./test/capability-discovery-acquisition.test.ts",
+            "./test/capability-materialization-context.test.ts",
+            "./test/capability-runtime.test.ts",
+            "./test/capability-schedule.test.ts",
+            "./test/codemode-native-process.test.ts",
+            "./test/config/agent-file.test.ts",
+            "./test/config/plugin.test.ts",
+            "./test/credential-at-rest.test.ts",
+            "./test/credential-keychain-process.test.ts",
+            "./test/e2e-stability-reporter.test.ts",
+            "./test/effect/activity-spawner.test.ts",
+            "./test/event.test.ts",
+            "./test/guardrail.test.ts",
+            "./test/lean-v2-projection.test.ts",
+            "./test/mcp.test.ts",
+            "./test/mcp/identity-seed.test.ts",
+            "./test/move-session.test.ts",
+            "./test/npm-config.test.ts",
+            "./test/npm-sdk.test.ts",
+            "./test/plugin/command.test.ts",
+            "./test/plugin/provider-github-copilot.test.ts",
+            "./test/plugin/provider-zenmux.test.ts",
+            "./test/pty/pty-session.test.ts",
+            "./test/relay.test.ts",
+            "./test/release-models-snapshot.test.ts",
+            "./test/research-toolkit/code-index-go.test.ts",
+            "./test/review-code-cache.test.ts",
+            "./test/review-toolkit/cargo-audit-lock.test.ts",
+            "./test/review-toolkit/kubeconform-artifacts.test.ts",
+            "./test/review-toolkit/native-sarif-acceptance.test.ts",
+            "./test/review-toolkit/release-analyze.test.ts",
+            "./test/review-toolkit/ruff-analyze.test.ts",
+            "./test/review/dotnet-swift.test.ts",
+            "./test/ripgrep-binary.test.ts",
+            "./test/session-create.test.ts",
+            "./test/session-runner-message.test.ts",
+            "./test/session-runner-recovery.test.ts",
+            "./test/session-runner.test.ts",
+            "./test/session-stop-runs.test.ts",
+            "./test/session/meeting.test.ts",
+            "./test/system-context/registry.test.ts",
+            "./test/tool-output-window.test.ts",
+            "./test/tool-safety-hosted-result.test.ts",
+            "./test/tool-safety-sandbox.test.ts",
+            "./test/util/glob.test.ts"
+          ],
+          "env": {}
+        },
+        "outcome": {
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "platforms": [
+            {
+              "os": "windows",
+              "job_id": 142071499155,
+              "passed": 550,
+              "skipped": 22,
+              "failed": 0,
+              "total": 572,
+              "files": 57,
+              "duration_seconds": 184.12,
+              "omni_positive_control": {
+                "result": "pass",
+                "spawns": 988,
+                "delegated": 0
+              },
+              "log": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-core11.log",
+                "sha256": "4d7e03f200bf38efefeeb26b9db4f8ce773e1386e1b4f44a2f3ece108aefe18e",
+                "bytes": 82767
+              }
+            }
+          ]
+        },
+        "artifacts": []
+      },
+      {
+        "key": "e2efix",
+        "run_id": 46483007202,
+        "ci_sha": "405f92839e0ccd3b773c21d2439008c370a50032",
+        "branch": "ci-run-linux-xinelo-e2efix-405f928",
+        "source_sha": "c4e1ffc11206ce9d8255e12549faecb4cb2a817f",
+        "product_tree": "ec857f83736d2c0a80818b161f58ccb052fd81f7",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483007202",
+        "ci_identity": {
+          "parent_sha": [
+            "c4e1ffc11206ce9d8255e12549faecb4cb2a817f"
+          ],
+          "changed_files": [
+            ".ci-run.json"
+          ],
+          "only_request_diff": true
+        },
+        "request": {
+          "package": "app",
+          "directory": "packages/app-shell",
+          "runner": "playwright",
+          "config": "e2e/playwright.production.config.ts",
+          "args": [
+            "e2e/regression/orchestra-accessibility.spec.ts",
+            "e2e/orchestra/visual-finish.spec.ts"
+          ],
+          "env": {
+            "ORCHESTRA_CHANNEL": "prod"
+          }
+        },
+        "jobs": [
+          {
+            "id": 142075061214,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "failure",
+            "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483007202/job/142075061214"
+          },
+          {
+            "id": 142078337914,
+            "name": "cleanup",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483007202/job/142078337914"
+          }
+        ],
+        "monitor_owner": "/root/recover_local",
+        "outcome": {
+          "status": "completed",
+          "conclusion": "failure",
+          "run_attempt": 1,
+          "passed": 37,
+          "failed": 2,
+          "skipped": 0,
+          "flaky": 0,
+          "total": 39,
+          "retries": 0,
+          "attempts": 39,
+          "workers": 1,
+          "per_file": {
+            "orchestra/visual-finish.spec.ts": {
+              "expected": 27
+            },
+            "regression/orchestra-accessibility.spec.ts": {
+              "unexpected": 2,
+              "expected": 10
+            }
+          },
+          "failures": [
+            {
+              "id": "7842c0c7cacc40c3bf48-89262627a37e09464d4e",
+              "file": "regression/orchestra-accessibility.spec.ts",
+              "title": "dark: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast",
+              "line": 39,
+              "status": "unexpected"
+            },
+            {
+              "id": "7842c0c7cacc40c3bf48-028c22223bc5e2915629",
+              "file": "regression/orchestra-accessibility.spec.ts",
+              "title": "light: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast",
+              "line": 39,
+              "status": "unexpected"
+            }
+          ],
+          "artifact": {
+            "id": 15408408562,
+            "name": "playwright-ubuntu-24.04-1",
+            "archive": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/e2e-repair-46483007202.zip",
+              "bytes": 57461356,
+              "sha256": "3b3a5a37192ad10b5d1e7618e586effa0ce5163fdb01562bff2f4bf92bd2b617"
+            },
+            "githubDigestVerified": true,
+            "zipEntries": 109,
+            "safeExtraction": "All names checked for absolute paths, parent traversal, Windows drive paths, backslashes and symlink entries; bounded entry and expanded-byte counts before extraction.",
+            "manifest": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted-file-manifest.json",
+              "bytes": 31305,
+              "sha256": "076bea7fa443dbce1eae4c6d27d1abac92e2a7a67e842952d49029d672dc4723"
+            }
+          },
+          "external_receipt": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/focused-e2e-repair-qualification.json",
+            "sha256": "8515de1e5fa744e3a0b780cc1b9bf98d2bb3c491c1f10f0789c073e0adb91eab",
+            "bytes": 178489
+          }
+        }
+      },
+      {
+        "key": "plannerfix",
+        "run_id": 46483014437,
+        "ci_sha": "9865844da5a7ed420ed0b09d80e6867e60ca8c60",
+        "branch": "ci-run-linux-xinelo-plannerfix-9865844",
+        "source_sha": "c4e1ffc11206ce9d8255e12549faecb4cb2a817f",
+        "product_tree": "ec857f83736d2c0a80818b161f58ccb052fd81f7",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483014437",
+        "ci_identity": {
+          "parent_sha": [
+            "c4e1ffc11206ce9d8255e12549faecb4cb2a817f"
+          ],
+          "changed_files": [
+            ".ci-run.json"
+          ],
+          "only_request_diff": true
+        },
+        "request": {
+          "package": "script",
+          "directory": "packages/script",
+          "runner": "bun",
+          "args": [
+            "./test/test-plan.test.ts",
+            "--timeout",
+            "5000"
+          ],
+          "env": {}
+        },
+        "jobs": [
+          {
+            "id": 142075088222,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483014437/job/142075088222"
+          },
+          {
+            "id": 142076710847,
+            "name": "cleanup",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483014437/job/142076710847"
+          }
+        ],
+        "outcome": {
+          "status": "completed",
+          "conclusion": "success",
+          "test_result": "success",
+          "run_attempt": 1,
+          "platforms": [
+            {
+              "os": "linux",
+              "job_id": 142075088222,
+              "passed": 28,
+              "skipped": 0,
+              "failed": 0,
+              "total": 28,
+              "files": 1,
+              "duration_seconds": 0.11,
+              "log": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-plannerfix.log",
+                "sha256": "0512853778882ec640f3173e7c6d6486c0e580ed14d867dc97cfb391fd85c51a",
+                "bytes": 187667
+              }
+            }
+          ]
+        },
+        "artifacts": []
+      },
+      {
+        "key": "servefix",
+        "run_id": 46483212870,
+        "ci_sha": "3c68d0e10b9fa219497076d5cb9a12316c8ed1e2",
+        "branch": "ci-run-both-xinelo-servefix-3c68d0e",
+        "source_sha": "3356c0918aa72c75697ea84e9b96d5ba1b63e8a7",
+        "product_tree": "a24ab13e8bdc1e01424deb2d149a7f63059e5310",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483212870",
+        "ci_identity": {
+          "parent_sha": [
+            "3356c0918aa72c75697ea84e9b96d5ba1b63e8a7"
+          ],
+          "changed_files": [
+            ".ci-run.json"
+          ],
+          "only_request_diff": true
+        },
+        "request": {
+          "package": "cli",
+          "directory": "apps/cli",
+          "runner": "bun",
+          "args": [
+            "./test/installation-serve.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        },
+        "jobs": [
+          {
+            "id": 142075792123,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483212870/job/142075792123"
+          },
+          {
+            "id": 142075792794,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483212870/job/142075792794"
+          },
+          {
+            "id": 142080006581,
+            "name": "cleanup",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483212870/job/142080006581"
+          }
+        ],
+        "outcome": {
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "platforms": [
+            {
+              "os": "linux",
+              "job_id": 142075792794,
+              "passed": 3,
+              "skipped": 0,
+              "failed": 0,
+              "total": 3,
+              "files": 1,
+              "duration_seconds": 11.42,
+              "log": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-servefix-linux.log",
+                "sha256": "f697342d0a4135f21340dc62577e37c634089d835255eb288960ea0184e8a34a",
+                "bytes": 69580
+              }
+            },
+            {
+              "os": "windows",
+              "job_id": 142075792123,
+              "passed": 3,
+              "skipped": 0,
+              "failed": 0,
+              "total": 3,
+              "files": 1,
+              "duration_seconds": 21.1,
+              "log": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-servefix-windows.log",
+                "sha256": "2c010c410d8fcbf9bad3ed9762ac642840d7374586b33d9b4623e62a474c5054",
+                "bytes": 69985
+              }
+            }
+          ]
+        },
+        "artifacts": []
+      },
+      {
+        "key": "clifix",
+        "run_id": 46483708440,
+        "ci_sha": "96e62b9e92ce9b3fbc64c583a3f090c2ed871c75",
+        "branch": "ci-run-windows-xinelo-clifix-96e62b9",
+        "source_sha": "414b48132710ab3e18f3acdaad20746963864ef5",
+        "product_tree": "4466798802cbba82d54e5a23acb8ff42a2efb79c",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483708440",
+        "ci_identity": {
+          "parent_sha": [
+            "414b48132710ab3e18f3acdaad20746963864ef5"
+          ],
+          "changed_files": [
+            ".ci-run.json"
+          ],
+          "only_request_diff": true
+        },
+        "request": {
+          "package": "cli",
+          "directory": "apps/cli",
+          "runner": "bun",
+          "args": [
+            "./test/build-runtime.test.ts",
+            "--timeout",
+            "120000"
+          ],
+          "env": {}
+        },
+        "jobs": [
+          {
+            "id": 142077528934,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483708440/job/142077528934"
+          },
+          {
+            "id": 142083117891,
+            "name": "cleanup",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483708440/job/142083117891"
+          }
+        ],
+        "artifacts": [],
+        "outcome": {
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "platforms": [
+            {
+              "os": "windows",
+              "job_id": 142077528934,
+              "passed": 5,
+              "failed": 0,
+              "skipped": 0,
+              "total": 5,
+              "files": 1,
+              "duration_seconds": 103.29,
+              "log": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-clifix.log",
+                "sha256": "64269b64f5db778615593438ac6ff5590ac856437f3aac1833b54d031e844798",
+                "bytes": 69990
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "plannerwin",
+        "run_id": 46486613796,
+        "ci_sha": "574e7579b944c3ebe06bb69a5dcab8f0cd1591b5",
+        "branch": "ci-run-windows-xinelo-plannerwin-574e757",
+        "source_sha": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+        "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46486613796",
+        "ci_identity": {
+          "parent_sha": [
+            "9cbc959a8447f8a71db23e84c463a44a6b93dc6d"
+          ],
+          "changed_files": [
+            ".ci-run.json"
+          ],
+          "only_request_diff": true
+        },
+        "request": {
+          "package": "script",
+          "directory": "packages/script",
+          "runner": "bun",
+          "args": [
+            "./test/test-plan.test.ts",
+            "--timeout",
+            "5000"
+          ],
+          "env": {}
+        },
+        "jobs": [
+          {
+            "id": 142087768174,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46486613796/job/142087768174"
+          },
+          {
+            "id": 142091749152,
+            "name": "cleanup",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46486613796/job/142091749152"
+          }
+        ],
+        "outcome": {
+          "status": "completed",
+          "conclusion": "success",
+          "test_result": "success",
+          "run_attempt": 1,
+          "platforms": [
+            {
+              "os": "windows",
+              "job_id": 142087768174,
+              "passed": 28,
+              "failed": 0,
+              "skipped": 0,
+              "total": 28,
+              "files": 1,
+              "duration_seconds": 0.37,
+              "log": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-plannerwin.log",
+                "sha256": "fc0cbccfa5a863a9b03845e5da163fdd4e550cdd09a94b9f30d7d7dd3e0867d3",
+                "bytes": 185994
+              }
+            }
+          ]
+        },
+        "artifacts": []
+      },
+      {
+        "key": "e2e_wip",
+        "run_id": 46485553622,
+        "ci_sha": "da064107ee0b07c3a168864d1cb83d5af8fe3ecd",
+        "branch": "ci-run-linux-xinelo-e2ewip-da06410",
+        "source_sha": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+        "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485553622",
+        "monitor_owner": "/root/recover_local",
+        "ci_identity": {
+          "productCommit": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+          "productTree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+          "ciCommit": "da064107ee0b07c3a168864d1cb83d5af8fe3ecd",
+          "ciTree": "939e9a1b38acddfc206ad2521379aac816344825",
+          "ciParents": [
+            "8209c46eaf0eba68b0c8d6a176414686a77d56b4"
+          ],
+          "ciDiffOnly": [
+            {
+              "path": ".ci-run.json",
+              "status": "added",
+              "blob": "91dd6fd6512dc9793c6d8b68a507f1d605020323"
+            }
+          ],
+          "ahead": 1,
+          "behind": 0,
+          "proof": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-wip/api-evidence.json",
+            "bytes": 43253,
+            "sha256": "2bedc2631f9e617b05fddcfac119efeb8538a1b5d5940e354fa3303e91da07cb"
+          }
+        },
+        "request": {
+          "request": {
+            "package": "app",
+            "directory": "packages/app-shell",
+            "runner": "playwright",
+            "args": [
+              "e2e/regression/orchestra-accessibility.spec.ts",
+              "e2e/orchestra/visual-finish.spec.ts"
+            ],
+            "env": {
+              "ORCHESTRA_CHANNEL": "prod"
+            },
+            "config": "e2e/playwright.production.config.ts"
+          },
+          "platform": "linux",
+          "arch": "x64",
+          "sha": "da064107ee0b07c3a168864d1cb83d5af8fe3ecd"
+        },
+        "jobs": [
+          {
+            "id": 142084034254,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485553622/job/142084034254"
+          },
+          {
+            "id": 142087408848,
+            "name": "cleanup",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485553622/job/142087408848"
+          }
+        ],
+        "outcome": {
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "passed": 39,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "total": 39,
+          "retries": 0,
+          "attempts": 39,
+          "workers": 1,
+          "per_file": {
+            "orchestra/visual-finish.spec.ts": {
+              "expected": 27
+            },
+            "regression/orchestra-accessibility.spec.ts": {
+              "expected": 12
+            }
+          },
+          "artifact": {
+            "id": 15410980169,
+            "name": "playwright-ubuntu-24.04-1",
+            "createdAt": "2026-11-30T18:38:25Z",
+            "expiresAt": "2026-12-07T18:38:22Z",
+            "githubDigest": "sha256:a423513946cf527cb3698adb39d03a0d2631bf753c9efc1d4712ed9f7e6bb2e9",
+            "archive": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-wip/e2e-wip-46485553622.zip",
+              "bytes": 44537480,
+              "sha256": "a423513946cf527cb3698adb39d03a0d2631bf753c9efc1d4712ed9f7e6bb2e9"
+            },
+            "githubDigestVerified": true,
+            "zipEntries": 79,
+            "safeExtraction": "All names checked for absolute paths, parent traversal, Windows drive paths, backslashes and symlink entries; bounded entry and expanded-byte counts before extraction.",
+            "manifest": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-wip/extracted-file-manifest.json",
+              "bytes": 22629,
+              "sha256": "18d4145b218b13bca17788117c11ed4223f6c8ba2119e46915b282e9caf8cf00"
+            }
+          },
+          "external_receipt": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/focused-e2e-wip-qualification.json",
+            "sha256": "00b65f8e996740ceb30a4f0fa365c4a50288fe458d6799bcbe307605c1a2be90",
+            "bytes": 190761
+          }
+        }
+      },
+      {
+        "key": "maestro1",
+        "run_id": 46485560723,
+        "ci_sha": "f6ee635c7e450b5b9a1821566661fa5f0d605c1f",
+        "ci_tree": "61847e31cc636e10c5c7adde8bb5dc158e63a7a9",
+        "branch": "ci-run-windows-xinelo-maestro1-f6ee635",
+        "source_sha": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+        "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485560723",
+        "monitor_owner": "/root/recover_structure",
+        "ci_identity": {
+          "ci_parents": [
+            "8209c46eaf0eba68b0c8d6a176414686a77d56b4"
+          ],
+          "ci_changed_paths": [
+            ".ci-run.json"
+          ],
+          "request_only_delta": true,
+          "checkout_sha_observed_in_log": "f6ee635c7e450b5b9a1821566661fa5f0d605c1f"
+        },
+        "request": {
+          "package": "maestro",
+          "directory": "modules/maestro/coordination",
+          "runner": "bun",
+          "args": [
+            "./test/v2-reservation-currency.test.ts",
+            "--timeout",
+            "30000"
+          ],
+          "env": {}
+        },
+        "jobs": [
+          {
+            "id": 142084055606,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485560723/job/142084055606"
+          },
+          {
+            "id": 142089612633,
+            "name": "cleanup",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485560723/job/142089612633"
+          }
+        ],
+        "outcome": {
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "platforms": [
+            {
+              "os": "windows",
+              "job_id": 142084055606,
+              "passed": 27,
+              "failed": 0,
+              "skipped": 0,
+              "total": 27,
+              "files": 1,
+              "assertions": 165,
+              "duration_seconds": 210.13,
+              "omni": {
+                "scope": "declared",
+                "declared_tests": 27,
+                "file": "test/v2-reservation-currency.test.ts",
+                "spawns": 5119,
+                "delegated": 0,
+                "nonce_matches_announcement": true,
+                "verdict_line": "omni positive control [9995007f73598cc38448d2f55e0f1497]: pass (declared: 27 test(s) in test/v2-reservation-currency.test.ts); 5119 omni spawn(s), 0 delegated."
+              },
+              "log": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-job-142084055606.log",
+                "bytes": 71711,
+                "sha256": "7b8ec2439f9e5bb70723ee79a1b3036a15b211f67c12a392fcd65a55a1074651"
+              }
+            }
+          ],
+          "limits": [
+            "Focused test-ci job retains existing 45-minute workflow budget; the unchanged full gate still has 10-minute job and 8-minute unit-step budgets.",
+            "Same 30,000-ms Bun default timeout; explicit per-case source timeouts unchanged.",
+            "No rerun requested and no source, budget, retry, skip or assertion edits made for these Maestro executions."
+          ],
+          "external_receipt": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-qualification.json",
+            "sha256": "30eba13c9f3e369a18ae6063f4bdf01d19d87801b16bfecc10ed3709a52b99cc",
+            "bytes": 46930,
+            "keys": [
+              "schema_version",
+              "record_type",
+              "created_at_utc",
+              "updated_at_utc",
+              "repository",
+              "original_full_run_id",
+              "original_full_head",
+              "original_merge_checkout",
+              "scope",
+              "qualification_clean",
+              "qualification_limit",
+              "runs",
+              "product_comparison",
+              "source_urls",
+              "api_evidence",
+              "latest_product_equivalence",
+              "historical_context",
+              "second_file_diagnosis"
+            ],
+            "runs_type": "list",
+            "runs_keys": [
+              [
+                "label",
+                "run_id",
+                "url",
+                "branch",
+                "ci_commit",
+                "ci_tree",
+                "product_commit",
+                "product_tree",
+                "identity",
+                "request",
+                "status",
+                "conclusion",
+                "expected_test_file",
+                "jobs",
+                "attempt",
+                "observations",
+                "result",
+                "log_receipt",
+                "limits",
+                "run",
+                "setup_observations"
+              ],
+              [
+                "label",
+                "run_id",
+                "url",
+                "branch",
+                "ci_commit",
+                "ci_tree",
+                "product_commit",
+                "product_tree",
+                "identity",
+                "request",
+                "status",
+                "conclusion",
+                "expected_test_file",
+                "jobs",
+                "attempt",
+                "observations",
+                "result",
+                "log_receipt",
+                "limits",
+                "run",
+                "setup_observations"
+              ]
+            ],
+            "summary": {
+              "status": null,
+              "outcome": null,
+              "source_sha": null,
+              "sourceSha": null,
+              "product": null,
+              "scope": "Two independent Windows test-ci jobs for exact files selected by original cancelled Maestro shards1/13 and2/13.",
+              "limits": null
+            }
+          }
+        }
+      },
+      {
+        "key": "maestro2",
+        "run_id": 46485569666,
+        "ci_sha": "e964ac2c5258f2106a058ccf2cf5fc8703357f96",
+        "ci_tree": "d1ef05746d9d9815bfeab7a4c1390a55280fbd73",
+        "branch": "ci-run-windows-xinelo-maestro2-e964ac2",
+        "source_sha": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+        "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485569666",
+        "monitor_owner": "/root/recover_structure",
+        "ci_identity": {
+          "ci_parents": [
+            "8209c46eaf0eba68b0c8d6a176414686a77d56b4"
+          ],
+          "ci_changed_paths": [
+            ".ci-run.json"
+          ],
+          "request_only_delta": true,
+          "checkout_sha_observed_in_log": "e964ac2c5258f2106a058ccf2cf5fc8703357f96"
+        },
+        "request": {
+          "package": "maestro",
+          "directory": "modules/maestro/coordination",
+          "runner": "bun",
+          "args": [
+            "./test/lucy-fix-review-evidence.test.ts",
+            "--timeout",
+            "30000"
+          ],
+          "env": {}
+        },
+        "jobs": [
+          {
+            "id": 142084087830,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485569666/job/142084087830"
+          },
+          {
+            "id": 142090565082,
+            "name": "cleanup",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485569666/job/142090565082"
+          }
+        ],
+        "outcome": {
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "platforms": [
+            {
+              "os": "windows",
+              "job_id": 142084087830,
+              "passed": 6,
+              "failed": 0,
+              "skipped": 0,
+              "total": 6,
+              "files": 1,
+              "assertions": 6657,
+              "duration_seconds": 235.39,
+              "omni": {
+                "scope": "declared",
+                "declared_tests": 6,
+                "file": "test/lucy-fix-review-evidence.test.ts",
+                "spawns": 2592,
+                "delegated": 0,
+                "nonce_matches_announcement": true,
+                "verdict_line": "omni positive control [3a546bf89152f102fd24d785302bed95]: pass (declared: 6 test(s) in test/lucy-fix-review-evidence.test.ts); 2592 omni spawn(s), 0 delegated."
+              },
+              "log": {
+                "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-job-142084087830.log",
+                "bytes": 75368,
+                "sha256": "3543c0f539d33ace4cbf2f0795d7c1c5a32d9818c810322a0a8282923253e884"
+              }
+            }
+          ],
+          "limits": [
+            "Focused test-ci job retains existing 45-minute workflow budget; the unchanged full gate still has 10-minute job and 8-minute unit-step budgets.",
+            "Same 30,000-ms Bun default timeout; explicit per-case source timeouts unchanged.",
+            "No rerun requested and no source, budget, retry, skip or assertion edits made for these Maestro executions."
+          ],
+          "external_receipt": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-qualification.json",
+            "sha256": "30eba13c9f3e369a18ae6063f4bdf01d19d87801b16bfecc10ed3709a52b99cc",
+            "bytes": 46930,
+            "keys": [
+              "schema_version",
+              "record_type",
+              "created_at_utc",
+              "updated_at_utc",
+              "repository",
+              "original_full_run_id",
+              "original_full_head",
+              "original_merge_checkout",
+              "scope",
+              "qualification_clean",
+              "qualification_limit",
+              "runs",
+              "product_comparison",
+              "source_urls",
+              "api_evidence",
+              "latest_product_equivalence",
+              "historical_context",
+              "second_file_diagnosis"
+            ],
+            "runs_type": "list",
+            "runs_keys": [
+              [
+                "label",
+                "run_id",
+                "url",
+                "branch",
+                "ci_commit",
+                "ci_tree",
+                "product_commit",
+                "product_tree",
+                "identity",
+                "request",
+                "status",
+                "conclusion",
+                "expected_test_file",
+                "jobs",
+                "attempt",
+                "observations",
+                "result",
+                "log_receipt",
+                "limits",
+                "run",
+                "setup_observations"
+              ],
+              [
+                "label",
+                "run_id",
+                "url",
+                "branch",
+                "ci_commit",
+                "ci_tree",
+                "product_commit",
+                "product_tree",
+                "identity",
+                "request",
+                "status",
+                "conclusion",
+                "expected_test_file",
+                "jobs",
+                "attempt",
+                "observations",
+                "result",
+                "log_receipt",
+                "limits",
+                "run",
+                "setup_observations"
+              ]
+            ],
+            "summary": {
+              "status": null,
+              "outcome": null,
+              "source_sha": null,
+              "sourceSha": null,
+              "product": null,
+              "scope": "Two independent Windows test-ci jobs for exact files selected by original cancelled Maestro shards1/13 and2/13.",
+              "limits": null
+            }
+          }
+        }
+      }
+    ],
+    "scope_note": "Focused outcomes are tied to their exact product snapshots. Original failed corrective E2E run remains failed. Windows planner collector may lag the parent-reported28/28 test-step success and cleanup finalization."
+  },
+  "audit_integrity": {
+    "comparison_base": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+    "review_head": "3356c0918aa72c75697ea84e9b96d5ba1b63e8a7",
+    "audit": {
+      "path": "docs/qa/ux-ui-design/2026-11-29/audit.json",
+      "base_sha256": "f95a30d54d768d0896d16985d5fa9f471769e63f39403d66b99c376b6daf807b",
+      "review_head_sha256": "f95a30d54d768d0896d16985d5fa9f471769e63f39403d66b99c376b6daf807b",
+      "worktree_sha256": "f95a30d54d768d0896d16985d5fa9f471769e63f39403d66b99c376b6daf807b",
+      "unchanged_from_full_head": true
+    },
+    "findings": 42,
+    "investigations": 7,
+    "ids": 49,
+    "unique_ids": 49,
+    "criteria": 185,
+    "id_and_acceptance_projection_unchanged": true,
+    "projection_sha256": "5469dd05f5a0d20e5ca3732761ae3b7d22eda25fb98e1b48ebce55677479dd0d",
+    "ordered_ids": [
+      "INT-01",
+      "UX-FLOW-01",
+      "UX-FLOW-02",
+      "DS-01",
+      "DS-02",
+      "DS-03",
+      "GAP-DS-01",
+      "GAP-DS-02",
+      "GAP-DS-03",
+      "GAP-INT-02",
+      "GAP-UX-01",
+      "GAP-UX-02",
+      "GAP-UX-03",
+      "INT-02",
+      "INT-03",
+      "INT-04",
+      "INT-05",
+      "INT-06",
+      "INT-07",
+      "INT-09",
+      "UX-FLOW-03",
+      "UX-FLOW-04",
+      "UX-FLOW-05",
+      "UX-FLOW-06",
+      "UX-FLOW-07",
+      "UX-FLOW-08",
+      "UX-FLOW-11",
+      "VIS-01",
+      "VIS-04",
+      "VIS-05",
+      "DS-04",
+      "DS-05",
+      "GAP-DS-04",
+      "GAP-UX-04",
+      "GAP-UX-05",
+      "INT-08",
+      "INT-10",
+      "UX-FLOW-09",
+      "UX-FLOW-10",
+      "VIS-02",
+      "VIS-03",
+      "VIS-06",
+      "DS-06",
+      "DS-07",
+      "RT-01",
+      "RT-02",
+      "RT-03",
+      "RT-04",
+      "GAP-INT-01"
+    ],
+    "criteria_per_id": {
+      "INT-01": 5,
+      "UX-FLOW-01": 5,
+      "UX-FLOW-02": 4,
+      "DS-01": 3,
+      "DS-02": 4,
+      "DS-03": 3,
+      "GAP-DS-01": 4,
+      "GAP-DS-02": 4,
+      "GAP-DS-03": 4,
+      "GAP-INT-02": 5,
+      "GAP-UX-01": 3,
+      "GAP-UX-02": 3,
+      "GAP-UX-03": 3,
+      "INT-02": 5,
+      "INT-03": 5,
+      "INT-04": 4,
+      "INT-05": 4,
+      "INT-06": 5,
+      "INT-07": 4,
+      "INT-09": 4,
+      "UX-FLOW-03": 3,
+      "UX-FLOW-04": 4,
+      "UX-FLOW-05": 4,
+      "UX-FLOW-06": 4,
+      "UX-FLOW-07": 3,
+      "UX-FLOW-08": 4,
+      "UX-FLOW-11": 5,
+      "VIS-01": 4,
+      "VIS-04": 4,
+      "VIS-05": 4,
+      "DS-04": 3,
+      "DS-05": 2,
+      "GAP-DS-04": 4,
+      "GAP-UX-04": 3,
+      "GAP-UX-05": 3,
+      "INT-08": 3,
+      "INT-10": 4,
+      "UX-FLOW-09": 4,
+      "UX-FLOW-10": 3,
+      "VIS-02": 4,
+      "VIS-03": 4,
+      "VIS-06": 4,
+      "DS-06": 3,
+      "DS-07": 3,
+      "RT-01": 4,
+      "RT-02": 3,
+      "RT-03": 4,
+      "RT-04": 3,
+      "GAP-INT-01": 4
+    },
+    "status": {
+      "path": "docs/qa/ux-ui-design/2026-11-29/status.json",
+      "base_sha256": "d7b32485e28fa4dea8ed5e664fcc89026988fae39a3706e86773dc8c2e77706f",
+      "review_head_sha256": "d7b32485e28fa4dea8ed5e664fcc89026988fae39a3706e86773dc8c2e77706f",
+      "worktree_sha256": "d7b32485e28fa4dea8ed5e664fcc89026988fae39a3706e86773dc8c2e77706f",
+      "unchanged_from_full_head": true
+    },
+    "status_ids_match_audit": true,
+    "status_criterion_texts_match_audit": true,
+    "status_criterion_count": 185,
+    "result": "PASS: immutable audit bytes and all 49 IDs/185 acceptance criteria retained; this is document integrity, not satisfaction of every criterion.",
+    "verified_through_following_commit": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+    "extension_proof": {
+      "previous_directly_hashed_commit": "414b48132710ab3e18f3acdaad20746963864ef5",
+      "414_to_820_changed_paths": [
+        "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts"
+      ],
+      "820_to_9cbc_identical_tree": true,
+      "audit_and_status_unchanged_through_current_candidate": true,
+      "counts_preserved": {
+        "ids": 49,
+        "criteria": 185
+      }
+    }
+  },
+  "production_source_preservation": [
+    {
+      "path": "packages/core/src/activity-monitor.ts",
+      "base_sha256": "6d27adc54b772a48fa48deb7a0a00d1b298a6b5a1d5acb694f018ac132afa0b1",
+      "review_head_sha256": "6d27adc54b772a48fa48deb7a0a00d1b298a6b5a1d5acb694f018ac132afa0b1",
+      "worktree_sha256": "6d27adc54b772a48fa48deb7a0a00d1b298a6b5a1d5acb694f018ac132afa0b1",
+      "unchanged_from_full_head": true,
+      "unchanged_by_following_cli_commit": true
+    },
+    {
+      "path": "packages/core/src/omni-spawner.ts",
+      "base_sha256": "c6bcd1239e33deab1b6e254090cd656ffc06312cc9081674c3f73cc16a5e589c",
+      "review_head_sha256": "c6bcd1239e33deab1b6e254090cd656ffc06312cc9081674c3f73cc16a5e589c",
+      "worktree_sha256": "c6bcd1239e33deab1b6e254090cd656ffc06312cc9081674c3f73cc16a5e589c",
+      "unchanged_from_full_head": true,
+      "unchanged_by_following_cli_commit": true
+    },
+    {
+      "path": "packages/core/src/process-provenance.ts",
+      "base_sha256": "4258b33c270fdacbca35f47ad5e9a749af4e2df53e9ae0298dd47de8711f3d65",
+      "review_head_sha256": "4258b33c270fdacbca35f47ad5e9a749af4e2df53e9ae0298dd47de8711f3d65",
+      "worktree_sha256": "4258b33c270fdacbca35f47ad5e9a749af4e2df53e9ae0298dd47de8711f3d65",
+      "unchanged_from_full_head": true,
+      "unchanged_by_following_cli_commit": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/views/graph.ts",
+      "base_sha256": "72e70f3f31bb02e96f888fcf260af27c4e42ba8575b5312dfc9e44d54ecfe913",
+      "review_head_sha256": "72e70f3f31bb02e96f888fcf260af27c4e42ba8575b5312dfc9e44d54ecfe913",
+      "worktree_sha256": "72e70f3f31bb02e96f888fcf260af27c4e42ba8575b5312dfc9e44d54ecfe913",
+      "unchanged_from_full_head": true,
+      "unchanged_by_following_cli_commit": true
+    },
+    {
+      "path": "packages/app-shell/e2e/utils/a11y.ts",
+      "base_sha256": "fff287225f9ef1d1509aa056bcd9c15dc234d899b1ce0a57ed5f9bc0223c6a31",
+      "review_head_sha256": "fff287225f9ef1d1509aa056bcd9c15dc234d899b1ce0a57ed5f9bc0223c6a31",
+      "worktree_sha256": "fff287225f9ef1d1509aa056bcd9c15dc234d899b1ce0a57ed5f9bc0223c6a31",
+      "unchanged_from_full_head": true,
+      "unchanged_by_following_cli_commit": true
+    },
+    {
+      "path": "packages/script/src/test-timings.json",
+      "base_sha256": "d211d71fa237652c6d7d993568bee0f8a3e21cabae94e5168484cf2b8aac56b5",
+      "review_head_sha256": "d211d71fa237652c6d7d993568bee0f8a3e21cabae94e5168484cf2b8aac56b5",
+      "worktree_sha256": "d211d71fa237652c6d7d993568bee0f8a3e21cabae94e5168484cf2b8aac56b5",
+      "unchanged_from_full_head": true,
+      "unchanged_by_following_cli_commit": true
+    },
+    {
+      "path": "apps/cli/bin/orchestra.cjs",
+      "base_sha256": "3a68214862da6544dbd2c58ce97e1ac5e1d583795b49636d5b9ed0a963eeb4b5",
+      "review_head_sha256": "3a68214862da6544dbd2c58ce97e1ac5e1d583795b49636d5b9ed0a963eeb4b5",
+      "worktree_sha256": "3a68214862da6544dbd2c58ce97e1ac5e1d583795b49636d5b9ed0a963eeb4b5",
+      "unchanged_from_full_head": true,
+      "unchanged_by_following_cli_commit": true
+    }
+  ],
+  "e2e_artifacts": {
+    "original_zip": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-e2e-shard8-46476843744.zip",
+      "sha256": "21e618fe9208a0c557c4b8bc9c2948bb329d28dff8739ad1f18f865753f5818b",
+      "bytes": 50485201
+    },
+    "published_digest": "21e618fe9208a0c557c4b8bc9c2948bb329d28dff8739ad1f18f865753f5818b",
+    "expected_canvas": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/atlas-pixel-expected.png",
+      "sha256": "74196c2971e07771daf245f677a8c3b30879f9d618af09239b0a16ec1053b5f6",
+      "bytes": 80965
+    },
+    "received_canvas": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/atlas-pixel-received.png",
+      "sha256": "30984369b75b18c4c957e13e007a65455b9d96a75b2436f57bb9d5abce768ff2",
+      "bytes": 80986
+    },
+    "extracted_pixel_source": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/atlas-pixel-failure.json",
+      "sha256": "0ccae9eedefbd19c7273f610ea44d323f6b09777ba9c7bedfa60eb0d889baf6f",
+      "bytes": 216073
+    },
+    "trace_limitation": "Atlas trace is only retry1; no trace of the failed first attempt.",
+    "atlas_retry_trace": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-e2e-shard8/test-results/orchestra-visual-finish-At-21315-ncluding-particles-and-zoom-chromium-retry1/trace.zip",
+      "sha256": "021f6b4abfb45136e3bf1f528565dcc923974feffb8cb20690a3316bbb275609",
+      "bytes": 3740734
+    }
+  },
+  "proof_limits": {
+    "all_native_acceptance_verified": false,
+    "preserved_qualification_limits": {
+      "all_native_acceptance_verified": false,
+      "details": [
+        "all_native_acceptance_verified remains false",
+        "macOS VoiceOver/OS IME/physical touch/native zoom not exercised",
+        "original P1 disk read/window reopen criteria partial preserved",
+        "one pre-existing WIP Agents tooltip scenario skipped explicitly",
+        "P1 UX-FLOW-01 criterion 5: Electron read-error propagation source checked; real disk read failure not injected in browser E2E.",
+        "P1 UX-FLOW-02 criterion 1: reload/remount tested; full application close/reopen not a separate E2E.",
+        "RT-03 native large-font/zoom cursor-grid alignment remains missing_platform_proof.",
+        "Per-criterion partial/shared-contract boundaries remain in status.json."
+      ]
+    },
+    "preserved_state_limits": [
+      "all_native_acceptance_verified remains false",
+      "macOS VoiceOver/OS IME/physical touch/native zoom not exercised",
+      "original P1 disk read/window reopen criteria partial preserved",
+      "Three full-suite pre-existing skips (Agents and Workspaces tooltip Escape; cold workflow review/history); focused flows had one."
+    ],
+    "no_local_tests": true,
+    "no_native_expansion": "Linux Chromium E2E does not establish macOS VoiceOver, OS IME, physical touch/pen or native zoom behavior. Scoped Windows executable and Omni receipts qualify only their named paths and snapshots.",
+    "no_full_pass_inference": "Focused corrections, static passes and the original non-test workflows do not make the original failed full run green or certify a later combined head. Final exact candidate full gate and all nine clean E2E receipts remain pending."
+  },
+  "performance": {
+    "rerun_for_these_repairs": false,
+    "before": {
+      "run_id": 46471074914,
+      "product": "1e7698ab73c60fa25680a8bbadabf993de5910b3",
+      "tree": "c8c5313c7b8c3cf07c12053648973634c1a07623",
+      "cloud_region": "Azure/westus2"
+    },
+    "after": {
+      "run_id": 46472609968,
+      "product": "6e1e66e6d25fc8d534691284fa42a5e8f13b935b",
+      "tree": "f852e3a25350002e19f8601596f41f3ffbb0d869",
+      "cloud_region": "AWS/us-east-1"
+    },
+    "observed": {
+      "cases_each": 18,
+      "passed_each": 18,
+      "retries_each": 0,
+      "metric_records_each": 120,
+      "new_before_vs_after_stream_medians_seconds": {
+        "before": [
+          51.419,
+          52.898,
+          65.148
+        ],
+        "after": [
+          44.652,
+          42.991,
+          51.542
+        ]
+      },
+      "historical_after5_run_id": 46362703262,
+      "historical_stream_comparison_percent": [
+        10.25,
+        6.3,
+        9.28
+      ]
+    },
+    "limits": [
+      "One job per product with different cloud/region; no causal speedup or equivalence claim.",
+      "Current after stream, tabs and review medians above historical After5 remain recorded; unfavorable observations not removed.",
+      "No retroactive timing threshold and no native UI qualification from these measurements.",
+      "These benchmark receipts predate the integration repair commits and are not measurements of the final repair head."
+    ],
+    "receipts": [
+      {
+        "path": "docs/qa/ux-ui-design/2026-11-29/recovery-performance-before.json",
+        "base_sha256": "cd4a96c9cf13483908ec808abd9ee2d282181d496b7999679156e130ba5372e8",
+        "review_head_sha256": "cd4a96c9cf13483908ec808abd9ee2d282181d496b7999679156e130ba5372e8",
+        "worktree_sha256": "cd4a96c9cf13483908ec808abd9ee2d282181d496b7999679156e130ba5372e8",
+        "unchanged_from_full_head": true
+      },
+      {
+        "path": "docs/qa/ux-ui-design/2026-11-29/recovery-performance-after.json",
+        "base_sha256": "a3d50429e2081c6862d79d2bb2c0e6704a2cd7c4cf6af6a4d5e1664aaae07de8",
+        "review_head_sha256": "a3d50429e2081c6862d79d2bb2c0e6704a2cd7c4cf6af6a4d5e1664aaae07de8",
+        "worktree_sha256": "a3d50429e2081c6862d79d2bb2c0e6704a2cd7c4cf6af6a4d5e1664aaae07de8",
+        "unchanged_from_full_head": true
+      },
+      {
+        "path": "docs/qa/ux-ui-design/2026-11-29/recovery-performance-comparison.json",
+        "base_sha256": "8fd55c6367ada1973c7b00eb45bc4f46f131e33ab193b01e013bf9ba9e276252",
+        "review_head_sha256": "8fd55c6367ada1973c7b00eb45bc4f46f131e33ab193b01e013bf9ba9e276252",
+        "worktree_sha256": "8fd55c6367ada1973c7b00eb45bc4f46f131e33ab193b01e013bf9ba9e276252",
+        "unchanged_from_full_head": true
+      },
+      {
+        "path": "docs/qa/ux-ui-design/2026-11-29/recovery-performance-review.md",
+        "base_sha256": "d7ce9dbb60d4fd58b629d1cee903bd37ac30601f5ab7dbc632cb2df29f04d165",
+        "review_head_sha256": "d7ce9dbb60d4fd58b629d1cee903bd37ac30601f5ab7dbc632cb2df29f04d165",
+        "worktree_sha256": "d7ce9dbb60d4fd58b629d1cee903bd37ac30601f5ab7dbc632cb2df29f04d165",
+        "unchanged_from_full_head": true
+      }
+    ]
+  },
+  "official_sources_consulted": [
+    {
+      "url": "https://playwright.dev/docs/best-practices",
+      "supports": "Observable behavior, isolated deterministic tests and resilient locators."
+    },
+    {
+      "url": "https://playwright.dev/docs/actionability",
+      "supports": "Actionability and auto-waiting; does not replace application event readiness."
+    },
+    {
+      "url": "https://playwright.dev/docs/test-assertions",
+      "supports": "Retryable observation assertions, retaining exact expected outcomes."
+    },
+    {
+      "url": "https://playwright.dev/docs/locators",
+      "supports": "Scoped locators for actual controls."
+    },
+    {
+      "url": "https://playwright.dev/docs/clock",
+      "supports": "Virtual clock controls JS timers and animation-frame callbacks."
+    },
+    {
+      "url": "https://playwright.dev/docs/api/class-page#page-emulate-media",
+      "supports": "Emulated CSS media preference API."
+    },
+    {
+      "url": "https://drafts.csswg.org/cssom-view/#evaluate-media-queries-and-report-changes",
+      "supports": "MediaQueryList change events evaluated in creation order, oldest first."
+    },
+    {
+      "url": "https://nodejs.org/download/release/v24.22.3/docs/api/child_process.html#event-close",
+      "supports": "Node version used in failed Windows CLI job: close follows exit and stdio closure; exit alone may precede stdio closure."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew",
+      "supports": "Windows file sharing modes persist with open handles; delete access includes rename."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/terminating-a-process",
+      "supports": "Process termination and lifetime of kernel objects with remaining handles; does not identify the observed lock holder."
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idtimeout-minutes",
+      "purpose": "Job timeout cancels the job; step timeout limits the individual step. Used with repository configuration and actual log timings; exact cancellation trigger remains an inference."
+    }
+  ],
+  "source_snapshots": [
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-qualification.json",
+      "sha256": "ebd29e100a337e768fcb29cb1e1338074fa9cec636938b3f296699ba308734d5",
+      "bytes": 475804
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-corrective-qualification.json",
+      "sha256": "682cb0574eed10974f603d92db9fe1c7159cd4ed7c9b8e9b86e408cdc12cc6e8",
+      "bytes": 16585
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-other-gates.json",
+      "sha256": "0c52a74c7359cf5ae16aaf2cde029ab829cc710b0457ffa9093e761605a1f3a4",
+      "bytes": 91260
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/recovery-state.json",
+      "sha256": "d662507cd9e156ad774c6248bfcf32da943005eaab2271d0f0428b1c40016cc1",
+      "bytes": 35631
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/hugr-orchestra/docs/qa/ux-ui-design/2026-11-29/recovery-qualification.json",
+      "sha256": "2b20e47c20519c414530be12ad33b4efe994457d54b4e75ba7f5c7ee968cab21",
+      "bytes": 39121
+    },
+    {
+      "purpose": "Original full cancellations and later collector status snapshot",
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-qualification.json",
+      "sha256": "e7b56519eec764b734f9e323e3e943129d950fc6410b9b8ac88f36668fc46226",
+      "bytes": 477939,
+      "snapshot_fields": {
+        "observed_at": "2026-11-30 18:31:31 UTC",
+        "phase": "in_progress_with_failures",
+        "job_counts": {
+          "success": 82,
+          "failure": 5,
+          "skipped": 1,
+          "cancelled": 2,
+          "in_progress": 8
+        },
+        "qualification_clean": false
+      }
+    },
+    {
+      "purpose": "Final original full gate89success/6failure/2cancelled/1skip",
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-qualification.json",
+      "bytes": 482742,
+      "sha256": "13827a5a7ee98dbce16e22fb2ea48391451561f6fa0486b4b468165b4c4a2ca3"
+    },
+    {
+      "purpose": "Latest corrective collector snapshot",
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-corrective-qualification.json",
+      "bytes": 38990,
+      "sha256": "75fed2acb17f223ba2166d67c0c7e94ffd731b353acbdfa4ba8c585cd2141b8b"
+    },
+    {
+      "purpose": "New E2E WIP39-case receipt",
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/focused-e2e-wip-qualification.json",
+      "bytes": 190761,
+      "sha256": "00b65f8e996740ceb30a4f0fa365c4a50288fe458d6799bcbe307605c1a2be90"
+    },
+    {
+      "purpose": "Two final focused Maestro receipts",
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-qualification.json",
+      "bytes": 46930,
+      "sha256": "30eba13c9f3e369a18ae6063f4bdf01d19d87801b16bfecc10ed3709a52b99cc"
+    },
+    {
+      "purpose": "Root still-image/contrast review",
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/repair-visual-review-root.json",
+      "bytes": 36845,
+      "sha256": "03667d5fd607a00ec4be514a15a45b11534ad4f84cc63ddb49ee0030b7be8408"
+    }
+  ],
+  "remaining": [
+    "Capture the final Windows planner workflow/cleanup receipt; parent already observed28/28 passing test cases.",
+    "Publish the combined review/evidence and run the unchanged full gate for the final candidate against current devb93; focused passes do not substitute for this gate.",
+    "Retain documented native-platform and performance proof limits; no new native or post-repair benchmark qualification is asserted."
+  ],
+  "updated_at_utc": "2026-11-30T18:48:04.525525+00:00",
+  "cache_investigation": {
+    "scope": "Installed node_modules cache reuse for a later head of the same PR. Read-only inspection; no cache, workflow, timeout or production modifications.",
+    "observed": {
+      "original_cancelled_jobs_restore": "exact-key MISS for both jobs",
+      "original_cancelled_jobs_save": "skipped for both jobs",
+      "writer_condition": "github.ref == 'refs/heads/dev'",
+      "source": ".github/actions/setup-bun/action.yml",
+      "cache_key_has_restore_prefixes": false,
+      "cache_key_algorithm": "Hashes sorted tracked installation input paths and contents plus actual Bun version, Node version and ABI; excludes node_modules itself.",
+      "different_input_paths_from_base75_to_product414": [
+        "packages/script/test/test-plan.test.ts",
+        "packages/ui/package.json",
+        "script/boundary-ledger.json",
+        "script/module-architecture.json"
+      ],
+      "product414_to820_changed_paths": [
+        "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts"
+      ],
+      "latest_dev_observed": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+      "latest_dev_cache_warm_run": 46485504598,
+      "latest_dev_cache_warm_status_at_observation": "in_progress",
+      "base75_cache_warm_run": 46444904314,
+      "base75_cache_warm_conclusion": "cancelled",
+      "latest_base_integration": "9cbc mergesb93 with no product-tree change;75 andb93 source trees equal per root verification. Campaign install inputs still differ from this base."
+    },
+    "conclusions": [
+      "Successful PR test jobs do not publish the installed node_modules tree; scoped ci-run branches also do not satisfy the dev-only writer condition.",
+      "A subsequent head of the same PR is not warmed by this full run. It needs an accessible pre-existing dev cache with the exact installed-tree identity.",
+      "The campaign and base75 have different hashed input contents even if toolchain versions are equal; warming base75 alone does not establish an exact hit for the campaign.",
+      "Whether any accessible matching cache exists at the next execution was not queried through a cache-list API. Recent cache-warm conclusion alone is not proof of save success or matching key.",
+      "The Turbo task cache is separate and may save on PR jobs; a Turbo restore log must not be reported as a node_modules cache hit."
+    ],
+    "no_infrastructure_change_proposed": true,
+    "scoped_installations": [
+      {
+        "run_id": 46485560723,
+        "node_modules_cache_miss": true,
+        "node_modules_cache_lines": [
+          "2026-11-30T18:34:40.7105325Z Cache not found for input keys: Windows-X64-modules-v5-b8bae3bcf74ceed362067ece45561c9052f7f3a8cf9d82bda74f27901ea551c5"
+        ],
+        "setup_bun_step": {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-30T18:34:31Z",
+          "completed_at": "2026-11-30T18:38:14Z"
+        },
+        "run_tests_step": {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-11-30T18:38:19Z",
+          "completed_at": "2026-11-30T18:41:49Z"
+        }
+      },
+      {
+        "run_id": 46485569666,
+        "node_modules_cache_miss": true,
+        "node_modules_cache_lines": [
+          "2026-11-30T18:35:00.0446356Z Cache not found for input keys: Windows-X64-modules-v5-b8bae3bcf74ceed362067ece45561c9052f7f3a8cf9d82bda74f27901ea551c5"
+        ],
+        "setup_bun_step": {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-30T18:34:51Z",
+          "completed_at": "2026-11-30T18:39:19Z"
+        },
+        "run_tests_step": {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-11-30T18:39:23Z",
+          "completed_at": "2026-11-30T18:43:19Z"
+        }
+      }
+    ]
+  },
+  "latest_candidate": {
+    "commit": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+    "tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+    "parents": [
+      "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+      "b93b5163afa98296b3682cbdac7159d5cd2df70c"
+    ],
+    "base": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+    "previous_base": "75d8bd7e7bad7976936e35d729ea6d01169b9754",
+    "base_tree_equivalence": {
+      "tree": "d9a4a5080f6726a79187044c82c9877221dd2263",
+      "proof": "Root verified git merge-tree/rev-parse and GitHub comparison;75 andb93 have identical source trees."
+    },
+    "product_equivalence_to_scoped8209": {
+      "tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+      "proof": "Independently fetched9cbc commit API has parents[8209,b93], zero changed files from first parent, identical tree57747098."
+    }
+  },
+  "actual_local_head_at_finalization": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+  "independent_e2e_receipt_review": {
+    "reviewer": "recover_structure",
+    "verdict": "PASS within recorded automated receipt/count/hash scope",
+    "receipt_at_review": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/focused-e2e-wip-qualification.json",
+      "bytes": 190761,
+      "sha256": "00b65f8e996740ceb30a4f0fa365c4a50288fe458d6799bcbe307605c1a2be90"
+    },
+    "verified_hashed_files": 156,
+    "hash_or_size_mismatches": 0,
+    "zip_entries": 79,
+    "zip_bytes_equal_extracted": true,
+    "runtime_selection_prior_ids_equal": true,
+    "unique_ids": 39,
+    "passed": 39,
+    "attempts": 39,
+    "retries": 0,
+    "workers": 1,
+    "actual_workers": 1,
+    "contrast_files": 8,
+    "contrast_targets": 152,
+    "below_required": 0,
+    "png_attachments": 72,
+    "identity_api_and_checkout_confirmed": true,
+    "prior_failed_receipt_unchanged": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/focused-e2e-repair-qualification.json",
+      "bytes": 178489,
+      "sha256": "8515de1e5fa744e3a0b780cc1b9bf98d2bb3c491c1f10f0789c073e0adb91eab"
+    },
+    "visual_review_performed_by_this_agent": false
+  },
+  "owner_visual_review": {
+    "receipt": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/repair-visual-review-root.json",
+      "bytes": 36845,
+      "sha256": "03667d5fd607a00ec4be514a15a45b11534ad4f84cc63ddb49ee0030b7be8408"
+    },
+    "reviewer": "root",
+    "verdict": "PASS within the still-image and reported contrast scope below",
+    "unique_hashes_viewed": 8,
+    "scope_limits": [
+      "Screenshots do not prove movement, event order, keyboard behavior or native accessibility. Those are separate automated/source receipts.",
+      "The failed predecessor remains failed. Its screenshots document the actual instant and do not imply the rest of the failing sidebar tests executed.",
+      "The latest complete E2E run has39passed/0failed/0skipped/0flaky/0retries, per separate qualified receipt.",
+      "No claim of every campaign screenshot being personally reviewed; macOS VoiceOver, OS IME, physical touch/pen and native zoom proof remain incomplete."
+    ],
+    "independent_review_note": "This agent verified the receipt hash only. Root personally viewed the images; live animation is not inferred from a still."
+  },
+  "finalization_status": "Frozen draft ready for root packaging; factual snapshot, not final full-gate qualification."
+}

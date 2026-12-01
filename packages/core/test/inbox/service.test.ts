@@ -239,6 +239,8 @@ describe("inbox service", () => {
       expect(drafts).toMatchObject([{ list_id: item.id, text: "draft", sent: false }])
       expect(sent).toHaveLength(0)
       expect(saved.waiting).toBe(false)
+      expect(saved.draft).toBe("draft")
+      expect((yield* inbox.list()).find((entry) => entry.id === item.id)?.draft).toBe("draft")
     }),
   )
 

@@ -565,6 +565,15 @@ export const dict = {
   "prompt.loading": "프롬프트 로드 중...",
   "terminal.loading": "터미널 로드 중...",
   "terminal.title": "터미널",
+  "terminal.input.label": "터미널 입력",
+  "terminal.input.instructions":
+    "Tab과 Shift+Tab은 터미널 프로그램으로 전달됩니다. Ctrl+Shift+F6을 누르면 터미널 입력에서 나와 «출력 읽기»로 포커스가 이동합니다.",
+  "terminal.output.read": "출력 읽기",
+  "terminal.output.title": "터미널 출력",
+  "terminal.output.description":
+    "현재 터미널 화면과 사용 가능한 이전 출력의 읽기 전용 사본입니다. 최신 출력을 포함하려면 새로 고침하세요.",
+  "terminal.output.refresh": "출력 새로 고침",
+  "terminal.output.failed": "터미널 출력을 읽을 수 없습니다",
   "terminal.title.numbered": "터미널 {{number}}",
   "terminal.close": "터미널 닫기",
   "terminal.connectionLost.title": "연결 끊김",

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "reviewer": "root",
+  "reviewed_at_utc": "2026-11-30T20:08:13.244790+00:00",
+  "source_commit": "ace22a509c4d3066a3037b56683499a74165f620",
+  "run": 46498910490,
+  "run_result": "failure:87pass/1fail",
+  "artifact_id": 15418710162,
+  "artifact_sha256": "613de90a799ec37d2dd8012517e645c73012700188c0fde2e125728e557faa08",
+  "images": [
+    {
+      "path": "interface-positive/extracted/packages/app-shell/e2e/test-results/orchestra-chapter-env-dark-d824b-ccurate-download-stay-local-chromium/dark.png",
+      "bytes": 375670,
+      "sha256": "80b56e11f52fd63a423357572e0ca67121b9e18eff811ae45208bf110a8accb8",
+      "observation": "Env dark: four rows display masked values, per-row Show/Edit/Remove actions and download controls. Heading and status copy remain readable. This successful import/edit/download image does not record the separate profile-cancellation case."
+    },
+    {
+      "path": "interface-positive/attachments/075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711-00-atlas-unit-map-live-theme.png",
+      "bytes": 408903,
+      "sha256": "f0334fa6c9e38eefab0ae380e7168264fbe1168db547d29a2398746acdd522e0",
+      "observation": "Atlas light unit map: two connected nodes and the b label are visible inside the map; surrounding section labels and legend are readable. Exact zoom persistence is proven by the executed assertions, not this still."
+    },
+    {
+      "path": "interface-positive/extracted/packages/app-shell/e2e/test-results/regression-orchestra-acces-9775b-urn-focus-and-meet-contrast-chromium/test-failed-1.png",
+      "bytes": 338777,
+      "sha256": "ea5c99a07b6e56b9f39da211b4faa1dd42a8935dde143229dcee6bfc6810498f",
+      "observation": "Failed light evidence case: modal absent, Prepare pull request trigger visibly focused, composer still contains Keep this draft. This supports the failed outcome; it is not an accessibility pass."
+    }
+  ],
+  "interpretation": "These are direct reviews of original CI PNGs, not evidence of motion, browser timing, native platform coverage or whole-run success."
+}

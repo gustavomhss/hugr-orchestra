@@ -1,4 +1,5 @@
-import { createMemo, createSignal, For, lazy, Match, onCleanup, onMount, Show, Suspense, Switch } from "solid-js"
+import { createEffect, createMemo, createSignal, For, lazy, Match, onCleanup, onMount, Show, Suspense, Switch, untrack } from "solid-js"
+import { A, useLocation } from "@solidjs/router"
 import { createStore, reconcile, unwrap } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useServerSDK } from "@/context/server-sdk"
@@ -6,7 +7,6 @@ import { MxBadge, MxToggle } from "../kit"
 import { encode, Ring, Seat } from "./parts"
 import { createBoardExtras, ExtrasHeader, ExtrasPanels, ExtrasProof } from "./extras"
 import {
-  age,
   across,
   unproven,
   attachmentKind,
@@ -19,7 +19,6 @@ import {
   shippedDay,
   step,
   steps,
-  waitingOn,
   type Column,
   type Issue,
   type ExecutionReport,
@@ -37,9 +36,10 @@ import { IssueTabs, type IssueArea } from "./issue-tabs"
 import { ExecutionReceipt, IssueExecutions } from "./executions"
 import { IssueHistory } from "./history"
 import { IssueProperties } from "./properties"
-import { Ticks, TrailView } from "./trail"
+import { TrailView } from "./trail"
 import { createReplay } from "./replay"
 import { boards, lists, trailBatch } from "./warm"
+import { createBoardCards } from "./cards"
 import "./board.css"
 import "./issue-detail.css"
 import { EpicPage, ListView, Overview, Timeline, ViewSwitch } from "./views"
@@ -61,6 +61,7 @@ export default function Board() {
   const replies = createReplyDrafts()
   const language = useLanguage()
   const sdk = useServerSDK()
+  const location = useLocation()
   const t = language.t
   const api = () => sdk().orchestra["server.board"]
   const [store, setStore] = createStore({
@@ -92,6 +93,9 @@ export default function Board() {
     secretBlocked: false,
     drop: undefined as string | undefined,
     inbox: false,
+    linkedQuestion: undefined as { key: string; id: string } | undefined,
+    linkedStatus: undefined as "loading" | "missing" | "resolved" | "unavailable" | undefined,
+    fromInbox: false,
     creating: false,
     createdTitle: undefined as string | undefined,
     newTitle: "",
@@ -123,6 +127,7 @@ export default function Board() {
   let scroller: HTMLDivElement | undefined
   const [view, setView] = createSignal<View>("board")
   const [epic, setEpic] = createSignal<number>()
+  const [linkAttempt, setLinkAttempt] = createSignal(0)
   // The epic page reads the project's snapshot; it shows only while that snapshot still holds the epic.
   const opened = createMemo(() => {
     const snapshot = store.snapshot
@@ -356,7 +361,7 @@ export default function Board() {
     channels.page?.abort()
     const held = boards.read(warmKey(key))
     setStore({ key, snapshot: held?.snapshot, boardFailed: false, trails: held?.trails ?? {}, focused: undefined, peek: undefined, full: false, creating: false, newTitle: "", newBody: "", writeStatus: undefined, createdTitle: undefined, failure: undefined, draft: "", caught: false, secret: undefined, secretBlocked: false, page: undefined, execution: undefined, executionFailed: false, detailGeneration: store.detailGeneration + 1 })
-    void loadBoard(key)
+    return loadBoard(key)
   }
   const closeProject = () => {
     if (protectSecret()) return
@@ -391,6 +396,47 @@ export default function Board() {
     setStore("focused", ref)
     requestAnimationFrame(() => root?.querySelector<HTMLElement>(`[data-ref="${ref}"]`)?.focus())
   }
+
+  // A notification carries stable Board identities, independent of the selected repository profile.
+  createEffect(() => {
+    const params = new URLSearchParams(location.search)
+    if (!params.has("question") && !params.has("issue") && !params.has("inboxItem")) {
+      untrack(() => setStore({ fromInbox: false, linkedQuestion: undefined, linkedStatus: undefined }))
+      return
+    }
+    linkAttempt()
+    const project = params.get("project")
+    const question = params.get("question")
+    const issue = params.get("issue")
+    const live = { value: true }
+    onCleanup(() => { live.value = false })
+    untrack(() => {
+      setStore({ fromInbox: true, linkedStatus: "loading", linkedQuestion: undefined, inbox: false })
+      if (!project) return setStore("linkedStatus", "missing")
+      const opening = openProject(project)
+      const generation = store.generation
+      void Promise.resolve(opening).then(() => {
+        if (!live.value || generation !== store.generation || store.key !== project) return
+        if (store.boardFailed || !store.snapshot) return setStore("linkedStatus", "unavailable")
+        if (question) {
+          const found = store.snapshot.questions.find((entry) => entry.id === question)
+          if (!found) return setStore("linkedStatus", "missing")
+          if (found.status !== "open" || store.snapshot.project.status === "archived") return setStore("linkedStatus", "resolved")
+          setStore({ linkedStatus: undefined, linkedQuestion: { key: project, id: question }, inbox: true })
+          return
+        }
+        const found = store.snapshot.issues.find((entry) => entry.id === issue)
+        if (!found) return setStore("linkedStatus", "missing")
+        const waiting = store.snapshot.project.status !== "archived" && (
+          (found.stage === "intake" && !store.snapshot.project.autoAcceptIntake) ||
+          (found.stage === "review" && found.holdBeforeMerge)
+        )
+        setStore("linkedStatus", waiting ? undefined : "resolved")
+        openPeek(found.ref)
+        openFull()
+      })
+    })
+  })
 
   const replay = createReplay({ key: () => store.key, snapshot: () => store.snapshot })
   const grouped = createMemo(() => group(replay.issues() ?? store.snapshot?.issues ?? []))
@@ -459,119 +505,16 @@ export default function Board() {
   }
   const tab = (ref: string) => (store.focused ? store.focused === ref : refs()[0] === ref) ? 0 : -1
 
-  const Card = (props: { issue: Issue }) => {
-    const progress = () => steps(props.issue)
-    const question = () => (store.snapshot ? waitingOn(store.snapshot, props.issue) : undefined)
-    const epic = () => (props.issue.epic === null ? undefined : epics().get(props.issue.epic))
-    const after = () =>
-      props.issue.dependsOn.filter(
-        (ref) => store.snapshot?.issues.find((issue) => issue.ref === ref)?.stage !== "shipped",
-      )
-    return (
-      <button
-        type="button"
-        class="board-card"
-        classList={{
-          "board-held": props.issue.paused,
-          "board-open": store.peek === props.issue.ref,
-          "board-drop": store.drop === props.issue.ref,
-        }}
-        data-ref={props.issue.ref}
-        data-stage={props.issue.stage}
-        data-changed={replay.changed(props.issue.number)}
-        data-moved={replay.moved(props.issue.number)}
-        tabindex={tab(props.issue.ref)}
-        onClick={() => openPeek(props.issue.ref)}
-        onKeyDown={(event) => cardKeydown(event, props.issue.ref)}
-        onFocus={() => setStore("focused", props.issue.ref)}
-        {...droppable(props.issue.ref, props.issue.number)}
-      >
-        <span class="board-card-top">
-          <span class="board-id">{props.issue.ref}</span>
-          <Show when={epic()}>{(title) => <span class="board-epic">{title()}</span>}</Show>
-        </span>
-        <span class="board-card-title">{props.issue.title}</span>
-        <Show when={props.issue.stage === "building" && !props.issue.paused && progress().now}>
-          {(now) => (
-            <span class="board-now">
-              <span>{now()}</span>
-              <i class="board-caret" aria-hidden="true" />
-            </span>
-          )}
-        </Show>
-        <Show when={props.issue.stage === "building" && progress().total > 0}>
-          <span class="board-steps">
-            <span class="board-track" aria-hidden="true">
-              <For each={props.issue.steps}>
-                {(item) => <i data-state={item.status === "skipped" ? "done" : item.status} />}
-              </For>
-            </span>
-            {t("orchestra.board.steps.of", { current: progress().current ?? progress().done, total: progress().total })}
-          </span>
-        </Show>
-        <Show when={props.issue.paused}>
-          <span class="board-held-note">
-            {question() ? t("orchestra.board.paused.answer") : t("orchestra.board.paused.plain")}
-          </span>
-        </Show>
-        <Show when={props.issue.holdBeforeMerge}>
-          <span class="board-held-note">{t("orchestra.board.hold")}</span>
-        </Show>
-        <Show when={props.issue.stage === "review"}>
-          <Ticks trail={store.trails[props.issue.ref]} />
-        </Show>
-        <span class="board-card-foot">
-          <Seat seat={props.issue.seat} />
-          <Show when={props.issue.prNumber}>{(pr) => <span class="board-mono">#{pr()}</span>}</Show>
-          <For each={after()}>
-            {(ref) => (
-              <span class="board-dep">
-                {t("orchestra.board.after")} <span class="board-mono">{ref}</span>
-              </span>
-            )}
-          </For>
-          <span class="board-spacer" />
-          <Show when={props.issue.stage === "building" || props.issue.stage === "review"}>
-            <span>{t("orchestra.board.day", { day: age(props.issue, Date.now()) })}</span>
-          </Show>
-        </span>
-      </button>
-    )
-  }
-
-  const Row = (props: { issue: Issue }) => {
-    const epic = () => (props.issue.epic === null ? undefined : epics().get(props.issue.epic))
-    return (
-      <button
-        type="button"
-        class="board-row"
-        data-ref={props.issue.ref}
-        data-stage={props.issue.stage}
-        data-changed={replay.changed(props.issue.number)}
-        data-moved={replay.moved(props.issue.number)}
-        tabindex={tab(props.issue.ref)}
-        onClick={() => openPeek(props.issue.ref)}
-        onKeyDown={(event) => cardKeydown(event, props.issue.ref)}
-        onFocus={() => setStore("focused", props.issue.ref)}
-      >
-        <Show when={props.issue.stage === "shipped"}>
-          <Ring stage="shipped" />
-        </Show>
-        <span class="board-row-text">
-          <span class="board-row-title" title={props.issue.title}>{props.issue.title}</span>
-          <span class="board-row-meta">
-            <span class="board-mono">{props.issue.prNumber ? `#${props.issue.prNumber}` : props.issue.ref}</span>
-            <Show when={props.issue.stage === "shipped" ? props.issue.seat : epic()}>{(text) => <span>{text()}</span>}</Show>
-            <Show when={props.issue.stage === "backlog" && props.issue.estimate}>
-              <span class="board-size" aria-label={t("orchestra.board.estimate", { size: (props.issue.estimate ?? "").toUpperCase() })}>
-                {(props.issue.estimate ?? "").toUpperCase()}
-              </span>
-            </Show>
-          </span>
-        </span>
-      </button>
-    )
-  }
+  const cards = createBoardCards({
+    store,
+    epics,
+    replay,
+    tab,
+    onOpen: openPeek,
+    onKeyDown: cardKeydown,
+    onFocus: (ref) => setStore("focused", ref),
+    droppable,
+  })
 
   const Lane = (props: { stage: Column }) => {
     const issues = () => grouped().lanes[props.stage]
@@ -598,7 +541,7 @@ export default function Board() {
           </Show>
           <Switch>
             <Match when={props.stage === "backlog"}>
-              <For each={issues()}>{(issue) => <Row issue={issue} />}</For>
+              <For each={issues()}>{(issue) => <cards.Row issue={issue} />}</For>
             </Match>
             <Match when={props.stage === "shipped"}>
               <For each={shipped()}>
@@ -607,7 +550,7 @@ export default function Board() {
                     <Show when={index() === 0 || shipped()[index() - 1].day !== item.day}>
                       <div class="board-day">{t(shippedKey[item.day])}</div>
                     </Show>
-                    <Row issue={item.issue} />
+                    <cards.Row issue={item.issue} />
                   </>
                 )}
               </For>
@@ -618,7 +561,7 @@ export default function Board() {
               </Show>
             </Match>
             <Match when={true}>
-              <For each={issues()}>{(issue) => <Card issue={issue} />}</For>
+              <For each={issues()}>{(issue) => <cards.Card issue={issue} />}</For>
             </Match>
           </Switch>
         </div>
@@ -1001,10 +944,30 @@ export default function Board() {
 
   const ScrollContent = () => (
     <div class="mx-page" ref={scroller}>
+      <Show when={store.fromInbox}>
+        <div class="board-page board-link-context">
+          <A class="mx-link" href="/orchestra/inbox">{t("orchestra.board.link.back")}</A>
+          <Show when={store.linkedStatus}>
+            {(status) => <p role={status() === "missing" || status() === "unavailable" ? "alert" : "status"}>{t(`orchestra.board.link.${status()}`)}</p>}
+          </Show>
+          <Show when={store.linkedStatus === "unavailable"}>
+            <button type="button" class="mx-btn primary" onClick={() => setLinkAttempt((attempt) => attempt + 1)}>
+              {t("orchestra.board.retry")}
+            </button>
+          </Show>
+          <Show when={store.linkedStatus && store.linkedStatus !== "loading" && store.key}>
+            <button type="button" class="mx-btn" onClick={() => {
+              setStore({ linkedStatus: undefined, inbox: false })
+              closePeek()
+            }}>{t("orchestra.board.inbox.board")}</button>
+          </Show>
+        </div>
+      </Show>
       <Show when={store.busy && store.pendingWrite && store.pendingWrite.generation !== store.generation}><p class="board-quiet" role="status">{t("orchestra.board.write.waiting", { ref: store.pendingWrite!.ref })}</p></Show>
       <Show when={store.inbox}>
         <Inbox
           replies={replies}
+          focus={store.linkedQuestion}
           onOpen={(key) => (setStore("inbox", false), openProject(key))}
           onClose={() => (setStore("inbox", false), store.key ? void loadBoard(store.key) : void loadList())}
         />
@@ -1071,7 +1034,7 @@ export default function Board() {
             <Match when={store.boardFailed && !store.snapshot}>
               <div class="mx-empty">
                 <strong>{t("orchestra.board.boardFailed")}</strong>
-                <button type="button" class="mx-btn" onClick={() => store.key && loadBoard(store.key)}>
+                <button type="button" class="mx-btn" onClick={() => store.fromInbox && store.linkedStatus === "unavailable" ? setLinkAttempt((attempt) => attempt + 1) : store.key && loadBoard(store.key)}>
                   {t("orchestra.board.retry")}
                 </button>
               </div>

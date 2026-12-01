@@ -1,5 +1,6 @@
 // Copy owned by the mcp screen. Add new keys here instead of i18n/orchestra.ts so screens merge without conflicts.
 export const MCP_COPY = {
+  "orchestra.mcp.refreshFailed": "Could not refresh MCP servers. Showing the last loaded configuration.",
   "orchestra.mcp.eyebrow": "{{profile}} · Configuration",
   "orchestra.mcp.add": "Add MCP server",
   "orchestra.mcp.searchPlaceholder": "Search MCP",
@@ -73,6 +74,7 @@ export const MCP_COPY = {
 }
 
 export const MCP_COPY_BR: Record<keyof typeof MCP_COPY, string> = {
+  "orchestra.mcp.refreshFailed": "Não foi possível atualizar os servidores MCP. Exibindo a última configuração carregada.",
   "orchestra.mcp.eyebrow": "{{profile}} · Configuração",
   "orchestra.mcp.add": "Adicionar servidor MCP",
   "orchestra.mcp.searchPlaceholder": "Buscar MCP",

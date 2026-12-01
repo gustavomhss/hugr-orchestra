@@ -197,6 +197,7 @@ export async function releaseFixture(directory: string, version = "0.3.6") {
       await writeFile(join(temporary, name, "models-inputs.json"), JSON.stringify(models))
     }
     await mkdir(join(temporary, "home"))
+    await writeFile(join(temporary, "github-output"), "")
     return {
       PATH: `${bin}:${process.env.PATH ?? "/usr/bin:/bin"}`,
       HOME: join(temporary, "home"),
@@ -210,6 +211,8 @@ export async function releaseFixture(directory: string, version = "0.3.6") {
       GITHUB_REPOSITORY: repository,
       GITHUB_REF: `refs/heads/release-${version}`,
       GITHUB_REF_NAME: `release-${version}`,
+      GITHUB_OUTPUT: join(temporary, "github-output"),
+      CLI_RUN: "11",
       CLI_RUN_ID: "11",
       DESKTOP_RUN_ID: "22",
       QUALIFICATION_RUN_ID: "33",
@@ -219,6 +222,8 @@ export async function releaseFixture(directory: string, version = "0.3.6") {
       NODE_AUTH_TOKEN: "fixture-not-a-live-token",
       PUBLISH: "true",
       SIGN: "false",
+      MAC_UPDATE_PROOF: "false",
+      SIGN_MAC: "false",
       GH_HOST: "fixture.invalid",
       CI: "true",
     }

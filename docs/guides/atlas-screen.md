@@ -50,6 +50,11 @@ Filter by **All**, **Code**, **Docs**, **Harness** or **Root**. **Search facts**
 
 If the map library did not load, you see **The map library did not load (offline?).**
 
+The Graph and each unit's file graph follow theme changes without losing their current view. They also respond to
+the system's reduced-motion preference while open: particles stop, and pan/zoom changes become immediate. You can
+still select, drag, fit and zoom the graph.
+Using the mouse wheel or beginning a drag stops automatic framing, so the graph keeps the view you chose.
+
 ## Review
 
 Review lists decisions. It says "N things wait for a decision." or **Nothing waits for a decision.** It has three tabs:

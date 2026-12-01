@@ -11,7 +11,7 @@ Open **Plugins** in the sidebar's Advanced group. It needs a project, and each p
 - **Caveman** is built in: **Technical substance stays. Fluff goes.** It has an **Intensity** of lite, full or ultra.
 - Behaviors you add yourself are marked **custom**.
 
-Each row shows a badge: **Active** when the behavior is switched on and has instructions, **Enabled** or **Disabled** for the switch, and **No instructions** when a behavior is on but has nothing to say. The switch **Enable {name}** turns a behavior on or off. **Configure** opens its details.
+Each row shows a badge: **Active** when the behavior is switched on, has instructions, and the server has accepted the current set; **Enabled** or **Disabled** for the switch; and **No instructions** when a behavior is on but has nothing to say. While an updated set is waiting for the server, the page explains that turns still use the last accepted behaviors. The switch **Enable {name}** turns a behavior on or off. **Configure** opens its details.
 
 ## Add a behavior
 
@@ -29,6 +29,12 @@ To change one, choose **Configure**, edit and **Save**. For Caveman you can also
 An enabled behavior is added to new chat messages. It does not apply to slash commands or shell runs. When the server holds the behaviors, they apply on the server to every turn, including chats that are already open. If the server cannot accept per-prompt instructions, the row says **not applied**, and the behavior has no effect until the server supports it.
 
 If saving to the server fails, the row says **sync failed** with **Retry**. Your change stays in the page, and choosing **Retry** sends it again.
+
+## Recover a read or save failure
+
+The catalog must finish loading before Add, Configure, Remove or the switches can change it. If reading saved plugins fails, choose **Retry**. A failed read does not create an empty catalog or replace your saved configuration.
+
+Saving waits for storage to acknowledge the write. While it is pending, the dialog keeps its fields and blocks duplicate submission, Escape, the close button and the backdrop. A failed save keeps the dialog text available for another attempt. Only an acknowledged change reaches the server's active behavior set. Server synchronization has its own **Retry** message, separate from saving the local profile.
 
 ## Limits
 

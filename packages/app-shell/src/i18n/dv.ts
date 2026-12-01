@@ -842,6 +842,15 @@ export const dict = {
   "prompt.loading": "ލޯޑިންގ ޕްރޮމްޕްޓް...",
   "terminal.loading": "ލޯޑިންގ ޓާމިނަލް...",
   "terminal.title": "ޓާމިނަލް އެވެ",
+  "terminal.input.label": "ޓާމިނަލް އިންޕުޓް",
+  "terminal.input.instructions":
+    "Tab އަދި Shift+Tab ފޮނުވަނީ ޓާމިނަލްގައި ހިނގާ ޕްރޮގްރާމަށެވެ. ޓާމިނަލް އިންޕުޓްއިން ނިކުމެ «އައުޓްޕުޓް ކިޔުން» އަށް ފޯކަސް ބަދަލުކުރުމަށް Ctrl+Shift+F6 ފިތާލާށެވެ.",
+  "terminal.output.read": "އައުޓްޕުޓް ކިޔުން",
+  "terminal.output.title": "ޓާމިނަލް އައުޓްޕުޓް",
+  "terminal.output.description":
+    "މިހާރުގެ ޓާމިނަލް ސްކްރީނާއި ލިބެން ހުރި ކުރީގެ އައުޓްޕުޓްގެ ކިޔާލުމަށް އެކަނި ބޭނުންކުރެވޭ ކޮޕީއެކެވެ. އާ އައުޓްޕުޓް ހިމެނުމަށް ރިފްރެޝް ކޮށްލާށެވެ.",
+  "terminal.output.refresh": "އައުޓްޕުޓް ރިފްރެޝް ކުރުން",
+  "terminal.output.failed": "ޓާމިނަލް އައުޓްޕުޓް ކިޔާލެވުނެއް ނުލައެވެ",
   "terminal.title.numbered": "ޓާމިނަލް {{number}} އެވެ",
   "terminal.close": "ޓާމިނަލް ބަންދުކުރުން",
   "terminal.connectionLost.title": "ގުޅުން ގެއްލިއްޖެއެވެ",

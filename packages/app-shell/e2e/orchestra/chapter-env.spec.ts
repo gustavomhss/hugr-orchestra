@@ -295,6 +295,143 @@ for (const scheme of ["dark", "light"]) {
   })
 }
 
+test("edited environment values survive back, replacement and profile changes until an explicit choice", async ({ page }) => {
+  const requests = await setup(page)
+  await importFile(page)
+  await page.locator('[data-env-key="TOKEN"]').getByRole("button", { name: "Edit", exact: true }).click()
+  await page.getByRole("dialog").getByLabel("Value", { exact: true }).fill(`${secret}-edited`)
+  await page.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click()
+  await expect(page.getByText("Changes have not been downloaded. They exist only in this tab.")).toBeVisible()
+  const leave = page.getByRole("dialog", { name: "Keep your environment changes?" })
+  const confirmationLayers = page.locator('[data-component="dialog-stack"] [data-dialog-layer]')
+  await page.goBack()
+  await expect(leave).toBeVisible()
+  await leave.getByRole("button", { name: "Keep editing", exact: true }).click()
+  await expect(confirmationLayers).toHaveCount(0)
+  await expect(page).toHaveURL(/\/orchestra\/env$/)
+  await page.getByLabel("Open .env", { exact: true }).setInputFiles({
+    name: "replacement.env", mimeType: "text/plain", buffer: Buffer.from("REPLACEMENT=value"),
+  })
+  await expect(leave).toBeVisible()
+  await leave.getByRole("button", { name: "Keep editing", exact: true }).click()
+  await expect(confirmationLayers).toHaveCount(0)
+  await expect(page.locator('[data-env-key="TOKEN"]')).toBeVisible()
+  await expect(page.locator('[data-env-key="REPLACEMENT"]')).toHaveCount(0)
+  await page.locator('[data-slot="orchestra-profile"]').click()
+  await page.getByRole("menuitemradio", { name: "Env A2", exact: true }).click()
+  await expect(leave).toBeVisible()
+  await leave.getByRole("button", { name: "Keep editing", exact: true }).click()
+  await expect(confirmationLayers).toHaveCount(0)
+  await expect(page.locator('[data-slot="orchestra-profile"]')).toContainText("Env A")
+  await expect(page.locator('[data-env-key="TOKEN"]')).toBeVisible()
+  await page.locator('[data-slot="orchestra-profile"]').click()
+  await page.getByRole("menuitemradio", { name: "Env B", exact: true }).click()
+  const download = page.waitForEvent("download")
+  await leave.getByRole("button", { name: "Download and continue", exact: true }).click()
+  expect((await readFile((await (await download).path())!)).toString()).toContain(`${secret}-edited`)
+  await expect(confirmationLayers).toHaveCount(0)
+  await expect(page.locator('[data-slot="orchestra-profile"]')).toContainText("Env B")
+  await expect(page.locator('[data-env-key="TOKEN"]')).toHaveCount(0)
+  await privateValues(page, requests)
+})
+
+test("Keep editing cancels a profile choice before its menu-close continuation", async ({ page }) => {
+  const requests = await setup(page)
+  await importFile(page)
+  const token = page.locator('[data-env-key="TOKEN"]')
+  await token.getByRole("button", { name: "Edit", exact: true }).click()
+  const edit = page.getByRole("dialog", { name: "Edit TOKEN", exact: true })
+  await edit.getByLabel("Value", { exact: true }).fill(`${secret}-edited`)
+  await edit.getByRole("button", { name: "Save", exact: true }).click()
+  await expect(edit).toHaveCount(0)
+  const lastProject = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem("orchestra.global.dat:server") ?? "{}").lastProject?.local)
+  await expect.poll(lastProject).toBe(directory)
+  // Hold the real menu's exit until the person has rejected the selection and its dialog has been disposed.
+  const style = await page.addStyleTag({
+    content: `
+    @keyframes env-profile-close-hold { from { opacity: 1 } to { opacity: 1 } }
+    [data-component="orchestra-profile-picker"][data-closed] {
+      animation: env-profile-close-hold 1s linear paused !important;
+    }
+    `,
+  })
+  try {
+    const menu = page.locator('[data-component="orchestra-profile-picker"]')
+    const leave = page.getByRole("dialog", { name: "Keep your environment changes?", exact: true })
+    await page.locator('[data-slot="orchestra-profile"]').click()
+    await menu.getByRole("menuitemradio", { name: "Env A2", exact: true }).click()
+    await expect(menu).toHaveAttribute("data-closed", "")
+    await expect
+      .poll(() =>
+        menu.evaluate((element) =>
+          element.getAnimations()
+            .filter((animation) => animation instanceof CSSAnimation && animation.animationName === "env-profile-close-hold")
+            .map((animation) => animation.playState),
+        ),
+      )
+      .toEqual(["paused"])
+    await leave.getByRole("button", { name: "Keep editing", exact: true }).click()
+    await expect(page.locator('[data-component="dialog-stack"] [data-dialog-layer]')).toHaveCount(0)
+    await expect(menu).toBeAttached()
+    await menu.evaluate(async (element) => {
+      const animation = element.getAnimations().find(
+        (item) => item instanceof CSSAnimation && item.animationName === "env-profile-close-hold",
+      )
+      if (!animation) throw new Error("The held menu exit animation is missing")
+      const finished = animation.finished
+      animation.finish()
+      await finished
+    })
+    await expect(menu).toHaveCount(0)
+    // A cancelled continuation must neither cover the editor nor change the remembered project.
+    await token.getByRole("button", { name: "Edit", exact: true }).click()
+    await expect(edit.getByLabel("Value", { exact: true })).toHaveValue(`${secret}-edited`)
+    await edit.getByRole("button", { name: "Cancel", exact: true }).click()
+    await expect(edit).toHaveCount(0)
+    await expect(leave).toHaveCount(0)
+    expect(await lastProject()).toBe(directory)
+    expect((await bytes(page)).toString()).toContain(`${secret}-edited`)
+    await expect(page.locator("#orchestra-profile-name")).toHaveText("Env A")
+    await privateValues(page, requests)
+  } finally {
+    await style.evaluate((element) => element.parentNode?.removeChild(element))
+    await style.dispose()
+  }
+})
+
+test("Discard changes completes a replacement and then changes profile after the confirmation closes", async ({ page }) => {
+  const requests = await setup(page)
+  await importFile(page)
+  const edit = async (value: string) => {
+    await page.locator('[data-env-key="TOKEN"]').getByRole("button", { name: "Edit", exact: true }).click()
+    await page.getByRole("dialog").getByLabel("Value", { exact: true }).fill(value)
+    await page.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click()
+  }
+  await edit(`${secret}-edited`)
+  await page.getByLabel("Open .env", { exact: true }).setInputFiles({
+    name: "replacement.env",
+    mimeType: "text/plain",
+    buffer: Buffer.from("TOKEN=replacement\nREPLACEMENT=value"),
+  })
+  const leave = page.getByRole("dialog", { name: "Keep your environment changes?" })
+  await leave.getByRole("button", { name: "Discard changes", exact: true }).click()
+  await expect(leave).toHaveCount(0)
+  await expect(page.locator('[data-env-key="REPLACEMENT"]')).toBeVisible()
+  await page.locator('[data-env-key="TOKEN"]').getByRole("button", { name: "Show", exact: true }).click()
+  await expect(page.locator('[data-env-key="TOKEN"]')).toContainText("replacement")
+
+  await edit("newest-draft")
+  await page.locator('[data-slot="orchestra-profile"]').click()
+  await page.getByRole("menuitemradio", { name: "Env B", exact: true }).click()
+  await leave.getByRole("button", { name: "Discard changes", exact: true }).click()
+  await expect(leave).toHaveCount(0)
+  await expect(page.locator('[data-slot="orchestra-profile"]')).toContainText("Env B")
+  await expect(page.locator('[data-env-key="TOKEN"]')).toHaveCount(0)
+  await expect(page.locator('[data-component="env-page"] .mx-empty')).toContainText("No environment keys yet.")
+  await privateValues(page, requests)
+})
+
 test("both directory and server switches start empty; switching back and reloading clear drafts", async ({ page }) => {
   const requests = await setup(page)
   await importFile(page)

@@ -837,6 +837,15 @@ export const dict = {
   "prompt.loading": "Nalaganje poziva ...",
   "terminal.loading": "Nalaganje terminala ...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Vnos v terminal",
+  "terminal.input.instructions":
+    "Tab in Shift+Tab se pošljeta programu v terminalu. Pritisnite Ctrl+Shift+F6, da zapustite vnos v terminal in premaknete pozornost na »Preberi izpis«.",
+  "terminal.output.read": "Preberi izpis",
+  "terminal.output.title": "Izpis terminala",
+  "terminal.output.description":
+    "Kopija trenutnega zaslona terminala in razpoložljivega prejšnjega izpisa, samo za branje. Osvežite, da vključite novejši izpis.",
+  "terminal.output.refresh": "Osveži izpis",
+  "terminal.output.failed": "Izpisa terminala ni bilo mogoče prebrati",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Zapri terminal",
   "terminal.connectionLost.title": "Povezava je prekinjena",

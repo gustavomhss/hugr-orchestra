@@ -35,6 +35,7 @@
 .actions-page .actions-workbench { display: flex; flex: 1; min-block-size: 0; min-inline-size: 0; overflow: hidden; }
 .actions-page .actions-content, .actions-page .actions-main { min-inline-size: 0; flex: 1; overflow: auto; }
 .actions-page .actions-library, .actions-page .actions-collection, .actions-page .actions-detail { min-inline-size: 0; max-inline-size: 1320px; margin-inline: auto; padding: 28px 24px 42px; }
+.actions-page [data-mx-page="cicd"] .mx-inner { inline-size: min(1020px, calc(100% - 48px)); padding: 28px 0 42px; }
 .actions-page .actions-heading, .actions-page .mx-heading, .actions-page .detail-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
 .actions-page .actions-heading, .actions-page .mx-heading { margin-block-end: 20px; }
 .actions-page h1, .actions-page h2, .actions-page h3, .actions-page p { margin-block: 0; }
@@ -170,7 +171,7 @@
 .actions-page button:disabled { cursor: default; opacity: .45; }
 .actions-page :is(.actions-btn, .mx-btn):not(.primary, :disabled):hover { border-color: var(--actions-blue); background: var(--actions-raised); }
 /* Primary keeps its fill on hover; the raised surface is near-white in light mode and would hide the white label. */
-.actions-page :is(.actions-btn, .mx-btn).primary:not(:disabled):hover { border-color: var(--actions-blue); filter: brightness(1.08); }
+.actions-page :is(.actions-btn, .mx-btn).primary:not(:disabled):hover { border-color: var(--actions-blue); }
 .actions-page .actions-nav-item { flex: none; }
 .actions-page .actions-nav-item > span { min-inline-size: 0; flex: 1; }
 .actions-page .actions-nav-item.selected { border-color: var(--actions-line); }

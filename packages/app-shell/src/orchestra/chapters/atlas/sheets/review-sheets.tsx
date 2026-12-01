@@ -1,4 +1,4 @@
-import { createMemo, For, Show } from "solid-js"
+import { createMemo, For, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useModels } from "@/context/models"
@@ -12,7 +12,7 @@ import { num } from "../kit/format"
 import { Rich } from "../kit/text"
 import { DoneFoot, LockedNote, useCopy, WritingAs } from "./parts"
 import { promoteSummary } from "./promote-data"
-import { type AtlasSheetProps, atlasSheetState, keepPromoteRun, openAtlasSheet } from "./state"
+import { type AtlasSheetProps, atlasSheetState, keepPromoteRun } from "./state"
 
 // The sheets Review opens (specs/atlas-ui/mock/app.js:195-248, actions :402-417).
 
@@ -31,26 +31,31 @@ export function PromoteAllSheet(props: AtlasSheetProps<"promote-all">) {
   const atlas = useAtlas()
   const language = useLanguage()
   const [form, setForm] = createStore({ token: "" })
+  let active = true
+  onCleanup(() => {
+    active = false
+  })
   const waiting = () => atlas.model()?.candidates.filter((x) => !x.promotedNow).length ?? 0
   const run = async () => {
     // The keys staged before the run tell the result sheet which accepted rows are new facts.
     const staged = atlas.model()?.candidates.map((x) => x.key) ?? []
     const result = await atlas.controller.promote({ token: form.token })
-    if (!result || isAtlasEmpty(result)) return
+    if (!active || !result || isAtlasEmpty(result)) return
     keepPromoteRun({ run: result, staged })
-    openAtlasSheet({ kind: "promote-result" })
+    props.onReplace({ kind: "promote-result" })
   }
   return (
     <AtDialog
       title={language.t("orchestra.atlas.sheets.promoteAll.title")}
       text={language.plural("orchestra.atlas.sheets.promoteAll.text", waiting(), { n: num(waiting()) })}
+      error={atlas.controller.state.error}
       onClose={props.onClose}
       footer={
         <AtDialogFoot
           label={language.t("orchestra.atlas.sheets.promoteAll.confirm")}
           disabled={atlas.controller.state.pending.includes("promote")}
           onCancel={props.onClose}
-          onConfirm={() => void run()}
+          onConfirm={run}
         />
       }
     >
@@ -156,7 +161,9 @@ export function PromoteResultSheet(props: AtlasSheetProps<"promote-result">) {
                       )}
                     </For>
                     <Show when={group.keys.length > 7}>
-                      <p class="mx-note">{language.t("orchestra.atlas.sheets.result.more", { n: num(group.keys.length - 7) })}</p>
+                      <p class="mx-note">
+                        {language.t("orchestra.atlas.sheets.result.more", { n: num(group.keys.length - 7) })}
+                      </p>
                     </Show>
                   </details>
                 )}
@@ -315,13 +322,14 @@ export function MineSheet(props: AtlasSheetProps<"mine">) {
     <AtDialog
       title={language.t("orchestra.atlas.sheets.mine.title")}
       text={language.t("orchestra.atlas.sheets.mine.text")}
+      error={atlas.controller.state.error}
       onClose={props.onClose}
       footer={
         <AtDialogFoot
           label={language.t(pending() ? "orchestra.atlas.sheets.mine.running" : "orchestra.atlas.sheets.mine.confirm")}
           disabled={!chosen() || pending()}
           onCancel={props.onClose}
-          onConfirm={() => void run()}
+          onConfirm={run}
         />
       }
     >
@@ -373,7 +381,10 @@ export function MineSheet(props: AtlasSheetProps<"mine">) {
       </Show>
       <Tech
         rows={[
-          [language.t("orchestra.atlas.sheets.mine.tech.runs"), <Rich text={language.t("orchestra.atlas.sheets.mine.tech.runs.value")} />],
+          [
+            language.t("orchestra.atlas.sheets.mine.tech.runs"),
+            <Rich text={language.t("orchestra.atlas.sheets.mine.tech.runs.value")} />,
+          ],
           [
             language.t("orchestra.atlas.sheets.mine.tech.writes"),
             <Rich text={language.t("orchestra.atlas.sheets.mine.tech.writes.value")} />,
@@ -406,12 +417,18 @@ export function ProducersSheet(props: AtlasSheetProps<"producers">) {
               <small>{language.t(producer[1])}</small>
             </span>
             <span class="grow" />
-            <Btn label={language.t("orchestra.atlas.sheets.copyCommand")} icon="copy" onClick={() => copy(producer[2])} />
+            <Btn
+              label={language.t("orchestra.atlas.sheets.copyCommand")}
+              icon="copy"
+              onClick={() => copy(producer[2])}
+            />
           </div>
         )}
       </For>
       <Show when={atlas.model() && !atlas.model()?.writable()}>
-        <p class="mx-note">{language.t("orchestra.atlas.sheets.producers.locked", { reason: words.refusal("untrusted-store") })}</p>
+        <p class="mx-note">
+          {language.t("orchestra.atlas.sheets.producers.locked", { reason: words.refusal("untrusted-store") })}
+        </p>
       </Show>
       <Tech
         rows={[

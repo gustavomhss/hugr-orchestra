@@ -13,11 +13,18 @@ import { Portal } from "solid-js/web"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
 import { createStore } from "solid-js/store"
 import { useI18n } from "../context/i18n"
+import { smoothScroll } from "../utils/motion"
 
 export type ScrollViewThumbVisibility = "hover" | "scroll"
 
+export type ScrollViewScrollRequest =
+  | { type: "start" | "end"; behavior: ScrollBehavior }
+  | { type: "by"; top: number; behavior: ScrollBehavior }
+
 export interface ScrollViewProps extends ComponentProps<"div"> {
   viewportRef?: (el: HTMLDivElement) => void
+  /** Let an existing virtualized scroll owner handle keyboard movement. */
+  onScrollRequest?: (request: ScrollViewScrollRequest) => void
   orientation?: "vertical" | "horizontal" // currently only vertical is fully implemented for thumb
   /**
    * `hover`: show while hovered or scrolling. `scroll`: show only while scrolling.
@@ -109,6 +116,7 @@ export function ScrollView(props: ScrollViewProps) {
       "thumbVisibility",
       "thumbContainer",
       "thumbHoverTarget",
+      "onScrollRequest",
       "style",
     ],
     [
@@ -286,6 +294,21 @@ export function ScrollView(props: ScrollViewProps) {
     />
   )
 
+  const requestScroll = (request: ScrollViewScrollRequest) => {
+    if (local.onScrollRequest) {
+      local.onScrollRequest(request)
+      return
+    }
+    if (request.type === "by") {
+      viewportRef.scrollBy({ top: request.top, behavior: request.behavior })
+      return
+    }
+    viewportRef.scrollTo({
+      top: request.type === "start" ? 0 : viewportRef.scrollHeight,
+      behavior: request.behavior,
+    })
+  }
+
   // Keybinds implementation
   // We ensure the viewport has a tabindex so it can receive focus
   // We can also explicitly catch PageUp/Down if we want smooth scroll or specific behavior,
@@ -306,27 +329,27 @@ export function ScrollView(props: ScrollViewProps) {
     switch (next) {
       case "page-down":
         e.preventDefault()
-        viewportRef.scrollBy({ top: scrollAmount, behavior: "smooth" })
+        requestScroll({ type: "by", top: scrollAmount, behavior: smoothScroll() })
         break
       case "page-up":
         e.preventDefault()
-        viewportRef.scrollBy({ top: -scrollAmount, behavior: "smooth" })
+        requestScroll({ type: "by", top: -scrollAmount, behavior: smoothScroll() })
         break
       case "home":
         e.preventDefault()
-        viewportRef.scrollTo({ top: 0, behavior: "smooth" })
+        requestScroll({ type: "start", behavior: smoothScroll() })
         break
       case "end":
         e.preventDefault()
-        viewportRef.scrollTo({ top: viewportRef.scrollHeight, behavior: "smooth" })
+        requestScroll({ type: "end", behavior: smoothScroll() })
         break
       case "up":
         e.preventDefault()
-        viewportRef.scrollBy({ top: -lineAmount, behavior: "smooth" })
+        requestScroll({ type: "by", top: -lineAmount, behavior: smoothScroll() })
         break
       case "down":
         e.preventDefault()
-        viewportRef.scrollBy({ top: lineAmount, behavior: "smooth" })
+        requestScroll({ type: "by", top: lineAmount, behavior: smoothScroll() })
         break
     }
   }

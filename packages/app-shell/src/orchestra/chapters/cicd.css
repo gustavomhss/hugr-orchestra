@@ -62,6 +62,13 @@
 .mx-page[data-mx-page="cicd"] .mx-search::placeholder {
   color: var(--mx-dim);
 }
+/* Keep the kit's section rhythm inside the Actions shell, which resets heading and paragraph margins. */
+.mx-page[data-mx-page="cicd"] .mx-section {
+  margin-block: 26px 12px;
+}
+.mx-page[data-mx-page="cicd"] .mx-note {
+  margin-block: 18px 0;
+}
 .cicd-dialog .mx-log {
   overflow-wrap: anywhere;
 }

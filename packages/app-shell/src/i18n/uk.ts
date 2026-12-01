@@ -909,6 +909,15 @@ export const dict = {
   "prompt.loading": "Завантаження запиту...",
   "terminal.loading": "Завантаження термінала...",
   "terminal.title": "Термінал",
+  "terminal.input.label": "Ввід у термінал",
+  "terminal.input.instructions":
+    "Tab і Shift+Tab передаються програмі в терміналі. Натисніть Ctrl+Shift+F6, щоб вийти з вводу в термінал і перемістити фокус на «Прочитати вивід».",
+  "terminal.output.read": "Прочитати вивід",
+  "terminal.output.title": "Вивід термінала",
+  "terminal.output.description":
+    "Копія поточного екрана термінала та доступної історії виводу лише для читання. Оновіть її, щоб включити новіший вивід.",
+  "terminal.output.refresh": "Оновити вивід",
+  "terminal.output.failed": "Не вдалося прочитати вивід термінала",
   "terminal.title.numbered": "Термінал {{number}}",
   "terminal.close": "Закрити термінал",
   "terminal.connectionLost.title": "З'єднання втрачено",

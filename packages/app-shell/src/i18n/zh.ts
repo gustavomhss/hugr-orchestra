@@ -854,6 +854,14 @@ export const dict = {
 
   "terminal.loading": "正在加载终端...",
   "terminal.title": "终端",
+  "terminal.input.label": "终端输入",
+  "terminal.input.instructions":
+    "Tab 和 Shift+Tab 会发送给终端中的程序。按 Ctrl+Shift+F6 可离开终端输入区域，并将焦点移至“读取输出”。",
+  "terminal.output.read": "读取输出",
+  "terminal.output.title": "终端输出",
+  "terminal.output.description": "当前终端屏幕和可用回滚内容的只读副本。刷新可包含较新的输出。",
+  "terminal.output.refresh": "刷新输出",
+  "terminal.output.failed": "无法读取终端输出",
   "terminal.title.numbered": "终端 {{number}}",
   "terminal.close": "关闭终端",
   "terminal.connectionLost.title": "连接已丢失",

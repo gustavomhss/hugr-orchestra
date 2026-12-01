@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "scope": "Independent source review of recovered continuation and final component extractions",
+  "source_base": "1e7698ab73c60fa25680a8bbadabf993de5910b3",
+  "product_head": "6e1e66e6d25fc8d534691284fa42a5e8f13b935b",
+  "product_tree": "f852e3a25350002e19f8601596f41f3ffbb0d869",
+  "audit_integrity": {
+    "unique_original_ids": 49,
+    "findings": 42,
+    "investigations": 7,
+    "severity": {
+      "P1": 3,
+      "P2": 27,
+      "P3": 12
+    },
+    "acceptance_criteria": 185,
+    "original_acceptance_text_preserved": true,
+    "audit_sha256": "f95a30d54d768d0896d16985d5fa9f471769e63f39403d66b99c376b6daf807b",
+    "ledger_runs_checked": 35,
+    "ledger_head_and_conclusion_matches": 35,
+    "ledger_conclusions": {
+      "success": 20,
+      "failure": 15
+    },
+    "runtime_results": {
+      "expected": 277,
+      "skipped": 1
+    }
+  },
+  "independent_reviews": [
+    {
+      "reviewer": "recover_github",
+      "authored": "layout/Janitor/Agents/Board extraction",
+      "reviewed": "session rollback, timeline gesture/subtree/thinking, composer popover, KPI fixture",
+      "verdict": "PASS",
+      "evidence": [
+        "185 acceptance strings preserved literally in status and coverage",
+        "original audit digest unchanged",
+        "all original source/test and runtime receipt references resolve",
+        "KPI test bodies/assertions identical; fixture remains imported and outside test discovery",
+        "Solid props/owners and asynchronous capture points preserved",
+        "public composer export preserved"
+      ]
+    },
+    {
+      "reviewer": "recover_structure",
+      "authored": "session/timeline/composer/KPI extraction",
+      "reviewed": "layout-avatar, server-janitor, agents-skills, Board cards; five recovered CI repairs",
+      "verdict": "PASS",
+      "evidence": [
+        "avatar and skill bodies preserved; equivalent exported types retained",
+        "Janitor subscribers/publisher share a single module Set and unsubscribe behavior",
+        "Board factory retains live store and accessors; focus, drag and keyboard handlers preserved",
+        "release fixture adds five required inputs without weakening refusal assertions",
+        "toolkit keeps 65 MiB failure and 64 MiB success boundaries, staging cleanup and early failure propagation",
+        "heartbeat waits for actual Markdown paragraph before exact row comparison",
+        "Board fixtures use real router context",
+        "settings and Schedule assert readiness, focus and exact destructive target"
+      ]
+    }
+  ],
+  "limits": {
+    "local_tests_executed": false,
+    "source_review_does_not_replace_runtime": true,
+    "all_native_acceptance_verified": false,
+    "details": [
+      "all_native_acceptance_verified remains false",
+      "macOS VoiceOver/OS IME/physical touch/native zoom not exercised",
+      "original P1 disk read/window reopen criteria partial preserved",
+      "one pre-existing WIP Agents tooltip scenario skipped explicitly"
+    ]
+  }
+}

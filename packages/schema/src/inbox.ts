@@ -36,6 +36,7 @@ export const Item = Schema.Struct({
   personId: optional(Schema.String),
   commitmentId: optional(Schema.String),
   waiting: Schema.Boolean,
+  draft: optional(Schema.String),
 }).annotate({ identifier: "Inbox.Item" })
 export interface Item extends Schema.Schema.Type<typeof Item> {}
 

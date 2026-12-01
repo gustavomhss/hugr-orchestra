@@ -833,6 +833,15 @@ export const dict: Record<string, string> = {
   "prompt.loading": "प्रम्प्ट लोड गर्दै...",
   "terminal.loading": "टर्मिनल लोड गर्दै...",
   "terminal.title": "टर्मिनल",
+  "terminal.input.label": "टर्मिनल आगत",
+  "terminal.input.instructions":
+    "Tab र Shift+Tab टर्मिनलको कार्यक्रममा पठाइन्छन्। टर्मिनल आगतबाट बाहिर निस्केर «निर्गत पढ्नुहोस्» मा फोकस सार्न Ctrl+Shift+F6 थिच्नुहोस्।",
+  "terminal.output.read": "निर्गत पढ्नुहोस्",
+  "terminal.output.title": "टर्मिनल निर्गत",
+  "terminal.output.description":
+    "हालको टर्मिनल पर्दा र उपलब्ध अघिल्लो निर्गतको पढ्न मात्र मिल्ने प्रतिलिपि। नयाँ निर्गत समावेश गर्न रिफ्रेस गर्नुहोस्।",
+  "terminal.output.refresh": "निर्गत रिफ्रेस गर्नुहोस्",
+  "terminal.output.failed": "टर्मिनल निर्गत पढ्न सकिएन",
   "terminal.title.numbered": "टर्मिनल {{number}}",
   "terminal.close": "टर्मिनल बन्द गर्नुहोस्",
   "terminal.connectionLost.title": "जडान हरायो",

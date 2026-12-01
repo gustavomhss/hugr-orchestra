@@ -1,0 +1,1044 @@
+{
+  "schema_version": 1,
+  "record_type": "Recovery evidence snapshot prepared before the renewed full epic qualification. The final complete workflow outcomes, exact head/merge checkout and merge receipt are authoritative on PR #1769.",
+  "date": "2026-11-30",
+  "repository": "gustavomhss/hugr-orchestra",
+  "session": "xinelo",
+  "pull_request": "https://github.com/gustavomhss/hugr-orchestra/pull/1769",
+  "target": "dev",
+  "production_release_in_scope": false,
+  "recovery": {
+    "original_published_head": "16b1900ca3ced2a82681aa03aa669a321a317f87",
+    "last_recovered_product_head": "236dc0ce157fd40c0cad3e5fc0283a576ddad451",
+    "origin": "Five product repairs were preserved as ancestors of scoped GitHub Actions request commits although the PR branch still pointed at the earlier head.",
+    "reconstructed_work": "Unpublished locale completion and bounded-component extractions were rebuilt because they were not present in the recovered commit chain.",
+    "integrated_dev": "75d8bd7e7bad7976936e35d729ea6d01169b9754",
+    "integration_commit": "1e7698ab73c60fa25680a8bbadabf993de5910b3",
+    "product_commit": "6e1e66e6d25fc8d534691284fa42a5e8f13b935b",
+    "product_tree": "f852e3a25350002e19f8601596f41f3ffbb0d869",
+    "publication": "Remote Git Data tree compared equal to the intended local index tree; PR branch updated with an expected-old-head lease.",
+    "recovered_repairs": [
+      {
+        "id": 46366864926,
+        "head": "5036674dfb690725ecb4e0710760b7f54357076a",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-30T06:30:51Z",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46366864926",
+        "attempt": 1,
+        "scope": "release plan fixtures",
+        "product_repair_commit": "1cb1444577f8ddd6af3a3588344fc99f63e5ca22"
+      },
+      {
+        "id": 46367605832,
+        "head": "4459c198718b891686e5e86b804241117f9a01d1",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-30T06:37:03Z",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46367605832",
+        "attempt": 1,
+        "scope": "toolkit output-limit handshake",
+        "product_repair_commit": "f2f9d2b34d0adfcc0ab5c1fbe2f5abba1eba1fc6"
+      },
+      {
+        "id": 46367771444,
+        "head": "809f38264dd9434ef1f03b10f3e36caf8c91db3f",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-30T06:38:26Z",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46367771444",
+        "attempt": 1,
+        "scope": "heartbeat Markdown readiness",
+        "product_repair_commit": "21ad98807b77e0b0c503a093d62eca7e69ee9003"
+      },
+      {
+        "id": 46368093284,
+        "head": "d0dc30d92ec8167298d96ec9c3ed943b6d867aa7",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-30T06:41:06Z",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46368093284",
+        "attempt": 1,
+        "scope": "Board router fixture context",
+        "product_repair_commit": "61462f0a74b4461bfb78d1d2cf15dcd4dd541fc4"
+      },
+      {
+        "id": 46368382289,
+        "head": "3bccd802dfa304290740647904cf8f1f16895451",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-30T06:43:31Z",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46368382289",
+        "attempt": 1,
+        "scope": "settings keyboard readiness and Schedule target",
+        "product_repair_commit": "236dc0ce157fd40c0cad3e5fc0283a576ddad451"
+      }
+    ]
+  },
+  "original_full_test_gate": {
+    "run": 46365207456,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456",
+    "conclusion": "failure",
+    "job_count": 98,
+    "job_conclusions": {
+      "success": 83,
+      "failure": 14,
+      "skipped": 1
+    },
+    "jobs": [
+      {
+        "id": 141669207303,
+        "name": "omni test binaries (windows-latest)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669207303"
+      },
+      {
+        "id": 141669207613,
+        "name": "plan",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669207613"
+      },
+      {
+        "id": 141669207679,
+        "name": "atlas scope",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669207679"
+      },
+      {
+        "id": 141669207825,
+        "name": "omni test binaries (ubuntu-24.04)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669207825"
+      },
+      {
+        "id": 141669350982,
+        "name": "e2e (linux 4/9)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669350982"
+      },
+      {
+        "id": 141669351009,
+        "name": "e2e (linux 1/9)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669351009"
+      },
+      {
+        "id": 141669351025,
+        "name": "e2e (linux 3/9)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669351025"
+      },
+      {
+        "id": 141669351027,
+        "name": "e2e (linux 5/9)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669351027"
+      },
+      {
+        "id": 141669351031,
+        "name": "e2e (linux 2/9)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669351031"
+      },
+      {
+        "id": 141669351038,
+        "name": "e2e (linux 7/9)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669351038"
+      },
+      {
+        "id": 141669351044,
+        "name": "e2e (linux 9/9)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669351044"
+      },
+      {
+        "id": 141669351065,
+        "name": "e2e (linux 8/9)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669351065"
+      },
+      {
+        "id": 141669351116,
+        "name": "e2e (linux 6/9)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669351116"
+      },
+      {
+        "id": 141669373804,
+        "name": "unit (linux core 3/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373804"
+      },
+      {
+        "id": 141669373818,
+        "name": "unit (linux core 2/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373818"
+      },
+      {
+        "id": 141669373834,
+        "name": "unit (linux core 6/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373834"
+      },
+      {
+        "id": 141669373846,
+        "name": "unit (linux core 9/16)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373846"
+      },
+      {
+        "id": 141669373860,
+        "name": "unit (linux core 1/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373860"
+      },
+      {
+        "id": 141669373871,
+        "name": "unit (linux core 10/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373871"
+      },
+      {
+        "id": 141669373885,
+        "name": "unit (linux core 8/16)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373885"
+      },
+      {
+        "id": 141669373887,
+        "name": "unit (linux core 11/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373887"
+      },
+      {
+        "id": 141669373888,
+        "name": "unit (linux core 5/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373888"
+      },
+      {
+        "id": 141669373897,
+        "name": "unit (linux core 14/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373897"
+      },
+      {
+        "id": 141669373906,
+        "name": "unit (linux core 4/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373906"
+      },
+      {
+        "id": 141669373925,
+        "name": "unit (linux core 7/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373925"
+      },
+      {
+        "id": 141669373932,
+        "name": "unit (linux core 13/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373932"
+      },
+      {
+        "id": 141669373963,
+        "name": "unit (linux core 12/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373963"
+      },
+      {
+        "id": 141669373965,
+        "name": "unit (linux core 15/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373965"
+      },
+      {
+        "id": 141669373968,
+        "name": "unit (linux core 16/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669373968"
+      },
+      {
+        "id": 141669374067,
+        "name": "unit (windows core 3/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669374067"
+      },
+      {
+        "id": 141669374092,
+        "name": "unit (windows core 4/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669374092"
+      },
+      {
+        "id": 141669374101,
+        "name": "unit (windows core 1/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669374101"
+      },
+      {
+        "id": 141669374144,
+        "name": "unit (windows core 2/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669374144"
+      },
+      {
+        "id": 141669375348,
+        "name": "unit (windows core 6/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669375348"
+      },
+      {
+        "id": 141669375409,
+        "name": "unit (windows core 5/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669375409"
+      },
+      {
+        "id": 141669375467,
+        "name": "unit (windows core 7/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669375467"
+      },
+      {
+        "id": 141669375471,
+        "name": "unit (windows core 8/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669375471"
+      },
+      {
+        "id": 141669375557,
+        "name": "unit (windows core 9/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669375557"
+      },
+      {
+        "id": 141669375662,
+        "name": "unit (windows core 11/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669375662"
+      },
+      {
+        "id": 141669375675,
+        "name": "unit (windows core 10/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669375675"
+      },
+      {
+        "id": 141669375683,
+        "name": "unit (windows core 13/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669375683"
+      },
+      {
+        "id": 141669375734,
+        "name": "unit (windows core 12/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669375734"
+      },
+      {
+        "id": 141669375877,
+        "name": "unit (windows core 14/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669375877"
+      },
+      {
+        "id": 141669376975,
+        "name": "unit (linux app unit)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669376975"
+      },
+      {
+        "id": 141669376991,
+        "name": "unit (windows core 16/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669376991"
+      },
+      {
+        "id": 141669377009,
+        "name": "unit (windows core 15/16)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669377009"
+      },
+      {
+        "id": 141669377169,
+        "name": "unit (linux app browser 1/3)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669377169"
+      },
+      {
+        "id": 141669377229,
+        "name": "unit (linux app browser 3/3)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669377229"
+      },
+      {
+        "id": 141669377233,
+        "name": "unit (linux app browser 2/3)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669377233"
+      },
+      {
+        "id": 141669377301,
+        "name": "unit (linux relay)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669377301"
+      },
+      {
+        "id": 141669377329,
+        "name": "unit (linux cli, server, clients)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669377329"
+      },
+      {
+        "id": 141669377343,
+        "name": "unit (linux atlas boundary)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669377343"
+      },
+      {
+        "id": 141669377398,
+        "name": "unit (linux desktop Bun 1/3)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669377398"
+      },
+      {
+        "id": 141669378438,
+        "name": "unit (linux desktop Bun 2/3)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669378438"
+      },
+      {
+        "id": 141669378558,
+        "name": "unit (linux desktop Bun 3/3)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669378558"
+      },
+      {
+        "id": 141669378648,
+        "name": "unit (linux desktop Node)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669378648"
+      },
+      {
+        "id": 141669378761,
+        "name": "unit (linux maestro 1/6)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669378761"
+      },
+      {
+        "id": 141669378799,
+        "name": "unit (linux maestro 2/6)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669378799"
+      },
+      {
+        "id": 141669378842,
+        "name": "unit (linux maestro 3/6)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669378842"
+      },
+      {
+        "id": 141669378872,
+        "name": "unit (linux maestro 4/6)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669378872"
+      },
+      {
+        "id": 141669378923,
+        "name": "unit (linux maestro 6/6)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669378923"
+      },
+      {
+        "id": 141669379013,
+        "name": "unit (linux maestro 5/6)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669379013"
+      },
+      {
+        "id": 141669379109,
+        "name": "unit (linux other packages)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669379109"
+      },
+      {
+        "id": 141669380142,
+        "name": "unit (linux httpapi 1/2)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669380142"
+      },
+      {
+        "id": 141669380152,
+        "name": "unit (linux gates, relay)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669380152"
+      },
+      {
+        "id": 141669380269,
+        "name": "unit (linux httpapi 2/2)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669380269"
+      },
+      {
+        "id": 141669380369,
+        "name": "unit (windows app unit)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669380369"
+      },
+      {
+        "id": 141669380381,
+        "name": "unit (linux sandbox proofs)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669380381"
+      },
+      {
+        "id": 141669380440,
+        "name": "unit (windows app browser 2/3)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669380440"
+      },
+      {
+        "id": 141669380509,
+        "name": "unit (windows app browser 3/3)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669380509"
+      },
+      {
+        "id": 141669380556,
+        "name": "unit (windows app browser 1/3)",
+        "conclusion": "failure",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669380556"
+      },
+      {
+        "id": 141669380586,
+        "name": "unit (windows cli)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669380586"
+      },
+      {
+        "id": 141669380678,
+        "name": "unit (windows server)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669380678"
+      },
+      {
+        "id": 141669381615,
+        "name": "unit (windows clients, SDK, TUI)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669381615"
+      },
+      {
+        "id": 141669381693,
+        "name": "unit (windows atlas boundary 1/2)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669381693"
+      },
+      {
+        "id": 141669381714,
+        "name": "unit (windows atlas boundary 2/2)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669381714"
+      },
+      {
+        "id": 141669381909,
+        "name": "unit (windows process query, rollback)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669381909"
+      },
+      {
+        "id": 141669381962,
+        "name": "unit (windows desktop Bun 1/3)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669381962"
+      },
+      {
+        "id": 141669381995,
+        "name": "unit (windows relay)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669381995"
+      },
+      {
+        "id": 141669382040,
+        "name": "unit (windows desktop Bun 2/3)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669382040"
+      },
+      {
+        "id": 141669382094,
+        "name": "unit (windows desktop Bun 3/3)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669382094"
+      },
+      {
+        "id": 141669382196,
+        "name": "unit (windows desktop Node)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669382196"
+      },
+      {
+        "id": 141669382410,
+        "name": "unit (windows maestro 1/13)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669382410"
+      },
+      {
+        "id": 141669383018,
+        "name": "unit (windows maestro 2/13)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669383018"
+      },
+      {
+        "id": 141669383092,
+        "name": "unit (windows maestro 3/13)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669383092"
+      },
+      {
+        "id": 141669383144,
+        "name": "unit (windows maestro 4/13)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669383144"
+      },
+      {
+        "id": 141669383286,
+        "name": "unit (windows maestro 5/13)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669383286"
+      },
+      {
+        "id": 141669383345,
+        "name": "unit (windows maestro 6/13)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669383345"
+      },
+      {
+        "id": 141669383476,
+        "name": "unit (windows maestro 7/13)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669383476"
+      },
+      {
+        "id": 141669383504,
+        "name": "unit (windows maestro 8/13)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669383504"
+      },
+      {
+        "id": 141669383581,
+        "name": "unit (windows maestro 9/13)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669383581"
+      },
+      {
+        "id": 141669383619,
+        "name": "unit (windows maestro 10/13)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669383619"
+      },
+      {
+        "id": 141669383796,
+        "name": "unit (windows maestro 11/13)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669383796"
+      },
+      {
+        "id": 141669384466,
+        "name": "unit (windows maestro 12/13)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669384466"
+      },
+      {
+        "id": 141669384676,
+        "name": "unit (windows maestro 13/13)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669384676"
+      },
+      {
+        "id": 141669384952,
+        "name": "unit (windows script)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669384952"
+      },
+      {
+        "id": 141669385008,
+        "name": "unit (windows other packages)",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669385008"
+      },
+      {
+        "id": 141669388266,
+        "name": "atlas",
+        "conclusion": "skipped",
+        "status": "completed",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46365207456/job/141669388266"
+      }
+    ],
+    "interpretation": "Historical failed predecessor. Successful sibling jobs and later focused repairs do not relabel this workflow as passing."
+  },
+  "original_rejected_request": {
+    "run": 46367364046,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46367364046",
+    "conclusion": "failure",
+    "scope": "Heartbeat request rejected by request validation before test execution because its repeat flag was unsupported. Replaced by the supported successful request, not counted as a test result."
+  },
+  "reconstructed_changes": {
+    "localization": {
+      "added_values": 420,
+      "keys": 7,
+      "newly_completed_locale_files": 60,
+      "all_non_english_locales": 61,
+      "english_changed": false,
+      "existing_brazilian_portuguese_changed": false,
+      "notes": "recovery-localization-review.md",
+      "native_speaker_certification": false
+    },
+    "bounded_file_extractions": [
+      {
+        "file": "packages/app-shell/src/context/layout.tsx",
+        "new_module": "layout-avatar.ts",
+        "current_nonblank_lines": 920,
+        "dev_nonblank_lines": 926
+      },
+      {
+        "file": "packages/app-shell/src/context/server-sync.tsx",
+        "new_module": "server-janitor.ts",
+        "current_nonblank_lines": 730,
+        "dev_nonblank_lines": 741
+      },
+      {
+        "file": "packages/app-shell/src/orchestra/chapters/agents-detail.tsx",
+        "new_module": "agents-skills.tsx",
+        "current_nonblank_lines": 793,
+        "dev_nonblank_lines": 830
+      },
+      {
+        "file": "packages/app-shell/src/orchestra/chapters/board/board.tsx",
+        "new_module": "cards.tsx",
+        "current_nonblank_lines": 1265,
+        "dev_nonblank_lines": 1302
+      },
+      {
+        "file": "packages/app-shell/e2e/orchestra/chapter-kpis.spec.ts",
+        "new_module": "chapter-kpis.fixture.ts",
+        "current_nonblank_lines": 528,
+        "dev_nonblank_lines": 728
+      },
+      {
+        "file": "packages/app-shell/src/pages/session.tsx",
+        "new_module": "session/prompt-rollback.ts",
+        "current_nonblank_lines": 1970,
+        "dev_nonblank_lines": 1985
+      },
+      {
+        "file": "packages/app-shell/src/pages/session/timeline/message-timeline.tsx",
+        "new_modules": [
+          "boundary-gesture.ts",
+          "session-subtree.ts",
+          "timeline-thinking-row.tsx"
+        ],
+        "current_nonblank_lines": 1264,
+        "dev_nonblank_lines": 1278
+      },
+      {
+        "file": "packages/session-ui/src/v2/components/prompt-input/index.tsx",
+        "new_module": "popover.tsx",
+        "current_nonblank_lines": 657,
+        "dev_nonblank_lines": 698
+      }
+    ],
+    "source_review": "recovery-source-review.json",
+    "audit_changed": false,
+    "severity_or_acceptance_downgraded": false,
+    "guard_waivers_changed": false
+  },
+  "local_verification": {
+    "product_head": "6e1e66e6d25fc8d534691284fa42a5e8f13b935b",
+    "comparison_base": "75d8bd7e7bad7976936e35d729ea6d01169b9754",
+    "checks": [
+      {
+        "command": "bun typecheck",
+        "directory": "packages/app-shell",
+        "exit_code": 0,
+        "result": "passed",
+        "details": "Includes E2E and app TypeScript checks.",
+        "log_sha256": "fe1eb7a8a82996f06851ad529892fb4341539dcd0e8c51adc9ff1960360cb76c"
+      },
+      {
+        "command": "bun typecheck",
+        "directory": "packages/session-ui",
+        "exit_code": 0,
+        "result": "passed",
+        "details": "Session UI TypeScript check.",
+        "log_sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87"
+      },
+      {
+        "command": "bun run generate",
+        "directory": "packages/client",
+        "exit_code": 0,
+        "result": "passed",
+        "details": "Canonical generation completed and produced no git diff.",
+        "log_sha256": "669f6f21dd85b213958bef91fe6ac15f2851f309f5f3eda8197ee0a85a2643b8"
+      },
+      {
+        "command": "bun run check:guards --base origin/dev",
+        "directory": ".",
+        "exit_code": 0,
+        "result": "passed",
+        "details": "78 rules; 293 changed paths; 0 gate findings, 0 warn findings, 0 errors.",
+        "log_sha256": "72d4f5a93f44798f1c0c8a76ed3b3e23f0304568d47d375eab6abc075d79a9cf"
+      },
+      {
+        "command": "bun run check:godfile --base origin/dev",
+        "directory": ".",
+        "exit_code": 0,
+        "result": "passed",
+        "details": "6567 source files; 353 warnings; 0 errors. Legacy warnings remain explicit; no waiver added.",
+        "log_sha256": "d269bc2c94653642f71ba3d1fef4ef28569d592bf9b641b691a06b9160c5703c"
+      }
+    ],
+    "diff_check": "git diff --check passed",
+    "local_tests_run": false,
+    "test_policy": "Tests executed only in GitHub Actions, as required by AGENTS.md."
+  },
+  "focused_qualification": {
+    "receipt": "recovery-focused-qualification.json",
+    "product_head": "6e1e66e6d25fc8d534691284fa42a5e8f13b935b",
+    "units": {
+      "run": 46472591381,
+      "ci_head": "42fd7fecf7a25ffc896ff4ad11571548218397c7",
+      "conclusion": "success",
+      "passed_leaf_cases": 71,
+      "failed": 0,
+      "skipped": 0,
+      "accounting": "33 source tests + 1 Janitor test + 37 nested Board tests = 71 leaf tests. Browser harness has 4 passes (Janitor plus 3 Board wrappers); the 3 Board wrappers are not extra leaf tests."
+    },
+    "production_e2e": {
+      "run": 46472602182,
+      "ci_head": "a7d19a3852a9bfb4b6abf3eda7bf982250ac2573",
+      "conclusion": "success",
+      "passed": 79,
+      "skipped": 1,
+      "failed": 0,
+      "flaky": 0,
+      "workers": 1,
+      "retries": 0,
+      "repeat_each": 1,
+      "skip": "Escape closes the dialog while a navigation tooltip still shows behind it"
+    },
+    "interpretation": "Focused cases are not summed with historical repetitions as unique total campaign coverage."
+  },
+  "visual_review": {
+    "receipt": "recovery-visual-review.json",
+    "unique_images_inspected": 13,
+    "verdict": "PASS within recorded scope"
+  },
+  "performance": {
+    "before": "recovery-performance-before.json",
+    "after": "recovery-performance-after.json",
+    "comparison": "recovery-performance-comparison.json",
+    "review": "recovery-performance-review.md",
+    "interpretation": "Use the new integration pair for the recovery extractions; historical after5 remains a separate observation. Completion and metric collection are the repository gates; no universal timing threshold or causal speedup is claimed.",
+    "before_result": {
+      "run": 46471074914,
+      "ci_head": "1816f871eb9f1e4f9a71f2e5bdf47f878be532f5",
+      "product_head": "1e7698ab73c60fa25680a8bbadabf993de5910b3",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "workers": 1,
+      "retries": 0,
+      "repeat_each": 3,
+      "benchmark_records": 18,
+      "benchmark_page_records": 102,
+      "artifact_sha256": "b64213bffd833196d1b27073bb167e10fcee46f0468b71568394ac70050a6523"
+    },
+    "after_result": {
+      "run": 46472609968,
+      "ci_head": "fbf93cb84ba4c7000650cfb2ae7218ec55704e33",
+      "product_head": "6e1e66e6d25fc8d534691284fa42a5e8f13b935b",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "workers": 1,
+      "retries": 0,
+      "repeat_each": 3,
+      "benchmark_records": 18,
+      "benchmark_page_records": 102,
+      "artifact_sha256": "24a98a52351a2776355236cf16532a6df6d09ea38d0ad8fe1df7fdf24141402e"
+    },
+    "independent_verification": {
+      "reviewer": "recover_local",
+      "verdict": "PASS",
+      "scope": "Read-only recomputation against downloaded original artifacts; not source authorship or native certification.",
+      "zip_hashes_checked": 2,
+      "internal_file_hashes_checked": 8,
+      "aggregations_recomputed": 267,
+      "raw_values_compared": 1485,
+      "deltas_percentages_ranges_checked": 327,
+      "divergences": 0
+    }
+  },
+  "final_gate_and_merge": {
+    "required": "Complete renewed epic qualification of the final PR head against current dev, followed by merge into dev.",
+    "authoritative_receipt": "https://github.com/gustavomhss/hugr-orchestra/pull/1769",
+    "snapshot_does_not_claim_gate_or_merge_completed": true
+  },
+  "proof_limits": {
+    "all_native_acceptance_verified": false,
+    "details": [
+      "all_native_acceptance_verified remains false",
+      "macOS VoiceOver/OS IME/physical touch/native zoom not exercised",
+      "original P1 disk read/window reopen criteria partial preserved",
+      "one pre-existing WIP Agents tooltip scenario skipped explicitly",
+      "P1 UX-FLOW-01 criterion 5: Electron read-error propagation source checked; real disk read failure not injected in browser E2E.",
+      "P1 UX-FLOW-02 criterion 1: reload/remount tested; full application close/reopen not a separate E2E.",
+      "RT-03 native large-font/zoom cursor-grid alignment remains missing_platform_proof.",
+      "Per-criterion partial/shared-contract boundaries remain in status.json."
+    ]
+  },
+  "full_gate_contract": {
+    "expectation_not_result": true,
+    "test_workflow_jobs": 98,
+    "test_expected_success": 97,
+    "test_expected_skip": "atlas; no matching Atlas path change",
+    "other_required_workflows": [
+      "typecheck",
+      "native",
+      "storybook",
+      "nix-eval",
+      "guards",
+      "atlas-guard"
+    ],
+    "conditionally_skipped_workflow": "omni-artifacts-proof; epic does not request the separate omni-artifacts proof label",
+    "binding": "Match workflow run.head_sha to the final PR head, and checkout/test-scope.sourceSha to the verified synthetic merge commit. Nested pull_requests[].head.sha is mutable and is not historical source evidence.",
+    "e2e_acceptance": "Check all nine shard stability receipts and reuse origins; a success conclusion alone does not demonstrate zero retries or flakes."
+  },
+  "integration_followup": {
+    "summary": "recovery-integration-summary.json",
+    "product_head": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+    "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+    "integrated_dev": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+    "preceding_full_run": 46476843744,
+    "preceding_full_result": "failure:89success/6failure/2cancelled/1skipped",
+    "focused_repair_receipts_complete": true,
+    "new_full_gate_and_merge_still_required": true,
+    "authoritative_receipt": "https://github.com/gustavomhss/hugr-orchestra/pull/1769"
+  },
+  "interface_followup": {
+    "product_head": "e6c83681625d3194ae498fd6f1004e98e8e11f45",
+    "product_tree": "80bc15ae364060abd60376a3fdfa3461c2ce621e",
+    "integrated_dev": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+    "summary": "recovery-followup-summary.json",
+    "failed_full_receipt": "recovery-followup-full-gate-failed.json",
+    "failed_interface_receipt": "recovery-followup-interface-failed.json",
+    "keyboard_qualified_receipt": "recovery-followup-keyboard-qualified.json",
+    "preceding_full_run": 46490169555,
+    "preceding_full_result": "failure:92success/4failure/1cancelled/1skipped",
+    "focused_repairs_qualified": true,
+    "new_full_gate_and_merge_still_required": true,
+    "all_native_acceptance_verified": false,
+    "authoritative_full_gate_and_merge_receipt": "https://github.com/gustavomhss/hugr-orchestra/pull/1769"
+  }
+}

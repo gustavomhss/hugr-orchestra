@@ -1,4 +1,4 @@
-import { Match, Show, Switch, createMemo } from "solid-js"
+import { Match, Show, Switch, createMemo, createUniqueId } from "solid-js"
 import { Tabs } from "@orchestra/ui/tabs"
 import { ResizeHandle } from "@orchestra/ui/resize-handle"
 import FileTree, { type Kind } from "@/components/file-tree"
@@ -27,6 +27,7 @@ export function LegacyFileTreePanel(props: {
   const layout = useLayout()
   const file = useFile()
   const language = useLanguage()
+  const panelID = createUniqueId()
 
   const empty = (msg: string) => (
     <div class="h-full flex flex-col">
@@ -50,7 +51,7 @@ export function LegacyFileTreePanel(props: {
 
   return (
     <div
-      id="file-tree-panel"
+      id={panelID}
       class="relative min-w-0 h-full shrink-0 overflow-hidden"
       classList={{
         "transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[width] motion-reduce:transition-none":
@@ -125,6 +126,8 @@ export function LegacyFileTreePanel(props: {
       <Show when={props.fileOpen()}>
         <div onPointerDown={() => props.size.start()}>
           <ResizeHandle
+            aria-label={language.t("session.files.all")}
+            aria-controls={panelID}
             direction="horizontal"
             edge="start"
             size={props.fileTreeWidth()}

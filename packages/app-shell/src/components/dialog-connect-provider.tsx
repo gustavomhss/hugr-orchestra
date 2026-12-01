@@ -1,4 +1,3 @@
-import { Button } from "@orchestra/ui/button"
 import { useDialog } from "@orchestra/ui/context/dialog"
 import { Icon } from "@orchestra/ui/icon"
 import { List } from "@orchestra/ui/list"
@@ -15,6 +14,7 @@ import {
   type Component,
   createEffect,
   createMemo,
+  createSignal,
   createUniqueId,
   For,
   Match,
@@ -34,6 +34,7 @@ import { authorizationURL, connectableIntegration } from "@/orchestra/chapters/p
 import { useClaudeMode } from "@/orchestra/use-claude-mode"
 import { CustomProviderForm } from "./dialog-custom-provider"
 import { createProviderConnectionState, formatError, releaseAttempt, type ConnectMethod } from "./provider-connection"
+import "@/orchestra/chapters/kit.css"
 
 const CUSTOM_ID = "_custom"
 // Not a provider: the first picker row enables Claude mode (Maestro on the user's Claude subscription).
@@ -58,6 +59,9 @@ export const DialogConnectProvider: Component<{
   const controller = props.controller ?? fallback
   const language = useLanguage()
   const sdk = useServerSDK()
+  const dialog = useDialog()
+  const [busy, setBusy] = createSignal(false)
+  dialog.preventClose(busy)
   // Back returns to the provider list from anything picked in it, and to wherever the dialog was opened from
   // (`controller.back`) when it opened straight on a provider.
   const picked = { value: false }
@@ -75,7 +79,7 @@ export const DialogConnectProvider: Component<{
     return (
       <Switch>
         <Match when={controller.selected() === CUSTOM_ID}>
-          <CustomProviderForm autofocus={false} />
+          <CustomProviderForm autofocus={false} onBusy={setBusy} />
         </Match>
         <Match when={controller.selected() && controller.selected() !== CUSTOM_ID ? controller.selected() : undefined}>
           {(provider) => (
@@ -84,6 +88,7 @@ export const DialogConnectProvider: Component<{
               directory={props.directory}
               onBack={leave}
               setBack={(handler) => (back.current = handler)}
+              onBusy={setBusy}
             />
           )}
         </Match>
@@ -99,7 +104,7 @@ export const DialogConnectProvider: Component<{
       containerClass="!h-[min(calc(100vh_-_16px),512px)] !w-[min(calc(100vw_-_16px),640px)]"
       class="[font-family:var(--v2-font-family-sans)] [&_[data-slot=dialog-header]]:!px-5 [&_[data-slot=dialog-header-title]]:!text-[15px] [&_[data-slot=dialog-header-title]]:!tracking-[-0.13px]"
     >
-      <DialogHeader closeLabel={language.t("common.close")}>
+      <DialogHeader closeLabel={language.t("common.close")} closeDisabled={busy()}>
         <Show
           when={controller.selected()}
           fallback={<DialogTitle>{language.t("command.provider.connect")}</DialogTitle>}
@@ -107,7 +112,8 @@ export const DialogConnectProvider: Component<{
           <button
             type="button"
             class="flex size-5 items-center justify-center rounded-sm text-v2-icon-icon-muted hover:bg-v2-overlay-simple-overlay-hover focus-visible:bg-v2-overlay-simple-overlay-hover focus-visible:outline-none"
-            onClick={() => back.current()}
+            onClick={() => !busy() && back.current()}
+            disabled={busy()}
             aria-label={language.t("common.goBack")}
           >
             <Icon name="arrow-left" size="small" />
@@ -142,10 +148,7 @@ function ProviderPickerV2(props: {
   const all = createMemo(() => {
     language.locale()
     const query = store.filter.trim().toLowerCase()
-    const values = [
-      { id: CLAUDE_MODE_ID, name: language.t("orchestra.providers.claudeMode.use") },
-      ...providers.all(),
-    ]
+    const values = [{ id: CLAUDE_MODE_ID, name: language.t("orchestra.providers.claudeMode.use") }, ...providers.all()]
     if (!query) return values
     return values.filter((provider) => `${provider.id} ${provider.name}`.toLowerCase().includes(query))
   })
@@ -283,6 +286,7 @@ function ProviderConnection(props: {
   directory?: Accessor<string | null | undefined>
   onBack: () => void
   setBack: (handler: () => void) => void
+  onBusy: (busy: boolean) => void
 }) {
   const dialog = useDialog()
   const serverSDK = useServerSDK()
@@ -295,10 +299,20 @@ function ProviderConnection(props: {
   }
 
   const alive = { value: true }
+  const [requests, setRequests] = createSignal(0)
+  const track = <T,>(request: Promise<T>) => {
+    if (!alive.value) return request
+    setRequests((count) => count + 1)
+    return request.finally(() => {
+      if (alive.value) setRequests((count) => count - 1)
+    })
+  }
+  createEffect(() => props.onBusy(requests() > 0))
   const timer = { current: undefined as ReturnType<typeof setTimeout> | undefined }
 
   onCleanup(() => {
     alive.value = false
+    props.onBusy(false)
     if (timer.current === undefined) return
     clearTimeout(timer.current)
     timer.current = undefined
@@ -342,7 +356,9 @@ function ProviderConnection(props: {
     const current = cancelling.get(attemptID)
     if (current) return current
     const pending = releaseAttempt(
-      serverSDK().api.integration.oauth.cancel({ integrationID: props.provider, attemptID, location: location() }),
+      track(
+        serverSDK().api.integration.oauth.cancel({ integrationID: props.provider, attemptID, location: location() }),
+      ),
       (error) => {
         console.error(error)
         const text = formatError(error, language.t("orchestra.providers.oauth.failed"))
@@ -360,6 +376,7 @@ function ProviderConnection(props: {
   }
 
   async function selectMethod(index: number, inputs?: Record<string, string>) {
+    if (requests()) return
     if (timer.current !== undefined) {
       clearTimeout(timer.current)
       timer.current = undefined
@@ -374,13 +391,14 @@ function ProviderConnection(props: {
         return
       }
       dispatch({ type: "auth.pending" })
-      await serverSDK()
-        .api.integration.oauth.connect({
+      await track(
+        serverSDK().api.integration.oauth.connect({
           integrationID: props.provider,
           methodID: method.id,
           inputs: inputs ?? {},
           location: location(),
-        })
+        }),
+      )
         .then((x) => {
           if (!alive.value) return cancelAttempt(x.data.attemptID)
           // Only a web link from the server becomes the authorization target.
@@ -475,9 +493,9 @@ function ProviderConnection(props: {
                 setFormStore("value", prompt.key, value)
               }}
             />
-            <Button class="w-auto" type="submit" size="large" variant="primary" disabled={!valid()}>
+            <button class="mx-btn primary" type="submit" disabled={!valid()}>
               {language.t("common.continue")}
-            </Button>
+            </button>
           </Match>
           <Match when={item()?.prompt.type === "select"}>
             <div class="w-full flex flex-col gap-1.5">
@@ -534,9 +552,10 @@ function ProviderConnection(props: {
     if (!alive.value) return
     setStore("connected", true)
     dispatch({ type: "auth.pending" })
-    const refreshed = await providers.refresh().then(
+    const refreshed = await track(providers.refresh()).then(
       () => true,
       (error) => {
+        if (!alive.value) return false
         dispatch({ type: "auth.error", error: formatError(error, language.t("common.requestFailed")) })
         return false
       },
@@ -564,6 +583,7 @@ function ProviderConnection(props: {
   }
 
   function goBack() {
+    if (requests()) return
     const attemptID = store.authorization?.attemptID
     if (!attemptID) return leave()
     void cancelAttempt(attemptID).then((done) => {
@@ -634,13 +654,14 @@ function ProviderConnection(props: {
       }
 
       setFormStore({ error: undefined, pending: true })
-      await serverSDK()
-        .api.integration.connect.key({
+      await track(
+        serverSDK().api.integration.connect.key({
           integrationID: props.provider,
           location: location(),
           key: apiKey.trim(),
           label: label || undefined,
-        })
+        }),
+      )
         .then(() => {
           keySaved = true
           return complete()
@@ -660,6 +681,7 @@ function ProviderConnection(props: {
             data-input="provider-api-key"
             placeholder={language.t("provider.connect.apiKey.placeholder")}
             value={formStore.value}
+            disabled={formStore.pending}
             invalid={formStore.error !== undefined}
             aria-describedby={formStore.error ? errorID : undefined}
             autocomplete="off"
@@ -674,6 +696,7 @@ function ProviderConnection(props: {
               name="label"
               placeholder={language.t("provider.connect.apiKey.labelPlaceholder")}
               value={formStore.label}
+              disabled={formStore.pending}
               onInput={(event) => setFormStore("label", event.currentTarget.value)}
             />
           </label>
@@ -684,9 +707,14 @@ function ProviderConnection(props: {
               </div>
             )}
           </Show>
-          <ButtonV2 type="submit" variant="contrast" data-action="provider-connect-submit" disabled={formStore.pending}>
-            {language.t("common.continue")}
-          </ButtonV2>
+          <button
+            type="submit"
+            class="mx-btn primary"
+            data-action="provider-connect-submit"
+            disabled={formStore.pending}
+          >
+            {formStore.pending ? language.t("provider.connect.status.inProgress") : language.t("common.continue")}
+          </button>
         </form>
       </div>
     )
@@ -704,6 +732,7 @@ function ProviderConnection(props: {
 
     async function handleSubmit(e: SubmitEvent) {
       e.preventDefault()
+      if (requests()) return
 
       const form = e.currentTarget as HTMLFormElement
       const formData = new FormData(form)
@@ -715,15 +744,17 @@ function ProviderConnection(props: {
       }
 
       setFormStore("error", undefined)
-      const result = await serverSDK()
-        .api.integration.oauth.complete({
+      const result = await track(
+        serverSDK().api.integration.oauth.complete({
           integrationID: props.provider,
           attemptID: store.authorization!.attemptID,
           location: location(),
           code,
-        })
+        }),
+      )
         .then(() => ({ ok: true as const }))
         .catch((error) => ({ ok: false as const, error }))
+      if (!alive.value) return
       if (result.ok) {
         await complete()
         return
@@ -740,13 +771,14 @@ function ProviderConnection(props: {
           </ExternalLink>
           {language.t("provider.connect.oauth.code.visit.suffix", { provider: provider().name })}
         </div>
-        <form onSubmit={handleSubmit} class="flex flex-col items-start gap-5 self-stretch">
+        <form onSubmit={handleSubmit} aria-busy={requests() > 0} class="flex flex-col items-start gap-5 self-stretch">
           <label class="flex w-full flex-col gap-1 font-[530] leading-4 text-v2-text-text-base">
             {language.t("provider.connect.oauth.code.label", { method: method()?.label ?? "" })}
             <TextInputV2
               ref={codeInput}
               class="!w-full"
               name="code"
+              disabled={requests() > 0}
               placeholder={language.t("provider.connect.oauth.code.placeholder")}
               value={formStore.value}
               invalid={formStore.error !== undefined}
@@ -763,9 +795,9 @@ function ProviderConnection(props: {
               </div>
             )}
           </Show>
-          <ButtonV2 type="submit" variant="contrast">
-            {language.t("common.continue")}
-          </ButtonV2>
+          <button type="submit" class="mx-btn primary" disabled={requests() > 0}>
+            {requests() ? language.t("provider.connect.status.inProgress") : language.t("common.continue")}
+          </button>
         </form>
       </div>
     )
@@ -786,7 +818,7 @@ function ProviderConnection(props: {
       polling.active = false
       // Cancel, back and closing the dialog all end here; a completed attempt is already terminal and ignores this.
       const attemptID = store.authorization?.attemptID
-      if (attemptID) cancelAttempt(attemptID)
+      if (attemptID && !store.connected) cancelAttempt(attemptID)
       if (timer.current === undefined) return
       clearTimeout(timer.current)
       timer.current = undefined

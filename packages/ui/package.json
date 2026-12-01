@@ -143,6 +143,7 @@
     "./inline-input": "./src/components/inline-input.tsx",
     "./keybind": "./src/components/keybind.tsx",
     "./list": "./src/components/list.tsx",
+    "./motion": "./src/utils/motion.ts",
     "./motion-spring": "./src/components/motion-spring.tsx",
     "./popover": "./src/components/popover.tsx",
     "./progress-circle": "./src/components/progress-circle.tsx",

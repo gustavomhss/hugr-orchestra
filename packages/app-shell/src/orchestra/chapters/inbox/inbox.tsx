@@ -6,6 +6,7 @@ import { useLanguage } from "@/context/language"
 import { useServerSDK } from "@/context/server-sdk"
 import { Persist, persisted } from "@/utils/persist"
 import type { ChapterPageProps } from "../../chapter-route"
+import { createWarm } from "../../warm"
 import { MxPage } from "../kit"
 import { InboxConnections, InboxPreferences } from "./controls"
 import {
@@ -25,12 +26,17 @@ import { InboxDetail } from "./inbox-detail"
 import { InboxMark, RefreshMark, SourceMark } from "./parts"
 import "./inbox.css"
 
+// Back from a Board deep link restores presentation only; message and draft text never enter this cache.
+const presentation = createWarm<Pick<InboxStore, "view" | "kind" | "source" | "query" | "selected">>(8)
+
 export default function Inbox(props: ChapterPageProps) {
   const language = useLanguage()
   const t = language.t
   const sdk = useServerSDK()
   const dialog = useDialog()
   const api = () => sdk().orchestra["server.inbox"]
+  const presentationKey = sdk().scope
+  const restored = presentation.read(presentationKey)
   const preview =
     import.meta.env.DEV &&
     typeof window !== "undefined" &&
@@ -53,10 +59,16 @@ export default function Inbox(props: ChapterPageProps) {
     selected: undefined,
     composing: undefined,
     drafts: {},
+    draftBaselines: {},
     confirmation: undefined,
     revision: 0,
+    ...restored,
   })
+  onCleanup(() => presentation.write(presentationKey, {
+    view: store.view, kind: store.kind, source: store.source, query: store.query, selected: store.selected,
+  }))
   const visible = createMemo(() => shown(store.items, store.view, store.source, store.query, store.kind))
+  const filtered = createMemo(() => !!store.query.trim() || store.source !== "all" || store.kind !== "all")
   const counts = createMemo(() => ({
     all: shown(store.items, store.view, store.source, store.query).length,
     message: shown(store.items, store.view, store.source, store.query, "message").length,
@@ -66,6 +78,7 @@ export default function Inbox(props: ChapterPageProps) {
   const attention = createMemo(() => ({
     waiting: shown(store.items, "waiting", store.source, store.query, store.kind).length,
     all: shown(store.items, "all", store.source, store.query, store.kind).length,
+    drafts: shown(store.items, "drafts", store.source, store.query, store.kind).length,
   }))
   // Storage is the installation inbox. A selected project only scopes Board projection and handoff.
   const directory = () => props.directory
@@ -85,11 +98,23 @@ export default function Inbox(props: ChapterPageProps) {
         return
       }
       const result = await api().list({ location: location() }, { signal: controller.signal })
-      if (!controller.signal.aborted) setStore({ items: result.data, loading: false })
-    })().catch(() => !controller.signal.aborted && setStore({ loading: false, failed: true }))
+      if (controller.signal.aborted) return
+      setStore({ items: result.data, loading: false })
+      for (const item of result.data) {
+        // Clean copies follow the server, including a draft removed elsewhere. Local edits keep their text.
+        const local = store.drafts[item.id]
+        const saved = item.draft ?? ""
+        if (local === undefined || local === (store.draftBaselines[item.id] ?? "")) setStore("drafts", item.id, saved)
+        setStore("draftBaselines", item.id, saved)
+      }
+    })().catch((error: unknown) => {
+      if (controller.signal.aborted) return
+      console.error("failed to refresh inbox", error)
+      setStore({ loading: false, failed: true })
+    })
   })
 
-  const act = async (run: () => Promise<unknown>, feedback: "saved" | "sent" | "triaged") => {
+  const act = async (run: () => Promise<unknown>, feedback: "saved" | "originSaved" | "sent" | "triaged") => {
     if (store.busy) return
     if (preview) {
       setStore({ feedback: "previewAction", confirmation: undefined, composing: undefined })
@@ -98,10 +123,14 @@ export default function Inbox(props: ChapterPageProps) {
     setStore({ busy: true, feedback: undefined })
     const done = await run().then(
       () => true,
-      () => false,
+      (error: unknown) => {
+        console.error("failed to update inbox item", error)
+        return false
+      },
     )
     setStore({ busy: false, feedback: done ? feedback : "refused" })
     if (!done) return
+    if (feedback === "saved") setStore({ view: "drafts", selected: store.composing })
     setStore({ confirmation: undefined, composing: undefined })
     refresh()
   }
@@ -221,6 +250,9 @@ export default function Inbox(props: ChapterPageProps) {
               <option value="all">
                 {t("orchestra.inbox.all")} · {attention().all}
               </option>
+              <option value="drafts">
+                {t("orchestra.inbox.drafts")} · {attention().drafts}
+              </option>
             </select>
             <label class="inbox-search">
               <Icon name="magnifying-glass" size="small" />
@@ -299,24 +331,32 @@ export default function Inbox(props: ChapterPageProps) {
                         {t(
                           store.loading
                             ? "orchestra.inbox.loading"
-                            : store.query || store.source !== "all"
+                            : filtered()
                               ? "orchestra.inbox.noMatches"
-                              : "orchestra.inbox.empty",
+                              : store.view === "waiting"
+                                ? "orchestra.inbox.empty"
+                                : store.view === "all"
+                                  ? "orchestra.inbox.emptyAll"
+                                  : "orchestra.inbox.emptyDrafts",
                         )}
                       </h2>
                       <Show when={!store.loading}>
                         <p>
                           {t(
-                            store.query || store.source !== "all"
+                            filtered()
                               ? "orchestra.inbox.noMatchesBody"
-                              : "orchestra.inbox.emptyBody",
+                              : store.view === "waiting"
+                                ? "orchestra.inbox.emptyBody"
+                                : store.view === "all"
+                                  ? "orchestra.inbox.emptyAllBody"
+                                  : "orchestra.inbox.emptyDraftsBody",
                           )}
                         </p>
-                        <Show when={store.query || store.source !== "all"}>
+                        <Show when={filtered()}>
                           <button
                             type="button"
                             class="inbox-button"
-                            onClick={() => setStore({ source: "all", query: "" })}
+                            onClick={() => setStore({ kind: "all", source: "all", query: "" })}
                           >
                             {t("orchestra.inbox.clearFilters")}
                           </button>
@@ -364,6 +404,9 @@ export default function Inbox(props: ChapterPageProps) {
                               </Show>
                               <Show when={item.waiting}>
                                 <span class="inbox-unread" aria-label={t("orchestra.inbox.waiting")} />
+                              </Show>
+                              <Show when={item.draft !== undefined}>
+                                <span class="inbox-kind">{t("orchestra.inbox.draftBadge")}</span>
                               </Show>
                             </span>
                             <Show when={item.title}>

@@ -696,6 +696,15 @@ export const dict = {
   "prompt.loading": "Prompt wird geladen…",
   "terminal.loading": "Terminal wird geladen…",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Terminaleingabe",
+  "terminal.input.instructions":
+    "Tab und Shift+Tab werden an das Programm im Terminal gesendet. Drücke Ctrl+Shift+F6, um die Terminaleingabe zu verlassen und „Ausgabe lesen“ zu fokussieren.",
+  "terminal.output.read": "Ausgabe lesen",
+  "terminal.output.title": "Terminalausgabe",
+  "terminal.output.description":
+    "Eine schreibgeschützte Kopie des aktuellen Terminalbildschirms und der verfügbaren vorherigen Ausgabe. Aktualisiere sie, um neuere Ausgaben einzubeziehen.",
+  "terminal.output.refresh": "Ausgabe aktualisieren",
+  "terminal.output.failed": "Terminalausgabe konnte nicht gelesen werden",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Terminal schließen",
   "terminal.connectionLost.title": "Verbindung verloren",

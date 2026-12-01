@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-30T18:48:48.778890+00:00",
+  "reviewer": "recover_local",
+  "verdict": "PASS — no material source issue found in the final repair diff",
+  "scope": {
+    "from": "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+    "to": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+    "current_dev": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+    "head_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+    "head_parents": [
+      "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+      "b93b5163afa98296b3682cbdac7159d5cd2df70c"
+    ],
+    "same_tree_as_e2e_qualified_product": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+    "changed_files": 11,
+    "insertions": 105,
+    "deletions": 36,
+    "diff_sha256": "316ef583aff38fa2bad217a4caf806420f906a5402bd9868ea395c6de5281a36",
+    "production_files": [
+      "apps/cli/src/commands/handlers/serve-runtime.ts",
+      "packages/core/src/permission.ts"
+    ]
+  },
+  "authorship": {
+    "independent_review_files": [
+      "apps/cli/src/commands/handlers/serve-runtime.ts",
+      "packages/core/src/permission.ts",
+      "packages/core/README.md",
+      "script/boundary-ledger.json",
+      "script/module-architecture.json"
+    ],
+    "additional_non_author_review": "visual-finish.spec.ts media-query synchronization and accessibility Replay selectors",
+    "self_review_only": [
+      "packages/core/test/activity-monitor.test.ts",
+      "packages/core/test/effect/activity-spawner.test.ts",
+      "apps/cli/test/build-runtime.test.ts",
+      "packages/script/test/test-plan.test.ts",
+      "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts — WIP bundle-contract adjustment only"
+    ],
+    "disclosure": "This reviewer authored the listed test repairs. Their preservation checks are self-review, not independent approval; root separately reviewed them. Independence is claimed for the five boundary files and the non-authored E2E changes."
+  },
+  "independent_findings": [
+    {
+      "area": "PermissionSaved public entry",
+      "result": "The public permission entry reexports the already-imported PermissionSaved namespace. The CLI changes only its import specifier to that existing package export. Saved Service/node implementation, schema, persistence, auth and LayerNode.group composition remain unchanged; this does not create a second service identity."
+    },
+    {
+      "area": "Boundary policy",
+      "result": "The obsolete R7 exception for serve.ts importing permission/saved is removed. Both the full-gate baseline and current dev have 91 ledger entries; final has 90, with zero added entries. No boundary rule, cohesive-module entry or permitted dependency edge is broadened."
+    },
+    {
+      "area": "Atlas ownership",
+      "result": "The only architecture JSON delta adds src/atlas-genesis.ts to the atlas domain patterns; README agrees. Atlas entry remains src/atlas.ts. The existing Genesis implementation and package export are unchanged."
+    },
+    {
+      "area": "E2E oracles",
+      "result": "Replay targets now match real footer buttons while preserving focused-ring and text contrast thresholds. Live motion waits for a native media-query change before advancing the virtual clock; one-shot listener and handle cleanup are retained. All PNG equality/inequality, zoom and focus assertions remain. WIP production absence is checked after ready UI, while development presence/contrast remains."
+    }
+  ],
+  "authored_test_preservation": [
+    {
+      "area": "UUID/PID identity",
+      "result": "Both spawner cases snapshot prior UUIDs, select exactly one new observation matching the child PID, then inspect and locate by UUID. Selection does not filter on expected provenance. Existing provenance, supervisor, descendants, state, 30-second limits, cleanup and Omni controls remain."
+    },
+    {
+      "area": "Deterministic counterproof",
+      "result": "Two observations of one real native child intentionally share a PID and have different UUIDs. The first PID match is the earlier observation without session provenance, and UUID inspection selects the intended record. This proves PID lookup ambiguity; it does not directly establish OS PID recycling in the original failure log."
+    },
+    {
+      "area": "Exclusive CLI fixture roots",
+      "result": "Fresh sibling cache-only and package-only roots are fully prepared before any binary invocation. The package root has no cached .orchestra file; isolated env removes inherited ORCHESTRA_BIN_PATH. Both paths assert exact version and exit 0. No executed binary is renamed. Manifest, authenticated service/foreground acceptance and remainder of the file are byte-identical after the manifest marker; deadlines and teardown remain."
+    },
+    {
+      "area": "Planner fixture",
+      "result": "Exact current inventory is eight files. Genesis is asserted to be the only file without retained historical timing/case evidence; seven historical files and 74 cases remain exact, partitioned 1+73. Planner, timings, workflow and shard policy are unchanged."
+    }
+  ],
+  "scope_controls": {
+    "post_baseline_production_file_count": 2,
+    "new_frontend_renderer_benchmark_or_process_launcher_changes": false,
+    "unchanged_bytes": [
+      "packages/core/src/permission/saved.ts",
+      "packages/core/src/activity-monitor.ts",
+      "packages/core/src/omni-spawner.ts",
+      "packages/core/src/process-provenance.ts",
+      "apps/cli/bin/orchestra.cjs",
+      "packages/script/src/test-plan.ts",
+      "packages/script/src/test-timings.json"
+    ],
+    "waiver_scan": {
+      "bases": [
+        "8a5afb3bd343d4b3624be1401b35c00c6fdc199f",
+        "b93b5163afa98296b3682cbdac7159d5cd2df70c"
+      ],
+      "added_boundary_ledger_entries": 0,
+      "added_code_suppression_or_skip_only_fixme_timeout_retry_markers": 0,
+      "qualification": "Checked additions plus structural ledger/config deltas. Existing inherited skips are not represented as new waivers. The complete PR against current dev changes 311 files; this report does not claim a fresh full review of all 311."
+    },
+    "audit": {
+      "path": "docs/qa/ux-ui-design/2026-11-29/audit.json",
+      "sha256": "f95a30d54d768d0896d16985d5fa9f471769e63f39403d66b99c376b6daf807b",
+      "byte_identical_to_full_gate_baseline": true,
+      "working_tree_matches": true,
+      "findings": 42,
+      "runtime_investigations": 7,
+      "acceptance_criteria": 185
+    }
+  },
+  "files": [
+    {
+      "path": "apps/cli/src/commands/handlers/serve-runtime.ts",
+      "git_blob": "b739a1310c33b387d7d7e04925eb9d2cdaffe237"
+    },
+    {
+      "path": "apps/cli/test/build-runtime.test.ts",
+      "git_blob": "3f1ffab6204d211f00e00c8157b2edff4d3b8c6f"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+      "git_blob": "dd344d69a440e21d96d133abd712837e7b68278f"
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+      "git_blob": "d23b198c8894493d0d9cc74a6a7fdc5bdaeab105"
+    },
+    {
+      "path": "packages/core/README.md",
+      "git_blob": "431424ac19df66dbbedee8befd0eca3a2239e36d"
+    },
+    {
+      "path": "packages/core/src/permission.ts",
+      "git_blob": "e62f16479d1d0f2e510d5310edc5dd51d9f72aac"
+    },
+    {
+      "path": "packages/core/test/activity-monitor.test.ts",
+      "git_blob": "091895cf2dffc8f253d107b244cef2eca14c5ce4"
+    },
+    {
+      "path": "packages/core/test/effect/activity-spawner.test.ts",
+      "git_blob": "95b7f50555dcbd89b5f3b52843d153003b9b8ebc"
+    },
+    {
+      "path": "packages/script/test/test-plan.test.ts",
+      "git_blob": "c5fa8557e603eb72dc126dab93de74b070b83c49"
+    },
+    {
+      "path": "script/boundary-ledger.json",
+      "git_blob": "4bf57b41bc37310cb52b1b56c8c5f5eea621e7d0"
+    },
+    {
+      "path": "script/module-architecture.json",
+      "git_blob": "22de7e6f1f3e0954acfec0d8859169d5136ef41d"
+    }
+  ],
+  "validation_limits": [
+    "Read-only source, Git history and artifact review; no repository tests, typechecks or guard commands executed in this review.",
+    "No source/test edits, staging, commits or pushes.",
+    "Source review is not a substitute for the separately retained remote CI receipts or visual/native qualification."
+  ]
+}

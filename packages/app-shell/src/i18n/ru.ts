@@ -866,6 +866,15 @@ export const dict = {
   "prompt.loading": "Загрузка запроса...",
   "terminal.loading": "Загрузка терминала...",
   "terminal.title": "Терминал",
+  "terminal.input.label": "Ввод в терминал",
+  "terminal.input.instructions":
+    "Tab и Shift+Tab передаются программе в терминале. Нажмите Ctrl+Shift+F6, чтобы выйти из ввода в терминал и переместить фокус на «Прочитать вывод».",
+  "terminal.output.read": "Прочитать вывод",
+  "terminal.output.title": "Вывод терминала",
+  "terminal.output.description":
+    "Копия текущего экрана терминала и доступной истории вывода только для чтения. Обновите её, чтобы включить более новый вывод.",
+  "terminal.output.refresh": "Обновить вывод",
+  "terminal.output.failed": "Не удалось прочитать вывод терминала",
   "terminal.title.numbered": "Терминал {{number}}",
   "terminal.close": "Закрыть терминал",
   "terminal.connectionLost.title": "Соединение потеряно",

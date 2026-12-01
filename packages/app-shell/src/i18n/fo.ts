@@ -832,6 +832,15 @@ export const dict = {
   "prompt.loading": "Heinta boð...",
   "terminal.loading": "Innlesingarterminal...",
   "terminal.title": "Farstøð",
+  "terminal.input.label": "Inntak í farstøð",
+  "terminal.input.instructions":
+    "Tab og Shift+Tab verða send til forritið í farstøðini. Trýst á Ctrl+Shift+F6 fyri at fara úr inntakinum í farstøðini og flyta fokus til «Les úttak».",
+  "terminal.output.read": "Les úttak",
+  "terminal.output.title": "Úttak úr farstøð",
+  "terminal.output.description":
+    "Eitt skrivivart avrit av verandi skíggjamyndini í farstøðini og tøkum eldri úttaki. Fríska upp fyri at taka nýggjari úttak við.",
+  "terminal.output.refresh": "Fríska úttak upp",
+  "terminal.output.failed": "Úttakið úr farstøðini kundi ikki lesast",
   "terminal.title.numbered": "Terminur {{number}}",
   "terminal.close": "Lat terminalin aftur",
   "terminal.connectionLost.title": "Sambandið er mist",

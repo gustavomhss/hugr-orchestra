@@ -12,11 +12,15 @@ For the look of the app (theme, background and fonts) see [Appearance](appearanc
 
 For the switches, shell, notifications and desktop-only controls, see [General settings](settings-advanced.md).
 
+Language, terminal shell and each sound selector expose the field name and help text to assistive technology,
+separately from the selected option.
+
 ## Servers
 
 Servers are Orchestra server connections, not model providers or MCP servers.
 
 - Use **Add server** to save a connection. Enter its **Server address**, an optional name, and a username and password if the server requires them. The dialog checks the connection and shows an error if it cannot connect.
+  An empty address keeps the dialog open, focuses the address field and preserves the name and credentials for correction.
 - When more than one server is listed, search by name or address. A row shows its health, version when available, and username.
 - A saved HTTP connection's row menu offers **Edit** and **Delete**. Built-in connections cannot be edited or deleted there. **Delete** asks for confirmation: it removes the saved connection, its password and its open tabs from this app. It does not delete the remote server's projects or sessions.
 - Where choosing a default is supported, use **Set as default** or **Remove default** in the row menu; a **Default** tag marks the selected connection. Server availability depends on the app and platform; a saved address does not start a remote Orchestra server for you.
@@ -61,9 +65,20 @@ Open a project, then choose **Providers**. The scope note names the Orchestra se
 2. A connected card shows its connection status and how it is configured. **Configure** reopens that provider's connection flow. Use its models action, or the **Models** section, to choose what appears in the composer.
 3. **Disconnect** asks for confirmation. Environment- or config-managed connections may not be removable from this screen; change their source instead. A failed catalog load offers a retry rather than a successful connection status.
 
+Use **Continue** to submit an API key, manual authorization code or requested connection details.
+Submitting an API key, manual authorization code or custom provider keeps the dialog open while the request is
+in progress. Manual codes submit once per attempt and stay available after a refusal. Disconnect also waits for
+its request and catalog refresh before closing. Waiting for authorization in an external browser remains cancellable.
+Provider searches describe both connected and popular results; a search with no popular matches does not imply
+that every popular provider is already connected.
+
 For credential storage and recovery, see [Stored credentials](credentials.md). For Claude subscription sign-in, see [Claude mode](claude-mode.md); it is not an API key stored by Orchestra. See [Models and engines](models.md) for model routing.
 
 ## Models
+
+A catalog read failure shows **Could not load models** with **Retry loading models** in the same server and project.
+Previously loaded rows remain available if an update fails. **No models yet** is reserved for a completed empty
+catalog.
 
 Open a project, then choose **Models**. **Search models** filters by model name, model ID or provider name. Each row shows its provider and context size when known.
 

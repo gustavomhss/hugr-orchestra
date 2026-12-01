@@ -21,6 +21,7 @@ if (process.env.BOARD_VIEWS_DOM !== "1") {
 } else {
   const { createComponent, render } = await import("./lean-dom.test-helper")
   const { solidDom } = await import("./solid-dom")
+  const { MemoryRouter, Route, createMemoryHistory } = await import("@solidjs/router")
   const { Orchestra } = await import("@orchestra/client")
   const { range }: typeof import("@/orchestra/chapters/board/plan") = await import(
     solidDom("@/orchestra/chapters/board/plan", import.meta.dir)
@@ -149,10 +150,14 @@ if (process.env.BOARD_VIEWS_DOM !== "1") {
     boards.clear()
     const host = document.createElement("div")
     document.body.appendChild(host)
+    const history = createMemoryHistory()
+    history.set({ value: "/orchestra/board", scroll: false, replace: true })
     const dispose = render(() => createComponent(PlatformProvider, {
       value: { platform: "web", openExternal() {}, async restart() {}, async notify() {} },
       get children() { return createComponent(LanguageProvider, { locale: "en", get children() {
-        return createComponent(Board, {})
+        return createComponent(MemoryRouter, { history, get children() {
+          return createComponent(Route, { path: "/orchestra/board", component: Board })
+        } })
       } }) },
     }), host)
     await until(() => !!host.querySelector(ready), host)

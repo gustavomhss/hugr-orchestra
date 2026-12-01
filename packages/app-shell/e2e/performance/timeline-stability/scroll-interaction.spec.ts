@@ -1,10 +1,11 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
 import {
   defineVisualRegions,
   reportVisualStability,
   startVisualProbe,
   stopVisualProbe,
   visualPlan,
+  type VisualObservation,
 } from "../../utils/visual-stability"
 import {
   assistantID,
@@ -57,8 +58,13 @@ test("keeps moving upward while drag-selecting above the timeline", async ({ pag
     reducedMotion: true,
   })
   const scroller = page.locator(".scroll-view__viewport", { has: page.locator("[data-timeline-row]") })
-  const text = page.getByText("History 79.", { exact: false })
+  // Markdown may initially render its block as display:contents, which has no box of its own.
+  const text = page
+    .locator(`[data-timeline-part-id="${loadedPartID("msg_0079_scroll_b_assistant", "text")}"]`)
+    .locator('[data-slot="text-part-body"]')
+  await expect(text).toContainText("History 79.")
   await expect(text).toBeVisible()
+  await text.hover()
   await scroller.evaluate((element) => {
     element.dataset.selectionLength = "0"
     document.addEventListener("selectionchange", () => {
@@ -240,18 +246,32 @@ test("jump to latest lands on stable final rows after offscreen growth", async (
     cpuRate: 4,
   })
   const scroller = page.locator(".scroll-view__viewport", { has: page.locator("[data-timeline-row]") })
-  await scroller.evaluate(
-    (element) => (element.scrollTop = Math.max(0, element.scrollHeight - element.clientHeight - 600)),
-  )
-  await timeline.send(partUpdated(shell(shellID, "running", lines(50))), 300)
+  const following = page.locator(`[data-timeline-part-id="${followingID}"]`)
+  await expect(following).toContainText("Latest visible row")
+  await expect(following).toBeInViewport()
+  await expect
+    .poll(() => scroller.evaluate((element) => element.scrollHeight - element.clientHeight - element.scrollTop))
+    .toBeLessThanOrEqual(1)
+  // User intent owns the paused anchor; a bare scrollTop write can be corrected by follow-at-bottom.
+  const distance = await scroller.evaluate((element) => Math.max(400, element.clientHeight) + 32)
+  await scroller.hover({ position: { x: 8, y: 8 } })
+  await page.mouse.wheel(0, -distance)
+  const jump = page.getByRole("button", { name: "Jump to latest", exact: true })
+  await expect(jump).toBeVisible()
+  await expect(following).not.toBeInViewport()
+  await timeline.send(partUpdated(shell(shellID, "running", lines(50))))
   const regions = defineVisualRegions({
     shell: { selector: `[data-timeline-part-id="${shellID}"]`, closest: '[data-timeline-row="AssistantPart"]' },
     following: { selector: `[data-timeline-part-id="${followingID}"]`, closest: '[data-timeline-row="AssistantPart"]' },
   })
   await startVisualProbe(page, regions)
-  await page.getByRole("button", { name: /Jump to latest/i }).click()
-  await expect(page.locator(`[data-timeline-part-id="${followingID}"]`)).toBeVisible()
-  await page.waitForTimeout(600)
+  await jump.click()
+  await expect(page.locator(`[data-timeline-part-id="${shellID}"]`)).toContainText("line 50")
+  await expect(following).toBeInViewport()
+  await expect
+    .poll(() => scroller.evaluate((element) => element.scrollHeight - element.clientHeight - element.scrollTop))
+    .toBeLessThanOrEqual(1)
+  await waitForFinalTimelineSample(page)
   const trace = await stopVisualProbe<keyof typeof regions>(page)
   await reportVisualStability(
     testInfo,
@@ -285,13 +305,37 @@ test("handles a single row taller than the viewport", async ({ page }, testInfo)
     cpuRate: 4,
     seedHistory: true,
   })
+  const scroller = page.locator(".scroll-view__viewport", { has: page.locator("[data-timeline-row]") })
+  const shellPart = page.locator(`[data-timeline-part-id="${shellID}"]`)
+  const following = page.locator(`[data-timeline-part-id="${followingID}"]`)
+  await expect(following).toContainText("After tall row")
+  await expect(following).toBeInViewport()
+  await expect
+    .poll(() => scroller.evaluate((element) => element.scrollHeight - element.clientHeight - element.scrollTop))
+    .toBeLessThanOrEqual(1)
   const regions = defineVisualRegions({
     shell: { selector: `[data-timeline-part-id="${shellID}"]`, closest: '[data-timeline-row="AssistantPart"]' },
     following: { selector: `[data-timeline-part-id="${followingID}"]`, closest: '[data-timeline-row="AssistantPart"]' },
   })
   await startVisualProbe(page, regions)
-  await timeline.send(partUpdated(shell(shellID, "completed", lines(100))), 700)
+  await timeline.send(partUpdated(shell(shellID, "completed", lines(100))))
+  await expect(shellPart).toContainText("line 100")
+  await expect
+    .poll(() =>
+      shellPart.evaluate((element) => {
+        const row = element.closest<HTMLElement>('[data-timeline-row="AssistantPart"]')
+        const viewport = element.closest<HTMLElement>(".scroll-view__viewport")
+        return !!row && !!viewport && row.getBoundingClientRect().height > viewport.clientHeight
+      }),
+    )
+    .toBe(true)
+  await expect(following).toBeInViewport()
+  await expect
+    .poll(() => scroller.evaluate((element) => element.scrollHeight - element.clientHeight - element.scrollTop))
+    .toBeLessThanOrEqual(1)
+  await waitForFinalTimelineSample(page)
   const trace = await stopVisualProbe<keyof typeof regions>(page)
+  await testInfo.attach("short-session-viewport", { body: await page.screenshot(), contentType: "image/png" })
   await reportVisualStability(
     testInfo,
     "taller-than-viewport",
@@ -308,7 +352,43 @@ test("handles a single row taller than the viewport", async ({ page }, testInfo)
       { type: "flow", regions: ["shell", "following"] },
     ]),
   )
+
+  // Resizing keeps the same session usable and returns the ordinary header/spacing above the breakpoint.
+  const header = page.locator("[data-session-title]")
+  const content = page.locator("[data-timeline-virtual-content]")
+  const spacer = page.locator('[data-timeline-row="bottom-spacer"]')
+  for (const height of [640, 360]) {
+    await page.setViewportSize({ width: 900, height })
+    await expect(header).toHaveCSS("position", height > 500 ? "sticky" : "relative")
+    await expect(spacer).toHaveCSS("height", height > 500 ? "64px" : "8px")
+    if (height > 500) await expect(content).not.toHaveCSS("mask-image", "none")
+    else await expect(content).toHaveCSS("mask-image", "none")
+    await expect(following).toBeInViewport()
+    await expect
+      .poll(() => scroller.evaluate((element) => element.scrollHeight - element.clientHeight - element.scrollTop))
+      .toBeLessThanOrEqual(1)
+  }
+  await scroller.focus()
+  await scroller.press("Home")
+  await expect(header.getByRole("heading", { name: "Timeline visual stability", exact: true })).toBeInViewport()
+  await scroller.press("End")
+  await expect(following).toBeInViewport()
 })
+
+async function waitForFinalTimelineSample(page: Page) {
+  await page.waitForFunction(() => {
+    const probe = (window as Window & { __visualStabilityProbe?: { samples: VisualObservation[] } })
+      .__visualStabilityProbe
+    const sample = probe?.samples.at(-1)
+    return (
+      sample?.viewport &&
+      sample.viewport.distanceFromBottom <= 1 &&
+      sample.regions.shell?.visible &&
+      sample.regions.following?.visible &&
+      sample.regions.shell.text.includes("line 1")
+    )
+  })
+}
 
 function history(count: number): TimelineMessage[] {
   return Array.from({ length: count }, (_, index) => {

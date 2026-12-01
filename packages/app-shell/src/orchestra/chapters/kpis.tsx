@@ -152,10 +152,7 @@ export function KpiDashboard(props: {
     })
     // Open pull requests are a count of now, the same for every period.
     void cached("pullRequests", "open", (abort) =>
-      pullRequestCall(
-        props.sdk.orchestra.pullRequests.list({ location }, { signal: abort }),
-        openPullRequests,
-      ).then(
+      pullRequestCall(props.sdk.orchestra.pullRequests.list({ location }, { signal: abort }), openPullRequests).then(
         (result): Outcome<OpenPullRequests> =>
           "data" in result ? { status: "complete", data: result.data } : { status: "failed", failure: result.failure },
       ),
@@ -478,9 +475,11 @@ export function KpiDashboard(props: {
           <div>
             <div class="home-kicker">{language.t("orchestra.home.eyebrow", { name: props.name })}</div>
             <h1 id="orchestra-home-title">
-              {language.t("orchestra.home.titleLead")}
+              <bdi>{language.t("orchestra.home.titleLead")}</bdi>
               <br />
-              <span>{language.t("orchestra.home.titleTail")}</span>
+              <span>
+                <bdi>{language.t("orchestra.home.titleTail")}</bdi>
+              </span>
             </h1>
           </div>
           <div class="home-range" role="group" aria-label={language.t("orchestra.home.period")}>
@@ -641,7 +640,11 @@ export function KpiDashboard(props: {
                         />
                       </div>
                     </div>
-                    <div class="home-row-value">{`${tokens(model.tokens).text}${tokens(model.tokens).unit}`}</div>
+                    <div class="home-row-value">
+                      {language.t("orchestra.home.sessionTokens", {
+                        value: `${tokens(model.tokens).text}${tokens(model.tokens).unit}`,
+                      })}
+                    </div>
                   </div>
                 )}
               </For>
@@ -669,7 +672,10 @@ export function KpiDashboard(props: {
 }
 
 // Maps a V2 read to complete data, a missing route, or an error. Malformed data is an error.
-async function current<T>(call: Promise<{ data: unknown }>, parse: (value: unknown) => T | undefined): Promise<Outcome<T>> {
+async function current<T>(
+  call: Promise<{ data: unknown }>,
+  parse: (value: unknown) => T | undefined,
+): Promise<Outcome<T>> {
   const result = await call.then(
     (value) => ({ data: parse(value.data) }),
     (error: unknown) => ({ status: error instanceof Error && isRecord(error.cause) ? error.cause.status : undefined }),

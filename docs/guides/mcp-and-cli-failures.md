@@ -2,6 +2,8 @@
 
 ## MCP server status
 
+If an MCP catalog refresh fails after a successful load, the MCP chapter keeps its cards, configuration details and search. The message identifies the last loaded configuration and offers **Retry**. An initial failure remains distinct from a confirmed empty catalog. Editing still requires a successful current configuration read.
+
 - **A server that connects but cannot list its tools** is `failed`, with the reason (`Listing tools failed: ...`). It is no longer shown as `connected` with no tools.
 - **A local server that exits or crashes** is `failed` with `Connection closed` (or the connect error), followed by `Last stderr lines:` and the last 20 lines it wrote. Use them to find why it stopped.
 - **`orchestra mcp logout <server>`** removes the stored OAuth credentials, disconnects the server and sets its status to `needs_auth`. Run `orchestra mcp auth <server>` to sign in again. Servers without OAuth are not changed.

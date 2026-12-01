@@ -1,3 +1,4 @@
+import { tabKeydown } from "@/orchestra/tab-keys"
 import { Icon } from "@orchestra/ui/icon"
 import { useLanguage } from "@/context/language"
 import type { AppDockController } from "./apps-panel-controller"
@@ -28,11 +29,12 @@ export function DockModes(props: Props & { compact?: boolean }) {
           </button>
         </div>
       ) : (
-        <div class="zen-dock-modes" role="tablist" aria-label={language.t("appDock.contexts")}>
+        <div class="zen-dock-modes" role="tablist" aria-label={language.t("appDock.contexts")} onKeyDown={tabKeydown}>
           <button
             type="button"
             role="tab"
             aria-selected={!linux()}
+            tabindex={!linux() ? 0 : -1}
             class={!linux() ? "is-active" : ""}
             onClick={() => props.dock.showBrowser()}
           >
@@ -43,6 +45,7 @@ export function DockModes(props: Props & { compact?: boolean }) {
             type="button"
             role="tab"
             aria-selected={linux()}
+            tabindex={linux() ? 0 : -1}
             disabled={props.menu.blocked() || !openable()}
             class={linux() ? "is-active" : ""}
             onClick={() => void props.menu.run({ type: "open" })}

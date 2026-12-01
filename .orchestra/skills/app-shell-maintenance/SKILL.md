@@ -49,6 +49,10 @@ destructive actions behave.
 - A dialog with a request in flight cannot be closed by the person. Route Cancel, the close button, Escape (both the
   `keydown` handler and `onCancel`) and the backdrop through one `dismiss` that does nothing while busy, and disable the
   buttons. A late failure needs a dialog to show itself in. See `skills-dialog.tsx` and `mcp-dialogs.tsx`.
+- A dialog mounted through `useDialog` registers `dialog.preventClose(() => busy)` inside its component. This covers
+  Kobalte close buttons, Escape, backdrop and programmatic close; clear busy before closing after success. The guard
+  ends on cleanup. A `useDialog().close()` captured inside a layer closes only that layer, so a late result cannot close
+  a replacement dialog. Calls made outside a layer still close the current top layer.
 - A refusal is shown inside the dialog that caused it, as `role="alert"`. A toast renders under a `showModal()` dialog
   (the top layer is inert), so it cannot carry a refusal for an open sheet. The Atlas kit has an `error` slot on
   `AtDialog` for this.

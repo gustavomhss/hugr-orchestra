@@ -46,12 +46,14 @@ import { createServerSession, type ServerSession } from "./server-session"
 import { closeDeletedSession, resyncAfterReconnect } from "./server-resync"
 import { createProviderRefresher, makeQueryOptionsApi } from "./server-queries"
 import { notifySessionTabsRemoved } from "@/components/titlebar-session-events"
+import { forwardJanitorReport } from "./server-janitor"
 import { applySessionPolicyEvent, sessionManagementFences } from "./session-management-state"
 import { decodeSessionLifecycleEvent, decodeSessionManagementEvent } from "@/utils/session"
 
 export { createProviderRefresher, loadLspQuery, loadMcpQuery, loadMcpResourcesQuery } from "./server-queries"
 export type { QueryOptionsApi } from "./server-queries"
 export { applySessionPolicyEvent } from "./session-management-state"
+export { onJanitorReport, type JanitorReportEvent } from "./server-janitor"
 
 type GlobalStore = {
   ready: boolean
@@ -59,22 +61,12 @@ type GlobalStore = {
   path: Path
   project: Project[]
   provider: NormalizedProviderListResponse
+  provider_ready?: boolean
+  provider_failed?: boolean
+  provider_fetching?: boolean
   provider_auth: ProviderAuthResponse
   config: GlobalConfig
   reload: undefined | "pending" | "complete"
-}
-
-export type JanitorReportEvent = {
-  report: string
-  notify: boolean
-  source: string
-}
-
-const janitorReportListeners = new Set<(event: JanitorReportEvent) => void>()
-
-export function onJanitorReport(listener: (event: JanitorReportEvent) => void) {
-  janitorReportListeners.add(listener)
-  return () => janitorReportListeners.delete(listener)
 }
 
 type ApiQueryOptions<T, K extends readonly unknown[]> = SolidQueryOptions<T, Error, T, K> & {
@@ -217,6 +209,15 @@ export function createServerSyncContextInner(
       const EMPTY = { state: "", config: "", worktree: "", directory: "", home: "" }
       if (pathQuery.isLoading) return EMPTY
       return pathQuery.data ?? EMPTY
+    },
+    get provider_ready() {
+      return !providerQuery.isLoading
+    },
+    get provider_failed() {
+      return providerQuery.isError
+    },
+    get provider_fetching() {
+      return providerQuery.isFetching
     },
     get provider() {
       const EMPTY = { all: new Map(), connected: [], default: {} }
@@ -777,20 +778,4 @@ export function ServerSyncProvider(props: ParentProps<Parameters<typeof ServerSy
 export function useQueryOptions() {
   const sync = useServerSync()
   return createMemo(() => sync().queryOptions)
-}
-
-function forwardJanitorReport(properties: unknown, source: string) {
-  const inner =
-    properties && typeof properties === "object" && "report" in properties
-      ? (properties as { report?: unknown }).report
-      : properties
-  if (!inner || typeof inner !== "object") return
-  const notify =
-    properties && typeof properties === "object" && "notify" in properties
-      ? (properties as { notify?: unknown }).notify !== false
-      : true
-  const event = { report: JSON.stringify(inner), notify, source }
-  for (const listener of janitorReportListeners) listener(event)
-  const api = window.api?.janitor
-  if (api) void api.publish(event.report, notify, source).catch(() => undefined)
 }

@@ -75,6 +75,54 @@ describe("owned dialogs", () => {
     expect(view.dialog.active).toBeUndefined()
     shell.dispose()
   })
+
+  test("a completed request from a removed layer cannot close its replacement", async () => {
+    const shell = provider()
+    const view = shell.consumer()
+    const prior = { close: undefined as (() => void) | undefined, dispose: undefined as (() => void) | undefined }
+    await view.dialog.showOwned((dispose) => {
+      prior.close = useDialog().close
+      prior.dispose = dispose
+      return document.createElement("div")
+    })
+    prior.dispose?.()
+    await view.dialog.showOwned(() => document.createElement("div"))
+    const current = view.dialog.active
+    expect(current).toBeDefined()
+
+    prior.close?.()
+    expect(view.dialog.active).toBe(current)
+    expect(current?.closing()).toBe(false)
+
+    view.dialog.close()
+    expect(current?.closing()).toBe(true)
+    shell.dispose()
+  })
+
+  test("a pending layer refuses Escape, backdrop and close until its request settles", async () => {
+    const shell = provider()
+    const view = shell.consumer()
+    const request = { pending: true, close: undefined as (() => void) | undefined }
+    await view.dialog.showOwned(() => {
+      const dialog = useDialog()
+      dialog.preventClose(() => request.pending)
+      request.close = dialog.close
+      return document.createElement("div")
+    })
+    const current = view.dialog.active
+    expect(current).toBeDefined()
+    request.close?.()
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))
+    const overlay = [...document.querySelectorAll('[data-component="dialog-overlay"]')].at(-1)
+    expect(overlay).toBeDefined()
+    overlay?.dispatchEvent(new MouseEvent("click", { bubbles: true }))
+    expect(current?.closing()).toBe(false)
+
+    request.pending = false
+    request.close?.()
+    expect(current?.closing()).toBe(true)
+    shell.dispose()
+  })
 })
 
 // Each consumer is its own root under the provider, so tests can dispose owners independently.

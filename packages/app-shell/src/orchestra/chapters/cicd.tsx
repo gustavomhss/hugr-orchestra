@@ -115,7 +115,12 @@ export default function Cicd(props: ChapterPageProps) {
     const tail = pipelines.log(id).split("\n").slice(-40).join("\n")
     void tabs.newDraft(
       { server: ServerConnection.key(props.server), directory: props.directory },
-      language.t("orchestra.cicd.fixPrompt", { name: item.name, command: item.command, branch: item.branch, log: tail }),
+      language.t("orchestra.cicd.fixPrompt", {
+        name: item.name,
+        command: item.command,
+        branch: item.branch,
+        log: tail,
+      }),
     )
   }
   const cards = createMemo(() =>
@@ -146,8 +151,8 @@ export default function Cicd(props: ChapterPageProps) {
     <MxPage
       id="cicd"
       eyebrow={language.t("orchestra.cicd.eyebrow", { profile: profile() })}
-      title={language.t("orchestra.cicd.title")}
-      description={language.t("orchestra.cicd.description")}
+      title={language.t("orchestra.cicd.localTitle")}
+      description={language.t("orchestra.cicd.localDescription")}
       action={
         <button type="button" class="mx-btn primary" onClick={() => setDialog({ type: "edit" })}>
           {language.t("orchestra.cicd.new")}

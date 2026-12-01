@@ -1,0 +1,979 @@
+{
+  "schema_version": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "full_qualification_run_id": 46476843744,
+  "observed_at": "2026-11-30 18:48:26 UTC",
+  "purpose": "Focused correction validation; preserves original failed full qualification without converting it to success.",
+  "product_identity_verified": true,
+  "runs": [
+    {
+      "key": "observation",
+      "run_id": 46481982073,
+      "ci_sha": "fd6a766fdfb5f05d7c3f2d590e89d5d688704026",
+      "branch": "ci-run-both-xinelo-observation-fd6a766",
+      "source_sha": "d64dea3329b8dc692b91d8ec2964d6feb4e4acac",
+      "product_tree": "2b3e6f529d35c1175b2d02db3fba6642e70740dd",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481982073",
+      "ci_identity": {
+        "parent_sha": [
+          "d64dea3329b8dc692b91d8ec2964d6feb4e4acac"
+        ],
+        "changed_files": [
+          ".ci-run.json"
+        ],
+        "only_request_diff": true
+      },
+      "jobs": [
+        {
+          "id": 142071465557,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481982073/job/142071465557"
+        },
+        {
+          "id": 142071465921,
+          "name": "test (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481982073/job/142071465921"
+        },
+        {
+          "id": 142074225000,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481982073/job/142074225000"
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1,
+        "artifacts": [],
+        "platforms": [
+          {
+            "os": "linux",
+            "job_id": 142071465557,
+            "passed": 11,
+            "skipped": 1,
+            "failed": 0,
+            "total": 12,
+            "files": 2,
+            "duration_seconds": 0.83,
+            "skip_reason": "manual inventory reads the owned Windows Job through Omni; Windows-only",
+            "log": {
+              "key": "obs_linux",
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-obs_linux.log",
+              "sha256": "e73333117ee048d6eaecf48a2e10ead25de0679715dab7c4afbf10954313b01d",
+              "bytes": 72564
+            }
+          },
+          {
+            "os": "windows",
+            "job_id": 142071465921,
+            "passed": 12,
+            "skipped": 0,
+            "failed": 0,
+            "total": 12,
+            "files": 2,
+            "duration_seconds": 5.13,
+            "log": {
+              "key": "obs_windows",
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-obs_windows.log",
+              "sha256": "15b48926c3ddff1846f0e54c956ddb8308f23527f31b3774b19c78f06774f196",
+              "bytes": 69282
+            }
+          }
+        ]
+      },
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/activity-monitor.test.ts",
+          "./test/effect/activity-spawner.test.ts",
+          "--timeout",
+          "30000"
+        ],
+        "env": {}
+      }
+    },
+    {
+      "key": "core11",
+      "run_id": 46481991474,
+      "ci_sha": "c7d5dd1cb0635f1aaa05cf203603c45f4817725b",
+      "branch": "ci-run-windows-xinelo-core11fix-c7d5dd1",
+      "source_sha": "d64dea3329b8dc692b91d8ec2964d6feb4e4acac",
+      "product_tree": "2b3e6f529d35c1175b2d02db3fba6642e70740dd",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481991474",
+      "ci_identity": {
+        "parent_sha": [
+          "d64dea3329b8dc692b91d8ec2964d6feb4e4acac"
+        ],
+        "changed_files": [
+          ".ci-run.json"
+        ],
+        "only_request_diff": true
+      },
+      "jobs": [
+        {
+          "id": 142071499155,
+          "name": "test (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481991474/job/142071499155"
+        },
+        {
+          "id": 142076270992,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46481991474/job/142076270992"
+        }
+      ],
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "--timeout",
+          "30000",
+          "--only-failures",
+          "--preload",
+          "./test/file-start.ts",
+          "./test/actions/authoring-base.test.ts",
+          "./test/actions/github-read-identity.test.ts",
+          "./test/actions/operations-lifetime.test.ts",
+          "./test/activity-cpu.test.ts",
+          "./test/activity-stop-credential.test.ts",
+          "./test/atlas-generated-artifact.test.ts",
+          "./test/backend-toolkit-floors.test.ts",
+          "./test/board-lanes.test.ts",
+          "./test/capability-artifact-bootstrap.test.ts",
+          "./test/capability-artifacts-lifecycle.test.ts",
+          "./test/capability-children.test.ts",
+          "./test/capability-connection-setup-bot.test.ts",
+          "./test/capability-discovery-acquisition.test.ts",
+          "./test/capability-materialization-context.test.ts",
+          "./test/capability-runtime.test.ts",
+          "./test/capability-schedule.test.ts",
+          "./test/codemode-native-process.test.ts",
+          "./test/config/agent-file.test.ts",
+          "./test/config/plugin.test.ts",
+          "./test/credential-at-rest.test.ts",
+          "./test/credential-keychain-process.test.ts",
+          "./test/e2e-stability-reporter.test.ts",
+          "./test/effect/activity-spawner.test.ts",
+          "./test/event.test.ts",
+          "./test/guardrail.test.ts",
+          "./test/lean-v2-projection.test.ts",
+          "./test/mcp.test.ts",
+          "./test/mcp/identity-seed.test.ts",
+          "./test/move-session.test.ts",
+          "./test/npm-config.test.ts",
+          "./test/npm-sdk.test.ts",
+          "./test/plugin/command.test.ts",
+          "./test/plugin/provider-github-copilot.test.ts",
+          "./test/plugin/provider-zenmux.test.ts",
+          "./test/pty/pty-session.test.ts",
+          "./test/relay.test.ts",
+          "./test/release-models-snapshot.test.ts",
+          "./test/research-toolkit/code-index-go.test.ts",
+          "./test/review-code-cache.test.ts",
+          "./test/review-toolkit/cargo-audit-lock.test.ts",
+          "./test/review-toolkit/kubeconform-artifacts.test.ts",
+          "./test/review-toolkit/native-sarif-acceptance.test.ts",
+          "./test/review-toolkit/release-analyze.test.ts",
+          "./test/review-toolkit/ruff-analyze.test.ts",
+          "./test/review/dotnet-swift.test.ts",
+          "./test/ripgrep-binary.test.ts",
+          "./test/session-create.test.ts",
+          "./test/session-runner-message.test.ts",
+          "./test/session-runner-recovery.test.ts",
+          "./test/session-runner.test.ts",
+          "./test/session-stop-runs.test.ts",
+          "./test/session/meeting.test.ts",
+          "./test/system-context/registry.test.ts",
+          "./test/tool-output-window.test.ts",
+          "./test/tool-safety-hosted-result.test.ts",
+          "./test/tool-safety-sandbox.test.ts",
+          "./test/util/glob.test.ts"
+        ],
+        "env": {}
+      },
+      "outcome": {
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1,
+        "platforms": [
+          {
+            "os": "windows",
+            "job_id": 142071499155,
+            "passed": 550,
+            "skipped": 22,
+            "failed": 0,
+            "total": 572,
+            "files": 57,
+            "duration_seconds": 184.12,
+            "omni_positive_control": {
+              "result": "pass",
+              "spawns": 988,
+              "delegated": 0
+            },
+            "log": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-core11.log",
+              "sha256": "4d7e03f200bf38efefeeb26b9db4f8ce773e1386e1b4f44a2f3ece108aefe18e",
+              "bytes": 82767
+            }
+          }
+        ]
+      },
+      "artifacts": []
+    },
+    {
+      "key": "e2efix",
+      "run_id": 46483007202,
+      "ci_sha": "405f92839e0ccd3b773c21d2439008c370a50032",
+      "branch": "ci-run-linux-xinelo-e2efix-405f928",
+      "source_sha": "c4e1ffc11206ce9d8255e12549faecb4cb2a817f",
+      "product_tree": "ec857f83736d2c0a80818b161f58ccb052fd81f7",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483007202",
+      "ci_identity": {
+        "parent_sha": [
+          "c4e1ffc11206ce9d8255e12549faecb4cb2a817f"
+        ],
+        "changed_files": [
+          ".ci-run.json"
+        ],
+        "only_request_diff": true
+      },
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "config": "e2e/playwright.production.config.ts",
+        "args": [
+          "e2e/regression/orchestra-accessibility.spec.ts",
+          "e2e/orchestra/visual-finish.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "jobs": [
+        {
+          "id": 142075061214,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483007202/job/142075061214"
+        },
+        {
+          "id": 142078337914,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483007202/job/142078337914"
+        }
+      ],
+      "monitor_owner": "/root/recover_local",
+      "outcome": {
+        "status": "completed",
+        "conclusion": "failure",
+        "run_attempt": 1,
+        "passed": 37,
+        "failed": 2,
+        "skipped": 0,
+        "flaky": 0,
+        "total": 39,
+        "retries": 0,
+        "attempts": 39,
+        "workers": 1,
+        "per_file": {
+          "orchestra/visual-finish.spec.ts": {
+            "expected": 27
+          },
+          "regression/orchestra-accessibility.spec.ts": {
+            "unexpected": 2,
+            "expected": 10
+          }
+        },
+        "failures": [
+          {
+            "id": "7842c0c7cacc40c3bf48-89262627a37e09464d4e",
+            "file": "regression/orchestra-accessibility.spec.ts",
+            "title": "dark: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast",
+            "line": 39,
+            "status": "unexpected"
+          },
+          {
+            "id": "7842c0c7cacc40c3bf48-028c22223bc5e2915629",
+            "file": "regression/orchestra-accessibility.spec.ts",
+            "title": "light: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast",
+            "line": 39,
+            "status": "unexpected"
+          }
+        ],
+        "artifact": {
+          "id": 15408408562,
+          "name": "playwright-ubuntu-24.04-1",
+          "archive": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/e2e-repair-46483007202.zip",
+            "bytes": 57461356,
+            "sha256": "3b3a5a37192ad10b5d1e7618e586effa0ce5163fdb01562bff2f4bf92bd2b617"
+          },
+          "githubDigestVerified": true,
+          "zipEntries": 109,
+          "safeExtraction": "All names checked for absolute paths, parent traversal, Windows drive paths, backslashes and symlink entries; bounded entry and expanded-byte counts before extraction.",
+          "manifest": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-repair/extracted-file-manifest.json",
+            "bytes": 31305,
+            "sha256": "076bea7fa443dbce1eae4c6d27d1abac92e2a7a67e842952d49029d672dc4723"
+          }
+        },
+        "external_receipt": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/focused-e2e-repair-qualification.json",
+          "sha256": "8515de1e5fa744e3a0b780cc1b9bf98d2bb3c491c1f10f0789c073e0adb91eab",
+          "bytes": 178489
+        }
+      }
+    },
+    {
+      "key": "plannerfix",
+      "run_id": 46483014437,
+      "ci_sha": "9865844da5a7ed420ed0b09d80e6867e60ca8c60",
+      "branch": "ci-run-linux-xinelo-plannerfix-9865844",
+      "source_sha": "c4e1ffc11206ce9d8255e12549faecb4cb2a817f",
+      "product_tree": "ec857f83736d2c0a80818b161f58ccb052fd81f7",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483014437",
+      "ci_identity": {
+        "parent_sha": [
+          "c4e1ffc11206ce9d8255e12549faecb4cb2a817f"
+        ],
+        "changed_files": [
+          ".ci-run.json"
+        ],
+        "only_request_diff": true
+      },
+      "request": {
+        "package": "script",
+        "directory": "packages/script",
+        "runner": "bun",
+        "args": [
+          "./test/test-plan.test.ts",
+          "--timeout",
+          "5000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 142075088222,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483014437/job/142075088222"
+        },
+        {
+          "id": 142076710847,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483014437/job/142076710847"
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "conclusion": "success",
+        "test_result": "success",
+        "run_attempt": 1,
+        "platforms": [
+          {
+            "os": "linux",
+            "job_id": 142075088222,
+            "passed": 28,
+            "skipped": 0,
+            "failed": 0,
+            "total": 28,
+            "files": 1,
+            "duration_seconds": 0.11,
+            "log": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-plannerfix.log",
+              "sha256": "0512853778882ec640f3173e7c6d6486c0e580ed14d867dc97cfb391fd85c51a",
+              "bytes": 187667
+            }
+          }
+        ]
+      },
+      "artifacts": []
+    },
+    {
+      "key": "servefix",
+      "run_id": 46483212870,
+      "ci_sha": "3c68d0e10b9fa219497076d5cb9a12316c8ed1e2",
+      "branch": "ci-run-both-xinelo-servefix-3c68d0e",
+      "source_sha": "3356c0918aa72c75697ea84e9b96d5ba1b63e8a7",
+      "product_tree": "a24ab13e8bdc1e01424deb2d149a7f63059e5310",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483212870",
+      "ci_identity": {
+        "parent_sha": [
+          "3356c0918aa72c75697ea84e9b96d5ba1b63e8a7"
+        ],
+        "changed_files": [
+          ".ci-run.json"
+        ],
+        "only_request_diff": true
+      },
+      "request": {
+        "package": "cli",
+        "directory": "apps/cli",
+        "runner": "bun",
+        "args": [
+          "./test/installation-serve.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 142075792123,
+          "name": "test (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483212870/job/142075792123"
+        },
+        {
+          "id": 142075792794,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483212870/job/142075792794"
+        },
+        {
+          "id": 142080006581,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483212870/job/142080006581"
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1,
+        "platforms": [
+          {
+            "os": "linux",
+            "job_id": 142075792794,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "total": 3,
+            "files": 1,
+            "duration_seconds": 11.42,
+            "log": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-servefix-linux.log",
+              "sha256": "f697342d0a4135f21340dc62577e37c634089d835255eb288960ea0184e8a34a",
+              "bytes": 69580
+            }
+          },
+          {
+            "os": "windows",
+            "job_id": 142075792123,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "total": 3,
+            "files": 1,
+            "duration_seconds": 21.1,
+            "log": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-servefix-windows.log",
+              "sha256": "2c010c410d8fcbf9bad3ed9762ac642840d7374586b33d9b4623e62a474c5054",
+              "bytes": 69985
+            }
+          }
+        ]
+      },
+      "artifacts": []
+    },
+    {
+      "key": "clifix",
+      "run_id": 46483708440,
+      "ci_sha": "96e62b9e92ce9b3fbc64c583a3f090c2ed871c75",
+      "branch": "ci-run-windows-xinelo-clifix-96e62b9",
+      "source_sha": "414b48132710ab3e18f3acdaad20746963864ef5",
+      "product_tree": "4466798802cbba82d54e5a23acb8ff42a2efb79c",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483708440",
+      "ci_identity": {
+        "parent_sha": [
+          "414b48132710ab3e18f3acdaad20746963864ef5"
+        ],
+        "changed_files": [
+          ".ci-run.json"
+        ],
+        "only_request_diff": true
+      },
+      "request": {
+        "package": "cli",
+        "directory": "apps/cli",
+        "runner": "bun",
+        "args": [
+          "./test/build-runtime.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 142077528934,
+          "name": "test (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483708440/job/142077528934"
+        },
+        {
+          "id": 142083117891,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46483708440/job/142083117891"
+        }
+      ],
+      "artifacts": [],
+      "outcome": {
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1,
+        "platforms": [
+          {
+            "os": "windows",
+            "job_id": 142077528934,
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "total": 5,
+            "files": 1,
+            "duration_seconds": 103.29,
+            "log": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-clifix.log",
+              "sha256": "64269b64f5db778615593438ac6ff5590ac856437f3aac1833b54d031e844798",
+              "bytes": 69990
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "plannerwin",
+      "run_id": 46486613796,
+      "ci_sha": "574e7579b944c3ebe06bb69a5dcab8f0cd1591b5",
+      "branch": "ci-run-windows-xinelo-plannerwin-574e757",
+      "source_sha": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+      "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46486613796",
+      "ci_identity": {
+        "parent_sha": [
+          "9cbc959a8447f8a71db23e84c463a44a6b93dc6d"
+        ],
+        "changed_files": [
+          ".ci-run.json"
+        ],
+        "only_request_diff": true
+      },
+      "request": {
+        "package": "script",
+        "directory": "packages/script",
+        "runner": "bun",
+        "args": [
+          "./test/test-plan.test.ts",
+          "--timeout",
+          "5000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 142087768174,
+          "name": "test (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46486613796/job/142087768174"
+        },
+        {
+          "id": 142091749152,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46486613796/job/142091749152"
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "conclusion": "success",
+        "test_result": "success",
+        "run_attempt": 1,
+        "platforms": [
+          {
+            "os": "windows",
+            "job_id": 142087768174,
+            "passed": 28,
+            "failed": 0,
+            "skipped": 0,
+            "total": 28,
+            "files": 1,
+            "duration_seconds": 0.37,
+            "log": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-logs/corrective-plannerwin.log",
+              "sha256": "fc0cbccfa5a863a9b03845e5da163fdd4e550cdd09a94b9f30d7d7dd3e0867d3",
+              "bytes": 185994
+            }
+          }
+        ]
+      },
+      "artifacts": []
+    },
+    {
+      "key": "e2e_wip",
+      "run_id": 46485553622,
+      "ci_sha": "da064107ee0b07c3a168864d1cb83d5af8fe3ecd",
+      "branch": "ci-run-linux-xinelo-e2ewip-da06410",
+      "source_sha": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+      "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485553622",
+      "monitor_owner": "/root/recover_local",
+      "ci_identity": {
+        "productCommit": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+        "productTree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+        "ciCommit": "da064107ee0b07c3a168864d1cb83d5af8fe3ecd",
+        "ciTree": "939e9a1b38acddfc206ad2521379aac816344825",
+        "ciParents": [
+          "8209c46eaf0eba68b0c8d6a176414686a77d56b4"
+        ],
+        "ciDiffOnly": [
+          {
+            "path": ".ci-run.json",
+            "status": "added",
+            "blob": "91dd6fd6512dc9793c6d8b68a507f1d605020323"
+          }
+        ],
+        "ahead": 1,
+        "behind": 0,
+        "proof": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-wip/api-evidence.json",
+          "bytes": 43253,
+          "sha256": "2bedc2631f9e617b05fddcfac119efeb8538a1b5d5940e354fa3303e91da07cb"
+        }
+      },
+      "request": {
+        "request": {
+          "package": "app",
+          "directory": "packages/app-shell",
+          "runner": "playwright",
+          "args": [
+            "e2e/regression/orchestra-accessibility.spec.ts",
+            "e2e/orchestra/visual-finish.spec.ts"
+          ],
+          "env": {
+            "ORCHESTRA_CHANNEL": "prod"
+          },
+          "config": "e2e/playwright.production.config.ts"
+        },
+        "platform": "linux",
+        "arch": "x64",
+        "sha": "da064107ee0b07c3a168864d1cb83d5af8fe3ecd"
+      },
+      "jobs": [
+        {
+          "id": 142084034254,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485553622/job/142084034254"
+        },
+        {
+          "id": 142087408848,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485553622/job/142087408848"
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1,
+        "passed": 39,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "total": 39,
+        "retries": 0,
+        "attempts": 39,
+        "workers": 1,
+        "per_file": {
+          "orchestra/visual-finish.spec.ts": {
+            "expected": 27
+          },
+          "regression/orchestra-accessibility.spec.ts": {
+            "expected": 12
+          }
+        },
+        "artifact": {
+          "id": 15410980169,
+          "name": "playwright-ubuntu-24.04-1",
+          "createdAt": "2026-11-30T18:38:25Z",
+          "expiresAt": "2026-12-07T18:38:22Z",
+          "githubDigest": "sha256:a423513946cf527cb3698adb39d03a0d2631bf753c9efc1d4712ed9f7e6bb2e9",
+          "archive": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-wip/e2e-wip-46485553622.zip",
+            "bytes": 44537480,
+            "sha256": "a423513946cf527cb3698adb39d03a0d2631bf753c9efc1d4712ed9f7e6bb2e9"
+          },
+          "githubDigestVerified": true,
+          "zipEntries": 79,
+          "safeExtraction": "All names checked for absolute paths, parent traversal, Windows drive paths, backslashes and symlink entries; bounded entry and expanded-byte counts before extraction.",
+          "manifest": {
+            "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/e2e-wip/extracted-file-manifest.json",
+            "bytes": 22629,
+            "sha256": "18d4145b218b13bca17788117c11ed4223f6c8ba2119e46915b282e9caf8cf00"
+          }
+        },
+        "external_receipt": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/focused-e2e-wip-qualification.json",
+          "sha256": "00b65f8e996740ceb30a4f0fa365c4a50288fe458d6799bcbe307605c1a2be90",
+          "bytes": 190761
+        }
+      }
+    },
+    {
+      "key": "maestro1",
+      "run_id": 46485560723,
+      "ci_sha": "f6ee635c7e450b5b9a1821566661fa5f0d605c1f",
+      "ci_tree": "61847e31cc636e10c5c7adde8bb5dc158e63a7a9",
+      "branch": "ci-run-windows-xinelo-maestro1-f6ee635",
+      "source_sha": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+      "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485560723",
+      "monitor_owner": "/root/recover_structure",
+      "ci_identity": {
+        "ci_parents": [
+          "8209c46eaf0eba68b0c8d6a176414686a77d56b4"
+        ],
+        "ci_changed_paths": [
+          ".ci-run.json"
+        ],
+        "request_only_delta": true,
+        "checkout_sha_observed_in_log": "f6ee635c7e450b5b9a1821566661fa5f0d605c1f"
+      },
+      "request": {
+        "package": "maestro",
+        "directory": "modules/maestro/coordination",
+        "runner": "bun",
+        "args": [
+          "./test/v2-reservation-currency.test.ts",
+          "--timeout",
+          "30000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 142084055606,
+          "name": "test (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485560723/job/142084055606"
+        },
+        {
+          "id": 142089612633,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485560723/job/142089612633"
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1,
+        "platforms": [
+          {
+            "os": "windows",
+            "job_id": 142084055606,
+            "passed": 27,
+            "failed": 0,
+            "skipped": 0,
+            "total": 27,
+            "files": 1,
+            "assertions": 165,
+            "duration_seconds": 210.13,
+            "omni": {
+              "scope": "declared",
+              "declared_tests": 27,
+              "file": "test/v2-reservation-currency.test.ts",
+              "spawns": 5119,
+              "delegated": 0,
+              "nonce_matches_announcement": true,
+              "verdict_line": "omni positive control [9995007f73598cc38448d2f55e0f1497]: pass (declared: 27 test(s) in test/v2-reservation-currency.test.ts); 5119 omni spawn(s), 0 delegated."
+            },
+            "log": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-job-142084055606.log",
+              "bytes": 71711,
+              "sha256": "7b8ec2439f9e5bb70723ee79a1b3036a15b211f67c12a392fcd65a55a1074651"
+            }
+          }
+        ],
+        "limits": [
+          "Focused test-ci job retains existing 45-minute workflow budget; the unchanged full gate still has 10-minute job and 8-minute unit-step budgets.",
+          "Same 30,000-ms Bun default timeout; explicit per-case source timeouts unchanged.",
+          "No rerun requested and no source, budget, retry, skip or assertion edits made for these Maestro executions."
+        ],
+        "external_receipt": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-qualification.json",
+          "sha256": "30eba13c9f3e369a18ae6063f4bdf01d19d87801b16bfecc10ed3709a52b99cc",
+          "bytes": 46930
+        }
+      }
+    },
+    {
+      "key": "maestro2",
+      "run_id": 46485569666,
+      "ci_sha": "e964ac2c5258f2106a058ccf2cf5fc8703357f96",
+      "ci_tree": "d1ef05746d9d9815bfeab7a4c1390a55280fbd73",
+      "branch": "ci-run-windows-xinelo-maestro2-e964ac2",
+      "source_sha": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+      "product_tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485569666",
+      "monitor_owner": "/root/recover_structure",
+      "ci_identity": {
+        "ci_parents": [
+          "8209c46eaf0eba68b0c8d6a176414686a77d56b4"
+        ],
+        "ci_changed_paths": [
+          ".ci-run.json"
+        ],
+        "request_only_delta": true,
+        "checkout_sha_observed_in_log": "e964ac2c5258f2106a058ccf2cf5fc8703357f96"
+      },
+      "request": {
+        "package": "maestro",
+        "directory": "modules/maestro/coordination",
+        "runner": "bun",
+        "args": [
+          "./test/lucy-fix-review-evidence.test.ts",
+          "--timeout",
+          "30000"
+        ],
+        "env": {}
+      },
+      "jobs": [
+        {
+          "id": 142084087830,
+          "name": "test (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485569666/job/142084087830"
+        },
+        {
+          "id": 142090565082,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46485569666/job/142090565082"
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "conclusion": "success",
+        "run_attempt": 1,
+        "platforms": [
+          {
+            "os": "windows",
+            "job_id": 142084087830,
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "total": 6,
+            "files": 1,
+            "assertions": 6657,
+            "duration_seconds": 235.39,
+            "omni": {
+              "scope": "declared",
+              "declared_tests": 6,
+              "file": "test/lucy-fix-review-evidence.test.ts",
+              "spawns": 2592,
+              "delegated": 0,
+              "nonce_matches_announcement": true,
+              "verdict_line": "omni positive control [3a546bf89152f102fd24d785302bed95]: pass (declared: 6 test(s) in test/lucy-fix-review-evidence.test.ts); 2592 omni spawn(s), 0 delegated."
+            },
+            "log": {
+              "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-job-142084087830.log",
+              "bytes": 75368,
+              "sha256": "3543c0f539d33ace4cbf2f0795d7c1c5a32d9818c810322a0a8282923253e884"
+            }
+          }
+        ],
+        "limits": [
+          "Focused test-ci job retains existing 45-minute workflow budget; the unchanged full gate still has 10-minute job and 8-minute unit-step budgets.",
+          "Same 30,000-ms Bun default timeout; explicit per-case source timeouts unchanged.",
+          "No rerun requested and no source, budget, retry, skip or assertion edits made for these Maestro executions."
+        ],
+        "external_receipt": {
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/maestro-corrective-qualification.json",
+          "sha256": "30eba13c9f3e369a18ae6063f4bdf01d19d87801b16bfecc10ed3709a52b99cc",
+          "bytes": 46930
+        }
+      }
+    }
+  ],
+  "products": [
+    {
+      "sha": "d64dea3329b8dc692b91d8ec2964d6feb4e4acac",
+      "tree": "2b3e6f529d35c1175b2d02db3fba6642e70740dd"
+    },
+    {
+      "sha": "c4e1ffc11206ce9d8255e12549faecb4cb2a817f",
+      "tree": "ec857f83736d2c0a80818b161f58ccb052fd81f7"
+    },
+    {
+      "sha": "3356c0918aa72c75697ea84e9b96d5ba1b63e8a7",
+      "tree": "a24ab13e8bdc1e01424deb2d149a7f63059e5310"
+    },
+    {
+      "sha": "414b48132710ab3e18f3acdaad20746963864ef5",
+      "tree": "4466798802cbba82d54e5a23acb8ff42a2efb79c"
+    },
+    {
+      "sha": "9cbc959a8447f8a71db23e84c463a44a6b93dc6d",
+      "tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+      "parents": [
+        "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+        "b93b5163afa98296b3682cbdac7159d5cd2df70c"
+      ]
+    },
+    {
+      "sha": "8209c46eaf0eba68b0c8d6a176414686a77d56b4",
+      "tree": "577470987b834fe71fcc743cb0dffdd9a02def14",
+      "verification": "Independent Playwright and Maestro monitor receipts, linked below."
+    }
+  ],
+  "counts_limit": "Counts are reported per run and platform, not as a unique-test aggregate; focused scopes overlap (for example activity-spawner also occurs in core11).",
+  "full_qualification_receipt": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-qualification.json",
+  "full_qualification_receipt_sha256": "13827a5a7ee98dbce16e22fb2ea48391451561f6fa0486b4b468165b4c4a2ca3",
+  "maestro_full_budget_limit": "Both exact-file Windows focused requests passed at unchanged per-test timeouts with all cases executed once and valid Omni controls. This qualifies these focused executions, not feasibility or completion of the full10minute-job/8minute-step gate.",
+  "phase": "completed_scoped_history",
+  "pending_runs": [],
+  "outcome_counts": {
+    "success": 9,
+    "failure": 1
+  },
+  "raw_api_evidence": {
+    "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/full-test-corrective-api.json",
+    "sha256": "effdd3f84d11ef5fd4dbc398ca98b5da05dc049bed506845e12ed96a85970e20",
+    "bytes": 236360
+  }
+}

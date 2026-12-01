@@ -113,13 +113,13 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
   box-shadow: var(--mx-pop-shadow);
 }
 .inbox-button.primary {
-  background: var(--inbox-face), var(--mx-primary);
+  background: var(--mx-primary);
   border-color: var(--mx-primary);
   color: var(--mx-primary-text);
   box-shadow: var(--inbox-card-shadow);
 }
 .inbox-button.primary:hover {
-  filter: brightness(1.08);
+  border-color: var(--mx-blue);
 }
 .inbox-button [data-component="icon"] {
   color: inherit;
@@ -744,10 +744,11 @@ html[data-color-scheme="light"] :is(.inbox-page, .inbox-dialog) {
 }
 .inbox-composer textarea {
   display: block;
-  inline-size: 100%;
+  inline-size: calc(100% - 16px);
+  margin: 8px 8px 0;
   min-block-size: 160px;
   max-block-size: 320px;
-  padding: 14px 18px;
+  padding: 10px;
   resize: vertical;
   border: 0;
   border-radius: var(--orchestra-radius-sm);

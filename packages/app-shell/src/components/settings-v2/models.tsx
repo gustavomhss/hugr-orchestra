@@ -11,8 +11,8 @@ import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useModels } from "@/context/models"
 import { useServerSDK } from "@/context/server-sdk"
-import { useServerSync } from "@/context/server-sync"
-import { popularProviders } from "@/hooks/use-providers"
+import { popularProviders, useProviders } from "@/hooks/use-providers"
+import { ModelCatalogError } from "./model-catalog-error"
 import { Persist, persisted } from "@/utils/persist"
 import { createDefaultModelController } from "./default-model"
 import { SettingsListV2 } from "./parts/list"
@@ -30,12 +30,9 @@ export const SettingsModelsV2: Component<{
   const language = useLanguage()
   const models = useModels()
   const serverSdk = useServerSDK()
-  const serverSync = useServerSync()
+  const providers = useProviders(props.directory)
   const defaults = createDefaultModelController(props.directory)
-  const providersReady = () => {
-    const directory = props.directory()
-    return directory ? serverSync().child(directory)[0].provider_ready : serverSync().ready
-  }
+  const providersReady = providers.ready
   const [store, setStore] = persisted(
     Persist.serverGlobal(serverSdk().scope, "settings-v2.models.providers"),
     createStore({ collapsed: {} as Record<string, boolean> }),
@@ -95,6 +92,7 @@ export const SettingsModelsV2: Component<{
       </div>
 
       <div class="settings-v2-tab-body settings-v2-models">
+        <ModelCatalogError providers={providers} />
         <Show
           when={!list.grouped.loading}
           fallback={
@@ -107,6 +105,7 @@ export const SettingsModelsV2: Component<{
           <Show
             when={list.flat().length > 0}
             fallback={
+              <Show when={!providers.failed()}>
               <div class="settings-v2-models-status">
                 <Show
                   when={list.filter() || !providersReady()}
@@ -127,6 +126,7 @@ export const SettingsModelsV2: Component<{
                   </Show>
                 </Show>
               </div>
+              </Show>
             }
           >
             <For each={list.grouped.latest}>

@@ -245,7 +245,7 @@ export function ProviderList(props: {
             </p>
           </div>
           <ClaudeModeSection />
-          <Show when={!cards().length && state.search.trim()}>
+          <Show when={!cards().length && !popular().length && state.search.trim()}>
             <div class="mx-empty" role="status">
               {language.t("orchestra.providers.noMatches")}
             </div>
@@ -309,7 +309,7 @@ export function ProviderList(props: {
               each={popular()}
               fallback={
                 <div class="mx-row">
-                  <small>{language.t("orchestra.providers.popular.empty")}</small>
+                  <small>{language.t(state.search.trim() ? "orchestra.providers.popular.noMatches" : "orchestra.providers.popular.empty")}</small>
                 </div>
               }
             >

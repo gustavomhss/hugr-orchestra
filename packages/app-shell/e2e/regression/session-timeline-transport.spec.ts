@@ -70,7 +70,11 @@ test("delivers server heartbeat without mutating the timeline", async ({ page })
     messages: [userMessage(), assistantMessage([textPart("prt_transport_steady", "steady")])],
   })
   await timeline.waitForPart(steadyID)
-  const before = await stableTimelineRows(page)
+  // Visibility can precede async Markdown parsing. Capture the rendered paragraph, not its plain-text fallback.
+  await expect(
+    page.locator(`[data-timeline-part-id="${steadyID}"] [data-component="markdown"] p`),
+  ).toHaveText("steady")
+  const before = await timelineRows(page)
 
   await timeline.transport.writeRaw(": heartbeat\n\n")
   await timeline.send(partUpdated(shell(sentinelID, "completed", "heartbeat processed")))
@@ -135,23 +139,6 @@ test("passes through non-event fetches", async ({ page }) => {
   expect(health).toEqual({ healthy: true, pid: expect.any(Number), version: expect.any(String) })
   await expect.poll(async () => (await timeline.transport.connections()).length).toBe(1)
 })
-
-async function stableTimelineRows(page: Page) {
-  let previous: Awaited<ReturnType<typeof timelineRows>> | undefined
-  let stable = 0
-  await expect
-    .poll(
-      async () => {
-        const next = await timelineRows(page)
-        stable = JSON.stringify(next) === JSON.stringify(previous) ? stable + 1 : 0
-        previous = next
-        return stable
-      },
-      { intervals: [50, 50, 100] },
-    )
-    .toBeGreaterThanOrEqual(2)
-  return previous!
-}
 
 function timelineRows(page: Page) {
   return page.locator("[data-timeline-key]").evaluateAll((elements) =>

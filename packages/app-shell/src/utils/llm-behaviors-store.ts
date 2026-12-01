@@ -1,10 +1,9 @@
-import { createRoot, createSignal } from "solid-js"
+import { createRoot } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { Platform } from "@/context/platform"
 import { pathKey } from "./path-key"
-import { Persist, persisted } from "./persist"
+import { Persist } from "./persist"
 import type { ServerScope } from "./server-scope"
-import { settleBehaviorRead } from "./behavior-read"
 import {
   defaultBehaviorState,
   sanitizeBehaviorState,
@@ -24,57 +23,76 @@ export function llmBehaviors(platform: Platform, scope: ServerScope, directory: 
 }
 
 function open(platform: Platform, scope: ServerScope, directory: string) {
-  const [failed, setFailed] = createSignal(false)
-  const [state, setState, init] = persisted(
-    { ...Persist.serverWorkspace(scope, directory, "orchestra-llm-behaviors"), migrate: sanitizeBehaviorState },
-    createStore(defaultBehaviorState()),
-    reporting(platform, (error) => {
-      console.error(error)
-      setFailed(true)
-    }),
-  )
-  const [loading, setLoading] = createSignal(init instanceof Promise)
-  void Promise.resolve(init).then(
-    () => setLoading(false),
-    (error: unknown) => {
-      console.error(error)
-      setFailed(true)
-      setLoading(false)
-    },
-  )
-  return {
-    loading,
-    failed,
-    behaviors: () => state.behaviors,
-    update: (next: LlmBehavior[]) => setState("behaviors", next),
+  const target = Persist.serverWorkspace(scope, directory, "orchestra-llm-behaviors")
+  const [state, setState] = createStore({ ...defaultBehaviorState(), loading: true, failed: false, pending: false })
+  // Editing this catalog requires an acknowledged read and write. General preference persistence can fall
+  // back to memory when browser storage is unavailable; that is not a saved plugin catalog.
+  const storage = (name = target.storage) => {
+    if (platform.platform === "desktop" && platform.storage) return platform.storage(name)
+    const key = (item: string) => (name ? `${name}:${item}` : item)
+    return {
+      getItem: (item: string) => localStorage.getItem(key(item)),
+      setItem: (item: string, value: string) => localStorage.setItem(key(item), value),
+      removeItem: (item: string) => localStorage.removeItem(key(item)),
+    }
   }
-}
-
-// A missing store is not a failure. A failed read is reported and is not a confirmed empty store.
-function reporting(platform: Platform, report: (error: unknown) => void): Platform {
-  const storage = platform.storage
-  if (!storage) return platform
+  const current = storage()
+  const parse = (raw: string) => {
+    const value: unknown = JSON.parse(raw)
+    if (!value || typeof value !== "object" || !("behaviors" in value) || !Array.isArray(value.behaviors)) {
+      throw new Error("Invalid saved plugin catalog")
+    }
+    const next = sanitizeBehaviorState(value)
+    if (next.behaviors.length !== value.behaviors.length) throw new Error("Invalid saved plugin behavior")
+    return next
+  }
+  const read = async () => {
+    const raw = await current.getItem(target.key)
+    if (raw != null) return parse(raw)
+    // Keep path normalization migration, but only after a successful current read. Preserve the original
+    // if reading, validating or saving the migrated catalog fails.
+    for (const name of target.legacyStorageNames ?? []) {
+      const legacy = storage(name)
+      const saved = await legacy.getItem(target.key)
+      if (saved == null) continue
+      const next = parse(saved)
+      await current.setItem(target.key, JSON.stringify(next))
+      await legacy.removeItem(target.key)
+      return next
+    }
+    return defaultBehaviorState()
+  }
+  const load = async () => {
+    setState({ loading: true, failed: false })
+    try {
+      const next = await read()
+      setState("behaviors", next.behaviors)
+    } catch (error) {
+      console.error("failed to read plugin catalog", error)
+      setState("failed", true)
+    } finally {
+      setState("loading", false)
+    }
+  }
+  void load()
   return {
-    ...platform,
-    storage: (name) => {
-      const store = storage(name)
-      return {
-        getItem: (key: string) => {
-          let value: string | null | undefined
-          return settleBehaviorRead({
-            read: Promise.resolve().then(() => store.getItem(key)),
-            current: () => true,
-            apply: (next) => {
-              value = next
-            },
-            report,
-          }).then((ok) => {
-            if (!ok) return null
-            return value ?? null
-          })
-        },
-        setItem: (key: string, value: string) => Promise.resolve(store.setItem(key, value)),
-        removeItem: (key: string) => Promise.resolve(store.removeItem(key)).then(() => {}),
+    loading: () => state.loading,
+    failed: () => state.failed,
+    pending: () => state.pending,
+    behaviors: () => state.behaviors,
+    retry: () => {
+      if (state.loading || state.pending) return
+      return load()
+    },
+    update: async (next: LlmBehavior[]) => {
+      if (state.loading || state.failed || state.pending) throw new Error("Plugin catalog is not ready to save")
+      setState("pending", true)
+      try {
+        await current.setItem(target.key, JSON.stringify({ behaviors: next }))
+        // The server sync sees only acknowledged values, never a change that failed to save.
+        setState("behaviors", next)
+      } finally {
+        setState("pending", false)
       }
     },
   }

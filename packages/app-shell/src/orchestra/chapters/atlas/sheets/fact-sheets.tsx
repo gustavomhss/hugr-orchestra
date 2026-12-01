@@ -41,7 +41,10 @@ function useFactWrite() {
         return false
       }
       const outcome = await writeFact(atlas.controller, input)
-      if (!outcome) return false
+      if (!outcome) {
+        setError(atlas.controller.state.error ?? language.t("common.requestFailed"))
+        return false
+      }
       if (!outcome.ok) {
         setError(language.t("orchestra.atlas.sheets.refused", { reason: words.refusal(outcome.reason) }))
         return false
@@ -81,7 +84,9 @@ export function RatifySheet(props: AtlasSheetProps<"ratify">) {
                 if (!saved) return
                 props.onClose()
                 atlas.toast(
-                  language.t(form.tier === "T0" ? "orchestra.atlas.sheets.ratify.core" : "orchestra.atlas.sheets.ratify.done"),
+                  language.t(
+                    form.tier === "T0" ? "orchestra.atlas.sheets.ratify.core" : "orchestra.atlas.sheets.ratify.done",
+                  ),
                   "shield",
                 )
               }}
@@ -129,7 +134,9 @@ export function EditSheet(props: AtlasSheetProps<"edit">) {
         return (
           <AtDialog
             title={language.t(drifted() ? "orchestra.atlas.sheets.edit.rewrite" : "orchestra.atlas.sheets.edit.title")}
-            text={language.t(drifted() ? "orchestra.atlas.sheets.edit.rewrite.text" : "orchestra.atlas.sheets.edit.text")}
+            text={language.t(
+              drifted() ? "orchestra.atlas.sheets.edit.rewrite.text" : "orchestra.atlas.sheets.edit.text",
+            )}
             error={write.error()}
             onClose={props.onClose}
             footer={
@@ -140,7 +147,8 @@ export function EditSheet(props: AtlasSheetProps<"edit">) {
                 onCancel={props.onClose}
                 onConfirm={async () => {
                   const claim = form.text.trim()
-                  if (claim === fact().claim) return atlas.toast(language.t("orchestra.atlas.sheets.nothingChanged"), "info")
+                  if (claim === fact().claim)
+                    return atlas.toast(language.t("orchestra.atlas.sheets.nothingChanged"), "info")
                   // The rewrite keeps the fact's own tier and group, so a ratified fact is not lowered to a hint.
                   const saved = await write.send(model(), {
                     anchor: anchorOf(fact()),
@@ -162,7 +170,9 @@ export function EditSheet(props: AtlasSheetProps<"edit">) {
               <textarea rows={4} value={form.text} onInput={(event) => setForm("text", event.currentTarget.value)} />
             </label>
             <WritingAs core={fact().tier === "T0"} token={form.token} onToken={(token) => setForm("token", token)} />
-            <ChecksStrip checks={model().checks(fact(), { regrounds: true, tier: tierOf(fact()), token: form.token })} />
+            <ChecksStrip
+              checks={model().checks(fact(), { regrounds: true, tier: tierOf(fact()), token: form.token })}
+            />
             <p class="mx-note">{language.t("orchestra.atlas.sheets.edit.note")}</p>
             <LockedNote />
           </AtDialog>
@@ -193,7 +203,12 @@ export function ClassifySheet(props: AtlasSheetProps<"classify">) {
               onConfirm={async () => {
                 if (!form.slot) return atlas.toast(language.t("orchestra.atlas.sheets.classify.pick"), "info")
                 const slot = form.slot
-                const saved = await write.send(model(), { anchor: anchorOf(fact()), slot, claim: fact().claim, token: form.token })
+                const saved = await write.send(model(), {
+                  anchor: anchorOf(fact()),
+                  slot,
+                  claim: fact().claim,
+                  token: form.token,
+                })
                 if (!saved) return
                 props.onClose()
                 atlas.toast(language.t("orchestra.atlas.sheets.classify.saved", { slot }), "fact")
@@ -245,7 +260,10 @@ export function LinkSheet(props: AtlasSheetProps<"link">) {
   return (
     <WithFact factKey={props.sheet.key}>
       {(model, fact) => {
-        const others = () => model().live().filter((y) => y.key !== fact().key)
+        const others = () =>
+          model()
+            .live()
+            .filter((y) => y.key !== fact().key)
         const confirm = async () => {
           const text = form.other.trim()
           const other = others().find((y) => y.key === text || y.claim === text)
@@ -267,14 +285,14 @@ export function LinkSheet(props: AtlasSheetProps<"link">) {
           <AtDialog
             title={language.t("orchestra.atlas.sheets.link.title")}
             text={fact().claim}
-            error={error()}
+            error={error() || atlas.controller.state.error}
             onClose={props.onClose}
             footer={
               <AtDialogFoot
                 label={language.t("orchestra.atlas.sheets.link.confirm")}
                 disabled={atlas.controller.state.pending.length > 0}
                 onCancel={props.onClose}
-                onConfirm={() => void confirm()}
+                onConfirm={confirm}
               />
             }
           >
@@ -299,7 +317,10 @@ export function LinkSheet(props: AtlasSheetProps<"link">) {
                   language.t("orchestra.atlas.sheets.link.tech.command"),
                   <Rich text={language.t("orchestra.atlas.sheets.link.tech.command.value")} />,
                 ],
-                [language.t("orchestra.atlas.sheets.link.tech.needs"), language.t("orchestra.atlas.sheets.link.tech.needs.value")],
+                [
+                  language.t("orchestra.atlas.sheets.link.tech.needs"),
+                  language.t("orchestra.atlas.sheets.link.tech.needs.value"),
+                ],
               ]}
             />
           </AtDialog>
@@ -315,7 +336,16 @@ export function AddFactSheet(props: AtlasSheetProps<"add-fact">) {
   const write = useFactWrite()
   const files = () => {
     const model = atlas.model()
-    return model ? [...new Set(model.live().filter(model.under(props.sheet.path)).map((x) => x.file))].sort() : []
+    return model
+      ? [
+          ...new Set(
+            model
+              .live()
+              .filter(model.under(props.sheet.path))
+              .map((x) => x.file),
+          ),
+        ].sort()
+      : []
   }
   const [form, setForm] = createStore({ anchor: files()[0] ?? props.sheet.path, slot: "contract", text: "", token: "" })
   return (
@@ -334,7 +364,12 @@ export function AddFactSheet(props: AtlasSheetProps<"add-fact">) {
               onConfirm={async () => {
                 const claim = form.text.trim()
                 if (!claim) return atlas.toast(language.t("orchestra.atlas.sheets.add.empty"), "info")
-                const saved = await write.send(model(), { anchor: form.anchor, slot: form.slot, claim, token: form.token })
+                const saved = await write.send(model(), {
+                  anchor: form.anchor,
+                  slot: form.slot,
+                  claim,
+                  token: form.token,
+                })
                 if (!saved) return
                 props.onClose()
                 atlas.toast(language.t("orchestra.atlas.sheets.add.done"), "fact")
@@ -389,7 +424,9 @@ export function AddFactSheet(props: AtlasSheetProps<"add-fact">) {
             <Help text={language.t("orchestra.atlas.sheets.add.creates.help")} />
           </div>
           <WritingAs token={form.token} onToken={(token) => setForm("token", token)} />
-          <ChecksStrip checks={model().checks(draftOf(form.anchor), { regrounds: true, draft: true, token: form.token })} />
+          <ChecksStrip
+            checks={model().checks(draftOf(form.anchor), { regrounds: true, draft: true, token: form.token })}
+          />
           <LockedNote />
           <Tech
             rows={[
@@ -399,9 +436,16 @@ export function AddFactSheet(props: AtlasSheetProps<"add-fact">) {
               ],
               [
                 language.t("orchestra.atlas.sheets.add.tech.group"),
-                <Rich text={language.t("orchestra.atlas.sheets.add.tech.group.value", { group: props.sheet.path.split("/")[0] })} />,
+                <Rich
+                  text={language.t("orchestra.atlas.sheets.add.tech.group.value", {
+                    group: props.sheet.path.split("/")[0],
+                  })}
+                />,
               ],
-              [language.t("orchestra.atlas.sheets.add.tech.anchors"), language.t("orchestra.atlas.sheets.add.tech.anchors.value")],
+              [
+                language.t("orchestra.atlas.sheets.add.tech.anchors"),
+                language.t("orchestra.atlas.sheets.add.tech.anchors.value"),
+              ],
             ]}
           />
         </AtDialog>

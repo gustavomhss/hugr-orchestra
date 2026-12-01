@@ -1,5 +1,16 @@
 import { Navigate, useParams } from "@solidjs/router"
-import { createMemo, lazy, Show, Suspense, type Component, type ParentProps } from "solid-js"
+import {
+  createMemo,
+  createSignal,
+  ErrorBoundary,
+  lazy,
+  onCleanup,
+  onMount,
+  Show,
+  Suspense,
+  type Component,
+  type ParentProps,
+} from "solid-js"
 import { Dynamic } from "solid-js/web"
 import { useGlobal } from "@/context/global"
 import { useLanguage } from "@/context/language"
@@ -17,32 +28,85 @@ export type ChapterPageProps = { server: ServerConnection.Any; directory: string
 // Lazy pages carry `preload`, so the sidebar can fetch a chapter's chunk before it is opened.
 type ChapterPage = Component<ChapterPageProps> & { preload?: () => Promise<unknown> }
 
+export function chapterPage(load: () => Promise<{ default: Component<ChapterPageProps> }>): ChapterPage {
+  const initial = lazy(load)
+  const Page: Component<ChapterPageProps> = (props) => {
+    const language = useLanguage()
+    const [page, setPage] = createSignal(initial)
+    const [retried, setRetried] = createSignal(false)
+    return (
+      <ErrorBoundary
+        fallback={(_error, reset) => (
+          <div class="mx-empty" data-slot="orchestra-chapter-error">
+            <p role="alert">{language.t("orchestra.chapter.failed")}</p>
+            <button
+              type="button"
+              class="mx-btn primary"
+              onClick={() => {
+                setPage(() => lazy(load))
+                setRetried(true)
+                reset()
+              }}
+            >
+              {language.t("orchestra.chapter.retry")}
+            </button>
+            <Show when={retried()}>
+              <button type="button" class="mx-btn" onClick={() => window.location.reload()}>
+                {language.t("orchestra.chapter.reload")}
+              </button>
+            </Show>
+          </div>
+        )}
+      >
+        <Dynamic component={page()} {...props} />
+      </ErrorBoundary>
+    )
+  }
+  return Object.assign(Page, { preload: initial.preload })
+}
+
+export function ChapterLoading(props: { chapter: string }) {
+  const language = useLanguage()
+  const [visible, setVisible] = createSignal(false)
+  onMount(() => {
+    const timer = setTimeout(() => setVisible(true), 400)
+    onCleanup(() => clearTimeout(timer))
+  })
+  return (
+    <div class="flex-1" data-slot="orchestra-chapter-loading" data-chapter={props.chapter}>
+      <p role="status" class="mx-empty">
+        {visible() ? language.t("orchestra.chapter.loading") : ""}
+      </p>
+    </div>
+  )
+}
+
 // Implemented chapters register their page here (lazy). Navigation opens a page only for
 // registered chapters.
 export const chapterPages: Partial<Record<string, ChapterPage>> = {
-  inbox: lazy(() => import("./chapters/inbox/inbox")),
-  "flight-engineer": lazy(() => import("./chapters/flight-engineer/flight-engineer")),
-  lean: lazy(() => import("./chapters/lean")),
-  mcp: lazy(() => import("./chapters/mcp")),
-  skills: lazy(() => import("./chapters/skills")),
-  cicd: lazy(() => import("./chapters/actions")),
-  actions: lazy(() => import("./chapters/actions")),
-  env: lazy(() => import("./chapters/env")),
-  agents: lazy(() => import("./chapters/agents")),
-  workspaces: lazy(() => import("./chapters/workspaces")),
-  dock: lazy(() => import("./chapters/dock")),
-  plugins: lazy(() => import("./chapters/plugins")),
-  providers: lazy(() => import("./chapters/providers")),
-  integrations: lazy(() => import("./chapters/integrations")),
-  shortcuts: lazy(() => import("./chapters/shortcuts")),
-  schedule: lazy(() => import("./chapters/schedule")),
-  settings: lazy(() => import("./chapters/settings")),
-  workflows: lazy(() => import("./chapters/workflows")),
-  hooks: lazy(() => import("./chapters/hooks")),
-  atlas: lazy(() => import("./chapters/atlas/atlas")),
-  activity: lazy(() => import("./chapters/activity/page")),
-  "rag-studio": lazy(() => import("./chapters/rag-studio/page")),
-  board: lazy(() => import("./chapters/board/board")),
+  inbox: chapterPage(() => import("./chapters/inbox/inbox")),
+  "flight-engineer": chapterPage(() => import("./chapters/flight-engineer/flight-engineer")),
+  lean: chapterPage(() => import("./chapters/lean")),
+  mcp: chapterPage(() => import("./chapters/mcp")),
+  skills: chapterPage(() => import("./chapters/skills")),
+  cicd: chapterPage(() => import("./chapters/actions")),
+  actions: chapterPage(() => import("./chapters/actions")),
+  env: chapterPage(() => import("./chapters/env")),
+  agents: chapterPage(() => import("./chapters/agents")),
+  workspaces: chapterPage(() => import("./chapters/workspaces")),
+  dock: chapterPage(() => import("./chapters/dock")),
+  plugins: chapterPage(() => import("./chapters/plugins")),
+  providers: chapterPage(() => import("./chapters/providers")),
+  integrations: chapterPage(() => import("./chapters/integrations")),
+  shortcuts: chapterPage(() => import("./chapters/shortcuts")),
+  schedule: chapterPage(() => import("./chapters/schedule")),
+  settings: chapterPage(() => import("./chapters/settings")),
+  workflows: chapterPage(() => import("./chapters/workflows")),
+  hooks: chapterPage(() => import("./chapters/hooks")),
+  atlas: chapterPage(() => import("./chapters/atlas/atlas")),
+  activity: chapterPage(() => import("./chapters/activity/page")),
+  "rag-studio": chapterPage(() => import("./chapters/rag-studio/page")),
+  board: chapterPage(() => import("./chapters/board/board")),
 }
 
 // These chapters span the whole server, so they render without a project (with an empty directory).
@@ -54,15 +118,11 @@ const ChapterEmpty = lazy(() => import("./chapter-empty"))
 // Each chapter suspends in its own boundary, so a chunk or a pending read inside one chapter leaves the shell and the
 // sidebar usable. The boundary is keyed by chapter: a fresh one shows its fallback at once, while a boundary that
 // already resolved would hold the route transition (and the URL) on the previous chapter until the new one is ready.
-// The fallback is an empty area, so a fast chapter does not flash a spinner.
+// Delay the status so fast chapters do not flash, while slow loads still explain the wait.
 function ChapterBoundary(props: ParentProps<{ chapter: string }>) {
   return (
     <Show when={props.chapter} keyed>
-      {(chapter) => (
-        <Suspense fallback={<div class="flex-1" data-slot="orchestra-chapter-loading" data-chapter={chapter} />}>
-          {props.children}
-        </Suspense>
-      )}
+      {(chapter) => <Suspense fallback={<ChapterLoading chapter={chapter} />}>{props.children}</Suspense>}
     </Show>
   )
 }

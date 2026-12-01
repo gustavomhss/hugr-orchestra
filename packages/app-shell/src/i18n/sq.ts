@@ -835,6 +835,15 @@ export const dict = {
   "prompt.loading": "Kërkesa po ngarkohet...",
   "terminal.loading": "Po ngarkohet terminali...",
   "terminal.title": "Terminali",
+  "terminal.input.label": "Hyrja e terminalit",
+  "terminal.input.instructions":
+    "Tab dhe Shift+Tab i dërgohen programit në terminal. Shtypni Ctrl+Shift+F6 për të dalë nga hyrja e terminalit dhe për ta kaluar fokusin te «Lexo daljen».",
+  "terminal.output.read": "Lexo daljen",
+  "terminal.output.title": "Dalja e terminalit",
+  "terminal.output.description":
+    "Një kopje vetëm për lexim e ekranit aktual të terminalit dhe e historikut të disponueshëm të daljes. Rifreskojeni për të përfshirë daljen më të re.",
+  "terminal.output.refresh": "Rifresko daljen",
+  "terminal.output.failed": "Dalja e terminalit nuk mund të lexohej",
   "terminal.title.numbered": "Terminali {{number}}",
   "terminal.close": "Mbyll terminalin",
   "terminal.connectionLost.title": "Lidhja e humbur",

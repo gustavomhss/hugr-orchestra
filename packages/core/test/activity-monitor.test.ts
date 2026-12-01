@@ -15,6 +15,8 @@ describe.skipIf(Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === "off")("activity ob
     })
     Omni.count("spawns")
     const monitor = make()
+    // Two observations of this real child deterministically share a PID, but not a record UUID.
+    const previous = monitor.observe(child, "/path/to/runtime", "")
     const provenance = { sessionID: "ses_recorded", agentID: "backend", tool: "bash", callID: "call-1" }
     const id = monitor.observe(child, "/path/to/runtime", "Recorded session", provenance)
     provenance.sessionID = "ses_changed"
@@ -24,6 +26,10 @@ describe.skipIf(Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === "off")("activity ob
     }
     const first = Schema.decodeUnknownSync(ActivityMonitor.Snapshot)(await monitor.snapshot())
     expect(Object.hasOwn(first, "cpu")).toBe(false)
+    expect(id).not.toBe(previous)
+    expect(first.records.filter((row) => row.pid === child.pid)).toHaveLength(2)
+    expect(first.records.find((row) => row.pid === child.pid)?.recordID).toBe(previous)
+    expect(first.records.find((row) => row.recordID === previous)?.sessionID).toBeUndefined()
     expect(first.records.find((row) => row.recordID === id)?.members).toBeUndefined()
     expect(await monitor.inspect(id)).toBeDefined()
     const snapshot = Schema.decodeUnknownSync(ActivityMonitor.Snapshot)(await monitor.snapshot())

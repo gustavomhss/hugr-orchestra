@@ -209,6 +209,12 @@ export function createChildStoreManager(input: {
             get provider_ready() {
               return instanceQueriesEnabled() && !providerQuery.isLoading
             },
+            get provider_failed() {
+              return instanceQueriesEnabled() && providerQuery.isError
+            },
+            get provider_fetching() {
+              return providerQuery.isFetching
+            },
             get provider() {
               const EMPTY = { all: new Map(), connected: [], default: {} }
               if (providerQuery.isLoading) return EMPTY

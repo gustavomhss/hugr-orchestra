@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "reviewer": "root",
+  "product_head": "6e1e66e6d25fc8d534691284fa42a5e8f13b935b",
+  "product_tree": "f852e3a25350002e19f8601596f41f3ffbb0d869",
+  "ci_head": "a7d19a3852a9bfb4b6abf3eda7bf982250ac2573",
+  "run": 46472602182,
+  "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46472602182",
+  "artifact": {
+    "id": 15405290083,
+    "name": "playwright-ubuntu-24.04-1",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46472602182/artifacts/15405290083",
+    "sha256": "b0874de7ecb447c5bc7aa155532af09899c67169e1980e10ee922da7f622b15b",
+    "download_hash_verified": true
+  },
+  "unique_images_personally_inspected": 13,
+  "images": [
+    {
+      "test_title": "dark: Home paints before activity, then shows exact KPIs, ranks sessions and exports the displayed data",
+      "name": "dark home",
+      "archive_path": "packages/app-shell/e2e/test-results/orchestra-chapter-kpis-dar-38b3c--exports-the-displayed-data-chromium/attachments/dark-home-eb8a42b3a82c9e5298672bd8768c6d6c87df1ae3.png",
+      "exists_in_extracted_artifact": true,
+      "sha256": "8fafa31b278aaf226dab77330ea4081fab83e7433693ec78c3b0bb5cc32a0929",
+      "personally_inspected_by": "root",
+      "inspection": "original PNG displayed at artifact resolution",
+      "result": "PASS within the recorded visual scope"
+    },
+    {
+      "test_title": "light: Home paints before activity, then shows exact KPIs, ranks sessions and exports the displayed data",
+      "name": "light home",
+      "archive_path": "packages/app-shell/e2e/test-results/orchestra-chapter-kpis-lig-9cfc0--exports-the-displayed-data-chromium/attachments/light-home-ab34f6c62ae4e6aa8f3f452ebd948ffb8c6285c8.png",
+      "exists_in_extracted_artifact": true,
+      "sha256": "62549c3c22f693a7d384edf7daf75db561e9b015ac37b2e21c407291d9c941c3",
+      "personally_inspected_by": "root",
+      "inspection": "original PNG displayed at artifact resolution",
+      "result": "PASS within the recorded visual scope"
+    },
+    {
+      "test_title": "Home project action and picker title use the shared finish in dark",
+      "name": "home-primary-dark",
+      "archive_path": "packages/app-shell/e2e/playwright-report/data/87b69972ad7631a304c4ccf097a5f77589ce4e3f.png",
+      "exists_in_extracted_artifact": true,
+      "sha256": "70cecdae36405a927f66ba5899ebbe4bcd0e05020c5188beb65bce804908678e",
+      "personally_inspected_by": "root",
+      "inspection": "original PNG displayed at artifact resolution",
+      "result": "PASS within the recorded visual scope"
+    },
+    {
+      "test_title": "Home project action and picker title use the shared finish in dark",
+      "name": "project-picker-tracking-dark",
+      "archive_path": "packages/app-shell/e2e/playwright-report/data/05a20785a29b58d9636f449952698725f7aaa305.png",
+      "exists_in_extracted_artifact": true,
+      "sha256": "e50bc34373fee3ef654e2bef0b35275b228ef0d2f04454c230820bdc5d490dc0",
+      "personally_inspected_by": "root",
+      "inspection": "original PNG displayed at artifact resolution",
+      "result": "PASS within the recorded visual scope"
+    },
+    {
+      "test_title": "Home project action and picker title use the shared finish in light",
+      "name": "home-primary-light",
+      "archive_path": "packages/app-shell/e2e/playwright-report/data/b78fc4054a60d942a200db189298e6d3c26d2e45.png",
+      "exists_in_extracted_artifact": true,
+      "sha256": "b5cf0a1c50d3abfd1c2741b550e86ba53ac73f12821fd7880351f3839305922f",
+      "personally_inspected_by": "root",
+      "inspection": "original PNG displayed at artifact resolution",
+      "result": "PASS within the recorded visual scope"
+    },
+    {
+      "test_title": "Home project action and picker title use the shared finish in light",
+      "name": "project-picker-tracking-light",
+      "archive_path": "packages/app-shell/e2e/playwright-report/data/6e4f184c988fcff28be7b72b4898d91d8d6445e8.png",
+      "exists_in_extracted_artifact": true,
+      "sha256": "55a57d004e536cf7cce328639be76d95e652ac8e28d2e2787c85c3a4c95ddae5",
+      "personally_inspected_by": "root",
+      "inspection": "original PNG displayed at artifact resolution",
+      "result": "PASS within the recorded visual scope"
+    },
+    {
+      "test_title": "Home project action and picker title use the shared finish in github",
+      "name": "home-primary-github",
+      "archive_path": "packages/app-shell/e2e/playwright-report/data/21f88dd4f506f0d2f0e763e6d23963c8771d2563.png",
+      "exists_in_extracted_artifact": true,
+      "sha256": "62aa4d6816ea42bf7ff1fcefa5aa07aefe9dd8a2475e4be1edbc8375324889b8",
+      "personally_inspected_by": "root",
+      "inspection": "original PNG displayed at artifact resolution",
+      "result": "PASS within the recorded visual scope"
+    },
+    {
+      "test_title": "Home project action and picker title use the shared finish in github",
+      "name": "project-picker-tracking-github",
+      "archive_path": "packages/app-shell/e2e/playwright-report/data/3f86001072ed448d48d36df29482d11791e8a2ac.png",
+      "exists_in_extracted_artifact": true,
+      "sha256": "5863009c6754dba2cc9fb6e763f381f41bdb4a313182e6f310325e4b1108cfe0",
+      "personally_inspected_by": "root",
+      "inspection": "original PNG displayed at artifact resolution",
+      "result": "PASS within the recorded visual scope"
+    },
+    {
+      "test_title": "Home names token rankings and model units in Brazilian Portuguese",
+      "name": "home-br-token-units",
+      "archive_path": "packages/app-shell/e2e/playwright-report/data/151bd5c2fbc8805d0f60d1d3a54f82cf4be1947b.png",
+      "exists_in_extracted_artifact": true,
+      "sha256": "9715f8484922170bddc8b36648624f0f4ef8898a8fe7ec8a0ce4de84419c13e4",
+      "personally_inspected_by": "root",
+      "inspection": "original PNG displayed at artifact resolution",
+      "result": "PASS within the recorded visual scope"
+    },
+    {
+      "test_title": "Home keeps fallback sentence punctuation attached in RTL (populated)",
+      "name": "home-rtl-populated",
+      "archive_path": "packages/app-shell/e2e/playwright-report/data/a516c2d7263ca40ba8c7f8befef211504551f1cd.png",
+      "exists_in_extracted_artifact": true,
+      "sha256": "588d5b8a2a9fe0af6fdb334bee572ecff5c1a12d9f2428a1d47bf8b6d4d6725b",
+      "personally_inspected_by": "root",
+      "inspection": "original PNG displayed at artifact resolution",
+      "result": "PASS within the recorded visual scope"
+    },
+    {
+      "test_title": "Home keeps fallback sentence punctuation attached in RTL (empty)",
+      "name": "home-rtl-empty",
+      "archive_path": "packages/app-shell/e2e/playwright-report/data/13cc57ed169ac0c992ec0a6f06fbe72a69ab3ccb.png",
+      "exists_in_extracted_artifact": true,
+      "sha256": "7b22ed432773896516844641532798d23daf35888b7f0e5223fbae7723216619",
+      "personally_inspected_by": "root",
+      "inspection": "original PNG displayed at artifact resolution",
+      "result": "PASS within the recorded visual scope"
+    },
+    {
+      "test_title": "Agents returned fields, dark scheme",
+      "name": "agents-dark",
+      "archive_path": "packages/app-shell/e2e/test-results/orchestra-chapter-agents-d-d8eeb-ds-show-the-returned-fields-chromium/dark.png",
+      "exists_in_extracted_artifact": true,
+      "sha256": "ed5534605d6dd416152b82a7192cfe2d386ed6fe6cee8d65f7593210d89fbe7c",
+      "personally_inspected_by": "root",
+      "inspection": "original PNG displayed at artifact resolution",
+      "result": "PASS within the recorded visual scope"
+    },
+    {
+      "test_title": "Agents returned fields, light scheme",
+      "name": "agents-light",
+      "archive_path": "packages/app-shell/e2e/test-results/orchestra-chapter-agents-l-eb087-ds-show-the-returned-fields-chromium/light.png",
+      "exists_in_extracted_artifact": true,
+      "sha256": "d5dda7e5878617bcad7b8e230504df47ae8a9bdbb85fef265eb53158dfe6d7c7",
+      "personally_inspected_by": "root",
+      "inspection": "original PNG displayed at artifact resolution",
+      "result": "PASS within the recorded visual scope"
+    }
+  ],
+  "findings": [
+    "Agents in dark/light: card titles, returned fields, counts and actions are legible and aligned in the captured viewport.",
+    "Populated Home/KPIs in dark/light: grid, value units, session/model rankings and bars retain readable labels without observed clipping or overlap.",
+    "Empty Home and project picker in dark/light/GitHub palettes: primary action, title, search and recent-project row remain legible; modal layering and blur separate dialog from background.",
+    "Brazilian Portuguese Home: token-consumption labels and localized numeric units remain readable in the captured layout.",
+    "Populated and empty RTL Home: navigation and content direction mirror as expected, while English fallback sentences and their punctuation remain coherent; this is not a claim of Arabic translation."
+  ],
+  "verdict": "PASS for the thirteen inspected images; no new visible regression identified in these captured states.",
+  "limits": [
+    "Still-image inspection does not prove runtime behavior; scoped behavioral results are recorded separately in recovery-focused-qualification.json.",
+    "No successful Board, terminal or composer-popover screenshot is present in this selected run; their behavior is not visually certified by this receipt.",
+    "The thirteen states do not constitute a visual review of every route, viewport or palette.",
+    "No native macOS VoiceOver, OS IME, physical touch/pen or native font/zoom validation is claimed."
+  ]
+}

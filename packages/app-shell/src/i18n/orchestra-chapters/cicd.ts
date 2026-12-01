@@ -1,8 +1,10 @@
 // Copy owned by the cicd screen. Add new keys here instead of i18n/orchestra.ts so screens merge without conflicts.
 export const CICD_COPY = {
-  "orchestra.cicd.eyebrow": "{{profile}} · Configuration",
-  "orchestra.cicd.search": "Search CI/CD",
-  "orchestra.cicd.searchLabel": "Search CI/CD",
+  "orchestra.cicd.eyebrow": "{{profile}} · Actions",
+  "orchestra.cicd.localTitle": "Local pipelines",
+  "orchestra.cicd.localDescription": "Run commands in this project's working tree on the selected server.",
+  "orchestra.cicd.search": "Search local pipelines",
+  "orchestra.cicd.searchLabel": "Search local pipelines",
   "orchestra.cicd.new": "New pipeline",
   "orchestra.cicd.none": "No pipelines configured.",
   "orchestra.cicd.noneHint": "Create a pipeline to preview build, test and deployment stages.",
@@ -77,9 +79,11 @@ export const CICD_COPY = {
 }
 
 export const CICD_COPY_BR: Record<keyof typeof CICD_COPY, string> = {
-  "orchestra.cicd.eyebrow": "{{profile}} · Configuração",
-  "orchestra.cicd.search": "Buscar CI/CD",
-  "orchestra.cicd.searchLabel": "Buscar CI/CD",
+  "orchestra.cicd.eyebrow": "{{profile}} · Actions",
+  "orchestra.cicd.localTitle": "Pipelines locais",
+  "orchestra.cicd.localDescription": "Execute comandos na árvore de trabalho deste projeto no servidor selecionado.",
+  "orchestra.cicd.search": "Buscar pipelines locais",
+  "orchestra.cicd.searchLabel": "Buscar pipelines locais",
   "orchestra.cicd.new": "Novo pipeline",
   "orchestra.cicd.none": "Nenhum pipeline configurado.",
   "orchestra.cicd.noneHint": "Crie um pipeline para visualizar as etapas de build, teste e deploy.",
@@ -116,7 +120,8 @@ export const CICD_COPY_BR: Record<keyof typeof CICD_COPY, string> = {
   "orchestra.cicd.dialog.save": "Salvar",
   "orchestra.cicd.dialog.confirm": "Confirmar",
   "orchestra.cicd.dialog.editTitle": "Editar {{name}}",
-  "orchestra.cicd.dialog.detail": "Cada linha roda como um comando no servidor. A primeira falha interrompe a execução.",
+  "orchestra.cicd.dialog.detail":
+    "Cada linha roda como um comando no servidor. A primeira falha interrompe a execução.",
   "orchestra.cicd.field.name": "Nome",
   "orchestra.cicd.field.branch": "Branch",
   "orchestra.cicd.field.trigger": "Gatilho",
@@ -144,8 +149,10 @@ export const CICD_COPY_BR: Record<keyof typeof CICD_COPY, string> = {
   "orchestra.cicd.log.passed": "Pipeline aprovado.",
   "orchestra.cicd.log.failed": "Pipeline falhou.",
   "orchestra.cicd.log.cancelled": "Cancelado por você.",
-  "orchestra.cicd.log.stopFailed": "Não foi possível parar o processo: {{detail}}. Ele pode ainda estar rodando no servidor.",
-  "orchestra.cicd.log.deployNotRun": "Deploy para {{environment}}: não executado, nenhum destino de deploy está conectado.",
+  "orchestra.cicd.log.stopFailed":
+    "Não foi possível parar o processo: {{detail}}. Ele pode ainda estar rodando no servidor.",
+  "orchestra.cicd.log.deployNotRun":
+    "Deploy para {{environment}}: não executado, nenhum destino de deploy está conectado.",
   "orchestra.cicd.log.deploySkipped": "Deploy para {{environment}}: ignorado por causa de verificações com falha.",
   "orchestra.cicd.log.interrupted": "O servidor não tem mais esta execução. O resultado é desconhecido.",
   "orchestra.cicd.log.connectionLost": "A conexão com esta execução foi perdida. O resultado é desconhecido.",

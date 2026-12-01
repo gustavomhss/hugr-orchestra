@@ -1,0 +1,2257 @@
+{
+  "schemaVersion": 1,
+  "kind": "remote_negative_control_qualification",
+  "qualifiedAt": "2026-11-30T19:52:15.481947+00:00",
+  "verdict": "EXPECTED_PRODUCT_DEFECTS_CONFIRMED",
+  "negativeControlConfirmed": true,
+  "workflowConclusion": "failure",
+  "suiteAdmitted": false,
+  "summary": "Both requested mechanisms were detected on the unfixed product. The new env regression failed after its controlled closing sequence completed, because a new confirmation intercepted the next edit. Atlas failed its exact transform equality after2000ms of virtual time. The strengthened original env case independently reproduced the overlay timeout.38other cases passed; no setup/clock/animation-precondition failure substitutes for either requested control.",
+  "identity": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "run": 46497843389,
+    "runAttempt": 1,
+    "runURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46497843389",
+    "branch": "ci-run-linux-xinelo-negative-c960d96",
+    "productBaseline": "0ba67495d6b33cb5e6be402cccc545eccb107bde",
+    "negativeSource": "4db1da962899393995240721b16888cb1afdbfdd",
+    "negativeSourceTree": "17dbc1f50efa9a356b63c5bc3afb23f1c75b6568",
+    "ciHead": "c960d96d94281392773c15e1cdb3308b25e0182d",
+    "ciTree": "13f58098e211b075966004e55102e3c6b9cfec20",
+    "source_parent_verified": true,
+    "ci_parent_verified": true,
+    "production_changes_vs_baseline": [],
+    "test_only_source_changes": [
+      {
+        "path": "packages/app-shell/e2e/orchestra/chapter-env.spec.ts",
+        "blob": "cf8fae8751d1b39fcc8fb8880555f08f7bff3328",
+        "additions": 70,
+        "deletions": 0
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+        "blob": "63b1aa2e19f74bedb908ec6256d50f35879098ef",
+        "additions": 11,
+        "deletions": 0
+      }
+    ],
+    "ci_only_change": ".ci-run.json",
+    "checkout_log_evidence": [
+      "2026-11-30T19:40:52.3031582Z [command]/usr/bin/git log -1 --format=%H",
+      "2026-11-30T19:40:52.3056904Z c960d96d94281392773c15e1cdb3308b25e0182d"
+    ],
+    "request_runtime_checkout_agree": true
+  },
+  "jobs": [
+    {
+      "id": 142127428087,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46497843389/job/142127428087",
+      "started_at": "2026-11-30T19:40:43Z",
+      "completed_at": "2026-11-30T19:46:01Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Assert Linux ARM64",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Assert macOS arm64",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Read request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Setup Java for the ORT evaluator fixture",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Fetch source history for Script fixtures",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "ripgrep",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Chromium",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Linux sandbox dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Install Python test dependencies",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Configure git identity",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Export requested environment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "omni binaries",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rust toolchain (rust-toolchain.toml)",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Omni control nonce",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Upload Client generation qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Upload Atlas boundary qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Upload configuration schema qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Upload Lean dashboard previews (extension)",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Upload Playwright evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Setup Bun",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Setup request validator Node",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 142130822010,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46497843389/job/142130822010",
+      "started_at": "2026-11-30T19:46:03Z",
+      "completed_at": "2026-11-30T19:46:06Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Delete the snapshot branch",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "effectiveRequest": {
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/chapter-env.spec.ts",
+        "e2e/orchestra/visual-finish.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "sha": "c960d96d94281392773c15e1cdb3308b25e0182d"
+  },
+  "execution": {
+    "runner": "ubuntu-24.04",
+    "platform": "linux",
+    "arch": "x64",
+    "bundle": "production",
+    "config": "e2e/playwright.production.config.ts",
+    "webServer": {
+      "command": "bun run build && bun run serve -- --host 0.0.0.0 --port 3000 --strictPort",
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/web",
+      "url": "http://127.0.0.1:3000",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "VITE_ORCHESTRA_SERVER_HOST": "127.0.0.1",
+        "VITE_ORCHESTRA_SERVER_PORT": "4096"
+      }
+    },
+    "playwrightVersion": "1.59.1",
+    "workers": 1,
+    "actualWorkers": 1,
+    "retries": 0,
+    "repeatEach": 1,
+    "caseTimeout_ms": 60000,
+    "envSpecActionTimeout_ms": 10000,
+    "fullyParallel": false,
+    "maxFailures": 0,
+    "testsSelected": 41,
+    "testsExecuted": 41,
+    "attempts": 41,
+    "passed": 38,
+    "failed": 3,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "topLevelErrors": [],
+    "runtimeStats": {
+      "startTime": "2026-11-30T19:42:11.313Z",
+      "duration": 225053.289,
+      "expected": 38,
+      "skipped": 0,
+      "unexpected": 3,
+      "flaky": 0
+    },
+    "same_unique_ids_in_selection_runtime_stability": true,
+    "selection_manifest_note": "The41skipped entries in the --list report represent listing only. Actual runtime and stability receipts show0skipped."
+  },
+  "controls": [
+    {
+      "name": "cancelled_profile_continuation",
+      "caseId": "6c4f537c2c4b0f999f46-2d8fa0ca70056d0c996c",
+      "verdict": "DETECTED_AT_INTENDED_PRODUCT_BOUNDARY",
+      "failedFile": "packages/app-shell/e2e/orchestra/chapter-env.spec.ts",
+      "failedLine": 388,
+      "passed_preconditions": [
+        "Initial edited document and lastProject=directory",
+        "Menu data-closed and exactly one paused fixture CSSAnimation",
+        "Keep editing clicked once",
+        "Shared dialog-layer count reached0 while menu remained attached",
+        "Native animation finish/finished completed",
+        "Menu count reached0 after release"
+      ],
+      "observedFailure": "The subsequent Edit TOKEN click timed out at10000ms because an expanded shared dialog-overlay intercepted pointer events. Its screenshot shows Keep your environment changes? open again.",
+      "traceSequence": [
+        {
+          "call": "call@269",
+          "event": "Keep editing click completed",
+          "time_ms": 73038.426
+        },
+        {
+          "call": "call@289",
+          "event": "shared dialog-layer count0 observed",
+          "time_ms": 73048.064
+        },
+        {
+          "call": "call@291",
+          "event": "held menu still attached observed",
+          "time_ms": 73056.256
+        },
+        {
+          "call": "call@297",
+          "event": "menu count0 after finish observed",
+          "time_ms": 73179.313
+        },
+        {
+          "call": "call@299",
+          "event": "Edit TOKEN click ended with overlay timeout",
+          "time_ms": 83185.488
+        }
+      ],
+      "causalInterpretation": "On unchanged production code, delaying menu departure until the first decision was disposed still reopened confirmation after departure. This is controlled counterevidence against treating the original failure as merely insufficient waiting for the first dialog to close.",
+      "not_proven": "Assertions after the failed edit, including the final unchanged-lastProject/download checks, did not execute in this negative case."
+    },
+    {
+      "name": "atlas_automatic_fit_overwrites_user_view",
+      "caseId": "075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711",
+      "verdict": "DETECTED_AT_INTENDED_PRODUCT_BOUNDARY",
+      "failedFile": "packages/app-shell/e2e/orchestra/visual-finish.spec.ts",
+      "failedLine": 437,
+      "passed_preconditions": [
+        "Clock install and pause after Map summary visible",
+        "Canvas visible and labels present after50ms virtual time",
+        "Wheel action caused transform to differ from the initial transform",
+        "runFor2000 completed before comparison"
+      ],
+      "virtualTimeInput_ms": 2000,
+      "expectedTransform": [
+        2.540235996246338,
+        2.540235996246338,
+        453.8037109375,
+        189.15318298339844
+      ],
+      "receivedTransform": [
+        3,
+        3,
+        453.9491882324219,
+        189.0508270263672
+      ],
+      "observedFailure": "Exact transform equality failed after virtual time advanced. The user-chosen scale changed from2.540235996246338 to3.",
+      "not_proven": "The same-canvas assertion and subsequent scheme/label assertions after line437 did not execute in this negative case."
+    }
+  ],
+  "additionalCorroboratingFailure": {
+    "caseId": "6c4f537c2c4b0f999f46-a33aaf7df7eb1992b816",
+    "failedLine": 327,
+    "mechanism": "Same expanded confirmation overlay blocked the second profile trigger despite the newly added real-layer closure assertions.",
+    "classification": "same profile-continuation problem, not an unrelated setup failure"
+  },
+  "failedCases": [
+    {
+      "id": "6c4f537c2c4b0f999f46-a33aaf7df7eb1992b816",
+      "title": "edited environment values survive back, replacement and profile changes until an explicit choice",
+      "location": {
+        "file": "orchestra/chapter-env.spec.ts",
+        "line": 298,
+        "column": 1
+      },
+      "outcome": "unexpected",
+      "attempts": 1,
+      "retry": 0,
+      "status": "failed",
+      "duration_ms": 13714,
+      "error_source": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/failure-details.json",
+        "pointer": "/0/results/0/errors"
+      },
+      "steps": [
+        {
+          "title": "Before Hooks",
+          "startTime": "2026-11-30T19:43:06.050Z",
+          "duration_ms": 48,
+          "location": null,
+          "failed": false
+        },
+        {
+          "title": "Navigate to \"/\"",
+          "startTime": "2026-11-30T19:43:06.110Z",
+          "duration_ms": 720,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 99,
+            "column": 14
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('[data-slot=\"orchestra-profile\"]')",
+          "startTime": "2026-11-30T19:43:06.831Z",
+          "duration_ms": 286,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 100,
+            "column": 57
+          },
+          "failed": false
+        },
+        {
+          "title": "Click getByRole('menuitemradio', { name: 'Env A', exact: true })",
+          "startTime": "2026-11-30T19:43:07.118Z",
+          "duration_ms": 114,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 101,
+            "column": 73
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('[data-component=\"orchestra-sidebar\"]').getByRole('button', { name: 'Extensions', exact: true })",
+          "startTime": "2026-11-30T19:43:07.243Z",
+          "duration_ms": 129,
+          "location": {
+            "file": "orchestra/compact-navigation.fixture.ts",
+            "line": 10,
+            "column": 77
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toHaveAttribute\" locator('[data-component=\"orchestra-sidebar\"]').getByRole('button', { name: 'Extensions', exact: true })",
+          "startTime": "2026-11-30T19:43:07.373Z",
+          "duration_ms": 11,
+          "location": {
+            "file": "orchestra/compact-navigation.fixture.ts",
+            "line": 11,
+            "column": 24
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('[data-component=\"orchestra-sidebar\"]').getByRole('button', { name: '.env', exact: true })",
+          "startTime": "2026-11-30T19:43:07.386Z",
+          "duration_ms": 139,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 103,
+            "column": 113
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toBeVisible\" locator('[data-component=\"env-page\"]')",
+          "startTime": "2026-11-30T19:43:07.526Z",
+          "duration_ms": 117,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 104,
+            "column": 61
+          },
+          "failed": false
+        },
+        {
+          "title": "Set input files getByLabel('Open .env', { exact: true })",
+          "startTime": "2026-11-30T19:43:07.644Z",
+          "duration_ms": 56,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 109,
+            "column": 3
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toBeVisible\" locator('[data-env-key=\"TOKEN\"]')",
+          "startTime": "2026-11-30T19:43:07.701Z",
+          "duration_ms": 25,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 112,
+            "column": 56
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('[data-env-key=\"TOKEN\"]').getByRole('button', { name: 'Edit', exact: true })",
+          "startTime": "2026-11-30T19:43:07.727Z",
+          "duration_ms": 157,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 301,
+            "column": 99
+          },
+          "failed": false
+        },
+        {
+          "title": "Fill \"env-private-fixture-942-edited\" getByRole('dialog').getByLabel('Value', { exact: true })",
+          "startTime": "2026-11-30T19:43:07.885Z",
+          "duration_ms": 20,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 302,
+            "column": 71
+          },
+          "failed": false
+        },
+        {
+          "title": "Click getByRole('dialog').getByRole('button', { name: 'Save', exact: true })",
+          "startTime": "2026-11-30T19:43:07.906Z",
+          "duration_ms": 68,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 303,
+            "column": 85
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toBeVisible\" getByText('Changes have not been downloaded. They exist only in this tab.')",
+          "startTime": "2026-11-30T19:43:07.975Z",
+          "duration_ms": 12,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 304,
+            "column": 98
+          },
+          "failed": false
+        },
+        {
+          "title": "Go back",
+          "startTime": "2026-11-30T19:43:07.989Z",
+          "duration_ms": 25,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 307,
+            "column": 14
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toBeVisible\" getByRole('dialog', { name: 'Keep your environment changes?' })",
+          "startTime": "2026-11-30T19:43:08.015Z",
+          "duration_ms": 13,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 308,
+            "column": 23
+          },
+          "failed": false
+        },
+        {
+          "title": "Click getByRole('dialog', { name: 'Keep your environment changes?' }).getByRole('button', { name: 'Keep editing', exact: true })",
+          "startTime": "2026-11-30T19:43:08.029Z",
+          "duration_ms": 115,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 309,
+            "column": 74
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toHaveCount\" locator('[data-component=\"dialog-stack\"] [data-dialog-layer]')",
+          "startTime": "2026-11-30T19:43:08.146Z",
+          "duration_ms": 6,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 310,
+            "column": 36
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toHaveURL\"",
+          "startTime": "2026-11-30T19:43:08.152Z",
+          "duration_ms": 8,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 311,
+            "column": 22
+          },
+          "failed": false
+        },
+        {
+          "title": "Set input files getByLabel('Open .env', { exact: true })",
+          "startTime": "2026-11-30T19:43:08.161Z",
+          "duration_ms": 21,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 312,
+            "column": 3
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toBeVisible\" getByRole('dialog', { name: 'Keep your environment changes?' })",
+          "startTime": "2026-11-30T19:43:08.182Z",
+          "duration_ms": 7,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 315,
+            "column": 23
+          },
+          "failed": false
+        },
+        {
+          "title": "Click getByRole('dialog', { name: 'Keep your environment changes?' }).getByRole('button', { name: 'Keep editing', exact: true })",
+          "startTime": "2026-11-30T19:43:08.190Z",
+          "duration_ms": 287,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 316,
+            "column": 74
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toHaveCount\" locator('[data-component=\"dialog-stack\"] [data-dialog-layer]')",
+          "startTime": "2026-11-30T19:43:08.478Z",
+          "duration_ms": 10,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 317,
+            "column": 36
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toBeVisible\" locator('[data-env-key=\"TOKEN\"]')",
+          "startTime": "2026-11-30T19:43:08.489Z",
+          "duration_ms": 8,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 318,
+            "column": 56
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toHaveCount\" locator('[data-env-key=\"REPLACEMENT\"]')",
+          "startTime": "2026-11-30T19:43:08.498Z",
+          "duration_ms": 12,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 319,
+            "column": 62
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('[data-slot=\"orchestra-profile\"]')",
+          "startTime": "2026-11-30T19:43:08.511Z",
+          "duration_ms": 142,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 320,
+            "column": 57
+          },
+          "failed": false
+        },
+        {
+          "title": "Click getByRole('menuitemradio', { name: 'Env A2', exact: true })",
+          "startTime": "2026-11-30T19:43:08.654Z",
+          "duration_ms": 98,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 321,
+            "column": 74
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toBeVisible\" getByRole('dialog', { name: 'Keep your environment changes?' })",
+          "startTime": "2026-11-30T19:43:08.753Z",
+          "duration_ms": 8,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 322,
+            "column": 23
+          },
+          "failed": false
+        },
+        {
+          "title": "Click getByRole('dialog', { name: 'Keep your environment changes?' }).getByRole('button', { name: 'Keep editing', exact: true })",
+          "startTime": "2026-11-30T19:43:08.762Z",
+          "duration_ms": 108,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 323,
+            "column": 74
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toHaveCount\" locator('[data-component=\"dialog-stack\"] [data-dialog-layer]')",
+          "startTime": "2026-11-30T19:43:08.871Z",
+          "duration_ms": 7,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 324,
+            "column": 36
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toContainText\" locator('[data-slot=\"orchestra-profile\"]')",
+          "startTime": "2026-11-30T19:43:08.878Z",
+          "duration_ms": 7,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 325,
+            "column": 65
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toBeVisible\" locator('[data-env-key=\"TOKEN\"]')",
+          "startTime": "2026-11-30T19:43:08.886Z",
+          "duration_ms": 6,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 326,
+            "column": 56
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('[data-slot=\"orchestra-profile\"]')",
+          "startTime": "2026-11-30T19:43:08.893Z",
+          "duration_ms": 10007,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 327,
+            "column": 57
+          },
+          "failed": true
+        },
+        {
+          "title": "After Hooks",
+          "startTime": "2026-11-30T19:43:18.901Z",
+          "duration_ms": 872,
+          "location": null,
+          "failed": false
+        },
+        {
+          "title": "Worker Cleanup",
+          "startTime": "2026-11-30T19:43:19.773Z",
+          "duration_ms": 56,
+          "location": null,
+          "failed": false
+        }
+      ],
+      "attachments": [
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/playwright-report/data/a15eec9edc3f25cef5655b8efc1a56f05640d482.png",
+          "bytes": 265307,
+          "sha256": "14922ba859c93879a36fad3d06947cfbf6deea26bf15036dfe1fcc2b4f610ddd"
+        },
+        {
+          "name": "video",
+          "contentType": "video/webm",
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/playwright-report/data/b21aebc31fc71a88a3ac41cbe951a02fa7f6a2e0.webm",
+          "bytes": 358311,
+          "sha256": "fd27f5b1cc24f9d2302d14c0aa3096a89a13d291a80d38e015eda69e56851e3a"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/playwright-report/data/6eba15936b35bc3a20e9cf80de6bb6aaba3abe94.md",
+          "bytes": 21480,
+          "sha256": "3b7a1174843f8f99c0f5770e50767b1adcf40ed1f5c6a8bd35a655e61c132775"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/playwright-report/data/57d0f46acfb6c192502572a3844d5dcf24305842.zip",
+          "bytes": 1990428,
+          "sha256": "642ccc9f819d7261955e62f10ee8da3ae569455c979bf1b797dfb6d5221d6e0c"
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-2d8fa0ca70056d0c996c",
+      "title": "Keep editing cancels a profile choice before its menu-close continuation",
+      "location": {
+        "file": "orchestra/chapter-env.spec.ts",
+        "line": 338,
+        "column": 1
+      },
+      "outcome": "unexpected",
+      "attempts": 1,
+      "retry": 0,
+      "status": "failed",
+      "duration_ms": 13472,
+      "error_source": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/failure-details.json",
+        "pointer": "/1/results/0/errors"
+      },
+      "steps": [
+        {
+          "title": "Before Hooks",
+          "startTime": "2026-11-30T19:43:20.914Z",
+          "duration_ms": 139,
+          "location": null,
+          "failed": false
+        },
+        {
+          "title": "Navigate to \"/\"",
+          "startTime": "2026-11-30T19:43:21.080Z",
+          "duration_ms": 768,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 99,
+            "column": 14
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('[data-slot=\"orchestra-profile\"]')",
+          "startTime": "2026-11-30T19:43:21.855Z",
+          "duration_ms": 231,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 100,
+            "column": 57
+          },
+          "failed": false
+        },
+        {
+          "title": "Click getByRole('menuitemradio', { name: 'Env A', exact: true })",
+          "startTime": "2026-11-30T19:43:22.088Z",
+          "duration_ms": 120,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 101,
+            "column": 73
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('[data-component=\"orchestra-sidebar\"]').getByRole('button', { name: 'Extensions', exact: true })",
+          "startTime": "2026-11-30T19:43:22.219Z",
+          "duration_ms": 194,
+          "location": {
+            "file": "orchestra/compact-navigation.fixture.ts",
+            "line": 10,
+            "column": 77
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toHaveAttribute\" locator('[data-component=\"orchestra-sidebar\"]').getByRole('button', { name: 'Extensions', exact: true })",
+          "startTime": "2026-11-30T19:43:22.416Z",
+          "duration_ms": 11,
+          "location": {
+            "file": "orchestra/compact-navigation.fixture.ts",
+            "line": 11,
+            "column": 24
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('[data-component=\"orchestra-sidebar\"]').getByRole('button', { name: '.env', exact: true })",
+          "startTime": "2026-11-30T19:43:22.428Z",
+          "duration_ms": 83,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 103,
+            "column": 113
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toBeVisible\" locator('[data-component=\"env-page\"]')",
+          "startTime": "2026-11-30T19:43:22.512Z",
+          "duration_ms": 114,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 104,
+            "column": 61
+          },
+          "failed": false
+        },
+        {
+          "title": "Set input files getByLabel('Open .env', { exact: true })",
+          "startTime": "2026-11-30T19:43:22.628Z",
+          "duration_ms": 25,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 109,
+            "column": 3
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toBeVisible\" locator('[data-env-key=\"TOKEN\"]')",
+          "startTime": "2026-11-30T19:43:22.654Z",
+          "duration_ms": 10,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 112,
+            "column": 56
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('[data-env-key=\"TOKEN\"]').getByRole('button', { name: 'Edit', exact: true })",
+          "startTime": "2026-11-30T19:43:22.665Z",
+          "duration_ms": 130,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 342,
+            "column": 66
+          },
+          "failed": false
+        },
+        {
+          "title": "Fill \"env-private-fixture-942-edited\" getByRole('dialog', { name: 'Edit TOKEN', exact: true }).getByLabel('Value', { exact: true })",
+          "startTime": "2026-11-30T19:43:22.796Z",
+          "duration_ms": 21,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 344,
+            "column": 51
+          },
+          "failed": false
+        },
+        {
+          "title": "Click getByRole('dialog', { name: 'Edit TOKEN', exact: true }).getByRole('button', { name: 'Save', exact: true })",
+          "startTime": "2026-11-30T19:43:22.819Z",
+          "duration_ms": 70,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 345,
+            "column": 65
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toHaveCount\" getByRole('dialog', { name: 'Edit TOKEN', exact: true })",
+          "startTime": "2026-11-30T19:43:22.890Z",
+          "duration_ms": 8,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 346,
+            "column": 22
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"poll toBe\"",
+          "startTime": "2026-11-30T19:43:22.899Z",
+          "duration_ms": 9,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 349,
+            "column": 34
+          },
+          "failed": false
+        },
+        {
+          "title": "Add style tag",
+          "startTime": "2026-11-30T19:43:22.909Z",
+          "duration_ms": 61,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 351,
+            "column": 28
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('[data-slot=\"orchestra-profile\"]')",
+          "startTime": "2026-11-30T19:43:22.971Z",
+          "duration_ms": 84,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 362,
+            "column": 59
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('[data-component=\"orchestra-profile-picker\"]').getByRole('menuitemradio', { name: 'Env A2', exact: true })",
+          "startTime": "2026-11-30T19:43:23.056Z",
+          "duration_ms": 181,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 363,
+            "column": 76
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toHaveAttribute\" locator('[data-component=\"orchestra-profile-picker\"]')",
+          "startTime": "2026-11-30T19:43:23.239Z",
+          "duration_ms": 9,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 364,
+            "column": 24
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"poll toEqual\"",
+          "startTime": "2026-11-30T19:43:23.248Z",
+          "duration_ms": 19,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 373,
+            "column": 8
+          },
+          "failed": false
+        },
+        {
+          "title": "Click getByRole('dialog', { name: 'Keep your environment changes?', exact: true }).getByRole('button', { name: 'Keep editing', exact: true })",
+          "startTime": "2026-11-30T19:43:23.269Z",
+          "duration_ms": 154,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 374,
+            "column": 76
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toHaveCount\" locator('[data-component=\"dialog-stack\"] [data-dialog-layer]')",
+          "startTime": "2026-11-30T19:43:23.424Z",
+          "duration_ms": 8,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 375,
+            "column": 87
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toBeAttached\" locator('[data-component=\"orchestra-profile-picker\"]')",
+          "startTime": "2026-11-30T19:43:23.433Z",
+          "duration_ms": 7,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 376,
+            "column": 24
+          },
+          "failed": false
+        },
+        {
+          "title": "Evaluate locator('[data-component=\"orchestra-profile-picker\"]')",
+          "startTime": "2026-11-30T19:43:23.441Z",
+          "duration_ms": 11,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 377,
+            "column": 16
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toHaveCount\" locator('[data-component=\"orchestra-profile-picker\"]')",
+          "startTime": "2026-11-30T19:43:23.453Z",
+          "duration_ms": 110,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 386,
+            "column": 24
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('[data-env-key=\"TOKEN\"]').getByRole('button', { name: 'Edit', exact: true })",
+          "startTime": "2026-11-30T19:43:23.565Z",
+          "duration_ms": 10007,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 388,
+            "column": 68
+          },
+          "failed": true
+        },
+        {
+          "title": "Evaluate",
+          "startTime": "2026-11-30T19:43:33.573Z",
+          "duration_ms": 8,
+          "location": {
+            "file": "orchestra/chapter-env.spec.ts",
+            "line": 398,
+            "column": 17
+          },
+          "failed": false
+        },
+        {
+          "title": "After Hooks",
+          "startTime": "2026-11-30T19:43:33.582Z",
+          "duration_ms": 897,
+          "location": null,
+          "failed": false
+        },
+        {
+          "title": "Worker Cleanup",
+          "startTime": "2026-11-30T19:43:34.480Z",
+          "duration_ms": 22,
+          "location": null,
+          "failed": false
+        }
+      ],
+      "attachments": [
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/playwright-report/data/a15eec9edc3f25cef5655b8efc1a56f05640d482.png",
+          "bytes": 265307,
+          "sha256": "14922ba859c93879a36fad3d06947cfbf6deea26bf15036dfe1fcc2b4f610ddd"
+        },
+        {
+          "name": "video",
+          "contentType": "video/webm",
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/playwright-report/data/ecdc1b7db07efefb055dfc33452da258c23a4b48.webm",
+          "bytes": 348750,
+          "sha256": "5f0af2229e2eb323aefb5131747882f47e2f6d9988afbaeccd3654ac6a181cc0"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/playwright-report/data/881a838dbdc824b3f42dbaae2628679cd4092be9.md",
+          "bytes": 20758,
+          "sha256": "3d6ce0f628d989eeea02b7b484e50e6c610e1b7ab1b66ba2f9ffd5273f2cd098"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/playwright-report/data/353f4a836d6a9bbf3ddb445294dbfe2232555908.zip",
+          "bytes": 1982057,
+          "sha256": "fb834193d2f38a6221604b9c17adf14c69af373c09302c30f5832d19a7332c52"
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711",
+      "title": "Atlas unit file graph repaints its labels without resetting its zoom",
+      "location": {
+        "file": "orchestra/visual-finish.spec.ts",
+        "line": 412,
+        "column": 1
+      },
+      "outcome": "unexpected",
+      "attempts": 1,
+      "retry": 0,
+      "status": "failed",
+      "duration_ms": 2783,
+      "error_source": {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/failure-details.json",
+        "pointer": "/2/results/0/errors"
+      },
+      "steps": [
+        {
+          "title": "Before Hooks",
+          "startTime": "2026-11-30T19:45:33.005Z",
+          "duration_ms": 47,
+          "location": null,
+          "failed": false
+        },
+        {
+          "title": "Install clock \"Mon Nov 30 2026 12:00:00 GMT+0000 (Coordinated Universal Time)\"",
+          "startTime": "2026-11-30T19:45:33.053Z",
+          "duration_ms": 10,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 413,
+            "column": 20
+          },
+          "failed": false
+        },
+        {
+          "title": "Emulate media",
+          "startTime": "2026-11-30T19:45:33.064Z",
+          "duration_ms": 3,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 414,
+            "column": 14
+          },
+          "failed": false
+        },
+        {
+          "title": "Navigate to \"/orchestra/atlas/unit/packages%2Fa\"",
+          "startTime": "2026-11-30T19:45:33.074Z",
+          "duration_ms": 684,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 416,
+            "column": 14
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toBeVisible\" locator('details.at-acc').filter({ has: locator('summary strong').filter({ hasText: /^Map$/ }) }).locator(':scope > summary')",
+          "startTime": "2026-11-30T19:45:33.763Z",
+          "duration_ms": 262,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 420,
+            "column": 49
+          },
+          "failed": false
+        },
+        {
+          "title": "Pause clock \"Mon Nov 30 2026 12:01:00 GMT+0000 (Coordinated Universal Time)\"",
+          "startTime": "2026-11-30T19:45:34.026Z",
+          "duration_ms": 11,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 421,
+            "column": 20
+          },
+          "failed": false
+        },
+        {
+          "title": "Click locator('details.at-acc').filter({ has: locator('summary strong').filter({ hasText: /^Map$/ }) }).locator(':scope > summary')",
+          "startTime": "2026-11-30T19:45:34.038Z",
+          "duration_ms": 114,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 422,
+            "column": 41
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toBeVisible\" locator('details.at-acc').filter({ has: locator('summary strong').filter({ hasText: /^Map$/ }) }).locator('.at-graph-host canvas')",
+          "startTime": "2026-11-30T19:45:34.153Z",
+          "duration_ms": 116,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 424,
+            "column": 24
+          },
+          "failed": false
+        },
+        {
+          "title": "Run clock \"50\"",
+          "startTime": "2026-11-30T19:45:34.270Z",
+          "duration_ms": 42,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 426,
+            "column": 20
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"poll toBeGreaterThan\"",
+          "startTime": "2026-11-30T19:45:34.312Z",
+          "duration_ms": 51,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 427,
+            "column": 67
+          },
+          "failed": false
+        },
+        {
+          "title": "Evaluate locator('details.at-acc').filter({ has: locator('summary strong').filter({ hasText: /^Map$/ }) }).locator('.at-graph-host canvas')",
+          "startTime": "2026-11-30T19:45:34.364Z",
+          "duration_ms": 18,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 345,
+            "column": 17
+          },
+          "failed": false
+        },
+        {
+          "title": "Hover locator('details.at-acc').filter({ has: locator('summary strong').filter({ hasText: /^Map$/ }) }).locator('.at-graph-host canvas')",
+          "startTime": "2026-11-30T19:45:34.383Z",
+          "duration_ms": 58,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 429,
+            "column": 16
+          },
+          "failed": false
+        },
+        {
+          "title": "Mouse wheel",
+          "startTime": "2026-11-30T19:45:34.442Z",
+          "duration_ms": 97,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 430,
+            "column": 20
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"poll not toEqual\"",
+          "startTime": "2026-11-30T19:45:34.540Z",
+          "duration_ms": 15,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 431,
+            "column": 74
+          },
+          "failed": false
+        },
+        {
+          "title": "Mouse move",
+          "startTime": "2026-11-30T19:45:34.556Z",
+          "duration_ms": 14,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 432,
+            "column": 20
+          },
+          "failed": false
+        },
+        {
+          "title": "Evaluate locator('details.at-acc').filter({ has: locator('summary strong').filter({ hasText: /^Map$/ }) }).locator('.at-graph-host canvas')",
+          "startTime": "2026-11-30T19:45:34.571Z",
+          "duration_ms": 13,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 345,
+            "column": 17
+          },
+          "failed": false
+        },
+        {
+          "title": "Wait for selector locator('details.at-acc').filter({ has: locator('summary strong').filter({ hasText: /^Map$/ }) }).locator('.at-graph-host canvas')",
+          "startTime": "2026-11-30T19:45:34.585Z",
+          "duration_ms": 9,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 434,
+            "column": 33
+          },
+          "failed": false
+        },
+        {
+          "title": "Run clock \"2000\"",
+          "startTime": "2026-11-30T19:45:34.594Z",
+          "duration_ms": 764,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 436,
+            "column": 20
+          },
+          "failed": false
+        },
+        {
+          "title": "Evaluate locator('details.at-acc').filter({ has: locator('summary strong').filter({ hasText: /^Map$/ }) }).locator('.at-graph-host canvas')",
+          "startTime": "2026-11-30T19:45:35.360Z",
+          "duration_ms": 17,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 345,
+            "column": 17
+          },
+          "failed": false
+        },
+        {
+          "title": "Expect \"toEqual\"",
+          "startTime": "2026-11-30T19:45:35.378Z",
+          "duration_ms": 2,
+          "location": {
+            "file": "orchestra/visual-finish.spec.ts",
+            "line": 437,
+            "column": 47
+          },
+          "failed": true
+        },
+        {
+          "title": "After Hooks",
+          "startTime": "2026-11-30T19:45:35.381Z",
+          "duration_ms": 416,
+          "location": null,
+          "failed": false
+        },
+        {
+          "title": "Worker Cleanup",
+          "startTime": "2026-11-30T19:45:35.797Z",
+          "duration_ms": 24,
+          "location": null,
+          "failed": false
+        }
+      ],
+      "attachments": [
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/playwright-report/data/ef7549320a340a025a7d2873eebbf5ba751c02d6.png",
+          "bytes": 383667,
+          "sha256": "a9a743565c5ca97ff4ddc90c744ba62ebbdf0c1f3393f5a4c07eb4cc9419b6a0"
+        },
+        {
+          "name": "video",
+          "contentType": "video/webm",
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/playwright-report/data/e959c3c5ca73a94a6ada24c515b1dc1d05af1fb8.webm",
+          "bytes": 103064,
+          "sha256": "02a178d21c9cf620071d188722d4d956a3640ed2c7e07ee3d51c415c4db5c766"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/playwright-report/data/3851152fc32528d4249c192a10eb80a3d215856e.md",
+          "bytes": 27145,
+          "sha256": "78e58d41b389f2defce40a69b5eff345ebb3a1af0f6b1ed2ef3eee8a5e134806"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/playwright-report/data/c58df02edb38f9f85f8f6fe4c96f3b7402c35d3a.zip",
+          "bytes": 1673203,
+          "sha256": "0aa1bf5c7abc1a6ba80609da8657d4cdc422eb18f827cc837c97ff7b5d8acffd"
+        }
+      ]
+    }
+  ],
+  "allCases": [
+    {
+      "id": "6c4f537c2c4b0f999f46-b15d652d409e1fc5cf99",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 130,
+      "title": "dark: import, masked reveal, edit, remove, add and byte-accurate download stay local",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 6147
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-37c24ea4e3987f7de424",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 130,
+      "title": "light: import, masked reveal, edit, remove, add and byte-accurate download stay local",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 6106
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-a33aaf7df7eb1992b816",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 298,
+      "title": "edited environment values survive back, replacement and profile changes until an explicit choice",
+      "project": "chromium",
+      "outcome": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "retry": 0,
+          "duration_ms": 13714
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-2d8fa0ca70056d0c996c",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 338,
+      "title": "Keep editing cancels a profile choice before its menu-close continuation",
+      "project": "chromium",
+      "outcome": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "retry": 0,
+          "duration_ms": 13472
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-46b0f3cab83ccc3ac050",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 403,
+      "title": "Discard changes completes a replacement and then changes profile after the confirmation closes",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3586
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-38df38c4f44f36cac7d9",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 435,
+      "title": "both directory and server switches start empty; switching back and reloading clear drafts",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4093
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-d2ad063681c871a53b77",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 473,
+      "title": "invalid UTF-8 import reports an error and preserves the current document",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2280
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-25dda7db956dea3ac312",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 508,
+      "title": "loading and overlapping imports retain the newest document",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2251
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-586a24f59d0018eb7556",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 522,
+      "title": "an import finishing after a profile switch cannot replace the new profile document",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2450
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-a9225f9ab7e6ac6d7cd9",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 539,
+      "title": "missing file APIs show unavailable and disable local actions",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2064
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-6b514b9c8216cf09237d",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 551,
+      "title": "reload discards the imported values",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2839
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-d7c6c034addc94075316",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 561,
+      "title": "the edit dialog supports multiline values and the row stays masked after saving",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2540
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-e2836b4b7093b0c6117d",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 578,
+      "title": "download errors are shown without losing the document",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2078
+        }
+      ]
+    },
+    {
+      "id": "6c4f537c2c4b0f999f46-fa10df50d88831133e38",
+      "file": "orchestra/chapter-env.spec.ts",
+      "line": 594,
+      "title": "comments and blank lines stay out of the list; unsupported lines have one plural read-only notice",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2300
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-19621964ee0da56e2b8d",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 152,
+      "title": "Atlas selected controls keep readable ink in dark",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 5065
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-9057594fe734273a16c4",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 152,
+      "title": "Atlas selected controls keep readable ink in light",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 5025
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-faae355b8203fcfe26ce",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 152,
+      "title": "Atlas selected controls keep readable ink in gruvbox",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 5244
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-f90abd9e1a02b7c5d6e1",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 152,
+      "title": "Atlas selected controls keep readable ink in nord",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 5154
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-72f2198794b5ee36eb95",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 152,
+      "title": "Atlas selected controls keep readable ink in amoled",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4874
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-fa73fcd2e2bef8587333",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 152,
+      "title": "Atlas selected controls keep readable ink in graphite",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 5056
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-ba4020ae6dcdc57b29c0",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 152,
+      "title": "Atlas selected controls keep readable ink in github",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4967
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-c66394ffe86fe540ed09",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 218,
+      "title": "primary action and modal text hold AA on GitHub",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4986
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-ba6c901e16a3d516715a",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 218,
+      "title": "primary action and modal text hold AA on Nord",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 5042
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-38219d68ecacfa2a84c1",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 218,
+      "title": "primary action and modal text hold AA on Light",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4671
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-877370dd5280503c7580",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 218,
+      "title": "primary action and modal text hold AA on Dark",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4613
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-5342b2c8c76c04caf9e3",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 218,
+      "title": "primary action and modal text hold AA on Gruvbox",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 5047
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-6ef174a1b4bac62c36f9",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 218,
+      "title": "primary action and modal text hold AA on AMOLED",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4452
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-cd58aba41fe563f235a3",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 218,
+      "title": "primary action and modal text hold AA on Graphite",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4906
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-d2aa63f4d57092ec9809",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 263,
+      "title": "Board shipped count holds AA in dark",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1960
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-3d372b54b3a10ebe9ce8",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 263,
+      "title": "Board shipped count holds AA in light",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2078
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-e85ed7a75da5babd3d3f",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 263,
+      "title": "Board shipped count holds AA in amoled",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1831
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-db2f87e2a8d150149531",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 263,
+      "title": "Board shipped count holds AA in github",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1912
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-27290d47f6f45805034e",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 315,
+      "title": "Inbox primary preserves its contrast through hover in GitHub",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3904
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-8a012de611415f81bd34",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 315,
+      "title": "Inbox primary preserves its contrast through hover in Nord",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3768
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-ff1e935b89a186790969",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 363,
+      "title": "Atlas canvas follows scheme and palette changes without losing its selected unit or view",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 5996
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-c3fbf905bb9b6dfd1711",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 412,
+      "title": "Atlas unit file graph repaints its labels without resetting its zoom",
+      "project": "chromium",
+      "outcome": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "retry": 0,
+          "duration_ms": 2783
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-c91311311bbb5edde692",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 468,
+      "title": "Atlas count labels use the singular in en",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3555
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-65146782e70d2c4e4678",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 468,
+      "title": "Atlas count labels use the singular in br",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3761
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-48ae656cb6f875c66514",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 487,
+      "title": "tracking tokens remain valid and the live session title does not clip in dark",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3160
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-4d244b45b765d2aa4bec",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 487,
+      "title": "tracking tokens remain valid and the live session title does not clip in light",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3328
+        }
+      ]
+    },
+    {
+      "id": "075ae1c04b70d39ee1df-8b2d3e37472c8798440d",
+      "file": "orchestra/visual-finish.spec.ts",
+      "line": 579,
+      "title": "Atlas respects live Reduce Motion changes, including particles and zoom",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 5438
+        }
+      ]
+    }
+  ],
+  "stability": {
+    "schemaVersion": 1,
+    "result": "failed",
+    "admitted": false,
+    "executed": 41,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 41,
+    "unapproved": [],
+    "sourceSha": "c960d96d94281392773c15e1cdb3308b25e0182d",
+    "runId": 46497843389,
+    "runAttempt": 1,
+    "shard": "local"
+  },
+  "artifact": {
+    "id": 15416460086,
+    "name": "playwright-ubuntu-24.04-1",
+    "digest_api": "sha256:d992b6df305020633f8576c25dd340aab2a7445cae6b043213761e3c3a1bba29",
+    "download_sha256_verified": true,
+    "compressed_bytes": 58932474,
+    "expanded_bytes": 68613911,
+    "entries": 111,
+    "path_safety_checked": true,
+    "bounds": {
+      "max_entries": 10000,
+      "max_expanded_bytes": 1073741824,
+      "max_compressed_bytes": 268435456
+    },
+    "inventory": {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/artifact-files.json",
+      "bytes": 25130,
+      "sha256": "15a01fcb305dfc748fc5ba15fc32b948e40809162fc535c65b21dda65ce7c3f4"
+    }
+  },
+  "evidenceFiles": [
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/api-initial-and-source.json",
+      "bytes": 100673,
+      "sha256": "1b377be0bf4118576cd62696b0db2e5117afa344a81c745d6e24283374e31691"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/api-final.json",
+      "bytes": 51471,
+      "sha256": "580f38b0aa62da5f30e84df2c13d77af222caeed1fb7af7a1d003713f6a76408"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/job-142127428087.log",
+      "bytes": 125717,
+      "sha256": "da4c1bc5725e143aad011818af259cafb342cfac0035fcfdbde474be583014d1"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/job-142130822010.log",
+      "bytes": 2303,
+      "sha256": "1a8d3e0ac895bbfbcd29ed673a49f495e03058f487ad3a0464f149732aace8ab"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright-15416460086.zip",
+      "bytes": 58932474,
+      "sha256": "d992b6df305020633f8576c25dd340aab2a7445cae6b043213761e3c3a1bba29"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/artifact-files.json",
+      "bytes": 25130,
+      "sha256": "15a01fcb305dfc748fc5ba15fc32b948e40809162fc535c65b21dda65ce7c3f4"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/html-report-data.zip",
+      "bytes": 132522,
+      "sha256": "2715b97a88f639c9ee109982394668658a1271b24011d375e0e6e312788d89e0"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/failure-details.json",
+      "bytes": 177176,
+      "sha256": "6142b396f7bbbb1408f4a57371d73fc0e1370b4ea855925c0492c8025412f0c8"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/env-controlled-trace-actions.json",
+      "bytes": 44398,
+      "sha256": "bec3ab92b65b333d46968486e0ac8dbc352b7ac5dac1a48217f02e0a0c9455ba"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/case-identities.json",
+      "bytes": 22730,
+      "sha256": "862a323be72b7262c2c0888e55098b4526504a614c91c01752afe67d26e7e2b4"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/test-ci-evidence/request.json",
+      "bytes": 330,
+      "sha256": "7b92834457713f689a49994c215b1dec1b4efc8bba80833e4ac2997d94d23277"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/test-ci-evidence/playwright-selection.json",
+      "bytes": 27716,
+      "sha256": "017601817378d4905fc722f625c4e3db1fbf51d753bb8fa903c634c9af545d9c"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/test-ci-evidence/playwright-runtime.json",
+      "bytes": 30070638,
+      "sha256": "abddb7df6bfe1f0a21a564ca6a09e472fda557df869d5274098dfc2c228ae970"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 11612,
+      "sha256": "f90d21c19d9b7015704c2c80117ed32785eb33464f65679b2171a2afa82ab8c9"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-chapter-env-edit-59e91-es-until-an-explicit-choice-chromium/error-context.md",
+      "bytes": 21480,
+      "sha256": "3b7a1174843f8f99c0f5770e50767b1adcf40ed1f5c6a8bd35a655e61c132775"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-chapter-env-edit-59e91-es-until-an-explicit-choice-chromium/test-failed-1.png",
+      "bytes": 265307,
+      "sha256": "14922ba859c93879a36fad3d06947cfbf6deea26bf15036dfe1fcc2b4f610ddd"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-chapter-env-edit-59e91-es-until-an-explicit-choice-chromium/video.webm",
+      "bytes": 358311,
+      "sha256": "fd27f5b1cc24f9d2302d14c0aa3096a89a13d291a80d38e015eda69e56851e3a"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-chapter-env-edit-59e91-es-until-an-explicit-choice-chromium/trace.zip",
+      "bytes": 1990428,
+      "sha256": "642ccc9f819d7261955e62f10ee8da3ae569455c979bf1b797dfb6d5221d6e0c"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-chapter-env-Keep-214bc-its-menu-close-continuation-chromium/error-context.md",
+      "bytes": 20758,
+      "sha256": "3d6ce0f628d989eeea02b7b484e50e6c610e1b7ab1b66ba2f9ffd5273f2cd098"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-chapter-env-Keep-214bc-its-menu-close-continuation-chromium/test-failed-1.png",
+      "bytes": 265307,
+      "sha256": "14922ba859c93879a36fad3d06947cfbf6deea26bf15036dfe1fcc2b4f610ddd"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-chapter-env-Keep-214bc-its-menu-close-continuation-chromium/video.webm",
+      "bytes": 348750,
+      "sha256": "5f0af2229e2eb323aefb5131747882f47e2f6d9988afbaeccd3654ac6a181cc0"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-chapter-env-Keep-214bc-its-menu-close-continuation-chromium/trace.zip",
+      "bytes": 1982057,
+      "sha256": "fb834193d2f38a6221604b9c17adf14c69af373c09302c30f5832d19a7332c52"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-visual-finish-At-63262--without-resetting-its-zoom-chromium/error-context.md",
+      "bytes": 27145,
+      "sha256": "78e58d41b389f2defce40a69b5eff345ebb3a1af0f6b1ed2ef3eee8a5e134806"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-visual-finish-At-63262--without-resetting-its-zoom-chromium/test-failed-1.png",
+      "bytes": 383667,
+      "sha256": "a9a743565c5ca97ff4ddc90c744ba62ebbdf0c1f3393f5a4c07eb4cc9419b6a0"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-visual-finish-At-63262--without-resetting-its-zoom-chromium/video.webm",
+      "bytes": 103064,
+      "sha256": "02a178d21c9cf620071d188722d4d956a3640ed2c7e07ee3d51c415c4db5c766"
+    },
+    {
+      "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-visual-finish-At-63262--without-resetting-its-zoom-chromium/trace.zip",
+      "bytes": 1673203,
+      "sha256": "0aa1bf5c7abc1a6ba80609da8657d4cdc422eb18f827cc837c97ff7b5d8acffd"
+    }
+  ],
+  "visualInspection": {
+    "observer": "recover_structure",
+    "images": [
+      {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-chapter-env-Keep-214bc-its-menu-close-continuation-chromium/test-failed-1.png",
+        "bytes": 265307,
+        "sha256": "14922ba859c93879a36fad3d06947cfbf6deea26bf15036dfe1fcc2b4f610ddd"
+      },
+      {
+        "path": "/workspace/scratch/30bc17fcf6c9/recovery-artifacts/interface-negative/playwright/packages/app-shell/e2e/test-results/orchestra-visual-finish-At-63262--without-resetting-its-zoom-chromium/test-failed-1.png",
+        "bytes": 383667,
+        "sha256": "a9a743565c5ca97ff4ddc90c744ba62ebbdf0c1f3393f5a4c07eb4cc9419b6a0"
+      }
+    ],
+    "observations": [
+      "New env failure screenshot visibly shows the unsaved-changes confirmation covering the editor.",
+      "Atlas screenshot shows the loaded unit map; the transform reset is established by the runtime assertion, not the still image."
+    ],
+    "visual_acceptance_claim": false
+  },
+  "limits": [
+    "An expected negative run remains a failed test suite and is not admitted by the stability gate. This receipt does not claim the repaired product passes.",
+    "Both targeted failures occurred after their fixture and clock preconditions, with no retries. Subsequent assertions in each failed case did not run.",
+    "Selection/runtime/stability identities and all41single attempts agree. Artifact and logs are preserved outside the checkout.",
+    "Cleanup job and its Delete snapshot branch step completed successfully; no manual source, ref or label mutation or rerun was performed by this agent.",
+    "No local test, new benchmark, native accessibility, OSIME, physical touch/pen or native zoom qualification was performed."
+  ]
+}

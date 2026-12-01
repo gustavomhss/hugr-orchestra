@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "reviewer": "root",
+  "method": "Direct inspection of original CI screenshots. This record does not assert that every test in a source run passed.",
+  "images": [
+    {
+      "ids": [
+        "UX-FLOW-02"
+      ],
+      "run": 46349246518,
+      "artifact": 15346040558,
+      "artifact_sha256": "6af4cc0d84ab580c9fec583b766c0f4d7361c330b6e1c8420cc40490403f102b",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-inbox-recovery-a-f6bd1--and-reload-without-sending-chromium/restored-draft.png",
+      "sha256": "1e5e904749d68126d8d3cbd8af2e663776c6192a8b9574df35560725b15f7510",
+      "review": "accepted_for_stated_scope",
+      "observation": "Focus ring stays inside the composer without covering its label. Draft marker, source and explicit Review reply action remain distinct."
+    },
+    {
+      "ids": [
+        "UX-FLOW-03"
+      ],
+      "run": 46349246518,
+      "artifact": 15346040558,
+      "artifact_sha256": "6af4cc0d84ab580c9fec583b766c0f4d7361c330b6e1c8420cc40490403f102b",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-inbox-recovery-a-ffabd-reopens-that-exact-decision-chromium/restored-board-target.png",
+      "sha256": "118902da64a7722347518e4ea17b15a54d9eef5c4849c23692fabd9b5d7b7c81",
+      "review": "accepted_for_stated_scope",
+      "observation": "Back to Inbox aligns with the page content. The requested second decision is expanded; adjacent decision and answered history retain context."
+    },
+    {
+      "ids": [
+        "VIS-06"
+      ],
+      "run": 46349239594,
+      "artifact": 15346125948,
+      "artifact_sha256": "bc15f67f09b212189c84a2fb6f2b388ebb3aabb3701fcbacc597381467901363",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-rag-cockpit-Rag--1f584-kpit-in-light-at-wide-width-chromium/light-wide-maintain.png",
+      "sha256": "4d66394ca3ea7cf217116a0a608bd30165ae0f5eed21360a83e77497c48ddb0e",
+      "review": "accepted_for_stated_scope",
+      "observation": "Maintenance actions have distinct verbs and a single explanatory line. Light mode keeps list, pipeline and selected-file hierarchy readable."
+    },
+    {
+      "ids": [
+        "VIS-06"
+      ],
+      "run": 46349239594,
+      "artifact": 15346125948,
+      "artifact_sha256": "bc15f67f09b212189c84a2fb6f2b388ebb3aabb3701fcbacc597381467901363",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-rag-cockpit-Rag--172b0-it-in-light-at-narrow-width-chromium/light-narrow-maintain.png",
+      "sha256": "d346a040364c36f0b94d38fff7144f05af9ff5932fc8267a5cbdea3168840c9f",
+      "review": "accepted_for_stated_scope",
+      "observation": "At800px the maintenance panels stack; action labels and buttons remain separated without horizontal clipping."
+    },
+    {
+      "ids": [
+        "VIS-06"
+      ],
+      "run": 46349239594,
+      "artifact": 15346125948,
+      "artifact_sha256": "bc15f67f09b212189c84a2fb6f2b388ebb3aabb3701fcbacc597381467901363",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-rag-cockpit-Rag--22d0d-pit-in-dark-at-narrow-width-chromium/dark-narrow-maintain.png",
+      "sha256": "c6f20c167d41882c1b4217bce15fd246284e2a098c680d277cc9c87a294f6b01",
+      "review": "accepted_for_stated_scope",
+      "observation": "Dark narrow maintenance keeps each operation and its help legible, with consistent action alignment."
+    },
+    {
+      "ids": [
+        "VIS-06"
+      ],
+      "run": 46349239594,
+      "artifact": 15346125948,
+      "artifact_sha256": "bc15f67f09b212189c84a2fb6f2b388ebb3aabb3701fcbacc597381467901363",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-rag-cockpit-Braz-f86fb-ng-maintenance-consistently-chromium/br-maintenance-vocabulary.png",
+      "sha256": "653d0e2a5f51ea04fe57c1a80d8a9f4c169a79ced56f8fdd6e5f62990db87db9",
+      "review": "accepted_for_stated_scope",
+      "observation": "Portuguese distinguishes file read, chunk rebuild, embedding regeneration and orphan removal. Help copy states what each operation changes."
+    },
+    {
+      "ids": [
+        "VIS-05"
+      ],
+      "run": 46349239594,
+      "artifact": 15346125948,
+      "artifact_sha256": "bc15f67f09b212189c84a2fb6f2b388ebb3aabb3701fcbacc597381467901363",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-chapter-kpis-dar-38b3c--exports-the-displayed-data-chromium/dark.png",
+      "sha256": "07afe540c902d7431e0a6e350833677fa08722d32876505cf49f20b2c2590156",
+      "review": "accepted_for_stated_scope",
+      "observation": "Tokens used and Sessions by token usage identify volume without currency. Units, ranks, bars and model totals are readable in Dark."
+    },
+    {
+      "ids": [
+        "VIS-05"
+      ],
+      "run": 46349239594,
+      "artifact": 15346125948,
+      "artifact_sha256": "bc15f67f09b212189c84a2fb6f2b388ebb3aabb3701fcbacc597381467901363",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-chapter-kpis-lig-9cfc0--exports-the-displayed-data-chromium/light.png",
+      "sha256": "6b9ccf91b5ed40bdc4ab26858c5099a7e5c1f9eeb32c567d58bcfce801d221b1",
+      "review": "accepted_for_stated_scope",
+      "observation": "Light mode preserves the same token units and card hierarchy with no cropped metric labels or overlapping totals."
+    },
+    {
+      "image": "extracted/primary-nord-focus.png",
+      "sha256": "85735a4cef14bd1aa9523c51c54b0a0e3ec2a8c800a3aeec759120d6af06ce10",
+      "run": 46354002787,
+      "head": "e5cef05a7d76710e664593ea330a5222c31f71f3",
+      "artifact": 15348310461,
+      "artifact_sha256": "8f0b774997cec63fa1be6fe3227a9c57ad479db8eb8dd07596c634c1d4ce9e68",
+      "notes": [
+        "Dialog surface remains dark and distinct from the blurred page. Title, help text, labels and field values are legible; primary focus ring is clear and unobstructed.",
+        "Reviewed original PNG; computed AA assertions are separate CI evidence."
+      ],
+      "reviewer": "root",
+      "method": "Original PNG opened and visually inspected with view_image"
+    },
+    {
+      "image": "extracted/project-picker-tracking-light.png",
+      "sha256": "cd8b4651272e3c2aeb0aa259b3c988b711a46f867473a0fd1bc62c191cf2da9d",
+      "run": 46354002787,
+      "head": "e5cef05a7d76710e664593ea330a5222c31f71f3",
+      "artifact": 15348310461,
+      "artifact_sha256": "8f0b774997cec63fa1be6fe3227a9c57ad479db8eb8dd07596c634c1d4ce9e68",
+      "notes": [
+        "Legacy positioning wrapper no longer paints a second rectangle below the rounded content. Title, search and selected recent project align within one surface.",
+        "Fixture screenshot includes an unrelated Request failed toast at the bottom; this inspection qualifies geometry, not a successful filesystem operation."
+      ],
+      "reviewer": "root",
+      "method": "Original PNG opened and visually inspected with view_image"
+    },
+    {
+      "image": "playwright attachment: short-session-viewport (regression/session-short-viewport.spec.ts)",
+      "sha256": "3e72bfceb167e30a0d7717cf0afad78b3ddd335a10bc4cd8d0658082cd5091b5",
+      "run": 46356448933,
+      "head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+      "artifact": 15348458158,
+      "artifact_sha256": "5e5296cf17d03ff4d979bbcbd7c148723ea3825e1b0e42637b5db22b1309a2dd",
+      "notes": [
+        "At 900×360 the latest reply and its Thinking status remain readable above the complete composer. Composer controls, field, send button and window tabs have visible separation.",
+        "The normal short-viewport regression passed live 360→640→360 and Home/End. The separate tall-message Home case in scroll3 is still under diagnosis; this still image does not qualify that interaction."
+      ],
+      "reviewer": "root",
+      "method": "Original PNG opened and visually inspected with view_image"
+    },
+    {
+      "ids": [
+        "DS-05"
+      ],
+      "image": "playwright attachment: session-fallback-tracking-dark.png",
+      "sha256": "9c38362c4bd7d76ca5d49fd705979e0949e0c608537aa03bbd887590830cb7c1",
+      "run": 46360114947,
+      "head": "5b77c085dced4be6d7daa2c4005d50b66ff47885",
+      "artifact": 15350148011,
+      "artifact_sha256": "2d5cb0f62c1a08a4bf924dda8e4c8073bedc8653017da1c07c945709da333fbb",
+      "notes": [
+        "Fallback title, explanatory copy, server and session identifier are clearly legible over the dark glass. Close Tab has an unobstructed label; rim and panel geometry remain intact.",
+        "Direct visual review only. The original close3 paintedInk numbers were rejected for a normalization error; independent normalized PNG analysis and close4 are separate evidence."
+      ],
+      "reviewer": "root",
+      "method": "Original PNG opened and visually inspected with view_image"
+    },
+    {
+      "ids": [
+        "DS-05"
+      ],
+      "image": "playwright attachment: current-new-session-typography-light.png",
+      "sha256": "464a6d1e5142e1d5ceb14e568da2577413919a2a3ab474450552050562769b74",
+      "run": 46360114947,
+      "head": "5b77c085dced4be6d7daa2c4005d50b66ff47885",
+      "artifact": 15350148011,
+      "artifact_sha256": "2d5cb0f62c1a08a4bf924dda8e4c8073bedc8653017da1c07c945709da333fbb",
+      "notes": [
+        "Project and branch labels are clearly legible beneath the composer on light glass. The placeholder, provider help and controls preserve their hierarchy, without a tint overlay washing out content.",
+        "Direct visual review only. The original close3 paintedInk numbers were rejected for a normalization error; independent normalized PNG analysis and close4 are separate evidence."
+      ],
+      "reviewer": "root",
+      "method": "Original PNG opened and visually inspected with view_image"
+    },
+    {
+      "ids": [
+        "VIS-04"
+      ],
+      "run": 46362698041,
+      "head": "8f86b918a8f6b47d0367b270609cb20279465f2d",
+      "artifact": 15350528387,
+      "artifact_sha256": "0469f25baf18b4202500215176beb603c606fbd41f5da8144cfb8ee90bff1e0a",
+      "path_in_artifact": "packages/app-shell/e2e/test-results/orchestra-terminal-create--69176--without-duplicate-requests-chromium/terminal-create-failed.png",
+      "sha256": "d37793364ea973dd14a9c4046a88867f330187cdd5622ad0f7dbf3a728e80f36",
+      "review": "accepted_for_stated_scope",
+      "observation": "After dismissing the brief toast, the terminal pane retains its readable operation-specific failure, full recovery guidance, Retry and collapsed technical details. Controls do not overlap and the composer remains unobstructed. The earlier title-only/no-duplicate toast state is qualified by runtime assertions; this PNG shows the persistent state after dismissal.",
+      "reviewer": "root",
+      "method": "Original PNG opened and directly inspected with view_image"
+    }
+  ]
+}

@@ -271,7 +271,9 @@ test(`a malformed catalog is the page's own error, and retry recovers`, async ({
   await setup(page, { response })
   await openSkills(page)
   const chapter = page.locator('[data-chapter="skills"]')
-  await expect(chapter.getByRole("status")).toHaveText("Could not load skills for this project. Skills response is malformed")
+  await expect(chapter.getByRole("status")).toHaveText(
+    "Could not load skills for this project. Skills response is malformed",
+  )
   await expect(page.getByText("Something went wrong")).toHaveCount(0)
   await expect(chapter.locator(".skills-card")).toHaveCount(0)
   response.raw = undefined
@@ -321,11 +323,8 @@ test(`profile ownership, same directory and a late response from A`, async ({ pa
   await expect
     .poll(
       () =>
-        failed.filter(
-          (url) =>
-            new URL(url).origin === serverA &&
-            new URL(url).pathname === ("/api/skill/catalog"),
-        ).length,
+        failed.filter((url) => new URL(url).origin === serverA && new URL(url).pathname === "/api/skill/catalog")
+          .length,
     )
     .toBe(1)
   response.skills = [{ ...catalog[0], name: "Late A catalog" }]
@@ -349,6 +348,90 @@ async function openSkills(page: Page) {
   await expect(page).toHaveURL(/\/orchestra\/skills$/)
 }
 
+test("audit: detail and refresh failures keep the last catalog usable", async ({ page }) => {
+  const response = { status: 200, skills: [...catalog] }
+  await setup(page, { response })
+  await openSkills(page)
+  const chapter = page.locator('[data-chapter="skills"]')
+  const fail = { detail: true }
+  await page.route(
+    (url) => url.pathname.startsWith("/api/skill/") && url.pathname !== "/api/skill/catalog",
+    (route) =>
+      fail.detail ? route.fulfill({ status: 500, json: { message: "Cannot read this file" } }) : route.fallback(),
+  )
+  await chapter.getByRole("button", { name: "Read & edit", exact: true }).click()
+  await expect(chapter.getByRole("alert")).toContainText("Could not open Boundary review")
+  await expect(chapter.locator(".skills-card")).toHaveCount(2)
+  await expect(chapter.getByRole("textbox", { name: "Search skills" })).toBeEnabled()
+  fail.detail = false
+  await chapter.getByRole("alert").getByRole("button", { name: "Try again" }).click()
+  await expect(page.getByRole("dialog").getByLabel("Instructions")).toHaveValue(catalog[0].content)
+  await page.getByRole("dialog").getByRole("button", { name: "Cancel", exact: true }).click()
+  response.status = 500
+  const refresh = Promise.withResolvers<void>()
+  await page.route((url) => url.pathname === "/api/skill/catalog", async (route) => {
+    await refresh.promise
+    return route.fallback()
+  })
+  // Leaving and returning triggers the real background refresh against the same warm catalog.
+  await page.locator(".orchestra-sidebar").getByRole("button", { name: "Plugins", exact: true }).click()
+  await page.locator(".orchestra-sidebar").getByRole("button", { name: "Skills", exact: true }).click()
+  await expect(chapter.locator(".skills-card")).toHaveCount(2)
+  const search = chapter.getByRole("textbox", { name: "Search skills" })
+  await search.fill("Release")
+  await expect(chapter.locator(".skills-card")).toHaveCount(1)
+  refresh.resolve()
+  await expect(chapter.getByRole("alert")).toContainText("Showing the last loaded list")
+  await expect(search).toHaveValue("Release")
+  await expect(search).toBeFocused()
+  await expect(chapter.locator(".skills-card h3")).toHaveText(["Release notes"])
+  response.status = 200
+  await chapter.getByRole("alert").getByRole("button", { name: "Try again" }).click()
+  await expect(chapter.getByRole("alert")).toHaveCount(0)
+  await expect(chapter.getByRole("textbox", { name: "Search skills" })).toHaveValue("Release")
+})
+
+test("audit: opening a skill identifies its pending read without hiding the catalog", async ({ page }) => {
+  await setup(page, {})
+  await openSkills(page)
+  const started = Promise.withResolvers<void>()
+  const release = Promise.withResolvers<void>()
+  const reads: string[] = []
+  await page.route(
+    (url) => url.pathname === "/api/skill/by-name",
+    async (route) => {
+      reads.push(new URL(route.request().url()).searchParams.get("name") ?? "")
+      started.resolve()
+      await release.promise
+      return route.fallback()
+    },
+  )
+  const chapter = page.locator('[data-chapter="skills"]')
+  const card = chapter
+    .locator("[data-skill-location]")
+    .filter({ has: page.getByRole("heading", { name: "Boundary review", exact: true }) })
+  const read = card.getByRole("button", { name: "Read & edit", exact: true })
+  await read.focus()
+  await read.press("Enter")
+  await started.promise
+  await expect(chapter.getByRole("status")).toHaveText("Opening Boundary review…")
+  await expect(card).toHaveAttribute("aria-busy", "true")
+  await expect(read).toHaveAttribute("aria-disabled", "true")
+  await expect(read).toBeFocused()
+  await read.press("Enter")
+  expect(reads).toEqual(["Boundary review"])
+  await expect(chapter.locator(".skills-card")).toHaveCount(2)
+  await expect(chapter.getByRole("textbox", { name: "Search skills", exact: true })).toBeEditable()
+  release.resolve()
+  const dialog = page.getByRole("dialog")
+  await expect(dialog.getByLabel("Instructions", { exact: true })).toHaveValue(catalog[0].content)
+  await expect(chapter.getByRole("status")).toHaveText("")
+  await expect(card).toHaveAttribute("aria-busy", "false")
+  await dialog.getByRole("button", { name: "Cancel", exact: true }).click()
+  await expect(dialog).toHaveCount(0)
+  await expect(read).toBeFocused()
+})
+
 // A save or removal in flight cannot be closed away: a late failure would have no dialog left to show it in.
 for (const method of ["PUT", "DELETE"] as const) {
   test(`audit: skill ${method} in flight keeps the dialog open until it settles`, async ({ page }) => {
@@ -357,7 +440,7 @@ for (const method of ["PUT", "DELETE"] as const) {
     const gate = Promise.withResolvers<void>()
     const started = Promise.withResolvers<void>()
     await page.route(
-      (url) => url.pathname === ("/api/skill"),
+      (url) => url.pathname === "/api/skill",
       async (route) => {
         if (route.request().method() !== method) return route.fallback()
         started.resolve()
@@ -418,7 +501,7 @@ test(`audit: submitting skill draft freezes, failure retains it for retry`, asyn
   const started = Promise.withResolvers<void>()
   const fault = { fail: true }
   await page.route(
-    (url) => url.pathname === ("/api/skill"),
+    (url) => url.pathname === "/api/skill",
     async (route) => {
       if (route.request().method() !== "PUT" || !fault.fail) return route.fallback()
       started.resolve()

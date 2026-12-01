@@ -126,8 +126,12 @@ export function RuleView(props: Props) {
         entry.group === "actions" && !(FINAL.includes(entry.type) && rule()?.actions.some((id) => isFinal(id))),
     )
 
-  const conditionRow = (node: FlowNode) => {
-    const field = () => (isConditionField(node.parameters.field) ? node.parameters.field : "path")
+  const ConditionRow = (row: { id: string }) => {
+    const node = () => nodeOf(props.flow, row.id)!
+    const field = () => {
+      const value = node().parameters.field
+      return isConditionField(value) ? value : "path"
+    }
     const fields = () => {
       const listed = conditionFields(operation())
       return listed.includes(field()) ? listed : [field(), ...listed]
@@ -138,9 +142,9 @@ export function RuleView(props: Props) {
       return []
     }
     const update = (parameters: Record<string, unknown>) =>
-      props.edit(updateNode(props.flow, node.id, { parameters: { ...node.parameters, ...parameters } }))
+      props.edit(updateNode(props.flow, row.id, { parameters: { ...node().parameters, ...parameters } }))
     return (
-      <div class="wf-rule-cond" classList={{ issue: issuesOf(node.id).length > 0 }} data-node={node.id}>
+      <div class="wf-rule-cond" classList={{ issue: issuesOf(row.id).length > 0 }} data-node={row.id}>
         <select
           aria-label={copy.t("orchestra.hooks.details.field")}
           value={field()}
@@ -152,27 +156,27 @@ export function RuleView(props: Props) {
         <span class="wf-rule-word">{copy.t("orchestra.hooks.rule.matches")}</span>
         <input
           aria-label={copy.t("orchestra.hooks.details.matches")}
-          value={String(node.parameters.pattern ?? "")}
+          value={String(node().parameters.pattern ?? "")}
           placeholder={copy.t(`orchestra.hooks.details.placeholder.${field()}`)}
-          list={suggestions().length ? `wf-rule-${node.id}` : undefined}
+          list={suggestions().length ? `wf-rule-${row.id}` : undefined}
           readOnly={props.readOnly}
           onInput={(event) => update({ pattern: event.currentTarget.value })}
         />
-        <datalist id={`wf-rule-${node.id}`}>
+        <datalist id={`wf-rule-${row.id}`}>
           <For each={suggestions()}>{(item) => <option value={item} />}</For>
         </datalist>
         <Show when={!props.readOnly}>
           <button
             type="button"
             class="mx-btn icon"
-            aria-label={copy.t("orchestra.workflows.canvas.remove", { name: node.name })}
-            title={copy.t("orchestra.workflows.canvas.remove", { name: node.name })}
-            onClick={() => removeCondition(node.id)}
+            aria-label={copy.t("orchestra.workflows.canvas.remove", { name: node().name })}
+            title={copy.t("orchestra.workflows.canvas.remove", { name: node().name })}
+            onClick={() => removeCondition(row.id)}
           >
             <Ic name="close" />
           </button>
         </Show>
-        <For each={issuesOf(node.id)}>
+        <For each={issuesOf(row.id)}>
           {(issue) => (
             <span class="wf-rule-issue">
               <Ic name="warn" />
@@ -344,24 +348,20 @@ export function RuleView(props: Props) {
                       {copy.t(current().cases.length ? "orchestra.hooks.rule.ifAny" : "orchestra.hooks.rule.always")}
                     </small>
                   </h3>
-                  <For each={current().cases}>
-                    {(conditions, row) => (
+                  <For each={current().cases.map((conditions) => conditions[0])}>
+                    {(first, row) => (
                       <>
                         <Show when={row() > 0}>
                           <div class="wf-rule-or">{copy.t("orchestra.hooks.rule.or")}</div>
                         </Show>
                         <div class="wf-rule-case">
-                          <For each={conditions}>
+                          <For each={current().cases.find((conditions) => conditions[0] === first) ?? []}>
                             {(id, column) => (
                               <Show when={nodeOf(props.flow, id)}>
-                                {(node) => (
-                                  <>
-                                    <Show when={column() > 0}>
-                                      <div class="wf-rule-and">{copy.t("orchestra.hooks.rule.and")}</div>
-                                    </Show>
-                                    {conditionRow(node())}
-                                  </>
-                                )}
+                                <Show when={column() > 0}>
+                                  <div class="wf-rule-and">{copy.t("orchestra.hooks.rule.and")}</div>
+                                </Show>
+                                <ConditionRow id={id} />
                               </Show>
                             )}
                           </For>

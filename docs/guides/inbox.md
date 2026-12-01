@@ -1,5 +1,13 @@
 # Inbox
 
+## Find a saved draft again
+
+Choose **Drafts** in the attention filter to find saved text, including items that have left **Needs you**. A saved item carries a **Draft** marker and **Continue draft** restores its text after opening another chapter or reloading the app. The draft belongs to the connected Orchestra server's installation database; it is not copied into browser storage. **Save draft** confirms the server write and sends nothing. Creating a draft in the source app has its own confirmation and also sends nothing.
+
+Refreshing replaces an unchanged draft with the server's latest saved text, including changes made in another window. Text you have edited locally stays in the composer through refreshes and failed saves. A successful save marks that text as the saved copy, so later refreshes can update it again.
+
+Board notifications open the referenced question or delivery directly, even when a different repository is selected. **Back to Inbox** and browser Back restore the window's previous filters and selected row. A resolved or missing target explains its state and leaves a path to the project board.
+
 Open **Inbox** in the main navigation. It is separate from Flight Engineer and does not need a meeting running.
 It does not follow the open project. Messages, credentials and drafts live in this installation's database.
 Opening Inbox still lists them when no project is selected or the selected folder is missing.
@@ -13,6 +21,8 @@ Changing the code: [Inbox maintenance](inbox-maintenance.md).
   provider can produce either kind. A contact shortcut is neither a message nor a notification.
 - **Needs you** shows items whose stored state is waiting. **All items** includes informational updates too.
 - Search by person, title, context, message or thread, or filter by source. The list keeps the order returned by the service.
+- **Clear filters** resets search, source and the Everything/Messages/Notifications choice. It keeps the selected
+  status view. A filtered empty result offers this recovery; **Drafts** with no saved replies says **No saved drafts yet**.
 - Select a row to see its message and available actions. This is not a conversation history; **Open original**
   opens the source app's web link when one is available.
 - Messages offer **Reply**. Notifications open the affected work by default; a comment is secondary where supported.

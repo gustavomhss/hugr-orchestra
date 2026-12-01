@@ -1,0 +1,1682 @@
+{
+  "schema_version": 2,
+  "repository": "gustavomhss/hugr-orchestra",
+  "pull_request": 1769,
+  "audit_base": "e0e9896aba29cc6e3a5d91fbde0e8bc6077b84f6",
+  "integrated_dev": "651f2074c397fd813e10fd59ef8ba93a97922598",
+  "policy": "Tests only on GitHub Actions. One worker and zero retries in scoped Playwright runs; performance requests repeat three times. Failed predecessor runs are retained and never represented as whole-run passes. Per-case receipts may show passing independent scenarios within a failed run.",
+  "runs": [
+    {
+      "key": "ux-app1",
+      "head": "2650c67805f8d7050e0d4647bfa5c8e9672b8c67",
+      "branch": "ci-run-linux-ux-app1",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "test-browser/llm-behaviors-store.test.ts",
+          "test-browser/dialog-owner.test.ts",
+          "src/orchestra/chapters/atlas/sheets/state.test.ts",
+          "src/orchestra/chapters/inbox/model.test.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "run": 46347791076,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46347791076",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T03:33:17Z",
+      "updated_at": "2026-11-30T03:34:20Z",
+      "jobs": [
+        {
+          "id": 141614084993,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141614381962,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 26,
+      "failed": 0,
+      "note": "The browser subset was not selected because its paths lacked ./ and was rerun successfully in app2. The 26 successful Atlas state/Inbox model unit cases remain valid app1 evidence; those two unit files are not in app2."
+    },
+    {
+      "key": "ux-desk1",
+      "head": "5dbbfa58b4742bce97eb1959baf1cb2ad4d07264",
+      "branch": "ci-run-linux-ux-desk1",
+      "request": {
+        "package": "desktop",
+        "directory": "apps/desktop",
+        "runner": "bun",
+        "args": [
+          "src/main/store-writes.test.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "run": 46347795918,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46347795918",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T03:33:19Z",
+      "updated_at": "2026-11-30T03:35:03Z",
+      "jobs": [
+        {
+          "id": 141614100929,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141614635736,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": null,
+      "failed": null,
+      "note": "Promise matcher awaited before buffer flush in test; fixed and superseded by desk2."
+    },
+    {
+      "key": "ux-core1",
+      "head": "c1fcac916503fb705ec07110472af9951b59decf",
+      "branch": "ci-run-linux-ux-core1",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "test/inbox/inbox.test.ts",
+          "test/inbox/service.test.ts",
+          "test/inbox/unmounted-list.test.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "run": 46347799744,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46347799744",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T03:33:21Z",
+      "updated_at": "2026-11-30T03:34:41Z",
+      "jobs": [
+        {
+          "id": 141614113762,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141614413898,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 37,
+      "failed": 0,
+      "note": "Inbox persistence, service and unmounted list."
+    },
+    {
+      "key": "ux-web1",
+      "head": "87d06c282e4d4237e3d792ce3c913d10cc36971a",
+      "branch": "ci-run-linux-ux-web1",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/chapter-plugins.spec.ts",
+          "e2e/orchestra/chapter-skills.spec.ts",
+          "e2e/orchestra/chapter-mcp.spec.ts",
+          "e2e/orchestra/inbox-recovery.spec.ts",
+          "e2e/orchestra/interaction-accessibility.spec.ts",
+          "e2e/orchestra/chapter-atlas.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "run": 46347803971,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46347803971",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T03:33:24Z",
+      "updated_at": "2026-11-30T03:38:26Z",
+      "jobs": [
+        {
+          "id": 141614127778,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141615741120,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15344513648,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:3fa6e7e322c6eb4e995dee309ba701779d235445d468e21b2a80d77d7d99cb5f",
+          "size_in_bytes": 24983556
+        }
+      ],
+      "passed": 45,
+      "failed": 4,
+      "note": "Four interaction selectors/fixtures fixed; superseded by scoped successors."
+    },
+    {
+      "key": "ux-app2",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./test-browser/llm-behaviors-store.test.ts",
+          "./test-browser/dialog-owner.test.ts",
+          "./test-browser/chapter-loading.test.ts",
+          "./test-browser/server-management.test.ts",
+          "./src/orchestra/chapters/shortcuts-model.test.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "head": "9c54e597f7e911f0935852396eff0f56547b44e9",
+      "branch": "ci-run-linux-ux-app2",
+      "run": 46348724062,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348724062",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T03:42:21Z",
+      "updated_at": "2026-11-30T03:43:34Z",
+      "jobs": [
+        {
+          "id": 141617054027,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141617417456,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 35,
+      "failed": 0,
+      "note": "Store acknowledgement, dialog ownership, chapter loading, server management, shortcuts."
+    },
+    {
+      "key": "ux-desk2",
+      "request": {
+        "package": "desktop",
+        "directory": "apps/desktop",
+        "runner": "bun",
+        "args": [
+          "./src/main/store-writes.test.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "head": "bdb99aab76ecf03eeeaa0d5bcd79f3378f4bea7e",
+      "branch": "ci-run-linux-ux-desk2",
+      "run": 46348727572,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46348727572",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T03:42:23Z",
+      "updated_at": "2026-11-30T03:43:36Z",
+      "jobs": [
+        {
+          "id": 141617064484,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141617430724,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 5,
+      "failed": 0,
+      "note": "Desktop durable store write acknowledgement and failure isolation."
+    },
+    {
+      "key": "ux-pal1",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "runner": "bun",
+        "args": [
+          "./src/orchestra/palette/palette.test.ts"
+        ]
+      },
+      "head": "af9571634a57e883018f850b810569f80bdd9995",
+      "branch": "ci-run-linux-ux-pal1",
+      "run": 46349235843,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46349235843",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T03:47:22Z",
+      "updated_at": "2026-11-30T03:48:29Z",
+      "jobs": [
+        {
+          "id": 141618658285,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141618963833,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 24,
+      "failed": 0,
+      "note": "Canonical generated palette contrast contract."
+    },
+    {
+      "key": "ux-vis1",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/visual-finish.spec.ts",
+          "e2e/orchestra/chapter-cicd.spec.ts",
+          "e2e/orchestra/chapter-kpis.spec.ts",
+          "e2e/orchestra/rag-cockpit.spec.ts",
+          "e2e/orchestra/evidence-actions.spec.ts",
+          "e2e/orchestra/chapter-atlas.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "head": "bfcfa6d4b49846ce4373acae4f93852d254005c0",
+      "branch": "ci-run-linux-ux-vis1",
+      "run": 46349239594,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46349239594",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T03:47:25Z",
+      "updated_at": "2026-11-30T03:55:17Z",
+      "jobs": [
+        {
+          "id": 141618670475,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141621087142,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15346125948,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:bc15f67f09b212189c84a2fb6f2b388ebb3aabb3701fcbacc597381467901363",
+          "size_in_bytes": 89797673
+        }
+      ],
+      "passed": 95,
+      "failed": 4,
+      "note": "Contrast, Atlas appearance/motion, RAG, KPIs and replay passed. CICD fixture and legacy title proof under correction."
+    },
+    {
+      "key": "ux-flows1",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/chapter-agents.spec.ts",
+          "e2e/orchestra/chapter-env.spec.ts",
+          "e2e/orchestra/chapter-providers.spec.ts",
+          "e2e/orchestra/chapter-schedule.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "head": "9135877a8fddf3554f986784644db8a3ffa96f68",
+      "branch": "ci-run-linux-ux-flows1",
+      "run": 46349242739,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46349242739",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T03:47:27Z",
+      "updated_at": "2026-11-30T03:57:20Z",
+      "jobs": [
+        {
+          "id": 141618681472,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141621728839,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15345528837,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:998b5455ea23b757fe7f2a68a99c19092106b5f62207892099da064e29b3c77f",
+          "size_in_bytes": 33164392
+        }
+      ],
+      "passed": 54,
+      "failed": 3,
+      "note": "One pre-existing skip; three test interception errors corrected (query parameters)."
+    },
+    {
+      "key": "ux-flows2",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/chapter-settings.spec.ts",
+          "e2e/orchestra/chapter-shortcuts.spec.ts",
+          "e2e/orchestra/chapter-loading.spec.ts",
+          "e2e/orchestra/inbox-filter-recovery.spec.ts",
+          "e2e/orchestra/terminal-create.spec.ts",
+          "e2e/orchestra/interaction-accessibility.spec.ts",
+          "e2e/orchestra/inbox-recovery.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "head": "2c80b445cf48df1783e147080d73558edc679e8e",
+      "branch": "ci-run-linux-ux-flows2",
+      "run": 46349246518,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46349246518",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T03:47:29Z",
+      "updated_at": "2026-11-30T03:51:22Z",
+      "jobs": [
+        {
+          "id": 141618694888,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141619877123,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15346040558,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:6af4cc0d84ab580c9fec583b766c0f4d7361c330b6e1c8420cc40490403f102b",
+          "size_in_bytes": 11436589
+        }
+      ],
+      "passed": 28,
+      "failed": 1,
+      "note": "General Select role mismatch corrected; actual rendered role button preserves Kobalte behavior."
+    },
+    {
+      "key": "ux-int1",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/regression/interaction-polish.spec.ts",
+          "e2e/regression/composer-reflow.spec.ts",
+          "e2e/regression/new-session-panel-corner.spec.ts",
+          "e2e/regression/terminal-composer-focus.spec.ts",
+          "e2e/orchestra/interaction-accessibility.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "head": "56fd297d2050555a96310b1abfcf15a7783a8f85",
+      "branch": "ci-run-linux-ux-int1",
+      "run": 46349878490,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46349878490",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T03:53:56Z",
+      "updated_at": "2026-11-30T03:58:33Z",
+      "artifacts": [
+        {
+          "id": 15345992323,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:0f9e611244fa6a54f76085bb6dbbf5e5a3035781079671a336b025f46465ccb4",
+          "size_in_bytes": 38876208
+        }
+      ],
+      "passed": 21,
+      "failed": 7,
+      "note": "Reflow, terminal focus and fixture/corner oracles under correction."
+    },
+    {
+      "key": "ux-intunit1",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./test-browser/dock-modes-keyboard.test.ts",
+          "./test-browser/prompt-v2-submit.test.ts",
+          "./test-browser/motion-spring.test.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "head": "64b500f9c44f21439163c3de497deb22dcdd860d",
+      "branch": "ci-run-linux-ux-intunit1",
+      "run": 46349882408,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46349882408",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T03:53:58Z",
+      "updated_at": "2026-11-30T03:55:17Z",
+      "jobs": [
+        {
+          "id": 141620727229,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141621090430,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 5,
+      "failed": 0,
+      "note": "Dock keyboard, prompt submission and motion spring."
+    },
+    {
+      "key": "ux-session1",
+      "request": {
+        "package": "session-ui",
+        "directory": "packages/session-ui",
+        "runner": "bun",
+        "args": [
+          "./src/v2/components/prompt-input/store.test.ts",
+          "./src/v2/components/prompt-input/machine.test.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "head": "06c9a21111aeb2d159020c0c170468a2ec06b82e",
+      "branch": "ci-run-linux-ux-session1",
+      "run": 46349886610,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46349886610",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T03:54:01Z",
+      "updated_at": "2026-11-30T03:55:24Z",
+      "jobs": [
+        {
+          "id": 141620740190,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141621098826,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 18,
+      "failed": 0,
+      "note": "Composer state and interaction machine."
+    },
+    {
+      "key": "ux-web2",
+      "head": "4ddc5435685c23ba51d7c41f7277c7cc60980fa6",
+      "branch": "ci-run-linux-ux-web2",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/chapter-plugins.spec.ts",
+          "e2e/orchestra/chapter-skills.spec.ts",
+          "e2e/orchestra/chapter-mcp.spec.ts",
+          "e2e/orchestra/inbox-recovery.spec.ts",
+          "e2e/orchestra/chapter-settings.spec.ts",
+          "e2e/orchestra/terminal-create.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "run": 46350833781,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46350833781",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T04:03:35Z",
+      "updated_at": "2026-11-30T04:10:01Z",
+      "jobs": [
+        {
+          "id": 141623727050,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141625798870,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15346805910,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:121a1b3842fca856934d62bfe2c81318740d90846b50aed6dbde855fe2ebe0bd",
+          "size_in_bytes": 44658096
+        }
+      ],
+      "passed": 53,
+      "failed": 5,
+      "note": "Plugins queue/remount and draft synchronization cases passed. MCP retry focus, Board keyed-history reconciliation and two General/toast selectors were corrected; affected cases subsequently passed in web3/flows3."
+    },
+    {
+      "key": "ux-flows3",
+      "head": "63ca80feb98e63326b07190f5fa2a80da9a1a235",
+      "branch": "ci-run-linux-ux-flows3",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/chapter-agents.spec.ts",
+          "e2e/orchestra/chapter-env.spec.ts",
+          "e2e/orchestra/chapter-providers.spec.ts",
+          "e2e/orchestra/chapter-schedule.spec.ts",
+          "e2e/orchestra/chapter-shortcuts.spec.ts",
+          "e2e/orchestra/chapter-settings.spec.ts",
+          "e2e/orchestra/terminal-create.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "run": 46352134810,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46352134810",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T04:15:51Z",
+      "updated_at": "2026-11-30T04:21:35Z",
+      "jobs": [
+        {
+          "id": 141627842690,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141629710745,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15347111755,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:3860d8517fb6d6144606bdbbb9fba576ee6a44ca272ffb65ed3af91a37ef72fa",
+          "size_in_bytes": 7799540
+        }
+      ],
+      "passed": 77,
+      "failed": 0,
+      "skipped": 1,
+      "note": "One pre-existing WIP navigation-tooltip case is unavailable in production. No retry or instability. Scheduling, editor leave protection, authentication, settings and terminal creation passed."
+    },
+    {
+      "key": "ux-web3",
+      "head": "b351d748e5ca85422a51d3fd29f90bd5d1f411d7",
+      "branch": "ci-run-linux-ux-web3",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/chapter-skills.spec.ts",
+          "e2e/orchestra/chapter-mcp.spec.ts",
+          "e2e/orchestra/inbox-recovery.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "run": 46352140711,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46352140711",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T04:15:54Z",
+      "updated_at": "2026-11-30T04:20:28Z",
+      "jobs": [
+        {
+          "id": 141627860569,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141629335212,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15347320822,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:4b03e056c5b0edd93f03b49b13632f0d85fdd73817c89f2255bb132bb6de8936",
+          "size_in_bytes": 2736219
+        }
+      ],
+      "passed": 37,
+      "failed": 0,
+      "skipped": 0,
+      "note": "Skills/MCP and Inbox/Board recovery, local history retry, project reordering, focus ownership and remote drafts passed."
+    },
+    {
+      "key": "ux-int2",
+      "head": "6492c6b79b1c9d3be149cd816d638b391f73883a",
+      "branch": "ci-run-linux-ux-int2",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/regression/interaction-polish.spec.ts",
+          "e2e/regression/composer-reflow.spec.ts",
+          "e2e/regression/new-session-panel-corner.spec.ts",
+          "e2e/regression/terminal-composer-focus.spec.ts",
+          "e2e/orchestra/interaction-accessibility.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "run": 46352145278,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46352145278",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T04:15:57Z",
+      "updated_at": "2026-11-30T04:20:23Z",
+      "jobs": [
+        {
+          "id": 141627874708,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141629331923,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15347016823,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:4556d0f3be7ebab6041c17774d585d7340c8f95e7d43c911ef5c03c96da802c3",
+          "size_in_bytes": 14669294
+        }
+      ],
+      "passed": 27,
+      "failed": 2,
+      "note": "Readonly native checkbox activation and Hook reload test initialization failed; readonly state fixed and Hook scenario made explicit. Reflow and Ghostty keyboard/reconnect/readable output passed."
+    },
+    {
+      "key": "ux-scroll1",
+      "head": "13242160d1f705a6aebedfa50343377e2bc1f9d3",
+      "branch": "ci-run-linux-ux-scroll1",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/performance/timeline-stability/scroll-interaction.spec.ts"
+        ],
+        "config": "e2e/performance/timeline-stability/playwright.config.ts"
+      },
+      "run": 46352149745,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46352149745",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T04:15:59Z",
+      "updated_at": "2026-11-30T04:16:48Z",
+      "jobs": [
+        {
+          "id": 141627888629,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141628057475,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 0,
+      "failed": 0,
+      "note": "Request validation rejected a non-allowlisted nested config. No tests executed; corrected to the approved parent performance config without changing its allowlist."
+    },
+    {
+      "key": "ux-scroll2",
+      "head": "a916ab2f9fd5fb9c9517e51a0c79c1a44b0eacd1",
+      "branch": "ci-run-linux-ux-scroll2",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline-stability/scroll-interaction.spec.ts"
+        ],
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "run": 46353129119,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46353129119",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T04:25:10Z",
+      "updated_at": "2026-11-30T04:31:47Z",
+      "jobs": [
+        {
+          "id": 141630962257,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141633131197,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15347770021,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:6bea3bbf59a381ca14698984ab47643813f5a29c1b9f113c09f16308569f1c81",
+          "size_in_bytes": 118747982
+        }
+      ],
+      "passed": 14,
+      "failed": 7,
+      "note": "21 executions with three repeats. Jump preparation/selection box and a short-height sticky-header occlusion are under diagnosis; this run does not qualify closure."
+    },
+    {
+      "key": "ux-vis2",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "config": "e2e/playwright.production.config.ts",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/visual-finish.spec.ts",
+          "e2e/orchestra/chapter-cicd.spec.ts",
+          "e2e/orchestra/chapter-kpis.spec.ts",
+          "e2e/orchestra/chapter-atlas.spec.ts",
+          "e2e/orchestra/chapter-schedule.spec.ts"
+        ]
+      },
+      "head": "e5cef05a7d76710e664593ea330a5222c31f71f3",
+      "branch": "ci-run-linux-ux-vis2",
+      "productHead": "a16853664c0ac601b412295560bde15a83d0d0c4",
+      "productTree": "0861c1ed7bd2bce532e4b9ffad5e1a5e3bca52d6",
+      "run": 46354002787,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46354002787",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T04:33:25Z",
+      "updated_at": "2026-11-30T04:40:34Z",
+      "jobs": [
+        {
+          "id": 141633734926,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141636099369,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 90,
+      "failed": 2,
+      "note": "Two raw CSS spelling oracle failures (-.16px versus -0.16px), corrected without weakening CSS validity/numeric/computed assertions. All palette/modal/Atlas/Actions/Board/Schedule cases passed. Close1 requalifies the corrected title and later provider/picker/plural changes."
+    },
+    {
+      "key": "ux-int3",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "config": "e2e/playwright.production.config.ts",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/regression/interaction-polish.spec.ts",
+          "e2e/regression/composer-reflow.spec.ts",
+          "e2e/regression/new-session-panel-corner.spec.ts",
+          "e2e/regression/terminal-composer-focus.spec.ts",
+          "e2e/orchestra/interaction-accessibility.spec.ts"
+        ]
+      },
+      "head": "a84487f19c16a3bfa00dd23ad172914325851257",
+      "branch": "ci-run-linux-ux-int3",
+      "productHead": "a16853664c0ac601b412295560bde15a83d0d0c4",
+      "productTree": "0861c1ed7bd2bce532e4b9ffad5e1a5e3bca52d6",
+      "run": 46354006380,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46354006380",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T04:33:27Z",
+      "updated_at": "2026-11-30T04:38:15Z",
+      "jobs": [
+        {
+          "id": 141633746908,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141635298099,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15346804539,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:b8489e23b3b51d8cfaa9cf7203ec5501941318eef1acae0a577478d3227de3a8",
+          "size_in_bytes": 31954429
+        }
+      ],
+      "passed": 36,
+      "failed": 3,
+      "note": "Readonly checkbox and live motion preference passed. Three new Hook-remove/review-sidebar scenario locators require correction; no claim that assertions after those failures ran."
+    },
+    {
+      "key": "ux-pal2",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./src/orchestra/palette/palette.test.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "head": "849662a0e24bcdef1010e814e3f1d3151498f9f5",
+      "branch": "ci-run-linux-ux-pal2",
+      "productHead": "a16853664c0ac601b412295560bde15a83d0d0c4",
+      "productTree": "0861c1ed7bd2bce532e4b9ffad5e1a5e3bca52d6",
+      "run": 46354010883,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46354010883",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T04:33:30Z",
+      "updated_at": "2026-11-30T04:34:51Z",
+      "jobs": [
+        {
+          "id": 141633761579,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141634146863,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 25,
+      "failed": 0,
+      "note": "Seven-palette canonical contracts, status fills, modal surfaces and negative contrast controls."
+    },
+    {
+      "key": "ux-after1",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+          "e2e/performance/timeline/session-timeline-benchmark.spec.ts"
+        ],
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "head": "e0622dda163419a4bd53781c420a96da12ac6c1d",
+      "branch": "ci-run-linux-ux-after1",
+      "productHead": "a16853664c0ac601b412295560bde15a83d0d0c4",
+      "productTree": "0861c1ed7bd2bce532e4b9ffad5e1a5e3bca52d6",
+      "run": 46354016076,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46354016076",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T04:33:33Z",
+      "updated_at": "2026-11-30T04:50:37Z",
+      "jobs": [
+        {
+          "id": 141633778409,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141639374693,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 18,
+      "failed": 0,
+      "note": "Intermediate production six-case benchmark. Superseded for final-product comparison by after2 after the short-height timeline changes; retained as performance evidence.",
+      "artifacts": [
+        {
+          "id": 15348377081,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:36c2d7dcf43324b6b8124663b1e6d557cdc44ac65116857cfd6751fe89e898c6",
+          "size_in_bytes": 291120
+        }
+      ]
+    },
+    {
+      "key": "ux-close1",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "config": "e2e/playwright.production.config.ts",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/visual-finish.spec.ts",
+          "e2e/orchestra/chapter-kpis.spec.ts",
+          "e2e/orchestra/chapter-providers.spec.ts",
+          "e2e/orchestra/interaction-accessibility.spec.ts",
+          "e2e/regression/interaction-polish.spec.ts",
+          "e2e/regression/terminal-composer-focus.spec.ts",
+          "e2e/regression/session-short-viewport.spec.ts",
+          "e2e/regression/composer-reflow.spec.ts"
+        ]
+      },
+      "head": "3720bab5eb0791c950cf8e42921973d91da2115b",
+      "branch": "ci-run-linux-ux-close1",
+      "productHead": "1e171fe55a6707f0c48ec478076dec5ebfb00967",
+      "productTree": "715b11d3adf2db4b87d3ef638ccfff44a115236b",
+      "run": 46356448933,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46356448933",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T04:57:20Z",
+      "updated_at": "2026-11-30T04:57:22Z",
+      "jobs": [
+        {
+          "id": 141641547334,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141643546387,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 83,
+      "failed": 2,
+      "note": "All visual finish, provider primary, picker, Atlas singular counts, terminal hit areas and normal short-viewport cases passed. Two test-only oracle issues: duplicate header/footer save-status locator, and transition-duration asserted despite effective transition-property:none. Corrections retain saved-value/reload and no-animation oracles.",
+      "artifacts": [
+        {
+          "id": 15348458158,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:5e5296cf17d03ff4d979bbcbd7c148723ea3825e1b0e42637b5db22b1309a2dd",
+          "size_in_bytes": 71418478
+        }
+      ]
+    },
+    {
+      "key": "ux-scroll3",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "config": "e2e/performance/playwright.config.ts",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/performance/timeline-stability/scroll-interaction.spec.ts"
+        ],
+        "benchmarkRenderer": "current"
+      },
+      "head": "6c3339a7eb968a62112af3db53e83d1f05268c3d",
+      "branch": "ci-run-linux-ux-scroll3",
+      "productHead": "1e171fe55a6707f0c48ec478076dec5ebfb00967",
+      "productTree": "715b11d3adf2db4b87d3ef638ccfff44a115236b",
+      "run": 46356452318,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46356452318",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-30T04:57:22Z",
+      "updated_at": "2026-11-30T04:57:25Z",
+      "jobs": [
+        {
+          "id": 141641559514,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141642919472,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 18,
+      "failed": 3,
+      "note": "Six scenarios pass all three repeats. Tall-message Home fails all three repeats after row remeasurement interrupts DOM-owned smooth scrolling. Corrected by virtualizer-owned keyboard scrolling and destination clamping; scroll4 passes all 21.",
+      "artifacts": [
+        {
+          "id": 15348835902,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:7d6b02ff655933557c9ad5f65f55ae0388923ee57c1136bd8d48bf33d5dc9e18",
+          "size_in_bytes": 46262515
+        }
+      ]
+    },
+    {
+      "key": "ux-after2",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+          "e2e/performance/timeline/session-timeline-benchmark.spec.ts"
+        ],
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "head": "8b4bbcc07c19a58799b78965bbf74a8a8ab2fc12",
+      "branch": "ci-run-linux-ux-after2",
+      "productHead": "1e171fe55a6707f0c48ec478076dec5ebfb00967",
+      "productTree": "715b11d3adf2db4b87d3ef638ccfff44a115236b",
+      "run": 46356455850,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46356455850",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T04:57:24Z",
+      "updated_at": "2026-11-30T05:11:44Z",
+      "jobs": [
+        {
+          "id": 141641571136,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141646274526,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 18,
+      "failed": 0,
+      "note": "Production six-case current-renderer benchmark passed all three repeats. Intermediate result before final Home/smooth and session-recovery-color corrections; exact raw records preserved.",
+      "artifacts": [
+        {
+          "id": 15348937010,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:e86db32f6f185d73a7fdbd03ff96a5d37c40a710def8c96a89492ef1e1477e3f",
+          "size_in_bytes": 290532
+        }
+      ]
+    },
+    {
+      "key": "ux-before-control",
+      "branch": "ci-run-linux-ux-before-control",
+      "head": "42a8083efa107c91967685f12e89f4ca38da0c9b",
+      "productHead": "e0e9896aba29cc6e3a5d91fbde0e8bc6077b84f6",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+          "e2e/performance/timeline/session-timeline-benchmark.spec.ts"
+        ],
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "purpose": "Contemporaneous unchanged-baseline control for observed cross-provider timing difference; exact original qualified baseline CI commit reused.",
+      "run": 46357466940,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46357466940",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:07:13Z",
+      "updated_at": "2026-11-30T05:20:23Z",
+      "jobs": [
+        {
+          "id": 141644802539,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141649331659,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 18,
+      "failed": 0,
+      "note": "Exact unchanged original baseline CI commit rerun contemporaneously after a cross-provider timing difference. AWS/us-east-1; 18/18 completed. Kept separately from the original before result and all after measurements.",
+      "artifacts": [
+        {
+          "id": 15349502307,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:4bac823c5144bcbcc82d9ede9ff6c34b0c939645bc634b6fc7d4b9e2067a4f3d",
+          "size_in_bytes": 290188
+        }
+      ]
+    },
+    {
+      "key": "ux-close2",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "config": "e2e/playwright.production.config.ts",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/visual-finish.spec.ts",
+          "e2e/orchestra/interaction-accessibility.spec.ts",
+          "e2e/regression/interaction-polish.spec.ts",
+          "e2e/regression/session-short-viewport.spec.ts"
+        ]
+      },
+      "head": "f5836ffe6c3d6db08affadc9d4e51ad5d49b75d1",
+      "branch": "ci-run-linux-ux-close2",
+      "productHead": "f5642f788b231172336adcdfbc7432f598152c7d",
+      "productTree": "20177f7dfd948cc9b14d44ab8ba0d4cf4a4d8501",
+      "run": 46358715367,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46358715367",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:18:36Z",
+      "updated_at": "2026-11-30T05:18:40Z",
+      "jobs": [
+        {
+          "id": 141648740701,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141650365131,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 41,
+      "failed": 0,
+      "skipped": 0,
+      "note": "All 41 cases passed with no skips/retries: Hook identity/edit/save/reload, real Hooks Tab navigation, Jump hidden hit-testing/focus/motion, live keyboard scrolling policy, both short-viewport motion modes and palette/title cases. Later image inspection found a real glass-paint overlay not detected by the CSS-only contrast oracle; fixed on final product and visually confirmed in close3. Correct normalized pixel regression is qualified separately in close4.",
+      "artifacts": [
+        {
+          "id": 15349542870,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:461102aa11e871b703dd9e4184444d2f2d631655f83cc69ed7b766cb5084a4a9",
+          "size_in_bytes": 44916539
+        }
+      ]
+    },
+    {
+      "key": "ux-scroll4",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "config": "e2e/performance/playwright.config.ts",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/performance/timeline-stability/scroll-interaction.spec.ts"
+        ],
+        "benchmarkRenderer": "current"
+      },
+      "head": "5c3e1132d3db3aa65da3f924bdf22651833d0d3c",
+      "branch": "ci-run-linux-ux-scroll4",
+      "productHead": "f5642f788b231172336adcdfbc7432f598152c7d",
+      "productTree": "20177f7dfd948cc9b14d44ab8ba0d4cf4a4d8501",
+      "run": 46358721122,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46358721122",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:18:40Z",
+      "updated_at": "2026-11-30T05:18:43Z",
+      "jobs": [
+        {
+          "id": 141648758128,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141650274238,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "note": "All seven stability scenarios passed three repeats, with no retries: wheel, drag selection, keyboard/nested ownership, Jump after offscreen growth, tall-row live resize and smooth Home/End. Includes the virtualizer keyboard-owner and clamped-destination correction.",
+      "artifacts": [
+        {
+          "id": 15348814730,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:f6d2097cf37898d4741b1523e7ec7879d3a68f595705a08dbf939a8709ac5583",
+          "size_in_bytes": 920664
+        }
+      ]
+    },
+    {
+      "key": "ux-after3",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+          "e2e/performance/timeline/session-timeline-benchmark.spec.ts"
+        ],
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "head": "14bd4dadcb5d4972387cc28c34b64b0ecb7e5a78",
+      "branch": "ci-run-linux-ux-after3",
+      "productHead": "f5642f788b231172336adcdfbc7432f598152c7d",
+      "productTree": "20177f7dfd948cc9b14d44ab8ba0d4cf4a4d8501",
+      "run": 46358724346,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46358724346",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:18:42Z",
+      "updated_at": "2026-11-30T05:33:22Z",
+      "artifacts": [
+        {
+          "id": 15349039570,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:d061aacef7399bf1975eaabd7834c9cfb0f4eedd5172924e9cc1ec08be1e37bb",
+          "size_in_bytes": 290471
+        }
+      ],
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "note": "Intermediate production benchmark before final glass-paint change; 18/18 completed. Azure/eastus2. Raw metrics preserved separately, never substituted for final after4."
+    },
+    {
+      "key": "ux-close3",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "config": "e2e/playwright.production.config.ts",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/visual-finish.spec.ts",
+          "e2e/regression/new-session-panel-corner.spec.ts"
+        ]
+      },
+      "head": "5b77c085dced4be6d7daa2c4005d50b66ff47885",
+      "branch": "ci-run-linux-ux-close3",
+      "productHead": "c4dc84c54b5e40d5e7f67951af8c9ba899954fe9",
+      "productTree": "55e2c29b30b49ab5db951f048e001173213b4ccf",
+      "run": 46360114947,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46360114947",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:31:04Z",
+      "updated_at": "2026-11-30T05:34:33Z",
+      "artifacts": [
+        {
+          "id": 15350148011,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:2d5cb0f62c1a08a4bf924dda8e4c8073bedc8653017da1c07c945709da333fbb",
+          "size_in_bytes": 45665874
+        }
+      ],
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "note": "All 40 cases completed. Visual inspection confirms corrected glass paint order, with an independent normalized PNG calculation. The paintedInk numeric CI oracle was invalid because PNG bytes were not normalized; this part is not accepted until corrected close4. Other assertions remain valid."
+    },
+    {
+      "key": "ux-after4",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+          "e2e/performance/timeline/session-timeline-benchmark.spec.ts"
+        ],
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "head": "94b63ed56e6adcba0edefb9a2353f209948229cb",
+      "branch": "ci-run-linux-ux-after4",
+      "productHead": "c4dc84c54b5e40d5e7f67951af8c9ba899954fe9",
+      "productTree": "55e2c29b30b49ab5db951f048e001173213b4ccf",
+      "run": 46360118487,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46360118487",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:31:06Z",
+      "updated_at": "2026-11-30T05:44:02Z",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "jobs": [
+        {
+          "id": 141653136716,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141657578144,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15349864694,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:025596fa5607e792f13784900f1d3adbdad2032534051a528c84cc36d3057639",
+          "size_in_bytes": 290230
+        }
+      ],
+      "note": "Intermediate product production benchmark before the final terminal notification refinement: 18 passed, no failed cases. AWS/us-west-2, 10.8 minutes. Kept alongside all observations; after5 qualifies the final source and is the designated final after."
+    },
+    {
+      "key": "ux-close4",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "config": "e2e/playwright.production.config.ts",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/visual-finish.spec.ts"
+        ]
+      },
+      "head": "a63d3cd01759a17e008aaf3082ee93ac1cad536a",
+      "branch": "ci-run-linux-ux-close4",
+      "productHead": "c4dc84c54b5e40d5e7f67951af8c9ba899954fe9",
+      "productTree": "55e2c29b30b49ab5db951f048e001173213b4ccf",
+      "qualificationHead": "eb08acb12e0b01508cda8034443ef3b789553a51",
+      "qualificationTree": "c6177f9bd07b2565496dc00b47a7d97bd98c80ca",
+      "runtimeUnchangedSinceProduct": true,
+      "run": 46361385372,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46361385372",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:42:27Z",
+      "updated_at": "2026-11-30T05:46:24Z",
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "jobs": [
+        {
+          "id": 141657089941,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141658392324,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15350866058,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:fd945e277cd46fa6541e8b30d0935927bd690f365ea51183072767e407fa8002",
+          "size_in_bytes": 44445461
+        }
+      ],
+      "note": "Corrected normalized painted-ink oracle and all visual-finish cases passed. Source product unchanged from after4; 36c51/eb08 changes only this test. Physical contrast bound <=21 and minimum >=4.5 are enforced; sampling proves the observed label washout is corrected, not exhaustive all-pixel accessibility."
+    },
+    {
+      "key": "ux-terminal-final",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "config": "e2e/playwright.production.config.ts",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/terminal-create.spec.ts"
+        ]
+      },
+      "head": "8f86b918a8f6b47d0367b270609cb20279465f2d",
+      "branch": "ci-run-linux-ux-terminal-final",
+      "productHead": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+      "productTree": "6e322008e7be2b570f01a531095e255c91e38d9a",
+      "run": 46362698041,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46362698041",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:54:28Z",
+      "updated_at": "2026-11-30T05:57:05Z",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "jobs": [
+        {
+          "id": 141661224719,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141662081690,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15350528387,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:0469f25baf18b4202500215176beb603c606fbd41f5da8144cfb8ee90bff1e0a",
+          "size_in_bytes": 546162
+        }
+      ],
+      "note": "All four terminal creation cases passed: concise Dock toast plus persistent inline recovery after dismissal, invalid-response failure, late/unmounted failure with full toast guidance, and legacy caller guidance/retry. No duplicate requests; close behavior unchanged. Screenshot captures persistent inline recovery after the toast is dismissed; assertions qualify the preceding no-dup state."
+    },
+    {
+      "key": "ux-after5",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/performance/timeline/session-tab-switch-benchmark.spec.ts",
+          "e2e/performance/timeline/session-timeline-benchmark.spec.ts"
+        ],
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        }
+      },
+      "head": "5eac5fe2023dedc87f58ba2e72f327f1cb95883d",
+      "branch": "ci-run-linux-ux-after5",
+      "productHead": "3f2e62b8735e8cf691db58f793408064444fcf3f",
+      "productTree": "6e322008e7be2b570f01a531095e255c91e38d9a",
+      "run": 46362703262,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46362703262",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T05:54:31Z",
+      "updated_at": "2026-11-30T06:07:55Z",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "jobs": [
+        {
+          "id": 141661242135,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 141665909213,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15352075180,
+          "name": "playwright-ubuntu-24.04-1",
+          "digest": "sha256:8ea4cfd47f948de1227106f69f86c9df62757f527bcfba7032411fdb2060ebda",
+          "size_in_bytes": 290197
+        }
+      ],
+      "note": "Final frozen product production benchmark. All six scenarios passed three repeats (18 executions), with raw metrics retained. This is the designated final after; original before, unchanged control and every earlier after remain separate for comparison. No timing threshold invented."
+    }
+  ]
+}

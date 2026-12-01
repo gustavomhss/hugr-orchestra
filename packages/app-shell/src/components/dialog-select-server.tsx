@@ -297,7 +297,7 @@ export function createServerManagementController(
       const current = () => !lifetime.disposed && generation === lifetime.generation
       const normalized = normalizeServerUrl(value)
       if (!normalized) {
-        resetAdd()
+        setStore("addServer", "error", language.t("orchestra.settings.servers.urlRequired"))
         return
       }
 
@@ -339,7 +339,7 @@ export function createServerManagementController(
       if (input.original.type !== "http") return
       const normalized = normalizeServerUrl(input.value)
       if (!normalized) {
-        resetEdit()
+        setStore("editServer", "error", language.t("orchestra.settings.servers.urlRequired"))
         return
       }
 
@@ -539,6 +539,10 @@ export function createServerManagementController(
   const submitForm = () => {
     if (mode() === "add") {
       if (addMutation.isPending) return
+      if (!store.addServer.url.trim()) {
+        setStore("addServer", "error", language.t("orchestra.settings.servers.urlRequired"))
+        return
+      }
       setStore("addServer", { error: "" })
       addMutation.mutate(store.addServer.url)
       return
@@ -546,6 +550,10 @@ export function createServerManagementController(
     const original = editing()
     if (!original) return
     if (editMutation.isPending) return
+    if (!store.editServer.value.trim()) {
+      setStore("editServer", "error", language.t("orchestra.settings.servers.urlRequired"))
+      return
+    }
     setStore("editServer", { error: "" })
     editMutation.mutate({ original, value: store.editServer.value })
   }

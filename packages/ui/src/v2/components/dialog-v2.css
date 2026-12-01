@@ -116,8 +116,13 @@
           cursor: pointer;
           color: var(--v2-icon-icon-muted);
 
-          &:hover {
+          &:hover:not(:disabled) {
             background: var(--v2-overlay-simple-overlay-hover);
+          }
+
+          &:disabled {
+            cursor: default;
+            opacity: 0.4;
           }
         }
 

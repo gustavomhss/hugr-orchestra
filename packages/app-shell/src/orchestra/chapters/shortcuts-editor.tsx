@@ -14,6 +14,7 @@ import {
   keybindCombos,
   resetsOverride,
   shortcutRows,
+  shortcutConflicts,
   shortcutText,
   type ShortcutRow,
 } from "./shortcuts-model"
@@ -120,7 +121,20 @@ export function ShortcutsEditor(props: { badge?: JSX.Element }) {
     const element = () => (
       <ShortcutDialog
         row={row}
-        rows={() => rows}
+        rows={() =>
+          shortcutConflicts({
+            rows,
+            options: command.options,
+            title: (id) =>
+              id === "tab.prev"
+                ? language.t("orchestra.shortcuts.tab.previous")
+                : id === "tab.next"
+                  ? language.t("orchestra.shortcuts.tab.next")
+                  : /^tab\.[1-9]$/.test(id)
+                    ? language.t("orchestra.shortcuts.tab.number", { number: id.slice(4) })
+                    : id,
+          })
+        }
         labels={labels}
         trigger={trigger}
         onSave={(config) => {
@@ -196,7 +210,7 @@ export function ShortcutsEditor(props: { badge?: JSX.Element }) {
 // while it is open, so the pressed keys reach the field instead of firing their commands.
 function ShortcutDialog(props: {
   row: ShortcutRow
-  rows: () => ShortcutRow[]
+  rows: () => Pick<ShortcutRow, "id" | "title" | "config">[]
   labels: (config: string | undefined) => string[]
   trigger: HTMLElement
   onSave: (config: string) => void
@@ -277,6 +291,17 @@ function ShortcutDialog(props: {
               }}
             />
           </label>
+          <button
+            type="button"
+            class="mx-btn"
+            onClick={() => {
+              setDraft("none")
+              setError("")
+              field.focus()
+            }}
+          >
+            {language.t("orchestra.shortcuts.dialog.unassign")}
+          </button>
           <p class="mx-note">
             {language.t("orchestra.shortcuts.dialog.note", {
               first: formatKeybind("mod+k", language.t),

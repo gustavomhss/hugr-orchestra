@@ -851,6 +851,14 @@ export const dict = {
   "prompt.loading": "正在載入提示...",
   "terminal.loading": "正在載入終端機...",
   "terminal.title": "終端機",
+  "terminal.input.label": "終端機輸入",
+  "terminal.input.instructions":
+    "Tab 和 Shift+Tab 會傳送給終端機中的程式。按 Ctrl+Shift+F6 可離開終端機輸入區域，並將焦點移至「讀取輸出」。",
+  "terminal.output.read": "讀取輸出",
+  "terminal.output.title": "終端機輸出",
+  "terminal.output.description": "目前終端機畫面與可用回捲內容的唯讀副本。重新整理可納入較新的輸出。",
+  "terminal.output.refresh": "重新整理輸出",
+  "terminal.output.failed": "無法讀取終端機輸出",
   "terminal.title.numbered": "終端機 {{number}}",
   "terminal.close": "關閉終端機",
 

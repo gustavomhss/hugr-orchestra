@@ -148,7 +148,13 @@ test("search, cancel keeps the stored binding, Backspace unassigns, the default 
 
   await edit.click()
   await expect(field).toBeFocused()
-  await page.keyboard.press("Backspace")
+  await dialog.getByRole("button", { name: "Remove shortcut", exact: true }).click()
+  await expect(field).toHaveValue("")
+  await dialog.getByRole("button", { name: "Cancel", exact: true }).click()
+  expect(await keybinds(page)).toEqual({})
+  await expect(row(page, "home.toggle").locator("kbd")).toHaveText([keys.label.b])
+  await edit.click()
+  await dialog.getByRole("button", { name: "Remove shortcut", exact: true }).click()
   await expect(field).toHaveValue("")
   await expect(field).toHaveAttribute("placeholder", "Unassigned")
   await page.screenshot({ path: test.info().outputPath("light-dialog.png") })
@@ -192,6 +198,27 @@ test("search, cancel keeps the stored binding, Backspace unassigns, the default 
   await expect(page).toHaveURL(/\/new-session\?draftId=/)
 })
 
+test("pt-BR: the shortcut editor exposes localized names and saves an explicit removal", async ({ page }) => {
+  await setup(page, "light", "br")
+  await openShortcuts(page)
+  const edit = row(page, "tab.new").getByRole("button", { name: "Editar atalho de Nova sessão", exact: true })
+  await expect(edit).toHaveAccessibleName("Editar atalho de Nova sessão")
+  await edit.click()
+  const dialog = page.getByRole("dialog", { name: "Pressione as teclas", exact: true })
+  const field = dialog.getByRole("textbox", { name: "Combinação de teclas", exact: true })
+  await expect(field).toBeFocused()
+  await expect(dialog.getByRole("button", { name: "Fechar diálogo", exact: true })).toHaveAccessibleName("Fechar diálogo")
+  await dialog.getByRole("button", { name: "Remover atalho", exact: true }).click()
+  await expect(field).toHaveValue("")
+  await expect(field).toHaveAttribute("placeholder", "Sem atalho")
+  await page.screenshot({ path: test.info().outputPath("shortcuts-br-remove.png") })
+  await dialog.getByRole("button", { name: "Salvar", exact: true }).click()
+  await expect(dialog).toHaveCount(0)
+  await expect(row(page, "tab.new").locator("kbd")).toHaveText(["Sem atalho"])
+  await expect(edit).toBeFocused()
+  await expect.poll(() => keybinds(page)).toEqual({ "tab.new": "none" })
+})
+
 function row(page: Page, id: string) {
   return page.locator(`[data-chapter="shortcuts"] [data-shortcut-id="${id}"]`)
 }
@@ -218,14 +245,14 @@ async function platformKeys(page: Page) {
   }
 }
 
-async function setup(page: Page, scheme: "dark" | "light") {
+async function setup(page: Page, scheme: "dark" | "light", locale: "en" | "br" = "en") {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.addInitScript(
-    ({ server, directory, scheme }) => {
+    ({ server, directory, scheme, locale }) => {
       // Seed once per tab so reloads keep the keybinds the test stored.
       if (sessionStorage.getItem("shortcuts-seeded")) return
       sessionStorage.setItem("shortcuts-seeded", "1")
-      localStorage.setItem("language.v1", JSON.stringify({ locale: "en" }))
+      localStorage.setItem("language.v1", JSON.stringify({ locale }))
       localStorage.setItem("settings.v3", JSON.stringify({ general: { shouldDisplayTabsToast: false } }))
       localStorage.setItem("orchestra-color-scheme", scheme)
       localStorage.setItem(
@@ -234,7 +261,7 @@ async function setup(page: Page, scheme: "dark" | "light") {
       )
       localStorage.setItem("orchestra.global.dat:layout", JSON.stringify({ home: { selection: { server, directory } } }))
     },
-    { server, directory, scheme },
+    { server, directory, scheme, locale },
   )
   await mockOrchestraServer(page, {
     provider: { all: [], connected: [], default: {} },

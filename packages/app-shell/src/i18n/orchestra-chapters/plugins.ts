@@ -22,12 +22,17 @@ export const PLUGINS_COPY = {
   "orchestra.plugins.empty": "No LLM behaviors configured.",
   "orchestra.plugins.emptyHint": "Add a behavior to shape how the LLM answers in this project.",
   "orchestra.plugins.loading": "Loading behaviors…",
+  "orchestra.plugins.readFailed": "Could not read saved plugins. Try again before making changes.",
+  "orchestra.plugins.writeFailed": "Could not confirm that this change was saved. Try again.",
+  "orchestra.plugins.saving": "Saving…",
   "orchestra.plugins.applied":
     "Active behaviors are added to the system instructions of new chat messages in this project (not slash commands or shell runs).",
   "orchestra.plugins.appliedServer":
     "Active behaviors are kept on this server for this project and apply to every turn of its chats, including chats already open.",
   "orchestra.plugins.notApplied":
     "Saved for this project. This server does not accept per-prompt instructions, so behaviors are not applied to turns yet.",
+  "orchestra.plugins.syncPending":
+    "Waiting for this server to accept the current behaviors. Turns keep the behaviors it last accepted.",
   "orchestra.plugins.syncFailed":
     "Saved for this project, but this server did not accept the latest change. Turns keep the behaviors it last accepted.",
   "orchestra.plugins.syncRetry": "Retry",
@@ -71,12 +76,17 @@ export const PLUGINS_COPY_BR: Record<keyof typeof PLUGINS_COPY, string> = {
   "orchestra.plugins.empty": "Nenhum comportamento de LLM configurado.",
   "orchestra.plugins.emptyHint": "Adicione um comportamento para definir como o LLM responde neste projeto.",
   "orchestra.plugins.loading": "Carregando comportamentos…",
+  "orchestra.plugins.readFailed": "Não foi possível ler os plugins salvos. Tente de novo antes de fazer alterações.",
+  "orchestra.plugins.writeFailed": "Não foi possível confirmar que esta alteração foi salva. Tente de novo.",
+  "orchestra.plugins.saving": "Salvando…",
   "orchestra.plugins.applied":
     "Os comportamentos ativos são adicionados às instruções do sistema das novas mensagens do chat neste projeto (não aos comandos de barra nem às execuções de shell).",
   "orchestra.plugins.appliedServer":
     "Os comportamentos ativos ficam guardados neste servidor para este projeto e valem para todos os turnos dos seus chats, inclusive os chats já abertos.",
   "orchestra.plugins.notApplied":
     "Salvo para este projeto. Este servidor não aceita instruções por prompt, então os comportamentos ainda não são aplicados aos turnos.",
+  "orchestra.plugins.syncPending":
+    "Aguardando este servidor aceitar os comportamentos atuais. Os turnos continuam com os comportamentos que ele aceitou por último.",
   "orchestra.plugins.syncFailed":
     "Salvo para este projeto, mas este servidor não aceitou a última alteração. Os turnos continuam com os comportamentos que ele aceitou por último.",
   "orchestra.plugins.syncRetry": "Tentar de novo",

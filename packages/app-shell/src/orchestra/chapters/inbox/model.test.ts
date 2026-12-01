@@ -163,7 +163,7 @@ describe("independent inbox presentation", () => {
       "preview-discord-mention",
       "preview-discord-dm",
     ])
-    expect(openHref(items.find((item) => item.source === "board")!)).toBe("/orchestra/board")
+    expect(openHref(items.find((item) => item.source === "board")!)).toMatch(/^\/orchestra\/board\?inboxItem=/)
   })
 
   test("open-original accepts web links, not executable or credential-bearing URLs", () => {
@@ -173,6 +173,16 @@ describe("independent inbox presentation", () => {
     expect(safeLink("https://secret:token@example.com")).toBeUndefined()
     expect(safeLink(undefined)).toBeUndefined()
     expect(primaryAction({ ...mail, reply: false, deepLink: "javascript:alert(1)" }, "open")).toBe("handoff")
+  })
+
+  test("drafts remain findable after leaving the waiting list and Board links preserve identity", () => {
+    const draft = { ...mail, waiting: false, draft: "Saved reply\nwith a second line" }
+    expect(shown([draft, mail], "drafts", "all", "")).toEqual([draft])
+    expect(shown([draft], "waiting", "all", "")).toEqual([])
+    const board = { ...issue, source: "board" as const, actor: "LONG-PROJECT-42", externalId: "approval:issue_id", deepLink: undefined }
+    expect(openHref(board)).toBe("/orchestra/board?project=LONG-PROJECT&issue=issue_id")
+    expect(openHref({ ...board, actor: "LONG-PROJECT", externalId: "question:ask_id" })).toBe("/orchestra/board?project=LONG-PROJECT&question=ask_id")
+    expect(openHref({ ...board, deepLink: "https://untrusted.invalid/" })).toBe("/orchestra/board?project=LONG-PROJECT&issue=issue_id")
   })
 
   test("default preferences describe appearance and actions, not inbox content", () => {

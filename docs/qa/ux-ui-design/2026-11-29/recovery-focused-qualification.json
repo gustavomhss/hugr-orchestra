@@ -1,0 +1,1745 @@
+{
+  "schema_version": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "product_source_sha": "6e1e66e6d25fc8d534691284fa42a5e8f13b935b",
+  "scope": "Focused qualification of recovered UX remediation; not the full PR qualification or native acceptance.",
+  "units": {
+    "id": 46472591381,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46472591381",
+    "head_sha": "42fd7fecf7a25ffc896ff4ad11571548218397c7",
+    "head_branch": "ci-run-linux-xinelo-units-42fd7fe",
+    "run_attempt": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T17:22:31Z",
+    "updated_at": "2026-11-30T17:24:25Z",
+    "job_id": 142038155254,
+    "job_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46472591381/job/142038155254",
+    "cleanup_job_id": 142039308020,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "runner": "bun",
+      "args": [
+        "./src/i18n/parity.test.ts",
+        "./src/context/server-sync.test.ts",
+        "./src/context/layout-scroll.test.ts",
+        "./src/pages/session/message-gesture.test.ts",
+        "./test-browser/janitor-enabled.test.ts",
+        "./test-browser/board.test.ts",
+        "./test-browser/board-views.test.ts",
+        "./test-browser/board-money.test.ts",
+        "--timeout",
+        "30000"
+      ],
+      "env": {}
+    },
+    "request_git_blob_sha": "c6a343cb01ed82755a8b41ee914e56d376e52c9a",
+    "source_comparison": {
+      "base": "6e1e66e6d25fc8d534691284fa42a5e8f13b935b",
+      "head": "42fd7fecf7a25ffc896ff4ad11571548218397c7",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "changed_files": [
+        {
+          "filename": ".ci-run.json",
+          "status": "added"
+        }
+      ],
+      "only_ci_request_diff": true
+    },
+    "counts": {
+      "source": {
+        "passed": 33,
+        "failed": 0,
+        "skipped": 0,
+        "files": 4
+      },
+      "janitor": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "board_leaf": {
+        "passed": 37,
+        "failed": 0,
+        "skipped": 0,
+        "by_file": {
+          "board.test.ts": 26,
+          "board-views.test.ts": 5,
+          "board-money.test.ts": 6
+        }
+      },
+      "browser_harness": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "entrypoints": 4
+      },
+      "total_leaf_passed": 71,
+      "failed": 0,
+      "skipped": 0
+    },
+    "accounting": "33 source tests + 1 Janitor test + 37 nested Board tests = 71 leaf tests. Browser harness has 4 passes (Janitor plus 3 Board wrappers); the 3 Board wrappers are not extra leaf tests.",
+    "retry_details": "Workflow run attempt 1. Bun has no Playwright-style retry loop in this lane. No test retries or flakes were reported in the log.",
+    "omni_control": "Not applicable: focused selection included no declaring Omni control test.",
+    "artifacts": [],
+    "evidence_summary_lines": [
+      "2026-11-30T17:24:03.9539011Z  33 pass",
+      "2026-11-30T17:24:03.9539259Z  0 fail",
+      "2026-11-30T17:24:03.9539827Z Ran 33 tests across 4 files. [768.00ms]",
+      "2026-11-30T17:24:07.6333815Z  26 pass",
+      "2026-11-30T17:24:07.6334058Z  0 fail",
+      "2026-11-30T17:24:07.6334573Z Ran 26 tests across 1 file. [3.07s]",
+      "2026-11-30T17:24:09.2252925Z  5 pass",
+      "2026-11-30T17:24:09.2253152Z  0 fail",
+      "2026-11-30T17:24:09.2253728Z Ran 5 tests across 1 file. [1484.00ms]",
+      "2026-11-30T17:24:10.8241365Z  6 pass",
+      "2026-11-30T17:24:10.8241652Z  0 fail",
+      "2026-11-30T17:24:10.8242208Z Ran 6 tests across 1 file. [1482.00ms]",
+      "2026-11-30T17:24:10.8521804Z  4 pass",
+      "2026-11-30T17:24:10.8522093Z  0 fail",
+      "2026-11-30T17:24:10.8523320Z Ran 4 tests across 4 files. [6.88s]"
+    ],
+    "request_file_sha256": "378fff0c98884ae16ffec13fb733e34290fd290f613dd310f88b83323d36a9e1"
+  },
+  "flows": {
+    "id": 46472602182,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46472602182",
+    "head_sha": "a7d19a3852a9bfb4b6abf3eda7bf982250ac2573",
+    "head_branch": "ci-run-linux-xinelo-flows-a7d19a3",
+    "run_attempt": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T17:22:34Z",
+    "updated_at": "2026-11-30T17:28:03Z",
+    "job_id": 142038189592,
+    "job_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46472602182/job/142038189592",
+    "cleanup_job_id": 142041721564,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/chapter-kpis.spec.ts",
+        "e2e/orchestra/chapter-agents.spec.ts",
+        "e2e/orchestra/interaction-accessibility.spec.ts",
+        "e2e/regression/prompt-input-v2-command-draft.spec.ts",
+        "e2e/regression/prompt-input-bytes.spec.ts",
+        "e2e/regression/session-timeline-reasoning-projection.spec.ts",
+        "e2e/regression/session-timeline-follow.spec.ts",
+        "e2e/regression/terminal-composer-focus.spec.ts"
+      ],
+      "config": "e2e/playwright.production.config.ts",
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      }
+    },
+    "request_git_blob_sha": "3957f21c5ca550c7650b803e7e30ccfacdb671bd",
+    "source_comparison": {
+      "base": "6e1e66e6d25fc8d534691284fa42a5e8f13b935b",
+      "head": "a7d19a3852a9bfb4b6abf3eda7bf982250ac2573",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "changed_files": [
+        {
+          "filename": ".ci-run.json",
+          "status": "added"
+        }
+      ],
+      "only_ci_request_diff": true
+    },
+    "artifacts": [
+      {
+        "id": 15405290083,
+        "name": "playwright-ubuntu-24.04-1",
+        "size_in_bytes": 11588676,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15405290083",
+        "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15405290083/zip",
+        "expired": false,
+        "created_at": "2026-11-30T17:27:50Z",
+        "expires_at": "2026-12-07T17:27:49Z",
+        "updated_at": "2026-11-30T17:27:50Z",
+        "digest": "sha256:b0874de7ecb447c5bc7aa155532af09899c67169e1980e10ee922da7f622b15b",
+        "workflow_run": {
+          "id": 46472602182,
+          "repository_id": 1405035578,
+          "head_repository_id": 1405035578,
+          "head_branch": "ci-run-linux-xinelo-flows-a7d19a3",
+          "head_sha": "a7d19a3852a9bfb4b6abf3eda7bf982250ac2573"
+        }
+      }
+    ],
+    "evidence_summary_lines": [
+      "2026-11-30T17:24:52.9477034Z Running 80 tests using 1 worker",
+      "2026-11-30T17:27:49.6373185Z \u001b[1A\u001b[2K  1 skipped",
+      "2026-11-30T17:27:49.6373476Z   79 passed (3.5m)",
+      "2026-11-30T17:27:50.7806221Z SHA256 digest of uploaded artifact zip is b0874de7ecb447c5bc7aa155532af09899c67169e1980e10ee922da7f622b15b",
+      "2026-11-30T17:27:51.1058704Z Artifact playwright-ubuntu-24.04-1.zip successfully finalized. Artifact ID 15405290083",
+      "2026-11-30T17:27:51.1059665Z Artifact playwright-ubuntu-24.04-1 has been successfully uploaded! Final size is 11588676 bytes. Artifact ID is 15405290083"
+    ],
+    "request_file_sha256": "c3cbad1a2c9189617c212b37106612c27f0104374883991b86c641cf1b9ab5db",
+    "production_bundle": true,
+    "platform": "linux",
+    "arch": "x64",
+    "artifact_request_sha": "a7d19a3852a9bfb4b6abf3eda7bf982250ac2573",
+    "artifact_request_matches_ci_head": true,
+    "artifact_request_matches_selected_request": true,
+    "workers": 1,
+    "projects": [
+      {
+        "name": "chromium",
+        "retries": 0,
+        "repeat_each": 1
+      }
+    ],
+    "stats": {
+      "startTime": "2026-11-30T17:24:20.638Z",
+      "duration": 208887.467,
+      "expected": 79,
+      "skipped": 1,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "tests_by_file": {
+      "orchestra/chapter-agents.spec.ts": 24,
+      "orchestra/chapter-kpis.spec.ts": 19,
+      "orchestra/interaction-accessibility.spec.ts": 4,
+      "regression/prompt-input-bytes.spec.ts": 14,
+      "regression/prompt-input-v2-command-draft.spec.ts": 1,
+      "regression/session-timeline-follow.spec.ts": 1,
+      "regression/session-timeline-reasoning-projection.spec.ts": 8,
+      "regression/terminal-composer-focus.spec.ts": 9
+    },
+    "results_by_status": {
+      "expected": 79,
+      "skipped": 1
+    },
+    "retry_index_counts": {
+      "0": 80
+    },
+    "skipped": [
+      {
+        "id": "221d894399d1e86bdacc-5398909c38495e951f4e",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 584,
+        "title": "Escape closes the dialog while a navigation tooltip still shows behind it",
+        "status": "skipped",
+        "expected_status": "skipped",
+        "project": "chromium",
+        "annotations": [
+          {
+            "type": "fixme",
+            "location": {
+              "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/chapter-agents.spec.ts",
+              "line": 584,
+              "column": 6
+            }
+          }
+        ],
+        "results": [
+          {
+            "status": "skipped",
+            "retry": 0,
+            "duration_ms": 0
+          }
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "id": "221d894399d1e86bdacc-b344188756dc0cdb7643",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 28,
+        "title": "dark: roster cards show the returned fields",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1627
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-40f591a2a906f43a3270",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 28,
+        "title": "light: roster cards show the returned fields",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1546
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-06a1f8e877837b364d18",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 69,
+        "title": "Open Chat opens a blank draft with no agent choice for the same profile and sends nothing",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1949
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-d12078e810d4addfd484",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 105,
+        "title": "agent and agent file requests target the selected profile",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1648
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-1dd3f6077deab61f1152",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 126,
+        "title": "ordinary drafts offer no agent choice",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1503
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-a78fd303817f559e90a2",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 135,
+        "title": "Open Chat opens a draft on Maestro's configured model",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1513
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-c70fb30329691c5c7a22",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 146,
+        "title": "switching profiles during an agent request isolates servers and directories",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2204
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-87a19bde9814b7666bee",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 207,
+        "title": "empty: explicit roster state and recovery with Refresh",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1465
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-3d1dd9451d6f9c611f83",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 207,
+        "title": "error: explicit roster state and recovery with Refresh",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 8321
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-3a5fbb9a4a7029a6f714",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 207,
+        "title": "unavailable: explicit roster state and recovery with Refresh",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 8267
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-b8082f647562b8a1d965",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 228,
+        "title": "an agent request retains its response state while a later refresh changes the fixture",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1387
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-bef4352b415cd63ff690",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 256,
+        "title": "agents retain configured model, steps and permission rules",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1568
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-93de1be3437bcba25bdf",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 267,
+        "title": "create agent writes the project agent file and reloads the roster",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2323
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-209ccc218079dd8bf8b5",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 320,
+        "title": "saving an agent without a file writes only what changed and shows resolved pattern rules as inherited",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1785
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-36adbf40acdf328fcd19",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 345,
+        "title": "an agent page seeds from the project file and keeps pattern rules it does not edit",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2228
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-54a14c21f6085e37dfbc",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 388,
+        "title": "Save and continue holds navigation during a write and keeps failed edits recoverable",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2342
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-2276398c4cfdc41cb3be",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 424,
+        "title": "the skill tree tab lists a seat's roots and opens a root to the nodes below it",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1716
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-64ff5ce9e5f2ec2f0dd5",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 439,
+        "title": "Discard is explicit and Back protects the draft; remove keeps the definition and disables it",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2718
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-75db5fa6d141e88f9d69",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 511,
+        "title": "Maestro cannot be removed or taken out of primary mode; its other fields stay editable",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2300
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-40c6a372d00f970fe000",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 561,
+        "title": "Back while the file loads leaves the page and a late answer does not bring it back",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1352
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-5398909c38495e951f4e",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 584,
+        "title": "Escape closes the dialog while a navigation tooltip still shows behind it",
+        "status": "skipped",
+        "expected_status": "skipped",
+        "project": "chromium",
+        "annotations": [
+          {
+            "type": "fixme",
+            "location": {
+              "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/chapter-agents.spec.ts",
+              "line": 584,
+              "column": 6
+            }
+          }
+        ],
+        "results": [
+          {
+            "status": "skipped",
+            "retry": 0,
+            "duration_ms": 0
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-c1763779627b21bbc110",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 605,
+        "title": "load failures offer a retry; save conflicts and unsupported servers stay explicit",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1880
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-a22b22b39fef7646d2f5",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 628,
+        "title": "a server without the agent file API keeps the editor read-only (404)",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1492
+          }
+        ]
+      },
+      {
+        "id": "221d894399d1e86bdacc-0a62a368a0c3e9eb89d9",
+        "file": "orchestra/chapter-agents.spec.ts",
+        "line": 628,
+        "title": "a server without the agent file API keeps the editor read-only (html)",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1539
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-f25c36ebf4dd214b346f",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 15,
+        "title": "dark: Home paints before activity, then shows exact KPIs, ranks sessions and exports the displayed data",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2553
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-8f11495b0dd9d08895e1",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 15,
+        "title": "light: Home paints before activity, then shows exact KPIs, ranks sessions and exports the displayed data",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2455
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-516a4a1638231c464b10",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 148,
+        "title": "period switch reads each period once while fresh, keeps the choice per profile and has no stale numbers",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2829
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-ca56f86fecef9d3b1f0b",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 188,
+        "title": "app locale formats numbers while CSV keeps raw values",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1381
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-e83f200526b5cf50e33f",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 204,
+        "title": "server profile switch mid-load cancels the old profile read",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1579
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-1630c038642ca37565ed",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 204,
+        "title": "worktree profile switch mid-load cancels the old profile read",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1609
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-c363f86c3ffb396cd18c",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 239,
+        "title": "failed activity hides totals and Retry reads the profile again",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1329
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-a2cc3f87ea04e47ecf19",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 256,
+        "title": "empty, unavailable, partial, non-git and partial-git states are explicit",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [
+          {
+            "type": "slow",
+            "location": {
+              "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/chapter-kpis.spec.ts",
+              "line": 257,
+              "column": 8
+            }
+          }
+        ],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 3758
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-fc9aa9617df5972512ac",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 297,
+        "title": "the pull request tile shows the host's open count, or why it cannot know it, never a guess",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [
+          {
+            "type": "slow",
+            "location": {
+              "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/chapter-kpis.spec.ts",
+              "line": 298,
+              "column": 8
+            }
+          }
+        ],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 5904
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-61b139f6457b003f3b1c",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 329,
+        "title": "Configure tracking opens Providers and Manage opens the models settings",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1944
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-4728ea432c690aebe949",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 348,
+        "title": "at 700px Home keeps the project list and lays tiles in two columns without horizontal scroll",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 894
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-e1c7e32f6016caccddc0",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 373,
+        "title": "no selected profile shows no KPIs and reads nothing",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1057
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-e4239c1d975dddf63f8c",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 398,
+        "title": "Home project action and picker title use the shared finish in dark",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1715
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-2467d7202a36557c61e7",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 398,
+        "title": "Home project action and picker title use the shared finish in light",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1831
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-f54feee9a5ac2e614805",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 398,
+        "title": "Home project action and picker title use the shared finish in github",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1783
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-dab8f8ac726e399af3cc",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 462,
+        "title": "Home names token rankings and model units in Brazilian Portuguese",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1768
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-8886a15c1cb29f41674c",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 481,
+        "title": "Home keeps fallback sentence punctuation attached in RTL (populated)",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1847
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-f28b6496f1feeb74f3c5",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 481,
+        "title": "Home keeps fallback sentence punctuation attached in RTL (empty)",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1322
+          }
+        ]
+      },
+      {
+        "id": "c74adab1f21cdfcc3023-980184a47bc30802cd7a",
+        "file": "orchestra/chapter-kpis.spec.ts",
+        "line": 520,
+        "title": "opening a chapter right after choosing a profile replaces Home while activity loads",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1916
+          }
+        ]
+      },
+      {
+        "id": "328991463c389ff5d7c3-6a036acb1d60b89618f4",
+        "file": "orchestra/interaction-accessibility.spec.ts",
+        "line": 6,
+        "title": "Hook condition typing keeps the same input, cursor and complete saved value",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 4046
+          }
+        ]
+      },
+      {
+        "id": "328991463c389ff5d7c3-7a4ef5ef2458237fe7fe",
+        "file": "orchestra/interaction-accessibility.spec.ts",
+        "line": 113,
+        "title": "workflow letter shortcuts belong to the focused plan and leave menus alone",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1372
+          }
+        ]
+      },
+      {
+        "id": "328991463c389ff5d7c3-876158bea19a8e882511",
+        "file": "orchestra/interaction-accessibility.spec.ts",
+        "line": 142,
+        "title": "Hooks tabs provide one tab stop and automatic keyboard activation in ltr",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1357
+          }
+        ]
+      },
+      {
+        "id": "328991463c389ff5d7c3-4a74d43978b0b0d5176b",
+        "file": "orchestra/interaction-accessibility.spec.ts",
+        "line": 142,
+        "title": "Hooks tabs provide one tab stop and automatic keyboard activation in rtl",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1430
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-8c85ff56b8628fe170c1",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 fill",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1649
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-95db045a19e6a473b00b",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 paste",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1674
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-8e74e3229cbd9f5b2247",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 shift-enter",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1738
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-50fb7c57f3c269fe4b2f",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 raw-clipboard",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1816
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-fb72298db61f01dc4c21",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 replace-break",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2921
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-92b7d601ba1e3e497cc8",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 insert-break",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2987
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-4b32485197c3ec3e3248",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 undo-shift-enter",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2509
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-0451c4cfe484cd8162b9",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 undo-raw-clipboard",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2743
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-0606b43db906185e92fe",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 undo-pill",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 3131
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-7bb44cf4c30856b15f73",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 paste-pill-interior",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 3551
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-072b0373e1dbfe15f328",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 guarded-enter",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1877
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-1e914e68715716a4f644",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 popover-populated",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1792
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-916f6a9812d3a988c933",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 popover-empty",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1792
+          }
+        ]
+      },
+      {
+        "id": "7b5cb787a196fc9a258b-ac8f64606c54a0314a6b",
+        "file": "regression/prompt-input-bytes.spec.ts",
+        "line": 55,
+        "title": "prompt bytes: V2 undo-pill-history",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 5911
+          }
+        ]
+      },
+      {
+        "id": "60534214ae85e9713b83-c23570d0d13a08f6bf14",
+        "file": "regression/prompt-input-v2-command-draft.spec.ts",
+        "line": 10,
+        "title": "preserves the draft when a populated command menu triggers a built-in",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1413
+          }
+        ]
+      },
+      {
+        "id": "a7d535977437374ab9d5-94739a5877acdb8d3903",
+        "file": "regression/session-timeline-follow.spec.ts",
+        "line": 13,
+        "title": "follows a growing reply, stops after the user scrolls up, and resumes at the bottom",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 4098
+          }
+        ]
+      },
+      {
+        "id": "f3d3ba5b9c500aa6475b-54278a39a3a39c0ee788",
+        "file": "regression/session-timeline-reasoning-projection.spec.ts",
+        "line": 60,
+        "title": "projects busy reasoning profile summaries off no reasoning",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1331
+          }
+        ]
+      },
+      {
+        "id": "f3d3ba5b9c500aa6475b-1cadb77f1fbee9b86af1",
+        "file": "regression/session-timeline-reasoning-projection.spec.ts",
+        "line": 60,
+        "title": "projects busy reasoning profile summaries off reasoning heading",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1442
+          }
+        ]
+      },
+      {
+        "id": "f3d3ba5b9c500aa6475b-d983b4f6f24e1eebec6c",
+        "file": "regression/session-timeline-reasoning-projection.spec.ts",
+        "line": 60,
+        "title": "projects busy reasoning profile summaries off with visible tool",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1317
+          }
+        ]
+      },
+      {
+        "id": "f3d3ba5b9c500aa6475b-b22e7f7d5fe74898c032",
+        "file": "regression/session-timeline-reasoning-projection.spec.ts",
+        "line": 60,
+        "title": "projects busy reasoning profile summaries on no content",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1332
+          }
+        ]
+      },
+      {
+        "id": "f3d3ba5b9c500aa6475b-e34ed361cbc5b54a3967",
+        "file": "regression/session-timeline-reasoning-projection.spec.ts",
+        "line": 60,
+        "title": "projects busy reasoning profile summaries on blank reasoning",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1340
+          }
+        ]
+      },
+      {
+        "id": "f3d3ba5b9c500aa6475b-4301d9c3873c468a4573",
+        "file": "regression/session-timeline-reasoning-projection.spec.ts",
+        "line": 60,
+        "title": "projects busy reasoning profile summaries on visible reasoning",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1375
+          }
+        ]
+      },
+      {
+        "id": "f3d3ba5b9c500aa6475b-7dddced109f44a9fb53c",
+        "file": "regression/session-timeline-reasoning-projection.spec.ts",
+        "line": 60,
+        "title": "projects busy reasoning profile summaries on visible tool no reasoning",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1311
+          }
+        ]
+      },
+      {
+        "id": "f3d3ba5b9c500aa6475b-761b24cbe82da927b013",
+        "file": "regression/session-timeline-reasoning-projection.spec.ts",
+        "line": 85,
+        "title": "does not infer reasoning visibility from provider identity",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1335
+          }
+        ]
+      },
+      {
+        "id": "0c9b3a48a13818285140-4818af1fa7bf428364d5",
+        "file": "regression/terminal-composer-focus.spec.ts",
+        "line": 95,
+        "title": "routes typing to the composer unless the open terminal is focused",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1452
+          }
+        ]
+      },
+      {
+        "id": "0c9b3a48a13818285140-94d1fd3348552959b783",
+        "file": "regression/terminal-composer-focus.spec.ts",
+        "line": 118,
+        "title": "keeps composer focus when a cached terminal finishes mounting",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2001
+          }
+        ]
+      },
+      {
+        "id": "0c9b3a48a13818285140-3e3c5068b0c5e9020817",
+        "file": "regression/terminal-composer-focus.spec.ts",
+        "line": 154,
+        "title": "keeps newer composer focus while an explicit terminal open finishes",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1829
+          }
+        ]
+      },
+      {
+        "id": "0c9b3a48a13818285140-21a6e4ba9b3cc143f219",
+        "file": "regression/terminal-composer-focus.spec.ts",
+        "line": 180,
+        "title": "focuses a terminal created from the new-terminal button",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1830
+          }
+        ]
+      },
+      {
+        "id": "0c9b3a48a13818285140-05e8120338cdb77eead1",
+        "file": "regression/terminal-composer-focus.spec.ts",
+        "line": 267,
+        "title": "terminal exposes rendered output and a keyboard exit in en",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2797
+          }
+        ]
+      },
+      {
+        "id": "0c9b3a48a13818285140-a7ae9cafdca0f2961704",
+        "file": "regression/terminal-composer-focus.spec.ts",
+        "line": 267,
+        "title": "terminal exposes rendered output and a keyboard exit in br",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 2782
+          }
+        ]
+      },
+      {
+        "id": "0c9b3a48a13818285140-487c573bf43dde918a75",
+        "file": "regression/terminal-composer-focus.spec.ts",
+        "line": 231,
+        "title": "supports a usable hit area, keyboard sizing and collapse",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1907
+          }
+        ]
+      },
+      {
+        "id": "0c9b3a48a13818285140-b5bcb95896d830a98fff",
+        "file": "regression/terminal-composer-focus.spec.ts",
+        "line": 231,
+        "title": "supports a usable hit area, keyboard sizing and collapse",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1933
+          }
+        ]
+      },
+      {
+        "id": "0c9b3a48a13818285140-7c2050bd88f1a24dddf5",
+        "file": "regression/terminal-composer-focus.spec.ts",
+        "line": 231,
+        "title": "supports a usable hit area, keyboard sizing and collapse",
+        "status": "expected",
+        "expected_status": "passed",
+        "project": "chromium",
+        "annotations": [],
+        "results": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "duration_ms": 1439
+          }
+        ]
+      }
+    ],
+    "runtime_report_archive_path": "test-ci-evidence/playwright-runtime.json",
+    "runtime_report_sha256": "416472ea743d94e2c1c32ac760041b4a142dba2206a9f54330d00b3801a5ac17",
+    "artifact_request_archive_path": "test-ci-evidence/request.json",
+    "artifact_request_sha256": "c29d5bec030e21fec50aeb64b2dd2d806c79c84dd12926b5c47461003a78083c",
+    "screenshots": [
+      {
+        "test_title": "dark: Home paints before activity, then shows exact KPIs, ranks sessions and exports the displayed data",
+        "name": "dark home",
+        "archive_path": "packages/app-shell/e2e/test-results/orchestra-chapter-kpis-dar-38b3c--exports-the-displayed-data-chromium/attachments/dark-home-eb8a42b3a82c9e5298672bd8768c6d6c87df1ae3.png",
+        "exists_in_extracted_artifact": true,
+        "sha256": "8fafa31b278aaf226dab77330ea4081fab83e7433693ec78c3b0bb5cc32a0929"
+      },
+      {
+        "test_title": "light: Home paints before activity, then shows exact KPIs, ranks sessions and exports the displayed data",
+        "name": "light home",
+        "archive_path": "packages/app-shell/e2e/test-results/orchestra-chapter-kpis-lig-9cfc0--exports-the-displayed-data-chromium/attachments/light-home-ab34f6c62ae4e6aa8f3f452ebd948ffb8c6285c8.png",
+        "exists_in_extracted_artifact": true,
+        "sha256": "62549c3c22f693a7d384edf7daf75db561e9b015ac37b2e21c407291d9c941c3"
+      },
+      {
+        "test_title": "Home project action and picker title use the shared finish in dark",
+        "name": "home-primary-dark",
+        "archive_path": "packages/app-shell/e2e/playwright-report/data/87b69972ad7631a304c4ccf097a5f77589ce4e3f.png",
+        "exists_in_extracted_artifact": true,
+        "sha256": "70cecdae36405a927f66ba5899ebbe4bcd0e05020c5188beb65bce804908678e"
+      },
+      {
+        "test_title": "Home project action and picker title use the shared finish in dark",
+        "name": "project-picker-tracking-dark",
+        "archive_path": "packages/app-shell/e2e/playwright-report/data/05a20785a29b58d9636f449952698725f7aaa305.png",
+        "exists_in_extracted_artifact": true,
+        "sha256": "e50bc34373fee3ef654e2bef0b35275b228ef0d2f04454c230820bdc5d490dc0"
+      },
+      {
+        "test_title": "Home project action and picker title use the shared finish in light",
+        "name": "home-primary-light",
+        "archive_path": "packages/app-shell/e2e/playwright-report/data/b78fc4054a60d942a200db189298e6d3c26d2e45.png",
+        "exists_in_extracted_artifact": true,
+        "sha256": "b5cf0a1c50d3abfd1c2741b550e86ba53ac73f12821fd7880351f3839305922f"
+      },
+      {
+        "test_title": "Home project action and picker title use the shared finish in light",
+        "name": "project-picker-tracking-light",
+        "archive_path": "packages/app-shell/e2e/playwright-report/data/6e4f184c988fcff28be7b72b4898d91d8d6445e8.png",
+        "exists_in_extracted_artifact": true,
+        "sha256": "55a57d004e536cf7cce328639be76d95e652ac8e28d2e2787c85c3a4c95ddae5"
+      },
+      {
+        "test_title": "Home project action and picker title use the shared finish in github",
+        "name": "home-primary-github",
+        "archive_path": "packages/app-shell/e2e/playwright-report/data/21f88dd4f506f0d2f0e763e6d23963c8771d2563.png",
+        "exists_in_extracted_artifact": true,
+        "sha256": "62aa4d6816ea42bf7ff1fcefa5aa07aefe9dd8a2475e4be1edbc8375324889b8"
+      },
+      {
+        "test_title": "Home project action and picker title use the shared finish in github",
+        "name": "project-picker-tracking-github",
+        "archive_path": "packages/app-shell/e2e/playwright-report/data/3f86001072ed448d48d36df29482d11791e8a2ac.png",
+        "exists_in_extracted_artifact": true,
+        "sha256": "5863009c6754dba2cc9fb6e763f381f41bdb4a313182e6f310325e4b1108cfe0"
+      },
+      {
+        "test_title": "Home names token rankings and model units in Brazilian Portuguese",
+        "name": "home-br-token-units",
+        "archive_path": "packages/app-shell/e2e/playwright-report/data/151bd5c2fbc8805d0f60d1d3a54f82cf4be1947b.png",
+        "exists_in_extracted_artifact": true,
+        "sha256": "9715f8484922170bddc8b36648624f0f4ef8898a8fe7ec8a0ce4de84419c13e4"
+      },
+      {
+        "test_title": "Home keeps fallback sentence punctuation attached in RTL (populated)",
+        "name": "home-rtl-populated",
+        "archive_path": "packages/app-shell/e2e/playwright-report/data/a516c2d7263ca40ba8c7f8befef211504551f1cd.png",
+        "exists_in_extracted_artifact": true,
+        "sha256": "588d5b8a2a9fe0af6fdb334bee572ecff5c1a12d9f2428a1d47bf8b6d4d6725b"
+      },
+      {
+        "test_title": "Home keeps fallback sentence punctuation attached in RTL (empty)",
+        "name": "home-rtl-empty",
+        "archive_path": "packages/app-shell/e2e/playwright-report/data/13cc57ed169ac0c992ec0a6f06fbe72a69ab3ccb.png",
+        "exists_in_extracted_artifact": true,
+        "sha256": "7b22ed432773896516844641532798d23daf35888b7f0e5223fbae7723216619"
+      },
+      {
+        "test_title": "Agents returned fields, dark scheme",
+        "name": "agents-dark",
+        "archive_path": "packages/app-shell/e2e/test-results/orchestra-chapter-agents-d-d8eeb-ds-show-the-returned-fields-chromium/dark.png",
+        "exists_in_extracted_artifact": true,
+        "sha256": "ed5534605d6dd416152b82a7192cfe2d386ed6fe6cee8d65f7593210d89fbe7c"
+      },
+      {
+        "test_title": "Agents returned fields, light scheme",
+        "name": "agents-light",
+        "archive_path": "packages/app-shell/e2e/test-results/orchestra-chapter-agents-l-eb087-ds-show-the-returned-fields-chromium/light.png",
+        "exists_in_extracted_artifact": true,
+        "sha256": "d5dda7e5878617bcad7b8e230504df47ae8a9bdbb85fef265eb53158dfe6d7c7"
+      }
+    ],
+    "screenshot_scope_limit": "Selected successful E2E specs produce Agents and Home/KPI images. No successful popover, terminal or Board screenshots are present in this selected run. Board was exercised by browser fixtures in the Bun lane.",
+    "artifact_zip_sha256_verified": "b0874de7ecb447c5bc7aa155532af09899c67169e1980e10ee922da7f622b15b"
+  },
+  "generated_at": "2026-11-30T17:30:51.027909+00:00"
+}

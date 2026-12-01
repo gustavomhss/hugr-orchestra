@@ -56,7 +56,7 @@ export default function AtlasExploreView(props: AtlasViewProps) {
             {language.t("orchestra.atlas.explore.summary", {
               units: language.plural("orchestra.atlas.explore.units", props.model.units().length, { n: num(props.model.units().length) }),
               facts: facts(props.model.stats().facts),
-              links: language.t("orchestra.atlas.explore.links", { count: num(props.model.unitGraph().edges.length) }),
+              links: language.plural("orchestra.atlas.explore.links", props.model.unitGraph().edges.length, { n: num(props.model.unitGraph().edges.length) }),
             })}
           </p>
         </div>

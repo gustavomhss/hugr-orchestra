@@ -39,6 +39,7 @@ for (const scheme of ["dark", "light"] as const) {
   test(`${scheme}: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast`, async ({
     page,
   }) => {
+    const production = test.info().config.metadata.bundle === "production"
     await setupCompactNavigation(page, { scheme, selected: true })
     await page.goto("/")
     const nav = page.locator(sidebar)
@@ -52,6 +53,16 @@ for (const scheme of ["dark", "light"] as const) {
     expect(await auditAccessibility(page, [sidebar])).toEqual([])
     await expectTabOrder(page, [sidebar], { trap: false })
     const results = await measureContrast(page, [...sidebarText, { name: "Home text", selector: home }])
+    // Development-only markers are omitted entirely from the production bundle.
+    if (production) await expect(page.locator('[data-slot="orchestra-nav-wip"]')).toHaveCount(0)
+    if (!production) {
+      await expect(
+        nav.getByRole("button", { name: "MCP", exact: true }).locator('[data-slot="orchestra-nav-wip"]'),
+      ).toBeVisible()
+      results.push(
+        ...(await measureContrast(page, [{ name: "WIP mark", selector: `${sidebar} [data-slot="orchestra-nav-wip"]` }])),
+      )
+    }
     await nav.getByRole("button", { name: "MCP", exact: true }).focus()
     results.push(...(await measureContrast(page, [ring("nav focus ring", `${sidebar} .orchestra-nav-button`)])))
     await nav.getByRole("button", { name: "Home", exact: true }).focus()
@@ -109,8 +120,12 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(page.getByRole("heading", { name: ".env", level: 1 })).toBeVisible()
     results.push(...(await measureContrast(page, [{ name: "chapter text", selector: chapter }])))
     await nav.getByRole("button", { name: "MCP", exact: true }).click()
-    await expect(page.locator('[data-slot="orchestra-wip"]')).toBeVisible()
-    results.push(...(await measureContrast(page, [{ name: "page WIP mark", selector: '[data-slot="orchestra-wip"]' }])))
+    await expect(page.getByRole("heading", { name: "MCP", exact: true, level: 1 })).toBeVisible()
+    if (production) await expect(page.locator('[data-slot="orchestra-wip"]')).toHaveCount(0)
+    if (!production) {
+      await expect(page.locator('[data-slot="orchestra-wip"]')).toBeVisible()
+      results.push(...(await measureContrast(page, [{ name: "page WIP mark", selector: '[data-slot="orchestra-wip"]' }])))
+    }
     await report(results, `sidebar-${scheme}`)
   })
 }
@@ -295,6 +310,11 @@ for (const scheme of ["dark", "light"] as const) {
     await expectDialogReturn(page, prepare, ["Cancel"], false)
     await prepare.focus()
     await page.keyboard.press("Enter")
+    const append = page.getByRole("dialog")
+    // Wait for the dialog's initial focus before navigating to its confirmation.
+    await expect(append.getByRole("button", { name: "Cancel", exact: true })).toBeFocused()
+    await page.keyboard.press("Tab")
+    await expect(append.getByRole("button", { name: "Add to draft", exact: true })).toBeFocused()
     // Closing schedules focus restoration for the next frame, and the dialog leaves the DOM at once, so no
     // element marks the moment it has run. A frame callback queued after the confirm's click handlers runs
     // after that restoration and reports where focus settled.
@@ -308,7 +328,7 @@ for (const scheme of ["dark", "light"] as const) {
           ),
         ),
     )
-    await page.getByRole("dialog").getByRole("button", { name: "Add to draft", exact: true }).press("Enter")
+    await page.keyboard.press("Enter")
     await expect(editor(page)).toContainText("Prepare a pull request")
     expect(await settled, "Add to draft leaves focus in the composer").toBe("prompt-input")
     await expect(editor(page)).toBeFocused()
@@ -530,7 +550,7 @@ async function expectDialogReturn(page: Page, trigger: Locator, buttons: string[
           ...(await measureContrast(page, [
             ring(
               `dialog ${close} focus ring`,
-              `${dialog} :is([data-slot="dialog-close-button"], [data-slot="dialog-footer"] [data-component="button-v2"])`,
+              `${dialog} :is([data-slot="dialog-close-button"], [data-slot="dialog-footer"] button)`,
             ),
           ])),
         )
@@ -578,7 +598,6 @@ const sidebarText: ContrastTarget[] = [
     kind: "graphic",
   },
   { name: "search key", selector: `${sidebar} .orchestra-nav-button kbd` },
-  { name: "WIP mark", selector: `${sidebar} [data-slot="orchestra-nav-wip"]` },
   { name: "profile name", selector: `${sidebar} .orchestra-profile-text strong` },
   { name: "profile meta", selector: `${sidebar} .orchestra-profile-text small` },
   { name: "sidebar footer", selector: `${sidebar} .orchestra-sidebar-footer` },
@@ -651,5 +670,5 @@ const dialogText: ContrastTarget[] = [
   { name: "replay term", selector: `${dialog} [data-slot="evidence-replay"] dt` },
   { name: "replay value", selector: `${dialog} [data-slot="evidence-replay"] dd` },
   { name: "replay warning", selector: `${dialog} [data-slot="evidence-replay-note"]` },
-  { name: "replay buttons", selector: `${dialog} [data-slot="dialog-footer"] [data-component="button-v2"]` },
+  { name: "replay buttons", selector: `${dialog} [data-slot="dialog-footer"] button` },
 ]

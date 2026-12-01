@@ -829,6 +829,15 @@ export const dict: Record<string, string> = {
   "prompt.loading": "ප්‍රොම්ප්ට් එක පූරණය වෙමින්...",
   "terminal.loading": "පර්යන්තය පූරණය කරමින්...",
   "terminal.title": "පර්යන්තය",
+  "terminal.input.label": "පර්යන්ත ආදානය",
+  "terminal.input.instructions":
+    "Tab සහ Shift+Tab පර්යන්තයේ වැඩසටහනට යවනු ලැබේ. පර්යන්ත ආදානයෙන් ඉවත් වී «ප්‍රතිදානය කියවන්න» වෙත අවධානය යොමු කිරීමට Ctrl+Shift+F6 ඔබන්න.",
+  "terminal.output.read": "ප්‍රතිදානය කියවන්න",
+  "terminal.output.title": "පර්යන්ත ප්‍රතිදානය",
+  "terminal.output.description":
+    "වත්මන් පර්යන්ත තිරයේ සහ ලබාගත හැකි පෙර ප්‍රතිදානයේ කියවීමට පමණක් ඇති පිටපතකි. නව ප්‍රතිදානය ඇතුළත් කිරීමට නැවුම් කරන්න.",
+  "terminal.output.refresh": "ප්‍රතිදානය නැවුම් කරන්න",
+  "terminal.output.failed": "පර්යන්ත ප්‍රතිදානය කියවීමට නොහැකි විය",
   "terminal.title.numbered": "පර්යන්තය {{number}}",
   "terminal.close": "පර්යන්තය වසන්න",
   "terminal.connectionLost.title": "සම්බන්ධතාවය නැති විය",

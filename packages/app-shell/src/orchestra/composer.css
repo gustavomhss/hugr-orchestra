@@ -1,6 +1,10 @@
 /* Import after session.css: the approved composer stacks the editor over one control row
  * (.composer with mock-features' compose tools): add/context/stop on the left, then
  * model, effort, subagent models and send on the right. */
+body[data-new-layout] [data-session-layout="surface"] [data-component="session-prompt-dock"] {
+  container: session-composer / inline-size;
+}
+
 @media (min-width: 768px) {
   body[data-new-layout] [data-session-layout="surface"] [data-session-layout="body"] {
     padding: 1px;
@@ -64,7 +68,8 @@
     flex: 0 0 auto;
     inline-size: 100%;
     max-inline-size: none;
-    block-size: 34px;
+    min-block-size: 34px;
+    block-size: auto;
     padding-inline: 0;
     gap: 8px;
   }
@@ -77,13 +82,13 @@
     gap: 8px;
   }
 
-  /* Left group: the add menu, then the compose tools; everything else sits on the right. */
+  /* DOM order follows the visual order: add, tools, model, effort, subagents, send. */
   body[data-new-layout]
     [data-session-layout="surface"]
     [data-component="session-prompt-dock"]
     [data-slot="prompt-input-v2-controls"]
     > * {
-    order: 2;
+    max-inline-size: 100%;
   }
 
   body[data-new-layout]
@@ -91,7 +96,6 @@
     [data-component="session-prompt-dock"]
     [data-slot="prompt-input-v2-controls"]
     > :first-child {
-    order: 0;
     flex-shrink: 0;
   }
 
@@ -101,8 +105,8 @@
     [data-slot="prompt-input-v2-controls"]
     > [data-slot="orchestra-compose-tools"] {
     display: flex;
-    order: 1;
-    flex-shrink: 0;
+    flex-shrink: 1;
+    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
     margin-inline-end: auto;
@@ -253,6 +257,39 @@
   }
 }
 
+/* A narrow split pane or magnified desktop can be smaller than the viewport breakpoint. Use its
+ * available width for the gutters, and let tool labels wrap without shrinking their targets. */
+@container session-composer (max-width: 360px) {
+  body[data-new-layout] [data-session-layout="surface"] [data-slot="session-composer-container"] {
+    padding-inline: 8px;
+  }
+
+  body[data-new-layout]
+    [data-session-layout="surface"]
+    [data-component="session-prompt-dock"]
+    [data-component="prompt-input-v2"] {
+    padding-inline: 8px;
+  }
+
+  body[data-new-layout]
+    [data-session-layout="surface"]
+    [data-component="session-prompt-dock"]
+    [data-slot="orchestra-compose-tools"] {
+    margin-inline-start: 0;
+  }
+
+  body[data-new-layout]
+    [data-session-layout="surface"]
+    [data-component="session-prompt-dock"]
+    [data-slot="orchestra-compose-tools"]
+    > button {
+    max-inline-size: 100%;
+    block-size: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (min-width: 768px) {
   body[data-new-layout]
     [data-session-layout="surface"]
@@ -271,5 +308,15 @@
     > [data-action="prompt-delivery"][aria-disabled="true"] {
     opacity: 0.4;
     cursor: default;
+  }
+}
+
+/* Keep room for transcript text when desktop chrome and the composer share a short window. */
+@media (max-height: 500px) {
+  body[data-new-layout]
+    [data-session-layout="surface"]
+    [data-component="session-prompt-dock"]
+    [data-component="prompt-input-v2"] {
+    padding-block: 8px;
   }
 }

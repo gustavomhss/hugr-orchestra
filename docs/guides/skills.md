@@ -1,5 +1,7 @@
 # Skills: discovery, caching and loading
 
+If a skill cannot be opened, its error and **Try again** action appear beside the list. The catalog and search remain usable. A background refresh failure keeps the last loaded catalog, labels it as the last successful list and offers a retry; it does not turn saved rows into an empty result.
+
 The Skills chapter lists the skills Orchestra finds in the project's skill folders (`.orchestra/skills/`, `.claude/skills/`, `.agents/skills/`), the global folder and the built-in modules.
 
 ## Markdown frontmatter

@@ -3,6 +3,7 @@ import { HistoryRecoveryNotice } from "./history-recovery-notice"
 import { ExecutionRecoveryNotice } from "./execution-recovery-notice"
 import {
   createEffect,
+  createRenderEffect,
   createMemo,
   createSignal,
   For,
@@ -33,14 +34,13 @@ import { InlineInput } from "@orchestra/ui/inline-input"
 import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
 import { SessionRetry } from "@orchestra/session-ui/session-retry"
 import { isScrollKeyTarget, scrollKey, scrollKeyOwner, ScrollView } from "@orchestra/ui/scroll-view"
-import { TextReveal } from "@orchestra/ui/text-reveal"
-import { TextShimmer } from "@orchestra/ui/text-shimmer"
 import type { AssistantMessage, Part, ToolPart, UserMessage } from "@/v2-wire"
 
 import { showToast } from "@/utils/toast"
 import { createFrameResizeObserver } from "@/utils/frame-resize-observer"
 import { downloadSessionExport, fetchSessionExport, sessionExportFilename } from "@/utils/session-export"
-import { shouldMarkBoundaryGesture, normalizeWheelDelta } from "@/pages/session/message-gesture"
+import { normalizeWheelDelta } from "@/pages/session/message-gesture"
+import { markBoundaryGesture } from "./boundary-gesture"
 import { useDialog } from "@orchestra/ui/context/dialog"
 import { useLanguage } from "@/context/language"
 import { useSessionKey } from "@/pages/session/session-layout"
@@ -60,6 +60,8 @@ import { createTimelineProjection } from "./projection"
 import { MessageComment, TimelineRow, TimelineRowMap } from "./rows"
 import { useRevealPart } from "../capabilities"
 import { TimelineDiffSummaryRow } from "./timeline-diff-summary-row"
+import { TimelineThinkingRow } from "./timeline-thinking-row"
+import { sessionSubtreeIDs } from "./session-subtree"
 import { TimelineErrorCard } from "./timeline-error-row"
 import { filterVirtualIndexes, timelineOverscan } from "./virtual-items"
 import { errorMessage } from "@/pages/layout/helpers"
@@ -90,38 +92,6 @@ const taskDescription = (part: Part, sessionID: string) => {
   if (typeof value === "string" && value) return value
 }
 
-const markBoundaryGesture = (input: {
-  root: HTMLDivElement
-  target: EventTarget | null
-  delta: number
-  onMarkScrollGesture: (target?: EventTarget | null) => void
-}) => {
-  const nested = input.target instanceof Element ? input.target.closest("[data-scrollable]") : undefined
-  const target = nested instanceof HTMLElement ? nested : input.root
-  const mark =
-    target === input.root ||
-    shouldMarkBoundaryGesture({
-      delta: input.delta,
-      scrollTop: target.scrollTop,
-      scrollHeight: target.scrollHeight,
-      clientHeight: target.clientHeight,
-    })
-  if (mark) input.onMarkScrollGesture(input.root)
-}
-
-function TimelineThinkingRow(props: { reasoningHeading?: string; showReasoningSummaries: boolean }) {
-  const language = useLanguage()
-
-  return (
-    <div data-slot="session-turn-thinking">
-      <TextShimmer text={language.t("ui.sessionTurn.status.thinking")} />
-      <Show when={!props.showReasoningSummaries}>
-        <TextReveal text={props.reasoningHeading} class="session-turn-thinking-heading" travel={25} duration={700} />
-      </Show>
-    </div>
-  )
-}
-
 export function MessageTimeline(props: MessageTimelineProps) {
   let touchGesture: number | undefined
 
@@ -133,6 +103,8 @@ export function MessageTimeline(props: MessageTimelineProps) {
   // The approved turn chrome is styled for the desktop session layout only (session.css gates it at 768px).
   // The compact layout keeps the bare transcript; unstyled, the turn marks grow to the full row width.
   const desktop = createMediaQuery("(min-width: 768px)")
+  const shortViewport = createMediaQuery("(max-height: 500px)")
+  const bottomPadding = () => (shortViewport() ? 8 : 64)
   const turnChrome = () => desktop()
   const dialog = useDialog()
   const sessionArchive = useSessionArchive()
@@ -150,6 +122,11 @@ export function MessageTimeline(props: MessageTimelineProps) {
   const coldBottomMount = !initialMeasurements?.length && props.shouldAnchorBottom()
 
   const [listRoot, setListRoot] = createSignal<HTMLDivElement>()
+  let jumpButton: HTMLButtonElement | undefined
+  const showJump = () => props.scroll.overflow && props.scroll.jump
+  createRenderEffect(() => {
+    if (!showJump() && document.activeElement === jumpButton) listRoot()?.focus({ preventScroll: true })
+  })
   const sessionID = createMemo(() => params.id)
   const sessionStatus = createMemo(() => {
     const id = sessionID()
@@ -341,7 +318,9 @@ export function MessageTimeline(props: MessageTimelineProps) {
       return showHeader() ? headerHeight() : 0
     },
     overscan: 50,
-    paddingEnd: 64,
+    get paddingEnd() {
+      return bottomPadding()
+    },
     rangeExtractor: (range) => {
       const id = activeMessageID()
       const active = id ? (projection.messageLastRowIndex().get(id) ?? -1) : -1
@@ -664,33 +643,7 @@ export function MessageTimeline(props: MessageTimelineProps) {
 
     if (!result) return false
 
-    const removed = new Set<string>([sessionID])
-    const byParent = new Map<string, string[]>()
-    for (const item of sync().data.session) {
-      const parentID = item.parentID
-      if (!parentID) continue
-      const existing = byParent.get(parentID)
-      if (existing) {
-        existing.push(item.id)
-        continue
-      }
-      byParent.set(parentID, [item.id])
-    }
-
-    const stack = [sessionID]
-    while (stack.length) {
-      const parentID = stack.pop()
-      if (!parentID) continue
-
-      const children = byParent.get(parentID)
-      if (!children) continue
-
-      for (const child of children) {
-        if (removed.has(child)) continue
-        removed.add(child)
-        stack.push(child)
-      }
-    }
+    const removed = sessionSubtreeIDs(sessionID, sync().data.session)
 
     sessionArchive.navigateAfterRemoval(sessionID, session.parentID, nextSession?.id)
 
@@ -1104,23 +1057,31 @@ export function MessageTimeline(props: MessageTimelineProps) {
         <ExecutionRecoveryNotice sessionID={sessionID()} />
       </div>
       <div
-        class="absolute left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-200 ease-out"
+        aria-hidden={!showJump()}
+        inert={!showJump()}
+        class="absolute left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-200 ease-out motion-reduce:transition-none"
         classList={{
           "bottom-8": true,
-          "opacity-100 translate-y-0 scale-100": props.scroll.overflow && props.scroll.jump,
+          "opacity-100 translate-y-0 scale-100": showJump(),
           "opacity-0 translate-y-2 pointer-events-none": !props.scroll.overflow || !props.scroll.jump,
           "scale-[0.8]": !props.scroll.overflow || !props.scroll.jump,
         }}
       >
         <button
+          ref={jumpButton}
           type="button"
+          tabIndex={showJump() ? 0 : -1}
           aria-label={language.t("session.messages.jumpToLatest")}
-          class="pointer-events-auto flex items-center justify-center w-8 h-7 px-2 py-1.5 rounded-lg border-none cursor-pointer text-v2-text-text-base backdrop-blur-[2px]"
+          class="flex items-center justify-center w-8 h-8 px-2 py-1.5 rounded-lg border-none cursor-pointer text-v2-text-text-base backdrop-blur-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-focus)]"
+          classList={{ "pointer-events-auto": showJump(), "pointer-events-none": !showJump() }}
           style={{
             background: "color-mix(in srgb, var(--v2-background-bg-base) 92%, transparent)",
             "box-shadow": "var(--v2-elevation-raised), 0px 2px 8px var(--v2-background-bg-base)",
           }}
-          onClick={props.onResumeScroll}
+          onClick={() => {
+            listRoot()?.focus({ preventScroll: true })
+            props.onResumeScroll()
+          }}
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path
@@ -1133,6 +1094,18 @@ export function MessageTimeline(props: MessageTimelineProps) {
       </div>
       <ScrollView
         viewportRef={bindListRoot}
+        onScrollRequest={(request) => {
+          // Keep the virtualizer's smooth-scroll state active while rows remeasure.
+          if (request.type === "by") {
+            virtualizer.scrollToOffset((listRoot()?.scrollTop ?? 0) + request.top, { behavior: request.behavior })
+            return
+          }
+          if (request.type === "end") {
+            virtualizer.scrollToEnd({ behavior: request.behavior })
+            return
+          }
+          virtualizer.scrollToOffset(0, { behavior: request.behavior })
+        }}
         onWheel={handleListWheel}
         onTouchStart={handleListTouchStart}
         onTouchMove={handleListTouchMove}
@@ -1146,7 +1119,7 @@ export function MessageTimeline(props: MessageTimelineProps) {
         class="relative min-w-0 w-full h-full"
         style={{
           // The new layout's header has no gradient tail, so stuck headers sit below the 18px fade.
-          "--sticky-accordion-top": !showHeader() ? "0px" : `${headerHeight() + 18}px`,
+          "--sticky-accordion-top": !showHeader() || shortViewport() ? "0px" : `${headerHeight() + 18}px`,
         }}
       >
         <Show when={showHeader()}>
@@ -1159,7 +1132,9 @@ export function MessageTimeline(props: MessageTimelineProps) {
               createFrameResizeObserver(element, () => setHeaderHeight(element.offsetHeight))
             }}
             classList={{
-              "sticky top-0 z-30": true,
+              "sticky top-0": !shortViewport(),
+              "relative": shortViewport(),
+              "z-30": true,
               "bg-[linear-gradient(to_bottom,var(--v2-background-bg-base)_48px,transparent)]": true,
               "w-full": true,
               "pb-4": true,
@@ -1333,6 +1308,8 @@ export function MessageTimeline(props: MessageTimelineProps) {
             height: `${virtualizer.getTotalSize()}px`,
             position: "relative",
             width: "100%",
+            // When the title scrolls away, its reserved fade must not hide the remaining transcript.
+            "mask-image": shortViewport() ? "none" : undefined,
           }}
         >
           <For each={virtualRowKeys()}>{(rowKey) => <VirtualTimelineRow rowKey={rowKey} />}</For>
@@ -1340,8 +1317,11 @@ export function MessageTimeline(props: MessageTimelineProps) {
             <div
               data-timeline-row="bottom-spacer"
               aria-hidden="true"
-              class="h-16 absolute top-0 left-0 w-full"
-              style={{ transform: `translateY(${virtualizer.getTotalSize() - 64}px)` }}
+              class="absolute top-0 left-0 w-full"
+              style={{
+                height: `${bottomPadding()}px`,
+                transform: `translateY(${virtualizer.getTotalSize() - bottomPadding()}px)`,
+              }}
             />
           </Show>
         </div>

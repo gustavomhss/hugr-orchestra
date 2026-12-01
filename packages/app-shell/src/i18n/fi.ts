@@ -731,6 +731,15 @@ export const dict = {
   "prompt.loading": "Ladataan kehotetta...",
   "terminal.loading": "Ladataan terminaalia...",
   "terminal.title": "Terminaali",
+  "terminal.input.label": "Terminaalin syöte",
+  "terminal.input.instructions":
+    "Tab ja Shift+Tab lähetetään terminaalissa toimivalle ohjelmalle. Poistu terminaalin syötteestä ja siirrä kohdistus kohtaan ”Lue tuloste” painamalla Ctrl+Shift+F6.",
+  "terminal.output.read": "Lue tuloste",
+  "terminal.output.title": "Terminaalin tuloste",
+  "terminal.output.description":
+    "Vain luettavissa oleva kopio terminaalin nykyisestä näytöstä ja käytettävissä olevasta rivihistoriasta. Sisällytä uudempi tuloste päivittämällä.",
+  "terminal.output.refresh": "Päivitä tuloste",
+  "terminal.output.failed": "Terminaalin tulostetta ei voitu lukea",
   "terminal.title.numbered": "Terminaali {{number}}",
   "terminal.close": "Sulje terminaali",
   "terminal.connectionLost.title": "Yhteys katkesi",

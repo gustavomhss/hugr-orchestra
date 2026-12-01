@@ -868,6 +868,15 @@ export const dict = {
   "prompt.loading": "Cargando prompt...",
   "terminal.loading": "Cargando terminal...",
   "terminal.title": "Terminal",
+  "terminal.input.label": "Entrada del terminal",
+  "terminal.input.instructions":
+    "Tab y Shift+Tab se envían al programa del terminal. Pulsa Ctrl+Shift+F6 para salir de la entrada del terminal y mover el foco a «Leer salida».",
+  "terminal.output.read": "Leer salida",
+  "terminal.output.title": "Salida del terminal",
+  "terminal.output.description":
+    "Una copia de solo lectura de la pantalla actual del terminal y del historial de salida disponible. Actualízala para incluir la salida más reciente.",
+  "terminal.output.refresh": "Actualizar salida",
+  "terminal.output.failed": "No se pudo leer la salida del terminal",
   "terminal.title.numbered": "Terminal {{number}}",
   "terminal.close": "Cerrar terminal",
   "terminal.connectionLost.title": "Conexión perdida",

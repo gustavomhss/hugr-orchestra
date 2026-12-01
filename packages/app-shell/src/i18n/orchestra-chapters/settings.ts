@@ -1,5 +1,6 @@
 // Copy owned by the settings screen. Add new keys here instead of i18n/orchestra.ts so screens merge without conflicts.
 export const SETTINGS_COPY = {
+  "orchestra.settings.servers.urlRequired": "Enter a server URL.",
   "orchestra.settings.eyebrow": "Preferences",
   "orchestra.settings.title": "Settings",
   "orchestra.settings.subtitle": "Control what the agents may do and how Orchestra looks and runs.",
@@ -72,6 +73,8 @@ export const SETTINGS_COPY = {
   "orchestra.settings.models.enable": "Enable {{model}}",
   "orchestra.settings.models.empty": "No models yet. Connect a provider to choose its models.",
   "orchestra.settings.models.loading": "Loading models…",
+  "orchestra.settings.models.failed": "Could not load models. Check the server connection and try again.",
+  "orchestra.settings.models.retry": "Retry loading models",
   "orchestra.settings.models.default": "Default",
   "orchestra.settings.models.makeDefault": "Set as default",
   "orchestra.settings.models.makeDefaultLabel": "Use {{model}} as the default model",
@@ -136,6 +139,7 @@ export const SETTINGS_COPY = {
 }
 
 export const SETTINGS_COPY_BR: Record<keyof typeof SETTINGS_COPY, string> = {
+  "orchestra.settings.servers.urlRequired": "Informe a URL do servidor.",
   "orchestra.settings.eyebrow": "Preferências",
   "orchestra.settings.title": "Configurações",
   "orchestra.settings.subtitle": "Controle o que os agentes podem fazer e como o Orchestra aparece e funciona.",
@@ -208,6 +212,8 @@ export const SETTINGS_COPY_BR: Record<keyof typeof SETTINGS_COPY, string> = {
   "orchestra.settings.models.enable": "Ativar {{model}}",
   "orchestra.settings.models.empty": "Nenhum modelo ainda. Conecte um provedor para escolher os modelos dele.",
   "orchestra.settings.models.loading": "Carregando modelos…",
+  "orchestra.settings.models.failed": "Não foi possível carregar os modelos. Verifique a conexão com o servidor e tente novamente.",
+  "orchestra.settings.models.retry": "Tentar carregar modelos novamente",
   "orchestra.settings.models.default": "Padrão",
   "orchestra.settings.models.makeDefault": "Definir como padrão",
   "orchestra.settings.models.makeDefaultLabel": "Usar {{model}} como modelo padrão",

@@ -7,7 +7,7 @@ import type { PaletteDefinition } from "./definitions"
 import { colors, surfaces, tokenTable } from "./measure"
 import { createRemap, remapValue, type Anchors } from "./remap"
 
-// Orchestra's own stylesheets under packages/app/src, in the order the app loads them.
+// Orchestra's own stylesheets under packages/app-shell/src, in the order the app loads them.
 export const PALETTE_SOURCES = [
   "orchestra/background.css",
   "orchestra/theme.css",
@@ -18,6 +18,9 @@ export const PALETTE_SOURCES = [
   "orchestra/review.css",
   "orchestra/evidence.css",
   "orchestra/chapters/kit.css",
+  "orchestra/relay/relay.css",
+  "orchestra/actions/actions.css",
+  "orchestra/chapters/atlas/atlas.css",
   "orchestra/chapters/inbox/inbox.css",
   "orchestra/chapters/kpis.css",
   "orchestra/chapters/agents.css",
@@ -69,6 +72,13 @@ const ROLE_TOKENS = new Set([
 
 export const AA = 4.5
 const CODE_SOURCE = "code"
+// Text on a filled control belongs to its fill, including pure white/black. It is not panel text.
+const FILLED_TEXT = new Map([
+  ["--mx-primary-text", "--mx-primary"],
+  ["--mx-on-blue", "--mx-blue"],
+  ["--mx-on-warm", "--orchestra-warm"],
+  ["--mx-on-good", "--mx-good"],
+])
 
 export type Source = { path: string; nodes: CssNode[] }
 export type TextCheck = { source: string; name: string; value: string; ratio: number }
@@ -124,15 +134,35 @@ export function buildPalette(definition: PaletteDefinition, sources: Source[]) {
   const baseTable = tokenTable(nodes, definition.scheme)
   const base = baseAnchors(baseTable)
   const remap = createRemap(base, paletteAnchors(definition.roles, base))
-  const map = (property: string, value: string) => {
+  const recolor = (property: string, value: string) => {
     if (!hasColor(value)) return value
     const mapped = remapValue(value, remap)
     if (property !== "--orchestra-workspace-overlay" || definition.roles.backdrop === undefined) return mapped
     return backdrop(mapped, definition.roles.backdrop)
   }
-  const table = new Map([...baseTable].map(([name, value]) => [name, map(name, value)]))
-  const reader = textReader(sources, table)
+  const table = new Map([...baseTable].map(([name, value]) => [name, recolor(name, value)]))
   const failures: TextCheck[] = []
+  // Keep the approved white primary label and move only the fill's lightness. Selected blue fills have
+  // a separate ink token: the light blue used for text in dark themes cannot also carry a white label.
+  const primaryText = rgba(table.get("--mx-primary-text")!)
+  const primary = rgba(table.get("--mx-primary")!)
+  const primaryFill = floor(primary, [primaryText])
+  if (!primaryFill)
+    failures.push({
+      source: "orchestra/chapters/kit.css",
+      name: "--mx-primary",
+      value: formatColor(primary),
+      ratio: contrast(primary, primaryText),
+    })
+  table.set("--mx-primary", formatColor(primaryFill ?? primary))
+  const fills = ["--mx-blue", "--orchestra-warm", "--mx-good"]
+  for (const name of fills) {
+    const color = rgba(table.get(name)!)
+    table.set(name, formatColor(floor(color, surfaces(table).panel) ?? color))
+  }
+  const reader = textReader(sources, table)
+  const map = (property: string, value: string) =>
+    property === "--mx-primary" || fills.includes(property) ? table.get(property)! : recolor(property, value)
   const tokens = colorTokens(nodes)
   const rules = (source: Source) =>
     paletteRules(source.nodes, {
@@ -146,7 +176,11 @@ export function buildPalette(definition: PaletteDefinition, sources: Source[]) {
         return ownLiterals(mapped).reduceRight((value, item) => {
           const color = parseColor(item.literal)
           // Pure black and white sit on fills of their own; a role token is held at AA wherever it is.
-          if (!color || (extreme(color) && !ROLE_TOKENS.has(declaration.property))) return value
+          if (
+            !color ||
+            (extreme(color) && !ROLE_TOKENS.has(declaration.property) && !FILLED_TEXT.has(declaration.property))
+          )
+            return value
           const held = floor(color, against)
           if (!held)
             failures.push({
@@ -250,7 +284,10 @@ function measure(sources: Source[], target: Source[], scheme: "dark" | "light", 
         if (!against) return declaration.value
         ownLiterals(declaration.value)
           .flatMap((item) => parseColor(item.literal) ?? [])
-          .filter((color) => !extreme(color) || ROLE_TOKENS.has(declaration.property))
+          .filter(
+            (color) =>
+              !extreme(color) || ROLE_TOKENS.has(declaration.property) || FILLED_TEXT.has(declaration.property),
+          )
           .forEach((color) =>
             checks.push({
               source: source.path,
@@ -293,6 +330,9 @@ function unboost(nodes: CssNode[]): CssNode[] {
 /** Decides which declarations are text colors and which surfaces each one is measured on. */
 function textReader(sources: Source[], table: Map<string, string>) {
   const glass = surfaces(table)
+  const modal = colors(table.get("--mx-modal") ?? "")[0]
+  const field = colors(table.get("--mx-raised") ?? "")[0]
+  const dialog = modal ? [modal, ...(field ? [over(field, modal)] : [])] : []
   const used = new Set<string>()
   const visit = (nodes: CssNode[]) =>
     nodes.forEach((node) => {
@@ -306,9 +346,12 @@ function textReader(sources: Source[], table: Map<string, string>) {
   return {
     surfaces(source: string, declaration: Declaration, rule: Declaration[], fill: (value: string) => string) {
       const token = declaration.property.startsWith("--")
+      const paired = FILLED_TEXT.get(declaration.property)
+      if (paired) return [rgba(table.get(paired)!)]
       if (token && !used.has(declaration.property) && !ROLE_TOKENS.has(declaration.property)) return
       if (!token && declaration.property !== "color") return
       const panel = SESSION_SOURCES.has(source) ? glass.session : glass.panel
+      if (declaration.property === "--mx-strong" || declaration.property === "--mx-dim") return [...panel, ...dialog]
       // Text on its own fill (a pill, a selected segment) is measured on that fill over the glass.
       const background = token
         ? undefined

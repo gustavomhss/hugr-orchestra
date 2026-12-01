@@ -25,7 +25,10 @@ export function OrchestraComposeTools(props: { controller: PromptInputV2Interact
     )
   }
   return (
-    <div data-slot="orchestra-compose-tools">
+    <div
+      data-slot="orchestra-compose-tools"
+      class="flex min-w-0 max-w-full flex-wrap items-center gap-1 [&>button]:inline-flex [&>button]:min-h-7 [&>button]:items-center [&>button]:justify-center [&>button]:rounded-md [&>button]:border [&>button]:border-v2-border-border-base [&>button]:px-2 [&>button]:text-xs [&>button]:text-v2-text-text-base [&>button]:focus-visible:outline-2 [&>button]:focus-visible:outline-offset-2 [&>button]:focus-visible:outline-border-focus"
+    >
       <button
         type="button"
         data-action="prompt-context-files"
@@ -33,7 +36,17 @@ export function OrchestraComposeTools(props: { controller: PromptInputV2Interact
         title={language.t("orchestra.chat.contextFiles")}
         onClick={() => props.controller.openContext()}
       >
-        <svg viewBox="0 0 16 16" aria-hidden="true">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <path d="M4 2h5l3 3v9H4V2ZM9 2v3h3M6 8h4M6 11h3" />
         </svg>
       </button>

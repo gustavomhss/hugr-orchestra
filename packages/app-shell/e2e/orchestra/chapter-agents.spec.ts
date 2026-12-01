@@ -385,6 +385,42 @@ test("an agent page seeds from the project file and keeps pattern rules it does 
   expect(mock.disposed).toEqual([])
 })
 
+test("Save and continue holds navigation during a write and keeps failed edits recoverable", async ({ page }) => {
+  const mock = await setup(page)
+  await openAgents(page)
+  await openAgent(page, "plan")
+  const held = Promise.withResolvers<void>()
+  const started = Promise.withResolvers<void>()
+  const state = { fail: true, calls: 0 }
+  await page.route("**/api/agent/plan/file?**", async (route) => {
+    if (route.request().method() === "GET" || route.request().method() === "OPTIONS") return route.fallback()
+    state.calls++
+    started.resolve()
+    await held.promise
+    if (state.fail) return route.fulfill({ status: 409, json: { _tag: "ConflictError", message: "changed" } })
+    return route.fallback()
+  })
+  await screen(page).getByLabel("Description").fill("Keep this revised description")
+  await screen(page).getByRole("button", { name: "Agents", exact: true }).click()
+  const leave = page.getByRole("dialog", { name: "Save your changes?" })
+  await leave.getByRole("button", { name: "Save and continue", exact: true }).click()
+  await started.promise
+  await expect(leave.getByRole("button", { name: "Saving...", exact: true })).toBeDisabled()
+  await page.keyboard.press("Escape")
+  await expect(leave).toBeVisible()
+  await expect(page).toHaveURL(/\/orchestra\/agents\/plan$/)
+  held.resolve()
+  await expect(leave.getByRole("alert")).toContainText("changed on disk")
+  await leave.getByRole("button", { name: "Keep editing", exact: true }).click()
+  await expect(screen(page).getByLabel("Description")).toHaveValue("Keep this revised description")
+  state.fail = false
+  await screen(page).getByRole("button", { name: "Agents", exact: true }).click()
+  await leave.getByRole("button", { name: "Save and continue", exact: true }).click()
+  await expect(page).toHaveURL(/\/orchestra\/agents$/)
+  expect(state.calls).toBe(2)
+  expect(mock.writes.at(-1)?.body.description).toBe("Keep this revised description")
+})
+
 test("the skill tree tab lists a seat's roots and opens a root to the nodes below it", async ({ page }) => {
   await setup(page)
   await openAgents(page)
@@ -400,7 +436,7 @@ test("the skill tree tab lists a seat's roots and opens a root to the nodes belo
   await expect(tree).toContainText("Opens when: the dependency ships under a license")
 })
 
-test("Discard and Back drop the draft; remove keeps the definition and disables it", async ({ page }) => {
+test("Discard is explicit and Back protects the draft; remove keeps the definition and disables it", async ({ page }) => {
   const mock = await setup(page, {
     files: {
       plan: {
@@ -424,6 +460,12 @@ test("Discard and Back drop the draft; remove keeps the definition and disables 
 
   await description.fill("Changed again")
   await screen(page).getByRole("button", { name: "Agents", exact: true }).click()
+  const leave = page.getByRole("dialog", { name: "Save your changes?" })
+  await expect(leave).toBeVisible()
+  await leave.getByRole("button", { name: "Keep editing", exact: true }).click()
+  await expect(description).toHaveValue("Changed again")
+  await screen(page).getByRole("button", { name: "Agents", exact: true }).click()
+  await leave.getByRole("button", { name: "Discard changes", exact: true }).click()
   await expect(page).toHaveURL(/\/orchestra\/agents$/)
   await expect(screen(page)).toHaveCount(0)
   await openAgent(page, "plan")

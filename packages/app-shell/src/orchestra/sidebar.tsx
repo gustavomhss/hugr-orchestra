@@ -258,34 +258,50 @@ export function OrchestraSidebar(props: {
     }
   }
 
-  async function selectProject(conn: ServerConnection.Any, project: LocalProject, draft = false) {
+  function selectProject(conn: ServerConnection.Any, project: LocalProject, draft = false) {
     if (global.servers.health[ServerConnection.key(conn)]?.healthy === false) return
     const current = ++requests.profile
     const route = layout.route()
-    const ctx = global.ensureServerCtx(conn)
-    layout.home.setSelection({ server: ServerConnection.key(conn), directory: project.worktree })
-    ctx.projects.open(project.worktree)
-    // The menu is already closed by whoever called this; closing it here would shut one reopened in the meantime.
-    ctx.projects.touch(project.worktree)
-    const result = await projectTab(conn, project).then(
-      (tab) => ({ tab }),
-      (cause: unknown) => ({ cause }),
-    )
-    if (requests.disposed || requests.profile !== current || layout.route() !== route) return
-    if ("cause" in result) {
-      if (global.servers.health[ServerConnection.key(conn)]?.healthy === false) return showServerUnavailable()
-      showToast({
-        title: language.t("common.requestFailed"),
-        description: errorMessage(result.cause, language.t("common.requestFailed")),
+    const selection = { server: ServerConnection.key(conn), directory: project.worktree }
+    const isCurrent = () => {
+      const selected = layout.home.selection()
+      return (
+        !requests.disposed &&
+        requests.profile === current &&
+        selected.server === selection.server &&
+        selected.directory === selection.directory
+      )
+    }
+    // Apply and remember an accepted choice now; only tab lookup and focus wait for the menu to close.
+    layout.home.setSelection(selection, () => {
+      if (!isCurrent()) return
+      if (global.servers.health[selection.server]?.healthy === false) return
+      const ctx = global.ensureServerCtx(conn)
+      ctx.projects.open(project.worktree)
+      ctx.projects.touch(project.worktree)
+      dismiss.afterClose(async () => {
+        if (!isCurrent() || layout.route() !== route) return
+        const result = await projectTab(conn, project).then(
+          (tab) => ({ tab }),
+          (cause: unknown) => ({ cause }),
+        )
+        if (!isCurrent() || layout.route() !== route) return
+        if ("cause" in result) {
+          if (global.servers.health[ServerConnection.key(conn)]?.healthy === false) return showServerUnavailable()
+          showToast({
+            title: language.t("common.requestFailed"),
+            description: errorMessage(result.cause, language.t("common.requestFailed")),
+          })
+          return
+        }
+        if (result.tab) {
+          tabs.select(result.tab)
+          return
+        }
+        if ((route.type === "home" || route.type === "chapter") && !draft) return
+        home.project.openProjectNewSession(conn, project.worktree)
       })
-      return
-    }
-    if (result.tab) {
-      tabs.select(result.tab)
-      return
-    }
-    if ((route.type === "home" || route.type === "chapter") && !draft) return
-    home.project.openProjectNewSession(conn, project.worktree)
+    })
   }
 
   function chooseProject(conn: ServerConnection.Any, draft = false) {
@@ -592,11 +608,9 @@ export function OrchestraSidebar(props: {
                                 !layout.ready() || !tabs.ready() || global.servers.health[group.key]?.healthy === false
                               }
                               onSelect={() => {
-                                // Only what moves focus or opens tabs waits for the menu to unmount. The profile
-                                // applies now: a chapter opened while the menu closes would otherwise mount
-                                // against the previous profile and mount again when the selection lands.
-                                layout.home.setSelection({ server: group.key, directory: worktree })
-                                afterProfileClose(() => selectProject(group.conn, project()))
+                                dismiss.preventTriggerRestore()
+                                selectProject(group.conn, project())
+                                setState("profileOpen", false)
                               }}
                             >
                               <DropdownMenu.ItemLabel class="orchestra-profile-item-name">

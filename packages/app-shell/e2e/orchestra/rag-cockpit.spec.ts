@@ -9,9 +9,27 @@ const sentence = "Orders above $10,000 require written approval from the categor
 const outdatedSentence = "Supplier records expire after ten years."
 const text = `Purchasing policy\n\n${sentence}\n\nAttach the approval record to the purchase order before sending it to the supplier.`
 const sources = [
-  { id: "policy", locationId: projectId, path: "/library/procurement/purchasing-policy.txt", contentHash: "policy-hash", status: "read" },
-  { id: "supplier", locationId: projectId, path: "/library/procurement/supplier-onboarding.txt", contentHash: "supplier-hash", status: "not_yet_read" },
-  { id: "archive", locationId: projectId, path: "/library/archive/purchasing-archive.txt", contentHash: "archive-hash", status: "failed" },
+  {
+    id: "policy",
+    locationId: projectId,
+    path: "/library/procurement/purchasing-policy.txt",
+    contentHash: "policy-hash",
+    status: "read",
+  },
+  {
+    id: "supplier",
+    locationId: projectId,
+    path: "/library/procurement/supplier-onboarding.txt",
+    contentHash: "supplier-hash",
+    status: "not_yet_read",
+  },
+  {
+    id: "archive",
+    locationId: projectId,
+    path: "/library/archive/purchasing-archive.txt",
+    contentHash: "archive-hash",
+    status: "failed",
+  },
 ] satisfies RagStudio.Source[]
 const detail = {
   source: sources[0],
@@ -19,15 +37,31 @@ const detail = {
   chunks: [{ id: "policy-1", sourceId: "policy", start: 0, end: text.length, text, sourceHash: "policy-hash" }],
 } satisfies RagStudio.SourceDetail
 const pipeline = {
-  parser: "plain", boundary: "document", tokenizer: "utf16", lexical: true, embedding: false,
-  embeddingModel: "", queryModel: "", dimension: 0, numericType: "float32", metric: "cosine", k: 4,
+  parser: "plain",
+  boundary: "document",
+  tokenizer: "utf16",
+  lexical: true,
+  embedding: false,
+  embeddingModel: "",
+  queryModel: "",
+  dimension: 0,
+  numericType: "float32",
+  metric: "cosine",
+  k: 4,
 } satisfies RagStudio.Pipeline
-const revision = { id: "revision-1", snapshot: "corpus-1", pipelineHash: "pipeline-1", fill: "complete" } satisfies RagStudio.Revision
+const revision = {
+  id: "revision-1",
+  snapshot: "corpus-1",
+  pipelineHash: "pipeline-1",
+  fill: "complete",
+} satisfies RagStudio.Revision
 const result = {
   revisionId: revision.id,
   light: "sent",
   reasons: {
-    not_in_corpus: "", search_miss: "", dropped_before_model: "",
+    not_in_corpus: "",
+    search_miss: "",
+    dropped_before_model: "",
     sent: "The proposed block contains the approval sentence.",
   },
   fileStatus: "read",
@@ -40,22 +74,35 @@ const result = {
   sense: "off",
 } satisfies RagStudio.QuestionResult
 
-async function setup(page: Page, scheme: "light" | "dark") {
+async function setup(page: Page, scheme: "light" | "dark", locale = "en") {
   await page.addInitScript(
-    ({ server, directory, scheme }) => {
-      localStorage.setItem("language.v1", JSON.stringify({ locale: "en" }))
+    ({ server, directory, scheme, locale }) => {
+      localStorage.setItem("language.v1", JSON.stringify({ locale }))
       localStorage.setItem("settings.v3", JSON.stringify({ general: { shouldDisplayTabsToast: false } }))
       localStorage.setItem("orchestra-palette", scheme)
       localStorage.setItem("orchestra-color-scheme", scheme)
-      localStorage.setItem("orchestra.global.dat:server", JSON.stringify({ projects: { local: [{ worktree: directory }] } }))
-      localStorage.setItem("orchestra.global.dat:layout", JSON.stringify({ home: { selection: { server, directory } } }))
+      localStorage.setItem(
+        "orchestra.global.dat:server",
+        JSON.stringify({ projects: { local: [{ worktree: directory }] } }),
+      )
+      localStorage.setItem(
+        "orchestra.global.dat:layout",
+        JSON.stringify({ home: { selection: { server, directory } } }),
+      )
     },
-    { server, directory, scheme },
+    { server, directory, scheme, locale },
   )
   await mockOrchestraServer(page, {
     provider: { all: [], connected: [], default: {} },
     directory,
-    project: { id: projectId, name: "Purchasing", worktree: directory, vcs: "git", sandboxes: [], time: { created: 1, updated: 1 } },
+    project: {
+      id: projectId,
+      name: "Purchasing",
+      worktree: directory,
+      vcs: "git",
+      sandboxes: [],
+      time: { created: 1, updated: 1 },
+    },
     sessions: [],
     pageMessages: () => ({ items: [] }),
   })
@@ -78,11 +125,19 @@ async function setup(page: Page, scheme: "light" | "dark") {
     const request = route.request()
     const path = new URL(request.url()).pathname.replace("/api/rag-studio/", "")
     if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers })
-    const ask = request.method() === "POST" && path === "ask" ? request.postDataJSON() as RagStudio.AskInput : undefined
+    const ask =
+      request.method() === "POST" && path === "ask" ? (request.postDataJSON() as RagStudio.AskInput) : undefined
     if (ask?.text === "This request fails") return route.fulfill({ status: 500, headers })
-    const data = ask?.text === outdatedSentence
-      ? { ...result, light: "dropped_before_model", dropped: ["policy-1"], promptText: "", promptChunkIds: [] } satisfies RagStudio.QuestionResult
-      : responses.get(`${request.method()} ${path}`)
+    const data =
+      ask?.text === outdatedSentence
+        ? ({
+            ...result,
+            light: "dropped_before_model",
+            dropped: ["policy-1"],
+            promptText: "",
+            promptChunkIds: [],
+          } satisfies RagStudio.QuestionResult)
+        : responses.get(`${request.method()} ${path}`)
     if (data === undefined) return route.fulfill({ status: 404, headers })
     return route.fulfill({ headers, json: { location: { directory, project: { id: projectId, directory } }, data } })
   })
@@ -95,7 +150,10 @@ async function capture(page: Page, testInfo: TestInfo, name: string) {
 }
 
 for (const scheme of ["light", "dark"] as const) {
-  for (const layout of [{ name: "wide", width: 1440, columns: 2 }, { name: "narrow", width: 800, columns: 1 }]) {
+  for (const layout of [
+    { name: "wide", width: 1440, columns: 2 },
+    { name: "narrow", width: 800, columns: 1 },
+  ]) {
     test(`Rag Studio cockpit in ${scheme} at ${layout.name} width`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width: layout.width, height: 900 })
       await setup(page, scheme)
@@ -115,7 +173,7 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(inventory.getByRole("button", { name: /supplier-onboarding.txt.*Not yet read$/ })).toBeVisible()
       await expect(inventory.getByRole("button", { name: /purchasing-archive.txt.*Failed$/ })).toBeVisible()
       await policy.click()
-      await expect(files.getByRole("region", { name: "The cut" })).toContainText(sentence)
+      await expect(files.getByRole("region", { name: "Chunks" })).toContainText(sentence)
       await capture(page, testInfo, `${scheme}-${layout.name}-files`)
 
       await filesTab.focus()
@@ -133,37 +191,67 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(passage.locator("mark")).toHaveText(sentence)
       await expect(question.getByRole("region", { name: "Retrieval trace" })).toContainText("revision-1")
       await expect
-        .poll(() => question.locator(".rag-diagnosis").evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length))
+        .poll(() =>
+          question
+            .locator(".rag-diagnosis")
+            .evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length),
+        )
         .toBe(layout.columns)
       await expect
         .poll(() => question.evaluate((panel) => panel.scrollWidth - panel.clientWidth))
         .toBeLessThanOrEqual(1)
       await capture(page, testInfo, `${scheme}-${layout.name}-question`)
 
-      const saved = page.waitForRequest((request) =>
-        request.method() === "POST" && new URL(request.url()).pathname === "/api/rag-studio/questions",
+      const saved = page.waitForRequest(
+        (request) => request.method() === "POST" && new URL(request.url()).pathname === "/api/rag-studio/questions",
       )
       await question.getByRole("button", { name: "Save this question" }).click()
       expect((await saved).postDataJSON()).toEqual({ text: sentence, revisionId: revision.id, span: result.span })
       await expect(question.getByRole("status")).toHaveText("Question saved.")
       await maintainTab.click()
-      await expect(maintain.getByRole("button", { name: "Whole document", exact: true })).toHaveAttribute("aria-pressed", "true")
+      await expect(maintain.getByRole("button", { name: "Whole document", exact: true })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      )
       await maintain.getByRole("button", { name: /purchasing-policy.txt.*Read$/ }).click()
-      for (const name of ["Read again", "Cut again", "Redo numbers", "Remove pieces"]) {
+      for (const name of ["Read again", "Rebuild chunks", "Regenerate embeddings", "Remove orphaned chunks"]) {
         await expect(maintain.getByRole("button", { name, exact: true })).toBeEnabled()
       }
       await capture(page, testInfo, `${scheme}-${layout.name}-maintain`)
 
       await filesTab.click()
       await expect(policy).toHaveAttribute("aria-pressed", "true")
-      await expect(files.getByRole("region", { name: "The cut" })).toContainText(sentence)
+      await expect(files.getByRole("region", { name: "Chunks" })).toContainText(sentence)
       await questionTab.click()
       await expect(passage.locator("mark")).toHaveText(sentence)
     })
   }
 }
 
-test("failed operations clear earlier claims and keep maintenance controls within a phone viewport", async ({ page }) => {
+test("Brazilian Portuguese names chunks and embedding maintenance consistently", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await setup(page, "dark", "br")
+  await page.goto("/orchestra/rag-studio")
+  const files = page.getByRole("tabpanel", { name: "Arquivos", exact: true })
+  await files.getByRole("button", { name: /purchasing-policy.txt.*Lido$/ }).click()
+  await expect(files.getByRole("region", { name: "Trechos", exact: true })).toContainText(sentence)
+  await page.getByRole("tab", { name: "Manutenção", exact: true }).click()
+  const maintain = page.getByRole("tabpanel", { name: "Manutenção", exact: true })
+  await maintain.getByRole("button", { name: /purchasing-policy.txt.*Lido$/ }).click()
+  for (const name of ["Ler de novo", "Recriar trechos", "Gerar embeddings novamente", "Remover trechos órfãos"]) {
+    await expect(maintain.getByRole("button", { name, exact: true })).toBeEnabled()
+  }
+  await expect(
+    maintain.getByText("Gera e armazena embeddings (vetores) para o modelo selecionado. Não recria os trechos.", {
+      exact: true,
+    }),
+  ).toBeVisible()
+  await capture(page, testInfo, "br-maintenance-vocabulary")
+})
+
+test("failed operations clear earlier claims and keep maintenance controls within a phone viewport", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 360, height: 900 })
   await setup(page, "light")
   await page.goto("/orchestra/rag-studio")
@@ -198,14 +286,18 @@ test("failed operations clear earlier claims and keep maintenance controls withi
   const maintain = page.getByRole("tabpanel", { name: "Maintain", exact: true })
   const metric = maintain.getByRole("group", { name: "Metric", exact: true })
   await expect(metric.getByRole("button", { name: "Cosine", exact: true })).toHaveAttribute("aria-pressed", "true")
-  await expect.poll(() => metric.evaluate((group) => {
-    const bounds = group.getBoundingClientRect()
-    return Array.from(group.querySelectorAll("button")).every((button) => {
-      const rect = button.getBoundingClientRect()
-      return rect.left >= bounds.left && rect.right <= bounds.right
-    })
-  })).toBe(true)
+  await expect
+    .poll(() =>
+      metric.evaluate((group) => {
+        const bounds = group.getBoundingClientRect()
+        return Array.from(group.querySelectorAll("button")).every((button) => {
+          const rect = button.getBoundingClientRect()
+          return rect.left >= bounds.left && rect.right <= bounds.right
+        })
+      }),
+    )
+    .toBe(true)
   await maintain.getByRole("button", { name: /supplier-onboarding.txt.*Not yet read$/ }).click()
-  await maintain.getByRole("button", { name: "Cut again", exact: true }).click()
+  await maintain.getByRole("button", { name: "Rebuild chunks", exact: true }).click()
   await expect(maintain.getByRole("alert")).toHaveText("That did not finish.")
 })
