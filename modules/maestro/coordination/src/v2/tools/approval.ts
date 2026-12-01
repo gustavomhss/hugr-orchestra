@@ -328,8 +328,9 @@ export const recordApproval = Effect.fn("MaestroApprovalTools.record")(function*
     .map((row) => decisionFromEvent(Schema.decodeUnknownSync(MaestroEvent.Approval.Decided.data)(row.data)))
   if (new Set(presented.map((event) => event.assistantMessageID)).size !== presented.length)
     return { status: "HOLD", reason: "presentation-not-current" } as const
-  const messages = (yield* services.store.context(sessionID).pipe(Effect.orDie)).flatMap((message) =>
-    message.type === "user" || message.type === "synthetic" || message.type === "assistant" ? [message] : [],
+  // Authorization follows durable conversation order, independently of the model's compacted context.
+  const messages = (yield* services.store.entries(sessionID).pipe(Effect.orDie)).flatMap((entry) =>
+    entry.message.type === "user" || entry.message.type === "synthetic" || entry.message.type === "assistant" ? [entry.message] : [],
   )
   const visible = new Map(presented.map((event) => [event.assistantMessageID, isVisible(event, messages)] as const))
   const presentations = presented.map(presentationFromEvent)
@@ -516,8 +517,8 @@ const ownerSpokeBetween = Effect.fn("MaestroApprovalTools.ownerSpokeBetween")(fu
   callingMessageID: string,
 ) {
   if (presentedMessageID === callingMessageID) return false
-  const ordered = (yield* services.store.context(sessionID).pipe(Effect.orDie)).filter(
-    (message) => message.type === "user" || message.type === "synthetic" || message.type === "assistant",
+  const ordered = (yield* services.store.entries(sessionID).pipe(Effect.orDie)).flatMap((entry) =>
+    entry.message.type === "user" || entry.message.type === "synthetic" || entry.message.type === "assistant" ? [entry.message] : [],
   )
   const presented = ordered.findIndex((message) => message.id === presentedMessageID)
   const calling = ordered.findIndex((message) => message.id === callingMessageID)

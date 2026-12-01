@@ -128,7 +128,7 @@ const layer = (directory: string, data: string) => AppNodeBuilder.build(
   ],
 )
 
-const approval = Effect.fn("CurrencyFixture.approval")(function* (directory: string) {
+const approval = Effect.fn("CurrencyFixture.approval")(function* (directory: string, compactBeforeReply = false) {
   yield* repository(directory)
   const database = yield* Database.Service
   const registry = yield* ToolRegistry.Service
@@ -205,21 +205,26 @@ const approval = Effect.fn("CurrencyFixture.approval")(function* (directory: str
     sessionID, validationRecordID: validation.id, workCard, reviewMethodVersion: "review-v1", stage: "plan",
     verdict: "APPROVE", findings: [], checks, artifact: { ...artifact, worktree: directory },
   })
-  const presented = yield* call("maestro_present_approval", {
+  const presentationInput = {
     planRevisionID: revision.planRevisionID, validationRecordID: validation.id,
     revisionHash: revision.revisionHash, validationHash: validated.validationHash,
     contextHash: context.contextHash, contextRecordID: context.id, policyHash: validated.policyHash,
     intent: { subagentType: "backend", prompt }, methodVersion: "present-v1", plan: "CSV export",
     provenance: "admission msg_owner", assumptions: [], validationLedger: "spec: PASS (docs/export.md committed)",
     contextState: "CURRENT",
-  }, "msg_presenting", "call_present")
+  }
+  const presented = yield* call("maestro_present_approval", presentationInput, "msg_presenting", "call_present")
   yield* insert([
     assistant("msg_presenting", [{
       type: "tool", id: "call_present", name: "maestro_present_approval", time,
       state: { status: "completed", input: {}, content: [{ type: "text", text: presented }], structured: {} },
     }]),
-    user("msg_reply", "aprovo"), assistant("msg_after"),
   ])
+  if (compactBeforeReply) yield* insert([SessionMessage.Compaction.make({
+    id: SessionMessage.ID.make("msg_compacted"), type: "compaction", reason: "auto", time,
+    summary: "The exact plan was presented; await the owner's direct reply.", recent: "",
+  })])
+  yield* insert([user("msg_reply", "aprovo"), assistant("msg_after")])
   yield* call("maestro_record_approval", {}, "msg_after")
   const approved = yield* MaestroApprovalTools.recordApproval(services, sessionID)
   if (approved.status !== "APPROVED") return yield* Effect.die("visible real approval was not recorded")
@@ -244,6 +249,7 @@ const approval = Effect.fn("CurrencyFixture.approval")(function* (directory: str
   }).onConflictDoNothing().run().pipe(Effect.orDie)
   return {
     directory, services, sessionID, context, validation, governed, approved, reserve, child,
+    insert, call, presentationInput, authorizationID,
     git: (args: string[]) => git(directory, args).pipe(Effect.provideService(GitCli.Service, cli)),
     current: () => GovernanceEvidenceV2.current(cli, directory),
     isCurrent: () => GovernanceEvidenceV2.contextIsCurrent(services, context),
@@ -278,7 +284,10 @@ const approval = Effect.fn("CurrencyFixture.approval")(function* (directory: str
 
 export type CurrencyFixture = Effect.Success<ReturnType<typeof approval>>
 
-export function withApproval<A, E>(use: (fixture: CurrencyFixture) => Effect.Effect<A, E>) {
+export function withApproval<A, E>(
+  use: (fixture: CurrencyFixture) => Effect.Effect<A, E>,
+  options: { readonly compactBeforeReply?: boolean } = {},
+) {
   return Effect.runPromise(Effect.scoped(Effect.gen(function* () {
     const base = yield* Effect.acquireRelease(
       Effect.promise(async () => realpath(await mkdtemp(path.join(tmpdir(), "maestro-currency-")))),
@@ -286,7 +295,9 @@ export function withApproval<A, E>(use: (fixture: CurrencyFixture) => Effect.Eff
     )
     const directory = path.join(base, "repository")
     yield* Effect.promise(() => Promise.all([mkdir(directory), mkdir(path.join(base, "state"))]))
-    return yield* approval(directory).pipe(Effect.flatMap(use), Effect.provide(layer(directory, path.join(base, "state"))))
+    return yield* approval(directory, options.compactBeforeReply).pipe(
+      Effect.flatMap(use), Effect.provide(layer(directory, path.join(base, "state"))),
+    )
   })))
 }
 
