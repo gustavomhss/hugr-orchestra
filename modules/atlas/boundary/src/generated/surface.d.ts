@@ -22,9 +22,9 @@ export interface AtlasReadManifest {
 		readonly revision: string | null;
 		readonly tree: string | null;
 		readonly trackedDigest: string | null;
-		readonly mode: "git-index";
+		readonly mode: "git-index" | "git-tree";
 		readonly enumeration: "complete" | "unavailable";
-		/** Git index entries were consumed; source file working-tree bytes were not. */
+		/** The owner's mutable working tree was not consumed; git-tree uses an isolated pinned checkout. */
 		readonly workingTreeConsumed: false;
 	};
 	readonly index?: {
@@ -652,6 +652,11 @@ export type AtlasDraftResult = AtlasEmpty | AtlasVerdict<AtlasDraftData>;
 export type AtlasEmitResult = AtlasEmpty | AtlasVerdict<AtlasEmitOut>;
 export type AtlasLinkResult = AtlasEmpty | AtlasVerdict<AtlasLinkOut>;
 export type AtlasVerifyResult = AtlasEmpty | AtlasVerdict<AtlasVerifyOut>;
+export type AtlasVerifyReadResult = AtlasEmpty | {
+	readonly state: "ok";
+	readonly snapshot: AtlasSnapshot;
+	readonly verification: AtlasVerifyResult;
+};
 export type AtlasReviewResult = AtlasEmpty | AtlasReview;
 export type AtlasReviewWriteResult = AtlasEmpty | AtlasVerdict<AtlasReviewWriteOut>;
 export type AtlasDelegateResult = AtlasEmpty | AtlasDelegateOut;
@@ -716,6 +721,7 @@ export interface AtlasSurface {
 	readonly emit: (input: AtlasEmitInput) => AtlasEmitResult;
 	readonly link: (input: AtlasLinkInput) => AtlasLinkResult;
 	readonly verify: (input: AtlasVerifyInput) => AtlasVerifyResult;
+	readonly verifyRead: (input: AtlasVerifyInput) => AtlasVerifyReadResult;
 	readonly review: () => AtlasReviewResult;
 	readonly hold: (input: AtlasHoldInput) => AtlasReviewWriteResult;
 	readonly release: (input: AtlasReleaseInput) => AtlasReviewWriteResult;
@@ -725,11 +731,245 @@ export interface AtlasSurface {
 	readonly memoryDecide: (input: AtlasMemoryDecideInput) => AtlasReviewWriteResult;
 	readonly territory: (input: AtlasTerritoryInput) => AtlasReviewWriteResult;
 }
+/**
+ * Versioned adapter canonicalization around the native Atlas identity primitive. Records become sorted tuples:
+ * the kernel's fact-only exclusions (`status`, `grounding`, `freshness`) must NOT erase read semantics. Strings
+ * become UTF-8 hex so distinct native Git paths are not collapsed by the kernel's intentional NFC treatment.
+ * Presentation and observation time never enter the semantic object supplied by callers.
+ */
+export declare function readDigest(value: unknown): string;
 export declare function identifyReadManifest(value: Omit<AtlasReadManifest, "manifestId">): AtlasReadManifest;
 /** Used by read consumers to refuse single-revision claims before performing a calculation. */
 export declare function identifyReadOperation(manifest: AtlasReadManifest, operation: AtlasReadOperation, options?: {
 	readonly requireCoherent?: boolean;
 }): AtlasReadOperationIdentity;
+type Tier = "T0" | "T1" | "T2";
+interface Territory {
+	readonly name: string;
+	readonly owner: string;
+	readonly tier: Tier;
+	readonly globs: readonly string[];
+}
+interface ManifestPointer {
+	readonly kind: "pack" | "memory" | "knowledge" | "drill";
+	readonly name: string;
+	readonly digest: string;
+	readonly pull: string;
+	readonly hits: number;
+}
+declare const OWN_ARTIFACT_SCHEMA = 1;
+type OwnGraphCoverage = "COMPLETE" | "UNDER_APPROX";
+interface StaticOwnReceipt {
+	readonly schemaVersion: typeof OWN_ARTIFACT_SCHEMA;
+	readonly unit: string;
+	readonly skillName: string;
+	readonly snapshot: string;
+	readonly sourceRevision: string;
+	readonly graphCoverage: OwnGraphCoverage;
+	readonly sourceBlobs: Readonly<Record<string, string>>;
+	readonly factIds: readonly string[];
+	readonly drillUnits: readonly string[];
+	readonly contentHash: string;
+}
+interface StaticOwnFile {
+	readonly path: string;
+	readonly content: string;
+}
+declare const HOST_CONTEXT_VERSION = 1;
+interface VerifiedOwnUnit {
+	readonly unit: string;
+	readonly skillName: string;
+	readonly path: string;
+	readonly content: string;
+	readonly receipt: StaticOwnReceipt;
+	readonly tokenEstimate: number;
+	readonly pointers: readonly ManifestPointer[];
+	readonly pullReachable: readonly string[];
+	readonly advisoryDropped: number;
+	readonly truncated: boolean;
+}
+interface VerifiedHostContext {
+	readonly version: typeof HOST_CONTEXT_VERSION;
+	readonly projectId: string;
+	readonly catalogVersion: string;
+	readonly snapshot: string;
+	readonly sourceRevision: string;
+	readonly territories: readonly Territory[];
+	readonly units: readonly VerifiedOwnUnit[];
+}
+type WorkspaceOwn = {
+	readonly state: "ready";
+	readonly context: VerifiedHostContext;
+	readonly files: readonly StaticOwnFile[];
+} | {
+	readonly state: "blocked";
+	readonly reason: string;
+	readonly details: readonly string[];
+};
+/** Exact native validation, with current working bytes for every declared source anchor. */
+export declare function prepareWorkspaceOwn(input: {
+	readonly root: string;
+	readonly projectId: string;
+	readonly scope: string;
+	readonly mode: "context" | "ownership";
+}): WorkspaceOwn;
+export interface AtlasImpactInput {
+	readonly executionId: string;
+	readonly base: string;
+	readonly head: string;
+	/** Change origins are scoped here; consumer discovery still visits the repository. */
+	readonly scope: string;
+}
+type AtlasImpactSide = "base" | "head";
+type AtlasImpactChange = "added" | "modified" | "removed" | "relation" | "anchor-change";
+export type AtlasImpactWitness = {
+	readonly kind: "delta";
+	readonly change: AtlasImpactChange;
+	readonly path: string;
+	readonly before: string | null;
+	readonly after: string | null;
+	readonly source: "git-tree" | "native-dependency-delta";
+	readonly relationChanges: readonly {
+		readonly from: string;
+		readonly to: string | null;
+		readonly kind: "resolved" | "unresolved" | "dynamic";
+		readonly revisionSide: AtlasImpactSide;
+		readonly change: "added" | "removed";
+	}[];
+} | {
+	readonly kind: "path";
+	readonly nodes: readonly string[];
+	readonly edges: readonly {
+		readonly from: string;
+		readonly to: string;
+		readonly relation: "depends-on";
+		readonly source: "code-index";
+	}[];
+} | {
+	readonly kind: "fact";
+	readonly factId: string;
+	readonly version: string;
+	readonly anchor: string;
+	readonly change: AtlasImpactChange;
+	readonly source: "projection";
+} | {
+	readonly kind: "composition";
+	readonly child: string;
+	readonly ancestors: readonly string[];
+	readonly rule: "native-spatial-ancestor";
+};
+export interface AtlasImpactInclusion {
+	readonly id: string;
+	readonly subjectRef: string;
+	readonly subjectKind: "code" | "fact";
+	readonly originRef: string;
+	readonly originKind: "code" | "fact";
+	readonly layer: "code" | "knowledge";
+	readonly cause: "direct-change" | "removal" | "reverse-dependency" | "knowledge-change" | "composition-ancestor";
+	readonly manifestId: string;
+	readonly revisionSide: AtlasImpactSide;
+	readonly coverageRef: string;
+	readonly witness: AtlasImpactWitness;
+}
+export interface AtlasImpactReport {
+	readonly state: "ok";
+	readonly executionId: string;
+	readonly resultId: string;
+	readonly operation: AtlasReadOperation;
+	readonly revisions: {
+		readonly base: string;
+		readonly head: string;
+	};
+	readonly manifests: {
+		readonly base: AtlasReadManifest;
+		readonly head: AtlasReadManifest;
+	};
+	readonly coverage: {
+		readonly base: AtlasCoverage;
+		readonly head: AtlasCoverage;
+		readonly comparison: AtlasCoverage;
+	};
+	readonly primitiveCoverage: "COMPLETE" | "UNDER_APPROX";
+	readonly delta: {
+		readonly changedUnits: readonly string[];
+		readonly removedUnits: readonly string[];
+		readonly knowledgeChangedUnits: readonly string[];
+		readonly nativeChangedBuckets: readonly string[];
+	};
+	readonly nodes: readonly {
+		readonly id: string;
+		readonly kind: "repo" | "directory" | "file";
+		readonly path: string;
+		readonly label: string;
+		readonly base: boolean;
+		readonly head: boolean;
+	}[];
+	readonly facts: readonly {
+		readonly id: string;
+		readonly version: string;
+		readonly anchor: string;
+		readonly claim: string;
+		readonly revisionSide: AtlasImpactSide;
+		readonly manifestId: string;
+	}[];
+	readonly inclusions: readonly AtlasImpactInclusion[];
+	readonly diffs: AtlasImpactDiffRead["diffs"];
+	readonly diffPresentation: AtlasImpactDiffRead["diffPresentation"];
+	readonly evidenceRefs: readonly string[];
+	readonly unavailableLayers: readonly ("orientation" | "context")[];
+	readonly limitations: readonly string[];
+}
+interface AtlasImpactRefusal {
+	readonly state: "invalid" | "unavailable";
+	readonly reason: string;
+	readonly revisionSide: AtlasImpactSide | null;
+}
+export type AtlasImpactResult = AtlasImpactReport | AtlasImpactRefusal;
+interface AtlasImpactDiffRead {
+	readonly diffs: readonly {
+		readonly path: string;
+		readonly patch: string;
+		readonly binary: boolean;
+		readonly truncated: boolean;
+	}[];
+	readonly diffPresentation: {
+		readonly totalFiles: number;
+		readonly returnedFiles: number;
+		readonly omittedFiles: number;
+		readonly maxFiles: number;
+		readonly maxBytes: number;
+		readonly returnedBytes: number;
+	};
+	readonly limitations: readonly string[];
+}
+interface AtlasImpactIndexerPlan {
+	readonly tool: string;
+	readonly version: string;
+	readonly arguments: readonly string[];
+	readonly output: string;
+	readonly files: number;
+}
+export interface AtlasImpactIndexRequest {
+	readonly directory: string;
+	readonly revision: string;
+	readonly plans: readonly AtlasImpactIndexerPlan[];
+	readonly packageRoots: readonly string[];
+}
+export interface AtlasImpactIndexRun {
+	readonly tool: string;
+	readonly version: string;
+	readonly arguments: readonly string[];
+	readonly output: string;
+	readonly exitCode: number | null;
+	readonly reason: string | null;
+	readonly limitations: readonly string[];
+}
+export interface AtlasImpactOptions extends AtlasSurfaceOptions {
+	/** Executes native pinned plans in a newly created revision checkout; never the owner's working tree. */
+	readonly indexRevision?: (request: AtlasImpactIndexRequest) => Promise<readonly AtlasImpactIndexRun[]>;
+}
+/** A comparison is an inspection over two explicit commits, with an independent native read per side. */
+export declare function compareWorkspaceImpact(repoPath: string, input: AtlasImpactInput, options?: AtlasImpactOptions): Promise<AtlasImpactResult>;
 /** The Atlas screen's API over the store at `<repoPath>/.atlas`. Opening it reads nothing. */
 export declare function openSurface(repoPath: string, options?: AtlasSurfaceOptions): AtlasSurface;
 

@@ -359,6 +359,11 @@ export type AtlasDraftResult = AtlasEmpty | AtlasVerdict<AtlasDraftData>
 export type AtlasEmitResult = AtlasEmpty | AtlasVerdict<AtlasEmitOut>
 export type AtlasLinkResult = AtlasEmpty | AtlasVerdict<AtlasLinkOut>
 export type AtlasVerifyResult = AtlasEmpty | AtlasVerdict<AtlasVerifyOut>
+export type AtlasVerifyReadResult = AtlasEmpty | {
+  readonly state: "ok"
+  readonly snapshot: AtlasSnapshot
+  readonly verification: AtlasVerifyResult
+}
 export type AtlasReviewResult = AtlasEmpty | AtlasReview
 export type AtlasReviewWriteResult = AtlasEmpty | AtlasVerdict<AtlasReviewWriteOut>
 export type AtlasDelegateResult = AtlasEmpty | AtlasDelegateOut
@@ -433,6 +438,7 @@ export interface AtlasSurface {
   readonly emit: (input: AtlasEmitInput) => AtlasEmitResult
   readonly link: (input: AtlasLinkInput) => AtlasLinkResult
   readonly verify: (input: AtlasVerifyInput) => AtlasVerifyResult
+  readonly verifyRead: (input: AtlasVerifyInput) => AtlasVerifyReadResult
   readonly review: () => AtlasReviewResult
     readonly hold: (input: AtlasHoldInput) => AtlasReviewWriteResult
     readonly release: (input: AtlasReleaseInput) => AtlasReviewWriteResult

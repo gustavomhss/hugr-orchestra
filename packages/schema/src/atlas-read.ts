@@ -28,7 +28,7 @@ export const AtlasReadManifest = Schema.Struct({
     revision: NullableString,
     tree: NullableString,
     trackedDigest: NullableString,
-    mode: Schema.Literal("git-index"),
+    mode: Schema.Literals(["git-index", "git-tree"]),
     enumeration: Schema.Literals(["complete", "unavailable"]),
     workingTreeConsumed: Schema.Literal(false),
   })),

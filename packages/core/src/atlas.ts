@@ -1,4 +1,8 @@
 export * as Atlas from "./atlas"
+export * as AtlasWorkspace from "./atlas-workspace"
+export * as AtlasQuery from "./atlas-query"
+export * as AtlasHost from "./atlas-host"
+export * as AtlasImpact from "./atlas-impact"
 
 import { existsSync } from "node:fs"
 import { join } from "node:path"
@@ -30,6 +34,7 @@ import type {
   AtlasSnapshotResult,
   AtlasTerritoryInput,
   AtlasVerifyInput,
+  AtlasVerifyReadResult,
   AtlasVerifyResult,
 } from "@orchestra/atlas-boundary/surface"
 import { Effect, Option, Schema } from "effect"
@@ -81,6 +86,7 @@ export interface Interface {
   readonly draft: (input: AtlasDraftInput) => Effect.Effect<AtlasDraftResult, Unavailable>
   readonly emit: (input: AtlasEmitInput) => Effect.Effect<AtlasEmitResult, Unavailable>
   readonly link: (input: AtlasLinkInput) => Effect.Effect<AtlasLinkResult, Unavailable>
+  readonly verifyRead: (input: AtlasVerifyInput) => Effect.Effect<AtlasVerifyReadResult, Unavailable>
   readonly verify: (input: AtlasVerifyInput) => Effect.Effect<AtlasVerifyResult, Unavailable>
   readonly review: () => Effect.Effect<AtlasReviewResult, Unavailable>
   readonly hold: (input: AtlasHoldInput) => Effect.Effect<AtlasReviewWriteResult, Unavailable>
@@ -128,6 +134,7 @@ export const open = (dependencies: Dependencies, root: string, projectID: string
     emit: (input) => run("emit", (surface) => surface.emit(input)),
     link: (input) => run("link", (surface) => surface.link(input)),
     verify: (input) => run("verify", (surface) => surface.verify(input)),
+    verifyRead: (input) => run("verifyRead", (surface) => surface.verifyRead(input)),
     review: () => run("review", (surface) => surface.review()),
     hold: (input) => run("hold", (surface) => surface.hold(input)),
     release: (input) => run("release", (surface) => surface.release(input)),

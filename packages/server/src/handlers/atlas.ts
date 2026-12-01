@@ -1,4 +1,7 @@
-import { Atlas } from "@orchestra/core/atlas"
+import { AgentV2 } from "@orchestra/core/agent"
+import { SessionV2 } from "@orchestra/core/session"
+import { Atlas, AtlasWorkspace, AtlasQuery, AtlasHost, AtlasImpact } from "@orchestra/core/atlas"
+import { Global } from "@orchestra/core/global"
 import { readAtlasGenesisKnowledge } from "@orchestra/core/atlas-genesis"
 import { SessionRunnerModel } from "@orchestra/core/session/runner"
 import { Catalog } from "@orchestra/core/catalog"
@@ -21,6 +24,7 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
   Effect.gen(function* () {
     const dependencies = { npm: yield* Npm.Service, processes: yield* AppProcess.Service }
     const client = yield* LLMClient.Service
+    const global = yield* Global.Service
     const unavailable = (error: Atlas.Unavailable) =>
       new ServiceUnavailableError({ service: "atlas", message: error.message })
     const at = <A, R>(call: (atlas: Atlas.Interface) => Effect.Effect<A, Atlas.Unavailable, R>) =>
@@ -36,6 +40,27 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
           )
         }).pipe(Effect.mapError(unavailable)),
       )
+    const workspaceAt = <A>(call: (workspace: ReturnType<typeof AtlasWorkspace.open>) => Effect.Effect<A, AtlasWorkspace.Unavailable>) =>
+      response(Effect.gen(function* () {
+        const location = yield* Location.Service
+        return yield* call(AtlasWorkspace.open({
+          data: global.data,
+          projectId: location.project.id,
+          accessContextId: `project:${location.project.id}:local-project-read`,
+        }))
+      }).pipe(Effect.mapError((error) => new ServiceUnavailableError({ service: "atlas-workspace", message: error.message }))))
+    const hostAt = <A>(call: (host: ReturnType<typeof AtlasHost.open>) => Effect.Effect<A, AtlasWorkspace.Unavailable>) =>
+      response(Effect.gen(function* () {
+        const location = yield* Location.Service
+        const root = Atlas.storeRoot(location.project.directory, location.directory)
+        return yield* call(AtlasHost.open({
+          atlas: Atlas.open(dependencies, root, location.project.id),
+          agents: yield* AgentV2.Service, sessions: yield* SessionV2.Service,
+        }, { data: global.data, root, projectId: location.project.id,
+          accessContextId: `project:${location.project.id}:local-project-read`,
+          location: { directory: location.directory, ...(location.workspaceID ? { workspaceID: location.workspaceID } : {}) },
+        }))
+      }).pipe(Effect.mapError((error) => new ServiceUnavailableError({ service: "atlas-host", message: error.message }))))
     // One plain call to the chosen model; `system` keeps the model off its general coding prompt. The Location's catalog
     // and integrations are read per request, so the returned Effect needs nothing more.
     const model = Effect.fn(function* (providerID: string, modelID: string, system: string) {
@@ -71,6 +96,23 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
       })
     })
     return handlers
+      .handle("atlas.workspaceImpact", (ctx) => response(Effect.gen(function* () {
+        const location = yield* Location.Service
+        return yield* AtlasImpact.run(dependencies, Atlas.storeRoot(location.project.directory, location.directory), location.project.id, ctx.payload)
+      }).pipe(Effect.mapError(unavailable))))
+      .handle("atlas.workspacePrepare", (ctx) => hostAt((host) => host.prepare(ctx.payload.request)))
+      .handle("atlas.workspaceExecute", (ctx) => hostAt((host) => host.execute(ctx.payload)))
+      .handle("atlas.workspaceOperation", (ctx) => hostAt((host) => host.operation(ctx.params.id)))
+      .handle("atlas.workspaceActivity", () => hostAt((host) => host.activity()))
+      .handle("atlas.workspaceQuery", (ctx) => at((atlas) => AtlasQuery.run(atlas, ctx.payload)))
+      .handle("atlas.workspaceQueryPlan", (ctx) => Effect.gen(function* () {
+        const ask = yield* model(ctx.payload.providerID, ctx.payload.modelID, AtlasQuery.SYSTEM)
+        return yield* at((atlas) => AtlasQuery.plan({ atlas, model: ask }, ctx.payload))
+      }))
+      .handle("atlas.workspaceList", () => workspaceAt((workspace) => workspace.list()))
+      .handle("atlas.workspaceRead", (ctx) => workspaceAt((workspace) => workspace.read(ctx.params.id)))
+      .handle("atlas.workspaceSave", (ctx) => workspaceAt((workspace) => workspace.save(ctx.payload)))
+      .handle("atlas.workspaceLabel", (ctx) => workspaceAt((workspace) => workspace.label(ctx.params.id, ctx.payload)))
       .handle("atlas.snapshot", () => at((atlas) => atlas.snapshot()))
       .handle("atlas.genesisKnowledge", () =>
         response(

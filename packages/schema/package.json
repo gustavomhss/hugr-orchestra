@@ -27,6 +27,7 @@
     "./agent": "./src/agent.ts",
     "./agent-file": "./src/agent-file.ts",
     "./atlas-knowledge": "./src/atlas-knowledge.ts",
+    "./atlas-query": "./src/atlas-query.ts",
     "./atlas-read": "./src/atlas-read.ts",
     "./atlas-review": "./src/atlas-review.ts",
     "./atlas-screen": "./src/atlas-screen.ts",
@@ -129,7 +130,12 @@
     "./capability-management": "./src/capability-management.ts",
     "./capability-schedule-management": "./src/capability-schedule-management.ts",
     "./capability-setup": "./src/capability-setup.ts",
-    "./lsp": "./src/lsp.ts"
+    "./lsp": "./src/lsp.ts",
+    "./atlas-workspace": "./src/atlas-workspace.ts",
+    "./atlas-host": "./src/atlas-host.ts",
+    "./atlas-impact": "./src/atlas-impact.ts",
+    "./atlas-narrative": "./src/atlas-narrative.ts",
+    "./atlas-screen-map": "./src/atlas-screen-map.ts"
   },
   "scripts": {
     "test": "bun test ./test --preload ../../script/test-guard.ts --timeout 30000 --only-failures",

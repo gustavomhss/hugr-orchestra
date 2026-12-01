@@ -2076,6 +2076,167 @@ const Endpoint27_21 = (raw: RawClient["server.atlas"]) => (input?: Endpoint27_21
     query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
   }).pipe(Effect.mapError(mapClientError))
 
+type Endpoint27_22Request = Parameters<RawClient["server.atlas"]["atlas.workspaceList"]>[0]
+type Endpoint27_22Input = { readonly location?: Endpoint27_22Request["query"]["location"] }
+const Endpoint27_22 = (raw: RawClient["server.atlas"]) => (input?: Endpoint27_22Input) =>
+  raw["atlas.workspaceList"]({
+    query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint27_23Request = Parameters<RawClient["server.atlas"]["atlas.workspaceRead"]>[0]
+type Endpoint27_23Input = {
+  readonly id: Endpoint27_23Request["params"]["id"]
+  readonly location?: Endpoint27_23Request["query"]["location"]
+}
+const Endpoint27_23 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_23Input) =>
+  raw["atlas.workspaceRead"]({
+    params: { id: input["id"] },
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint27_24Request = Parameters<RawClient["server.atlas"]["atlas.workspaceSave"]>[0]
+type Endpoint27_24Input = {
+  readonly location?: Endpoint27_24Request["query"]["location"]
+  readonly kind: Endpoint27_24Request["payload"]["kind"]
+  readonly payload: Endpoint27_24Request["payload"]["payload"]
+  readonly sourceRefs: Endpoint27_24Request["payload"]["sourceRefs"]
+  readonly manifestRefs: Endpoint27_24Request["payload"]["manifestRefs"]
+  readonly normalizedOperation?: Endpoint27_24Request["payload"]["normalizedOperation"]
+  readonly provenance: Endpoint27_24Request["payload"]["provenance"]
+  readonly title: Endpoint27_24Request["payload"]["title"]
+  readonly expectedRevision: Endpoint27_24Request["payload"]["expectedRevision"]
+}
+const Endpoint27_24 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_24Input) =>
+  raw["atlas.workspaceSave"]({
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+    payload: {
+      kind: input["kind"],
+      payload: input["payload"],
+      sourceRefs: input["sourceRefs"],
+      manifestRefs: input["manifestRefs"],
+      ...(input["normalizedOperation"] === undefined ? {} : { normalizedOperation: input["normalizedOperation"] }),
+      provenance: input["provenance"],
+      title: input["title"],
+      expectedRevision: input["expectedRevision"],
+    },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint27_25Request = Parameters<RawClient["server.atlas"]["atlas.workspaceLabel"]>[0]
+type Endpoint27_25Input = {
+  readonly id: Endpoint27_25Request["params"]["id"]
+  readonly location?: Endpoint27_25Request["query"]["location"]
+  readonly title: Endpoint27_25Request["payload"]["title"]
+  readonly expectedRevision: Endpoint27_25Request["payload"]["expectedRevision"]
+}
+const Endpoint27_25 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_25Input) =>
+  raw["atlas.workspaceLabel"]({
+    params: { id: input["id"] },
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+    payload: { title: input["title"], expectedRevision: input["expectedRevision"] },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint27_26Request = Parameters<RawClient["server.atlas"]["atlas.workspaceQueryPlan"]>[0]
+type Endpoint27_26Input = {
+  readonly location?: Endpoint27_26Request["query"]["location"]
+  readonly question: Endpoint27_26Request["payload"]["question"]
+  readonly scope: Endpoint27_26Request["payload"]["scope"]
+  readonly expectedManifestId: Endpoint27_26Request["payload"]["expectedManifestId"]
+  readonly providerID: Endpoint27_26Request["payload"]["providerID"]
+  readonly modelID: Endpoint27_26Request["payload"]["modelID"]
+}
+const Endpoint27_26 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_26Input) =>
+  raw["atlas.workspaceQueryPlan"]({
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+    payload: {
+      question: input["question"],
+      scope: input["scope"],
+      expectedManifestId: input["expectedManifestId"],
+      providerID: input["providerID"],
+      modelID: input["modelID"],
+    },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint27_27Request = Parameters<RawClient["server.atlas"]["atlas.workspaceQuery"]>[0]
+type Endpoint27_27Input = {
+  readonly location?: Endpoint27_27Request["query"]["location"]
+  readonly operation: Endpoint27_27Request["payload"]["operation"]
+  readonly expectedManifestId: Endpoint27_27Request["payload"]["expectedManifestId"]
+  readonly executionId: Endpoint27_27Request["payload"]["executionId"]
+}
+const Endpoint27_27 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_27Input) =>
+  raw["atlas.workspaceQuery"]({
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+    payload: {
+      operation: input["operation"],
+      expectedManifestId: input["expectedManifestId"],
+      executionId: input["executionId"],
+    },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint27_28Request = Parameters<RawClient["server.atlas"]["atlas.workspacePrepare"]>[0]
+type Endpoint27_28Input = {
+  readonly location?: Endpoint27_28Request["query"]["location"]
+  readonly request: Endpoint27_28Request["payload"]["request"]
+}
+const Endpoint27_28 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_28Input) =>
+  raw["atlas.workspacePrepare"]({
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+    payload: { request: input["request"] },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint27_29Request = Parameters<RawClient["server.atlas"]["atlas.workspaceExecute"]>[0]
+type Endpoint27_29Input = {
+  readonly location?: Endpoint27_29Request["query"]["location"]
+  readonly operationId: Endpoint27_29Request["payload"]["operationId"]
+  readonly preparedDigest: Endpoint27_29Request["payload"]["preparedDigest"]
+  readonly destination: Endpoint27_29Request["payload"]["destination"]
+  readonly start: Endpoint27_29Request["payload"]["start"]
+  readonly model?: Endpoint27_29Request["payload"]["model"]
+}
+const Endpoint27_29 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_29Input) =>
+  raw["atlas.workspaceExecute"]({
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+    payload: {
+      operationId: input["operationId"],
+      preparedDigest: input["preparedDigest"],
+      destination: input["destination"],
+      start: input["start"],
+      ...(input["model"] === undefined ? {} : { model: input["model"] }),
+    },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint27_30Request = Parameters<RawClient["server.atlas"]["atlas.workspaceOperation"]>[0]
+type Endpoint27_30Input = {
+  readonly id: Endpoint27_30Request["params"]["id"]
+  readonly location?: Endpoint27_30Request["query"]["location"]
+}
+const Endpoint27_30 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_30Input) =>
+  raw["atlas.workspaceOperation"]({
+    params: { id: input["id"] },
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint27_31Request = Parameters<RawClient["server.atlas"]["atlas.workspaceActivity"]>[0]
+type Endpoint27_31Input = { readonly location?: Endpoint27_31Request["query"]["location"] }
+const Endpoint27_31 = (raw: RawClient["server.atlas"]) => (input?: Endpoint27_31Input) =>
+  raw["atlas.workspaceActivity"]({
+    query: { ...(input?.["location"] === undefined ? {} : { location: input?.["location"] }) },
+  }).pipe(Effect.mapError(mapClientError))
+
+type Endpoint27_32Request = Parameters<RawClient["server.atlas"]["atlas.workspaceImpact"]>[0]
+type Endpoint27_32Input = {
+  readonly location?: Endpoint27_32Request["query"]["location"]
+  readonly executionId: Endpoint27_32Request["payload"]["executionId"]
+  readonly base: Endpoint27_32Request["payload"]["base"]
+  readonly head: Endpoint27_32Request["payload"]["head"]
+  readonly scope: Endpoint27_32Request["payload"]["scope"]
+}
+const Endpoint27_32 = (raw: RawClient["server.atlas"]) => (input: Endpoint27_32Input) =>
+  raw["atlas.workspaceImpact"]({
+    query: { ...(input["location"] === undefined ? {} : { location: input["location"] }) },
+    payload: { executionId: input["executionId"], base: input["base"], head: input["head"], scope: input["scope"] },
+  }).pipe(Effect.mapError(mapClientError))
+
 const adaptGroup27 = (raw: RawClient["server.atlas"]) => ({
   snapshot: Endpoint27_0(raw),
   reasoning: Endpoint27_1(raw),
@@ -2099,6 +2260,17 @@ const adaptGroup27 = (raw: RawClient["server.atlas"]) => ({
   index: Endpoint27_19(raw),
   mine: Endpoint27_20(raw),
   genesisKnowledge: Endpoint27_21(raw),
+  workspaceList: Endpoint27_22(raw),
+  workspaceRead: Endpoint27_23(raw),
+  workspaceSave: Endpoint27_24(raw),
+  workspaceLabel: Endpoint27_25(raw),
+  workspaceQueryPlan: Endpoint27_26(raw),
+  workspaceQuery: Endpoint27_27(raw),
+  workspacePrepare: Endpoint27_28(raw),
+  workspaceExecute: Endpoint27_29(raw),
+  workspaceOperation: Endpoint27_30(raw),
+  workspaceActivity: Endpoint27_31(raw),
+  workspaceImpact: Endpoint27_32(raw),
 })
 
 const Endpoint28_0 = (raw: RawClient["server.config"]) => () =>

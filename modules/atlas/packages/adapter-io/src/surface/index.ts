@@ -59,6 +59,7 @@ import type {
   AtlasSnapshot,
   AtlasSurface,
   AtlasVerifyInput,
+  AtlasVerifyReadResult,
   AtlasVerifyResult,
 } from "./types.js"
 
@@ -109,6 +110,7 @@ export type {
   AtlasVerdict,
   AtlasVerifyInput,
   AtlasVerifyOut,
+  AtlasVerifyReadResult,
   AtlasVerifyResult,
 } from "./types.js"
 export type {
@@ -147,14 +149,17 @@ export type {
   AtlasReadOperationIdentity,
   AtlasSurfaceOptions,
 } from "./types-read.js"
-export { identifyReadManifest, identifyReadOperation } from "./read-source.js"
+export { identifyReadManifest, identifyReadOperation, readDigest } from "./read-source.js"
+export { prepareWorkspaceOwn } from "./workspace-own.js"
+export { compareWorkspaceImpact } from "./workspace-impact.js"
+export type { AtlasImpactInput, AtlasImpactResult, AtlasImpactReport, AtlasImpactInclusion, AtlasImpactWitness, AtlasImpactOptions, AtlasImpactIndexRequest, AtlasImpactIndexRun } from "./types-impact.js"
 
 const EMPTY: AtlasEmpty = { state: "empty" }
 /** The Atlas screen's API over the store at `<repoPath>/.atlas`. Opening it reads nothing. */
 export function openSurface(repoPath: string, options: AtlasSurfaceOptions = {}): AtlasSurface {
   const absent = () => !existsSync(join(repoPath, ".atlas"))
   return {
-    snapshot: () => (absent() ? EMPTY : snapshot(repoPath, options)),
+    snapshot: () => (absent() ? EMPTY : capturedSnapshot(repoPath, options).snapshot),
     install: () => install(repoPath),
     reasoning: (id) => (absent() ? EMPTY : readReasoning(readStoreFiles(repoPath), id)),
     own: (scope) => (absent() ? EMPTY : own(repoPath, scope)),
@@ -164,6 +169,7 @@ export function openSurface(repoPath: string, options: AtlasSurfaceOptions = {})
     emit: (input) => (absent() ? EMPTY : emit(repoPath, input)),
     link: (input) => (absent() ? EMPTY : link(repoPath, input)),
     verify: (input) => (absent() ? EMPTY : verify(repoPath, input)),
+    verifyRead: (input) => (absent() ? EMPTY : verifyRead(repoPath, input, options)),
     review: () => (absent() ? EMPTY : review(repoPath)),
       hold: (input) => (absent() ? EMPTY : hold(repoPath, input)),
       release: (input) => (absent() ? EMPTY : release(repoPath, input)),
@@ -175,7 +181,7 @@ export function openSurface(repoPath: string, options: AtlasSurfaceOptions = {})
   }
 }
 
-function snapshot(repoPath: string, options: AtlasSurfaceOptions): AtlasSnapshot {
+function capturedSnapshot(repoPath: string, options: AtlasSurfaceOptions) {
   const sources = createReadSources(repoPath)
   const code = readCatalogCode(repoPath)
   const files = readStoreFiles(repoPath, sources)
@@ -215,7 +221,32 @@ function snapshot(repoPath: string, options: AtlasSurfaceOptions): AtlasSnapshot
     predicates: null,
     policy: { readMode: "inspection", accessContextId: options.accessContextId ?? null, sources: readManifest.consistency.sources },
   })
-  return { ...values, readManifest, readOperation, catalog: { ...structuralCatalog(repoPath, code, index, territory.catalog, options), manifestId: readManifest.manifestId } }
+  const snapshot: AtlasSnapshot = { ...values, readManifest, readOperation, catalog: { ...structuralCatalog(repoPath, code, index, territory.catalog, options), manifestId: readManifest.manifestId } }
+  return { snapshot, index }
+}
+
+/** Verification and its identity consume exactly the same decoded index, including equal-size replacements. */
+function verifyRead(repoPath: string, input: AtlasVerifyInput, options: AtlasSurfaceOptions): AtlasVerifyReadResult {
+  const captured = capturedSnapshot(repoPath, options)
+  const index = captured.index
+  if (index.identityConflicts > 0 || index.discardedDocuments > 0 || index.failures > 0) {
+    return {
+      state: "ok",
+      snapshot: captured.snapshot,
+      verification: {
+        state: "ok", ok: false, rejected: "index-identity-unavailable",
+        guidance: { next: "Repair the incomplete or ambiguous index before verification.", invariant: "Verification uses one unambiguous captured index." },
+      },
+    }
+  }
+  const leg = createVerifyFactLeg({ documents: index.documents })
+  const verification = verifyFactVerdict(leg, input.kind, input.target, {
+    scope: input.scope,
+    world: input.world,
+    min: input.min === undefined ? undefined : String(input.min),
+    exact: input.exact === true,
+  })
+  return { state: "ok", snapshot: captured.snapshot, verification: { state: "ok", ...verification } }
 }
 
 function own(repoPath: string, scope: string): AtlasOwnResult {

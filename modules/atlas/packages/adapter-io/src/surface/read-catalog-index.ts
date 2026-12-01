@@ -10,6 +10,8 @@ import type { AtlasCatalogEdge, AtlasReadManifest } from "./types-read.js"
 
 export interface CatalogIndexRead {
   readonly source: NonNullable<AtlasReadManifest["index"]>
+  /** Decoded from the same captured bytes as source; used by the native verification oracle. */
+  readonly documents: readonly ScipDocument[]
   readonly files: readonly string[]
   readonly edges: readonly AtlasCatalogEdge[]
   readonly unresolved: number
@@ -107,6 +109,7 @@ export function readCatalogIndex(repoPath: string, sources: AtlasReadSources): C
     : dumps.length === 0 ? "missing" : "available"
   return {
     source: { state, digest: readDigest({ artifacts, directoryUnreadable: directory.unreadable }), sourceRevision: null, artifacts, extractors },
+    documents,
     files,
     edges,
     unresolved: ledger.filter((edge) => edge.kind === "unresolved").length,

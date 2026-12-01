@@ -24,9 +24,9 @@ export interface AtlasReadManifest {
     readonly revision: string | null
     readonly tree: string | null
     readonly trackedDigest: string | null
-    readonly mode: "git-index"
+    readonly mode: "git-index" | "git-tree"
     readonly enumeration: "complete" | "unavailable"
-    /** Git index entries were consumed; source file working-tree bytes were not. */
+    /** The owner's mutable working tree was not consumed; git-tree uses an isolated pinned checkout. */
     readonly workingTreeConsumed: false
   }
   readonly index?: {
