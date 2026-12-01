@@ -4,7 +4,7 @@ name: SOL native review recovery host
 # This host restores a real private checkpoint. It never submits a prompt or approves a plan.
 on:
   push:
-    branches: [sol-tutubom-recovery]
+    branches: [sol-tutubom-continue]
     paths: [.github/workflows/sol-native-resume.yml]
 
 permissions:
@@ -77,12 +77,12 @@ jobs:
           CARD = "a61ec8b58049064be766ab3152c5c4abb346e20d46caa06d02825ba5932f58ac"
           RUNTIME = "4f82d79102801ccbde8db1feabf22cee028f708c"
           CASE = "3c199f8ba92a808da542b387ef869dacf73cf9a2"
-          # Exact paired DB bytes from final checkpoint 1860e36ee0ea46488f2aafbf1268da08 (host 46611238518), idle at 6598.
+          # Exact paired DB bytes from final checkpoint a50bbe1d6a8744a9b4db56f20256e673 (host 46695959304), idle at 6598.
           # No native records are recreated.
-          CHECKPOINT = "d19bc0bc48a0084268657b3b3ba5e48761cbb3161e528e593a1ced1db0b9c2c5"
+          CHECKPOINT = "6798e6a32bbb78b9449ae6200e3394e9984c45140ad8b23a8a29a1e8805ff61f"
           RESTORED_SEQUENCE = 6598
-          CHECKPOINT_BYTES = 234873484
-          CREDENTIAL_COUNT = 7
+          CHECKPOINT_BYTES = 234873437
+          CREDENTIAL_COUNT = 8
           
           
           def require(condition, message):
