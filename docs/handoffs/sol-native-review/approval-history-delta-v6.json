@@ -1,0 +1,388 @@
+{
+  "schema": "sol-runtime-approval-history-delta-v1",
+  "generatedAt": "2026-12-01T08:45:46.769539+00:00",
+  "baselineRuntime": {
+    "commit": "c88a2cab724a337e0327987816639622d3ad3b04",
+    "tree": "02a6ed77341a59838c6014127f698944cca65c16"
+  },
+  "runtime": {
+    "commit": "4f82d79102801ccbde8db1feabf22cee028f708c",
+    "tree": "deb4a08181be7691034790593ef5dfe205705dd2"
+  },
+  "case": {
+    "head": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+    "tree": "e31ac27d009ee9112a62ebce499f7f0b12225614"
+  },
+  "productionDelta": [
+    {
+      "path": "modules/maestro/coordination/src/v2/tools/approval.ts",
+      "baseGitBlob": "f8a4d4a0d746c9c8cb3363f1d45f605249245fd9",
+      "gitBlob": "8273329dbb9de58844e732f6e7f40f73ea2ceacc",
+      "file": "runtime-approval.ts",
+      "bytes": 39625,
+      "sha256": "158a15af3167965830b7b2dea3f672b74d1ee58361e82bb585972ce62cafcecb"
+    }
+  ],
+  "regressionSources": [
+    {
+      "path": "modules/maestro/coordination/test/fixture/governed-currency.ts",
+      "baseGitBlob": "2ec18e1312e32e49aa7db4b0c9d65c0ad1241d40",
+      "gitBlob": "4dc2157831632bbf8d64fc89a92d7734fdba7bec",
+      "file": "fixture-governed-currency.ts",
+      "bytes": 19844,
+      "sha256": "6d35716654e3c9cafb4fcc3eccf611a1302245521f90e5f9b9e11c1ce086086d"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-approval-history.test.ts",
+      "baseGitBlob": null,
+      "gitBlob": "ac484053ea3493aeaa3435778746a23fa0a1042b",
+      "file": "v2-approval-history.test.ts",
+      "bytes": 8814,
+      "sha256": "79b9a1aa41f5e1ff0407b0f62d540523f165bc695d44c108483c0207c2598eb7"
+    }
+  ],
+  "preservedProduction": [
+    {
+      "path": "packages/llm/src/protocols/openai-responses.ts",
+      "gitBlob": "aa80a1f59fcf812814f9f966e6e3706e9f3a20cd",
+      "bytes": 41440,
+      "sha256": "bf95920bd50283b60bf1a1faf0af78f54f61691e3b813bd87171d1b990152903"
+    },
+    {
+      "path": "packages/core/src/session/scope.ts",
+      "gitBlob": "6e23779de4dcac1a32d126a8880703461be9684c",
+      "bytes": 4790,
+      "sha256": "41cf829c92953f2b698a2c84b005c6b7f1094e4bc2a1b12361173983678ff085"
+    },
+    {
+      "path": "packages/core/src/session/runner/llm.ts",
+      "gitBlob": "19ae98d2a9d485153d5f1845a72d94cb2933b4b2",
+      "bytes": 41613,
+      "sha256": "736fa266acbbd3612cb692ca07f90db07a5e1a98ebb3038aedd0f21d2348533a"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/review-fanout-support.ts",
+      "gitBlob": "b106064945cd3ab4324177829373bc46955ad2d4",
+      "bytes": 12883,
+      "sha256": "c7b3fd023834c98a4f9cc1fd94926592ef39ea66723daae94d18e2d23766a24f"
+    },
+    {
+      "path": "packages/core/src/review-toolkit/probe.ts",
+      "gitBlob": "3fadc7f19746eca372dafe78942136b23e44f210",
+      "bytes": 15788,
+      "sha256": "6e11044b2539cd00ec9d62164fd2b6a922629788d5b108918177eefe3b7ae73d"
+    },
+    {
+      "path": "packages/core/src/review/tools.ts",
+      "gitBlob": "07664d79242c9c548f4e453a6114f43ba1865923",
+      "bytes": 12130,
+      "sha256": "b18426bbf2dfbc0a4f1893b572a1182efaa5fbd6baa77776e16f9d98f8218bff"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/tools/review.ts",
+      "gitBlob": "e79ca3b87b6d6338d49932f2f9efb39c5018eb3e",
+      "bytes": 56049,
+      "sha256": "50a5f65564a798798a88f4ba6117eef3e3f343d7954069ed7eb435983e496c1a"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/review-fanout-verification.ts",
+      "gitBlob": "28a8c4826b2387b48afdbcd6c0ad34fd31eb263d",
+      "bytes": 12315,
+      "sha256": "ad384ed14fa67197f57faa38c425a9436e859bbb057bb46419544d17cd887bd9"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/review-fanout.ts",
+      "gitBlob": "f7334b0eabca0c5d80bad7eb28bfbd0a006496e4",
+      "bytes": 47497,
+      "sha256": "a2ecbcc14d73fc5c3cbf760b819f3c42ed107b6bc93a04de149c114d7632cfca"
+    }
+  ],
+  "qualification": {
+    "platform": "linux",
+    "run": 46608908177,
+    "job": 142508745296,
+    "attempt": 1,
+    "sourceCommit": "f402c3138b866606db88c95f3024e96b47f31b14",
+    "workflow": ".github/workflows/test-ci.yml",
+    "invocation": "bun run test:ci maestro test/v2-approval-history.test.ts test/approval.test.ts test/v2-reservation-currency.test.ts --os linux",
+    "status": "completed",
+    "conclusion": "success",
+    "testCases": [
+      {
+        "name": "approval history: presentation survives model compaction before the first owner reply and grant",
+        "status": "pass"
+      },
+      {
+        "name": "approval history: a later owner message hidden by compaction cannot become a new immediate approval",
+        "status": "pass"
+      },
+      {
+        "name": "approval history: the newest presentation requires its own first owner reply across compaction",
+        "status": "pass"
+      },
+      {
+        "name": "approval history: a synthetic approval after compaction remains ineligible",
+        "status": "pass"
+      },
+      {
+        "name": "approval history: missing durable presentation still refuses approval after compaction",
+        "status": "pass"
+      },
+      {
+        "name": "approval history: rendering durable presentation still refuses approval after compaction",
+        "status": "pass"
+      },
+      {
+        "name": "approval history: compaction cannot hide an owner reply from presentation method replay",
+        "status": "pass"
+      },
+      {
+        "name": "Maestro approval > binds explicit direct approval to visible exact revision and validation",
+        "status": "pass"
+      },
+      {
+        "name": "Maestro approval > accepts exact English approval and explicit decline",
+        "status": "pass"
+      },
+      {
+        "name": "Maestro approval > keeps questions and sentiment pending",
+        "status": "pass"
+      },
+      {
+        "name": "Maestro approval > mutation probe: assistant or tool text cannot self-approve",
+        "status": "pass"
+      },
+      {
+        "name": "Maestro approval > mutation probe: synthetic user text cannot approve",
+        "status": "pass"
+      },
+      {
+        "name": "Maestro approval > mutation probe: reply must follow exact visible presentation in same session",
+        "status": "pass"
+      },
+      {
+        "name": "Maestro approval > holds stale presentation when a newer presentation intervenes",
+        "status": "pass"
+      },
+      {
+        "name": "Maestro approval > mutation probe: duplicated presentation identity holds",
+        "status": "pass"
+      },
+      {
+        "name": "Maestro approval > replays only same decision; reused reply against another presentation holds",
+        "status": "pass"
+      },
+      {
+        "name": "Maestro approval > holds when revision evidence no longer current",
+        "status": "pass"
+      },
+      {
+        "name": "Maestro approval > holds malformed actor identity and timestamp before interpreting approval",
+        "status": "pass"
+      },
+      {
+        "name": "currency control: real grounded approval reserves and first beforeTurn consumes unchanged evidence",
+        "status": "pass"
+      },
+      {
+        "name": "currency control: exact consumed receipt and reservation replay survive legitimate tracked edits",
+        "status": "pass"
+      },
+      {
+        "name": "currency control: excluded Memory append leaves real evidence current through reserve and consume",
+        "status": "pass"
+      },
+      {
+        "name": "currency control: existing dispatch refuses the real approval after an untracked mutation",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: tracked mutation before reserve publishes no new reservation",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: tracked mutation after reserve refuses actual first beforeTurn without a receipt",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: untracked mutation before reserve publishes no new reservation",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: untracked mutation after reserve refuses actual first beforeTurn without a receipt",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: head mutation before reserve publishes no new reservation",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: head mutation after reserve refuses actual first beforeTurn without a receipt",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: grounding mutation before reserve publishes no new reservation",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: grounding mutation after reserve refuses actual first beforeTurn without a receipt",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: an unconsumed reservation may reconcile after mutation but cannot first consume",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: missing bound context refuses reserve without a consumed receipt",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: validation session binding mismatch refuses reserve",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: validation project binding mismatch refuses reserve",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: validation plan binding mismatch refuses reserve",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: validation hash binding mismatch refuses reserve",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: unreadable actual grounded skill refuses reserve",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: missing bound context refuses consume without a consumed receipt",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: validation session binding mismatch refuses consume",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: validation project binding mismatch refuses consume",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: validation plan binding mismatch refuses consume",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: validation hash binding mismatch refuses consume",
+        "status": "pass"
+      },
+      {
+        "name": "currency fault: unreadable actual grounded skill refuses consume",
+        "status": "pass"
+      },
+      {
+        "name": "currency control: concurrent exact first consumes publish one immutable receipt",
+        "status": "pass"
+      },
+      {
+        "name": "currency control: a conflicting existing receipt is refused and never cleared or overwritten",
+        "status": "pass"
+      }
+    ],
+    "runReceiptFile": "test-ci-run.json",
+    "jobReceiptFile": "test-ci-job.json",
+    "logFile": "test-ci-job.log",
+    "pass": 45,
+    "fail": 0,
+    "files": 3,
+    "omniPositiveControl": "pass"
+  },
+  "baselineAuthority": {
+    "sourceCommit": "4d894f13441691e4c058cfc7cdd3d1249a3523bd",
+    "files": [
+      {
+        "file": "sol-operational-runtime-authority-v5.json",
+        "bytes": 13157,
+        "sha256": "b263954b2ce87cdc6740a7e2ba5dcb17b9ad5e3f8278c9c36a5c80d853a3735a"
+      },
+      {
+        "file": "runtime-lineage-evidence.json",
+        "bytes": 18709,
+        "sha256": "8cdd3349c6dd47b3017f6f982932d213f3c51103e85070a2d071013a713c87d2"
+      },
+      {
+        "file": "runtime-gate-runs.json",
+        "bytes": 5366,
+        "sha256": "1d67c6c6d604f854ce8dbd85bd5d150a81d90da1c666ff945495e54ec68e4992"
+      }
+    ]
+  },
+  "cumulativeQualification": {
+    "baselineAuthorityRef": "#/baselineAuthority",
+    "preservedProductionRef": "#/preservedProduction",
+    "approvalHistoryDeltaRef": "#/qualification",
+    "currentC6": "separately-bound-current-native-evidence",
+    "caseChecks": "unchanged-original-six-case-checks"
+  },
+  "priorAttempts": [
+    {
+      "run": 46607694983,
+      "job": 142504565377,
+      "attempt": 1,
+      "conclusion": "failure",
+      "sourceCommit": "66dc5970964ca7ea7bfc7ecf473f191386c30cba",
+      "runtimeCommit": "89a19ac6b82a69b7cfbd8be6af0a3b6e1cc52f68",
+      "reason": "The refused replay correctly recorded tool-safety progress; only the test assertion was too broad. Production and fixture bytes were preserved in the follow-up commit."
+    }
+  ],
+  "files": [
+    {
+      "file": "runtime-approval.ts",
+      "bytes": 39625,
+      "sha256": "158a15af3167965830b7b2dea3f672b74d1ee58361e82bb585972ce62cafcecb",
+      "role": "production-source"
+    },
+    {
+      "file": "fixture-governed-currency.ts",
+      "bytes": 19844,
+      "sha256": "6d35716654e3c9cafb4fcc3eccf611a1302245521f90e5f9b9e11c1ce086086d",
+      "role": "regression-source"
+    },
+    {
+      "file": "v2-approval-history.test.ts",
+      "bytes": 8814,
+      "sha256": "79b9a1aa41f5e1ff0407b0f62d540523f165bc695d44c108483c0207c2598eb7",
+      "role": "regression-source"
+    },
+    {
+      "file": "test-ci-run.json",
+      "bytes": 12908,
+      "sha256": "a6b4a6f4e9d288b50ab441dbfe5f33cd1168b44916f68ba8c2df02ea0cabe81d",
+      "role": "actions-run"
+    },
+    {
+      "file": "test-ci-job.json",
+      "bytes": 5738,
+      "sha256": "a395360905307caef9e7d28db25815ee012c85dd835b785e2ddbc185cea80b34",
+      "role": "actions-job"
+    },
+    {
+      "file": "test-ci-job.log",
+      "bytes": 99339,
+      "sha256": "64e8da3d8134106b72ae569c201e20e57e3567a9fa69b0b8d0272650bd0c7ac1",
+      "role": "actions-log"
+    },
+    {
+      "file": "test-ci-request.json",
+      "bytes": 259,
+      "sha256": "3f61014f9f865fdf17725cfd5c6546706651ae7e96e9336b6cff005e20c92f0b",
+      "role": "ci-request"
+    },
+    {
+      "file": "checkout-parity.json",
+      "bytes": 4212,
+      "sha256": "5bdfd0253d273ca5f5645ccefe9f9cd193088bffa62aed5aade074695b018ef1",
+      "role": "checkout-parity"
+    }
+  ]
+}

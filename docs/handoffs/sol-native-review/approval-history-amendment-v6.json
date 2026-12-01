@@ -1,0 +1,81 @@
+{
+  "schema": "sol-runtime-approval-history-amendment-v1",
+  "id": "approval-history-runtime-continuation-v6",
+  "repository": "gustavomhss/hugr-orchestra",
+  "baselineRuntime": {
+    "commit": "c88a2cab724a337e0327987816639622d3ad3b04",
+    "tree": "02a6ed77341a59838c6014127f698944cca65c16"
+  },
+  "runtime": {
+    "commit": "4f82d79102801ccbde8db1feabf22cee028f708c",
+    "tree": "deb4a08181be7691034790593ef5dfe205705dd2"
+  },
+  "case": {
+    "head": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+    "tree": "e31ac27d009ee9112a62ebce499f7f0b12225614"
+  },
+  "deltaEvidence": {
+    "repositoryPath": "docs/handoffs/sol-native-review/approval-history-delta-v6.json",
+    "reviewerPath": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/tool-output/sol-runtime-approval-history-delta-v6.json",
+    "bytes": 13876,
+    "sha256": "f7acfead84919a8efa47b2fadc1fa24e62befc2f8cafcc81a36f7da40ab4ddd1",
+    "gitBlob": "af1fbf831d7d6667465733946ea730d4b35ed9a5"
+  },
+  "baselineAuthority": {
+    "sourceCommit": "4d894f13441691e4c058cfc7cdd3d1249a3523bd",
+    "files": [
+      {
+        "file": "sol-operational-runtime-authority-v5.json",
+        "bytes": 13157,
+        "sha256": "b263954b2ce87cdc6740a7e2ba5dcb17b9ad5e3f8278c9c36a5c80d853a3735a"
+      },
+      {
+        "file": "runtime-lineage-evidence.json",
+        "bytes": 18709,
+        "sha256": "8cdd3349c6dd47b3017f6f982932d213f3c51103e85070a2d071013a713c87d2"
+      },
+      {
+        "file": "runtime-gate-runs.json",
+        "bytes": 5366,
+        "sha256": "1d67c6c6d604f854ce8dbd85bd5d150a81d90da1c666ff945495e54ec68e4992"
+      }
+    ]
+  },
+  "precedence": {
+    "activation": "Active only after both exact versioned documents and their bound evidence are staged readonly under the existing allowed output directory, and these five field bindings are explicitly adopted by the new native plan, CURRENT context and validated work card.",
+    "scope": "Only the enumerated execution identity and qualification attribution fields change. The immutable case remains authoritative for its source, published graph, invariants and requirements.",
+    "qualification": "Current qualification is cumulative: the byte-identical c88 authority, its nine preserved production blobs, and the exact qualified approval-history delta. The actual current C6 remains separately required and must bind the actual continuation host, runtime and native plan.",
+    "historicalReferences": "All cd9 and c88 receipts and the old host evidence retain their original bytes and identities. Their historical results are neither rerun by this amendment nor relabeled as a qualification of the new deployment.",
+    "applyBothSets": "The original operator gates and immutable published graph gates both remain required. The original six case checks are unchanged; this amendment grants no exemption.",
+    "noNativeAuthority": "This document creates no native verdict, owner reply, permission, grant, Task, hold challenge, signed candidate proof or Relay transition."
+  },
+  "fieldBindings": [
+    {
+      "document": "runtime-authority.json",
+      "pointer": "/role",
+      "effectiveValue": "This continuation executes runtime 4f82d79102801ccbde8db1feabf22cee028f708c over the preserved c88 qualification. The immutable case retains its source, graph and requirements."
+    },
+    {
+      "document": "runtime-authority.json",
+      "pointer": "/runtimeCommit",
+      "effectiveValue": "4f82d79102801ccbde8db1feabf22cee028f708c"
+    },
+    {
+      "document": "runtime-authority.json",
+      "pointer": "/runtimeTree",
+      "effectiveValue": "deb4a08181be7691034790593ef5dfe205705dd2"
+    },
+    {
+      "document": "runtime-authority.json",
+      "pointer": "/currentRuntimeQualification",
+      "effectiveValueRef": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/tool-output/sol-runtime-approval-history-delta-v6.json#/cumulativeQualification"
+    },
+    {
+      "document": "relay-workflow.json",
+      "pointer": "/nativeOperatorQualification/observedControl/ref",
+      "effectiveValueRef": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/tool-output/sol-runtime-approval-history-delta-v6.json#/cumulativeQualification"
+    }
+  ],
+  "currentQualificationRef": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/tool-output/sol-runtime-approval-history-delta-v6.json#/cumulativeQualification",
+  "approvalSafety": "Approval and grant continue to require the newest exact completed presentation and its first direct nonsynthetic owner reply in the same Session, together with the current VALID, work card and intent bindings. Projected durable messages preserve explicit revert deletion; raw event replay is not an approval source."
+}
