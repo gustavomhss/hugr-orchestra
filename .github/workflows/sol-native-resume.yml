@@ -3,7 +3,7 @@ name: SOL native review recovery host
 # This host restores a real private checkpoint. It never submits a prompt or approves a plan.
 on:
   push:
-    branches: [sol-native-v3]
+    branches: [sol-native-v4]
     paths: [.github/workflows/sol-native-resume.yml]
 
 permissions:
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     env:
-      SOL_RUNTIME_SHA: 12c48635cc18a858e9253b3471dd66a111e84a06
+      SOL_RUNTIME_SHA: c88a2cab724a337e0327987816639622d3ad3b04
       SOL_CHECKPOINT_REVISION: d32765ac6e1884554709de78fe5308ae236ae257
       SOL_CASE_SHA: 3c199f8ba92a808da542b387ef869dacf73cf9a2
       SOL_BASE_SHA: a20cdb9e3cdb60c1dba51cd525b1666c59d27a07
@@ -42,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 12c48635cc18a858e9253b3471dd66a111e84a06
+          ref: c88a2cab724a337e0327987816639622d3ad3b04
           fetch-depth: 0
           persist-credentials: false
 
@@ -74,12 +74,14 @@ jobs:
           SESSION = "ses_ddcdd167effe1eV28PIu3oGtEJ"
           PROJECT = "6d2de99a197af9c167f4291bc31321b4dd341c0c"
           CARD = "a61ec8b58049064be766ab3152c5c4abb346e20d46caa06d02825ba5932f58ac"
-          RUNTIME = "12c48635cc18a858e9253b3471dd66a111e84a06"
+          RUNTIME = "c88a2cab724a337e0327987816639622d3ad3b04"
           CASE = "3c199f8ba92a808da542b387ef869dacf73cf9a2"
-          # Exact paired DB bytes from terminal checkpoint 96d76541ae3346c69d6aa68c6ccb6fbb (host 46528536072).
+          # Exact paired DB bytes from terminal checkpoint c71290efe2694359859a6313c2edbb65 (host 46548546929).
           # No native records are recreated.
-          CHECKPOINT = "8bb31f3c0790d6c2bf7ff42f5b6e0d18d4d0de9f99a3d92c3b2f8b6d5231dd83"
-          RESTORED_SEQUENCE = 5949
+          CHECKPOINT = "67665b65b78ddd07a650ffcec6317343b46c72dc77d7c1897b87925970f075bd"
+          RESTORED_SEQUENCE = 6036
+          CHECKPOINT_BYTES = 230554578
+          CREDENTIAL_COUNT = 4
           
           
           def require(condition, message):
@@ -120,7 +122,7 @@ jobs:
           def restore(root):
               operator = root / "operator"
               checkpoint = regular(root / "checkpoint.zip")
-              require(checkpoint.stat().st_size == 202286908, "Checkpoint length does not match the recovered source.")
+              require(checkpoint.stat().st_size == CHECKPOINT_BYTES, "Checkpoint length does not match the recovered source.")
               digest = hashlib.sha256()
               with checkpoint.open("rb") as stream:
                   for block in iter(lambda: stream.read(1024 * 1024), b""):
@@ -185,13 +187,13 @@ jobs:
                           os.fsync(output.fileno())
               with readonly(destinations["orchestra.sqlite"]) as db:
                   require(list(db.execute("PRAGMA quick_check")) == [("ok",)], "Native database quick_check failed.")
-                  require(db.execute("SELECT count(*) FROM credential").fetchone()[0] == 3
+                  require(db.execute("SELECT count(*) FROM credential").fetchone()[0] == CREDENTIAL_COUNT
                           and db.execute("SELECT count(*) FROM credential WHERE value IS NOT ?", ("{}",)).fetchone()[0] == 0,
                           "Recovered credential identity must be preserved with its value redacted.")
                   require(db.execute("SELECT project_id, directory FROM session WHERE id = ?", (SESSION,)).fetchone() == (PROJECT, os.environ["GITHUB_WORKSPACE"]), "Recovered Session placement differs from the signed case placement.")
-                  require(db.execute("SELECT max(seq) FROM event WHERE aggregate_id = ?", (SESSION,)).fetchone()[0] == 5949,
-                          "Recovered Session does not end at sequence 5949.")
-                  require(db.execute("SELECT seq FROM event_sequence WHERE aggregate_id = ?", (SESSION,)).fetchone() == (5949,),
+                  require(db.execute("SELECT max(seq) FROM event WHERE aggregate_id = ?", (SESSION,)).fetchone()[0] == RESTORED_SEQUENCE,
+                          f"Recovered Session does not end at sequence {RESTORED_SEQUENCE}.")
+                  require(db.execute("SELECT seq FROM event_sequence WHERE aggregate_id = ?", (SESSION,)).fetchone() == (RESTORED_SEQUENCE,),
                           "Recovered Session sequence projection differs from its history.")
               with readonly(destinations["authoring.sqlite3"]) as db:
                   require(list(db.execute("PRAGMA quick_check")) == [("ok",)], "Relay database quick_check failed.")
@@ -331,7 +333,7 @@ jobs:
                       require(presented.get("methodVersion") == "owner-execution-sol-native-scope-v1"
                               and presented.get("contextHash") == valid.get("contextHash"), "Presentation is not bound to the agreed current context.")
                       approved = False
-                      for payload, in db.execute("SELECT data FROM event WHERE aggregate_id = ? AND type LIKE 'maestro.review.received.%' AND seq > 5949 AND seq < ? ORDER BY seq", (SESSION, sequence)):
+                      for payload, in db.execute("SELECT data FROM event WHERE aggregate_id = ? AND type LIKE 'maestro.review.received.%' AND seq > ? AND seq < ? ORDER BY seq", (SESSION, RESTORED_SEQUENCE, sequence)):
                           review = json.loads(payload)
                           if review.get("validationRecordID") == binding["validationRecordID"] and review.get("workCardHash") == binding["workCardHash"]:
                               approved = review.get("verdict") == "APPROVE"
