@@ -87,7 +87,7 @@ const fixture = (options: Options = {}) => Effect.gen(function* () {
   const requests: LLMRequest[] = []
   const resolved: string[] = []
   const unexpected = () => Effect.die("Unexpected call at the installed xAI judge fixture boundary")
-  const installed = AppNodeBuilder.build(LayerNode.group([Relay.node, GitCli.node]), [
+  const installed = AppNodeBuilder.build(LayerNode.group([Relay.node, RelayJudge.node, GitCli.node]), [
     [Global.node, Global.layerWith({ home: temporary.path, config,
       data: path.join(temporary.path, "data"), cache: path.join(temporary.path, "cache") })],
     [Location.node, Layer.succeed(Location.Service, Location.Service.of({ directory, project: { id: projectID, directory } }))],
