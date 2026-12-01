@@ -209,11 +209,12 @@ function signalObservation(cause: unknown) {
   const seen = new Set<object>()
   while (pending.length && result.visitedNodes < 64) {
     const entry = pending.shift()!
-    if (entry.value === null || typeof entry.value !== "object" || seen.has(entry.value)) continue
-    seen.add(entry.value)
+    const value = entry.value
+    if (value === null || typeof value !== "object" || seen.has(value)) continue
+    seen.add(value)
     result.visitedNodes++
     try {
-      const message: unknown = Reflect.get(entry.value, "message")
+      const message: unknown = Reflect.get(value, "message")
       const signal = typeof message === "string"
         ? /^Process interrupted due to receipt of signal: '(SIG[A-Z0-9]{1,16})'$/.exec(message)?.[1] : undefined
       if (signal) {
@@ -222,8 +223,8 @@ function signalObservation(cause: unknown) {
         else if (!result.signals.includes(signal)) result.traversalLimited = true
       }
       if (entry.depth >= 8) { result.traversalLimited = true; continue }
-      const links: unknown[] = ["cause", "reason", "error", "defect"].map((key) => Reflect.get(entry.value, key))
-      const reasons: unknown = Reflect.get(entry.value, "reasons")
+      const links: unknown[] = ["cause", "reason", "error", "defect"].map((key) => Reflect.get(value, key))
+      const reasons: unknown = Reflect.get(value, "reasons")
       if (Array.isArray(reasons)) {
         links.push(...reasons.slice(0, 8))
         result.traversalLimited ||= reasons.length > 8

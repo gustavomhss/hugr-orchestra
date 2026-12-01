@@ -67,7 +67,9 @@ e a falha do efeito de saída descarta os buffers coletados.
 **R16** acrescenta somente observação opt-in da causa aninhada e de marcadores
 limitados da saída antes dessa perda. O Node, heap, plano SCIP, corpus, prazos,
 workflow e benchmark normal permanecem iguais. Estado **PREPARED_NOT_DISPATCHED**;
-tipos E2E e revisão independente devem preceder o ensaio. RSS não será usado,
+a revisão estática passou. O primeiro gate E2E encontrou TS2345 no acesso
+a uma propriedade dentro da closure; o ajuste preserva o tipo já verificado
+em uma constante e aguarda novo CI. O diagnóstico ainda não foi acionado. RSS não será usado,
 sozinho, para atribuir heap esgotado ou escolher uma ampliação de memória.
 [Plano R16](evidence/r16-index-failure-diagnostic-plan.json).
 

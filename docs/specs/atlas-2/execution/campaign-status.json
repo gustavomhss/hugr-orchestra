@@ -23,7 +23,7 @@
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
   "criteriaAudit": "evidence/criteria-audit-r12.json",
-  "currentPublishedCandidate": "43f8890ce1dd59d50c587a31bf576543383b7e2f",
+  "currentPublishedCandidate": "9188420d429dc42d24e233f535bd0d577e9494cb",
   "remainingWork": [
     {
       "kind": "experiment",
@@ -143,16 +143,36 @@
         "postCompletionArchiveReview": "evidence/r12-debug-postcompletion-archive-review.json"
       },
       "nextAction": "Qualify R16 App E2E types, then use the unchanged native diagnostic to capture actual nested signal and recognized fatal output; do not adjust heap from RSS alone.",
-      "actionableBlock": "INDEX_FAILURE_CAUSE_NOT_RETAINED_R16_DIAGNOSTIC_PREPARED",
+      "actionableBlock": "R16_E2E_TYPE_ERROR_CORRECTED_PENDING_RETRY",
       "nextDiagnostic": {
         "round": "R16",
-        "status": "PREPARED_NOT_DISPATCHED",
+        "status": "NOT_DISPATCHED",
         "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
         "plan": "evidence/r16-index-failure-diagnostic-plan.json",
         "previousResult": "evidence/r15-managed-node-candidate.json",
         "wholeCheckoutProtocolChanged": false,
         "budgetChanged": false,
-        "localTestsAllowed": false
+        "localTestsAllowed": false,
+        "source": "9188420d429dc42d24e233f535bd0d577e9494cb",
+        "types": {
+          "status": "FAIL_FIXED_PENDING_RETRY",
+          "attempts": [
+            {
+              "status": "FAIL",
+              "source": "9188420d429dc42d24e233f535bd0d577e9494cb",
+              "snapshot": "63d50748e3be4bd0f3ffeb0f62cf4e6c9975cacf",
+              "runId": 46762660884,
+              "jobId": 143055034302,
+              "passed": 0,
+              "failed": 1,
+              "filteredOut": 2,
+              "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46762660884",
+              "error": "atlas-native.diagnostics.ts(225,96): TS2345 unknown is not assignable to object",
+              "fix": "Capture the narrowed entry.value in a constant before the callback; preserve traversal and observation semantics."
+            }
+          ],
+          "plan": "Repeat only the complete App E2E type program after the narrowing correction; native diagnostic has not been dispatched."
+        }
       }
     },
     {
@@ -179,9 +199,9 @@
       }
     }
   ],
-  "candidateKind": "Published R15 managed-Node TypeScript indexer candidate; qualification remains bound to this source.",
-  "currentSourceTree": "113f57bc260a921b27e9169411ceb177b35b374f",
-  "technicalProfileStatus": "PREVIOUS_SCOPES_QUALIFIED_R15_TYPES_PASS_NATIVE_FAILED_R16_PREPARED",
+  "candidateKind": "R16 opt-in failure-observation extension; product runtime source is unchanged from R15.",
+  "currentSourceTree": "06522d7db77d1d4cffcdd3a8b78ce4d3b7a086a1",
+  "technicalProfileStatus": "R16_E2E_TYPE_ERROR_CORRECTED_PENDING_RETRY",
   "currentQualification": "evidence/r12-qualification.json",
   "completedWork": [
     {
@@ -244,8 +264,8 @@
     }
   ],
   "technicalProfileScope": "Earlier product scopes retain their source-bound qualification. R15 passed all three type programs and proved cleanup after a failed index attempt; it did not complete full-checkout preparation. R16 adds opt-in failure observations only.",
-  "updatedAt": "2026-12-01T22:36:34.639Z",
-  "currentCandidateStatus": "R15_NATIVE_FAILED_R16_OBSERVATION_PREPARED",
+  "updatedAt": "2026-12-01T22:46:11.561Z",
+  "currentCandidateStatus": "TYPE_FIX_PREPARED_PENDING_RETRY",
   "latestDiagnostic": "evidence/r15-managed-node-candidate.json",
   "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b"
 }
