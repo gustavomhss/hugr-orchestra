@@ -4,6 +4,7 @@ export const ATLAS_HOME_V2_COPY = {
     "Understand what exists, who owns it and what a change can affect. Start with a purpose, a question or a familiar screen.",
   "orchestra.atlas.home.search": "Find code by purpose",
   "orchestra.atlas.home.searchPlaceholder": "Search by purpose, name or path…",
+  "orchestra.atlas.home.searchPlaceholderCompact": "Find code…",
   "orchestra.atlas.home.choose": "What do you need to understand?",
   "orchestra.atlas.home.understand.title": "How the system fits together",
   "orchestra.atlas.home.understand.description": "Explore units, dependencies and the role of each part.",
@@ -30,12 +31,13 @@ export const ATLAS_HOME_V2_COPY = {
   "orchestra.atlas.home.noRecent": "Save a query result to continue from the same reading later.",
 }
 
-export const ATLAS_HOME_V2_COPY_BR = {
+export const ATLAS_HOME_V2_COPY_BR: Record<keyof typeof ATLAS_HOME_V2_COPY, string> = {
   "orchestra.atlas.home.title": "Encontre seu caminho pelo sistema.",
   "orchestra.atlas.home.description":
     "Entenda o que existe, quem é responsável e o que uma mudança pode afetar. Comece por um propósito, uma pergunta ou uma tela conhecida.",
   "orchestra.atlas.home.search": "Encontrar código por propósito",
   "orchestra.atlas.home.searchPlaceholder": "Busque por propósito, nome ou caminho…",
+  "orchestra.atlas.home.searchPlaceholderCompact": "Encontrar código…",
   "orchestra.atlas.home.choose": "O que você precisa entender?",
   "orchestra.atlas.home.understand.title": "Como o sistema se organiza",
   "orchestra.atlas.home.understand.description": "Explore unidades, dependências e o papel de cada parte.",

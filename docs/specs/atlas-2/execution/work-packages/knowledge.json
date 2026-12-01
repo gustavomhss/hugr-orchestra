@@ -341,7 +341,7 @@
       "baseCommit": "d40ac161ecf1ab6f14fd17b640a65e2a6f33730f",
       "owner": "Investigações, narrativas e dados",
       "objective": "Finish saved investigations with label CAS, linked reexecution and an explanatory flow derived from a real preserved result.",
-      "status": "IN_PROGRESS",
+      "status": "IMPLEMENTED_AWAITING_REVIEW",
       "format_change": [
         "Investigation payload schemaVersion 2 adds previous execution/artifact/read/operation references; schemaVersion 1 remains readable.",
         "Flow reuses AtlasFlowDocument schemaVersion 1 with explanatory classification and investigationId."
@@ -377,7 +377,23 @@
       ],
       "stopCondition": "A required result/reference/read identity is invalid or native artifact port refuses a write; preserve the draft/result and report the exact failed operation.",
       "resumeCondition": "The affected references or collection revision are available and reviewed; retry only that write.",
-      "evidenceRefs": []
+      "evidenceRefs": [],
+      "implementationStatus": {
+        "code": "implemented in working tree; root merging locale and callback wiring",
+        "typecheck": "root owns execution; status not claimed here",
+        "tests": "atlas-query-data.test.ts adds v1/v2 lineage, immutable asynchronous save and witness-derived flow checks; not executed locally",
+        "visual": "root captures and independent review pending",
+        "humanEvaluation": "not performed"
+      },
+      "verificationSources": ["packages/app-shell/test-browser/atlas-query-data.test.ts"],
+      "scopeNotes": [
+        "v1 reader preserves its known payload shape; v2 stores an explicit previous execution/artifact/read/operation reference.",
+        "Reexecution preserves an unsaved predecessor before reading, and creates a separate artifact after a native successful query; write refusal keeps the new result and linkage readable.",
+        "Natural-language question is retained independently from normalized query text.",
+        "CAS rename affects the native collection label only; conflict requires reloading and reviewing the current label.",
+        "Explanatory flow captures scope plus up to 23 returned facts/objects; it states omitted route items and preserves the full saved investigation as origin.",
+        "Witness paths are copied from native inclusions, validated against object/scope/depth/read identity, and do not become observed execution steps."
+      ]
     }
   ]
 }

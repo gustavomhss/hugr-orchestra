@@ -26,7 +26,8 @@ import type { ExplorerViewport } from "./exploration"
 import { AtlasKnowledgeLibrary } from "./knowledge-library"
 import { AtlasReviewWorkspace } from "./review-workspace"
 import { AtlasMemoryWorkspace, type AtlasResumeSelection } from "./memory-workspace"
-import { AtlasHostPreparation, type AtlasHostDraft } from "./host-preparation"
+import { AtlasHostPreparation } from "./host-preparation"
+import type { AtlasHostState } from "./host-execution-state"
 import { AtlasActivityWorkspace } from "./activity-workspace"
 import { AtlasOperationsWorkspace } from "./operations-workspace"
 
@@ -39,7 +40,7 @@ import type { AtlasReadMode, AtlasReadView, AtlasSourceReference } from "./types
 import "./workspace.css"
 import "./perspectives.css"
 
-export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolean }) {
+export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolean; host: AtlasHostState }) {
   const atlas = useAtlas()
   const language = useLanguage()
   const sdk = useSDK()
@@ -49,6 +50,12 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   const retainedFacts = new Map<string, AtlasFact>()
   const model = createMemo(() => createWorkspaceModel(props.model, language.t))
   const context = createMemo(() => investigationState(props.route))
+  const targetLabel = () =>
+    context().preparationTarget === "."
+      ? props.model.R.project
+      : context().preparationTarget.split("/").filter(Boolean).at(-1) || context().preparationTarget
+  const preparationLabel = () =>
+    language.t(props.route.query.prepare ? "orchestra.atlas.workspace.preparationReopen" : "orchestra.atlas.v2.prepare")
   const spatial = createMemo(() => model()?.spatial(context().scope))
   const exploring = () => ["explore", "unit", "how", "architecture"].includes(props.route.view)
   const surface = () =>
@@ -78,7 +85,8 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     return result
   }
   const [own, { refetch: refreshOwn }] = createResource(ownRequest, readOwn)
-  const drafts = new Map<string, AtlasHostDraft>()
+  const drafts = props.host.drafts
+  const hostExecutions = props.host.executions
   const [hostActivity, { refetch: refreshHostActivity }] = createResource(
     () => props.active !== false && props.route.view === "activity",
     async () => {
@@ -111,6 +119,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
             id,
             known ?? { input, preview: value.preview, receipt: value.receipt, intent: value.request, operationId: id },
           )
+          hostExecutions.changed()
         }
         return value
       } catch (error) {
@@ -351,7 +360,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
           <header class="atw-investigation-bar">
             <div class="atw-project">
               <Icon name="atlas" />
-              <strong>{props.model.R.project}</strong>
+              <strong title={props.model.R.project}>{props.model.R.project}</strong>
               <span class="atw-divider" />
               <code title={current().manifest.code?.revision ?? undefined}>
                 {current().manifest.code?.revision?.slice(0, 8) ?? language.t("orchestra.atlas.workspace.unknown")}
@@ -359,19 +368,77 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
             </div>
             <div class="atw-target">
               <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
-              <code>{context().preparationTarget === "." ? props.model.R.project : context().preparationTarget}</code>
+              <code title={context().preparationTarget}>
+                {context().preparationTarget === "." ? props.model.R.project : context().preparationTarget}
+              </code>
             </div>
-            <Btn
-              label={language.t(
-                props.route.query.prepare
-                  ? "orchestra.atlas.workspace.preparationReopen"
-                  : "orchestra.atlas.v2.prepare",
-              )}
-              icon="stack"
-              primary
+            <details
+              class="atw-context-compact"
+              onFocusOut={(event) => {
+                if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return
+                event.currentTarget.open = false
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== "Escape") return
+                event.preventDefault()
+                event.stopPropagation()
+                event.currentTarget.open = false
+                event.currentTarget.querySelector("summary")?.focus()
+              }}
+            >
+              <summary>
+                <span class="atw-context-labels">
+                  <strong>{props.model.R.project}</strong>
+                  <span class="atw-context-target">
+                    <span>{language.t("orchestra.atlas.v2.prepare.target")}</span>
+                    <code>{targetLabel()}</code>
+                  </span>
+                </span>
+                <Icon name="chev" />
+              </summary>
+              <dl class="atw-context-details" tabindex="0">
+                <div>
+                  <dt>{language.t("command.category.project")}</dt>
+                  <dd>{props.model.R.project}</dd>
+                </div>
+                <div>
+                  <dt>{language.t("orchestra.atlas.v2.scope")}</dt>
+                  <dd>
+                    <code>{context().scope}</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{language.t("orchestra.atlas.v2.prepare.target")}</dt>
+                  <dd>
+                    <code>{context().preparationTarget}</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{language.t("orchestra.atlas.v2.read.revision")}</dt>
+                  <dd>
+                    <code>{current().manifest.code?.revision ?? language.t("orchestra.atlas.workspace.unknown")}</code>
+                  </dd>
+                </div>
+              </dl>
+            </details>
+            <button
+              type="button"
+              class="mx-btn primary atw-prepare"
+              aria-label={preparationLabel()}
+              title={language.t("orchestra.atlas.v2.prepare.for", { name: context().preparationTarget })}
               disabled={!current().nodes.has(context().preparationTarget)}
               onClick={prepare}
-            />
+            >
+              <Icon name="stack" />
+              <span class="atw-prepare-label">{preparationLabel()}</span>
+              <span class="atw-prepare-label-compact" aria-hidden="true">
+                {language.t(
+                  props.route.query.prepare
+                    ? "orchestra.atlas.workspace.preparationReopen"
+                    : "orchestra.atlas.host.stage.prepare",
+                )}
+              </span>
+            </button>
             <Show when={props.route.query.flow && !(exploring() && surface() === "flows")}>
               <Btn
                 icon="workflow"
@@ -719,6 +786,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                           operationId={props.route.query.hostOperation}
                           currentManifestId={current().manifest.manifestId}
                           drafts={drafts}
+                          executions={hostExecutions}
                           api={workspaceAPI}
                           onOpenSession={openSession}
                           onOperation={(id) => atlas.setQuery({ hostOperation: id }, true)}

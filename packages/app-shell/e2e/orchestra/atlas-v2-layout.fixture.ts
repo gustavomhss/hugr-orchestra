@@ -17,7 +17,7 @@ export async function captureAtlasLayoutExperiment(page: Page, testInfo: TestInf
   const viewport = page.viewportSize()
   assert.ok(viewport && viewport.width === 1440)
   await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "light")
-  const workspace = page.locator('[data-atlas-experience="2"]')
+  const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
   await expect(workspace).toHaveAttribute("data-manifest-id", snapshot.readManifest.manifestId)
   const explorer = workspace.locator('[data-atlas-v2="explorer"]')
   await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "map")

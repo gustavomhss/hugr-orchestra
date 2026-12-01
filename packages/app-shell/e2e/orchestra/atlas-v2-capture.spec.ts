@@ -86,7 +86,7 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
           page.setDefaultNavigationTimeout(30_000)
           page.on("pageerror", (error) => errors.push(error.message))
           await corpus.setupPage(page, theme)
-          const workspace = page.locator('[data-atlas-experience="2"]')
+          const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
           const explorer = workspace.locator('[data-atlas-v2="explorer"]')
           const select = explorer.locator(`article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-select`)
           const inspector = explorer.locator('[data-atlas-v2="inspector"]')

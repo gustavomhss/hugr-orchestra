@@ -40,8 +40,8 @@ export function AtlasOperationsWorkspace(props: AtlasViewProps & { active?: bool
           <Btn
             label={language.t("orchestra.atlas.knowledge.refresh")}
             icon="refresh"
-            disabled={health.loading}
-            onClick={() => void refetch()}
+            disabled={health.loading || atlas.controller.state.loading}
+            onClick={() => (discovery() ? atlas.refresh() : void refetch())}
           />
         }
       />

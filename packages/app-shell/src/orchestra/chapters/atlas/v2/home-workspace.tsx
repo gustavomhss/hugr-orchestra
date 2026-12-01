@@ -1,4 +1,4 @@
-import { createResource, For, Show } from "solid-js"
+import { createResource, createUniqueId, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useAtlas } from "../atlas-context"
@@ -27,6 +27,7 @@ export function AtlasHomeWorkspace(props: {
 }) {
   const atlas = useAtlas()
   const language = useLanguage()
+  const searchHintId = createUniqueId()
   const [form, setForm] = createStore({ search: "" })
   const [saved, { refetch }] = createResource(
     () => props.active,
@@ -76,10 +77,14 @@ export function AtlasHomeWorkspace(props: {
           <Icon name="search" />
           <input
             aria-label={language.t("orchestra.atlas.home.search")}
-            placeholder={language.t("orchestra.atlas.home.searchPlaceholder")}
+            aria-describedby={searchHintId}
+            placeholder={language.t("orchestra.atlas.home.searchPlaceholderCompact")}
             value={form.search}
             onInput={(event) => setForm("search", event.currentTarget.value)}
           />
+          <span id={searchHintId} class="sr-only">
+            {language.t("orchestra.atlas.home.searchPlaceholder")}
+          </span>
           <button type="submit" disabled={!form.search.trim()} aria-label={language.t("orchestra.atlas.home.search")}>
             <Icon name="arrow" />
           </button>

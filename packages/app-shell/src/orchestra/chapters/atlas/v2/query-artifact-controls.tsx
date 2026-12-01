@@ -112,7 +112,9 @@ export function AtlasQueryArtifactControls(props: {
       setState(
         "error",
         language.t(
-          mode === "flow" && state.target?.artifactId ? "orchestra.atlas.query.artifact.flowSaveFailed" : "orchestra.atlas.query.saveFailed",
+          mode === "flow" && state.target?.artifactId
+            ? "orchestra.atlas.query.artifact.flowSaveFailed"
+            : "orchestra.atlas.query.saveFailed",
         ),
       )
     } finally {

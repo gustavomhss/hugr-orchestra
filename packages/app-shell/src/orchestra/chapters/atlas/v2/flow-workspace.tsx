@@ -246,6 +246,23 @@ export function AtlasFlowWorkspace(props: {
                   <p>{language.t("orchestra.atlas.narrative.flowNote")}</p>
                 </div>
                 <div class="atn-actions">
+                  <Show when={document().origin.investigationId}>
+                    {(id) => (
+                      <Btn
+                        icon="search"
+                        label={language.t("orchestra.atlas.narrative.openInvestigation")}
+                        onClick={() =>
+                          atlas.go(
+                            investigationHref(props.route, "queries", {
+                              saved: id(),
+                              execution: undefined,
+                              collection: undefined,
+                            }),
+                          )
+                        }
+                      />
+                    )}
+                  </Show>
                   <Btn
                     icon="stack"
                     label={language.t("orchestra.atlas.narrative.saveFlow")}

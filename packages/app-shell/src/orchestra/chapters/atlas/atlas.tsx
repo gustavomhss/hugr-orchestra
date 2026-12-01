@@ -1,5 +1,6 @@
 import { migrateAtlasHref } from "./v2/navigation-transition"
 import { AtlasOperationRecovery } from "./v2/operation-recovery"
+import { createAtlasHostState } from "./v2/host-execution-state"
 import { AtlasSetupWorkspace } from "./v2/operations-workspace"
 import { useLocation, useNavigate } from "@solidjs/router"
 import { makeEventListener } from "@solid-primitives/event-listener"
@@ -45,6 +46,7 @@ export default function AtlasPage(props: ChapterPageProps) {
   const route = createMemo(() => parseAtlasRoute(location.pathname, location.search))
   const v2 = () => route().query.experience !== "1"
   const workspace = () => v2()
+  const host = createAtlasHostState()
   const controller = createAtlasController((error) => {
     if (error instanceof AtlasAPIError)
       return {
@@ -132,6 +134,11 @@ export default function AtlasPage(props: ChapterPageProps) {
     rememberPosition()
     navigate(migrateAtlasHref(route(), href), { replace })
   }
+  createEffect(() => {
+    const current = route()
+    if (current.query.experience !== "1" && current.view === "overview" && current.query.show === "health")
+      go(atlasHref(current.view, current.param, current.query), true)
+  })
   const value: AtlasContextValue = {
     route,
     model,
@@ -237,7 +244,7 @@ export default function AtlasPage(props: ChapterPageProps) {
             }
           >
             <Match when={v2() && route().query.hostOperation && (!model() || !model()?.R.catalog)}>
-              <AtlasOperationRecovery operationId={route().query.hostOperation} />
+              <AtlasOperationRecovery operationId={route().query.hostOperation} host={host} />
             </Match>
             <Match when={controller.state.unavailable}>
               <div class="at-page narrow">
@@ -284,7 +291,7 @@ export default function AtlasPage(props: ChapterPageProps) {
                 <>
                   <Show when={v2()}>
                     <div class="atw-workspace-host" hidden={!workspace()}>
-                      <AtlasWorkspace route={route()} model={current()} active={workspace()} />
+                      <AtlasWorkspace route={route()} model={current()} active={workspace()} host={host} />
                     </div>
                   </Show>
                   <Show when={!workspace()}>

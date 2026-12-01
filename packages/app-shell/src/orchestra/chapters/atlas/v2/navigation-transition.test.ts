@@ -51,6 +51,13 @@ describe("Atlas route migration", () => {
     })
   })
 
+  test("a restricted-access health link opens Operations and retains the investigation", () => {
+    const next = route(migrateAtlasHref(current, "/orchestra/atlas/overview?show=health"))
+    expect(next.view).toBe("genesis")
+    expect(next.query).toMatchObject({ ...current.query, operationTab: "health", experience: "2" })
+    expect(next.query.show).toBeUndefined()
+  })
+
   test("external and adjacent chapter URLs are not captured by the adapter", () => {
     for (const href of [
       "https://example.com/orchestra/atlas",

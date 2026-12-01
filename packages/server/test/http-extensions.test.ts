@@ -4,6 +4,7 @@ import { Credential } from "@orchestra/core/credential"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { PermissionSaved } from "@orchestra/core/permission/saved"
+import { SessionV2 } from "@orchestra/core/session"
 import { NodeHttpServer } from "@effect/platform-node"
 import { Context, Effect, Layer } from "effect"
 import { mkdtemp, rm } from "node:fs/promises"
@@ -361,7 +362,9 @@ function withNodeRoutes(extensions: readonly HttpExtension[], check: (origin: st
     httpExtensions: extensions,
   }), { disableListenLog: true, disableLogger: true }).pipe(
     Layer.provideMerge(NodeHttpServer.layer(() => server, { host: "127.0.0.1", port: 0 })),
-    Layer.provide(AppNodeBuilder.build(LayerNode.group([Credential.node, PermissionSaved.node, ClaudeCodeAccount.node]))),
+    Layer.provide(AppNodeBuilder.build(LayerNode.group([
+      Credential.node, PermissionSaved.node, ClaudeCodeAccount.node, SessionV2.node,
+    ]))),
   )
   return Effect.runPromise(Effect.scoped(Effect.gen(function* () {
     const context = yield* Layer.build(routes)

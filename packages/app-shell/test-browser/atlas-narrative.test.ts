@@ -3,8 +3,9 @@ import type { AtlasFlowDocument, AtlasProposalDocument } from "@orchestra/schema
 import type { AtlasReadManifest } from "@orchestra/schema/atlas-read"
 import type { AtlasWorkspaceAPI } from "@/orchestra/chapters/atlas/v2/workspace-api"
 import { proposalStatus } from "@/orchestra/chapters/atlas/v2/proposal-data"
-import { createStore } from "./lean-dom.test-helper"
 import { solidDom } from "./solid-dom"
+
+const { createStore } = await import("./lean-dom.test-helper")
 
 const {
   readFlow,

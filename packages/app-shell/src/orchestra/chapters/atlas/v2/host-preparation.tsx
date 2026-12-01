@@ -14,15 +14,9 @@ import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
 import type { AtlasMemberId } from "../atlas-model"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
+import type { AtlasHostDraft, AtlasHostExecutionState } from "./host-execution-state"
 import "./host-preparation.css"
 
-export type AtlasHostDraft = {
-  input: AtlasHostPrepareInput
-  preview: AtlasHostPreview
-  operationId: string
-  receipt?: AtlasHostReceipt
-  intent?: AtlasHostExecuteInput
-}
 const MEMBERS: readonly AtlasMemberId[] = ["backend", "jimmy", "archie", "maestro"]
 
 // A prepared document is retained by its original request. Navigation and a newer snapshot never retarget it.
@@ -30,6 +24,7 @@ export function AtlasHostPreparation(props: {
   input: AtlasHostPrepareInput
   currentManifestId: string
   drafts: Map<string, AtlasHostDraft>
+  executions: AtlasHostExecutionState
   api: AtlasWorkspaceAPI
   onDiscard: () => void
   onRefreshReading: () => void
@@ -67,7 +62,7 @@ export function AtlasHostPreparation(props: {
     uncertain: false,
     activeKey: "",
   })
-  const request = { controller: undefined as AbortController | undefined, active: true, executions: new Set<string>() }
+  const request = { controller: undefined as AbortController | undefined, active: true }
   const key = createMemo(() =>
     JSON.stringify(props.input.kind === "context" ? { ...props.input, member: state.member } : props.input),
   )
@@ -120,7 +115,10 @@ export function AtlasHostPreparation(props: {
     replaceDraft(draft)
     // Publishing the current operation into the URL is not a new preparation. Keep the pending request and errors.
     if (sameOperation) {
-      setState("executing", request.executions.has(draft!.operationId))
+      setState(
+        "executing",
+        untrack(() => props.executions.pending(draft!.operationId)),
+      )
       return
     }
     setState({
@@ -132,8 +130,22 @@ export function AtlasHostPreparation(props: {
       start: draft?.intent?.start ?? false,
       model: draft?.intent?.model ? `${draft.intent.model.providerID}/${draft.intent.model.id}` : "",
       uncertain: !!draft?.intent && (!draft.receipt || draft.receipt.state === "unknown"),
-      executing: !!draft && request.executions.has(draft.operationId),
+      executing: !!draft && untrack(() => props.executions.pending(draft.operationId)),
     })
+  })
+  createEffect(() => {
+    props.executions.version()
+    const operationId = untrack(() => state.draft?.operationId)
+    if (!operationId) return
+    const draft = props.drafts.get(operationId)
+    if (!draft) return
+    replaceDraft(draft)
+    setState({
+      executing: props.executions.pending(operationId),
+      uncertain: !!draft.intent && (!draft.receipt || draft.receipt.state === "unknown"),
+    })
+    if (draft.receipt?.state === "delivered" || draft.receipt?.state === "materialized")
+      setState({ error: "", reason: "", details: [] })
   })
   onCleanup(() => {
     request.active = false
@@ -178,7 +190,7 @@ export function AtlasHostPreparation(props: {
     if (
       !draft ||
       state.executing ||
-      request.executions.has(draft.operationId) ||
+      props.executions.pending(draft.operationId) ||
       confirmed() ||
       draft.receipt?.state === "blocked"
     )
@@ -216,7 +228,7 @@ export function AtlasHostPreparation(props: {
     const pinned = { ...draft, intent }
     props.drafts.set(id, pinned)
     replaceDraft(pinned)
-    request.executions.add(draft.operationId)
+    props.executions.start(draft.operationId)
     setState({ executing: true, uncertain: true, error: "", reason: "", details: [] })
     props.onOperation?.(draft.operationId)
     try {
@@ -266,7 +278,7 @@ export function AtlasHostPreparation(props: {
         } else setState({ error: language.t("orchestra.atlas.host.uncertain"), uncertain: true })
       }
     } finally {
-      request.executions.delete(draft.operationId)
+      props.executions.finish(draft.operationId)
       if (visible()) setState("executing", false)
     }
   }

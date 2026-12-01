@@ -48,7 +48,7 @@ test("Atlas BASE compares the current spatial layout with ELK @production-channe
         baseURL,
       ).href,
     )
-    const workspace = page.locator('[data-atlas-experience="2"]')
+    const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
     const explorer = workspace.locator('[data-atlas-v2="explorer"]')
     await expect(workspace).toHaveAttribute("data-manifest-id", corpus.snapshot.readManifest.manifestId)
     await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "light")

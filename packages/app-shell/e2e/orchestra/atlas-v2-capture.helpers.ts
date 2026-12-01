@@ -16,7 +16,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
   page.on("console", (message) => {
     if (message.type() === "error") errors.push({ type: "console", message: message.text() })
   })
-  const workspace = page.locator('[data-atlas-experience="2"]')
+  const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
   const surface = (name: string) => workspace.locator(`[data-atlas-v2="${name}"]`)
 
   async function ready() {
@@ -39,7 +39,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       heading.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" })
     })
     const layout = await page.evaluate(() => {
-      const root = document.querySelector('[data-atlas-experience="2"]')
+      const root = document.querySelector('.atw-workspace[data-atlas-experience="2"]')
       if (!(root instanceof HTMLElement)) throw new Error("Atlas workspace is not mounted")
       const bound = root.getBoundingClientRect()
       const families = [...document.fonts].filter((font) => font.status === "loaded").map((font) => font.family)

@@ -314,6 +314,102 @@
   line-height: 1.5;
   box-shadow: none;
 }
+.atw-context-compact,
+.atw-prepare-label-compact {
+  display: none;
+}
+.atw-context-compact > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding-block: 2px;
+  border-radius: var(--orchestra-radius-sm);
+  color: var(--mx-strong);
+  cursor: pointer;
+  list-style: none;
+}
+.atw-context-compact > summary::-webkit-details-marker {
+  display: none;
+}
+.atw-context-labels {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+  flex: 1;
+}
+.atw-context-labels > strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 var(--orchestra-font-size-lg) / 1.45 var(--mx-sans);
+}
+.atw-context-target {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-inline-size: 0;
+  color: var(--mx-dim);
+  font: 400 var(--orchestra-font-size-xs) / 1.45 var(--mx-sans);
+}
+.atw-context-target > span {
+  flex: none;
+}
+.atw-context-target > code {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mx-strong);
+  font: 400 var(--orchestra-font-size-sm) / 1.45 var(--mx-mono);
+}
+.atw-context-compact > summary > .wf-ic {
+  inline-size: 14px;
+  block-size: 14px;
+  color: var(--mx-dim);
+}
+.atw-context-compact[open] > summary > .wf-ic {
+  transform: rotate(90deg);
+}
+.atw-context-details {
+  position: absolute;
+  z-index: 15;
+  inset-block-start: calc(100% - 1px);
+  inset-inline: 12px;
+  display: grid;
+  gap: 16px;
+  max-block-size: clamp(120px, calc(100dvh - 240px), 420px);
+  overflow: auto;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--atw-line-strong);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-pop-shadow);
+}
+.atw-context-details > div {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+}
+.atw-context-details:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -3px;
+}
+.atw-context-details dt {
+  color: var(--mx-dim);
+  font: 400 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
+}
+.atw-context-details dd {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--mx-strong);
+  font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-sans);
+}
+.atw-context-details code {
+  font: 400 var(--orchestra-font-size-sm) / 1.7 var(--mx-mono);
+}
 .atw-workspace .atv-preparation {
   display: none;
 }
@@ -987,8 +1083,8 @@
 @container atlas-frame (max-width: 700px) {
   .atw-navigation {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 10px;
-    padding-inline: 16px;
+    gap: 2px 10px;
+    padding: 6px 16px;
   }
   .atw-nav-brand {
     grid-column: 1;
@@ -1008,6 +1104,12 @@
   .atw-nav-operate {
     grid-column: 1 / -1;
     grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    inline-size: 100%;
+  }
+  .atw-nav-group-label {
+    display: none;
   }
   .atw-nav-primary .atw-nav-link {
     gap: 6px;
@@ -1024,9 +1126,6 @@
     inline-size: 100%;
     justify-content: space-between;
     gap: 2px;
-  }
-  .atw-nav-group-label {
-    margin-inline: 0 4px;
   }
   .atw-nav-operate .atw-nav-link {
     gap: 5px;
@@ -1106,10 +1205,38 @@
     max-block-size: 70dvh;
   }
   .atw-investigation-bar {
-    padding-inline: 16px;
+    gap: 8px 12px;
+    min-block-size: 60px;
+    padding: 8px 16px;
   }
-  .atw-project strong {
-    max-inline-size: 200px;
+  .atw-investigation-bar > .atw-project,
+  .atw-investigation-bar > .atw-target {
+    display: none;
+  }
+  .atw-context-compact {
+    display: block;
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .atw-prepare-label {
+    display: none;
+  }
+  .atw-prepare-label-compact {
+    display: inline;
+  }
+  .atw-workspace .atw-investigation-bar > .atw-prepare.primary {
+    min-block-size: 40px;
+    padding-inline: 11px;
+    border: 1px solid var(--mx-rim);
+    background: var(--mx-soft);
+    color: var(--mx-strong);
+  }
+  .atw-workspace .atw-investigation-bar > .atw-prepare.primary:hover:not(:disabled) {
+    border-color: var(--mx-blue);
+    background: var(--mx-enabled);
+  }
+  .atw-prepare > .wf-ic {
+    color: var(--mx-blue);
   }
   .atw-page-heading h1 {
     font-size: var(--orchestra-font-size-3xl);

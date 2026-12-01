@@ -534,6 +534,7 @@
   },
   "migrationProof": {
     "status": "WRITTEN_NOT_EXECUTED",
+    "staticGuard": "bun run check:guards --base origin/dev completed exit 0 after migration tests were written: 78 rules, 229 changed paths, 0 gate findings, 6 warn findings and 0 errors. No local behavioral test or typecheck was run.",
     "workPackages": ["AT2-INV-ARTIFACT", "AT2-ORQ-CONTEXT", "AT2-ORQ-RESUME"],
     "gate": "AT2-MIG-WRITE",
     "executor": "/root/atlas_native_finish",

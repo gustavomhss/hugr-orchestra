@@ -65,9 +65,9 @@
     "Synthetic scenarios record and reject all console errors, page errors and unconfigured Atlas endpoints.",
     "Keyboard node and SVG relation selection preserve scope, target and impact origin.",
     "Back/forward restores fact/source identities and comparison sources without repeating the comparison.",
-    "Interpreting and accepting a proposed query do not execute it; saved results survive reload without another query.",
+    "Interpreting and accepting a proposed query do not execute it; saved results use payload v2 with the original question and survive reload without another query.",
     "Base-side paths, removed objects and commit diffs remain distinct from current-file reading.",
-    "Context preview remains a separate action from execution; operation identity stays busy while its response is held.",
+    "Context preview remains a separate action from execution; operation identity stays busy while its response is held, including a close/reopen remount without a second POST.",
     "Recovery of B cannot expose A while B is loading, even with identical preparation inputs."
   ],
   "runner": "GitHub Actions test-ci app e2e/orchestra/atlas-v2-capture.spec.ts --runner playwright --config e2e/playwright.production.config.ts --os linux --env ORCHESTRA_CHANNEL=prod",

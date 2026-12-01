@@ -138,6 +138,23 @@ export async function hostOperationLifetime(h: CaptureHarness) {
     await expect(preview.getByRole("button", { name: "Reconciliar operação", exact: true })).toHaveCount(0)
     expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toHaveLength(1)
     await h.capture("context-operation-pending", preview)
+    const preparations = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare").length
+    await h.closePanel()
+    await expect(preview).toHaveCount(0)
+    h.identities({ hostOperation: input.operationId, prepare: SYNTHETIC.scope, preparedRead: SYNTHETIC.manifest })
+    await h.workspace
+      .locator(".atw-investigation-bar")
+      .getByRole("button", { name: "Reabrir prévia", exact: true })
+      .click()
+    await expect(preview).toHaveAttribute("aria-busy", "true")
+    await expect(preview.getByRole("button", { name: "Confirmando operação…", exact: true })).toBeDisabled()
+    await expect(preview.getByRole("button", { name: "Reconciliar operação", exact: true })).toHaveCount(0)
+    h.identities({ hostOperation: input.operationId })
+    expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/execute")).toHaveLength(1)
+    expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/prepare")).toHaveLength(
+      preparations,
+    )
+    await h.capture("context-operation-reopened-pending", preview)
   } finally {
     hold.release()
   }

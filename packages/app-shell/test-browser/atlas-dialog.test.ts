@@ -1,7 +1,8 @@
 import { afterEach, expect, test } from "bun:test"
 import { Show } from "solid-js"
-import { createComponent, createStore, render } from "./lean-dom.test-helper"
 import { solidDom } from "./solid-dom"
+
+const { createComponent, createStore, render } = await import("./lean-dom.test-helper")
 
 const { AtDialog, AtDialogFoot }: typeof import("@/orchestra/chapters/atlas/kit/dialog") = await import(
   solidDom("@/orchestra/chapters/atlas/kit/dialog", import.meta.dir)

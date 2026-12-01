@@ -6,19 +6,21 @@ import { ServerConnection } from "@/context/server"
 import { sessionHref } from "@/utils/session-route"
 import { useAtlas } from "../atlas-context"
 import { Btn } from "../kit/controls"
-import { AtlasHostPreparation, type AtlasHostDraft } from "./host-preparation"
+import { AtlasHostPreparation } from "./host-preparation"
+import type { AtlasHostState } from "./host-execution-state"
 import { restoredPreparation } from "./host-restore"
 import { createAtlasWorkspaceAPI } from "./workspace-api"
 import "./narrative.css"
 
 // Receipt recovery is independent of a current Atlas catalog. It can only restore a host-recorded operation.
-export function AtlasOperationRecovery(props: { operationId: string }) {
+export function AtlasOperationRecovery(props: { operationId: string; host: AtlasHostState }) {
   const atlas = useAtlas()
   const language = useLanguage()
   const sdk = useSDK()
   const server = useServerSDK()
   const api = createAtlasWorkspaceAPI(sdk(), server().orchestra)
-  const drafts = new Map<string, AtlasHostDraft>()
+  const drafts = props.host.drafts
+  const executions = props.host.executions
   const [restored, { refetch }] = createResource(
     () => props.operationId,
     async (id) => {
@@ -38,6 +40,7 @@ export function AtlasOperationRecovery(props: { operationId: string }) {
             intent: operation.request,
             receipt: operation.receipt,
           })
+        executions.changed()
         return { operationId: id, input }
       } catch (error) {
         console.error("Atlas historical operation recovery failed", error)
@@ -80,6 +83,7 @@ export function AtlasOperationRecovery(props: { operationId: string }) {
               operationId={props.operationId}
               currentManifestId=""
               drafts={drafts}
+              executions={executions}
               api={api}
               onDiscard={() =>
                 atlas.setQuery({ hostOperation: undefined, prepare: undefined, preparationOpen: undefined })

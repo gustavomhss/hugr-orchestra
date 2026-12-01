@@ -284,6 +284,24 @@
   }
 }
 @container atlas-home (max-width: 580px) {
+  .athome-hero {
+    margin-block-end: 28px;
+  }
+  .athome-hero h1 {
+    margin-block: 12px 14px;
+  }
+  .athome-hero > p {
+    line-height: 1.65;
+  }
+  .athome-search {
+    gap: 10px;
+    margin-block-start: 22px;
+    padding: 8px 10px 8px 14px;
+  }
+  .athome-search input {
+    padding-block: 4px;
+    font-size: var(--orchestra-font-size-lg);
+  }
   .athome-aside {
     grid-template-columns: minmax(0, 1fr);
   }

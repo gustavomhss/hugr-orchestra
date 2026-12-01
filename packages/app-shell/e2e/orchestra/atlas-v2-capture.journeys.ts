@@ -138,18 +138,26 @@ export async function queryPlanResultSave(h: CaptureHarness) {
   await dialog.getByRole("button", { name: "Salvar investigação", exact: true }).click()
   await expect(dialog).toHaveCount(0)
   await expect(query.getByRole("button", { name: "Investigação salva", exact: true })).toBeDisabled()
+  await expect(h.page).toHaveURL(/saved=synthetic-saved-/)
+  const saved = new URL(h.page.url()).searchParams.get("saved")
+  expect(saved).toBeTruthy()
+  expect(new URL(h.page.url()).searchParams.has("execution")).toBe(false)
   await query.getByRole("button", { name: "Investigações salvas", exact: true }).click()
   await query.getByRole("button", { name: /Navegação preservada · leitura sintética/ }).click()
   await expect(answer).toHaveAttribute("data-result-scope", SYNTHETIC.scope)
-  const saved = new URL(h.page.url()).searchParams.get("saved")
-  expect(saved).toBeTruthy()
+  expect(new URL(h.page.url()).searchParams.get("saved")).toBe(saved)
   const write = h.fixture.requests.find(
     (request) => request.path === "/api/atlas/workspace/artifacts" && request.method === "POST",
   )
   expect(write?.body).toMatchObject({
     kind: "investigation",
     manifestRefs: [SYNTHETIC.manifest],
-    payload: { schemaVersion: 1, result: { manifest: { manifestId: SYNTHETIC.manifest } } },
+    payload: {
+      schemaVersion: 2,
+      question: "Quais fatos explicam a navegação deste escopo?",
+      previous: null,
+      result: { manifest: { manifestId: SYNTHETIC.manifest }, operation: { text: "", scope: SYNTHETIC.scope } },
+    },
   })
   const count = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/query").length
   await h.page.reload()

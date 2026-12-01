@@ -1,4 +1,4 @@
-import { createEffect, createResource, Show } from "solid-js"
+import { createEffect, createResource, on, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useSDK } from "@/context/sdk"
 import { useLanguage } from "@/context/language"
@@ -16,16 +16,19 @@ export function AtlasSourceInspector(props: {
   const language = useLanguage()
   const source = () => props.source
   const [view, setView] = createStore({ readSource: false })
-  createEffect(() => {
-    const id = props.source.id
-    const manifest = props.source.manifestId
-    if (id || manifest) setView("readSource", false)
-  })
+  createEffect(
+    on(
+      [() => props.source.id, () => props.source.manifestId, () => props.source.path, () => props.source.revision],
+      () => setView("readSource", false),
+    ),
+  )
   const [sourceFile, { refetch: refreshSource }] = createResource(
     () => (view.readSource ? props.source.path : undefined),
     async (path) => {
       try {
-        return await readFileContent(sdk(), path)
+        const file = await readFileContent(sdk(), path)
+        if (!file) throw new Error("Atlas source file is unavailable")
+        return file
       } catch (error) {
         console.error("Atlas source reading failed", error)
         throw error
@@ -90,7 +93,7 @@ export function AtlasSourceInspector(props: {
             <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => void refreshSource()} />
           </p>
         </Show>
-        <Show when={!sourceFile.error && sourceFile()}>
+        <Show when={!sourceFile.loading && !sourceFile.error && sourceFile()}>
           {(file) =>
             file().type === "text" ? (
               <pre class="atw-code">{file().content}</pre>

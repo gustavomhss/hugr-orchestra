@@ -14,6 +14,7 @@ export const ATLAS_NARRATIVE_V2_COPY = {
   "orchestra.atlas.narrative.allFlows": "All paths",
   "orchestra.atlas.narrative.flowUnavailable": "This path could not be read, or its references are incomplete.",
   "orchestra.atlas.narrative.flowNote": "Pause at any step, inspect the implementation and return here to continue.",
+  "orchestra.atlas.narrative.openInvestigation": "Open linked investigation",
   "orchestra.atlas.narrative.historical":
     "This document preserves an earlier reading. Opening the current code does not replace that origin.",
   "orchestra.atlas.narrative.flowSteps": "Path steps",
@@ -202,6 +203,7 @@ export const ATLAS_NARRATIVE_V2_COPY_BR = {
     "Não foi possível ler este percurso, ou suas referências estão incompletas.",
   "orchestra.atlas.narrative.flowNote":
     "Pause em qualquer passo, inspecione a implementação e volte aqui para continuar.",
+  "orchestra.atlas.narrative.openInvestigation": "Abrir investigação vinculada",
   "orchestra.atlas.narrative.historical":
     "Este documento preserva uma leitura anterior. Abrir o código atual não substitui essa origem.",
   "orchestra.atlas.narrative.flowSteps": "Passos do percurso",
