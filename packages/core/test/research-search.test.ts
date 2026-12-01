@@ -163,6 +163,18 @@ describe("CodeSearch", () => {
     ),
   )
 
+  it.live("keeps a match at EOF when the trailing window starts inside a surrogate pair", () =>
+    withTree({ "end.ts": `${"😀".repeat(400)}aneedle😺\n` }, (cwd) =>
+      Effect.gen(function* () {
+        const [match] = (yield* CodeSearch.run({ pattern: "needle😺" }, { cwd })).matches
+        expect(match?.text.startsWith("…")).toBe(true)
+        expect(match?.text.endsWith("needle😺")).toBe(true)
+        expect(match?.text.length).toBeLessThanOrEqual(303)
+        expect(Buffer.from(match!.text, "utf8").toString("utf8")).toBe(match!.text)
+      }),
+    ),
+  )
+
   it.live("marks a match longer than the snippet as a clipped beginning", () =>
     withTree({ "long.ts": `${"prefix ".repeat(80)}${"m".repeat(350)} suffix\n` }, (cwd) =>
       Effect.gen(function* () {

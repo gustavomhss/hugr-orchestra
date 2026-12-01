@@ -262,7 +262,8 @@ function clip(line: Buffer, match?: { start: number; end: number }) {
   const to = match ? line.subarray(0, match.end).toString("utf8").length : from
   const padding = Math.floor((MAX_TEXT - Math.min(MAX_TEXT, to - from)) / 2)
   const offset = Math.max(0, Math.min(text.length - MAX_TEXT, from - padding))
-  const start = /[\uDC00-\uDFFF]/u.test(text[offset] ?? "") ? offset - 1 : offset
+  // Backtracking over a split pair would push a match at EOF beyond the window's end.
+  const start = /[\uDC00-\uDFFF]/u.test(text[offset] ?? "") ? offset + 1 : offset
   const snippet = text.slice(start, start + MAX_TEXT).replace(/[\uD800-\uDBFF]$/u, "")
   return `${start > 0 ? "…" : ""}${snippet}${start + snippet.length < text.length ? "…" : ""}`
 }
