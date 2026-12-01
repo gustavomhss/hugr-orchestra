@@ -1,4 +1,14 @@
-import { createEffect, createMemo, createResource, For, Match, onCleanup, Show, Switch } from "solid-js"
+import {
+  createEffect,
+  createMemo,
+  createResource,
+  For,
+  Match,
+  onCleanup,
+  Show,
+  Switch,
+  type ParentProps,
+} from "solid-js"
 import { useLanguage } from "@/context/language"
 import { useSDK } from "@/context/sdk"
 import { useServerSDK } from "@/context/server-sdk"
@@ -487,78 +497,92 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                   </For>
                 </nav>
               </Show>
-              <AtlasHomeWorkspace
-                active={props.active !== false && props.route.view === "overview"}
-                model={props.model}
-                route={props.route}
-                workspace={current()}
-                api={workspaceAPI}
-              />
-              <AtlasOperationsWorkspace
-                active={props.active !== false && props.route.view === "genesis"}
-                model={props.model}
-                route={props.route}
-              />
-              <AtlasFlowWorkspace
-                active={props.active !== false && exploring() && surface() === "flows"}
-                route={props.route}
-                workspace={current()}
-                api={workspaceAPI}
-                onSelect={selectInMap}
-                onOpenSource={openSource}
-              />
-              <AtlasProposalWorkspace
-                active={props.active !== false && exploring() && surface() === "proposals"}
-                route={props.route}
-                workspace={current()}
-                api={workspaceAPI}
-                onSelect={selectInMap}
-                onOpenSource={openSource}
-              />
-              <AtlasImpactWorkspace
-                active={props.active !== false && exploring() && surface() === "changes"}
-                route={props.route}
-                workspace={current()}
-                api={workspaceAPI}
-                onSelect={selectInMap}
-                onOpenSource={openSource}
-                onRead={(manifest) => manifests.set(manifest.manifestId, manifest)}
-              />
-              <AtlasScreenWorkspace
-                active={props.active !== false && exploring() && surface() === "screens"}
-                model={props.model}
-                route={props.route}
-                workspace={current()}
-                api={workspaceAPI}
-                onSelect={selectInMap}
-                onOpenSource={openSource}
-                onOwnership={openOwnership}
-                onQuery={ask}
-              />
-              <AtlasQueryWorkspace
-                active={props.route.view === "queries" && props.active !== false}
-                route={props.route}
-                model={props.model}
-                workspace={current()}
-                api={workspaceAPI}
-                onOpenFlow={(id) =>
-                  atlas.go(investigationHref(props.route, "explore", { surface: "flows", flow: id, step: undefined }))
-                }
-                onRead={(result) => manifests.set(result.manifest.manifestId, result.manifest)}
-                onOpenFact={(fact, result) => {
-                  if (!panel() && document.activeElement instanceof HTMLElement) focus.opener = document.activeElement
-                  retainedFacts.set(`${result.manifest.manifestId}\0${fact.key}`, fact)
-                  if (retainedFacts.size > 200) retainedFacts.delete(retainedFacts.keys().next().value!)
-                  atlas.setQuery({
-                    fact: fact.key,
-                    factRead: result.manifest.manifestId,
-                    source: undefined,
-                    preparationOpen: undefined,
-                  })
-                }}
-                onOpenSource={openSource}
-                onSelect={selectInMap}
-              />
+              <RetainedWorkspace active={props.active !== false && props.route.view === "overview"}>
+                <AtlasHomeWorkspace
+                  active={props.active !== false && props.route.view === "overview"}
+                  model={props.model}
+                  route={props.route}
+                  workspace={current()}
+                  api={workspaceAPI}
+                />
+              </RetainedWorkspace>
+              <RetainedWorkspace active={props.active !== false && props.route.view === "genesis"}>
+                <AtlasOperationsWorkspace
+                  active={props.active !== false && props.route.view === "genesis"}
+                  model={props.model}
+                  route={props.route}
+                />
+              </RetainedWorkspace>
+              <RetainedWorkspace active={props.active !== false && exploring() && surface() === "flows"}>
+                <AtlasFlowWorkspace
+                  active={props.active !== false && exploring() && surface() === "flows"}
+                  route={props.route}
+                  workspace={current()}
+                  api={workspaceAPI}
+                  onSelect={selectInMap}
+                  onOpenSource={openSource}
+                />
+              </RetainedWorkspace>
+              <RetainedWorkspace active={props.active !== false && exploring() && surface() === "proposals"}>
+                <AtlasProposalWorkspace
+                  active={props.active !== false && exploring() && surface() === "proposals"}
+                  route={props.route}
+                  workspace={current()}
+                  api={workspaceAPI}
+                  onSelect={selectInMap}
+                  onOpenSource={openSource}
+                />
+              </RetainedWorkspace>
+              <RetainedWorkspace active={props.active !== false && exploring() && surface() === "changes"}>
+                <AtlasImpactWorkspace
+                  active={props.active !== false && exploring() && surface() === "changes"}
+                  route={props.route}
+                  workspace={current()}
+                  api={workspaceAPI}
+                  onSelect={selectInMap}
+                  onOpenSource={openSource}
+                  onRead={(manifest) => manifests.set(manifest.manifestId, manifest)}
+                />
+              </RetainedWorkspace>
+              <RetainedWorkspace active={props.active !== false && exploring() && surface() === "screens"}>
+                <AtlasScreenWorkspace
+                  active={props.active !== false && exploring() && surface() === "screens"}
+                  model={props.model}
+                  route={props.route}
+                  workspace={current()}
+                  api={workspaceAPI}
+                  onSelect={selectInMap}
+                  onOpenSource={openSource}
+                  onOwnership={openOwnership}
+                  onQuery={ask}
+                />
+              </RetainedWorkspace>
+              <RetainedWorkspace active={props.route.view === "queries" && props.active !== false}>
+                <AtlasQueryWorkspace
+                  active={props.route.view === "queries" && props.active !== false}
+                  route={props.route}
+                  model={props.model}
+                  workspace={current()}
+                  api={workspaceAPI}
+                  onOpenFlow={(id) =>
+                    atlas.go(investigationHref(props.route, "explore", { surface: "flows", flow: id, step: undefined }))
+                  }
+                  onRead={(result) => manifests.set(result.manifest.manifestId, result.manifest)}
+                  onOpenFact={(fact, result) => {
+                    if (!panel() && document.activeElement instanceof HTMLElement) focus.opener = document.activeElement
+                    retainedFacts.set(`${result.manifest.manifestId}\0${fact.key}`, fact)
+                    if (retainedFacts.size > 200) retainedFacts.delete(retainedFacts.keys().next().value!)
+                    atlas.setQuery({
+                      fact: fact.key,
+                      factRead: result.manifest.manifestId,
+                      source: undefined,
+                      preparationOpen: undefined,
+                    })
+                  }}
+                  onOpenSource={openSource}
+                  onSelect={selectInMap}
+                />
+              </RetainedWorkspace>
               <Switch
                 fallback={
                   <section class="atw-unavailable" role="status">
@@ -842,4 +866,10 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       )}
     </Show>
   )
+}
+
+// Defer never-visited surfaces, then retain their state when navigation hides them.
+function RetainedWorkspace(props: ParentProps<{ active: boolean }>) {
+  const mounted = createMemo<boolean>((previous) => previous || props.active, false)
+  return <Show when={mounted()}>{props.children}</Show>
 }

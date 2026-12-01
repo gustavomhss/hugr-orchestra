@@ -55,6 +55,11 @@ export default function AtlasPage(props: ChapterPageProps) {
     directory: props.directory,
     transport,
   })
+  // Fetch and evaluate the workspace while the native snapshot/review pair is read. The model still
+  // publishes that pair together; loading its code must not add a second wait after the data arrives.
+  void AtlasWorkspace.preload().catch(() => {
+    // This background preload is best-effort; rendering the lazy workspace still exposes its load error.
+  })
   const genesisRead = { current: undefined as AbortController | undefined }
   onCleanup(() => genesisRead.current?.abort())
   const canReadGenesis = () => !!controller.state.snapshot || controller.state.empty

@@ -130,8 +130,24 @@ export async function queryPlanResultSave(h: CaptureHarness) {
   await expect(query.getByRole("button", { name: "Executar leitura", exact: true })).toBeEnabled()
   await h.capture("query-composer", query)
   await query.getByRole("button", { name: "Fazer uma pergunta", exact: true }).click()
-  await query.getByLabel("Sua pergunta", { exact: true }).fill("Quais fatos explicam a navegação deste escopo?")
+  const question = "Quais fatos explicam a navegação deste escopo?"
+  const prompt = query.getByLabel("Sua pergunta", { exact: true })
+  await prompt.fill(question)
   const before = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/query").length
+  const location = h.page.url()
+  // An unsaved question must survive a first visit to another area in this SPA.
+  await h.page
+    .getByRole("navigation", { name: "Navegação do Atlas", exact: true })
+    .getByRole("link", { name: "Explorar", exact: true })
+    .click()
+  await expect(
+    h.surface("explorer").locator(`article[data-node-id="${SYNTHETIC.anchor}"] button.atv-node-select`),
+  ).toBeEnabled()
+  await expect(query).toBeHidden()
+  await h.page.goBack()
+  await expect(h.page).toHaveURL(location)
+  await expect(prompt).toBeVisible()
+  await expect(prompt).toHaveValue(question)
   await query.getByRole("button", { name: "Interpretar pergunta", exact: true }).click()
   await expect(query.locator(".atq-plan")).toContainText("Plano sintético")
   expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/query")).toHaveLength(before)
