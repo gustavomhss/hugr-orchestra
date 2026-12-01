@@ -1,0 +1,212 @@
+{
+  "schema": "sol-operational-runtime-authority-v1",
+  "id": "sol-operational-runtime-authority-c88-v5",
+  "version": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "case": {
+    "head": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+    "tree": "e31ac27d009ee9112a62ebce499f7f0b12225614",
+    "reviewBase": "a20cdb9e3cdb60c1dba51cd525b1666c59d27a07",
+    "sourceDocuments": [
+      {
+        "group": "caseAuthority",
+        "run": null,
+        "ref": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+        "path": "docs/handoffs/sol-native-review/runtime-authority.json",
+        "expected": "2877856c52769eccd63d473fff2c138681f28d33",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3c199f8ba92a808da542b387ef869dacf73cf9a2/docs/handoffs/sol-native-review/runtime-authority.json",
+        "bytes": 144799,
+        "gitBlob": "2877856c52769eccd63d473fff2c138681f28d33",
+        "sha256": "216da332dbe19146f5fe348613a52930a5d9f704a01137c8e6fe25790a9d766a",
+        "matchesCurrent": true
+      },
+      {
+        "group": "caseRelay",
+        "run": null,
+        "ref": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+        "path": "docs/handoffs/sol-native-review/relay-workflow.json",
+        "expected": null,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3c199f8ba92a808da542b387ef869dacf73cf9a2/docs/handoffs/sol-native-review/relay-workflow.json",
+        "bytes": 107571,
+        "gitBlob": "ed67beb373a8bcb174b3666d0f7e01ed8d686a42",
+        "sha256": "66b0ad01bfe8f96e6747701f6013a1437eb1f3c38983d026009ba20bd08f99d2",
+        "matchesCurrent": null
+      }
+    ]
+  },
+  "runtime": {
+    "commit": "c88a2cab724a337e0327987816639622d3ad3b04",
+    "tree": "02a6ed77341a59838c6014127f698944cca65c16",
+    "branchNameIsAuthority": false
+  },
+  "precedence": {
+    "activation": "This committed operational amendment is active only when its exact source bytes are copied to an already permitted read-only saved-output path and its path, SHA-256, runtime identity and field bindings are explicitly adopted by the new native plan, CURRENT context and validated work card. A hash-only reference or an unstaged file is insufficient.",
+    "rule": "For the enumerated execution identity and qualification attribution fields only, this amendment is the current operational authority. The unchanged case documents remain authoritative for the published graph, case identity, invariants and every requirement. Do not simultaneously treat cd9 and c88 as the active execution runtime.",
+    "applyBothSets": "The original nativeOperatorQualification.scope still requires both the operator gates and the immutable published graph gates. This amendment resolves which deployment identity and qualification evidence apply; it does not replace that conjunction with an exemption.",
+    "historicalReferences": "Every existing nested reference into the original currentRuntimeQualification object, including officialLinuxEvidence installedRuntime fields, continues to identify the original cd9 execution. Those receipt bytes and identities are not edited, re-signed or relabeled. Current c88 identity and cumulative qualification are supplied by this amendment.",
+    "noAuthorityCreated": "This operator amendment creates no native review result, permission, owner response, grant, held challenge, signed candidate proof, Relay transition or completed qualification."
+  },
+  "fieldBindings": [
+    {
+      "document": "runtime-authority.json",
+      "pointer": "/role",
+      "historicalValue": "Deployment qualification for the isolated Actions Linux campaign. The separate case checkout supplies the TUI baseline and published workflow. Native Orchestra executes from this pinned runtime checkout.",
+      "effectiveValue": "Deployment qualification for this isolated Actions continuation uses runtime c88a2cab724a337e0327987816639622d3ad3b04. The immutable case supplies the TUI source, published graph and unchanged requirements. Its cd9 runtime receipt describes the previous deployment only."
+    },
+    {
+      "document": "runtime-authority.json",
+      "pointer": "/runtimeCommit",
+      "historicalValue": "cd9a06ce3aa7c568109cd57e5ce3b7ee39d47207",
+      "effectiveValue": "c88a2cab724a337e0327987816639622d3ad3b04"
+    },
+    {
+      "document": "runtime-authority.json",
+      "pointer": "/runtimeTree",
+      "historicalValue": "4ad0fe6298a5c125c9b294a7907d23e8779ffdfb",
+      "effectiveValue": "02a6ed77341a59838c6014127f698944cca65c16"
+    },
+    {
+      "document": "runtime-authority.json",
+      "pointer": "/currentRuntimeQualification",
+      "historicalValueRef": "https://github.com/gustavomhss/hugr-orchestra/blob/3c199f8ba92a808da542b387ef869dacf73cf9a2/docs/handoffs/sol-native-review/runtime-authority.json#/currentRuntimeQualification",
+      "effectiveValueRef": "#/qualification",
+      "resolution": "The immutable object remains the full historical cd9 qualification record. It is not the current c88 execution identity. The current qualification is the cumulative object in this amendment; every old subfield reference retains its historical source attribution."
+    },
+    {
+      "document": "relay-workflow.json",
+      "pointer": "/nativeOperatorQualification/observedControl/ref",
+      "historicalValue": "runtime-authority.json#/currentRuntimeQualification",
+      "effectiveValueRef": "#/qualification",
+      "resolution": "The observed-control requirement is met through preserved historical controls plus the complete current-runtime delta and separately bound actual current receipts. No requirement is removed."
+    }
+  ],
+  "preservedRequirements": {
+    "caseFilesUntouched": true,
+    "originalSignedChecksUntouched": true,
+    "originalWorkCardSHA256": "a61ec8b58049064be766ab3152c5c4abb346e20d46caa06d02825ba5932f58ac",
+    "executionIntentSHA256": "8861c75a0005483c19c362cb9ab5da2c8ca43f48820cb0116cb33e5b9c001146",
+    "signedPlanPayloadSHA256": "ee6907dbc7a64d4562443c5d571571a395ecf24fe58cb647cde121d2a40f8699",
+    "publishedDocumentChecksum": "88cf3683a770f2d90d7a3b85f10ca15e7244feddf2c02f59977b149fbcca0a56",
+    "publishedVersionCanonicalJSONSHA256": "67785b4fa7a39da0f66d8e8ac237709aab55e9bdaafb007d436c002112056d9b",
+    "compiledSprintCanonicalJSONSHA256": "059b18da01eafba3caec0d5d82606c0d9797aafbf8df0d773d277a086d32b402",
+    "allOriginalRequiredBeforeOwnerPresentationClauses": 23,
+    "runtimeAuthoritySections": [
+      "hostQualification requirements",
+      "workspaceCustody",
+      "requiredEnvironment",
+      "hostPermission",
+      "caseProofContract",
+      "exactCandidateDiagnosticScript",
+      "activeJobIdentity",
+      "readOnlyExactMaterialization",
+      "currentSignedPrepareEvidencePolicy",
+      "custodyOperatorScript",
+      "compactReviewRemediation"
+    ],
+    "relayOperatorSections": [
+      "candidate.contract requirements",
+      "candidate.prepare",
+      "acceptance.verify"
+    ],
+    "boundary": "The SOL_PLAN_HEAD/case remains 3c; this is not a B/N case repin. If the case or any signed source binding actually changes, the existing fresh B/N and C6 requirements apply in full.",
+    "C22": "PREEXISTING_OUT_OF_SCOPE_DEFERRED_FOLLOWUP; not fixed, approved, waived or expanded."
+  },
+  "qualification": {
+    "scope": "Cumulative source-qualified runtime continuation for the existing SOL campaign. Historical executions retain their exact tested SHA; current production changes are tied to identical Git blobs in successful Linux Actions snapshots. This is not a native APPROVE, owner reply, live candidate result, or COMPLETE_NATIVE_QUALIFICATION.",
+    "currentRuntimeCommit": "c88a2cab724a337e0327987816639622d3ad3b04",
+    "currentRuntimeTree": "02a6ed77341a59838c6014127f698944cca65c16",
+    "historicalBaseline": {
+      "runtimeCommit": "cd9a06ce3aa7c568109cd57e5ce3b7ee39d47207",
+      "runtimeTree": "4ad0fe6298a5c125c9b294a7907d23e8779ffdfb",
+      "evidenceURL": "https://github.com/gustavomhss/hugr-orchestra/blob/3c199f8ba92a808da542b387ef869dacf73cf9a2/docs/handoffs/sol-native-review/runtime-authority.json#/currentRuntimeQualification",
+      "sourceCase": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+      "dedicatedHostedControl": {
+        "run": 46440071479,
+        "job": 141922390433,
+        "attempt": 1,
+        "installedRuntime": "cd9a06ce3aa7c568109cd57e5ce3b7ee39d47207",
+        "controls": 89,
+        "provenance": "Preserved actual historical Linux synthetic controls; no rerun or reassignment to c88 is claimed."
+      },
+      "readOnlyDiagnostic": {
+        "run": 46440071479,
+        "job": 141922390433,
+        "scriptSHA256": "e59952a97fc550881ef662ac1661057abaf180c1e7297f0cd0bd0b240a2f7e0a",
+        "installedRuntime": "cd9a06ce3aa7c568109cd57e5ce3b7ee39d47207",
+        "provenance": "Preserved historical baseline diagnostic, not live candidate C."
+      }
+    },
+    "currentDelta": {
+      "changedPaths": 29,
+      "productionChangedPaths": 9,
+      "allCurrentProductionBlobsMatchTheirActualSuccessfulTestSnapshots": true,
+      "lineageEvidence": {
+        "file": "runtime-lineage-evidence.json",
+        "bytes": 18709,
+        "sha256": "8cdd3349c6dd47b3017f6f982932d213f3c51103e85070a2d071013a713c87d2"
+      },
+      "qualificationPRs": [
+        1778,
+        1781,
+        1785,
+        1787
+      ],
+      "integratedCurrentSource": {
+        "source": "01ec98953091048f2a5fbdd80b39a3099c0c1cf5",
+        "sourceTree": "02a6ed77341a59838c6014127f698944cca65c16",
+        "merge": "c88a2cab724a337e0327987816639622d3ad3b04",
+        "mergeTree": "02a6ed77341a59838c6014127f698944cca65c16",
+        "testSnapshot": "07fd52335a3e8af269ef8d3ba4430e8078b27b30",
+        "testSnapshotDelta": [
+          ".ci-run.json"
+        ],
+        "run": 46561862813,
+        "job": 142351053443,
+        "result": "26 passed, 0 failed, 470 assertions",
+        "comparisonURL": "https://api.github.com/repos/gustavomhss/hugr-orchestra/compare/01ec98953091048f2a5fbdd80b39a3099c0c1cf5...07fd52335a3e8af269ef8d3ba4430e8078b27b30"
+      },
+      "runsEvidence": {
+        "file": "runtime-gate-runs.json",
+        "bytes": 5366,
+        "sha256": "1d67c6c6d604f854ce8dbd85bd5d150a81d90da1c666ff945495e54ec68e4992"
+      }
+    },
+    "sourceReconciliation": {
+      "hostQualificationPaths": 37,
+      "unchangedFromHistoricalRuntime": 36,
+      "changedPaths": [
+        "modules/maestro/coordination/src/v2/tools/review.ts"
+      ],
+      "changedPathsCoveredByCurrentTests": true,
+      "dependencyLockAndRootPackageUnchanged": true,
+      "scope": "Exact source identity supports reuse of unchanged historical controls; it is not a new execution of those controls or an assertion that every runtime feature was tested."
+    },
+    "additionalC1ComponentEvidence": {
+      "run": 46543377598,
+      "job": 142287609797,
+      "testedSource": "e9d219419d745205bef214d3e8de6f454dcfa434",
+      "finalRuntimeComparisonSHA256": "31ae4da69ca23dc23f53c7c9ba4dad66ffcd0b39a331bf1451512318fbfb89a0",
+      "scope": "The fourteen-blob write/edit containment comparison supports that component only; it is separate from the complete nine-production-file delta and does not qualify the whole runtime by itself."
+    },
+    "currentExecutionRequirements": [
+      "Before model admission, verify the installed runtime commit/tree and clean source against currentRuntimeCommit/currentRuntimeTree. Do not patch that checkout.",
+      "Use the unchanged six signed case checks with their original bytes, runs, signatures and case provenance.",
+      "After the actual fresh native catalog call and plan/context admission, obtain a fresh paired C6 readback on this runtime and host before VALID. Stage the raw readback, attempt, pinned verifier sources and manifest in the already allowed saved-output directory.",
+      "Bind the exact committed amendment bytes and staged path/hash in the current plan, CURRENT context and byte-identical work card before VALID; present the files to the independent reviewer.",
+      "A current genuine native Standard review and all existing analyzer/probe, presentation, owner, dispatch, candidate, Relay, integration and Atlas gates remain required."
+    ]
+  },
+  "currentC6EvidenceRule": {
+    "immutablePendingMeaning": "The case document states a before-VALID requirement. It is satisfied only by the fresh externally retained actual-plan receipt bound into the current card; the self-referential case documents are not rewritten to PASS after execution.",
+    "requiredNegativeControls": [
+      "call-only",
+      "sequence-only",
+      "judge-lost-blocking",
+      "judge-lost-diff",
+      "judge-context-changed",
+      "terminal-command-swapped"
+    ],
+    "readableEvidence": "The integrating operator must supply the actual permitted path and SHA-256 of the current C6 manifest and raw readback before VALID. This versioned amendment deliberately embeds no future plan ID, host tuple or C6 result."
+  },
+  "independentDisposition": "The native reviewer decides whether the complete evidence satisfies the preserved contract. The v4 FIX_FIRST receipt6111 remains durable and unchanged; this amendment does not close its findings by declaration."
+}

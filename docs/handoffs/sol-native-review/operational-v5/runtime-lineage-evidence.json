@@ -1,0 +1,435 @@
+{
+  "schema": "sol-runtime-lineage-evidence-v1",
+  "baseCommit": "cd9a06ce3aa7c568109cd57e5ce3b7ee39d47207",
+  "runtimeCommit": "c88a2cab724a337e0327987816639622d3ad3b04",
+  "runtimeTree": "02a6ed77341a59838c6014127f698944cca65c16",
+  "mergeBase": "cd9a06ce3aa7c568109cd57e5ce3b7ee39d47207",
+  "comparisonStatus": "ahead",
+  "aheadBy": 28,
+  "commitsCount": 28,
+  "completeChangedPathCount": 29,
+  "productionChangedPathCount": 9,
+  "comparisonURL": "https://api.github.com/repos/gustavomhss/hugr-orchestra/compare/cd9a06ce3aa7c568109cd57e5ce3b7ee39d47207...c88a2cab724a337e0327987816639622d3ad3b04",
+  "changedPaths": [
+    {
+      "path": ".github/actions/sol-native-checkpoint/action.yml",
+      "status": "added",
+      "currentGitBlob": "66c5949349cdc7ec653705b9645cab1b9192ee63",
+      "production": false
+    },
+    {
+      "path": ".github/workflows/sol-checkpoint-window.yml",
+      "status": "added",
+      "currentGitBlob": "c5da9dff93daf8f57a6c61bcc5f6798959ba2637",
+      "production": false
+    },
+    {
+      "path": ".github/workflows/sol-native-resume.yml",
+      "status": "added",
+      "currentGitBlob": "94857a55fc936381bcbc173ed41fb3f8e8904e97",
+      "production": false
+    },
+    {
+      "path": ".github/workflows/sol-native-v2-check.yml",
+      "status": "added",
+      "currentGitBlob": "457d062235676a52c213ba80643d4631758735ea",
+      "production": false
+    },
+    {
+      "path": ".github/workflows/sol-recovery-check.yml",
+      "status": "added",
+      "currentGitBlob": "3d9718c627067f998773d89d75989190c7d302b2",
+      "production": false
+    },
+    {
+      "path": ".github/workflows/sol-review-replay-check.yml",
+      "status": "added",
+      "currentGitBlob": "6343050d37350d26326d9894fd39d212d72e79a7",
+      "production": false
+    },
+    {
+      "path": "docs/handoffs/sol-native-review/recovery-contract.md",
+      "status": "added",
+      "currentGitBlob": "44d8f04885bfed98f3bb2a742f4340e565d44284",
+      "production": false
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/tools/review.ts",
+      "status": "modified",
+      "currentGitBlob": "e79ca3b87b6d6338d49932f2f9efb39c5018eb3e",
+      "production": true
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/review-fanout-support.ts",
+      "status": "modified",
+      "currentGitBlob": "b106064945cd3ab4324177829373bc46955ad2d4",
+      "production": true
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/review-fanout-verification.ts",
+      "status": "modified",
+      "currentGitBlob": "28a8c4826b2387b48afdbcd6c0ad34fd31eb263d",
+      "production": true
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/review-fanout.ts",
+      "status": "modified",
+      "currentGitBlob": "f7334b0eabca0c5d80bad7eb28bfbd0a006496e4",
+      "production": true
+    },
+    {
+      "path": "modules/maestro/coordination/test/lucy-governed-checks.test.ts",
+      "status": "modified",
+      "currentGitBlob": "3af697d5a281852c7ff826d5efd1fad0e2463055",
+      "production": false
+    },
+    {
+      "path": "modules/maestro/coordination/test/lucy-tools.test.ts",
+      "status": "modified",
+      "currentGitBlob": "bcaa2c5f416b965f8ba7561b87fdb67030a3917b",
+      "production": false
+    },
+    {
+      "path": "modules/maestro/coordination/test/review-samples.test.ts",
+      "status": "modified",
+      "currentGitBlob": "d83d3ba14ea2f7adc6b04f02c9bd283031df1c71",
+      "production": false
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-review-entry-resume.test.ts",
+      "status": "added",
+      "currentGitBlob": "5c8da2f1cb7a8be0e575cf04c5b5422b554ea484",
+      "production": false
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-review-fanout.test.ts",
+      "status": "modified",
+      "currentGitBlob": "ad9fbf32972033bc517f4f6701ed2fc70402cb84",
+      "production": false
+    },
+    {
+      "path": "packages/core/src/review-toolkit/probe.ts",
+      "status": "modified",
+      "currentGitBlob": "3fadc7f19746eca372dafe78942136b23e44f210",
+      "production": true
+    },
+    {
+      "path": "packages/core/src/review/tools.ts",
+      "status": "modified",
+      "currentGitBlob": "07664d79242c9c548f4e453a6114f43ba1865923",
+      "production": true
+    },
+    {
+      "path": "packages/core/src/session/runner/llm.ts",
+      "status": "modified",
+      "currentGitBlob": "19ae98d2a9d485153d5f1845a72d94cb2933b4b2",
+      "production": true
+    },
+    {
+      "path": "packages/core/src/session/scope.ts",
+      "status": "modified",
+      "currentGitBlob": "6e23779de4dcac1a32d126a8880703461be9684c",
+      "production": true
+    },
+    {
+      "path": "packages/core/test/session-runner-tool-registry.test.ts",
+      "status": "modified",
+      "currentGitBlob": "2add0a785699d354d0c85571a24a41a5ce0c0274",
+      "production": false
+    },
+    {
+      "path": "packages/core/test/session-scope.test.ts",
+      "status": "modified",
+      "currentGitBlob": "1a864c5159aa7479ae759b460a4f21819856a9cc",
+      "production": false
+    },
+    {
+      "path": "packages/llm/src/protocols/openai-responses.ts",
+      "status": "modified",
+      "currentGitBlob": "aa80a1f59fcf812814f9f966e6e3706e9f3a20cd",
+      "production": true
+    },
+    {
+      "path": "packages/llm/test/provider/openai-responses.test.ts",
+      "status": "modified",
+      "currentGitBlob": "5e3b262046ba3c810e3054d52e89ae12f4b2b13b",
+      "production": false
+    },
+    {
+      "path": "script/sol-native-checkpoint-watch.py",
+      "status": "added",
+      "currentGitBlob": "aef5cbf71a2e871bb6d28972a795eb3916afb62b",
+      "production": false
+    },
+    {
+      "path": "script/sol-native-checkpoint.py",
+      "status": "added",
+      "currentGitBlob": "43cbaa6bd29a0a6e4eca29c18e578d1ffb8cb1f3",
+      "production": false
+    },
+    {
+      "path": "script/test-sol-native-checkpoint-watch.py",
+      "status": "added",
+      "currentGitBlob": "a97e137f4042e823779618f2748e1c50a4282eb7",
+      "production": false
+    },
+    {
+      "path": "script/test-sol-native-checkpoint.py",
+      "status": "added",
+      "currentGitBlob": "f549d8d348c7f84f8d594ab7ad347227891cd01c",
+      "production": false
+    },
+    {
+      "path": "script/test-sol-native-host-control.py",
+      "status": "added",
+      "currentGitBlob": "a70b19b3f4984d8adf7999ffeab7e7a9ac46af0f",
+      "production": false
+    }
+  ],
+  "hostQualificationPathCount": 37,
+  "unchangedHostQualificationPaths": [
+    "packages/core/src/research-toolkit/probe/snapshot.ts",
+    "modules/maestro/coordination/src/v2/workflow/host.ts",
+    "packages/core/src/tool/task.ts",
+    "modules/maestro/coordination/src/v2/workflow/records.ts",
+    "modules/maestro/coordination/src/v2/workflow/settlement.ts",
+    "packages/core/src/review-toolkit/repo-ci.ts",
+    "modules/maestro/coordination/src/v2/workflow/index-identity.ts",
+    "packages/schema/src/maestro-event.ts",
+    "modules/maestro/coordination/test/v2-workflow-hosted-resume.test.ts",
+    "modules/maestro/coordination/src/v2/tools/approval.ts",
+    "modules/maestro/coordination/src/v2/workflow/git-authority.ts",
+    "modules/maestro/coordination/src/v2/workflow/native-job.ts",
+    "modules/maestro/coordination/test/v2-workflow-approval-hosted.test.ts",
+    "modules/maestro/coordination/test/v2-atlas-closure.test.ts",
+    "docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
+    "modules/maestro/coordination/test/fixture/verify-sol-atlas-closure.ts",
+    "modules/maestro/coordination/src/v2/tools/hosted-plan-proof.ts",
+    "modules/relay/src/gate/control.ts",
+    "modules/relay/test/arm-guarantees.test.ts",
+    "modules/maestro/coordination/test/lucy-governed-round.test.ts",
+    "modules/maestro/coordination/test/v2-workflow-native-job.test.ts",
+    "modules/relay/src/arm/round.ts",
+    "modules/maestro/coordination/test/fixture/verify-sol-materialization.ts",
+    "modules/maestro/coordination/test/v2-workflow-approval-authority.test.ts",
+    "modules/maestro/coordination/src/v2/workflow/receipt-custody.ts",
+    "modules/maestro/coordination/test/fixture/verify-sol-atlas-landing.ts",
+    "modules/maestro/coordination/test/fixture/verify-sol-materialization-case.sh",
+    "modules/maestro/coordination/test/fixture/verify-sol-materialization-raw-blobs.sh",
+    "modules/maestro/coordination/test/fixture/verify-sol-materialization-receipt-control.sh",
+    "modules/maestro/coordination/test/v2-workflow-catalog.test.ts",
+    "modules/maestro/coordination/test/v2-workflow-receipt-custody.test.ts",
+    "modules/maestro/coordination/src/v2/tools.ts",
+    "modules/maestro/coordination/src/v2/workflow/relay.ts",
+    "modules/relay/src/authoring/store.ts",
+    "packages/core/src/relay-workflow-binding.ts",
+    "modules/maestro/coordination/test/fixture/sol-published-version-authoring-raw.json"
+  ],
+  "changedHostQualificationPaths": [
+    "modules/maestro/coordination/src/v2/tools/review.ts"
+  ],
+  "dependencyFilesUnchanged": [
+    "package.json",
+    "bun.lock"
+  ],
+  "currentProductionTestedBlobMatches": [
+    {
+      "group": "responses",
+      "run": 46487167559,
+      "ref": "180d5d08c6f465a97afe3768560e8c399f3e2bd2",
+      "path": "packages/llm/src/protocols/openai-responses.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/180d5d08c6f465a97afe3768560e8c399f3e2bd2/packages/llm/src/protocols/openai-responses.ts",
+      "bytes": 41440,
+      "gitBlob": "aa80a1f59fcf812814f9f966e6e3706e9f3a20cd",
+      "sha256": "bf95920bd50283b60bf1a1faf0af78f54f61691e3b813bd87171d1b990152903",
+      "matchesCurrent": true,
+      "currentCommit": "c88a2cab724a337e0327987816639622d3ad3b04",
+      "currentGitBlob": "aa80a1f59fcf812814f9f966e6e3706e9f3a20cd",
+      "testResultAsRecordedInPullRequest": {
+        "pass": 62,
+        "fail": 0
+      },
+      "qualificationPR": 1778,
+      "qualificationPRURL": "https://github.com/gustavomhss/hugr-orchestra/pull/1778",
+      "executionURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46487167559"
+    },
+    {
+      "group": "scope",
+      "run": 46488590558,
+      "ref": "883ea5e77c01df14200a2fb92edbf76c2024161d",
+      "path": "packages/core/src/session/scope.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/883ea5e77c01df14200a2fb92edbf76c2024161d/packages/core/src/session/scope.ts",
+      "bytes": 4790,
+      "gitBlob": "6e23779de4dcac1a32d126a8880703461be9684c",
+      "sha256": "41cf829c92953f2b698a2c84b005c6b7f1094e4bc2a1b12361173983678ff085",
+      "matchesCurrent": true,
+      "currentCommit": "c88a2cab724a337e0327987816639622d3ad3b04",
+      "currentGitBlob": "6e23779de4dcac1a32d126a8880703461be9684c",
+      "testResultAsRecordedInPullRequest": {
+        "pass": 28,
+        "fail": 0
+      },
+      "qualificationPR": 1778,
+      "qualificationPRURL": "https://github.com/gustavomhss/hugr-orchestra/pull/1778",
+      "executionURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46488590558"
+    },
+    {
+      "group": "registry",
+      "run": 46488590558,
+      "ref": "883ea5e77c01df14200a2fb92edbf76c2024161d",
+      "path": "packages/core/src/session/runner/llm.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/883ea5e77c01df14200a2fb92edbf76c2024161d/packages/core/src/session/runner/llm.ts",
+      "bytes": 41613,
+      "gitBlob": "19ae98d2a9d485153d5f1845a72d94cb2933b4b2",
+      "sha256": "736fa266acbbd3612cb692ca07f90db07a5e1a98ebb3038aedd0f21d2348533a",
+      "matchesCurrent": true,
+      "currentCommit": "c88a2cab724a337e0327987816639622d3ad3b04",
+      "currentGitBlob": "19ae98d2a9d485153d5f1845a72d94cb2933b4b2",
+      "testResultAsRecordedInPullRequest": {
+        "pass": 28,
+        "fail": 0
+      },
+      "qualificationPR": 1778,
+      "qualificationPRURL": "https://github.com/gustavomhss/hugr-orchestra/pull/1778",
+      "executionURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46488590558"
+    },
+    {
+      "group": "fanoutSupport",
+      "run": 46488603029,
+      "ref": "184e905d1df0bcae5aa96e2c970580c0d34ce307",
+      "path": "modules/maestro/coordination/src/v2/workflow/review-fanout-support.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/184e905d1df0bcae5aa96e2c970580c0d34ce307/modules/maestro/coordination/src/v2/workflow/review-fanout-support.ts",
+      "bytes": 12883,
+      "gitBlob": "b106064945cd3ab4324177829373bc46955ad2d4",
+      "sha256": "c7b3fd023834c98a4f9cc1fd94926592ef39ea66723daae94d18e2d23766a24f",
+      "matchesCurrent": true,
+      "currentCommit": "c88a2cab724a337e0327987816639622d3ad3b04",
+      "currentGitBlob": "b106064945cd3ab4324177829373bc46955ad2d4",
+      "testResultAsRecordedInPullRequest": {
+        "pass": 18,
+        "fail": 0
+      },
+      "qualificationPR": 1778,
+      "qualificationPRURL": "https://github.com/gustavomhss/hugr-orchestra/pull/1778",
+      "executionURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46488603029"
+    },
+    {
+      "group": "probe",
+      "run": 46542390982,
+      "ref": "f39ea011e71d68fdfede1501abc730127cfa724f",
+      "path": "packages/core/src/review-toolkit/probe.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/f39ea011e71d68fdfede1501abc730127cfa724f/packages/core/src/review-toolkit/probe.ts",
+      "bytes": 15788,
+      "gitBlob": "3fadc7f19746eca372dafe78942136b23e44f210",
+      "sha256": "6e11044b2539cd00ec9d62164fd2b6a922629788d5b108918177eefe3b7ae73d",
+      "matchesCurrent": true,
+      "currentCommit": "c88a2cab724a337e0327987816639622d3ad3b04",
+      "currentGitBlob": "3fadc7f19746eca372dafe78942136b23e44f210",
+      "testResultAsRecordedInPullRequest": {
+        "pass": 15,
+        "fail": 0,
+        "skip": 1
+      },
+      "qualificationPR": 1785,
+      "qualificationPRURL": "https://github.com/gustavomhss/hugr-orchestra/pull/1785",
+      "executionURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46542390982"
+    },
+    {
+      "group": "reviewTools",
+      "run": 46542387021,
+      "ref": "3e5644231dcad392248cb832df1c326e8c2871a1",
+      "path": "packages/core/src/review/tools.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/3e5644231dcad392248cb832df1c326e8c2871a1/packages/core/src/review/tools.ts",
+      "bytes": 12130,
+      "gitBlob": "07664d79242c9c548f4e453a6114f43ba1865923",
+      "sha256": "b18426bbf2dfbc0a4f1893b572a1182efaa5fbd6baa77776e16f9d98f8218bff",
+      "matchesCurrent": true,
+      "currentCommit": "c88a2cab724a337e0327987816639622d3ad3b04",
+      "currentGitBlob": "07664d79242c9c548f4e453a6114f43ba1865923",
+      "testResultAsRecordedInPullRequest": {
+        "pass": 33,
+        "fail": 0
+      },
+      "qualificationPR": 1785,
+      "qualificationPRURL": "https://github.com/gustavomhss/hugr-orchestra/pull/1785",
+      "executionURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46542387021"
+    },
+    {
+      "group": "recorder",
+      "run": 46561862813,
+      "ref": "07fd52335a3e8af269ef8d3ba4430e8078b27b30",
+      "path": "modules/maestro/coordination/src/v2/tools/review.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/07fd52335a3e8af269ef8d3ba4430e8078b27b30/modules/maestro/coordination/src/v2/tools/review.ts",
+      "bytes": 56049,
+      "gitBlob": "e79ca3b87b6d6338d49932f2f9efb39c5018eb3e",
+      "sha256": "50a5f65564a798798a88f4ba6117eef3e3f343d7954069ed7eb435983e496c1a",
+      "matchesCurrent": true,
+      "currentCommit": "c88a2cab724a337e0327987816639622d3ad3b04",
+      "currentGitBlob": "e79ca3b87b6d6338d49932f2f9efb39c5018eb3e",
+      "testResultAsRecordedInPullRequest": {
+        "pass": 26,
+        "fail": 0,
+        "assertions": 470
+      },
+      "qualificationPR": 1787,
+      "qualificationPRURL": "https://github.com/gustavomhss/hugr-orchestra/pull/1787",
+      "executionURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46561862813"
+    },
+    {
+      "group": "fanoutVerification",
+      "run": 46561862813,
+      "ref": "07fd52335a3e8af269ef8d3ba4430e8078b27b30",
+      "path": "modules/maestro/coordination/src/v2/workflow/review-fanout-verification.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/07fd52335a3e8af269ef8d3ba4430e8078b27b30/modules/maestro/coordination/src/v2/workflow/review-fanout-verification.ts",
+      "bytes": 12315,
+      "gitBlob": "28a8c4826b2387b48afdbcd6c0ad34fd31eb263d",
+      "sha256": "ad384ed14fa67197f57faa38c425a9436e859bbb057bb46419544d17cd887bd9",
+      "matchesCurrent": true,
+      "currentCommit": "c88a2cab724a337e0327987816639622d3ad3b04",
+      "currentGitBlob": "28a8c4826b2387b48afdbcd6c0ad34fd31eb263d",
+      "testResultAsRecordedInPullRequest": {
+        "pass": 26,
+        "fail": 0,
+        "assertions": 470
+      },
+      "qualificationPR": 1787,
+      "qualificationPRURL": "https://github.com/gustavomhss/hugr-orchestra/pull/1787",
+      "executionURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46561862813"
+    },
+    {
+      "group": "fanout",
+      "run": 46561862813,
+      "ref": "07fd52335a3e8af269ef8d3ba4430e8078b27b30",
+      "path": "modules/maestro/coordination/src/v2/workflow/review-fanout.ts",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/07fd52335a3e8af269ef8d3ba4430e8078b27b30/modules/maestro/coordination/src/v2/workflow/review-fanout.ts",
+      "bytes": 47497,
+      "gitBlob": "f7334b0eabca0c5d80bad7eb28bfbd0a006496e4",
+      "sha256": "a2ecbcc14d73fc5c3cbf760b819f3c42ed107b6bc93a04de149c114d7632cfca",
+      "matchesCurrent": true,
+      "currentCommit": "c88a2cab724a337e0327987816639622d3ad3b04",
+      "currentGitBlob": "f7334b0eabca0c5d80bad7eb28bfbd0a006496e4",
+      "testResultAsRecordedInPullRequest": {
+        "pass": 26,
+        "fail": 0,
+        "assertions": 470
+      },
+      "qualificationPR": 1787,
+      "qualificationPRURL": "https://github.com/gustavomhss/hugr-orchestra/pull/1787",
+      "executionURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46561862813"
+    }
+  ],
+  "integratedSource": {
+    "source": "01ec98953091048f2a5fbdd80b39a3099c0c1cf5",
+    "sourceTree": "02a6ed77341a59838c6014127f698944cca65c16",
+    "merge": "c88a2cab724a337e0327987816639622d3ad3b04",
+    "mergeTree": "02a6ed77341a59838c6014127f698944cca65c16",
+    "testSnapshot": "07fd52335a3e8af269ef8d3ba4430e8078b27b30",
+    "testSnapshotDelta": [
+      ".ci-run.json"
+    ],
+    "run": 46561862813,
+    "job": 142351053443,
+    "result": "26 passed, 0 failed, 470 assertions",
+    "comparisonURL": "https://api.github.com/repos/gustavomhss/hugr-orchestra/compare/01ec98953091048f2a5fbdd80b39a3099c0c1cf5...07fd52335a3e8af269ef8d3ba4430e8078b27b30"
+  }
+}
