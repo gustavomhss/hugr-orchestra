@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "round": "R15",
+  "kind": "atlas-index-managed-node-candidate",
+  "createdAt": "2026-12-01T22:15:49.368Z",
+  "base": "e2a85b0816da1b590318cbec21417542fc31c592",
+  "status": "PREPARED_NOT_DISPATCHED",
+  "qualification": "NOT_CERTIFIED",
+  "reason": "R14 Bun --smol still reached 15,665,770,496 RSS bytes, with minimum host available memory of 117,268,480 bytes, before runner shutdown. Native preparation did not complete.",
+  "priorDiagnostic": "r14-memory-candidate.json",
+  "changes": [
+    {
+      "path": "packages/core/src/atlas.ts",
+      "purpose": "Run the existing npm-resolved TypeScript indexer with the product's pinned private Node runtime after existing host and measured-floor admission. Reuse verified runtime acquisition and cache. No user Node or PATH discovery."
+    }
+  ],
+  "runtime": {
+    "id": "node",
+    "version": "22.23.2",
+    "manifest": "packages/core/src/backend-toolkit/runtimes/node.ts",
+    "acquisition": "ToolkitRuntime.ensure",
+    "root": "BackendToolkit.Root",
+    "admission": [
+      "BackendToolkit.Target",
+      "BackendToolkit.Machine",
+      "BackendToolkitTarget.below"
+    ],
+    "targetScope": "Existing supported private runtime targets; only Linux is exercised by this campaign.",
+    "evidenceLimit": "receipt.runtime.node describes the Bun fixture, not the managed interpreter. Bind the interpreter to its verified pin and the diagnostic ledger executable."
+  },
+  "preserved": [
+    "Npm.which package acquisition and dependency resolution",
+    "SCIP TypeScript 0.4.0 and the same bin",
+    "all checkout files and compiler configuration",
+    "index plan arguments and existing infer-tsconfig rule",
+    "Python Bun execution and BUN_BE_BUN=1",
+    "native 10 minute process timeout and output bounds",
+    "25 minute fixture bound and 45 minute job maximum",
+    "normal benchmark spec and measurement callbacks",
+    "three repeats, one worker, zero retries",
+    "existing acceptance criteria and budgets"
+  ],
+  "risks": [
+    "This is a runtime substitution requiring a real native run, not an established memory fix.",
+    "Cold runtime acquisition uses the product's existing verified installer and cache; its admission or acquisition may fail explicitly.",
+    "The unchanged index timeout excludes package/runtime acquisition; fixture and job bounds remain unchanged.",
+    "Node's default heap and this corpus are not assumed to be compatible before measurement.",
+    "Earlier product qualification remains bound to its original sources and does not certify this Core delta."
+  ],
+  "independentReview": {
+    "status": "PASS_STATIC_ONLY",
+    "reviewer": "/root/atlas_acceptance",
+    "scope": "Core managed runtime integration; no test or performance approval",
+    "findingResolved": "Resolve the toolkit root to an absolute path before acquisition so the executable remains valid when the child cwd is the repository."
+  },
+  "sequence": [
+    "All three existing App/product/E2E type programs on GitHub Actions Linux",
+    "Existing opt-in native index diagnostic after types pass",
+    "Ordinary 306-sample benchmark only after successful native preparation"
+  ],
+  "types": {
+    "status": "NOT_DISPATCHED"
+  },
+  "diagnostic": {
+    "status": "NOT_DISPATCHED",
+    "benchmarkSamples": 0,
+    "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED"
+  },
+  "humanSessions": 0,
+  "staticValidation": {
+    "guards": {
+      "rules": 78,
+      "gates": 0,
+      "warnings": 13,
+      "errors": 0,
+      "note": "Two gzip diagnostic evidence archives account for binary-added warnings; previous dependency and timeout warnings are unchanged."
+    },
+    "localTestsExecuted": false
+  }
+}

@@ -23,7 +23,7 @@
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
   "criteriaAudit": "evidence/criteria-audit-r12.json",
-  "currentPublishedCandidate": "915147eca83465d7168913b249b9e9298235fc9b",
+  "currentPublishedCandidate": "e2a85b0816da1b590318cbec21417542fc31c592",
   "remainingWork": [
     {
       "kind": "experiment",
@@ -142,16 +142,14 @@
         "providerTerminalEvidence": "evidence/r12-debug-archive-recovery.json",
         "postCompletionArchiveReview": "evidence/r12-debug-postcompletion-archive-review.json"
       },
-      "nextAction": "Validate the R14 lower-memory TypeScript index candidate and bounded diagnostic summaries in Linux types CI, then run the existing native diagnostic. No corpus, deadlines, workflow or acceptance changes.",
-      "actionableBlock": "INDEXER_MEMORY_PRESSURE_R14_CANDIDATE_PREPARED",
+      "nextAction": "Qualify the managed-Node R15 candidate with all three type programs, then the unchanged opt-in native diagnostic. Run the unchanged ordinary benchmark only after successful native preparation.",
+      "actionableBlock": "R15_MANAGED_NODE_CANDIDATE_PREPARED_AFTER_R14_FAILURE",
       "nextDiagnostic": {
-        "round": "R14",
-        "status": "PREPARED_AWAITING_TYPES",
+        "round": "R15",
+        "status": "PREPARED_NOT_DISPATCHED",
         "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
-        "plan": "evidence/r14-memory-candidate.json",
-        "previousResult": "evidence/r13-qualification.json",
-        "source": null,
-        "runId": null,
+        "plan": "evidence/r15-managed-node-candidate.json",
+        "previousResult": "evidence/r14-memory-candidate.json",
         "wholeCheckoutProtocolChanged": false,
         "budgetChanged": false,
         "localTestsAllowed": false
@@ -163,13 +161,13 @@
       "status": "ZERO_SESSIONS",
       "completedSessions": 0,
       "requiredSessions": 5,
-      "technicalPreparation": "C05 requires a readable enumerated real knowledge projection; the tracked CI checkout has no projection.json. Candidate/catalog, actual ownership stimulus, screen-to-component navigation and collection environment binding remain pending. Index success alone does not fill these fields.",
+      "technicalPreparation": "C05 requires a readable enumerated real knowledge projection. Missing gitignored projection alone is not proof of unavailable data: native health replays tracked knowledge logs. This CI checkout has no knowledge log rows, so replay does not materialize a projection. Confirm C05 in a completed native receipt; bind a real evaluation store, ownership stimulus, screen-to-component navigation and collection environment for human sessions.",
       "operationalKit": "Existing UX-FIND.md and UX-FIND.sessions.template.json are complete; no duplicate kit or extra approval gate"
     }
   ],
-  "candidateKind": "Published product/test source including R11/R12 whole-checkout harness-only changes; later evidence-only commits do not change these source bytes.",
-  "currentSourceTree": "77a907289aa178c56d5bda48e105766db94467fc",
-  "technicalProfileStatus": "QUALIFIED",
+  "candidateKind": "Published R14 Core memory-mode candidate; R15 managed runtime candidate prepared for separate qualification.",
+  "currentSourceTree": "1705081308a784c99c4a9b3cd10a4a2ace28cac5",
+  "technicalProfileStatus": "PREVIOUS_SCOPES_QUALIFIED_R14_TYPES_PASS_NATIVE_FAILED_R15_PREPARED",
   "currentQualification": "evidence/r12-qualification.json",
   "completedWork": [
     {
@@ -211,10 +209,20 @@
       "passed": 1,
       "failed": 0,
       "filteredOut": 2
+    },
+    {
+      "item": "R14 complete App/product/E2E type programs",
+      "status": "PASS_SEPARATELY_EXECUTED",
+      "evidence": "evidence/r14-memory-candidate.json",
+      "runId": 46755020284,
+      "jobId": 143028123924,
+      "passed": 3,
+      "failed": 0
     }
   ],
-  "technicalProfileScope": "Previously qualified scopes remain attributed to their original sources. The R14 Core memory-mode change awaits types and native execution; no whole-checkout or human acceptance.",
-  "updatedAt": "2026-12-01T21:58:48.690Z",
-  "currentCandidateStatus": "R14_MEMORY_CANDIDATE_NOT_QUALIFIED",
-  "latestDiagnostic": "evidence/r13-qualification.json"
+  "technicalProfileScope": "Previously qualified scopes remain attributed to their original sources. R14 passed all three type programs but its native diagnostic failed. R15 is not yet qualified; no whole-checkout or human acceptance.",
+  "updatedAt": "2026-12-01T22:15:49.647Z",
+  "currentCandidateStatus": "R14_NATIVE_FAILED_R15_PREPARED_NOT_DISPATCHED",
+  "latestDiagnostic": "evidence/r14-memory-candidate.json",
+  "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b"
 }

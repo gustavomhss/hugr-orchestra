@@ -21,9 +21,9 @@ Select an object to read its purpose, ownership, facts and sources. The relation
 
 See [Explore with Atlas 2](atlas-exploration.md) for navigation and [Atlas impact](atlas-impact.md) for blast radius and comparisons.
 
-### Indexing large TypeScript repositories
+### Indexing TypeScript repositories
 
-Atlas runs its pinned TypeScript indexer with Orchestra's bundled Bun in lower-memory mode (`--smol`). This collects unused memory more often and can take longer; it is not a memory limit. The repository's configuration and indexing scope remain unchanged, and Node does not need to be installed separately.
+Atlas runs its pinned TypeScript indexer with a private Node runtime managed by Orchestra. Orchestra downloads and verifies that runtime on first use, then reuses the cached installation; you do not need to install Node separately. Indexing reports if the host is unsupported or the runtime cannot be prepared. The indexer follows the repository's configuration and has ten minutes to finish once started. Python indexing uses Orchestra's bundled Bun.
 
 ## Versioned by git
 

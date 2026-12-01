@@ -4,7 +4,7 @@
   "kind": "atlas-index-memory-candidate",
   "createdAt": "2026-12-01T21:58:48.689Z",
   "base": "f350f28e222757916ffd699db8eb52c6c82f6148",
-  "status": "PREPARED_AWAITING_TYPES_AND_NATIVE_DIAGNOSTIC",
+  "status": "COMPLETED_FAILURE_NOT_CERTIFIED",
   "qualification": "NOT_CERTIFIED",
   "reason": "R13 attributed up to 15,509,262,336 RSS bytes to the native TypeScript indexer while host available memory fell to 176,746,496 bytes before runner shutdown.",
   "priorDiagnostic": "r13-qualification.json",
@@ -47,5 +47,106 @@
     "Existing opt-in native index diagnostic after types pass",
     "Ordinary 306-sample benchmark only after successful native preparation"
   ],
-  "humanSessions": 0
+  "humanSessions": 0,
+  "source": "e2a85b0816da1b590318cbec21417542fc31c592",
+  "sourceTree": "1705081308a784c99c4a9b3cd10a4a2ace28cac5",
+  "types": {
+    "status": "PASS",
+    "snapshot": "75c09f90f41c999cff76c9fe9bbe022e398865a1",
+    "runId": 46755020284,
+    "jobId": 143028123924,
+    "passed": 3,
+    "failed": 0,
+    "programs": [
+      "actual app and every Lean browser test",
+      "combined Schema/Core/Client/Server/app/session-ui/ui",
+      "app E2E"
+    ],
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46755020284"
+  },
+  "diagnostic": {
+    "status": "COMPLETED_FAILURE",
+    "snapshot": "340b4c112b065a96628f0d4da3b22993ab7d4034",
+    "snapshotTree": "ff43a73748c0476de27ca0bc89c30fd7af550809",
+    "runId": 46755850732,
+    "jobId": 143031062426,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46755850732",
+    "conclusion": "failure",
+    "updatedAt": "2026-12-01T22:10:34Z",
+    "changedPathsFromSource": [
+      ".ci-run.json"
+    ],
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-index-diagnostic.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    },
+    "benchmarkSamples": 0,
+    "qualifiedBenchmarkRepeats": 0,
+    "artifactCount": 0,
+    "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+    "result": {
+      "observations": 85,
+      "parsedProgressEvents": 600,
+      "indexProcessPid": 4312,
+      "fixturePid": 4200,
+      "indexProcessStart": "2026-12-01T22:07:28.241Z",
+      "lastObservation": "2026-12-01T22:10:17.056Z",
+      "indexProcessMaxRssBytes": 15665770496,
+      "minimumHostAvailableBytes": 117268480,
+      "lastCgroupCurrentBytes": 16117051392,
+      "lastCgroupMaximum": "max",
+      "observedHostAndCgroupOomKills": 0,
+      "terminalSignal": "SIGTERM",
+      "terminalExitCode": 143,
+      "runnerMessage": "The runner has received a shutdown signal.",
+      "interpretation": "Bun --smol did not complete native preparation. Severe host memory pressure and high indexer RSS were observed again. Neither the sender of SIGTERM nor an OOM kill nor the causal chain for earlier runs is established.",
+      "nativeCompletion": false,
+      "storePreservationVerified": false,
+      "indexProcessReadings": 84,
+      "cgroupMaxObservedCurrentBytes": 16119279616
+    },
+    "terminalEvidence": [
+      "2026-12-01T22:10:18.2180165Z error: script \"test:e2e:local\" was terminated by signal SIGTERM (Polite quit request)",
+      "2026-12-01T22:10:18.3065752Z ##[error]Process completed with exit code 143.",
+      "2026-12-01T22:10:18.3071398Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled."
+    ],
+    "observationArchive": {
+      "file": "r14-resource-observations.json.gz",
+      "bytes": 20124,
+      "sha256": "20f2d54f04877a2be6f104c4259c8e96608ab1b814e6e590d054974db6971f02",
+      "rawBytes": 766576,
+      "rawSha256": "178e044cd9e7e3e1d5b8f391ffbab9fa0bb298482d4c3febacf0cdf0c69868f3",
+      "format": "gzip JSON; exact parsed structured diagnostic payloads and terminal log lines; not the complete job log"
+    },
+    "liveSummaries": {
+      "count": 509,
+      "maxObservedCharacters": 564,
+      "divergencesFromCompleteObservations": 0
+    }
+  },
+  "staticValidation": {
+    "guards": {
+      "rules": 78,
+      "gates": 0,
+      "warnings": 11,
+      "errors": 0
+    },
+    "localTestsExecuted": false
+  },
+  "nextCandidate": "r15-managed-node-candidate.json",
+  "independentDiagnosticReview": {
+    "reviewer": "/root/atlas_diagnostic_review",
+    "decision": "OBSERVATIONS_CONFIRMED_CAUSE_UNPROVEN",
+    "scope": "Complete retained log, resource observations, terminal lines and diagnostic summary fidelity"
+  }
 }

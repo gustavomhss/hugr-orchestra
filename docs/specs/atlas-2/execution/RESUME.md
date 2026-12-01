@@ -4,11 +4,12 @@
 
 A autorização explícita do usuário (**“autorizo sim”**) foi aplicada. A continuação
 está publicada na [PR #1784](https://github.com/gustavomhss/hugr-orchestra/pull/1784),
-em `atlas-foundation`, preservando os avanços concorrentes. A fonte atual de
-produto/teste é `915147eca83465d7168913b249b9e9298235fc9b` (árvore `77a907289aa178c56d5bda48e105766db94467fc`).
-Os commits posteriores que apenas registram evidências não alteram esses bytes.
-A qualificação técnica do perfil declarado permanece válida por identidade das fontes.
-R11/R12 alteram somente o harness do experimento com checkout completo. A campanha
+em `atlas-foundation`, preservando os avanços concorrentes. A fonte anterior
+qualificada de produto/teste é `915147eca83465d7168913b249b9e9298235fc9b`
+(árvore `77a907289aa178c56d5bda48e105766db94467fc`). As provas do perfil declarado
+permanecem atribuídas a essa fonte e aos escopos cuja identidade foi conferida.
+R11/R12 alteraram somente o harness; R14/R15 também alteram a execução do indexador
+no Core e exigem qualificação própria. A campanha
 continua **IN_PROGRESS**, sem aceite global. A tentativa 2 de R12 terminou
 cancelada, com timeout final confirmado pelo provedor. O ZIP original anexado
 foi inspecionado: é válido, mas vazio. O novo anexo pós-conclusão também foi
@@ -26,12 +27,30 @@ o runner informou shutdown e o passo terminou com SIGTERM/143. Os contadores de
 OOM permaneciam zero; o emissor do sinal e a causa das tentativas antigas não
 foram identificados. [Resultado e observações preservadas](evidence/r13-qualification.json).
 
-O candidato **R14** acrescenta `--smol` apenas ao Bun que executa o indexador
+O candidato **R14** testou `--smol` apenas no Bun que executa o indexador
 TypeScript, mantendo versão, corpus, argumentos e limites. A instrumentação
 conserva as linhas completas e acrescenta resumos curtos para o log ao vivo.
-A revisão independente estática passou; tipos e ensaio real ainda são necessários.
-O modo não é teto de RSS nem correção comprovada.
-[Plano do candidato](evidence/r14-memory-candidate.json).
+A revisão independente estática passou e os **três programas de tipos passaram**
+no [run 46755020284](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46755020284).
+O diagnóstico nativo terminou **FAILURE / NOT_CERTIFIED** no
+[run 46755850732](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46755850732),
+snapshot `340b4c112b065a96628f0d4da3b22993ab7d4034`, fonte
+`e2a85b0816da1b590318cbec21417542fc31c592`.
+As 85 observações registram pico de RSS do indexador de **15.665.770.496 bytes**
+e memória disponível mínima de **117.268.480 bytes**, seguidos de SIGTERM/143 e
+shutdown do runner. Os contadores OOM permaneceram zero até a última leitura.
+O modo não resolveu a preparação; não houve índice concluído, recibo de limpeza
+ou amostras. O emissor do sinal continua não identificado.
+[Resultado e arquivo das observações](evidence/r14-memory-candidate.json).
+
+O candidato **R15** reutiliza apenas o **Node privado gerenciado pelo produto**
+para executar o mesmo binário SCIP TypeScript resolvido pelo `Npm.which` atual.
+A admissão de plataforma/piso, pin, verificação e cache já existentes são
+reutilizados; não há dependência de Node instalado pelo usuário. Python, versão,
+corpus, argumentos, orçamento do processo e medição permanecem iguais.
+Estado **PREPARED_NOT_DISPATCHED**: revisão estática, três programas de tipos e
+diagnóstico nativo devem preceder qualquer alegação de correção ou benchmark.
+[Plano do candidato](evidence/r15-managed-node-candidate.json).
 
 ### O que foi implementado
 
@@ -131,7 +150,7 @@ cleanup já recuperado. O contexto `needs.test.result = cancelled` informa apena
 estado, sem causa. **Não há logs do benchmark `142783736996` nesse arquivo.**
 O acesso ao novo anexo está resolvido; não há outro arquivo solicitado ao usuário.
 
-### Diagnóstico R13 concluído e candidato R14
+### Diagnósticos R13/R14 concluídos e candidato R15
 
 O harness recebe observação opt-in no novo `atlas-index-diagnostic.spec.ts`,
 selecionado pelo config de performance existente. O estado é
@@ -143,8 +162,10 @@ quais eram os estados de memória do processo/cgroup durante a indexação; quai
 observações de EOF, saída, SIGTERM ou SIGINT foram retidas. A execução prevista é
 **E2E types primeiro, depois o diagnóstico**, ambos no **GitHub Actions/Linux**.
 Esse diagnóstico não gera aceite do benchmark nem altera seu protocolo congelado.
-O checkout versionado não contém `.atlas/projection.json` nem `.atlas/staging.json`;
-portanto uma indexação bem-sucedida, sozinha, não comprova zero fatos de C05.
+O checkout versionado não contém logs de conhecimento. A ausência de uma projeção
+ignorada pelo Git, sozinha, não seria impedimento: `health()` faz replay nativo dos
+logs. Porém, sem linhas de conhecimento, esse replay não persiste uma projeção.
+Portanto uma indexação bem-sucedida, sozinha, não comprova zero fatos de C05.
 A preparação humana ainda precisa da projeção real enumerada, captura real de
 ownership, percurso até o componente e vínculo ao ambiente usado pelas pessoas.
 
@@ -194,8 +215,9 @@ continuam faltando as cinco sessões reais, com `sessions: []` até a coleta.
   inspecionado; o novo anexo foi inspecionado e contém somente o cleanup. O
   diagnóstico opt-in R13 terminou com pressão de memória observada no indexador,
   seguida de shutdown do runner/SIGTERM. Seu log foi recuperado; não houve amostras
-  ou prova de limpeza. O candidato R14 ainda precisa de execução e não substitui
-  as falhas anteriores.
+  ou prova de limpeza. R14 passou nos três programas de tipos, mas o ensaio com
+  `--smol` também terminou com pressão de memória e shutdown, sem conclusão nativa.
+  Os resultados anteriores permanecem; R15 requer validação independente.
 - **UX-FIND:** **zero sessões humanas**. Permanecem cinco pessoas e duas tarefas,
   com ao menos 4/5 sucessos por tarefa em até 240 s sem orientação. O requisito
   técnico de corpus/C05 também continua aberto.
