@@ -3,7 +3,7 @@ name: SOL native review recovery host
 # This host restores a real private checkpoint. It never submits a prompt or approves a plan.
 on:
   push:
-    branches: [sol-native-v2]
+    branches: [sol-native-v3]
     paths: [.github/workflows/sol-native-resume.yml]
 
 permissions:
@@ -15,12 +15,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  host-control:
+    name: Verify the bound native host controller
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify real failure bindings and refusal cases
+        run: python3 script/test-sol-native-host-control.py -v
+
   campaign:
+    needs: host-control
     if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss' && contains(github.event.head_commit.message, '[start-native-host]')
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     env:
-      SOL_RUNTIME_SHA: e9d219419d745205bef214d3e8de6f454dcfa434
+      SOL_RUNTIME_SHA: 12c48635cc18a858e9253b3471dd66a111e84a06
       SOL_CHECKPOINT_REVISION: d32765ac6e1884554709de78fe5308ae236ae257
       SOL_CASE_SHA: 3c199f8ba92a808da542b387ef869dacf73cf9a2
       SOL_BASE_SHA: a20cdb9e3cdb60c1dba51cd525b1666c59d27a07
@@ -30,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: e9d219419d745205bef214d3e8de6f454dcfa434
+          ref: 12c48635cc18a858e9253b3471dd66a111e84a06
           fetch-depth: 0
           persist-credentials: false
 
@@ -62,12 +74,12 @@ jobs:
           SESSION = "ses_ddcdd167effe1eV28PIu3oGtEJ"
           PROJECT = "6d2de99a197af9c167f4291bc31321b4dd341c0c"
           CARD = "a61ec8b58049064be766ab3152c5c4abb346e20d46caa06d02825ba5932f58ac"
-          RUNTIME = "e9d219419d745205bef214d3e8de6f454dcfa434"
+          RUNTIME = "12c48635cc18a858e9253b3471dd66a111e84a06"
           CASE = "3c199f8ba92a808da542b387ef869dacf73cf9a2"
-          # Exact paired DB bytes from terminal checkpoint dc3d6e39e2994750a406b1858cc99eac (host 46517430412).
+          # Exact paired DB bytes from terminal checkpoint 96d76541ae3346c69d6aa68c6ccb6fbb (host 46528536072).
           # No native records are recreated.
-          CHECKPOINT = "cd862bc15aa26d2f787451192ce5277166f4102a40417c0264b8399fc2967c59"
-          RESTORED_SEQUENCE = 5864
+          CHECKPOINT = "8bb31f3c0790d6c2bf7ff42f5b6e0d18d4d0de9f99a3d92c3b2f8b6d5231dd83"
+          RESTORED_SEQUENCE = 5949
           
           
           def require(condition, message):
@@ -108,7 +120,7 @@ jobs:
           def restore(root):
               operator = root / "operator"
               checkpoint = regular(root / "checkpoint.zip")
-              require(checkpoint.stat().st_size == 195092110, "Checkpoint length does not match the recovered source.")
+              require(checkpoint.stat().st_size == 202286908, "Checkpoint length does not match the recovered source.")
               digest = hashlib.sha256()
               with checkpoint.open("rb") as stream:
                   for block in iter(lambda: stream.read(1024 * 1024), b""):
@@ -173,13 +185,13 @@ jobs:
                           os.fsync(output.fileno())
               with readonly(destinations["orchestra.sqlite"]) as db:
                   require(list(db.execute("PRAGMA quick_check")) == [("ok",)], "Native database quick_check failed.")
-                  require(db.execute("SELECT count(*) FROM credential").fetchone()[0] == 2
+                  require(db.execute("SELECT count(*) FROM credential").fetchone()[0] == 3
                           and db.execute("SELECT count(*) FROM credential WHERE value IS NOT ?", ("{}",)).fetchone()[0] == 0,
                           "Recovered credential identity must be preserved with its value redacted.")
                   require(db.execute("SELECT project_id, directory FROM session WHERE id = ?", (SESSION,)).fetchone() == (PROJECT, os.environ["GITHUB_WORKSPACE"]), "Recovered Session placement differs from the signed case placement.")
-                  require(db.execute("SELECT max(seq) FROM event WHERE aggregate_id = ?", (SESSION,)).fetchone()[0] == 5864,
-                          "Recovered Session does not end at sequence 5864.")
-                  require(db.execute("SELECT seq FROM event_sequence WHERE aggregate_id = ?", (SESSION,)).fetchone() == (5864,),
+                  require(db.execute("SELECT max(seq) FROM event WHERE aggregate_id = ?", (SESSION,)).fetchone()[0] == 5949,
+                          "Recovered Session does not end at sequence 5949.")
+                  require(db.execute("SELECT seq FROM event_sequence WHERE aggregate_id = ?", (SESSION,)).fetchone() == (5949,),
                           "Recovered Session sequence projection differs from its history.")
               with readonly(destinations["authoring.sqlite3"]) as db:
                   require(list(db.execute("PRAGMA quick_check")) == [("ok",)], "Relay database quick_check failed.")
@@ -319,7 +331,7 @@ jobs:
                       require(presented.get("methodVersion") == "owner-execution-sol-native-scope-v1"
                               and presented.get("contextHash") == valid.get("contextHash"), "Presentation is not bound to the agreed current context.")
                       approved = False
-                      for payload, in db.execute("SELECT data FROM event WHERE aggregate_id = ? AND type LIKE 'maestro.review.received.%' AND seq > 5864 AND seq < ? ORDER BY seq", (SESSION, sequence)):
+                      for payload, in db.execute("SELECT data FROM event WHERE aggregate_id = ? AND type LIKE 'maestro.review.received.%' AND seq > 5949 AND seq < ? ORDER BY seq", (SESSION, sequence)):
                           review = json.loads(payload)
                           if review.get("validationRecordID") == binding["validationRecordID"] and review.get("workCardHash") == binding["workCardHash"]:
                               approved = review.get("verdict") == "APPROVE"
@@ -353,68 +365,6 @@ jobs:
               print("Native host control failed; private inputs or native evidence require operator inspection.", file=sys.stderr)
               sys.exit(1)
           PYTHON
-
-      - name: Start owner-key SSH attachment
-        shell: bash
-        run: |
-          set -euo pipefail
-          umask 077
-          root="$RUNNER_TEMP/sol-native-recovery"
-          probe="$root/ssh"
-          curl -fsSL --retry 2 -o "$probe/cloudflared" https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-linux-amd64
-          (cd "$probe" && echo '56f13335143ec0e22772963290683a84a04114a35ec64cbc794a4d39ff9bb8cf  cloudflared' | sha256sum -c -)
-          chmod 700 "$probe/cloudflared"
-          printf '%s\n' 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDU+CAIqds9gkCXziD6G/5WKWZOFNBQewpo/hDbj/t7B' > "$probe/authorized_keys"
-          ssh-keygen -lf "$probe/authorized_keys" | grep -F 'SHA256:grBP7UAeYUlzeyv9oe6TDk1OMADK0QrMOVfaIm9Zbwo'
-          ssh-keygen -q -t ed25519 -N '' -f "$probe/host"
-          cat > "$probe/sshd_config" <<CONFIG
-          Port 22231
-          ListenAddress 127.0.0.1
-          HostKey $probe/host
-          PidFile $probe/sshd.pid
-          AuthorizedKeysFile $probe/authorized_keys
-          AuthenticationMethods publickey
-          PasswordAuthentication no
-          KbdInteractiveAuthentication no
-          PermitRootLogin no
-          AllowUsers $(id -un)
-          AllowTcpForwarding local
-          PermitOpen 127.0.0.1:1456
-          AllowStreamLocalForwarding no
-          AllowAgentForwarding no
-          X11Forwarding no
-          PermitTunnel no
-          PermitUserRC no
-          UsePAM yes
-          Subsystem sftp internal-sftp
-          CONFIG
-          sudo install -d -m 755 /run/sshd
-          sudo /usr/sbin/sshd -t -f "$probe/sshd_config"
-          sudo /usr/sbin/sshd -f "$probe/sshd_config"
-          nohup "$probe/cloudflared" tunnel --no-autoupdate --protocol http2 --url ssh://127.0.0.1:22231 > "$probe/tunnel.log" 2>&1 < /dev/null &
-          echo "$!" > "$probe/tunnel.pid"
-          host=''
-          for _ in $(seq 1 30); do
-            host=$(grep -Eo '[a-z0-9-]+\.trycloudflare\.com' "$probe/tunnel.log" | head -1 || true)
-            if [[ -n "$host" ]]; then break; fi
-            sleep 1
-          done
-          [[ -n "$host" ]] || { echo 'Owner-key attachment did not become ready.' >&2; exit 1; }
-          printf '%s ' "$host" > "$probe/route/known_hosts"
-          cat "$probe/host.pub" >> "$probe/route/known_hosts"
-          printf '%s\n' "$host" > "$probe/route/hostname"
-          id -un > "$probe/route/username"
-          printf '%s\n' "$SOL_RUNTIME_SHA" > "$probe/route/runtime-revision"
-          printf '%s\n' "$SOL_CASE_SHA" > "$probe/route/case-revision"
-          printf '%s\n' "$GITHUB_WORKSPACE" > "$probe/route/work-directory"
-          printf '%s\n' "$root" > "$probe/route/recovery-directory"
-
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: sol-native-resume-route-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/sol-native-recovery/ssh/route/
-          retention-days: 1
-          if-no-files-found: error
 
       - uses: ./.github/actions/setup-bun
         with:
@@ -479,6 +429,188 @@ jobs:
           test "$(git -C "$root/runtime" rev-parse HEAD)" = "$SOL_RUNTIME_SHA"
           test -z "$(git status --porcelain --untracked-files=all)"
           test -z "$(git -C "$root/runtime" status --porcelain --untracked-files=all)"
+
+      - name: Prepare and verify the native review analyzers
+        id: analyzers
+        shell: bash
+        env:
+          ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/sol-native-recovery"
+          export XDG_CONFIG_HOME="$root/config" XDG_DATA_HOME="$root/data" XDG_STATE_HOME="$root/state" XDG_CACHE_HOME="$root/cache"
+          export ORCHESTRA_INHERIT_CREDENTIALS=0
+          export SOL_ANALYZER_PREFLIGHT="$root/operator/review-analyzer-preflight.json"
+          cat > "$root/operator/prepare-review-analyzers.ts" <<'TYPESCRIPT'
+          // Proposed next-host preparation only. This file was not executed by its author.
+          // Execute with `bun -e "$(cat "$root/operator/prepare-review-analyzers.ts")"`
+          // from the qualified runtime's packages/core directory, after exporting the server's exact XDG paths.
+          import assert from "node:assert/strict"
+          import path from "node:path"
+          import { createHash } from "node:crypto"
+          import { readFile } from "node:fs/promises"
+          import { Effect } from "effect"
+          import { ChildProcess } from "effect/unstable/process"
+          import { LayerNode } from "./src/effect/layer-node.ts"
+          import { AppProcess } from "./src/process.ts"
+          import { BackendToolkit } from "./src/backend-toolkit/index.ts"
+          import { ReviewPackAstGrep } from "./src/review-toolkit/packs/ast-grep.ts"
+          import { ReviewPackGitleaks } from "./src/review-toolkit/packs/gitleaks.ts"
+
+          assert.equal(process.platform, "linux")
+          assert.equal(process.arch, "x64")
+          assert.ok(process.env.XDG_CACHE_HOME, "Export the exact runtime XDG_CACHE_HOME first")
+          assert.ok(process.env.SOL_ANALYZER_PREFLIGHT && path.isAbsolute(process.env.SOL_ANALYZER_PREFLIGHT), "Provide an absolute private preflight output path")
+          const expectedRoot = path.join(process.env.XDG_CACHE_HOME!, "orchestra", "backend-toolkit")
+          assert.equal(await Effect.runPromise(BackendToolkit.Root), expectedRoot, "Toolkit root differs from the server cache")
+          assert.equal(ReviewPackAstGrep.manifest.version, "0.45.3")
+          assert.equal(ReviewPackGitleaks.manifest.version, "8.30.1")
+
+          const packs = [
+            { id: "ast-grep", pack: ReviewPackAstGrep, version: "0.45.3", args: ["--version"] },
+            { id: "gitleaks", pack: ReviewPackGitleaks, version: "8.30.1", args: ["version"] },
+          ] as const
+
+          // This host-owned setup may acquire pinned artifacts. The review itself remains
+          // network-free and never installs tools. No native policy or unavailable waiver changes.
+          await Effect.runPromise(Effect.forEach(packs, ({ id }) => BackendToolkit.ensure(id), { concurrency: 2 }))
+
+          const evidence = []
+          for (const { id, pack, version, args } of packs) {
+            const states = await Effect.runPromise(BackendToolkit.status(id))
+            assert.equal(states.length, 1)
+            const state = states[0]
+            assert.equal(state.status, "ready", `${id}: ${JSON.stringify(state)}`)
+            if (state.status !== "ready") throw new Error(`${id} is not ready`)
+            assert.equal(state.version, version)
+            assert.equal(state.target, "linux-x64")
+            assert.equal(state.directory, path.join(expectedRoot, "engines", id, `${version}-linux-x64`))
+            assert.equal(state.executable, path.join(state.directory, id))
+            const located = await Effect.runPromise(pack.locate())
+            assert.ok("executable" in located, `${id}: native review locate() refused`)
+            if (!("executable" in located)) throw new Error(`${id}: ${located.absent}`)
+            assert.equal(located.executable, state.executable)
+            const output = await Effect.runPromise(Effect.gen(function* () {
+              const processes = yield* AppProcess.Service
+              const result = yield* processes.run(ChildProcess.make(state.executable, [...args]), { timeout: "10 seconds" }).pipe(
+                Effect.flatMap(AppProcess.requireSuccess),
+              )
+              return result.stdout.toString().trim()
+            }).pipe(Effect.provide(LayerNode.compile(LayerNode.group([AppProcess.node])))))
+            assert.ok(output.split(/\s+/).some((token) => token === version || token === `v${version}`), `${id}: unexpected version output`)
+            evidence.push({
+              id, version, target: state.target, status: state.status,
+              directory: state.directory, executable: state.executable,
+              executableSHA256: createHash("sha256").update(await readFile(state.executable)).digest("hex"),
+              nativeLocateMatches: true, versionOutput: output,
+              artifact: pack.manifest.targets["linux-x64"].artifact,
+            })
+          }
+          const report = { schema: "sol-review-analyzer-preflight-v1", runtimeRevision: process.env.SOL_RUNTIME_SHA, toolkitRoot: expectedRoot, evidence }
+          await Bun.write(process.env.SOL_ANALYZER_PREFLIGHT!, JSON.stringify(report) + "\n")
+          console.log(JSON.stringify(report))
+          TYPESCRIPT
+          cd "$root/runtime/packages/core"
+          if bun -e "$(cat "$root/operator/prepare-review-analyzers.ts")" > "$root/operator/review-analyzer-preflight.log" 2>&1; then
+            test -s "$root/operator/review-analyzer-preflight.json" || {
+              cat "$root/operator/review-analyzer-preflight.log" >&2
+              echo 'Analyzer preflight did not produce its verified readback.' >&2
+              exit 1
+            }
+          else
+            cat "$root/operator/review-analyzer-preflight.log" >&2
+            exit 1
+          fi
+          # The actual review locators have passed before any provider turn is admitted.
+
+      - name: Preserve native analyzer preparation evidence
+        if: always() && steps.analyzers.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-native-analyzer-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/sol-native-recovery/operator/review-analyzer-preflight.log
+            ${{ runner.temp }}/sol-native-recovery/operator/review-analyzer-preflight.json
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Start owner-key SSH attachment
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/sol-native-recovery"
+          probe="$root/ssh"
+          curl -fsSL --retry 2 -o "$probe/cloudflared" https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-linux-amd64
+          (cd "$probe" && echo '56f13335143ec0e22772963290683a84a04114a35ec64cbc794a4d39ff9bb8cf  cloudflared' | sha256sum -c -)
+          chmod 700 "$probe/cloudflared"
+          printf '%s\n' 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDU+CAIqds9gkCXziD6G/5WKWZOFNBQewpo/hDbj/t7B' > "$probe/authorized_keys"
+          ssh-keygen -lf "$probe/authorized_keys" | grep -F 'SHA256:grBP7UAeYUlzeyv9oe6TDk1OMADK0QrMOVfaIm9Zbwo'
+          ssh-keygen -q -t ed25519 -N '' -f "$probe/host"
+          cat > "$probe/sshd_config" <<CONFIG
+          Port 22231
+          ListenAddress 127.0.0.1
+          HostKey $probe/host
+          PidFile $probe/sshd.pid
+          AuthorizedKeysFile $probe/authorized_keys
+          AuthenticationMethods publickey
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+          PermitRootLogin no
+          AllowUsers $(id -un)
+          AllowTcpForwarding local
+          PermitOpen 127.0.0.1:1456
+          AllowStreamLocalForwarding no
+          AllowAgentForwarding no
+          X11Forwarding no
+          PermitTunnel no
+          PermitUserRC no
+          UsePAM yes
+          Subsystem sftp internal-sftp
+          CONFIG
+          sudo install -d -m 755 /run/sshd
+          sudo /usr/sbin/sshd -t -f "$probe/sshd_config"
+          sudo /usr/sbin/sshd -f "$probe/sshd_config"
+          host=''
+          for route_attempt in 1 2 3; do
+            nohup "$probe/cloudflared" tunnel --no-autoupdate --protocol http2 --url ssh://127.0.0.1:22231 > "$probe/tunnel.log" 2>&1 < /dev/null &
+            route_pid=$!
+            printf '%s\n' "$route_pid" > "$probe/tunnel.pid"
+            for _ in $(seq 1 90); do
+              host=$(grep -Eo '[a-z0-9-]+\.trycloudflare\.com' "$probe/tunnel.log" | head -1 || true)
+              if [[ -n "$host" ]]; then break; fi
+              kill -0 "$route_pid" 2>/dev/null || break
+              sleep 1
+            done
+            if [[ -n "$host" ]]; then break; fi
+            if kill -0 "$route_pid" 2>/dev/null; then kill "$route_pid" 2>/dev/null || true; fi
+            wait "$route_pid" 2>/dev/null || true
+            cp "$probe/tunnel.log" "$probe/tunnel-attempt-$route_attempt.log"
+            tail -60 "$probe/tunnel.log" >&2
+            if [[ "$route_attempt" == 3 ]] || ! grep -Fq 'status 429' "$probe/tunnel.log"; then
+              echo 'Owner-key attachment did not become ready within its bounded startup attempts.' >&2
+              exit 1
+            fi
+            echo 'Quick tunnel provisioning was rate limited; waiting 120 seconds before the next bounded attempt.' >&2
+            sleep 120
+          done
+          [[ -n "$host" ]]
+          printf '%s ' "$host" > "$probe/route/known_hosts"
+          cat "$probe/host.pub" >> "$probe/route/known_hosts"
+          printf '%s\n' "$host" > "$probe/route/hostname"
+          id -un > "$probe/route/username"
+          printf '%s\n' "$SOL_RUNTIME_SHA" > "$probe/route/runtime-revision"
+          printf '%s\n' "$SOL_CASE_SHA" > "$probe/route/case-revision"
+          printf '%s\n' "$GITHUB_WORKSPACE" > "$probe/route/work-directory"
+          printf '%s\n' "$root" > "$probe/route/recovery-directory"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-native-resume-route-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sol-native-recovery/ssh/route/
+          retention-days: 1
+          if-no-files-found: error
 
       - name: Restore and validate the private recovered checkpoint
         id: restore
