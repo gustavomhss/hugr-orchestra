@@ -127,13 +127,18 @@ test("approval history: compaction cannot hide an owner reply from presentation 
   expectSpawn(import.meta.path)
   return withApproval((fixture) => Effect.gen(function* () {
     yield* fixture.insert([compaction("msg_hide_owner"), yield* assistant(fixture, "msg_retry")])
-    const before = yield* fixture.rows()
+    // A registered refusal still records tool-safety progress; it must not change approval authority.
+    const before = (yield* fixture.rows()).filter((row) =>
+      row.type.startsWith("maestro.approval.") || row.type === "maestro.authorization.granted.1",
+    )
     const result = yield* Effect.exit(fixture.call(
       "maestro_present_approval", fixture.presentationInput, "msg_retry", "call_retry",
     ))
     expect(Exit.isFailure(result)).toBe(true)
     if (Exit.isSuccess(result)) return yield* Effect.die("old presentation method replayed after the owner reply")
     expect(String(Cause.squash(result.cause))).toContain("MaestroApprovalMethodReused")
-    expect(yield* fixture.rows()).toEqual(before)
+    expect((yield* fixture.rows()).filter((row) =>
+      row.type.startsWith("maestro.approval.") || row.type === "maestro.authorization.granted.1",
+    )).toEqual(before)
   }), { compactBeforeReply: true })
 })
