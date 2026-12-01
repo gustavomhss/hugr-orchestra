@@ -1,103 +1,128 @@
 # The Atlas screen
 
-**Atlas** in the sidebar (inside the Advanced group) opens a screen that shows what Atlas knows about the open project. This page walks through the screen. For what Atlas is, how facts are pinned to code and what drift means, read [Atlas](atlas.md).
+Open **Atlas** in the Orchestra sidebar to understand the current project, follow its sources and prepare work with explicit context. Atlas 2 opens with a purpose search and four starting points: how the system fits together, who owns a part, what the evidence says, and what a change can affect.
 
-## Set up Atlas
+For the knowledge model, facts and drift, read [Atlas](atlas.md). This guide describes the current interface.
 
-A project with no `.atlas/` folder at its root shows **Atlas has no store in this project**. Choose **Set up Atlas**. Orchestra:
+## Choose a starting point
 
-- writes `.atlas/policy.json`, which lets you write facts anywhere in the project;
-- adds `.atlas/*` to `.gitignore`;
-- indexes the code into `.atlas/index.scip`. A large project can take a few minutes.
+The Atlas name in the chapter navigation returns to its home page. The navigation groups investigation and operational work:
 
-Atlas refuses to set up in two cases. It needs a git repository, so run `git init` first. It also needs to know who you are, so set `git user.email` in the project. If indexing fails, Atlas is still set up, without an index, and the message says why.
+| Destination    | Use it to                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Explore**    | Inspect code objects and relationships; switch between the system map, screens, paths, changes and proposals. |
+| **Facts**      | Search recorded knowledge and inspect its authority, proof, source and history.                               |
+| **Ownership**  | Read the responsibility and briefing for a scope, inspect policy, and prepare local ownership files.          |
+| **Queries**    | Run a supported reading or verification, inspect its result, and save an investigation.                       |
+| **Review**     | Review candidates, changed facts, held items and proposed governing knowledge.                                |
+| **Memory**     | Read an agent's project and task memory and select a checkpoint for a new session.                            |
+| **Activity**   | Follow recorded events and recover a context or publication operation from its receipt.                       |
+| **Operations** | Check Atlas health, maintain the index and knowledge, and run discovery.                                      |
 
-If the server does not provide Atlas, the screen says **This server does not provide Atlas.**
+The context bar identifies the project, current reading and **context target**. Opening another object does not change that target. Use the explicit target action when you want to prepare work for a different part of the project.
 
-## The rail
+## Find code and read the graph
 
-The left rail has these pages:
+Use the home search to find names, paths and recorded purposes throughout the available catalogue. Within **Explore**, search is scoped to the current location. Breadcrumbs let you move outward before searching more broadly. Purpose text comes from recorded knowledge; Atlas does not invent a description for a file that lacks one.
 
-| Group | Page | What it shows |
-| --- | --- | --- |
-| Main | **Home** | The store at a glance, its health checks, and how Atlas travels with the repository and stays free of drift. |
-| Main | **Explore** | The units and facts. Switch between **Graph**, **Map** and **List**. |
-| Main | **Review** | What waits for a decision. |
-| Main | **Activity** | What agents read, saved and were held on. |
-| Engine | **History** | How Atlas learns a repository: where it picks places, how it checks answers, what it stages. |
-| Engine | **Architecture** | How Atlas keeps knowledge: write, read and store. |
-| Engine | **Ownership** | Ownership, packaged as skills: one `SKILL.md` per part of the code. |
-| Engine | **Follow one fact** | A real sentence from the store, from the moment History proposed it to the moment its code moved. **Another fact** picks a different one. |
-| MEMORY | One entry per seat | What each seat has saved. A seat with no memory bound shows **off**. |
+The **System map** presents canonical repository, directory and file objects. A file can appear with no facts. Objects with the same filename retain their full paths and separate identities.
 
-The footer of the rail tells you where the store lives: **Local store**, **Store in git · read-only**, **Store in git · locked**, or **Not connected**. **Refresh** reloads the data. The rail also shows **A health check needs attention** when Home has a failing check.
+The map separates **Consumers**, the contents of the current scope, and **Dependencies**. An arrow points from a consumer toward what it depends on. Containment and code dependency are different relationships. Select a node to open its details, facts, sources and relationships; enter a directory to examine its contents.
 
-## Home
+Switch to **List** for a linear reading of the same objects. The detail controls change how much a card shows. Pagination, grouping and scrolling affect the presentation; they do not shrink the analytical result. **Relationships** remains available when an arrow or endpoint is outside the visible map.
 
-Home leads with **Health**: either **All N checks pass** or how many need attention. It covers store access, stored objects, proofs, the code index, memory and the secret scanner. Each check names the command that fixes it. Every memory save is scanned for secrets first, and a save is refused when no scanner is available.
+Selection, scope, impact origin and context target have separate roles. Inspecting a consumer does not silently make it the origin of your impact analysis or the recipient of prepared work. Browser back and forward preserve the investigation's URL state. See [Explore with Atlas 2](atlas-exploration.md) for the map, relationship inspector and keyboard controls.
 
-Below it, **It travels with your repo** explains what is committed (memory, orientation, policy, ownership skills) and what is rebuilt on each machine (facts, the code index, staging). **How Atlas stays free of drift** explains what happens to facts and ownership skills when the code under them changes.
+## Inspect blast radius and changes
 
-## Explore
+Select an object and choose **Impact**. The impact view follows known consumers and explains why each object is included. Open an inclusion to inspect its witness path and source reading.
 
-Explore shows a summary such as "12 units · 340 facts · 70 dependency links".
+Read coverage alongside the result. A completed traversal means that Atlas followed the known relationships; missing extraction or unresolved references can still leave the result partial. Hiding an intermediate node in the view does not remove it from a witness path.
 
-- **Graph**: each circle is a unit, arrows are dependencies.
-- **Map**: rings of units, folders and files. Hover to name a slice, click to go in, and the centre steps back out. **Open the unit** goes to the unit's page.
-- **List**: cards with the unit, its fact count and how many changed. **Sort** by **Most facts**, **Most changed**, **Most drift (%)** or **Name**.
+Use **Explore → Changes** to compare a base and destination revision. Inspect changed and removed objects, relation changes, affected knowledge and the code diff. Each explanation belongs to one side of the comparison. A path assembled from an edge in the base and a different edge in the destination is not an observed dependency path.
 
-Filter by **All**, **Code**, **Docs**, **Harness** or **Root**. **Search facts** narrows the facts; **Clear** resets it. **Check a claim…** asks the code index whether a claim is provable (for example that something in a scope uses a target). Nothing is saved.
+An explicit association with a plan or work package adds its declared intent to the comparison. That association does not establish that the implementation satisfies the plan. See [Atlas impact](atlas-impact.md) for coverage and revision-specific evidence.
 
-If the map library did not load, you see **The map library did not load (offline?).**
+## Read ownership and prepare publication
 
-## Review
+Open **Ownership** for the current scope, or use an object's ownership action. The document brings together the native briefing, governing knowledge and its sources.
 
-Review lists decisions. It says "N things wait for a decision." or **Nothing waits for a decision.** It has three tabs:
+Responsibility and access policy have different jobs. A responsibility declaration identifies who maintains a territory. The policy governs whether a particular action is permitted. Neither the displayed owner nor an ownership skill grants permission by itself.
 
-- **Changed code**: facts whose code changed. Read each one against its diff. Filter by unit or commit. **Merge check…** asks whether a merge from a base would be blocked by changed facts.
-- **Mined**: suggestions from history. Agents see none of them until you accept. **Accept all…** takes them in one step.
-- **To ratify**: facts proposed to govern how agents work. Open one to ratify it.
+Expand source and coverage details when the briefing cannot establish its revision or coverage. An unknown reading is shown as unknown even if another part of the workspace has a code revision.
 
-**Find new facts…** opens **Mine candidate facts**: History asks a connected model about the places the most code depends on and checks every answer. What survives waits in **Mined** until you accept it. Without a connected provider the sheet says **No connected model. Connect a provider first.** **More producers** lists the other ways to produce facts: derive links, record code changes, find hollow tests.
+To update ownership files, prepare the native export and review the exact before and after contents. **Write reviewed files** materializes those files locally and produces a receipt. Creating a Git commit, publishing a branch and opening a pull request are separate actions.
 
-## The fact panel
+## Ask a question or run a structured query
 
-Opening a fact shows a panel on the right. It has the sentence, **What changed** when the code moved, **Code it's about**, **How it was derived**, its **History** (mined, accepted, made core, ratified, replaced) and **Related** facts: the same file, equivalents, broader and narrower claims, and the files that import it. On a store kept in git, a fact with no proof shows **Not sent to agents: this store is in git and the fact has no proof.**
+In **Queries**, choose an operation and review its scope before running it. Supported readings find facts, follow dependents, assemble a briefing or request a native verification.
 
-## Activity
+**Ask a question** can turn a natural-language request into a proposed reading when a suitable provider is available. Review the proposal and choose **Use this reading** before execution. Interpreting the question does not run a query or verify the claim. Structured controls remain available when interpretation is unavailable.
 
-Activity records what agents read from Atlas, what they saved, and when they were held. Filter by **All**, **Reads**, **Memory**, **Holds** or **Code**. A held call returns its reason and evidence. It is built from the receipts Orchestra keeps on each tool call, so it reads **Nothing recorded yet.** until an agent has used Atlas.
+Native verification requires a directory or file scope and the identifiers and quantifiers needed by the chosen verification kind. Repository-root verification is not supported by the qualified verifier. Results distinguish proven, refuted and abstained verdicts; an operation error is a separate outcome.
 
-## Memory
+Each answer retains its normalized operation, source reading, coverage and references. Follow a fact or source from the answer to inspect the evidence. Cancelling an in-progress reading preserves the preceding result.
 
-Each seat under MEMORY has a page: **Memory on** or **Memory not bound**. It shows **Project memory** (the rules the seat carries into every request), the **Memory log** (every checkpoint it wrote, grouped by task or PR) and counts of rules and checkpoints. Filter checkpoints by **Done**, **Paused** or **Blocked**. Memory is saved in the worktree, merges with the branch, and shows in the pull request diff.
+### Save and continue an investigation
 
-## Search and shortcuts
+Choose **Save investigation** to keep the result, operation and references together. **Saved investigations** reopens that historical reading without recomputing it.
 
-Choose **Search** in the top bar, or press `/`, to search facts, files, areas, memory and pages. In a list that has its own search box, `/` focuses that box instead. Results are grouped as **Go to**, **Units**, **Files**, **Facts**, **Memory** and **Actions**.
+Changing its title changes the collection label, not the recorded result. If another update changed the collection, review the current label before retrying. Running a saved query again creates a separate execution linked to the earlier one; the original remains available.
 
-| Keys | Action |
-| --- | --- |
-| `/` | Search |
-| `?` | Keyboard shortcuts |
-| `Esc` | Close the fact panel |
-| `j` / `k` | Next / previous in a list or open fact |
-| `Enter` | Open |
-| `g` then `o` | Overview (Home) |
-| `g` then `k` | Knowledge (Explore) |
-| `g` then `r` | Review |
-| `g` then `a` | Activity |
-| `g` then `h` | Health (on Home) |
-| `g` then `y` | Memory |
+**Export JSON** preserves the recorded payload and lineage. A saved result can also become an explanatory path with steps connected to its objects and sources.
 
-Shortcuts do not fire while you type in a field.
+## Understand where facts fit
 
-## Stores kept in git
+**Facts** is the knowledge library. The object inspector and query results provide contextual entries into the same recorded knowledge.
 
-If `.atlas/` is committed, Atlas treats the store as read-only and sends agents only machine-proven facts. A banner says so: "This store is in git, so Atlas sends agents only machine-proven facts: 0 of N today. Changes are read-only." **Why** explains it and **Dismiss** hides it. To curate facts in that project, stop tracking `.atlas/projection*.json` and `.atlas/cas/`. Home lists the exact steps.
+A fact has its own identity, statement, authority tier, proof and drift state. Its detail view separates the statement from its source, supporting evidence, history and related facts. Having a fact attached to a file does not make that fact a code dependency, and having no recorded facts does not make the file absent from the catalogue.
+
+A source reference retains the reading from which it came. Opening the current file is a separate action; the current bytes do not replace the historical reference. If the source cannot be read, the interface reports that limitation.
+
+Authored changes, classification, links, retirement and governing decisions use the existing native action ports. Their availability depends on the current store, policy and the action's requirements.
+
+## Review and curate knowledge
+
+**Review** collects pending decisions. Inspect the statement, source and evidence before accepting candidates or deciding on proposed governing knowledge.
+
+A batch preview fixes the items being submitted. Its result reports accepted and refused items separately; refused candidates remain available for review. A partial success is not presented as success for every item.
+
+A governing-decision dialog retains the statement you opened and the reason you entered. If a refresh changes the observed proposal or fact, the dialog blocks submission until you reopen it against the new observation. The native decision still enforces its own authority requirements.
+
+Edited forms ask before discarding changes. A submitted operation stays protected while its outcome is pending, and closing a contextual panel returns focus to its originating control when that control is still present.
+
+## Start from a screen, a path or a proposal
+
+**Explore → By screen** connects recognizable Orchestra screens to code objects. Associations identify whether their source was extracted or declared, and show gaps where the available extractor cannot establish a mapping. Shared components retain one canonical code identity.
+
+**Paths** explains one sequence at a time. The built-in Orchestra guides follow a fact into context, code into review, ownership into publication, and a checkpoint into a session. They are available when their real source objects exist in the current catalogue. Pause at a step, inspect its implementation, and return to continue.
+
+An explanatory path describes how the implementation fits together. An observed execution needs a corresponding native receipt. Saving a path does not turn a declaration into execution evidence.
+
+**Proposals** keeps intended behavior, assumptions, criteria and implementation references together. A suggested correspondence becomes accepted through an explicit review with an actor, reason, checked criteria and sources. Save the reviewed proposal as a new document; a prior saved version keeps its original content.
+
+## Prepare context and resume work
+
+**Prepare context** begins with the explicit context target. Choose the receiving agent, prepare a preview and inspect the exact content, sources and current governance before delivery. A changed current reading does not silently rewrite an open preview; preparing from the new reading is explicit.
+
+Choose whether to create a session ready for later work or request that the selected model start after delivery. The receipt identifies the operation, session and admitted context. A request to start is not a claim that the model completed its work.
+
+In **Memory**, select the exact checkpoint to resume with its recorded origin. **Start with current memory** is a separate choice. If the selected checkpoint's origin is missing or ambiguous, Atlas cannot present current memory as though it were the original context.
+
+If an operation's result is uncertain, reconcile that same operation instead of creating another one. **Activity** can reopen its persisted preparation and receipt even when the current catalogue has changed. An exact retry reconciles the existing operation rather than duplicating its session or delivery.
+
+## Health, discovery and unavailable data
+
+**Operations** contains health and maintenance work, including index and merge checks, context-size inspection and discovery. Discovery exposes interview questions, candidate mining and producer configuration through the existing native mechanisms. Model-dependent actions require an available provider.
+
+A project without an Atlas store shows the setup action. Setup uses the native installer and indexer; its result distinguishes successful installation from unavailable indexing. An unavailable server, unreadable store, refused action and empty result remain different states.
+
+A missing source, incomplete index or unreadable projection does not prove that no facts or dependencies exist. Expand **Reading and evidence** to understand the available sources before relying on an answer.
 
 ## See also
 
-- [Atlas](atlas.md): the knowledge layer itself.
-- [Context](context.md): how Atlas rules reach each request.
-- [Maestro](maestro.md): how the conductor uses Atlas ownership.
+- [Atlas](atlas.md): knowledge, authority, memory and native persistence.
+- [Explore with Atlas 2](atlas-exploration.md): objects, relationships and map navigation.
+- [Atlas impact](atlas-impact.md): blast radius, comparisons and coverage.
+- [Atlas discovery](atlas-genesis.md): the discovery mechanisms.
+- [Context](context.md): how Atlas knowledge reaches a request.
