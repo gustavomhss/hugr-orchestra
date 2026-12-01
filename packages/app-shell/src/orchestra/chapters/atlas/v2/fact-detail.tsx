@@ -40,7 +40,7 @@ export function AtlasFactDetail(props: {
         <h3>{language.t("orchestra.atlas.workspace.factAnchor")}</h3>
         <code>{props.fact.anchor?.qualifiedPath ?? props.fact.file}</code>
         <Btn
-          label={language.t("orchestra.atlas.workspace.factOpenCode")}
+          label={language.t("orchestra.atlas.workspace.factLocate")}
           icon="atlas"
           onClick={() => props.onOpenObject(props.fact.file)}
         />

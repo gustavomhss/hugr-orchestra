@@ -27,26 +27,16 @@ async function main() {
   assert.equal(relative(directory, entrypoint), join("lib", "main.js"))
   const ELK = require(directory)
   assert.equal(typeof ELK, "function", "The pinned package main must export its Node constructor")
+  // Without workerUrl this constructor uses the package's in-process Worker shim,
+  // which has no terminate() method. There is no external worker to own or stop:
+  // finish the awaited calls, write their result, and let this isolated Node child exit.
   const elk = new ELK()
   const samples = []
-  const outcome = { primaryFailed: false }
-  try {
-    for (let sample = 0; sample < input.repetitions; sample++) {
-      const graph = structuredClone(input.graph)
-      const started = performance.now()
-      const result = await elk.layout(graph)
-      samples.push({ graph: result, layoutMs: performance.now() - started })
-    }
-  } catch (error) {
-    outcome.primaryFailed = true
-    throw error
-  } finally {
-    try {
-      elk.terminateWorker()
-    } catch (error) {
-      if (!outcome.primaryFailed) throw error
-      console.error("ELK cleanup failed; preserving the original layout error", error)
-    }
+  for (let sample = 0; sample < input.repetitions; sample++) {
+    const graph = structuredClone(input.graph)
+    const started = performance.now()
+    const result = await elk.layout(graph)
+    samples.push({ graph: result, layoutMs: performance.now() - started })
   }
   const loadedModules = Object.keys(require.cache)
     .filter((path) => path.startsWith(directory + sep))

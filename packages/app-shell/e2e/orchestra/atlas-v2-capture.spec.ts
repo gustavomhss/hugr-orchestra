@@ -301,6 +301,7 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             for (const fact of corpus.snapshot.facts)
               await expect(answer.locator(`button[data-fact-key="${fact.key}"]`)).toContainText(fact.claim)
             await expect(answer.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "partial")
+            await expect(answer.locator("button[data-fact-key]").first()).toBeInViewport({ ratio: 1 })
           })
           captures.push(
             await capture(page, testInfo, {
@@ -311,6 +312,7 @@ test("Atlas 2 captures native corpus exploration, ownership and reading @product
             }),
           )
           // Editing a question must not silently relabel a result already read for another scope.
+          await query.getByRole("button", { name: "Editar consulta", exact: true }).click()
           await query.getByLabel("Escopo", { exact: true }).selectOption(ATLAS_CORPUS_SCOPE)
           await expect(answer).toHaveAttribute("data-result-scope", ATLAS_CORPUS_ANCHOR)
         } catch (error) {

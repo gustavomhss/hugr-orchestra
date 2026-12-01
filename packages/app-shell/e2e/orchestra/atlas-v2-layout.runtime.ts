@@ -275,6 +275,7 @@ export async function runAtlasLayoutExperiment(
       "DOM capture envelopes include Playwright transport; ELK samples measure layout calls only. These timings are not comparable engine speeds.",
       "Three unchanged DOM observations and three fixed-seed ELK calls measure repeatability only, not stability under graph edits, p95 or paint.",
       "Bun owns installation and the production model projection; Node loads the pinned package main without workerUrl. The received graph is identical to Bun's recorded projection input.",
+      "The Node package default uses an in-process Worker shim, with no external Web Worker to terminate. No terminateWorker call is made; the isolated Node child exits after writing all three samples.",
       "Installation, model import/projection and the Node process envelope have separate timings. ELK layout calls exclude graph cloning, process startup, module loading and JSON transport; the first call may include deferred engine initialization.",
       "The current alternative preserves actual rendered connector paths; ELK preserves the same production projection, not raw-file edges substituted for aggregated relations.",
       "Occurrence IDs identify repeated layout cards only; native object IDs and the source manifest remain intact.",

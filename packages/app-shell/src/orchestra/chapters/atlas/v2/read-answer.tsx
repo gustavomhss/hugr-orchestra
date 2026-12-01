@@ -1,4 +1,5 @@
-import { createUniqueId, For, Show } from "solid-js"
+import { createEffect, createUniqueId, For, Show } from "solid-js"
+import { createStore } from "solid-js/store"
 import { useLanguage } from "../../../../context/language"
 import { Icon } from "../kit/chips"
 import { Btn } from "../kit/controls"
@@ -18,6 +19,29 @@ const LABELS = {
 export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
   const language = useLanguage()
   const formId = `atlas-query-${createUniqueId()}`
+  const [view, setView] = createStore({ editing: false })
+  let modeField: HTMLSelectElement | undefined
+  let resultHeading: HTMLHeadingElement | undefined
+  let focusAfterRead = false
+  const editor = () => {
+    const result = props.result
+    return (
+      !result ||
+      view.editing ||
+      props.status !== "ready" ||
+      props.query.mode !== result.mode ||
+      props.query.scopeId !== result.scope.id ||
+      props.query.text !== (result.question ?? "")
+    )
+  }
+  createEffect(() => {
+    if (!props.result) return
+    setView("editing", false)
+    if (focusAfterRead) {
+      focusAfterRead = false
+      queueMicrotask(() => resultHeading?.focus({ preventScroll: true }))
+    }
+  })
   const canRun = () =>
     props.status !== "loading" &&
     !!props.scopes.find((scope) => scope.id === props.query.scopeId) &&
@@ -25,7 +49,7 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
     (props.query.mode !== "verify" || !!props.query.text.trim())
 
   return (
-    <div class="atlas-v2 atv-query-page" data-atlas-v2="read-answer">
+    <div class="atlas-v2 atv-query-page" classList={{ "has-result": !!props.result }} data-atlas-v2="read-answer">
       <header class="atv-page-head">
         <div class="atv-page-heading">
           <div class="atv-title-line">
@@ -33,80 +57,125 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
               <Icon name="search" />
             </span>
             <div>
-              <span class="atv-eyebrow">{language.t("orchestra.atlas.v2.queries.deterministic")}</span>
+              <Show when={!props.result}>
+                <span class="atv-eyebrow">{language.t("orchestra.atlas.v2.queries.deterministic")}</span>
+              </Show>
               <h1>{language.t("orchestra.atlas.v2.queries")}</h1>
             </div>
           </div>
-          <p class="atv-page-description">{language.t("orchestra.atlas.v2.queries.description")}</p>
+          <Show when={!props.result}>
+            <p class="atv-page-description">{language.t("orchestra.atlas.v2.queries.description")}</p>
+          </Show>
         </div>
       </header>
 
-      <form
-        class="atv-query-composer"
-        onSubmit={(event) => {
-          event.preventDefault()
-          if (canRun()) props.onRun()
-        }}
-      >
-        <div class="atv-query-fields">
-          <div class="atv-field">
-            <label for={`${formId}-mode`}>{language.t("orchestra.atlas.v2.queries.mode")}</label>
-            <select
-              id={`${formId}-mode`}
-              value={props.query.mode}
-              disabled={props.status === "loading"}
-              onChange={(event) => {
-                const mode = MODES.find((value) => value === event.currentTarget.value)
-                if (mode) props.onChangeQuery({ mode })
-              }}
-            >
-              <For each={MODES}>
-                {(mode) => (
-                  <option value={mode} disabled={!props.availableModes.includes(mode)}>
-                    {language.t(LABELS[mode])}
-                  </option>
-                )}
-              </For>
-            </select>
-          </div>
-          <div class="atv-field atv-query-scope">
-            <label for={`${formId}-scope`}>{language.t("orchestra.atlas.v2.queries.scope")}</label>
-            <select
-              id={`${formId}-scope`}
-              value={props.query.scopeId}
-              disabled={props.status === "loading" || !props.scopes.length}
-              onChange={(event) => props.onChangeQuery({ scopeId: event.currentTarget.value })}
-            >
-              <Show when={!props.scopes.length}>
-                <option value="">{language.t("orchestra.atlas.v2.queries.noScopes")}</option>
+      <Show when={!editor() && props.result}>
+        {(result) => (
+          <section class="atv-query-recap" aria-label={language.t("orchestra.atlas.v2.queries.executed")}>
+            <div class="atv-query-recap-content">
+              <span class="atv-eyebrow">{language.t("orchestra.atlas.v2.queries.executed")}</span>
+              <div class="atv-query-recap-title">
+                <strong>{language.t(LABELS[result().mode])}</strong>
+                <span aria-hidden="true">·</span>
+                <span title={result().scope.path || result().scope.id}>{result().scope.title}</span>
+              </div>
+              <Show when={result().question}>
+                <p>{result().question}</p>
               </Show>
-              <For each={props.scopes}>{(scope) => <option value={scope.id}>{scope.path || scope.title}</option>}</For>
-            </select>
-          </div>
-          <Btn
-            type="submit"
-            primary
-            icon={props.status === "loading" ? "clock" : "arrow"}
-            label={language.t(
-              props.status === "loading" ? "orchestra.atlas.v2.queries.running" : "orchestra.atlas.v2.queries.run",
-            )}
-            disabled={!canRun()}
-          />
-        </div>
-        <Show when={props.query.mode === "facts" || props.query.mode === "verify"}>
-          <div class="atv-field atv-query-text">
-            <label for={`${formId}-text`}>{language.t("orchestra.atlas.v2.queries.text")}</label>
-            <input
-              id={`${formId}-text`}
-              type="text"
-              value={props.query.text}
-              placeholder={language.t("orchestra.atlas.v2.queries.placeholder")}
-              disabled={props.status === "loading"}
-              onInput={(event) => props.onChangeQuery({ text: event.currentTarget.value })}
+            </div>
+            <Btn
+              label={language.t("orchestra.atlas.v2.queries.edit")}
+              onClick={() => {
+                setView("editing", true)
+                queueMicrotask(() => modeField?.focus({ preventScroll: true }))
+              }}
+            />
+          </section>
+        )}
+      </Show>
+      <Show when={editor()}>
+        <form
+          class="atv-query-composer"
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (!canRun()) return
+            focusAfterRead = true
+            props.onRun()
+          }}
+        >
+          <div class="atv-query-fields">
+            <div class="atv-field">
+              <label for={`${formId}-mode`}>{language.t("orchestra.atlas.v2.queries.mode")}</label>
+              <select
+                id={`${formId}-mode`}
+                ref={modeField}
+                value={props.query.mode}
+                disabled={props.status === "loading"}
+                onChange={(event) => {
+                  const mode = MODES.find((value) => value === event.currentTarget.value)
+                  if (mode) props.onChangeQuery({ mode })
+                }}
+              >
+                <For each={MODES}>
+                  {(mode) => (
+                    <option value={mode} disabled={!props.availableModes.includes(mode)}>
+                      {language.t(LABELS[mode])}
+                    </option>
+                  )}
+                </For>
+              </select>
+            </div>
+            <div class="atv-field atv-query-scope">
+              <label for={`${formId}-scope`}>{language.t("orchestra.atlas.v2.queries.scope")}</label>
+              <select
+                id={`${formId}-scope`}
+                value={props.query.scopeId}
+                disabled={props.status === "loading" || !props.scopes.length}
+                onChange={(event) => props.onChangeQuery({ scopeId: event.currentTarget.value })}
+              >
+                <Show when={!props.scopes.length}>
+                  <option value="">{language.t("orchestra.atlas.v2.queries.noScopes")}</option>
+                </Show>
+                <For each={props.scopes}>
+                  {(scope) => <option value={scope.id}>{scope.path || scope.title}</option>}
+                </For>
+              </select>
+            </div>
+            <Btn
+              type="submit"
+              primary
+              icon={props.status === "loading" ? "clock" : "arrow"}
+              label={language.t(
+                props.status === "loading" ? "orchestra.atlas.v2.queries.running" : "orchestra.atlas.v2.queries.run",
+              )}
+              disabled={!canRun()}
             />
           </div>
-        </Show>
-      </form>
+          <Show when={props.query.mode === "facts" || props.query.mode === "verify"}>
+            <div class="atv-field atv-query-text">
+              <label for={`${formId}-text`}>
+                {language.t(
+                  props.query.mode === "facts"
+                    ? "orchestra.atlas.v2.queries.filterText"
+                    : "orchestra.atlas.v2.queries.claim",
+                )}
+              </label>
+              <input
+                id={`${formId}-text`}
+                type="text"
+                value={props.query.text}
+                placeholder={language.t(
+                  props.query.mode === "facts"
+                    ? "orchestra.atlas.v2.queries.filterPlaceholder"
+                    : "orchestra.atlas.v2.queries.claimPlaceholder",
+                )}
+                disabled={props.status === "loading"}
+                onInput={(event) => props.onChangeQuery({ text: event.currentTarget.value })}
+              />
+            </div>
+          </Show>
+        </form>
+      </Show>
 
       <Show when={props.status === "idle" && !props.result}>
         <section class="atv-query-start">
@@ -150,7 +219,9 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
             <header class="atv-answer-head">
               <div>
                 <span class="atv-eyebrow">{language.t(LABELS[result().mode])}</span>
-                <h2>{result().scope.title}</h2>
+                <h2 ref={resultHeading} tabindex="-1">
+                  {result().scope.title}
+                </h2>
                 <code>{result().scope.path || result().scope.id}</code>
               </div>
               <Show when={props.onPrepare}>
@@ -162,7 +233,7 @@ export function AtlasReadAnswer(props: AtlasReadAnswerProps) {
                 />
               </Show>
             </header>
-            <Show when={result().question}>
+            <Show when={editor() && result().question}>
               <p class="atv-answer-question">{result().question}</p>
             </Show>
             <Show when={result().summary}>

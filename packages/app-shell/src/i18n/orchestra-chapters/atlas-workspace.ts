@@ -54,7 +54,7 @@ export const ATLAS_WORKSPACE_COPY = {
   "orchestra.atlas.workspace.factStatus": "Recorded state",
   "orchestra.atlas.workspace.factIdentity": "Fact identity",
   "orchestra.atlas.workspace.factEvidence": "Read identity and evidence",
-  "orchestra.atlas.workspace.factOpenCode": "Locate in the map",
+  "orchestra.atlas.workspace.factLocate": "Locate in the map",
   "orchestra.atlas.workspace.unlinkedAdvisory":
     "Returned by this briefing; not linked to a fact in the current snapshot.",
   "orchestra.atlas.workspace.dependencyPath": "Dependency path",
@@ -116,7 +116,7 @@ export const ATLAS_WORKSPACE_COPY_BR: Record<keyof typeof ATLAS_WORKSPACE_COPY, 
   "orchestra.atlas.workspace.factStatus": "Estado registrado",
   "orchestra.atlas.workspace.factIdentity": "Identidade do fato",
   "orchestra.atlas.workspace.factEvidence": "Identidade da leitura e evidências",
-  "orchestra.atlas.workspace.factOpenCode": "Localizar no mapa",
+  "orchestra.atlas.workspace.factLocate": "Localizar no mapa",
   "orchestra.atlas.workspace.unlinkedAdvisory":
     "Retornado por este briefing; sem vínculo com um fato do snapshot atual.",
   "orchestra.atlas.workspace.dependencyPath": "Caminho de dependência",

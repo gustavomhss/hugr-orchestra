@@ -1,8 +1,8 @@
 # Atlas 2.0 — execução de BASE
 
-**Contrato:** AT2-R1, commit `5feb6851cada9e1a763cb6cb4c71c99bd8339391`. **Base examinada:** `b93b5163afa98296b3682cbdac7159d5cd2df70c`. **Data:** 30 de novembro de 2026.
+**Contrato:** AT2-R1, commit `5feb6851cada9e1a763cb6cb4c71c99bd8339391`. **Base examinada:** `b93b5163afa98296b3682cbdac7159d5cd2df70c`. **Data de corte:** 1 de dezembro de 2026.
 
-**Estado: execução em andamento. B01, B02, B04 e B05 aceitos documentalmente; B03 aceito na fronteira de leitura; B07 aceito como protocolo/corpus; B06 e B08 pendentes de conclusão.** Há testes de CI e um baseline recuperado; o aceite visual ainda não foi produzido. O contrato R1 e seu acceptance.json permanecem imutáveis; os commits, runs e estados correntes estão em [base-status.json](base-status.json).
+**Estado: execução em andamento. B01, B02, B04 e B05 aceitos documentalmente; B03 aceito na fronteira de leitura; B07 aceito como protocolo/corpus; B06 e B08 pendentes de conclusão.** A jornada automatizada de quatro variantes passou e há 14 PNGs recuperados; o aceite visual continua pendente pela hierarquia de Consultas. O contrato R1 e seu acceptance.json permanecem imutáveis; os commits, runs e estados correntes estão em [base-status.json](base-status.json).
 
 ## Perfil observado
 
@@ -25,9 +25,9 @@ A prova pode usar um **store nativo isolado, derivado de código real do checkou
 | B03  | PASS fronteira de leitura         | READ-IDENTITY; CI boundary com 5 casos e 149 asserções.             | Contrato e identidade aceitos; persistência/consumidores ficam nos WPs dependentes.                 |
 | B04  | PASS documental                   | SRC-PORTS, SRC-GAPS; revisão independente                           | Autoridade e persistência delimitadas; `format_change: none` nesta fatia.                           |
 | B05  | PASS documental                   | SRC-HOST; revisão independente                                      | Contrato de ponte e WPs aceitos; efeitos futuros continuam pendentes.                               |
-| B06  | Baseline medido; orçamento fixado | BASELINE-CHECKOUT                                                   | Concluir experimento hierárquico/ELK e registrar escolha; recuperar interações da jornada completa. |
+| B06 | Baseline medido; orçamento fixado | BASELINE-CHECKOUT; BROWSER4-CAPTURE | Corrigir cleanup após três chamadas ELK, concluir comparação e registrar decisão. As 40 observações da jornada foram recuperadas. |
 | B07  | PASS protocolo/corpus             | INTEGRATION-CORPUS; revisão independente dos contratos e do recibo. | Protocolo congelado; sessões formativas e jornadas completas ficam nos WPs posteriores.             |
-| B08  | EXECUTED_CHANGES_REQUIRED         | CI 46545206088: mapa, fato, fonte e ownership em 1440/light.        | Corrigir controles e acabamento; concluir as 12 referências e a revisão independente.               |
+| B08 | Jornada automatizada PASS; visual pendente | BROWSER4-CAPTURE: 12 referências e dois painéis, quatro variantes. | Capturar o patch de resposta em primeiro plano; primeiro fato e fonte precisam aparecer no viewport inicial. |
 
 Não existe um segundo gate de “BASE perfeita”. Uma porta futura documentada e atribuída satisfaz a parte contratual aplicável; não recebe estado de integração executada. B06 exige medição, B03 exige AT2-G01 em CI e B08 exige a fatia real com avaliação visual.
 
@@ -44,7 +44,15 @@ A revisão estática de `/root/adversarial_delivery`, aceita por `/root`, aprovo
 
 O baseline fez cinco leituras sequenciais de **17.029 arquivos e 19.598 objetos** no checkout real. A mediana da leitura nativa foi **288,96 ms** (máximo 513,82 ms); a construção do modelo da interface, **32,28 ms** (máximo 38,30 ms). O payload observado teve **9.638.983 bytes**. Ambiente: Linux x64, quatro CPUs lógicas Xeon 6975P-C, cerca de 16,46 GB de RAM, Bun 1.3.14. Não houve warmup excluído. Índice SCIP e projeção de conhecimento estavam ausentes: esses números calibram enumeração/leitura/modelo, sem comprovar custo de um grafo indexado, HTTP ou renderização. Cinco amostras não certificam p95. O orçamento abaixo foi fixado com essa distinção preservada; seu cumprimento em p95 ainda não foi certificado.
 
-A primeira captura browser falhou antes de abrir a página por transformação Babel de uma dependência Core. A correção para Bun permitiu indexar e abrir a interface no segundo run, mas uma chave de locale incorreta deixou os controles em inglês e interrompeu a jornada. O [recibo nativo validado](evidence/integration-corpus.json) comprova o corpus e a aresta externa; contém zero capturas de referência concluídas. A chave persistida foi corrigida para `br`, mantendo `pt-BR` como locale do navegador; ações passam a ter timeout próprio para preservar diagnósticos. O terceiro run completou mapa → fato → fonte → retorno → ownership em 1440/light, com HTTP Own 200 e zero erros JavaScript, mas interrompeu a consulta por nome acessível incorreto dos controles. Produziu duas capturas principais e dois painéis suplementares. A revisão dos pixels exigiu hierarquia melhor para caminhos/manifestos, pista de rolagem do mapa e copy de Own sem promessa de atualidade. O experimento ELK separado falhou na inicialização do worker sob Bun. Essas falhas estão em correção; nenhum aceite visual foi presumido.
+### Browser4: jornada concluída, aceite visual pendente
+
+O [run 46547057355, job 142300482424](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46547057355/job/142300482424) executou o produto `44bf5d4a588e43aaa413bb4fc7b9e7f597d8f66b` no snapshot CI `0a60859def2f692e29e7ab96e5c84adec6e03cf0`. O [recibo compacto BROWSER4-CAPTURE](evidence/browser4-capture.json) referencia o artefato **15440165298**, seu manifesto e os hashes dos **14 PNGs**. O SHA-256 do arquivo recuperado é `07f3d4436ccd6797c545c9f266c5c7fc8205bf6cbcf5f56b105cd1dfa1691c07`; manifesto e imagens também foram conferidos.
+
+A jornada automatizada passou nas quatro combinações de largura e tema: **12 capturas principais, dois painéis suplementares, zero erros JavaScript e 40 observações de interação**. As observações incluem transporte e esperas da automação; não certificam tempo de paint nem p95. A revisão independente dos 14 PNGs aceitou mapa, ownership e painéis no recorte capturado. **B08 continua pendente:** nas quatro imagens de Consultas, o formulário e os metadados ocupam o primeiro viewport de 900 px, sem uma afirmação visível. O patch com resposta em primeiro plano, resumo da consulta executada e ação “Editar consulta” está implementado e aguarda nova captura; preservar resposta anterior e reabrir o editor para outro pedido faz parte dessa correção. O PASS automatizado não é PASS visual nem PASS de BASE.
+
+B06 falhou no cleanup após três chamadas ELK; a correção aguarda CI, e nenhuma escolha de layout foi aceita por esse experimento. A [suíte completa 46547155474](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46547155474) permanece em andamento no corte deste recibo, com três falhas em requalificação: renomeação de chave governada, aquisição de artefato com HTTP 618 e comparação do narrowing TypeScript com o baseline. Não há resultado final atribuído à suíte.
+
+Os runs anteriores e seus limites continuam em `base-status.json`: falhas de transformação, locale e associação dos rótulos impediram antes a jornada completa. O [recibo nativo inicial](evidence/integration-corpus.json) continua sendo prova do corpus e da aresta externa; a prova browser completa está no novo recibo, sem reclassificar o corpus isolado como store de produção.
 
 ## Inventário das onze rotas
 
@@ -208,4 +216,5 @@ Selecionar adicionalmente os testes de leitura/manifesto alterados após o espec
 - **SRC-PROFILE:** leitura de Git e presença de arquivos no checkout do commit indicado, registrada em base-status.json. Não é benchmark nem teste de integração.
 - **SRC-READ-CANDIDATE:** tipos, manifesto, catálogo e projeção de leitura do candidato no worktree; inspeção de implementação sem prova de runtime.
 - **SRC-CAPTURE-HARNESS:** implementação do protocolo de captura; execução e aceite têm recibos separados em `base-status.json`.
+- **BROWSER4-CAPTURE:** [recibo e referências ao artefato](evidence/browser4-capture.json); jornada automatizada completa, revisão visual com correção de Consultas pendente. O recibo também referencia as duas corpora oficiais usadas para conferir vocabulário da nova copy.
 - Diretrizes Playwright consultadas: [Best Practices](https://playwright.dev/docs/best-practices), [Auto-waiting](https://playwright.dev/docs/actionability), [Assertions](https://playwright.dev/docs/test-assertions), [Locators](https://playwright.dev/docs/locators), [Network](https://playwright.dev/docs/network) e [Test Isolation](https://playwright.dev/docs/browser-contexts).
