@@ -556,7 +556,7 @@
     "The App filesystem controls exercise production list/tree/tab/read logic through a filesystem-backed SDK seam, not a mounted browser DOM or live Server HTTP.",
     "The original 65 findings retain their historical disposition; these six followups are tracked separately.",
     "Historical Cassandra/broker and Desktop incident causes remain UNKNOWN. New diagnostic protections do not retrospectively establish those causes.",
-    "G3 Windows qualification remains incomplete: run 46104772911 had 139 pass / 3 fail; focused run 46104921677 had 77 pass but did not run the three failing default-headers/write assertions. The current planner excludes Windows httpapi-codegen, so a later full green does not close that gap.",
+    "G3's historical Windows portability gap was already closed by PR #1653: full runs 46105251754 and 46105952997 passed all 142 tests on both Linux and Windows, including nominal PASS records for the three prior failures. See docs/audits/evidence/g3-qualification-recovery-20261201.json. These are recovered historical runs, not fresh Windows execution of all current dev.",
     "The H1-H14/N1-N2 inventory established document coverage, not a new behavioral certification of this candidate."
   ],
   "continuity_receipt": "docs/audits/evidence/recovery-reconciliation-20261201.json",
@@ -632,5 +632,15 @@
     "langchain_core": "1.8.5",
     "langgraph_checkpoint": "4.3.2",
     "scope": "Versions installed in the hosted Relay qualification logs."
-  }
+  },
+  "errata": [
+    {
+      "recorded_on": "2026-12-01",
+      "scope": "G3 evidence recovery",
+      "superseded_statement": "G3 Windows qualification remains incomplete: run 46104772911 had 139 pass / 3 fail; focused run 46104921677 had 77 pass but did not run the three failing default-headers/write assertions. The current planner excludes Windows httpapi-codegen, so a later full green does not close that gap.",
+      "correction": "The earlier recovery missed the full matrices after the 77-test focused run; the historical gap is qualified.",
+      "evidence_receipt": "docs/audits/evidence/g3-qualification-recovery-20261201.json",
+      "six_followup_qualifications_changed": false
+    }
+  ]
 }

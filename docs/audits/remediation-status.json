@@ -3858,6 +3858,16 @@
         "generator_matrix_run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46104772911",
         "generator_matrix_result": "142 passing tests on Linux. The empty payload regressions pass on Windows, where three existing assertions still fail in the header fixture comparison and generated-file paths.",
         "focused_windows_run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46104921677",
+        "portability_followup": {
+          "pull_request": "https://github.com/gustavomhss/hugr-orchestra/pull/1653",
+          "candidate_sha": "42791aace6197286532dc845b3a25a48e5d604dd",
+          "merge_commit": "aa36132e8e2c8f0fd14286816c3a98d8aef96759",
+          "full_matrix_run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46105251754",
+          "post_merge_matrix_run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46105952997",
+          "result": "Both full matrices passed 142 tests on Linux and 142 on Windows, including explicit PASS lines for the three earlier portability failures.",
+          "evidence_receipt": "docs/audits/evidence/g3-qualification-recovery-20261201.json",
+          "scope": "Historical portability qualification recovered on 2026-12-01; no new native Windows execution is claimed."
+        },
         "client_regressions_run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46104773438",
         "sdk_regeneration_run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46104773416",
         "typecheck_run": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46104798675"
