@@ -259,11 +259,12 @@ async function impactHistoricalIntent(h: CaptureHarness) {
   await expect(intent).toContainText("Atlas 2.0 · declaração sintética")
   await intent.locator("details.ati-intent-declaration > summary").click()
   await intent.locator(".ati-intent-packages > details > summary").click()
-  await expect(intent.locator('[data-impact-intent-kind="own-pack"]')).toHaveCount(2)
+  await expect(intent.locator('[data-impact-intent-kind="own-pack"]')).toHaveCount(1)
   await expect(intent.locator('[data-impact-intent-kind="memory-record"]')).toHaveCount(1)
   await expect(intent.locator('[data-impact-intent-kind="session"]')).toHaveCount(1)
   const row = (id: string) => intent.locator(`[data-impact-intent-id="${id}"]`)
   const detail = impact.getByRole("complementary", { name: "Motivo e evidência da inclusão", exact: true })
+  await expect(row(SYNTHETIC_IMPACT_HISTORY.hold)).toHaveCount(0)
   for (const subject of [
     {
       id: SYNTHETIC_IMPACT_HISTORY.own,
@@ -276,12 +277,6 @@ async function impactHistoricalIntent(h: CaptureHarness) {
       kind: "Registro de memória",
       label: "synthetic-memory-event",
       revision: SYNTHETIC.head,
-    },
-    {
-      id: SYNTHETIC_IMPACT_HISTORY.hold,
-      kind: "Pacote Own",
-      label: "synthetic-stale-own-unit",
-      revision: SYNTHETIC.base,
     },
     {
       id: SYNTHETIC_IMPACT_HISTORY.session,
@@ -301,6 +296,19 @@ async function impactHistoricalIntent(h: CaptureHarness) {
   }
   await expect(row(SYNTHETIC.anchor).getByRole("button", { name: "Diff de código", exact: true })).toBeVisible()
   await expect(row(SYNTHETIC.fact).getByRole("button", { name: "Diff de código", exact: true })).toBeVisible()
+  // The held Own version follows a Server consumer outside the declaration's app-shell scope.
+  const objects = impact.getByRole("list", { name: "Objetos incluídos na comparação", exact: true })
+  await expect(objects.getByRole("listitem")).toHaveCount(10)
+  await objects
+    .getByRole("button")
+    .filter({ has: h.page.getByText(SYNTHETIC_IMPACT_HISTORY.hold, { exact: true }) })
+    .click()
+  await expect(detail.locator(":scope > header > code")).toHaveText(SYNTHETIC_IMPACT_HISTORY.hold)
+  await expect(detail.locator(".ati-object-kind")).toHaveText("Pacote Own")
+  await expect(detail.locator(".ati-witness-revision")).toHaveText(SYNTHETIC.base.slice(0, 12))
+  await expect(detail.locator(".ati-record-status")).toHaveText("Retido")
+  await expect(detail.getByText("synthetic-consumer-base", { exact: true })).toBeVisible()
+  await expect(detail.getByText(SYNTHETIC.consumer, { exact: true })).toBeVisible()
   await h.capture("impact-historical-intent", row(SYNTHETIC_IMPACT_HISTORY.own))
   h.identities({ comparison: "synthetic-impact-recorded", base: SYNTHETIC.base, head: SYNTHETIC.head })
   expect(h.fixture.files.slice(fileReads)).toEqual(["docs/specs/atlas-2/execution/change-intent.json"])
