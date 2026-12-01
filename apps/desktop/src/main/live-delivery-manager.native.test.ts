@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { Effect, Fiber, Result, Schema, Stream } from "effect"
+import { Effect, Fiber, Result, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
@@ -18,6 +18,7 @@ import { SessionTable } from "@orchestra/core/session/sql"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { Location } from "@orchestra/schema/location"
 import { Meeting } from "@orchestra/schema/meeting"
+import { observeNativeFixture } from "./native-fixture-diagnostics.fixture"
 
 const sessionID = SessionSchema.ID.make("ses_manager_bridge")
 const controlSession = SessionSchema.ID.make("ses_manager_control")
@@ -105,22 +106,44 @@ function withActor(peer: Peer, mode: Mode | "recover", body: (actor: Actor) => P
     if (!node) return yield* Effect.die("Hosted Node required")
     const proc = yield* AppProcess.Service
     const child = yield* proc.spawn(ChildProcess.make(node, ["--experimental-strip-types", join(import.meta.dir, "live-delivery-manager.fixture.ts"), mode, peer.url, peer.userData, peer.root, sessionID], { cwd: peer.root, env: {}, extendEnv: false, stdin: "ignore", stdout: "pipe", stderr: "pipe" }))
-    const output = yield* Stream.runCollect(child.stdout).pipe(Effect.forkChild), errors = yield* Stream.runCollect(child.stderr).pipe(Effect.forkChild)
+    const diagnostic = yield* observeNativeFixture(child, {
+      fixture: "live-delivery-manager", mode,
+      privateValues: [segment.text, "observer-private-secret", "meeting-proof", Buffer.from("fixture:meeting-proof").toString("base64")],
+      context: () => ({ reports: peer.reports.slice(-8).map((report) => report.phase), requestCount: peer.requests.length, lastStatus: peer.requests.at(-1)?.status }),
+    })
     const actor: Actor = {
-      pid: Number(child.pid), kill: () => Effect.runPromise(child.kill({ killSignal: "SIGKILL" })), alive: () => Effect.runPromise(child.isRunning),
+      pid: Number(child.pid), kill: () => { diagnostic.phase("parent-kill"); diagnostic.beforeOwnerStop(); return Effect.runPromise(child.kill({ killSignal: "SIGKILL" })) }, alive: () => Effect.runPromise(diagnostic.isRunning),
       wait: async (predicate, label) => {
+        diagnostic.phase(`wait:${label}`)
         const end = Date.now() + 3000
-        while (!(await predicate())) { if (!(await Effect.runPromise(child.isRunning)) || Date.now() >= end) throw new Error(`Owned Node did not reach ${label}`); await Bun.sleep(5) }
+        while (!(await predicate())) {
+          const running = await Effect.runPromise(diagnostic.isRunning)
+          if (!running || Date.now() >= end) {
+            diagnostic.reason(running ? "deadline" : "handle-ended")
+            throw new Error(`Owned Node did not reach ${label}`)
+          }
+          await Bun.sleep(5)
+        }
       },
       collect: () => Effect.runPromise(Effect.gen(function* () {
-        const exit = yield* child.exitCode.pipe(Effect.result), stdout = Buffer.concat([...(yield* Fiber.join(output))]).toString("utf8"), stderr = Buffer.concat([...(yield* Fiber.join(errors))]).toString("utf8")
-        expect(yield* child.isRunning).toBe(false)
+        diagnostic.phase("exit-code")
+        const exit = yield* child.exitCode.pipe(Effect.result)
+        diagnostic.phase("stdout-join")
+        const stdout = Buffer.concat([...(yield* Fiber.join(diagnostic.output))]).toString("utf8")
+        diagnostic.phase("stderr-join")
+        const stderr = Buffer.concat([...(yield* Fiber.join(diagnostic.errors))]).toString("utf8")
+        expect(yield* diagnostic.isRunning).toBe(false)
         return { success: Result.isSuccess(exit), code: Result.isSuccess(exit) ? Number(exit.success) : null, stdout, stderr }
       }).pipe(Effect.timeout("3 seconds"))),
     }
-    return yield* Effect.promise(() => body(actor)).pipe(Effect.ensuring(
-      child.isRunning.pipe(Effect.flatMap((running) => running ? child.kill({ forceKillAfter: "1 second" }) : Effect.void), Effect.andThen(child.isRunning), Effect.flatMap((running) => running ? Effect.die("Owned Node still running") : Effect.void), Effect.andThen(Fiber.await(output)), Effect.andThen(Fiber.await(errors)), Effect.timeout("3 seconds"), Effect.orDie),
-    ))
+    return yield* diagnostic.finish(Effect.promise(() => body(actor)),
+      diagnostic.cleanupStep("handle-state", diagnostic.isRunning).pipe(
+        Effect.flatMap((running) => running ? diagnostic.cleanupStep("kill", child.kill({ forceKillAfter: "1 second" })) : Effect.void),
+        Effect.andThen(diagnostic.cleanupStep("confirm-stopped", diagnostic.isRunning)),
+        Effect.flatMap((running) => running ? Effect.die("Owned Node still running") : Effect.void),
+        Effect.andThen(diagnostic.cleanupStep("stdout-join", Fiber.await(diagnostic.output))),
+        Effect.andThen(diagnostic.cleanupStep("stderr-join", Fiber.await(diagnostic.errors))), Effect.timeout("3 seconds"), Effect.orDie),
+    )
   }))
 }
 

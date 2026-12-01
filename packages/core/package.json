@@ -63,6 +63,7 @@
     "./atlas": "./src/atlas.ts",
     "./atlas-genesis": "./src/atlas-genesis.ts",
     "./backend-toolkit": "./src/backend-toolkit/index.ts",
+    "./backend-toolkit/diagnostics": "./src/backend-toolkit/diagnostics.ts",
     "./backend-toolkit/manifest": "./src/backend-toolkit/manifest.ts",
     "./backend-toolkit/project-version": "./src/backend-toolkit/project-version.ts",
     "./backend-toolkit/target": "./src/backend-toolkit/target.ts",
