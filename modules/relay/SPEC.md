@@ -427,8 +427,17 @@ The separately packaged Python `lib/orchestra_relay` LangGraph gates preflight a
 before changing the builder or `.gitignore`. Approval gates reject incoming joins and conditional
 routes; route or join at a separate node with one static edge to the protected node. Check-only
 incoming joins remain supported. Gated outgoing joins, conditional edges and `Command` destinations
-remain unsupported. This graph-shape guard is not authenticated approval enforcement for native
-workflows or the ARM/CLI drivers.
+remain unsupported. Any approval gate also requires every conditional branch to declare a nonempty
+destination map (explicit `path_map` or inferred `Literal` return type): an absent or empty map cannot
+prove that the branch avoids the protected node. Declared disjoint routes through a static intermediate
+node remain supported, and check-only graphs retain unbounded incoming routes. This graph-shape guard
+is complemented by runtime validation of the author's actual node/branch control outputs. Direct
+`Send`/`Command` destinations cannot enter approval-gated or internal Relay nodes; routing `Command`
+outputs from gated nodes cannot bypass their checks. Whole packets, including parent commands from
+nested graphs, are refused before scheduling their destinations. This does not roll back effects of
+the router that produced the packet. Original sync/async invocation, config/context, declared bridges
+and Relay's own approval/retry routes are preserved. These guards are not authenticated approval
+enforcement for native workflows or the ARM/CLI drivers.
 
 Orchestra's installed Workflows and Hooks screens use the native Server `HttpApi` through
 `packages/app/src/orchestra/relay/client.ts` and the generated Client. The Protocol groups in

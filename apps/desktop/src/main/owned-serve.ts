@@ -248,7 +248,7 @@ export async function startOwnedServe(options: {
     const exited = new Promise<void>((resolve) =>
       child.once("exit", (code, signal) => {
         resolve()
-        generation.abort()
+        generation.abort(new Error("Owned serve exited before its health check passed"))
         if (state.child === child) {
           state.child = undefined
           state.activity = undefined

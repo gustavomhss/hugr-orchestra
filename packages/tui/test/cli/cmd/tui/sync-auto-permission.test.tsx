@@ -116,6 +116,31 @@ test("auto mode treats a lost reply ACK followed by PermissionNotFound as settle
   }
 }, 10_000)
 
+test("auto mode stops retrying when SessionLocation reports the reply target no longer exists", async () => {
+  await using tmp = await tmpdir()
+  await Bun.write(`${tmp.path}/kv.json`, "{}")
+  const control = await fixture({
+    path: tmp.path,
+    // SessionLocationMiddleware runs before the permission handler. A deleted Session has this distinct 404.
+    reply: (attempt) => attempt === 1 ? new Response(null, { status: 503 }) : json({
+      _tag: "SessionNotFoundError", sessionID: request.sessionID, message: `Session not found: ${request.sessionID}`,
+    }, { status: 404 }),
+  })
+  try {
+    await wait(() => control.state.replies.length === 2)
+    // No settlement event was delivered. Even a stale hydration must not revive the retired decision.
+    await control.mounted.sync.bootstrap({ fatal: false })
+    await Bun.sleep(650)
+    expect(control.state.streams).toBe(1)
+    expect(control.mounted.mounts.count).toBe(1)
+    expect(control.state.replies).toEqual([{ reply: "once" }, { reply: "once" }])
+    expect(control.mounted.sync.data.permission[request.sessionID] ?? []).toEqual([])
+  } finally {
+    control.mounted.app.renderer.destroy()
+    control.server.stop(true)
+  }
+}, 10_000)
+
 test.each(["dispose", "settlement"] as const)("auto mode cancels retry after %s", async (end) => {
   await using tmp = await tmpdir()
   await Bun.write(`${tmp.path}/kv.json`, "{}")

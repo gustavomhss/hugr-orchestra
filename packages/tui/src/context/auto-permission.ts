@@ -34,7 +34,8 @@ export function createAutoPermissionReplies(
           },
           (error: unknown) => {
             if (entry.controller.signal.aborted) return
-            if (typeof error === "object" && error !== null && "_tag" in error && error._tag === "PermissionNotFoundError") {
+            if (typeof error === "object" && error !== null && "_tag" in error &&
+              (error._tag === "PermissionNotFoundError" || error._tag === "SessionNotFoundError")) {
               settle(request.id)
               return
             }
