@@ -8,7 +8,7 @@
       "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
       "executor": "/root/atlas_knowledge_finish",
       "reviewer": "/root",
-      "status": "IMPLEMENTED_AWAITING_REVIEW",
+      "status": "IN_PROGRESS",
       "format_change": "none",
       "invariants": [
         "Native fact, anchor, scope and event identities are preserved.",
@@ -37,14 +37,36 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587165797",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
         "../evidence/criteria-audit-f6.json",
-        "../evidence/criteria-audit-r4.json"
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
       "id": "AT2-KNOW-LIBRARY",
       "owner": "Conhecimento e UX",
       "objective": "Unify fact library, detail and source context with search, filters and contextual native actions.",
-      "inputs": ["PLAN §§8,13,18", "BASE ReadManifest, AtlasModel and native sheet ports"],
-      "outputs": ["fact-library", "fact-detail", "coherent-source-navigation"],
-      "dependsOn": ["AT2-BASE-READ:read-contract", "AT2-BASE-UX:interaction-contract"],
+      "inputs": [
+        "PLAN §§8,13,18",
+        "BASE ReadManifest, AtlasModel and native sheet ports"
+      ],
+      "outputs": [
+        "fact-library",
+        "fact-detail",
+        "coherent-source-navigation"
+      ],
+      "dependsOn": [
+        "AT2-BASE-READ:read-contract",
+        "AT2-BASE-UX:interaction-contract"
+      ],
       "completenessCriteria": [
         "All facts and candidates are searchable with lifecycle and authority filters.",
         "Fact detail distinguishes proof, authoring, freshness and proposed authority."
@@ -52,13 +74,16 @@
       "successCriteria": [
         "Opening a fact preserves its native key and read identity; source and object navigation return correctly."
       ],
-      "gates": ["AT2-G01:verify_consumer", "AT2-MIG-WRITE:existing_ports"],
+      "gates": [
+        "AT2-G01:verify_consumer",
+        "AT2-MIG-WRITE:existing_ports"
+      ],
       "implementationStatus": {
-        "code": "implemented in working tree; integration by root in progress",
-        "typecheck": "root owns execution and evidence; not claimed green",
-        "tests": "risk-based sources added; not executed locally; root dispatches Actions",
-        "visual": "root browser captures and independent review pending",
-        "humanEvaluation": "not performed; cannot be replaced by agent review"
+        "code": "R10 preserves R8 product bytes; only the existing E2E helper gains 18 centered captures.",
+        "typecheck": "R8 full product types and R9 complete E2E program passed on their sources. R10 complete E2E type program PASS.",
+        "tests": "Hosted source-bound receipts linked; no local tests. Prior UI/data cases remain their original executed evidence.",
+        "visual": "R10 automation 7/7 and requested-scope visual review PASS. All 18 supplementary label captures were viewed in six variants; 36 images were viewed this round and 34 prior reviews reused by exact hash. R9 retains its historical framing gap.",
+        "humanEvaluation": "Zero participants; the existing five-session protocol is separate from technical evidence."
       },
       "verificationSources": [
         "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-data.test.ts",
@@ -71,20 +96,49 @@
         "Dialog dirty/busy protection is opt-in; existing sheet handlers remain authoritative."
       ],
       "technicalAcceptance": {
-        "source": "68db7c608257eb729f5e8d29a776049b50337115",
-        "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
-        "reviewer": "/root",
-        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
         "evidenceRefs": [
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587165797",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
         ],
-        "limit": "Real governed fact port and review preconditions compose with consumer library/forms/refusal outcomes.",
-        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+        "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+        }
       }
     },
     {
@@ -93,7 +147,7 @@
       "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
       "executor": "/root/atlas_knowledge_finish",
       "reviewer": "/root",
-      "status": "IMPLEMENTED_AWAITING_REVIEW",
+      "status": "IN_PROGRESS",
       "format_change": "none",
       "invariants": [
         "Native fact, anchor, scope and event identities are preserved.",
@@ -119,25 +173,58 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
         "../evidence/criteria-audit-f6.json",
-        "../evidence/criteria-audit-r4.json"
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r5-historical-impact-contract-review.json",
+        "../evidence/r5-native-quality.json",
+        "../evidence/r5-core-history-results.json",
+        "../evidence/r5-schema-read-results.json",
+        "../evidence/r6-core-memory.json",
+        "../evidence/r6-change-intent-results.json",
+        "../evidence/r7-client-generated.json",
+        "../evidence/r7-client-conformance.json",
+        "../evidence/r5-visual-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
       "id": "AT2-KNOW-OWNERSHIP",
       "owner": "Ownership e UX",
       "objective": "Finish the ownership document presentation with explicit responsibility, policy, publication and delivery evidence.",
-      "inputs": ["PLAN §7", "Native ownership document and read evidence"],
-      "outputs": ["ownership-reading"],
-      "dependsOn": ["AT2-BASE-READ:read-contract", "AT2-ORQ-PUBLISH:publication-receipt"],
+      "inputs": [
+        "PLAN §7",
+        "Native ownership document and read evidence"
+      ],
+      "outputs": [
+        "ownership-reading"
+      ],
+      "dependsOn": [
+        "AT2-BASE-READ:read-contract",
+        "AT2-ORQ-PUBLISH:publication-receipt"
+      ],
       "completenessCriteria": [
         "Responsibility, policy, readable document, publication and delivery have distinct sections."
       ],
-      "successCriteria": ["Unknown publication/delivery remains unknown until a receipt supports it."],
-      "gates": ["AT2-MIG-WRITE:existing_ports"],
+      "successCriteria": [
+        "Unknown publication/delivery remains unknown until a receipt supports it."
+      ],
+      "gates": [
+        "AT2-MIG-WRITE:existing_ports"
+      ],
       "implementationStatus": {
-        "code": "implemented in working tree; integration by root in progress",
-        "typecheck": "root owns execution and evidence; not claimed green",
-        "tests": "risk-based sources added; not executed locally; root dispatches Actions",
-        "visual": "root browser captures and independent review pending",
-        "humanEvaluation": "not performed; cannot be replaced by agent review"
+        "code": "R10 preserves R8 product bytes; only the existing E2E helper gains 18 centered captures.",
+        "typecheck": "R8 full product types and R9 complete E2E program passed on their sources. R10 complete E2E type program PASS.",
+        "tests": "Hosted source-bound receipts linked; no local tests. Prior UI/data cases remain their original executed evidence.",
+        "visual": "R10 automation 7/7 and requested-scope visual review PASS. All 18 supplementary label captures were viewed in six variants; 36 images were viewed this round and 34 prior reviews reused by exact hash. R9 retains its historical framing gap.",
+        "humanEvaluation": "Zero participants; the existing five-session protocol is separate from technical evidence."
       },
       "verificationSources": [
         "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-data.test.ts",
@@ -150,17 +237,49 @@
         "Dialog dirty/busy protection is opt-in; existing sheet handlers remain authoritative."
       ],
       "technicalAcceptance": {
-        "source": "68db7c608257eb729f5e8d29a776049b50337115",
-        "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
-        "reviewer": "/root",
-        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
         "evidenceRefs": [
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
         ],
-        "limit": "Native document/verified pack and actual local materialization; retain limited effect boundary.",
-        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+        "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+        }
       }
     },
     {
@@ -169,7 +288,7 @@
       "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
       "executor": "/root/atlas_knowledge_finish",
       "reviewer": "/root",
-      "status": "IMPLEMENTED_AWAITING_REVIEW",
+      "status": "IN_PROGRESS",
       "format_change": "none",
       "invariants": [
         "Native fact, anchor, scope and event identities are preserved.",
@@ -197,14 +316,46 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
         "../evidence/criteria-audit-f6.json",
-        "../evidence/criteria-audit-r4.json"
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r5-historical-impact-contract-review.json",
+        "../evidence/r5-native-quality.json",
+        "../evidence/r5-core-history-results.json",
+        "../evidence/r5-schema-read-results.json",
+        "../evidence/r6-core-memory.json",
+        "../evidence/r6-change-intent-results.json",
+        "../evidence/r7-client-generated.json",
+        "../evidence/r7-client-conformance.json",
+        "../evidence/r5-visual-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
       "id": "AT2-ORQ-VIEWS",
       "owner": "Operação e UX",
       "objective": "Migrate review, memory, activity and operations into the Atlas 2 visual grammar while using real native handlers.",
-      "inputs": ["PLAN §§12,13,17,18", "AtlasController review/memory/event/health surfaces"],
-      "outputs": ["review-workspace", "memory-workspace", "activity-workspace", "operations-workspace"],
-      "dependsOn": ["AT2-BASE-CAP:host-contracts", "AT2-ORQ-RESUME:resume-receipt"],
+      "inputs": [
+        "PLAN §§12,13,17,18",
+        "AtlasController review/memory/event/health surfaces"
+      ],
+      "outputs": [
+        "review-workspace",
+        "memory-workspace",
+        "activity-workspace",
+        "operations-workspace"
+      ],
+      "dependsOn": [
+        "AT2-BASE-CAP:host-contracts",
+        "AT2-ORQ-RESUME:resume-receipt"
+      ],
       "completenessCriteria": [
         "Review uses native proposals and hold records.",
         "Memory preserves checkpoint references and explicit resume modes.",
@@ -215,13 +366,17 @@
         "Native decisions refresh the authoritative read and preserve per-item results.",
         "Checkpoint selection never silently falls back to current memory."
       ],
-      "gates": ["AT2-G04:verify_consumer", "AT2-UX-TARGET:verify_consumer", "AT2-MIG-WRITE:existing_ports"],
+      "gates": [
+        "AT2-G04:verify_consumer",
+        "AT2-UX-TARGET:verify_consumer",
+        "AT2-MIG-WRITE:existing_ports"
+      ],
       "implementationStatus": {
-        "code": "implemented in working tree; integration by root in progress",
-        "typecheck": "root owns execution and evidence; not claimed green",
-        "tests": "risk-based sources added; not executed locally; root dispatches Actions",
-        "visual": "root browser captures and independent review pending",
-        "humanEvaluation": "not performed; cannot be replaced by agent review"
+        "code": "R10 preserves R8 product bytes; only the existing E2E helper gains 18 centered captures.",
+        "typecheck": "R8 full product types and R9 complete E2E program passed on their sources. R10 complete E2E type program PASS.",
+        "tests": "Hosted source-bound receipts linked; no local tests. Prior UI/data cases remain their original executed evidence.",
+        "visual": "R10 automation 7/7 and requested-scope visual review PASS. All 18 supplementary label captures were viewed in six variants; 36 images were viewed this round and 34 prior reviews reused by exact hash. R9 retains its historical framing gap.",
+        "humanEvaluation": "Zero participants; the existing five-session protocol is separate from technical evidence."
       },
       "verificationSources": [
         "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-data.test.ts",
@@ -234,19 +389,49 @@
         "Dialog dirty/busy protection is opt-in; existing sheet handlers remain authoritative."
       ],
       "technicalAcceptance": {
-        "source": "68db7c608257eb729f5e8d29a776049b50337115",
-        "status": "TECHNICAL_ACCEPTANCE_BY_COMPOSITION",
-        "reviewer": "/root",
-        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
         "evidenceRefs": [
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46569541747",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46572052743",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
         ],
-        "limit": "Memory/host recovery, real admission and C22 operations surfaces. No model-completion claim.",
-        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+        "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "TECHNICAL_ACCEPTANCE_BY_COMPOSITION"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+        }
       }
     },
     {
@@ -268,7 +453,7 @@
       "id": "AT2-NAR-SCREEN-VIEW",
       "owner": "Narrativas e UX",
       "objective": "Read the real Orchestra chapter registry into screen-to-component associations with canonical file identities, explicit working-tree source digest and bounded extractor coverage.",
-      "status": "IMPLEMENTED_AWAITING_REVIEW",
+      "status": "IN_PROGRESS",
       "format_change": [
         "screen-map artifact payload schemaVersion 1 (existing generic workspace artifact port, no legacy Atlas store format change)"
       ],
@@ -284,7 +469,10 @@
         "screen-map v1 payload",
         "pure extraction and identity tests"
       ],
-      "dependsOn": ["AT2-BASE-READ:read-contract", "AT2-BASE-CAP:artifact-port"],
+      "dependsOn": [
+        "AT2-BASE-READ:read-contract",
+        "AT2-BASE-CAP:artifact-port"
+      ],
       "completenessCriteria": [
         "Supported literal lazy chapter registry entries resolve against canonical catalogue file IDs.",
         "Aliases preserve one component identity; unsupported syntax, ambiguous paths and missing files remain visible gaps.",
@@ -294,7 +482,10 @@
       "successCriteria": [
         "Known Orchestra chapter routes can lead to their actual canonical implementation without fabricated handlers, resources, execution or source revision."
       ],
-      "gates": ["AT2-UX-FIND:verify_consumer", "AT2-MIG-WRITE:artifact-port"],
+      "gates": [
+        "AT2-UX-FIND:verify_consumer",
+        "AT2-MIG-WRITE:artifact-port"
+      ],
       "invariants": [
         "Working-tree source digest is never labelled as a Git revision or a catalogue manifest.",
         "Extracted associations and optional declarations remain distinguishable.",
@@ -309,16 +500,30 @@
         "docs/specs/atlas-2/execution/UX-FIND.md",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
         "../evidence/criteria-audit-f6.json",
-        "../evidence/criteria-audit-r4.json"
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
       "implementationStatus": {
-        "code": "implemented and mounted by root; i18n supplied for root merge",
-        "typecheck": "root owns execution and evidence; not claimed green",
-        "tests": "screen-data.test.ts adds extractor, canonical identity, source digest and saved binding checks; not executed locally",
-        "visual": "root browser captures and independent review pending",
-        "humanEvaluation": "not performed; agent review does not satisfy human evaluation"
+        "code": "R10 preserves R8 product bytes; only the existing E2E helper gains 18 centered captures.",
+        "typecheck": "R8 full product types and R9 complete E2E program passed on their sources. R10 complete E2E type program PASS.",
+        "tests": "Hosted source-bound receipts linked; no local tests. Prior UI/data cases remain their original executed evidence.",
+        "visual": "R10 automation 7/7 and requested-scope visual review PASS. All 18 supplementary label captures were viewed in six variants; 36 images were viewed this round and 34 prior reviews reused by exact hash. R9 retains its historical framing gap.",
+        "humanEvaluation": "Zero participants; the existing five-session protocol is separate from technical evidence."
       },
-      "verificationSources": ["packages/app-shell/src/orchestra/chapters/atlas/v2/screen-data.test.ts"],
+      "verificationSources": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-data.test.ts"
+      ],
       "scopeNotes": [
         "Reads real chapter-route.tsx through the native file read port; hash is SHA-256 of the captured UTF-8 text, distinct from catalogue manifest and Git revision.",
         "Canonical components are deduplicated; actual cicd/actions registry aliases remain two screen entries linked to one component.",
@@ -327,18 +532,49 @@
         "Late resource loads do not display the previous reading under a new selection; all writes use native artifact revision conflict handling."
       ],
       "technicalAcceptance": {
-        "source": "68db7c608257eb729f5e8d29a776049b50337115",
-        "status": "TECHNICAL_ACCEPTANCE_HUMAN_FINDING_SEPARATE",
-        "reviewer": "/root",
-        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "RETAINED_TECHNICAL_EVIDENCE_R10_VISUAL_PASS_HUMAN_FINDING_PENDING",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
         "evidenceRefs": [
-          "docs/specs/atlas-2/execution/BASE.md",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
-          "docs/specs/atlas-2/execution/UX-FIND.md",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
         ],
-        "limit": "Consumer mapping/source and responsive geometry passed. Human task outcome remains absent.",
-        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+        "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "TECHNICAL_ACCEPTANCE_HUMAN_FINDING_SEPARATE"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+        }
       }
     },
     {
@@ -360,7 +596,7 @@
       "id": "AT2-NAR-ADVERSARIAL",
       "owner": "Narrativas e revisão independente",
       "objective": "Review and correct narrative save isolation, late reads and explicit human-review evidence without inventing native verification.",
-      "status": "IMPLEMENTED_AWAITING_REVIEW",
+      "status": "IN_PROGRESS",
       "format_change": "none: enforce existing version 1 references and presentation semantics",
       "inputs": [
         "Immutable AT2-R1 PLAN §§10–11,21",
@@ -372,7 +608,10 @@
         "Explicit recorded human-review evidence",
         "Risk-based tests"
       ],
-      "dependsOn": ["AT2-NAR-FLOW:flow-document", "AT2-NAR-PLAN:proposal-document"],
+      "dependsOn": [
+        "AT2-NAR-FLOW:flow-document",
+        "AT2-NAR-PLAN:proposal-document"
+      ],
       "completenessCriteria": [
         "A save captures its full document before asynchronous calls.",
         "Draft edits never overwrite prior immutable versions or another selected proposal.",
@@ -383,7 +622,11 @@
         "Late reads and writes cannot replace the current selected document.",
         "No saved or imported statement is presented as native verification or observed execution."
       ],
-      "gates": ["AT2-MIG-WRITE:artifact-port", "AT2-NAR-PLAN:verify_consumer", "AT2-NAR-FLOW:verify_consumer"],
+      "gates": [
+        "AT2-MIG-WRITE:artifact-port",
+        "AT2-NAR-PLAN:verify_consumer",
+        "AT2-NAR-FLOW:verify_consumer"
+      ],
       "invariants": [
         "Native envelopes and canonical sources remain authoritative.",
         "Manual review is legitimate evidence but retains its actor, source, revision and declared origin.",
@@ -396,16 +639,30 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
         "../evidence/criteria-audit-f6.json",
-        "../evidence/criteria-audit-r4.json"
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
       "implementationStatus": {
-        "code": "adversarial review corrections implemented in working tree; root merging locale changes",
-        "typecheck": "root owns current and subsequent validation evidence; not claimed green",
-        "tests": "atlas-narrative.test.ts adds async snapshot, reference substitution and cross-reading review checks; not executed locally",
-        "visual": "root captures and independent review pending",
-        "humanEvaluation": "not performed; source review cannot substitute for human evaluation"
+        "code": "R10 preserves R8 product bytes; only the existing E2E helper gains 18 centered captures.",
+        "typecheck": "R8 full product types and R9 complete E2E program passed on their sources. R10 complete E2E type program PASS.",
+        "tests": "Hosted source-bound receipts linked; no local tests. Prior UI/data cases remain their original executed evidence.",
+        "visual": "R10 automation 7/7 and requested-scope visual review PASS. All 18 supplementary label captures were viewed in six variants; 36 images were viewed this round and 34 prior reviews reused by exact hash. R9 retains its historical framing gap.",
+        "humanEvaluation": "Zero participants; the existing five-session protocol is separate from technical evidence."
       },
-      "verificationSources": ["packages/app-shell/test-browser/atlas-narrative.test.ts"],
+      "verificationSources": [
+        "packages/app-shell/test-browser/atlas-narrative.test.ts"
+      ],
       "scopeNotes": [
         "Payload and envelope refs are captured before the first await, including when input is a Solid store proxy.",
         "Editing creates a separate session draft; original immutable artifact snapshots remain available and unsaved drafts remain discoverable.",
@@ -416,17 +673,49 @@
         "Flow recorded-execution classification needs an inspectable receipt/trace reference and remains a declared classification, not native verification."
       ],
       "technicalAcceptance": {
-        "source": "68db7c608257eb729f5e8d29a776049b50337115",
-        "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
-        "reviewer": "/root",
-        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
         "evidenceRefs": [
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
         ],
-        "limit": "Guarded modal forms, conflict/refusal, pending recovery and focus/identity states; preserve expected console conflict.",
-        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+        "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+        }
       }
     },
     {
@@ -448,7 +737,7 @@
       "baseCommit": "d40ac161ecf1ab6f14fd17b640a65e2a6f33730f",
       "owner": "Investigações, narrativas e dados",
       "objective": "Finish saved investigations with label CAS, linked reexecution and an explanatory flow derived from a real preserved result.",
-      "status": "IMPLEMENTED_AWAITING_REVIEW",
+      "status": "IN_PROGRESS",
       "format_change": [
         "Investigation payload schemaVersion 2 adds previous execution/artifact/read/operation references; schemaVersion 1 remains readable.",
         "Flow reuses AtlasFlowDocument schemaVersion 1 with explanatory classification and investigationId."
@@ -464,7 +753,11 @@
         "Saved explanatory flow with actual investigation origin",
         "Compatibility and provenance tests"
       ],
-      "dependsOn": ["AT2-INV-QUERY:query-envelope", "AT2-INV-ARTIFACT:artifact-port", "AT2-NAR-FLOW:saved-flow"],
+      "dependsOn": [
+        "AT2-INV-QUERY:query-envelope",
+        "AT2-INV-ARTIFACT:artifact-port",
+        "AT2-NAR-FLOW:saved-flow"
+      ],
       "completenessCriteria": [
         "Reexecution creates a new execution and saved artifact linked to the prior result.",
         "Label changes use expectedRevision and never mutate artifact bytes.",
@@ -475,7 +768,11 @@
         "Opening a historical source never silently substitutes the current read.",
         "A failed save does not destroy either the completed query or the prior saved result."
       ],
-      "gates": ["AT2-G01:verify_saved_result", "AT2-MIG-WRITE:contribute_format", "AT2-NAR-FLOW:verify_consumer"],
+      "gates": [
+        "AT2-G01:verify_saved_result",
+        "AT2-MIG-WRITE:contribute_format",
+        "AT2-NAR-FLOW:verify_consumer"
+      ],
       "invariants": [
         "Native source and result identities remain unchanged.",
         "Narrative step order is explanatory, never an observed execution claim.",
@@ -490,16 +787,32 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
         "../evidence/criteria-audit-f6.json",
-        "../evidence/criteria-audit-r4.json"
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r5-core-history-results.json",
+        "../evidence/r5-server-workspace-results.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
       "implementationStatus": {
-        "code": "implemented in working tree; root merging locale and callback wiring",
-        "typecheck": "root owns execution; status not claimed here",
-        "tests": "atlas-query-data.test.ts adds v1/v2 lineage, immutable asynchronous save and witness-derived flow checks; not executed locally",
-        "visual": "root captures and independent review pending",
-        "humanEvaluation": "not performed"
+        "code": "R10 preserves R8 product bytes; only the existing E2E helper gains 18 centered captures.",
+        "typecheck": "R8 full product types and R9 complete E2E program passed on their sources. R10 complete E2E type program PASS.",
+        "tests": "Hosted source-bound receipts linked; no local tests. Prior UI/data cases remain their original executed evidence.",
+        "visual": "R10 automation 7/7 and requested-scope visual review PASS. All 18 supplementary label captures were viewed in six variants; 36 images were viewed this round and 34 prior reviews reused by exact hash. R9 retains its historical framing gap.",
+        "humanEvaluation": "Zero participants; the existing five-session protocol is separate from technical evidence."
       },
-      "verificationSources": ["packages/app-shell/test-browser/atlas-query-data.test.ts"],
+      "verificationSources": [
+        "packages/app-shell/test-browser/atlas-query-data.test.ts"
+      ],
       "scopeNotes": [
         "v1 reader preserves its known payload shape; v2 stores an explicit previous execution/artifact/read/operation reference.",
         "Reexecution preserves an unsaved predecessor before reading, and creates a separate artifact after a native successful query; write refusal keeps the new result and linkage readable.",
@@ -509,18 +822,49 @@
         "Witness paths are copied from native inclusions, validated against object/scope/depth/read identity, and do not become observed execution steps."
       ],
       "technicalAcceptance": {
-        "source": "68db7c608257eb729f5e8d29a776049b50337115",
-        "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
-        "reviewer": "/root",
-        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "STORAGE_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
         "evidenceRefs": [
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46572052743",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
         ],
-        "limit": "Immutable object and concurrent label update, save/reopen/linked rerun/export; persistent backend bytes unchanged.",
-        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+        "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+        }
       }
     }
   ]

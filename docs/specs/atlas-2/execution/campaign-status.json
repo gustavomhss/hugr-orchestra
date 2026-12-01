@@ -22,33 +22,48 @@
   ],
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
-  "criteriaAudit": "evidence/criteria-audit-r4.json",
-  "currentPublishedCandidate": "b0ae1b5407ef88c2fa731863d38321867bccbbe6",
+  "criteriaAudit": "evidence/criteria-audit-r10.json",
+  "currentPublishedCandidate": "1a19ab489d100e296910e2679aad4929b9de728e",
   "remainingWork": [
     {
-      "kind": "product",
-      "item": "Orientation/context impact correlation under PLAN6/19",
-      "status": "IMPLEMENTATION_IN_PROGRESS"
-    },
-    {
-      "kind": "qualification",
-      "item": "R4 loading and visited-state retention",
-      "status": "PASS_DECLARED_PROFILE"
-    },
-    {
-      "kind": "qualification",
-      "item": "Concurrent panel focus and newly integrated impact fields",
-      "status": "QUALIFICATION_PENDING"
-    },
-    {
       "kind": "experiment",
-      "item": "Whole-checkout benchmark with preparation diagnostics",
-      "status": "IN_PROGRESS_AFTER_TWO_INCOMPLETE_ATTEMPTS"
+      "item": "Whole-checkout performance and technical C05/corpus evidence",
+      "status": "INCOMPLETE_CAUSE_UNKNOWN",
+      "evidence": "evidence/r4-whole-checkout-results.json",
+      "samplesRecovered": 0
     },
     {
       "kind": "external",
       "item": "AT2-UX-FIND five people/two tasks",
-      "status": "ZERO_SESSIONS"
+      "status": "ZERO_SESSIONS",
+      "completedSessions": 0,
+      "requiredSessions": 5
+    }
+  ],
+  "candidateKind": "Published product/test source; subsequent evidence-only commits do not change runtime or test bytes.",
+  "currentSourceTree": "ee4a080d79559e67e0fca63d178681176e4657e5",
+  "technicalProfileStatus": "QUALIFIED",
+  "currentQualification": "evidence/r10-qualification.json",
+  "completedWork": [
+    {
+      "item": "PLAN §6/§19 four-layer historical impact",
+      "status": "IMPLEMENTED_WITH_SOURCE_BOUND_NATIVE_CORE_SCHEMA_CLIENT_AND_TYPE_PROOFS",
+      "evidence": "evidence/r5-historical-impact-contract-review.json"
+    },
+    {
+      "item": "Historical change-intent association by explicit same-side evidence",
+      "status": "PASS",
+      "evidence": "evidence/r6-change-intent-results.json"
+    },
+    {
+      "item": "Precise public response schema before JSON transport",
+      "status": "PASS",
+      "evidence": "evidence/r7-client-conformance.json"
+    },
+    {
+      "item": "Final product types and declared-corpus budgets",
+      "status": "PASS_WITH_EXACT_R10_SOURCE_REUSE",
+      "evidence": "evidence/r10-source-reuse.json"
     }
   ]
 }

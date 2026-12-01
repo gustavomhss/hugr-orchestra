@@ -10,7 +10,10 @@
   "reviewer": "/root",
   "status": "IN_PROGRESS",
   "objective": "Relacionar intenção autorizada à mudança e ao conhecimento afetado.",
-  "inputs": ["PLAN.md §§11 e 21", "Campanha, WP, PR e diff autorizados"],
+  "inputs": [
+    "PLAN.md §§11 e 21",
+    "Campanha, WP, PR e diff autorizados"
+  ],
   "outputs": {
     "intent-change": "Visão por intenção com referências ao delta, impacto, justificativas e validação."
   },
@@ -32,8 +35,12 @@
     }
   ],
   "criteria": {
-    "completeness": ["Base/destino, removidos, relações e intenção continuam rastreáveis."],
-    "success": ["Resumo permite chegar ao diff e às fontes; renomeação incerta não ganha continuidade falsa."],
+    "completeness": [
+      "Base/destino, removidos, relações e intenção continuam rastreáveis."
+    ],
+    "success": [
+      "Resumo permite chegar ao diff e às fontes; renomeação incerta não ganha continuidade falsa."
+    ],
     "sharedRef": "workPackageRules",
     "planRef": "PLAN.md"
   },
@@ -63,29 +70,62 @@
     "Every matched object points back to the retained comparison explanation or diff.",
     "References to plan/contracts keep their declared revisions; no intent is inferred from commit messages."
   ],
-  "implementationState": "IMPLEMENTED_SOURCE_BOUND_TECHNICAL_REVIEW_RECORDED",
+  "implementationState": "IMPLEMENTED_WITH_SOURCE_BOUND_EVIDENCE_R10_VISUAL_PASS",
   "verification": {
-    "sourceReview": "RECONCILED_IN_CRITERIA_AUDIT",
-    "technicalAcceptance": "INTENTION_CONSUMER_SUPPORTED_IMPACT_LAYER_LIMIT_RETAINED",
-    "evidence": "../evidence/criteria-audit-f6.json",
-    "limits": "Replace stale pending type/visual notes by exact source-bound evidence for declared intent, delta/source links and no inferred authority; retain unimplemented impact correlations.",
-    "laterDelta": "../evidence/r4-qualification.json"
+    "sourceReview": "RECONCILED_THROUGH_R10_CANDIDATE",
+    "technicalAcceptance": "HISTORICAL_BACKEND_AND_BINDINGS_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
+    "evidence": "../evidence/criteria-audit-r10.json",
+    "limits": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+    "laterDelta": "../evidence/r10-source-reuse.json"
   },
-  "testFiles": ["packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.test.ts"],
+  "testFiles": [
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.test.ts"
+  ],
   "guide": "docs/guides/atlas-impact.md",
   "technicalAcceptance": {
-    "source": "68db7c608257eb729f5e8d29a776049b50337115",
-    "status": "INTENTION_CONSUMER_SUPPORTED_IMPACT_LAYER_LIMIT_RETAINED",
-    "reviewer": "/root",
-    "criteriaAudit": "../evidence/criteria-audit-r4.json",
+    "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+    "status": "HISTORICAL_BACKEND_AND_BINDINGS_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
+    "reviewer": "/root/atlas_checkpoint",
+    "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+    "criteriaAudit": "../evidence/criteria-audit-r10.json",
     "evidenceRefs": [
-      "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
-      "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
-      "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
-      "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+      "../evidence/criteria-audit-r9.json",
+      "../evidence/r9-source-reuse.json",
+      "../evidence/r8-types-results.json",
+      "../evidence/r8-budgets-review.json",
+      "../evidence/r9-e2e-types-results.json",
+      "../evidence/criteria-audit-r10.json",
+      "../evidence/r10-source-reuse.json",
+      "../evidence/r9-visual-review.json",
+      "../evidence/r10-e2e-types-results.json",
+      "../evidence/r10-visual-review.json",
+      "../evidence/r10-qualification.json"
     ],
-    "limit": "Replace stale pending type/visual notes by exact source-bound evidence for declared intent, delta/source links and no inferred authority; retain unimplemented impact correlations.",
-    "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+    "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+    "retainedReview": {
+      "source": "68db7c608257eb729f5e8d29a776049b50337115",
+      "criteriaAudit": "../evidence/criteria-audit-r4.json",
+      "status": "INTENTION_CONSUMER_SUPPORTED_IMPACT_LAYER_LIMIT_RETAINED"
+    },
+    "scopeReuse": "../evidence/r10-source-reuse.json",
+    "finalCandidateQualification": {
+      "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+      "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+      "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+      "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+      "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+      "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+      "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+      "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+      "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+      "visualReceipt": "../evidence/r10-visual-review.json",
+      "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+    },
+    "historicalCandidateReview": {
+      "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+      "audit": "../evidence/criteria-audit-r9.json",
+      "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+    }
   },
   "evidenceRefs": [
     "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
@@ -93,7 +133,28 @@
     "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
     "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
     "../evidence/criteria-audit-f6.json",
-    "../evidence/criteria-audit-r4.json"
+    "../evidence/criteria-audit-r4.json",
+    "../evidence/criteria-audit-r9.json",
+    "../evidence/r9-source-reuse.json",
+    "../evidence/r8-qualification-scope-review.json",
+    "../evidence/r8-types-results.json",
+    "../evidence/r8-budgets-review.json",
+    "../evidence/r5-historical-impact-contract-review.json",
+    "../evidence/r5-native-quality.json",
+    "../evidence/r5-core-history-results.json",
+    "../evidence/r5-schema-read-results.json",
+    "../evidence/r6-core-memory.json",
+    "../evidence/r6-change-intent-results.json",
+    "../evidence/r7-client-generated.json",
+    "../evidence/r7-client-conformance.json",
+    "../evidence/r5-visual-review.json",
+    "../evidence/r9-e2e-types-results.json",
+    "../evidence/criteria-audit-r10.json",
+    "../evidence/r10-source-reuse.json",
+    "../evidence/r9-visual-review.json",
+    "../evidence/r10-e2e-types-results.json",
+    "../evidence/r10-visual-review.json",
+    "../evidence/r10-qualification.json"
   ],
   "historicalImplementationVerification": {
     "sourceReview": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
@@ -107,5 +168,12 @@
       "Working-tree text and SHA-256 digest are retained separately from the compared revisions.",
       "Source review corrected result navigation, filtered selection, historical fact version links, composition source links, per-side relation delta labels and narrow layout."
     ]
+  },
+  "currentConsumerProof": {
+    "source": "db94622239185da85b1edf32bc2379ee6d793138",
+    "runId": 46605225417,
+    "receipt": "../evidence/r6-change-intent-results.json",
+    "result": "5 PASS, 24 assertions",
+    "scope": "Own/memory/session subjects retain IDs/inclusionIds; only explicit same-side chains reach code/fact anchors. Missing/cyclic/cross-side chains infer no path. Diff remains code/fact only."
   }
 }

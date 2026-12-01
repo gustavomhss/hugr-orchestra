@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-continuation-ci-qualification",
+  "round": "resume-r8",
+  "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+  "sourceTree": "33f79f94dcdc609bf73924522458c2eea5abf400",
+  "status": "2_PASS_1_FAIL",
+  "campaignAcceptance": "NOT_GRANTED",
+  "linuxOnly": true,
+  "localTestsExecuted": false,
+  "lanes": [
+    {
+      "name": "types",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "reason": "Qualify the final App JSX source together with the explicit Schema/Core/Client/Server/app-shell/session-ui/ui, App/Lean and E2E programs; same wrapper and constraints as R7.",
+      "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+      "sourceTree": "33f79f94dcdc609bf73924522458c2eea5abf400",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test-browser/lean-types.test.ts\",\"--timeout\",\"120000\"]}",
+      "requestBlob": "dadf4845843127a08966171b4e821b2b4bfb8fee",
+      "snapshotTree": "f20575637c247d3e5355f0816f661fb28b5ff0f9",
+      "branch": "ci-run-linux-atlas-2471866-types",
+      "state": "DISPATCHED",
+      "snapshot": "a76f4081ced1bf5251a5774cf89e0944c816bc9d",
+      "dispatchedAt": "2026-12-01T08:40:55.000Z",
+      "runId": 46609169736,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46609169736",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "evidence": "r8-types-results.json",
+      "testsPassed": 3,
+      "testsFailed": 0
+    },
+    {
+      "name": "visual",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "reason": "Run the unchanged full capture suite after providing the reason select its intended accessible name. Preserve every R5 historical/C23/native assertion and R6 intent evidence/diff assertion.",
+      "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+      "sourceTree": "33f79f94dcdc609bf73924522458c2eea5abf400",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"playwright\",\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"args\":[\"e2e/orchestra/atlas-v2-capture.spec.ts\"],\"config\":\"e2e/playwright.production.config.ts\"}",
+      "requestBlob": "62a33bf15cd93fbdf27fb66e4d887ba3a6cbdb8c",
+      "snapshotTree": "a6923989ccef329abe71f30cec913d0238b936bd",
+      "branch": "ci-run-linux-atlas-2471866-visual",
+      "state": "DISPATCHED",
+      "snapshot": "1c827cd1c8ceb57159a019cae0d326801a8237c3",
+      "dispatchedAt": "2026-12-01T08:40:30.000Z",
+      "runId": 46609108148,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46609108148",
+      "status": "completed",
+      "conclusion": "failure",
+      "qualification": "FAIL",
+      "evidence": "r8-visual-review.json",
+      "testsPassed": 1,
+      "testsFailed": 6
+    },
+    {
+      "name": "budgets",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-budgets.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "reason": "Qualify all 100 samples on the final source; source corpus bytes changed, unchanged selector, method and 2000/100/500 ms thresholds.",
+      "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+      "sourceTree": "33f79f94dcdc609bf73924522458c2eea5abf400",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"playwright\",\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"args\":[\"e2e/orchestra/atlas-v2-budgets.spec.ts\"],\"config\":\"e2e/playwright.production.config.ts\"}",
+      "requestBlob": "ebddabb9aacbfe3aa74378de062f350237424603",
+      "snapshotTree": "171948fab07ec0418d925c0c2aa3170d1ba82d39",
+      "branch": "ci-run-linux-atlas-2471866-budgets",
+      "state": "DISPATCHED",
+      "snapshot": "f0059c9088ff65d6adbc6c9e44f09648a3c2b330",
+      "dispatchedAt": "2026-12-01T08:40:56.000Z",
+      "runId": 46609174897,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46609174897",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS_DECLARED_PROFILE",
+      "evidence": "r8-budgets-review.json",
+      "testsPassed": 1,
+      "testsFailed": 0
+    }
+  ],
+  "rationale": {
+    "product": "The reason select uses the same localized accessible and visible name; runtime/fixture and all existing tests remain unchanged.",
+    "types": "All three final production/Lean/combined/E2E programs pass on this source.",
+    "budgets": "100 samples and 200 Paints independently checked; 137 real source files, 163 objects, 1019 relations. No changed threshold or excluded sample.",
+    "visualFailure": "The filter is resolved. The new historical-intent helper wrongly expected two Own subjects inside an app-shell-only declaration; one follows a Server source and is correctly excluded. The original impact report still contains it. R9 changes only the E2E expectation and requires both explicit exclusion and original ID/kind/base/witness retention.",
+    "partialReview": "The failed artifact was downloaded and verified. 210 PNG hashes, 103 navigation states and 78 panel readiness checks are valid only up to failure; 24 historical PNGs were actually viewed. This is not full visual qualification.",
+    "scope": "Client/producers keep their separately bound R5/R6/R7 evidence. R9 reuses R8 product/types/budgets only through exact Git and corpus comparison."
+  }
+}

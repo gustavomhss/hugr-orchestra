@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "name": "e2e-types",
+  "status": "PASS",
+  "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+  "sourceTree": "ee4a080d79559e67e0fca63d178681176e4657e5",
+  "snapshot": "f700080d76bc804fda61fa1b3248af09ae8b175c",
+  "snapshotTree": "98d720679a1c24ef586d72bea8e479f435867cdb",
+  "runId": 46616233634,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46616233634",
+  "jobId": 142533946615,
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "env": {},
+    "args": [
+      "./test-browser/lean-types.test.ts",
+      "-t",
+      "^app e2e types, including the Lean visual capture spec$",
+      "--timeout",
+      "120000"
+    ]
+  },
+  "provenance": {
+    "parentVerified": "1a19ab489d100e296910e2679aad4929b9de728e",
+    "onlyDelta": ".ci-run.json",
+    "requestBlob": "4cb2fe068d13e066b587e21cd1389ce722f7bc66"
+  },
+  "testsPassed": 1,
+  "testsFailed": 0,
+  "testsFilteredOut": 2,
+  "durationSeconds": 23.57,
+  "actualResults": [
+    "2026-12-01T09:27:16.2515856Z (pass) app e2e types, including the Lean visual capture spec [23360.00ms]"
+  ],
+  "diagnostics": [],
+  "scope": "The selected existing test compiles the complete App E2E program, including the final visibility/occlusion checks and 18 supplementary captures. The other two wrapper tests are filtered; their production/Lean/combined package proof remains R8 under r10-source-reuse.json.",
+  "log": {
+    "path": "r10-e2e-types.log",
+    "sha256": "0f40bd69c810f42ac0a0e9ac7e06f1c4baaffda5b7456c4ec9b7dbadf2ed7f33",
+    "bytes": 69271
+  },
+  "linuxOnly": true,
+  "noLocalTests": true
+}

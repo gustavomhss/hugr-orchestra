@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "kind": "atlas-performance-method-static-review",
-  "reviewedAt": "2026-12-01T05:06:28Z",
-  "reviewer": "/root/atlas_checkpoint",
-  "status": "METHOD_ACCEPTED_R1_R2_R4_PASS_R3_FAILURE_RETAINED",
-  "executionStatus": "FOUR_SOURCE_BOUND_ACTIONS_RECEIPTS_REVIEWED_INDEPENDENTLY",
-  "budgetCertification": "GRANTED_ONLY_FOR_R1_R2_R4_LINKED_DECLARED_PROFILES",
-  "sourceKind": "isolated working-tree files; hashes identify the reviewed method without attributing it to the historical C16 commit",
+  "reviewedAt": "2026-12-01T08:49:14.568839+00:00",
+  "reviewer": "/root/atlas_native_finish",
+  "status": "METHOD_ACCEPTED_R1_R2_R4_R5_R8_PASS_R3_FAILURE_RETAINED",
+  "executionStatus": "SIX_SOURCE_BOUND_ACTIONS_RECEIPTS_REVIEWED_INDEPENDENTLY",
+  "budgetCertification": "GRANTED_ONLY_FOR_R1_R2_R4_R5_R8_LINKED_DECLARED_PROFILES",
+  "sourceKind": "Historical static review is retained; executed R1/R2/R3/R4/R5/R8 records each identify their own published product source, snapshot and corpus. No historical C16 attribution or campaign-wide acceptance is inferred.",
   "reviewedFiles": [
     {
       "path": "packages/app-shell/e2e/orchestra/atlas-v2-paint.probe.ts",
@@ -63,7 +63,9 @@
     "The instrumented, reduced-motion, Linux Chromium 1440×900 light profile does not certify other devices, themes or topologies.",
     "The source-tree corpus is not the entire Orchestra checkout or a production store.",
     "Missing marks/regions/paint samples must remain incomplete or failed, never omitted to produce PASS.",
-    "The independent original-session performance-protocol.json describes a different whole-checkout bitmap-upper-bound experiment; do not combine or relabel the two methods."
+    "The independent original-session performance-protocol.json describes a different whole-checkout bitmap-upper-bound experiment; do not combine or relabel the two methods.",
+    "R5 and R8 independently verified every retained selected Paint and the elapsed-time arithmetic. Complete raw traces were not retained on success, so earliest matching Paint selection is supported by source inspection rather than independent replay of the full event stream.",
+    "The human UX-FIND protocol and whole-checkout benchmark remain separate; these declared-profile budgets do not certify either or grant integrated campaign acceptance."
   ],
   "concurrency": {
     "originalCheckoutHeadObserved": "0e5a82dfaf4359494a3432959be1cf1516ace5da",
@@ -86,7 +88,9 @@
   "initialStaticState": {
     "status": "STATIC_REVIEW_ACCEPTED_FOR_CI",
     "executionStatus": "NOT_EXECUTED_BY_REVIEWER",
-    "budgetCertification": "NOT_GRANTED"
+    "budgetCertification": "NOT_GRANTED",
+    "reviewedAt": "2026-12-01T05:06:28Z",
+    "reviewer": "/root/atlas_checkpoint"
   },
   "executions": [
     {
@@ -116,19 +120,79 @@
       "runId": 46592513662,
       "evidence": "r4-budgets-review.json",
       "status": "PASS_DECLARED_PROFILE"
+    },
+    {
+      "round": "R5",
+      "productSource": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+      "snapshot": "deeb8de84f6f79943b5ed73325139065dd5d1196",
+      "runId": 46602856142,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602856142",
+      "evidence": "r5-budgets-review.json",
+      "status": "PASS_DECLARED_PROFILE",
+      "samples": {
+        "initial": 20,
+        "selection": 40,
+        "cachedScope": 40
+      },
+      "p95Ms": {
+        "initial": 1419.4770000000233,
+        "selection": 29.988,
+        "cachedScope": 33.146
+      },
+      "sourceFiles": 137,
+      "sourceBytes": 1177015,
+      "objects": 163,
+      "relations": 1019,
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "cpus": 4,
+      "artifactId": 15464986568,
+      "artifactSha256": "3178d19b01bbd340a0bc51c9bcb0f9033a9fef05af5a27823b6cfa121c2a7c77",
+      "receiptSha256": "27637634f008744e1524b77caf06f443def2496c3b39ab7bad7b64161417a5ea",
+      "independentReview": "All 100 elapsed times and nearest-rank percentiles recomputed; 200 retained Paints checked for frame/thread, readiness, viewport and clip coverage; every copied file verified by SHA-256, byte size and Git blob against the identified product source."
+    },
+    {
+      "round": "R8",
+      "productSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+      "sourceTree": "33f79f94dcdc609bf73924522458c2eea5abf400",
+      "snapshot": "f0059c9088ff65d6adbc6c9e44f09648a3c2b330",
+      "runId": 46609174897,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46609174897",
+      "evidence": "r8-budgets-review.json",
+      "status": "PASS_DECLARED_PROFILE",
+      "samples": {
+        "initial": 20,
+        "selection": 40,
+        "cachedScope": 40
+      },
+      "p95Ms": {
+        "initial": 1396.6090000000233,
+        "selection": 32.785,
+        "cachedScope": 34.17
+      },
+      "sourceFiles": 137,
+      "sourceBytes": 1179102,
+      "objects": 163,
+      "relations": 1019,
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "cpus": 4,
+      "artifactId": 15467098945,
+      "artifactSha256": "66919e7c696ec6c4538ef501f5f845de90abaf383834687c4904a840474782a5",
+      "receiptSha256": "705b5c863fc3067af7278f3373e6c358bece842ecde42f836d7b3ac18e79d9fa",
+      "independentReview": "All 100 elapsed times and nearest-rank percentiles recomputed; 200 retained Paints checked for frame/thread, readiness, viewport and clip coverage; every copied file verified by SHA-256, byte size and Git blob against the identified product source."
     }
   ],
   "latestAssessment": {
-    "reviewedAt": "2026-12-01T06:50:27.200548+00:00",
+    "reviewedAt": "2026-12-01T08:49:14.568839+00:00",
     "methodHashesUnchangedAcrossThreeRounds": true,
     "fixedBudgetsMs": {
       "initial": 2000,
       "selection": 100,
       "cachedScope": 500
     },
-    "source": "68db7c608257eb729f5e8d29a776049b50337115",
-    "result": "R4 PASS:1750.129/85.475/43.207ms versus unchanged2000/100/500; R3FAIL remains historical.",
-    "nextProductDelta": "Measured preload/first-visit retained mounting qualified by R4 budgets only; affected visual/type gates retain separate source-bound results.",
+    "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+    "result": "R8 PASS: 1396.609 / 32.785 / 34.170 ms against unchanged 2000 / 100 / 500 ms. R5 also passed its own source-bound profile; R3 failure remains historical.",
+    "nextProductDelta": "Final R8 runtime includes the historical consumer corrections and explicit accessible filter name. This performance receipt qualifies that source/profile only; visual and type gates have their own results.",
     "wholeCheckout": [
       {
         "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
@@ -141,10 +205,69 @@
         "runId": 46588673535,
         "status": "INCOMPLETE_RUNNER_SHUTDOWN",
         "artifacts": 0
+      },
+      {
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "snapshot": "d263dc0bbbd610d9f58b4104fc5b93b72ab0b19f",
+        "runId": 46592588222,
+        "jobId": 142453814769,
+        "status": "INCOMPLETE",
+        "conclusion": "cancelled",
+        "cause": "UNKNOWN",
+        "artifacts": 0,
+        "samplesRecovered": 0,
+        "qualifiedRepetitions": 0,
+        "logs": "404 BlobNotFound",
+        "checkRun": "BLOCKED_BY_CONNECTOR_URL_ALLOWLIST",
+        "findabilityCorpusObservationRecovered": false,
+        "evidence": "r4-whole-checkout-results.json"
       }
     ],
-    "wholeCheckoutLimit": "Neither interrupted attempt produced a p95 or recoverable findability corpus observation. Their cause is not established by SIGTERM143 alone.",
+    "wholeCheckoutLimit": "All three attempts remain incomplete, without a recovered p95 or C01–C06/C05 preparation receipt. The first two runner shutdowns do not establish cause from SIGTERM143 alone; R4 ended cancelled with inaccessible logs and check-run annotations, and its cause remains UNKNOWN.",
     "methodHashesUnchangedAcrossFourRounds": true,
-    "networkRequestLimit": "No retained network trace in R4. No request timing or causal gain is invented; no extra repeat solely for diagnostics."
+    "networkRequestLimit": "Successful R4/R5/R8 artifacts retain the receipt-selected marks and Paints, not a complete raw browser or network timeline. Do not invent request timing, an independently replayed earliest-Paint search or causal gains.",
+    "methodHashesUnchangedForR5AndR8": true,
+    "methodSourceFiles": [
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-paint.probe.ts",
+        "sha256": "c4409124dce26bc039d4770154178728d0fe02b67e98cd4ec9868514eee23d53",
+        "unchangedSinceR5": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-budgets.spec.ts",
+        "sha256": "b84fe771fa06426b6bd57d5fb2c89c76b7d4ea3ef15115e0aa50b068b926eac8",
+        "unchangedSinceR5": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+        "sha256": "6e1f9e32f5602f91b53bb2a976040b5a2c10e7c18e77dfd4a0c9ebd8efbd0f4d",
+        "unchangedSinceR5": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-index.fixture.ts",
+        "sha256": "e9c3b0ef3d96cfa3b641e93d5d1b0ad82fbdf50e516883b10b45a7a2397a5bd1",
+        "unchangedSinceR5": true
+      }
+    ],
+    "r5R8Comparison": {
+      "R5": {
+        "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+        "sourceFiles": 137,
+        "sourceBytes": 1177015,
+        "cpu": "Intel(R) Xeon(R) 6975P-C"
+      },
+      "R8": {
+        "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+        "sourceFiles": 137,
+        "sourceBytes": 1179102,
+        "cpu": "Intel(R) Xeon(R) 6975P-C"
+      },
+      "changedCopiedFiles": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx"
+      ],
+      "interpretation": "The CPU model string matches across these two runs, but changed source bytes and independent runner observations do not isolate a causal code benefit. R4 used a different CPU model; no gain is attributed exclusively to code."
+    }
   }
 }

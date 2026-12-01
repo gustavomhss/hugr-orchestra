@@ -1,0 +1,66 @@
+{
+  "source": "deeb8de84f6f79943b5ed73325139065dd5d1196",
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602856142",
+  "playwright": "1.59.1",
+  "bundle": "production",
+  "workers": 1,
+  "selection": [
+    {
+      "file": "orchestra/atlas-v2-budgets.spec.ts",
+      "title": "Atlas 2 meets fixed interaction budgets on the indexed Atlas source tree @production-channel",
+      "project": "chromium",
+      "status": "skipped",
+      "results": []
+    }
+  ],
+  "runtime": [
+    {
+      "file": "orchestra/atlas-v2-budgets.spec.ts",
+      "title": "Atlas 2 meets fixed interaction budgets on the indexed Atlas source tree @production-channel",
+      "project": "chromium",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 75806,
+          "retry": 0,
+          "startTime": "2026-12-01T08:00:56.231Z",
+          "errorCount": 0
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-01T08:00:23.220Z",
+    "duration": 111303.179,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "stability": {
+    "schemaVersion": 1,
+    "result": "clean",
+    "admitted": true,
+    "executed": 1,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 1,
+    "unapproved": [],
+    "cases": [
+      {
+        "id": "e2096d984ace438149a7-97f36f600d474407c3b5",
+        "file": "e2e/orchestra/atlas-v2-budgets.spec.ts",
+        "title": "Atlas 2 meets fixed interaction budgets on the indexed Atlas source tree @production-channel",
+        "critical": false,
+        "outcome": "expected",
+        "attempts": 1
+      }
+    ],
+    "sourceSha": "deeb8de84f6f79943b5ed73325139065dd5d1196",
+    "runId": 46602856142,
+    "runAttempt": 1,
+    "shard": "local"
+  }
+}

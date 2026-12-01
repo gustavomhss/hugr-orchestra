@@ -11,7 +11,10 @@
       "reviewer": "/root",
       "bindingRequired": true,
       "objective": "Conectar catálogo real, IDs e finalidade sem depender da existência de fatos.",
-      "inputs": ["PLAN.md §§4–5 e 21", "Índice, fontes suportadas e declarações de finalidade"],
+      "inputs": [
+        "PLAN.md §§4–5 e 21",
+        "Índice, fontes suportadas e declarações de finalidade"
+      ],
       "outputs": {
         "vertical-catalog": "Unidade real com arquivo, fato/ownership relacionados e referências para a fatia.",
         "catalog": "Catálogo por escopo com IDs, origem/revisão, finalidade e fallback."
@@ -29,8 +32,12 @@
         }
       ],
       "criteria": {
-        "completeness": ["Itens sem fatos, módulos e agrupamentos têm tratamento explícito."],
-        "success": ["Objeto conserva identidade entre perspectivas; nome/finalidade não substituem ID."],
+        "completeness": [
+          "Itens sem fatos, módulos e agrupamentos têm tratamento explícito."
+        ],
+        "success": [
+          "Objeto conserva identidade entre perspectivas; nome/finalidade não substituem ID."
+        ],
         "sharedRef": "workPackageRules",
         "planRef": "PLAN.md"
       },
@@ -52,10 +59,26 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
         "../evidence/criteria-audit-f6.json",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
-        "../evidence/criteria-audit-r4.json"
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
       "implementationCommits": [],
-      "planSections": ["4", "5", "21"],
+      "planSections": [
+        "4",
+        "5",
+        "21"
+      ],
       "contractRevision": "AT2-R1",
       "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
       "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
@@ -86,28 +109,61 @@
         "Inspector de relações agregadas com vínculos nativos, direção, revisão e fonte."
       ],
       "verification": {
-        "sourceReview": "RECONCILED_IN_CRITERIA_AUDIT",
-        "technicalAcceptance": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
-        "evidence": "../evidence/criteria-audit-f6.json",
-        "limits": "Canonical identity, no-facts states, relation/source, keyboard and retained context; R3 failure stays historical; R4 performance passes the declared profile.",
-        "laterDelta": "../evidence/r4-qualification.json"
+        "sourceReview": "RECONCILED_THROUGH_R10_CANDIDATE",
+        "technicalAcceptance": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "evidence": "../evidence/criteria-audit-r10.json",
+        "limits": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "laterDelta": "../evidence/r10-source-reuse.json"
       },
-      "implementationState": "IMPLEMENTED_SOURCE_BOUND_TECHNICAL_REVIEW_RECORDED",
-      "testFiles": ["packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts"],
+      "implementationState": "IMPLEMENTED_WITH_SOURCE_BOUND_EVIDENCE_R10_VISUAL_PASS",
+      "testFiles": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts"
+      ],
       "guide": "docs/guides/atlas-exploration.md",
       "technicalAcceptance": {
-        "source": "68db7c608257eb729f5e8d29a776049b50337115",
-        "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
-        "reviewer": "/root",
-        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
         "evidenceRefs": [
-          "docs/specs/atlas-2/execution/BASE.md",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
         ],
-        "limit": "Canonical identity, no-facts states, relation/source, keyboard and retained context; R3 failure stays historical; R4 performance passes the declared profile.",
-        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+        "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+        }
       },
       "historicalImplementationVerification": {
         "sourceReview": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
@@ -131,7 +187,10 @@
       "reviewer": "/root",
       "bindingRequired": true,
       "objective": "Demonstrar encontrabilidade por finalidade de produto.",
-      "inputs": ["PLAN.md §18", "Seis objetos reais e protocolo formativo"],
+      "inputs": [
+        "PLAN.md §18",
+        "Seis objetos reais e protocolo formativo"
+      ],
       "outputs": {
         "purpose-findability": "Resultados formativos da tarefa por finalidade, com objeto/evidência, tempo e intervenções."
       },
@@ -153,8 +212,12 @@
         }
       ],
       "criteria": {
-        "completeness": ["Executar a tarefa por finalidade nas cinco sessões previstas."],
-        "success": ["Pelo menos quatro de cinco concluem em até quatro minutos sem orientação."],
+        "completeness": [
+          "Executar a tarefa por finalidade nas cinco sessões previstas."
+        ],
+        "success": [
+          "Pelo menos quatro de cinco concluem em até quatro minutos sem orientação."
+        ],
         "sharedRef": "workPackageRules",
         "planRef": "PLAN.md"
       },
@@ -170,10 +233,24 @@
         "docs/specs/atlas-2/execution/BASE.md",
         "docs/specs/atlas-2/execution/UX-FIND.md",
         "../evidence/criteria-audit-f6.json",
-        "../evidence/criteria-audit-r4.json"
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
       "implementationCommits": [],
-      "planSections": ["18"],
+      "planSections": [
+        "18"
+      ],
       "contractRevision": "AT2-R1",
       "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
       "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
@@ -202,28 +279,69 @@
         "Preparar superfície e protocolo executável de pesquisa por finalidade; prova humana permanece pendente."
       ],
       "verification": {
-        "sourceReview": "RECONCILED_IN_CRITERIA_AUDIT",
-        "technicalAcceptance": "EXTERNAL_PENDING",
-        "evidence": "../evidence/criteria-audit-f6.json",
-        "limits": "Protocol is fixed; no participant session is recorded. Do not require fresh BASE or invent an extra human review.",
-        "laterDelta": "../evidence/r4-qualification.json"
+        "sourceReview": "RECONCILED_THROUGH_R10_CANDIDATE",
+        "technicalAcceptance": "EXTERNAL_PENDING_ZERO_OF_FIVE",
+        "evidence": "../evidence/criteria-audit-r10.json",
+        "limits": "The fixed five-person/two-task protocol still has zero participants; technical capture work does not replace it or introduce another human gate.",
+        "laterDelta": "../evidence/r10-source-reuse.json"
       },
       "externalEvidence": {
         "state": "PENDING",
         "requirement": "Cinco pessoas sem os caminhos fornecidos; pelo menos quatro concluem em até quatro minutos, identificando objeto e evidência.",
-        "blockedUntil": "Sessões formativas reais registradas no corpus aprovado."
+        "blockedUntil": "Sessões formativas reais registradas no corpus aprovado.",
+        "recordedSessions": 0,
+        "requiredSessions": 5,
+        "tasksPerSession": 2
       },
-      "implementationState": "SURFACE_READY_PROTOCOL_RETAINED_SESSIONS_PENDING",
-      "testFiles": ["packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts"],
+      "implementationState": "SURFACE_READY_PROTOCOL_RETAINED_ZERO_HUMAN_SESSIONS",
+      "testFiles": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts"
+      ],
       "guide": "docs/guides/atlas-exploration.md",
       "technicalAcceptance": {
-        "source": "68db7c608257eb729f5e8d29a776049b50337115",
-        "status": "EXTERNAL_PENDING",
-        "reviewer": "/root",
-        "criteriaAudit": "../evidence/criteria-audit-r4.json",
-        "evidenceRefs": ["docs/specs/atlas-2/execution/BASE.md", "docs/specs/atlas-2/execution/UX-FIND.md"],
-        "limit": "Protocol is fixed; no participant session is recorded. Do not require fresh BASE or invent an extra human review.",
-        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "EXTERNAL_PENDING_ZERO_OF_FIVE",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
+        "evidenceRefs": [
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
+        ],
+        "limit": "The fixed five-person/two-task protocol still has zero participants; technical capture work does not replace it or introduce another human gate.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "EXTERNAL_PENDING"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+        }
       },
       "historicalImplementationVerification": {
         "sourceReview": "COMPLETE_PENDING_INDEPENDENT_REVIEW",

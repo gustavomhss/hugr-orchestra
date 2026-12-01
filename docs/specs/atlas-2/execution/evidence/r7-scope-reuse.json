@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+  "baseline": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+  "exactPathDiffs": [
+    {
+      "path": "modules/atlas",
+      "unchanged": true,
+      "changed": []
+    },
+    {
+      "path": "bun.lock",
+      "unchanged": true,
+      "changed": []
+    },
+    {
+      "path": "packages/schema",
+      "unchanged": true,
+      "changed": []
+    },
+    {
+      "path": "packages/core/src",
+      "unchanged": true,
+      "changed": []
+    },
+    {
+      "path": "packages/server/src/handlers/atlas.ts",
+      "unchanged": true,
+      "changed": []
+    },
+    {
+      "path": "packages/client/src/generated",
+      "unchanged": true,
+      "changed": []
+    },
+    {
+      "path": "packages/client/src/generated-effect",
+      "unchanged": true,
+      "changed": []
+    }
+  ],
+  "scopedReuse": "Native, generated boundary, Schema and Core production source are byte-identical. Core memory test and UI consumers changed in R6 and have separate receipts. Protocol factors the same Location.response(AtlasImpactResult) expression into one shared constant; full Server types belong to R7. Generated Client bytes are identical, but wire alias and conformance have separate R7 proof. No blanket visual/budget reuse."
+}

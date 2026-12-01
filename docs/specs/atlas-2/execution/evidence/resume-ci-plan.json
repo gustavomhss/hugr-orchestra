@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "kind": "atlas-resume-ci-plan",
-  "status": "R1_R2_R3_COMPLETED_R4_DISPATCHED",
+  "status": "R1_TO_R10_SOURCE_BOUND_QUALIFICATION_RECORDED",
   "runner": "GitHub Actions test-ci.yml on Linux",
   "publicationTarget": "refs/heads/atlas-foundation",
   "pr": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
   "preconditions": [
-    "Reconcile any newer published atlas-foundation commits before a normal fast-forward push; never force-push over concurrent work.",
-    "User explicitly authorized publication to atlas-foundation / PR1784 and execution of these nine Linux checks.",
-    "Create immutable official CI snapshots from the reconciled source and record each source tree, snapshot SHA, request and run result."
+    "Reconcile the live atlas-foundation head before each publication, verify exact tree identity and use expected_sha without force.",
+    "The explicit user authorization remains in effect for continuation in the same draft PR and necessary Linux CI; no merge/deploy.",
+    "Official request validation, queue guard, immutable source parent and request-only snapshot identity are required before dispatch."
   ],
   "lanes": [
     {
@@ -19,7 +19,11 @@
         "packageSelector": "packages/core",
         "runner": "bun",
         "env": {},
-        "args": ["./test/atlas-quality.test.ts", "--timeout", "900000"]
+        "args": [
+          "./test/atlas-quality.test.ts",
+          "--timeout",
+          "900000"
+        ]
       },
       "snapshot": "d35ca999fd9798ea41a60ad1d86492dd37748532",
       "runId": 46583833594,
@@ -34,7 +38,11 @@
         "packageSelector": "packages/core",
         "runner": "bun",
         "env": {},
-        "args": ["./test/atlas-generated-artifact.test.ts", "--timeout", "900000"]
+        "args": [
+          "./test/atlas-generated-artifact.test.ts",
+          "--timeout",
+          "900000"
+        ]
       },
       "snapshot": "6aee48f1a03776ebb9ccc0253ea20baa23bee275",
       "runId": 46583919009,
@@ -49,7 +57,11 @@
         "packageSelector": "packages/core",
         "runner": "bun",
         "env": {},
-        "args": ["./test/client-generated-artifact.test.ts", "--timeout", "900000"]
+        "args": [
+          "./test/client-generated-artifact.test.ts",
+          "--timeout",
+          "900000"
+        ]
       },
       "snapshot": "d5a27d8aa710eb801a3cf81ec2393b1a34455cb8",
       "runId": 46583921749,
@@ -64,7 +76,11 @@
         "packageSelector": "packages/schema",
         "runner": "bun",
         "env": {},
-        "args": ["./test/atlas-reviewed-decision.test.ts", "--timeout", "120000"]
+        "args": [
+          "./test/atlas-reviewed-decision.test.ts",
+          "--timeout",
+          "120000"
+        ]
       },
       "snapshot": "84b9db93c67183c5553dc22039307f0921321a0a",
       "runId": 46583926063,
@@ -124,7 +140,9 @@
         "env": {
           "ORCHESTRA_CHANNEL": "prod"
         },
-        "args": ["e2e/orchestra/atlas-v2-capture.spec.ts"],
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts"
+        ],
         "config": "e2e/playwright.production.config.ts"
       },
       "snapshot": "d85ca51e57331a591a4350d1837ca649973ecaad",
@@ -142,7 +160,9 @@
         "env": {
           "ORCHESTRA_CHANNEL": "prod"
         },
-        "args": ["e2e/orchestra/atlas-v2-migration.spec.ts"],
+        "args": [
+          "e2e/orchestra/atlas-v2-migration.spec.ts"
+        ],
         "config": "e2e/playwright.production.config.ts"
       },
       "snapshot": "e90861fb63a257b2607520479982f6fb054d9a0a",
@@ -160,7 +180,9 @@
         "env": {
           "ORCHESTRA_CHANNEL": "prod"
         },
-        "args": ["e2e/orchestra/atlas-v2-budgets.spec.ts"],
+        "args": [
+          "e2e/orchestra/atlas-v2-budgets.spec.ts"
+        ],
         "config": "e2e/playwright.production.config.ts"
       },
       "snapshot": "d5bae9a5fab1acf191f7fa58be5f8325c1f39dbd",
@@ -179,14 +201,14 @@
     "method": "Production validateRequest + locateTestPackage; normalized JSON deep-equals all prepared requests",
     "execution": "All nine normalized requests dispatched and concluded on GitHub Actions Linux; no local tests."
   },
-  "lastTargetHeadObserved": "68db7c608257eb729f5e8d29a776049b50337115",
+  "lastTargetHeadObserved": "1a19ab489d100e296910e2679aad4929b9de728e",
   "executionSource": "Every lane is tied to its immutable source, snapshot and request. Passing R1 results do not qualify later source changes.",
-  "executionEvidence": "r1-qualification.json",
+  "executionEvidence": "r10-qualification.json",
   "historicalSourceCommit": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
   "historicalSourceTree": "cd1c9ad815bc94f43ed86f51f26278a4eeaf0ccf",
   "historicalLaneRound": "R1",
-  "currentSourceCommit": "68db7c608257eb729f5e8d29a776049b50337115",
-  "currentSourceTree": "fb9400ac898a198567f1bf801a360b117b19649f",
+  "currentSourceCommit": "1a19ab489d100e296910e2679aad4929b9de728e",
+  "currentSourceTree": "ee4a080d79559e67e0fca63d178681176e4657e5",
   "rounds": [
     {
       "round": "R1",
@@ -203,6 +225,37 @@
     {
       "round": "R4",
       "evidence": "r4-qualification.json"
+    },
+    {
+      "round": "R5",
+      "evidence": "r5-qualification.json"
+    },
+    {
+      "round": "R6",
+      "evidence": "r6-qualification.json"
+    },
+    {
+      "round": "R7",
+      "evidence": "r7-qualification.json"
+    },
+    {
+      "round": "R8",
+      "evidence": "r8-qualification.json"
+    },
+    {
+      "round": "R9",
+      "evidence": "r9-qualification.json"
+    },
+    {
+      "round": "R10",
+      "evidence": "r10-qualification.json"
     }
-  ]
+  ],
+  "initialPreconditions": [
+    "Reconcile any newer published atlas-foundation commits before a normal fast-forward push; never force-push over concurrent work.",
+    "User explicitly authorized publication to atlas-foundation / PR1784 and execution of these nine Linux checks.",
+    "Create immutable official CI snapshots from the reconciled source and record each source tree, snapshot SHA, request and run result."
+  ],
+  "currentPlan": "R10 runs the complete E2E type program and all seven visual journeys. Exact production-byte/corpus reuse preserves R8 full package types and budgets, with no redundant benchmark run.",
+  "currentReuseEvidence": "r10-source-reuse.json"
 }

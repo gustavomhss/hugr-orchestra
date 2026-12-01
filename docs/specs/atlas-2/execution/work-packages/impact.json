@@ -10,7 +10,10 @@
       "reviewer": "/root",
       "bindingRequired": true,
       "objective": "Expor impacto com cobertura multidimensional e testemunhos por revisão.",
-      "inputs": ["PLAN.md §6", "ownImpact, índices base/destino e deltas de conhecimento"],
+      "inputs": [
+        "PLAN.md §6",
+        "ownImpact, índices base/destino e deltas de conhecimento"
+      ],
       "outputs": {
         "impact-report": "Relatório por camada com ImpactInclusion, cobertura e caminhos verificáveis."
       },
@@ -27,8 +30,12 @@
         }
       ],
       "criteria": {
-        "completeness": ["Causas de alteração, remoção, dependência, conhecimento e composição representadas."],
-        "success": ["AT2-G02 e AT2-G03 passam; filtros visuais não alteram alcance."],
+        "completeness": [
+          "Causas de alteração, remoção, dependência, conhecimento e composição representadas."
+        ],
+        "success": [
+          "AT2-G02 e AT2-G03 passam; filtros visuais não alteram alcance."
+        ],
         "sharedRef": "workPackageRules",
         "planRef": "PLAN.md"
       },
@@ -50,10 +57,38 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
         "../evidence/criteria-audit-f6.json",
-        "../evidence/criteria-audit-r4.json"
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r5-historical-impact-contract-review.json",
+        "../evidence/r5-native-quality.json",
+        "../evidence/r5-core-history-results.json",
+        "../evidence/r5-schema-read-results.json",
+        "../evidence/r6-core-memory.json",
+        "../evidence/r6-change-intent-results.json",
+        "../evidence/r7-client-generated.json",
+        "../evidence/r7-client-conformance.json",
+        "../evidence/r5-visual-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
-      "implementationCommits": [],
-      "planSections": ["6"],
+      "implementationCommits": [
+        "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+        "db94622239185da85b1edf32bc2379ee6d793138",
+        "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+        "24718661fad07f3f15be6cd1c8239a17e9d16cb7"
+      ],
+      "planSections": [
+        "6"
+      ],
       "contractRevision": "AT2-R1",
       "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
       "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
@@ -82,40 +117,77 @@
         "Code change, removal, code consumption, knowledge change and composition remain distinct explanations.",
         "Visual filters, paging and selection never enter the normalized analysis operation.",
         "An isolated indexer receipt is accepted only after successful host execution and a source integrity check.",
-        "No persistent Atlas format is introduced: temporary worktrees are owned and cleaned; result saving uses the existing artifact port."
+        "No persistent comparison format is introduced: temporary worktrees are owned and cleaned. Comparison stays in-session and supports JSON export; saved-query envelopes use their separate existing artifact port."
       ],
       "implementationScope": [
-        "Pinned revision readers and native ownImpact composition.",
-        "Side-local dependency witnesses, composition witnesses and knowledge version/anchor delta.",
-        "Schema and Effect host wrapper using Npm and AppProcess ports.",
-        "Risk tests for AT2-G02/03 and user guide; root owns CI and UI integration."
+        "Pinned base/head readers, separate manifests and native code/knowledge witnesses with explicit coverage.",
+        "Historical Own/Memory orientation inventory with version/artifact/composition evidence and available unmatched candidates.",
+        "Project/access-bound exact host history: only validated delivered operation→digest→preparation records correlate with observed historical versions.",
+        "Schema/Protocol/Client preservation, positive real Own admission, actual Memory preparation with controlled receipt, legacy read compatibility and explicit limits. R10 final consumer automation and requested-scope visual review pass."
       ],
       "verification": {
-        "sourceReview": "RECONCILED_IN_CRITERIA_AUDIT",
-        "technicalAcceptance": "INITIAL_G02_G03_ACCEPTED_FULL_LAYER_INTEGRATION_PENDING",
-        "evidence": "../evidence/criteria-audit-f6.json",
-        "limits": "Bind ten configured native risk cases and consumer witnesses. Do not mark PLAN§6 orientation/context capability complete.",
-        "laterDelta": "../evidence/r4-qualification.json"
+        "sourceReview": "RECONCILED_THROUGH_R10_CANDIDATE",
+        "technicalAcceptance": "HISTORICAL_BACKEND_AND_BINDINGS_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "evidence": "../evidence/criteria-audit-r10.json",
+        "limits": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "laterDelta": "../evidence/r10-source-reuse.json"
       },
-      "implementationState": "IMPLEMENTED_SOURCE_BOUND_TECHNICAL_REVIEW_RECORDED",
+      "implementationState": "IMPLEMENTED_WITH_SOURCE_BOUND_EVIDENCE_R10_VISUAL_PASS",
       "testFiles": [
         "modules/atlas/packages/adapter-io/test/workspace-impact.test.ts",
-        "packages/core/test/atlas-impact-dependencies.test.ts"
+        "packages/core/test/atlas-impact-dependencies.test.ts",
+        "modules/atlas/packages/adapter-io/test/workspace-impact-orientation.test.ts",
+        "packages/core/test/atlas-impact-history.test.ts",
+        "packages/core/test/atlas-host-execution.test.ts",
+        "packages/core/test/atlas-host-memory.test.ts",
+        "packages/schema/test/atlas-read.test.ts",
+        "packages/client/test/type-conformance.test.ts"
       ],
       "guide": "docs/guides/atlas-impact.md",
       "technicalAcceptance": {
-        "source": "68db7c608257eb729f5e8d29a776049b50337115",
-        "status": "INITIAL_G02_G03_ACCEPTED_FULL_LAYER_INTEGRATION_PENDING",
-        "reviewer": "/root",
-        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "HISTORICAL_BACKEND_AND_BINDINGS_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
         "evidenceRefs": [
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
-          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
         ],
-        "limit": "Bind ten configured native risk cases and consumer witnesses. Do not mark PLAN§6 orientation/context capability complete.",
-        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+        "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "INITIAL_G02_G03_ACCEPTED_FULL_LAYER_INTEGRATION_PENDING"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+        }
       },
       "historicalImplementationVerification": {
         "sourceReview": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
@@ -131,6 +203,30 @@
           "Historical projection removal is an observation of committed knowledge, not an automatic retirement or invalidation verdict.",
           "No production index artifacts are retained; this is explicit in result limitations."
         ]
+      },
+      "persistenceBoundary": {
+        "comparison": {
+          "implemented": [
+            "in-session retained report",
+            "authorized JSON export"
+          ],
+          "notClaimed": "Persistent comparison save/reopen UI",
+          "source": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx"
+        },
+        "savedInvestigation": {
+          "required": "Question, normalized operation, ReadManifest/manifestId, immutable result, references and limits; reexecution creates a new linked record.",
+          "contract": [
+            "PLAN §9",
+            "CONTRACTS §1",
+            "AT2-G01",
+            "AT2-INV-ARTIFACT"
+          ],
+          "evidence": [
+            "R5-core",
+            "R4 historical query save/reopen/linked-rerun consumer proof"
+          ],
+          "notWaived": true
+        }
       }
     }
   ]

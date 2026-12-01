@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-continuation-ci-qualification",
+  "round": "resume-r5",
+  "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+  "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+  "status": "8_PASS_2_FAIL",
+  "campaignAcceptance": "NOT_GRANTED",
+  "linuxOnly": true,
+  "localTestsExecuted": false,
+  "lanes": [
+    {
+      "name": "native-quality",
+      "reason": "Historical Own/Memory readers, public types and native impact traversal changed. Full native types, guards and tests must qualify together.",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-quality.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      },
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+      "requestContent": "{\"package\":\"core\",\"directory\":\"packages/core\",\"packageSelector\":\"packages/core\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test/atlas-quality.test.ts\",\"--timeout\",\"900000\"]}",
+      "requestBlob": "e010d6338c27867e96ad002d0839811124a0357a",
+      "snapshotTree": "61ad115e4764513cdf370e366533d5f3dbef5226",
+      "branch": "ci-run-linux-atlas-b06d7e8-native-quality",
+      "state": "DISPATCHED",
+      "snapshot": "051e6bcd66dc9ad05d32cfa25f6a3aa11593ff2a",
+      "queueObservation": {
+        "observedAt": "2026-12-01 07:54:31 UTC",
+        "total": 1,
+        "recent": 0,
+        "staleIgnored": [
+          {
+            "id": 46562689300,
+            "created": "2026-12-01T02:39:10Z",
+            "updated": "2026-12-01T02:47:14Z"
+          }
+        ]
+      },
+      "dispatchedAt": "2026-12-01 07:54:31 UTC",
+      "runId": 46602264328,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602264328",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "evidence": "r5-native-quality.json",
+      "testsPassed": 4588,
+      "testsFailed": 0,
+      "countScope": "Native Vitest tests inside the single official quality wrapper; not the outer Bun test count.",
+      "testsSkipped": 17,
+      "testsTodo": 3
+    },
+    {
+      "name": "boundary-generated",
+      "reason": "Native surface exports/types and generated boundary changed; verify deterministic official generation.",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-generated-artifact.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      },
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+      "requestContent": "{\"package\":\"core\",\"directory\":\"packages/core\",\"packageSelector\":\"packages/core\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test/atlas-generated-artifact.test.ts\",\"--timeout\",\"900000\"]}",
+      "requestBlob": "bf48f42ef1a37dde57ac40d9fbbaa83bd15487e3",
+      "snapshotTree": "2c3da72350c4fca4645f79d0849b4a0573f6b491",
+      "branch": "ci-run-linux-atlas-b06d7e8-boundary-generated",
+      "state": "DISPATCHED",
+      "snapshot": "50efb5f10721079154714e6403b17237fa09fd7c",
+      "queueObservation": {
+        "observedAt": "2026-12-01 07:54:33 UTC",
+        "total": 1,
+        "recent": 0,
+        "staleIgnored": [
+          {
+            "id": 46562689300,
+            "created": "2026-12-01T02:39:10Z",
+            "updated": "2026-12-01T02:47:14Z"
+          }
+        ]
+      },
+      "dispatchedAt": "2026-12-01 07:54:33 UTC",
+      "runId": 46602268928,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602268928",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "evidence": "r5-boundary-generated.json",
+      "testsPassed": 1,
+      "testsFailed": 0
+    },
+    {
+      "name": "boundary-build",
+      "reason": "The declaration partition changes the official producer and adds four internal outputs; run existing corruption/absence coverage for every output, including all new fragments.",
+      "request": {
+        "package": "atlas-boundary",
+        "directory": "modules/atlas/boundary",
+        "packageSelector": "atlas-boundary",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/build.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      },
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+      "requestContent": "{\"package\":\"atlas-boundary\",\"directory\":\"modules/atlas/boundary\",\"packageSelector\":\"atlas-boundary\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test/build.test.ts\",\"--timeout\",\"900000\"]}",
+      "requestBlob": "7a0808171a7050233cc79fb7bf79c7b16188c6f4",
+      "snapshotTree": "a3996384dba10f80eff72d007ec6e98ebf28a7e4",
+      "branch": "ci-run-linux-atlas-b06d7e8-boundary-build",
+      "state": "DISPATCHED",
+      "snapshot": "c53453e03ee54163be6d32132fd9e597b4fa119c",
+      "queueObservation": {
+        "observedAt": "2026-12-01 07:54:36 UTC",
+        "total": 1,
+        "recent": 0,
+        "staleIgnored": [
+          {
+            "id": 46562689300,
+            "created": "2026-12-01T02:39:10Z",
+            "updated": "2026-12-01T02:47:14Z"
+          }
+        ]
+      },
+      "dispatchedAt": "2026-12-01 07:54:36 UTC",
+      "runId": 46602274154,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602274154",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "evidence": "r5-boundary-build.json",
+      "testsPassed": 1,
+      "testsFailed": 0
+    },
+    {
+      "name": "client-generated",
+      "reason": "Schema report/manifest additions changed the generated public Client; verify deterministic generation.",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/client-generated-artifact.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      },
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+      "requestContent": "{\"package\":\"core\",\"directory\":\"packages/core\",\"packageSelector\":\"packages/core\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test/client-generated-artifact.test.ts\",\"--timeout\",\"900000\"]}",
+      "requestBlob": "74bd9821d2f82c4dcd32695a739c0a428f49766b",
+      "snapshotTree": "392aa8cdaaac2a2c74853f3e0fc7c95373859b98",
+      "branch": "ci-run-linux-atlas-b06d7e8-client-generated",
+      "state": "DISPATCHED",
+      "snapshot": "ff3440019ed4076d72e2ff171b073a749ad7ad76",
+      "queueObservation": {
+        "observedAt": "2026-12-01 07:56:19 UTC",
+        "total": 1,
+        "recent": 0,
+        "staleIgnored": [
+          {
+            "id": 46562689300,
+            "created": "2026-12-01T02:39:10Z",
+            "updated": "2026-12-01T02:47:14Z"
+          }
+        ]
+      },
+      "dispatchedAt": "2026-12-01 07:56:19 UTC",
+      "runId": 46602522752,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602522752",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "evidence": "r5-client-generated.json",
+      "testsPassed": 1,
+      "testsFailed": 0
+    },
+    {
+      "name": "schema-read",
+      "reason": "Optional historical host leg must preserve old identity and reject invalid states without affecting reviewed-fact semantics.",
+      "request": {
+        "package": "schema",
+        "directory": "packages/schema",
+        "packageSelector": "packages/schema",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-read.test.ts",
+          "./test/atlas-reviewed-decision.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+      "requestContent": "{\"package\":\"schema\",\"directory\":\"packages/schema\",\"packageSelector\":\"packages/schema\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test/atlas-read.test.ts\",\"./test/atlas-reviewed-decision.test.ts\",\"--timeout\",\"120000\"]}",
+      "requestBlob": "08e45e8ed406c582a7b40d5084ffaf9b6ee167c9",
+      "snapshotTree": "75f0d0be0b6ddfb0e6001be91c47b6a667cebb43",
+      "branch": "ci-run-linux-atlas-b06d7e8-schema-read",
+      "state": "DISPATCHED",
+      "snapshot": "6182826a15ecd4c9369657c13ef089464b201a99",
+      "queueObservation": {
+        "observedAt": "2026-12-01 07:56:21 UTC",
+        "total": 1,
+        "recent": 0,
+        "staleIgnored": [
+          {
+            "id": 46562689300,
+            "created": "2026-12-01T02:39:10Z",
+            "updated": "2026-12-01T02:47:14Z"
+          }
+        ]
+      },
+      "dispatchedAt": "2026-12-01 07:56:21 UTC",
+      "runId": 46602528078,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602528078",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "evidence": "r5-schema-read-results.json",
+      "testsPassed": 7,
+      "testsFailed": 0
+    },
+    {
+      "name": "core-history",
+      "reason": "Captured storage reader, host history, producer-origin memory record and historical composition; positive cross-producer Own/Memory and shared persistence regressions.",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-impact-history.test.ts",
+          "./test/atlas-host-execution.test.ts",
+          "./test/atlas-host-memory.test.ts",
+          "./test/atlas-host-publication.test.ts",
+          "./test/atlas-host-files.test.ts",
+          "./test/atlas-workspace.test.ts",
+          "./test/atlas-workspace-migration.test.ts",
+          "./test/atlas-impact-dependencies.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+      "requestContent": "{\"package\":\"core\",\"directory\":\"packages/core\",\"packageSelector\":\"packages/core\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test/atlas-impact-history.test.ts\",\"./test/atlas-host-execution.test.ts\",\"./test/atlas-host-memory.test.ts\",\"./test/atlas-host-publication.test.ts\",\"./test/atlas-host-files.test.ts\",\"./test/atlas-workspace.test.ts\",\"./test/atlas-workspace-migration.test.ts\",\"./test/atlas-impact-dependencies.test.ts\",\"--timeout\",\"120000\"]}",
+      "requestBlob": "a4264a4b3d1e0471e411703aba2a1648a4f0907a",
+      "snapshotTree": "95db408325c6a3c20e8fa75b63269831a12bc15e",
+      "branch": "ci-run-linux-atlas-b06d7e8-core-history",
+      "state": "DISPATCHED",
+      "snapshot": "30dc8fc1f96ffd761ea378f19e56426c3eb1aac8",
+      "queueObservation": {
+        "observedAt": "2026-12-01 07:56:24 UTC",
+        "total": 1,
+        "recent": 0,
+        "staleIgnored": [
+          {
+            "id": 46562689300,
+            "created": "2026-12-01T02:39:10Z",
+            "updated": "2026-12-01T02:47:14Z"
+          }
+        ]
+      },
+      "dispatchedAt": "2026-12-01 07:56:24 UTC",
+      "runId": 46602532757,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602532757",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "evidence": "r5-core-history-results.json",
+      "testsPassed": 31,
+      "testsFailed": 0
+    },
+    {
+      "name": "server-workspace",
+      "reason": "Exercise real HTTP workspace endpoints and impact invalid-input refusal after host-derived project/access binding construction. Positive delivered-history integration is qualified by core-history, not this HTTP case.",
+      "request": {
+        "package": "server",
+        "directory": "packages/server",
+        "packageSelector": "packages/server",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-workspace-httpapi.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+      "requestContent": "{\"package\":\"server\",\"directory\":\"packages/server\",\"packageSelector\":\"packages/server\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test/atlas-workspace-httpapi.test.ts\",\"--timeout\",\"120000\"]}",
+      "requestBlob": "10f666012d96e6c3056a79d57220819f84a3f1b5",
+      "snapshotTree": "90b242421a0ebfe01ee65c3a0a357b40befde2b7",
+      "branch": "ci-run-linux-atlas-b06d7e8-server-workspace",
+      "state": "DISPATCHED",
+      "snapshot": "5f49e61348fbecb698c46811be6065d3692401c9",
+      "queueObservation": {
+        "observedAt": "2026-12-01 07:57:46 UTC",
+        "total": 1,
+        "recent": 0,
+        "staleIgnored": [
+          {
+            "id": 46562689300,
+            "created": "2026-12-01T02:39:10Z",
+            "updated": "2026-12-01T02:47:14Z"
+          }
+        ]
+      },
+      "dispatchedAt": "2026-12-01 07:57:46 UTC",
+      "runId": 46602721511,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602721511",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "evidence": "r5-server-workspace-results.json",
+      "testsPassed": 11,
+      "testsFailed": 0
+    },
+    {
+      "name": "types",
+      "reason": "Compile the explicit Schema/Core/app-shell/session-ui/ui and E2E projects, including changed impact UI/source kinds. This lane does not separately run full Server, Client or boundary tsconfigs.",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test-browser/lean-types.test.ts\",\"--timeout\",\"120000\"]}",
+      "requestBlob": "dadf4845843127a08966171b4e821b2b4bfb8fee",
+      "snapshotTree": "ed97ce189cec105877a500dbc23d9cacd68873ae",
+      "branch": "ci-run-linux-atlas-b06d7e8-types",
+      "state": "DISPATCHED",
+      "snapshot": "2e2db153570615fde750b4121b24c729a61f8454",
+      "queueObservation": {
+        "observedAt": "2026-12-01 07:57:48 UTC",
+        "total": 1,
+        "recent": 0,
+        "staleIgnored": [
+          {
+            "id": 46562689300,
+            "created": "2026-12-01T02:39:10Z",
+            "updated": "2026-12-01T02:47:14Z"
+          }
+        ]
+      },
+      "dispatchedAt": "2026-12-01 07:57:48 UTC",
+      "runId": 46602727128,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602727128",
+      "status": "completed",
+      "conclusion": "failure",
+      "qualification": "FAIL",
+      "evidence": "r5-types-results.json",
+      "testsPassed": 1,
+      "testsFailed": 2
+    },
+    {
+      "name": "visual",
+      "reason": "New historical witnesses and states plus adopted panel/focus C23 must pass all six viewport/theme variants without capture position repair.",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"playwright\",\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"args\":[\"e2e/orchestra/atlas-v2-capture.spec.ts\"],\"config\":\"e2e/playwright.production.config.ts\"}",
+      "requestBlob": "62a33bf15cd93fbdf27fb66e4d887ba3a6cbdb8c",
+      "snapshotTree": "8eeab5970c7e066d41f88b7989958edbacfd2642",
+      "branch": "ci-run-linux-atlas-b06d7e8-visual",
+      "state": "DISPATCHED",
+      "snapshot": "17681d1d81e1f87507974fd07f2f35f15139a140",
+      "queueObservation": {
+        "observedAt": "2026-12-01 07:57:50 UTC",
+        "total": 1,
+        "recent": 0,
+        "staleIgnored": [
+          {
+            "id": 46562689300,
+            "created": "2026-12-01T02:39:10Z",
+            "updated": "2026-12-01T02:47:14Z"
+          }
+        ]
+      },
+      "dispatchedAt": "2026-12-01 07:57:50 UTC",
+      "runId": 46602731926,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602731926",
+      "status": "completed",
+      "conclusion": "failure",
+      "qualification": "FAIL",
+      "evidence": "r5-visual-review.json",
+      "testsPassed": 1,
+      "testsFailed": 6
+    },
+    {
+      "name": "budgets",
+      "reason": "Workspace now imports the expanded impact UI and panel/focus behavior; retain the existing corpus, samples and thresholds.",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-budgets.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"playwright\",\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"args\":[\"e2e/orchestra/atlas-v2-budgets.spec.ts\"],\"config\":\"e2e/playwright.production.config.ts\"}",
+      "requestBlob": "ebddabb9aacbfe3aa74378de062f350237424603",
+      "snapshotTree": "2d36b98cdd1520849ce8085e9cba02d4999ab9e8",
+      "branch": "ci-run-linux-atlas-b06d7e8-budgets",
+      "state": "DISPATCHED",
+      "snapshot": "deeb8de84f6f79943b5ed73325139065dd5d1196",
+      "dispatchedAt": "2026-12-01 07:58:43 UTC",
+      "queueObservation": {
+        "observedAt": "2026-12-01 07:58:43 UTC",
+        "total": 1,
+        "recent": 0,
+        "staleIgnored": [
+          {
+            "id": 46562689300,
+            "created": "2026-12-01T02:39:10Z",
+            "updated": "2026-12-01T02:47:14Z"
+          }
+        ]
+      },
+      "runId": 46602856142,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602856142",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS_DECLARED_PROFILE",
+      "evidence": "r5-budgets-review.json",
+      "testsPassed": 1,
+      "testsFailed": 0
+    }
+  ],
+  "rationale": {
+    "product": "Four-layer impact from Git-captured code/knowledge/orientation and independently captured, identity-bound host delivery receipts. Workspace extraction preserves C23 callback bodies and retained state.",
+    "proofScope": "Native 4588 PASS with 17 skips/3 todos; actual Own materializer and SQLite admission in Core. Memory uses native writers/preparation plus a controlled delivered receipt. Server impact HTTP case proves empty-revision refusal, not a positive historical delivery through HTTP.",
+    "typeFailure": "The Client alias derived Codec.Encoded from an already decoded success type and widened to unknown. The run also exposed old change-intent kinds and two insufficient Core test narrowings.",
+    "visualFailure": "Native journey passed; all six synthetic variants timed out at the same exact accessible-name selector for the reason filter. No historical state beyond that point is qualified. The oversized artifact could not be downloaded by the connector; image and navigation review are explicitly absent.",
+    "budget": "100 samples and 200 retained Paints independently checked on 137 real files. R5 uses a different CPU and corpus from R4, so speed changes are not attributed only to code. Full first-Paint choice cannot be replayed from the retained subset alone."
+  },
+  "limits": [
+    "Passing results qualify only their immutable source and the explicitly audited unchanged scopes.",
+    "Client generation, structural conformance and whole-package type programs are separate proofs.",
+    "Whole-checkout remains INCOMPLETE; zero human UX-FIND sessions. BASE and AT2-R1 are unchanged."
+  ]
+}

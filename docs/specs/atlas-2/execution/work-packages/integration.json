@@ -68,13 +68,38 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
         "../evidence/r4-budgets-review.json",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592507481",
-        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r5-historical-impact-contract-review.json",
+        "../evidence/r5-native-quality.json",
+        "../evidence/r5-core-history-results.json",
+        "../evidence/r5-schema-read-results.json",
+        "../evidence/r6-core-memory.json",
+        "../evidence/r6-change-intent-results.json",
+        "../evidence/r7-client-generated.json",
+        "../evidence/r7-client-conformance.json",
+        "../evidence/r5-visual-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
       "implementationCommits": [
         "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
         "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
         "c2dd4067ced88149ef344109ecf0d5c0af297f99",
-        "f6d98e09b589113ab4534feba07a364849d4637f"
+        "f6d98e09b589113ab4534feba07a364849d4637f",
+        "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+        "db94622239185da85b1edf32bc2379ee6d793138",
+        "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+        "24718661fad07f3f15be6cd1c8239a17e9d16cb7"
       ],
       "planSections": [
         "6"
@@ -102,7 +127,7 @@
       "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
       "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
       "implementation": {
-        "sourceState": "INITIAL_G02_G03_CRITERIA_PASS_FULL_LAYER_INTEGRATION_PENDING",
+        "sourceState": "HISTORICAL_BACKEND_AND_BINDINGS_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
         "paths": [
           "packages/protocol/src/groups/atlas.ts",
           "packages/server/src/handlers/atlas.ts",
@@ -114,11 +139,11 @@
         "historicalDelegatedExecutor": "/root/atlas_explore_finish"
       },
       "validation": {
-        "nativeBoundaryGeneration": "R2 PASS: official producer twice,18 installed hashes and before=first=second; run46587045659. R1 public-client generation remains unchanged evidence.",
-        "publicClientGeneration": "R1 PASS: official generation twice, 64 installed files hash-qualified, Promise/Effect and codegen subprocesses exit 0; run 46583921749.",
+        "nativeBoundaryGeneration": "R5 PASS: 22 inventory files before=first=second=artifact; 374 sources and 2 locks verified. Complete boundary producer also rebuilds/checks all 24 outputs with corruption/absence controls.",
+        "publicClientGeneration": "R7 PASS: all 74 generated files reproduce; Promise/Effect/codegen pass. Separate unchanged structural conformance test passes in R7; R6 conformance FAIL preserved.",
         "localTests": "not executed; Actions only",
-        "typecheck": "R2 appbrowser 17/17 including three typechecks passed; C21 lean-types3/3 passed. Prior R1 callback failure is historical.",
-        "gateStatus": "INITIAL_G02_G03_CRITERIA_PASS_FULL_LAYER_INTEGRATION_PENDING",
+        "typecheck": "R8 product types and R9 E2E PASS retained; R10 changed helper complete E2E type program PASS.",
+        "gateStatus": "HISTORICAL_BACKEND_AND_BINDINGS_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
         "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied",
         "preR1Status": {
           "gateStatus": "PENDING",
@@ -143,16 +168,61 @@
           "gateStatus": "R1_NATIVE_PASS_CONSUMER_VISUAL_PASS"
         },
         "currentTechnicalAcceptance": {
-          "recordedAt": "2026-12-01T06:40:43.091054+00:00",
+          "recordedAt": "2026-12-01T09:42:44.069280+00:00",
           "reviewer": "/root/atlas_checkpoint",
-          "status": "INITIAL_G02_G03_CRITERIA_PASS_FULL_LAYER_INTEGRATION_PENDING",
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "status": "HISTORICAL_BACKEND_AND_BINDINGS_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
           "checkpoint": "#latestTechnicalCheckpoint",
+          "criteriaAudit": "../evidence/criteria-audit-r10.json",
           "notes": [
-            "R2 native suite includes the ten unskipped workspace-impact cases; dot output proves the configured suite, not individual named case receipts. R2 generated boundary passed and C22 consumes the report.",
-            "PLAN §6 orientation and context layers are unconditionally unavailable in impact-report.ts. CONTRACTS §2 permits absent-source unavailability; PLAN §19 does not permit it to replace missing integration when relevant composition sources or receipts exist.",
-            "Five initial inclusion causes and G02/G03 are supported. Correlation of affected orientation packs and relevant delivered contexts remains product work for full 2.0 scope, not a new gate and not a reason to reopen BASE."
+            "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged."
           ],
-          "laterProductDelta": "R4source68db executes preload/first-visit retained mounting: budgetsPASS, types3/3, visual7/7. Scoped PNG review is separate; no missing impact layer is declared implemented."
+          "laterProductDelta": "Test helper only; R10 complete E2E types, 7/7 visual automation and all 18 supplementary image reviews PASS."
+        }
+      },
+      "technicalAcceptance": {
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "HISTORICAL_BACKEND_AND_BINDINGS_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
+        "evidenceRefs": [
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
+        ],
+        "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "INITIAL_G02_G03_CRITERIA_PASS_FULL_LAYER_INTEGRATION_PENDING"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
         }
       }
     },
@@ -222,7 +292,21 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
         "../evidence/r4-budgets-review.json",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592507481",
-        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r5-core-history-results.json",
+        "../evidence/r5-server-workspace-results.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
       "implementationCommits": [
         "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
@@ -257,7 +341,7 @@
       "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
       "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
       "implementation": {
-        "sourceState": "TECHNICAL_PASS_DECLARED_PROFILE",
+        "sourceState": "STORAGE_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
         "paths": [
           "packages/schema/src/atlas-workspace.ts",
           "packages/core/src/atlas-workspace.ts",
@@ -269,11 +353,11 @@
         ]
       },
       "validation": {
-        "nativeBoundaryGeneration": "R2 PASS: official producer twice,18 installed hashes and before=first=second; run46587045659. R1 public-client generation remains unchanged evidence.",
-        "publicClientGeneration": "R1 PASS: official generation twice, 64 installed files hash-qualified, Promise/Effect and codegen subprocesses exit 0; run 46583921749.",
+        "nativeBoundaryGeneration": "R5 PASS: 22 inventory files before=first=second=artifact; 374 sources and 2 locks verified. Complete boundary producer also rebuilds/checks all 24 outputs with corruption/absence controls.",
+        "publicClientGeneration": "R7 PASS: all 74 generated files reproduce; Promise/Effect/codegen pass. Separate unchanged structural conformance test passes in R7; R6 conformance FAIL preserved.",
         "localTests": "not executed; Actions only",
-        "typecheck": "R2 appbrowser 17/17 including three typechecks passed; C21 lean-types3/3 passed. Prior R1 callback failure is historical.",
-        "gateStatus": "TECHNICAL_PASS_DECLARED_PROFILE",
+        "typecheck": "R8 product types and R9 E2E PASS retained; R10 changed helper complete E2E type program PASS.",
+        "gateStatus": "STORAGE_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
         "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied",
         "regressionsWritten": [
           "immutable historical payload",
@@ -308,15 +392,61 @@
           "gateStatus": "HISTORICAL_STORAGE_PROOF_RETAINED_R1_CONSUMER_PASS"
         },
         "currentTechnicalAcceptance": {
-          "recordedAt": "2026-12-01T06:40:43.091054+00:00",
+          "recordedAt": "2026-12-01T09:42:44.069280+00:00",
           "reviewer": "/root/atlas_checkpoint",
-          "status": "TECHNICAL_PASS_DECLARED_PROFILE",
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "status": "STORAGE_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
           "checkpoint": "#latestTechnicalCheckpoint",
+          "criteriaAudit": "../evidence/criteria-audit-r10.json",
           "notes": [
-            "C12 immutable object/index/native-reader evidence remains applicable to unchanged storage bytes. R2 query-data and C22 saved query conflict/reload/linked-rerun/export/source-return consumers pass.",
-            "Persistence does not ratify domain claims or grant access to unavailable sources."
+            "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged."
           ],
-          "laterProductDelta": "R4source68db executes preload/first-visit retained mounting: budgetsPASS, types3/3, visual7/7. Scoped PNG review is separate; no missing impact layer is declared implemented."
+          "laterProductDelta": "Test helper only; R10 complete E2E types, 7/7 visual automation and all 18 supplementary image reviews PASS."
+        }
+      },
+      "technicalAcceptance": {
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "STORAGE_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
+        "evidenceRefs": [
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
+        ],
+        "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "TECHNICAL_PASS_DECLARED_PROFILE"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
         }
       }
     },
@@ -395,7 +525,28 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
         "../evidence/r4-budgets-review.json",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592507481",
-        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r5-historical-impact-contract-review.json",
+        "../evidence/r5-native-quality.json",
+        "../evidence/r5-core-history-results.json",
+        "../evidence/r5-schema-read-results.json",
+        "../evidence/r6-core-memory.json",
+        "../evidence/r6-change-intent-results.json",
+        "../evidence/r7-client-generated.json",
+        "../evidence/r7-client-conformance.json",
+        "../evidence/r5-visual-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
       "implementationCommits": [
         "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
@@ -430,7 +581,7 @@
       "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
       "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
       "implementation": {
-        "sourceState": "TECHNICAL_PASS_COMPOSED_NATIVE_HOST_AND_UI_PROOF",
+        "sourceState": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
         "paths": [
           "packages/core/src/atlas-host.ts",
           "modules/atlas/packages/adapter-io/src/surface/workspace-own.ts",
@@ -447,11 +598,11 @@
         ]
       },
       "validation": {
-        "nativeBoundaryGeneration": "R2 PASS: official producer twice,18 installed hashes and before=first=second; run46587045659. R1 public-client generation remains unchanged evidence.",
-        "publicClientGeneration": "R1 PASS: official generation twice, 64 installed files hash-qualified, Promise/Effect and codegen subprocesses exit 0; run 46583921749.",
+        "nativeBoundaryGeneration": "R5 PASS: 22 inventory files before=first=second=artifact; 374 sources and 2 locks verified. Complete boundary producer also rebuilds/checks all 24 outputs with corruption/absence controls.",
+        "publicClientGeneration": "R7 PASS: all 74 generated files reproduce; Promise/Effect/codegen pass. Separate unchanged structural conformance test passes in R7; R6 conformance FAIL preserved.",
         "localTests": "not executed; Actions only",
-        "typecheck": "R2 appbrowser 17/17 including three typechecks passed; C21 lean-types3/3 passed. Prior R1 callback failure is historical.",
-        "gateStatus": "TECHNICAL_PASS_COMPOSED_NATIVE_HOST_AND_UI_PROOF",
+        "typecheck": "R8 product types and R9 E2E PASS retained; R10 changed helper complete E2E type program PASS.",
+        "gateStatus": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
         "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied",
         "preR1Status": {
           "gateStatus": "PENDING",
@@ -474,15 +625,61 @@
           "gateStatus": "R1_NATIVE_SESSION_ADMISSION_PASS"
         },
         "currentTechnicalAcceptance": {
-          "recordedAt": "2026-12-01T06:40:43.091054+00:00",
+          "recordedAt": "2026-12-01T09:42:44.069280+00:00",
           "reviewer": "/root/atlas_checkpoint",
-          "status": "TECHNICAL_PASS_COMPOSED_NATIVE_HOST_AND_UI_PROOF",
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
           "checkpoint": "#latestTechnicalCheckpoint",
+          "criteriaAudit": "../evidence/criteria-audit-r10.json",
           "notes": [
-            "C21 real native context preview and durable Session start:false admission/reconciliation pass. R2 19 route/state cases preserve separate scope, selected object, impact origin and preparation target.",
-            "C22 consumer captures cover preview, close/reopen, pending recovery and identity retention. Synthetic UI evidence is composed explicitly with real host admission; delivered is not model completion."
+            "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged."
           ],
-          "laterProductDelta": "R4source68db executes preload/first-visit retained mounting: budgetsPASS, types3/3, visual7/7. Scoped PNG review is separate; no missing impact layer is declared implemented."
+          "laterProductDelta": "Test helper only; R10 complete E2E types, 7/7 visual automation and all 18 supplementary image reviews PASS."
+        }
+      },
+      "technicalAcceptance": {
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
+        "evidenceRefs": [
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
+        ],
+        "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "TECHNICAL_PASS_COMPOSED_NATIVE_HOST_AND_UI_PROOF"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
         }
       }
     },
@@ -547,7 +744,19 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
         "../evidence/r4-budgets-review.json",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592507481",
-        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
       "implementationCommits": [
         "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
@@ -582,7 +791,7 @@
       "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
       "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
       "implementation": {
-        "sourceState": "TECHNICAL_PASS_REAL_NATIVE_PUBLICATION",
+        "sourceState": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
         "paths": [
           "packages/core/src/atlas-host-files.ts",
           "packages/core/src/atlas-host-store.ts",
@@ -596,11 +805,11 @@
         ]
       },
       "validation": {
-        "nativeBoundaryGeneration": "R2 PASS: official producer twice,18 installed hashes and before=first=second; run46587045659. R1 public-client generation remains unchanged evidence.",
-        "publicClientGeneration": "R1 PASS: official generation twice, 64 installed files hash-qualified, Promise/Effect and codegen subprocesses exit 0; run 46583921749.",
+        "nativeBoundaryGeneration": "R5 PASS: 22 inventory files before=first=second=artifact; 374 sources and 2 locks verified. Complete boundary producer also rebuilds/checks all 24 outputs with corruption/absence controls.",
+        "publicClientGeneration": "R7 PASS: all 74 generated files reproduce; Promise/Effect/codegen pass. Separate unchanged structural conformance test passes in R7; R6 conformance FAIL preserved.",
         "localTests": "not executed; Actions only",
-        "typecheck": "R2 appbrowser 17/17 including three typechecks passed; C21 lean-types3/3 passed. Prior R1 callback failure is historical.",
-        "gateStatus": "TECHNICAL_PASS_REAL_NATIVE_PUBLICATION",
+        "typecheck": "R8 product types and R9 E2E PASS retained; R10 changed helper complete E2E type program PASS.",
+        "gateStatus": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
         "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied",
         "preR1Status": {
           "gateStatus": "PENDING",
@@ -624,15 +833,61 @@
           "gateStatus": "R1_FAILED_CORRECTION_PENDING_R2"
         },
         "currentTechnicalAcceptance": {
-          "recordedAt": "2026-12-01T06:40:43.091054+00:00",
+          "recordedAt": "2026-12-01T09:42:44.069280+00:00",
           "reviewer": "/root/atlas_checkpoint",
-          "status": "TECHNICAL_PASS_REAL_NATIVE_PUBLICATION",
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
           "checkpoint": "#latestTechnicalCheckpoint",
+          "criteriaAudit": "../evidence/criteria-audit-r10.json",
           "notes": [
-            "C21 14/14,147 assertions includes positive native Own with advisory and complete drill closure, unchanged public-schema round trip, exact materialization/readback, durable recovery and retry without replacing a subsequent edit.",
-            "R1 boundary-invalid and R2 digest mismatch remain failed historical sources. The later source closes those defects without changing native output formats or claiming commit/push/PR."
+            "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged."
           ],
-          "laterProductDelta": "R4source68db executes preload/first-visit retained mounting: budgetsPASS, types3/3, visual7/7. Scoped PNG review is separate; no missing impact layer is declared implemented."
+          "laterProductDelta": "Test helper only; R10 complete E2E types, 7/7 visual automation and all 18 supplementary image reviews PASS."
+        }
+      },
+      "technicalAcceptance": {
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
+        "evidenceRefs": [
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
+        ],
+        "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "TECHNICAL_PASS_REAL_NATIVE_PUBLICATION"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
         }
       }
     },
@@ -701,7 +956,28 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
         "../evidence/r4-budgets-review.json",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592507481",
-        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r5-historical-impact-contract-review.json",
+        "../evidence/r5-native-quality.json",
+        "../evidence/r5-core-history-results.json",
+        "../evidence/r5-schema-read-results.json",
+        "../evidence/r6-core-memory.json",
+        "../evidence/r6-change-intent-results.json",
+        "../evidence/r7-client-generated.json",
+        "../evidence/r7-client-conformance.json",
+        "../evidence/r5-visual-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json"
       ],
       "implementationCommits": [
         "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
@@ -735,7 +1011,7 @@
       "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
       "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
       "implementation": {
-        "sourceState": "TECHNICAL_PASS_COMPOSED_G04_PROOF",
+        "sourceState": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
         "paths": [
           "packages/core/src/atlas-host-memory.ts",
           "packages/core/test/atlas-host-memory.test.ts",
@@ -748,11 +1024,11 @@
         ]
       },
       "validation": {
-        "nativeBoundaryGeneration": "R2 PASS: official producer twice,18 installed hashes and before=first=second; run46587045659. R1 public-client generation remains unchanged evidence.",
-        "publicClientGeneration": "R1 PASS: official generation twice, 64 installed files hash-qualified, Promise/Effect and codegen subprocesses exit 0; run 46583921749.",
+        "nativeBoundaryGeneration": "R5 PASS: 22 inventory files before=first=second=artifact; 374 sources and 2 locks verified. Complete boundary producer also rebuilds/checks all 24 outputs with corruption/absence controls.",
+        "publicClientGeneration": "R7 PASS: all 74 generated files reproduce; Promise/Effect/codegen pass. Separate unchanged structural conformance test passes in R7; R6 conformance FAIL preserved.",
         "localTests": "not executed; Actions only",
-        "typecheck": "R2 appbrowser 17/17 including three typechecks passed; C21 lean-types3/3 passed. Prior R1 callback failure is historical.",
-        "gateStatus": "TECHNICAL_PASS_COMPOSED_G04_PROOF",
+        "typecheck": "R8 product types and R9 E2E PASS retained; R10 changed helper complete E2E type program PASS.",
+        "gateStatus": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
         "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied",
         "regressionsWritten": [
           "exact historical attempt separation",
@@ -782,15 +1058,61 @@
           "gateStatus": "HISTORICAL_G04_PROOF_RETAINED_R1_ADMISSION_PASS"
         },
         "currentTechnicalAcceptance": {
-          "recordedAt": "2026-12-01T06:40:43.091054+00:00",
+          "recordedAt": "2026-12-01T09:42:44.069280+00:00",
           "reviewer": "/root/atlas_checkpoint",
-          "status": "TECHNICAL_PASS_COMPOSED_G04_PROOF",
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
           "checkpoint": "#latestTechnicalCheckpoint",
+          "criteriaAudit": "../evidence/criteria-audit-r10.json",
           "notes": [
-            "Retain C11 two-attempt native memory/log/archive separation, explicit current-memory and missing/ambiguous-origin refusal; resolver bytes are unchanged. Session-history lookup in that selection fixture is controlled.",
-            "Compose the exact origin prompt with shared host composition, C12 real SQLite recovery and C21 durable Session admission/reconciliation. C22 qualifies the recovery consumer. This is not one live browser run of both historical attempts or completed model execution."
+            "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged."
           ],
-          "laterProductDelta": "R4source68db executes preload/first-visit retained mounting: budgetsPASS, types3/3, visual7/7. Scoped PNG review is separate; no missing impact layer is declared implemented."
+          "laterProductDelta": "Test helper only; R10 complete E2E types, 7/7 visual automation and all 18 supplementary image reviews PASS."
+        }
+      },
+      "technicalAcceptance": {
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+        "criteriaAudit": "../evidence/criteria-audit-r10.json",
+        "evidenceRefs": [
+          "../evidence/criteria-audit-r9.json",
+          "../evidence/r9-source-reuse.json",
+          "../evidence/r8-types-results.json",
+          "../evidence/r8-budgets-review.json",
+          "../evidence/r9-e2e-types-results.json",
+          "../evidence/criteria-audit-r10.json",
+          "../evidence/r10-source-reuse.json",
+          "../evidence/r9-visual-review.json",
+          "../evidence/r10-e2e-types-results.json",
+          "../evidence/r10-visual-review.json",
+          "../evidence/r10-qualification.json"
+        ],
+        "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+        "retainedReview": {
+          "source": "68db7c608257eb729f5e8d29a776049b50337115",
+          "criteriaAudit": "../evidence/criteria-audit-r4.json",
+          "status": "TECHNICAL_PASS_COMPOSED_G04_PROOF"
+        },
+        "scopeReuse": "../evidence/r10-source-reuse.json",
+        "finalCandidateQualification": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+          "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+          "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+          "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+          "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+          "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+          "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+          "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+          "visualReceipt": "../evidence/r10-visual-review.json",
+          "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+        },
+        "historicalCandidateReview": {
+          "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+          "audit": "../evidence/criteria-audit-r9.json",
+          "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
         }
       }
     }
@@ -805,7 +1127,13 @@
     "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
     "runId": 46587042787,
     "evidenceRef": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
-    "evidenceGranularity": "Native suite uses reporter=dot: source includes these two unskipped cases in packages/*/test/**/*.test.ts, and the aggregate suite passed. The log has no individual named case receipt."
+    "evidenceGranularity": "Native suite uses reporter=dot: source includes these two unskipped cases in packages/*/test/**/*.test.ts, and the aggregate suite passed. The log has no individual named case receipt.",
+    "latestContribution": {
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "runId": 46602264328,
+      "receipt": "../evidence/r5-native-quality.json",
+      "granularity": "Configured native suite passed; reporter=dot does not name each case."
+    }
   },
   "migrationProof": {
     "status": "REPRESENTATIVE_FORMAT_AND_ROUTING_EVIDENCE_QUALIFIED",
@@ -895,7 +1223,13 @@
         "runId": 46587764063,
         "status": "PASS"
       },
-      "details": "../MIGRATION.md"
+      "details": "../MIGRATION.md",
+      "R5StorageHostHistory": {
+        "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+        "runId": 46602532757,
+        "receipt": "../evidence/r5-core-history-results.json",
+        "scope": "Native-reader storage/reopen, real Own publication/admission, captured history and legacy-reader regressions; does not reexecute retired UI1."
+      }
     }
   },
   "postSnapshotReview": {
@@ -1113,7 +1447,7 @@
     "historical": true
   },
   "latestTechnicalCheckpoint": {
-    "recordedAt": "2026-12-01T06:51:56.922765+00:00",
+    "recordedAt": "2026-12-01T09:42:44.069280+00:00",
     "reviewer": "/root/atlas_checkpoint",
     "R2": {
       "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
@@ -1144,24 +1478,34 @@
       "R1": "../evidence/r1-budgets-review.json",
       "R2": "../evidence/r2-budgets-review.json",
       "R3": "../evidence/r3-budgets-review.json",
-      "current": "R4 declared Paint profile PASS on68db; R3 initial failure preserved. Whole-checkout is separate.",
-      "R4": "../evidence/r4-budgets-review.json"
+      "current": "Final R8 declared 137-source Paint profile PASS. R1/R2/R4/R5 retained and real R3 initial threshold failure preserved; whole-checkout separate.",
+      "R4": "../evidence/r4-budgets-review.json",
+      "R5": "../evidence/r5-budgets-review.json",
+      "R8": "../evidence/r8-budgets-review.json"
     },
     "wholeCheckout": {
-      "status": "INCOMPLETE",
+      "status": "INCOMPLETE_NO_MEASUREMENT",
       "runs": [
         46587172624,
-        46588673535
+        46588673535,
+        46592588222
       ],
-      "reason": "Runner shutdown/SIGTERM143 during first repeat, no artifacts; neither performance failure nor PASS inferred."
+      "latestReceipt": "../evidence/r4-whole-checkout-results.json",
+      "latestConclusion": "cancelled",
+      "cause": "UNKNOWN",
+      "artifactsRecovered": 0,
+      "samplesRecovered": 0,
+      "limits": "No whole-checkout p95 or C01–C06/C05 corpus observation recovered; no performance PASS/FAIL inferred from elapsed time or shutdown."
     },
     "external": {
       "gate": "AT2-UX-FIND",
       "status": "PENDING_FIVE_HUMAN_SESSIONS",
       "protocol": "../UX-FIND.md",
-      "doesNotInvalidateTechnicalEvidence": true
+      "doesNotInvalidateTechnicalEvidence": true,
+      "recordedParticipants": 0,
+      "plannedParticipants": 5
     },
-    "scope": "Source-bound technical reconciliation through R4. R4 qualifies the declared Paint profile and affected types/browser automation; no global campaign completion, whole-checkout measurement or missing impact-layer support is claimed.",
+    "scope": "Historical technical proofs retained; R10 changes only capture framing. R8 product/types/budgets reused; R9 retains its historical review gap. R10 complete E2E types and visual automation/review pass for the requested scope. Whole-checkout remains INCOMPLETE and human UX remains 0/5.",
     "R4": {
       "source": "68db7c608257eb729f5e8d29a776049b50337115",
       "sourceTree": "fb9400ac898a198567f1bf801a360b117b19649f",
@@ -1176,6 +1520,262 @@
       "visualSnapshot": "f28af03c7d05914a7e7dd5777861cb7adbf2418f",
       "visualResult": "7/7 PASS, all6 synthetic variants complete the SPA return of an unsaved prompt. Focused final PNG review is recorded separately by the UI reviewer.",
       "effectScope": "Preload and first-visit retained mounting; method, thresholds and corpus profile unchanged."
+    },
+    "R5": {
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "evidence": "../evidence/r5-qualification.json",
+      "status": "8_PASS_2_FAIL"
+    },
+    "R6": {
+      "source": "db94622239185da85b1edf32bc2379ee6d793138",
+      "evidence": "../evidence/r6-qualification.json",
+      "status": "3_PASS_2_FAIL_2_NOT_DISPATCHED"
+    },
+    "R7": {
+      "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+      "evidence": "../evidence/r7-qualification.json",
+      "status": "3_PASS_2_NOT_DISPATCHED"
+    },
+    "R8": {
+      "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+      "types": "3/3 PASS",
+      "budgets": "PASS_DECLARED_PROFILE",
+      "visual": {
+        "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+        "runId": 46609108148,
+        "status": "FAIL",
+        "result": "1 native PASS/6 synthetic FAIL; accessible filter passed, but new intent assertion incorrectly expected two Own items although one is outside declared app-shell scope.",
+        "receipt": "../evidence/r8-visual-review.json"
+      }
+    },
+    "R9": {
+      "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+      "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+      "types": {
+        "status": "PASS_REUSED_UNCHANGED_PRODUCT_SCOPE",
+        "executedSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+        "runId": 46609169736,
+        "snapshot": "a76f4081ced1bf5251a5774cf89e0944c816bc9d",
+        "receipt": "../evidence/r8-types-results.json",
+        "result": "R8 3/3 PASS, 155.88 seconds. App/Lean and complete Schema/Core/Client/Server/app/session-ui/ui inputs unchanged; changed E2E helper separately passes the complete R9 E2E type program."
+      },
+      "budgets": {
+        "status": "PASS_DECLARED_PROFILE_REUSED_UNCHANGED_PRODUCT_AND_CORPUS",
+        "executedSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+        "runId": 46609174897,
+        "snapshot": "f0059c9088ff65d6adbc6c9e44f09648a3c2b330",
+        "receipt": "../evidence/r8-budgets-review.json",
+        "result": "100 samples at 20/40/40; 200 Paints verified; p95 1396.609/32.785/34.170 ms vs 2000/100/500; all 137 real source hashes verified"
+      },
+      "e2eTypes": {
+        "status": "PASS",
+        "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+        "runId": 46611565425,
+        "jobId": 142517842540,
+        "snapshot": "a9c40218de4a665dcd4869573e9faeebc0703aba",
+        "receipt": "../evidence/r9-e2e-types-results.json",
+        "testsPassed": 1,
+        "testsFailed": 0,
+        "testsFilteredOut": 2,
+        "durationSeconds": 36.81,
+        "scope": "The one selected existing test compiles the complete App E2E program. Two other wrapper tests are filtered out, not skipped or newly qualified; their unchanged product scopes reuse R8 through r9-source-reuse.json."
+      },
+      "visual": {
+        "status": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP",
+        "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+        "snapshot": "f8d86db2e2b1da621ac71676e17498384b5967ae",
+        "runId": 46611561490,
+        "jobId": 142517828800,
+        "receipt": "../evidence/r9-visual-review.json",
+        "receiptSha256": "e4a1a36b82a3347dbf67c6e49e717cee65a91830ce3211b399d323da11362b0a",
+        "automation": {
+          "passed": 7,
+          "failed": 0,
+          "durationReported": "4.4m"
+        },
+        "review": {
+          "pngsActuallyViewed": 52,
+          "historicalPngsViewed": 48,
+          "additionalPanelPngsViewed": 4,
+          "pngHashesChecked": 257,
+          "navigationStatesChecked": 149,
+          "panelReadinessChecks": 102,
+          "unexpectedBrowserErrors": 0,
+          "expectedRenameConflictConsoleEvents": 1
+        },
+        "gap": [
+          {
+            "surface": "impact-historical-intent",
+            "variants": [
+              "1440/light",
+              "1440/dark",
+              "1024/light",
+              "1024/dark",
+              "390/light",
+              "390/dark"
+            ],
+            "kind": "capture framing",
+            "runtimeDefectInferred": false,
+            "missingVisualCoverage": "Complete Own/memory/session association rows and icons",
+            "observed": "Only the tail of Own reaches the top of the image; memory/session association rows and full Own type label are outside the captured region.",
+            "supplementalEvidenceSearch": "R9 archive has no trace/video. Existing R8 trace frames are being inspected separately because R8 and R9 production bytes are identical."
+          }
+        ],
+        "labelAndIconVisualAcceptance": "NOT_GRANTED_FOR_HISTORICAL_INTENTION_ASSOCIATION",
+        "productDefectInferred": false
+      },
+      "priorVisualFailure": {
+        "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+        "runId": 46609108148,
+        "status": "FAIL",
+        "result": "1 native PASS/6 synthetic FAIL; accessible filter passed, but new intent assertion incorrectly expected two Own items although one is outside declared app-shell scope."
+      },
+      "scopeReuse": "../evidence/r9-source-reuse.json",
+      "rule": "A dispatched run is not acceptance. R9 changes only the E2E helper expectation: external Own is excluded from scoped association and retained by ID/kind/base in the main list. R9 complete E2E type program passed; final visual qualification remains pending; R8 is not relabeled as an R9 execution."
+    },
+    "criteriaAudit": "../evidence/criteria-audit-r10.json",
+    "scopeReuse": "../evidence/r10-source-reuse.json",
+    "R10": {
+      "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+      "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+      "types": {
+        "status": "PASS_REUSED_UNCHANGED_PRODUCT_SCOPE",
+        "executedSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+        "runId": 46609169736,
+        "snapshot": "a76f4081ced1bf5251a5774cf89e0944c816bc9d",
+        "receipt": "../evidence/r8-types-results.json",
+        "result": "R8 3/3 PASS; unchanged product/App/Lean/combined-package scopes are reused. R9 E2E program also passed on its source; changed R10 helper separately passed the complete E2E type program."
+      },
+      "budgets": {
+        "status": "PASS_DECLARED_PROFILE_REUSED_UNCHANGED_PRODUCT_AND_CORPUS",
+        "executedSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+        "runId": 46609174897,
+        "snapshot": "f0059c9088ff65d6adbc6c9e44f09648a3c2b330",
+        "receipt": "../evidence/r8-budgets-review.json",
+        "result": "100 samples at 20/40/40; 200 Paints verified; p95 1396.609/32.785/34.170 ms vs 2000/100/500; all 137 real source hashes verified"
+      },
+      "e2eTypes": {
+        "status": "PASS",
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "snapshot": "f700080d76bc804fda61fa1b3248af09ae8b175c",
+        "runId": 46616233634,
+        "jobId": 142533946615,
+        "receipt": "../evidence/r10-e2e-types-results.json",
+        "testsPassed": 1,
+        "testsFilteredOut": 2,
+        "testsFailed": 0,
+        "durationSeconds": 23.57,
+        "scope": "The selected existing test compiles the complete App E2E program, including the final visibility/occlusion checks and 18 supplementary captures. The other two wrapper tests are filtered; their production/Lean/combined package proof remains R8 under r10-source-reuse.json."
+      },
+      "visual": {
+        "status": "PASS_FOR_REQUESTED_SCOPE",
+        "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+        "snapshot": "1c6a799dd50a72eecf6b10cc92c9384e7c55a8fd",
+        "runId": 46616228606,
+        "jobId": 142533929285,
+        "receipt": "../evidence/r10-visual-review.json",
+        "receiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46616228606",
+        "artifactId": 15469714889,
+        "artifactSha256": "01bc55b378ba43f3ba634715a1d61c3c77e70f4b83fdc688fa68124160bf5acc",
+        "automation": {
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "retries": 0,
+          "durationMs": 222148.00400000002
+        },
+        "review": {
+          "status": "PASS_FOR_REQUESTED_SCOPE",
+          "scope": "Historical impact UI and targeted C23 inspector regressions",
+          "pngsActuallyViewedThisRound": 36,
+          "newHistoricalLabelPngsViewed": 18,
+          "changedPriorPngsReinspected": 18,
+          "priorReviewedPngsReusedByExactSha256": 34,
+          "currentHistoricalPngsCovered": 66,
+          "targetedC23PanelPngsCovered": 4,
+          "pngHashesChecked": 275,
+          "navigationStatesChecked": 167,
+          "panelReadinessChecks": 102,
+          "unexpectedBrowserErrors": 0,
+          "expectedRenameConflictConsoleEvents": 1,
+          "geometryViolations": 0,
+          "navigationViolations": 0,
+          "panelReadinessViolations": 0
+        },
+        "historicalAssociationFramingGap": "CLOSED_BY_18_NEW_IMAGES_IN_SIX_VARIANTS",
+        "limits": [
+          "Actual review covers 36 images viewed in R10 plus 34 explicit exact-hash reuses; all 275 PNG hashes were verified, not all 275 images manually viewed.",
+          "R9 remains an automated PASS with its historical framing gap; prior FAILs are not reclassified.",
+          "Technical scope only; human UX-FIND and whole-checkout performance acceptance are not conferred."
+        ]
+      },
+      "priorVisualFailure": {
+        "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+        "runId": 46609108148,
+        "status": "FAIL",
+        "result": "1 native PASS/6 synthetic FAIL; accessible filter passed, but new intent assertion incorrectly expected two Own items although one is outside declared app-shell scope."
+      },
+      "scopeReuse": "../evidence/r10-source-reuse.json",
+      "rule": "R10 complete E2E types, full seven-case visual automation and requested-scope image review pass. The 18 supplementary captures close the association framing gap; R9 retains its historical gap. R8 product/types/budgets and every earlier result retain their executed source and explicit limits; no human or whole-checkout acceptance is inferred.",
+      "priorE2ETypes": {
+        "status": "PASS",
+        "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+        "runId": 46611565425,
+        "jobId": 142517842540,
+        "snapshot": "a9c40218de4a665dcd4869573e9faeebc0703aba",
+        "receipt": "r9-e2e-types-results.json",
+        "testsPassed": 1,
+        "testsFailed": 0,
+        "testsFilteredOut": 2,
+        "durationSeconds": 36.81,
+        "scope": "The one selected existing test compiles the complete App E2E program. Two other wrapper tests are filtered out, not skipped or newly qualified; their unchanged product scopes reuse R8 through r9-source-reuse.json."
+      },
+      "priorVisualReview": {
+        "status": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP",
+        "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+        "snapshot": "f8d86db2e2b1da621ac71676e17498384b5967ae",
+        "runId": 46611561490,
+        "jobId": 142517828800,
+        "receipt": "r9-visual-review.json",
+        "receiptSha256": "e4a1a36b82a3347dbf67c6e49e717cee65a91830ce3211b399d323da11362b0a",
+        "automation": {
+          "passed": 7,
+          "failed": 0,
+          "durationReported": "4.4m"
+        },
+        "review": {
+          "pngsActuallyViewed": 52,
+          "historicalPngsViewed": 48,
+          "additionalPanelPngsViewed": 4,
+          "pngHashesChecked": 257,
+          "navigationStatesChecked": 149,
+          "panelReadinessChecks": 102,
+          "unexpectedBrowserErrors": 0,
+          "expectedRenameConflictConsoleEvents": 1
+        },
+        "gap": [
+          {
+            "surface": "impact-historical-intent",
+            "variants": [
+              "1440/light",
+              "1440/dark",
+              "1024/light",
+              "1024/dark",
+              "390/light",
+              "390/dark"
+            ],
+            "kind": "capture framing",
+            "runtimeDefectInferred": false,
+            "missingVisualCoverage": "Complete Own/memory/session association rows and icons",
+            "observed": "Only the tail of Own reaches the top of the image; memory/session association rows and full Own type label are outside the captured region.",
+            "supplementalEvidenceSearch": "R9 archive has no trace/video. Existing R8 trace frames are being inspected separately because R8 and R9 production bytes are identical."
+          }
+        ],
+        "labelAndIconVisualAcceptance": "NOT_GRANTED_FOR_HISTORICAL_INTENTION_ASSOCIATION",
+        "productDefectInferred": false
+      }
     }
   }
 }

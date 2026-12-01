@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "source": "db94622239185da85b1edf32bc2379ee6d793138",
+  "sourceTree": "08074fc07307432d6a63e5b500d22d2206052f8b",
+  "reviewedAt": "2026-12-01T08:21:56.812080+00:00",
+  "status": "TWO_PASS_ONE_FAIL",
+  "localTestsExecuted": false,
+  "lanes": [
+    {
+      "name": "core-memory",
+      "runID": 46605221048,
+      "jobID": 142496187261,
+      "snapshot": "a09bd539e81ed3defa52d82aaf9b291d45c901ca",
+      "status": "PASS",
+      "qualified": true,
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "assertions": 36,
+        "tests": 4,
+        "files": 1
+      },
+      "receipt": "/workspace/scratch/3e440060a569/atlas-ci/r6-core-memory.json"
+    },
+    {
+      "name": "client-generated",
+      "runID": 46605213195,
+      "jobID": 142496161913,
+      "snapshot": "2af4dd131059fc49de9270725ce4be7b86b1e3dc",
+      "status": "PASS",
+      "qualified": true,
+      "counts": {
+        "pass": 1,
+        "fail": 0,
+        "assertions": 63,
+        "tests": 1,
+        "files": 1
+      },
+      "receipt": "/workspace/scratch/3e440060a569/atlas-ci/r6-client-generated.json"
+    },
+    {
+      "name": "client-conformance",
+      "runID": 46605662773,
+      "jobID": 142497678248,
+      "snapshot": "8830cac79b16f776243fd573c4335120ff055ddf",
+      "status": "FAIL",
+      "qualified": false,
+      "counts": {
+        "pass": 0,
+        "fail": 1,
+        "assertions": 2,
+        "tests": 1,
+        "files": 1
+      },
+      "receipt": "/workspace/scratch/3e440060a569/atlas-ci/r6-client-conformance.json"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-01T08:40:09.921139+00:00",
+  "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+  "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+  "snapshot": "17681d1d81e1f87507974fd07f2f35f15139a140",
+  "snapshotTree": "8eeab5970c7e066d41f88b7989958edbacfd2642",
+  "runId": 46602731926,
+  "jobId": 142487762258,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602731926",
+  "status": "completed",
+  "sourceValidation": {
+    "result": "PASS",
+    "runHeadMatchesSnapshot": true,
+    "snapshotParentMatchesSource": true,
+    "sourceTreeConfirmed": true,
+    "snapshotDelta": [
+      ".ci-run.json"
+    ],
+    "validation": "Remote GitHub run, Git commit and comparison responses"
+  },
+  "artifact": {
+    "id": 15467325757,
+    "name": "playwright-ubuntu-24.04-1",
+    "sizeInBytes": 835093556,
+    "remoteReportedSha256": "4874277ac463ef3fe9df88c2f4940ae9cc03bce473189d3baf5d03e707005c12",
+    "archiveDownloadUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15467325757/zip",
+    "createdAt": "2026-12-01T08:31:23Z",
+    "expiresAt": "2026-12-08T08:31:01Z",
+    "downloadStatus": "BLOCKED_BY_CONNECTOR_SIZE_LIMIT",
+    "connectorMaxSizeInBytes": 536870912,
+    "downloaded": false,
+    "sha256VerifiedLocally": false,
+    "extracted": false,
+    "fallbacks": {
+      "gh": "not authenticated; no token environment available",
+      "localBrowser": "originating connected browser context unavailable; no sign-in requested"
+    }
+  },
+  "artifactDirectory": "/tmp/atlas-r5-visual",
+  "stableArtifactDirectory": "/workspace/scratch/3e440060a569/atlas-ci/r5-visual",
+  "runtime": {
+    "source": "Final GitHub Actions job log; archive runtime JSON could not be downloaded",
+    "logPath": "/workspace/scratch/3e440060a569/atlas-ci/r5-visual/job.log",
+    "logSha256": "aaa60be22666a2a66f3a096081e1df0ef7be68970a3b25a59f50c1d6fa66225d",
+    "tests": 7,
+    "passed": 1,
+    "failed": 6,
+    "durationReported": "31.4m",
+    "workflowAttempt": 1,
+    "passedTest": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+    "failedVariants": [
+      "1440/light",
+      "1440/dark",
+      "1024/light",
+      "1024/dark",
+      "390/light",
+      "390/dark"
+    ],
+    "failure": {
+      "phase": "Comparison, side-local paths, removed object and diff",
+      "file": "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+      "line": 123,
+      "message": "locator.selectOption: Test timeout of 300000ms exceeded.",
+      "locator": "impact.getByLabel(\"Motivo da inclusão\", { exact: true })",
+      "requestedOption": "orientation-composition",
+      "lastConfirmedAssertions": [
+        "10 historical-inclusive objects",
+        "Own nativeId search reduced the list to one matching object",
+        "Clearing search restored 10 objects"
+      ]
+    }
+  },
+  "integrity": {
+    "status": "NOT_VERIFIED_ARCHIVE_UNAVAILABLE",
+    "pngHashesChecked": 0,
+    "navigationCapturesChecked": 0,
+    "navigationViolations": null,
+    "geometryViolations": null,
+    "unexpectedEndpoints": null,
+    "unexpectedBrowserErrors": null,
+    "expectedConsoleErrorsObserved": null,
+    "reason": "Manifests, runtime JSON, traces and PNGs remained inside the oversized remote archive."
+  },
+  "expectedCoverage": {
+    "tests": 7,
+    "newHistoricalPngs": 42,
+    "historicalStates": [
+      "impact-history-unreported",
+      "impact-orientation",
+      "impact-orientation-source",
+      "impact-delivery",
+      "impact-history-empty",
+      "impact-history-partial",
+      "impact-history-unmatched"
+    ],
+    "variants": [
+      1440,
+      1024,
+      390
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "technicalVisualReview": {
+    "status": "BLOCKED",
+    "result": "NOT_QUALIFIED",
+    "actualPngsViewedThisRound": 0,
+    "reviewedPngs": [],
+    "findings": [],
+    "limitation": "No R5 PNG was inspected. Neither the remote digest nor the log attachment inventory counts as visual review.",
+    "priorReviews": "R1/R2/C22/R4 reviews remain historical and are not attributed to b06d7e8."
+  },
+  "humanFormativeAcceptance": "NOT_CONFERRED",
+  "codeChangesDuringReview": true,
+  "localTestsExecuted": false,
+  "limits": [
+    "No local tests were executed.",
+    "The archive was not downloaded or extracted; remote digest was recorded, not locally verified.",
+    "All screenshot and navigation counts beyond log attachment filenames remain unverified.",
+    "Unexpected browser errors and the expected rename conflict could not be independently audited without manifests.",
+    "Synthetic captures are UI evidence, not proof of native reading or model execution.",
+    "Human formative acceptance is not conferred."
+  ],
+  "observations": {
+    "runCreatedAt": "2026-12-01T07:57:53Z",
+    "runTestsFirstObservedAt": "2026-12-01T07:59:28Z",
+    "lastCheckedAt": "2026-12-01T08:33:10Z",
+    "lastObservedStatus": "completed",
+    "lastActiveStep": null,
+    "artifactsPublished": 1,
+    "partialLogAttempt": {
+      "at": "2026-12-01T08:06:38Z",
+      "result": "HTTP 404 BlobNotFound",
+      "repeated": false
+    },
+    "exactStepTimestamp": "Not exposed by the jobs response; generic fetch does not support the job-detail endpoint.",
+    "runElapsedSeconds": 1727,
+    "runCompletedAt": "2026-12-01T08:31:36Z"
+  },
+  "conclusion": "failure",
+  "captureEvidenceFromLogs": {
+    "source": "Attachment filenames listed in the final failure log; not byte or visual verification",
+    "syntheticPngAttachmentsListed": 178,
+    "byVariant": {
+      "1440-light": 33,
+      "1440-dark": 29,
+      "1024-light": 29,
+      "1024-dark": 29,
+      "390-light": 29,
+      "390-dark": 29
+    },
+    "historicalPngAttachmentsListed": [
+      "atlas-v2-synthetic-impact-history-unreported-1440-light.png",
+      "atlas-v2-synthetic-impact-history-unreported-1440-dark.png",
+      "atlas-v2-synthetic-impact-history-unreported-1024-light.png",
+      "atlas-v2-synthetic-impact-history-unreported-1024-dark.png",
+      "atlas-v2-synthetic-impact-history-unreported-390-light.png",
+      "atlas-v2-synthetic-impact-history-unreported-390-dark.png"
+    ],
+    "expectedHistoricalPngs": 42,
+    "historicalPngsListed": 6,
+    "remainingHistoricalStates": "The six later states were not reached in any variant after the filter locator timed out.",
+    "nativePngCount": null,
+    "totalPngCount": null,
+    "inventoryPath": "/workspace/scratch/3e440060a569/atlas-ci/r5-visual/log-png-attachments.json"
+  },
+  "diagnosis": {
+    "confirmedBy": [
+      "Identical final failure logs in all six synthetic variants",
+      "Impact filter markup",
+      "Installed Playwright 1.59.1 getElementLabels/elementText implementation"
+    ],
+    "cause": "The select was nested inside a label with its option text and had no aria-label or aria-labelledby. Exact getByLabel therefore did not resolve the intended field label.",
+    "minimalCorrection": "Add aria-label using orchestra.atlas.impact.filter, the same localized text as the visible label.",
+    "correctedFile": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx",
+    "testAssertionsChanged": false,
+    "laterControlsChecked": {
+      "host member": "separate label for/id",
+      "host model": "explicit aria-label",
+      "proposal workspace": "no select"
+    },
+    "qualification": "Correction is post-snapshot and requires the next Linux visual run; no R5 PASS is claimed."
+  },
+  "postSnapshotCorrectionsExcludedFromR5": {
+    "historicalIntentConsumerCommit": "db9462223",
+    "accessibleFilter": "one additional aria-label line prepared for R8 after R5 failed"
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "round": "R10",
+  "reviewer": "/root/atlas_native_finish",
+  "reviewedAt": "2026-12-01T09:35:24.017566+00:00",
+  "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+  "snapshot": "1c6a799dd50a72eecf6b10cc92c9384e7c55a8fd",
+  "runId": 46616228606,
+  "artifactId": 15469714889,
+  "scope": "Actual visual inspection of six new per-subject association captures at 390/light and dark, plus eight changed historical captures at 1440/dark. Synthetic UI evidence only.",
+  "status": "PASS_REVIEWED_CAPTURE_REGIONS",
+  "actualImagesViewedThisRound": 14,
+  "reusedWithoutReinspection": 0,
+  "blockingVisualDefectsObserved": 0,
+  "mobileHistoricalLabelGap": {
+    "status": "COVERED_BY_SIX_NEW_TARGETED_CAPTURES",
+    "subjects": [
+      "own",
+      "memory",
+      "session"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "evidence": "Every targeted row visibly retains type label, distinguishable icon, exact native/session identity and Evidence action within the viewport. Code diff is not attributed to these historical rows."
+  },
+  "changedExistingDesktopCaptures": {
+    "count": 8,
+    "allDifferFromR9": true,
+    "allActuallyViewed": true,
+    "note": "The general historical-intent capture still omits the three complete historical labels; this older image is reviewed only for its visible region and does not supply the per-subject label evidence."
+  },
+  "artifactAudit": {
+    "path": "artifact-audit.json",
+    "sha256": "e33a47b550cc44854cdbadcbc202bebbda5811e8ddcdf4ea2613c929c44db9ce",
+    "runtimeStats": {
+      "startTime": "2026-12-01T09:26:34.396Z",
+      "duration": 222148.00400000002,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "note": "Runtime PASS and artifact integrity are taken from the separately retained artifact audit, not inferred from the screenshots or newly executed by this reviewer."
+  },
+  "visualComparison": {
+    "path": "visual-comparison.json",
+    "sha256": "3484c3c0f38da919b7e666e554e31558925ad45296019229cd70b6492349af1b",
+    "use": "Inventory of new/changed captures; each selected PNG was additionally hashed against artifact-audit and actually viewed."
+  },
+  "files": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-own-390-light.png",
+      "sha256": "b968e89b1885d5891352beff4e6d24aaf5e692e01740c7fdbd2a867d3f3a82bd",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-historical-intent-own",
+      "width": 390,
+      "theme": "light",
+      "dimensions": [
+        390,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "The complete targeted Own row is visible, including its type label, stacked-layer icon, wrapped source path, native ID synthetic-own-unit and Evidence action. It has no Code diff action; nearby code rows are separately labeled.",
+      "targetedHistoricalSubject": "own",
+      "visibleTypeLabel": "Pacote Own",
+      "visibleIdentity": "synthetic-own-unit",
+      "visibleIcon": "stacked layers",
+      "targetTypeIconIdentityAndEvidenceVisible": true,
+      "targetRowObscuredByHeader": false,
+      "codeDiffAttributedToHistoricalSubject": false,
+      "captureRole": "new per-subject framing evidence"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-memory-390-light.png",
+      "sha256": "ae78ccf0a3806886ddd5a39a3fbf3aafe982d9bb1b6f313f4b9becb4bfddabf6",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-historical-intent-memory",
+      "width": 390,
+      "theme": "light",
+      "dimensions": [
+        390,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "The complete targeted memory row is visible, including its type label, memory icon, wrapped source path, native ID synthetic-memory-event and Evidence action. The adjacent Session and Own rows remain separately identified. No Code diff action belongs to the memory row.",
+      "targetedHistoricalSubject": "memory",
+      "visibleTypeLabel": "Registro de memória",
+      "visibleIdentity": "synthetic-memory-event",
+      "visibleIcon": "memory outline",
+      "targetTypeIconIdentityAndEvidenceVisible": true,
+      "targetRowObscuredByHeader": false,
+      "codeDiffAttributedToHistoricalSubject": false,
+      "captureRole": "new per-subject framing evidence"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-session-390-light.png",
+      "sha256": "cae930e3c2eaf555ec1fdfa91689b015bddfd44d4217afd4a202b1bea8bb8b77",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-historical-intent-session",
+      "width": 390,
+      "theme": "light",
+      "dimensions": [
+        390,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "The complete targeted Session row is visible, including its type label, speech-bubble icon, wrapped source path, session ID synthetic-impact-context-session and Evidence action. The Code diff above belongs to the preceding Fact row, not the historical Session.",
+      "targetedHistoricalSubject": "session",
+      "visibleTypeLabel": "Sessão",
+      "visibleIdentity": "synthetic-impact-context-session",
+      "visibleIcon": "speech bubble",
+      "targetTypeIconIdentityAndEvidenceVisible": true,
+      "targetRowObscuredByHeader": false,
+      "codeDiffAttributedToHistoricalSubject": false,
+      "captureRole": "new per-subject framing evidence"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-own-390-dark.png",
+      "sha256": "b508d8c013eda4b561f8ec33573ef795548d8268d3963b23edb6896eabef0948",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-historical-intent-own",
+      "width": 390,
+      "theme": "dark",
+      "dimensions": [
+        390,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "The complete targeted Own row is visible, including its type label, stacked-layer icon, wrapped source path, native ID synthetic-own-unit and Evidence action. It has no Code diff action; nearby code rows are separately labeled.",
+      "targetedHistoricalSubject": "own",
+      "visibleTypeLabel": "Pacote Own",
+      "visibleIdentity": "synthetic-own-unit",
+      "visibleIcon": "stacked layers",
+      "targetTypeIconIdentityAndEvidenceVisible": true,
+      "targetRowObscuredByHeader": false,
+      "codeDiffAttributedToHistoricalSubject": false,
+      "captureRole": "new per-subject framing evidence"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-memory-390-dark.png",
+      "sha256": "c227a94f18fc78dec78edb99c357d6091514f2682393fcb31f1bdbdfeceb7f76",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-historical-intent-memory",
+      "width": 390,
+      "theme": "dark",
+      "dimensions": [
+        390,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "The complete targeted memory row is visible, including its type label, memory icon, wrapped source path, native ID synthetic-memory-event and Evidence action. The adjacent Session and Own rows remain separately identified. No Code diff action belongs to the memory row.",
+      "targetedHistoricalSubject": "memory",
+      "visibleTypeLabel": "Registro de memória",
+      "visibleIdentity": "synthetic-memory-event",
+      "visibleIcon": "memory outline",
+      "targetTypeIconIdentityAndEvidenceVisible": true,
+      "targetRowObscuredByHeader": false,
+      "codeDiffAttributedToHistoricalSubject": false,
+      "captureRole": "new per-subject framing evidence"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-session-390-dark.png",
+      "sha256": "313a04002800760b873547b717f077b5a9e460e8280c3943664d6d7635635aca",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-historical-intent-session",
+      "width": 390,
+      "theme": "dark",
+      "dimensions": [
+        390,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "The complete targeted Session row is visible, including its type label, speech-bubble icon, wrapped source path, session ID synthetic-impact-context-session and Evidence action. The Code diff above belongs to the preceding Fact row, not the historical Session.",
+      "targetedHistoricalSubject": "session",
+      "visibleTypeLabel": "Sessão",
+      "visibleIdentity": "synthetic-impact-context-session",
+      "visibleIcon": "speech bubble",
+      "targetTypeIconIdentityAndEvidenceVisible": true,
+      "targetRowObscuredByHeader": false,
+      "codeDiffAttributedToHistoricalSubject": false,
+      "captureRole": "new per-subject framing evidence"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unreported-1440-dark.png",
+      "sha256": "9020619c96f4110327b0a29c58120e028f94e410a64d13034a0aaf3a9fbe3d29",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-history-unreported",
+      "width": 1440,
+      "theme": "dark",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "Both historical cards explicitly state Read not recorded and explain that absent fields do not prove an empty history. Comparison counters, export action and explanatory text are legible. The target cards fit the captured region.",
+      "priorR9Sha256": "497a6b875e93e3854b003f776736d52ecd1d3f178731d86025f16d1ad11065bc",
+      "differsFromR9": true,
+      "captureRole": "changed existing 1440/dark historical capture"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-1440-dark.png",
+      "sha256": "57c3aa5fd8dc40fc1bb2a81188b86275295e5b8fb5670fba4850a14a322e3dfa",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-orientation",
+      "width": 1440,
+      "theme": "dark",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "The selected Own record shows Verified with the explicit recorded-revision limitation. Native ID synthetic-own-unit, version digest, captured/origin revisions, reading identity and recorded artifact metadata/action are legible. Other left-side historical subjects retain separate names/type labels.",
+      "priorR9Sha256": "beec56621d0a1d5cb8d38f82d8e5343794502c269a8803a455fa2320f033e82e",
+      "differsFromR9": true,
+      "captureRole": "changed existing 1440/dark historical capture"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-orientation-source-1440-dark.png",
+      "sha256": "41d71a73fbf2f6c6971ad9ddecd87268630a4e596382d2105e6dae8c595ee153",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-orientation-source",
+      "width": 1440,
+      "theme": "dark",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "The recorded SKILL.md source panel is fully visible with close control, captured path/revision, reading identity and Read current file action. Adjacent historical witness shows destination, source reference/version and previous-evidence action. Historical reference and current-file action remain distinct.",
+      "priorR9Sha256": "8e059a1baeee238213eee39831d39a592b37ecbd1ee92c7ca9d25c513415c74b",
+      "differsFromR9": true,
+      "captureRole": "changed existing 1440/dark historical capture"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-delivery-1440-dark.png",
+      "sha256": "4b6a18d200f8c3597b5ca2d6dd562c46ff91a494dbb5770c5b43c940e535fb9e",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-delivery",
+      "width": 1440,
+      "theme": "dark",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "Delivery record explains that admission/receipt does not prove model execution. Operation, prepared digest, session/message identities, timestamp, start-request sentence and Open recorded operation action are visible. Host reading and original-delivery manifest remain separate and legible.",
+      "priorR9Sha256": "4a4aa10957703f81be239b34d08b86ed8b72461a7cf440c17982aa500b2bc106",
+      "differsFromR9": true,
+      "captureRole": "changed existing 1440/dark historical capture"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-historical-intent-1440-dark.png",
+      "sha256": "5b7a0a9f8392bbb233d0701a66457f17e6e28a14589b54fd55159f7b53b9a9e4",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-historical-intent",
+      "width": 1440,
+      "theme": "dark",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "This older aggregate capture still begins with only the trailing synthetic-own-unit identity at the fixed-header edge; full historical type labels are outside the captured region. Visible code rows retain Evidence and a separate Code diff action. The association disclaimer, filters and selected held Own evidence are legible. This image is not used to certify the historical label trio.",
+      "priorR9Sha256": "80072c4cc281da483390bb48e7b48afe1fb48920fb2410da5903aac18421b505",
+      "differsFromR9": true,
+      "captureRole": "changed existing 1440/dark historical capture"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-empty-1440-dark.png",
+      "sha256": "6cb884c9c20e65830306587924b6ff935270f66543fc1c2644d5478e249c57f9",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-history-empty",
+      "width": 1440,
+      "theme": "dark",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "Orientation explicitly reports no records, with 0 examined/0 linked and completed enumeration. Context reports no confirmed delivery while allowing other operations, with 3 examined/0 linked. Source-read identities/actions are distinct; the two empty meanings are not conflated.",
+      "priorR9Sha256": "3c44e40cc44696bfe332857124e4a54d8b810636eee522f609256950153507f7",
+      "differsFromR9": true,
+      "captureRole": "changed existing 1440/dark historical capture"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-partial-1440-dark.png",
+      "sha256": "227ba5b13d2612c28aa9b1ce31857c9e09c8848a7941c51b3bdd04e870bd9ad9",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-history-partial",
+      "width": 1440,
+      "theme": "dark",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "Orientation is Partial read and context is Unreadable sources. Both deny a complete historical inventory, show examined count Not recorded and enumeration Not completed, and preserve explicit source-reading actions and limits. Neither is presented as verified absence.",
+      "priorR9Sha256": "922f357b67861d710f17dbfc7a4df20f18acba47c95ce75292c666cc59e1f61e",
+      "differsFromR9": true,
+      "captureRole": "changed existing 1440/dark historical capture"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-history-unmatched-1440-dark.png",
+      "sha256": "37e849c0484e208e902a88a6fb6c64dd7ccb722226661441bb6e9cd1001c4bde",
+      "artifactInventoryHashMatched": true,
+      "surface": "impact-history-unmatched",
+      "width": 1440,
+      "theme": "dark",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "actuallyViewedThisRound": true,
+      "inspectionMethod": "tools.view_image, full returned image visually inspected",
+      "blockingVisualDefectObserved": false,
+      "observation": "Both layers say Available read and explicitly distinguish no linked record from empty sources. Orientation has 2 examined, context has 1; both have 0 linked and completed enumeration. Source-read identities/actions fit the cards.",
+      "priorR9Sha256": "da5fd715fb170fbe0a7597b2fd7fa93c94c60e2f80d53338fc7465e838a6a952",
+      "differsFromR9": true,
+      "captureRole": "changed existing 1440/dark historical capture"
+    }
+  ],
+  "limits": [
+    "These are 14 actual visual inspections, not 14 additional test executions.",
+    "Static captures do not independently prove click, keyboard, focus, accessibility-name or backend behavior.",
+    "Only each targeted mobile row is qualified as fully visible; surrounding rows partly outside a target screenshot are not silently counted.",
+    "The eight general desktop screenshots qualify their captured regions. The old historical-intent aggregate view still omits complete historical rows and is not used as substitute label evidence.",
+    "This reviewer did not inspect the new 1440 per-row captures or 1024 captures; their qualification belongs to the assigned reviewers.",
+    "Synthetic UI states do not establish real Session admission, model execution, human UX completion or whole-checkout performance.",
+    "No browser, local test, CI dispatch, code change or modification of prior frozen review receipts was performed."
+  ],
+  "campaignAcceptance": "NOT_GRANTED_BY_THIS_PARTIAL_REVIEW; combine with the other source-bound technical receipts while preserving separate human UX and whole-checkout limits."
+}

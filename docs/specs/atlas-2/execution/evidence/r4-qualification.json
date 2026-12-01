@@ -143,17 +143,25 @@
       "snapshot": "d263dc0bbbd610d9f58b4104fc5b93b72ab0b19f",
       "runId": 46592588222,
       "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592588222",
-      "status": "in_progress",
-      "conclusion": null
+      "status": "completed",
+      "conclusion": "cancelled",
+      "qualification": "INCOMPLETE",
+      "evidence": "r4-whole-checkout-results.json",
+      "jobId": 142453814769,
+      "performanceVerdict": null,
+      "samplesRecovered": 0,
+      "qualifiedRepetitions": 0,
+      "rootCause": "UNKNOWN",
+      "artifactCount": 0
     }
   ],
   "kind": "atlas-continuation-ci-qualification",
-  "status": "3_PASS_WHOLE_CHECKOUT_RUNNING",
+  "status": "3_PASS_WHOLE_CHECKOUT_INCOMPLETE",
   "campaignAcceptance": "NOT_GRANTED",
   "rationale": {
     "product": "Preload and evaluate workspace alongside native snapshot/review; defer the first mount of hidden areas and retain visited state. D34 pair stays atomic.",
     "regressionProof": "An unsaved query survives actual navigation to Explore and browser history back.",
-    "wholeCheckout": "Structured pre-sampling milestones locate two previously opaque runner shutdowns; measurement method/repeats/deadlines unchanged.",
+    "wholeCheckout": "The instrumented attempt ended cancelled. Logs remained 404 BlobNotFound and no artifact was recovered; the check-run read was blocked by the connector URL allowlist. No structured milestone, performance sample, p95 or C01–C06/C05 preparation receipt was retrievable. Cancellation cause remains UNKNOWN; elapsed time and the configured deadline do not establish it. Measurement method, repetitions and deadlines were unchanged.",
     "localTypecheck": "SIGKILL without TypeScript diagnostic; not PASS. Hosted type programs are dispatched."
   }
 }

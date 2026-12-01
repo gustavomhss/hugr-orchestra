@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "qualification": "INCOMPLETE",
+  "source": "68db7c608257eb729f5e8d29a776049b50337115",
+  "sourceTree": "fb9400ac898a198567f1bf801a360b117b19649f",
+  "snapshot": "d263dc0bbbd610d9f58b4104fc5b93b72ab0b19f",
+  "snapshotTree": "9aff53d25a02956adcd8c5304896ba3f9fd32484",
+  "runId": 46592588222,
+  "jobId": 142453814769,
+  "workflow": {
+    "status": "completed",
+    "conclusion": "cancelled",
+    "createdAt": "2026-12-01T06:42:55Z",
+    "updatedAt": "2026-12-01T07:38:16Z"
+  },
+  "testJob": {
+    "name": "test (ubuntu-24.04)",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "startedAt": "2026-12-01T06:42:57Z",
+    "completedAt": "2026-12-01T07:37:57Z",
+    "elapsedSeconds": 3300.0
+  },
+  "testStep": {
+    "name": "Run tests",
+    "statusFromFinalJobsAPI": "in_progress",
+    "conclusion": null,
+    "startedAt": "2026-12-01T06:44:29Z",
+    "completedAt": null,
+    "secondsUntilJobTerminal": 3208.0
+  },
+  "uploadStep": {
+    "name": "Upload Playwright evidence",
+    "status": "pending",
+    "conclusion": null,
+    "startedAt": null,
+    "completedAt": null
+  },
+  "cleanupJob": {
+    "id": 142478402409,
+    "name": "cleanup",
+    "status": "completed",
+    "conclusion": "success",
+    "startedAt": "2026-12-01T07:38:06Z",
+    "completedAt": "2026-12-01T07:38:15Z"
+  },
+  "request": {
+    "runner": "playwright",
+    "args": [
+      "e2e/performance/atlas/atlas-performance.spec.ts"
+    ],
+    "config": "e2e/performance/playwright.config.ts"
+  },
+  "logs": {
+    "available": false,
+    "providerError": "404 BlobNotFound",
+    "postCompletionReads": [
+      "2026-12-01T07:38:30Z",
+      "2026-12-01T07:40:35Z"
+    ],
+    "nativeProgressRetrieved": false,
+    "lastNativePhase": null,
+    "signal": null,
+    "exitCode": null,
+    "shutdownCause": null
+  },
+  "artifacts": {
+    "count": 0,
+    "observedAt": "2026-12-01T07:40:35Z"
+  },
+  "checkRun": {
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/142453814769",
+    "read": "BLOCKED_BY_CONNECTOR_URL_ALLOWLIST",
+    "errorCode": "INVALID_ARGUMENT",
+    "httpStatus": 400,
+    "reason": "GitHub Fetch URL is not an allowed public GitHub repository or search endpoint",
+    "annotationsRead": false
+  },
+  "performance": {
+    "verdict": null,
+    "samplesRecovered": 0,
+    "qualifiedRepetitions": 0,
+    "note": "No performance PASS or FAIL can be established from the cancelled workflow or elapsed time."
+  },
+  "findabilityCorpusObservation": {
+    "available": false,
+    "C01_C06": null,
+    "C05ZeroFacts": null,
+    "qualification": "No preparation receipt or structured progress log was retrievable; no technical or human protocol finding certified."
+  },
+  "diagnosis": {
+    "cause": "UNKNOWN",
+    "configuredJobMinutes": 45,
+    "configuredLimitSource": ".github/workflows/test-ci.yml",
+    "inference": "The 55-minute job interval and configured deadline do not by themselves establish the cancellation cause."
+  },
+  "actions": {
+    "readOnly": true,
+    "cancelledByAgent": false,
+    "rerun": false,
+    "dispatch": false,
+    "localTests": false
+  },
+  "finalObservedAt": "2026-12-01T07:40:35Z"
+}

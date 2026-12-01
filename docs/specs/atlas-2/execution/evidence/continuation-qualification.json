@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "atlas-continuation-qualification",
-  "recordedAt": "2026-12-01T06:57:29.284655+00:00",
-  "status": "R4_PROFILE_PASS_HISTORICAL_IMPACT_INTEGRATION_RUNNING",
+  "recordedAt": "2026-12-01T09:40:05.980656+00:00",
+  "status": "R10_TECHNICAL_PROFILE_QUALIFIED_HUMAN_AND_WHOLE_PENDING",
   "campaignAcceptance": "NOT_GRANTED",
   "contract": {
     "id": "AT2-R1",
@@ -11,13 +11,13 @@
   },
   "source": {
     "branch": "atlas-foundation",
-    "commit": "68db7c608257eb729f5e8d29a776049b50337115",
-    "tree": "fb9400ac898a198567f1bf801a360b117b19649f",
-    "concurrentSourceReconciled": "c2dd4067ced88149ef344109ecf0d5c0af297f99",
+    "commit": "1a19ab489d100e296910e2679aad4929b9de728e",
+    "tree": "ee4a080d79559e67e0fca63d178681176e4657e5",
+    "concurrentSourceReconciled": "b0ae1b5407ef88c2fa731863d38321867bccbbe6",
     "targetBranch": "atlas-foundation",
     "pr": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
     "publishedByThisContinuation": true,
-    "sourceScope": "Published R4 includes reconciled concurrent C19/C20/C21 fixes, source-bound R1/R2/R3 results, workspace loading optimization and benchmark preparation diagnostics. Each result remains bound to its own source."
+    "sourceScope": "R5 implements historical orientation/context impact and preserves C23 focus behavior; R6 corrects historical consumers, R7 shares the precise pre-transport response schema, R8 names the reason select accessibly, and R9 corrects the E2E scope expectation with explicit exclusion and retention proofs; R10 adds directly visible association-row captures without changing product or fixture. Every gate remains bound to its measured source or verified unchanged scope."
   },
   "localCommits": [
     {
@@ -136,22 +136,35 @@
       "warnings": 9,
       "errors": 0,
       "logSha256": "0d6aeb5985674d4feb5a07fee0f25b5596dcc16586d5eba8d17aa7a97e70f8ea"
+    },
+    {
+      "check": "R5 static preflight and immutable contract/BASE hashes",
+      "status": "PASS_WITH_WARNINGS",
+      "record": "r5-preflight.json",
+      "localTestsExecuted": false
+    },
+    {
+      "check": "R10 final root guards, godfile, spawn-imports and frozen contract/BASE identity",
+      "status": "PASS_WITH_EXISTING_WARNINGS",
+      "record": "r10-final-static-review.json",
+      "localTestsExecuted": false
     }
   ],
   "independentReview": {
     "nativeDecision": "Native full quality passed with reviewed-fact changed refusal, optional legacy payload and captured-fact semantics; schema and five Appbrowser decision cases also passed. See r1-qualification.json.",
     "migration": "PASS in hosted R1: one actual UI additive fact write, native draft/emit, old UI read and return preserve key/hash/claim and generation/CAS without duplicate writes. See R1 run 46584007061.",
     "performance": "Measured and independently verified in R1: 100 samples on 133 real Atlas UI sources; p95 within all three fixed budgets. Scope is the declared source-tree corpus, not the separate whole-checkout experiment.",
-    "concurrentMerge": "C17 map/query decode and C18 screen actions/endpoint scrolling were reviewed independently. Final CSS and journey files exactly match published C18; source identity, full selected-node visibility, overflow and keyboard assertions remain intact.",
+    "concurrentMerge": "Historical initial C18 reconciliation only: C17 map/query decode and C18 action-grid/endpoint-scrolling changes were independently reviewed, and CSS/journey bytes then matched C18. Later C19/C23/R5-R10 changes have their own source-bound compilation, runtime and visual receipts; current CSS is not claimed identical to C18.",
     "mobileOverflow": "R1 six width/theme journeys completed; 209 PNG hashes verified, 56 screenshots inspected. Subsequent C19 source-panel polish is a distinct product delta.",
     "mobileFlow": "R1 390 light/dark completed flow narrative; both container names retained and unchanged strict visibility assertions passed.",
-    "latestSourceBoundCriteria": "See criteria-audit-f6.json; gates G01–G04/UX-TARGET/MIG-WRITE have declared-profile evidence, while four-layer impact completion, current performance qualification and UX-FIND remain explicit."
+    "latestSourceBoundCriteria": "See criteria-audit-r10.json and r10-source-reuse.json. Historical R5/R6/R8 failures are preserved; current technical qualification and whole-checkout/human acceptance are distinct.",
+    "historicalImpact": "r5-historical-impact-contract-review.json distinguishes the actual Own materializer plus SQLite admission from native Memory writers/preparation with a controlled delivery receipt; source-byte and identity limits remain explicit.",
+    "publicTypes": "R7 passes the byte-identical independent structural conformance proof that failed in R6. R8 passes all three full type programs, including Client and Server; generation is a separate 74-output proof.",
+    "currentBudgets": "R8: all 100 samples, 200 retained Paints and 137 source files independently audited. The same 137 source bytes and entire method are reverified at R10; the recorded measurements remain attributed to R8."
   },
   "pending": [
-    "Qualify the concurrent inspector focus change and forthcoming historical-impact integration; R4 loading/retained-state/types/visual/budgets passed on68db7c6.",
-    "Integrate PLAN §6 orientation and delivered-context impact correlation using actual historical sources and scoped receipts.",
-    "Resolve the whole-checkout experiment with observed preparation phases; earlier SIGTERM attempts have no recovered samples/corpus proof.",
-    "Complete technical C05/corpus binding and collect the existing five human UX-FIND sessions; no participant is simulated."
+    "Recover an observed whole-checkout preparation/corpus/performance receipt. R2 and C22 ended SIGTERM/143; R4 ended cancelled with no retrievable logs or artifact. Cause remains UNKNOWN and no run supplies complete measurements.",
+    "Complete the technical C05/corpus prerequisite and collect the fixed five-person/two-task UX-FIND protocol. Zero people have been evaluated; automated checks do not substitute for participants."
   ],
   "publicationBlocker": {
     "origin": "Automatic approval review of exec_command git push",
@@ -165,8 +178,10 @@
       "userStatement": "autorizo sim",
       "authorizedScope": "Publish the prepared candidate to atlas-foundation / PR1784 and execute the nine prepared Linux CI lanes",
       "recordedAt": "2026-12-01T05:29:04.178674+00:00",
-      "publishedCommit": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
-    }
+      "publishedCommit": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+      "continuationScope": "User-authorized continuation includes publication of necessary corrections to the same draft PR and their official change-scoped Linux qualification. No merge or deploy is included."
+    },
+    "currentState": "HISTORICAL_BLOCKER_RESOLVED_BY_EXPLICIT_USER_AUTHORIZATION"
   },
   "ciPlan": "resume-ci-plan.json",
   "humanProtocol": "../UX-FIND.md",
@@ -195,8 +210,74 @@
     {
       "round": "R4",
       "record": "r4-qualification.json"
+    },
+    {
+      "round": "R5",
+      "record": "r5-qualification.json"
+    },
+    {
+      "round": "R6",
+      "record": "r6-qualification.json"
+    },
+    {
+      "round": "R7",
+      "record": "r7-qualification.json"
+    },
+    {
+      "round": "R8",
+      "record": "r8-qualification.json"
+    },
+    {
+      "round": "R9",
+      "record": "r9-qualification.json"
+    },
+    {
+      "round": "R10",
+      "record": "r10-qualification.json"
     }
   ],
-  "criteriaAudit": "criteria-audit-r4.json",
-  "currentPublishedHead": "b0ae1b5407ef88c2fa731863d38321867bccbbe6"
+  "criteriaAudit": "criteria-audit-r10.json",
+  "currentPublishedHead": "1a19ab489d100e296910e2679aad4929b9de728e",
+  "currentPublishedHeadKind": "Latest product/test candidate; the final evidence-only publication is linked from the PR.",
+  "currentHostedEvidence": {
+    "record": "r10-qualification.json",
+    "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+    "reusedProductionTypes": "r8-types-results.json",
+    "reusedBudgets": "r8-budgets-review.json",
+    "reuseProof": "r10-source-reuse.json",
+    "visual": "r10-visual-review.json",
+    "e2eTypes": "r10-e2e-types-results.json"
+  },
+  "publishedContinuation": [
+    {
+      "round": "R5",
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "purpose": "Historical orientation/context producers, schema, generated boundaries, host correlation and UI"
+    },
+    {
+      "round": "R6",
+      "source": "db94622239185da85b1edf32bc2379ee6d793138",
+      "purpose": "Historical change-intent consumers and independent Client conformance proof"
+    },
+    {
+      "round": "R7",
+      "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+      "purpose": "Canonical pre-transport Protocol/Client response schema"
+    },
+    {
+      "round": "R8",
+      "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+      "purpose": "Accessible name of impact reason filter"
+    },
+    {
+      "round": "R9",
+      "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+      "purpose": "E2E scope expectation and original object retention; automated 7/7 PASS with an explicit capture coverage gap"
+    },
+    {
+      "round": "R10",
+      "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+      "purpose": "Three directly visible historical association-row captures per variant, preserving existing assertions and panel behavior"
+    }
+  ]
 }

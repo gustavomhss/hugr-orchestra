@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "lane": "client-conformance",
+  "reviewedAt": "2026-12-01T08:21:56.812080+00:00",
+  "status": "FAIL",
+  "qualified": false,
+  "localTestsExecuted": false,
+  "source": "db94622239185da85b1edf32bc2379ee6d793138",
+  "sourceTree": "08074fc07307432d6a63e5b500d22d2206052f8b",
+  "snapshot": "8830cac79b16f776243fd573c4335120ff055ddf",
+  "snapshotTree": "1009e864dda09ae10e455f7f25bce8fffb6f71a2",
+  "runID": 46605662773,
+  "jobID": 142497678248,
+  "runAttempt": 1,
+  "runURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46605662773",
+  "jobURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46605662773/job/142497678248",
+  "runConclusion": "failure",
+  "jobConclusion": "failure",
+  "testStepConclusion": "failure",
+  "snapshotIdentity": {
+    "singleExpectedParent": true,
+    "onlyRequestChanged": true
+  },
+  "counts": {
+    "pass": 0,
+    "fail": 1,
+    "assertions": 2,
+    "tests": 1,
+    "files": 1
+  },
+  "failure": {
+    "phase": "structural wire-type proof TypeScript compilation",
+    "childExitCode": 2,
+    "errors": [
+      {
+        "location": "proof.ts(7,36)",
+        "code": "TS2344",
+        "message": "Type 'false' does not satisfy the constraint 'true'.",
+        "proof": "ImpactForward"
+      },
+      {
+        "location": "proof.ts(9,56)",
+        "code": "TS2339",
+        "message": "Property 'data' does not exist on type 'Json'.",
+        "proof": "ImpactReport extraction"
+      }
+    ],
+    "timeout": false,
+    "diagnosis": "HttpApiEndpoint.make wraps the success schema in Json<S>. Its encoded type is Schema.Json, so extracting Codec.Encoded after transport normalization loses the precise envelope even though runtime AST structural generation remains precise.",
+    "diagnosisBasis": "Read-only review of pinned Effect HttpApiEndpoint make/Json definitions and the committed alias; no local compilation or test was executed."
+  },
+  "proposedCorrection": "Expose and reuse one authoritative pre-transport response schema in Protocol for the route and derive the Client encoded alias from that same schema; retain independent structural conformance comparison.",
+  "log": {
+    "path": "/workspace/scratch/3e440060a569/atlas-ci/r6-client-conformance.log",
+    "sha256": "5c7e10302628a3208bda767bdc8e413b5051b863c44c68738d6b1550c15f3e33",
+    "excerpt": [
+      "2026-12-01T08:19:24.4052494Z ##[error]error: test/.type-conformance-QBX514/proof.ts(7,36): error TS2344: Type 'false' does not satisfy the constraint 'true'.",
+      "2026-12-01T08:19:24.4062192Z ##[error]test/.type-conformance-QBX514/proof.ts(9,56): error TS2339: Property 'data' does not exist on type 'Json'.",
+      "2026-12-01T08:19:24.4064958Z Expected: 0",
+      "2026-12-01T08:19:24.4065251Z Received: 2",
+      "2026-12-01T08:19:24.4067145Z (fail) named Session and Atlas outputs preserve the endpoint's encoded types [2832.83ms]",
+      "2026-12-01T08:19:24.4067731Z  0 pass",
+      "2026-12-01T08:19:24.4068157Z  1 fail",
+      "2026-12-01T08:19:24.4068436Z  2 expect() calls",
+      "2026-12-01T08:19:24.4068784Z Ran 1 test across 1 file. [3.31s]"
+    ]
+  },
+  "limits": [
+    "Client generation PASS remains a distinct result; it cannot replace this failed structural conformance proof.",
+    "The 30-second existing test timeout was not exceeded; the named case failed after about 2.833 seconds and the file completed after 3.31 seconds."
+  ]
+}

@@ -2,67 +2,95 @@
 
 ## Estado da retomada
 
-A autorização explícita do usuário (**“autorizo sim”**) foi aplicada. As correções
-foram publicadas na [PR #1784](https://github.com/gustavomhss/hugr-orchestra/pull/1784)
-em `atlas-foundation`, preservando os avanços concorrentes. A fonte R4 qualificada
-é `68db7c608257eb729f5e8d29a776049b50337115` (árvore
-`fb9400ac898a198567f1bf801a360b117b19649f`). O ajuste posterior de visibilidade e
-retorno de foco dos painéis `b0ae1b5407ef88c2fa731863d38321867bccbbe6` também foi
-conciliado; requer qualificação própria junto da integração histórica abaixo.
+A autorização explícita do usuário (**“autorizo sim”**) foi aplicada. A continuação
+está publicada na [PR #1784](https://github.com/gustavomhss/hugr-orchestra/pull/1784),
+em `atlas-foundation`, preservando os avanços concorrentes. A fonte atual de
+produto/teste é `1a19ab489d100e296910e2679aad4929b9de728e` (árvore `ee4a080d79559e67e0fca63d178681176e4657e5`).
+Os commits posteriores que apenas registram evidências não alteram esses bytes.
+A qualificação técnica do perfil declarado foi concluída. A campanha continua **IN_PROGRESS**, sem aceite global.
 
-### Comportamento concluído e evidência
+### O que foi implementado
 
-| Verificação               | Resultado e alcance                                                                                                                                                             |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Atlas nativo              | R2: **4.583 testes PASS**, 595 arquivos, tipos e 13 guards; 17 skips e 3 todos mantidos.                                                                                        |
-| Fronteira gerada e Client | Produtores oficiais determinísticos; gerações e hashes conferidos nas respectivas fontes.                                                                                       |
-| Own e host                | C21: **14/14 PASS, 147 assertions**. Fechamento nativo dos auxiliares, persistência estável da prévia, gravação/releitura, admissão em Session e retry sem duplicação.          |
-| Rotas e contexto          | R2: **19/19 PASS**. Links antigos e `experience=1` abrem a interface2 preservando IDs, filtros, histórico e alvo.                                                               |
-| Migração                  | R1 contém a prova real de escrita UI2 → leitura na UI anterior → UI2. R2 prova a compatibilidade de URLs após retirar o renderer anterior; não reexecuta UI1.                   |
-| Tipos R4                  | **3/3 PASS**: App/Lean, Schema/Core/App/SessionUI/UI e E2E.                                                                                                                     |
-| Visual R4                 | **7/7 PASS**, 209 hashes de PNG conferidos e 13 imagens inspecionadas nesta rodada. As seis variantes preservam pergunta não salva após navegação SPA e retorno pelo histórico. |
-| Desempenho R4             | **100 amostras aprovadas**: p95 de 1.750,129 ms na abertura, 85,475 ms na seleção e 43,207 ms no escopo em cache; limites 2.000/100/500 ms.                                     |
+A comparação agora relaciona **código, conhecimento, orientação e contexto
+entregue**. Own e memória são lidos dos bytes capturados de cada revisão; os
+recibos de entrega são capturados separadamente, com identidade e manifesto do
+host próprios. A cadeia de evidência mantém base/destino, versão, identificador
+nativo e motivo de inclusão. Não recompõe o passado a partir do HEAD atual.
 
-A interface passa a carregar em paralelo com o par nativo snapshot/review; esse
-par continua publicado junto. As sete áreas ocultas são montadas na primeira
-visita e mantêm seu estado depois. A validação usa o bundle de produção no
-GitHub Actions/Linux. Nenhum teste foi executado localmente.
+A interface distingue fontes disponíveis, ausentes, parciais, ilegíveis e
+indisponíveis. Uma leitura disponível sem correspondência não vira um histórico
+vazio fabricado. Os estados interpretado/verificado/retido e os limites de cada
+recibo permanecem visíveis. Inspecionar não prepara, entrega nem executa contexto.
 
-O desempenho é relativo ao corpus declarado de **133 fontes reais, 159 objetos e
-991 relações**, Chromium 147, 1440×900, tema claro e movimento reduzido. A máquina R4 usa
-Xeon Platinum 8573C; R2 e R3 usaram outras CPUs. A melhora não é atribuída
-exclusivamente à otimização. R3 continua uma **falha histórica real**, com
-p95 inicial de **2.114,093 ms**; nenhuma amostra foi excluída e nenhum limite
-mudou. R4 não reteve trace de rede em PASS, portanto não se afirma o horário
-observado do request antecipado. O recibo conserva marcas e Paints verificáveis.
+A associação com a declaração de mudança segue a evidência registrada no mesmo
+lado da comparação e respeita os prefixos declarados. Um Own fora desse escopo
+continua no relatório original e fica fora da associação. Sujeitos históricos
+abrem suas próprias evidências e não recebem um Diff de código artificial.
 
-### Trabalho em curso e aceite
+A comparação permanece na sessão e pode ser **exportada em JSON**. A investigação
+salva de consulta usa seu próprio envelope persistido; são comportamentos distintos.
 
-A [auditoria de critérios](evidence/criteria-audit-r4.json) relaciona sete gates
-e as doze jornadas às suas fontes. Os gates técnicos G01–G04, UX-TARGET e
-MIG-WRITE têm suporte no perfil declarado; isso não encerra a campanha.
+### Evidência técnica
 
-- **Impacto histórico:** integrar a orientação afetada e as sessões que receberam
-  versões relevantes, previstas em PLAN §6/§19. A leitura usará pacotes de cada
-  revisão e bytes capturados de recibos, sem reconstruir o passado a partir do
-  HEAD atual. Comparações antigas permanecem legíveis e não ganham um histórico
-  vazio fabricado. A integração nova ainda não está qualificada.
-- **Checkout completo:** R2 e C22 sofreram shutdown do runner/SIGTERM/143 sem
-  artefatos. A causa raiz não foi estabelecida; essas tentativas não fornecem
-  p95, preservação do store ou confirmação de C05. R4 está executando o mesmo
-  protocolo com marcos de preparação/indexação/auditoria para localizar qualquer
-  interrupção. Não recebe certificação a partir do corpus menor.
-- **UX-FIND:** continuam **zero sessões humanas**. Permanecem exatamente as cinco
-  pessoas e duas tarefas previstas no contrato, com ao menos 4/5 sucessos por
-  tarefa em até 240 s sem orientação. A preparação técnica de C05/corpus não é
-  substituída por sucesso automatizado.
+| Verificação | Resultado e alcance |
+| --- | --- |
+| Atlas nativo R5 | **4.588 testes PASS**, 596 arquivos; 17 skips e 3 todos preservados, tipos e 13 guards aprovados. |
+| Fronteira e Client | **22 outputs de fronteira** e **74 outputs do Client** conferidos entre commit, gerações e artefato. A conformidade estrutural independente do Client passou em R7 com o mesmo teste que falhou em R6. |
+| Schema / Core histórico | **7 testes / 22 assertions** no Schema e **31 testes / 234 assertions** no Core. Own usa materialização e admissão SQLite reais; memória usa escritores/preparação nativos e recibo de entrega controlado. |
+| Server | **11 testes PASS** na fronteira de workspace. O caso HTTP de impacto prova recusa de revisão vazia; a entrega histórica positiva é provada no Core, sem atribuí-la a esse caso HTTP. |
+| Consumidores R6 | **4 testes / 36 assertions** de memória e **5 testes / 24 assertions** de associação, incluindo links ausentes, ciclos e troca indevida de lado. |
+| Tipos do produto R8 | **3/3 PASS**: App/Lean, Schema/Core/Client/Server/App/SessionUI/UI e E2E. Código do produto idêntico na R10. |
+| Tipos E2E R10 | **PASS** no programa E2E completo da fonte R10. |
+| Visual R10 | **7/7 PASS**, 275 hashes de PNG conferidos, 36 imagens inspecionadas nesta rodada; seis variantes de largura/tema. |
+| Desempenho R8 | **100 amostras aprovadas**: p95 de **1.396,609 ms / 32,785 ms / 34,170 ms**, limites fixos de **2.000/100/500 ms**. |
 
-Os registros [R1](evidence/r1-qualification.json),[R2](evidence/r2-qualification.json),
-[R3](evidence/r3-qualification.json) e [R4](evidence/r4-qualification.json) preservam
-cada source/snapshot/request, falha, correção e limite. O console de conflito
-intencional é identificado como esperado; “zero erros” refere-se apenas aos
-inesperados. O contrato **AT2-R1**, os aceites da BASE e suas metas permanecem
-inalterados. A PR continua draft, sem merge ou deploy de produção.
+O desempenho usa **137 fontes reais, 163 objetos e 1.019 relações**, Chromium 147,
+1440×900, tema claro, movimento reduzido e Xeon 6975P-C com quatro CPUs. Todos os
+137 arquivos foram novamente conferidos, por tamanho, SHA-256 e blob Git, na R10;
+o método, fixture e código medido são idênticos. O recibo conserva as 100 amostras
+e 200 Paints. A seleção do primeiro Paint completo não pode ser reexecutada
+independentemente a partir apenas do subconjunto retido. O resultado não certifica
+o experimento separado sobre o checkout completo.
+
+### Falhas preservadas e limites de aceite
+
+- **R3 desempenho:** p95 de abertura de 2.114,093 ms, acima de 2.000 ms. Nenhuma
+  amostra foi retirada e nenhum limite mudou; CPUs e corpora entre rodadas diferem.
+- **R5/R6 tipos:** perda de precisão primeiro para `unknown`, depois para JSON
+  genérico. A correção R7 compartilha o schema anterior ao transporte; a mesma
+  prova estrutural passa sem casts ou cópia manual da resposta.
+- **R5 visual:** seis variantes pararam no nome acessível do filtro; R8 passou
+  por esse ponto. O artefato R5 excedeu o limite de download do conector, portanto
+  suas imagens não receberam revisão visual inventada.
+- **R8 visual:** a expectativa nova incluía um Own de Server fora do escopo
+  app-shell. R9 exige sua exclusão da associação e sua preservação no relatório,
+  sem alterar fixture, regra do produto ou os demais asserts.
+- **R9 visual:** os sete testes passaram e 52 imagens foram vistas; seis capturas
+  da associação deixavam os rótulos acima do recorte. R10 acrescenta 18 imagens
+  com tipo, identidade e ação visíveis, preservando as 257 capturas anteriores.
+- **Checkout completo:** R2 e C22 terminaram com SIGTERM/143; R4 terminou cancelado.
+  Nenhuma tentativa produziu o conjunto recuperável de medições, corpus/C05 e
+  preservação do store. A causa segue **UNKNOWN**. O status é **INCOMPLETE**, não
+  aprovação de performance nem execução ainda ativa.
+- **UX-FIND:** **zero sessões humanas**. Permanecem cinco pessoas e duas tarefas,
+  com ao menos 4/5 sucessos por tarefa em até 240 s sem orientação. O requisito
+  técnico de corpus/C05 também continua aberto.
+
+A [auditoria atual](evidence/criteria-audit-r10.json) relaciona os gates e as doze
+jornadas às fontes. Os registros [R5](evidence/r5-qualification.json),
+[R6](evidence/r6-qualification.json), [R7](evidence/r7-qualification.json),
+[R8](evidence/r8-qualification.json), [R9](evidence/r9-qualification.json)
+e [R10](evidence/r10-qualification.json)
+preservam os resultados, pedidos e snapshots; R1–R4 continuam históricos.
+A [prova de reutilização](evidence/r10-source-reuse.json) limita cada evidência aos
+bytes efetivamente conferidos. “Zero erros” significa zero erros **inesperados**;
+o conflito de rename intencional permanece registrado.
+
+A prova de migração R1 executou UI2 → UI anterior → UI2 com escrita real. R2
+verificou as URLs antigas após a retirada do renderer anterior; não reexecutou UI1.
+O contrato **AT2-R1**, a BASE aceita e suas metas permanecem inalterados.
+Todos os testes executaram no **GitHub Actions/Linux**, sem testes locais.
+A PR continua **draft**, sem merge ou deploy de produção.
 
 ## Histórico recuperado
 
