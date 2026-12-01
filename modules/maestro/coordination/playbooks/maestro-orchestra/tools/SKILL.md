@@ -1,6 +1,6 @@
 ---
 name: maestro-orchestra-tools
-description: Orchestra's capabilities beyond files and shell: MCP Dock, MCP servers, Atlas, channels and documents, context recall, the Arsenal, and the terminal.
+description: Orchestra's capabilities beyond files and shell: MCP Dock, MCP servers, Atlas, channels and documents, context recall, session diagnostics, the Arsenal, and the terminal.
 internal: true
 when: A request needs a capability you have not used in this session, or the owner asks how one works or why it is missing.
 not-when: The tool is already in use and its own description answers the question.

@@ -2,6 +2,8 @@
 export const MCP_COPY = {
   "orchestra.mcp.eyebrow": "{{profile}} · Configuration",
   "orchestra.mcp.add": "Add MCP server",
+  "orchestra.mcp.presetMicrosoftLearn": "Microsoft Learn",
+  "orchestra.mcp.presetMicrosoftLearnHint": "Official Microsoft documentation and code samples. No API key required.",
   "orchestra.mcp.searchPlaceholder": "Search MCP",
   "orchestra.mcp.empty": "No MCP servers configured.",
   "orchestra.mcp.emptyHint": "Add a server to make its tools available to this project.",
@@ -75,6 +77,8 @@ export const MCP_COPY = {
 export const MCP_COPY_BR: Record<keyof typeof MCP_COPY, string> = {
   "orchestra.mcp.eyebrow": "{{profile}} · Configuração",
   "orchestra.mcp.add": "Adicionar servidor MCP",
+  "orchestra.mcp.presetMicrosoftLearn": "Microsoft Learn",
+  "orchestra.mcp.presetMicrosoftLearnHint": "Documentação oficial da Microsoft e exemplos de código. Não precisa de chave de API.",
   "orchestra.mcp.searchPlaceholder": "Buscar MCP",
   "orchestra.mcp.empty": "Nenhum servidor MCP configurado.",
   "orchestra.mcp.emptyHint": "Adicione um servidor para disponibilizar as ferramentas dele para este projeto.",

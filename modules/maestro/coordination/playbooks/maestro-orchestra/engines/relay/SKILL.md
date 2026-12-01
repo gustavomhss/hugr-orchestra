@@ -1,8 +1,8 @@
 ---
 name: maestro-orchestra-engines-relay
-description: What Relay is, how workflows run under it, how each step is settled by checks, the ledger and its verify reasons, retry and release rules, and the claim limits.
+description: Relay workflows, hook drafts and publication, step checks, ledger evidence, retry and release rules, and claim limits.
 internal: true
-when: The owner asks about workflows, Relay, checks, why a step did not advance, a parked or escalated run, the ledger, or what Relay proves.
+when: The owner asks about workflows, hooks, Relay, checks, why a step did not advance, a parked or escalated run, the ledger, or what Relay proves.
 not-when: The question is how Maestro starts a governed run in general; open the governed playbook.
 covers: [modules/relay]
 ---
@@ -23,6 +23,22 @@ trusting the agent's report. Claim: checked progression and attributable evidenc
   governed rules: plan revision, cold review of the plan, owner approval (`approve` or `aprovo`), one dispatch.
 - One seat works the whole run in one child session. Linear only; no steps that wait for a human; the app never starts a
   run on its own.
+
+## Hooks
+
+A hook reacts to an agent event; it does not plan or dispatch work. Hooks uses the existing When / If / Then editor
+and Canvas. Conditions narrow path, tool, command or event matches; actions remind, block, ask, verify, repair, record
+or allow. Block and Ask need a Before event. A session-stop check records its result; workflow checks gate progression.
+
+For a requested reusable rule, send a bounded proposal assignment to `archie`, which loads `archie-hook` and calls
+`archie_draft_hook`. Ask for the event, intended match, a non-match, action and reason. The native compiler validates
+the graph and stores a new inactive draft in the calling project. It never executes the check, publishes or installs.
+Compiler refusal or storage HOLD means no successful draft. Folders sharing the global project cannot create hooks.
+
+Return the draft ID and direct the owner to Hooks for inspection and the existing Test dry-run. Test matching and
+non-matching examples before publication. Publish freezes a version; install activates that version for the project.
+Publishing a successor does not update an installed copy until the owner updates it. Do not describe a compiled draft
+or routing dry-run as a successful check, security guarantee or installed protection.
 
 ## Settling a turn
 

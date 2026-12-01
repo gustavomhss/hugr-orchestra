@@ -24,6 +24,7 @@ Every change with behaviour a test could observe, and every change that adds, ed
    - was loosened by the change: an assertion removed, a range widened, a case skipped.
    Each is a `class:tests.weak-oracle` candidate naming the production hunk it fails to guard. Whether it really has no teeth is proven downstream by fail-before/pass-after.
 4. **Read deleted tests.** A deleted test whose behaviour still exists and has no other test is `class:tests.missing`, with the deleted test's base-revision lines as the quote.
+5. **Check the changed boundary.** For routing, persistence, permissions or provider integration, look for an assertion at the real affected boundary and a relevant refusal or non-match. A helper-only test may leave registration, identity or storage behavior untested. Name the concrete regression that would still pass; request the smallest test that exposes it. Keep fixtures deterministic and expectations independent of the implementation under test.
 
 ## Severity
 
@@ -34,3 +35,4 @@ A missing test for a stated behaviour is P1. A test without teeth for a stated b
 - Do not ask for tests the change does not need. Coverage percentage is not a rule.
 - A test that cannot run here is not a missing test; it is coverage for the lead.
 - Do not judge whether the production code is right; that is another lens.
+- Do not require a full end-to-end suite for a local change. Use an existing integration boundary when that is where the contract lives, and never claim fail-before/pass-after without the retained run evidence.

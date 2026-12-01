@@ -3,14 +3,22 @@ export * as PlaybookContent from "./playbook-content"
 import { SeatSkillContent } from "./seat-skill-content"
 
 // This is the required source inventory, independent of whatever a build happened to find on disk.
-export const names = ["frame-request", "maestro-orchestra", "maestro-plan", "maestro-repo", "maestro-run"] as const
+export const names = [
+  "frame-request",
+  "maestro-orchestra",
+  "maestro-plan",
+  "maestro-repo",
+  "maestro-run",
+  "maestro-modernization",
+  "maestro-skill-evaluation",
+] as const
 
 /** Maestro's Orchestra guide under `maestro-orchestra/`: each group and its leaves, in the order Maestro sees them. */
 export const guide = {
   start: ["orchestra", "architecture", "install"],
   agents: ["team", "custom", "skills"],
   engines: ["models", "claude-mode", "relay"],
-  tools: ["dock", "mcp", "atlas", "capabilities", "context", "arsenal", "terminal"],
+  tools: ["dock", "mcp", "atlas", "capabilities", "context", "arsenal", "terminal", "diagnostics"],
   work: ["board", "merge-queue", "workflows", "sessions", "hygiene"],
   setup: ["config", "credentials", "permissions", "backups", "composer"],
   errors: ["app", "config", "mcp"],
@@ -29,6 +37,7 @@ export const files = [
   "maestro-run/loop/SKILL.md",
   "maestro-run/verify/SKILL.md",
   "maestro-run/verify/review-checks/SKILL.md",
+  "maestro-modernization/evidence-contract.md",
 ].toSorted()
 
 export function validate(tree: Record<string, string>) {

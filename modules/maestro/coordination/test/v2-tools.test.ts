@@ -51,10 +51,12 @@ const governance = [
   "maestro_record_validation",
   "maestro_prepare_review_checks",
   "maestro_workflows",
+  "maestro_assess_modernization",
+  "maestro_evaluate_skills",
 ]
 const arsenal = Object.values(MaestroArsenal.names)
 const memory = ["atlas_memory_recall", "atlas_memory_emit"]
-const drafting = ["archie_draft_workflow"]
+const drafting = ["archie_draft_workflow", "archie_draft_hook"]
 const research = [
   "research_capture",
   "research_view",

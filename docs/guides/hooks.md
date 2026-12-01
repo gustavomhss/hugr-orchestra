@@ -9,7 +9,7 @@ Open **Hooks** in the sidebar's Extensions group. The page has two tabs:
 - **Hooks**: your library, with one row per hook.
 - **Activity**: one row per action a hook took in this project, with filters by hook and result. Shell command and prompt text is not stored, so those rows say so.
 
-A hook applies to every agent session in the project and its other checkouts. In a folder that is not a git repository, installed hooks apply to every such folder, and the page warns you.
+A hook is installed for the project and its other checkouts. Its conditions decide which events it affects. Creating or installing a hook requires a git repository with its own project identity; folders outside one share the global project and cannot create new hooks.
 
 ## Draft, publish, install
 
@@ -24,6 +24,12 @@ In the list, **Publish and install** does both in one click. In the editor, publ
 Installed hooks are checked from top to bottom, and the first one that blocks a call ends it. **Order** sets that order.
 
 ## Your first hook
+
+You can ask Maestro to draft a rule in chat, for example: “Draft a hook that reminds the agent to check the generator source before editing `src/generated/**`.” Maestro sends the proposal to `archie`, which saves a new inactive draft and returns its ID. Open it in **Hooks**, review the trigger, conditions and message, and use **Test** with both matching and non-matching examples. Publish and install it when the rule behaves as intended.
+
+Drafting uses the same native graph compiler as the editor. It does not execute a check command, change an existing hook, publish or install anything. A saved draft confirms that its graph is valid; it does not confirm that its check passed or that the project is protected. If drafting fails, Maestro reports the reason instead of a saved ID.
+
+To create a hook directly in the editor:
 
 1. Open **Hooks** and choose **New hook**.
 2. Pick **Protect generated files**. It refuses edits, overwrites and shell commands under `src/generated/**` and tells the agent how to regenerate.
@@ -55,6 +61,6 @@ The editor shows a hook as one rule in **List**, top to bottom:
 
 ## Limits
 
-- Scope is the whole project. You cannot limit a hook to one agent or one path.
-- Hooks cannot be imported yet. The workflow import refuses a hook file. Create hooks from the Hooks page.
+- Install scope is the whole project. Conditions can limit matching events to a path, tool, command or event; they do not install a separate rule for one agent.
+- Hooks cannot be imported yet. The workflow import refuses a hook file. Create hooks from the Hooks page or request a draft through Maestro.
 - If the hooks file is damaged, the page offers **Back up and reset**.

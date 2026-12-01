@@ -95,6 +95,12 @@ that workflow.
 Reviews of plans and returned work go to the code review seat, `lucy`. See [Code review](review.md) for its card,
 verdicts and tiers.
 
+You can ask Maestro to draft a reusable workflow or an event hook. The planning seat, `archie`, saves an unpublished
+proposal in the current project and returns its ID. Review a workflow in Workflows or a hook in Hooks; you publish
+and install through the existing controls. Hook drafts can express a narrow trigger, conditions and actions such as
+a reminder or approval request. Drafting does not run a check or activate a rule. See [Hooks](hooks.md) for examples
+and the draft, publish and install lifecycle.
+
 You can also ask Maestro for an independent audit, diligence or artifact report over committed files. The report
 identifies its captured source and original time limit, lists supported findings and unexamined work, and carries
 no approval verdict. In the campaign build, Maestro can read a newly completed report's retained evidence from the

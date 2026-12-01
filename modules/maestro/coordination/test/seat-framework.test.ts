@@ -123,7 +123,7 @@ describe("native seat framework", () => {
       profile: "execution",
       profileKey: "upstream",
       labelEnv: "HUGR_UPSTREAM_NAME",
-      skills: ["archie-plan", "archie-work-package", "archie-workflow"],
+      skills: ["archie-plan", "archie-work-package", "archie-workflow", "archie-hook"],
       returnCard: "upstream-result",
       workResult: "upstream-work-result-v1",
       writeRoots: true,
@@ -133,6 +133,7 @@ describe("native seat framework", () => {
     })
     expect(Seats.skillSource(upstream.id)).toBe(path.resolve(import.meta.dirname, "../../../../modules/specialists/archie/skills"))
     expect(upstream.prompt).toContain("Load `archie-plan` for authoring, `archie-work-package`")
+    expect(upstream.prompt).toContain("`archie-hook` for an event rule")
     expect(define(upstream)).toBe(upstream)
     expect(() => define({ ...upstream, toolkit: true })).toThrow("The backend toolkit supports only the backend seat: archie")
   })
