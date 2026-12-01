@@ -23,7 +23,7 @@
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
   "criteriaAudit": "evidence/criteria-audit-r12.json",
-  "currentPublishedCandidate": "9188420d429dc42d24e233f535bd0d577e9494cb",
+  "currentPublishedCandidate": "33826130088ca9f58aec071c25d3b461fb18f2ab",
   "remainingWork": [
     {
       "kind": "experiment",
@@ -142,37 +142,19 @@
         "providerTerminalEvidence": "evidence/r12-debug-archive-recovery.json",
         "postCompletionArchiveReview": "evidence/r12-debug-postcompletion-archive-review.json"
       },
-      "nextAction": "Qualify R16 App E2E types, then use the unchanged native diagnostic to capture actual nested signal and recognized fatal output; do not adjust heap from RSS alone.",
-      "actionableBlock": "R16_E2E_TYPE_ERROR_CORRECTED_PENDING_RETRY",
+      "nextAction": "Validate R17 types, then the same native diagnostic with the new explicit 50% old-space policy. Run the unchanged ordinary benchmark only after successful native preparation.",
+      "actionableBlock": "NODE_HEAP_EXHAUSTION_R17_CANDIDATE_PREPARED",
       "nextDiagnostic": {
-        "round": "R16",
-        "status": "NOT_DISPATCHED",
+        "round": "R17",
+        "status": "PREPARED_NOT_DISPATCHED",
         "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
-        "plan": "evidence/r16-index-failure-diagnostic-plan.json",
-        "previousResult": "evidence/r15-managed-node-candidate.json",
+        "plan": "evidence/r17-node-heap-candidate.json",
+        "previousResult": "evidence/r16-index-failure-diagnostic-plan.json",
         "wholeCheckoutProtocolChanged": false,
-        "budgetChanged": false,
         "localTestsAllowed": false,
-        "source": "9188420d429dc42d24e233f535bd0d577e9494cb",
-        "types": {
-          "status": "FAIL_FIXED_PENDING_RETRY",
-          "attempts": [
-            {
-              "status": "FAIL",
-              "source": "9188420d429dc42d24e233f535bd0d577e9494cb",
-              "snapshot": "63d50748e3be4bd0f3ffeb0f62cf4e6c9975cacf",
-              "runId": 46762660884,
-              "jobId": 143055034302,
-              "passed": 0,
-              "failed": 1,
-              "filteredOut": 2,
-              "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46762660884",
-              "error": "atlas-native.diagnostics.ts(225,96): TS2345 unknown is not assignable to object",
-              "fix": "Capture the narrowed entry.value in a constant before the callback; preserve traversal and observation semantics."
-            }
-          ],
-          "plan": "Repeat only the complete App E2E type program after the narrowing correction; native diagnostic has not been dispatched."
-        }
+        "measurementBudgetsChanged": false,
+        "runtimeHeapPolicyChanged": true,
+        "deadlinesChanged": false
       }
     },
     {
@@ -200,8 +182,8 @@
     }
   ],
   "candidateKind": "R16 opt-in failure-observation extension; product runtime source is unchanged from R15.",
-  "currentSourceTree": "06522d7db77d1d4cffcdd3a8b78ce4d3b7a086a1",
-  "technicalProfileStatus": "R16_E2E_TYPE_ERROR_CORRECTED_PENDING_RETRY",
+  "currentSourceTree": "c7371a3613e0d5a97131f46216a81f88b8aeb564",
+  "technicalProfileStatus": "PREVIOUS_SCOPES_QUALIFIED_R17_PENDING",
   "currentQualification": "evidence/r12-qualification.json",
   "completedWork": [
     {
@@ -261,11 +243,21 @@
       "jobId": 143039960671,
       "passed": 3,
       "failed": 0
+    },
+    {
+      "item": "R16 corrected complete App E2E type program",
+      "status": "PASS_AFTER_RECORDED_TYPE_CORRECTION",
+      "evidence": "evidence/r16-index-failure-diagnostic-plan.json",
+      "runId": 46763294803,
+      "jobId": 143057230788,
+      "passed": 1,
+      "failed": 0,
+      "filteredOut": 2
     }
   ],
-  "technicalProfileScope": "Earlier product scopes retain their source-bound qualification. R15 passed all three type programs and proved cleanup after a failed index attempt; it did not complete full-checkout preparation. R16 adds opt-in failure observations only.",
-  "updatedAt": "2026-12-01T22:46:11.561Z",
-  "currentCandidateStatus": "TYPE_FIX_PREPARED_PENDING_RETRY",
-  "latestDiagnostic": "evidence/r15-managed-node-candidate.json",
+  "technicalProfileScope": "R16 establishes Node heap exhaustion for its own run and preserves the store after failure. R17 changes the TypeScript old-space policy and requires its own types/native qualification. Prior scopes and failure causes retain their original source-bound meaning.",
+  "updatedAt": "2026-12-01T22:59:15.950Z",
+  "currentCandidateStatus": "R16_HEAP_CAUSE_CONFIRMED_R17_PREPARED",
+  "latestDiagnostic": "evidence/r16-index-failure-diagnostic-plan.json",
   "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b"
 }

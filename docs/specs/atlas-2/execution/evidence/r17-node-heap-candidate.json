@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "round": "R17",
+  "kind": "atlas-index-node-heap-candidate",
+  "createdAt": "2026-12-01T22:59:15.652Z",
+  "base": "33826130088ca9f58aec071c25d3b461fb18f2ab",
+  "status": "PREPARED_NOT_DISPATCHED",
+  "qualification": "NOT_CERTIFIED",
+  "reason": "R16 directly captured a Node JavaScript heap-allocation fatal message and SIGABRT, with 9,836,560,384 bytes of minimum host available memory observed before the index call settled. Previous failure causes are not retroactively changed.",
+  "priorDiagnostic": "r16-index-failure-diagnostic-plan.json",
+  "changes": [
+    {
+      "path": "packages/core/src/atlas.ts",
+      "purpose": "Add the pinned Node runtime's documented --max-old-space-size-percentage=50 before the existing TypeScript bin; keep the native index plan unchanged."
+    },
+    {
+      "path": "docs/guides/atlas.md",
+      "purpose": "Document the old-space capacity budget accurately, without representing it as free RAM, a reservation or an RSS ceiling."
+    }
+  ],
+  "memoryPolicy": {
+    "newProductPolicy": true,
+    "runtime": "managed Node 22.23.2",
+    "argument": "--max-old-space-size-percentage=50",
+    "oldSpacePercentage": 50,
+    "appliesTo": "TypeScript indexer only",
+    "basis": "Finite constrained-memory limit detected by the pinned Node/libuv, otherwise total physical memory; calculated once at process startup.",
+    "notAnRssCeiling": true,
+    "notFreeMemory": true,
+    "notAReservation": true,
+    "rationale": "Use a proportional old-space budget for the confirmed heap barrier while retaining the same runner, corpus and time/performance criteria. The value is a candidate choice requiring measurement, not an existing Atlas desktop policy."
+  },
+  "primarySources": [
+    "https://nodejs.org/download/release/v22.23.2/docs/api/cli.html",
+    "https://github.com/nodejs/node/blob/v22.23.2/src/node_options.cc",
+    "https://github.com/nodejs/node/blob/v22.23.2/test/parallel/test-max-old-space-size-percentage.js",
+    "https://github.com/nodejs/node/blob/v22.23.2/deps/uv/src/unix/linux.c"
+  ],
+  "risks": [
+    "Old space is only part of process memory; RSS may be higher and memory may already be occupied by other processes.",
+    "The pinned percentage implementation does not clamp a finite quota above physical memory to physical memory and does not traverse cgroup ancestors for stricter limits.",
+    "The percentage option takes precedence over a fixed --max-old-space-size inherited through NODE_OPTIONS; the environment itself remains unchanged.",
+    "This Linux campaign does not establish functional behavior on other supported runtime platforms.",
+    "Sufficiency and native completion remain unknown until the comparable run."
+  ],
+  "preserved": [
+    "managed runtime acquisition, admission, pin and cache",
+    "SCIP TypeScript 0.4.0 and Npm.which acquisition",
+    "indexer plan arguments and compiler configuration",
+    "complete checkout and native store",
+    "Python Bun execution",
+    "ten-minute index process timeout and output limits",
+    "twenty-five-minute fixture and forty-five-minute job maximum",
+    "normal benchmark and frozen measurement protocol",
+    "three repeats, one worker, zero retries",
+    "performance budgets and accepted BASE"
+  ],
+  "independentReview": {
+    "reviewer": "/root/atlas_acceptance",
+    "status": "PASS_STATIC_ONLY",
+    "scope": "Core argument position and TS-only condition; unchanged process/index plan; accurate guide and recorded policy risks."
+  },
+  "sequence": [
+    "All three existing App/product/E2E type programs on Actions Linux",
+    "Unchanged opt-in native diagnostic after types pass",
+    "Unchanged ordinary 306-sample benchmark only after native preparation completes"
+  ],
+  "types": {
+    "status": "NOT_DISPATCHED"
+  },
+  "diagnostic": {
+    "status": "NOT_DISPATCHED",
+    "benchmarkSamples": 0,
+    "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED"
+  },
+  "humanSessions": 0,
+  "staticValidation": {
+    "guards": {
+      "rules": 78,
+      "gates": 0,
+      "warnings": 15,
+      "errors": 0,
+      "note": "Four compressed diagnostic evidence archives account for binary-added warnings; previous dependency and timeout warnings are unchanged."
+    },
+    "localTestsExecuted": false
+  }
+}

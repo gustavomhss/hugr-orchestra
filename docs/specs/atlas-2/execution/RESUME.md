@@ -64,14 +64,32 @@ o sinal ou a causa do indexador: a conversão atual retém só a mensagem trunca
 e a falha do efeito de saída descarta os buffers coletados.
 [Resultado e recibos preservados](evidence/r15-managed-node-candidate.json).
 
-**R16** acrescenta somente observação opt-in da causa aninhada e de marcadores
-limitados da saída antes dessa perda. O Node, heap, plano SCIP, corpus, prazos,
-workflow e benchmark normal permanecem iguais. Estado **PREPARED_NOT_DISPATCHED**;
-a revisão estática passou. O primeiro gate E2E encontrou TS2345 no acesso
-a uma propriedade dentro da closure; o ajuste preserva o tipo já verificado
-em uma constante e aguarda novo CI. O diagnóstico ainda não foi acionado. RSS não será usado,
-sozinho, para atribuir heap esgotado ou escolher uma ampliação de memória.
-[Plano R16](evidence/r16-index-failure-diagnostic-plan.json).
+**R16** acrescentou somente observação opt-in da causa aninhada e de marcadores
+limitados da saída. O primeiro gate E2E encontrou TS2345 na closure; o ajuste
+preservou o tipo verificado em uma constante, e a mesma prova passou no
+[run 46763294803](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46763294803)
+(1 PASS / 0 FAIL; dois wrappers filtrados). O diagnóstico da fonte
+`33826130088ca9f58aec071c25d3b461fb18f2ab` terminou no
+[run 46763700898](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46763700898),
+snapshot `549f2957088032f624039fd407e4a2c6de0b18e3`, com **heap JavaScript do Node
+esgotado confirmado nesta execução**: uma mensagem fatal literal e **SIGABRT**.
+Foram observados 1.813 bytes em 15 chunks, todos retidos, sem falha de captura.
+As 38 observações mediram RSS máximo de **4.472.520.704 bytes** e memória disponível
+mínima de **9.836.560.384 bytes**. A chamada falhou após 72,575 s; os 407 documentos
+eram parciais. Os três controles de limpeza passaram. A revisão independente
+confirmou causa e recibos; o limite exato do heap não foi medido.
+R13/R14/R15 conservam suas causas históricas; não há reclassificação retroativa.
+[Resultado e recibos R16](evidence/r16-index-failure-diagnostic-plan.json).
+
+**R17** é um candidato de produto com uma política nova: o Node gerenciado usa
+`--max-old-space-size-percentage=50` antes do binário TypeScript. O percentual
+incide sobre capacidade/limite detectado na inicialização, não sobre RAM livre,
+e não garante reserva nem teto de RSS. As limitações do Node sobre cgroups e a
+precedência sobre limites fixos herdados estão registradas no plano. A revisão
+estática passou; estado **PREPARED_NOT_DISPATCHED**, ainda sem qualificação.
+SCIP, argumentos do plano, corpus, configuração, prazos e metas de desempenho
+continuam iguais. Tipos completos e diagnóstico nativo precedem o benchmark.
+[Plano R17](evidence/r17-node-heap-candidate.json).
 
 ### O que foi implementado
 
@@ -171,7 +189,7 @@ cleanup já recuperado. O contexto `needs.test.result = cancelled` informa apena
 estado, sem causa. **Não há logs do benchmark `142783736996` nesse arquivo.**
 O acesso ao novo anexo está resolvido; não há outro arquivo solicitado ao usuário.
 
-### Diagnósticos R13–R15 concluídos e observação R16
+### Diagnósticos R13–R16 concluídos e candidato R17
 
 O harness recebe observação opt-in no novo `atlas-index-diagnostic.spec.ts`,
 selecionado pelo config de performance existente. O estado é
@@ -240,8 +258,10 @@ continuam faltando as cinco sessões reais, com `sessions: []` até a coleta.
   `--smol` também terminou com pressão de memória e shutdown, sem conclusão nativa.
   R15 executou o Node privado, mas retornou falha com índice parcial. Seus recibos
   comprovam limpeza e preservação do store, não conclusão da indexação. O sinal
-  interno e a causa ficaram indisponíveis na conversão do erro; R16 coleta esses
-  dados sem alterar runtime, heap ou protocolo. Os resultados anteriores permanecem.
+  interno e a causa ficaram indisponíveis na conversão do erro. R16 preservou os
+  dados e comprovou heap esgotado com SIGABRT em sua própria execução, mantendo
+  runtime e protocolo iguais. R17 avalia uma nova política de heap. Os resultados
+  e as causas históricas anteriores permanecem.
 - **UX-FIND:** **zero sessões humanas**. Permanecem cinco pessoas e duas tarefas,
   com ao menos 4/5 sucessos por tarefa em até 240 s sem orientação. O requisito
   técnico de corpus/C05 também continua aberto.

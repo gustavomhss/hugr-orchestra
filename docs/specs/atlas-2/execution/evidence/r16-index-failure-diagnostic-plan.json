@@ -4,7 +4,7 @@
   "kind": "atlas-native-index-failure-diagnostic",
   "createdAt": "2026-12-01T22:36:34.426Z",
   "base": "43f8890ce1dd59d50c587a31bf576543383b7e2f",
-  "status": "TYPE_FIX_PREPARED_PENDING_RETRY",
+  "status": "COMPLETED_FAILURE_CAUSE_CONFIRMED",
   "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
   "reason": "R15 returned a process failure and complete cleanup, but Atlas retained only a truncated AppProcessError.message and the exit failure discarded the collected stream buffers. Capture the actual nested termination signal and recognized native fatal output before choosing another runtime change.",
   "priorResult": "r15-managed-node-candidate.json",
@@ -50,7 +50,25 @@
     }
   },
   "types": {
-    "status": "FAIL_FIXED_PENDING_RETRY",
+    "status": "PASS",
+    "source": "33826130088ca9f58aec071c25d3b461fb18f2ab",
+    "snapshot": "453f8539a84c3c803eff19dea4aebe805fc4343b",
+    "runId": 46763294803,
+    "jobId": 143057230788,
+    "passed": 1,
+    "failed": 0,
+    "filteredOut": 2,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46763294803",
+    "changedPathsFromSource": [
+      ".ci-run.json"
+    ],
+    "scope": "Complete App E2E type program",
+    "evidence": [
+      "2026-12-01T22:48:37.2370997Z (pass) app e2e types, including the Lean visual capture spec [23884.48ms]",
+      "2026-12-01T22:48:37.3418314Z  1 pass",
+      "2026-12-01T22:48:37.3418803Z  2 filtered out",
+      "2026-12-01T22:48:37.3419150Z  0 fail"
+    ],
     "attempts": [
       {
         "status": "FAIL",
@@ -64,13 +82,167 @@
         "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46762660884",
         "error": "atlas-native.diagnostics.ts(225,96): TS2345 unknown is not assignable to object",
         "fix": "Capture the narrowed entry.value in a constant before the callback; preserve traversal and observation semantics."
+      },
+      {
+        "status": "PASS",
+        "source": "33826130088ca9f58aec071c25d3b461fb18f2ab",
+        "snapshot": "453f8539a84c3c803eff19dea4aebe805fc4343b",
+        "runId": 46763294803,
+        "jobId": 143057230788,
+        "passed": 1,
+        "failed": 0,
+        "filteredOut": 2,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46763294803",
+        "changedPathsFromSource": [
+          ".ci-run.json"
+        ],
+        "scope": "Complete App E2E type program",
+        "evidence": [
+          "2026-12-01T22:48:37.2370997Z (pass) app e2e types, including the Lean visual capture spec [23884.48ms]",
+          "2026-12-01T22:48:37.3418314Z  1 pass",
+          "2026-12-01T22:48:37.3418803Z  2 filtered out",
+          "2026-12-01T22:48:37.3419150Z  0 fail"
+        ]
       }
-    ],
-    "plan": "Repeat only the complete App E2E type program after the narrowing correction; native diagnostic has not been dispatched."
+    ]
   },
   "diagnostic": {
-    "status": "NOT_DISPATCHED",
-    "benchmarkSamples": 0
+    "status": "COMPLETED_FAILURE_CAUSE_CONFIRMED",
+    "snapshot": "549f2957088032f624039fd407e4a2c6de0b18e3",
+    "snapshotTree": "f11e04f4417264703c56637e1084db166696ebad",
+    "branch": "ci-run-linux-atlasr16-mx5ah36o",
+    "benchmarkSamples": 0,
+    "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+    "changedPathsFromSource": [
+      ".ci-run.json"
+    ],
+    "runId": 46763700898,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46763700898",
+    "jobId": 143058671989,
+    "conclusion": "failure",
+    "artifactCount": 1,
+    "artifact": {
+      "id": 15549706557,
+      "name": "playwright-ubuntu-24.04-1",
+      "bytes": 774802,
+      "sha256": "e4a6160c7b36ad7306596ba5ee268eaaba4915875fdae2d95f6f7c1897f465cd",
+      "contentsInspected": true
+    },
+    "result": {
+      "observationCount": 38,
+      "indexProcessReadings": 36,
+      "maxIndexRssBytes": 4472520704,
+      "minimumHostAvailableBytes": 9836560384,
+      "operationElapsedMs": 72574.76315500001,
+      "indexProcessStart": "2026-12-01T22:54:22.061Z",
+      "lastObservation": "2026-12-01T22:55:34.633Z",
+      "indexProcessPid": 4136,
+      "indexerExecutable": "node",
+      "indexPortExitCode": -1,
+      "partialDocuments": 407,
+      "nativeCompletion": false,
+      "benchmarkSamples": 0,
+      "qualifiedBenchmarkRepeats": 0,
+      "testFailures": 1,
+      "repeatsNotRun": 2,
+      "fixtureExitCode": 1,
+      "fixtureSignal": null,
+      "stdioCutoff": false,
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true,
+      "hostAndCgroupOomEventsObserved": 0
+    },
+    "cause": {
+      "kind": "NODE_JAVASCRIPT_HEAP_EXHAUSTION_CONFIRMED_THIS_RUN",
+      "signal": {
+        "schemaVersion": 1,
+        "phase": "diagnostic-index-failure",
+        "at": "2026-12-01T22:55:34.635Z",
+        "elapsedMs": 94806.344285,
+        "rssBytes": 550862848,
+        "heapUsedBytes": 306679036,
+        "availableMemoryBytes": 14506479616,
+        "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+        "signals": [
+          "SIGABRT"
+        ],
+        "signalMatchCount": 1,
+        "visitedNodes": 6,
+        "unavailableReads": 0,
+        "traversalLimited": false
+      },
+      "output": {
+        "schemaVersion": 1,
+        "phase": "diagnostic-index-output",
+        "at": "2026-12-01T22:55:34.636Z",
+        "elapsedMs": 94806.606335,
+        "rssBytes": 550993920,
+        "heapUsedBytes": 306679036,
+        "availableMemoryBytes": 14506479616,
+        "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+        "source": "stdout-and-stderr-unattributed",
+        "observedBytes": 1813,
+        "observedChunks": 15,
+        "captureFailures": 0,
+        "tailLimitBytes": 16384,
+        "retainedTailBytes": 1813,
+        "tailTruncated": false,
+        "matchScope": "retained-tail-only",
+        "heapFatalMatchCount": 1,
+        "retainedHeapFatalLines": 1
+      },
+      "fatal": {
+        "schemaVersion": 1,
+        "phase": "diagnostic-index-fatal",
+        "at": "2026-12-01T22:55:34.636Z",
+        "elapsedMs": 94806.680635,
+        "rssBytes": 550993920,
+        "heapUsedBytes": 306679036,
+        "availableMemoryBytes": 14506479616,
+        "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+        "source": "stdout-and-stderr-unattributed",
+        "matchScope": "retained-tail-only",
+        "matchIndex": 0,
+        "line": "FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory"
+      },
+      "interpretation": "The exact Node fatal heap-allocation message and SIGABRT were observed in the same native index call. This establishes the cause of R16 without inferring it from RSS. The exact heap limit was not measured.",
+      "historicalCausesUnchanged": [
+        "R13",
+        "R14",
+        "R15"
+      ]
+    },
+    "independentReview": {
+      "reviewer": "/root/atlas_diagnostic_review",
+      "decision": "CAUSE_AND_CLEANUP_CONFIRMED",
+      "scope": "Retained log plus downloaded native, process-exit and diagnostic receipts; no benchmark qualification"
+    },
+    "preservedReceipts": [
+      {
+        "file": "r16-native-receipt.json",
+        "bytes": 5157,
+        "sha256": "5e4cbd624ec7943b8e2a7a209a90fe9f0855427283dd3f7b7281823dce2a84c1"
+      },
+      {
+        "file": "r16-native-process-exit.json",
+        "bytes": 775,
+        "sha256": "2b0395c7263ab7d8b7b6c17f6cbc4af304c6a36798fc1075a1f384483a3da9fd"
+      },
+      {
+        "file": "r16-index-diagnostic-receipt.json",
+        "bytes": 924,
+        "sha256": "19f250c2dc7eb08fbdf52088dbc7c868b70bab0ed15898c049efc957293cd142"
+      }
+    ],
+    "observationArchive": {
+      "file": "r16-resource-observations.json.gz",
+      "bytes": 10501,
+      "sha256": "5704f60027604faf4bc292671b5726391ee08fae6d986bfc8a944f79fd0ea070",
+      "rawBytes": 346831,
+      "rawSha256": "874894c134029c40e541e74eb6e90d365d2be6d714d538d057caa44e03501cd8",
+      "format": "gzip JSON; all parsed progress payloads and selected terminal lines, not a complete job log"
+    }
   },
   "humanSessions": 0,
   "staticValidation": {
@@ -98,8 +270,8 @@
     "outputChannels": "stdout and stderr are indistinguishable through the existing inspect hook",
     "preservation": "Original inspect callback is called once with its original receiver; its errors still propagate. Observation errors do not replace the process result."
   },
-  "source": "9188420d429dc42d24e233f535bd0d577e9494cb",
-  "sourceTree": "06522d7db77d1d4cffcdd3a8b78ce4d3b7a086a1",
+  "source": "33826130088ca9f58aec071c25d3b461fb18f2ab",
+  "sourceTree": "c7371a3613e0d5a97131f46216a81f88b8aeb564",
   "productSourceReuse": {
     "source": "43f8890ce1dd59d50c587a31bf576543383b7e2f",
     "typeRunId": 46758345649,
@@ -114,5 +286,6 @@
     ],
     "gitDiffEmpty": true,
     "scope": "Product source directories only; no claim of whole-checkout performance certification."
-  }
+  },
+  "nextCandidate": "r17-node-heap-candidate.json"
 }

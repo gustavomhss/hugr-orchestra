@@ -194,12 +194,17 @@ const index = Effect.fn("AtlasIndex.index")(function* (
   ]
   const ran = yield* dependencies.processes
     .run(
-      ChildProcess.make(runtime.executable, [bin, ...args], {
-        cwd: root,
-        env: planned.tool === "scip-typescript" ? {} : { BUN_BE_BUN: "1" },
-        extendEnv: true,
-        stdin: "ignore",
-      }),
+      // Budget old space from Node's detected capacity, not free RAM; this does not cap resident memory.
+      ChildProcess.make(
+        runtime.executable,
+        [...(planned.tool === "scip-typescript" ? ["--max-old-space-size-percentage=50"] : []), bin, ...args],
+        {
+          cwd: root,
+          env: planned.tool === "scip-typescript" ? {} : { BUN_BE_BUN: "1" },
+          extendEnv: true,
+          stdin: "ignore",
+        },
+      ),
       { timeout: "10 minutes", maxOutputBytes: 1_000_000, maxErrorBytes: 64_000 },
     )
     .pipe(
