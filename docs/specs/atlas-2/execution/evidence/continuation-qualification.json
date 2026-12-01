@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "atlas-continuation-qualification",
   "recordedAt": "2026-12-01T09:40:05.980656+00:00",
-  "status": "R10_TECHNICAL_PROFILE_QUALIFIED_HUMAN_AND_WHOLE_PENDING",
+  "status": "R12_DECLARED_PROFILE_RETAINED_E2E_TYPES_PASS_WHOLE_INCOMPLETE_DEBUG_ARCHIVE_REVIEW_BLOCKED",
   "campaignAcceptance": "NOT_GRANTED",
   "contract": {
     "id": "AT2-R1",
@@ -11,13 +11,13 @@
   },
   "source": {
     "branch": "atlas-foundation",
-    "commit": "1a19ab489d100e296910e2679aad4929b9de728e",
-    "tree": "ee4a080d79559e67e0fca63d178681176e4657e5",
+    "commit": "915147eca83465d7168913b249b9e9298235fc9b",
+    "tree": "77a907289aa178c56d5bda48e105766db94467fc",
     "concurrentSourceReconciled": "b0ae1b5407ef88c2fa731863d38321867bccbbe6",
     "targetBranch": "atlas-foundation",
     "pr": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
     "publishedByThisContinuation": true,
-    "sourceScope": "R5 implements historical orientation/context impact and preserves C23 focus behavior; R6 corrects historical consumers, R7 shares the precise pre-transport response schema, R8 names the reason select accessibly, and R9 corrects the E2E scope expectation with explicit exclusion and retention proofs; R10 adds directly visible association-row captures without changing product or fixture. Every gate remains bound to its measured source or verified unchanged scope."
+    "sourceScope": "R5 implements historical orientation/context impact and preserves C23 focus behavior; R6 corrects historical consumers, R7 shares the precise pre-transport response schema, R8 names the reason select accessibly, and R9 corrects the E2E scope expectation with explicit exclusion and retention proofs; R10 adds directly visible association-row captures without changing product or fixture. Every gate remains bound to its measured source or verified unchanged scope. R11 changes only the whole-checkout harness lifecycle/partial-receipt retention. R12 adds observation of the existing package-resolution and real process service Effects in that harness; native/product/visual/declared-budget bytes are unchanged. R12 E2E types passed separately. Whole-checkout attempt 1 remains incomplete, and same-snapshot attempt 2 is a debug-only diagnostic."
   },
   "localCommits": [
     {
@@ -157,14 +157,15 @@
     "concurrentMerge": "Historical initial C18 reconciliation only: C17 map/query decode and C18 action-grid/endpoint-scrolling changes were independently reviewed, and CSS/journey bytes then matched C18. Later C19/C23/R5-R10 changes have their own source-bound compilation, runtime and visual receipts; current CSS is not claimed identical to C18.",
     "mobileOverflow": "R1 six width/theme journeys completed; 209 PNG hashes verified, 56 screenshots inspected. Subsequent C19 source-panel polish is a distinct product delta.",
     "mobileFlow": "R1 390 light/dark completed flow narrative; both container names retained and unchanged strict visibility assertions passed.",
-    "latestSourceBoundCriteria": "See criteria-audit-r10.json and r10-source-reuse.json. Historical R5/R6/R8 failures are preserved; current technical qualification and whole-checkout/human acceptance are distinct.",
+    "latestSourceBoundCriteria": "See criteria-audit-r12.json and r12-source-reuse.json. The full R10 audit remains historical and unchanged; its original sources, requested visual scope and limits are retained. Whole-checkout attempts and human acceptance remain separate.",
     "historicalImpact": "r5-historical-impact-contract-review.json distinguishes the actual Own materializer plus SQLite admission from native Memory writers/preparation with a controlled delivery receipt; source-byte and identity limits remain explicit.",
     "publicTypes": "R7 passes the byte-identical independent structural conformance proof that failed in R6. R8 passes all three full type programs, including Client and Server; generation is a separate 74-output proof.",
-    "currentBudgets": "R8: all 100 samples, 200 retained Paints and 137 source files independently audited. The same 137 source bytes and entire method are reverified at R10; the recorded measurements remain attributed to R8."
+    "currentBudgets": "R8: all 100 samples, 200 retained Paints and 137 source files independently audited. All 137 source files were freshly rechecked at R8/R10/R11/R12 by size, SHA-256 and Git blob (548 file comparisons); measurements remain attributed to R8."
   },
   "pending": [
-    "Recover an observed whole-checkout preparation/corpus/performance receipt. R2 and C22 ended SIGTERM/143; R4 ended cancelled with no retrievable logs or artifact. Cause remains UNKNOWN and no run supplies complete measurements.",
-    "Complete the technical C05/corpus prerequisite and collect the fixed five-person/two-task UX-FIND protocol. Zero people have been evaluated; automated checks do not substitute for participants."
+    "Provide the already-downloaded logs_126263201817.zip archive to this session, then inspect its contents and hash before any further CI rerun. This is a missing evidence input, not a new permission request. Attempt2 job142783736996 remained in_progress/Complete job as of 2026-12-01T16:31:57.701Z; Run tests failed and the browser excerpt shows successful package resolution, index-process-start and SIGTERM143. Full debug-log/archive analysis is not claimed.",
+    "Recover a valid complete whole-checkout observation under the unchanged 3 repeats x34 samples x3 operations protocol. No ordinary attempt currently supplies qualified repetitions, useful bitmaps or C01-C06/C05 preparation evidence.",
+    "Complete C05 and actual candidate/catalog/stimulus/environment binding using the existing complete UX-FIND kit, then collect the fixed five-person/two-task sessions. Zero people have been evaluated; no extra external approval gate or replacement by automation."
   ],
   "publicationBlocker": {
     "origin": "Automatic approval review of exec_command git push",
@@ -183,7 +184,7 @@
     },
     "currentState": "HISTORICAL_BLOCKER_RESOLVED_BY_EXPLICIT_USER_AUTHORIZATION"
   },
-  "ciPlan": "resume-ci-plan.json",
+  "ciPlan": "r12-index-observability-plan.json",
   "humanProtocol": "../UX-FIND.md",
   "hostedEvidence": {
     "record": "r1-qualification.json",
@@ -234,19 +235,89 @@
     {
       "round": "R10",
       "record": "r10-qualification.json"
+    },
+    {
+      "round": "R11",
+      "record": "r11-qualification.json"
+    },
+    {
+      "round": "R12",
+      "record": "r12-qualification.json"
     }
   ],
-  "criteriaAudit": "criteria-audit-r10.json",
-  "currentPublishedHead": "1a19ab489d100e296910e2679aad4929b9de728e",
-  "currentPublishedHeadKind": "Latest product/test candidate; the final evidence-only publication is linked from the PR.",
+  "criteriaAudit": "criteria-audit-r12.json",
+  "currentPublishedHead": "915147eca83465d7168913b249b9e9298235fc9b",
+  "currentPublishedHeadKind": "Latest product/test source; R11/R12 alter only the whole-checkout harness. Final evidence-only publication is linked from the PR.",
   "currentHostedEvidence": {
-    "record": "r10-qualification.json",
-    "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+    "record": "r12-qualification.json",
+    "source": "915147eca83465d7168913b249b9e9298235fc9b",
     "reusedProductionTypes": "r8-types-results.json",
     "reusedBudgets": "r8-budgets-review.json",
-    "reuseProof": "r10-source-reuse.json",
+    "reuseProof": "r12-source-reuse.json",
     "visual": "r10-visual-review.json",
-    "e2eTypes": "r10-e2e-types-results.json"
+    "visualExecutedSource": "1a19ab489d100e296910e2679aad4929b9de728e",
+    "e2eTypes": "r12-e2e-types-results.json",
+    "wholeCheckout": "r12-whole-checkout-results.json",
+    "wholeCheckoutAttempt": 1,
+    "runnerDiagnostic": {
+      "kind": "RUNNER_DEBUG_DIAGNOSTIC",
+      "status": "REVIEW_BLOCKED_ARCHIVE_NOT_ACCESSIBLE",
+      "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+      "source": "915147eca83465d7168913b249b9e9298235fc9b",
+      "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+      "runId": 46684565340,
+      "attempt": 2,
+      "jobId": 142783736996,
+      "originalAttempt": 1,
+      "originalJobId": 142774864251,
+      "enableDebugLogging": true,
+      "route": "GitHub browser UI: Re-run this job; Enable debug logging checked",
+      "sourceChange": false,
+      "requestChange": false,
+      "workflowChange": false,
+      "budgetChange": false,
+      "result": "NOT_CERTIFIED",
+      "evidence": "r12-runner-debug-results.json",
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2",
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/job/142783736996",
+      "limit": "As of the explicit provider observation, the test step failed but the job remained in_progress in Complete job. UI-reported diagnostic upload and browser download do not prove archive contents or hash. Cause remains UNKNOWN; debug execution cannot certify benchmark timings.",
+      "jobStatus": "in_progress",
+      "jobConclusion": null,
+      "jobTerminal": false,
+      "currentJobStep": "Complete job",
+      "lastProviderObservationAt": "2026-12-01T16:31:57.701Z",
+      "testStepConclusion": "failure",
+      "testStepCompletedAt": "2026-12-01T16:13:33Z",
+      "playwrightEvidenceUploadConclusion": "skipped",
+      "artifactApiCount": 0,
+      "cause": "UNKNOWN",
+      "browserLogExcerpt": {
+        "packageResolutionOutcome": "success",
+        "packageResolutionElapsedMs": 2462,
+        "lastObservedPhase": "index-process-start",
+        "indexProcessStartAt": "2026-12-01T16:11:59.810Z",
+        "signal": "SIGTERM",
+        "exitCode": 143,
+        "nativeProcessReceiptRecovered": false,
+        "fullDebugLogRead": false,
+        "scope": "Only the browser-rendered excerpt was inspected; no full debug log or archive content claim."
+      },
+      "runnerDiagnosticUpload": {
+        "reportedCompleteByUI": true,
+        "reportedScope": "Worker and runner diagnostic upload inside Complete job",
+        "archiveContentsVerified": false
+      },
+      "archive": {
+        "fileName": "logs_126263201817.zip",
+        "downloadStatus": "BROWSER_DOWNLOAD_COMPLETE",
+        "location": "User browser Downloads",
+        "accessibleToLinuxExecutor": false,
+        "contentsInspected": false,
+        "sha256": null,
+        "accessLimit": "No accessible permitted host-file read is available. Desktop Commander remains excluded; the archive has not been opened through another route."
+      },
+      "nextAction": "Provide the already-downloaded logs_126263201817.zip archive to this session, then inspect its contents and hash before any further CI rerun. This is a missing evidence input, not a new permission request."
+    }
   },
   "publishedContinuation": [
     {
@@ -278,6 +349,61 @@
       "round": "R10",
       "source": "1a19ab489d100e296910e2679aad4929b9de728e",
       "purpose": "Three directly visible historical association-row captures per variant, preserving existing assertions and panel behavior"
+    },
+    {
+      "round": "R11",
+      "source": "bc8f361ff1af218f14afd7a15706f29bd085aa8c",
+      "purpose": "Whole-checkout lifecycle and partial-receipt retention; complete E2E types pass, whole-checkout remains incomplete after indexing-start and runner shutdown"
+    },
+    {
+      "round": "R12",
+      "source": "915147eca83465d7168913b249b9e9298235fc9b",
+      "purpose": "Whole-checkout observation around actual index package-resolution and process service Effects; complete E2E types pass, ordinary whole-checkout remains incomplete after index-process-start; same-snapshot debug attempt is diagnostic only"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-01T16:34:33.309716+00:00",
+  "humanFinding": {
+    "gate": "AT2-UX-FIND",
+    "status": "PENDING",
+    "plannedParticipants": 5,
+    "recordedParticipants": 0,
+    "tasksPerParticipant": 2,
+    "minimumSuccessesPerTask": 4,
+    "maximumSecondsInclusive": 240,
+    "automationSubstitution": false,
+    "protocol": "../UX-FIND.md",
+    "template": "../UX-FIND.sessions.template.json",
+    "kitStatus": "COMPLETE_EXISTING_OPERATIONAL_KIT",
+    "technicalPreparationStatus": "C05_AND_ACTUAL_CANDIDATE_BINDING_PENDING",
+    "C06TechnicalAdaptation": "ALREADY_APPROVED",
+    "missingPreparation": [
+      "C05 zero facts on a readable enumerated projection, not an unavailable source",
+      "Actual evaluation candidate, canonical object IDs, ReadManifest, access and source/purpose bindings",
+      "Ownership stimulus and screen-to-implementation association from the actual evaluation candidate; live environment and task executability"
+    ],
+    "noNewKitRequired": true,
+    "additionalExternalApprovalGate": false,
+    "limit": "The existing five real sessions remain the only external evidence gate. A CI corpus receipt is technical preparation for its own manifest; it does not automatically bind a later human environment."
+  },
+  "wholeCheckoutProtocol": {
+    "reference": "performance-protocol.json",
+    "id": "AT2-PERF-ORCHESTRA-CHECKOUT-v1",
+    "unchanged": true,
+    "officialRepeats": 3,
+    "samplesPerOperationPerRepeat": 34,
+    "operations": 3,
+    "totalSamplesPerOperation": 102,
+    "totalSamplesAcrossAllOperationsAndRepeats": 306,
+    "fixedBudgetsMs": {
+      "indexedFirstUsefulMap": 2000,
+      "localSelection": 100,
+      "cachedScope": 500
+    },
+    "deadlinePerRepeatMinutes": 25,
+    "jobDeadlineMinutes": 45,
+    "retries": 0,
+    "metric": "Conservative useful bitmap receipt bound, distinct from the R8 renderer Paint method",
+    "debugAttemptQualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED"
+  },
+  "historicalCiPlan": "resume-ci-plan.json"
 }

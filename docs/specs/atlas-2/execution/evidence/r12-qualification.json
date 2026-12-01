@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "kind": "source-bound Linux qualification",
+  "round": "R12",
+  "source": "915147eca83465d7168913b249b9e9298235fc9b",
+  "sourceTree": "77a907289aa178c56d5bda48e105766db94467fc",
+  "status": "TECHNICAL_PROFILE_QUALIFIED_WHOLE_INCOMPLETE_DEBUG_REVIEW_BLOCKED",
+  "campaignAcceptance": "NOT_GRANTED",
+  "linuxOnly": true,
+  "localTestsExecuted": false,
+  "technicalProfile": {
+    "status": "QUALIFIED_FOR_PREVIOUSLY_DECLARED_SCOPE",
+    "reuseProof": "r12-source-reuse.json",
+    "priorCriteriaAudit": "criteria-audit-r10.json",
+    "currentCriteriaAudit": "criteria-audit-r12.json",
+    "budgetMeasuredSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+    "visualReviewedSource": "1a19ab489d100e296910e2679aad4929b9de728e",
+    "limits": "Exact reused source scopes preserve their existing evidence and limitations; they do not certify the changed whole-checkout harness or broaden the measured corpus."
+  },
+  "changes": {
+    "R11": "Absolute25-minute native fixture deadline including stdio closure, partial receipt before cleanup, and stop after first failed repeat; three completed repeats remain mandatory.",
+    "R12": "Transparent observation of actual Npm.which and AppProcess.run effects; original arguments, options, outcomes and interruption preserved.",
+    "productRuntimeChanged": false,
+    "wholeCheckoutFixtureRuntimeChanged": true,
+    "workflowChanged": false,
+    "budgetChanged": false,
+    "sampleCountChanged": false
+  },
+  "lanes": {
+    "e2e-types": {
+      "evidence": "r12-e2e-types-results.json",
+      "runId": 46683743087,
+      "jobId": 142771871271,
+      "result": "PASS",
+      "pass": 1,
+      "fail": 0,
+      "filteredOut": 2,
+      "scope": "Complete app E2E TypeScript program; other two wrapper tests filtered."
+    },
+    "whole-checkout": {
+      "evidence": "r12-whole-checkout-results.json",
+      "runId": 46684565340,
+      "runAttempt": 1,
+      "jobId": 142774864251,
+      "workflowResult": "FAILURE",
+      "qualification": "INCOMPLETE",
+      "cause": "UNKNOWN",
+      "artifacts": 0,
+      "samplesRecovered": 0,
+      "qualifiedRepetitions": 0
+    }
+  },
+  "runnerDiagnostic": {
+    "evidence": "r12-runner-debug-results.json",
+    "runId": 46684565340,
+    "runAttempt": 2,
+    "jobId": 142783736996,
+    "status": "REVIEW_BLOCKED_ARCHIVE_NOT_ACCESSIBLE",
+    "enableDebugLogging": true,
+    "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+    "classification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+    "sameSourceAndRequest": true,
+    "route": "GitHub official browser UI; checked Enable debug logging before re-running the original job.",
+    "sourceReview": "r12-runner-shutdown-primary-review.json",
+    "jobStatus": "in_progress",
+    "jobConclusion": null,
+    "testStepConclusion": "failure",
+    "artifacts": 0,
+    "archiveFile": "logs_126263201817.zip",
+    "archiveContentsInspected": false,
+    "rootCause": "UNKNOWN",
+    "independentReview": "r12-runner-debug-independent-review.json"
+  },
+  "newObservation": "R12attempt1 completed actual package resolution successfully; index-process-start is the last observer entry before SIGTERM143 and runner shutdown. No process-complete or OS child/PID proof was recovered.",
+  "independentReviews": [
+    "r11-whole-ci-independent-review.json",
+    "r12-index-observability-independent-review.json",
+    "r12-whole-independent-log-review.json",
+    "r12-source-reuse.json"
+  ],
+  "wholeCheckoutProtocol": {
+    "repetitionsRequired": 3,
+    "samplesPerOperationPerRepeat": 34,
+    "operations": 3,
+    "samplesRequired": 306,
+    "cacheWarmups": 4,
+    "selectionWarmups": 6,
+    "workers": 1,
+    "retries": 0,
+    "repeatLifecycleMinutes": 25,
+    "jobMinutes": 45,
+    "budgetsMs": {
+      "opening": 2000,
+      "selection": 100,
+      "cachedScope": 500
+    },
+    "certificate": "NOT_GRANTED",
+    "measuredP95": null
+  },
+  "humanEvidence": {
+    "protocol": "../UX-FIND.md",
+    "completedSessions": 0,
+    "requiredSessions": 5,
+    "tasksPerSession": 2,
+    "minimumSuccessfulPeoplePerTask": 4,
+    "deadlinePerTaskSeconds": 240,
+    "hintsPermitted": false,
+    "status": "NOT_COLLECTED",
+    "technicalPrerequisite": "Actual candidate/corpus/manifest/C01-C06 bindings and observed C05 zero-fact condition are still missing. Existing moderator kit is ready; no additional kit or approval gate was created."
+  },
+  "nativePreparationReceiptRecovered": false,
+  "C05ZeroFacts": null,
+  "nativeStorePreservation": "NOT_OBSERVED",
+  "publication": {
+    "branch": "atlas-foundation",
+    "pr": 1784,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "deployed": false
+  },
+  "recordedAt": "2026-12-01T16:31:57.701Z",
+  "nextRequiredInput": {
+    "kind": "ATTACH_ALREADY_DOWNLOADED_ARCHIVE",
+    "fileName": "logs_126263201817.zip",
+    "purpose": "Read the runner and worker diagnostic logs, bind archive bytes and hash, and identify any evidenced shutdown cause before deciding a further code change or CI attempt.",
+    "permissionRequested": false,
+    "reason": "Connected browser saved the file on the user's computer; that file is not readable in the current executor and no other permitted host file-read capability is available."
+  }
+}

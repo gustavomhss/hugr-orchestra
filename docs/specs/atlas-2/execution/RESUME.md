@@ -5,9 +5,13 @@
 A autorização explícita do usuário (**“autorizo sim”**) foi aplicada. A continuação
 está publicada na [PR #1784](https://github.com/gustavomhss/hugr-orchestra/pull/1784),
 em `atlas-foundation`, preservando os avanços concorrentes. A fonte atual de
-produto/teste é `1a19ab489d100e296910e2679aad4929b9de728e` (árvore `ee4a080d79559e67e0fca63d178681176e4657e5`).
+produto/teste é `915147eca83465d7168913b249b9e9298235fc9b` (árvore `77a907289aa178c56d5bda48e105766db94467fc`).
 Os commits posteriores que apenas registram evidências não alteram esses bytes.
-A qualificação técnica do perfil declarado foi concluída. A campanha continua **IN_PROGRESS**, sem aceite global.
+A qualificação técnica do perfil declarado permanece válida por identidade das fontes.
+R11/R12 alteram somente o harness do experimento com checkout completo. A campanha
+continua **IN_PROGRESS**, sem aceite global. A análise do diagnóstico de runner da
+tentativa 2 de R12 está bloqueada pelo acesso ao ZIP já baixado; o job ainda consta
+em andamento na última observação registrada e não certifica desempenho.
 
 ### O que foi implementado
 
@@ -39,18 +43,74 @@ salva de consulta usa seu próprio envelope persistido; são comportamentos dist
 | Schema / Core histórico | **7 testes / 22 assertions** no Schema e **31 testes / 234 assertions** no Core. Own usa materialização e admissão SQLite reais; memória usa escritores/preparação nativos e recibo de entrega controlado. |
 | Server | **11 testes PASS** na fronteira de workspace. O caso HTTP de impacto prova recusa de revisão vazia; a entrega histórica positiva é provada no Core, sem atribuí-la a esse caso HTTP. |
 | Consumidores R6 | **4 testes / 36 assertions** de memória e **5 testes / 24 assertions** de associação, incluindo links ausentes, ciclos e troca indevida de lado. |
-| Tipos do produto R8 | **3/3 PASS**: App/Lean, Schema/Core/Client/Server/App/SessionUI/UI e E2E. Código do produto idêntico na R10. |
-| Tipos E2E R10 | **PASS** no programa E2E completo da fonte R10. |
-| Visual R10 | **7/7 PASS**, 275 hashes de PNG conferidos, 36 imagens inspecionadas nesta rodada; seis variantes de largura/tema. |
+| Tipos do produto R8 | **3/3 PASS**: App/Lean, Schema/Core/Client/Server/App/SessionUI/UI e E2E. Escopos de produto idênticos na R12, com prova de reutilização explícita. |
+| Tipos E2E R12 | **1 PASS / 0 FAIL**, programa E2E completo da fonte R12, run `46683743087` / job `142771871271`. Outros dois wrappers filtrados; seus escopos de produto conservam a prova R8. |
+| Visual R10 | **7/7 PASS**, 275 hashes de PNG conferidos, 36 imagens inspecionadas em R10; seis variantes de largura/tema. |
 | Desempenho R8 | **100 amostras aprovadas**: p95 de **1.396,609 ms / 32,785 ms / 34,170 ms**, limites fixos de **2.000/100/500 ms**. |
 
 O desempenho usa **137 fontes reais, 163 objetos e 1.019 relações**, Chromium 147,
 1440×900, tema claro, movimento reduzido e Xeon 6975P-C com quatro CPUs. Todos os
-137 arquivos foram novamente conferidos, por tamanho, SHA-256 e blob Git, na R10;
+137 arquivos foram novamente conferidos, por tamanho, SHA-256 e blob Git, nas fontes
+R8/R10/R11/R12: 548 comparações de arquivos, sem divergência;
 o método, fixture e código medido são idênticos. O recibo conserva as 100 amostras
 e 200 Paints. A seleção do primeiro Paint completo não pode ser reexecutada
 independentemente a partir apenas do subconjunto retido. O resultado não certifica
 o experimento separado sobre o checkout completo.
+
+### Continuação do checkout completo em R11/R12
+
+R11 acrescentou retenção de recibo parcial antes da limpeza e controle do ciclo de
+vida do harness dentro do limite já fixado. Seus tipos passaram, mas o ensaio
+terminou com shutdown do runner após `indexing-start`, sem artefatos recuperados.
+R12 acrescentou observação ao redor das chamadas reais de resolução do pacote e
+do serviço de processos; não mudou produto, indexador, corpus ou método medido.
+
+A **tentativa 1 de R12** (`46684565340`, job `142774864251`) terminou com
+SIGTERM/143 e shutdown do runner. O pacote foi resolvido com sucesso; o último
+marcador foi `index-process-start`. Esse marcador demonstra entrada no efeito
+real de `AppProcess.run`, sem provar criação do processo no sistema operacional,
+PID, saída ou conclusão do índice. Permanecem **INCOMPLETE / causa UNKNOWN**,
+**zero artefatos, zero amostras recuperadas e zero repetições qualificadas**.
+Não foi recuperada a preparação de C01–C06/C05 nem a prova de preservação do store.
+
+A **tentativa 2 de R12** usa o mesmo snapshot
+`8def97f5695c8a874406aa2174d51b13e6be1cc8`, pedido e workflow, com **Enable debug
+logging** ativado na UI do GitHub. Na consulta de **1 de dezembro, 13:31:57 BRT**
+(`2026-12-01T16:31:57.701Z`), o job `142783736996` ainda estava **IN_PROGRESS**
+em **Complete job**. O passo **Run tests** havia falhado às `16:13:33Z`, e o upload
+de evidências Playwright foi ignorado; a API informou zero artefatos.
+
+O trecho do log exibido no navegador mostra resolução do pacote concluída com
+sucesso em 2.462 ms, seguida de `index-process-start` às `16:11:59.810Z` e
+SIGTERM/143. Nenhum recibo final do processo foi recuperado. Esse trecho não
+constitui leitura do log de debug completo nem identifica a causa do shutdown.
+
+A UI informou conclusão do upload dos diagnósticos de worker/runner, e o download
+**`logs_126263201817.zip`** foi concluído na pasta **Downloads do navegador do
+usuário**. O arquivo não está acessível ao executor Linux por uma ferramenta
+permitida; **seu conteúdo e seu hash ainda não foram inspecionados**. O bloqueio
+atual é **REVIEW_BLOCKED_ARCHIVE_NOT_ACCESSIBLE**. O próximo passo é anexar esse
+arquivo já baixado à sessão e inspecioná-lo **antes de qualquer nova execução de CI**.
+Trata-se do insumo de evidência que falta, sem novo pedido de autorização.
+
+O resultado continua **NOT_CERTIFIED / causa UNKNOWN**, com qualificação
+**DIAGNOSTIC_ONLY_NOT_CERTIFIED**. O passo de testes falho não foi confundido com
+um estado terminal do job; timing de debug não aprova o orçamento.
+[Execução do diagnóstico](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2)
+e [recibo próprio](evidence/r12-runner-debug-results.json).
+
+O protocolo original permanece **três repetições × 34 amostras por operação × três
+operações**: 102 amostras por operação e 306 no total. Corpus completo, limites
+2.000/100/500 ms, execução serial, zero retries e deadlines de 25 min por repetição
+/ 45 min por job não mudaram. O experimento mede o limite conservador de obtenção
+do bitmap útil; continua separado do método Paint aprovado no corpus R8.
+
+O kit humano existente, [UX-FIND.md](UX-FIND.md) e
+[UX-FIND.sessions.template.json](UX-FIND.sessions.template.json), já contém roteiro,
+gabarito, ordem e formulários completos. Faltam C05 sobre projeção enumerada e o
+vínculo ao candidato, catálogo, fontes, estímulo de ownership e ambiente reais.
+C06 já foi adaptado tecnicamente. Não há novo kit nem aprovação externa adicional;
+continuam faltando as cinco sessões reais, com `sessions: []` até a coleta.
 
 ### Falhas preservadas e limites de aceite
 
@@ -68,21 +128,24 @@ o experimento separado sobre o checkout completo.
 - **R9 visual:** os sete testes passaram e 52 imagens foram vistas; seis capturas
   da associação deixavam os rótulos acima do recorte. R10 acrescenta 18 imagens
   com tipo, identidade e ação visíveis, preservando as 257 capturas anteriores.
-- **Checkout completo:** R2 e C22 terminaram com SIGTERM/143; R4 terminou cancelado.
-  Nenhuma tentativa produziu o conjunto recuperável de medições, corpus/C05 e
-  preservação do store. A causa segue **UNKNOWN**. O status é **INCOMPLETE**, não
-  aprovação de performance nem execução ainda ativa.
+- **Checkout completo:** R2, C22, R11 e a tentativa 1 de R12 terminaram com
+  SIGTERM/143; R4 terminou cancelado. Esses resultados continuam **INCOMPLETE**,
+  sem conjunto recuperável de medições, corpus/C05 e preservação do store; causa
+  **UNKNOWN**. A tentativa 2 mantém resultado de testes falho, job ainda em andamento
+  na última consulta e análise bloqueada pelo ZIP já baixado, ainda não inspecionado.
 - **UX-FIND:** **zero sessões humanas**. Permanecem cinco pessoas e duas tarefas,
   com ao menos 4/5 sucessos por tarefa em até 240 s sem orientação. O requisito
   técnico de corpus/C05 também continua aberto.
 
-A [auditoria atual](evidence/criteria-audit-r10.json) relaciona os gates e as doze
-jornadas às fontes. Os registros [R5](evidence/r5-qualification.json),
+A [auditoria atual R12](evidence/criteria-audit-r12.json) retém as decisões dos sete
+gates e das doze jornadas da [auditoria histórica R10](evidence/criteria-audit-r10.json),
+com identidade das fontes e os limites de cada prova. Os registros [R5](evidence/r5-qualification.json),
 [R6](evidence/r6-qualification.json), [R7](evidence/r7-qualification.json),
-[R8](evidence/r8-qualification.json), [R9](evidence/r9-qualification.json)
-e [R10](evidence/r10-qualification.json)
-preservam os resultados, pedidos e snapshots; R1–R4 continuam históricos.
-A [prova de reutilização](evidence/r10-source-reuse.json) limita cada evidência aos
+[R8](evidence/r8-qualification.json), [R9](evidence/r9-qualification.json),
+[R10](evidence/r10-qualification.json), [R11](evidence/r11-qualification.json)
+e [R12](evidence/r12-qualification.json) preservam os resultados, pedidos e snapshots;
+R1–R4 continuam históricos.
+A [prova de reutilização R12](evidence/r12-source-reuse.json) limita cada evidência aos
 bytes efetivamente conferidos. “Zero erros” significa zero erros **inesperados**;
 o conflito de rename intencional permanece registrado.
 

@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-contracted-criteria-delta-audit-through-r12",
+  "recordedAt": "2026-12-01T16:13:18.950023+00:00",
+  "reviewer": "/root/ux_ready_review",
+  "source": "915147eca83465d7168913b249b9e9298235fc9b",
+  "sourceTree": "77a907289aa178c56d5bda48e105766db94467fc",
+  "productSource": "915147eca83465d7168913b249b9e9298235fc9b",
+  "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+  "status": "DECLARED_TECHNICAL_PROFILE_RETAINED_R12_E2E_TYPES_PASS_WHOLE_DEBUG_ARCHIVE_REVIEW_BLOCKED",
+  "campaignAcceptance": "NOT_GRANTED",
+  "scope": "Focused continuation of the complete R10 audit. R11/R12 change only the separate whole-checkout harness, preserving native/product/visual/declared-budget scopes by exact Git identities and corpus hashes. R12 E2E types passed on their own snapshot. Ordinary whole-checkout attempt1 is incomplete. Same-snapshot debug attempt2 has a failed test step while the job remains in_progress/Complete job at the recorded observation; analysis is blocked on the already-downloaded archive, whose contents/hash have not been inspected. No human or whole-checkout acceptance is granted.",
+  "historicalAudit": {
+    "path": "criteria-audit-r10.json",
+    "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+    "sha256": "99ea94706ca08dd2633533abf9fc5efd81ddd9698d9a04b4c9bc63ebb14a3016",
+    "gitBlob": "e45ea5e81be7befeb6a65b339d9a41c9784b5430",
+    "unchanged": true,
+    "retained": "All contract expectations, original evidence IDs, implementation limits, persistence distinctions, 7 gate assessments and 12 journey assessments remain in the full historical audit; this delta does not reclassify its earlier failures."
+  },
+  "contractIdentity": {
+    "contractRevision": "AT2-R1",
+    "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+    "candidateSource": "915147eca83465d7168913b249b9e9298235fc9b",
+    "unchanged": true,
+    "files": [
+      {
+        "path": "docs/specs/atlas-2/PLAN.md",
+        "contractBlob": "5470bcd32a74eed90abaa6b30afe78d309c3660e",
+        "candidateBlob": "5470bcd32a74eed90abaa6b30afe78d309c3660e"
+      },
+      {
+        "path": "docs/specs/atlas-2/CONTRACTS.md",
+        "contractBlob": "abebfeacf93d7b2dcf3a740a46156ad7be1b9f2a",
+        "candidateBlob": "abebfeacf93d7b2dcf3a740a46156ad7be1b9f2a"
+      },
+      {
+        "path": "docs/specs/atlas-2/acceptance.json",
+        "contractBlob": "c0a1e5da697f27c592754daa49d5f64cb7f3060c",
+        "candidateBlob": "c0a1e5da697f27c592754daa49d5f64cb7f3060c"
+      },
+      {
+        "path": "docs/specs/atlas-2/README.md",
+        "contractBlob": "a8424036d91f45faa8468ea481264420bc69403a",
+        "candidateBlob": "a8424036d91f45faa8468ea481264420bc69403a"
+      },
+      {
+        "path": "docs/specs/atlas-2/REVIEW.md",
+        "contractBlob": "9b2f9204ca88c8f135ddabaff6b182a0de2396d8",
+        "candidateBlob": "9b2f9204ca88c8f135ddabaff6b182a0de2396d8"
+      }
+    ]
+  },
+  "acceptedBaseIdentity": {
+    "commit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+    "unchanged": true,
+    "files": [
+      {
+        "path": "docs/specs/atlas-2/execution/BASE.md",
+        "acceptedBlob": "151ddbaeba81c4b43f937c68fa303e920e1cce48",
+        "candidateBlob": "151ddbaeba81c4b43f937c68fa303e920e1cce48"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/base-status.json",
+        "acceptedBlob": "9393838032a34aab135d05a24ec96581009bbd6d",
+        "candidateBlob": "9393838032a34aab135d05a24ec96581009bbd6d"
+      }
+    ]
+  },
+  "sourceReuse": {
+    "record": "r12-source-reuse.json",
+    "sha256": "6eea5b440cca66d54ab63077edcfb37ea05f02262adcbec89c82a43306744e1d",
+    "exactScopes": 18,
+    "budgetSourceFiles": 137,
+    "budgetSourceBytes": 1179102,
+    "versionFileComparisons": 548,
+    "allSizesSha256AndGitBlobsEqual": true,
+    "visualTreeIdenticalToR10": true,
+    "sourceDelta": {
+      "from": "bc8f361ff1af218f14afd7a15706f29bd085aa8c",
+      "to": "915147eca83465d7168913b249b9e9298235fc9b",
+      "changedFiles": [
+        {
+          "status": "A",
+          "path": "docs/specs/atlas-2/execution/evidence/r11-e2e-types-results.json"
+        },
+        {
+          "status": "A",
+          "path": "docs/specs/atlas-2/execution/evidence/r11-index-observation-boundaries.json"
+        },
+        {
+          "status": "A",
+          "path": "docs/specs/atlas-2/execution/evidence/r11-prior-run-log-recovery.json"
+        },
+        {
+          "status": "A",
+          "path": "docs/specs/atlas-2/execution/evidence/r11-qualification.json"
+        },
+        {
+          "status": "A",
+          "path": "docs/specs/atlas-2/execution/evidence/r11-source-reuse.json"
+        },
+        {
+          "status": "A",
+          "path": "docs/specs/atlas-2/execution/evidence/r11-whole-checkout-results.json"
+        },
+        {
+          "status": "A",
+          "path": "docs/specs/atlas-2/execution/evidence/r11-whole-ci-independent-review.json"
+        },
+        {
+          "status": "A",
+          "path": "docs/specs/atlas-2/execution/evidence/r11-whole-independent-log-review.json"
+        },
+        {
+          "status": "A",
+          "path": "docs/specs/atlas-2/execution/evidence/r12-index-observability-independent-review.json"
+        },
+        {
+          "status": "A",
+          "path": "docs/specs/atlas-2/execution/evidence/r12-index-observability-plan.json"
+        },
+        {
+          "status": "M",
+          "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts"
+        }
+      ],
+      "changedNonDocumentationPaths": [
+        "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts"
+      ],
+      "productRuntimeChanged": false,
+      "wholeCheckoutFixtureRuntimeChanged": true,
+      "description": "The only code delta adds observation around the existing native index package resolution and process service calls. It forwards their actual Effects and values; progress failures are ignored separately. No native/product module, benchmark sample loop, corpus, metric, budget, repeat count, workflow, deadline, retry or guard is changed."
+    }
+  },
+  "gates": [
+    {
+      "id": "AT2-G01",
+      "status": "PASS_CONTRACTED_PROFILE",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "disposition": "Retain the exact R10 assessment and all of its source/profile limits; no R12 reexecution is implied."
+    },
+    {
+      "id": "AT2-G02",
+      "status": "PASS_INITIAL_CONTRACTED_FIXTURES",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "disposition": "Retain the exact R10 assessment and all of its source/profile limits; no R12 reexecution is implied."
+    },
+    {
+      "id": "AT2-G03",
+      "status": "PASS_INITIAL_CONTRACTED_FIXTURES",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "disposition": "Retain the exact R10 assessment and all of its source/profile limits; no R12 reexecution is implied."
+    },
+    {
+      "id": "AT2-G04",
+      "status": "PASS_COMPOSED_CONTRACTED_PROFILE",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "disposition": "Retain the exact R10 assessment and all of its source/profile limits; no R12 reexecution is implied."
+    },
+    {
+      "id": "AT2-UX-TARGET",
+      "status": "PASS_COMPOSED_CONTRACTED_PROFILE",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "disposition": "Retain the exact R10 assessment and all of its source/profile limits; no R12 reexecution is implied."
+    },
+    {
+      "id": "AT2-MIG-WRITE",
+      "status": "PASS_DECLARED_REPRESENTATIVE_FORMATS",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "disposition": "Retain the exact R10 assessment and all of its source/profile limits; no R12 reexecution is implied."
+    },
+    {
+      "id": "AT2-UX-FIND",
+      "status": "EXTERNAL_PENDING_FIVE_REAL_SESSIONS",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "disposition": "Retain the exact R10 assessment and all of its source/profile limits; no R12 reexecution is implied."
+    }
+  ],
+  "journeys": [
+    {
+      "number": 1,
+      "journey": "Encontrar uma unidade e aprofundar",
+      "status": "RETAINED_TECHNICAL_EVIDENCE_FINAL_CONSUMER_QUALIFIED",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "currentConsumerQualification": "R10_VISUAL_AUTOMATION_AND_REQUESTED_IMAGE_SCOPE_RETAINED_WITH_R12_SEPARATE_E2E_TYPES",
+      "remainingGapOrLimit": "R5 native exploration/ownership/read capture passed while its six synthetic variants failed later at the impact filter; that failure remains. R10 completes all seven native/synthetic visual cases on the unchanged product and qualifies the requested image-review scope. R10 qualifies the unchanged consumer through full visual automation and the requested image scope; native, host and persistence proofs retain their own executed sources and limitations."
+    },
+    {
+      "number": 2,
+      "journey": "Entender ownership",
+      "status": "RETAINED_TECHNICAL_EVIDENCE_FINAL_CONSUMER_QUALIFIED",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "currentConsumerQualification": "R10_VISUAL_AUTOMATION_AND_REQUESTED_IMAGE_SCOPE_RETAINED_WITH_R12_SEPARATE_E2E_TYPES",
+      "remainingGapOrLimit": "R5 repeats real Own publication/admission and frozen historical orientation. Pack state, materialization, delivery and execution remain distinct. R10 qualifies the unchanged consumer through full visual automation and the requested image scope; native, host and persistence proofs retain their own executed sources and limitations."
+    },
+    {
+      "number": 3,
+      "journey": "Investigar impacto de um objeto",
+      "status": "RETAINED_TECHNICAL_EVIDENCE_FINAL_CONSUMER_QUALIFIED",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "currentConsumerQualification": "R10_VISUAL_AUTOMATION_AND_REQUESTED_IMAGE_SCOPE_RETAINED_WITH_R12_SEPARATE_E2E_TYPES",
+      "remainingGapOrLimit": "All four backend layers have captured version-specific source evidence. R5/R8 synthetic failures and the R9 framing gap remain historical; R10 7/7 automation and all 18 supplementary label images close final consumer qualification for the requested scope. R10 qualifies the unchanged consumer through full visual automation and the requested image scope; native, host and persistence proofs retain their own executed sources and limitations."
+    },
+    {
+      "number": 4,
+      "journey": "Comparar uma mudança",
+      "status": "RETAINED_TECHNICAL_EVIDENCE_FINAL_CONSUMER_QUALIFIED",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "currentConsumerQualification": "R10_VISUAL_AUTOMATION_AND_REQUESTED_IMAGE_SCOPE_RETAINED_WITH_R12_SEPARATE_E2E_TYPES",
+      "remainingGapOrLimit": "Historical side-local witnesses and delivered-context correlation pass; R6 intent association is explicit. Comparison stays in-session and supports JSON export; a persistent comparison save/reopen UI is not claimed. R10 qualifies the unchanged consumer through full visual automation and the requested image scope; native, host and persistence proofs retain their own executed sources and limitations."
+    },
+    {
+      "number": 5,
+      "journey": "Consultar uma regra",
+      "status": "RETAINED_TECHNICAL_EVIDENCE_FINAL_CONSUMER_QUALIFIED",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "currentConsumerQualification": "R10_VISUAL_AUTOMATION_AND_REQUESTED_IMAGE_SCOPE_RETAINED_WITH_R12_SEPARATE_E2E_TYPES",
+      "remainingGapOrLimit": "Native facts/authority and retained C21 query projection compose with prior query consumers. HTTP routing tests do not prove uncontrolled live-model plan generation. R10 qualifies the unchanged consumer through full visual automation and the requested image scope; native, host and persistence proofs retain their own executed sources and limitations."
+    },
+    {
+      "number": 6,
+      "journey": "Verificar uma afirmação",
+      "status": "RETAINED_TECHNICAL_EVIDENCE_FINAL_CONSUMER_QUALIFIED",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "currentConsumerQualification": "R10_VISUAL_AUTOMATION_AND_REQUESTED_IMAGE_SCOPE_RETAINED_WITH_R12_SEPARATE_E2E_TYPES",
+      "remainingGapOrLimit": "Native suite/generated boundary repeat the configured scope; retained C21 three-verdict proof remains applicable. Unsupported root verification stays explicitly refused. R10 qualifies the unchanged consumer through full visual automation and the requested image scope; native, host and persistence proofs retain their own executed sources and limitations."
+    },
+    {
+      "number": 7,
+      "journey": "Revisar e ratificar",
+      "status": "RETAINED_TECHNICAL_EVIDENCE_FINAL_CONSUMER_QUALIFIED",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "currentConsumerQualification": "R10_VISUAL_AUTOMATION_AND_REQUESTED_IMAGE_SCOPE_RETAINED_WITH_R12_SEPARATE_E2E_TYPES",
+      "remainingGapOrLimit": "Native authority and decision preconditions remain source-bound; R5 repeats storage and migration preservation. Synthetic UI outcomes do not confer ratification authority. R10 qualifies the unchanged consumer through full visual automation and the requested image scope; native, host and persistence proofs retain their own executed sources and limitations."
+    },
+    {
+      "number": 8,
+      "journey": "Partir de uma tela",
+      "status": "RETAINED_TECHNICAL_EVIDENCE_FINAL_CONSUMER_QUALIFIED_HUMAN_FINDING_EXTERNAL",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "currentConsumerQualification": "R10_VISUAL_AUTOMATION_AND_REQUESTED_IMAGE_SCOPE_RETAINED_WITH_R12_SEPARATE_E2E_TYPES",
+      "remainingGapOrLimit": "R5 repeats captured screen source/map binding and storage checks. Human screen finding remains zero of five sessions, independent of technical UI review. R10 qualifies the unchanged consumer through full visual automation and the requested image scope; native, host and persistence proofs retain their own executed sources and limitations."
+    },
+    {
+      "number": 9,
+      "journey": "Seguir um fluxo",
+      "status": "RETAINED_TECHNICAL_EVIDENCE_FINAL_CONSUMER_QUALIFIED",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "currentConsumerQualification": "R10_VISUAL_AUTOMATION_AND_REQUESTED_IMAGE_SCOPE_RETAINED_WITH_R12_SEPARATE_E2E_TYPES",
+      "remainingGapOrLimit": "R5 reopens saved flow references with envelope and recorded-execution checks. Explanatory animation is not observed execution. R10 qualifies the unchanged consumer through full visual automation and the requested image scope; native, host and persistence proofs retain their own executed sources and limitations."
+    },
+    {
+      "number": 10,
+      "journey": "Comparar código e proposta",
+      "status": "RETAINED_TECHNICAL_EVIDENCE_FINAL_CONSUMER_QUALIFIED",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "currentConsumerQualification": "R10_VISUAL_AUTOMATION_AND_REQUESTED_IMAGE_SCOPE_RETAINED_WITH_R12_SEPARATE_E2E_TYPES",
+      "remainingGapOrLimit": "R5 repeats proposal persistence and accepted-mapping validation. Saved proposal documents/mappings are distinct from revision comparison save/reopen. R10 qualifies the unchanged consumer through full visual automation and the requested image scope; native, host and persistence proofs retain their own executed sources and limitations."
+    },
+    {
+      "number": 11,
+      "journey": "Entregar e retomar contexto",
+      "status": "RETAINED_TECHNICAL_EVIDENCE_FINAL_CONSUMER_QUALIFIED_BY_COMPOSITION",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "currentConsumerQualification": "R10_VISUAL_AUTOMATION_AND_REQUESTED_IMAGE_SCOPE_RETAINED_WITH_R12_SEPARATE_E2E_TYPES",
+      "remainingGapOrLimit": "R5 real Own producer→SQLite admission→history correlation passes. R6 Memory producer/preparation is real but its historical delivered receipt is controlled; legacy-origin limitations remain explicit. R10 qualifies the unchanged consumer through full visual automation and the requested image scope; native, host and persistence proofs retain their own executed sources and limitations."
+    },
+    {
+      "number": 12,
+      "journey": "Retomar investigação salva",
+      "status": "RETAINED_TECHNICAL_EVIDENCE_FINAL_CONSUMER_QUALIFIED",
+      "assessmentSource": "criteria-audit-r10.json",
+      "scopeReuse": "r12-source-reuse.json",
+      "currentConsumerQualification": "R10_VISUAL_AUTOMATION_AND_REQUESTED_IMAGE_SCOPE_RETAINED_WITH_R12_SEPARATE_E2E_TYPES",
+      "remainingGapOrLimit": "R5 repeats immutable object, expectedRevision concurrency, access and source compatibility. Saved queries preserve question/operation/manifest/result/refs/limits; reexecution creates another linked record. R10 qualifies the unchanged consumer through full visual automation and the requested image scope; native, host and persistence proofs retain their own executed sources and limitations."
+    }
+  ],
+  "currentE2ETypes": {
+    "record": "r12-e2e-types-results.json",
+    "source": "915147eca83465d7168913b249b9e9298235fc9b",
+    "snapshot": "deb0204675d5f604daa07a669ef42e798f2eb73c",
+    "runId": 46683743087,
+    "jobId": 142771871271,
+    "status": "PASS",
+    "passed": 1,
+    "failed": 0,
+    "filteredOut": 2,
+    "scope": "Complete App E2E TypeScript program; actually executed on R12, not inherited",
+    "productionTypeProof": "r8-types-results.json, retained only for unchanged production/App/Lean/combined scopes"
+  },
+  "visual": {
+    "record": "r10-visual-review.json",
+    "executedSource": "1a19ab489d100e296910e2679aad4929b9de728e",
+    "status": "PASS_FOR_REQUESTED_SCOPE_RETAINED",
+    "automationPassed": 7,
+    "automationFailed": 0,
+    "pngHashesChecked": 275,
+    "imagesActuallyViewedInR10": 36,
+    "priorReviewedImagesReusedByExactHash": 34,
+    "newR12VisualExecution": false,
+    "limits": "The R10 requested historical-impact/C23 image-review scope is retained. No new image inspection or manual review of all275 images is claimed."
+  },
+  "performance": {
+    "record": "r8-budgets-review.json",
+    "executedSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+    "runId": 46609174897,
+    "status": "PASS_DECLARED_PROFILE_RETAINED",
+    "samples": {
+      "initial": 20,
+      "selection": 40,
+      "cachedScope": 40
+    },
+    "p95Ms": {
+      "initial": 1396.6090000000233,
+      "selection": 32.785,
+      "cachedScope": 34.17
+    },
+    "fixedBudgetsMs": {
+      "initial": 2000,
+      "selection": 100,
+      "cachedScope": 500
+    },
+    "sourceFiles": 137,
+    "limits": "All original source/profile and earliest-Paint replay limits remain. This is not the whole-checkout bitmap-upper-bound experiment."
+  },
+  "wholeCheckout": {
+    "qualification": "INCOMPLETE",
+    "cause": "UNKNOWN",
+    "ordinaryAttempt": {
+      "round": "R12",
+      "source": "915147eca83465d7168913b249b9e9298235fc9b",
+      "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+      "runId": 46684565340,
+      "attempt": 1,
+      "jobId": 142774864251,
+      "status": "INCOMPLETE",
+      "conclusion": "failure",
+      "cause": "UNKNOWN",
+      "artifacts": 0,
+      "samplesRecovered": 0,
+      "qualifiedRepetitions": 0,
+      "lastObservedPhase": "index-process-start",
+      "packageResolution": "SUCCESS_BINARY_RESOLVED",
+      "osChildSpawnVerified": false,
+      "findabilityCorpusObservationRecovered": false,
+      "C05ZeroFacts": "NOT_VERIFIABLE",
+      "nativeStorePreservation": "NOT_VERIFIABLE",
+      "evidence": "r12-whole-checkout-results.json",
+      "independentReview": "r12-whole-independent-log-review.json",
+      "limit": "Entry to the real AppProcess.run observer is observed; OS child creation/PID, process completion, index completion and shutdown initiator are not established."
+    },
+    "previousAttempt": {
+      "round": "R11",
+      "source": "bc8f361ff1af218f14afd7a15706f29bd085aa8c",
+      "snapshot": "6c8b897fd10c6ee134dc8ead4f1498f926be346f",
+      "runId": 46678755959,
+      "attempt": 1,
+      "jobId": 142753893487,
+      "status": "INCOMPLETE",
+      "conclusion": "failure",
+      "cause": "UNKNOWN",
+      "artifacts": 0,
+      "samplesRecovered": 0,
+      "qualifiedRepetitions": 0,
+      "lastObservedPhase": "indexing-start",
+      "findabilityCorpusObservationRecovered": false,
+      "evidence": "r11-whole-checkout-results.json"
+    },
+    "olderReceipts": [
+      "r2-native-host-results.json",
+      "c22-whole-checkout-results.json",
+      "r4-whole-checkout-results.json"
+    ],
+    "samplesRecovered": 0,
+    "qualifiedRepetitions": 0,
+    "C05ZeroFacts": "NOT_VERIFIABLE",
+    "protocol": {
+      "reference": "performance-protocol.json",
+      "id": "AT2-PERF-ORCHESTRA-CHECKOUT-v1",
+      "unchanged": true,
+      "officialRepeats": 3,
+      "samplesPerOperationPerRepeat": 34,
+      "operations": 3,
+      "totalSamplesPerOperation": 102,
+      "totalSamplesAcrossAllOperationsAndRepeats": 306,
+      "fixedBudgetsMs": {
+        "indexedFirstUsefulMap": 2000,
+        "localSelection": 100,
+        "cachedScope": 500
+      },
+      "deadlinePerRepeatMinutes": 25,
+      "jobDeadlineMinutes": 45,
+      "retries": 0,
+      "metric": "Conservative useful bitmap receipt bound, distinct from the R8 renderer Paint method",
+      "debugAttemptQualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED"
+    },
+    "activeDiagnostic": {
+      "kind": "RUNNER_DEBUG_DIAGNOSTIC",
+      "status": "REVIEW_BLOCKED_ARCHIVE_NOT_ACCESSIBLE",
+      "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+      "source": "915147eca83465d7168913b249b9e9298235fc9b",
+      "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+      "runId": 46684565340,
+      "attempt": 2,
+      "jobId": 142783736996,
+      "originalAttempt": 1,
+      "originalJobId": 142774864251,
+      "enableDebugLogging": true,
+      "route": "GitHub browser UI: Re-run this job; Enable debug logging checked",
+      "sourceChange": false,
+      "requestChange": false,
+      "workflowChange": false,
+      "budgetChange": false,
+      "result": "NOT_CERTIFIED",
+      "evidence": "r12-runner-debug-results.json",
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2",
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/job/142783736996",
+      "limit": "As of the explicit provider observation, the test step failed but the job remained in_progress in Complete job. UI-reported diagnostic upload and browser download do not prove archive contents or hash. Cause remains UNKNOWN; debug execution cannot certify benchmark timings.",
+      "jobStatus": "in_progress",
+      "jobConclusion": null,
+      "jobTerminal": false,
+      "currentJobStep": "Complete job",
+      "lastProviderObservationAt": "2026-12-01T16:31:57.701Z",
+      "testStepConclusion": "failure",
+      "testStepCompletedAt": "2026-12-01T16:13:33Z",
+      "playwrightEvidenceUploadConclusion": "skipped",
+      "artifactApiCount": 0,
+      "cause": "UNKNOWN",
+      "browserLogExcerpt": {
+        "packageResolutionOutcome": "success",
+        "packageResolutionElapsedMs": 2462,
+        "lastObservedPhase": "index-process-start",
+        "indexProcessStartAt": "2026-12-01T16:11:59.810Z",
+        "signal": "SIGTERM",
+        "exitCode": 143,
+        "nativeProcessReceiptRecovered": false,
+        "fullDebugLogRead": false,
+        "scope": "Only the browser-rendered excerpt was inspected; no full debug log or archive content claim."
+      },
+      "runnerDiagnosticUpload": {
+        "reportedCompleteByUI": true,
+        "reportedScope": "Worker and runner diagnostic upload inside Complete job",
+        "archiveContentsVerified": false
+      },
+      "archive": {
+        "fileName": "logs_126263201817.zip",
+        "downloadStatus": "BROWSER_DOWNLOAD_COMPLETE",
+        "location": "User browser Downloads",
+        "accessibleToLinuxExecutor": false,
+        "contentsInspected": false,
+        "sha256": null,
+        "accessLimit": "No accessible permitted host-file read is available. Desktop Commander remains excluded; the archive has not been opened through another route."
+      },
+      "nextAction": "Provide the already-downloaded logs_126263201817.zip archive to this session, then inspect its contents and hash before any further CI rerun. This is a missing evidence input, not a new permission request."
+    }
+  },
+  "humanFinding": {
+    "gate": "AT2-UX-FIND",
+    "status": "PENDING",
+    "plannedParticipants": 5,
+    "recordedParticipants": 0,
+    "tasksPerParticipant": 2,
+    "minimumSuccessesPerTask": 4,
+    "maximumSecondsInclusive": 240,
+    "automationSubstitution": false,
+    "protocol": "../UX-FIND.md",
+    "template": "../UX-FIND.sessions.template.json",
+    "kitStatus": "COMPLETE_EXISTING_OPERATIONAL_KIT",
+    "technicalPreparationStatus": "C05_AND_ACTUAL_CANDIDATE_BINDING_PENDING",
+    "C06TechnicalAdaptation": "ALREADY_APPROVED",
+    "missingPreparation": [
+      "C05 zero facts on a readable enumerated projection, not an unavailable source",
+      "Actual evaluation candidate, canonical object IDs, ReadManifest, access and source/purpose bindings",
+      "Ownership stimulus and screen-to-implementation association from the actual evaluation candidate; live environment and task executability"
+    ],
+    "noNewKitRequired": true,
+    "additionalExternalApprovalGate": false,
+    "limit": "The existing five real sessions remain the only external evidence gate. A CI corpus receipt is technical preparation for its own manifest; it does not automatically bind a later human environment."
+  },
+  "remainingConcreteWork": [
+    {
+      "kind": "DIAGNOSTIC_EVIDENCE_INPUT",
+      "item": "Provide the already-downloaded logs_126263201817.zip archive to this session, then inspect its contents and hash before any further CI rerun. This is a missing evidence input, not a new permission request.",
+      "currentResult": "REVIEW_BLOCKED_ARCHIVE_NOT_ACCESSIBLE",
+      "wholeCheckoutQualification": "INCOMPLETE"
+    },
+    {
+      "kind": "TECHNICAL_PREPARATION_AND_EXTERNAL",
+      "item": "Use the existing complete UX-FIND kit; bind C05/corpus/candidate/stimulus/environment and record exactly the existing five real sessions with two fixed tasks."
+    }
+  ],
+  "qualificationRecord": "r12-qualification.json",
+  "reviewerActions": {
+    "readImmutableSources": true,
+    "readExistingReceipts": true,
+    "localTestsExecuted": false,
+    "ciDispatched": false,
+    "humanSessionsPerformed": false
+  },
+  "limits": [
+    "The last ordinary attempt proves package-resolution completion and entry to the AppProcess.run observer; OS child creation, process exit and shutdown initiator remain unknown.",
+    "A successful debug attempt would still be diagnostic evidence and would not certify benchmark timings.",
+    "No thresholds, corpus, sample counts, repeats, time limits, accepted BASE criteria or human gate were changed."
+  ],
+  "updatedAt": "2026-12-01T16:34:33.309716+00:00",
+  "finalStaticVerificationRecord": "r12-final-static-review.json"
+}

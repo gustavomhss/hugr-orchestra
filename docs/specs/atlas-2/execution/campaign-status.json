@@ -22,28 +22,94 @@
   ],
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
-  "criteriaAudit": "evidence/criteria-audit-r10.json",
-  "currentPublishedCandidate": "1a19ab489d100e296910e2679aad4929b9de728e",
+  "criteriaAudit": "evidence/criteria-audit-r12.json",
+  "currentPublishedCandidate": "915147eca83465d7168913b249b9e9298235fc9b",
   "remainingWork": [
     {
       "kind": "experiment",
       "item": "Whole-checkout performance and technical C05/corpus evidence",
       "status": "INCOMPLETE_CAUSE_UNKNOWN",
-      "evidence": "evidence/r4-whole-checkout-results.json",
-      "samplesRecovered": 0
+      "evidence": "evidence/r12-whole-checkout-results.json",
+      "samplesRecovered": 0,
+      "qualifiedRepetitions": 0,
+      "lastObservedPhase": "index-process-start",
+      "diagnosticEvidence": "evidence/criteria-audit-r12.json",
+      "diagnostic": {
+        "kind": "RUNNER_DEBUG_DIAGNOSTIC",
+        "status": "REVIEW_BLOCKED_ARCHIVE_NOT_ACCESSIBLE",
+        "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+        "source": "915147eca83465d7168913b249b9e9298235fc9b",
+        "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+        "runId": 46684565340,
+        "attempt": 2,
+        "jobId": 142783736996,
+        "originalAttempt": 1,
+        "originalJobId": 142774864251,
+        "enableDebugLogging": true,
+        "route": "GitHub browser UI: Re-run this job; Enable debug logging checked",
+        "sourceChange": false,
+        "requestChange": false,
+        "workflowChange": false,
+        "budgetChange": false,
+        "result": "NOT_CERTIFIED",
+        "evidence": "evidence/r12-runner-debug-results.json",
+        "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2",
+        "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/job/142783736996",
+        "limit": "As of the explicit provider observation, the test step failed but the job remained in_progress in Complete job. UI-reported diagnostic upload and browser download do not prove archive contents or hash. Cause remains UNKNOWN; debug execution cannot certify benchmark timings.",
+        "jobStatus": "in_progress",
+        "jobConclusion": null,
+        "jobTerminal": false,
+        "currentJobStep": "Complete job",
+        "lastProviderObservationAt": "2026-12-01T16:31:57.701Z",
+        "testStepConclusion": "failure",
+        "testStepCompletedAt": "2026-12-01T16:13:33Z",
+        "playwrightEvidenceUploadConclusion": "skipped",
+        "artifactApiCount": 0,
+        "cause": "UNKNOWN",
+        "browserLogExcerpt": {
+          "packageResolutionOutcome": "success",
+          "packageResolutionElapsedMs": 2462,
+          "lastObservedPhase": "index-process-start",
+          "indexProcessStartAt": "2026-12-01T16:11:59.810Z",
+          "signal": "SIGTERM",
+          "exitCode": 143,
+          "nativeProcessReceiptRecovered": false,
+          "fullDebugLogRead": false,
+          "scope": "Only the browser-rendered excerpt was inspected; no full debug log or archive content claim."
+        },
+        "runnerDiagnosticUpload": {
+          "reportedCompleteByUI": true,
+          "reportedScope": "Worker and runner diagnostic upload inside Complete job",
+          "archiveContentsVerified": false
+        },
+        "archive": {
+          "fileName": "logs_126263201817.zip",
+          "downloadStatus": "BROWSER_DOWNLOAD_COMPLETE",
+          "location": "User browser Downloads",
+          "accessibleToLinuxExecutor": false,
+          "contentsInspected": false,
+          "sha256": null,
+          "accessLimit": "No accessible permitted host-file read is available. Desktop Commander remains excluded; the archive has not been opened through another route."
+        },
+        "nextAction": "Provide the already-downloaded logs_126263201817.zip archive to this session, then inspect its contents and hash before any further CI rerun. This is a missing evidence input, not a new permission request."
+      },
+      "nextAction": "Provide the already-downloaded logs_126263201817.zip archive to this session, then inspect its contents and hash before any further CI rerun. This is a missing evidence input, not a new permission request.",
+      "actionableBlock": "ALREADY_DOWNLOADED_DIAGNOSTIC_ARCHIVE_NOT_ACCESSIBLE"
     },
     {
       "kind": "external",
       "item": "AT2-UX-FIND five people/two tasks",
       "status": "ZERO_SESSIONS",
       "completedSessions": 0,
-      "requiredSessions": 5
+      "requiredSessions": 5,
+      "technicalPreparation": "C05 and actual candidate/catalog/stimulus/environment binding remain pending",
+      "operationalKit": "Existing UX-FIND.md and UX-FIND.sessions.template.json are complete; no duplicate kit or extra approval gate"
     }
   ],
-  "candidateKind": "Published product/test source; subsequent evidence-only commits do not change runtime or test bytes.",
-  "currentSourceTree": "ee4a080d79559e67e0fca63d178681176e4657e5",
+  "candidateKind": "Published product/test source including R11/R12 whole-checkout harness-only changes; later evidence-only commits do not change these source bytes.",
+  "currentSourceTree": "77a907289aa178c56d5bda48e105766db94467fc",
   "technicalProfileStatus": "QUALIFIED",
-  "currentQualification": "evidence/r10-qualification.json",
+  "currentQualification": "evidence/r12-qualification.json",
   "completedWork": [
     {
       "item": "PLAN §6/§19 four-layer historical impact",
@@ -62,8 +128,20 @@
     },
     {
       "item": "Final product types and declared-corpus budgets",
-      "status": "PASS_WITH_EXACT_R10_SOURCE_REUSE",
-      "evidence": "evidence/r10-source-reuse.json"
+      "status": "PASS_WITH_EXACT_R12_SOURCE_REUSE",
+      "evidence": "evidence/r12-source-reuse.json"
+    },
+    {
+      "item": "R12 complete App E2E type program",
+      "status": "PASS_SEPARATELY_EXECUTED",
+      "evidence": "evidence/r12-e2e-types-results.json",
+      "runId": 46683743087,
+      "jobId": 142771871271,
+      "passed": 1,
+      "failed": 0,
+      "filteredOut": 2
     }
-  ]
+  ],
+  "technicalProfileScope": "Previously qualified product/native/visual and declared 137-file budget scopes retained by exact R12 source reuse; no whole-checkout or human acceptance.",
+  "updatedAt": "2026-12-01T16:34:33.309716+00:00"
 }

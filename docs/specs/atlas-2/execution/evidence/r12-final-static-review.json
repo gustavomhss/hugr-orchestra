@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_WITH_EXISTING_WARNINGS",
+  "source": "915147eca83465d7168913b249b9e9298235fc9b",
+  "sourceTree": "77a907289aa178c56d5bda48e105766db94467fc",
+  "recordedAt": "2026-12-01T16:37:49.583Z",
+  "scope": "Unchanged R12 source plus14execution-document checkpoint files; this receipt records static checks, not a local test run.",
+  "localTestsExecuted": false,
+  "guards": {
+    "command": "bun run check:guards --base origin/dev",
+    "exitCode": 0,
+    "baseCommit": "a3ad9b80e5797d62729a4b4a59274d17b331b184",
+    "rules": 78,
+    "changedPaths": 402,
+    "gateFindings": 0,
+    "warnings": 10,
+    "errors": 0,
+    "warningsIdenticalToR12Preflight": true,
+    "log": {
+      "file": "r12-final-guards.log",
+      "bytes": 1913,
+      "sha256": "3ba0b05085c0e756439ffe974835b35f12f3ea11c23df5b8dfdafa9bf50f0dd7"
+    },
+    "initialLaunch": {
+      "exitCode": 127,
+      "reason": "bun was missing from the child shell PATH; no guard rules executed in that invocation.",
+      "correction": "Supplied the already-installed runtime binary directory in PATH and reran the official command.",
+      "log": {
+        "file": "r12-final-guards-launch.log",
+        "bytes": 145,
+        "sha256": "70cbcb1f39b1e3a2566f1951d2e501e9836466f05a85188560e8990282478631"
+      }
+    }
+  },
+  "frozenComparisons": [
+    {
+      "group": "AT2-R1",
+      "path": "docs/specs/atlas-2/PLAN.md",
+      "referenceCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "referenceBlob": "5470bcd32a74eed90abaa6b30afe78d309c3660e",
+      "currentBlob": "5470bcd32a74eed90abaa6b30afe78d309c3660e",
+      "bytes": 71304,
+      "currentSha256": "3ef34d4cbe90b0503321c3b727c681fdbabe6394c990805f7009bb4d417b71c3",
+      "referenceSha256": "3ef34d4cbe90b0503321c3b727c681fdbabe6394c990805f7009bb4d417b71c3",
+      "byteIdentical": true
+    },
+    {
+      "group": "AT2-R1",
+      "path": "docs/specs/atlas-2/CONTRACTS.md",
+      "referenceCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "referenceBlob": "abebfeacf93d7b2dcf3a740a46156ad7be1b9f2a",
+      "currentBlob": "abebfeacf93d7b2dcf3a740a46156ad7be1b9f2a",
+      "bytes": 15497,
+      "currentSha256": "38135696f5145805cd84021e57b0b4029988cc2cdf707d443a9170555a54409b",
+      "referenceSha256": "38135696f5145805cd84021e57b0b4029988cc2cdf707d443a9170555a54409b",
+      "byteIdentical": true
+    },
+    {
+      "group": "AT2-R1",
+      "path": "docs/specs/atlas-2/acceptance.json",
+      "referenceCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "referenceBlob": "c0a1e5da697f27c592754daa49d5f64cb7f3060c",
+      "currentBlob": "c0a1e5da697f27c592754daa49d5f64cb7f3060c",
+      "bytes": 37882,
+      "currentSha256": "195f0b226c716cddffe5741b8b0dc896851b8466aa8426f2cb138a64ba1d4a49",
+      "referenceSha256": "195f0b226c716cddffe5741b8b0dc896851b8466aa8426f2cb138a64ba1d4a49",
+      "byteIdentical": true
+    },
+    {
+      "group": "AT2-R1",
+      "path": "docs/specs/atlas-2/README.md",
+      "referenceCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "referenceBlob": "a8424036d91f45faa8468ea481264420bc69403a",
+      "currentBlob": "a8424036d91f45faa8468ea481264420bc69403a",
+      "bytes": 2085,
+      "currentSha256": "2a856414ff26bf2587e458dd3e7156934448766aa7b4aebe343c840748f8f9cf",
+      "referenceSha256": "2a856414ff26bf2587e458dd3e7156934448766aa7b4aebe343c840748f8f9cf",
+      "byteIdentical": true
+    },
+    {
+      "group": "AT2-R1",
+      "path": "docs/specs/atlas-2/REVIEW.md",
+      "referenceCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "referenceBlob": "9b2f9204ca88c8f135ddabaff6b182a0de2396d8",
+      "currentBlob": "9b2f9204ca88c8f135ddabaff6b182a0de2396d8",
+      "bytes": 23900,
+      "currentSha256": "9e3be3db4af15fb05bcf288b646229fe130c63ae2e9f07004ec86800b4dcd73f",
+      "referenceSha256": "9e3be3db4af15fb05bcf288b646229fe130c63ae2e9f07004ec86800b4dcd73f",
+      "byteIdentical": true
+    },
+    {
+      "group": "BASE",
+      "path": "docs/specs/atlas-2/execution/BASE.md",
+      "referenceCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "referenceBlob": "151ddbaeba81c4b43f937c68fa303e920e1cce48",
+      "currentBlob": "151ddbaeba81c4b43f937c68fa303e920e1cce48",
+      "bytes": 51144,
+      "currentSha256": "7c8c3fe1c806aeb43fc03f3da1ce9b23be4519a3b58c4dbc07639a3327f6f3e1",
+      "referenceSha256": "7c8c3fe1c806aeb43fc03f3da1ce9b23be4519a3b58c4dbc07639a3327f6f3e1",
+      "byteIdentical": true
+    },
+    {
+      "group": "BASE",
+      "path": "docs/specs/atlas-2/execution/base-status.json",
+      "referenceCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "referenceBlob": "9393838032a34aab135d05a24ec96581009bbd6d",
+      "currentBlob": "9393838032a34aab135d05a24ec96581009bbd6d",
+      "bytes": 60946,
+      "currentSha256": "95fcfaeda4bcb3b7ca1e98c0657c26e774aa9be9d08a979fbdb3dec98ace993a",
+      "referenceSha256": "95fcfaeda4bcb3b7ca1e98c0657c26e774aa9be9d08a979fbdb3dec98ace993a",
+      "byteIdentical": true
+    },
+    {
+      "group": "performance-protocol",
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "referenceCommit": "915147eca83465d7168913b249b9e9298235fc9b",
+      "referenceBlob": "edd828074bffae1db760b42215ea70b7a6240681",
+      "currentBlob": "edd828074bffae1db760b42215ea70b7a6240681",
+      "bytes": 10139,
+      "currentSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "referenceSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "byteIdentical": true
+    },
+    {
+      "group": "performance-protocol-R10",
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "referenceCommit": "1a19ab489d100e296910e2679aad4929b9de728e",
+      "referenceBlob": "edd828074bffae1db760b42215ea70b7a6240681",
+      "currentBlob": "edd828074bffae1db760b42215ea70b7a6240681",
+      "bytes": 10139,
+      "currentSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "referenceSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "byteIdentical": true
+    }
+  ],
+  "independentFrozenInspection": {
+    "reviewer": "/root/whole_ci_recovery",
+    "observedAt": "2026-12-01T16:36:24.281717+00:00",
+    "inputReceiptSha256": "713b82688a0660ba9171b2f3d18718824a4700c298a8ff21f9bfce4893f557a7",
+    "status": "PASS",
+    "onlyExecutionDocuments": true,
+    "productRuntimeChangesAgainstPublishedSource": false,
+    "parseCount": 124,
+    "scope": "Frozen contract/BASE/protocol comparisons copied above; the earlier per-file hash inventory is not claimed to describe this newly finalized receipt."
+  },
+  "priorUnchangedSourceStaticChecks": {
+    "scope": "Actual R12 source checks reused; only execution documents changed afterward.",
+    "godfile": {
+      "status": "PASS_WITH_EXISTING_WARNINGS",
+      "sources": 6698,
+      "warnings": 354,
+      "errors": 0,
+      "log": {
+        "file": "r12-godfile.log",
+        "bytes": 33167,
+        "sha256": "6d8c1181f3adb7fb84a43712277aa99aac5752af8ffd6db293b8f418e8dd6923"
+      }
+    },
+    "spawnImports": {
+      "status": "PASS",
+      "sources": 4554,
+      "allowlistedSites": 66,
+      "log": {
+        "file": "r12-spawn-imports.log",
+        "bytes": 97,
+        "sha256": "6b152f049e9595f84ad5dba5384da9f0944ef98c154fddfa944c0e414108ae25"
+      }
+    }
+  },
+  "diffCheck": "PASS",
+  "executionJsonParse": {
+    "status": "PASS",
+    "count": 124,
+    "failures": 0
+  },
+  "thresholdChanges": false,
+  "newGuardExceptions": false,
+  "diagnosticArchiveInspection": "BLOCKED_ARCHIVE_NOT_ACCESSIBLE",
+  "campaignAcceptance": "NOT_GRANTED"
+}
