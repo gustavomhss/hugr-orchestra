@@ -1,10 +1,10 @@
 name: SOL native review recovery host
-# Continue the original Session from terminal6485 with the qualified durable approval-history reader.
+# Continue the original Session from terminal 6598 with the qualified durable approval-history reader.
 
 # This host restores a real private checkpoint. It never submits a prompt or approves a plan.
 on:
   push:
-    branches: [sol-native-v5]
+    branches: [sol-tutubom-recovery]
     paths: [.github/workflows/sol-native-resume.yml]
 
 permissions:
@@ -77,12 +77,12 @@ jobs:
           CARD = "a61ec8b58049064be766ab3152c5c4abb346e20d46caa06d02825ba5932f58ac"
           RUNTIME = "4f82d79102801ccbde8db1feabf22cee028f708c"
           CASE = "3c199f8ba92a808da542b387ef869dacf73cf9a2"
-          # Exact paired DB bytes from checkpoint 4a35d920a0ab4ccc9ebd59f3cd312a56 (host 46582435680), idle at6485.
+          # Exact paired DB bytes from final checkpoint 1860e36ee0ea46488f2aafbf1268da08 (host 46611238518), idle at 6598.
           # No native records are recreated.
-          CHECKPOINT = "b660505fc5c548e654351372bf10c45147feaa5b84b308d4c0046872d2bb4c61"
-          RESTORED_SEQUENCE = 6485
-          CHECKPOINT_BYTES = 224578470
-          CREDENTIAL_COUNT = 6
+          CHECKPOINT = "d19bc0bc48a0084268657b3b3ba5e48761cbb3161e528e593a1ced1db0b9c2c5"
+          RESTORED_SEQUENCE = 6598
+          CHECKPOINT_BYTES = 234873484
+          CREDENTIAL_COUNT = 7
           
           
           def require(condition, message):
@@ -120,6 +120,21 @@ jobs:
                       "The owner's durable checkpoint acknowledgment is stale.")
           
           
+          def idle(root):
+              password = regular(root / "server-password").read_text().strip()
+              require(bool(password), "The native runtime authentication is unavailable.")
+              authorization = base64.b64encode(("orchestra:" + password).encode()).decode()
+              request = urllib.request.Request(
+                  "http://127.0.0.1:1456/api/session/active",
+                  headers={"Authorization": "Basic " + authorization},
+              )
+              with urllib.request.urlopen(request, timeout=5) as response:
+                  require(response.status == 200, "The native runtime idle readback failed.")
+                  active = json.load(response)
+              require(isinstance(active, dict) and active.get("data", active) == {},
+                      "Active native work prevents an operator interruption.")
+
+
           def restore(root):
               operator = root / "operator"
               checkpoint = regular(root / "checkpoint.zip")
@@ -311,9 +326,37 @@ jobs:
               }
           
           
+          def operator_interrupted(db, event_id):
+              # A technical transport pause; this creates no native verdict or completion claim.
+              sequence, ended = event(db, event_id, "session.next.step.ended.2")
+              message = ended.get("assistantMessageID")
+              require(ended.get("sessionID") == SESSION and ended.get("finish") == "stop"
+                      and isinstance(message, str) and bool(message),
+                      "Operator interruption requires a terminal native Session step.")
+              require(db.execute(
+                  "SELECT id, seq, type FROM event WHERE aggregate_id = ? ORDER BY seq DESC LIMIT 1", (SESSION,)
+              ).fetchone() == (event_id, sequence, "session.next.step.ended.2"),
+                      "The requested terminal event is no longer the Session head.")
+              require(db.execute("SELECT seq FROM event_sequence WHERE aggregate_id = ?", (SESSION,)).fetchone()
+                      == (sequence,), "The terminal event and Session sequence projection differ.")
+              start = db.execute(
+                  "SELECT data FROM event WHERE aggregate_id = ? AND type = 'session.next.step.started.1' AND seq < ? ORDER BY seq DESC LIMIT 1",
+                  (SESSION, sequence),
+              ).fetchone()
+              require(start is not None, "The terminal step has no native start.")
+              started = json.loads(start[0])
+              require(started.get("sessionID") == SESSION and started.get("assistantMessageID") == message
+                      and started.get("agent") == "maestro",
+                      "The terminal step does not belong to the current native Maestro turn.")
+              return sequence, {
+                  "technicalReason": "OPERATOR_INTERRUPTED",
+                  "terminalEventID": event_id, "terminalSequence": sequence,
+              }
+
+
           def stop(root):
               request = json.loads(regular(root / "operator" / "stop.json").read_text())
-              require(set(request) == {"state", "eventID"} and request["state"] in ("waiting-owner", "held")
+              require(set(request) == {"state", "eventID"} and request["state"] in ("waiting-owner", "held", "interrupted")
                       and isinstance(request["eventID"], str), "Stop requires an explicit state and real native event identifier.")
               # Created by the operator only after native validation; this pointer grants no native authority.
               binding = json.loads(regular(root / "operator" / "active-review.json").read_text())
@@ -323,12 +366,18 @@ jobs:
                       and isinstance(binding["workCardHash"], str) and re.fullmatch(r"[a-f0-9]{64}", binding["workCardHash"]) is not None
                       and binding["sourceWorkCardHash"] == CARD and binding["runtimeRevision"] == RUNTIME,
                       "The active review pointer does not identify the explicit recovery revision.")
+              if request["state"] == "interrupted":
+                  custody(root)
+                  idle(root)
+                  pending(root)
               evidence = {}
               with readonly(root / "orchestra.sqlite") as db:
                   source_version = db.execute("PRAGMA data_version").fetchone()[0]
                   db.execute("BEGIN")
                   valid = validation(db, binding["validationRecordID"], binding)
-                  if request["state"] == "waiting-owner":
+                  if request["state"] == "interrupted":
+                      sequence, evidence = operator_interrupted(db, request["eventID"])
+                  elif request["state"] == "waiting-owner":
                       sequence, presented = event(db, request["eventID"], "maestro.approval.presented")
                       valid = validation(db, presented["validationRecordID"], binding)
                       require(presented.get("methodVersion") == "owner-execution-sol-native-scope-v1"
@@ -353,9 +402,13 @@ jobs:
                           require(kind.startswith("maestro.held.entered.") and bool(data.get("reason")), "Held stop requires a native held event or a recorded negative review.")
                   require(sequence > RESTORED_SEQUENCE, "A historical event cannot close this new host attempt.")
                   db.commit()
+                  if request["state"] == "interrupted":
+                      custody(root)
+                      idle(root)
+                      pending(root)
                   if evidence:
                       require(db.execute("PRAGMA data_version").fetchone()[0] == source_version,
-                              "Native state changed while the technical hold was inspected.")
+                              "Native state changed while the technical stop was inspected.")
               (root / "stop-validated.json").write_text(json.dumps({**request, "sequence": sequence, **evidence}) + "\n")
               with open(os.environ["GITHUB_OUTPUT"], "a") as output:
                   output.write(f"state={request['state']}\n")
@@ -775,7 +828,7 @@ jobs:
             if kill -0 "$pid" 2>/dev/null; then kill -KILL -- "-$pid" 2>/dev/null || true; fi
           fi
           state=failed
-          if [[ "$OPERATOR_OUTCOME" = success && ( "$OPERATOR_STATE" = waiting-owner || "$OPERATOR_STATE" = held ) ]]; then state="$OPERATOR_STATE"; fi
+          if [[ "$OPERATOR_OUTCOME" = success && ( "$OPERATOR_STATE" = waiting-owner || "$OPERATOR_STATE" = held || "$OPERATOR_STATE" = interrupted ) ]]; then state="$OPERATOR_STATE"; fi
           printf 'state=%s\n' "$state" >> "$GITHUB_OUTPUT"
 
       - name: Persist final observed state after runtime stop
