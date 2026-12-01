@@ -9,7 +9,7 @@
       "owner": "Consultas e dados",
       "executor": "/root",
       "reviewer": "/root/atlas_knowledge_finish",
-      "bindingRequired": true,
+      "bindingRequired": false,
       "objective": "Conectar operações determinísticas e explicação com referências verificadas.",
       "inputs": [
         "PLAN.md §§9 e 14",
@@ -48,8 +48,15 @@
       ],
       "writes": false,
       "formatChange": "none",
-      "evidenceRefs": [],
-      "implementationCommits": [],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583928568",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583931551",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+        "../evidence/continuation-qualification.json"
+      ],
+      "implementationCommits": [
+        "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
+      ],
       "planSections": [
         "9",
         "14"
@@ -73,7 +80,18 @@
         "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
       ],
       "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
-      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output."
+      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
+      "validation": {
+        "round": "R1",
+        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+        "status": "R1_QUERY_AND_UI_EVIDENCE_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "notes": [
+          "Ten Core query cases passed inside the 13/14 core-host run; six query-data browser cases passed. Query-to-saved-explanation and distinct source destinations were observed in R1. Combined appbrowser gate still requires R2."
+        ],
+        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+      }
     },
     {
       "id": "AT2-INV-ARTIFACT",
@@ -81,7 +99,7 @@
       "owner": "Adaptadores e dados",
       "executor": "/root",
       "reviewer": "/root/atlas_knowledge_finish",
-      "bindingRequired": true,
+      "bindingRequired": false,
       "objective": "Persistir e exportar investigações imutáveis no armazenamento local definido.",
       "inputs": [
         "PLAN.md §§9 e 21",
@@ -125,8 +143,13 @@
       ],
       "writes": true,
       "formatChange": "atlas-ui/v1 additive immutable artifacts and revisioned collection indexes",
-      "evidenceRefs": [],
-      "implementationCommits": [],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+        "../evidence/continuation-qualification.json"
+      ],
+      "implementationCommits": [
+        "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
+      ],
       "planSections": [
         "9",
         "21"
@@ -151,7 +174,18 @@
       ],
       "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
       "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
-      "scope": "Frontend integration; native storage adapter owned by atlas_native_finish in integration.json."
+      "scope": "Frontend integration; native storage adapter owned by atlas_native_finish in integration.json.",
+      "validation": {
+        "round": "R1",
+        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+        "status": "HISTORICAL_STORAGE_PROOF_RETAINED_R1_LIFECYCLE_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "notes": [
+          "Retain C12 immutable result/index/native-reader evidence; R1 passed saved-query conflict/reload/retry, linked rerun, export and source-return journeys. No new storage format was introduced by the continuation."
+        ],
+        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+      }
     },
     {
       "id": "AT2-NAR-FLOW",
@@ -159,7 +193,7 @@
       "owner": "Narrativas e dados",
       "executor": "/root",
       "reviewer": "/root/atlas_knowledge_finish",
-      "bindingRequired": true,
+      "bindingRequired": false,
       "objective": "Salvar e percorrer narrativas sobre investigações e fontes reais.",
       "inputs": [
         "PLAN.md §§10 e 21",
@@ -209,8 +243,13 @@
       ],
       "writes": true,
       "formatChange": "atlas-ui/v1 additive immutable artifacts and revisioned collection indexes",
-      "evidenceRefs": [],
-      "implementationCommits": [],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+        "../evidence/continuation-qualification.json"
+      ],
+      "implementationCommits": [
+        "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
+      ],
       "planSections": [
         "10",
         "21"
@@ -234,7 +273,18 @@
         "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
       ],
       "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
-      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output."
+      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
+      "validation": {
+        "round": "R1",
+        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+        "status": "R1_FLOW_JOURNEY_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "notes": [
+          "Four real guides/16 native source bindings retain C17 acceptance. R1 passed flow pause/inspect/return, save and explanation source destinations. Both 390px themes received independent confirmation after the container-name fix."
+        ],
+        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+      }
     },
     {
       "id": "AT2-NAR-SCREEN",
@@ -242,7 +292,7 @@
       "owner": "UX e catálogo",
       "executor": "/root",
       "reviewer": "/root/atlas_knowledge_finish",
-      "bindingRequired": true,
+      "bindingRequired": false,
       "objective": "Mapear telas do Orchestra e demonstrar entrada por tela reconhecível.",
       "inputs": [
         "PLAN.md §§10, 18 e 21",
@@ -291,8 +341,13 @@
       ],
       "writes": true,
       "formatChange": "atlas-ui/v1 additive immutable artifacts and revisioned collection indexes",
-      "evidenceRefs": [],
-      "implementationCommits": [],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+        "../evidence/continuation-qualification.json"
+      ],
+      "implementationCommits": [
+        "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
+      ],
       "planSections": [
         "10",
         "18",
@@ -317,7 +372,25 @@
         "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
       ],
       "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
-      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output."
+      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
+      "validation": {
+        "round": "R1",
+        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+        "status": "R1_TECHNICAL_PASS_HUMAN_FINDABILITY_EXTERNAL",
+        "reviewer": "/root/atlas_checkpoint",
+        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "notes": [
+          "Screen mapping and narrow action geometry passed the declared visual corpus. Exactly five formative human sessions remain external under AT2-UX-FIND; synthetic tests do not establish human finding success."
+        ],
+        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES",
+        "externalGate": {
+          "id": "AT2-UX-FIND",
+          "status": "PENDING",
+          "participants": 5,
+          "protocol": "../UX-FIND.md",
+          "doesNotInvalidateTechnicalPass": true
+        }
+      }
     },
     {
       "id": "AT2-NAR-PLAN",
@@ -325,7 +398,7 @@
       "owner": "Propostas e contratos",
       "executor": "/root",
       "reviewer": "/root/atlas_knowledge_finish",
-      "bindingRequired": true,
+      "bindingRequired": false,
       "objective": "Versionar proposta e correspondências explícitas com implementação.",
       "inputs": [
         "PLAN.md §§11 e 21",
@@ -369,8 +442,13 @@
       ],
       "writes": true,
       "formatChange": "atlas-ui/v1 additive immutable artifacts and revisioned collection indexes",
-      "evidenceRefs": [],
-      "implementationCommits": [],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+        "../evidence/continuation-qualification.json"
+      ],
+      "implementationCommits": [
+        "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
+      ],
       "planSections": [
         "11",
         "21"
@@ -394,7 +472,18 @@
         "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
       ],
       "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
-      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output."
+      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
+      "validation": {
+        "round": "R1",
+        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+        "status": "R1_PROPOSAL_JOURNEY_AND_VISUAL_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "notes": [
+          "Acceptance/save/reopen and implementation comparison passed in the declared fixture; planned sources and observed implementation remain distinct. This visual receipt does not confer production authority."
+        ],
+        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+      }
     },
     {
       "id": "AT2-NAR-CHANGE",
@@ -402,7 +491,7 @@
       "owner": "Narrativas e dados",
       "executor": "/root",
       "reviewer": "/root/atlas_knowledge_finish",
-      "bindingRequired": true,
+      "bindingRequired": false,
       "objective": "Relacionar intenção autorizada à mudança e ao conhecimento afetado.",
       "inputs": [
         "PLAN.md §§11 e 21",
@@ -446,8 +535,14 @@
       ],
       "writes": false,
       "formatChange": "none",
-      "evidenceRefs": [],
-      "implementationCommits": [],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583833594",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+        "../evidence/continuation-qualification.json"
+      ],
+      "implementationCommits": [
+        "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
+      ],
       "planSections": [
         "11",
         "21"
@@ -471,7 +566,18 @@
         "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
       ],
       "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
-      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output."
+      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
+      "validation": {
+        "round": "R1",
+        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+        "status": "R1_NATIVE_IMPACT_AND_CONSUMER_PASS",
+        "reviewer": "/root/atlas_checkpoint",
+        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "notes": [
+          "Native revision-local paths and impact closure are configured in the passed R1 suite; the dot reporter does not provide per-case receipts. Intention-linked comparison and source navigation passed in the consumer corpus."
+        ],
+        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+      }
     },
     {
       "id": "AT2-END-MIGRATE",
@@ -479,7 +585,7 @@
       "owner": "Integração e validação",
       "executor": "/root",
       "reviewer": "/root/atlas_knowledge_finish",
-      "bindingRequired": true,
+      "bindingRequired": false,
       "objective": "Encerrar migração com compatibilidade após escrita e destino correto do inventário.",
       "inputs": [
         "PLAN.md §§17, 19 e 21",
@@ -544,8 +650,15 @@
       ],
       "writes": false,
       "formatChange": "none",
-      "evidenceRefs": [],
-      "implementationCommits": [],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584007061",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583928568",
+        "../evidence/continuation-qualification.json",
+        "../MIGRATION.md"
+      ],
+      "implementationCommits": [
+        "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
+      ],
       "planSections": [
         "17",
         "19",
@@ -570,7 +683,61 @@
         "Se houver escrita, declarar formatChange e atender à compatibilidade prevista em AT2-MIG-WRITE."
       ],
       "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
-      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output."
+      "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
+      "validation": {
+        "round": "R1",
+        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+        "status": "R1_PREVIOUS_INTERFACE_PROOF_PASS_CLOSEOUT_PENDING",
+        "reviewer": "/root/atlas_checkpoint",
+        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "notes": [
+          "R1 ran the actual previous UI after one native authored fact write and preserved IDs/data/CAS with one draft and one emit. Remove only the covered duplicate renderer; keep shared writers/readers. Future recurring legacy-URL tests must be named as redirects, while the R1 rollback receipt remains source-bound. Positive Own publication correction and the routing delta await R2."
+        ],
+        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+      }
     }
-  ]
+  ],
+  "r1Checkpoint": {
+    "round": "R1",
+    "recordedAt": "2026-12-01T05:49:34.103562Z",
+    "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+    "sourceTree": "cd1c9ad815bc94f43ed86f51f26278a4eeaf0ccf",
+    "reviewer": "/root/atlas_checkpoint",
+    "aggregate": "7 CI lanes succeeded; core-host and appbrowser failed. No final-candidate or campaign completion claim.",
+    "retainedHistoricalEvidence": [
+      {
+        "runId": 46569541747,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46569541747",
+        "source": "d40ac161ecf1ab6f14fd17b640a65e2a6f33730f",
+        "scope": "C11 Core: 24 artifact/file/memory/host/query/dependency tests; source-bound historical evidence."
+      },
+      {
+        "runId": 46572052743,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46572052743",
+        "source": "037f3408f34b73ad388e6d1d9e152741bb4148e3",
+        "scope": "C12 Core: 18 immutable artifact/native-reader/Session SQLite/query cases; unchanged ports retain this evidence."
+      },
+      {
+        "runId": 46580185913,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46580185913",
+        "source": "0e5a82dfaf4359494a3432959be1cf1516ace5da",
+        "snapshot": "21ee59fb725afcf4e223cc9c6dd27ab3762f3507",
+        "scope": "C17 app unit: 18 tests, four real guides and 16 source bindings; not a measurement of later deltas."
+      }
+    ],
+    "remainingTechnicalWork": [
+      "Correct native Own auxiliary drill closure and requalify the positive publication case; R1 failed before writing.",
+      "Requalify the combined appbrowser type gate after the publication-test callback correction.",
+      "Remove the covered legacy renderer and qualify legacy URL/identity compatibility on the reconciled candidate."
+    ],
+    "externalWork": {
+      "gate": "AT2-UX-FIND",
+      "status": "PENDING_FIVE_HUMAN_SESSIONS",
+      "protocol": "../UX-FIND.md",
+      "notACodeGate": true
+    },
+    "scopeRule": "Evidence is bound to its tested commit; later concurrent commits or the separate whole-checkout benchmark do not inherit R1 PASS.",
+    "laneEvidence": "integration.json#r1Checkpoint",
+    "nativeCaseGranularity": "Native case coverage is inferred from the included, unskipped source under the passed suite glob; the dot reporter does not emit individual named receipts."
+  }
 }

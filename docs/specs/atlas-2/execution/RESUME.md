@@ -1,32 +1,47 @@
 # Atlas 2.0 — retomada da sessão pudim2
 
-## Candidato preparado nesta retomada
+## Estado da retomada
 
-Atualizado em **01/12/2026, 02:21 America/Sao_Paulo**.
-O candidato de código local é `765679d0684ac9a67f67fad2fcdcf62a85c03ad8` (branch `atlas-resume`),
-com C17 (`0e5a82dfa`) e C18 (`9dd153d7a`) conciliados. A fonte da sessão original continua preservada.
-O recibo [continuation-qualification.json](evidence/continuation-qualification.json)
-separa os resultados históricos das verificações ainda pendentes deste candidato.
+Atualizado em **01/12/2026, 02:50 America/Sao_Paulo**. A autorização explícita do usuário
+("autorizo sim") foi aplicada: o candidato foi publicado na [PR #1784](https://github.com/gustavomhss/hugr-orchestra/pull/1784),
+branch `atlas-foundation`, como `bb1be13df59258a5c0d3ab73aa5ed70549365eb9`.
+A árvore remota corresponde integralmente ao candidato local revisado.
+C17 e C18 foram preservados; a atualização concorrente C19 `f0f3f28b` será
+conciliada antes da próxima publicação, sem sobrescrever trabalho remoto.
 
-- A revisão envia o hash do fato observado e o native recusa um fato alterado antes da emissão ou do registro da decisão. Callers antigos continuam compatíveis; boundary e clients foram gerados oficialmente.
-- O mapa preserva o reposicionamento de C17; a consulta decodifica seu resultado uma única vez, na API. Fontes do fluxo têm destinos identificados e o recibo do host informa solicitação de início.
-- O overflow de telas em 390px foi tratado na versão C18 preservada: ações ocupam a largura disponível e formam duas colunas, com a ação principal na linha inteira, sem ocultar conteúdo nem reduzir o assert.
-- Estão escritos os testes de publicação Own em arquivos reais, escrita UI2 → legado → UI2 e coleta de p95 no perfil real de fontes Atlas. Ainda não foram executados no candidato.
-- C17 passou em **18/18 App unit** e **16/16 Appbrowser**, incluindo os gates de tipos. Suas capturas ficaram em **5 PASS/2 FAIL**, ambas as falhas no cabeçalho mobile agora corrigido localmente. Isso não aprova as mudanças posteriores.
-- Os guards locais passaram com **78 regras, zero gate, zero erro e oito avisos**. O typecheck E2E local permanece impedido pela dependência `tree-sitter` ausente; nenhum PASS foi inferido desse impedimento.
+As **nove verificações Linux R1 terminaram: sete PASS e duas FAIL**. O recibo
+[r1-qualification.json](evidence/r1-qualification.json) conserva cada fonte,
+snapshot, request, resultado e limite; nenhum FAIL foi relabelado como PASS.
 
-**Autorização de publicação confirmada:** o usuário autorizou explicitamente
-atualizar `atlas-foundation` / PR #1784 e executar as nove verificações Linux.
-A recusa automática anterior está resolvida por essa autorização. A publicação
-e os novos recibos de CI serão registrados com o SHA remoto efetivamente usado.
+| Verificação | Resultado da revisão publicada R1 |
+| --- | --- |
+| Atlas nativo | 4.582 testes aprovados; typecheck e 13 guards aprovados |
+| Fronteira gerada e clients | Produtores oficiais determinísticos; hashes conferidos |
+| Schema e decisões da UI | Precondição do hash revisado aprovada; cinco cenários de decisão da UI aprovados |
+| Visual | 7/7: leitura nativa e 1440/1024/390 px em claro/escuro; 56 PNGs revisados |
+| Migração | Escrita real UI2 → leitura na UI anterior → UI2, sem perda de identidade ou duplicação |
+| Desempenho no corpus declarado | p95: mapa inicial 1.449,363 ms; seleção 33,545 ms; escopo em cache 37,760 ms |
+| Core host | 13/14; publicação Own recusou pacote com auxiliar anunciado mas ausente |
+| Appbrowser | 16/17; único FAIL no gate integrado de tipos por callback de teste Core sem Promise |
 
-A última conferência recuperou C18: o overflow de telas em 390px passou, mas a
-jornada avançou até um overflow no leitor de fluxos. Foi corrigida a colisão dos
-nomes de contêiner de `.atlas-v2.atn-page`, preservando os dois nomes e as regras
-responsivas existentes. Essa correção ainda aguarda as capturas do candidato.
+A correção Own inclui o fechamento real dos auxiliares anunciados, preservando
+o verificador e a identidade nativa; o callback Core está corrigido. Esses
+deltas ainda exigem R2. A prova de migração aprovada permite encerrar a seleção
+da UI antiga prevista em PLAN §17: links antigos terão destino V2, preservando
+IDs e contexto, e os formulários e leitores compartilhados continuam como
+portas autoritativas. O novo teste de URL antiga não será apresentado como
+uma nova execução da UI anterior; essa prova permanece ligada ao R1.
 
-O protocolo [UX-FIND](UX-FIND.md) está preparado com a folha vazia. As cinco
-sessões humanas continuam pendentes; esta preparação não substitui sua coleta.
+Os tempos foram recalculados sobre **100 amostras** em **133 arquivos reais de
+fontes Atlas**, com 159 objetos/994 relações e proveniência conferida. Medem
+Renderer Paint após prontidão semântica no perfil declarado. O experimento
+separado sobre o checkout inteiro não recebe certificação a partir desse
+recibo. A revisão visual é técnica; não substitui participantes humanos.
+
+O protocolo [UX-FIND](UX-FIND.md) continua com **zero sessões humanas**.
+O contrato AT2-R1, os aceites anteriores de BASE e as metas não mudaram.
+A campanha não está declarada encerrada e esta publicação não fez merge nem
+deploy de produção.
 
 ## Histórico recuperado
 

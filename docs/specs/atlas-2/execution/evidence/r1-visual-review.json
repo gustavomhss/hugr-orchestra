@@ -1,0 +1,510 @@
+{
+  "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+  "snapshot": "d85ca51e57331a591a4350d1837ca649973ecaad",
+  "runId": 46584002903,
+  "jobId": 142425304544,
+  "artifactId": 15457090875,
+  "archiveSha256": "4648979f5b8df4db065aeaa072b326de437451f90a35c1a761146370f4345343",
+  "automation": "7 PASS; 0 FAIL; 2.9m",
+  "review": "Focused technical visual inspection; no new objective issue found in the reviewed screenshots",
+  "reviewedPngs": [
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-one-1440-light.png",
+      "group": "narrative",
+      "width": 1440,
+      "theme": "light",
+      "sha256": "ab89e26753f1306dc25e622c695e7e22cc30b82686032329e3b6878757066fef"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-two-1440-light.png",
+      "group": "narrative",
+      "width": 1440,
+      "theme": "light",
+      "sha256": "12cc26069b16dceb0720ec8f83d7452881dc2702e6059da5f9ad46fd2a5d61b3"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-proposal-1440-light.png",
+      "group": "narrative",
+      "width": 1440,
+      "theme": "light",
+      "sha256": "5917b49b076327be3deb8bb2ff7b9b7aa197a38fc45bae12daf2540ab363ea91"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-1440-light.png",
+      "group": "impact",
+      "width": 1440,
+      "theme": "light",
+      "sha256": "39b3375d053c44ad62e04fb5af9538faf06d569bc5f580f5b7a37cd8257a2981"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-impact-declared-intent-1440-light.png",
+      "group": "impact",
+      "width": 1440,
+      "theme": "light",
+      "sha256": "9ef16297e6a3b93c0090ab433938c28a296fc4251b278ad6bf82936cbf2f5b56"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-proposal-comparison-1440-light.png",
+      "group": "impact",
+      "width": 1440,
+      "theme": "light",
+      "sha256": "42d837bea7750f2eabfa900429fddcffe646598b68c8c9c9f8fcecca221c64e7"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-screens-1440-light.png",
+      "group": "controls",
+      "width": 1440,
+      "theme": "light",
+      "sha256": "cad331f3d59ef50a1cf905dbba3a2269e4f119eba1785c6e608bef577e5e0b86"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1440-light.png",
+      "group": "controls",
+      "width": 1440,
+      "theme": "light",
+      "sha256": "a8eed7a7c8b4cd29edbfe35edab958e018df3b35084758c3399f1e1fc739a617"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-map-relation-1440-light.png",
+      "group": "controls",
+      "width": 1440,
+      "theme": "light",
+      "sha256": "6fc521c7c8ee26803a3ff310ece03429afc961abbf9d00dc336fc6fa6240d490"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-one-1440-dark.png",
+      "group": "narrative",
+      "width": 1440,
+      "theme": "dark",
+      "sha256": "dbc601731b316a263d2b067ccf896edecd5614955b45d26c1e4b8bf6d6ee68f8"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-two-1440-dark.png",
+      "group": "narrative",
+      "width": 1440,
+      "theme": "dark",
+      "sha256": "faba39d26cc988a4477d72bef79e06798d134fba131ed9ec65af95d5f19ecb94"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-proposal-1440-dark.png",
+      "group": "narrative",
+      "width": 1440,
+      "theme": "dark",
+      "sha256": "b1686e3d4bb86f4393c4d63e150983e9c2dfe44e17dbf9829e5534584482f1fc"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-1440-dark.png",
+      "group": "impact",
+      "width": 1440,
+      "theme": "dark",
+      "sha256": "956de40e099d3be672cdb0e7a722cc6dce2077076e0ef879a7990dfeb85ac6b0"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-impact-declared-intent-1440-dark.png",
+      "group": "impact",
+      "width": 1440,
+      "theme": "dark",
+      "sha256": "01f83f04374bb6955919aef7c7c7302ac78e5872cd2fadbb4f6427cd452aa392"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-proposal-comparison-1440-dark.png",
+      "group": "impact",
+      "width": 1440,
+      "theme": "dark",
+      "sha256": "752062dee06714f074b2719f541257873434ad0f6237e02b3cfa12243b3bba9c"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-screens-1440-dark.png",
+      "group": "controls",
+      "width": 1440,
+      "theme": "dark",
+      "sha256": "23ffb8414fc7834f709f3e5a9ff1877d48561442b8b0ddad9709215c80a9477c"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1440-dark.png",
+      "group": "controls",
+      "width": 1440,
+      "theme": "dark",
+      "sha256": "2770f744d714a877daaef973105b30c5ac6441af9194ae6d465d122a8a732eb9"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-map-relation-1440-dark.png",
+      "group": "controls",
+      "width": 1440,
+      "theme": "dark",
+      "sha256": "dc81e25b82c41f09d4d05efd2178420d086f7a678112857ec30c17f13c0b1824"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-one-1024-light.png",
+      "group": "narrative",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "3a82c857cf89023585cad4140da2d8f06b71b18a27fba19d83d87cb5ce94bcb6"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-two-1024-light.png",
+      "group": "narrative",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "8058933617579c6373e88b4cd6d9fc01a2a67abbe9ccab6b6f24864da871f46d"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-proposal-1024-light.png",
+      "group": "narrative",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "be9630bcc7bb9100bc65753fbc357f85f52d733bd658195d92c9ce522d81fb02"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-1024-light.png",
+      "group": "impact",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "81ac0e82e18a0731948301d14dddab82962f348d957f00342e319827d6e60a14"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-impact-declared-intent-1024-light.png",
+      "group": "impact",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "d2faa32a5d0bfc4a446da56c1242db689cd29f9b3765c33cf683de7556b5ab7b"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-proposal-comparison-1024-light.png",
+      "group": "impact",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "3df145c3735eb87fba0031917468444a41a01b884889241a61915a312692dc82"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-screens-1024-light.png",
+      "group": "controls",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "06ed691c6dbe8267f73028c3b66ada4d2d093f4c94b353cb6d995896030ce4fc"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1024-light.png",
+      "group": "controls",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "5511c6f4874e895aae2acfd4c112b6db77f85ddefaa6f7eb783a3a5ed39fe477"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-map-relation-1024-light.png",
+      "group": "controls",
+      "width": 1024,
+      "theme": "light",
+      "sha256": "cfbb1a1e9cc6506768a3d2c26a2c9cd7f73e2b471259800126fc014009d03f29"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-one-1024-dark.png",
+      "group": "narrative",
+      "width": 1024,
+      "theme": "dark",
+      "sha256": "05145213b6dacf6e78b9a3bb90815110c3b1eb7c88b385a4fba767cc604a6c4e"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-two-1024-dark.png",
+      "group": "narrative",
+      "width": 1024,
+      "theme": "dark",
+      "sha256": "19c11010c697e3e18ef0bc0320acf8e75275cab449a6e13bba23072873f60b15"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-proposal-1024-dark.png",
+      "group": "narrative",
+      "width": 1024,
+      "theme": "dark",
+      "sha256": "fd6c86a87c3af804ad9c41c858502966223a35fd9771e9e5f51dfc411cef791e"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-1024-dark.png",
+      "group": "impact",
+      "width": 1024,
+      "theme": "dark",
+      "sha256": "32f305da9b908b5ccf6e4ab8d89f8c6dd953937ba99cbfaf96e86d3e29b530fb"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-impact-declared-intent-1024-dark.png",
+      "group": "impact",
+      "width": 1024,
+      "theme": "dark",
+      "sha256": "a6ec21af28280f33d76a4a493831a95c94d8ccaafbc48a40f69ae0e654292579"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-proposal-comparison-1024-dark.png",
+      "group": "impact",
+      "width": 1024,
+      "theme": "dark",
+      "sha256": "464a9e74aa3449c474ae6c9818a64d00bcce8075c869e632ec35d1c78f6db8a9"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-screens-1024-dark.png",
+      "group": "controls",
+      "width": 1024,
+      "theme": "dark",
+      "sha256": "bd651d27c0bfcc6e0800763e5358384345e270a42a631dd15f1af0729b753055"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1024-dark.png",
+      "group": "controls",
+      "width": 1024,
+      "theme": "dark",
+      "sha256": "bbd3d5bd1dc520fb4ca113ec2c1dcc91338007e9a5bd81f9f1df753b39483524"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-map-relation-1024-dark.png",
+      "group": "controls",
+      "width": 1024,
+      "theme": "dark",
+      "sha256": "3d97f797462797d68957eb7709f5ce37df802899592046444cb4fa09a7f22641"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-one-390-light.png",
+      "group": "narrative",
+      "width": 390,
+      "theme": "light",
+      "sha256": "f4838d5b46e3a712295bd5cdbe5d381ca1a2e48c754d18ac2fdee7ce79d3b570"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-two-390-light.png",
+      "group": "narrative",
+      "width": 390,
+      "theme": "light",
+      "sha256": "2bf41db3c16eb5829a41f836ff1f71fbc495620a846cb81251336bffa43e0bbf"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-proposal-390-light.png",
+      "group": "narrative",
+      "width": 390,
+      "theme": "light",
+      "sha256": "a235e4a03a6dd4edae854c4ff9b82c8e6c42c4c704db7061b570bd6a32a15c7e"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-390-light.png",
+      "group": "impact",
+      "width": 390,
+      "theme": "light",
+      "sha256": "71181fd32f32919f8bf1ac82325a45e5209abd5be8f0dea465232d5dc363f402"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-impact-declared-intent-390-light.png",
+      "group": "impact",
+      "width": 390,
+      "theme": "light",
+      "sha256": "68b39e1dd31ee16ab7860a7e58c16daab572787d7382a8386e3ac63c7b952f6c"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-proposal-comparison-390-light.png",
+      "group": "impact",
+      "width": 390,
+      "theme": "light",
+      "sha256": "4e5aa8442def2628dad5d79b6a68df07818d79c99c3d56a61a85083f25c9cfb9"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-screens-390-light.png",
+      "group": "controls",
+      "width": 390,
+      "theme": "light",
+      "sha256": "160d1982e53460c3aa8f77be3aa9ce1566cbd05ce6a276eeedaba17f3e545d64"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-390-light.png",
+      "group": "controls",
+      "width": 390,
+      "theme": "light",
+      "sha256": "3e0940d74f2bbdd68ea99456a77fd09e2fa903417ca8fb0139bbd3388185c04c"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-map-relation-390-light.png",
+      "group": "controls",
+      "width": 390,
+      "theme": "light",
+      "sha256": "9683b2f897639b6560a731824830e5274b5144b8e1d029a7770543d4178b981a"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-one-390-dark.png",
+      "group": "narrative",
+      "width": 390,
+      "theme": "dark",
+      "sha256": "ab717a365d26223b5a9aa6896bd590b754e285ce547f6f75cbe4a3b5b5790f22"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-flow-step-two-390-dark.png",
+      "group": "narrative",
+      "width": 390,
+      "theme": "dark",
+      "sha256": "a1f0b663e3713f6cab4ce053b24d6f45cb30f4d8a6d86f4537f70fa7c1ce9d7e"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-proposal-390-dark.png",
+      "group": "narrative",
+      "width": 390,
+      "theme": "dark",
+      "sha256": "4fb6a8500e6f42f51ffcef8034d687f66166a13b64db28680a8732eb3670ff3c"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-390-dark.png",
+      "group": "impact",
+      "width": 390,
+      "theme": "dark",
+      "sha256": "c485e4b6bbfa5d0abd8d184791006bb679c976b1610cfb8989961609544b21f7"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-impact-declared-intent-390-dark.png",
+      "group": "impact",
+      "width": 390,
+      "theme": "dark",
+      "sha256": "7da128c1a347e2ba592dc0017469f0b35019f3e91cb2474cc75f1e96f472e6a1"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-proposal-comparison-390-dark.png",
+      "group": "impact",
+      "width": 390,
+      "theme": "dark",
+      "sha256": "7eca74f4dae3d75840ed9c818e8be1f762a890a2a12c3f07b69275a2d1210f6c"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-screens-390-dark.png",
+      "group": "controls",
+      "width": 390,
+      "theme": "dark",
+      "sha256": "bcc1e46deff837f77b7a9bf751e735e7933e9971f5a3d67fa03c279bb442426a"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-390-dark.png",
+      "group": "controls",
+      "width": 390,
+      "theme": "dark",
+      "sha256": "772bfcb3b9d96122046de61f971c173be15523653d71c132b1eab2a80e6d2330"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-map-relation-390-dark.png",
+      "group": "controls",
+      "width": 390,
+      "theme": "dark",
+      "sha256": "945b0167bda3f3a700bf40fde005f0c56f4265ecf0297e0df164ab50e95267a8"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-query-saved-as-explanation-1440-light.png",
+      "group": "extended",
+      "width": 1440,
+      "theme": "light",
+      "sha256": "5f1433560f10be373e4d1de020bfc4cf9eb5068f39289aea7c5483875fc7a39e"
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-context-recovery-pending-1440-light.png",
+      "group": "extended",
+      "width": 1440,
+      "theme": "light",
+      "sha256": "d3b25de0b78f1807f42f1caa4f6b2ba336a45e309d4436e627fb572be45d4dbe"
+    }
+  ],
+  "manifests": [
+    {
+      "file": "/workspace/scratch/3e440060a569/atlas-ci/r1-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "automation": "COMPLETED",
+      "captures": 31,
+      "panels": 0,
+      "browserErrors": [],
+      "hashesVerified": 31
+    },
+    {
+      "file": "/workspace/scratch/3e440060a569/atlas-ci/r1-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "automation": "COMPLETED",
+      "captures": 40,
+      "panels": 0,
+      "browserErrors": [
+        {
+          "type": "console",
+          "message": "Atlas investigation label update refused conflict"
+        }
+      ],
+      "hashesVerified": 40
+    },
+    {
+      "file": "/workspace/scratch/3e440060a569/atlas-ci/r1-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      },
+      "automation": "COMPLETED",
+      "captures": 31,
+      "panels": 0,
+      "browserErrors": [],
+      "hashesVerified": 31
+    },
+    {
+      "file": "/workspace/scratch/3e440060a569/atlas-ci/r1-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "automation": "COMPLETED",
+      "captures": 31,
+      "panels": 0,
+      "browserErrors": [],
+      "hashesVerified": 31
+    },
+    {
+      "file": "/workspace/scratch/3e440060a569/atlas-ci/r1-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-capture-manifest.json",
+      "variant": null,
+      "automation": "PASS",
+      "captures": 12,
+      "panels": 2,
+      "browserErrors": [],
+      "hashesVerified": 14
+    },
+    {
+      "file": "/workspace/scratch/3e440060a569/atlas-ci/r1-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "variant": {
+        "width": 1024,
+        "height": 900,
+        "theme": "dark"
+      },
+      "automation": "COMPLETED",
+      "captures": 31,
+      "panels": 0,
+      "browserErrors": [],
+      "hashesVerified": 31
+    },
+    {
+      "file": "/workspace/scratch/3e440060a569/atlas-ci/r1-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+      "variant": {
+        "width": 1024,
+        "height": 900,
+        "theme": "light"
+      },
+      "automation": "COMPLETED",
+      "captures": 31,
+      "panels": 0,
+      "browserErrors": [],
+      "hashesVerified": 31
+    }
+  ],
+  "findings": [
+    "Flow390 light/dark: headers/actions contained, step navigation above single-column reading; independent checkpoint review confirmed these two screenshots",
+    "Screens390: two secondary actions and full-width primary action visible",
+    "Source actions in saved explanation1440-light have distinct visible destinations",
+    "Proposals, impact, context preview and relation inspector remain contained in1440/1024/390 light/dark"
+  ],
+  "limits": [
+    "Declared synthetic fixtures do not establish native correctness",
+    "This inspection is not human formative acceptance",
+    "Screenshots are viewport captures with normal vertical scrolling; scrollable map and proposal navigation content remains intentionally local"
+  ],
+  "codeChangesDuringReview": []
+}

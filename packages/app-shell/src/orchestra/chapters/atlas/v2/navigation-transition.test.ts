@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { parseAtlasRoute } from "../atlas-route"
+import { atlasHref, parseAtlasRoute } from "../atlas-route"
 import { migrateAtlasHref } from "./navigation-transition"
 import { investigationHref } from "./state"
 
@@ -41,14 +41,54 @@ describe("Atlas route migration", () => {
     expect(route(migrateAtlasHref(current, "/orchestra/atlas")).view).toBe("overview")
   })
 
-  test("explicit versioned links and the reversible legacy escape remain authoritative", () => {
-    const legacy = "/orchestra/atlas/explore?experience=1"
-    expect(migrateAtlasHref(current, legacy)).toBe(legacy)
-    expect(migrateAtlasHref(route(legacy), "/orchestra/atlas/ownership")).toBe("/orchestra/atlas/ownership")
-    expect(route(migrateAtlasHref(current, "/orchestra/atlas/explore?experience=2&scope=other")).query).toEqual({
-      experience: "2",
-      scope: "other",
-    })
+  test.each(["1", "2"])(
+    "explicit experience=%s links retain only their destination context in Atlas 2",
+    (experience) => {
+      const target = route(
+        atlasHref("fact", "fact:42", {
+          experience,
+          scope: "packages/other",
+          factRead: "fact-read-b",
+          mapFilter: "fetch",
+          mapMode: "map",
+          target: "packages/prepared",
+          prepare: "packages/prepared",
+          preparedRead: "prepared-b",
+          hostOperation: "operation-b",
+          tab: "stale",
+        }),
+      )
+      const next = route(migrateAtlasHref(current, atlasHref(target.view, target.param, target.query)))
+      expect(next).toEqual({ ...target, query: { ...target.query, experience: "2" } })
+    },
+  )
+
+  test("unversioned internal links from an old location retain the investigation without restoring the old renderer", () => {
+    const legacy = { ...current, query: { ...current.query, experience: "1" } }
+    const next = route(migrateAtlasHref(legacy, "/orchestra/atlas/ownership"))
+    expect(next.view).toBe("ownership")
+    expect(next.query).toEqual({ ...current.query, experience: "2" })
+  })
+
+  test("direct and history locations canonicalize once while preserving native IDs and prepared targets", () => {
+    for (const href of [
+      "/orchestra/atlas?experience=1&show=health&hostOperation=operation-a&target=packages%2Fc",
+      "/orchestra/atlas/unit/packages%2Fb?experience=1&prepare=packages%2Fc&target=packages%2Fc",
+      "/orchestra/atlas/fact/fact%3A42?experience=1&factRead=read-a&scope=packages%2Fb",
+      "/orchestra/atlas/memory/backend%2Ftask%2Ftask%3A42?experience=1&resumeEvent=event-a&resumeSession=session-a",
+      "/orchestra/atlas/how?experience=1&step=step-2",
+      "/orchestra/atlas/architecture?experience=1&flow=flow-a",
+    ]) {
+      const before = route(href)
+      const canonical = migrateAtlasHref(before, href)
+      const after = route(canonical)
+      expect(after.param).toBe(before.param)
+      expect(after.query.experience).toBe("2")
+      for (const [key, value] of Object.entries(before.query))
+        if (key !== "experience" && key !== "show") expect(after.query[key]).toBe(value)
+      expect(after.query.show).toBeUndefined()
+      expect(migrateAtlasHref(after, canonical)).toBe(canonical)
+    }
   })
 
   test("a restricted-access health link opens Operations and retains the investigation", () => {

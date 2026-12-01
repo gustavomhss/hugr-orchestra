@@ -3,8 +3,12 @@ import { execFileSync } from "node:child_process"
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
+import { materializeStaticOwnSnapshot, publishTerritoryCatalog, verifyHostContext } from "@atlas/retrieval"
 import { buildOwnExport } from "../src/own-export.js"
 import type { OwnLeg } from "../src/own-source.js"
+import { initAst } from "../src/ast.js"
+import { composeRuntime } from "../src/compose.js"
+import { openSurface } from "../src/surface/index.js"
 
 let tmp = ""
 
@@ -48,7 +52,9 @@ const packFor = (unit: string, freshness = "FRESH") => ({
   advisoryDropped: 0,
 })
 
-const legOf = (freshness = "FRESH"): OwnLeg => (scope) => ({ tool: `own_${scope}`, pack: packFor(scope, freshness) as never })
+const legOf =
+  (freshness = "FRESH"): OwnLeg =>
+  (scope) => ({ tool: `own_${scope}`, pack: packFor(scope, freshness) as never })
 
 describe("buildOwnExport", () => {
   it("case 1: builds one unit from HEAD", () => {
@@ -120,5 +126,44 @@ describe("buildOwnExport", () => {
     expect(result.ok).toBe(false)
     if (result.ok) throw new Error("expected refusal")
     expect(result.reason).toContain("has no readable HEAD commit")
+  })
+
+  it("closes the actual native drill graph and anchors folded symbols to their source file", async () => {
+    await initAst()
+    git("config", "user.email", "own@test.invalid")
+    const surface = openSurface(tmp)
+    expect(surface.install()).toMatchObject({ installed: true, refusal: null })
+    const draft = surface.draft({ anchor: "packages/b/src/y.ts", slot: "definition", claim: "The fixture exports b." })
+    if (draft.state !== "ok" || !draft.ok || !draft.data)
+      throw new Error(`Native draft refused: ${JSON.stringify(draft)}`)
+    expect(surface.emit({ fact: draft.data.draft.fact, at: draft.data.draft.rev })).toMatchObject({
+      state: "ok",
+      ok: true,
+      data: { emitted: true },
+    })
+    const runtime = composeRuntime(tmp)
+    const result = buildOwnExport(tmp, runtime.own, ["packages/b"], { includeDrill: true })
+    expect(result.ok).toBe(true)
+    if (!result.ok) throw new Error(result.reason)
+    const units = result.snapshot.units.map((entry) => entry.unit.id)
+    expect(units).toEqual(expect.arrayContaining(["packages/b", "packages/b/src", "packages/b/src/y.ts"]))
+    expect(units.some((unit) => unit.startsWith("packages/b/src/y.ts::"))).toBe(true)
+    expect(
+      result.snapshot.units.every((entry) => entry.pack.drill.finer.every((unit) => units.includes(unit.id))),
+    ).toBe(true)
+    const blobs = { "packages/b/src/y.ts": git("hash-object", "--no-filters", "packages/b/src/y.ts") }
+    for (const entry of result.snapshot.units) expect(entry.sourceBlobs).toEqual(blobs)
+    const output = materializeStaticOwnSnapshot(result.snapshot)
+    expect(
+      verifyHostContext({
+        projectId: "drill-closure-fixture",
+        catalog: publishTerritoryCatalog("drill-closure-fixture", [
+          { name: "source", owner: "backend", tier: "T2", globs: ["packages/b/**"] },
+        ]),
+        snapshotContent: JSON.stringify(result.snapshot),
+        files: [...output.skills, output.coverage],
+        currentBlobs: blobs,
+      }),
+    ).toMatchObject({ status: "READY" })
   })
 })

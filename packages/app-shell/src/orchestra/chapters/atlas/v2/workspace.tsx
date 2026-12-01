@@ -7,7 +7,6 @@ import { sessionHref } from "@/utils/session-route"
 import type { AtlasHostPrepareInput } from "@orchestra/schema/atlas-host"
 import type { AtlasReadManifest } from "@orchestra/schema/atlas-read"
 import { useAtlas } from "../atlas-context"
-import { atlasHref } from "../atlas-route"
 import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
 import type { AtlasFact, AtlasModel } from "../atlas-model"
@@ -349,10 +348,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
           <Icon name="atlas" />
           <h1>{language.t("orchestra.atlas.v2.explore")}</h1>
           <p>{language.t("orchestra.atlas.workspace.noCatalog")}</p>
-          <Btn
-            label={language.t("orchestra.atlas.workspace.legacy")}
-            onClick={() => atlas.go(atlasHref("explore", "", { experience: "1" }))}
-          />
+          <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => atlas.refresh()} />
         </section>
       }
     >

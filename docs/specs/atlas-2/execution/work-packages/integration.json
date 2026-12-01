@@ -50,9 +50,18 @@
         }
       ],
       "writes": false,
-      "formatChange": null,
-      "evidenceRefs": [],
-      "implementationCommits": [],
+      "formatChange": "none",
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583833594",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583919009",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583921749",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+        "../MIGRATION.md",
+        "../evidence/continuation-qualification.json"
+      ],
+      "implementationCommits": [
+        "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
+      ],
       "planSections": [
         "6"
       ],
@@ -79,23 +88,41 @@
       "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
       "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
       "implementation": {
-        "sourceState": "DELEGATED_IMPLEMENTATION_IN_PROGRESS",
-        "delegatedExecutor": "/root/atlas_explore_finish",
+        "sourceState": "IMPLEMENTED_R1_EVIDENCE_RECORDED",
         "paths": [
           "packages/protocol/src/groups/atlas.ts",
-          "packages/server/src/handlers/atlas.ts"
+          "packages/server/src/handlers/atlas.ts",
+          "modules/atlas/packages/adapter-io/test/workspace-impact.test.ts"
         ],
         "limits": [
-          "Native and Core comparison implementation is owned by the delegated executor; no comparison gate claimed."
-        ]
+          "Revision witnesses remain separated by source; partial/native coverage and synthetic UI evidence retain their declared limits."
+        ],
+        "historicalDelegatedExecutor": "/root/atlas_explore_finish"
       },
       "validation": {
-        "nativeBoundaryGeneration": "completed exit 0 after final Own, verifyRead and revision-comparison public exports",
-        "publicClientGeneration": "completed exit 0 with workspaceOperation original-intent recovery and impact diffs/diffPresentation",
+        "nativeBoundaryGeneration": "R1 PASS: official generation twice, 18 installed files hash-qualified and before=first=second; run 46583919009.",
+        "publicClientGeneration": "R1 PASS: official generation twice, 64 installed files hash-qualified, Promise/Effect and codegen subprocesses exit 0; run 46583921749.",
         "localTests": "not executed; Actions only",
-        "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed",
-        "gateStatus": "PENDING",
-        "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied"
+        "typecheck": "R1 native typecheck and App/E2E types passed; combined appbrowser gate failed on the publication-test callback type and awaits R2. Historical SIGKILL is retained under preR1Status.",
+        "gateStatus": "R1_NATIVE_PASS_CONSUMER_VISUAL_PASS",
+        "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied",
+        "preR1Status": {
+          "gateStatus": "PENDING",
+          "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed"
+        },
+        "r1": {
+          "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+          "evidenceRefs": [
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583833594",
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583919009",
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583921749",
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903"
+          ],
+          "notes": [
+            "G02/G03 native revision witness and closure cases are included in the R1 native suite; browser impact/proposal comparisons passed in the bounded visual corpus."
+          ],
+          "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        }
       }
     },
     {
@@ -147,9 +174,17 @@
         }
       ],
       "writes": true,
-      "formatChange": null,
-      "evidenceRefs": [],
-      "implementationCommits": [],
+      "formatChange": "atlas-ui/v1 additive local object/index/operation envelopes",
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584007061",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583921749",
+        "../MIGRATION.md",
+        "../evidence/continuation-qualification.json"
+      ],
+      "implementationCommits": [
+        "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
+      ],
       "planSections": [
         "9",
         "21"
@@ -177,7 +212,7 @@
       "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
       "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
       "implementation": {
-        "sourceState": "IMPLEMENTED_PENDING_REVIEW_AND_ACTIONS",
+        "sourceState": "IMPLEMENTED_R1_EVIDENCE_RECORDED",
         "paths": [
           "packages/schema/src/atlas-workspace.ts",
           "packages/core/src/atlas-workspace.ts",
@@ -189,11 +224,11 @@
         ]
       },
       "validation": {
-        "nativeBoundaryGeneration": "completed exit 0 after final Own, verifyRead and revision-comparison public exports",
-        "publicClientGeneration": "completed exit 0 with workspaceOperation original-intent recovery and impact diffs/diffPresentation",
+        "nativeBoundaryGeneration": "R1 PASS: official generation twice, 18 installed files hash-qualified and before=first=second; run 46583919009.",
+        "publicClientGeneration": "R1 PASS: official generation twice, 64 installed files hash-qualified, Promise/Effect and codegen subprocesses exit 0; run 46583921749.",
         "localTests": "not executed; Actions only",
-        "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed",
-        "gateStatus": "PENDING",
+        "typecheck": "R1 native typecheck and App/E2E types passed; combined appbrowser gate failed on the publication-test callback type and awaits R2. Historical SIGKILL is retained under preR1Status.",
+        "gateStatus": "HISTORICAL_STORAGE_PROOF_RETAINED_R1_CONSUMER_PASS",
         "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied",
         "regressionsWritten": [
           "immutable historical payload",
@@ -205,7 +240,23 @@
           "hash-valid flow with unsupported execution evidence or mismatched envelope source is refused on read",
           "hash-valid proposal with incomplete acceptance or another mapped object is refused on read",
           "hash-valid screen map with changed captured text or relabeled working-tree provenance is refused on read"
-        ]
+        ],
+        "preR1Status": {
+          "gateStatus": "PENDING",
+          "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed"
+        },
+        "r1": {
+          "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+          "evidenceRefs": [
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584007061",
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583921749"
+          ],
+          "notes": [
+            "C12 immutable artifact/collection/native-reader evidence remains valid for its source and unchanged storage format. R1 saved-query conflict/reload/rerun and explanation-source journeys passed; R1 browser fact-port proof does not replace additive-format preservation evidence."
+          ],
+          "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        }
       }
     },
     {
@@ -267,9 +318,16 @@
         }
       ],
       "writes": true,
-      "formatChange": null,
-      "evidenceRefs": [],
-      "implementationCommits": [],
+      "formatChange": "atlas-ui/v1 additive local object/index/operation envelopes",
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583928568",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+        "../MIGRATION.md",
+        "../evidence/continuation-qualification.json"
+      ],
+      "implementationCommits": [
+        "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
+      ],
       "planSections": [
         "3",
         "12"
@@ -297,7 +355,7 @@
       "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
       "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
       "implementation": {
-        "sourceState": "IMPLEMENTED_PENDING_REVIEW_AND_ACTIONS",
+        "sourceState": "IMPLEMENTED_R1_EVIDENCE_RECORDED",
         "paths": [
           "packages/core/src/atlas-host.ts",
           "modules/atlas/packages/adapter-io/src/surface/workspace-own.ts",
@@ -314,12 +372,27 @@
         ]
       },
       "validation": {
-        "nativeBoundaryGeneration": "completed exit 0 after final Own, verifyRead and revision-comparison public exports",
-        "publicClientGeneration": "completed exit 0 with workspaceOperation original-intent recovery and impact diffs/diffPresentation",
+        "nativeBoundaryGeneration": "R1 PASS: official generation twice, 18 installed files hash-qualified and before=first=second; run 46583919009.",
+        "publicClientGeneration": "R1 PASS: official generation twice, 64 installed files hash-qualified, Promise/Effect and codegen subprocesses exit 0; run 46583921749.",
         "localTests": "not executed; Actions only",
-        "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed",
-        "gateStatus": "PENDING",
-        "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied"
+        "typecheck": "R1 native typecheck and App/E2E types passed; combined appbrowser gate failed on the publication-test callback type and awaits R2. Historical SIGKILL is retained under preR1Status.",
+        "gateStatus": "R1_NATIVE_SESSION_ADMISSION_PASS",
+        "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied",
+        "preR1Status": {
+          "gateStatus": "PENDING",
+          "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed"
+        },
+        "r1": {
+          "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+          "evidenceRefs": [
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583928568",
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903"
+          ],
+          "notes": [
+            "Three host execution cases passed, including native context into a real Session with start:false. This establishes durable admission, not model completion. The separate publication case failed and is not counted as context success."
+          ],
+          "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        }
       }
     },
     {
@@ -366,9 +439,17 @@
         }
       ],
       "writes": true,
-      "formatChange": null,
-      "evidenceRefs": [],
-      "implementationCommits": [],
+      "formatChange": "atlas-ui/v1 additive local object/index/operation envelopes",
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583928568",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583833594",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583919009",
+        "../MIGRATION.md",
+        "../evidence/continuation-qualification.json"
+      ],
+      "implementationCommits": [
+        "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
+      ],
       "planSections": [
         "7",
         "12"
@@ -396,7 +477,7 @@
       "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
       "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
       "implementation": {
-        "sourceState": "IMPLEMENTED_PENDING_REVIEW_AND_ACTIONS",
+        "sourceState": "IMPLEMENTED_R1_FAILED_CORRECTION_PENDING_R2",
         "paths": [
           "packages/core/src/atlas-host-files.ts",
           "packages/core/src/atlas-host-store.ts",
@@ -409,12 +490,28 @@
         ]
       },
       "validation": {
-        "nativeBoundaryGeneration": "completed exit 0 after final Own, verifyRead and revision-comparison public exports",
-        "publicClientGeneration": "completed exit 0 with workspaceOperation original-intent recovery and impact diffs/diffPresentation",
+        "nativeBoundaryGeneration": "R1 PASS: official generation twice, 18 installed files hash-qualified and before=first=second; run 46583919009.",
+        "publicClientGeneration": "R1 PASS: official generation twice, 64 installed files hash-qualified, Promise/Effect and codegen subprocesses exit 0; run 46583921749.",
         "localTests": "not executed; Actions only",
-        "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed",
-        "gateStatus": "PENDING",
-        "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied"
+        "typecheck": "R1 native typecheck and App/E2E types passed; combined appbrowser gate failed on the publication-test callback type and awaits R2. Historical SIGKILL is retained under preR1Status.",
+        "gateStatus": "R1_FAILED_CORRECTION_PENDING_R2",
+        "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied",
+        "preR1Status": {
+          "gateStatus": "PENDING",
+          "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed"
+        },
+        "r1": {
+          "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+          "evidenceRefs": [
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583928568",
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583833594",
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583919009"
+          ],
+          "notes": [
+            "Positive native publication failed at prepare with boundary-invalid because the producer omitted auxiliary drill units. Preserve the failure; local correction and regenerated boundary await R2."
+          ],
+          "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        }
       }
     },
     {
@@ -466,9 +563,16 @@
         }
       ],
       "writes": true,
-      "formatChange": null,
-      "evidenceRefs": [],
-      "implementationCommits": [],
+      "formatChange": "atlas-ui/v1 additive local object/index/operation envelopes",
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583928568",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+        "../MIGRATION.md",
+        "../evidence/continuation-qualification.json"
+      ],
+      "implementationCommits": [
+        "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
+      ],
       "planSections": [
         "12"
       ],
@@ -495,7 +599,7 @@
       "stopCondition": "Required native authority or source provenance absent; classify BLOCKED with concrete missing input, never synthesize it.",
       "resumeCondition": "Missing authoritative input or host capability is supplied and independently verified.",
       "implementation": {
-        "sourceState": "IMPLEMENTED_PENDING_REVIEW_AND_ACTIONS",
+        "sourceState": "IMPLEMENTED_R1_EVIDENCE_RECORDED",
         "paths": [
           "packages/core/src/atlas-host-memory.ts",
           "packages/core/test/atlas-host-memory.test.ts",
@@ -508,11 +612,11 @@
         ]
       },
       "validation": {
-        "nativeBoundaryGeneration": "completed exit 0 after final Own, verifyRead and revision-comparison public exports",
-        "publicClientGeneration": "completed exit 0 with workspaceOperation original-intent recovery and impact diffs/diffPresentation",
+        "nativeBoundaryGeneration": "R1 PASS: official generation twice, 18 installed files hash-qualified and before=first=second; run 46583919009.",
+        "publicClientGeneration": "R1 PASS: official generation twice, 64 installed files hash-qualified, Promise/Effect and codegen subprocesses exit 0; run 46583921749.",
         "localTests": "not executed; Actions only",
-        "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed",
-        "gateStatus": "PENDING",
+        "typecheck": "R1 native typecheck and App/E2E types passed; combined appbrowser gate failed on the publication-test callback type and awaits R2. Historical SIGKILL is retained under preR1Status.",
+        "gateStatus": "HISTORICAL_G04_PROOF_RETAINED_R1_ADMISSION_PASS",
         "diffCheck": "git diff --check completed exit 0; no behavioral acceptance implied",
         "regressionsWritten": [
           "exact historical attempt separation",
@@ -520,30 +624,64 @@
           "post-checkpoint archive exclusion",
           "lost receipt reconciliation through real Session admission",
           "same operation original intent and preview recovery after sources disappear"
-        ]
+        ],
+        "preR1Status": {
+          "gateStatus": "PENDING",
+          "typecheck": "Core and Server package attempts were SIGKILL without diagnostics; no passing typecheck claimed"
+        },
+        "r1": {
+          "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+          "evidenceRefs": [
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583928568",
+            "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903"
+          ],
+          "notes": [
+            "C11 memory-origin/attempt isolation and C12 SQLite retry evidence remain source-bound. R1 confirms real Session admission/reconciliation and the UI lifetime/recovery consumer; it does not relabel a start request as execution completion."
+          ],
+          "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        }
       }
     }
   ],
   "relatedReadRegression": {
     "path": "modules/atlas/packages/adapter-io/test/surface-verify-read.test.ts",
-    "status": "WRITTEN_NOT_EXECUTED",
+    "status": "PASS_R1_NATIVE_SUITE",
     "cases": [
       "same-size and same-mtime SCIP replacement binds verdict to consumed bytes",
       "corrupt captured SCIP cannot reuse cached proof"
-    ]
+    ],
+    "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+    "runId": 46583833594,
+    "evidenceRef": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583833594",
+    "evidenceGranularity": "Native suite uses reporter=dot: source includes these two unskipped cases in packages/*/test/**/*.test.ts, and the aggregate suite passed. The log has no individual named case receipt."
   },
   "migrationProof": {
-    "status": "WRITTEN_NOT_EXECUTED",
+    "status": "REPRESENTATIVE_PORT_EVIDENCE_RECORDED_CLOSEOUT_PENDING",
     "staticGuard": "bun run check:guards --base origin/dev completed exit 0 after migration tests were written: 78 rules, 229 changed paths, 0 gate findings, 6 warn findings and 0 errors. No local behavioral test or typecheck was run.",
-    "workPackages": ["AT2-INV-ARTIFACT", "AT2-ORQ-CONTEXT", "AT2-ORQ-RESUME"],
+    "workPackages": [
+      "AT2-INV-ARTIFACT",
+      "AT2-ORQ-CONTEXT",
+      "AT2-ORQ-RESUME"
+    ],
     "gate": "AT2-MIG-WRITE",
     "executor": "/root/atlas_native_finish",
     "reviewer": "/root",
     "contractRevision": "AT2-R1",
     "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
-    "inputs": ["PLAN §17", "CONTRACTS §11 Reversão após escrita", "storageContract in immutable acceptance.json"],
-    "format_change": ["new local atlas-ui/v1 immutable objects and mutable index", "new local atlas-ui/v1 prepared and operation envelopes", "none for existing Session admission and native Atlas store formats"],
-    "outputs": ["real native-reader preservation case after an AtlasWorkspace write", "fresh database and host-port recovery of one durable Session admission"],
+    "inputs": [
+      "PLAN §17",
+      "CONTRACTS §11 Reversão após escrita",
+      "storageContract in immutable acceptance.json"
+    ],
+    "format_change": [
+      "new local atlas-ui/v1 immutable objects and mutable index",
+      "new local atlas-ui/v1 prepared and operation envelopes",
+      "none for existing Session admission and native Atlas store formats"
+    ],
+    "outputs": [
+      "real native-reader preservation case after an AtlasWorkspace write",
+      "fresh database and host-port recovery of one durable Session admission"
+    ],
     "tests": [
       {
         "path": "packages/core/test/atlas-workspace-migration.test.ts",
@@ -552,14 +690,45 @@
       },
       {
         "path": "packages/core/test/atlas-host-execution.test.ts",
-        "cases": ["unknown outcome reconciles one durable Session admission after a lost local receipt", "unknown outcome with no admission rechecks current sources and creates no second Session"],
+        "cases": [
+          "unknown outcome reconciles one durable Session admission after a lost local receipt",
+          "unknown outcome with no admission rechecks current sources and creates no second Session"
+        ],
         "proof": "Original Database scope closes before reopening the same SQLite file. A new host port recovers original request/preview/receipt; shared Session get/list preserves the ID; exact execute retry preserves Session and input rows, including zero inputs for the unadmitted case."
       }
     ],
-    "successCriteria": ["same native IDs, data and navigable file tree after reading through the shared existing surface", "new envelopes preserved and not interpreted as native facts or events", "reload and exact retry create no duplicate Session or admission"],
-    "limits": ["Core tests do not prove a browser rollback navigation journey or model execution.", "Tests execute in Actions only; no gate PASS before a scoped executed result.", "Own materialization preserves native output formats; existing native prepare and Core file-reconciliation cases cover their ports separately, not an end-to-end browser publication rollback."],
+    "successCriteria": [
+      "same native IDs, data and navigable file tree after reading through the shared existing surface",
+      "new envelopes preserved and not interpreted as native facts or events",
+      "reload and exact retry create no duplicate Session or admission"
+    ],
+    "limits": [
+      "Core tests do not prove a browser rollback navigation journey or model execution.",
+      "Tests execute in Actions only; no gate PASS before a scoped executed result.",
+      "Own materialization preserves native output formats; existing native prepare and Core file-reconciliation cases cover their ports separately, not an end-to-end browser publication rollback."
+    ],
     "stopCondition": "A representative cannot use the real authoritative port or the old reader is incompatible; retain the gate as pending with the exact missing case.",
-    "resumeCondition": "The authoritative fixture or reader is available and the representative passes on the reviewed implementation."
+    "resumeCondition": "The authoritative fixture or reader is available and the representative passes on the reviewed implementation.",
+    "historicalStatus": "WRITTEN_NOT_EXECUTED",
+    "r1": {
+      "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+      "browserPreviousInterface": {
+        "snapshot": "e90861fb63a257b2607520479982f6fb054d9a0a",
+        "runId": 46584007061,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584007061",
+        "status": "PASS",
+        "artifactId": 15456421930,
+        "scope": "Authentic V2 write → previous UI1 read → V2 return for unchanged native fact format."
+      },
+      "hostAdmission": {
+        "runId": 46583928568,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583928568",
+        "scope": "Three host execution cases passed inside the failed 13/14 run; real Session start:false and durable reconciliation are qualified, positive publication is not."
+      },
+      "preservedFormats": "C12 unchanged native-reader/additive atlas-ui-v1 and SQLite proofs remain historical evidence; browser fact-port proof does not overwrite them.",
+      "closeout": "Legacy renderer removal and recurring old-URL compatibility are pending; retain R1 receipt rather than pretending a redirected V2 page is the previous UI.",
+      "details": "../MIGRATION.md"
+    }
   },
   "postSnapshotReview": {
     "snapshot": "d40ac161ecf1ab6f14fd17b640a65e2a6f33730f",
@@ -576,6 +745,202 @@
       "packages/app-shell/test-browser/atlas-host-restore.test.ts: nine pure recovery tests"
     ],
     "localTests": "not executed; Actions only",
-    "guardReview": "Final static guard review completed exit 0: 78 rules, 219 changed paths, 0 gate findings, 6 warn findings, no errors or approvals; no guard rules changed."
+    "guardReview": "Final static guard review completed exit 0: 78 rules, 219 changed paths, 0 gate findings, 6 warn findings, no errors or approvals; no guard rules changed.",
+    "historical": true
+  },
+  "r1Checkpoint": {
+    "round": "R1",
+    "recordedAt": "2026-12-01T05:49:34.103562Z",
+    "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+    "sourceTree": "cd1c9ad815bc94f43ed86f51f26278a4eeaf0ccf",
+    "reviewer": "/root/atlas_checkpoint",
+    "aggregate": "7 CI lanes succeeded; core-host and appbrowser failed. No final-candidate or campaign completion claim.",
+    "lanes": [
+      {
+        "name": "native-quality",
+        "snapshot": "d35ca999fd9798ea41a60ad1d86492dd37748532",
+        "runId": 46583833594,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583833594",
+        "conclusion": "success",
+        "counts": {
+          "passed": 4582,
+          "skipped": 17,
+          "todo": 3,
+          "total": 4602,
+          "filesPassed": 595,
+          "filesSkipped": 2
+        },
+        "notes": [
+          "Standalone native typecheck and all 13 named guards passed; includes EARS coamend and Own snapshot guard.",
+          "Includes reviewed-fact hash refusal and legacy decision compatibility tests present in published source."
+        ]
+      },
+      {
+        "name": "boundary-generated",
+        "snapshot": "6aee48f1a03776ebb9ccc0253ea20baa23bee275",
+        "runId": 46583919009,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583919009",
+        "conclusion": "success",
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "assertions": 67
+        },
+        "notes": [
+          "Official producer run twice, installed generated files qualified, installed native Memory proposal/decision/retry/scanner refusal checked."
+        ],
+        "artifactId": 15457020518
+      },
+      {
+        "name": "client-generated",
+        "snapshot": "d5a27d8aa710eb801a3cf81ec2393b1a34455cb8",
+        "runId": 46583921749,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583921749",
+        "conclusion": "success",
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "assertions": 63
+        },
+        "notes": [
+          "Official producer run twice; Promise/Effect client and codegen subprocess tests exited 0.",
+          "Official check-generated uses an owned temporary index; independently inspected provenance also shows original snapshot outputs equal generated outputs."
+        ],
+        "artifactId": 15456531328
+      },
+      {
+        "name": "schema-review",
+        "snapshot": "84b9db93c67183c5553dc22039307f0921321a0a",
+        "runId": 46583926063,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583926063",
+        "conclusion": "success",
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "assertions": 5
+        },
+        "notes": [
+          "Legacy payload decode and undefined encode omission; defined expectedHash survives wire encode/decode; empty and oversized preconditions refused."
+        ]
+      },
+      {
+        "name": "core-host",
+        "snapshot": "c34c24500486bd23181daf051ab8a0dc7681107b",
+        "runId": 46583928568,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583928568",
+        "conclusion": "failure",
+        "counts": {
+          "passed": 13,
+          "failed": 1,
+          "assertions": 119
+        },
+        "notes": [
+          "New native ownership publication test failed before write: prepare returned boundary-invalid.",
+          "Native ownership producer omitted auxiliary drill units advertised in the selected pack; fix is local and not qualified by R1.",
+          "Three host execution cases, including native context into real Session with start:false, and ten Atlas query cases passed."
+        ]
+      },
+      {
+        "name": "appbrowser",
+        "snapshot": "18586f5ac845c4d868a4a31669b93ff52ae5e5d2",
+        "runId": 46583931551,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583931551",
+        "conclusion": "failure",
+        "counts": {
+          "passed": 16,
+          "failed": 1,
+          "assertions": 77
+        },
+        "notes": [
+          "Five decision, three dialog and six query-data browser cases plus App/E2E types passed; combined gate failed at packages/core/test/atlas-host-publication.test.ts:92:37 (void versus PromiseLike). Correction awaits R2."
+        ]
+      },
+      {
+        "name": "visual",
+        "snapshot": "d85ca51e57331a591a4350d1837ca649973ecaad",
+        "runId": 46584002903,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+        "conclusion": "success",
+        "counts": {
+          "passed": 7,
+          "failed": 0
+        },
+        "artifactId": 15457090875,
+        "notes": [
+          "All six declared synthetic variants completed; native corpus capture passed. 209 PNG digests verified; 56 focused PNGs reviewed by /root/atlas_ui_finish without a new objective defect. /root/atlas_checkpoint independently reviewed both flow-step-one 390px themes.",
+          "Synthetic fixtures do not qualify native authority; the intentional label-conflict console message is retained in the 1440/light manifest."
+        ]
+      },
+      {
+        "name": "migration",
+        "snapshot": "e90861fb63a257b2607520479982f6fb054d9a0a",
+        "runId": 46584007061,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584007061",
+        "conclusion": "success",
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "durationMs": 46788.178
+        },
+        "notes": [
+          "One representative additive fact authored through the production-built UI and native draft/emit bridge on eleven copied real source files.",
+          "Previous-interface route and return preserve the same node key, content hash and claim with no duplicate writes or CAS growth.",
+          "Host HttpApi/auth/Session integration and all other migration formats are outside this test."
+        ],
+        "artifactId": 15456421930
+      },
+      {
+        "name": "budgets",
+        "snapshot": "d5bae9a5fab1acf191f7fa58be5f8325c1f39dbd",
+        "runId": 46584009877,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584009877",
+        "conclusion": "success",
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "samples": 100
+        },
+        "artifactId": 15456172905,
+        "notes": [
+          "See ../evidence/r1-budgets-review.json for fixed limits, corpus binding, every sample and independent recomputation."
+        ]
+      }
+    ],
+    "retainedHistoricalEvidence": [
+      {
+        "runId": 46569541747,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46569541747",
+        "source": "d40ac161ecf1ab6f14fd17b640a65e2a6f33730f",
+        "scope": "C11 Core: 24 artifact/file/memory/host/query/dependency tests; source-bound historical evidence."
+      },
+      {
+        "runId": 46572052743,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46572052743",
+        "source": "037f3408f34b73ad388e6d1d9e152741bb4148e3",
+        "scope": "C12 Core: 18 immutable artifact/native-reader/Session SQLite/query cases; unchanged ports retain this evidence."
+      },
+      {
+        "runId": 46580185913,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46580185913",
+        "source": "0e5a82dfaf4359494a3432959be1cf1516ace5da",
+        "snapshot": "21ee59fb725afcf4e223cc9c6dd27ab3762f3507",
+        "scope": "C17 app unit: 18 tests, four real guides and 16 source bindings; not a measurement of later deltas."
+      }
+    ],
+    "remainingTechnicalWork": [
+      "Correct native Own auxiliary drill closure and requalify the positive publication case; R1 failed before writing.",
+      "Requalify the combined appbrowser type gate after the publication-test callback correction.",
+      "Remove the covered legacy renderer and qualify legacy URL/identity compatibility on the reconciled candidate."
+    ],
+    "externalWork": {
+      "gate": "AT2-UX-FIND",
+      "status": "PENDING_FIVE_HUMAN_SESSIONS",
+      "protocol": "../UX-FIND.md",
+      "notACodeGate": true
+    },
+    "scopeRule": "Evidence is bound to its tested commit; later concurrent commits or the separate whole-checkout benchmark do not inherit R1 PASS.",
+    "nativeCaseGranularity": "surface-verify-read.test.ts (2 cases) and workspace-impact.test.ts (10 cases) are configured in the suite glob without skip/todo/skipIf. The dot reporter establishes suite PASS, not separate named receipts."
   }
 }

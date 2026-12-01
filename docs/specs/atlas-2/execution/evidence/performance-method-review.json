@@ -3,9 +3,9 @@
   "kind": "atlas-performance-method-static-review",
   "reviewedAt": "2026-12-01T05:06:28Z",
   "reviewer": "/root/atlas_checkpoint",
-  "status": "STATIC_REVIEW_ACCEPTED_FOR_CI",
-  "executionStatus": "NOT_EXECUTED_BY_REVIEWER",
-  "budgetCertification": "NOT_GRANTED",
+  "status": "STATIC_REVIEW_ACCEPTED_AND_R1_EXECUTION_QUALIFIED",
+  "executionStatus": "EXECUTED_BY_GITHUB_ACTIONS_RECEIPT_REVIEWED_INDEPENDENTLY",
+  "budgetCertification": "GRANTED_ONLY_FOR_LINKED_R1_DECLARED_PROFILE",
   "sourceKind": "isolated working-tree files; hashes identify the reviewed method without attributing it to the historical C16 commit",
   "reviewedFiles": [
     {
@@ -68,6 +68,23 @@
   "concurrency": {
     "originalCheckoutHeadObserved": "0e5a82dfaf4359494a3432959be1cf1516ace5da",
     "originalCheckpointIsNewerThanHistoricalC16": true,
-    "integrationDecision": "Root reconciles the concurrent C17 source and decides which isolated deltas remain applicable; this review neither updates a shared ref nor establishes a global checkpoint."
+    "integrationDecision": "Root reconciles the concurrent C17 source and decides which isolated deltas remain applicable; this review neither updates a shared ref nor establishes a global checkpoint.",
+    "historical": true
+  },
+  "subsequentExecution": {
+    "reviewedAt": "2026-12-01T05:49:34.103562Z",
+    "status": "PASS_DECLARED_PROFILE",
+    "productSource": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+    "snapshot": "d5bae9a5fab1acf191f7fa58be5f8325c1f39dbd",
+    "runId": 46584009877,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584009877",
+    "evidence": "r1-budgets-review.json",
+    "methodHashesUnchanged": true,
+    "note": "The static review above is preserved as historical. Executed qualification is separate and binds the measured source/corpus; it does not assert campaign completion or certify the later whole-checkout protocol."
+  },
+  "initialStaticState": {
+    "status": "STATIC_REVIEW_ACCEPTED_FOR_CI",
+    "executionStatus": "NOT_EXECUTED_BY_REVIEWER",
+    "budgetCertification": "NOT_GRANTED"
   }
 }

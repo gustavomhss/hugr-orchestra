@@ -121,7 +121,7 @@ A missing source, incomplete index or unreadable projection does not prove that 
 
 ## Compatibility
 
-Normal navigation enters Atlas 2. Existing links are adapted to the new destinations while preserving scope, selected objects and reading references. Explicit links selecting experience version 1 retain the previous interface for compatibility verification. New saved workspace objects are additive; returning to the earlier interface does not delete them or reverse native decisions already recorded.
+Normal navigation enters Atlas 2. Existing links, including bookmarks selecting experience version 1, open the corresponding Atlas 2 destination while preserving their IDs, filters, scope and reading references. Browser back and forward navigation keeps those destinations. New saved workspace objects are additive; opening an older link neither deletes them nor repeats native decisions already recorded. The same shared forms continue to submit writes through the authoritative native ports.
 
 See the [migration inventory](../specs/atlas-2/execution/MIGRATION.md) for the existing routes, actions and persistent formats.
 

@@ -60,7 +60,7 @@ export function prepareWorkspaceOwn(input: {
 function build(root: string, scope: string) {
   const runtime = composeRuntime(root)
   if (runtime.readRefusal) return blocked("ownership-read-refused", [String(runtime.readRefusal)])
-  const exported = buildOwnExport(root, runtime.own, [scope])
+  const exported = buildOwnExport(root, runtime.own, [scope], { includeDrill: true })
   if (!exported.ok) return blocked("ownership-export-refused", [exported.reason])
   const output = materializeStaticOwnSnapshot(exported.snapshot)
   return { state: "ready" as const, snapshotContent: `${JSON.stringify(exported.snapshot, null, 2)}\n`,

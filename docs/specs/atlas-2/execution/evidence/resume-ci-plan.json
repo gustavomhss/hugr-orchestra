@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "kind": "atlas-resume-ci-plan",
-  "status": "AUTHORIZED_NOT_DISPATCHED",
-  "sourceCommit": "765679d0684ac9a67f67fad2fcdcf62a85c03ad8",
-  "sourceTree": "6df675d35ea01809093b3a7a39e87a9e35c57ee5",
+  "status": "R1_COMPLETED_7_PASS_2_FAIL_DELTA_PREPARING",
+  "sourceCommit": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+  "sourceTree": "cd1c9ad815bc94f43ed86f51f26278a4eeaf0ccf",
   "runner": "GitHub Actions test-ci.yml on Linux",
   "publicationTarget": "refs/heads/atlas-foundation",
   "pr": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
@@ -26,7 +26,11 @@
           "--timeout",
           "900000"
         ]
-      }
+      },
+      "snapshot": "d35ca999fd9798ea41a60ad1d86492dd37748532",
+      "runId": 46583833594,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583833594",
+      "status": "PASS"
     },
     {
       "name": "boundary-generated",
@@ -41,7 +45,11 @@
           "--timeout",
           "900000"
         ]
-      }
+      },
+      "snapshot": "6aee48f1a03776ebb9ccc0253ea20baa23bee275",
+      "runId": 46583919009,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583919009",
+      "status": "PASS"
     },
     {
       "name": "client-generated",
@@ -56,7 +64,11 @@
           "--timeout",
           "900000"
         ]
-      }
+      },
+      "snapshot": "d5a27d8aa710eb801a3cf81ec2393b1a34455cb8",
+      "runId": 46583921749,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583921749",
+      "status": "PASS"
     },
     {
       "name": "schema-review",
@@ -71,7 +83,11 @@
           "--timeout",
           "120000"
         ]
-      }
+      },
+      "snapshot": "84b9db93c67183c5553dc22039307f0921321a0a",
+      "runId": 46583926063,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583926063",
+      "status": "PASS"
     },
     {
       "name": "core-host",
@@ -88,7 +104,11 @@
           "--timeout",
           "120000"
         ]
-      }
+      },
+      "snapshot": "c34c24500486bd23181daf051ab8a0dc7681107b",
+      "runId": 46583928568,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583928568",
+      "status": "FAIL"
     },
     {
       "name": "appbrowser",
@@ -106,7 +126,11 @@
           "--timeout",
           "120000"
         ]
-      }
+      },
+      "snapshot": "18586f5ac845c4d868a4a31669b93ff52ae5e5d2",
+      "runId": 46583931551,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583931551",
+      "status": "FAIL"
     },
     {
       "name": "visual",
@@ -122,7 +146,11 @@
           "e2e/orchestra/atlas-v2-capture.spec.ts"
         ],
         "config": "e2e/playwright.production.config.ts"
-      }
+      },
+      "snapshot": "d85ca51e57331a591a4350d1837ca649973ecaad",
+      "runId": 46584002903,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+      "status": "PASS"
     },
     {
       "name": "migration",
@@ -138,7 +166,11 @@
           "e2e/orchestra/atlas-v2-migration.spec.ts"
         ],
         "config": "e2e/playwright.production.config.ts"
-      }
+      },
+      "snapshot": "e90861fb63a257b2607520479982f6fb054d9a0a",
+      "runId": 46584007061,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584007061",
+      "status": "PASS"
     },
     {
       "name": "budgets",
@@ -154,7 +186,11 @@
           "e2e/orchestra/atlas-v2-budgets.spec.ts"
         ],
         "config": "e2e/playwright.production.config.ts"
-      }
+      },
+      "snapshot": "d5bae9a5fab1acf191f7fa58be5f8325c1f39dbd",
+      "runId": 46584009877,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584009877",
+      "status": "PASS"
     }
   ],
   "limits": [
@@ -165,8 +201,9 @@
   "requestValidation": {
     "status": "PASS",
     "method": "Production validateRequest + locateTestPackage; normalized JSON deep-equals all prepared requests",
-    "execution": "Validation only; no tests or remote requests dispatched"
+    "execution": "All nine normalized requests dispatched and concluded on GitHub Actions Linux; no local tests."
   },
-  "lastTargetHeadObserved": "9dd153d7a6323db2a3554338b894c97f837df518",
-  "executionSource": "Use the actual published candidate SHA in every immutable request receipt; sourceCommit/sourceTree above identify the earlier preparation snapshot."
+  "lastTargetHeadObserved": "f0f3f28b357d16780472dce2c237949ba6fd1ef6",
+  "executionSource": "Every lane is tied to its immutable source, snapshot and request. Passing R1 results do not qualify later source changes.",
+  "executionEvidence": "r1-qualification.json"
 }

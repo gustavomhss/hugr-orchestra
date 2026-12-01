@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "atlas-continuation-qualification",
-  "recordedAt": "2026-12-01T05:21:00.464112+00:00",
-  "status": "AUTHORIZED_AWAITING_PUBLICATION_AND_CI",
+  "recordedAt": "2026-12-01T05:50:50.790831+00:00",
+  "status": "PUBLISHED_R1_EXECUTED_DELTA_QUALIFICATION_PENDING",
   "campaignAcceptance": "NOT_GRANTED",
   "contract": {
     "id": "AT2-R1",
@@ -10,14 +10,14 @@
     "changed": false
   },
   "source": {
-    "branch": "atlas-resume",
-    "commit": "765679d0684ac9a67f67fad2fcdcf62a85c03ad8",
-    "tree": "6df675d35ea01809093b3a7a39e87a9e35c57ee5",
+    "branch": "atlas-foundation",
+    "commit": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+    "tree": "cd1c9ad815bc94f43ed86f51f26278a4eeaf0ccf",
     "concurrentSourceReconciled": "9dd153d7a6323db2a3554338b894c97f837df518",
     "targetBranch": "atlas-foundation",
     "pr": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
-    "publishedByThisContinuation": false,
-    "sourceScope": "Code candidate; a following documentation-only commit records this receipt without self-referencing its own hash"
+    "publishedByThisContinuation": true,
+    "sourceScope": "Published R1 product; exact-tree equivalence with local candidate 11d02ba verified before ref update. Later f0f3f28 and the local correction are not qualified by these R1 runs."
   },
   "localCommits": [
     {
@@ -123,20 +123,19 @@
     }
   ],
   "independentReview": {
-    "nativeDecision": "Static trace UI→generated client→schema→Core/server→native preserves the inspected hash, refuses before emit/log, and reuses the inspected fact. Not an executed integration result.",
-    "migration": "Static review confirms production AddFactSheet/client and real native draft/emit; key/hash/content and gen/CAS preservation checked by authored assertions; NOT_EXECUTED.",
-    "performance": "performance-method-review.json; STATIC_REVIEW_ACCEPTED_FOR_CI, NOT_MEASURED.",
+    "nativeDecision": "Native full quality passed with reviewed-fact changed refusal, optional legacy payload and captured-fact semantics; schema and five Appbrowser decision cases also passed. See r1-qualification.json.",
+    "migration": "PASS in hosted R1: one actual UI additive fact write, native draft/emit, old UI read and return preserve key/hash/claim and generation/CAS without duplicate writes. See R1 run 46584007061.",
+    "performance": "Measured and independently verified in R1: 100 samples on 133 real Atlas UI sources; p95 within all three fixed budgets. Scope is the declared source-tree corpus, not the separate whole-checkout experiment.",
     "concurrentMerge": "C17 map/query decode and C18 screen actions/endpoint scrolling were reviewed independently. Final CSS and journey files exactly match published C18; source identity, full selected-node visibility, overflow and keyboard assertions remain intact.",
-    "mobileOverflow": "C17 failure image and CSS mechanism reviewed independently. Initial isolated shrink/wrap fix was superseded by C18 full-width action layout and narrow two-column grid; candidate still awaits its own CI.",
-    "mobileFlow": "C18 revealed narrative container-name collision on atlas-v2.atn-page; retain both names to restore existing responsive rules. Minimal CSS fix statically reviewed; await candidate CI."
+    "mobileOverflow": "R1 six width/theme journeys completed; 209 PNG hashes verified, 56 screenshots inspected. Subsequent C19 source-panel polish is a distinct product delta.",
+    "mobileFlow": "R1 390 light/dark completed flow narrative; both container names retained and unchanged strict visibility assertions passed."
   },
   "pending": [
-    "Publish the reconciled authorized candidate and execute resume-ci-plan.json; preserve any newer concurrent target commits.",
-    "Inspect new mobile captures and complete independent visual acceptance of the candidate.",
-    "Collect actual migration and p95 receipts; no performance certification currently granted.",
-    "Reconcile final G01–G04, UX-TARGET, MIG-WRITE and twelve-journey/inventory receipts before integration.",
-    "Reconcile target dev/stacked PR state and required final gates before merge.",
-    "UX-FIND remains external: five real people, two tasks, at least 4/5 successes per task within 240s without hints; template has no collected sessions."
+    "Qualify the concrete ownership export closure correction and Core promise callback on hosted CI.",
+    "Reconcile concurrent published f0f3f28 source-panel/whole-checkout measurement changes before a fast-forward publication.",
+    "After the genuine R1 old-UI write/read proof, finish the covered legacy route retirement and qualify old URL identity preservation.",
+    "Reconcile final G01–G04, UX-TARGET, MIG-WRITE, twelve journeys and inventory evidence on the applicable source revisions.",
+    "UX-FIND remains external: five real people, two tasks, at least 4/5 successes per task within 240s without hints; no sessions have been collected."
   ],
   "publicationBlocker": {
     "origin": "Automatic approval review of exec_command git push",
@@ -149,9 +148,19 @@
       "status": "RESOLVED_BY_EXPLICIT_USER_AUTHORIZATION",
       "userStatement": "autorizo sim",
       "authorizedScope": "Publish the prepared candidate to atlas-foundation / PR1784 and execute the nine prepared Linux CI lanes",
-      "recordedAt": "2026-12-01T05:29:04.178674+00:00"
+      "recordedAt": "2026-12-01T05:29:04.178674+00:00",
+      "publishedCommit": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
     }
   },
   "ciPlan": "resume-ci-plan.json",
-  "humanProtocol": "../UX-FIND.md"
+  "humanProtocol": "../UX-FIND.md",
+  "hostedEvidence": {
+    "record": "r1-qualification.json",
+    "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+    "lanesPassed": 7,
+    "lanesFailed": 2,
+    "visualReview": "r1-visual-review.json",
+    "budgetsReview": "r1-budgets-review.json",
+    "migration": "Real UI2 write → previous UI read → UI2 return passed; historical receipt remains bound to this source."
+  }
 }

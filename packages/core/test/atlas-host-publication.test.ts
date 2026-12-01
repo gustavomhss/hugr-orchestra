@@ -19,8 +19,8 @@ test("native ownership publication writes its reviewed preview and reopens one h
   expectSpawn(import.meta.path)
   await using checkout = await tmpdir()
   await using data = await tmpdir()
-  await mkdir(path.join(checkout.path, "src"))
-  await writeFile(path.join(checkout.path, "src/value.ts"), "export const value = 42\n")
+  await mkdir(path.join(checkout.path, "src/lib"), { recursive: true })
+  await writeFile(path.join(checkout.path, "src/lib/value.ts"), "export const value = 42\n")
   await Effect.runPromise(
     Effect.gen(function* () {
       const processes = yield* AppProcess.Service
@@ -34,7 +34,7 @@ test("native ownership publication writes its reviewed preview and reopens one h
       yield* git("config", "user.email", "atlas-publication@example.invalid")
       yield* git("config", "commit.gpgsign", "false")
       yield* git("config", "core.autocrlf", "false")
-      yield* git("add", "src/value.ts")
+      yield* git("add", "src/lib/value.ts")
       yield* git("commit", "-q", "-m", "publication source fixture")
       const revision = yield* git("rev-parse", "HEAD")
       const binding = {
@@ -56,7 +56,11 @@ test("native ownership publication writes its reviewed preview and reopens one h
       )
       const surface = openSurface(checkout.path, binding)
       expect(surface.install()).toMatchObject({ installed: true, refusal: null })
-      const draft = surface.draft({ anchor: "src/value.ts", slot: "definition", claim: "The fixture exports a value." })
+      const draft = surface.draft({
+        anchor: "src/lib/value.ts",
+        slot: "definition",
+        claim: "The fixture exports a value.",
+      })
       if (draft.state !== "ok" || !draft.ok || !draft.data)
         throw new Error(`Native draft refused: ${JSON.stringify(draft)}`)
       const emitted = surface.emit({ fact: draft.data.draft.fact, at: draft.data.draft.rev })
@@ -77,7 +81,8 @@ test("native ownership publication writes its reviewed preview and reopens one h
         scope: "src",
         expectedManifestId: snapshot.readManifest.manifestId,
       })
-      if (prepared.state !== "prepared") throw new Error(`Native ownership preparation refused: ${prepared.reason}`)
+      if (prepared.state !== "prepared")
+        throw new Error(`Native ownership preparation refused: ${JSON.stringify(prepared)}`)
       expect(prepared.preview).toMatchObject({
         kind: "ownership",
         target: "src",
@@ -85,11 +90,13 @@ test("native ownership publication writes its reviewed preview and reopens one h
         manifestId: snapshot.readManifest.manifestId,
         memoryManifestId: null,
       })
-      expect(prepared.preview.files.length).toBeGreaterThan(2)
+      expect(prepared.preview.files.length).toBeGreaterThanOrEqual(5)
       expect(prepared.preview.files.at(-1)?.path).toBe("OWN-SNAPSHOT.json")
       expect(prepared.preview.files.every((file) => file.beforeDigest === null)).toBe(true)
       for (const file of prepared.preview.files)
-        yield* Effect.promise(() => expect(access(path.join(checkout.path, file.path))).rejects.toThrow())
+        yield* Effect.promise(async () => {
+          await expect(access(path.join(checkout.path, file.path))).rejects.toThrow()
+        })
       const request: AtlasHostExecuteInput = {
         operationId: "native-own-publication",
         preparedDigest: prepared.preview.preparedDigest,
@@ -124,10 +131,16 @@ test("native ownership publication writes its reviewed preview and reopens one h
       })
       if (readback.state !== "ready") throw new Error(`Native publication readback refused: ${readback.reason}`)
       expect(readback.context.sourceRevision).toBe(revision)
-      expect(readback.context.units.map((unit) => unit.unit)).toEqual(["src"])
-      const skill = prepared.preview.files.find((file) => file.path.endsWith("/SKILL.md"))
+      const units = readback.context.units.map((unit) => unit.unit)
+      expect(units).toEqual(expect.arrayContaining(["src", "src/lib", "src/lib/value.ts"]))
+      expect(
+        readback.context.units.every((unit) => unit.receipt.drillUnits.every((drill) => units.includes(drill))),
+      ).toBe(true)
+      const selected = readback.context.units.find((unit) => unit.unit === "src")
+      expect(selected?.receipt.drillUnits).toContain("src/lib")
+      const skill = prepared.preview.files.find((file) => file.path === selected?.path)
       if (!skill) throw new Error("Native Own export omitted its skill")
-      expect(readback.context.units[0]?.content).toBe(skill.content)
+      expect(selected?.content).toBe(skill.content)
       expect(surface.snapshot().state).toBe("ok")
       expect(yield* git("rev-parse", "HEAD")).toBe(revision)
       expect(yield* host.operation(request.operationId)).toEqual({

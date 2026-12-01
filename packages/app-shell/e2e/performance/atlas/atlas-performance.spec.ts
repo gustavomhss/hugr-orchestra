@@ -35,7 +35,19 @@ benchmark(
     assert.equal(process.env.RESEARCH_BENCH_RENDERER, "current")
     assert.equal(testInfo.config.workers, 1)
     assert.equal(testInfo.project.retries, 0)
-    assert.equal(testInfo.project.repeatEach, 3)
+    // Playwright 1.59.1 applies CLI repeats in the runner; workers expose the original project setting.
+    const selectionBytes = readFileSync(
+      join(process.env.GITHUB_WORKSPACE, "test-ci-evidence/playwright-selection.json"),
+    )
+    const selection = JSON.parse(selectionBytes.toString("utf8")) as {
+      config: { projects: { name: string; repeatEach: number }[] }
+    }
+    const projects = selection.config.projects.filter((project) => project.name === testInfo.project.name)
+    assert.equal(projects.length, 1)
+    const runnerRepeats = projects[0]!.repeatEach
+    assert.equal(runnerRepeats, 3)
+    assert.ok(Number.isInteger(testInfo.repeatEachIndex))
+    assert.ok(testInfo.repeatEachIndex >= 0 && testInfo.repeatEachIndex < runnerRepeats)
     assert.equal(testInfo.retry, 0)
     const protocolPath = join(
       process.env.GITHUB_WORKSPACE,
@@ -44,6 +56,7 @@ benchmark(
     const protocolBytes = readFileSync(protocolPath)
     const protocol = JSON.parse(protocolBytes.toString("utf8")) as FixedProtocol
     assert.equal(protocol.id, "AT2-PERF-ORCHESTRA-CHECKOUT-v1")
+    assert.equal(protocol.profile.runnerRepeats, runnerRepeats)
     assert.equal(protocol.sampling.samplesPerOperationPerRepeat, samplesPerOperation)
     assert.equal(protocol.sampling.warmupCachedScopeChanges, 4)
     assert.equal(protocol.sampling.warmupLocalSelections, 6)
@@ -221,7 +234,10 @@ benchmark(
         interpretation:
           "A conservative bitmap receipt bound including automation/assertion/capture costs; not pure paint, compositor presentation or INP.",
         repeatEachIndex: testInfo.repeatEachIndex,
-        runnerRepeats: testInfo.project.repeatEach,
+        runnerRepeats,
+        runnerRepeatsSource: "test-ci-evidence/playwright-selection.json",
+        runnerSelectionSha256: createHash("sha256").update(selectionBytes).digest("hex"),
+        workerProjectRepeatEach: testInfo.project.repeatEach,
         profile: {
           ...protocol.profile,
           browser: browser.version(),

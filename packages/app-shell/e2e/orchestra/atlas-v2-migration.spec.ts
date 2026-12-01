@@ -8,8 +8,9 @@ import { ATLAS_CORPUS_ANCHOR, ATLAS_CORPUS_SCOPE, createAtlasCorpus } from "./at
 test.use({ viewport: { width: 1440, height: 900 }, locale: "pt-BR", contextOptions: { reducedMotion: "reduce" } })
 
 // AT2-MIG-WRITE: one representative authored write, through the production UI and generated client,
-// reaches the actual governed native ports. Both interfaces then read the same persistent fact.
-test("Atlas 2 authored fact survives the previous interface and return without duplication @production-channel", async ({
+// reaches the actual governed native ports. Legacy URL compatibility retains that same persistent fact.
+// The genuine previous-interface read remains preserved in the R1 evidence at bb1be13.
+test("Atlas 2 authored fact retains legacy URL compatibility and history without duplication @production-channel", async ({
   page,
   baseURL,
 }, testInfo) => {
@@ -88,23 +89,47 @@ test("Atlas 2 authored fact survives the previous interface and return without d
       page.locator(`[data-fact-detail="${observed.nodeKey}"]`).getByRole("heading", { level: 2 }),
     ).toHaveText(claim)
 
-    // An explicit compatibility link reloads the previous interface against the same store.
-    await page.goto(new URL(atlasHref("fact", observed.nodeKey, { experience: "1" }), baseURL).href)
-    const legacy = page.locator('[data-component="orchestra-atlas"][data-atlas-experience="1"]')
-    await expect(legacy.locator(".at-pagecard .ins-claim")).toHaveText(claim)
-    await legacy.getByText("Detalhes técnicos", { exact: true }).click()
-    await expect(legacy.locator(`code.at-hashv[data-tip="${observed.nodeKey}"]`)).toBeVisible()
-    await expect(legacy.locator(`code.at-hashv[data-tip="${observed.contentHash}"]`)).toBeVisible()
+    // Old bookmarks now resolve to Atlas 2, preserving the link's own identities and filters.
+    const compatibility = {
+      experience: "1",
+      scope: ATLAS_CORPUS_SCOPE,
+      object: ATLAS_CORPUS_ANCHOR,
+      target: ATLAS_CORPUS_SCOPE,
+      read: afterWrite.readManifest.manifestId,
+      mapMode: "list",
+      mapFilter: "atlas-route",
+    }
+    const canonical = new URL(atlasHref("fact", observed.nodeKey, { ...compatibility, experience: "2" }), baseURL).href
+    await page.goto(new URL(atlasHref("fact", observed.nodeKey, compatibility), baseURL).href)
+    await expect(page).toHaveURL(canonical)
+    const frame = page.locator('[data-component="orchestra-atlas"]')
+    await expect(frame).toHaveAttribute("data-atlas-experience", "2")
+    const compatible = frame.locator(`[data-fact-detail="${observed.nodeKey}"]`)
+    await expect(compatible).toHaveCount(1)
+    await expect(compatible.getByRole("heading", { level: 2 })).toHaveText(claim)
+    await expect(compatible.getByRole("button", { name: "Editar", exact: true })).toBeEnabled()
+    await compatible.getByText("Identidade do fato", { exact: true }).click()
+    const identity = compatible.locator("details.atw-raw")
+    await expect(identity.getByText(observed.nodeKey, { exact: true })).toBeVisible()
+    await expect(identity.getByText(observed.contentHash, { exact: true })).toBeVisible()
     expect(parseAtlasRoute(new URL(page.url()).pathname, new URL(page.url()).search).param).toBe(observed.nodeKey)
-    const legacyRead = read("previous-interface")
-    expect(legacyRead.facts).toEqual(afterWrite.facts)
-    expect(legacyRead.gen).toBe(afterWrite.gen)
-    expect(legacyRead.casObjects).toBe(afterWrite.casObjects)
+    const compatibilityRead = read("legacy-url-compatibility")
+    expect(compatibilityRead.facts).toEqual(afterWrite.facts)
+    expect(compatibilityRead.gen).toBe(afterWrite.gen)
+    expect(compatibilityRead.casObjects).toBe(afterWrite.casObjects)
 
-    await page.goto(new URL(atlasHref("fact", observed.nodeKey, { experience: "2" }), baseURL).href)
+    const currentURL = new URL(atlasHref("fact", observed.nodeKey, { experience: "2" }), baseURL).href
+    await page.goto(currentURL)
     const returned = page.locator(`[data-fact-detail="${observed.nodeKey}"]`)
     await expect(returned).toHaveCount(1)
     await expect(returned.getByRole("heading", { level: 2 })).toHaveText(claim)
+    await expect(returned.getByRole("button", { name: "Editar", exact: true })).toBeEnabled()
+    await page.goBack()
+    await expect(page).toHaveURL(canonical)
+    await expect(frame).toHaveAttribute("data-atlas-experience", "2")
+    await expect(returned.getByRole("heading", { level: 2 })).toHaveText(claim)
+    await page.goForward()
+    await expect(page).toHaveURL(currentURL)
     await expect(returned.getByRole("button", { name: "Editar", exact: true })).toBeEnabled()
     const roundTrip = read("returned-to-atlas-2")
     expect(roundTrip.facts).toEqual(afterWrite.facts)
@@ -117,7 +142,7 @@ test("Atlas 2 authored fact survives the previous interface and return without d
     expect(errors).toEqual([])
     observed.completed = true
   } finally {
-    const path = testInfo.outputPath("atlas-v2-migration-receipt.json")
+    const path = testInfo.outputPath("atlas-v2-legacy-url-compatibility-receipt.json")
     await writeFile(
       path,
       JSON.stringify(
@@ -125,6 +150,7 @@ test("Atlas 2 authored fact survives the previous interface and return without d
           schemaVersion: 1,
           contract: "AT2-R1",
           acceptance: "AT2-MIG-WRITE",
+          proof: "legacy-url-compatibility-recurrence",
           source: process.env.GITHUB_SHA,
           corpus: corpus.provenance,
           observed,
@@ -133,7 +159,9 @@ test("Atlas 2 authored fact survives the previous interface and return without d
           errors,
           limits: [
             "One representative additive fact write through the new UI and native draft/emit ports",
-            "Legacy route, native key, content hash, claim and return read; no duplicated write or CAS growth",
+            "Legacy URL redirects to Atlas 2 with native key, content hash, claim, filters and scope retained",
+            "History and return preserve the native facts, generation and CAS without repeating a write",
+            "This run does not execute the previous renderer; that R1 evidence remains tied to bb1be13",
             "Host HttpApi/auth/session integration and all other migration formats are outside this test",
           ],
         },
@@ -141,7 +169,10 @@ test("Atlas 2 authored fact survives the previous interface and return without d
         2,
       ) + "\n",
     )
-    await testInfo.attach("Atlas native migration write receipt", { path, contentType: "application/json" })
+    await testInfo.attach("Atlas native write and legacy URL compatibility receipt", {
+      path,
+      contentType: "application/json",
+    })
     await page.close()
     await corpus.dispose()
   }
