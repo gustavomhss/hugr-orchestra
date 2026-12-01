@@ -129,28 +129,47 @@ function refuse(input: Input, context: Context, key: string) {
   return undefined
 }
 
+/** Malformed model input is refused by the tool before it becomes a host-observed attempt. */
+export function targetError(input: Input) {
+  const target = input.target
+  if (input.option === "probe:property" && !target.property) return "target-missing: property"
+  if (input.option === "probe:interleave" && !target.interleave) return "target-missing: interleave"
+  if (input.option === "probe:mutants" && !target.mutants) return "target-missing: mutants"
+  if (input.option === "probe:script") {
+    if (!target.script) return "target-missing: script"
+    const language = target.script.language
+    if (language !== "ts" && language !== "js" && language !== "py") return `script-language-unsupported: ${language}`
+  }
+  if ((input.option === "probe:regress" || input.option === "probe:test" || input.option === "probe:race") && !target.test)
+    return "target-missing: test"
+  return undefined
+}
+
 const execute = Effect.fnUntraced(function* (input: Input, context: Context) {
   const target = input.target
+  const invalid = targetError(input)
+  // Direct host callers keep the existing settled-attempt contract, using the same target rules as tool admission.
+  if (invalid) return ADVANCED.some((option) => option === input.option)
+    ? { status: "not-run", reason: invalid, steps: [] } satisfies ReviewProbeRuntime.Result
+    : [ReviewProbeRuntime.notRun(invalid)]
   if (input.option === "probe:property")
-    return target.property ? yield* ReviewProbeProperty.run(target.property, context) : { status: "not-run", reason: "target-missing: property", steps: [] } satisfies ReviewProbeRuntime.Result
+    return yield* ReviewProbeProperty.run(target.property!, context)
   if (input.option === "probe:interleave")
-    return target.interleave ? yield* ReviewProbeInterleave.run(target.interleave, context) : { status: "not-run", reason: "target-missing: interleave", steps: [] } satisfies ReviewProbeRuntime.Result
+    return yield* ReviewProbeInterleave.run(target.interleave!, context)
   if (input.option === "probe:mutants")
-    return target.mutants ? yield* ReviewProbeMutants.run(target.mutants, context) : { status: "not-run", reason: "target-missing: mutants", steps: [] } satisfies ReviewProbeRuntime.Result
+    return yield* ReviewProbeMutants.run(target.mutants!, context)
   if (input.option === "probe:typecheck")
     return [yield* ReviewProbeRuntime.step("head", context.head, { kind: "typecheck", project: target.hunk?.path ?? target.test?.file ?? "." }, context)]
   if (input.option === "probe:script") {
-    if (!target.script) return [ReviewProbeRuntime.notRun("target-missing: script")]
-    const language = target.script.language
-    if (language !== "ts" && language !== "js" && language !== "py") return [ReviewProbeRuntime.notRun(`script-language-unsupported: ${language}`)]
-    return [yield* ReviewProbeRuntime.step("head", context.head, { kind: "script", language, source: target.script.text }, context)]
+    const script = target.script!
+    const language = script.language as Extract<Probe.ProbeInput["runner"], { kind: "script" }>["language"]
+    return [yield* ReviewProbeRuntime.step("head", context.head, { kind: "script", language, source: script.text }, context)]
   }
-  if (!target.test) return [ReviewProbeRuntime.notRun("target-missing: test")]
-  const test = { kind: "test" as const, file: target.test.file, name: target.test.name }
+  const test = { kind: "test" as const, file: target.test!.file, name: target.test!.name }
   if (input.option === "probe:test") return [yield* ReviewProbeRuntime.step("head", context.head, test, context)]
   // Go is the only catalogued race detector. Other languages are not run, and nothing is installed.
   if (input.option === "probe:race") {
-    if (!target.test.file.endsWith(".go")) return [ReviewProbeRuntime.notRun("race-detector-absent")]
+    if (!test.file.endsWith(".go")) return [ReviewProbeRuntime.notRun("race-detector-absent")]
     return [yield* ReviewProbeRuntime.step("head", context.head, test, context, true)]
   }
   const hunk = target.hunk ? pick(context.hunks, target.hunk) : undefined
