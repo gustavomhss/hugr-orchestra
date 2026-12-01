@@ -76,11 +76,17 @@ export function observeNativeFixture(child: ChildProcessHandle, input: {
           handleRunning: state.handleRunning, observedExit: { ...state.observedExit },
         }
       })),
-      Effect.ensuring(Effect.suspend(() => {
+      // beta83 replaces a failed body when its finalizer fails; retain both original cause sequences explicitly.
+      Effect.onExit((bodyExit) => Effect.suspend(() => {
         beforeOwnerStop()
         state.cleanup.status = "running"
         return cleanup
-      }).pipe(Effect.onExit((exit) => Effect.sync(() => { state.cleanup.status = Exit.isSuccess(exit) ? "success" : "failed" })))),
+      }).pipe(
+        Effect.onExit((exit) => Effect.sync(() => { state.cleanup.status = Exit.isSuccess(exit) ? "success" : "failed" })),
+        Effect.catchCause((cause) => Effect.failCause(Cause.fromReasons<E>(
+          Exit.isFailure(bodyExit) ? [...bodyExit.cause.reasons, ...cause.reasons] : cause.reasons,
+        ))),
+      )),
       Effect.onExit((exit) => Exit.isFailure(exit)
         ? Effect.sync(() => (input.emit ?? console.error)(JSON.stringify(snapshot()))).pipe(Effect.catchCause(() => Effect.void))
         : Effect.void),
