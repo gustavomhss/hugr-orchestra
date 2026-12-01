@@ -1,6 +1,7 @@
 import { getFilename } from "@orchestra/core/util/path"
 import type { FileContent, FileNode } from "@/v2-wire"
 import type { useSDK } from "../sdk"
+import { windowsPath } from "./path"
 
 type DirectorySDK = ReturnType<ReturnType<typeof useSDK>>
 
@@ -8,9 +9,10 @@ type DirectorySDK = ReturnType<ReturnType<typeof useSDK>>
 // tree and viewers render.
 export async function listFileNodes(sdk: DirectorySDK, path: string): Promise<FileNode[]> {
   const result = await sdk.api.file.list({ path, location: { directory: sdk.directory } })
-  const root = sdk.directory.replace(/[\\/]+$/, "")
+  const windows = windowsPath(sdk.directory)
+  const root = sdk.directory.replace(windows ? /[\\/]+$/ : /\/+$/, "")
   return result.data.map((entry) => ({
-    name: getFilename(entry.path),
+    name: windows ? getFilename(entry.path) : entry.path.split("/").at(-1)!,
     path: entry.path,
     absolute: `${root}/${entry.path}`,
     type: entry.type,

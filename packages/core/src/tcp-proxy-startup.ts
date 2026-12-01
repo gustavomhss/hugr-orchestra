@@ -3,6 +3,7 @@ export * as TcpProxyStartup from "./tcp-proxy-startup"
 import { Cause, Deferred, Effect, Exit, Stream } from "effect"
 import { BackendToolkitDiagnostics } from "./backend-toolkit/diagnostics"
 import { ToolSafety } from "./tool-safety"
+import { outputCompletion } from "./omni-output"
 
 const FRAME = Buffer.from("READY\n")
 const STDERR_LIMIT = 16 * 1024
@@ -18,6 +19,7 @@ type Child = {
 
 type Observation = {
   readonly started: number
+  readonly child: Child
   readyPrefixBytes: number
   exitCode?: number
   readonly stderr: {
@@ -33,6 +35,7 @@ type Observation = {
 export const observe = Effect.fn("TcpProxyStartup.observe")(function* (child: Child) {
   const observation: Observation = {
     started: performance.now(),
+    child,
     readyPrefixBytes: 0,
     stderr: { buffer: Buffer.alloc(STDERR_LIMIT), bytes: 0, retained: 0, overflow: false, state: "open" },
   }
@@ -94,7 +97,8 @@ function denied(observedPhase: Phase, observation: Observation) {
   try {
     const stderr = observation.stderr
     // A partial prefix could end inside a credential. Only inspect complete, naturally closed output.
-    const inspect = stderr.state === "eof" && !stderr.overflow
+    const completion = outputCompletion(observation.child, "stderr")
+    const inspect = stderr.state === "eof" && !stderr.overflow && completion.state === "natural-eof" && completion.bytes === stderr.bytes
     const text = inspect ? BackendToolkitDiagnostics.details(stderr.buffer.toString("utf8", 0, stderr.retained)) : undefined
     return new ToolSafety.Denied({
       reason: "sandbox-tcp-proxy-listen-acquisition",
@@ -109,6 +113,7 @@ function denied(observedPhase: Phase, observation: Observation) {
           bytes: stderr.bytes,
           retainedBytes: stderr.retained,
           overflow: stderr.overflow,
+          completion: completion.state,
           redacted: inspect && text === undefined,
           text,
         },

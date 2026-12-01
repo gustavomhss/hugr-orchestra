@@ -20,6 +20,7 @@ import { usePermission } from "./permission"
 import { isDemoRequest, settle } from "./demo"
 import { applyEvent } from "./session-history"
 import { createSyncStore, type SessionRevision } from "./sync-store"
+import { createAutoPermissionReplies } from "./auto-permission"
 
 function search<T>(items: T[], target: string, key: (item: T) => string) {
   let left = 0
@@ -84,11 +85,14 @@ export const {
     // V2 messages per Session, newest first as the history route returns them; the store holds them oldest first.
     const history = new Map<string, SessionMessage[]>()
     const requestHydrations = new Set<Set<string>>()
-    const autoReplies = new Set<string>()
     const settledRequests = new Set<string>()
+    const autoReplies = createAutoPermissionReplies((request, signal) => sdk.api.permissions.reply({
+      sessionID: request.sessionID, requestID: request.id, reply: "once",
+    }, { signal }), settledRequests)
     const requestLocations = new Map<string, { directory: string; workspaceID?: string }>()
     onCleanup(() => {
       lifetime.disposed = true
+      autoReplies.dispose()
       owners.clear()
       metadataReads.clear()
       pendingMoves.clear()
@@ -127,14 +131,7 @@ export const {
     }
 
     function acceptPermission(request: PermissionV2Request) {
-      if (permission.mode !== "auto") return false
-      if (autoReplies.has(request.id)) return true
-      autoReplies.add(request.id)
-      void sdk.actions.reply({ sessionID: request.sessionID, requestID: request.id, reply: "once" }).catch((error) => {
-        autoReplies.delete(request.id)
-        console.error("tui permission reply failed", error)
-      })
-      return true
+      return permission.mode === "auto" && autoReplies.accept(request)
     }
 
     async function hydrateRequests(location: { directory: string; workspaceID?: string }, current = () => !lifetime.disposed) {
@@ -513,7 +510,7 @@ export const {
       ) {
         for (const touched of requestHydrations) touched.add(event.data.requestID)
         settledRequests.add(event.data.requestID)
-        autoReplies.delete(event.data.requestID)
+        autoReplies.settle(event.data.requestID)
       }
       switch (event.type) {
         case "permission.v2.replied": {

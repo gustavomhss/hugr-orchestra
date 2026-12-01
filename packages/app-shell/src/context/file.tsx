@@ -261,6 +261,7 @@ export const { use: useFile, provider: FileProvider } = createSimpleContext({
     return {
       ready: () => view().ready(),
       normalize: path.normalize,
+      normalizeDir: path.normalizeDir,
       tab: path.tab,
       pathFromTab: path.pathFromTab,
       tree: {

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test"
-import { buildFileTreeV2Model, flattenFileTreeV2, flattenLiveFileTreeV2 } from "./file-tree-v2-model"
+import { buildFileTreeV2Model, flattenFileTreeV2, flattenLiveFileTreeV2, normalizeFileTreeV2Path } from "./file-tree-v2-model"
 import type { FileNode } from "@/v2-wire"
+import { createPathHelpers } from "../context/file/path"
 
 
 describe("buildFileTreeV2Model", () => {
@@ -30,8 +31,8 @@ describe("buildFileTreeV2Model", () => {
     ])
   })
 
-  test("normalizes duplicate and messy paths", () => {
-    const model = buildFileTreeV2Model(["src\\lib\\a.ts", "src/lib/a.ts", "/src//lib/b.ts/"])
+  test("normalizes duplicate and messy paths in a Windows workspace", () => {
+    const model = buildFileTreeV2Model(["src\\lib\\a.ts", "src/lib/a.ts", "/src//lib/b.ts/"], (path) => normalizeFileTreeV2Path(path, true))
     const rows = flattenFileTreeV2(model, () => true)
 
     expect(rows.map((row) => row.node.path)).toEqual(["src", "src/lib", "src/lib/a.ts", "src/lib/b.ts"])
@@ -43,6 +44,18 @@ describe("buildFileTreeV2Model", () => {
     const model = buildFileTreeV2Model([file])
 
     expect(flattenFileTreeV2(model, () => true)).toHaveLength(131)
+  })
+
+  test("keeps literal POSIX backslashes distinct from nested paths", () => {
+    const path = createPathHelpers(() => "/repo")
+    const model = buildFileTreeV2Model(["a\\b.txt", "a/b.txt", "\\/leaf.txt"], path.normalizeDir)
+    const rows = flattenFileTreeV2(model, () => true)
+    const keyed = new Map(rows.map((row) => [row.node.path, row.node]))
+    expect(keyed.size).toBe(rows.length)
+    expect(keyed.get("a\\b.txt")?.originalPath).toBe("a\\b.txt")
+    expect(keyed.get("a/b.txt")?.originalPath).toBe("a/b.txt")
+    expect(keyed.get("\\")?.type).toBe("directory")
+    expect(path.normalizeDir("\\")).not.toBe(path.normalizeDir(""))
   })
 })
 

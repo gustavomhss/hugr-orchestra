@@ -28,7 +28,7 @@ import { describe, kind, millis, stdinConfig, summarize, toError, toPlatformErro
 import { Omni } from "./omni"
 import { OmniAdoption } from "./omni-adoption"
 import { OmniBackground } from "./omni-background"
-import { drain } from "./omni-output"
+import { drain, observeOutput } from "./omni-output"
 import { Shell } from "./shell"
 import { ActivityMonitor } from "./activity-monitor"
 import { ActivityIsolationPolicy } from "./activity-isolation-policy"
@@ -36,7 +36,7 @@ import { ProcessProvenance } from "./process-provenance"
 import type { ActivityStopOwnedCohort } from "./activity-stop-owned-cohort"
 
 // The output pump and the drain grace live in omni-output.ts.
-export { DRAIN_GRACE_MS } from "./omni-output"
+export { DRAIN_GRACE_MS, outputCompletion } from "./omni-output"
 /** How long a stopped tree gets to wind down when `forceKillAfter` is not set (D-L6). */
 export const STOP_GRACE_MS = 2_000
 
@@ -298,7 +298,7 @@ const start = Effect.fnUntraced(function* (
         )
   if (Stream.isStream(stdinCfg.stream)) yield* Effect.forkScoped(Stream.run(stdinCfg.stream, stdin))
 
-  return makeHandle({
+  return observeOutput(makeHandle({
     pid: ProcessId(child.pid),
     stdin,
     stdout: transduce(output.stream(["stdout"]), opts.stdout),
@@ -314,7 +314,8 @@ const start = Effect.fnUntraced(function* (
       )
     }),
     kill: (options?: ChildProcess.KillOptions) =>
-      stop(child, options?.forceKillAfter, command, immediate || options?.killSignal === "SIGKILL").pipe(
+      Effect.sync(output.stopping).pipe(
+        Effect.andThen(stop(child, options?.forceKillAfter, command, immediate || options?.killSignal === "SIGKILL")),
         Effect.andThen(Effect.sync(() => output.halt())),
         Effect.andThen(Deferred.await(exit)),
         Effect.asVoid,
@@ -326,7 +327,7 @@ const start = Effect.fnUntraced(function* (
         description: "the omni spawner has no unref(): its children hold the host until they exit",
       }),
     ),
-  })
+  }), output.completion)
 })
 
 /**
