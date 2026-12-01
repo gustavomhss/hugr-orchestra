@@ -7,11 +7,20 @@ import type { SyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 
 export type VisualVariant = { width: number; height: number; theme: "light" | "dark" }
 export type CaptureHarness = ReturnType<typeof createCaptureHarness>
+type GeometryViolation = {
+  surface: string
+  file: string
+  area: string
+  actual: number
+  operator: "<=" | ">="
+  expected: number
+}
 
 export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: SyntheticAtlas, variant: VisualVariant) {
   const errors: { type: string; message: string }[] = []
   const expectedConsoleErrors = new Map<string, number>()
   const captures: Record<string, unknown>[] = []
+  const geometryViolations: GeometryViolation[] = []
   const journeys: string[] = []
   const bootstrapPaths = [
     "/api/reference",
@@ -85,7 +94,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       const bound = root.getBoundingClientRect()
       const families = [...document.fonts].filter((font) => font.status === "loaded").map((font) => font.family)
       const containers = [
-        ...root.querySelectorAll<HTMLElement>(".atw-content, .atw-inspector, .atlas-v2:not([hidden])"),
+        ...root.querySelectorAll<HTMLElement>(".atw-content, .atw-inspector, .atw-panel-body, .atlas-v2:not([hidden])"),
       ]
         .filter((node) => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden")
         .map((node) => ({
@@ -93,6 +102,8 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
           width: node.clientWidth,
           scrollWidth: node.scrollWidth,
           overflowX: getComputedStyle(node).overflowX,
+          containerName: getComputedStyle(node).containerName,
+          readingSurface: node.matches(".atw-panel-body"),
         }))
       const typography = [...root.querySelectorAll<HTMLElement>("h1, h2, .atw-project strong")]
         .filter((node) => node.getClientRects().length)
@@ -116,19 +127,26 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
         containers,
       }
     })
-    // Local code, table and map scroll areas are permitted. The page and containing surfaces may not escape.
-    expect(layout.documentWidth, `${name}: document horizontal overflow`).toBeLessThanOrEqual(variant.width + 1)
-    expect(layout.workspace.left, `${name}: workspace left edge`).toBeGreaterThanOrEqual(-1)
-    expect(layout.workspace.right, `${name}: workspace right edge`).toBeLessThanOrEqual(variant.width + 1)
+    const file = `atlas-v2-synthetic-${name}-${variant.width}-${variant.theme}.png`
+    const captureViolations: GeometryViolation[] = []
+    const checkGeometry = (area: string, actual: number, operator: GeometryViolation["operator"], expected: number) => {
+      const within = Number.isFinite(actual) && (operator === "<=" ? actual <= expected : actual >= expected)
+      if (!within) captureViolations.push({ surface: name, file, area, actual, operator, expected })
+    }
+    // Collect only geometry so every affected surface retains a PNG and the run
+    // can inspect subsequent screens. healthy() still requires zero violations.
+    // Identity, interaction, source, font and console checks remain hard assertions.
+    // Local code, table and map scroll areas are permitted; containing surfaces may not escape.
+    checkGeometry("document horizontal overflow", layout.documentWidth, "<=", variant.width + 1)
+    checkGeometry("workspace left edge", layout.workspace.left, ">=", -1)
+    checkGeometry("workspace right edge", layout.workspace.right, "<=", variant.width + 1)
     for (const container of layout.containers)
-      if (!/auto|scroll/.test(container.overflowX))
-        expect(container.scrollWidth, `${name}: unintended overflow in ${container.name}`).toBeLessThanOrEqual(
-          container.width + 1,
-        )
+      if (container.readingSurface || !/auto|scroll/.test(container.overflowX))
+        checkGeometry(`unintended overflow in ${container.name}`, container.scrollWidth, "<=", container.width + 1)
+    geometryViolations.push(...captureViolations)
     expect(layout.fonts.status).toBe("loaded")
     expect(layout.fonts.loaded.length, "Bundled fonts should load in the production capture").toBeGreaterThan(0)
     for (const heading of layout.typography) expect(heading.family).not.toMatch(/^"?Times New Roman"?(?:,|$)/)
-    const file = `atlas-v2-synthetic-${name}-${variant.width}-${variant.theme}.png`
     const path = testInfo.outputPath(file)
     const bytes = await page.screenshot({ path, fullPage: false, animations: "disabled" })
     await testInfo.attach(file, { path, contentType: "image/png" })
@@ -143,6 +161,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       catalogManifestId: SYNTHETIC.manifest,
       identities: Object.fromEntries(url.searchParams),
       layout,
+      geometryViolations: captureViolations,
     })
   }
   async function closePanel() {
@@ -171,6 +190,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
           provenance: fixture.provenance,
           eventTransport: fixture.eventStream.snapshot(),
           captures,
+          geometryViolations,
           journeys,
           requests: fixture.requests,
           fileReads: fixture.files,
@@ -221,6 +241,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       errors.filter((error) => error.type !== "console" || !expectedConsoleErrors.has(error.message)),
       "Unexpected browser JavaScript and console errors",
     ).toEqual([])
+    expect(geometryViolations, "Unintended geometry violations; each entry identifies its retained PNG").toEqual([])
   }
   function expectConsoleError(message: string, count = 1) {
     expect(Number.isInteger(count) && count > 0, "Expected console errors require an exact positive count").toBe(true)

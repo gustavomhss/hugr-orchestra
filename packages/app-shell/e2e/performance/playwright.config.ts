@@ -12,14 +12,16 @@ export default {
   outputDir: "../test-results/performance",
   fullyParallel: false,
   workers: 1,
+  metadata: { ...config.metadata, bundle: "production" },
   reporter: [["html", { outputFolder: "../playwright-report/performance", open: "never" }], ["line"]],
   webServer: {
     ...config.webServer,
     cwd: path.resolve(import.meta.dirname, "../../../../apps/web"),
-    // Imported base config captures its port before this module sets the mock server port.
+    // Production defaults to the page origin. Existing mocks still live at the preview origin/port above;
+    // a native benchmark may serve this same bundle beside its actual HttpApi without a second phantom server.
     env: {
-      VITE_ORCHESTRA_SERVER_HOST: process.env.PLAYWRIGHT_SERVER_HOST ?? "127.0.0.1",
-      VITE_ORCHESTRA_SERVER_PORT: String(port),
+      VITE_ORCHESTRA_SERVER_HOST: "",
+      VITE_ORCHESTRA_SERVER_PORT: "",
     },
     command: `bun run build && bun run serve -- --host 0.0.0.0 --port ${port} --strictPort`,
     reuseExistingServer: false,

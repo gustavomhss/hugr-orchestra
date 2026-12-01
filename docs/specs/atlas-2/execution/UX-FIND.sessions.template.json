@@ -84,7 +84,7 @@
         "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
       }
     ],
-    "approvalStatus": "PENDING_PRE_SESSION_REVIEW",
+    "approvalStatus": "C06_TECHNICALLY_APPROVED_C05_AND_RUNTIME_BINDING_PENDING",
     "corpusReview": {
       "reviewedBy": null,
       "reviewedAt": null,
@@ -95,13 +95,13 @@
     "requiredReviews": [
       {
         "id": "C06-default-v2-implementation",
-        "status": "PENDING",
+        "status": "TECHNICALLY_APPROVED_BEFORE_COLLECTION",
         "caseId": "C06",
         "finding": "The accepted BASE path views/ownership.tsx remains a legacy screen. The default v2 composition renders AtlasOwnershipDocument from v2/ownership-document.tsx.",
         "inspection": {
           "observedOn": "2026-12-01",
-          "headReference": "c5a871372acacf1b842c9b6b9282e8a0c3f55d36",
-          "sourceKind": "working-tree code inspection; not a runtime session",
+          "headReference": "0e5a82dfaf4359494a3432959be1cf1516ace5da",
+          "sourceKind": "Source inspection consolidated in the C17 commit; not a runtime session.",
           "paths": [
             "packages/app-shell/src/orchestra/chapter-route.tsx",
             "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
@@ -110,11 +110,17 @@
           ]
         },
         "proposedReplacement": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
-        "replacementApproved": false,
-        "approvedReplacement": null,
-        "reviewer": null,
+        "replacementApproved": true,
+        "approvedReplacement": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "reviewer": "/root",
         "reviewedAt": null,
-        "decisionRef": null
+        "decisionRef": "UX-FIND.md#revisão-técnica-anterior-à-coleta-c06-acompanha-a-tela-padrão-v2",
+        "independentReviewer": "/root/atlas_native_finish",
+        "recordedAtUTC": "2026-12-01T05:09:24Z",
+        "timestampMeaning": "UTC time when the explicit coordinator decision was recorded, not a participant session time.",
+        "decisionId": "C06-2026-12-01",
+        "authority": "Campaign coordinator technical review before collection; no additional personal user approval gate.",
+        "rationale": "Default v2 mounts AtlasOwnershipDocument; the legacy ownership view is not the implementation of the displayed default screen."
       },
       {
         "id": "C05-zero-facts",
@@ -131,6 +137,56 @@
         "reviewer": null,
         "reviewedAt": null,
         "decisionRef": null
+      }
+    ],
+    "executionObjectList": [
+      {
+        "caseId": "C01",
+        "path": "packages/server/src/handlers/atlas.ts",
+        "purpose": "Atender chamadas Atlas no Location do projeto.",
+        "caseType": "nome técnico",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending"
+      },
+      {
+        "caseId": "C02",
+        "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+        "purpose": "Compor a superfície de leitura e escrita Atlas.",
+        "caseType": "homônimo index.ts 1",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending"
+      },
+      {
+        "caseId": "C03",
+        "path": "modules/atlas/packages/index/src/index.ts",
+        "purpose": "Exportar a superfície pública do índice Atlas.",
+        "caseType": "homônimo index.ts 2",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending"
+      },
+      {
+        "caseId": "C04",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+        "purpose": "Apresentar os diálogos compartilhados das ações Atlas.",
+        "caseType": "componente compartilhado",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending"
+      },
+      {
+        "caseId": "C05",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "purpose": "Encaminhar operações Atlas pelo cliente gerado e Location.",
+        "caseType": "candidato ao caso sem fato; confirmar sobre projeção enumerada",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending"
+      },
+      {
+        "caseId": "C06",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "purpose": "Permitir começar pelo documento de ownership.",
+        "caseType": "entrada por tela",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "C06-2026-12-01 technical adaptation"
       }
     ]
   },
@@ -225,7 +281,8 @@
         "expectedObjectId": null,
         "expectedSourceRefs": [],
         "successEvidence": "The implementation of the displayed default v2 document, with the screen-to-code association and source origin kept explicit.",
-        "blockedUntil": "C06 corpus revision and stimulus approved."
+        "blockedUntil": "C05 confirmed over a readable enumerated projection and the evaluation manifest/stimulus bound.",
+        "expectedImplementationPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx"
       }
     }
   ],
@@ -453,7 +510,8 @@
     "Preserve original attempts. Assistance, timeouts, wrong objects and technical interruptions cannot be relabeled as success.",
     "Approve corpus, task wording, environment and any changes before collecting results. Do not loosen the fixed targets after observation.",
     "Do not give this file or moderator-only paths to participants.",
-    "Technical preparation and internal review do not add an external gate; the human sample remains exactly the five sessions already specified."
+    "Technical preparation and internal review do not add an external gate; the human sample remains exactly the five sessions already specified.",
+    "C06 technical adaptation is explicitly approved by /root with independent review; collection and human acceptance remain unperformed."
   ],
   "recoveryProvenance": {
     "kind": "recovered-uncommitted-draft",
@@ -477,5 +535,30 @@
     "additionalExternalApprovalGate": false,
     "technicalPreparation": "C06/stimulus binding, C05 enumerated projection and candidate/environment records are preparation of the existing gate, not an added human acceptance requirement.",
     "frozenCorpusReplaced": false
+  },
+  "reconciliation": {
+    "kind": "restore-newer-recorded-technical-decision",
+    "recoveredDraftCommit": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+    "recoveredDraftReadAtUTC": "2026-12-01T05:05:21Z",
+    "decisionSourceCommit": "9dd153d7a6323db2a3554338b894c97f837df518",
+    "decisionId": "C06-2026-12-01",
+    "decisionRecordedAtUTC": "2026-12-01T05:09:24Z",
+    "sourceInspectionCommit": "0e5a82dfaf4359494a3432959be1cf1516ace5da",
+    "authorizedBy": "/root",
+    "scope": [
+      "C06 technical approval and source inspection binding",
+      "Six-entry executionObjectList with only C06 adapted",
+      "T2 moderator target and pre-collection pending conditions"
+    ],
+    "preserved": [
+      "recoveryProvenance",
+      "operationalScope",
+      "originalObjects",
+      "fixedCriteria",
+      "C05 pending enumerated read",
+      "evaluationBinding",
+      "sessions: []"
+    ],
+    "limit": "Historical technical-review records only; no participant session, human acceptance or final runtime binding is created."
   }
 }

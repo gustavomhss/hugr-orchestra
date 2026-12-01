@@ -770,7 +770,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
                                 : "orchestra.atlas.host.operationUnavailable",
                             )}
                           </p>
-                          <Show when={props.route.query.hostOperation}>
+                          <Show when={props.route.query.hostOperation && !operation.loading}>
                             <Btn
                               label={language.t("orchestra.atlas.v2.retry")}
                               onClick={() => void refreshOperation()}

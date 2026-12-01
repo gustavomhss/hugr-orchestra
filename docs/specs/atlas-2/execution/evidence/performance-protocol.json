@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "AT2-PERF-ORCHESTRA-CHECKOUT-v1",
+  "status": "PROTOCOL_FIXED_BEFORE_EXECUTION",
+  "contractRevision": "AT2-R1",
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "planSections": ["15", "22"],
+  "workPackages": ["AT2-EXP-CATALOG", "AT2-END-MIGRATE"],
+  "owner": "Coordenação e validação",
+  "executor": "/root/atlas_native_finish",
+  "reviewer": "/root",
+  "bindingRequired": true,
+  "objective": "Measure the fixed Atlas interaction budgets on the entire ephemeral Orchestra CI checkout through the shipped Server/HttpApi and production renderer.",
+  "bootstrap": {
+    "bundle": "Official performance config builds apps/web with VITE_ORCHESTRA_SERVER_HOST/PORT empty, selecting the application's existing same-origin production behavior. Server.createRoutes serves that unchanged dist through webRoot beside the real HttpApi; navigation uses the native listener origin.",
+    "existingBenchmarks": "The standard preview origin remains http://127.0.0.1:3000 (or the configured preview port), and PLAYWRIGHT_SERVER_PORT still names that port for existing mocks. Their default UI/API origin is unchanged. No browser request interception, response mocking, bundle patch or production/workflow change is introduced by this Atlas benchmark.",
+    "eventStream": "The fixture disables Bun's idle timer only for actual text/event-stream responses, preserving the real EventHandler's 15-second heartbeat; ordinary requests retain the listener default."
+  },
+  "format_change": "none; test-only receipt and bitmap artifacts",
+  "inputs": [
+    "CI checkout and its existing tracked compiler configuration",
+    "native Atlas.open.index plan",
+    "production Chromium benchmark runner"
+  ],
+  "dependsOn": [
+    { "wp": "AT2-BASE-READ", "output": "read-contract", "stage": "qualification" },
+    { "wp": "AT2-EXP-CATALOG", "output": "catalog", "stage": "qualification" }
+  ],
+  "outputs": [
+    "raw per-operation browser-clock observations",
+    "nearest-rank p95 and fixed-budget evaluation",
+    "actual bitmap digests and semantic identities",
+    "native indexing and HTTP provenance"
+  ],
+  "gates": ["budget certification for the declared checkout/runner profile only"],
+  "invariants": [
+    "No source, authority or edge is synthesized",
+    "Preexisting native bytes remain unchanged",
+    "One sample retains its source identity, operation and browser clock",
+    "Failed or incomplete observations cannot certify a target"
+  ],
+  "qualityStandards": [
+    "Official serial production benchmark infrastructure",
+    "No production or workflow changes",
+    "No local tests; Actions-only execution coordinated by root",
+    "Raw bitmap and measurement evidence retained for independent review"
+  ],
+  "definitionOfDone": [
+    "all three operations collected without dropping failed samples",
+    "source/index identity and environment recorded",
+    "independent review distinguishes observation from pure paint and product-wide certification"
+  ],
+  "corpus": {
+    "kind": "entire GITHUB_WORKSPACE checkout",
+    "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+    "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+    "selection": [
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+    ],
+    "configuration": "Use the existing native index plan and compiler files unchanged. Do not substitute a smaller source corpus, create a compiler profile or synthesize edges.",
+    "isolation": "Require CI and exact checkout root. Preserve the existing versioned .atlas store byte for byte; do not install, seed, replace or remove it. Require absent .atlas/index.scip and .atlas/index.d before the native index port runs. Global/Database paths are temporary. Verify the original store and tracked source bytes at teardown; remove only the previously absent index.scip output created by this fixture."
+  },
+  "profile": {
+    "os": "linux",
+    "viewport": { "width": 1440, "height": 900 },
+    "deviceScaleFactor": 1,
+    "theme": "light",
+    "applicationLocale": "pt-BR",
+    "browserLocale": "default fresh context; navigator.language/languages and Intl locale observed in each sample",
+    "renderer": "production",
+    "network": "loopback; no artificial throttle",
+    "workers": 1,
+    "retries": 0,
+    "runnerRepeats": 3,
+    "isolation": "Temporary Global/Database/credentials; project config, file watchers and remote model fetch disabled; no API response mocks",
+    "deadlines": "25 minutes per attempted repeat; existing Actions job deadline remains 45 minutes for all three repeats and setup. Deadline exhaustion is incomplete evidence, not a retry or target change."
+  },
+  "sampling": {
+    "samplesPerOperationPerRepeat": 34,
+    "totalSamplesPerOperationAcrossOfficialRepeats": 102,
+    "warmupLocalSelections": 6,
+    "warmupCachedScopeChanges": 4,
+    "firstOpeningWarmup": 0,
+    "percentile": "nearest rank: sorted[ceil(0.95*n)-1], report each repeat and preserve all raw samples for combined review",
+    "outliers": "Never discard or replace outliers, failures or incomplete samples; a missing sample prevents certification."
+  },
+  "operations": {
+    "localSelection": {
+      "budgetP95ms": 100,
+      "start": "trusted click event timestamp",
+      "cache": "already loaded snapshot and warmed selections",
+      "ready": "expected pressed card and inspector object under the same scope and manifest"
+    },
+    "cachedScope": {
+      "budgetP95ms": 500,
+      "start": "trusted click event timestamp",
+      "cache": "both declared scopes visited before collection; snapshot retained",
+      "ready": "expected scope heading, native child card and map under the same manifest"
+    },
+    "indexedFirstUsefulMap": {
+      "budgetP95ms": 2000,
+      "start": "browser navigation time origin",
+      "cache": "fresh browser context per sample; indexed backend remains resident, so server/disk cache is explicitly warm",
+      "ready": "declared scope, source manifest, map and actual native child cards; indexing and server startup excluded"
+    }
+  },
+  "measurement": {
+    "primary": "usefulBitmapReceiptMs",
+    "method": "After semantic readiness, capture the real Chromium surface bitmap through Page.captureScreenshot; revalidate identity and take performance.now in the same page after the bitmap response. Subtract the browser event timestamp or navigation origin.",
+    "clockBinding": "Input samples require a trusted click and unchanged performance.timeOrigin through the final receipt. Navigation samples use their own fresh document time origin and are never mixed with input samples.",
+    "bitmapReview": "Preserve every PNG and its semantic identities. DOM readiness plus a bitmap digest alone does not prove useful visible content; independent bitmap review remains PENDING even when the numerical upper bound is within target.",
+    "readiness": "Exact manifest/scope/selection, loaded fonts, map, and at least 50% of the expected card and selected inspector in the viewport; clipping and visual usefulness require review of the preserved PNG.",
+    "failureObservation": "Collect pageerror, console.error, native HTTP status >=400 and native requestfailed during each page's collection callback. Detach before the official context teardown so shutdown cancellation of open streams is outside the measurement window.",
+    "interpretation": "Conservative upper bound on obtaining the useful rendered bitmap under this instrumented profile. Includes browser/automation round trips, assertion and bitmap capture costs. It is not pure paint, compositor presentation time, INP or physical display latency.",
+    "secondary": "DOM readiness observation in the same browser clock, separately labelled; never substituted for presentation.",
+    "forbidden": [
+      "inferring paint from requestAnimationFrame",
+      "ranking from Node envelopes as renderer times",
+      "relabeling an over-budget upper bound as a proven paint failure",
+      "reducing corpus or changing thresholds after results"
+    ]
+  },
+  "acceptance": "The official benchmark asserts scenario and collection, not machine-dependent budgets. The receipt evaluates each unchanged target. A complete upper-bound p95 within budget is numerical support only, pending independent bitmap review for the declared profile; a higher bound or incomplete collection is NOT_CERTIFIED, with raw evidence retained. Production-wide, cold-backend and other topology coverage remain separate.",
+  "stopCondition": "Existing native indexing cannot index the unchanged checkout, a source is mutated, the real HTTP composition fails, or required bitmap/identity evidence is unavailable. Emit a concrete blocked/partial receipt; do not fall back to synthetic data.",
+  "resumeCondition": "The concrete native/runtime barrier is fixed in its owning work package and the same predeclared profile can execute.",
+  "localExecution": "forbidden; root coordinates GitHub Actions dispatch only"
+}

@@ -513,7 +513,9 @@
   border-radius: var(--orchestra-radius-sm);
 }
 .atw-panel-body {
+  box-sizing: border-box;
   min-inline-size: 0;
+  max-inline-size: 100%;
   min-block-size: 0;
   padding: 24px;
   overflow: auto;
@@ -538,6 +540,9 @@
 .atw-panel-body > p {
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.75;
+}
+.atw-panel-body > .atw-note {
+  overflow-wrap: anywhere;
 }
 .atw-panel-body > p + p,
 .atw-panel-body > p + .mx-btn,

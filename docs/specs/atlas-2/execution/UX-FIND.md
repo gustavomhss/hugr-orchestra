@@ -1,6 +1,6 @@
 # AT2-UX-FIND — protocolo de avaliação humana
 
-**Estado: preparado para revisão; coleta não iniciada.** Este documento operacionaliza o protocolo aceito em BASE. Não altera AT2-R1, o aceite B01–B08, as metas ou os seis objetos originais. Há uma revisão de corpus obrigatória antes da primeira sessão: a implementação padrão da tela de ownership mudou. Nenhuma pessoa participou, nenhum convite foi enviado e nenhum resultado humano foi registrado por esta entrega.
+**Estado: revisão técnica de C06 registrada; coleta não iniciada.** Este documento operacionaliza o protocolo aceito em BASE. Não altera AT2-R1, o aceite B01–B08, as metas ou o registro dos seis objetos originais. A adaptação de C06 à implementação padrão v2 foi aprovada antes da coleta; ainda faltam a confirmação de C05 e os vínculos do corpus de avaliação. Nenhuma pessoa participou, nenhum convite foi enviado e nenhum resultado humano foi registrado por esta entrega.
 
 ### Escopo da preparação nesta retomada
 
@@ -41,18 +41,18 @@ Os seis objetos a seguir foram copiados de `base-status.findabilityProtocol.corp
 | C05  | `packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts`        | Encaminhar operações Atlas pelo cliente gerado e Location. | Candidato a objeto sem fatos; exige confirmação sobre projeção enumerada. |
 | C06  | `packages/app-shell/src/orchestra/chapters/atlas/views/ownership.tsx` | Permitir começar pelo documento de ownership.              | Entrada por tela.                                                         |
 
-### Achado anterior à coleta: C06 representa a tela antiga
+### Revisão técnica anterior à coleta: C06 acompanha a tela padrão v2
 
-A inspeção de código em 2026-12-01, com HEAD de referência `c5a871372acacf1b842c9b6b9282e8a0c3f55d36` e alterações de integração ainda no working tree, encontrou esta composição:
+A inspeção de código, consolidada no candidato `0e5a82dfaf4359494a3432959be1cf1516ace5da`, encontrou esta composição:
 
 1. `chapter-route.tsx` registra o capítulo Atlas por importação de `chapters/atlas/atlas`.
 2. `atlas.tsx` usa a experiência v2 por padrão (`experience !== "1"`) e monta `v2/workspace.tsx`.
 3. `v2/workspace.tsx`, na rota `ownership`, monta `AtlasOwnershipDocument` de `v2/ownership-document.tsx`.
 4. `views/ownership.tsx` continua presente, mas não é a implementação do documento de ownership exibido na experiência padrão v2.
 
-**Proposta ainda não aprovada:** substituir somente o alvo C06 por `packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx`, mantendo a finalidade, a categoria, seis objetos, duas tarefas e as metas. O encadeamento pelo capítulo e workspace pode compor a evidência de localização; o gabarito precisa identificar o componente final, sem aceitar a tela antiga apenas porque o nome do arquivo coincide.
+**Decisão técnica C06-2026-12-01:** `/root`, como coordenador da campanha, aprovou substituir somente o alvo C06 por `packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx`, com revisão independente de `/root/atlas_native_finish`. A decisão preserva finalidade, categoria, seis objetos, duas tarefas e as metas. O encadeamento pelo capítulo e workspace pode compor a evidência de localização; o gabarito identifica o componente final, sem aceitar a tela antiga apenas porque o nome do arquivo coincide.
 
-Registrar a decisão em `corpusReview`, com autor, data, motivo, referência da revisão e lista aprovada. Não atualizar retroativamente `base-status.json`. Se o revisor escolher outra adaptação, registrar a proposta e sua justificativa antes das sessões. Enquanto C06 e o gabarito estiverem pendentes, a coleta fica **não iniciada**; este documento não aprova a substituição.
+A decisão está registrada em `corpus.requiredReviews`, vinculada ao candidato e com horário UTC de registro explicitamente rotulado. A tabela acima permanece como inventário histórico de BASE; a lista de execução aplica a substituição a C06 e mantém C01–C05. `base-status.json` não foi alterado. A revisão técnica prévia satisfaz a exigência contratual para essa adaptação; não há uma etapa adicional de permissão pessoal do usuário. C05 e a vinculação à leitura real continuam pendentes, portanto a coleta permanece **não iniciada**.
 
 ### Condições do corpus que precisam ser conferidas
 
@@ -103,7 +103,7 @@ Não forneça o nome `AtlasHandler`, o caminho, o nome do pacote ou uma dica par
 
 **Texto para a pessoa, acompanhado apenas do estímulo aprovado:** “Esta é a tela de ownership do Atlas. Partindo dela, encontre a implementação que monta esse documento e mostre a evidência que liga a tela ao código.”
 
-**Gabarito restrito ao facilitador:** C06 após revisão formal do corpus. A proposta atual aponta para `AtlasOwnershipDocument` em `v2/ownership-document.tsx`, com a ligação observável a partir do capítulo e workspace. O arquivo legado não é uma resposta correta para uma captura da tela padrão v2.
+**Gabarito restrito ao facilitador:** C06 na revisão técnica C06-2026-12-01: `AtlasOwnershipDocument` em `v2/ownership-document.tsx`, com a ligação observável a partir do capítulo e workspace. O arquivo legado não é uma resposta correta para uma captura da tela padrão v2. Antes da coleta, vincular esse objeto ao manifesto e ao estímulo efetivos da rodada.
 
 A evidência pode incluir uma associação de tela com origem declarada e a inspeção do componente; deve deixar essa natureza explícita. Não aceitar uma associação sugerida como verificação automática da implementação. Registre objeto, relação/fonte escolhida, conteúdo inspecionado e eventual lacuna que a pessoa percebeu.
 
@@ -139,14 +139,14 @@ Anexe os registros originais, evidências de tela/fonte, versão do corpus, mani
 
 ## 8. Checklist para liberar a coleta
 
-- [ ] C06 revisado formalmente, lista de seis objetos aprovada e gabarito coerente com a interface padrão do candidato.
+- [x] C06 revisado tecnicamente antes da coleta, preservando seis casos e o gabarito da interface padrão v2; decisão do coordenador com revisão independente registrada.
 - [ ] C05 confirmado como objeto sem fatos sobre leitura enumerada; eventual troca aprovada antes das sessões.
 - [ ] Corpus real, declaração de finalidade, catálogo, manifesto e observações de fonte vinculados.
 - [ ] Candidato, ambiente, estímulo de T2, frases e ordem das tarefas aprovados e congelados.
 - [ ] Facilitador e revisor designados; cinco pessoas elegíveis e método de evidência definidos.
 - [ ] Registro da rodada criado a partir do template, mantendo `sessions: []` até a coleta.
 
-Este checklist permanece em branco. **AT2-UX-FIND: pendente de revisão do corpus e sessões humanas.**
+O item C06 registra apenas a revisão técnica realizada. **AT2-UX-FIND: pendente da confirmação de C05, vinculação do corpus e sessões humanas.**
 
 ## 9. Proveniência da retomada
 
@@ -160,3 +160,19 @@ commit nem reclassifica o corte histórico C16 como estado atual da branch.
 | -------------------------------- | ------------------------------------------------------------------ |
 | `UX-FIND.md`                     | `d432a5ce5778e0fbfccc8e59d08524854106660ba3be15298783a37107449690` |
 | `UX-FIND.sessions.template.json` | `6fa75b2cca19e6c08268a3e520fb841c2bd10ed4b9be612ccbf8e518d94eb449` |
+
+### Reconciliação da decisão técnica C06
+
+A recuperação publicada em `bb1be13df59258a5c0d3ab73aa5ed70549365eb9`
+preservou drafts lidos em `2026-12-01T05:05:21Z`. A decisão técnica
+`C06-2026-12-01` foi registrada depois, em `2026-12-01T05:09:24Z`, e
+versionada no candidato C18 `9dd153d7a6323db2a3554338b894c97f837df518`.
+Esta reconciliação restaura somente essa decisão e o alvo de execução C06,
+conforme a revisão do coordenador, preservando a proveniência da retomada e
+o escopo operacional acrescentados no commit recuperado. Os horários acima
+são dos registros históricos, não de sessões de participantes.
+
+C05, o vínculo ao candidato/catálogo/fontes e o estímulo efetivo permanecem
+pendentes. A lista original de BASE e as metas não mudam; `sessions: []`
+continua vazio. A restauração não constitui aceite humano nem resultado
+das cinco sessões.
