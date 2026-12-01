@@ -40,6 +40,12 @@
     "recordingPolicy": null
   },
   "corpus": {
+    "sourceDiscovery": {
+      "receipt": "evidence/mac-store-source-search.json",
+      "status": "REAL_SOURCES_LOCATED_DIFFERENT_CHANNELS_C05_PENDING",
+      "humanSessionsAdded": 0,
+      "originalObjectsChanged": false
+    },
     "originalObjects": [
       {
         "caseId": "C01",

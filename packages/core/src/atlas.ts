@@ -197,7 +197,7 @@ const index = Effect.fn("AtlasIndex.index")(function* (
       // Budget old space from Node's detected capacity, not free RAM; this does not cap resident memory.
       ChildProcess.make(
         runtime.executable,
-        [...(planned.tool === "scip-typescript" ? ["--max-old-space-size-percentage=50"] : []), bin, ...args],
+        [...(planned.tool === "scip-typescript" ? ["--max-old-space-size-percentage=75"] : []), bin, ...args],
         {
           cwd: root,
           env: planned.tool === "scip-typescript" ? {} : { BUN_BE_BUN: "1" },

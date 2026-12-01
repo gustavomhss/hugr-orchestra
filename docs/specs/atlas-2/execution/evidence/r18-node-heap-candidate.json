@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "round": "R18",
+  "kind": "atlas-index-node-heap-candidate",
+  "createdAt": "2026-12-01T23:31:23.679695Z",
+  "base": "9f523863c063170e945119211398e6694cb45d40",
+  "status": "PREPARED_NOT_DISPATCHED",
+  "qualification": "NOT_CERTIFIED",
+  "reason": "R17 confirmed Node JavaScript heap exhaustion at the 50% old-space setting after 422017.380469 ms, with 6644 partial documents and minimum observed host available memory 6152613888 bytes. The remaining heap barrier is directly evidenced; completion under 75% is still an experiment.",
+  "priorDiagnostic": "r17-node-heap-candidate.json",
+  "changes": [
+    {
+      "path": "packages/core/src/atlas.ts",
+      "purpose": "Change only the TypeScript managed Node old-space percentage literal from 50 to 75."
+    },
+    {
+      "path": "docs/guides/atlas.md",
+      "purpose": "Describe the candidate 75% policy with the existing capacity/free-memory/reservation/RSS distinctions."
+    }
+  ],
+  "memoryPolicy": {
+    "newProductPolicy": true,
+    "runtime": "managed Node 22.23.2",
+    "argument": "--max-old-space-size-percentage=75",
+    "oldSpacePercentage": 75,
+    "previousPercentage": 50,
+    "appliesTo": "TypeScript indexer only",
+    "basis": "Finite constrained-memory limit detected by pinned Node/libuv, otherwise total physical memory, calculated once at process startup.",
+    "notAnRssCeiling": true,
+    "notFreeMemory": true,
+    "notAReservation": true,
+    "risk": "The higher old-space allowance may increase host memory pressure and can overcommit with other processes or simultaneous indexes; native completion and host resource observations are required."
+  },
+  "unchanged": [
+    "SCIP TypeScript 0.4.0",
+    "Npm.which acquisition",
+    "Native SCIP args: index --output .atlas/index.scip",
+    "Compiler configuration and whole-checkout corpus",
+    "Private Node pin and target admission",
+    "Python/Bun path",
+    "AppProcess timeout 10 minutes",
+    "Fixture 25 minutes and Actions job 45 minutes",
+    "Ordinary performance spec/config/workflow/protocol, 3 repeats, workers1, retries0, 306 samples and p95 budgets"
+  ],
+  "primarySources": [
+    "https://nodejs.org/download/release/v22.23.2/docs/api/cli.html",
+    "https://github.com/nodejs/node/blob/v22.23.2/src/node_options.cc",
+    "https://github.com/nodejs/node/blob/v22.23.2/test/parallel/test-max-old-space-size-percentage.js",
+    "https://github.com/nodejs/node/blob/v22.23.2/deps/uv/src/unix/linux.c"
+  ],
+  "priorRuntimeLimitations": [],
+  "types": {
+    "status": "NOT_DISPATCHED"
+  },
+  "diagnostic": {
+    "status": "NOT_DISPATCHED",
+    "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+    "benchmarkSamples": 0
+  },
+  "static": {
+    "review": "PASS_STATIC_ONLY",
+    "localTestsExecuted": false,
+    "reviewer": "/root/atlas_r18_review",
+    "receipt": "r18-independent-review.json",
+    "guards": {
+      "rules": 78,
+      "changedPaths": 433,
+      "gates": 0,
+      "warnings": 16,
+      "errors": 0,
+      "note": "Five compressed diagnostic evidence archives plus previously recorded dependency and timeout warnings. No deadline was increased."
+    }
+  },
+  "nextSteps": [
+    "Publish the concrete source with R17 failure evidence.",
+    "Validate all three existing type programs in Actions.",
+    "Run the same native diagnostic for three required repeats.",
+    "Run the unchanged ordinary benchmark only after successful native preparation."
+  ],
+  "runtimeLimitations": [
+    "The pinned Node/libuv constrained-memory detection does not guarantee detection of every ancestor cgroup quota.",
+    "A detected finite constraint may exceed physical memory; the percentage path does not take the minimum of those values.",
+    "The percentage takes precedence over a fixed max-old-space-size inherited in NODE_OPTIONS.",
+    "Memory allowance is fixed at startup and does not subtract current host or cgroup usage."
+  ]
+}

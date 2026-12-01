@@ -25,7 +25,7 @@ See [Explore with Atlas 2](atlas-exploration.md) for navigation and [Atlas impac
 
 Atlas runs its pinned TypeScript indexer with a private Node runtime managed by Orchestra. Orchestra downloads and verifies that runtime on first use, then reuses the cached installation; you do not need to install Node separately. Indexing reports if the host is unsupported or the runtime cannot be prepared. The indexer follows the repository's configuration and has ten minutes to finish once started.
 
-For TypeScript indexing, Atlas sets V8's old-space heap budget to 50% of the memory capacity or limit detected by Node at startup. This percentage is not based on currently free RAM, does not guarantee a reserve for other processes and does not cap resident memory (RSS). Python indexing uses Orchestra's bundled Bun.
+For TypeScript indexing, Atlas sets V8's old-space heap budget to 75% of the memory capacity or limit detected by Node at startup. This percentage is not based on currently free RAM, does not guarantee a reserve for other processes and does not cap resident memory (RSS). Python indexing uses Orchestra's bundled Bun.
 
 ## Versioned by git
 

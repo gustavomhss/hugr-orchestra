@@ -176,3 +176,25 @@ C05, o vínculo ao candidato/catálogo/fontes e o estímulo efetivo permanecem
 pendentes. A lista original de BASE e as metas não mudam; `sessions: []`
 continua vazio. A restauração não constitui aceite humano nem resultado
 das cinco sessões.
+
+## 10. Fontes recuperadas no Mac e no GitHub
+
+A busca direta de 2026-12-01 localizou o carrier Genesis, seus cinco stores
+donors e o índice derivado de 190 documentos no Mac. Também encontrou uma
+projeção legada com 596 entradas, pertencente a outro repositório e com
+`builtAt` diferente do HEAD. O checkout Orchestra canônico, as cinco branches
+Atlas e `dev` conservam somente os três logs operacionais conhecidos.
+
+A revisão de código confirmou que `Atlas.snapshot` lê a projeção do projeto;
+a configuração Genesis atende outra rota e não substitui essa raiz. Os stores
+Genesis têm uma linha seletora de Ownership cada, ancorada em `.`. O candidato
+atual reconstrói os documentos Genesis via manifests/CAS e não consome o campo
+extra do cache histórico. Assim, a descoberta não comprova C05, nem a presença
+dos 190 documentos na biblioteca padrão v2.
+
+[O recibo de busca e vínculo](evidence/mac-store-source-search.json) preserva
+contagens, hashes, gerações, revisões, escopo e limitações. Nenhum corpo de fato
+ou store foi copiado para o repositório ou CI; o app não foi reiniciado.
+Não é necessário solicitar novamente esses arquivos ao usuário. A preparação
+continua exigindo um vínculo válido à projeção real do projeto e ao estímulo de
+avaliação. C01–C06, os critérios aceitos e `sessions: []` permanecem intactos.

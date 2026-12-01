@@ -86,10 +86,44 @@ R13/R14/R15 conservam suas causas históricas; não há reclassificação retroa
 incide sobre capacidade/limite detectado na inicialização, não sobre RAM livre,
 e não garante reserva nem teto de RSS. As limitações do Node sobre cgroups e a
 precedência sobre limites fixos herdados estão registradas no plano. A revisão
-estática passou; estado **PREPARED_NOT_DISPATCHED**, ainda sem qualificação.
+estática passou. Os **três programas de tipos passaram** no
+[run 46765588982](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46765588982),
+snapshot `1e790865b2992ca7046722dbff7f487e9377e191`, cujo pai direto é a fonte
+`9f523863c063170e945119211398e6694cb45d40`; somente `.ci-run.json` difere da fonte.
+O diagnóstico nativo terminou **FAILURE / NOT_CERTIFIED** no
+[run 46766673359](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46766673359),
+snapshot `2e597ab96c1fa88a2de22fe49779a8a6cdf92072`. A saída capturou novamente
+**heap JavaScript esgotado e SIGABRT**, após **422,017 segundos**, antes do prazo
+de dez minutos. As 212 observações mediram RSS máximo do indexador de
+**8.600.408.064 bytes** e memória disponível mínima de **6.152.613.888 bytes**.
+O índice continha **6.644 documentos parciais**. Os três controles de limpeza
+passaram; fixture exit 1, sem sinal e sem corte de stdio. Um repeat falhou e dois
+não executaram; nenhuma amostra de desempenho foi produzida.
 SCIP, argumentos do plano, corpus, configuração, prazos e metas de desempenho
-continuam iguais. Tipos completos e diagnóstico nativo precedem o benchmark.
-[Plano R17](evidence/r17-node-heap-candidate.json).
+continuam iguais. [Resultado e recibos R17](evidence/r17-node-heap-candidate.json).
+
+**R18** altera somente o percentual de old space de 50 para **75** e a explicação
+correspondente no guia. É um novo candidato após a segunda confirmação de heap
+esgotado no Node; não garante reserva de RAM, limite de RSS ou conclusão.
+Estado **PREPARED_NOT_DISPATCHED**. Tipos completos e diagnóstico nativo precedem
+o benchmark inalterado. [Plano R18](evidence/r18-node-heap-candidate.json).
+
+### Fontes localizadas no GitHub e no Mac
+
+A pedido do usuário, a busca foi realizada diretamente nos acessos existentes.
+As branches Atlas e `dev`, o histórico de `.atlas` e os artefatos R15/R16 contêm
+somente os três logs operacionais já recuperados. No Mac foram localizados o
+carrier Genesis, seus cinco donors e o índice derivado de **190 documentos**,
+além de uma projeção legada de **596 entradas** em outro repositório.
+Foram lidos metadados e hashes; o app e os stores não foram alterados.
+
+O canal Genesis e a projeção de fatos que `Atlas.snapshot` lê no projeto são
+distintos. Os seis stores Genesis contêm seletores ancorados em `.`; os 190
+documentos não são 190 fatos por arquivo. A projeção legada tem outra origem e
+`builtAt` diferente do seu HEAD. A descoberta resolve a localização, mas não
+certifica C05 nem a apresentação desses documentos na interface padrão v2.
+Não é necessário pedir ao usuário que localize ou envie esses mesmos arquivos.
+[Inventário e revisão de origem](evidence/mac-store-source-search.json).
 
 ### O que foi implementado
 
