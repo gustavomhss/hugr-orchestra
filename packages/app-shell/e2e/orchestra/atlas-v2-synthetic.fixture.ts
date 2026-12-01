@@ -25,7 +25,7 @@ import {
   syntheticQuery,
   syntheticReceipt,
 } from "./atlas-v2-synthetic.workspace"
-import { syntheticImpact } from "./atlas-v2-synthetic.impact"
+import { syntheticImpact, syntheticImpactDelivery, type SyntheticImpactHistory } from "./atlas-v2-synthetic.impact"
 
 export type SyntheticRequest = { method: string; path: string; body: unknown; responseDigest?: string }
 type Hold = {
@@ -43,6 +43,7 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
   const unexpected: string[] = []
   const files: string[] = []
   const holds = new Map<string, Hold>()
+  const impact = { history: "legacy" as SyntheticImpactHistory }
   let snapshot = syntheticSnapshot
   const entries = [...syntheticEntries] as {
     artifactId: string
@@ -239,7 +240,7 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
     } else if (method === "POST" && url.pathname === "/api/atlas/workspace/query")
       data = syntheticQuery(Schema.decodeUnknownSync(AtlasQueryInput)(body), snapshot)
     else if (method === "POST" && url.pathname === "/api/atlas/workspace/impact")
-      data = syntheticImpact(Schema.decodeUnknownSync(AtlasImpactInput)(body))
+      data = syntheticImpact(Schema.decodeUnknownSync(AtlasImpactInput)(body), impact.history)
     else if (method === "POST" && url.pathname === "/api/atlas/workspace/artifacts") {
       const input = Schema.decodeUnknownSync(AtlasWorkspaceSave)(body)
       if (input.expectedRevision !== revision)
@@ -340,6 +341,29 @@ export async function setupSyntheticAtlas(page: Page, theme: "light" | "dark") {
       if (index < 0) throw new Error("Synthetic concurrent label change requires an existing artifact")
       entries[index] = { ...entries[index], title, updatedAt: SYNTHETIC.now }
       revision++
+    },
+    setImpactHistory(history: SyntheticImpactHistory) {
+      impact.history = history
+      if (history !== "recorded") return
+      operations.set(syntheticImpactDelivery.operationId, {
+        state: "ok",
+        preview: {
+          ...syntheticPreparation({
+            kind: "context",
+            scope: SYNTHETIC.scope,
+            member: "backend",
+            expectedManifestId: syntheticImpactDelivery.originalManifestId,
+          }),
+          preparedDigest: syntheticImpactDelivery.preparedDigest,
+        },
+        receipt: syntheticImpactDelivery.receipt,
+        request: {
+          operationId: syntheticImpactDelivery.operationId,
+          preparedDigest: syntheticImpactDelivery.preparedDigest,
+          destination: "session",
+          start: true,
+        },
+      })
     },
     holdNext(method: "GET" | "POST", path: string) {
       const key = `${method} ${path}`

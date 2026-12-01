@@ -216,7 +216,9 @@ describe("Atlas revision impact", () => {
     expect(result.inclusions.some((item) => item.subjectRef === "src" && item.cause === "reverse-dependency")).toBe(
       false,
     )
-    expect(result.unavailableLayers).toEqual(["orientation", "context"])
+    expect(result.unavailableLayers).toEqual(["context"])
+    expect(result.layerReads?.orientation).toMatchObject({ state: "absent", enumerated: true, scanned: 0, matched: 0 })
+    expect(result.layerReads?.context).toMatchObject({ state: "unavailable", enumerated: false, scanned: null })
   })
 
   it("does not promote primitive COMPLETE when an unknown target outside the closure can hide consumers", async () => {

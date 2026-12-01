@@ -5,9 +5,10 @@ import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { publishTerritoryCatalog } from "@orchestra/atlas-boundary"
 import { materializeStaticOwnSnapshot, parseOwnSnapshot } from "@orchestra/atlas-boundary/materialize"
-import { openSurface, readDigest } from "@orchestra/atlas-boundary/surface"
+import { compareWorkspaceImpact, openSurface, readDigest } from "@orchestra/atlas-boundary/surface"
 import { AtlasHost } from "../src/atlas-host"
 import { hostStore } from "../src/atlas-host-store"
+import { attachImpactHistory } from "../src/atlas-impact-history"
 import { AppNodeBuilder } from "../src/effect/app-node-builder"
 import { LayerNode } from "../src/effect/layer-node"
 import { Database } from "../src/database/database"
@@ -181,6 +182,9 @@ test("verified native context prepares and admits its exact prompt once to a rea
       accessContextId: `project:${ProjectV2.ID.global}:local-project-read`, location: { directory: AbsolutePath.make(checkout.path) } }
     const surface = openSurface(checkout.path, binding)
     expect(surface.install()).toMatchObject({ installed: true, refusal: null })
+    yield* git("add", "-f", "OWN-SNAPSHOT.json", "TERRITORY-CATALOG.json", ...projected.skills.map((file) => file.path), projected.coverage.path)
+    yield* git("commit", "-q", "-m", "publish exact native Own context")
+    const publishedRevision = yield* git("rev-parse", "HEAD")
     const snapshot = surface.snapshot()
     if (snapshot.state !== "ok") throw new Error("native installed store unavailable")
     yield* openDatabase(data.path, Effect.gen(function* () {
@@ -218,6 +222,35 @@ test("verified native context prepares and admits its exact prompt once to a rea
       expect(yield* db.select().from(SessionInputTable).all()).toEqual(rows)
       expect(yield* db.select().from(SessionTable).all()).toHaveLength(1)
       expect((yield* host.activity()).receipts).toEqual([delivered.receipt])
+      // Produce both sides through the historical native reader. The host delivered an envelope around the
+      // original complete SKILL.md; no fixture-selected digest stands in for either producer's bytes.
+      yield* Effect.promise(() => writeFile(path.join(checkout.path, "src/a.ts"), "export const answer = 43\n"))
+      yield* git("add", "src/a.ts")
+      yield* git("commit", "-q", "-m", "change the delivered context source")
+      const changedRevision = yield* git("rev-parse", "HEAD")
+      const native = yield* Effect.promise(() => compareWorkspaceImpact(checkout.path, {
+        executionId: "historical-delivery", base: publishedRevision, head: changedRevision, scope: "src",
+      }, binding))
+      if (native.state !== "ok") throw new Error(`historical native comparison refused: ${native.reason}`)
+      const history = yield* hostStore(binding).history()
+      const impact = attachImpactHistory(native, binding, history)
+      const original = impact.deliveries?.find((value) => value.operationId === request.operationId)
+      const pack = impact.orientations?.find((value) => value.kind === "own-pack" && value.nativeId === "src" && value.revisionSide === "base")
+      expect(pack).toMatchObject({ status: "verified",
+        version: readDigest({ bytes: Buffer.from(projected.skills[0]!.content, "utf8").toString("hex") }) })
+      expect(original).toMatchObject({ originalManifestId: snapshot.readManifest.manifestId,
+        preparedDigest: prepared.preview.preparedDigest, receipt: delivered.receipt,
+        sourceRefs: [{ kind: "pack", id: "src", version: pack?.version }] })
+      expect(impact.inclusions.some((value) => value.layer === "context" && value.subjectRef === session.id &&
+        value.revisionSide === "base" && value.originRef === "src/a.ts" && value.witness.kind === "delivery" &&
+        value.witness.deliveryRef === original?.id && value.witness.sourceVersion === pack?.version &&
+        value.coverageRef === impact.layerReads?.context.id)).toBe(true)
+      expect(impact.hostManifest?.host?.operationArtifacts).toHaveLength(1)
+      expect(impact.hostManifest?.host?.preparationArtifacts).toHaveLength(1)
+      expect(history.enumeration).toBe("complete")
+      expect(attachImpactHistory({ ...native, executionId: "historical-delivery-rerun" }, binding, history).resultId).toBe(impact.resultId)
+      expect(yield* db.select().from(SessionInputTable).all()).toEqual(rows)
+      expect(yield* db.select().from(SessionTable).all()).toHaveLength(1)
     }))
   }).pipe(Effect.provide(LayerNode.compile(AppProcess.node)), Effect.scoped))
 })

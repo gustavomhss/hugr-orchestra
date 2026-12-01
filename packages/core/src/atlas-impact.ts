@@ -7,6 +7,9 @@ import { Effect } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { Atlas } from "./atlas"
 import { attachImpactDependencies } from "./atlas-impact-dependencies"
+import { attachImpactHistory } from "./atlas-impact-history"
+import { hostStore } from "./atlas-host-store"
+import type { AtlasWorkspace } from "./atlas-workspace"
 import type { Npm } from "./npm"
 import type { AppProcess } from "./process"
 
@@ -20,20 +23,22 @@ const Packages: Readonly<Record<string, string>> = {
 export const run = Effect.fn("AtlasImpact.run")(function* (
   dependencies: Dependencies,
   root: string,
-  projectId: string,
+  binding: AtlasWorkspace.Binding,
   input: AtlasImpactInput,
 ) {
   const result: AtlasImpactResult = yield* Effect.tryPromise({
     try: (signal) =>
       compareWorkspaceImpact(root, input, {
-        projectId,
-        accessContextId: `project:${projectId}:local-project-read`,
+        projectId: binding.projectId,
+        accessContextId: binding.accessContextId,
         indexRevision: (request) => Effect.runPromise(indexRevision(dependencies, root, request), { signal }),
       }),
     catch: (error) =>
       new Atlas.Unavailable({ message: error instanceof Error ? error.message : "Atlas comparison unavailable" }),
   })
-  return result
+  if (result.state !== "ok") return result
+  const history = yield* hostStore(binding).history()
+  return attachImpactHistory(result, binding, history)
 })
 
 const indexRevision = Effect.fn("AtlasImpact.indexRevision")(function* (

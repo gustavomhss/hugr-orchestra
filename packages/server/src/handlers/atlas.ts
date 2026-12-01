@@ -100,7 +100,10 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
     return handlers
       .handle("atlas.workspaceImpact", (ctx) => response(Effect.gen(function* () {
         const location = yield* Location.Service
-        return yield* AtlasImpact.run(dependencies, Atlas.storeRoot(location.project.directory, location.directory), location.project.id, ctx.payload)
+        return yield* AtlasImpact.run(dependencies, Atlas.storeRoot(location.project.directory, location.directory), {
+          data: global.data, projectId: location.project.id,
+          accessContextId: `project:${location.project.id}:local-project-read`,
+        }, ctx.payload)
       }).pipe(Effect.mapError(unavailable))))
       .handle("atlas.workspacePrepare", (ctx) => hostAt((host) => host.prepare(ctx.payload.request)))
       .handle("atlas.workspaceExecute", (ctx) => hostAt((host) => host.execute(ctx.payload)))

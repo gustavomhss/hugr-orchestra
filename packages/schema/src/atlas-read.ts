@@ -24,54 +24,77 @@ export const AtlasReadManifest = Schema.Struct({
   canonicalization: Schema.Literal("atlas-read-tuples-v1"),
   manifestId: Schema.String,
   projectId: NullableString,
-  code: optional(Schema.Struct({
-    revision: NullableString,
-    tree: NullableString,
-    trackedDigest: NullableString,
-    mode: Schema.Literals(["git-index", "git-tree"]),
-    enumeration: Schema.Literals(["complete", "unavailable"]),
-    workingTreeConsumed: Schema.Literal(false),
-  })),
-  index: optional(Schema.Struct({
-    state: Schema.Literals(["available", "missing", "partial", "unreadable"]),
-    digest: Schema.String,
-    sourceRevision: NullableString,
-    artifacts: Schema.Array(AtlasReadArtifact),
-    extractors: Schema.Array(Schema.Struct({
-      artifact: Schema.String,
-      name: NullableString,
-      version: NullableString,
-      arguments: Strings,
-      root: Schema.String,
-    })),
-  })),
-  knowledge: optional(Schema.Struct({
-    projection: KnowledgeArtifact,
-    staging: KnowledgeArtifact,
-    casDigest: Schema.String,
-    casArtifacts: Schema.Array(AtlasReadArtifact),
-    readMode: Schema.Literal("inspection"),
-  })),
-  ownership: optional(Schema.Struct({
-    catalogVersion: NullableString,
-    catalogProjectId: NullableString,
-    snapshot: NullableString,
-    sourceRevision: NullableString,
-    artifacts: Schema.Array(AtlasReadArtifact),
-    verification: Schema.Literal("not-performed"),
-  })),
-  memory: optional(Schema.Struct({
-    digest: Schema.String,
-    eventIds: Strings,
-    orientationEventIds: Strings,
-    rejected: NonNegativeInt,
-    unreadable: Schema.Boolean,
-  })),
-  policy: optional(Schema.Struct({
-    digest: Schema.String,
-    artifact: AtlasReadArtifact,
-    accessContextId: NullableString,
-  })),
+  code: optional(
+    Schema.Struct({
+      revision: NullableString,
+      tree: NullableString,
+      trackedDigest: NullableString,
+      mode: Schema.Literals(["git-index", "git-tree"]),
+      enumeration: Schema.Literals(["complete", "unavailable"]),
+      workingTreeConsumed: Schema.Literal(false),
+    }),
+  ),
+  index: optional(
+    Schema.Struct({
+      state: Schema.Literals(["available", "missing", "partial", "unreadable"]),
+      digest: Schema.String,
+      sourceRevision: NullableString,
+      artifacts: Schema.Array(AtlasReadArtifact),
+      extractors: Schema.Array(
+        Schema.Struct({
+          artifact: Schema.String,
+          name: NullableString,
+          version: NullableString,
+          arguments: Strings,
+          root: Schema.String,
+        }),
+      ),
+    }),
+  ),
+  knowledge: optional(
+    Schema.Struct({
+      projection: KnowledgeArtifact,
+      staging: KnowledgeArtifact,
+      casDigest: Schema.String,
+      casArtifacts: Schema.Array(AtlasReadArtifact),
+      readMode: Schema.Literal("inspection"),
+    }),
+  ),
+  ownership: optional(
+    Schema.Struct({
+      catalogVersion: NullableString,
+      catalogProjectId: NullableString,
+      snapshot: NullableString,
+      sourceRevision: NullableString,
+      artifacts: Schema.Array(AtlasReadArtifact),
+      verification: Schema.Literal("not-performed"),
+    }),
+  ),
+  memory: optional(
+    Schema.Struct({
+      digest: Schema.String,
+      eventIds: Strings,
+      orientationEventIds: Strings,
+      rejected: NonNegativeInt,
+      unreadable: Schema.Boolean,
+    }),
+  ),
+  host: optional(
+    Schema.Struct({
+      accessContextId: Schema.String,
+      enumeration: Schema.Literals(["complete", "partial", "unavailable"]),
+      operationArtifacts: Schema.Array(AtlasReadArtifact),
+      preparationArtifacts: Schema.Array(AtlasReadArtifact),
+      rejected: NonNegativeInt,
+    }),
+  ),
+  policy: optional(
+    Schema.Struct({
+      digest: Schema.String,
+      artifact: AtlasReadArtifact,
+      accessContextId: NullableString,
+    }),
+  ),
   observationDigest: Schema.String,
   consistency: Schema.Struct({
     state: Schema.Literals(["coherent", "mixed"]),

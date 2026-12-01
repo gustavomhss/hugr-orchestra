@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test"
 import { SYNTHETIC } from "./atlas-v2-synthetic.data"
+import { SYNTHETIC_IMPACT_HISTORY } from "./atlas-v2-synthetic.impact"
 import type { CaptureHarness } from "./atlas-v2-capture.helpers"
 
 export async function impactWitnessDiffSource(h: CaptureHarness) {
@@ -66,7 +67,186 @@ export async function impactWitnessDiffSource(h: CaptureHarness) {
   await expect(intent).toContainText("sha256-utf8-text-v1")
   await h.capture("impact-declared-intent", impact)
   expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/impact")).toHaveLength(count)
+  await impactHistoricalEvidence(h)
   h.journeys.push("impact-witness-diff-source-history")
+}
+
+async function impactHistoricalEvidence(h: CaptureHarness) {
+  const comparisons = h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/impact").length
+  const impact = h.surface("impact-workspace")
+  const history = impact.getByRole("region", { name: "Evidência histórica", exact: true })
+  const orientationRead = history.locator('[data-impact-layer="orientation"]')
+  const contextRead = history.locator('[data-impact-layer="context"]')
+  const openReadings = async () => {
+    for (const reading of [orientationRead, contextRead]) {
+      if ((await reading.getAttribute("open")) === null) await reading.locator(":scope > summary").click()
+    }
+  }
+  await expect(orientationRead).toHaveAttribute("data-read-state", "unreported")
+  await expect(contextRead).toHaveAttribute("data-read-state", "unreported")
+  await openReadings()
+  await expect(
+    history.getByText(
+      "Esta comparação não registra esta leitura histórica. A ausência desses campos não comprova um histórico vazio.",
+      { exact: true },
+    ),
+  ).toHaveCount(2)
+  await expect(history).not.toContainText("A enumeração registrada foi concluída")
+  await h.capture("impact-history-unreported", history)
+  await orientationRead.locator(":scope > summary").click()
+  await contextRead.locator(":scope > summary").click()
+
+  const compare = async (scenario: Parameters<typeof h.fixture.setImpactHistory>[0]) => {
+    h.fixture.setImpactHistory(scenario)
+    await impact.getByRole("button", { name: "Comparar revisões", exact: true }).click()
+    await expect(h.page).toHaveURL(new RegExp(`comparison=synthetic-impact-${scenario}(?:&|$)`))
+  }
+  const objects = impact.getByRole("list", { name: "Objetos incluídos na comparação", exact: true })
+  const detail = impact.getByRole("complementary", { name: "Motivo e evidência da inclusão", exact: true })
+  const object = (id: string) =>
+    objects.getByRole("button").filter({
+      has: h.page.locator("code").filter({ hasText: new RegExp(`^${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`) }),
+    })
+  const writes = h.fixture.requests.filter(
+    (request) =>
+      request.method === "POST" &&
+      ["/api/atlas/workspace/prepare", "/api/atlas/workspace/execute"].includes(request.path),
+  ).length
+  const fileReads = h.fixture.files.length
+  await compare("recorded")
+  await expect(objects.getByRole("listitem")).toHaveCount(10)
+  await impact.getByLabel("Encontrar um objeto afetado", { exact: true }).fill(SYNTHETIC_IMPACT_HISTORY.nativeOwn)
+  await expect(objects.getByRole("listitem")).toHaveCount(1)
+  await expect(object(SYNTHETIC_IMPACT_HISTORY.own)).toBeVisible()
+  await impact.getByLabel("Encontrar um objeto afetado", { exact: true }).fill("")
+  await expect(objects.getByRole("listitem")).toHaveCount(10)
+  await impact.getByLabel("Motivo da inclusão", { exact: true }).selectOption("orientation-composition")
+  await expect(objects.getByRole("listitem")).toHaveCount(3)
+  await impact.getByLabel("Motivo da inclusão", { exact: true }).selectOption("all")
+  await object(SYNTHETIC_IMPACT_HISTORY.own).click()
+  const own = detail.locator(`[data-impact-orientation="${SYNTHETIC_IMPACT_HISTORY.own}"]`)
+  await expect(own.locator(".ati-record-status")).toHaveText("Verificado")
+  await expect(
+    own.locator(":scope > .ati-record-fields").getByText(SYNTHETIC_IMPACT_HISTORY.ownVersion, { exact: true }),
+  ).toBeVisible()
+  await expect(own.getByText(SYNTHETIC_IMPACT_HISTORY.nativeRevision, { exact: true })).toBeVisible()
+  await expect(own.getByText(SYNTHETIC.head, { exact: true })).toBeVisible()
+  await expect(detail.getByRole("button", { name: "Diff de código", exact: true })).toHaveCount(0)
+  await own.getByText("Artefatos registrados", { exact: true }).click()
+  await h.capture("impact-orientation", own)
+  await own
+    .getByRole("button", { name: `Inspecionar artefato: ${SYNTHETIC_IMPACT_HISTORY.ownArtifact}`, exact: true })
+    .click()
+  const panel = h.workspace.locator(".atw-inspector")
+  await expect(panel.locator("code[data-source-path]")).toHaveText(SYNTHETIC_IMPACT_HISTORY.ownArtifact)
+  h.identities({
+    sourceRevision: SYNTHETIC.head,
+    sourceRead: SYNTHETIC.manifest,
+    sourceKind: "ownership",
+    comparison: "synthetic-impact-recorded",
+  })
+  await h.capture("impact-orientation-source", panel)
+  await h.closePanel()
+
+  await object(SYNTHETIC_IMPACT_HISTORY.memory).click()
+  await expect(detail.locator(".ati-record-status")).toHaveText("Interpretado")
+  await expect(detail).toContainText("Isso, por si só, não verifica seu conteúdo nem suas fontes.")
+  await object(SYNTHETIC_IMPACT_HISTORY.hold).click()
+  await expect(detail.locator(".ati-record-status")).toHaveText("Retido")
+  await expect(detail.locator(".ati-witness-revision")).toHaveText(SYNTHETIC.base.slice(0, 12))
+  await expect(detail).toContainText("retido por invalidação ou desatualização")
+
+  await impact.getByLabel("Motivo da inclusão", { exact: true }).selectOption("context-delivery")
+  await expect(objects.getByRole("listitem")).toHaveCount(1)
+  await object(SYNTHETIC_IMPACT_HISTORY.session).click()
+  const delivery = detail.locator(`[data-impact-delivery="${SYNTHETIC_IMPACT_HISTORY.delivery}"]`)
+  await expect(delivery.locator(".ati-record-status")).toHaveText("Entrega registrada")
+  await expect(delivery).toContainText("Ele não comprova que o modelo o executou.")
+  await expect(delivery).toContainText("Início solicitado para a sessão")
+  await expect(delivery.getByText(SYNTHETIC_IMPACT_HISTORY.preparedDigest, { exact: true })).toBeVisible()
+  await expect(detail.getByRole("button", { name: "Diff de código", exact: true })).toHaveCount(0)
+  await delivery.getByText("Leituras de origem", { exact: true }).click()
+  await expect(delivery.getByText(SYNTHETIC_IMPACT_HISTORY.originalManifest, { exact: true })).toBeVisible()
+  await expect(
+    delivery.getByRole("button", {
+      name: `Inspecionar leitura: ${SYNTHETIC_IMPACT_HISTORY.originalManifest}`,
+      exact: true,
+    }),
+  ).toHaveCount(0)
+  await h.capture("impact-delivery", delivery)
+  await delivery
+    .getByRole("button", { name: `Inspecionar leitura: ${SYNTHETIC_IMPACT_HISTORY.hostManifest}`, exact: true })
+    .click()
+  await expect(panel.locator("code[data-source-path]")).toHaveCount(0)
+  await panel.locator(".atw-source-identity > summary").click()
+  await expect(panel.locator("pre.atw-code")).toContainText('"host":')
+  await expect(panel.locator("pre.atw-code")).toContainText("synthetic-historical-host-access")
+  h.identities({ sourceRead: SYNTHETIC_IMPACT_HISTORY.hostManifest, sourceKind: "manifest", sourcePath: null })
+  await h.closePanel()
+  await delivery.getByRole("button", { name: "Abrir operação registrada", exact: true }).click()
+  const preview = h.surface("host-preparation")
+  await expect(preview.locator('.ath-receipt[data-state="delivered"]')).toContainText(
+    SYNTHETIC_IMPACT_HISTORY.operation,
+  )
+  await expect(preview.locator(".ath-receipt")).toContainText("seu início foi solicitado")
+  h.identities({
+    hostOperation: SYNTHETIC_IMPACT_HISTORY.operation,
+    comparison: "synthetic-impact-recorded",
+    source: null,
+  })
+  await h.closePanel()
+  await detail.getByRole("button", { name: "Inspecionar evidência anterior", exact: true }).click()
+  await expect(own).toBeVisible()
+  await expect(objects.getByRole("listitem")).toHaveCount(10)
+  expect(h.fixture.files).toHaveLength(fileReads)
+  expect(
+    h.fixture.requests.filter(
+      (request) =>
+        request.method === "POST" &&
+        ["/api/atlas/workspace/prepare", "/api/atlas/workspace/execute"].includes(request.path),
+    ),
+  ).toHaveLength(writes)
+
+  await compare("empty")
+  await expect(objects.getByRole("listitem")).toHaveCount(6)
+  await expect(orientationRead).toHaveAttribute("data-read-state", "absent")
+  await expect(contextRead).toHaveAttribute("data-read-state", "absent")
+  await openReadings()
+  const empty = "A enumeração registrada foi concluída e não encontrou registros históricos nestas fontes."
+  await expect(orientationRead.getByText(empty, { exact: true })).toBeVisible()
+  await expect(contextRead).toContainText("A enumeração registrada foi concluída sem um recibo de entrega confirmada.")
+  await expect(contextRead.getByText("3", { exact: true })).toBeVisible()
+  await expect(contextRead.getByText(empty, { exact: true })).toHaveCount(0)
+  await h.capture("impact-history-empty", orientationRead)
+
+  await compare("partial")
+  await expect(orientationRead).toHaveAttribute("data-read-state", "partial")
+  await expect(contextRead).toHaveAttribute("data-read-state", "unreadable")
+  await openReadings()
+  await expect(history.getByText(empty, { exact: true })).toHaveCount(0)
+  await expect(orientationRead).toContainText("Esta leitura não comprova um inventário histórico completo.")
+  await expect(contextRead).toContainText("Fontes ilegíveis")
+  await h.capture("impact-history-partial", orientationRead)
+
+  await compare("unmatched")
+  await expect(objects.getByRole("listitem")).toHaveCount(6)
+  await expect(orientationRead).toHaveAttribute("data-read-state", "available")
+  await expect(contextRead).toHaveAttribute("data-read-state", "available")
+  await openReadings()
+  await expect(
+    history.getByText(
+      "Nenhum registro foi vinculado a esta mudança. Isso não significa que as fontes históricas estejam vazias.",
+      { exact: true },
+    ),
+  ).toHaveCount(2)
+  await expect(history.getByText(empty, { exact: true })).toHaveCount(0)
+  await expect(objects).not.toContainText(SYNTHETIC_IMPACT_HISTORY.session)
+  await expect(objects).not.toContainText(SYNTHETIC_IMPACT_HISTORY.own)
+  await h.capture("impact-history-unmatched", orientationRead)
+  expect(h.fixture.requests.filter((request) => request.path === "/api/atlas/workspace/impact")).toHaveLength(
+    comparisons + 4,
+  )
+  h.fixture.setImpactHistory("legacy")
 }
 
 export async function proposalContextPreview(h: CaptureHarness) {

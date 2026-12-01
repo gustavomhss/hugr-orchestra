@@ -11,6 +11,9 @@ import type { AtlasReadSources } from "./read-source.js"
 import { pendingFacts, readStoreFiles } from "./read-store.js"
 import type { StoreFiles } from "./read-store.js"
 import { readImpactIndex } from "./impact-index.js"
+import { captureImpactOwn } from "./impact-own.js"
+import { captureImpactMemory } from "./impact-memory.js"
+import type { ImpactOrientationCapture } from "./impact-orientation-types.js"
 import type { AtlasFact } from "./types.js"
 import type { AtlasCoverage, AtlasReadArtifact, AtlasReadManifest } from "./types-read.js"
 import type { AtlasImpactIndexerPlan, AtlasImpactIndexRun, AtlasImpactOptions } from "./types-impact.js"
@@ -30,6 +33,7 @@ export interface ImpactRevision {
   readonly coverage: AtlasCoverage
   readonly facts: readonly AtlasFact[]
   readonly knowledgeState: "available" | "missing" | "unreadable"
+  readonly orientation: ImpactOrientationCapture
 }
 
 /** A side is read from its own detached checkout, then removed. The caller's checkout is never changed. */
@@ -87,6 +91,16 @@ async function captureRevision(
   const projection = sources.read(".atlas/projection.json").artifact
   const staging = sources.read(".atlas/staging.json").artifact
   const policy = sources.read(".atlas/policy.json").artifact
+  const own = captureImpactOwn(directory, entries, sources, options.projectId)
+  const memory = captureImpactMemory(entries, sources)
+  const orientation: ImpactOrientationCapture = {
+    sources: [...own.sources, ...memory.sources],
+    artifacts: [...own.artifacts, ...memory.artifacts],
+    scanned: own.scanned + memory.scanned,
+    partial: own.partial || memory.partial,
+    unreadable: own.unreadable || memory.unreadable,
+    limitations: [...new Set([...own.limitations, ...memory.limitations])].sort(),
+  }
   const knowledgeState =
     projection.state === "available" ? "available" : projection.state === "missing" ? "missing" : "unreadable"
   const planned = planTreeIndexers(tree, basename(repoPath))
@@ -178,18 +192,21 @@ async function captureRevision(
       casArtifacts,
       readMode: "inspection",
     },
+    ...(own.ownership === undefined ? {} : { ownership: own.ownership }),
+    ...(memory.memory === undefined ? {} : { memory: memory.memory }),
     policy: { digest: readDigest(policy), artifact: policy, accessContextId: options.accessContextId ?? null },
     observationDigest: readDigest({
       revision,
       entries: [...entries.values()].map(({ path, mode, oid }) => ({ path, mode, oid })),
       facts,
       index: index.source,
+      orientation,
     }),
     consistency: {
       // Knowledge bytes are historical observations; their stored grounding revision remains explicit above.
       // Only the revision-bound code/index pair supplies path witnesses.
       state: "coherent",
-      sources: ["code", "index", "knowledge", "policy"],
+      sources: ["code", "index", "knowledge", "ownership", "memory", "policy"],
       limitations: coverageReasons,
     },
   })
@@ -218,7 +235,7 @@ async function captureRevision(
     presentation: { returned: 0, aggregated: 0, omitted: 0, paginated: false },
     reasons: coverageReasons,
   }
-  return { revision, entries, axes, manifest, coverage, facts, knowledgeState }
+  return { revision, entries, axes, manifest, coverage, facts, knowledgeState, orientation }
 }
 
 function captureEntries(directory: string, revision: string): ReadonlyMap<string, ImpactEntry> {
@@ -292,9 +309,21 @@ function retainedSources(entries: ReadonlyMap<string, ImpactEntry>): AtlasReadSo
     read(path) {
       const entry = entries.get(path)
       const bytes = entry && (entry.mode === "100644" || entry.mode === "100755") ? entry.bytes : undefined
+      // A tracked file/symlink where a parent directory is required is unreadable, never proven absent.
+      const obstructed = path
+        .split("/")
+        .slice(0, -1)
+        .some((_part, index) =>
+          entries.has(
+            path
+              .split("/")
+              .slice(0, index + 1)
+              .join("/"),
+          ),
+        )
       const artifact: AtlasReadArtifact = artifacts.get(path) ?? {
         path,
-        state: entry ? (bytes ? "available" : "unreadable") : "missing",
+        state: entry ? (bytes ? "available" : "unreadable") : obstructed ? "unreadable" : "missing",
         digest: bytes ? readDigest({ bytes: bytes.toString("hex") }) : null,
         bytes: bytes?.length ?? null,
       }

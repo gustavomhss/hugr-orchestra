@@ -1,15 +1,75 @@
 import { Schema } from "effect"
-import { AtlasImpactReport, type AtlasImpactInput, type AtlasImpactInclusion } from "@orchestra/schema/atlas-impact"
+import {
+  AtlasImpactReport,
+  type AtlasImpactDelivery,
+  type AtlasImpactInput,
+  type AtlasImpactInclusion,
+  type AtlasImpactLayerRead,
+  type AtlasImpactOrientation,
+} from "@orchestra/schema/atlas-impact"
 import { SYNTHETIC, syntheticCoverage, syntheticManifest } from "./atlas-v2-synthetic.data"
 
+export type SyntheticImpactHistory = "legacy" | "recorded" | "empty" | "partial" | "unmatched"
+export const SYNTHETIC_IMPACT_HISTORY = {
+  own: "synthetic-orientation-own-head",
+  memory: "synthetic-orientation-memory-head",
+  hold: "synthetic-orientation-own-base-hold",
+  nativeOwn: "synthetic-own-unit",
+  ownArtifact: ".orchestra/skills/own/c3ludGhldGljLW93bi11bml0/SKILL.md",
+  ownVersion: "b".repeat(64),
+  nativeRevision: "0".repeat(40),
+  delivery: "synthetic-delivery-evidence",
+  operation: "synthetic-impact-delivery-operation",
+  preparedDigest: "d".repeat(64),
+  hostManifest: "synthetic-historical-host-read",
+  originalManifest: "synthetic-original-delivery-manifest",
+  session: "synthetic-impact-context-session",
+} as const
+
+export const syntheticImpactDelivery: AtlasImpactDelivery = {
+  id: SYNTHETIC_IMPACT_HISTORY.delivery,
+  sourceManifestId: SYNTHETIC_IMPACT_HISTORY.hostManifest,
+  originalManifestId: SYNTHETIC_IMPACT_HISTORY.originalManifest,
+  operationId: SYNTHETIC_IMPACT_HISTORY.operation,
+  preparedDigest: SYNTHETIC_IMPACT_HISTORY.preparedDigest,
+  member: "backend",
+  receipt: {
+    operationId: SYNTHETIC_IMPACT_HISTORY.operation,
+    preparedDigest: SYNTHETIC_IMPACT_HISTORY.preparedDigest,
+    kind: "context",
+    state: "delivered",
+    sessionId: SYNTHETIC_IMPACT_HISTORY.session,
+    messageId: "synthetic-impact-context-message",
+    started: true,
+    paths: [],
+    reason: null,
+    recordedAt: SYNTHETIC.now,
+  },
+  sourceRefs: [{ kind: "pack", id: SYNTHETIC_IMPACT_HISTORY.nativeOwn, version: SYNTHETIC_IMPACT_HISTORY.ownVersion }],
+  limitations: ["Recibo sintético de interface; nenhuma sessão, entrega ou execução ocorreu."],
+}
+
 // The two sides and their witnesses below are authored UI scenarios, not observations from Git or SCIP.
-export function syntheticImpact(input: AtlasImpactInput) {
+export function syntheticImpact(input: AtlasImpactInput, scenario: SyntheticImpactHistory = "legacy") {
+  const history = scenario === "legacy" ? undefined : syntheticImpactHistory(scenario)
+  const historySources =
+    scenario === "empty"
+      ? {
+          ownership: { ...syntheticManifest.ownership, artifacts: [] },
+          memory: { ...syntheticManifest.memory, eventIds: [], orientationEventIds: [] },
+        }
+      : {}
   const base = {
     ...syntheticManifest,
+    ...historySources,
     manifestId: SYNTHETIC.baseManifest,
     code: { ...syntheticManifest.code!, mode: "git-tree" as const, revision: SYNTHETIC.base },
   }
-  const head = { ...syntheticManifest, code: { ...syntheticManifest.code!, mode: "git-tree" as const } }
+  const head = {
+    ...syntheticManifest,
+    ...historySources,
+    code: { ...syntheticManifest.code!, mode: "git-tree" as const },
+  }
   const include = (
     id: string,
     subjectRef: string,
@@ -98,7 +158,7 @@ export function syntheticImpact(input: AtlasImpactInput) {
   return Schema.decodeUnknownSync(AtlasImpactReport)({
     state: "ok",
     executionId: input.executionId,
-    resultId: "synthetic-impact-result",
+    resultId: scenario === "legacy" ? "synthetic-impact-result" : `synthetic-impact-${scenario}`,
     revisions: { base: SYNTHETIC.base, head: SYNTHETIC.head },
     operation: {
       kind: "impact",
@@ -148,7 +208,15 @@ export function syntheticImpact(input: AtlasImpactInput) {
         manifestId: SYNTHETIC.manifest,
       },
     ],
-    inclusions,
+    ...(history
+      ? {
+          hostManifest: history.hostManifest,
+          layerReads: history.layerReads,
+          orientations: history.orientations,
+          deliveries: history.deliveries,
+        }
+      : {}),
+    inclusions: [...inclusions, ...(history?.inclusions ?? [])],
     diffs,
     diffPresentation: {
       totalFiles: 2,
@@ -158,11 +226,203 @@ export function syntheticImpact(input: AtlasImpactInput) {
       maxBytes: 204800,
       returnedBytes: new TextEncoder().encode(diffs.map((diff) => diff.patch).join("")).byteLength,
     },
-    evidenceRefs: [base.manifestId, head.manifestId],
-    unavailableLayers: ["orientation", "context"],
+    evidenceRefs: [base.manifestId, head.manifestId, ...(history ? [history.hostManifest.manifestId] : [])],
+    unavailableLayers: scenario === "legacy" ? ["orientation", "context"] : scenario === "partial" ? ["context"] : [],
     limitations: [
       "Cenário sintético de interface; nenhum diff, índice ou caminho foi observado nativamente.",
       "Cobertura parcial e fontes de cada lado mantidas separadas.",
     ],
   })
+}
+
+function syntheticImpactHistory(scenario: Exclude<SyntheticImpactHistory, "legacy">) {
+  const orientations: AtlasImpactOrientation[] =
+    scenario !== "recorded" && scenario !== "unmatched"
+      ? []
+      : (
+          [
+            {
+              id: SYNTHETIC_IMPACT_HISTORY.own,
+              kind: "own-pack",
+              revisionSide: "head",
+              manifestId: SYNTHETIC.manifest,
+              nativeId: SYNTHETIC_IMPACT_HISTORY.nativeOwn,
+              version: SYNTHETIC_IMPACT_HISTORY.ownVersion,
+              sourceRevision: SYNTHETIC_IMPACT_HISTORY.nativeRevision,
+              artifacts: [
+                {
+                  path: SYNTHETIC_IMPACT_HISTORY.ownArtifact,
+                  state: "available",
+                  digest: SYNTHETIC_IMPACT_HISTORY.ownVersion,
+                  bytes: 512,
+                },
+              ],
+              status: "verified",
+              limitations: ["Verificação sintética registrada para a revisão de destino; não é uma verificação atual."],
+            },
+            {
+              id: SYNTHETIC_IMPACT_HISTORY.memory,
+              kind: "memory-record",
+              revisionSide: "head",
+              manifestId: SYNTHETIC.manifest,
+              nativeId: "synthetic-memory-event",
+              version: "c".repeat(64),
+              sourceRevision: null,
+              artifacts: [
+                {
+                  path: ".atlas/members/backend/memory/observations.jsonl",
+                  state: "available",
+                  digest: "c".repeat(64),
+                  bytes: 384,
+                },
+              ],
+              status: "parsed",
+              limitations: ["Registro sintético interpretado, sem verificação de atualização."],
+            },
+            {
+              id: SYNTHETIC_IMPACT_HISTORY.hold,
+              kind: "own-pack",
+              revisionSide: "base",
+              manifestId: SYNTHETIC.baseManifest,
+              nativeId: "synthetic-stale-own-unit",
+              version: "e".repeat(64),
+              sourceRevision: SYNTHETIC_IMPACT_HISTORY.nativeRevision,
+              artifacts: [{ path: "OWN-SNAPSHOT.json", state: "available", digest: "e".repeat(64), bytes: 256 }],
+              status: "hold",
+              limitations: ["historical-own-source-drift:synthetic-source"],
+            },
+          ] satisfies AtlasImpactOrientation[]
+        ).filter((entry) => scenario === "recorded" || entry.status !== "hold")
+  const deliveries = scenario === "recorded" || scenario === "unmatched" ? [syntheticImpactDelivery] : []
+  const layer = (name: "orientation" | "context"): AtlasImpactLayerRead => ({
+    id: `synthetic-${scenario}-${name}-reading`,
+    sourceManifestIds:
+      name === "orientation" ? [SYNTHETIC.baseManifest, SYNTHETIC.manifest] : [SYNTHETIC_IMPACT_HISTORY.hostManifest],
+    state:
+      scenario === "empty"
+        ? "absent"
+        : scenario === "partial"
+          ? name === "orientation"
+            ? "partial"
+            : "unreadable"
+          : scenario === "recorded" && name === "orientation"
+            ? "partial"
+            : "available",
+    enumerated: scenario !== "partial",
+    scanned:
+      scenario === "empty"
+        ? name === "orientation"
+          ? 0
+          : 3
+        : scenario === "partial"
+          ? null
+          : name === "orientation"
+            ? orientations.length
+            : 1,
+    matched: scenario === "recorded" ? (name === "orientation" ? orientations.length : deliveries.length) : 0,
+    limitations:
+      scenario === "partial"
+        ? ["synthetic-historical-source-unreadable"]
+        : scenario === "recorded" && name === "orientation"
+          ? ["synthetic-held-orientation-record"]
+          : [],
+  })
+  const inclusions: AtlasImpactInclusion[] =
+    scenario !== "recorded"
+      ? []
+      : orientations.map((record) => ({
+          id: `inclusion:${record.id}`,
+          subjectRef: record.id,
+          subjectKind: record.kind,
+          originRef: SYNTHETIC.anchor,
+          originKind: "code",
+          layer: "orientation",
+          cause: "orientation-composition",
+          manifestId: record.manifestId,
+          revisionSide: record.revisionSide,
+          coverageRef: layer("orientation").id,
+          witness: {
+            kind: "orientation",
+            orientationRef: record.id,
+            viaInclusionId:
+              record.kind === "memory-record"
+                ? "synthetic-fact-change"
+                : record.revisionSide === "base"
+                  ? "synthetic-consumer-base"
+                  : "synthetic-delta",
+            relation: record.kind === "memory-record" ? "memory-grounding" : "source-anchor",
+            sourceRef:
+              record.kind === "memory-record"
+                ? SYNTHETIC.fact
+                : record.revisionSide === "base"
+                  ? SYNTHETIC.consumer
+                  : SYNTHETIC.anchor,
+            sourceVersion: record.kind === "memory-record" ? "a".repeat(64) : "synthetic-source-blob",
+          },
+        }))
+  if (scenario === "recorded")
+    inclusions.push({
+      id: "synthetic-delivery-inclusion",
+      subjectRef: SYNTHETIC_IMPACT_HISTORY.session,
+      subjectKind: "session",
+      originRef: SYNTHETIC.anchor,
+      originKind: "code",
+      layer: "context",
+      cause: "context-delivery",
+      manifestId: SYNTHETIC_IMPACT_HISTORY.hostManifest,
+      revisionSide: "head",
+      coverageRef: layer("context").id,
+      witness: {
+        kind: "delivery",
+        deliveryRef: SYNTHETIC_IMPACT_HISTORY.delivery,
+        sourceManifestId: SYNTHETIC_IMPACT_HISTORY.hostManifest,
+        viaInclusionId: `inclusion:${SYNTHETIC_IMPACT_HISTORY.own}`,
+        relation: "references-pack",
+        sourceRef: SYNTHETIC_IMPACT_HISTORY.nativeOwn,
+        sourceVersion: SYNTHETIC_IMPACT_HISTORY.ownVersion,
+      },
+    })
+  return {
+    orientations,
+    deliveries,
+    inclusions,
+    layerReads: { orientation: layer("orientation"), context: layer("context") },
+    hostManifest: {
+      schemaVersion: 1 as const,
+      canonicalization: "atlas-read-tuples-v1" as const,
+      manifestId: SYNTHETIC_IMPACT_HISTORY.hostManifest,
+      projectId: SYNTHETIC.projectId,
+      observationDigest: `synthetic-${scenario}-host-history-observation`,
+      consistency: {
+        state: "mixed" as const,
+        sources: ["host-history"],
+        limitations: ["Cenário sintético de histórico do host; nenhuma observação nativa ocorreu."],
+      },
+      host: {
+        accessContextId: "synthetic-historical-host-access",
+        enumeration: scenario === "partial" ? ("partial" as const) : ("complete" as const),
+        operationArtifacts:
+          scenario === "empty"
+            ? ["blocked", "unknown", "materialized"].map((state) => ({
+                path: `.orchestra/atlas-host/operations/synthetic-${state}.json`,
+                state: "available" as const,
+                digest: `synthetic-${state}-operation-digest`,
+                bytes: 128,
+              }))
+            : deliveries.map((delivery) => ({
+                path: `.orchestra/atlas-host/operations/${delivery.operationId}.json`,
+                state: "available" as const,
+                digest: "f".repeat(64),
+                bytes: 256,
+              })),
+        preparationArtifacts: deliveries.map((delivery) => ({
+          path: `.orchestra/atlas-host/preparations/${delivery.preparedDigest}.json`,
+          state: "available" as const,
+          digest: delivery.preparedDigest,
+          bytes: 512,
+        })),
+        rejected: 0,
+      },
+    },
+  }
 }

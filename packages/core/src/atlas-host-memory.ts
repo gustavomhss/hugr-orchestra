@@ -113,7 +113,7 @@ export const prepareMemory = Effect.fn("AtlasHost.prepareMemory")(function* (
   const origin: Origin = { taskId: input.taskId, member: input.member, attempt: attempt.n,
     previousSessionId: attempt.metering.session, eventId: reference.eventId, contentHash: reference.contentHash,
     contextRefs: archived.map((chunk) => chunk.reference.id) }
-  const material = { projectId: binding.projectId, origin, fold: fold.fold, context: archived }
+  const material = { projectId: binding.projectId, origin, record: fold.record, fold: fold.fold, context: archived }
   return { state: "ready" as const, origin, memoryManifestId: readDigest(material),
     prompt: `Resume task ${input.taskId} from the explicitly selected checkpoint, attempt ${attempt.n}. Use the historical memory below with current governance. Prior model calls are not replayed.\n${JSON.stringify(material, null, 2)}` }
 })

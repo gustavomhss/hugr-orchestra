@@ -12,9 +12,19 @@ import type { ChangeIntentAssociation } from "./change-intent-data"
 import type { createWorkspaceModel } from "./model"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
 import type { AtlasSourceReference } from "./types"
+import { ImpactHistoryReads, ImpactHistoryWitness } from "./impact-history"
+import { ImpactRevisionWitness } from "./impact-witness"
 import "./impact.css"
 
-const CAUSES = ["direct-change", "removal", "reverse-dependency", "knowledge-change", "composition-ancestor"] as const
+const CAUSES = [
+  "direct-change",
+  "removal",
+  "reverse-dependency",
+  "knowledge-change",
+  "composition-ancestor",
+  "orientation-composition",
+  "context-delivery",
+] as const
 
 export function AtlasImpactWorkspace(props: {
   active: boolean
@@ -23,6 +33,7 @@ export function AtlasImpactWorkspace(props: {
   api: AtlasWorkspaceAPI
   onSelect: (id: string) => void
   onOpenSource: (source: AtlasSourceReference) => void
+  onOpenOperation: (id: string) => void
   onRead: (manifest: AtlasImpactReport["manifests"]["base"]) => void
 }) {
   const atlas = useAtlas()
@@ -102,7 +113,7 @@ export function AtlasImpactWorkspace(props: {
   const groups = createMemo(() => {
     const grouped = new Map<
       string,
-      { id: string; ref: string; kind: "code" | "fact"; inclusions: AtlasImpactInclusion[] }
+      { id: string; ref: string; kind: AtlasImpactInclusion["subjectKind"]; inclusions: AtlasImpactInclusion[] }
     >()
     for (const inclusion of state.result?.inclusions ?? []) {
       const id = `${inclusion.subjectKind}:${inclusion.subjectRef}`
@@ -120,13 +131,19 @@ export function AtlasImpactWorkspace(props: {
     groups().filter(
       (group) =>
         (state.filter === "all" || group.inclusions.some((inclusion) => inclusion.cause === state.filter)) &&
-        group.ref.toLowerCase().includes(state.search.trim().toLowerCase()),
+        [group.ref, subjectLabel(group.kind, group.ref)].some((value) =>
+          value.toLowerCase().includes(state.search.trim().toLowerCase()),
+        ),
     )
   const selected = () => shown().find((group) => group.id === state.selected) ?? shown()[0]
   const node = () =>
     selected()?.kind === "code" ? state.result?.nodes.find((node) => node.id === selected()?.ref) : undefined
   const diff = () =>
     selected()?.kind === "code" ? state.result?.diffs.find((diff) => diff.path === selected()?.ref) : undefined
+  const subjectLabel = (kind: AtlasImpactInclusion["subjectKind"], ref: string) =>
+    kind === "own-pack" || kind === "memory-record"
+      ? (state.result?.orientations?.find((entry) => entry.id === ref)?.nativeId ?? ref)
+      : (ref.split("/").at(-1) ?? ref)
 
   async function run() {
     if (!state.base.trim() || !state.head.trim() || !state.scope.trim() || state.loading) return
@@ -158,6 +175,7 @@ export function AtlasImpactWorkspace(props: {
       })
       props.onRead(result.manifests.base)
       props.onRead(result.manifests.head)
+      if (result.hostManifest) props.onRead(result.hostManifest)
       atlas.setQuery({ base: input.base, head: input.head, impactScope: input.scope, comparison: result.resultId })
     } catch (error) {
       if (controller.signal.aborted) return
@@ -191,7 +209,7 @@ export function AtlasImpactWorkspace(props: {
     })
   }
 
-  function inspect(kind: "code" | "fact", id: string, detail: "reason" | "diff") {
+  function inspect(kind: AtlasImpactInclusion["subjectKind"], id: string, detail: "reason" | "diff") {
     const selected = `${kind}:${id}`
     setState({
       selected,
@@ -426,6 +444,7 @@ export function AtlasImpactWorkspace(props: {
                 </For>
               </ul>
             </details>
+            <ImpactHistoryReads report={result()} onOpenSource={props.onOpenSource} />
             <AtlasChangeIntent
               report={result()}
               association={state.intent}
@@ -497,10 +516,25 @@ export function AtlasImpactWorkspace(props: {
                             )
                           }}
                         >
-                          <Icon name={group.kind === "fact" ? "fact" : "code"} />
+                          <Icon
+                            name={
+                              (
+                                {
+                                  code: "code",
+                                  fact: "fact",
+                                  "own-pack": "stack",
+                                  "memory-record": "memory",
+                                  session: "chat",
+                                } as const
+                              )[group.kind]
+                            }
+                          />
                           <span>
-                            <strong>{group.ref.split("/").at(-1) ?? group.ref}</strong>
+                            <strong>{subjectLabel(group.kind, group.ref)}</strong>
                             <code>{group.ref}</code>
+                            <Show when={group.kind !== "code" && group.kind !== "fact"}>
+                              <small>{language.t(`orchestra.atlas.impact.kind.${group.kind}`)}</small>
+                            </Show>
                             <small>
                               {[
                                 ...new Set(
@@ -535,9 +569,12 @@ export function AtlasImpactWorkspace(props: {
                         }}
                         tabIndex={-1}
                       >
-                        {group().ref.split("/").at(-1)}
+                        {subjectLabel(group().kind, group().ref)}
                       </h2>
                       <code>{group().ref}</code>
+                      <Show when={group().kind !== "code" && group().kind !== "fact"}>
+                        <span class="ati-object-kind">{language.t(`orchestra.atlas.impact.kind.${group().kind}`)}</span>
+                      </Show>
                       <Show when={node() && !node()!.head}>
                         <p class="ati-removed">
                           <Icon name="minus" />
@@ -566,14 +603,16 @@ export function AtlasImpactWorkspace(props: {
                       >
                         {language.t("orchestra.atlas.impact.evidence")}
                       </button>
-                      <button
-                        type="button"
-                        aria-current={state.detail === "diff" ? "page" : undefined}
-                        disabled={!diff()}
-                        onClick={() => setState("detail", "diff")}
-                      >
-                        {language.t("orchestra.atlas.impact.diff")}
-                      </button>
+                      <Show when={group().kind === "code" || group().kind === "fact"}>
+                        <button
+                          type="button"
+                          aria-current={state.detail === "diff" ? "page" : undefined}
+                          disabled={!diff()}
+                          onClick={() => setState("detail", "diff")}
+                        >
+                          {language.t("orchestra.atlas.impact.diff")}
+                        </button>
+                      </Show>
                     </nav>
                     <Show
                       when={state.detail === "diff" && diff()}
@@ -589,105 +628,48 @@ export function AtlasImpactWorkspace(props: {
                                 {result().revisions[inclusion.revisionSide].slice(0, 12)}
                               </code>
                               <Switch>
-                                <Match when={inclusion.witness.kind === "path" && inclusion.witness}>
+                                <Match
+                                  when={
+                                    inclusion.witness.kind !== "orientation" &&
+                                    inclusion.witness.kind !== "delivery" &&
+                                    inclusion.witness
+                                  }
+                                >
                                   {(witness) => (
-                                    <>
-                                      <p>{language.t("orchestra.atlas.impact.pathDirection")}</p>
-                                      <ol class="ati-path">
-                                        <For each={witness().nodes}>
-                                          {(id) => (
-                                            <li>
-                                              <code>{id}</code>
-                                            </li>
-                                          )}
-                                        </For>
-                                      </ol>
-                                    </>
+                                    <ImpactRevisionWitness
+                                      witness={witness()}
+                                      report={result()}
+                                      revisionSide={inclusion.revisionSide}
+                                    />
                                   )}
                                 </Match>
-                                <Match when={inclusion.witness.kind === "delta" && inclusion.witness}>
+                                <Match
+                                  when={
+                                    (inclusion.witness.kind === "orientation" ||
+                                      inclusion.witness.kind === "delivery") &&
+                                    inclusion.witness
+                                  }
+                                >
                                   {(witness) => (
-                                    <>
-                                      <p>{language.t(`orchestra.atlas.impact.change.${witness().change}`)}</p>
-                                      <dl>
-                                        <dt>{language.t("orchestra.atlas.impact.base")}</dt>
-                                        <dd>
-                                          <code>{witness().before?.slice(0, 14) ?? "∅"}</code>
-                                        </dd>
-                                        <dt>{language.t("orchestra.atlas.impact.head")}</dt>
-                                        <dd>
-                                          <code>{witness().after?.slice(0, 14) ?? "∅"}</code>
-                                        </dd>
-                                      </dl>
-                                      <For each={witness().relationChanges}>
-                                        {(relation) => (
-                                          <p>
-                                            <span>{relation.change === "added" ? "+" : "−"}</span>{" "}
-                                            <span>{language.t(`orchestra.atlas.impact.${relation.revisionSide}`)}</span>{" "}
-                                            <code>
-                                              {relation.from} → {relation.to ?? "?"}
-                                            </code>
-                                          </p>
-                                        )}
-                                      </For>
-                                    </>
-                                  )}
-                                </Match>
-                                <Match when={inclusion.witness.kind === "fact" && inclusion.witness}>
-                                  {(witness) => (
-                                    <>
-                                      <p>
-                                        {
-                                          result().facts.find(
-                                            (fact) =>
-                                              fact.id === witness().factId &&
-                                              fact.version === witness().version &&
-                                              fact.revisionSide === inclusion.revisionSide,
-                                          )?.claim
-                                        }
-                                      </p>
-                                      <code>{witness().anchor}</code>
-                                      <dl>
-                                        <dt>{language.t("orchestra.atlas.narrative.version")}</dt>
-                                        <dd>
-                                          <code>{witness().version}</code>
-                                        </dd>
-                                      </dl>
-                                      <p>
-                                        {language.t(
-                                          witness().change === "anchor-change"
-                                            ? "orchestra.atlas.impact.anchorInspection"
-                                            : `orchestra.atlas.impact.change.${witness().change}`,
-                                        )}
-                                      </p>
-                                    </>
-                                  )}
-                                </Match>
-                                <Match when={inclusion.witness.kind === "composition" && inclusion.witness}>
-                                  {(witness) => (
-                                    <>
-                                      <p>{language.t("orchestra.atlas.impact.compositionNote")}</p>
-                                      <ol class="ati-path">
-                                        <li>
-                                          <code>{witness().child}</code>
-                                        </li>
-                                        <For each={witness().ancestors}>
-                                          {(id) => (
-                                            <li>
-                                              <code>{id}</code>
-                                            </li>
-                                          )}
-                                        </For>
-                                      </ol>
-                                    </>
+                                    <ImpactHistoryWitness
+                                      witness={witness()}
+                                      report={result()}
+                                      onOpenSource={props.onOpenSource}
+                                      onOpenOperation={props.onOpenOperation}
+                                      onInspect={(entry) => inspect(entry.subjectKind, entry.subjectRef, "reason")}
+                                    />
                                   )}
                                 </Match>
                               </Switch>
-                              <Btn
-                                label={language.t("orchestra.atlas.narrative.source")}
-                                icon="external"
-                                onClick={() => source(inclusion)}
-                              />
+                              <Show
+                                when={inclusion.witness.kind !== "orientation" && inclusion.witness.kind !== "delivery"}
+                              >
+                                <Btn
+                                  label={language.t("orchestra.atlas.narrative.source")}
+                                  icon="external"
+                                  onClick={() => source(inclusion)}
+                                />
+                              </Show>
                               <details class="ati-witness-identity">
                                 <summary>{language.t("orchestra.atlas.narrative.origin")}</summary>
                                 <code>{inclusion.manifestId}</code>

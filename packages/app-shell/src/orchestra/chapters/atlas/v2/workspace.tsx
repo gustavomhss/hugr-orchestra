@@ -1,14 +1,4 @@
-import {
-  createEffect,
-  createMemo,
-  createResource,
-  For,
-  Match,
-  onCleanup,
-  Show,
-  Switch,
-  type ParentProps,
-} from "solid-js"
+import { createEffect, createMemo, createResource, onCleanup, Show } from "solid-js"
 import { useLanguage } from "@/context/language"
 import { useSDK } from "@/context/sdk"
 import { useServerSDK } from "@/context/server-sdk"
@@ -20,33 +10,22 @@ import { useAtlas } from "../atlas-context"
 import { Btn } from "../kit/controls"
 import { Icon } from "../kit/chips"
 import type { AtlasFact, AtlasModel } from "../atlas-model"
-import type { AtlasOutput } from "../atlas-types"
 import type { AtlasViewProps } from "../views"
-import { AtlasExplorer } from "./explorer"
-import { AtlasHomeWorkspace } from "./home-workspace"
-import { AtlasFlowWorkspace } from "./flow-workspace"
-import { AtlasProposalWorkspace } from "./proposal-workspace"
-import { AtlasImpactWorkspace } from "./impact-workspace"
-import { AtlasScreenWorkspace } from "./screen-workspace"
-import { atlasSheetState, closeAtlasSheet, openAtlasSheet } from "../sheets/state"
-import { AtlasOwnershipDocument } from "./ownership-document"
-import { AtlasQueryWorkspace } from "./query-workspace"
+import { atlasSheetState, closeAtlasSheet } from "../sheets/state"
 import { createAtlasWorkspaceAPI } from "./workspace-api"
 import type { ExplorerViewport } from "./exploration"
-import { AtlasKnowledgeLibrary } from "./knowledge-library"
-import { AtlasReviewWorkspace } from "./review-workspace"
-import { AtlasMemoryWorkspace, type AtlasResumeSelection } from "./memory-workspace"
+import type { AtlasResumeSelection } from "./memory-workspace"
 import { AtlasHostPreparation } from "./host-preparation"
 import type { AtlasHostState } from "./host-execution-state"
-import { AtlasActivityWorkspace } from "./activity-workspace"
-import { AtlasOperationsWorkspace } from "./operations-workspace"
 
 import { AtlasFactDetail } from "./fact-detail"
 import { restoredPreparation } from "./host-restore"
 import { AtlasSourceInspector } from "./source-inspector"
 import { createWorkspaceModel, nativeOwnershipDocument } from "./model"
-import { enterScope, investigationHref, investigationState, prepareContext, selectObject } from "./state"
+import { investigationHref, investigationState, prepareContext } from "./state"
 import type { AtlasReadMode, AtlasReadView, AtlasSourceReference } from "./types"
+import { AtlasWorkspaceContent } from "./workspace-content"
+import { createWorkspacePanelFocus, createWorkspacePanelFocusState } from "./workspace-panel-focus"
 import "./workspace.css"
 import "./perspectives.css"
 
@@ -76,27 +55,6 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
         : ["screens", "flows", "changes", "proposals"].includes(props.route.query.surface)
           ? props.route.query.surface
           : "map"
-  function bindPerspectives(nav: HTMLElement) {
-    const reveal = () => {
-      const selected = nav.querySelector<HTMLElement>(`[data-atlas-perspective="${surface()}"]`)
-      if (!selected || !nav.clientWidth) return
-      const bounds = nav.getBoundingClientRect()
-      const item = selected.getBoundingClientRect()
-      const left = bounds.left + nav.clientLeft
-      const right = left + nav.clientWidth
-      const distance = item.left < left ? item.left - left : item.right > right ? item.right - right : 0
-      // Move only this horizontal strip. Deep links and resizes must not move
-      // the reading position or take focus from the user's current control.
-      if (distance) nav.scrollBy({ left: distance, behavior: "instant" })
-    }
-    const observer = new ResizeObserver(reveal)
-    observer.observe(nav)
-    createEffect(() => {
-      for (const button of nav.children) observer.observe(button)
-      reveal()
-    })
-    onCleanup(() => observer.disconnect())
-  }
   const selectInMap = (id: string) =>
     atlas.go(investigationHref(props.route, "explore", { surface: "map", object: id }))
   const ownId = () => props.route.query.own ?? context().scope
@@ -217,15 +175,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     factModel: undefined as AtlasModel | undefined,
   }
   const manifests = new Map<string, AtlasReadManifest>()
-  const focus = {
-    workspace: undefined as HTMLElement | undefined,
-    opener: undefined as HTMLElement | undefined,
-    heading: undefined as HTMLElement | undefined,
-    origin: undefined as { main: HTMLElement; top: number; place: string } | undefined,
-    identity: undefined as string | undefined,
-    sequence: 0,
-    restore: false,
-  }
+  const focus = createWorkspacePanelFocusState()
   onCleanup(() => {
     reading.sequence++
     focus.sequence++
@@ -309,106 +259,12 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       props.route.query.own,
       props.route.query.surface,
     ])
-  function rememberPanelOrigin() {
-    if (panel()) return
-    focus.opener = document.activeElement instanceof HTMLElement ? document.activeElement : undefined
-    const main = focus.workspace?.closest<HTMLElement>(".atw-main")
-    focus.origin = main ? { main, top: main.scrollTop, place: panelPlace() } : undefined
-  }
-  function mainViewport(element: HTMLElement) {
-    const main = element.closest<HTMLElement>(".atw-main")
-    if (!main || !element.getClientRects().length) return
-    const bounds = main.getBoundingClientRect()
-    const bar = focus.workspace?.querySelector<HTMLElement>(":scope > .atw-investigation-bar")
-    const top = Math.max(
-      bounds.top,
-      bar?.contains(element) ? bounds.top : (bar?.getBoundingClientRect().bottom ?? 0),
-      0,
-    )
-    const bottom = Math.min(bounds.bottom, window.innerHeight)
-    return { main, top, bottom }
-  }
-  function revealInMain(element: HTMLElement, alignStart = false) {
-    const area = mainViewport(element)
-    if (!area) return
-    const target = element.getBoundingClientRect()
-    if (alignStart || target.top < area.top || target.bottom > area.bottom)
-      area.main.scrollBy({ top: target.top - area.top, behavior: "instant" })
-  }
-  function fitPanel(header: HTMLElement) {
-    const area = mainViewport(header)
-    const panel = header.closest<HTMLElement>(".atw-inspector")
-    if (!area || !panel) return
-    const style = getComputedStyle(panel)
-    const border = (parseFloat(style.borderBlockStartWidth) || 0) + (parseFloat(style.borderBlockEndWidth) || 0)
-    const bounds = header.getBoundingClientRect()
-    const height = Math.max(0, area.bottom - Math.max(area.top, bounds.top) - bounds.height - border)
-    panel.style.setProperty("--atw-panel-body-limit", `${height}px`)
-  }
-  function bindPanel(panel: HTMLElement) {
-    let connected = true
-    const update = () => {
-      const header = panel.querySelector<HTMLElement>(".atw-panel-head")
-      if (!connected || !panel.isConnected || !header) return
-      revealInMain(header, getComputedStyle(panel).position === "static")
-      fitPanel(header)
-    }
-    const observer = new ResizeObserver(update)
-    queueMicrotask(() => {
-      if (!connected || !panel.isConnected) return
-      for (const element of [
-        panel.closest<HTMLElement>(".atw-main"),
-        focus.workspace?.querySelector<HTMLElement>(":scope > .atw-investigation-bar"),
-        panel.querySelector<HTMLElement>(".atw-panel-head"),
-      ])
-        if (element) observer.observe(element)
-      update()
-    })
-    onCleanup(() => {
-      connected = false
-      observer.disconnect()
-    })
-  }
-  createEffect(() => {
-    const identity = panelIdentity()
-    const changed = identity !== focus.identity
-    focus.identity = identity
-    const sequence = ++focus.sequence
-    if (props.active === false) return
-    if (identity)
-      return queueMicrotask(() => {
-        if (sequence !== focus.sequence || !focus.heading?.isConnected) return
-        focus.heading.focus({ preventScroll: true })
-        const header = focus.heading.closest<HTMLElement>(".atw-panel-head")
-        if (header) {
-          const body = header.parentElement?.querySelector<HTMLElement>(".atw-panel-body")
-          if (changed && body) body.scrollTop = 0
-          revealInMain(header, getComputedStyle(header.parentElement!).position === "static")
-          fitPanel(header)
-        }
-      })
-    if (!focus.restore) {
-      focus.origin = undefined
-      focus.opener = undefined
-      return
-    }
-    focus.restore = false
-    const origin = focus.origin
-    focus.origin = undefined
-    queueMicrotask(() => {
-      if (sequence !== focus.sequence || panel()) return
-      const samePlace = !origin || origin.place === panelPlace()
-      if (samePlace && origin?.main.isConnected) origin.main.scrollTo({ top: origin.top, behavior: "instant" })
-      const selected = focus.workspace?.querySelector<HTMLElement>(
-        `[data-node-id="${CSS.escape(context().selectedId ?? "")}"] .atv-node-select`,
-      )
-      const opener =
-        samePlace && focus.opener?.isConnected && focus.opener.getClientRects().length ? focus.opener : undefined
-      const element = opener ?? selected ?? focus.workspace?.closest<HTMLElement>(".atw-main")
-      focus.opener = undefined
-      element?.focus({ preventScroll: true })
-      if (element && !element.matches(".atw-main")) revealInMain(element)
-    })
+  const { rememberPanelOrigin, bindPanel } = createWorkspacePanelFocus(focus, {
+    active: () => props.active !== false,
+    identity: panelIdentity,
+    panel,
+    place: panelPlace,
+    selectedId: () => context().selectedId,
   })
   const openFact = (key: string, observed = props.model) => {
     rememberPanelOrigin()
@@ -452,6 +308,16 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   const prepare = () => {
     rememberPanelOrigin()
     atlas.go(prepareContext(props.route, model()?.manifest.manifestId))
+  }
+  const openOperation = (id: string) => {
+    rememberPanelOrigin()
+    atlas.setQuery({
+      hostOperation: id,
+      prepare: `operation:${id}`,
+      preparationOpen: "1",
+      source: undefined,
+      fact: undefined,
+    })
   }
   const ask = (id: string, mode: AtlasReadMode = "facts") =>
     atlas.go(
@@ -606,292 +472,49 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
             </Show>
           </header>
           <div class="atw-layout" classList={{ "has-panel": panel() }}>
-            <div class="atw-content">
-              <Show when={exploring()}>
-                <nav
-                  ref={bindPerspectives}
-                  class="atw-perspectives"
-                  aria-label={language.t("orchestra.atlas.narrative.surfaceLabel")}
-                >
-                  <For each={["map", "screens", "flows", "changes", "proposals"] as const}>
-                    {(id) => (
-                      <button
-                        type="button"
-                        data-atlas-perspective={id}
-                        aria-current={surface() === id ? "page" : undefined}
-                        onClick={() => atlas.go(investigationHref(props.route, "explore", { surface: id }))}
-                      >
-                        {language.t(`orchestra.atlas.narrative.surface.${id}`)}
-                      </button>
-                    )}
-                  </For>
-                </nav>
-              </Show>
-              <RetainedWorkspace active={props.active !== false && props.route.view === "overview"}>
-                <AtlasHomeWorkspace
-                  active={props.active !== false && props.route.view === "overview"}
-                  model={props.model}
-                  route={props.route}
-                  workspace={current()}
-                  api={workspaceAPI}
-                />
-              </RetainedWorkspace>
-              <RetainedWorkspace active={props.active !== false && props.route.view === "genesis"}>
-                <AtlasOperationsWorkspace
-                  active={props.active !== false && props.route.view === "genesis"}
-                  model={props.model}
-                  route={props.route}
-                />
-              </RetainedWorkspace>
-              <RetainedWorkspace active={props.active !== false && exploring() && surface() === "flows"}>
-                <AtlasFlowWorkspace
-                  active={props.active !== false && exploring() && surface() === "flows"}
-                  route={props.route}
-                  workspace={current()}
-                  api={workspaceAPI}
-                  onSelect={selectInMap}
-                  onOpenSource={openSource}
-                />
-              </RetainedWorkspace>
-              <RetainedWorkspace active={props.active !== false && exploring() && surface() === "proposals"}>
-                <AtlasProposalWorkspace
-                  active={props.active !== false && exploring() && surface() === "proposals"}
-                  route={props.route}
-                  workspace={current()}
-                  api={workspaceAPI}
-                  onSelect={selectInMap}
-                  onOpenSource={openSource}
-                />
-              </RetainedWorkspace>
-              <RetainedWorkspace active={props.active !== false && exploring() && surface() === "changes"}>
-                <AtlasImpactWorkspace
-                  active={props.active !== false && exploring() && surface() === "changes"}
-                  route={props.route}
-                  workspace={current()}
-                  api={workspaceAPI}
-                  onSelect={selectInMap}
-                  onOpenSource={openSource}
-                  onRead={(manifest) => manifests.set(manifest.manifestId, manifest)}
-                />
-              </RetainedWorkspace>
-              <RetainedWorkspace active={props.active !== false && exploring() && surface() === "screens"}>
-                <AtlasScreenWorkspace
-                  active={props.active !== false && exploring() && surface() === "screens"}
-                  model={props.model}
-                  route={props.route}
-                  workspace={current()}
-                  api={workspaceAPI}
-                  onSelect={selectInMap}
-                  onOpenSource={openSource}
-                  onOwnership={openOwnership}
-                  onQuery={ask}
-                />
-              </RetainedWorkspace>
-              <RetainedWorkspace active={props.route.view === "queries" && props.active !== false}>
-                <AtlasQueryWorkspace
-                  active={props.route.view === "queries" && props.active !== false}
-                  route={props.route}
-                  model={props.model}
-                  workspace={current()}
-                  api={workspaceAPI}
-                  onOpenFlow={(id) =>
-                    atlas.go(investigationHref(props.route, "explore", { surface: "flows", flow: id, step: undefined }))
-                  }
-                  onRead={(result) => manifests.set(result.manifest.manifestId, result.manifest)}
-                  onOpenFact={(fact, result) => {
-                    rememberPanelOrigin()
-                    retainedFacts.set(`${result.manifest.manifestId}\0${fact.key}`, fact)
-                    if (retainedFacts.size > 200) retainedFacts.delete(retainedFacts.keys().next().value!)
-                    atlas.setQuery({
-                      fact: fact.key,
-                      factRead: result.manifest.manifestId,
-                      source: undefined,
-                      preparationOpen: undefined,
-                    })
-                  }}
-                  onOpenSource={openSource}
-                  onSelect={selectInMap}
-                />
-              </RetainedWorkspace>
-              <Switch
-                fallback={
-                  <section class="atw-unavailable" role="status">
-                    <p>{language.t("orchestra.atlas.workspace.unavailableScope")}</p>
-                    <Btn
-                      label={language.t("orchestra.atlas.workspace.repository")}
-                      onClick={() => atlas.go(enterScope(props.route, "."))}
-                    />
-                  </section>
-                }
-              >
-                <Match when={props.route.view === "ownership" && current().spatial(ownId())}>
-                  {(owned) => (
-                    <>
-                      <Show when={own.error}>
-                        <p class="atw-error" role="alert">
-                          {language.t("orchestra.atlas.workspace.ownError")}
-                          <Btn label={language.t("orchestra.atlas.v2.retry")} onClick={() => void refreshOwn()} />
-                        </p>
-                      </Show>
-                      <Show when={own.loading}>
-                        <p class="atw-status" role="status">
-                          {language.t("orchestra.atlas.v2.read.loading")}
-                        </p>
-                      </Show>
-                      <AtlasOwnershipDocument
-                        scope={owned().scope}
-                        {...current().ownership(ownId())}
-                        onPublish={publishOwnership}
-                        onManage={
-                          props.model.writable()
-                            ? () =>
-                                openAtlasSheet({
-                                  kind: "territory",
-                                  unit: ownId() === "." ? "(root)" : ownId(),
-                                  globs: [
-                                    ownId() === "." ? "**" : owned().scope.kind === "file" ? ownId() : `${ownId()}/**`,
-                                  ],
-                                })
-                            : undefined
-                        }
-                        document={currentDocument()}
-                        publication={{ state: "unknown" }}
-                        delivery={{ state: "unknown" }}
-                        consumers={owned().consumers}
-                        dependencies={owned().dependencies}
-                        read={ownRead()}
-                        onBack={() => back()}
-                        onOpenFact={openFact}
-                        onOpenSource={openSource}
-                        onSelect={selectInMap}
-                      />
-                    </>
-                  )}
-                </Match>
-                <Match
-                  when={
-                    props.route.view === "queries" ||
-                    props.route.view === "overview" ||
-                    (exploring() && surface() !== "map")
-                  }
-                >
-                  <></>
-                </Match>
-                <Match when={props.route.view === "facts"}>
-                  <AtlasKnowledgeLibrary
-                    model={props.model}
-                    route={props.route}
-                    onOpenFact={openFact}
-                    onOpenSource={openSource}
-                    onSelect={selectInMap}
-                  />
-                </Match>
-                <Match when={props.route.view === "review"}>
-                  <AtlasReviewWorkspace
-                    model={props.model}
-                    route={props.route}
-                    onOpenFact={openFact}
-                    onOpenSource={openSource}
-                    onSelect={selectInMap}
-                  />
-                </Match>
-                <Match when={props.route.view === "memory"}>
-                  <AtlasMemoryWorkspace
-                    onResume={resume}
-                    model={props.model}
-                    route={props.route}
-                    onOpenFact={openFact}
-                    onOpenSource={openSource}
-                    onSelect={selectInMap}
-                  />
-                </Match>
-                <Match when={props.route.view === "activity"}>
-                  <AtlasActivityWorkspace
-                    receipts={!hostActivity.error ? hostActivity()?.receipts : undefined}
-                    receiptsAvailable={!hostActivity.error && !!hostActivity()}
-                    loading={hostActivity.loading}
-                    error={hostActivity.error ? language.t("orchestra.atlas.host.activityError") : undefined}
-                    onRetry={() => void refreshHostActivity()}
-                    onOpenSession={openSession}
-                    onOpenOperation={(id) => {
-                      rememberPanelOrigin()
-                      atlas.setQuery({
-                        hostOperation: id,
-                        prepare: `operation:${id}`,
-                        preparationOpen: "1",
-                        source: undefined,
-                        fact: undefined,
-                      })
-                    }}
-                    model={props.model}
-                    route={props.route}
-                    onOpenFact={openFact}
-                    onOpenSource={openSource}
-                  />
-                </Match>
-                <Match when={props.route.view === "genesis"}>{null}</Match>
-                <Match when={props.route.view === "fact" && props.model.byKey[props.route.param]}>
-                  {(fact) => (
-                    <section class="atlas-v2">
-                      <AtlasFactDetail
-                        fact={fact()}
-                        manifestId={current().manifest.manifestId}
-                        onOpenSource={openSource}
-                        onOpenFact={openFact}
-                        onOpenObject={selectInMap}
-                      />
-                    </section>
-                  )}
-                </Match>
-                <Match when={spatial()}>
-                  {(space) => (
-                    <AtlasExplorer
-                      {...space()}
-                      catalogNodes={[...current().nodes.values()]}
-                      catalogEdges={current().catalog.edges}
-                      getDetail={current().detail}
-                      viewportCache={viewportCache}
-                      relationSelection={props.route.query.relation}
-                      onSelectRelation={(id) => atlas.setQuery({ relation: id, object: undefined })}
-                      detailLevel={
-                        props.route.query.mapDetail === "overview"
-                          ? "overview"
-                          : props.route.query.mapDetail === "detail"
-                            ? "detail"
-                            : "standard"
-                      }
-                      onChangeDetailLevel={(level) => atlas.setQuery({ mapDetail: level }, true)}
-                      selection={panel() ? undefined : current().detail(context().selectedId ?? "")}
-                      loading={atlas.controller.state.loading}
-                      error={atlas.controller.state.error}
-                      preparationTarget={current().nodes.get(context().preparationTarget)}
-                      impactOrigin={current().nodes.get(context().impactOrigin ?? "")}
-                      filter={props.route.query.mapFilter ?? ""}
-                      presentation={props.route.query.mapMode === "list" ? "list" : "map"}
-                      onChangeFilter={(filter) => atlas.setQuery({ mapFilter: filter }, true)}
-                      onChangePresentation={(presentation) => atlas.setQuery({ mapMode: presentation })}
-                      onSelect={(id) => atlas.go(selectObject(props.route, id))}
-                      onDrill={(id) => atlas.go(enterScope(props.route, id))}
-                      onClearSelection={() => atlas.go(selectObject(props.route, undefined))}
-                      onBack={
-                        space().breadcrumbs.length > 1
-                          ? () =>
-                              atlas.go(enterScope(props.route, space().breadcrumbs[space().breadcrumbs.length - 2].id))
-                          : undefined
-                      }
-                      onRetry={atlas.refresh}
-                      onOpenFact={openFact}
-                      onOpenOwnership={openOwnership}
-                      onOpenSource={openSource}
-                      onPrepare={prepare}
-                      onSetPreparationTarget={(id) => atlas.setQuery({ target: id })}
-                      onInvestigateImpact={(id) => ask(id, "dependents")}
-                      onAsk={(id) => ask(id)}
-                    />
-                  )}
-                </Match>
-              </Switch>
-            </div>
+            <AtlasWorkspaceContent
+              model={props.model}
+              route={props.route}
+              active={props.active}
+              current={current}
+              context={context}
+              spatial={spatial}
+              exploring={exploring}
+              surface={surface}
+              ownId={ownId}
+              currentDocument={currentDocument}
+              ownRead={ownRead}
+              panel={panel}
+              own={own}
+              hostActivity={hostActivity}
+              api={workspaceAPI}
+              viewportCache={viewportCache}
+              onSelect={selectInMap}
+              onOpenSource={openSource}
+              onOpenFact={openFact}
+              onOpenOperation={openOperation}
+              onOpenOwnership={openOwnership}
+              onOpenSession={openSession}
+              onAsk={ask}
+              onPublishOwnership={publishOwnership}
+              onResume={resume}
+              onPrepare={prepare}
+              onRefreshOwn={() => void refreshOwn()}
+              onRefreshHostActivity={() => void refreshHostActivity()}
+              onBack={back}
+              onRead={(manifest) => manifests.set(manifest.manifestId, manifest)}
+              onOpenQueryFact={(fact, result) => {
+                rememberPanelOrigin()
+                retainedFacts.set(`${result.manifest.manifestId}\0${fact.key}`, fact)
+                if (retainedFacts.size > 200) retainedFacts.delete(retainedFacts.keys().next().value!)
+                atlas.setQuery({
+                  fact: fact.key,
+                  factRead: result.manifest.manifestId,
+                  source: undefined,
+                  preparationOpen: undefined,
+                })
+              }}
+            />
             <Show when={panel()}>
               <aside
                 ref={bindPanel}
@@ -998,10 +621,4 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
       )}
     </Show>
   )
-}
-
-// Defer never-visited surfaces, then retain their state when navigation hides them.
-function RetainedWorkspace(props: ParentProps<{ active: boolean }>) {
-  const mounted = createMemo<boolean>((previous) => previous || props.active, false)
-  return <Show when={mounted()}>{props.children}</Show>
 }

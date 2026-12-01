@@ -1,4 +1,61 @@
-import type { AtlasCoverage, AtlasReadManifest, AtlasReadOperation, AtlasSurfaceOptions } from "./types-read.js"
+import type {
+  AtlasCoverage,
+  AtlasReadArtifact,
+  AtlasReadManifest,
+  AtlasReadOperation,
+  AtlasSurfaceOptions,
+} from "./types-read.js"
+
+export interface AtlasImpactLayerRead {
+  readonly id: string
+  readonly sourceManifestIds: readonly string[]
+  readonly state: "available" | "absent" | "partial" | "unreadable" | "unavailable"
+  readonly enumerated: boolean
+  readonly scanned: number | null
+  readonly matched: number
+  readonly limitations: readonly string[]
+}
+
+export interface AtlasImpactOrientation {
+  readonly id: string
+  readonly kind: "own-pack" | "memory-record"
+  readonly revisionSide: AtlasImpactSide
+  readonly manifestId: string
+  readonly nativeId: string
+  /** Exact historical skill-byte digest, or the native Memory event's contentHash. */
+  readonly version: string
+  readonly sourceRevision: string | null
+  readonly artifacts: readonly AtlasReadArtifact[]
+  readonly status: "parsed" | "verified" | "hold"
+  readonly limitations: readonly string[]
+}
+
+export interface AtlasImpactDelivery {
+  readonly id: string
+  readonly sourceManifestId: string
+  readonly originalManifestId: string
+  readonly operationId: string
+  readonly preparedDigest: string
+  readonly member: string | null
+  readonly receipt: {
+    readonly operationId: string
+    readonly preparedDigest: string
+    readonly kind: "context" | "ownership" | "resume"
+    readonly state: "delivered" | "materialized" | "blocked" | "unknown"
+    readonly sessionId: string | null
+    readonly messageId: string | null
+    readonly started: boolean
+    readonly paths: readonly string[]
+    readonly reason: string | null
+    readonly recordedAt: string
+  }
+  readonly sourceRefs: readonly {
+    readonly kind: "code" | "fact" | "pack" | "memory"
+    readonly id: string
+    readonly version: string | null
+  }[]
+  readonly limitations: readonly string[]
+}
 
 export interface AtlasImpactInput {
   readonly executionId: string
@@ -50,15 +107,39 @@ export type AtlasImpactWitness =
       readonly ancestors: readonly string[]
       readonly rule: "native-spatial-ancestor"
     }
+  | {
+      readonly kind: "orientation"
+      readonly orientationRef: string
+      readonly viaInclusionId: string
+      readonly relation: "source-anchor" | "fact-reference" | "pack-composition" | "memory-grounding"
+      readonly sourceRef: string
+      readonly sourceVersion: string | null
+    }
+  | {
+      readonly kind: "delivery"
+      readonly deliveryRef: string
+      readonly sourceManifestId: string
+      readonly viaInclusionId: string
+      readonly relation: "contains-source" | "references-fact" | "references-pack" | "contains-memory-ref"
+      readonly sourceRef: string
+      readonly sourceVersion: string | null
+    }
 
 export interface AtlasImpactInclusion {
   readonly id: string
   readonly subjectRef: string
-  readonly subjectKind: "code" | "fact"
+  readonly subjectKind: "code" | "fact" | "own-pack" | "memory-record" | "session"
   readonly originRef: string
   readonly originKind: "code" | "fact"
-  readonly layer: "code" | "knowledge"
-  readonly cause: "direct-change" | "removal" | "reverse-dependency" | "knowledge-change" | "composition-ancestor"
+  readonly layer: "code" | "knowledge" | "orientation" | "context"
+  readonly cause:
+    | "direct-change"
+    | "removal"
+    | "reverse-dependency"
+    | "knowledge-change"
+    | "composition-ancestor"
+    | "orientation-composition"
+    | "context-delivery"
   readonly manifestId: string
   readonly revisionSide: AtlasImpactSide
   readonly coverageRef: string
@@ -96,6 +177,11 @@ export interface AtlasImpactReport {
     readonly revisionSide: AtlasImpactSide
     readonly manifestId: string
   }[]
+  /** Optional only for saved reports that predate the historical readers. New reports fill all four fields. */
+  readonly hostManifest?: AtlasReadManifest | null
+  readonly layerReads?: { readonly orientation: AtlasImpactLayerRead; readonly context: AtlasImpactLayerRead }
+  readonly orientations?: readonly AtlasImpactOrientation[]
+  readonly deliveries?: readonly AtlasImpactDelivery[]
   readonly inclusions: readonly AtlasImpactInclusion[]
   readonly diffs: AtlasImpactDiffRead["diffs"]
   readonly diffPresentation: AtlasImpactDiffRead["diffPresentation"]

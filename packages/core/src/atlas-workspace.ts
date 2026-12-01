@@ -293,32 +293,60 @@ function unsupported(value: unknown): Unsupported | undefined {
     return { state: "unsupported", schemaVersion: value.schemaVersion }
 }
 
-export async function readJson(filename: string, cap: number): Promise<unknown> {
-  const stat = await fs.lstat(filename).catch((error: unknown) => {
-    if (code(error, "ENOENT")) return undefined
-    throw error
-  })
-  if (!stat) return undefined
-  if (!stat.isFile() || stat.isSymbolicLink() || stat.size > cap)
-    throw new Error("Unsafe or oversized Atlas workspace file")
-  const handle = await fs.open(filename, constants.O_RDONLY | constants.O_NOFOLLOW)
+export type CapturedJson =
+  | { readonly state: "available"; readonly bytes: Buffer; readonly value: unknown }
+  | { readonly state: "missing" }
+  | { readonly state: "invalid" | "unreadable"; readonly bytes?: Buffer; readonly reason: string }
+
+/** Validation and evidence use the same bounded descriptor read, including malformed JSON bytes. */
+export async function readJsonCaptured(filename: string, cap: number): Promise<CapturedJson> {
+  let captured: Buffer | undefined
   try {
-    const opened = await handle.stat()
-    if (!opened.isFile() || opened.size > cap) throw new Error("Unsafe or oversized Atlas workspace file")
-    const bytes = Buffer.alloc(opened.size + 1)
-    let offset = 0
-    while (offset < bytes.byteLength) {
-      const read = await handle.read(bytes, offset, bytes.byteLength - offset, offset)
-      if (read.bytesRead === 0) break
-      offset += read.bytesRead
+    const stat = await fs.lstat(filename).catch((error: unknown) => {
+      if (code(error, "ENOENT")) return undefined
+      throw error
+    })
+    if (!stat) return { state: "missing" }
+    if (!stat.isFile() || stat.isSymbolicLink() || stat.size > cap)
+      return { state: "unreadable", reason: "Unsafe or oversized Atlas workspace file" }
+    const handle = await fs.open(filename, constants.O_RDONLY | constants.O_NOFOLLOW)
+    try {
+      const opened = await handle.stat()
+      if (!opened.isFile() || opened.size > cap) throw new Error("Unsafe or oversized Atlas workspace file")
+      const bytes = Buffer.alloc(opened.size + 1)
+      let offset = 0
+      while (offset < bytes.byteLength) {
+        const read = await handle.read(bytes, offset, bytes.byteLength - offset, offset)
+        if (read.bytesRead === 0) break
+        offset += read.bytesRead
+        captured = bytes.subarray(0, offset)
+      }
+      captured ??= bytes.subarray(0, 0)
+      const after = await handle.stat()
+      if (offset !== opened.size || after.size !== opened.size || after.mtimeMs !== opened.mtimeMs ||
+          after.ctimeMs !== opened.ctimeMs || after.ino !== opened.ino || after.dev !== opened.dev)
+        throw new Error("Atlas workspace file changed during read")
+      try {
+        return { state: "available", bytes: captured, value: Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Json))(
+          new TextDecoder("utf-8", { fatal: true }).decode(captured),
+        ) }
+      } catch {
+        return { state: "invalid", bytes: captured, reason: "Atlas workspace file is not valid UTF-8 JSON" }
+      }
+    } finally {
+      await handle.close()
     }
-    if (offset !== opened.size) throw new Error("Atlas workspace file changed during read")
-    return Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Json))(
-      new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, offset)),
-    )
-  } finally {
-    await handle.close()
+  } catch (error) {
+    return { state: "unreadable", ...(captured ? { bytes: captured } : {}),
+      reason: error instanceof Error ? error.message : "Atlas workspace file cannot be read" }
   }
+}
+
+export async function readJson(filename: string, cap: number): Promise<unknown> {
+  const captured = await readJsonCaptured(filename, cap)
+  if (captured.state === "missing") return undefined
+  if (captured.state === "available") return captured.value
+  throw new Error(captured.reason)
 }
 
 export async function publish(filename: string, content: string, replace: boolean, cap: number) {

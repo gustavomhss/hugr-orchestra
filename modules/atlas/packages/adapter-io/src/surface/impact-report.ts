@@ -13,6 +13,7 @@ import type {
   AtlasImpactWitness,
 } from "./types-impact.js"
 import type { ImpactRevision } from "./impact-revision.js"
+import { impactOrientation } from "./impact-orientation.js"
 
 type Spatial = { readonly node: IndexNode; readonly parent: string | null }
 type FactChange = { readonly fact: AtlasFact; readonly side: AtlasImpactSide; readonly change: AtlasImpactChange }
@@ -164,7 +165,11 @@ export function impactReport(
       }),
     )
   }
-  const all = [...inclusions.values()].sort((a, b) => a.id.localeCompare(b.id))
+  const orientation = impactOrientation(
+    sides,
+    [...inclusions.values()].sort((a, b) => a.id.localeCompare(b.id)),
+  )
+  const all = [...inclusions.values(), ...orientation.inclusions].sort((a, b) => a.id.localeCompare(b.id))
   const diff = captureDiff(
     changed.filter(
       (path) =>
@@ -195,8 +200,10 @@ export function impactReport(
       accessContextId: base.coverage.universe.accessContextId,
       knowledge: "committed-promoted-projection",
       witnesses: "one-path-per-side",
+      orientation: "historical-native-own-and-memory",
     },
   }
+  const contextRead = unavailableContext()
   const result = {
     state: "ok" as const,
     operation,
@@ -237,21 +244,48 @@ export function impactReport(
           manifestId: sides[side].manifest.manifestId,
         })),
     ),
+    hostManifest: null,
+    layerReads: {
+      orientation: orientation.layerRead,
+      context: contextRead,
+    },
+    orientations: orientation.orientations,
+    deliveries: [],
     inclusions: all,
     diffs: diff.diffs,
     diffPresentation: diff.diffPresentation,
-    evidenceRefs: [base.manifest.manifestId, head.manifest.manifestId, ...all.map((item) => item.id)],
-    unavailableLayers: ["orientation", "context"] as const,
+    evidenceRefs: [
+      base.manifest.manifestId,
+      head.manifest.manifestId,
+      orientation.layerRead.id,
+      contextRead.id,
+      ...orientation.orientations.map((item) => item.id),
+      ...all.map((item) => item.id),
+    ],
+    unavailableLayers:
+      orientation.layerRead.state === "unreadable" ? (["orientation", "context"] as const) : (["context"] as const),
     limitations: unique([
       ...coverage.base.reasons.map((reason) => `base:${reason}`),
       ...coverage.head.reasons.map((reason) => `head:${reason}`),
       ...diff.limitations,
-      "orientation-composition-history-unavailable",
+      ...orientation.layerRead.limitations,
       "context-delivery-history-unavailable",
       "temporary-index-artifacts-not-retained",
     ]),
   }
   return { ...result, executionId: input.executionId, resultId: readDigest(result) }
+}
+
+function unavailableContext() {
+  const read = {
+    sourceManifestIds: [],
+    state: "unavailable" as const,
+    enumerated: false,
+    scanned: null,
+    matched: 0,
+    limitations: ["context-delivery-history-unavailable"],
+  }
+  return { ...read, id: readDigest(read) }
 }
 
 function spatialMap(root: IndexNode): ReadonlyMap<string, Spatial> {

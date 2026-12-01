@@ -44,7 +44,10 @@ export interface AtlasReadManifest {
     }[]
   }
   readonly knowledge?: {
-    readonly projection: AtlasReadArtifact & { readonly generation: number | null; readonly sourceRevision: string | null }
+    readonly projection: AtlasReadArtifact & {
+      readonly generation: number | null
+      readonly sourceRevision: string | null
+    }
     readonly staging: AtlasReadArtifact & { readonly generation: number | null; readonly sourceRevision: string | null }
     readonly casDigest: string
     readonly casArtifacts: readonly AtlasReadArtifact[]
@@ -65,6 +68,13 @@ export interface AtlasReadManifest {
     readonly orientationEventIds: readonly string[]
     readonly rejected: number
     readonly unreadable: boolean
+  }
+  readonly host?: {
+    readonly accessContextId: string
+    readonly enumeration: "complete" | "partial" | "unavailable"
+    readonly operationArtifacts: readonly AtlasReadArtifact[]
+    readonly preparationArtifacts: readonly AtlasReadArtifact[]
+    readonly rejected: number
   }
   readonly policy?: {
     readonly digest: string
@@ -151,7 +161,13 @@ export interface AtlasCatalog {
   readonly coverage: AtlasCoverage
 }
 
-export type AtlasOperationValue = null | boolean | number | string | readonly AtlasOperationValue[] | { readonly [key: string]: AtlasOperationValue }
+export type AtlasOperationValue =
+  | null
+  | boolean
+  | number
+  | string
+  | readonly AtlasOperationValue[]
+  | { readonly [key: string]: AtlasOperationValue }
 
 /** Analytical inputs only. Labels, viewport, timestamps and visual filters belong outside this object. */
 export interface AtlasReadOperation {

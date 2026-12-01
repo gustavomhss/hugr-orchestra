@@ -192,6 +192,7 @@
         "@types/node": "catalog:",
         "@typescript/native-preview": "catalog:",
         "dts-bundle-generator": "9.5.1",
+        "typescript": "catalog:",
       },
     },
     "modules/capability-assets": {

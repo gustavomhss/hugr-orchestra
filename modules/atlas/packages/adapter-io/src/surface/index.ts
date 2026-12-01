@@ -152,7 +152,10 @@ export type {
 export { identifyReadManifest, identifyReadOperation, readDigest } from "./read-source.js"
 export { prepareWorkspaceOwn } from "./workspace-own.js"
 export { compareWorkspaceImpact } from "./workspace-impact.js"
-export type { AtlasImpactInput, AtlasImpactResult, AtlasImpactReport, AtlasImpactInclusion, AtlasImpactWitness, AtlasImpactOptions, AtlasImpactIndexRequest, AtlasImpactIndexRun } from "./types-impact.js"
+export type { AtlasImpactInput, AtlasImpactResult, AtlasImpactReport, AtlasImpactInclusion, AtlasImpactWitness, AtlasImpactOptions, AtlasImpactIndexRequest, AtlasImpactIndexRun, AtlasImpactLayerRead, AtlasImpactOrientation, AtlasImpactDelivery } from "./types-impact.js"
+export { parseStaticOwnReceipt } from "@atlas/retrieval"
+export type { StaticOwnReceipt } from "@atlas/retrieval"
+export { inspectCapturedMemoryRecord } from "./captured-memory.js"
 
 const EMPTY: AtlasEmpty = { state: "empty" }
 /** The Atlas screen's API over the store at `<repoPath>/.atlas`. Opening it reads nothing. */
