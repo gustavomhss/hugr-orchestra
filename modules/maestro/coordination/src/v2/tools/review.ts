@@ -615,6 +615,11 @@ export function tools(input: {
               return yield* new Tool.Failure({ message: "method-binding-mismatch: finish has no host scope", metadata: { reason: "method-binding-mismatch" } })
             if (params.artifact.baseSHA !== authority.scope.base || params.artifact.headSHA !== authority.scope.head)
               return yield* new Tool.Failure({ message: "method-binding-mismatch: artifact does not match host scope", metadata: { reason: "method-binding-mismatch" } })
+            if (params.verdict === "APPROVE" && authority.routing.deviations.some((item) => item.stage === "hunt" && item.kind === "stage-return"))
+              return yield* new Tool.Failure({
+                message: "review-coverage-incomplete: a hunt record remained invalid after its native format repair",
+                metadata: { reason: "review-coverage-incomplete" },
+              })
             const quick = authority.executionTier === "quick"
             yield* Effect.try({
               try: () => ReviewCardV2.validateFindings(params.findings, {
