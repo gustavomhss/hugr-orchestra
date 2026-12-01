@@ -661,12 +661,14 @@ export async function startOwnedServe(options: {
   // Main-only seam. Keep it out of IPC/preload until a sidecar adapter can authenticate this proof domain.
   const openActivityStopQueryConfirmation = (): ActivityStopQueryConfirmationSession | undefined => {
     const child = state.child
+    const generation = state.generation
     const activity = state.activity
     const session = state.activitySession
     const credential = state.stopCredential
     const harness = options.activityStopQueryHarness === true && !options.custody && !options.custodyRequired
-    if (!child || !activity || !session || (!harness && (!credential || !state.stopReady)) || !options.privateActivityHumanID || !options.privateActivityOwnerID || state.stopping) return undefined
-    const current = () => state.child === child && state.activity === activity && state.activitySession === session && (harness || state.stopReady) && !state.stopping
+    if (!child || !generation || !activity || !session || (!harness && (!credential || !state.stopReady)) || !options.privateActivityHumanID || !options.privateActivityOwnerID || state.stopping) return undefined
+    const current = () => state.child === child && state.generation === generation && !generation.signal.aborted &&
+      state.activity === activity && state.activitySession === session && (harness || state.stopReady) && !state.stopping
     const trusted = async () => {
       if (harness) return current()
       const binding = await credential
@@ -675,7 +677,7 @@ export async function startOwnedServe(options: {
         await ActivityStopLocalTrust.processBirth(binding.pid) === binding.startTicks && current())
     }
     const post = async (endpoint: ActivityPrivateChannel.ArmPath, body: string, signal?: AbortSignal) => {
-      const deadline = AbortSignal.any([...(signal ? [signal] : []), AbortSignal.timeout(3000)])
+      const deadline = AbortSignal.any([generation.signal, ...(signal ? [signal] : []), AbortSignal.timeout(3000)])
       const valid = () => current() && !deadline.aborted
       return (async () => {
         const signer = await activity
@@ -743,7 +745,7 @@ export async function startOwnedServe(options: {
         if (!signer || (!harness && !binding) || !current() || input.preview.expiresAt <= Date.now()) return undefined
         const token = binding ? await issueStopCredential({ sidecarSessionID: session.id, pid: binding.pid, startTicks: binding.startTicks,
           previewDigest: ActivityStopBootstrap.approvalDigest({ sidecarSessionID: session.id, humanID: input.humanID, preview: input.preview }),
-          expiresAt: input.preview.expiresAt }, binding.socketIdentity, current) : undefined
+          expiresAt: input.preview.expiresAt }, binding.socketIdentity, current, generation.signal) : undefined
         if ((!harness && !token) || !current() || input.preview.expiresAt <= Date.now()) return undefined
         const nonce = ActivityPrivateChannel.nonce()
         const body = JSON.stringify({

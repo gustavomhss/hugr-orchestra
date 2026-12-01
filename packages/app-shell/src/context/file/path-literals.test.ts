@@ -107,7 +107,7 @@ for (const directory of ["workspace", "workspace\\"]) test.skipIf(process.platfo
       const selected = path.pathFromTab(path.tab(node!.path))!
       expect(await readFileContent(sdk, path.normalize(selected))).toEqual({
         type: "text",
-        content: files.get(name),
+        content: files.get(name)!,
       })
       expect(path.pathFromTab(path.tab(node!.absolute))).toBe(name)
       const drag = `file://${encodeFilePath(keyed.get(name)!.absolute)}`
