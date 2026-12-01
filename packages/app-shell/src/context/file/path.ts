@@ -80,12 +80,12 @@ export function decodeFilePath(input: string) {
   }
 }
 
-export function encodeFilePath(filepath: string): string {
-  // Normalize Windows paths: convert backslashes to forward slashes
-  let normalized = filepath.replace(/\\/g, "/")
+export function encodeFilePath(filepath: string, windows = windowsPath(filepath)): string {
+  // Relative paths inherit their workspace's separator rules; a POSIX backslash is a filename byte.
+  let normalized = windows ? filepath.replace(/\\/g, "/") : filepath
 
   // Handle Windows absolute paths (D:/path -> /D:/path for proper file:// URLs)
-  if (/^[A-Za-z]:/.test(normalized)) {
+  if (windows && /^[A-Za-z]:/.test(normalized)) {
     normalized = "/" + normalized
   }
 
@@ -104,18 +104,16 @@ export function encodeFilePath(filepath: string): string {
 export function createPathHelpers(scope: () => string) {
   const normalize = (input: string) => {
     const root = scope()
+    const windows = windowsPath(root)
 
     // Filesystem paths are already decoded. Only file URIs carry query/hash and escapes.
-    let path = unquoteGitPath(
-      input.startsWith("file://") ? decodeFilePath(stripQueryAndHash(stripFileProtocol(input))) : input,
-    )
-    if (/^\/[A-Za-z]:[\/]/.test(path)) path = path.slice(1)
+    let path = input.startsWith("file://") ? decodeFilePath(stripQueryAndHash(stripFileProtocol(input))) : input
+    if (windows && /^\/[A-Za-z]:[\/]/.test(path)) path = path.slice(1)
 
     // Separator-agnostic prefix stripping for Cygwin/native Windows compatibility
     // Only case-insensitive on Windows (drive letter or UNC paths)
-    const windows = /^[A-Za-z]:/.test(root) || root.startsWith("\\\\")
-    const canonRoot = windows ? root.replace(/\\/g, "/").toLowerCase() : root.replace(/\\/g, "/")
-    const canonPath = windows ? path.replace(/\\/g, "/").toLowerCase() : path.replace(/\\/g, "/")
+    const canonRoot = windows ? root.replace(/\\/g, "/").toLowerCase() : root
+    const canonPath = windows ? path.replace(/\\/g, "/").toLowerCase() : path
     if (
       canonPath.startsWith(canonRoot) &&
       (canonRoot.endsWith("/") || canonPath === canonRoot || canonPath[canonRoot.length] === "/")
@@ -124,11 +122,11 @@ export function createPathHelpers(scope: () => string) {
       path = path.slice(root.length)
     }
 
-    if (path.startsWith("./") || path.startsWith(".\\")) {
+    if (path.startsWith("./") || (windows && path.startsWith(".\\"))) {
       path = path.slice(2)
     }
 
-    if (path.startsWith("/") || path.startsWith("\\")) {
+    if (path.startsWith("/") || (windows && path.startsWith("\\"))) {
       path = path.slice(1)
     }
     return path
@@ -136,7 +134,7 @@ export function createPathHelpers(scope: () => string) {
 
   const tab = (input: string) => {
     const path = normalize(input)
-    return `file://${encodeFilePath(path)}`
+    return `file://${encodeFilePath(path, windowsPath(scope()))}`
   }
 
   const pathFromTab = (tabValue: string) => {
@@ -147,7 +145,7 @@ export function createPathHelpers(scope: () => string) {
   const normalizeDir = (input: string) => {
     const path = normalize(input)
     const root = scope()
-    const windows = /^[A-Za-z]:/.test(root) || root.startsWith("\\\\")
+    const windows = windowsPath(root)
     return (windows ? path.replace(/\\/g, "/") : path).replace(/\/+$/, "")
   }
 
@@ -157,4 +155,8 @@ export function createPathHelpers(scope: () => string) {
     pathFromTab,
     normalizeDir,
   }
+}
+
+export function windowsPath(input: string) {
+  return /^[A-Za-z]:/.test(input) || input.startsWith("\\\\")
 }

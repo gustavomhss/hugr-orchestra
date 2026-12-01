@@ -58,6 +58,7 @@ const completedStderr = (script: string, boundary: (stream: Child["stderr"]) => 
     const ended = yield* Deferred.make<void>()
     const release = yield* Deferred.make<void>()
     const fixture = yield* worker(script, (child) => ({
+      ...child,
       stdout: Stream.concat(child.stdout, Stream.never),
       stderr: boundary(child.stderr).pipe(Stream.ensuring(Deferred.succeed(ended, undefined))),
       exitCode: Deferred.await(release).pipe(Effect.andThen(child.exitCode)),
@@ -223,4 +224,30 @@ it.live("does not publish a stderr prefix when its stream fails", () => Effect.g
   expect(detail.stderr.text).toBeUndefined()
   expect(denial.detail).not.toContain("ghp_")
   expect(denial.detail).not.toContain("private")
+}))
+
+it.live("withholds details when a handle decorator ends stderr before collecting all physical output", () => Effect.gen(function* () {
+  expectSpawn(import.meta.path)
+  const denial = yield* completedStderr('process.stderr.write("private-prefix-with-a-suffix",()=>process.exit(17));',
+    (stream) => bytes(stream).pipe(Stream.take(1)))
+  expect(diagnostic(denial).stderr).toMatchObject({ state: "eof", bytes: 1, overflow: false })
+  expect(diagnostic(denial).stderr.text).toBeUndefined()
+  expect(denial.detail).not.toContain("private-prefix")
+}))
+
+it.live("successful termination of an unverified stream never certifies complete stderr", () => Effect.gen(function* () {
+  const ended = yield* Deferred.make<void>()
+  const release = yield* Deferred.make<void>()
+  const ready = yield* TcpProxyStartup.observe({
+    stdout: Stream.never,
+    stderr: Stream.make(Buffer.from("unverified-private-prefix")).pipe(Stream.ensuring(Deferred.succeed(ended, undefined))),
+    exitCode: Deferred.await(release).pipe(Effect.as(17)),
+  })
+  yield* Deferred.await(ended)
+  yield* Effect.yieldNow
+  yield* Deferred.succeed(release, undefined)
+  const denial = yield* Effect.flip(ready)
+  expect(diagnostic(denial).stderr).toMatchObject({ state: "eof", bytes: 25, overflow: false })
+  expect(diagnostic(denial).stderr.text).toBeUndefined()
+  expect(denial.detail).not.toContain("unverified-private-prefix")
 }))

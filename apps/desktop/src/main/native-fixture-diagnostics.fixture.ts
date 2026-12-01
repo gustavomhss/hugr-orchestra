@@ -1,5 +1,6 @@
 import { Cause, Effect, Exit, Stream } from "effect"
 import type { ChildProcessHandle } from "effect/unstable/process/ChildProcessSpawner"
+import { outputCompletion } from "@orchestra/core/omni-spawner"
 import { BackendToolkitDiagnostics } from "@orchestra/core/backend-toolkit/diagnostics"
 
 const diagnosticBytes = 16 * 1024
@@ -53,8 +54,11 @@ export function observeNativeFixture(child: ChildProcessHandle, input: {
       if (state.stderr.status !== "eof") state.stderr.ownerStopped = true
     }
     const snapshot = () => {
+      const completion = outputCompletion(child, "stderr")
       const suppressed = state.stderr.overflow ? "overflow" : state.stderr.ownerStopped ? "owner-stop"
-        : state.stderr.status !== "eof" ? state.stderr.status : undefined
+        : state.stderr.status !== "eof" ? state.stderr.status
+        : completion.state !== "natural-eof" ? completion.state
+        : completion.bytes !== state.stderr.bytes ? "incomplete" : undefined
       const text = suppressed ? undefined : BackendToolkitDiagnostics.details(Buffer.concat(state.stderr.chunks).toString("utf8"), {
         ...process.env,
         ...Object.fromEntries((input.privateValues ?? []).map((value, index) => [`FIXTURE_${index}_SECRET`, value])),
@@ -65,7 +69,7 @@ export function observeNativeFixture(child: ChildProcessHandle, input: {
         handleRunning: state.handleRunning, observedExit: state.observedExit, cleanup: { ...state.cleanup },
         stdout: { ...state.stdout },
         stderr: { bytes: state.stderr.bytes, status: state.stderr.status, overflow: state.stderr.overflow,
-          text, suppressed: suppressed ?? (text === undefined ? "sensitive" : undefined) },
+          completion: completion.state, text, suppressed: suppressed ?? (text === undefined ? "sensitive" : undefined) },
         context: input.context?.(),
       }
     }
