@@ -1,10 +1,12 @@
 import { expect, test } from "bun:test"
 import { execFileSync } from "node:child_process"
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
+import { create, toBinary } from "@bufbuild/protobuf"
+import { IndexSchema, SymbolRole } from "@c4312/scip/scip_pb.js"
 import { appendLogbookEntry } from "../src/generated/record-log.js"
-import { openSurface, type AtlasSnapshot } from "../src/generated/surface.js"
+import { identifyReadOperation, openSurface, type AtlasReadOperation, type AtlasSnapshot } from "../src/generated/surface.js"
 
 // AT2-G01 smoke at the bundle the host imports, following surface.test.ts's temporary-file setup.
 // These are isolated contract inputs; no mocked read responses or claim of production-store evidence.
@@ -61,6 +63,18 @@ function changedRead(before: AtlasSnapshot, after: AtlasSnapshot) {
   expect(after.readOperation.cacheKey).not.toBe(before.readOperation.cacheKey)
 }
 
+function emitValue(fixture: ReturnType<typeof repository>) {
+  const draft = asActor(() => fixture.surface.draft({ anchor: "src/value.ts", slot: "invariant", claim: "value is exported as 42" }))
+  if (draft.state !== "ok" || !draft.ok || !draft.data) throw new Error(`Draft refused: ${JSON.stringify(draft)}`)
+  const prepared = draft.data.draft
+  expect(prepared.rev).toBe(fixture.head)
+  const emitted = asActor(() => fixture.surface.emit({ fact: prepared.fact, at: prepared.rev }))
+  if (emitted.state !== "ok" || !emitted.ok || !emitted.data?.emitted || emitted.data.id === undefined) {
+    throw new Error(`Emit refused: ${JSON.stringify(emitted)}`)
+  }
+  return emitted.data.id
+}
+
 test("bundled catalogue retains tracked files without facts and keeps a repeat read identity", () => {
   const fixture = repository()
   try {
@@ -83,18 +97,11 @@ test("knowledge, policy and native memory each invalidate the bundled read cache
   const fixture = repository()
   try {
     const initial = fixture.read()
-    const draft = asActor(() => fixture.surface.draft({ anchor: "src/value.ts", slot: "invariant", claim: "value is exported as 42" }))
-    if (draft.state !== "ok" || !draft.ok || !draft.data) throw new Error(`Draft refused: ${JSON.stringify(draft)}`)
-    const prepared = draft.data.draft
-    expect(prepared.rev).toBe(fixture.head)
-    const emitted = asActor(() => fixture.surface.emit({ fact: prepared.fact, at: prepared.rev }))
-    if (emitted.state !== "ok" || !emitted.ok || !emitted.data?.emitted || emitted.data.id === undefined) {
-      throw new Error(`Emit refused: ${JSON.stringify(emitted)}`)
-    }
+    const emitted = emitValue(fixture)
     const knowledge = fixture.read()
     changedRead(initial, knowledge)
     expect(knowledge.readManifest.knowledge?.projection.state).toBe("available")
-    expect(knowledge.facts.map((fact) => fact.hash)).toEqual([emitted.data.id])
+    expect(knowledge.facts.map((fact) => fact.hash)).toEqual([emitted])
 
     // Policy is an administrator-owned input file, not a computed fixture response.
     writeFileSync(join(fixture.root, ".atlas/policy.json"), JSON.stringify({
@@ -120,6 +127,121 @@ test("knowledge, policy and native memory each invalidate the bundled read cache
     expect(memory.readManifest.code?.revision).toBe(fixture.head)
   } finally { fixture.dispose() }
 })
+
+test("knowledge, Own bytes and then only a valid index change bundled identity at fixed HEAD without mutating prior reads", () => {
+  const fixture = repository()
+  try {
+    // These are prior native read objects retained in memory, not a saved-investigation persistence adapter.
+    const retained: { value: AtlasSnapshot; encoded: string }[] = []
+    const read = () => {
+      const value = fixture.read()
+      retained.push({ value, encoded: JSON.stringify(value) })
+      return value
+    }
+    const initial = read()
+    const factId = emitValue(fixture)
+    const knowledge = read()
+    changedRead(initial, knowledge)
+
+    // Use the committed native format as a controlled input. READY remains parsing, not host verification.
+    copyFileSync(new URL("../../OWN-SNAPSHOT.json", import.meta.url), join(fixture.root, "OWN-SNAPSHOT.json"))
+    const published = join(fixture.root, ".orchestra/skills/own/controlled")
+    mkdirSync(published, { recursive: true })
+    writeFileSync(join(published, "SKILL.md"), "First controlled published text\n")
+    const own = read()
+    changedRead(knowledge, own)
+    expect(own.own?.status).toBe("READY")
+    expect(own.own?.snapshot).toBeTruthy()
+
+    writeFileSync(join(published, "SKILL.md"), "Changed controlled published text\n")
+    const changedOwn = read()
+    changedRead(own, changedOwn)
+    expect(changedOwn.own?.snapshot).toBe(own.own?.snapshot)
+    expect(changedOwn.readManifest.ownership?.verification).toBe("not-performed")
+    for (const source of ["code", "index", "knowledge", "memory", "policy"] as const) {
+      expect(changedOwn.readManifest[source]).toEqual(own.readManifest[source])
+    }
+
+    // Controlled valid SCIP protobufs exercise the bundled reader. This is not proof of extractor accuracy.
+    const indexPath = join(fixture.root, ".atlas/index.scip")
+    const timestamp = new Date("2020-01-01T00:00:00.000Z")
+    writeFileSync(indexPath, indexBytes("src/value.ts"))
+    utimesSync(indexPath, timestamp, timestamp)
+    expect(fixture.surface.health().state).toBe("ok") // Prime the legacy mtime/size reader too.
+    const indexed = read()
+    changedRead(changedOwn, indexed)
+    expect(indexed.catalog.edges.filter((edge) => edge.relation === "depends-on")).toEqual([
+      { from: "src/main.ts", to: "src/value.ts", relation: "depends-on", source: "code-index" },
+    ])
+    const previousStat = statSync(indexPath)
+
+    writeFileSync(indexPath, indexBytes("src/other.ts"))
+    utimesSync(indexPath, timestamp, timestamp)
+    expect(statSync(indexPath).size).toBe(previousStat.size)
+    expect(statSync(indexPath).mtimeMs).toBe(previousStat.mtimeMs)
+    const reindexed = read()
+    changedRead(indexed, reindexed)
+    expect(reindexed.readManifest.index?.state).toBe("available")
+    expect(reindexed.readManifest.index?.digest).not.toBe(indexed.readManifest.index?.digest)
+    expect(reindexed.readManifest.index?.sourceRevision).toBeNull()
+    expect(reindexed.catalog.edges.filter((edge) => edge.relation === "depends-on")).toEqual([
+      { from: "src/main.ts", to: "src/other.ts", relation: "depends-on", source: "code-index" },
+    ])
+    expect(reindexed.catalog.coverage.classification).toBe("partial")
+    for (const source of ["code", "knowledge", "ownership", "memory", "policy"] as const) {
+      expect(reindexed.readManifest[source]).toEqual(indexed.readManifest[source])
+    }
+    expect(reindexed.own?.snapshot).toBe(own.own?.snapshot)
+    expect(reindexed.facts.map((fact) => fact.hash)).toEqual([factId])
+    expect(new Set(retained.map((entry) => entry.value.readOperation.cacheKey)).size).toBe(retained.length)
+    for (const entry of retained) {
+      expect(entry.value.readManifest.code?.revision).toBe(fixture.head)
+      expect(JSON.stringify(entry.value)).toBe(entry.encoded)
+    }
+  } finally { fixture.dispose() }
+})
+
+test("bundled operation identity separates analytical inputs while ignoring order, presentation and observation time", () => {
+  const fixture = repository()
+  try {
+    const snapshot = fixture.read()
+    const operation: AtlasReadOperation = {
+      kind: "dependency-path", scope: "src", granularity: "file", relations: ["contains", "depends-on"],
+      direction: "dependents", maxDepth: null, quantifier: "some-path", predicates: { target: "src/value.ts" },
+      policy: { unresolved: "report" },
+    }
+    const identity = identifyReadOperation(snapshot.readManifest, operation)
+    const retained = JSON.stringify({ manifest: snapshot.readManifest, identity })
+    const presented = { ...operation, label: "Changed display title", observedAt: "2099-01-01", viewport: { x: 80, y: 40 } }
+    expect(identifyReadOperation(snapshot.readManifest, presented)).toEqual(identity)
+    expect(identifyReadOperation(snapshot.readManifest, { ...operation, relations: ["depends-on", "contains", "depends-on"] })).toEqual(identity)
+    const variants: Partial<AtlasReadOperation>[] = [
+      { kind: "another-analysis" }, { scope: "legacy" }, { granularity: "symbol" }, { relations: ["depends-on"] },
+      { direction: "dependencies" }, { maxDepth: 2 }, { quantifier: "all-paths" },
+      { predicates: { target: "legacy/entry.rb" } }, { policy: { unresolved: "refuse" } },
+    ]
+    const variantsSeen = variants.map((variant) => identifyReadOperation(snapshot.readManifest, { ...operation, ...variant }))
+    for (const variant of variantsSeen) {
+      expect(variant.manifestId).toBe(identity.manifestId)
+      expect(variant.operationDigest).not.toBe(identity.operationDigest)
+      expect(variant.cacheKey).not.toBe(identity.cacheKey)
+    }
+    expect(new Set([identity, ...variantsSeen].map((entry) => entry.cacheKey)).size).toBe(variants.length + 1)
+    expect(Object.isFrozen(identity.operation.policy)).toBe(true)
+    expect(Object.isFrozen(snapshot.readManifest.consistency)).toBe(true)
+    expect(JSON.stringify({ manifest: snapshot.readManifest, identity })).toBe(retained)
+  } finally { fixture.dispose() }
+})
+
+function indexBytes(target: string) {
+  return toBinary(IndexSchema, create(IndexSchema, {
+    metadata: { projectRoot: "file:///controlled-g01", toolInfo: { name: "controlled-contract-input", version: "1" } },
+    documents: [
+      { relativePath: target, occurrences: [{ symbol: "value.", symbolRoles: SymbolRole.Definition }] },
+      { relativePath: "src/main.ts", occurrences: [{ symbol: "value.", symbolRoles: 0 }] },
+    ],
+  }))
+}
 
 test("missing and unreadable bundled sources remain different gaps, never complete coverage", () => {
   const fixture = repository()

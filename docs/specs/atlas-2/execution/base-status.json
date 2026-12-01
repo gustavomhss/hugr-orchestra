@@ -7,10 +7,96 @@
   "date": "2026-11-30",
   "scope": "Execução de BASE; contrato R1 imutável. Estados observados por leitura de código não são resultados de teste.",
   "status": "IN_PROGRESS",
-  "reviewStatus": "PENDING",
-  "ciRuns": [],
+  "reviewStatus": "PARTIAL_ACCEPTANCE",
+  "ciRuns": [
+    {
+      "name": "app-regressions",
+      "runId": 46538557877,
+      "jobId": 142270916486,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46538557877",
+      "codeCommit": "9f94e6f857dc30681f7064b38d5fbf8e41be42ff",
+      "ciCommit": "7a59411be134e10b5b1c618b7077a787652598ef",
+      "status": "PASS",
+      "tests": {
+        "pass": 24,
+        "fail": 0,
+        "expectations": 88
+      },
+      "limit": "A medição foi executada, mas esse run app/Bun não publicou o recibo; não fornece números de baseline recuperáveis."
+    },
+    {
+      "name": "schema-read-contract",
+      "runId": 46538563575,
+      "jobId": 142270936681,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46538563575",
+      "codeCommit": "9f94e6f857dc30681f7064b38d5fbf8e41be42ff",
+      "ciCommit": "54ed96bd40dcb371f5969c7f07c8140e59d31e39",
+      "status": "PASS",
+      "tests": {
+        "pass": 5,
+        "fail": 0,
+        "expectations": 13
+      }
+    },
+    {
+      "name": "boundary-read-identity-initial",
+      "runId": 46538816844,
+      "jobId": 142271806573,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46538816844",
+      "codeCommit": "b625332a764cb37d3d5f810845b1cf51af2bf2ee",
+      "ciCommit": "ff58c0716da54b3ac95f9ff38a09e53f15ae83b2",
+      "status": "PASS",
+      "tests": {
+        "pass": 3,
+        "fail": 0,
+        "expectations": 50
+      },
+      "limit": "Prova parcial de G01; alteração isolada de Own e índice válido ainda não executada neste run."
+    },
+    {
+      "name": "checkout-baseline",
+      "runId": 46541079049,
+      "jobId": 142279598925,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46541079049",
+      "codeCommit": "c795fc8d31d20db58fc4c7e7fb938654a20d59e1",
+      "ciCommit": "4579e7e1c70aaef00d23127dd3e932c125af030b",
+      "status": "PASS",
+      "tests": {
+        "pass": 1,
+        "fail": 0,
+        "expectations": 26
+      },
+      "evidence": "evidence/checkout-baseline.json"
+    },
+    {
+      "name": "browser-capture-initial",
+      "runId": 46538552906,
+      "jobId": 142270899031,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46538552906",
+      "codeCommit": "9f94e6f857dc30681f7064b38d5fbf8e41be42ff",
+      "ciCommit": "6705ed6d9864f33eaa936e77827a2f9bef6504bd",
+      "status": "FAIL",
+      "reason": "Playwright/Node Babel recusou campo declare em dependência Core antes da abertura da página. Não produziu aceite visual."
+    },
+    {
+      "name": "browser-capture-bun-runtime",
+      "runId": 46541073614,
+      "jobId": 142279578984,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46541073614",
+      "codeCommit": "c795fc8d31d20db58fc4c7e7fb938654a20d59e1",
+      "ciCommit": "22104d0abcfceb44d6d375c6c33d636b15fa5737",
+      "status": "RUNNING"
+    }
+  ],
   "captures": [],
-  "runtimeEvidence": [],
+  "runtimeEvidence": [
+    {
+      "id": "BASELINE-CHECKOUT",
+      "path": "evidence/checkout-baseline.json",
+      "kind": "measured-native-and-pure-models",
+      "scope": "17.029 arquivos reais, índice e projeção ausentes; não mede renderização nem grafo indexado."
+    }
+  ],
   "profile": {
     "project": "HuGR Orchestra",
     "entry": "/orchestra/atlas",
@@ -75,76 +161,105 @@
   "baseGate": [
     {
       "id": "B01",
-      "status": "PENDING",
+      "status": "PASS",
       "owner": "Coordenação",
-      "preparationStatus": "READY_FOR_REVIEW",
+      "preparationStatus": "ACCEPTED_DOCUMENTATION",
       "evidence": [
         "SRC-PROFILE",
         "SRC-PORTS"
       ],
-      "remaining_work": "Revisor confirma perfil e limites registrados."
+      "remaining_work": null,
+      "review": {
+        "reviewer": "/root/adversarial_delivery",
+        "acceptedBy": "/root",
+        "codeCommit": "c795fc8d31d20db58fc4c7e7fb938654a20d59e1",
+        "scope": "Contrato e inventário; não declara executadas as integrações atribuídas a WPs posteriores."
+      }
     },
     {
       "id": "B02",
-      "status": "PENDING",
+      "status": "PASS",
       "owner": "Contratos",
-      "preparationStatus": "READY_FOR_REVIEW",
+      "preparationStatus": "ACCEPTED_DOCUMENTATION",
       "evidence": [
         "SRC-ROUTES",
         "SRC-PORTS",
         "SRC-GAPS"
       ],
-      "remaining_work": "Revisor confirma matrizes; portas futuras continuam atribuídas."
+      "remaining_work": null,
+      "review": {
+        "reviewer": "/root/adversarial_delivery",
+        "acceptedBy": "/root",
+        "codeCommit": "c795fc8d31d20db58fc4c7e7fb938654a20d59e1",
+        "scope": "Contrato e inventário; não declara executadas as integrações atribuídas a WPs posteriores."
+      }
     },
     {
       "id": "B03",
       "status": "PENDING",
       "owner": "Dados",
-      "preparationStatus": "IMPLEMENTED_UNVERIFIED",
+      "preparationStatus": "PARTIAL_RUNTIME_EVIDENCE",
       "evidence": [
-        "SRC-READ-CANDIDATE"
+        "SRC-READ-CANDIDATE",
+        "CI-APP-46538557877",
+        "CI-SCHEMA-46538563575",
+        "CI-BOUNDARY-46538816844"
       ],
-      "remaining_work": "Gerar boundary, rodar AT2-G01 em CI e registrar manifesto real; inspeção de código não aprova o gate."
+      "remaining_work": "Completar os casos de Own consumido e alteração isolada do índice válido em HEAD fixo pelo runner boundary; persistência da investigação fica nos WPs consumidores."
     },
     {
       "id": "B04",
-      "status": "PENDING",
+      "status": "PASS",
       "owner": "Contratos",
-      "preparationStatus": "READY_FOR_REVIEW",
+      "preparationStatus": "ACCEPTED_DOCUMENTATION",
       "evidence": [
         "SRC-PORTS",
         "SRC-GAPS"
       ],
-      "remaining_work": "Revisor confirma autoridade/persistência; formatos novos serão declarados pelo WP que escreve."
+      "remaining_work": null,
+      "review": {
+        "reviewer": "/root/adversarial_delivery",
+        "acceptedBy": "/root",
+        "codeCommit": "c795fc8d31d20db58fc4c7e7fb938654a20d59e1",
+        "scope": "Contrato e inventário; não declara executadas as integrações atribuídas a WPs posteriores."
+      }
     },
     {
       "id": "B05",
-      "status": "PENDING",
+      "status": "PASS",
       "owner": "Integração do host",
-      "preparationStatus": "READY_FOR_REVIEW",
+      "preparationStatus": "ACCEPTED_DOCUMENTATION",
       "evidence": [
         "SRC-HOST"
       ],
-      "remaining_work": "Revisor confirma contrato de ponte e WPs; não se exige efeito futuro antecipado."
+      "remaining_work": null,
+      "review": {
+        "reviewer": "/root/adversarial_delivery",
+        "acceptedBy": "/root",
+        "codeCommit": "c795fc8d31d20db58fc4c7e7fb938654a20d59e1",
+        "scope": "Contrato e inventário; não declara executadas as integrações atribuídas a WPs posteriores."
+      }
     },
     {
       "id": "B06",
       "status": "PENDING",
       "owner": "Exploração",
-      "preparationStatus": "PENDING",
-      "evidence": [],
-      "remaining_work": "Medir baseline e comparar layout no corpus/ambiente declarado; fixar orçamento."
+      "preparationStatus": "BASELINE_MEASURED",
+      "evidence": [
+        "BASELINE-CHECKOUT"
+      ],
+      "remaining_work": "Concluir comparação com layout hierárquico/ELK e observar interações; fixar orçamento e registrar decisão limitada ao corpus/ambiente medido."
     },
     {
       "id": "B07",
       "status": "PENDING",
       "owner": "Validação",
-      "preparationStatus": "IN_PROGRESS",
+      "preparationStatus": "READY_FOR_FINAL_BINDING",
       "evidence": [
         "SRC-CI",
         "SRC-CAPTURE-HARNESS"
       ],
-      "remaining_work": "Materializar o corpus no CI, registrar versões/recibos e confirmar protocolo; sessões formativas continuam não iniciadas."
+      "remaining_work": "Vincular o corpus materializado e o protocolo congelado ao candidato final. As sessões formativas e jornadas completas permanecem nos WPs posteriores."
     },
     {
       "id": "B08",
@@ -1041,5 +1156,8 @@
       "observation": "Captura finita de 12 imagens, corpus derivado real com admissão nativa, retorno de contexto/teclado e manifesto com proveniência.",
       "notEvidenceOf": "Screenshot existente, integração aprovada ou avaliação visual concluída."
     }
-  ]
+  ],
+  "reviewedCodeCommit": "c795fc8d31d20db58fc4c7e7fb938654a20d59e1",
+  "format_change": "none",
+  "format_change_scope": "A fatia BASE acrescenta projeções de leitura e estado de interface. Não introduz writer persistente do produto; o corpus de teste usa as portas e formatos nativos existentes."
 }

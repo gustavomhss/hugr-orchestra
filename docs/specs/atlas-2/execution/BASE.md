@@ -2,7 +2,7 @@
 
 **Contrato:** AT2-R1, commit `5feb6851cada9e1a763cb6cb4c71c99bd8339391`. **Base examinada:** `b93b5163afa98296b3682cbdac7159d5cd2df70c`. **Data:** 30 de novembro de 2026.
 
-**Estado: execução em andamento; B01–B08 permanecem pendentes de aceite.** Este registro reúne inspeção real do código, contratos das portas e protocolo de prova. Ainda não contém execução de CI, métricas medidas ou screenshots aprovadas. O contrato R1 e seu acceptance.json permanecem imutáveis; o estado corrente está em [base-status.json](base-status.json).
+**Estado: execução em andamento. B01, B02, B04 e B05 aceitos documentalmente; B03, B06, B07 e B08 pendentes de conclusão.** Há testes de CI e um baseline recuperado; o aceite visual ainda não foi produzido. O contrato R1 e seu acceptance.json permanecem imutáveis; os commits, runs e estados correntes estão em [base-status.json](base-status.json).
 
 ## Perfil observado
 
@@ -20,16 +20,31 @@ A prova pode usar um **store nativo isolado, derivado de código real do checkou
 
 | Item | Preparação atual | Evidência produzida | O que falta para o aceite |
 | --- | --- | --- | --- |
-| B01 | READY_FOR_REVIEW | SRC-PROFILE, SRC-PORTS | Revisor confirma perfil e limites registrados. |
-| B02 | READY_FOR_REVIEW | SRC-ROUTES, SRC-PORTS, SRC-GAPS | Revisor confirma matrizes; portas futuras continuam atribuídas. |
-| B03 | IMPLEMENTED_UNVERIFIED | Inspeção do candidato SRC-READ-CANDIDATE; nenhuma prova de execução. | Gerar boundary, rodar AT2-G01 em CI e registrar objeto real. |
-| B04 | READY_FOR_REVIEW | SRC-PORTS, SRC-GAPS | Revisor confirma autoridade/persistência; formatos novos serão declarados pelo WP que escreve. |
-| B05 | READY_FOR_REVIEW | SRC-HOST | Revisor confirma contrato de ponte e WPs; não se exige efeito futuro antecipado. |
-| B06 | PENDING | Nenhuma prova de execução. | Medir baseline e comparar layout no corpus/ambiente declarado; fixar orçamento. |
-| B07 | IN_PROGRESS | SRC-CI, SRC-CAPTURE-HARNESS | Materializar corpus em CI, registrar versões/recibos e confirmar protocolo; sessões formativas não iniciadas. |
+| B01 | PASS documental | SRC-PROFILE, SRC-PORTS; revisão independente | Perfil e limites aceitos. |
+| B02 | PASS documental | SRC-ROUTES, SRC-PORTS, SRC-GAPS; revisão independente | Matrizes aceitas; portas futuras continuam atribuídas. |
+| B03 | Prova parcial em CI | App, schema e boundary; refs no registro de execução. | Completar G01 com Own e alteração isolada de índice válido no mesmo HEAD. |
+| B04 | PASS documental | SRC-PORTS, SRC-GAPS; revisão independente | Autoridade e persistência delimitadas; `format_change: none` nesta fatia. |
+| B05 | PASS documental | SRC-HOST; revisão independente | Contrato de ponte e WPs aceitos; efeitos futuros continuam pendentes. |
+| B06 | Baseline medido | BASELINE-CHECKOUT | Concluir experimento hierárquico/ELK, observar interações e fixar orçamento. |
+| B07 | Protocolo revisado | SRC-CI, SRC-CAPTURE-HARNESS; revisão independente | Vincular corpus materializado e protocolo ao candidato final; sessões formativas ficam nos WPs posteriores. |
 | B08 | IMPLEMENTED_UNVERIFIED | SRC-CAPTURE-HARNESS; nenhuma prova de execução. | Capturar em CI com objeto externo sustentado por índice real, fato e ownership; revisão independente. |
 
 Não existe um segundo gate de “BASE perfeita”. Uma porta futura documentada e atribuída satisfaz a parte contratual aplicável; não recebe estado de integração executada. B06 exige medição, B03 exige AT2-G01 em CI e B08 exige a fatia real com avaliação visual.
+
+## Evidência já recuperada
+
+A revisão estática de `/root/adversarial_delivery`, aceita por `/root`, aprovou o perfil, inventário e contratos de escrita/host presentes em `c795fc8d31d20db58fc4c7e7fb938654a20d59e1`. Esse aceite documental não declara prontos os adaptadores dos próximos épicos. A fatia BASE tem **`format_change: none`**: adiciona leitura e estado de interface; o corpus descartável usa escritores e formatos nativos existentes.
+
+| Prova | Resultado | Fonte |
+| --- | --- | --- |
+| Estado, modelo e cache da interface | 24 testes passaram, zero falhas | [CI app](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46538557877) |
+| Contrato wire e compatibilidade | 5 testes passaram, zero falhas | [CI schema](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46538563575) |
+| Identidade na fronteira nativa, conjunto inicial | 3 testes passaram, zero falhas; G01 ainda parcial | [CI boundary](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46538816844) |
+| Baseline do checkout | 1 teste passou; recibo completo recuperado do log | [CI benchmark](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46541079049), [JSON](evidence/checkout-baseline.json) |
+
+O baseline fez cinco leituras sequenciais de **17.029 arquivos e 19.598 objetos** no checkout real. A mediana da leitura nativa foi **288,96 ms** (máximo 513,82 ms); a construção do modelo da interface, **32,28 ms** (máximo 38,30 ms). O payload observado teve **9.638.983 bytes**. Ambiente: Linux x64, quatro CPUs lógicas Xeon 6975P-C, cerca de 16,46 GB de RAM, Bun 1.3.14. Não houve warmup excluído. Índice SCIP e projeção de conhecimento estavam ausentes: esses números calibram enumeração/leitura/modelo, sem comprovar custo de um grafo indexado, HTTP ou renderização. Cinco amostras não certificam p95. O orçamento será fixado com essa distinção preservada.
+
+A primeira captura browser falhou antes de abrir a página, por transformação Babel de uma dependência Core. A correção desloca a chamada nativa do indexador para Bun. A nova execução mantém as três referências e acrescenta fato → fonte → retorno, medições da interação observada e estabilidade mapa/lista. Nenhum resultado visual é presumido enquanto o run e a inspeção dos PNGs estiverem pendentes.
 
 ## Inventário das onze rotas
 
@@ -169,7 +184,7 @@ Regressão de escopo da interface:
 bun run test:ci app src/orchestra/chapters/atlas/v2/state.test.ts src/orchestra/chapters/atlas/v2/model.test.ts src/orchestra/chapters/atlas/atlas-controller.test.ts --os linux
 ```
 
-Captura real implementada em `atlas-v2-capture.spec.ts`, ainda não executada:
+Captura real implementada em `atlas-v2-capture.spec.ts`, com execução registrada acima e aceite visual pendente:
 
 ```bash
 bun run test:ci app e2e/orchestra/atlas-v2-capture.spec.ts --runner playwright --config e2e/playwright.production.config.ts --os linux --env ORCHESTRA_CHANNEL=prod
@@ -179,7 +194,7 @@ A allowlist de test-ci aceita `e2e/playwright.production.config.ts` e arquivos `
 
 O helper `atlas-v2-corpus.fixture.ts` copia onze arquivos reais com hashes, cria um repositório descartável e usa `install`, `territory`, `draft` e `emit` nativos. O helper de índice chama `Atlas.open.index` com Npm/AppProcess reais e o extrator nativo pinado; o perfil TypeScript auxiliar é declarado como configuração do corpus. Três claims advisory são verificadas executando as funções de rota originais. A bridge HTTP passa respostas de `openSurface` do bundle de produção; o mock existente atende somente serviços não Atlas do shell. O teste percorre seleção → ownership → retorno/Escape/foco → leitura determinística e grava doze PNGs mais um manifesto com origem, IDs, recibos e hashes. O manifesto mantém `visualReview` e `baseGate` pendentes; produção, autenticação do host, sessões, publicação e entrega não são comprovadas por esta ponte.
 
-A referência externa de B08 exige relação sustentada por índice real. O helper agora exige a aresta `agents.tsx → atlas/atlas-route.ts` extraída de código: sem ela o teste falha, sem fallback fabricado. A execução desse índice ainda está pendente; a cobertura continua parcial e a revisão de origem do SCIP continua não atestada. O briefing atual de Own também não está ligado ao manifesto da leitura de catálogo: a interface deve mostrar cobertura desconhecida, publicação e entrega não verificadas.
+A referência externa de B08 exige relação sustentada por índice real. O helper agora exige a aresta `agents.tsx → atlas/atlas-route.ts` extraída de código: sem ela o teste falha, sem fallback fabricado. A comprovação desse índice depende do run de captura; a cobertura continua parcial e a revisão de origem do SCIP continua não atestada. O briefing atual de Own também não está ligado ao manifesto da leitura de catálogo: a interface deve mostrar cobertura desconhecida, publicação e entrega não verificadas.
 
 Selecionar adicionalmente os testes de leitura/manifesto alterados após o especialista de Dados informar seus nomes. Uma suíte completa roda ao fechar o épico, não a cada pacote. Typecheck de pacote e guardrails seguem o procedimento do repositório; resultado local não será reportado como CI.
 
