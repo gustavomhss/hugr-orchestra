@@ -132,7 +132,7 @@ test("a scoped finish refuses a governed receipt before a review event or board 
     })
     const validation = JSON.parse(validated.text.split("\n").find((item) => item.startsWith("Bindings: "))?.slice("Bindings: ".length) ?? "{}") as { validationRecordID: string }
     const reviewed = yield* call("maestro", "maestro_request_review", {
-      validationRecordID: validation.validationRecordID, workCard, reviewMethodVersion: "review-v2/plan/quick",
+      validationRecordID: validation.validationRecordID, workCard, reviewMethodVersion: "review-v2/plan/quick", tier: "quick",
     })
     if (recordHits === 0)
       return yield* Effect.die(`callback never reached the record branch. stages=${stages.join(",") || "none"} last=${(prompts.at(-1) ?? "").slice(0, 240)} result=${reviewed.text.slice(0, 240)}`)
@@ -341,7 +341,7 @@ test(`a Standard finish enforces native hunt coverage with ${format} output and 
     const database = yield* Database.Service
     const registry = yield* ToolRegistry.Service
     const db = database.db
-    const parent = SessionSchema.ID.make("ses_finding_governed")
+    const parent = SessionSchema.ID.make(`ses_finding_governed_${format}`)
     let calls = 0
     let recordHits = 0
     const held = { validationRecordID: "" }
