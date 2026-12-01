@@ -43,6 +43,7 @@ The ChatGPT browser sign-in uses port 1455 and fails with a clear message when i
 - `orchestra api` prints the response body, then exits non-zero when the status is not 2xx.
 - `orchestra run --continue` with no earlier session in the directory prints `No earlier session to continue in <dir>; started a new session.` to stderr, then runs the prompt in a new session. Pass `--session <id>` to require an existing one.
 - A headless `orchestra run` that needs a permission cannot ask anyone. It prints `auto-rejecting. Pass --auto to allow it.` to stderr, rejects the request, and exits non-zero even when the agent finishes. Pass `--auto` to allow it. With `--format json` the warning is not printed; only the exit code reports it.
+- If the CLI temporarily cannot read a subagent's Session ancestry, it retries that read while the turn remains active. A failed read does not permanently hide the subagent's permission requests or classify them as belonging to another Session.
 - `orchestra mcp add`, `mcp auth`, `mcp logout` and `agent create` print a one-line error and exit non-zero instead of a stack dump.
 
 ## Removing an archive installation
