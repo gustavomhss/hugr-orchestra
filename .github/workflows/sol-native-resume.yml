@@ -366,73 +366,6 @@ jobs:
               sys.exit(1)
           PYTHON
 
-      - name: Start owner-key SSH attachment
-        shell: bash
-        run: |
-          set -euo pipefail
-          umask 077
-          root="$RUNNER_TEMP/sol-native-recovery"
-          probe="$root/ssh"
-          curl -fsSL --retry 2 -o "$probe/cloudflared" https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-linux-amd64
-          (cd "$probe" && echo '56f13335143ec0e22772963290683a84a04114a35ec64cbc794a4d39ff9bb8cf  cloudflared' | sha256sum -c -)
-          chmod 700 "$probe/cloudflared"
-          printf '%s\n' 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDU+CAIqds9gkCXziD6G/5WKWZOFNBQewpo/hDbj/t7B' > "$probe/authorized_keys"
-          ssh-keygen -lf "$probe/authorized_keys" | grep -F 'SHA256:grBP7UAeYUlzeyv9oe6TDk1OMADK0QrMOVfaIm9Zbwo'
-          ssh-keygen -q -t ed25519 -N '' -f "$probe/host"
-          cat > "$probe/sshd_config" <<CONFIG
-          Port 22231
-          ListenAddress 127.0.0.1
-          HostKey $probe/host
-          PidFile $probe/sshd.pid
-          AuthorizedKeysFile $probe/authorized_keys
-          AuthenticationMethods publickey
-          PasswordAuthentication no
-          KbdInteractiveAuthentication no
-          PermitRootLogin no
-          AllowUsers $(id -un)
-          AllowTcpForwarding local
-          PermitOpen 127.0.0.1:1456
-          AllowStreamLocalForwarding no
-          AllowAgentForwarding no
-          X11Forwarding no
-          PermitTunnel no
-          PermitUserRC no
-          UsePAM yes
-          Subsystem sftp internal-sftp
-          CONFIG
-          sudo install -d -m 755 /run/sshd
-          sudo /usr/sbin/sshd -t -f "$probe/sshd_config"
-          sudo /usr/sbin/sshd -f "$probe/sshd_config"
-          nohup "$probe/cloudflared" tunnel --no-autoupdate --protocol http2 --url ssh://127.0.0.1:22231 > "$probe/tunnel.log" 2>&1 < /dev/null &
-          echo "$!" > "$probe/tunnel.pid"
-          host=''
-          for _ in $(seq 1 90); do
-            host=$(grep -Eo '[a-z0-9-]+\.trycloudflare\.com' "$probe/tunnel.log" | head -1 || true)
-            if [[ -n "$host" ]]; then break; fi
-            kill -0 "$(cat "$probe/tunnel.pid")" 2>/dev/null || break
-            sleep 1
-          done
-          [[ -n "$host" ]] || {
-            tail -60 "$probe/tunnel.log" >&2
-            echo 'Owner-key attachment did not become ready within its bounded startup window.' >&2
-            exit 1
-          }
-          printf '%s ' "$host" > "$probe/route/known_hosts"
-          cat "$probe/host.pub" >> "$probe/route/known_hosts"
-          printf '%s\n' "$host" > "$probe/route/hostname"
-          id -un > "$probe/route/username"
-          printf '%s\n' "$SOL_RUNTIME_SHA" > "$probe/route/runtime-revision"
-          printf '%s\n' "$SOL_CASE_SHA" > "$probe/route/case-revision"
-          printf '%s\n' "$GITHUB_WORKSPACE" > "$probe/route/work-directory"
-          printf '%s\n' "$root" > "$probe/route/recovery-directory"
-
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: sol-native-resume-route-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/sol-native-recovery/ssh/route/
-          retention-days: 1
-          if-no-files-found: error
-
       - uses: ./.github/actions/setup-bun
         with:
           install-flags: --frozen-lockfile
@@ -600,6 +533,83 @@ jobs:
             ${{ runner.temp }}/sol-native-recovery/operator/review-analyzer-preflight.log
             ${{ runner.temp }}/sol-native-recovery/operator/review-analyzer-preflight.json
           retention-days: 30
+          if-no-files-found: error
+
+      - name: Start owner-key SSH attachment
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/sol-native-recovery"
+          probe="$root/ssh"
+          curl -fsSL --retry 2 -o "$probe/cloudflared" https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-linux-amd64
+          (cd "$probe" && echo '56f13335143ec0e22772963290683a84a04114a35ec64cbc794a4d39ff9bb8cf  cloudflared' | sha256sum -c -)
+          chmod 700 "$probe/cloudflared"
+          printf '%s\n' 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDU+CAIqds9gkCXziD6G/5WKWZOFNBQewpo/hDbj/t7B' > "$probe/authorized_keys"
+          ssh-keygen -lf "$probe/authorized_keys" | grep -F 'SHA256:grBP7UAeYUlzeyv9oe6TDk1OMADK0QrMOVfaIm9Zbwo'
+          ssh-keygen -q -t ed25519 -N '' -f "$probe/host"
+          cat > "$probe/sshd_config" <<CONFIG
+          Port 22231
+          ListenAddress 127.0.0.1
+          HostKey $probe/host
+          PidFile $probe/sshd.pid
+          AuthorizedKeysFile $probe/authorized_keys
+          AuthenticationMethods publickey
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+          PermitRootLogin no
+          AllowUsers $(id -un)
+          AllowTcpForwarding local
+          PermitOpen 127.0.0.1:1456
+          AllowStreamLocalForwarding no
+          AllowAgentForwarding no
+          X11Forwarding no
+          PermitTunnel no
+          PermitUserRC no
+          UsePAM yes
+          Subsystem sftp internal-sftp
+          CONFIG
+          sudo install -d -m 755 /run/sshd
+          sudo /usr/sbin/sshd -t -f "$probe/sshd_config"
+          sudo /usr/sbin/sshd -f "$probe/sshd_config"
+          host=''
+          for route_attempt in 1 2 3; do
+            nohup "$probe/cloudflared" tunnel --no-autoupdate --protocol http2 --url ssh://127.0.0.1:22231 > "$probe/tunnel.log" 2>&1 < /dev/null &
+            route_pid=$!
+            printf '%s\n' "$route_pid" > "$probe/tunnel.pid"
+            for _ in $(seq 1 90); do
+              host=$(grep -Eo '[a-z0-9-]+\.trycloudflare\.com' "$probe/tunnel.log" | head -1 || true)
+              if [[ -n "$host" ]]; then break; fi
+              kill -0 "$route_pid" 2>/dev/null || break
+              sleep 1
+            done
+            if [[ -n "$host" ]]; then break; fi
+            if kill -0 "$route_pid" 2>/dev/null; then kill "$route_pid" 2>/dev/null || true; fi
+            wait "$route_pid" 2>/dev/null || true
+            cp "$probe/tunnel.log" "$probe/tunnel-attempt-$route_attempt.log"
+            tail -60 "$probe/tunnel.log" >&2
+            if [[ "$route_attempt" == 3 ]] || ! grep -Fq 'status 429' "$probe/tunnel.log"; then
+              echo 'Owner-key attachment did not become ready within its bounded startup attempts.' >&2
+              exit 1
+            fi
+            echo 'Quick tunnel provisioning was rate limited; waiting 120 seconds before the next bounded attempt.' >&2
+            sleep 120
+          done
+          [[ -n "$host" ]]
+          printf '%s ' "$host" > "$probe/route/known_hosts"
+          cat "$probe/host.pub" >> "$probe/route/known_hosts"
+          printf '%s\n' "$host" > "$probe/route/hostname"
+          id -un > "$probe/route/username"
+          printf '%s\n' "$SOL_RUNTIME_SHA" > "$probe/route/runtime-revision"
+          printf '%s\n' "$SOL_CASE_SHA" > "$probe/route/case-revision"
+          printf '%s\n' "$GITHUB_WORKSPACE" > "$probe/route/work-directory"
+          printf '%s\n' "$root" > "$probe/route/recovery-directory"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-native-resume-route-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sol-native-recovery/ssh/route/
+          retention-days: 1
           if-no-files-found: error
 
       - name: Restore and validate the private recovered checkpoint
