@@ -29,7 +29,16 @@
       ],
       "stopCondition": "Required native authority or unambiguous identity is unavailable; preserve readable data and report the exact missing output.",
       "resumeCondition": "Required native contract or verified identity becomes available; requalify only the affected path.",
-      "evidenceRefs": [],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587165797",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json"
+      ],
       "id": "AT2-KNOW-LIBRARY",
       "owner": "Conhecimento e UX",
       "objective": "Unify fact library, detail and source context with search, filters and contextual native actions.",
@@ -60,7 +69,23 @@
         "Activity consumes real host receipts and native memory/orientation streams separately.",
         "Scoped batch review freezes candidate keys/hashes and read identity; native promotion returns per-item outcomes.",
         "Dialog dirty/busy protection is opt-in; existing sheet handlers remain authoritative."
-      ]
+      ],
+      "technicalAcceptance": {
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
+        "reviewer": "/root",
+        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "evidenceRefs": [
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587165797",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+        ],
+        "limit": "Real governed fact port and review preconditions compose with consumer library/forms/refusal outcomes.",
+        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+      }
     },
     {
       "contractRevision": "AT2-R1",
@@ -89,7 +114,13 @@
       ],
       "stopCondition": "Required native authority or unambiguous identity is unavailable; preserve readable data and report the exact missing output.",
       "resumeCondition": "Required native contract or verified identity becomes available; requalify only the affected path.",
-      "evidenceRefs": [],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json"
+      ],
       "id": "AT2-KNOW-OWNERSHIP",
       "owner": "Ownership e UX",
       "objective": "Finish the ownership document presentation with explicit responsibility, policy, publication and delivery evidence.",
@@ -117,7 +148,20 @@
         "Activity consumes real host receipts and native memory/orientation streams separately.",
         "Scoped batch review freezes candidate keys/hashes and read identity; native promotion returns per-item outcomes.",
         "Dialog dirty/busy protection is opt-in; existing sheet handlers remain authoritative."
-      ]
+      ],
+      "technicalAcceptance": {
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
+        "reviewer": "/root",
+        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "evidenceRefs": [
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+        ],
+        "limit": "Native document/verified pack and actual local materialization; retain limited effect boundary.",
+        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+      }
     },
     {
       "contractRevision": "AT2-R1",
@@ -146,7 +190,15 @@
       ],
       "stopCondition": "Required native authority or unambiguous identity is unavailable; preserve readable data and report the exact missing output.",
       "resumeCondition": "Required native contract or verified identity becomes available; requalify only the affected path.",
-      "evidenceRefs": [],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46569541747",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46572052743",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json"
+      ],
       "id": "AT2-ORQ-VIEWS",
       "owner": "Operação e UX",
       "objective": "Migrate review, memory, activity and operations into the Atlas 2 visual grammar while using real native handlers.",
@@ -180,7 +232,22 @@
         "Activity consumes real host receipts and native memory/orientation streams separately.",
         "Scoped batch review freezes candidate keys/hashes and read identity; native promotion returns per-item outcomes.",
         "Dialog dirty/busy protection is opt-in; existing sheet handlers remain authoritative."
-      ]
+      ],
+      "technicalAcceptance": {
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "TECHNICAL_ACCEPTANCE_BY_COMPOSITION",
+        "reviewer": "/root",
+        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "evidenceRefs": [
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46569541747",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46572052743",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+        ],
+        "limit": "Memory/host recovery, real admission and C22 operations surfaces. No model-completion claim.",
+        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+      }
     },
     {
       "contractRevision": "AT2-R1",
@@ -236,7 +303,14 @@
       ],
       "stopCondition": "Registry missing/unreadable or syntax unsupported; show readable diagnostics and coverage gaps without invented associations.",
       "resumeCondition": "Supported source is available or a versioned extractor/declaration supplies evidence; qualify that source only.",
-      "evidenceRefs": [],
+      "evidenceRefs": [
+        "docs/specs/atlas-2/execution/BASE.md",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "docs/specs/atlas-2/execution/UX-FIND.md",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json"
+      ],
       "implementationStatus": {
         "code": "implemented and mounted by root; i18n supplied for root merge",
         "typecheck": "root owns execution and evidence; not claimed green",
@@ -251,7 +325,21 @@
         "Saved map reader rehashes source and reconstructs supported literal bindings before rendering extracted associations; unresolved historical imports remain gaps.",
         "Coverage is bounded to supported chapter registry syntax, not all app screens, handlers or resources.",
         "Late resource loads do not display the previous reading under a new selection; all writes use native artifact revision conflict handling."
-      ]
+      ],
+      "technicalAcceptance": {
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "TECHNICAL_ACCEPTANCE_HUMAN_FINDING_SEPARATE",
+        "reviewer": "/root",
+        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "evidenceRefs": [
+          "docs/specs/atlas-2/execution/BASE.md",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+          "docs/specs/atlas-2/execution/UX-FIND.md",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+        ],
+        "limit": "Consumer mapping/source and responsive geometry passed. Human task outcome remains absent.",
+        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+      }
     },
     {
       "contractRevision": "AT2-R1",
@@ -303,7 +391,13 @@
       ],
       "stopCondition": "A required referenced source or read identity cannot be resolved; show an explicit validation or availability error.",
       "resumeCondition": "The source and read references become coherent; requalify the affected document.",
-      "evidenceRefs": [],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json"
+      ],
       "implementationStatus": {
         "code": "adversarial review corrections implemented in working tree; root merging locale changes",
         "typecheck": "root owns current and subsequent validation evidence; not claimed green",
@@ -320,7 +414,20 @@
         "Accepted criteria retain human reviewer statements; full coverage cannot aggregate different read manifests and is labelled recorded review.",
         "Flow steps follow declared next references; unknown steps and unavailable reads have explicit recovery paths.",
         "Flow recorded-execution classification needs an inspectable receipt/trace reference and remains a declared classification, not native verification."
-      ]
+      ],
+      "technicalAcceptance": {
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
+        "reviewer": "/root",
+        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "evidenceRefs": [
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+        ],
+        "limit": "Guarded modal forms, conflict/refusal, pending recovery and focus/identity states; preserve expected console conflict.",
+        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+      }
     },
     {
       "contractRevision": "AT2-R1",
@@ -377,7 +484,14 @@
       ],
       "stopCondition": "A required result/reference/read identity is invalid or native artifact port refuses a write; preserve the draft/result and report the exact failed operation.",
       "resumeCondition": "The affected references or collection revision are available and reviewed; retry only that write.",
-      "evidenceRefs": [],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46572052743",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json"
+      ],
       "implementationStatus": {
         "code": "implemented in working tree; root merging locale and callback wiring",
         "typecheck": "root owns execution; status not claimed here",
@@ -393,7 +507,21 @@
         "CAS rename affects the native collection label only; conflict requires reloading and reviewing the current label.",
         "Explanatory flow captures scope plus up to 23 returned facts/objects; it states omitted route items and preserves the full saved investigation as origin.",
         "Witness paths are copied from native inclusions, validated against object/scope/depth/read identity, and do not become observed execution steps."
-      ]
+      ],
+      "technicalAcceptance": {
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
+        "reviewer": "/root",
+        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "evidenceRefs": [
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46572052743",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+        ],
+        "limit": "Immutable object and concurrent label update, save/reopen/linked rerun/export; persistent backend bytes unchanged.",
+        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+      }
     }
   ]
 }

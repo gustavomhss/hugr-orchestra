@@ -3,9 +3,9 @@
   "kind": "atlas-performance-method-static-review",
   "reviewedAt": "2026-12-01T05:06:28Z",
   "reviewer": "/root/atlas_checkpoint",
-  "status": "STATIC_REVIEW_ACCEPTED_AND_R1_EXECUTION_QUALIFIED",
-  "executionStatus": "EXECUTED_BY_GITHUB_ACTIONS_RECEIPT_REVIEWED_INDEPENDENTLY",
-  "budgetCertification": "GRANTED_ONLY_FOR_LINKED_R1_DECLARED_PROFILE",
+  "status": "METHOD_ACCEPTED_R1_R2_R4_PASS_R3_FAILURE_RETAINED",
+  "executionStatus": "FOUR_SOURCE_BOUND_ACTIONS_RECEIPTS_REVIEWED_INDEPENDENTLY",
+  "budgetCertification": "GRANTED_ONLY_FOR_R1_R2_R4_LINKED_DECLARED_PROFILES",
   "sourceKind": "isolated working-tree files; hashes identify the reviewed method without attributing it to the historical C16 commit",
   "reviewedFiles": [
     {
@@ -80,11 +80,71 @@
     "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584009877",
     "evidence": "r1-budgets-review.json",
     "methodHashesUnchanged": true,
-    "note": "The static review above is preserved as historical. Executed qualification is separate and binds the measured source/corpus; it does not assert campaign completion or certify the later whole-checkout protocol."
+    "note": "The static review above is preserved as historical. Executed qualification is separate and binds the measured source/corpus; it does not assert campaign completion or certify the later whole-checkout protocol.",
+    "historical": true
   },
   "initialStaticState": {
     "status": "STATIC_REVIEW_ACCEPTED_FOR_CI",
     "executionStatus": "NOT_EXECUTED_BY_REVIEWER",
     "budgetCertification": "NOT_GRANTED"
+  },
+  "executions": [
+    {
+      "round": "R1",
+      "productSource": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+      "runId": 46584009877,
+      "evidence": "r1-budgets-review.json",
+      "status": "PASS_DECLARED_PROFILE"
+    },
+    {
+      "round": "R2",
+      "productSource": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "runId": 46587169292,
+      "evidence": "r2-budgets-review.json",
+      "status": "PASS_DECLARED_PROFILE"
+    },
+    {
+      "round": "R3",
+      "productSource": "f6d98e09b589113ab4534feba07a364849d4637f",
+      "runId": 46589112026,
+      "evidence": "r3-budgets-review.json",
+      "status": "FAIL_INITIAL_FIXED_BUDGET"
+    },
+    {
+      "round": "R4",
+      "productSource": "68db7c608257eb729f5e8d29a776049b50337115",
+      "runId": 46592513662,
+      "evidence": "r4-budgets-review.json",
+      "status": "PASS_DECLARED_PROFILE"
+    }
+  ],
+  "latestAssessment": {
+    "reviewedAt": "2026-12-01T06:50:27.200548+00:00",
+    "methodHashesUnchangedAcrossThreeRounds": true,
+    "fixedBudgetsMs": {
+      "initial": 2000,
+      "selection": 100,
+      "cachedScope": 500
+    },
+    "source": "68db7c608257eb729f5e8d29a776049b50337115",
+    "result": "R4 PASS:1750.129/85.475/43.207ms versus unchanged2000/100/500; R3FAIL remains historical.",
+    "nextProductDelta": "Measured preload/first-visit retained mounting qualified by R4 budgets only; affected visual/type gates retain separate source-bound results.",
+    "wholeCheckout": [
+      {
+        "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+        "runId": 46587172624,
+        "status": "INCOMPLETE_RUNNER_SHUTDOWN",
+        "artifacts": 0
+      },
+      {
+        "source": "f6d98e09b589113ab4534feba07a364849d4637f",
+        "runId": 46588673535,
+        "status": "INCOMPLETE_RUNNER_SHUTDOWN",
+        "artifacts": 0
+      }
+    ],
+    "wholeCheckoutLimit": "Neither interrupted attempt produced a p95 or recoverable findability corpus observation. Their cause is not established by SIGTERM143 alone.",
+    "methodHashesUnchangedAcrossFourRounds": true,
+    "networkRequestLimit": "No retained network trace in R4. No request timing or causal gain is invented; no extra repeat solely for diagnostics."
   }
 }

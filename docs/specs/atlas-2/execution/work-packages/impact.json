@@ -44,7 +44,14 @@
       ],
       "writes": false,
       "formatChange": "none",
-      "evidenceRefs": [],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json"
+      ],
       "implementationCommits": [],
       "planSections": ["6"],
       "contractRevision": "AT2-R1",
@@ -84,6 +91,33 @@
         "Risk tests for AT2-G02/03 and user guide; root owns CI and UI integration."
       ],
       "verification": {
+        "sourceReview": "RECONCILED_IN_CRITERIA_AUDIT",
+        "technicalAcceptance": "INITIAL_G02_G03_ACCEPTED_FULL_LAYER_INTEGRATION_PENDING",
+        "evidence": "../evidence/criteria-audit-f6.json",
+        "limits": "Bind ten configured native risk cases and consumer witnesses. Do not mark PLAN§6 orientation/context capability complete.",
+        "laterDelta": "../evidence/r4-qualification.json"
+      },
+      "implementationState": "IMPLEMENTED_SOURCE_BOUND_TECHNICAL_REVIEW_RECORDED",
+      "testFiles": [
+        "modules/atlas/packages/adapter-io/test/workspace-impact.test.ts",
+        "packages/core/test/atlas-impact-dependencies.test.ts"
+      ],
+      "guide": "docs/guides/atlas-impact.md",
+      "technicalAcceptance": {
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "INITIAL_G02_G03_ACCEPTED_FULL_LAYER_INTEGRATION_PENDING",
+        "reviewer": "/root",
+        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "evidenceRefs": [
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+        ],
+        "limit": "Bind ten configured native risk cases and consumer witnesses. Do not mark PLAN§6 orientation/context capability complete.",
+        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+      },
+      "historicalImplementationVerification": {
         "sourceReview": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
         "typecheck": "PENDING_ROOT_INTEGRATION",
         "scopedCI": "PENDING",
@@ -97,13 +131,7 @@
           "Historical projection removal is an observation of committed knowledge, not an automatic retirement or invalidation verdict.",
           "No production index artifacts are retained; this is explicit in result limitations."
         ]
-      },
-      "implementationState": "IMPLEMENTED_AWAITING_INTEGRATION_AND_CI",
-      "testFiles": [
-        "modules/atlas/packages/adapter-io/test/workspace-impact.test.ts",
-        "packages/core/test/atlas-impact-dependencies.test.ts"
-      ],
-      "guide": "docs/guides/atlas-impact.md"
+      }
     }
   ]
 }

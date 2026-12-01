@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "atlas-continuation-qualification",
-  "recordedAt": "2026-12-01T05:50:50.790831+00:00",
-  "status": "PUBLISHED_R1_EXECUTED_DELTA_QUALIFICATION_PENDING",
+  "recordedAt": "2026-12-01T06:57:29.284655+00:00",
+  "status": "R4_PROFILE_PASS_HISTORICAL_IMPACT_INTEGRATION_RUNNING",
   "campaignAcceptance": "NOT_GRANTED",
   "contract": {
     "id": "AT2-R1",
@@ -11,13 +11,13 @@
   },
   "source": {
     "branch": "atlas-foundation",
-    "commit": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
-    "tree": "cd1c9ad815bc94f43ed86f51f26278a4eeaf0ccf",
-    "concurrentSourceReconciled": "9dd153d7a6323db2a3554338b894c97f837df518",
+    "commit": "68db7c608257eb729f5e8d29a776049b50337115",
+    "tree": "fb9400ac898a198567f1bf801a360b117b19649f",
+    "concurrentSourceReconciled": "c2dd4067ced88149ef344109ecf0d5c0af297f99",
     "targetBranch": "atlas-foundation",
     "pr": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
     "publishedByThisContinuation": true,
-    "sourceScope": "Published R1 product; exact-tree equivalence with local candidate 11d02ba verified before ref update. Later f0f3f28 and the local correction are not qualified by these R1 runs."
+    "sourceScope": "Published R4 includes reconciled concurrent C19/C20/C21 fixes, source-bound R1/R2/R3 results, workspace loading optimization and benchmark preparation diagnostics. Each result remains bound to its own source."
   },
   "localCommits": [
     {
@@ -120,6 +120,22 @@
       "check": "git diff --check and formatting",
       "status": "PASS",
       "scope": "Changed code and newly authored E2E files"
+    },
+    {
+      "check": "R4 app package typecheck",
+      "status": "INCOMPLETE",
+      "reason": "SIGKILL without TypeScript diagnostic; hosted checks requested.",
+      "logSha256": "56b2c022ba4f3c8b4293c6dce7c6716362796196361f23afeb91482b76f6d2ad"
+    },
+    {
+      "check": "R4 root guards",
+      "status": "PASS_WITH_WARNINGS",
+      "rules": 78,
+      "changedPaths": 268,
+      "gateFindings": 0,
+      "warnings": 9,
+      "errors": 0,
+      "logSha256": "0d6aeb5985674d4feb5a07fee0f25b5596dcc16586d5eba8d17aa7a97e70f8ea"
     }
   ],
   "independentReview": {
@@ -128,14 +144,14 @@
     "performance": "Measured and independently verified in R1: 100 samples on 133 real Atlas UI sources; p95 within all three fixed budgets. Scope is the declared source-tree corpus, not the separate whole-checkout experiment.",
     "concurrentMerge": "C17 map/query decode and C18 screen actions/endpoint scrolling were reviewed independently. Final CSS and journey files exactly match published C18; source identity, full selected-node visibility, overflow and keyboard assertions remain intact.",
     "mobileOverflow": "R1 six width/theme journeys completed; 209 PNG hashes verified, 56 screenshots inspected. Subsequent C19 source-panel polish is a distinct product delta.",
-    "mobileFlow": "R1 390 light/dark completed flow narrative; both container names retained and unchanged strict visibility assertions passed."
+    "mobileFlow": "R1 390 light/dark completed flow narrative; both container names retained and unchanged strict visibility assertions passed.",
+    "latestSourceBoundCriteria": "See criteria-audit-f6.json; gates G01–G04/UX-TARGET/MIG-WRITE have declared-profile evidence, while four-layer impact completion, current performance qualification and UX-FIND remain explicit."
   },
   "pending": [
-    "Qualify the concrete ownership export closure correction and Core promise callback on hosted CI.",
-    "Reconcile concurrent published f0f3f28 source-panel/whole-checkout measurement changes before a fast-forward publication.",
-    "After the genuine R1 old-UI write/read proof, finish the covered legacy route retirement and qualify old URL identity preservation.",
-    "Reconcile final G01–G04, UX-TARGET, MIG-WRITE, twelve journeys and inventory evidence on the applicable source revisions.",
-    "UX-FIND remains external: five real people, two tasks, at least 4/5 successes per task within 240s without hints; no sessions have been collected."
+    "Qualify the concurrent inspector focus change and forthcoming historical-impact integration; R4 loading/retained-state/types/visual/budgets passed on68db7c6.",
+    "Integrate PLAN §6 orientation and delivered-context impact correlation using actual historical sources and scoped receipts.",
+    "Resolve the whole-checkout experiment with observed preparation phases; earlier SIGTERM attempts have no recovered samples/corpus proof.",
+    "Complete technical C05/corpus binding and collect the existing five human UX-FIND sessions; no participant is simulated."
   ],
   "publicationBlocker": {
     "origin": "Automatic approval review of exec_command git push",
@@ -162,5 +178,25 @@
     "visualReview": "r1-visual-review.json",
     "budgetsReview": "r1-budgets-review.json",
     "migration": "Real UI2 write → previous UI read → UI2 return passed; historical receipt remains bound to this source."
-  }
+  },
+  "hostedRounds": [
+    {
+      "round": "R1",
+      "record": "r1-qualification.json"
+    },
+    {
+      "round": "R2",
+      "record": "r2-qualification.json"
+    },
+    {
+      "round": "R3",
+      "record": "r3-qualification.json"
+    },
+    {
+      "round": "R4",
+      "record": "r4-qualification.json"
+    }
+  ],
+  "criteriaAudit": "criteria-audit-r4.json",
+  "currentPublishedHead": "b0ae1b5407ef88c2fa731863d38321867bccbbe6"
 }

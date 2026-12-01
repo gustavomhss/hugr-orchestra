@@ -8,6 +8,8 @@
   "workPackages": [
     "work-packages/exploration.json",
     "work-packages/knowledge.json",
+    "work-packages/impact.json",
+    "work-packages/change-intent.json",
     "work-packages/integration.json",
     "work-packages/product.json"
   ],
@@ -18,5 +20,35 @@
       "requirement": "Five human formative sessions on the fixed purpose and screen tasks. Agent or browser automation is not evidence of human task success."
     }
   ],
-  "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence."
+  "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
+  "sourceBoundQualification": "evidence/continuation-qualification.json",
+  "criteriaAudit": "evidence/criteria-audit-r4.json",
+  "currentPublishedCandidate": "b0ae1b5407ef88c2fa731863d38321867bccbbe6",
+  "remainingWork": [
+    {
+      "kind": "product",
+      "item": "Orientation/context impact correlation under PLAN6/19",
+      "status": "IMPLEMENTATION_IN_PROGRESS"
+    },
+    {
+      "kind": "qualification",
+      "item": "R4 loading and visited-state retention",
+      "status": "PASS_DECLARED_PROFILE"
+    },
+    {
+      "kind": "qualification",
+      "item": "Concurrent panel focus and newly integrated impact fields",
+      "status": "QUALIFICATION_PENDING"
+    },
+    {
+      "kind": "experiment",
+      "item": "Whole-checkout benchmark with preparation diagnostics",
+      "status": "IN_PROGRESS_AFTER_TWO_INCOMPLETE_ATTEMPTS"
+    },
+    {
+      "kind": "external",
+      "item": "AT2-UX-FIND five people/two tasks",
+      "status": "ZERO_SESSIONS"
+    }
+  ]
 }

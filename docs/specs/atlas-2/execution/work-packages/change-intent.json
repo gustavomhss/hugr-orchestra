@@ -63,8 +63,39 @@
     "Every matched object points back to the retained comparison explanation or diff.",
     "References to plan/contracts keep their declared revisions; no intent is inferred from commit messages."
   ],
-  "implementationState": "IMPLEMENTED_AWAITING_INTEGRATION_AND_CI",
+  "implementationState": "IMPLEMENTED_SOURCE_BOUND_TECHNICAL_REVIEW_RECORDED",
   "verification": {
+    "sourceReview": "RECONCILED_IN_CRITERIA_AUDIT",
+    "technicalAcceptance": "INTENTION_CONSUMER_SUPPORTED_IMPACT_LAYER_LIMIT_RETAINED",
+    "evidence": "../evidence/criteria-audit-f6.json",
+    "limits": "Replace stale pending type/visual notes by exact source-bound evidence for declared intent, delta/source links and no inferred authority; retain unimplemented impact correlations.",
+    "laterDelta": "../evidence/r4-qualification.json"
+  },
+  "testFiles": ["packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.test.ts"],
+  "guide": "docs/guides/atlas-impact.md",
+  "technicalAcceptance": {
+    "source": "68db7c608257eb729f5e8d29a776049b50337115",
+    "status": "INTENTION_CONSUMER_SUPPORTED_IMPACT_LAYER_LIMIT_RETAINED",
+    "reviewer": "/root",
+    "criteriaAudit": "../evidence/criteria-audit-r4.json",
+    "evidenceRefs": [
+      "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
+      "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
+      "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+      "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+    ],
+    "limit": "Replace stale pending type/visual notes by exact source-bound evidence for declared intent, delta/source links and no inferred authority; retain unimplemented impact correlations.",
+    "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+  },
+  "evidenceRefs": [
+    "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
+    "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
+    "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+    "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+    "../evidence/criteria-audit-f6.json",
+    "../evidence/criteria-audit-r4.json"
+  ],
+  "historicalImplementationVerification": {
     "sourceReview": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
     "typecheck": "PENDING_ROOT_INTEGRATION",
     "scopedCI": "PENDING",
@@ -76,7 +107,5 @@
       "Working-tree text and SHA-256 digest are retained separately from the compared revisions.",
       "Source review corrected result navigation, filtered selection, historical fact version links, composition source links, per-side relation delta labels and narrow layout."
     ]
-  },
-  "testFiles": ["packages/app-shell/src/orchestra/chapters/atlas/v2/change-intent-data.test.ts"],
-  "guide": "docs/guides/atlas-impact.md"
+  }
 }

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "round": "resume-r4",
+  "source": "68db7c608257eb729f5e8d29a776049b50337115",
+  "sourceTree": "fb9400ac898a198567f1bf801a360b117b19649f",
+  "lanes": [
+    {
+      "name": "types",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "source": "68db7c608257eb729f5e8d29a776049b50337115",
+      "sourceTree": "fb9400ac898a198567f1bf801a360b117b19649f",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"bun\",\"env\":{},\"args\":[\"./test-browser/lean-types.test.ts\",\"--timeout\",\"120000\"]}",
+      "requestBlob": "dadf4845843127a08966171b4e821b2b4bfb8fee",
+      "snapshotTree": "36e65f7be9ad0fb3dd9b8de54adc4ff6a926b42d",
+      "branch": "ci-run-linux-atlas-68db7c6-types",
+      "state": "DISPATCHED",
+      "snapshot": "044cb135d0a4e72e0d3adbadf28e54cde2a9ac85",
+      "runId": 46592507481,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592507481",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "testsPassed": 3,
+      "evidence": "r4-types-results.json"
+    },
+    {
+      "name": "budgets",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-budgets.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "source": "68db7c608257eb729f5e8d29a776049b50337115",
+      "sourceTree": "fb9400ac898a198567f1bf801a360b117b19649f",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"playwright\",\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"args\":[\"e2e/orchestra/atlas-v2-budgets.spec.ts\"],\"config\":\"e2e/playwright.production.config.ts\"}",
+      "requestBlob": "ebddabb9aacbfe3aa74378de062f350237424603",
+      "snapshotTree": "198297662b13b475bc0406bf7183c2ddec66a028",
+      "branch": "ci-run-linux-atlas-68db7c6-budgets",
+      "state": "DISPATCHED",
+      "snapshot": "54d9695a513b21fc0c71e7672e3c98e4b722a934",
+      "runId": 46592513662,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592513662",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS_DECLARED_PROFILE",
+      "evidence": "r4-budgets-review.json",
+      "results": [
+        {
+          "kind": "initial",
+          "count": 20,
+          "p95Ms": 1750.129,
+          "budgetMs": 2000
+        },
+        {
+          "kind": "selection",
+          "count": 40,
+          "p95Ms": 85.475,
+          "budgetMs": 100
+        },
+        {
+          "kind": "cachedScope",
+          "count": 40,
+          "p95Ms": 43.207,
+          "budgetMs": 500
+        }
+      ]
+    },
+    {
+      "name": "visual",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "source": "68db7c608257eb729f5e8d29a776049b50337115",
+      "sourceTree": "fb9400ac898a198567f1bf801a360b117b19649f",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"playwright\",\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"args\":[\"e2e/orchestra/atlas-v2-capture.spec.ts\"],\"config\":\"e2e/playwright.production.config.ts\"}",
+      "requestBlob": "62a33bf15cd93fbdf27fb66e4d887ba3a6cbdb8c",
+      "snapshotTree": "e7829722702bd131bf794a7542d1ba687e3dfb48",
+      "branch": "ci-run-linux-atlas-68db7c6-visual",
+      "state": "DISPATCHED",
+      "snapshot": "f28af03c7d05914a7e7dd5777861cb7adbf2418f",
+      "runId": 46592518549,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+      "status": "completed",
+      "conclusion": "success",
+      "qualification": "PASS",
+      "testsPassed": 7,
+      "review": "r4-visual-review.json",
+      "reviewedPngs": 13,
+      "pngHashesChecked": 209
+    },
+    {
+      "name": "whole-checkout",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/performance/atlas/atlas-performance.spec.ts"
+        ],
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      },
+      "source": "68db7c608257eb729f5e8d29a776049b50337115",
+      "sourceTree": "fb9400ac898a198567f1bf801a360b117b19649f",
+      "requestContent": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"packageSelector\":\"packages/app\",\"runner\":\"playwright\",\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"args\":[\"e2e/performance/atlas/atlas-performance.spec.ts\"],\"config\":\"e2e/performance/playwright.config.ts\",\"benchmarkRenderer\":\"current\"}",
+      "requestBlob": "69ddcdc4bd8b48a9c39142eac09874a5eaef1f33",
+      "snapshotTree": "9aff53d25a02956adcd8c5304896ba3f9fd32484",
+      "branch": "ci-run-linux-atlas-68db7c6-whole-checkout",
+      "state": "DISPATCHED",
+      "snapshot": "d263dc0bbbd610d9f58b4104fc5b93b72ab0b19f",
+      "runId": 46592588222,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592588222",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "kind": "atlas-continuation-ci-qualification",
+  "status": "3_PASS_WHOLE_CHECKOUT_RUNNING",
+  "campaignAcceptance": "NOT_GRANTED",
+  "rationale": {
+    "product": "Preload and evaluate workspace alongside native snapshot/review; defer the first mount of hidden areas and retain visited state. D34 pair stays atomic.",
+    "regressionProof": "An unsaved query survives actual navigation to Explore and browser history back.",
+    "wholeCheckout": "Structured pre-sampling milestones locate two previously opaque runner shutdowns; measurement method/repeats/deadlines unchanged.",
+    "localTypecheck": "SIGKILL without TypeScript diagnostic; not PASS. Hosted type programs are dispatched."
+  }
+}

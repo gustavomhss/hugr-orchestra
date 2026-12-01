@@ -155,7 +155,8 @@
         ]
       },
       "updatedAt": "2026-12-01T05:37:22Z",
-      "workflowStatus": "completed"
+      "workflowStatus": "completed",
+      "artifactUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583919009/artifacts/15457020518"
     },
     {
       "name": "client-generated",
@@ -267,7 +268,8 @@
         ]
       },
       "updatedAt": "2026-12-01T05:36:44Z",
-      "workflowStatus": "completed"
+      "workflowStatus": "completed",
+      "artifactUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583921749/artifacts/15456531328"
     },
     {
       "name": "schema-review",
@@ -430,9 +432,10 @@
       "archiveSha256": "4648979f5b8df4db065aeaa072b326de437451f90a35c1a761146370f4345343",
       "reviewEvidence": "r1-visual-review.json",
       "notes": [
-        "Native corpus reading and all six 1440/1024/390 × light/dark journeys passed with no browser errors.",
+        "Native corpus reading and all six 1440/1024/390 × light/dark journeys passed with no unexpected browser errors. The intentional rename-conflict scenario emits its expected console error, retained in the visual review.",
         "209 PNG digests matched capture manifests; 56 screenshots inspected independently. This is technical visual review, not human UX-FIND."
-      ]
+      ],
+      "artifactUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903/artifacts/15457090875"
     },
     {
       "name": "migration",
@@ -556,7 +559,8 @@
         ]
       },
       "updatedAt": "2026-12-01T05:38:08Z",
-      "workflowStatus": "completed"
+      "workflowStatus": "completed",
+      "artifactUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584007061/artifacts/15456421930"
     },
     {
       "name": "budgets",
@@ -628,7 +632,8 @@
       "notes": [
         "All source hashes and 100 samples independently verified; no dropped samples or outliers.",
         "Times end at qualified Renderer Paint over semantic ready regions, not physical display presentation."
-      ]
+      ],
+      "artifactUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584009877/artifacts/15456172905"
     }
   ],
   "deltaRequired": [

@@ -46,7 +46,14 @@
       ],
       "writes": true,
       "formatChange": "none",
-      "evidenceRefs": [],
+      "evidenceRefs": [
+        "docs/specs/atlas-2/execution/BASE.md",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "../evidence/criteria-audit-f6.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-r4.json"
+      ],
       "implementationCommits": [],
       "planSections": ["4", "5", "21"],
       "contractRevision": "AT2-R1",
@@ -79,6 +86,30 @@
         "Inspector de relações agregadas com vínculos nativos, direção, revisão e fonte."
       ],
       "verification": {
+        "sourceReview": "RECONCILED_IN_CRITERIA_AUDIT",
+        "technicalAcceptance": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
+        "evidence": "../evidence/criteria-audit-f6.json",
+        "limits": "Canonical identity, no-facts states, relation/source, keyboard and retained context; R3 failure stays historical; R4 performance passes the declared profile.",
+        "laterDelta": "../evidence/r4-qualification.json"
+      },
+      "implementationState": "IMPLEMENTED_SOURCE_BOUND_TECHNICAL_REVIEW_RECORDED",
+      "testFiles": ["packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts"],
+      "guide": "docs/guides/atlas-exploration.md",
+      "technicalAcceptance": {
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
+        "reviewer": "/root",
+        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "evidenceRefs": [
+          "docs/specs/atlas-2/execution/BASE.md",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+          "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
+        ],
+        "limit": "Canonical identity, no-facts states, relation/source, keyboard and retained context; R3 failure stays historical; R4 performance passes the declared profile.",
+        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+      },
+      "historicalImplementationVerification": {
         "sourceReview": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
         "typecheck": "PENDING",
         "scopedCI": "PENDING",
@@ -90,10 +121,7 @@
           "Paginação e limite de desenho são declarados; não alteram análise/manifesto.",
           "As sessões humanas, CI e revisão visual desta implementação ainda não foram executadas."
         ]
-      },
-      "implementationState": "IMPLEMENTED_AWAITING_INTEGRATION_AND_CI",
-      "testFiles": ["packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts"],
-      "guide": "docs/guides/atlas-exploration.md"
+      }
     },
     {
       "id": "AT2-EXP-FIND",
@@ -138,7 +166,12 @@
       ],
       "writes": false,
       "formatChange": "none",
-      "evidenceRefs": [],
+      "evidenceRefs": [
+        "docs/specs/atlas-2/execution/BASE.md",
+        "docs/specs/atlas-2/execution/UX-FIND.md",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json"
+      ],
       "implementationCommits": [],
       "planSections": ["18"],
       "contractRevision": "AT2-R1",
@@ -169,6 +202,30 @@
         "Preparar superfície e protocolo executável de pesquisa por finalidade; prova humana permanece pendente."
       ],
       "verification": {
+        "sourceReview": "RECONCILED_IN_CRITERIA_AUDIT",
+        "technicalAcceptance": "EXTERNAL_PENDING",
+        "evidence": "../evidence/criteria-audit-f6.json",
+        "limits": "Protocol is fixed; no participant session is recorded. Do not require fresh BASE or invent an extra human review.",
+        "laterDelta": "../evidence/r4-qualification.json"
+      },
+      "externalEvidence": {
+        "state": "PENDING",
+        "requirement": "Cinco pessoas sem os caminhos fornecidos; pelo menos quatro concluem em até quatro minutos, identificando objeto e evidência.",
+        "blockedUntil": "Sessões formativas reais registradas no corpus aprovado."
+      },
+      "implementationState": "SURFACE_READY_PROTOCOL_RETAINED_SESSIONS_PENDING",
+      "testFiles": ["packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts"],
+      "guide": "docs/guides/atlas-exploration.md",
+      "technicalAcceptance": {
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "EXTERNAL_PENDING",
+        "reviewer": "/root",
+        "criteriaAudit": "../evidence/criteria-audit-r4.json",
+        "evidenceRefs": ["docs/specs/atlas-2/execution/BASE.md", "docs/specs/atlas-2/execution/UX-FIND.md"],
+        "limit": "Protocol is fixed; no participant session is recorded. Do not require fresh BASE or invent an extra human review.",
+        "laterDelta": "R4 has its own record; newly integrated historical-impact fields still require R5 qualification."
+      },
+      "historicalImplementationVerification": {
         "sourceReview": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
         "typecheck": "PENDING",
         "scopedCI": "PENDING",
@@ -180,15 +237,7 @@
           "Paginação e limite de desenho são declarados; não alteram análise/manifesto.",
           "As sessões humanas, CI e revisão visual desta implementação ainda não foram executadas."
         ]
-      },
-      "externalEvidence": {
-        "state": "PENDING",
-        "requirement": "Cinco pessoas sem os caminhos fornecidos; pelo menos quatro concluem em até quatro minutos, identificando objeto e evidência.",
-        "blockedUntil": "Sessões formativas reais registradas no corpus aprovado."
-      },
-      "implementationState": "SURFACE_READY_PROTOCOL_RETAINED_SESSIONS_PENDING",
-      "testFiles": ["packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts"],
-      "guide": "docs/guides/atlas-exploration.md"
+      }
     }
   ]
 }

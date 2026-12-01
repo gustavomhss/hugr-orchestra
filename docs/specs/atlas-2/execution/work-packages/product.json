@@ -52,7 +52,15 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583928568",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583931551",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
-        "../evidence/continuation-qualification.json"
+        "../evidence/continuation-qualification.json",
+        "../evidence/r2-qualification.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "../evidence/r4-budgets-review.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592507481",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
       ],
       "implementationCommits": [
         "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
@@ -82,15 +90,28 @@
       "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
       "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
       "validation": {
-        "round": "R1",
-        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
-        "status": "R1_QUERY_AND_UI_EVIDENCE_PASS",
+        "historicalR1": {
+          "round": "R1",
+          "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+          "status": "R1_QUERY_AND_UI_EVIDENCE_PASS",
+          "reviewer": "/root/atlas_checkpoint",
+          "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+          "notes": [
+            "Ten Core query cases passed inside the 13/14 core-host run; six query-data browser cases passed. Query-to-saved-explanation and distinct source destinations were observed in R1. Combined appbrowser gate still requires R2."
+          ],
+          "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        },
+        "round": "R2/C21/C22/R4",
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "TECHNICAL_PASS_DECLARED_PROFILE",
         "reviewer": "/root/atlas_checkpoint",
-        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "recordedAt": "2026-12-01T06:40:43.091054+00:00",
+        "scope": "Source-bound technical criteria; coordinator owns aggregate campaign and next candidate acceptance.",
+        "checkpoint": "#latestTechnicalCheckpoint",
         "notes": [
-          "Ten Core query cases passed inside the 13/14 core-host run; six query-data browser cases passed. Query-to-saved-explanation and distinct source destinations were observed in R1. Combined appbrowser gate still requires R2."
+          "C21 Core10 query cases and R2 browser6 query-data cases pass; C22 plan/explicit acceptance/result/save/reopen/lineage/source return pass. Model-provider fixtures do not claim a live provider evaluation."
         ],
-        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        "nextProductDelta": "R4source68db qualifies preload/first-visit retained mounting through budgetsPASS, types3/3 and visual7/7 including unsaved prompt SPA retention. No campaign completion is implied."
       }
     },
     {
@@ -145,7 +166,15 @@
       "formatChange": "atlas-ui/v1 additive immutable artifacts and revisioned collection indexes",
       "evidenceRefs": [
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
-        "../evidence/continuation-qualification.json"
+        "../evidence/continuation-qualification.json",
+        "../evidence/r2-qualification.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "../evidence/r4-budgets-review.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592507481",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
       ],
       "implementationCommits": [
         "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
@@ -176,15 +205,28 @@
       "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
       "scope": "Frontend integration; native storage adapter owned by atlas_native_finish in integration.json.",
       "validation": {
-        "round": "R1",
-        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
-        "status": "HISTORICAL_STORAGE_PROOF_RETAINED_R1_LIFECYCLE_PASS",
+        "historicalR1": {
+          "round": "R1",
+          "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+          "status": "HISTORICAL_STORAGE_PROOF_RETAINED_R1_LIFECYCLE_PASS",
+          "reviewer": "/root/atlas_checkpoint",
+          "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+          "notes": [
+            "Retain C12 immutable result/index/native-reader evidence; R1 passed saved-query conflict/reload/retry, linked rerun, export and source-return journeys. No new storage format was introduced by the continuation."
+          ],
+          "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        },
+        "round": "R2/C21/C22/R4",
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "TECHNICAL_PASS_DECLARED_PROFILE",
         "reviewer": "/root/atlas_checkpoint",
-        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "recordedAt": "2026-12-01T06:40:43.091054+00:00",
+        "scope": "Source-bound technical criteria; coordinator owns aggregate campaign and next candidate acceptance.",
+        "checkpoint": "#latestTechnicalCheckpoint",
         "notes": [
-          "Retain C12 immutable result/index/native-reader evidence; R1 passed saved-query conflict/reload/retry, linked rerun, export and source-return journeys. No new storage format was introduced by the continuation."
+          "C12 storage remains unchanged; R2 browser and C22 rename conflict, linked rerun, JSON export and explanatory-flow return qualify consumers. Historical result bytes are not relabeled as current."
         ],
-        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        "nextProductDelta": "R4source68db qualifies preload/first-visit retained mounting through budgetsPASS, types3/3 and visual7/7 including unsaved prompt SPA retention. No campaign completion is implied."
       }
     },
     {
@@ -245,7 +287,15 @@
       "formatChange": "atlas-ui/v1 additive immutable artifacts and revisioned collection indexes",
       "evidenceRefs": [
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
-        "../evidence/continuation-qualification.json"
+        "../evidence/continuation-qualification.json",
+        "../evidence/r2-qualification.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "../evidence/r4-budgets-review.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592507481",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
       ],
       "implementationCommits": [
         "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
@@ -275,15 +325,28 @@
       "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
       "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
       "validation": {
-        "round": "R1",
-        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
-        "status": "R1_FLOW_JOURNEY_AND_VISUAL_PASS",
+        "historicalR1": {
+          "round": "R1",
+          "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+          "status": "R1_FLOW_JOURNEY_AND_VISUAL_PASS",
+          "reviewer": "/root/atlas_checkpoint",
+          "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+          "notes": [
+            "Four real guides/16 native source bindings retain C17 acceptance. R1 passed flow pause/inspect/return, save and explanation source destinations. Both 390px themes received independent confirmation after the container-name fix."
+          ],
+          "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        },
+        "round": "R2/C21/C22/R4",
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "TECHNICAL_PASS_DECLARED_PROFILE",
         "reviewer": "/root/atlas_checkpoint",
-        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "recordedAt": "2026-12-01T06:40:43.091054+00:00",
+        "scope": "Source-bound technical criteria; coordinator owns aggregate campaign and next candidate acceptance.",
+        "checkpoint": "#latestTechnicalCheckpoint",
         "notes": [
-          "Four real guides/16 native source bindings retain C17 acceptance. R1 passed flow pause/inspect/return, save and explanation source destinations. Both 390px themes received independent confirmation after the container-name fix."
+          "C17 four real guides/16 source bindings remain unchanged; C22 flow step/inspect/return and saved explanation sources pass, including active perspective visibility."
         ],
-        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        "nextProductDelta": "R4source68db qualifies preload/first-visit retained mounting through budgetsPASS, types3/3 and visual7/7 including unsaved prompt SPA retention. No campaign completion is implied."
       }
     },
     {
@@ -343,7 +406,15 @@
       "formatChange": "atlas-ui/v1 additive immutable artifacts and revisioned collection indexes",
       "evidenceRefs": [
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
-        "../evidence/continuation-qualification.json"
+        "../evidence/continuation-qualification.json",
+        "../evidence/r2-qualification.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "../evidence/r4-budgets-review.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592507481",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
       ],
       "implementationCommits": [
         "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
@@ -374,15 +445,35 @@
       "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
       "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
       "validation": {
-        "round": "R1",
-        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
-        "status": "R1_TECHNICAL_PASS_HUMAN_FINDABILITY_EXTERNAL",
+        "historicalR1": {
+          "round": "R1",
+          "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+          "status": "R1_TECHNICAL_PASS_HUMAN_FINDABILITY_EXTERNAL",
+          "reviewer": "/root/atlas_checkpoint",
+          "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+          "notes": [
+            "Screen mapping and narrow action geometry passed the declared visual corpus. Exactly five formative human sessions remain external under AT2-UX-FIND; synthetic tests do not establish human finding success."
+          ],
+          "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES",
+          "externalGate": {
+            "id": "AT2-UX-FIND",
+            "status": "PENDING",
+            "participants": 5,
+            "protocol": "../UX-FIND.md",
+            "doesNotInvalidateTechnicalPass": true
+          }
+        },
+        "round": "R2/C21/C22/R4",
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "TECHNICAL_PASS_HUMAN_FINDABILITY_EXTERNAL",
         "reviewer": "/root/atlas_checkpoint",
-        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "recordedAt": "2026-12-01T06:40:43.091054+00:00",
+        "scope": "Source-bound technical criteria; coordinator owns aggregate campaign and next candidate acceptance.",
+        "checkpoint": "#latestTechnicalCheckpoint",
         "notes": [
-          "Screen mapping and narrow action geometry passed the declared visual corpus. Exactly five formative human sessions remain external under AT2-UX-FIND; synthetic tests do not establish human finding success."
+          "C22 screen source/mapping and narrow geometry pass. Exactly five existing UX-FIND sessions remain external; a screenshot is not human finding evidence."
         ],
-        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES",
+        "nextProductDelta": "R4source68db qualifies preload/first-visit retained mounting through budgetsPASS, types3/3 and visual7/7 including unsaved prompt SPA retention. No campaign completion is implied.",
         "externalGate": {
           "id": "AT2-UX-FIND",
           "status": "PENDING",
@@ -444,7 +535,15 @@
       "formatChange": "atlas-ui/v1 additive immutable artifacts and revisioned collection indexes",
       "evidenceRefs": [
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
-        "../evidence/continuation-qualification.json"
+        "../evidence/continuation-qualification.json",
+        "../evidence/r2-qualification.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "../evidence/r4-budgets-review.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592507481",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
       ],
       "implementationCommits": [
         "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
@@ -474,15 +573,28 @@
       "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
       "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
       "validation": {
-        "round": "R1",
-        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
-        "status": "R1_PROPOSAL_JOURNEY_AND_VISUAL_PASS",
+        "historicalR1": {
+          "round": "R1",
+          "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+          "status": "R1_PROPOSAL_JOURNEY_AND_VISUAL_PASS",
+          "reviewer": "/root/atlas_checkpoint",
+          "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+          "notes": [
+            "Acceptance/save/reopen and implementation comparison passed in the declared fixture; planned sources and observed implementation remain distinct. This visual receipt does not confer production authority."
+          ],
+          "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        },
+        "round": "R2/C21/C22/R4",
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "TECHNICAL_PASS_DECLARED_PROFILE",
         "reviewer": "/root/atlas_checkpoint",
-        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "recordedAt": "2026-12-01T06:40:43.091054+00:00",
+        "scope": "Source-bound technical criteria; coordinator owns aggregate campaign and next candidate acceptance.",
+        "checkpoint": "#latestTechnicalCheckpoint",
         "notes": [
-          "Acceptance/save/reopen and implementation comparison passed in the declared fixture; planned sources and observed implementation remain distinct. This visual receipt does not confer production authority."
+          "C22 proposal/source/review/save/reopen and explicit planned-vs-observed classifications pass. Accepted synthetic mappings do not confer production authority."
         ],
-        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        "nextProductDelta": "R4source68db qualifies preload/first-visit retained mounting through budgetsPASS, types3/3 and visual7/7 including unsaved prompt SPA retention. No campaign completion is implied."
       }
     },
     {
@@ -538,7 +650,15 @@
       "evidenceRefs": [
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583833594",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
-        "../evidence/continuation-qualification.json"
+        "../evidence/continuation-qualification.json",
+        "../evidence/r2-qualification.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "../evidence/r4-budgets-review.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592507481",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
       ],
       "implementationCommits": [
         "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
@@ -568,15 +688,28 @@
       "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
       "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
       "validation": {
-        "round": "R1",
-        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
-        "status": "R1_NATIVE_IMPACT_AND_CONSUMER_PASS",
+        "historicalR1": {
+          "round": "R1",
+          "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+          "status": "R1_NATIVE_IMPACT_AND_CONSUMER_PASS",
+          "reviewer": "/root/atlas_checkpoint",
+          "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+          "notes": [
+            "Native revision-local paths and impact closure are configured in the passed R1 suite; the dot reporter does not provide per-case receipts. Intention-linked comparison and source navigation passed in the consumer corpus."
+          ],
+          "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        },
+        "round": "R2/C21/C22/R4",
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "INITIAL_NATIVE_AND_CONSUMER_CRITERIA_PASS_LAYER_INTEGRATION_PENDING",
         "reviewer": "/root/atlas_checkpoint",
-        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "recordedAt": "2026-12-01T06:40:43.091054+00:00",
+        "scope": "Source-bound technical criteria; coordinator owns aggregate campaign and next candidate acceptance.",
+        "checkpoint": "#latestTechnicalCheckpoint",
         "notes": [
-          "Native revision-local paths and impact closure are configured in the passed R1 suite; the dot reporter does not provide per-case receipts. Intention-linked comparison and source navigation passed in the consumer corpus."
+          "R2 revision-specific native witnesses and C22 intention-linked comparison pass. Full PLAN §6 orientation/context correlation is not implemented by the impact report and remains separate product work."
         ],
-        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        "nextProductDelta": "R4source68db qualifies preload/first-visit retained mounting through budgetsPASS, types3/3 and visual7/7 including unsaved prompt SPA retention. No campaign completion is implied."
       }
     },
     {
@@ -654,7 +787,16 @@
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584007061",
         "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583928568",
         "../evidence/continuation-qualification.json",
-        "../MIGRATION.md"
+        "../MIGRATION.md",
+        "../evidence/r2-qualification.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587165797",
+        "../evidence/r4-budgets-review.json",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592507481",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549"
       ],
       "implementationCommits": [
         "bb1be13df59258a5c0d3ab73aa5ed70549365eb9"
@@ -685,15 +827,28 @@
       "stopCondition": "A consumed authority is unavailable or a proposed write would violate the fixed contract; record the affected output and continue independent work.",
       "resumeCondition": "The missing authoritative capability or evidence is available; revalidate only the affected output.",
       "validation": {
-        "round": "R1",
-        "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
-        "status": "R1_PREVIOUS_INTERFACE_PROOF_PASS_CLOSEOUT_PENDING",
+        "historicalR1": {
+          "round": "R1",
+          "source": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+          "status": "R1_PREVIOUS_INTERFACE_PROOF_PASS_CLOSEOUT_PENDING",
+          "reviewer": "/root/atlas_checkpoint",
+          "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+          "notes": [
+            "R1 ran the actual previous UI after one native authored fact write and preserved IDs/data/CAS with one draft and one emit. Remove only the covered duplicate renderer; keep shared writers/readers. Future recurring legacy-URL tests must be named as redirects, while the R1 rollback receipt remains source-bound. Positive Own publication correction and the routing delta await R2."
+          ],
+          "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        },
+        "round": "R2/C21/C22/R4",
+        "source": "68db7c608257eb729f5e8d29a776049b50337115",
+        "status": "TECHNICAL_MIGRATION_PASS_DECLARED_FORMATS",
         "reviewer": "/root/atlas_checkpoint",
-        "scope": "Evidence reconciliation; full product completion remains with the coordinator.",
+        "recordedAt": "2026-12-01T06:40:43.091054+00:00",
+        "scope": "Source-bound technical criteria; coordinator owns aggregate campaign and next candidate acceptance.",
+        "checkpoint": "#latestTechnicalCheckpoint",
         "notes": [
-          "R1 ran the actual previous UI after one native authored fact write and preserved IDs/data/CAS with one draft and one emit. Remove only the covered duplicate renderer; keep shared writers/readers. Future recurring legacy-URL tests must be named as redirects, while the R1 rollback receipt remains source-bound. Positive Own publication correction and the routing delta await R2."
+          "R1 actual previous renderer proof remains immutable. R2 native write→legacy URL→V2, IDs/content/CAS/history and19route/state cases pass; C21 positive native Own publication closes the later host-port defect. No second legacy renderer is retained."
         ],
-        "finalCandidateQualification": "PENDING_AFFECTED_R2_GATES"
+        "nextProductDelta": "R4source68db qualifies preload/first-visit retained mounting through budgetsPASS, types3/3 and visual7/7 including unsaved prompt SPA retention. No campaign completion is implied."
       }
     }
   ],
@@ -738,6 +893,73 @@
     },
     "scopeRule": "Evidence is bound to its tested commit; later concurrent commits or the separate whole-checkout benchmark do not inherit R1 PASS.",
     "laneEvidence": "integration.json#r1Checkpoint",
-    "nativeCaseGranularity": "Native case coverage is inferred from the included, unskipped source under the passed suite glob; the dot reporter does not emit individual named receipts."
+    "nativeCaseGranularity": "Native case coverage is inferred from the included, unskipped source under the passed suite glob; the dot reporter does not emit individual named receipts.",
+    "historical": true
+  },
+  "latestTechnicalCheckpoint": {
+    "recordedAt": "2026-12-01T06:51:56.922765+00:00",
+    "reviewer": "/root/atlas_checkpoint",
+    "R2": {
+      "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "evidence": "../evidence/r2-qualification.json",
+      "native": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
+      "boundary": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
+      "appbrowser": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+      "route": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
+      "migration": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587165797"
+    },
+    "C21": {
+      "source": "c2dd4067ced88149ef344109ecf0d5c0af297f99",
+      "coreRunId": 46587764063,
+      "coreSnapshot": "464f125d1184fdd93456737b7e8e566301687874",
+      "coreResult": "14/14 PASS, 147 assertions",
+      "typesRunId": 46588172675,
+      "typesResult": "3/3 PASS",
+      "reuseAtF6": "Core production/test bytes unchanged; current source delta was the capture selector."
+    },
+    "C22": {
+      "source": "f6d98e09b589113ab4534feba07a364849d4637f",
+      "visualRunId": 46588667026,
+      "visualSnapshot": "4118a758e8e9b0c0656d5f5ab30e886f4f948823",
+      "result": "7/7 PASS; 209 PNG hashes and 101 navigation states checked; 16 focused final PNGs independently reviewed.",
+      "console": "Zero unexpected errors; one expected synthetic rename-conflict console event remains in the 1440/light manifest."
+    },
+    "performance": {
+      "R1": "../evidence/r1-budgets-review.json",
+      "R2": "../evidence/r2-budgets-review.json",
+      "R3": "../evidence/r3-budgets-review.json",
+      "current": "R4 declared Paint profile PASS on68db; R3 initial failure preserved. Whole-checkout is separate.",
+      "R4": "../evidence/r4-budgets-review.json"
+    },
+    "wholeCheckout": {
+      "status": "INCOMPLETE",
+      "runs": [
+        46587172624,
+        46588673535
+      ],
+      "reason": "Runner shutdown/SIGTERM143 during first repeat, no artifacts; neither performance failure nor PASS inferred."
+    },
+    "external": {
+      "gate": "AT2-UX-FIND",
+      "status": "PENDING_FIVE_HUMAN_SESSIONS",
+      "protocol": "../UX-FIND.md",
+      "doesNotInvalidateTechnicalEvidence": true
+    },
+    "scope": "Source-bound technical reconciliation through R4. R4 qualifies the declared Paint profile and affected types/browser automation; no global campaign completion, whole-checkout measurement or missing impact-layer support is claimed.",
+    "R4": {
+      "source": "68db7c608257eb729f5e8d29a776049b50337115",
+      "sourceTree": "fb9400ac898a198567f1bf801a360b117b19649f",
+      "budgetRunId": 46592513662,
+      "budgetSnapshot": "54d9695a513b21fc0c71e7672e3c98e4b722a934",
+      "budgetEvidence": "../evidence/r4-budgets-review.json",
+      "budgetResult": "PASS declared133-source Paint profile:1750.129/85.475/43.207ms; all100 samples preserved. Hardware differs; no exclusive causal attribution.",
+      "typesRunId": 46592507481,
+      "typesSnapshot": "044cb135d0a4e72e0d3adbadf28e54cde2a9ac85",
+      "typesResult": "3/3 PASS",
+      "visualRunId": 46592518549,
+      "visualSnapshot": "f28af03c7d05914a7e7dd5777861cb7adbf2418f",
+      "visualResult": "7/7 PASS, all6 synthetic variants complete the SPA return of an unsaved prompt. Focused final PNG review is recorded separately by the UI reviewer.",
+      "effectScope": "Preload and first-visit retained mounting; method, thresholds and corpus profile unchanged."
+    }
   }
 }

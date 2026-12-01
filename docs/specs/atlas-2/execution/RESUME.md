@@ -2,46 +2,67 @@
 
 ## Estado da retomada
 
-Atualizado em **01/12/2026, 02:50 America/Sao_Paulo**. A autorização explícita do usuário
-("autorizo sim") foi aplicada: o candidato foi publicado na [PR #1784](https://github.com/gustavomhss/hugr-orchestra/pull/1784),
-branch `atlas-foundation`, como `bb1be13df59258a5c0d3ab73aa5ed70549365eb9`.
-A árvore remota corresponde integralmente ao candidato local revisado.
-C17 e C18 foram preservados; a atualização concorrente C19 `f0f3f28b` será
-conciliada antes da próxima publicação, sem sobrescrever trabalho remoto.
+A autorização explícita do usuário (**“autorizo sim”**) foi aplicada. As correções
+foram publicadas na [PR #1784](https://github.com/gustavomhss/hugr-orchestra/pull/1784)
+em `atlas-foundation`, preservando os avanços concorrentes. A fonte R4 qualificada
+é `68db7c608257eb729f5e8d29a776049b50337115` (árvore
+`fb9400ac898a198567f1bf801a360b117b19649f`). O ajuste posterior de visibilidade e
+retorno de foco dos painéis `b0ae1b5407ef88c2fa731863d38321867bccbbe6` também foi
+conciliado; requer qualificação própria junto da integração histórica abaixo.
 
-As **nove verificações Linux R1 terminaram: sete PASS e duas FAIL**. O recibo
-[r1-qualification.json](evidence/r1-qualification.json) conserva cada fonte,
-snapshot, request, resultado e limite; nenhum FAIL foi relabelado como PASS.
+### Comportamento concluído e evidência
 
-| Verificação | Resultado da revisão publicada R1 |
-| --- | --- |
-| Atlas nativo | 4.582 testes aprovados; typecheck e 13 guards aprovados |
-| Fronteira gerada e clients | Produtores oficiais determinísticos; hashes conferidos |
-| Schema e decisões da UI | Precondição do hash revisado aprovada; cinco cenários de decisão da UI aprovados |
-| Visual | 7/7: leitura nativa e 1440/1024/390 px em claro/escuro; 56 PNGs revisados |
-| Migração | Escrita real UI2 → leitura na UI anterior → UI2, sem perda de identidade ou duplicação |
-| Desempenho no corpus declarado | p95: mapa inicial 1.449,363 ms; seleção 33,545 ms; escopo em cache 37,760 ms |
-| Core host | 13/14; publicação Own recusou pacote com auxiliar anunciado mas ausente |
-| Appbrowser | 16/17; único FAIL no gate integrado de tipos por callback de teste Core sem Promise |
+| Verificação               | Resultado e alcance                                                                                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Atlas nativo              | R2: **4.583 testes PASS**, 595 arquivos, tipos e 13 guards; 17 skips e 3 todos mantidos.                                                                                        |
+| Fronteira gerada e Client | Produtores oficiais determinísticos; gerações e hashes conferidos nas respectivas fontes.                                                                                       |
+| Own e host                | C21: **14/14 PASS, 147 assertions**. Fechamento nativo dos auxiliares, persistência estável da prévia, gravação/releitura, admissão em Session e retry sem duplicação.          |
+| Rotas e contexto          | R2: **19/19 PASS**. Links antigos e `experience=1` abrem a interface2 preservando IDs, filtros, histórico e alvo.                                                               |
+| Migração                  | R1 contém a prova real de escrita UI2 → leitura na UI anterior → UI2. R2 prova a compatibilidade de URLs após retirar o renderer anterior; não reexecuta UI1.                   |
+| Tipos R4                  | **3/3 PASS**: App/Lean, Schema/Core/App/SessionUI/UI e E2E.                                                                                                                     |
+| Visual R4                 | **7/7 PASS**, 209 hashes de PNG conferidos e 13 imagens inspecionadas nesta rodada. As seis variantes preservam pergunta não salva após navegação SPA e retorno pelo histórico. |
+| Desempenho R4             | **100 amostras aprovadas**: p95 de 1.750,129 ms na abertura, 85,475 ms na seleção e 43,207 ms no escopo em cache; limites 2.000/100/500 ms.                                     |
 
-A correção Own inclui o fechamento real dos auxiliares anunciados, preservando
-o verificador e a identidade nativa; o callback Core está corrigido. Esses
-deltas ainda exigem R2. A prova de migração aprovada permite encerrar a seleção
-da UI antiga prevista em PLAN §17: links antigos terão destino V2, preservando
-IDs e contexto, e os formulários e leitores compartilhados continuam como
-portas autoritativas. O novo teste de URL antiga não será apresentado como
-uma nova execução da UI anterior; essa prova permanece ligada ao R1.
+A interface passa a carregar em paralelo com o par nativo snapshot/review; esse
+par continua publicado junto. As sete áreas ocultas são montadas na primeira
+visita e mantêm seu estado depois. A validação usa o bundle de produção no
+GitHub Actions/Linux. Nenhum teste foi executado localmente.
 
-Os tempos foram recalculados sobre **100 amostras** em **133 arquivos reais de
-fontes Atlas**, com 159 objetos/994 relações e proveniência conferida. Medem
-Renderer Paint após prontidão semântica no perfil declarado. O experimento
-separado sobre o checkout inteiro não recebe certificação a partir desse
-recibo. A revisão visual é técnica; não substitui participantes humanos.
+O desempenho é relativo ao corpus declarado de **133 fontes reais, 159 objetos e
+991 relações**, Chromium 147, 1440×900, tema claro e movimento reduzido. A máquina R4 usa
+Xeon Platinum 8573C; R2 e R3 usaram outras CPUs. A melhora não é atribuída
+exclusivamente à otimização. R3 continua uma **falha histórica real**, com
+p95 inicial de **2.114,093 ms**; nenhuma amostra foi excluída e nenhum limite
+mudou. R4 não reteve trace de rede em PASS, portanto não se afirma o horário
+observado do request antecipado. O recibo conserva marcas e Paints verificáveis.
 
-O protocolo [UX-FIND](UX-FIND.md) continua com **zero sessões humanas**.
-O contrato AT2-R1, os aceites anteriores de BASE e as metas não mudaram.
-A campanha não está declarada encerrada e esta publicação não fez merge nem
-deploy de produção.
+### Trabalho em curso e aceite
+
+A [auditoria de critérios](evidence/criteria-audit-r4.json) relaciona sete gates
+e as doze jornadas às suas fontes. Os gates técnicos G01–G04, UX-TARGET e
+MIG-WRITE têm suporte no perfil declarado; isso não encerra a campanha.
+
+- **Impacto histórico:** integrar a orientação afetada e as sessões que receberam
+  versões relevantes, previstas em PLAN §6/§19. A leitura usará pacotes de cada
+  revisão e bytes capturados de recibos, sem reconstruir o passado a partir do
+  HEAD atual. Comparações antigas permanecem legíveis e não ganham um histórico
+  vazio fabricado. A integração nova ainda não está qualificada.
+- **Checkout completo:** R2 e C22 sofreram shutdown do runner/SIGTERM/143 sem
+  artefatos. A causa raiz não foi estabelecida; essas tentativas não fornecem
+  p95, preservação do store ou confirmação de C05. R4 está executando o mesmo
+  protocolo com marcos de preparação/indexação/auditoria para localizar qualquer
+  interrupção. Não recebe certificação a partir do corpus menor.
+- **UX-FIND:** continuam **zero sessões humanas**. Permanecem exatamente as cinco
+  pessoas e duas tarefas previstas no contrato, com ao menos 4/5 sucessos por
+  tarefa em até 240 s sem orientação. A preparação técnica de C05/corpus não é
+  substituída por sucesso automatizado.
+
+Os registros [R1](evidence/r1-qualification.json),[R2](evidence/r2-qualification.json),
+[R3](evidence/r3-qualification.json) e [R4](evidence/r4-qualification.json) preservam
+cada source/snapshot/request, falha, correção e limite. O console de conflito
+intencional é identificado como esperado; “zero erros” refere-se apenas aos
+inesperados. O contrato **AT2-R1**, os aceites da BASE e suas metas permanecem
+inalterados. A PR continua draft, sem merge ou deploy de produção.
 
 ## Histórico recuperado
 
