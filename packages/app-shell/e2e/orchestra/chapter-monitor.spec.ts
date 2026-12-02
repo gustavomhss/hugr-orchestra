@@ -97,6 +97,25 @@ test("Monitor keeps its categories and manual readings visible in a compact wind
   expect(diskReads).toBe(0)
   await measureWorktree.click()
   await expect(monitor.getByText("Partial · Observed bytes 320 B · Entries 15")).toBeVisible()
+  await expect(monitor.getByText("No complete reading", { exact: true })).toBeVisible()
   expect(diskReads).toBe(1)
   await page.screenshot({ path: test.info().outputPath("monitor-worktrees.png") })
+  const registration = monitor.getByText("Registration and use check", { exact: true })
+  await registration.click()
+  await expect(monitor.getByText(worktree.projectID, { exact: true })).toBeVisible()
+  await expect(monitor.getByRole("button", { name: "Read use proof" })).toBeVisible()
+  await expect(monitor.getByRole("rowheader", { name: worktree.directory, exact: true })).toBeVisible()
+  await registration.click()
+
+  const failure = Promise.withResolvers<void>()
+  await page.route(/\/api\/activity\/worktrees\/registered-1\/read$/, async (route) => {
+    await failure.promise
+    await route.fulfill({ status: 503, headers: replyHeaders })
+  })
+  const retry = page.waitForRequest((request) => request.method() === "POST" && request.url().endsWith("/registered-1/read"))
+  await measureWorktree.click()
+  await retry
+  await monitor.getByRole("searchbox", { name: "Filter Worktrees" }).fill("no matching checkout")
+  failure.resolve()
+  await expect(monitor.getByRole("alert").filter({ hasText: "The disk reading failed" })).toBeVisible()
 })

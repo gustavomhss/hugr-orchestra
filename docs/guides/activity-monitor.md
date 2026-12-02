@@ -16,8 +16,8 @@ error beside that row and can be retried. A partial read shows the observed byte
 
 **Logical** shows only the last complete logical-path byte reading, with source
 `node.fs.lstat`. **Age** compares server timestamps and then advances with the
-client's monotonic clock. Before a complete reading, value and age are **unread**;
-a successfully measured empty directory can show zero. Expand the attempt details
+client's monotonic clock. A first partial read shows **No complete reading** beside its observed bytes and entry count.
+A successfully measured empty directory can show zero. Expand the attempt details
 for observed bytes, entry count, separate attempt age and unread scopes. A partial
 retry retains the earlier complete value and its original timestamp. The limits
 and gap semantics are the same as Cache, Temporary and Logs below.
