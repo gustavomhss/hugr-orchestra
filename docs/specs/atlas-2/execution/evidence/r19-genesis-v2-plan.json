@@ -4,7 +4,7 @@
   "kind": "atlas-v2-genesis-consumer-repair",
   "createdAt": "2026-12-01T23:42:03.901Z",
   "baseline": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
-  "status": "PREPARED_NOT_DISPATCHED",
+  "status": "UI_FUNCTIONAL_PASS_TYPES_FAIL_VISUAL_MOBILE_INCOMPLETE",
   "qualification": "NOT_CERTIFIED",
   "finding": {
     "condition": "Project snapshot/catalog is present and atlas.genesisKnowledge returns knowledge.",
@@ -44,9 +44,28 @@
   },
   "validation": {
     "staticReview": "PASS_STATIC_ONLY",
-    "types": "NOT_DISPATCHED",
-    "positiveBrowserCase": "NOT_DISPATCHED",
-    "visualCaptureReview": "PENDING",
+    "types": {
+      "status": "FAIL",
+      "runId": 46774070990,
+      "receipt": "r19-types-review.json",
+      "pass": 0,
+      "fail": 3
+    },
+    "positiveBrowserCase": {
+      "status": "PASS",
+      "runId": 46774081031,
+      "snapshot": "f041f96eb662dc19407b70c5131ba7806b173562",
+      "passed": 2,
+      "failed": 0,
+      "retries": 0,
+      "receipt": "r19-ui-review.json"
+    },
+    "visualCaptureReview": {
+      "desktop1440": "PASS_EXPANDED_BODY_AND_REVIEW",
+      "mobile390": "INCOMPLETE_CAPTURE_CLIPPED_BY_SCROLL_ANCESTOR",
+      "productFailureEstablished": false,
+      "followup": "Use real scrolling and viewport captures; assert content is actually in the viewport, with no styling changes."
+    },
     "execution": "GitHub Actions only; no local tests or typechecks.",
     "plannedAssertions": [
       "Default v2 project catalog plus Genesis knowledge.",
@@ -71,7 +90,7 @@
     "round": "R18",
     "source": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
     "runId": 46771710215,
-    "status": "IN_PROGRESS",
+    "status": "DIAGNOSTIC_PASS_3_REPEATS_CLEANUP_VERIFIED",
     "rule": "Keep R18 results bound to its source. The ordinary benchmark must use the final UI candidate and still performs its own native preparation."
   },
   "changes": [
@@ -80,5 +99,7 @@
     "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.fixture.ts",
     "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
     "docs/guides/atlas-exploration.md"
-  ]
+  ],
+  "source": "a4bbee38ee9fea785b22738d65672bf136e91aba",
+  "sourceTree": "8b1589081dd8db46246522681346e9baa765bda7"
 }

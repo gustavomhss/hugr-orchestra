@@ -38,7 +38,12 @@ const genesis = Schema.decodeUnknownSync(AtlasGenesisKnowledge)({
 })
 const hash = (value: string | Buffer) => createHash("sha256").update(value).digest("hex")
 
-test.use({ viewport: { width: 1440, height: 900 }, locale: "pt-BR", colorScheme: "light", reducedMotion: "reduce" })
+test.use({
+  viewport: { width: 1440, height: 900 },
+  locale: "pt-BR",
+  colorScheme: "light",
+  contextOptions: { reducedMotion: "reduce" },
+})
 
 test("Atlas 2 reads approved Genesis documents beside an indexed project @production-channel", async ({
   page,
@@ -50,7 +55,7 @@ test("Atlas 2 reads approved Genesis documents beside an indexed project @produc
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   const fixture = await setupSyntheticAtlas(page, "light", { genesis })
-  const captures: { viewport: number; file: string; sha256: string; url: string }[] = []
+  const captures: { viewport: number; file: string; sha256: string; url: string; scrollTop: number }[] = []
   try {
     // No experience override: the default workspace must expose the operational entry.
     await page.goto(new URL(atlasHref("explore", "", { scope: SYNTHETIC.scope }), baseURL).href)
@@ -105,14 +110,20 @@ test("Atlas 2 reads approved Genesis documents beside an indexed project @produc
     // Two views of this same expanded state, for human review; these are not golden images.
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 })
-      await expect(reading.getByText(approved.text, { exact: true })).toBeVisible()
-      await expect(reading.getByText(approved.reviews[0].provenance, { exact: true })).toBeVisible()
+      const body = reading.getByText(approved.text, { exact: true })
+      const review = reading.getByText(approved.reviews[0].provenance, { exact: true })
+      await body.scrollIntoViewIfNeeded()
+      await expect(body).toBeInViewport({ ratio: 1 })
+      await expect(review).toBeInViewport({ ratio: 1 })
       await expect.poll(() => collection.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
       const file = `atlas-v2-genesis-expanded-${width}.png`
       const path = testInfo.outputPath(file)
-      const image = await collection.screenshot({ path, animations: "disabled" })
+      // A collection taller than the scrolling main is clipped by an element screenshot.
+      // Keep the user's real scroll position and capture the viewport containing body and review.
+      const scrollTop = await atlas.locator("main.atw-main").evaluate((element) => element.scrollTop)
+      const image = await page.screenshot({ path, animations: "disabled" })
       await testInfo.attach(file, { path, contentType: "image/png" })
-      captures.push({ viewport: width, file, sha256: hash(image), url: page.url() })
+      captures.push({ viewport: width, file, sha256: hash(image), url: page.url(), scrollTop })
     }
 
     await page.setViewportSize({ width: 1440, height: 900 })

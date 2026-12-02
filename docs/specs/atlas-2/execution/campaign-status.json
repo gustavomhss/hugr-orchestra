@@ -23,7 +23,7 @@
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
   "criteriaAudit": "evidence/criteria-audit-r12.json",
-  "currentPublishedCandidate": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+  "currentPublishedCandidate": "a4bbee38ee9fea785b22738d65672bf136e91aba",
   "remainingWork": [
     {
       "kind": "experiment",
@@ -142,11 +142,11 @@
         "providerTerminalEvidence": "evidence/r12-debug-archive-recovery.json",
         "postCompletionArchiveReview": "evidence/r12-debug-postcompletion-archive-review.json"
       },
-      "nextAction": "Complete the same native diagnostic under 75% old space. Preserve source-bound R18 results while qualifying the separately demonstrated Genesis v2 consumer repair.",
-      "actionableBlock": "R18_NATIVE_IN_PROGRESS",
+      "nextAction": "After R20 types and UI review, dispatch the unchanged ordinary benchmark on the final candidate; R18 diagnosis is not a benchmark.",
+      "actionableBlock": "ORDINARY_BENCHMARK_PENDING_FINAL_UI_TYPES",
       "nextDiagnostic": {
         "round": "R18",
-        "status": "IN_PROGRESS",
+        "status": "PASS",
         "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
         "plan": "evidence/r18-node-heap-candidate.json",
         "previousResult": "evidence/r17-node-heap-candidate.json",
@@ -217,9 +217,12 @@
           "checkoutEvidenceLine": "2026-12-01T23:34:38.0074161Z 6c090c52e73d34c97f3622667d27c8780698bf1d"
         },
         "runId": 46771710215,
-        "conclusion": null,
+        "conclusion": "success",
         "snapshot": "5574749d3a531ee95e6980444784eac8684ea456",
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771710215"
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771710215",
+        "independentReview": "evidence/r18-native-independent-review.json",
+        "completedRepeats": 3,
+        "cleanupVerified": true
       }
     },
     {
@@ -257,20 +260,25 @@
     {
       "kind": "fix",
       "item": "Genesis documents and read states in the default v2 Operations/Discovery surface",
-      "status": "IMPLEMENTED_STATIC_PASS_ACTIONS_PENDING",
+      "status": "R19_FUNCTIONAL_PASS_TYPES_FAIL_VISUAL_MOBILE_INCOMPLETE",
       "plan": "evidence/r19-genesis-v2-plan.json",
       "findingSource": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
       "priorProofScopesUnchanged": true,
-      "newContractGateAdded": false
+      "newContractGateAdded": false,
+      "source": "a4bbee38ee9fea785b22738d65672bf136e91aba",
+      "typesReceipt": "evidence/r19-types-review.json",
+      "uiReceipt": "evidence/r19-ui-review.json",
+      "nextAction": "Qualify the R20 test-only correction and inspect real viewport captures.",
+      "followupPlan": "evidence/r20-genesis-ci-correction.json"
     }
   ],
-  "candidateKind": "Published R18 TypeScript 75% old-space candidate; native qualification pending.",
-  "currentSourceTree": "4f3f7b766618752a74c6ca56eea7cc0fda36278e",
-  "technicalProfileStatus": "R18_NATIVE_IN_PROGRESS",
+  "candidateKind": "Published Genesis v2 consumer restoration with test corrections prepared; native R18 receipt review pending.",
+  "currentSourceTree": "8b1589081dd8db46246522681346e9baa765bda7",
+  "technicalProfileStatus": "R18_NATIVE_DIAGNOSTIC_PASS_ORDINARY_BENCHMARK_PENDING",
   "currentQualification": "evidence/r17-node-heap-candidate.json",
   "completedWork": [
     {
-      "item": "PLAN §6/§19 four-layer historical impact",
+      "item": "PLAN \u00a76/\u00a719 four-layer historical impact",
       "status": "IMPLEMENTED_WITH_SOURCE_BOUND_NATIVE_CORE_SCHEMA_CLIENT_AND_TYPE_PROOFS",
       "evidence": "evidence/r5-historical-impact-contract-review.json"
     },
@@ -338,9 +346,9 @@
       "filteredOut": 2
     }
   ],
-  "technicalProfileScope": "R16 establishes Node heap exhaustion for its own run and preserves the store after failure. R17 changes the TypeScript old-space policy and requires its own types/native qualification. Prior scopes and failure causes retain their original source-bound meaning.",
-  "updatedAt": "2026-12-01T23:53:24.861888+00:00",
-  "currentCandidateStatus": "R18_TYPES_PASS_NATIVE_IN_PROGRESS",
-  "latestDiagnostic": "evidence/r17-node-heap-candidate.json",
+  "technicalProfileScope": "R18 completed 3 native index/read/cleanup repeats with 8723 indexed documents and 20912 catalog objects. This supplies diagnostic readiness only and zero benchmark samples. The project knowledge projection remains missing, so C05 is not verifiable. R19 two UI cases passed; R20 corrects the test type declaration and mobile capture before final qualification.",
+  "updatedAt": "2026-12-02T00:04:40.223973+00:00",
+  "currentCandidateStatus": "R19_UI_FUNCTIONAL_PASS_TYPES_FAIL_VISUAL_MOBILE_INCOMPLETE_R20_PREPARED",
+  "latestDiagnostic": "evidence/r18-node-heap-candidate.json",
   "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b"
 }

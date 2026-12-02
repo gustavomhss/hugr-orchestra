@@ -107,10 +107,17 @@ correspondente no guia. É um novo candidato após a segunda confirmação de he
 esgotado no Node; não garante reserva de RAM, limite de RSS ou conclusão.
 Fonte publicada `8d6f586bed4acb21a9f7abda479cfa8742dcdc16`. Os três programas
 de tipos passaram no [run 46771051234](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771051234),
-snapshot `6c090c52e73d34c97f3622667d27c8780698bf1d`. O diagnóstico está em
-execução no [run 46771710215](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771710215),
-snapshot `5574749d3a531ee95e6980444784eac8684ea456`. O resultado continua pendente;
-o diagnóstico não produz amostras de desempenho. [Plano R18](evidence/r18-node-heap-candidate.json).
+snapshot `6c090c52e73d34c97f3622667d27c8780698bf1d`. O diagnóstico terminou
+**3 PASS / 0 FAIL**, sem retry, no [run 46771710215](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771710215),
+snapshot `5574749d3a531ee95e6980444784eac8684ea456`. As três repetições concluíram
+a indexação de **8.723 documentos**, leitura de **20.912 objetos e 69.340 relações**
+e limpeza, com os três controles de preservação aprovados. Índice e manifesto
+coincidem entre as repetições. Os processos da fixture terminaram com exit 0,
+sem sinal nem corte de stdio; os hashes dos três logs originais conferem com a fonte.
+O diagnóstico continua **DIAGNOSTIC_ONLY_NOT_CERTIFIED** e produz zero amostras
+de desempenho. A cobertura nativa permanece parcial e a projeção de conhecimento
+do projeto está ausente: C05 continua **NOT_VERIFIABLE**, apesar de o objeto estar
+presente e indexado. [Resultado e recibos R18](evidence/r18-node-heap-candidate.json).
 
 **R19** corrige uma regressão demonstrada no consumidor v2: com snapshot e
 catálogo presentes, a resource Genesis era carregada, mas seus documentos e
@@ -122,9 +129,21 @@ A correção compõe o leitor existente em **Operações → Descoberta**, com b
 própria, origem completa, loading, indisponibilidade e retry. Os fatos do projeto
 continuam separados. Dois casos de navegador cobrem leitura/busca/corpo/review
 e troca de geração/falha/recuperação, com PNGs de 1440 e 390 px para revisão.
-Revisão independente **PASS_STATIC_ONLY**; CI e revisão visual ainda pendentes.
-Não modifica BASE, contrato, C05, APIs, stores ou benchmark.
-[Plano R19](evidence/r19-genesis-v2-plan.json).
+A fonte publicada é `a4bbee38ee9fea785b22738d65672bf136e91aba`. Os dois casos
+de interface passaram, sem retry, no [run 46774081031](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46774081031).
+A imagem de 1440 mostra corpo e parecer legíveis; a de 390 ficou cortada pelo
+contêiner rolável e não comprova o conteúdo inteiro. Não foi demonstrada falha
+funcional nessa captura. Os três wrappers de tipos falharam com o mesmo
+TS2353 em `test.use.reducedMotion`, no [run 46774070990](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46774070990).
+A falha e as imagens originais permanecem registradas. Não modifica BASE,
+contrato, C05, APIs, stores ou benchmark. [Resultado R19](evidence/r19-genesis-v2-plan.json).
+
+**R20** prepara uma correção somente no spec: usa
+`contextOptions.reducedMotion`, conforme o padrão da migração existente, e
+captura o viewport após rolagem real, exigindo o corpo e parecer dentro da área
+visível. O produto Genesis e o Core permanecem iguais. Tipos, os dois casos e
+a inspeção dos novos PNGs precisam passar antes da qualificação deste recorte.
+[Plano R20](evidence/r20-genesis-ci-correction.json).
 
 ### Fontes localizadas no GitHub e no Mac
 
