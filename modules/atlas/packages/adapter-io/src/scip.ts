@@ -36,6 +36,10 @@ export interface IndexerPlan {
  * `assembleHandler` (wire.ts) each independently decode the SAME 17MB dump 2-3 times for ONE command
  * (measured ~450-500ms per decode on this repo's dump) — 4-6 decodes of one process input.
  *
+ * Keep only a weak reference to each raw index: creation/dereference keeps it alive for the current
+ * JavaScript job, so synchronous composition readers still share one decode. The memo must not retain
+ * the full protobuf graph between native operations. A collected target is a miss and is decoded again.
+ *
  * KEYED ON PATH + mtime + size, NOT path alone. `statSync` runs on EVERY call (one cheap syscall, no read);
  * a changed mtime OR size busts the entry and forces a fresh decode, so a dump mutated mid-process — e.g. a
  * concurrent build racing a long-running command — takes a fresh decode in every case the key can see.
@@ -44,16 +48,11 @@ export interface IndexerPlan {
  *
  * WHAT THE KEY CANNOT SEE, stated rather than left for someone to discover the hard way: (mtime, size) is a
  * PROXY for content, not content itself. A rewrite that lands on the SAME mtime tick AND the same byte length
- * serves the OLD decode. REPRODUCED in cold review by forcing the collision with `utimesSync` plus an
- * equal-length rewrite — not a thought experiment. It is not reachable today, for a reason that is about the
- * CALLERS and not about this key: `composeRuntime` runs exactly once per process (the CLI is one-shot; the
- * MCP server builds its handler at startup), so nothing re-reads a dump it has already decoded. It also does
- * not arise naturally on APFS, whose `mtimeMs` carries sub-millisecond precision. Both of those are
- * circumstances, not guarantees — a coarse-mtime filesystem (some NFS/container layers), or a future
- * watch-and-rebuild-without-restart caller, removes them. Whoever adds a mid-process re-read owns this: hash
- * the bytes, or drop the memo for that path first. This repo has the scar already — task #211, a rev-index
- * cache that returned WRONG subtreeHashes after ~24 builds in one process, always in the false-DRIFTED
- * direction.
+ * can serve the OLD decode while its weak target is live. REPRODUCED in cold review with `utimesSync` plus
+ * an equal-length rewrite. This memo is only a composition optimization, never content authority: native
+ * snapshot reads independently capture current bytes in `surface/read-source.ts` and decode them in
+ * `surface/read-catalog-index.ts`. Keep that path separate; a reader requiring byte identity must not
+ * substitute this stat-keyed memo for fresh reads.
  *
  * A THROW (missing file / non-regular-file / corrupt protobuf) is NEVER cached — only a successful decode is
  * stored, so a transient failure (e.g. a dump mid-write) does not poison a later, valid read at a new stat.
@@ -87,7 +86,7 @@ export interface IndexerPlan {
  */
 const scipRawMemo = new Map<
   string,
-  { readonly mtimeMs: number; readonly size: number; readonly raw: ReturnType<typeof deserializeSCIP> }
+  { readonly mtimeMs: number; readonly size: number; readonly raw: WeakRef<ReturnType<typeof deserializeSCIP>> }
 >()
 
 /** Module-private: `escape/target-escapes.ts` rides the SAME memo through `decodeScipDumps` below, and every
@@ -102,10 +101,11 @@ function decodeScipCached(scipPath: string): ReturnType<typeof deserializeSCIP> 
   }
   const cached = scipRawMemo.get(scipPath)
   if (cached !== undefined && cached.mtimeMs === stat.mtimeMs && cached.size === stat.size) {
-    return cached.raw
+    const raw = cached.raw.deref()
+    if (raw !== undefined) return raw
   }
   const raw = deserializeSCIP(readFileSync(scipPath))
-  scipRawMemo.set(scipPath, { mtimeMs: stat.mtimeMs, size: stat.size, raw })
+  scipRawMemo.set(scipPath, { mtimeMs: stat.mtimeMs, size: stat.size, raw: new WeakRef(raw) })
   return raw
 }
 
