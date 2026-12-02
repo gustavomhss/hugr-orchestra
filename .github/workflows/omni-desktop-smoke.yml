@@ -38,6 +38,8 @@ jobs:
   guest-omni:
     if: ${{ !inputs.activity_monitor_only && !inputs.activity_monitor_demo }}
     uses: ./.github/workflows/omni-artifacts.yml
+    with:
+      windows_bundle_only: ${{ inputs.windows_activity_monitor }}
 
   guest-tree-sitter:
     if: ${{ !inputs.activity_monitor_only && !inputs.activity_monitor_demo }}
@@ -215,7 +217,8 @@ jobs:
         env:
           WINDOWS_MONITOR_BASE: 1129908b52eb5e2e7cbab6596f00ea774d51408d
         run: |
-          test "$(git rev-parse HEAD^)" = "$WINDOWS_MONITOR_BASE"
+          git merge-base --is-ancestor "$WINDOWS_MONITOR_BASE" HEAD
+          git diff --exit-code "$WINDOWS_MONITOR_BASE" HEAD -- apps/desktop/src apps/cli packages modules native tooling
           unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
           bun test/omni-smoke/windows-monitor.ts
 

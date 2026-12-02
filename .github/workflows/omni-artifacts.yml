@@ -8,6 +8,10 @@ name: omni-artifacts
 on:
   workflow_call:
     inputs:
+      windows_bundle_only:
+        description: Build only the three native pairs used by the Windows Desktop bundle
+        type: boolean
+        default: false
       pack:
         description: "Also pack the npm packages and prove a clean install"
         type: boolean
@@ -41,15 +45,17 @@ jobs:
       matrix:
         # build: zig (glibc 2.17 floor), alpine (musl, inside rust:alpine) or native; the triples are in
         # build-artifacts.mjs. runtimes: what verify.mjs proves.
-        include:
-          - { id: linux-x64-gnu, os: ubuntu-24.04, build: zig, runtimes: node bun deno }
-          - { id: linux-arm64-gnu, os: ubuntu-24.04-arm, build: zig, runtimes: node bun deno }
-          - { id: linux-x64-musl, os: ubuntu-24.04, build: alpine, runtimes: node bun }
-          - { id: linux-arm64-musl, os: ubuntu-24.04-arm, build: alpine, runtimes: node bun }
-          - { id: darwin-arm64, os: macos-15, build: native, runtimes: node bun deno }
-          - { id: darwin-x64, os: macos-15-intel, build: native, runtimes: node bun deno }
-          - { id: win32-x64-msvc, os: windows-2022, build: native, runtimes: node bun deno }
-          - { id: win32-arm64-msvc, os: windows-11-arm, build: native, runtimes: node bun deno }
+        include: >-
+          ${{ fromJSON(format('[{0}{1}]',
+            '{"id":"linux-x64-gnu","os":"ubuntu-24.04","build":"zig","runtimes":"node bun deno"},
+             {"id":"linux-arm64-gnu","os":"ubuntu-24.04-arm","build":"zig","runtimes":"node bun deno"},
+             {"id":"win32-x64-msvc","os":"windows-2022","build":"native","runtimes":"node bun deno"}',
+            inputs.windows_bundle_only && ' ' ||
+            ',{"id":"linux-x64-musl","os":"ubuntu-24.04","build":"alpine","runtimes":"node bun"},
+             {"id":"linux-arm64-musl","os":"ubuntu-24.04-arm","build":"alpine","runtimes":"node bun"},
+             {"id":"darwin-arm64","os":"macos-15","build":"native","runtimes":"node bun deno"},
+             {"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"},
+             {"id":"win32-arm64-msvc","os":"windows-11-arm","build":"native","runtimes":"node bun deno"}')) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     env:
