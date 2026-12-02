@@ -1,0 +1,31 @@
+{
+  "schema": "sol-v11-c6-delivery-source-package",
+  "state": "SOURCE_PREPARED_AWAITING_ACTIONS_LINUX_QUALIFICATION",
+  "testsExecutedLocally": false,
+  "nativeOperationsPerformed": false,
+  "syntheticTestMethods": 7,
+  "dependencyPlanManifestSHA256": "a01a188427629cff3599b773d08123b5a412f18cb31de0c8f1cea469b0ee5c71",
+  "scope": "single documentary transport stdin framing expression; original sources remain unchanged",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 2550,
+      "sha256": "ed5311326f973262094e2c57e1bc733ca8fd4e79023b71dfdd1f21972852c0a3"
+    },
+    {
+      "file": "qualified-source/stage-c6-evidence-v11.py",
+      "bytes": 4936,
+      "sha256": "09c5cf58f1b96143d167c4e806974c91e6c9bcab5c450be467999dc298671ece"
+    },
+    {
+      "file": "stage_c6_transport_v11.py",
+      "bytes": 3599,
+      "sha256": "7678fca9d3a0abcbe9c13dada2fa3f12675c93c43fdfe5b3952ba009fe265879"
+    },
+    {
+      "file": "test_stage_c6_transport_v11.py",
+      "bytes": 4674,
+      "sha256": "e1d2b425472fe62d5073f2066490c16b391a0717f61b772359368c94ea783e1c"
+    }
+  ]
+}
