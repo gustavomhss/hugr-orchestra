@@ -53,8 +53,11 @@ export default [
     name: "orchestra-desktop:theme-preload",
     transformIndexHtml(html) {
       return html.replace(
-        /<script id="oc-theme-preload-script" src="(?:\/|\.\/)oc-theme-preload\.js"><\/script>/,
-        `<style id="oc-orchestra-background">${readFileSync(background, "utf8")}</style><style id="oc-orchestra-palettes">${readFileSync(palettes, "utf8")}</style><script id="oc-theme-preload-script">${readFileSync(theme, "utf8")}</script>`,
+        /<script id="oc-theme-preload-script"( data-oc-external)? src="(?:\/|\.\/)oc-theme-preload\.js"><\/script>/,
+        (script, external) => {
+          const preload = external ? script : `<script id="oc-theme-preload-script">${readFileSync(theme, "utf8")}</script>`
+          return `<style id="oc-orchestra-background">${readFileSync(background, "utf8")}</style><style id="oc-orchestra-palettes">${readFileSync(palettes, "utf8")}</style>${preload}`
+        },
       )
     },
   },

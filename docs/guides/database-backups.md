@@ -20,6 +20,7 @@ The entire migration batch and journal conversion run in one transaction. A fail
 
 - Backups already present when this safety protocol first runs are retained. The protocol also keeps three recent attempts and the current recovery point; references to the same file count once. Failed attempts cannot prune the original backups.
 - A sidecar `<database>.migration-backups.json` and private `<database>.migration-work` directory track publication and cleanup across process crashes. Keep them with the database; do not edit them or place files in the private directory.
+- On ordinary opens, Orchestra checks backup filenames, file types and sizes. It verifies their contents before a migration or interrupted backup recovery.
 - Publication refuses to overwrite an existing file. A damaged sidecar, unexpected private file or failed cleanup stops migration so existing data and recovery points remain available.
 - If the backup cannot be written (full disk, read-only folder), the migration does not run and nothing is changed. Free space and start the app again.
 - An in-memory database is never backed up.

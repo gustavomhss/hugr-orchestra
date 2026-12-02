@@ -100,6 +100,67 @@ describe("DatabaseMigration backup and newer-schema guard", () => {
     expect(await backups(tmp.path)).toEqual([])
   })
 
+  test("checks backup metadata on ordinary opens and verifies its bytes before another migration", async () => {
+    await using tmp = await tmpdir()
+    const file = path.join(tmp.path, "orchestra.db")
+    const applied = [addNote("001_a"), addNote("002_b")]
+    await seed(file, ["001_a"])
+    await run(file, (db) => DatabaseMigration.apply(db, applied))
+    const [name] = await backups(tmp.path)
+    const backup = path.join(tmp.path, name!)
+    const bytes = await fs.readFile(backup)
+    const manifest = await fs.readFile(`${file}.migration-backups.json`, "utf8")
+    bytes[bytes.length - 1] = bytes[bytes.length - 1]! ^ 0xff
+    await fs.writeFile(backup, bytes)
+
+    await run(file, (db) => DatabaseMigration.apply(db, applied))
+    await expect(run(file, (db) => DatabaseMigration.apply(db, [...applied, addNote("003_c")]))).rejects.toThrow(
+      "Migration backup bytes changed",
+    )
+    expect(await run(file, (db) => db.all(sql`SELECT body FROM note ORDER BY rowid`))).toEqual([
+      { body: "precious" },
+      { body: "002_b" },
+    ])
+    expect(await fs.readFile(`${file}.migration-backups.json`, "utf8")).toBe(manifest)
+
+    await fs.truncate(backup, bytes.length - 1)
+    await expect(run(file, (db) => DatabaseMigration.apply(db, applied))).rejects.toThrow(
+      "Migration backup bytes changed",
+    )
+  })
+
+  test("verifies backup bytes before cleaning up an interrupted manifest publication", async () => {
+    await using tmp = await tmpdir()
+    const file = path.join(tmp.path, "orchestra.db")
+    const applied = [addNote("001_a"), addNote("002_b")]
+    await seed(file, ["001_a"])
+    await run(file, (db) => DatabaseMigration.apply(db, applied))
+    const [name] = await backups(tmp.path)
+    const backup = path.join(tmp.path, name!)
+    const pending = path.join(`${file}.migration-work`, "manifest.pending")
+    await expect(
+      run(file, (db) =>
+        DatabaseMigration.apply(db, [...applied, addNote("003_c")], {
+          backup: {
+            observe: (event) =>
+              event.kind === "slot-synced" && event.slot === "manifest" && event.nextPhase === "prepared"
+                ? Effect.fail(new Error("Interrupted manifest publication"))
+                : Effect.void,
+          },
+        }),
+      ),
+    ).rejects.toThrow("Interrupted manifest publication")
+    const draft = await fs.readFile(pending, "utf8")
+    const bytes = await fs.readFile(backup)
+    bytes[bytes.length - 1] = bytes[bytes.length - 1]! ^ 0xff
+    await fs.writeFile(backup, bytes)
+
+    await expect(run(file, (db) => DatabaseMigration.apply(db, applied))).rejects.toThrow(
+      "Migration backup bytes changed",
+    )
+    expect(await fs.readFile(pending, "utf8")).toBe(draft)
+  })
+
   test("refuses invalid legacy backups without pruning them or migrating", async () => {
     await using tmp = await tmpdir()
     const file = path.join(tmp.path, "orchestra.db")
