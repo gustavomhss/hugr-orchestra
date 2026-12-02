@@ -16,7 +16,11 @@ export type ExerciseApp = BackendApp & {
 }
 
 const credentials = { username: "orchestra", password: "secret" }
-const dockerArgs = ["container", "ls", "--all", "--no-trunc", "--size", "--format", "json"]
+const dockerList = ["container", "ls", "--all", "--no-trunc"]
+const dockerFixtures = [
+  { args: [...dockerList, "--format", "json"], stdout: '{"ID":"exercise-container"}' },
+  { args: [...dockerList, "--size", "--format", "json"], stdout: '{"ID":"exercise-container","Size":"0B"}' },
+]
 
 const exerciseProcess = Layer.effect(
   AppProcess.Service,
@@ -25,13 +29,14 @@ const exerciseProcess = Layer.effect(
     return AppProcess.Service.of({
       ...live,
       omniEnabled: true,
-      run: (command, options) =>
-        command._tag === "StandardCommand" &&
-        command.command === "docker" &&
-        command.args.length === dockerArgs.length &&
-        dockerArgs.every((arg, index) => command.args[index] === arg)
-          ? Effect.succeed(dockerResult('{"ID":"exercise-container"}'))
-          : live.run(command, options),
+      run: (command, options) => {
+        if (command._tag !== "StandardCommand" || command.command !== "docker") return live.run(command, options)
+        const fixture = dockerFixtures.find(
+          ({ args }) => args.length === command.args.length && args.every((arg, index) => command.args[index] === arg),
+        )
+        if (!fixture) return Effect.die(new Error("Unexpected Docker fixture command"))
+        return Effect.succeed(dockerResult(fixture.stdout))
+      },
     })
   }),
 ).pipe(Layer.provide(LayerNode.compile(AppProcess.node)))
