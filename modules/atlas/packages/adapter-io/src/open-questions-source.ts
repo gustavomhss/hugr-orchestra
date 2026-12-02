@@ -2,8 +2,8 @@
 //
 // Reads what the pure question rules (`@atlas/genesis` open-questions.ts) need from one repository: the live current
 // facts (retired ones excluded, R6), each unit's policy owner (`terrainOwner`, the owner `atlas own` prints), and each
-// file's blast — how many files depend on it in the code index's reverse closure. It builds its own index from the
-// working tree and `.atlas/index.scip` (no dump ⇒ no edges ⇒ every blast is 0), so one call costs one index build;
+// file's blast — how many files depend on it in the code index's reverse closure. Only a requested blast builds the
+// index from the working tree and `.atlas/index.scip` (no dump ⇒ no edges ⇒ every blast is 0), at most once per call;
 // it is not a leg of the composed runtime because `compose.ts` has no room under the godfile ceiling.
 //
 // `interviewOf` (D29) serves one batch over those questions for the CLI and the Atlas screen alike. A question is
@@ -56,11 +56,12 @@ export function openQuestionsOf(repoPath: string, answered: ReadonlySet<string>)
     ]
   })
   const policy = loadPolicy(repoPath)
-  const depgraph = createDepgraph(build(walkFileTree(repoPath), readScipOrEmpty(join(repoPath, SCIP_INDEX_REL))).edges)
+  let depgraph: ReturnType<typeof createDepgraph> | undefined
   return deriveOpenQuestions({
     facts,
     ownerOf: (unit) => terrainOwner(policy, unit),
     blast: (file) => {
+      depgraph ??= createDepgraph(build(walkFileTree(repoPath), readScipOrEmpty(join(repoPath, SCIP_INDEX_REL))).edges)
       const self = nodeHashOfPath(file)
       return depgraph.reverseClosure(self).closure.filter((h) => h !== self).length
     },

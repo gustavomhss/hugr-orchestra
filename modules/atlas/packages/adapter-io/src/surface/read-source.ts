@@ -1,6 +1,7 @@
+import { createHash } from "node:crypto"
 import { readFileSync, statSync } from "node:fs"
 import { join, resolve } from "node:path"
-import { defaultEncoder, id } from "@atlas/kernel"
+import { id } from "@atlas/kernel"
 import type { AtlasReadArtifact, AtlasReadManifest, AtlasReadOperation, AtlasReadOperationIdentity } from "./types-read.js"
 
 export interface AtlasArtifactRead {
@@ -54,8 +55,9 @@ export function readArtifact(repoPath: string, path: string): AtlasArtifactRead 
 
 function artifactDigest(repoPath: string, path: string, bytes: Buffer): string {
   const key = JSON.stringify([resolve(repoPath), path])
-  // This raw digest is a private cache discriminator. Artifacts and manifests keep the original canonical id.
-  const fingerprint = String(defaultEncoder.hash(bytes))
+  // Hash current bytes through the host's native crypto implementation, including on a cache hit. This SHA-256
+  // is only a private discriminator: artifacts and manifests keep the original canonical kernel id below.
+  const fingerprint = createHash("sha256").update(bytes).digest("hex")
   const previous = artifactDigests.get(key)
   const digest = previous?.fingerprint === fingerprint && previous.bytes === bytes.length
     ? previous.digest

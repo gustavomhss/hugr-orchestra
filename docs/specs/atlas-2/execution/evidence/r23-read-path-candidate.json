@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r23-read-path-candidate",
+  "recordedAt": "2026-12-02T01:25:13.358675+00:00",
+  "status": "PREPARED_PENDING_NATIVE_QUALITY_AND_OFFICIAL_GENERATED_ARTIFACT",
+  "sourceParent": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+  "sourceParentTree": "38c75487894a0e73c469f1ca06915cc4b5331231",
+  "sourceBinding": "The publication commit containing this plan and its exact CI snapshots are recorded by the continuation and PR; no future SHA is invented here.",
+  "findingEvidence": "r22-final-qualification.json",
+  "changes": [
+    {
+      "path": "modules/atlas/packages/adapter-io/src/open-questions-source.ts",
+      "change": "Build the local dependency graph only if a derived interview question requests blast. An empty fact set uses no graph. No graph is cached across reads."
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "change": "Use native node:crypto SHA-256 only for the private current-byte fingerprint. Public artifacts and manifests retain the exact canonical kernel id({ bytes: bytes.toString(\"hex\") })."
+    }
+  ],
+  "causalLimit": "R22 proves requests pending and a loading UI, not a runtime profile of individual functions. The unnecessary unconditional review graph and pure-JavaScript warm-read fingerprint are separate source findings. Their actual performance effect requires the unchanged normal benchmark.",
+  "invariants": [
+    "Read fresh complete bytes for every capture, even on a cache hit.",
+    "Preserve repository/path/length/content identity, ordered dump membership and roots; preserve canonical public digest.",
+    "Keep 32 short digest entries and one compact immutable catalog generation; retain no index Buffer or raw protobuf in the new cache.",
+    "Full verification continues to decode the same captured bytes.",
+    "Keep question rules, order, ranking, owner policy, answered filtering and shared CLI/UI review semantics.",
+    "No protocol/API/contract/BASE/corpus/SCIP/configuration/budget/deadline/retry changes.",
+    "Promote generated boundary outputs only from the official hosted producer after provenance review."
+  ],
+  "nativeApiReferences": [
+    "https://nodejs.org/docs/latest-v22.x/api/crypto.html#hashupdatedata-inputencoding",
+    "https://bun.com/reference/node/crypto/Hash/update"
+  ],
+  "nextRequests": {
+    "nativeQuality": {
+      "package": "core",
+      "directory": "packages/core",
+      "packageSelector": "packages/core",
+      "runner": "bun",
+      "env": {},
+      "args": [
+        "./test/atlas-quality.test.ts",
+        "--timeout",
+        "900000"
+      ]
+    },
+    "generated": {
+      "package": "core",
+      "directory": "packages/core",
+      "packageSelector": "packages/core",
+      "runner": "bun",
+      "env": {},
+      "args": [
+        "./test/atlas-generated-artifact.test.ts",
+        "--timeout",
+        "900000"
+      ]
+    },
+    "boundary": {
+      "package": "atlas-boundary",
+      "directory": "modules/atlas/boundary",
+      "packageSelector": "atlas-boundary",
+      "runner": "bun",
+      "env": {},
+      "args": [
+        "./test/build.test.ts",
+        "./test/read-manifest.test.ts",
+        "--timeout",
+        "900000"
+      ]
+    },
+    "performance": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-performance.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    }
+  },
+  "retainedQualification": {
+    "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+    "receipt": "r22-final-qualification.json",
+    "limit": "Native source changes require their own qualification; no R23 pass is claimed."
+  },
+  "external": {
+    "C05": "NOT_VERIFIABLE",
+    "humanSessionsCompleted": 0,
+    "humanSessionsRequired": 5,
+    "campaignAcceptance": "NOT_GRANTED"
+  },
+  "localTestsTypechecksOrProductBuilds": false,
+  "staticReview": {
+    "status": "PASS",
+    "rootReviewed": true,
+    "independentReviewers": [
+      "/root/atlas_genesis_route",
+      "/root/atlas_genesis_route/genesis_contract"
+    ],
+    "scope": "Source semantics and targeted regression construction only; no product runtime or timing was exercised locally.",
+    "readDigestExpressionPreserved": true,
+    "newIndexBufferRetention": false,
+    "questionGraphLifetime": "One invocation; constructed only on blast demand."
+  },
+  "changedNativeFiles": [
+    {
+      "path": "modules/atlas/packages/adapter-io/src/open-questions-source.ts",
+      "bytes": 5188,
+      "sha256": "5c2e7d6835b67e6a15e6606b7c1a9b5b360851699676df9aa3f8da04a2292861"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "bytes": 6517,
+      "sha256": "be4a971de6765d490dfe19bab8cc7b5819fc0c90a44014a33ecb7c502f01e47d"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/review.ts",
+      "bytes": 13128,
+      "sha256": "9006982178bf64ac952907502167aab12f5c59644e14402320cbcca312e82ebf"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/open-questions-source.test.ts",
+      "bytes": 4595,
+      "sha256": "95ae57ed08ba82a4f21aa0ed8f11186a41f2d81bb4df7fa4054ab2385c48d715"
+    }
+  ]
+}

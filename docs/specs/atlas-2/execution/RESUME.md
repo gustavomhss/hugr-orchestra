@@ -1,6 +1,46 @@
 # Atlas 2.0 — retomada da sessão pudim2
 
-## Estado da retomada
+## Checkpoint atual — R22 verificado; R23 preparado
+
+A fonte instalada R22 é `3c831c77f1c52e7d12a291abb4804c78a9a6e444`,
+árvore `38c75487894a0e73c469f1ca06915cc4b5331231`. A campanha continua
+**IN_PROGRESS / NOT_GRANTED**. [Qualificação consolidada](evidence/r22-final-qualification.json).
+
+| Prova | Resultado e limite |
+|---|---|
+| Nativo R21, escopo idêntico em R22 | 4.593 PASS, 0 FAIL, 17 SKIP, 3 TODO; tipos nativos e 13 guards PASS. |
+| Boundary R22 | 6 PASS / 0 FAIL, 203 assertions; reprodução dos 24 gerados e leitura instalada. |
+| Tipos integrados R22 | 3 PASS / 0 FAIL, sem filtro. |
+| Helper de bitmap R22 | 1 PASS, duas capturas revisadas; dados sintéticos, sem certificação de desempenho. |
+| Benchmark normal R22 | 1 FAIL, 2 não executados; 1 tentativa, 0 amostras observadas. INCOMPLETE / NOT_CERTIFIED. |
+| Limpeza nativa R22 | Repeat 0 completed, exit 0, três controles de preservação aprovados. |
+
+No benchmark [46784224253](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46784224253),
+a captura de falha mostra “Carregando o Atlas...”. Os pedidos snapshot/review
+ficaram pendentes durante o trace; o workspace não surgiu nos 10 segundos
+já definidos pela assertion. O servidor registra depois respostas 200 sem relógios
+por pedido. Isso não localiza o custo interno nem demonstra OOM ou SIGTERM.
+O snapshot preparatório levou 45,4 s no envelope que inclui HTTP/JSON/Schema;
+foram indexados 8.737 documentos. [Revisão terminal](evidence/r22-performance-review.json).
+
+**R23 está preparado, ainda sem qualificação própria:** a derivação de perguntas
+só monta o grafo quando uma pergunta usa blast; a verificação privada do cache
+passa a SHA-256 nativo sobre bytes recém-lidos. O digest público do kernel e os
+limites de retenção permanecem iguais. Não há alteração de corpus, deadlines,
+budgets, protocolo ou critérios. O efeito medido depende da nova execução normal,
+depois da qualificação nativa e da promoção do artefato oficial.
+[Plano e invariantes R23](evidence/r23-read-path-candidate.json).
+
+A [auditoria de escopos R22](evidence/r22-source-reuse-audit.json) registra
+RES-01 encerrado tecnicamente nessa fonte e RES-02–04 retidos por composição
+delimitada. RES-05 continua sem certificação; RES-06 exige vínculos de evidência
+atuais; RES-07 conserva o merge final pendente. `dev` foi incorporado ao candidato,
+o que não equivale ao merge do candidato no destino. A qualificação nativa R23
+não é presumida a partir de R22. C05 continua **NOT_VERIFIABLE**, os participantes
+humanos continuam **0/5**, e não foi realizado merge/deploy.
+
+## Histórico da retomada
+
 
 A autorização explícita do usuário (**“autorizo sim”**) foi aplicada. A continuação
 está publicada na [PR #1784](https://github.com/gustavomhss/hugr-orchestra/pull/1784),
