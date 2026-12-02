@@ -273,6 +273,10 @@ body[data-new-layout] [data-session-layout="maestro-workspace"] {
   scrollbar-width: thin;
   padding: 20px;
 }
+.orchestra-governance-scroll,
+.maestro-record-list ul {
+  mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
+}
 .maestro-record-back {
   display: none;
 }
@@ -339,7 +343,7 @@ body[data-new-layout] [data-session-layout="maestro-workspace"] {
 .maestro-session-popover .orchestra-governance-note + .orchestra-governance-note {
   margin-block-start: 12px;
 }
-.orchestra-governance-workspace :is(button, summary, a, [role="tabpanel"]):focus-visible {
+.orchestra-governance-workspace :where(button, summary, a, [role="tabpanel"]):focus-visible {
   outline: 2px solid var(--mx-blue);
   outline-offset: 2px;
 }

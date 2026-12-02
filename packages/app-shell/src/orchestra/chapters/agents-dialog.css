@@ -179,6 +179,7 @@
 }
 .agents-dialog .mx-dialog-body {
   padding: 22px 24px;
+  mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
 }
 .agents-dialog .agents-fieldset {
   display: flex;
@@ -205,6 +206,10 @@
 .agents-dialog .mx-field textarea {
   min-block-size: 120px;
   line-height: 1.6;
+}
+.agents-dialog .mx-field :is(input, textarea)::placeholder {
+  color: var(--mx-dim);
+  opacity: 1;
 }
 .agents-dialog .mx-section {
   margin: 2px 0 0;
@@ -238,6 +243,20 @@
   max-inline-size: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+/* Native dialogs remain under the chapter in the DOM, so they must outrank its approved desktop controls. */
+.orchestra-agents .agents-dialog .mx-btn {
+  gap: 7px;
+  min-block-size: 30px;
+  padding: 0 10px;
+  border-radius: var(--orchestra-radius-sm);
+  font-weight: 400;
+}
+.orchestra-agents .agents-dialog .mx-btn:not(.primary, :hover) {
+  background: transparent;
+}
+.orchestra-agents .agents-dialog .mx-btn:not(.primary):hover {
+  background: var(--orchestra-surface-hover);
 }
 .agents-avatar-library {
   border: 1px solid var(--mx-line);
@@ -310,6 +329,7 @@
   .agents-dialog .mx-dialog-body {
     flex: none;
     overflow: visible;
+    mask-image: none;
   }
   .agents-dialog .mx-dialog-foot {
     position: sticky;

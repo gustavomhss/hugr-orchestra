@@ -84,10 +84,9 @@ for (const scheme of ["dark", "light"] as const) {
       .getByRole("button", { name: "Maestro", exact: true })
       .click()
     const workspace = page.getByRole("region", { name: "Maestro", exact: true })
-    await workspace
-      .getByRole("navigation", { name: "Work in this conversation", exact: true })
-      .getByRole("button", { name: /^Map the decision sources/ })
-      .click()
+    const list = workspace.getByRole("navigation", { name: "Work in this conversation", exact: true })
+    const selected = list.getByRole("button", { name: /^Map the decision sources/ })
+    await selected.click()
     await expect(workspace.locator(".maestro-work-output")).toContainText(
       "The decision is recorded against the exact plan revision.",
     )
@@ -102,6 +101,8 @@ for (const scheme of ["dark", "light"] as const) {
     const reader = workspace.getByRole("region", { name: "Map the decision sources", exact: true })
     await expect(reader).toHaveCSS("padding-left", "20px")
     await expect(reader).toHaveCSS("padding-right", "20px")
+    await expect(reader).not.toHaveCSS("mask-image", "none")
+    await expect(list.getByRole("list")).not.toHaveCSS("mask-image", "none")
     const geometry = await workspace.evaluate((element) => {
       const heading = element.querySelector(".maestro-workspace-heading")!.getBoundingClientRect()
       const panel = element.querySelector(".maestro-workspace-panel")!.getBoundingClientRect()
@@ -131,6 +132,15 @@ for (const scheme of ["dark", "light"] as const) {
     await page.screenshot({ path: test.info().outputPath(`maestro-design-popover-${scheme}.png`) })
     await page.keyboard.press("Escape")
     await expect(popover).toHaveCount(0)
+    // Reach the selected row through keyboard navigation so :focus-visible is exercised.
+    // Its inset ring must remain inside the list's clipping boundary, including on the first row.
+    await selected.press("Tab")
+    await page.keyboard.press("Shift+Tab")
+    await expect(selected).toBeFocused()
+    await expect(selected).toHaveCSS("outline-style", "solid")
+    await expect(selected).toHaveCSS("outline-width", "2px")
+    await expect(selected).toHaveCSS("outline-offset", "-3px")
+    await expectTokens(selected, { "outline-color": "var(--mx-blue)" })
     await page.screenshot({ path: test.info().outputPath(`maestro-design-work-${scheme}-desktop.png`) })
     await page.setViewportSize({ width: 390, height: 560 })
     await expect(workspace.getByRole("button", { name: "Back to list", exact: true })).toBeInViewport()
@@ -139,6 +149,7 @@ for (const scheme of ["dark", "light"] as const) {
       await expect(workspace.getByRole("tab", { name, exact: true })).toBeInViewport({ ratio: 1 })
     }
     await expectPrimaryIcon(primary)
+    await expect(reader).not.toHaveCSS("mask-image", "none")
     await expect.poll(() => workspace.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
     await page.screenshot({ path: test.info().outputPath(`maestro-design-work-${scheme}-compact.png`) })
   })

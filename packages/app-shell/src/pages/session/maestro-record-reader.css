@@ -204,7 +204,6 @@
   padding: 14px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
-  background: var(--mx-soft);
 }
 .maestro-response[data-component="markdown"] [data-slot="markdown-copy-button"] {
   transition-duration: var(--orchestra-duration-fast);

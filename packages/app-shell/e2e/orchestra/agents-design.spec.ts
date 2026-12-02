@@ -302,6 +302,27 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(form.getByRole("heading", { name: "Create agent", exact: true })).toBeVisible()
     await expect.poll(() => form.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
     await expect(form.getByRole("button", { name: "Save", exact: true })).toBeInViewport()
+    for (const name of ["Save", "Cancel"]) {
+      const button = form.getByRole("button", { name, exact: true })
+      await expect(button).toHaveCSS("height", "30px")
+      await expect(button).toHaveCSS("border-radius", "6px")
+    }
+    const allowance = form.getByRole("spinbutton", { name: "Provider-turn allowance", exact: true })
+    await expect(allowance).toBeEditable()
+    await expect(allowance).toHaveValue("")
+    await expect
+      .poll(() =>
+        allowance.evaluate((element) => {
+          const placeholder = getComputedStyle(element, "::placeholder")
+          const expected = document.createElement("span").style
+          expected.color = getComputedStyle(element).getPropertyValue("--mx-dim")
+          return { sharedColor: placeholder.color === expected.color, opacity: placeholder.opacity }
+        }),
+      )
+      .toEqual({ sharedColor: true, opacity: "1" })
+    const body = form.locator(".mx-dialog-body")
+    await expect.poll(() => body.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true)
+    await expect(body).not.toHaveCSS("mask-image", "none")
     expect(await auditAccessibility(page, ["dialog.agents-dialog"])).toEqual([])
     await page.screenshot({ path: test.info().outputPath(`agent-create-${scheme}-narrow.png`) })
     await page.keyboard.press("Escape")
