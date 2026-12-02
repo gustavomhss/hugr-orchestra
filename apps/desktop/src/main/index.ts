@@ -258,7 +258,8 @@ const main = Effect.gen(function* () {
   }
 
   applyDesktopEnv(app.getPath("userData"))
-  const traceDesktopStartup = process.platform === "darwin" && process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1"
+  const traceDesktopStartup = earlyMacOwned ||
+    (process.platform === "darwin" && process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1")
   const shellEnvReady = loadDesktopShellEnv(app.getPath("userData")).then((environment) => {
     if (traceDesktopStartup) logger.log("desktop shell environment ready")
     return environment
@@ -397,6 +398,8 @@ const main = Effect.gen(function* () {
       if (dock.status === "rejected") throw dock.reason
       signal.throwIfAborted()
       const sidecarEnv: Record<string, string | undefined> = { ...env.value, ...dock.value.env }
+      // The owned macOS CLI records only fixed phase names and timestamps, then removes the trace flag.
+      if (traceDesktopStartup) sidecarEnv.ORCHESTRA_DESKTOP_STARTUP_TRACE = "1"
       const uid = process.getuid?.()
       const sidecar = await startOwnedServe({
         logger,
