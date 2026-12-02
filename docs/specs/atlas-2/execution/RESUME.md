@@ -20,8 +20,16 @@ O teste Bun de transporte passa para `performance/unit`, mantendo seleção e
 inclusão no programa de tipos. Essa mudança de descoberta é independente da
 falha observada em R26.
 
-**Qualificação R27 pendente no Actions/Linux.** Os gerados instalados ainda são
-os anteriores até a promoção de um artefato produzido e verificado no Actions.
+O [produtor R27](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850981878),
+[transporte](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850988930)
+e [tipos E2E](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850997032)
+passaram. Esta promoção incorpora somente o `surface.js` produzido no Actions:
+374 fontes, dois locks e 24 saídas conferidos; geração dupla idêntica e 14
+declarações públicas intactas. A revisão independente reconstruiu o arquivo
+anterior byte a byte ao remover apenas o witness novo e restaurar a chamada
+anterior. [Proveniência original](evidence/r27-generated-provenance.json).
+**A qualidade nativa ainda está em execução; boundary instalado e benchmark
+continuam pendentes.**
 O benchmark mantém corpus integral, 306 observações, relógios, metas, viewport,
 retries e prazos. Nenhum ganho de desempenho foi antecipado.
 
