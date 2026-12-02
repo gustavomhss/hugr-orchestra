@@ -10,7 +10,7 @@ import { startAtlasNative } from "./atlas-native.fixture"
 
 test.describe.configure({ mode: "serial", retries: 0 })
 
-// Manual HTTP diagnosis: one native index, one real routes instance, preparation plus two sequential reads.
+// Manual HTTP diagnosis: each official repeat has one native index, one routes instance and three reads.
 // No browser interaction, benchmark percentile, cache-hit inference, or UX qualification is produced here.
 test("diagnoses native Atlas snapshot read costs @production-channel", async ({}, testInfo) => {
   testInfo.setTimeout(1_500_000)
@@ -18,9 +18,11 @@ test("diagnoses native Atlas snapshot read costs @production-channel", async ({}
   assert.equal(process.platform, "linux")
   assert.ok(process.env.GITHUB_WORKSPACE && process.env.GITHUB_SHA)
   expect(testInfo.config.metadata.bundle).toBe("production")
-  expect(testInfo.config.configFile?.replaceAll("\\", "/")).toMatch(/\/e2e\/playwright\.production\.config\.ts$/)
+  expect(testInfo.config.configFile?.replaceAll("\\", "/")).toMatch(/\/e2e\/performance\/playwright\.config\.ts$/)
+  expect(process.env.RESEARCH_BENCH_RENDERER).toBe("current")
+  expect(process.env.RESEARCH_BENCH_REVISION).toBe(process.env.GITHUB_SHA)
   expect(testInfo.config.workers).toBe(1)
-  expect(testInfo.repeatEachIndex).toBe(0)
+  expect([0, 1, 2]).toContain(testInfo.repeatEachIndex)
   expect(testInfo.retry).toBe(0)
   const selectionBytes = readFileSync(join(process.env.GITHUB_WORKSPACE, "test-ci-evidence/playwright-selection.json"))
   const selection = JSON.parse(selectionBytes.toString("utf8")) as {
@@ -28,7 +30,7 @@ test("diagnoses native Atlas snapshot read costs @production-channel", async ({}
   }
   const projects = selection.config.projects.filter((project) => project.name === testInfo.project.name)
   expect(projects).toHaveLength(1)
-  expect(projects[0]!.repeatEach).toBe(1)
+  expect(projects[0]!.repeatEach).toBe(3)
 
   const bodyProof = Schema.Struct({
     status: Schema.Number, bytes: Schema.Number, sha256: Schema.String, file: Schema.String,
@@ -47,7 +49,13 @@ test("diagnoses native Atlas snapshot read costs @production-channel", async ({}
     schemaVersion: 1, kind: "atlas-native-read-diagnostic", state: "preparing",
     revision: process.env.GITHUB_SHA, qualification: "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
     runnerSelectionSha256: createHash("sha256").update(selectionBytes).digest("hex"),
-    plannedHttpReads: 3, reads, benchmarkSamples: 0, cacheReuse: "NOT_OBSERVED",
+    repeatEachIndex: testInfo.repeatEachIndex, effectiveRepeats: projects[0]!.repeatEach, retry: testInfo.retry,
+    plannedHttpReadsPerRepeat: 3, plannedTotalHttpReads: 9, reads, benchmarkSamples: 0, cacheReuse: "NOT_OBSERVED",
+    build: {
+      configFile: testInfo.config.configFile, bundle: testInfo.config.metadata.bundle,
+      benchmarkRenderer: process.env.RESEARCH_BENCH_RENDERER, benchmarkRevision: process.env.RESEARCH_BENCH_REVISION,
+      browserInteraction: false,
+    },
     limitation: "Native span versus total handler only; residual includes routing, admission, comparison, encoding and scheduling. HTTP client timings exclude body hashing, compression and parsing. No cache-hit, p95, renderer or human acceptance claim.",
   }
   const receiptPath = testInfo.outputPath("atlas-read-diagnostic-receipt.json")
@@ -56,6 +64,7 @@ test("diagnoses native Atlas snapshot read costs @production-channel", async ({}
     writeFileSync(receiptPath, bytes)
     process.stdout.write(`ATLAS_READ_DIAGNOSTIC ${JSON.stringify({
       revision: receipt.revision, state: receipt.state, qualification: receipt.qualification,
+      repeatEachIndex: receipt.repeatEachIndex, effectiveRepeats: receipt.effectiveRepeats,
       receiptSha256: createHash("sha256").update(bytes).digest("hex"), reads,
     })}\n`)
   }
@@ -64,16 +73,22 @@ test("diagnoses native Atlas snapshot read costs @production-channel", async ({}
   try {
     save()
     native = await startAtlasNative(testInfo, { readDiagnostics: true })
-    const prepared = Schema.decodeUnknownSync(Schema.Struct({ readPreparation: bodyProof }))(
+    const preparationReceipt = Schema.decodeUnknownSync(Schema.Struct({
+      readPreparation: bodyProof,
+      webUI: Schema.Struct({ htmlSha256: Schema.String, renderer: Schema.String }),
+    }))(
       JSON.parse(readFileSync(native.receiptPath, "utf8")),
-    ).readPreparation
+    )
+    const prepared = preparationReceipt.readPreparation
     expect(prepared).toMatchObject({
       status: 200, file: "atlas-read-body-0.json.gz", manifestId: native.ready.manifestId,
       projectId: native.ready.projectId, revision: process.env.GITHUB_SHA,
     })
     expect(prepared.bytes).toBeGreaterThan(0)
     expect(prepared.sha256).toMatch(/^[a-f0-9]{64}$/)
+    expect(preparationReceipt.webUI.htmlSha256).toMatch(/^[a-f0-9]{64}$/)
     receipt.preparation = prepared
+    receipt.webUI = preparationReceipt.webUI
     receipt.ready = native.ready
     const url = new URL("/api/atlas/snapshot", native.ready.origin)
     url.searchParams.set("location[directory]", native.ready.directory)
