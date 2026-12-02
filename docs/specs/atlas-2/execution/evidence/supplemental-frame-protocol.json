@@ -1,0 +1,80 @@
+{
+  "id": "AT2-SUPPLEMENTAL-CAPTURE-AVAILABILITY-v1",
+  "state": "PROTOTYPE_REQUIRES_ACTIONS_QUALIFICATION",
+  "qualification": "NOT_CERTIFIED",
+  "purpose": "Measure a conservative input-to-genuine-captured-useful-image bound without charging PNG encoding, transport and Node receipt latency to the rendering endpoint. This is a separate measurement; the original AT2-PERF-ORCHESTRA-CHECKOUT-v1 protocol, benchmark and results are preserved.",
+  "contract": {
+    "targetsP95ms": { "localSelection": 100, "cachedScope": 500, "indexedFirstUsefulMap": 2000 },
+    "source": "docs/specs/atlas-2/PLAN.md section 15",
+    "normalProtocol": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+    "corpus": "Entire native-indexed GITHUB_WORKSPACE at the measured source revision, including the added instrumentation files. Do not prune files, substitute synthetic data, or describe the new manifest as byte-identical to an older revision.",
+    "profile": "Reuse the original startAtlasNative, prepareAtlasPage, withBenchmarkPage and native receipt/cleanup. Production renderer/current, real Server/HttpApi, Linux Actions, Chromium147.0.7727.15,1440x900,DPR1,light,app pt-BR,reducedMotion no-preference; no simultaneous tracing/video/other capture.",
+    "sampling": { "samplesPerOperationPerRepeat": 34, "runnerRepeats": 3, "total": 306, "warmupCachedScopeChanges": 4, "warmupLocalSelections": 6, "workers": 1, "retries": 0, "percentile": "nearest-rank" }
+  },
+  "capture": {
+    "command": { "method": "Page.startScreencast", "params": { "format": "png", "maxWidth": 1440, "maxHeight": 900, "everyNthFrame": 1 } },
+    "endpoint": "1000*Page.screencastFrame.metadata.timestamp: browser wall time after the completed captured read-only pixel buffer reaches OnFrameFromVideoConsumer and before SkBitmap copy/PNG encoding. It conservatively bounds availability of that actual captured content. It is not hardware presentation, exact capture start, frame swap, expected display time, or INP.",
+    "resolution": "maxWidth/maxHeight are caps, not guarantees. A candidate needs1440x900 PNG IHDR, metadata deviceWidth1440/deviceHeight900,pageScaleFactor1,offsetTop0,scrollOffsetX0,scrollOffsetY0, and the bound observer's viewport1440x900/DPR1. Independent complete PNG decoding must confirm those dimensions before acceptance.",
+    "samplingLimits": "everyNthFrame1 does not guarantee delivery of every compositor frame. Chromium's consumer has a10ms minimum capture period and backpressure; PNG callbacks may reorder. No absent frame is inferred, no sampling interval is subtracted, and a late observed bound cannot prove the earliest rendered state was late.",
+    "lifetime": "Create a new CDP session/consumer for every sample. Retain a complete pre-action baseline. Assign own ordinal and captureId because sessionId is a consumer counter, not a frame identifier. Stop, retain late notifications, detach and join ACK/writes before the next sample. ACK errors or incomplete teardown fail the sample.",
+    "retention": "Preserve every received PNG byte-for-byte, raw metadata/sessionId/ordinal/phase, SHA256, write/ACK outcomes, observer data, clock probes, original normal PNG and pre/post normal checks. Frames emitted after stop but before detach are retained; undelivered encoder work at detach is not claimed as observed. No PNG is discarded because it is stale, malformed, early or outside budget. Raw failures and not-attempted rows remain in aggregate receipts."
+  },
+  "semanticObservation": {
+    "input": "Arm in-document capture-phase click observation before the unchanged trusted locator action. Use event.timeStamp, with isTrusted and matching normal helper input/timeOrigin; handler execution time is recorded but is never the start. Queueing remains included.",
+    "navigation": "Only a fresh about:blank page in the original fresh browser context can use start0. Install the expected URL/manifest/sample observer before navigation. Bind its new timeOrigin/documentId/initial URL and final normal receipt URL. Pre-navigation blank images cannot qualify.",
+    "readiness": "MutationObserver, ResizeObserver, IntersectionObserver, scroll/resize/font/transition completion notifications evaluate the exact manifest, scope, selected inspector, pressed card, map, loaded fonts, viewport/DPR/no-preference and at least50% clipped expected-card/inspector geometry. Record the first valid browser-clock observation after input, plus invalidations. No timer delay or animation-frame count establishes readiness. Late Node readyView/inspectView timestamps are not used as the semantic start.",
+    "role": "Semantic readiness only supplies identity/geometry context and a conservative candidate filter. A captured frame can contain older pixels than its metadata callback time. Exact useful pixels, baseline difference and source/document binding require independent image review; DOM alone never certifies them."
+  },
+  "clock": {
+    "policy": "CHROMIUM-147-LINUX-STABLE-WALL-v1",
+    "probes": "In the renderer retain timeOrigin, before=performance.now(), wall=Date.now(), after=performance.now() at installed, armed/before-action/input for interactions, first semantic-ready, after the unchanged normal PNG receipt, and stop.",
+    "allowancesMs": { "DateNow": 1, "performanceEpoch": 1, "inputEpoch": 1, "CDPRepresentation": 0.01, "betweenProbeDrift": 1, "maximumProbeIntervalWidth": 8, "maximumOffsetEnvelopeWidth": 10 },
+    "sourceJustification": "Pinned Blink uses100us coarse/5us isolated clamping. timeOrigin is clamped once; now and event.timeStamp subtract two clamped monotonic values. Each1ms epoch allowance covers those clamps and floating representation. Pinned desktop Gin Date.now floors/jitters a base::Time::Now value to milliseconds with5us jitter;1ms bounds that exposure.0.01ms bounds CDP double seconds representation at the declared contemporary epoch. Drift is an explicit environment assumption, not a measured implementation guarantee.",
+    "offsetInterval": "For every probe: lower=wall-(timeOrigin+after)-qDate-qPerformance; upper=wall-(timeOrigin+before)+qDate+qPerformance. The retained offset envelope is min(lower)-drift through max(upper)+drift. Reject nonfinite/missing/reversed/nonmonotonic probes, changed origin, noninteger Date.now, overwide intervals/envelope, or nonintersecting observed offset intervals.",
+    "frameInterval": "Relative to the same document: frameLower=1000*metadata.timestamp-qCDP-offsetUpper-timeOrigin; frameUpper=1000*metadata.timestamp+qCDP-offsetLower-timeOrigin. elapsedUpperBound=frameUpper-start+qInput, where start is the trusted event.timeStamp or fresh navigation0. No encoding, transport or guessed observer cost is subtracted.",
+    "candidateFilter": "After successful cleanup/normal receipt/document/input binding, accept only full-size retained nonbaseline frames whose frameLower is no earlier than input and first semantic-ready plus its allowance, and no later than after-receipt plus its allowance. This filter is conservative; missing eligible images yields NOT_CERTIFIED. Do not force redraws or wait for extra frames to manufacture a passing candidate.",
+    "explicitAssumption": "The browser/renderer share the host wall clock. Between retained probes, wall-minus-performance offset stays inside the observed envelope plus1ms. Finite probes cannot rule out an unseen clock step followed by reversal; OBSERVED_CONSISTENT_UNDER_STATED_ASSUMPTION is not proof of a monotonic wall clock. Independent qualification must explicitly accept this assumption for the declared profile or keep NOT_CERTIFIED."
+  },
+  "independentReview": {
+    "automaticVerdict": "All collector outputs remain NOT_CERTIFIED, firstUsefulFrame:null and pixelReview:PENDING. Timing candidates are not usefulness decisions.",
+    "requiredBinding": "Bind source/snapshot/tree, run/attempt/job, protocol/harness hashes, runner repeats, native source/manifest/corpus/HTTP receipts and cleanup, every sample/document/captureId, PNG SHA256 and fully decoded RGBA digest. Retain complete artifacts before choosing frames.",
+    "pixelDecision": "Review original-resolution decoded pixels for each baseline and candidate or exact RGBA-equivalent group. Require unmistakable requested scope/card/selected inspector/highlight, enough visible useful map content, and no loading/old-state ambiguity. Use semantic context to interpret the image; never infer those pixels from the DOM. Alternating A/B/A must bind to its own new capture lifetime and different baseline.",
+    "selection": "Choose the earliest unmistakably useful eligible captured frame per sample by the conservative timestamp bound, retaining rejected/ambiguous/earlier frames and reasons. This is an observed upper bound, not a claim that no useful frame existed between captures. Ambiguous or missing useful images leave that sample incomplete.",
+    "statistics": "Compute all102 observations per operation across repeats0/1/2 with the original nearest-rank p95 and unchanged100/500/2000ms budgets. No failed sample/repeat is dropped or replaced. Separate the original receipt p95 from supplemental frame bounds. Complete, independently reviewed, source-bound values within budget support only the declared instrumented stable-clock profile; unresolved clocks, incomplete data or an above-target bound remain NOT_CERTIFIED."
+  },
+  "qualificationGates": {
+    "execution": "GitHub Actions only; no local tests, typechecks, build, product runtime or publishing by this prototype author.",
+    "instrumentation": {
+      "config": "packages/app-shell/e2e/playwright.production.config.ts",
+      "spec": "packages/app-shell/e2e/orchestra/atlas-frame-probe.spec.ts",
+      "requirements": "Linux/Chromium production channel, workers1,retries0; real production UI with explicitly synthetic fixture only for instrumentation. Decode every PNG, exercise fresh navigation and A/B/A trusted selection, verify actual pixels differ from baseline, lifetimes/ACK/writes/cleanup, wrong identity/foreign frames/missing frames/undersized frames/missing timestamps, queue-preserving arithmetic and clock rejection. No synthetic timing qualifies native budgets."
+    },
+    "types": {
+      "package": "app",
+      "file": "test-browser/lean-types.test.ts",
+      "testName": "app e2e types, including the Lean visual capture spec",
+      "coverage": "This existing gate invokes typecheck:e2e over e2e/tsconfig.json, which already includes orchestra/**/*.ts and performance/atlas/**/*.ts. Run that complete E2E type gate. The separate combined Schema/Core/Client/Server/app/session-ui/ui gate does not by itself cover this E2E configuration."
+    },
+    "nativeMeasurementAfterQualification": {
+      "config": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "spec": "packages/app-shell/e2e/performance/atlas/atlas-frame-performance.spec.ts",
+      "flags": ["--project=chromium", "--workers=1", "--retries=0", "--repeat-each=3"],
+      "renderer": "current",
+      "prerequisite": "Successful instrumentation/types plus independent qualification PNG inspection and explicit clock-profile disposition. Preserve the normal benchmark's separate result."
+    }
+  },
+  "primarySources": [
+    { "url": "https://github.com/chromium/chromium/blob/6b5a1b80ccc1e8a4967901d8e58fc2e162cdf050/content/browser/devtools/protocol/page_handler.cc", "blob": "9ea1935bc5657f487f9b70d4d758a44fea8c749a", "relevant": "BuildScreencastFrameMetadata155-181; DetermineSnapshotSize187-211; StartScreencast1481-1547; OnFrameFromVideoConsumer1650-1697; PNG encode/emission1700-1729." },
+    { "url": "https://github.com/chromium/chromium/blob/6b5a1b80ccc1e8a4967901d8e58fc2e162cdf050/content/browser/devtools/devtools_video_consumer.cc", "blob": "3e4467a227b9c3fbe47069f77f856ed93a609ab1", "relevant": "Default10ms minimum capture period; bitmap copy58-67; capture setup114-128; completed read-only pixel buffer wrapping and callback141ff." },
+    { "url": "https://github.com/chromium/chromium/blob/6b5a1b80ccc1e8a4967901d8e58fc2e162cdf050/third_party/blink/renderer/core/timing/time_clamper.h", "blob": "a8b7d042e37e15b051f4b364c7d3e63b169f08c6", "relevant": "100us coarse/5us fine constants; pseudorandom rounding stays within one interval." },
+    { "url": "https://github.com/chromium/chromium/blob/6b5a1b80ccc1e8a4967901d8e58fc2e162cdf050/third_party/blink/renderer/core/timing/time_clamper.cc", "blob": "f99c122e05f378e75b4bec5e199dad338c26330b", "relevant": "Exact clamping implementation." },
+    { "url": "https://github.com/chromium/chromium/blob/6b5a1b80ccc1e8a4967901d8e58fc2e162cdf050/third_party/blink/renderer/core/timing/performance.cc", "blob": "d3a2a2071c302bcad5a34ac81d588c8cfcc657ab", "relevant": "timeOrigin341-348; monotonic-to-DOM conversion1243-1280; now uses monotonic clock." },
+    { "url": "https://github.com/chromium/chromium/blob/6b5a1b80ccc1e8a4967901d8e58fc2e162cdf050/third_party/blink/renderer/core/dom/events/event.cc", "blob": "c2a144810e6be8ad607fadd7cc3e28726306b097", "relevant": "event.timeStamp393-410 uses the event platform timestamp and the document Performance conversion." },
+    { "url": "https://github.com/chromium/chromium/blob/6b5a1b80ccc1e8a4967901d8e58fc2e162cdf050/gin/v8_platform.cc", "blob": "fe339f6a069064ec92bddd5df9df96f84d13bd9a", "relevant": "CurrentClockTimeMilliseconds332-342 calls base::Time::Now and Gin TimeClamper." },
+    { "url": "https://github.com/chromium/chromium/blob/6b5a1b80ccc1e8a4967901d8e58fc2e162cdf050/gin/time_clamper.h", "blob": "46dcc0ac99bb1590c1267f59e7e9e44aafd8c84f", "relevant": "ClampToMillis floors/jitters the wall-clock microseconds to an integer millisecond." },
+    { "url": "https://github.com/chromium/chromium/blob/6b5a1b80ccc1e8a4967901d8e58fc2e162cdf050/gin/time_clamper.cc", "blob": "60594af90b3f2be44f0360b273e9c682947d05b8", "relevant": "Desktop jitter resolution5us; Android100us is outside this Linux profile." },
+    { "url": "https://github.com/chromium/chromium/blob/6b5a1b80ccc1e8a4967901d8e58fc2e162cdf050/DEPS", "blob": "100b805279b81e747a8d3abfa9b113f5c7aef315", "relevant": "Pins V8 e92be92d2c1537d41acb9d82bacf3c1c19e93ff9." },
+    { "url": "https://github.com/v8/v8/blob/e92be92d2c1537d41acb9d82bacf3c1c19e93ff9/src/objects/js-objects.cc", "blob": "e5aa556d80d3ac05b415f35b9d229d7c31bfde57", "relevant": "JSDate::CurrentTimeValue5827ff delegates to CurrentClockTimeMilliseconds." },
+    { "url": "https://w3c.github.io/hr-time/", "relevant": "Wall clocks may be adjusted; performance time is monotonic and timeOrigin need not match Date.now. Stable wall-clock assumptions must be explicit." }
+  ]
+}
