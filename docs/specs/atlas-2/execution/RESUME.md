@@ -1,6 +1,25 @@
 # Atlas 2.0 — retomada da sessão pudim2
 
-## Checkpoint atual — R25.1: reprodução focal do fallback
+## Checkpoint atual — R25.2: resultado correto do redimensionamento
+
+R25.1 confirmou o fallback e produziu três capturas reais: seleção, antes de
+fixar o painel e leitura interna após rolar. O inspector passou de 375 para 551 px
+e o corpo rolável de 60 para 236 px; o cleanup concluiu. A execução terminou
+com falha porque o teste exigia que a barra crescesse ao reduzir a largura,
+embora a CSS permita que ela conserve 62 px. A quarta captura e a sequência
+final não foram alcançadas. [Falha e capturas preservadas](evidence/r25b-scoped-evidence-index.json).
+
+Este seguimento mantém o produto R25 e as mesmas janelas 1440×800/1024×800.
+Corrige somente a assertion sem requisito: confirma o viewport real e conserva
+a captura original que exige controles visíveis abaixo da barra e corpo rolável.
+[Plano R25.2](evidence/r25c-inspector-resize-candidate.json). A aprovação completa
+do spec e do programa E2E ainda está pendente no Actions.
+
+O benchmark normal continua em 1440×900, com 306 observações e os limites
+originais. Campanha **IN_PROGRESS / NOT_GRANTED**, C05 **NOT_VERIFIABLE**,
+humanos **0/5**, sem merge/deploy.
+
+## Checkpoint anterior — R25.1: reprodução focal do fallback
 
 O produto R25 `b84ca98c57d067a46a89848dec4fe7c3953a6091` passou pelos
 três programas completos de tipos e por 17 testes de projeção/modelo.

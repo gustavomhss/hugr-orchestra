@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "round": "R25.2",
+  "status": "PASS",
+  "checkedAt": "2026-12-02T03:59:36.417983+00:00",
+  "command": "bun run script/guards/run.ts --base origin/dev",
+  "rules": 78,
+  "changedPaths": 592,
+  "gates": 0,
+  "warnings": 35,
+  "errors": 0,
+  "logSha256": "83a91ad5936429d9c6ffddaee7eae8869638609204bd55b618130ed357c2ecae",
+  "warningReview": "Four new gzip files preserve exact R25.1 type/UI logs, runtime and reading receipt; decompression/hash equality checked. Prior31 warnings retained. No timeout or suppression change.",
+  "scope": "Three focal test substitutions to assert the actual viewport/readability instead of unsupported bar growth; terminal evidence preserved."
+}

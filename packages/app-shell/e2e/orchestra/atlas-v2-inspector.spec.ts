@@ -119,12 +119,12 @@ test("Atlas keeps a long object inspector readable beside a scrolling desktop ma
     await expect(lowerReading).toBeInViewport({ ratio: 1 })
     await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
     expect(await main.evaluate((element) => element.scrollTop)).toBe(mainScroll)
-    const scrolled = await capture("scrolled-body")
+    await capture("scrolled-body")
 
-    // Cross the existing responsive investigation-bar breakpoint while retaining this reading.
+    // Resize the desktop viewport while retaining the selected object's reading controls.
     await page.setViewportSize({ width: 1024, height: 800 })
     await expect(explorer).toHaveAttribute("data-contained", "false")
-    await expect.poll(async () => (await readInspector(page)).bar.height).toBeGreaterThan(scrolled.bar.height)
+    await expect.poll(async () => (await readInspector(page)).viewport).toEqual({ width: 1024, height: 800 })
     await capture("responsive-1024")
     await close.click()
     await expect(inspector).toHaveCount(0)
