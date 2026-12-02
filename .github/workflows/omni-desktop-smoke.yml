@@ -35,6 +35,10 @@ on:
         description: Read a real Session shell tree and its physical footprint in the Monitor
         default: false
         type: boolean
+      migrated_profile:
+        description: Launch with an existing migrated database and four historical pinned backups
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -51,14 +55,14 @@ jobs:
         shell: bash
     steps:
       - name: Checkout the requested source
-        if: inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == ''
+        if: inputs.migrated_profile || (inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == '')
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           ref: ${{ inputs.source_sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Setup Bun
-        if: inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == ''
+        if: inputs.migrated_profile || (inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == '')
         uses: ./.github/actions/setup-bun
         with:
           install-flags: --frozen-lockfile
@@ -88,7 +92,7 @@ jobs:
           compression-level: 0
           retention-days: 7
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
-        if: inputs.reuse_packaged_run != '' || inputs.signed_desktop_run != ''
+        if: ${{ !inputs.migrated_profile && (inputs.reuse_packaged_run != '' || inputs.signed_desktop_run != '') }}
         with:
           bun-download-url: https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-darwin-x64-baseline.zip
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
@@ -146,12 +150,15 @@ jobs:
           EXPECT_LAZY_DRAFTS: ${{ inputs.expect_lazy_drafts }}
           EXPECT_LAZY_LIVE: ${{ inputs.expect_lazy_live }}
           EXPECT_LIVE_TREE: ${{ inputs.expect_live_tree }}
+          MIGRATED_PROFILE: ${{ inputs.migrated_profile }}
         run: |
           cd "$RUNNER_TEMP/activity-monitor"
           cat > .activity-mac-proof.ts <<'TS'
           import assert from "node:assert/strict"
-          import { existsSync, mkdirSync, realpathSync } from "node:fs"
-          import { basename, join } from "node:path"
+          import { Database } from "bun:sqlite"
+          import { copyFileSync, existsSync, mkdirSync, realpathSync } from "node:fs"
+          import { homedir } from "node:os"
+          import { basename, dirname, join } from "node:path"
 
           const evidence = process.cwd()
           const build = await Bun.file(join(evidence, "build.json")).json()
@@ -212,6 +219,60 @@ jobs:
             await Bun.write(join(userConfig, "orchestra.json"), JSON.stringify({ trusted_projects: [project] }))
             await Bun.write(join(project, "orchestra.json"), JSON.stringify({ shell: "/bin/bash" }))
           }
+          const migratedProfile = process.env.MIGRATED_PROFILE === "true"
+          const database = join(desktopTemp, "orchestra.db")
+          const profileEnv = migratedProfile ? {
+            ORCHESTRA_TEST_ONBOARDING: "0",
+            ORCHESTRA_DB: database,
+            ORCHESTRA_INHERIT_CREDENTIALS: "0",
+            XDG_DATA_HOME: join(desktopTemp, "data"),
+            XDG_CONFIG_HOME: join(desktopTemp, "config"),
+            XDG_CACHE_HOME: join(desktopTemp, "cache"),
+            XDG_STATE_HOME: join(desktopTemp, "state"),
+          } : { ORCHESTRA_TEST_ONBOARDING: "1" }
+          let profile = ""
+          let pinnedBytes = 0
+          if (migratedProfile) {
+            const identifier = Bun.spawnSync(["/usr/bin/plutil", "-extract", "CFBundleIdentifier", "raw", "-o", "-", join(dirname(build.resources), "Info.plist")])
+            assert.equal(identifier.exitCode, 0)
+            const appID = identifier.stdout.toString().trim()
+            assert.match(appID, /^ai\.hugr\.orchestra(\.beta)?$/)
+            profile = join(homedir(), "Library", "Application Support", appID)
+            assert.equal(existsSync(profile), false, "The runner must not have launched this packaged Desktop")
+            mkdirSync(profile, { recursive: true })
+            await Bun.write(join(profile, "orchestra.settings"), JSON.stringify({ firstLaunchOnboardingComplete: true, oldLayoutEligible: false }))
+            const seed = Bun.spawn([process.execPath, "-e", `
+              import { Effect } from "effect"
+              import { Database } from "./packages/core/src/database/database"
+              await Effect.runPromise(Effect.service(Database.Service).pipe(Effect.provide(Database.layerFromPath(Database.path()))))
+            `], { cwd: process.env.GITHUB_WORKSPACE, env: { ...process.env, ...profileEnv, TMPDIR: desktopTemp }, stdout: "inherit", stderr: "inherit" })
+            assert.equal(await seed.exited, 0, "The exact source must migrate the persisted fixture")
+            const manifestPath = database + ".migration-backups.json"
+            const manifest = await Bun.file(manifestPath).json()
+            assert.equal(manifest.active, null)
+            const archive = join(desktopTemp, "historical.sqlite")
+            const historical = new Database(archive)
+            try {
+              historical.run("CREATE TABLE historical_fixture (payload BLOB)")
+              historical.run("INSERT INTO historical_fixture VALUES (zeroblob(345000000))")
+              assert.equal(historical.query<{ quick_check: string }, []>("PRAGMA quick_check").get()?.quick_check, "ok")
+            } finally {
+              historical.close()
+            }
+            const sha = new Bun.CryptoHasher("sha256")
+            for await (const chunk of Bun.file(archive).stream()) sha.update(chunk)
+            const sha256 = sha.digest("hex")
+            const bytes = Bun.file(archive).size
+            manifest.legacyPins = Array.from({ length: 4 }, (_, index) => {
+              const name = `orchestra.db.backup-fixture-${index + 1}`
+              copyFileSync(archive, join(desktopTemp, name))
+              return { name, sha256, bytes }
+            })
+            pinnedBytes = bytes * manifest.legacyPins.length
+            await Bun.write(manifestPath, JSON.stringify(manifest))
+          }
+          const desktopPaths = (file: string) => new Bun.Glob(migratedProfile ? file : `orchestra-onboarding-*/desktop/${file}`)
+          const profileRoot = migratedProfile ? profile : desktopTemp
 
           const probe = Bun.serve({ hostname: "127.0.0.1", port: 0, fetch: () => new Response() })
           const endpoint = `http://127.0.0.1:${probe.port}`
@@ -220,8 +281,9 @@ jobs:
           const started = performance.now()
           const startedEpoch = Date.now()
           const desktop = Bun.spawn([build.executable, `--remote-debugging-port=${port}`, "--remote-debugging-address=127.0.0.1", "--lang=en-US"], {
-            env: { ...process.env, TMPDIR: desktopTemp, ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_DESKTOP_STARTUP_TRACE: "1",
-              ...(verifyTree ? { ORCHESTRA_DESKTOP_OMNI_SMOKE: reportPath, ORCHESTRA_CONFIG_DIR: userConfig } : {}),
+            env: { ...process.env, ...profileEnv, TMPDIR: desktopTemp, ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_DESKTOP_STARTUP_TRACE: "1",
+              ...(verifyTree || migratedProfile ? { ORCHESTRA_DESKTOP_OMNI_SMOKE: reportPath } : {}),
+              ...(verifyTree ? { ORCHESTRA_CONFIG_DIR: userConfig } : {}),
             },
             stdout: "inherit", stderr: "inherit",
           })
@@ -349,18 +411,25 @@ jobs:
               await sampleWork
               console.log(`Peak aggregate startup RSS ${Math.round(peakStartupRssKiB / 1024)} MiB`)
               const mainLog = await waitFor("owned startup log", async () => {
-                for await (const path of new Bun.Glob("orchestra-onboarding-*/desktop/logs/*/main.log").scan({ cwd: desktopTemp, absolute: true })) {
+                for await (const path of desktopPaths("logs/*/main.log").scan({ cwd: profileRoot, absolute: true })) {
                   const log = await Bun.file(path).text()
                   if (log.includes("owned serve starting") && /^\[[^\]]+\] \[info\]\s+server ready\b/m.test(log)) return log
                 }
               })
               assert.doesNotMatch(mainLog, /v2 CLI command started/)
+              if (migratedProfile) {
+                assert.match(mainLog, /onboardingTest: false/)
+                const owned = await waitFor("persisted database report", async () =>
+                  await Bun.file(reportPath).exists() ? await Bun.file(reportPath).json() : undefined)
+                assert.equal(owned.db, database)
+                assert.equal(await Bun.file(database + ".migration-backups.json").exists(), true)
+              }
               if (process.env.EXPECT_BUNDLED_CLI === "true") {
                 const owned = mainLog.split(/\n(?=\[)/).find((entry) => /\[info\]\s+owned serve starting\b/.test(entry))
                 const packagedCli = join(build.resources, "cli", basename(binary.file))
                 assert.ok(owned?.includes(packagedCli) || owned?.includes(realpathSync(packagedCli)), "Owned server did not launch from the packaged CLI")
-                const cached = new Bun.Glob("orchestra-onboarding-*/desktop/cli")
-                for await (const path of cached.scan({ cwd: desktopTemp, onlyFiles: false }))
+                const cached = desktopPaths("cli")
+                for await (const path of cached.scan({ cwd: profileRoot, onlyFiles: false }))
                   assert.fail(`Owned Mac startup created a CLI cache directory: ${path}`)
               }
               const phaseMs = Object.fromEntries(mainLog.split("\n").flatMap((line) => {
@@ -381,7 +450,7 @@ jobs:
               if (cliPreparationMs) console.log("Desktop CLI preparation (ms from launch)", JSON.stringify(cliPreparationMs))
               async function readChildPhases() {
                 const phases: Record<string, number> = {}
-                for await (const path of new Bun.Glob("orchestra-onboarding-*/desktop/logs/*/server.log").scan({ cwd: desktopTemp, absolute: true })) {
+                for await (const path of desktopPaths("logs/*/server.log").scan({ cwd: profileRoot, absolute: true })) {
                   const log = await Bun.file(path).text()
                   for (const match of log.matchAll(/orchestra-desktop-startup (\{[^}\r\n]+\})/g)) {
                     const receipt = JSON.parse(match[1]) as { phase: string; epochMs: number }
@@ -528,8 +597,8 @@ jobs:
                 }
               }
               if (process.env.EXPECT_LAZY_DRAFTS === "true") {
-                const draft = new Bun.Glob("orchestra-onboarding-*/desktop/drafts.sqlite")
-                const drafts = () => [...draft.scanSync({ cwd: desktopTemp })]
+                const draft = desktopPaths("drafts.sqlite")
+                const drafts = () => [...draft.scanSync({ cwd: profileRoot })]
                 assert.deepEqual(await drafts(), [], "Opening Desktop and Monitor must not open the draft database")
                 const saved = await evaluate<string | null>(`(async () => {
                   await window.api.draftSet("hosted-draft-proof", "persisted through real IPC");
@@ -542,8 +611,8 @@ jobs:
                 console.log("The first trusted draft request opened the Mac draft store")
               }
               if (process.env.EXPECT_LAZY_LIVE === "true") {
-                const outbox = new Bun.Glob("orchestra-onboarding-*/desktop/live-outbox/outbox.sqlite")
-                const liveFiles = () => [...outbox.scanSync({ cwd: desktopTemp })]
+                const outbox = desktopPaths("live-outbox/outbox.sqlite")
+                const liveFiles = () => [...outbox.scanSync({ cwd: profileRoot })]
                 assert.deepEqual(liveFiles(), [], "Opening Desktop and Monitor must leave the Live outbox unopened")
                 const snapshot = await evaluate<{ state: string }>("window.api.getLiveRecoverySnapshot()")
                 assert.equal(snapshot?.state, "ready")
@@ -551,7 +620,7 @@ jobs:
                 console.log("The first trusted Live recovery request opened the Mac outbox")
               }
               const versionMs = await verifyCli()
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, migratedProfile, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
               console.log(`Packaged application archive is ${archiveBytes} bytes`)
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
               if (memberProof?.error) console.error("Packaged Monitor live tree proof failed", memberProof.error)
@@ -565,8 +634,8 @@ jobs:
             }
           } catch (error) {
             if (!existsSync(join(evidence, "mac-first-use.json"))) {
-              const mainLogs = new Bun.Glob("orchestra-onboarding-*/desktop/logs/*/main.log")
-              for await (const file of mainLogs.scan({ cwd: desktopTemp, absolute: true })) {
+              const mainLogs = desktopPaths("logs/*/main.log")
+              for await (const file of mainLogs.scan({ cwd: profileRoot, absolute: true })) {
                 const lines = (await Bun.file(file).text()).split("\n")
                 const milestones = lines.filter((line) =>
                   /\]\s+(app starting|native app ready|desktop feature imports started|owned sidecar acquisition started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready|desktop startup failed|owned serve health check failed)\b/.test(line))
