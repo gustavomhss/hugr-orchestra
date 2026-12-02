@@ -137,7 +137,11 @@ for (const dirty of [false, true]) {
     await expect(save).toBeEnabled()
     await save.press("Enter")
     await expect(saveBar(page)).toHaveCount(0)
-    await expect(screen(page).getByText("Project settings saved.", { exact: true })).toBeVisible()
+    await expect(
+      screen(page).getByText("Project settings saved. Active sessions keep their own model and permission choices.", {
+        exact: true,
+      }),
+    ).toBeVisible()
     expect(mock.writes).toHaveLength(1)
     expect(mock.writes[0]?.body.description).toBe("Keep this configuration draft until Save is explicitly activated.")
   })
