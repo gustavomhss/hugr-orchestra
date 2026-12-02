@@ -83,7 +83,7 @@
 .maestro-entry-workspace {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 0 1 auto;
   min-inline-size: 0;
   min-block-size: 0;
   overflow: hidden;
