@@ -1,0 +1,227 @@
+{
+  "schema": "sol-v11-materialization-oracles-r13",
+  "sourceHost": {
+    "runID": 46870857460,
+    "jobID": 143434617692,
+    "attempt": 2
+  },
+  "historicalDeltaHost": {
+    "runID": 46811122274,
+    "jobID": 143221740085,
+    "attempt": 1
+  },
+  "sessionID": "ses_ddcdd167effe1eV28PIu3oGtEJ",
+  "projectID": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+  "runtime": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "caseHead": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+  "caseTree": "e31ac27d009ee9112a62ebce499f7f0b12225614",
+  "root": "/home/runner/work/_temp/sol-native-recovery",
+  "case": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+  "anchors": {
+    "preparation": {
+      "bytes": 300500,
+      "sha256": "808f40a7993ee827f467626861e45ce38fef82c397265820c5efd68b76bf3f92",
+      "role": "V11 native preparation source"
+    },
+    "validation": {
+      "bytes": 65761,
+      "sha256": "1560890d57cbdd3e122e8b27c3700bb7e1ea26179f26c59ba856d08a04708b92",
+      "role": "Actual VALID record"
+    },
+    "validation_call": {
+      "bytes": 65410,
+      "sha256": "50fe54334778803c1c0ddc5344758545b528627359d921dad17d970b4e31a45c",
+      "role": "Actual validation Tool.Call"
+    },
+    "validation_success": {
+      "bytes": 2695,
+      "sha256": "7d3c40d2ae54de074b4641705f9fac66e334feab82f36bc8f93b8d283b10b66d",
+      "role": "Actual validation Tool.Success"
+    },
+    "validation_bindings": {
+      "bytes": 418,
+      "sha256": "ba2cb39095c39c9bb0ec6f8589c5e3c52afb8cea518e7f54cf4bf9e10efba98a",
+      "role": "Actual tool bindings"
+    },
+    "plan": {
+      "bytes": 92261,
+      "sha256": "c662a3ee904da00f38e3a2a521635d95c9cc10477fb27652892fca3ab3b977b1",
+      "role": "Actual V11 plan"
+    },
+    "context": {
+      "bytes": 43343,
+      "sha256": "bd08cbd24b851faef2514ff0143c889655a4b370ca04ecb0013d99f3fe3d548c",
+      "role": "Actual V11 context"
+    },
+    "review_admission": {
+      "bytes": 71507,
+      "sha256": "a62064812d4d249aa27ac0a6c6b99b8787e6d7010584f0371e27823548c7e829",
+      "role": "Actual interrupted Standard admission"
+    },
+    "c6_readback": {
+      "bytes": 12048,
+      "sha256": "67cc0470b4da65282755917d453534dde894da07e5ad556042a7d1037dcaa9ba",
+      "role": "Actual V11 C6 PASS"
+    },
+    "c6_result": {
+      "bytes": 979,
+      "sha256": "ce6d9f0dab9c7f7eaf3161e9bcc2a866ad1ef4fbe9b4193e21c827161fcff0a0",
+      "role": "Actual V11 C6 result and attempt"
+    },
+    "c6_stage": {
+      "bytes": 6128,
+      "sha256": "ebfed468b8c6a74f43cffae2f004304abcb7430e4e1feab320478dac12a5c587",
+      "role": "Actual documentary stage"
+    },
+    "c6_readable_stage": {
+      "bytes": 2449,
+      "sha256": "ec9be01fb24d836c2613ea1c5ca1abc76a28d4f3bcdb4db715459561bcf30291",
+      "role": "Actual readable stage"
+    },
+    "pointer_stage": {
+      "bytes": 2495,
+      "sha256": "5c5751df303931c4dd0fa4bb9e6ffa74523dc8394b005fd482b2be71c6d93521",
+      "role": "Actual active pointer transition"
+    },
+    "operator_custody": {
+      "bytes": 877401,
+      "sha256": "5abcf8b85100b0aa9c0ed0aef516b1604ee70cf1b074111f6a062398ca6f8231",
+      "role": "Captured source transport/control files"
+    },
+    "capture": {
+      "bytes": 8153,
+      "sha256": "b6e32e9ad9392fcd8810c30ce690aefc46f1af21e61be0a624f5a84bd0382fe4",
+      "role": "Captured current index and V10 arm"
+    },
+    "additional_capture": {
+      "bytes": 2119,
+      "sha256": "734521041a4f3c355d18042312a5ea3d11fb80a616002d405a7d4a171b21178a",
+      "role": "Remaining captured V10 arm files"
+    },
+    "final_observation": {
+      "sha256": "cb477dc5b41f21cedc03b7cfeeb1f49986e902fcd4df4878c7ab73770cc40257",
+      "role": "Read-only final checkpoint observation"
+    },
+    "permission_result": {
+      "bytes": 2651,
+      "sha256": "2d210307f7aae36d72dde84062d7d7de2efd54239a5228d6123ad52827ebca13",
+      "role": "Actual permission update observation"
+    },
+    "database_inventory": {
+      "bytes": 412927,
+      "sha256": "85bf47eecb22e7f1e20640c2f692f706e48cc47ff9a7dffda4b0407d7b25f2f9",
+      "role": "Whole final checkpoint inventory, 75 non-credential tables and all Sessions/aggregates"
+    }
+  },
+  "finalArtifact": {
+    "id": 15631595272,
+    "zipBytes": 958082194,
+    "zipSHA256": "bdb33580cdf2a63066a7ab230e9633578235cad53a7e06b7ce64a52376c8850f",
+    "checkpointID": "c4221d44f7fd45a3b5ee14e44f1acdb2"
+  },
+  "identity": {
+    "planID": "evt_maestro_plan_revision_e53807abc04a6c7c7f4ef177f9dca01a7e6ab17ecf0bcc66d04846b87714dfea",
+    "contextID": "evt_maestro_context_9fa217ea2c6e4f21188fb3f250145b053df8237da23566d51fa0430c52b8e8bc",
+    "contextHash": "e8fcf3f6f6f14514493b8f20098ad808b82ed22c9de5d480348af81f99176d5f",
+    "validationID": "evt_maestro_validation_4c78ef078fcf8073389be7a23bd04eff4c04062da95296aa4690474dfad1322c",
+    "workCardID": "sol-native-scope-recovery-v11",
+    "workCardHash": "6a469778c160615ffaae6187a4f904577fc0e50ee0c6e060957fba6812c22f15",
+    "intentSHA256": "d3cffe03e03c30a171fdfbdcd2c3ee740c334ac47eadcf02c279f44b2a13ff80",
+    "intentBytes": 23842,
+    "indexSHA256": "8172d4007c780cdce979334ff866d826cd723a8d2e3c08d45d6a7c0f9ae47992",
+    "indexBytes": 2149336,
+    "refsSHA256": "d7449c15a1a0656f252ce2f57627279023e4ae608defef42b23236b522af6b66",
+    "reviewLeadID": "ses_lucy_review_3e66a3c180f7ea42cbc604c41d5bbb3afb02befaa27b020119d1d60a6ee44eff",
+    "reviewCall": {
+      "id": "evt_2377611df001BmHvU8i72dwYUK",
+      "seq": 7572,
+      "type": "session.next.tool.called.1",
+      "rawDataSHA256": "f11c80e8c1fc4ba1a05e0c30d2f97596c76aef8a9994c4c425a05b6efb7a6d6d",
+      "tool": "maestro_request_review",
+      "callID": "call-5449432c-3649-4444-ac5c-b79d1c099ac4-0",
+      "assistantMessageID": "msg_23774a4bb001BXYb9Wi7PN2Eg0"
+    },
+    "activePointerSHA256": "8aac8deb044df8af34b021442fd660d29e87f5322c76e521e94386e91b806d7d",
+    "historicalPointerSHA256": "f4df7364ef41d542ad36015518bcad2cf0559f775e60115933363c2bc43fdad1",
+    "permissionPreparationSHA256": "ff027ffb0387492d813cc9c7f3e52e4279bae516f8c8c8d9167f5a41ac00ef84",
+    "publicKeySHA256": "79b28c90f02cb1b765894195a412b85909e2cb430dce8a4287a7414d887f9a4a",
+    "publicKeyBytes": 60
+  },
+  "sourcePackagePins": {
+    "planManifestSHA256": "a01a188427629cff3599b773d08123b5a412f18cb31de0c8f1cea469b0ee5c71",
+    "permissionsSourceSHA256": "9e7d59ec237c846bd76237ea48690f9804af63e6dd0e44a55645dad7698667cd",
+    "c6EvidenceSHA256": "e9b1aeb0e4b6bb471c94d4ba5eec17dfaa8ab7c29b6e1556600acc8a8a4e52e3",
+    "c6ReadableSHA256": "f04b565ff73a6ae36dd7bdd07fd9ff879a20ff653d6f896d5d8e73fdb85cac47"
+  },
+  "validationAdmissionObserved": {
+    "requestSHA256": "65e615ebfc00f078e78ba0f00c4098e4e6331568bb5b57e81b94035dc215256c",
+    "promptSHA256": "6b81eb89f8510910604830b20e9d8afb64f65011f2f5c9d7b58aa481e9b4e7f7",
+    "source": "Retained Mac validation-admission-readback.json header; original request/prompt hashes"
+  },
+  "planFiles": [
+    {
+      "file": "plan-input.json",
+      "bytes": 90194,
+      "sha256": "8abadcf3746180de58e9bba4096af70651dcf66cd45554fd9822698d58526a6d"
+    },
+    {
+      "file": "actual-bindings-before-plan.json",
+      "bytes": 23970,
+      "sha256": "2a7a7512da0533f8b65bc4a67b820d3ebf4b938084123e9f480f81fef6e66c8c"
+    },
+    {
+      "file": "runtime-delta-binding.json",
+      "bytes": 89308,
+      "sha256": "187860e68592163da66e338c40ded5a96d4eab92d6a725bbd0cfcd0dca03b833"
+    },
+    {
+      "file": "runtime-delta-stage-readback.json",
+      "bytes": 82635,
+      "sha256": "7dea30390473b4cb59604c7ddada186c8283ba4c6082962d08fcba77cec7ce0c"
+    },
+    {
+      "file": "runtime-authority-binding.json",
+      "bytes": 3934,
+      "sha256": "67be4d7b392e3402f36405f438a2f203679c5f813d89a265ec467c9db4ef5b11"
+    },
+    {
+      "file": "historical-readable-binding.json",
+      "bytes": 157628,
+      "sha256": "661fedcf6567c6e064b4691524e9b80dee19a60820c537f8902750e5b1e89694"
+    },
+    {
+      "file": "maestro-plan-context-prompt.txt",
+      "bytes": 91533,
+      "sha256": "1d5cca3e772433d747cb0f8eeaea52c34de09f7c308d0b32215ac2ffc16da607"
+    },
+    {
+      "file": "maestro-plan-context-request.json",
+      "bytes": 93826,
+      "sha256": "d8597b174492ea0bac14344e2b0e5f3a87d75828f0e3c80127e7f35424bc52b5"
+    }
+  ],
+  "inventoryExpected": {
+    "digestAlgorithmSourceSHA256": "89f9afc7a02c6bffd8941c8d86d07f84f6f9732a75a56376f8495fdbb5197b55",
+    "nonCredentialTables": 75,
+    "sessions": 486,
+    "aggregates": 487,
+    "database": {
+      "bytes": 957194240,
+      "sha256": "d01c8d8dfb77e8af7c88f7893acce0df644a80c0e1ac0263ef2624e07f17a0e5"
+    },
+    "authoringDatabase": {
+      "bytes": 651264,
+      "sha256": "860a305e2a406fb76ab76c780c8e4eebcbe3b52a185b10845d2a2042833139b2"
+    }
+  },
+  "historicalMaps": {
+    "transport-map.json": {
+      "bytes": 7232,
+      "sha256": "8845a7a38dea9776c7f8f7190aa97eb7f9eee249ac9cb2853f191384c930505f"
+    },
+    "historical-transport-map-v9.json": {
+      "bytes": 4457,
+      "sha256": "0add8aa8a402d7ab11e139e9f835ba19790bc66df3bb7c482144a63ab0760b5d"
+    }
+  }
+}

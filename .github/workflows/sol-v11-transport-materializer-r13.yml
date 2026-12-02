@@ -1,0 +1,84 @@
+name: SOL V11 transport materializer r13
+on:
+  push:
+    branches: [sol-v11-operators]
+    paths:
+      - .github/workflows/sol-v11-transport-materializer-r13.yml
+      - script/sol-v11-transport-materializer-r13/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  materializer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify exact public source package
+        id: sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .r13-materializer-evidence
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path("script/sol-v11-transport-materializer-r13")
+          raw = (root / "source-manifest.json").read_bytes()
+          expected = "810376d65de43551cd53b766d513eb0e311674f6c0499d1d1bf3e118b2a5c888"
+          assert hashlib.sha256(raw).hexdigest() == expected
+          manifest = json.loads(raw)
+          assert manifest["schema"] == "sol-v11-transport-materializer-source-r13"
+          assert manifest["syntheticTestMethods"] == 29
+          assert len(manifest["files"]) == 11
+          for member in manifest["files"]:
+              data = (root / member["file"]).read_bytes()
+              assert len(data) == member["bytes"]
+              assert hashlib.sha256(data).hexdigest() == member["sha256"]
+          observed = {"schema": "sol-v11-r13-materializer-actual-source-roster",
+                      "sourceCommit": os.environ["GITHUB_SHA"],
+                      "runID": os.environ["GITHUB_RUN_ID"],
+                      "attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                      "manifestSHA256": expected, "files": manifest["files"],
+                      "privatePayloadsIncluded": False}
+          Path(".r13-materializer-evidence/actual-source-roster.json").write_text(json.dumps(observed, indent=2) + "\n")
+          PY
+      - name: Run 29 synthetic materialization guards on Linux
+        id: guards
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s script/sol-v11-transport-materializer-r13 -p 'test_*.py' -v 2>&1 | tee .r13-materializer-evidence/guards.log
+      - name: Record actual step outcomes
+        if: always()
+        shell: bash
+        env:
+          SOURCE_OUTCOME: ${{ steps.sources.outcome }}
+          GUARD_OUTCOME: ${{ steps.guards.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p .r13-materializer-evidence
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          value = {"schema": "sol-v11-r13-materializer-actual-outcomes",
+                   "sourceCommit": os.environ["GITHUB_SHA"],
+                   "runID": os.environ["GITHUB_RUN_ID"],
+                   "attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                   "sourceOutcome": os.environ["SOURCE_OUTCOME"],
+                   "guardOutcome": os.environ["GUARD_OUTCOME"],
+                   "nativeReviewReceipt": False, "nativeRecoveryAdmission": False}
+          Path(".r13-materializer-evidence/actual-outcomes.json").write_text(json.dumps(value, indent=2) + "\n")
+          PY
+      - name: Upload actual qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-v11-r13-materializer-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: .r13-materializer-evidence/
+          if-no-files-found: error
+          retention-days: 14

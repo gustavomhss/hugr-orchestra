@@ -1,0 +1,80 @@
+{
+  "schema": "sol-v11-transport-materializer-source-r13",
+  "revision": 1,
+  "qualificationScope": "private-source materialization guards; actual Actions Linux required",
+  "syntheticTestMethods": 29,
+  "sourceHost": {
+    "runID": 46870857460,
+    "jobID": 143434617692,
+    "attempt": 2
+  },
+  "runtimeRevision": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "sourceFinalArtifact": {
+    "id": 15631595272,
+    "zipBytes": 958082194,
+    "zipSHA256": "bdb33580cdf2a63066a7ab230e9633578235cad53a7e06b7ce64a52376c8850f",
+    "checkpointID": "c4221d44f7fd45a3b5ee14e44f1acdb2"
+  },
+  "nativeProviderStarted": false,
+  "nativeRecoveryInputSubmitted": false,
+  "nativeHistoryChanged": false,
+  "historicalSourcesUnchanged": true,
+  "privatePayloadsIncluded": false,
+  "files": [
+    {
+      "file": "README.md",
+      "sha256": "e9872651040547226f0c70a76847e8d63ebf1f9efe05e7fa01fcadb1347bcdc5",
+      "bytes": 6554
+    },
+    {
+      "file": "materialize_v11_r13.py",
+      "sha256": "8ac99aef4005a6a79657bbad88b3d9f788db3389a678d2225188bc2e76030452",
+      "bytes": 37658
+    },
+    {
+      "file": "qualified/c6_evidence_v5.py",
+      "sha256": "e9b1aeb0e4b6bb471c94d4ba5eec17dfaa8ab7c29b6e1556600acc8a8a4e52e3",
+      "bytes": 22354
+    },
+    {
+      "file": "qualified/c6_readable_v11.py",
+      "sha256": "f04b565ff73a6ae36dd7bdd07fd9ff879a20ff653d6f896d5d8e73fdb85cac47",
+      "bytes": 11590
+    },
+    {
+      "file": "qualified/permissions_v11.py",
+      "sha256": "9e7d59ec237c846bd76237ea48690f9804af63e6dd0e44a55645dad7698667cd",
+      "bytes": 30198
+    },
+    {
+      "file": "qualified/verify-sol-materialization-artifact.py",
+      "sha256": "d8faae79aa2dc650de66dd09b2cc21cd27b70136f075e7c7c8c5410a70096883",
+      "bytes": 2087
+    },
+    {
+      "file": "qualified/verify-sol-materialization-case.sh",
+      "sha256": "b77d34c80b4bbb77d56860ee8e7be9e0c253a86847908f00593c7b1abef44cca",
+      "bytes": 15664
+    },
+    {
+      "file": "qualified/verify-sol-materialization.ts",
+      "sha256": "b0e728628af58761ca6b4ac00f650384e1a1695bc8ebefe8265c94f271f27557",
+      "bytes": 23802
+    },
+    {
+      "file": "qualified/verify-sol-workflow-catalog.ts",
+      "sha256": "f00f47a5ee17eedebe074769c2d72841342f9cdf817efedb3fcbe47ba46d63bb",
+      "bytes": 9957
+    },
+    {
+      "file": "source-oracles.json",
+      "sha256": "acee659fa220d48e1c00446704129f5aa7462078d59644b1b68aa064b060abac",
+      "bytes": 9010
+    },
+    {
+      "file": "test_materialize_v11_r13.py",
+      "sha256": "10a044042aa973d4f5fbf079e113cd556c51ffd78c0a266c9ce2f91d61f30f3c",
+      "bytes": 28812
+    }
+  ]
+}
