@@ -107,6 +107,8 @@ export const GOVERNANCE_COPY = {
     "Findings appear when the recorded review includes them. Older results may keep their details only in the retained server output.",
   "orchestra.governance.output": "Retained server output",
   "orchestra.governance.output.partial": "Partial output. Open the source in Chat to inspect the retained result.",
+  "orchestra.governance.references.unavailable":
+    "Some references are shown as text because their destinations are unavailable in this recorded response.",
   "orchestra.governance.source": "Source message",
   "orchestra.governance.sourceUnavailable": "Source turn is not in the loaded history.",
   "orchestra.governance.showInChat": "Show in chat",
@@ -305,6 +307,8 @@ export const GOVERNANCE_COPY_BR: Record<keyof typeof GOVERNANCE_COPY, string> = 
     "Os achados aparecem quando a revisão registrada os inclui. Resultados anteriores podem conter detalhes apenas na saída retida do servidor.",
   "orchestra.governance.output": "Saída retida do servidor",
   "orchestra.governance.output.partial": "Saída parcial. Abra a origem no Chat para inspecionar o resultado retido.",
+  "orchestra.governance.references.unavailable":
+    "Algumas referências são exibidas como texto porque seus destinos não estão disponíveis nesta resposta registrada.",
   "orchestra.governance.source": "Mensagem de origem",
   "orchestra.governance.sourceUnavailable": "O turno de origem não está no histórico carregado.",
   "orchestra.governance.showInChat": "Mostrar no chat",

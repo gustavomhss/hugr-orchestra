@@ -262,7 +262,10 @@ export function OrchestraSidebar(props: {
     const current = ++requests.profile
     const route = layout.route()
     const ctx = global.ensureServerCtx(conn)
-    layout.home.setSelection({ server: ServerConnection.key(conn), directory: project.worktree })
+    if (layout.home.setSelection(
+      { server: ServerConnection.key(conn), directory: project.worktree },
+      () => { void selectProject(conn, project, draft) },
+    ) === false) return
     ctx.projects.open(project.worktree)
     // The menu is already closed by whoever called this; closing it here would shut one reopened in the meantime.
     ctx.projects.touch(project.worktree)
@@ -319,7 +322,10 @@ export function OrchestraSidebar(props: {
     // Chapter pages read the Home selection; carry the profile the user is looking at.
     const target = profile()
     const directory = target.project?.worktree ?? target.directory
-    if (directory) layout.home.setSelection({ server: target.server, directory })
+    if (directory && layout.home.setSelection(
+      { server: target.server, directory },
+      () => openChapter(id, view),
+    ) === false) return
     navigate(`/orchestra/${id}${view}`)
   }
 
@@ -585,7 +591,10 @@ export function OrchestraSidebar(props: {
                                   // Only what moves focus or opens tabs waits for the menu to unmount. The profile
                                   // applies now: a chapter opened while the menu closes would otherwise mount
                                   // against the previous profile and mount again when the selection lands.
-                                  layout.home.setSelection({ server: group.key, directory: worktree })
+                                  if (layout.home.setSelection(
+                                    { server: group.key, directory: worktree },
+                                    () => { void selectProject(group.conn, project()) },
+                                  ) === false) return
                                   afterProfileClose(() => selectProject(group.conn, project()))
                                 }}
                               >

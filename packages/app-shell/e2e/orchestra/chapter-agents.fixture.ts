@@ -463,6 +463,16 @@ export async function setup(
     if (["/global/event", "/event", "/api/event"].includes(url.pathname))
       return route.fulfill({ contentType: "text/event-stream", body: "retry: 60000\n\n: ok\n\n" })
     if (url.pathname === "/api/health") return json({ healthy: true, version: "2", pid: 1 })
+    // The second server must satisfy the same V2 bootstrap contract as the shared mock.
+    if (["/api/command", "/api/mcp", "/api/reference", "/api/permission/request", "/api/question/request", "/api/vcs/status", "/api/vcs/diff", "/api/pty/shells"].includes(url.pathname))
+      return json({ ...catalog, data: [] })
+    if (url.pathname === "/api/mcp/resource")
+      return json({ ...catalog, data: { resources: [], templates: [] } })
+    if (url.pathname === "/api/vcs")
+      return json({ ...catalog, data: { branch: "main", default_branch: "main" } })
+    if (url.pathname === "/api/location/paths") return json({ home: "/repo" })
+    if (["/api/config/shells", "/api/trust"].includes(url.pathname)) return json([])
+
     if (["/skill", "/command", "/lsp", "/formatter", "/permission", "/question", "/vcs/diff"].includes(url.pathname))
       return json([])
     if (url.pathname === "/api/session") return json({ data: [], cursor: {} })

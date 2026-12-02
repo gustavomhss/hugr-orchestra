@@ -7,6 +7,7 @@ import { Effect, Schema } from "effect"
 import type { AgentFile } from "@orchestra/schema/agent-file"
 import { AgentV2 } from "../agent"
 import { FSUtil } from "../fs-util"
+import { Flock } from "../util/flock"
 import { ConfigMarkdown } from "./markdown"
 
 type Fields = Omit<AgentFile.Input, "revision">
@@ -48,26 +49,36 @@ export const write = Effect.fn("ConfigAgentFile.write")(function* (
   input: AgentFile.Input,
 ) {
   const fs = yield* FSUtil.Service
-  const filepath = yield* locate(fs, directory, name)
-  // Every session runs on Maestro, so its file may neither disable it nor take it out of primary mode.
-  if (name === AgentV2.defaultID && (input.disable || (input.mode ?? "primary") !== "primary"))
-    return yield* new RejectedError({
-      path: filepath,
-      reason: "protected",
-      message: "Maestro runs every session, so it cannot be disabled or set to a mode other than primary.",
-    })
-  const existing = yield* content(fs, filepath)
-  if (input.revision !== undefined && input.revision !== revision(existing))
-    return yield* new ConflictError({ path: filepath, message: "The agent file changed since it was read." })
-  const next = render(existing, input)
-  if (next === undefined)
-    return yield* new RejectedError({
-      path: filepath,
-      reason: "unparseable",
-      message: "The agent file's front matter cannot be parsed. Fix it by hand.",
-    })
-  yield* replace(fs, filepath, next)
-  return info(filepath, next)
+  const root = yield* fs.realPath(directory)
+  // One stable OS lock per physical project also serializes case collisions and agent/ versus agents/
+  // ownership. The revision comparison and the rename must share this lock across server instances.
+  const key = `agent-file:${process.platform === "win32" ? root.toLowerCase() : root}`
+  return yield* Effect.gen(function* () {
+    yield* Flock.exclusive(key)
+    // A canceled HTTP request must finish any pending filesystem operation before releasing exclusion.
+    return yield* Effect.gen(function* () {
+      const filepath = yield* locate(fs, root, name)
+      // Every session runs on Maestro, so its file may neither disable it nor take it out of primary mode.
+      if (name === AgentV2.defaultID && (input.disable || (input.mode ?? "primary") !== "primary"))
+        return yield* new RejectedError({
+          path: filepath,
+          reason: "protected",
+          message: "Maestro runs every session, so it cannot be disabled or set to a mode other than primary.",
+        })
+      const existing = yield* content(fs, filepath)
+      if (input.revision !== undefined && input.revision !== revision(existing))
+        return yield* new ConflictError({ path: filepath, message: "The agent file changed since it was read." })
+      const next = render(existing, input)
+      if (next === undefined)
+        return yield* new RejectedError({
+          path: filepath,
+          reason: "unparseable",
+          message: "The agent file's front matter cannot be parsed. Fix it by hand.",
+        })
+      yield* replace(fs, filepath, next)
+      return info(filepath, next)
+    }).pipe(Effect.uninterruptible)
+  }).pipe(Effect.scoped)
 })
 
 /** The editor's view of a file, or undefined when its front matter cannot be parsed. */
@@ -259,15 +270,21 @@ function rules(data: Record<string, unknown>) {
   return new Map<string, unknown>([...Object.entries(legacyTools(data.tools)), ...own])
 }
 
-// Listed tools take the editor's value in place, new ones go last, and values the editor cannot show are kept.
+// The editor sends rules in evaluation order. Keep uneditable values before their next surviving original key;
+// preserving the old positions of edited keys would let a trailing wildcard undo an explicit Deny.
 function mergePermission(data: Record<string, unknown>, input: Record<string, AgentFile.Permission>) {
-  const current = rules(data)
+  const current = [...rules(data)]
+  const preserved = current.flatMap(([tool, value], index) =>
+    !Object.hasOwn(input, tool) && !representable(value)
+      ? [{ entry: [tool, value] as [string, unknown], before: current.slice(index + 1).find(([key]) => Object.hasOwn(input, key))?.[0] }]
+      : [],
+  )
   const merged = Object.fromEntries([
-    ...[...current].flatMap(([tool, value]): [string, unknown][] => {
-      if (Object.hasOwn(input, tool)) return [[tool, input[tool]]]
-      return representable(value) ? [] : [[tool, value]]
-    }),
-    ...Object.entries(input).filter(([tool]) => !current.has(tool)),
+    ...Object.entries(input).flatMap(([tool, value]): [string, unknown][] => [
+      ...preserved.filter((item) => item.before === tool).map((item) => item.entry),
+      [tool, value],
+    ]),
+    ...preserved.filter((item) => item.before === undefined).map((item) => item.entry),
   ])
   const keys = Object.keys(merged)
   if (!keys.length) return

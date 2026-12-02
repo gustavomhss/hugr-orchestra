@@ -267,6 +267,42 @@ describe("deriveTasks rows", () => {
     expect(result.running).toEqual([])
   })
 
+  test("shell activity needs current session evidence and preserves pending input", () => {
+    const call = tool("msg_parent", "c_sh", "bash", {
+      status: "running",
+      input: {},
+      time: { start: 1_500 },
+    })
+    expect(only(setup({ calls: [call] })).state).toBe("unknown")
+    expect(only(setup({ calls: [call], statusReady: true })).state).toBe("interrupted")
+    expect(only(setup({ calls: [call], status: { [parent]: { type: "idle" } } })).state).toBe("interrupted")
+    expect(only(setup({ calls: [call], status: { [parent]: { type: "busy" } } })).state).toBe("running")
+    const waiting = only(setup({
+      calls: [call],
+      status: { [parent]: { type: "idle" } },
+      question: { [parent]: [{
+        id: "q_shell",
+        sessionID: parent,
+        tool: { messageID: "msg_parent", callID: "c_sh" },
+        questions: [],
+      }] },
+    }))
+    expect(waiting.state).toBe("needs-input")
+    expect(waiting.startTime).toBe(1_500)
+    expect(waiting.endTime).toBeUndefined()
+  })
+
+  test("an idle pending shell is interrupted without an invented completion time", () => {
+    const call = tool("msg_parent", "c_sh", "shell", { status: "pending", input: {}, raw: "" })
+    const input = setup({ calls: [call], statusReady: true })
+    const result = deriveTasks(input)
+    expect(result.running).toEqual([])
+    expect(result.finished).toHaveLength(1)
+    expect(result.finished[0]).toMatchObject({ state: "interrupted", kind: "shell" })
+    expect(result.finished[0]?.startTime).toBeUndefined()
+    expect(result.finished[0]?.endTime).toBeUndefined()
+  })
+
   test("a pending shell call has no invented start time", () => {
     const shell = tool("msg_parent", "c_sh", "bash", { status: "pending", input: {}, raw: "" })
     const item = only(setup({ calls: [shell] }))
@@ -297,7 +333,10 @@ describe("deriveTasks rows", () => {
 
   test("keys are qualified by server scope and kind", () => {
     const shell = tool("msg_parent", "ses_same", "bash", { status: "running", input: {}, time: { start: 1 } })
-    const input = setup({ calls: [taskCall("c1", "ses_same", "running"), shell] })
+    const input = setup({
+      calls: [taskCall("c1", "ses_same", "running"), shell],
+      status: { [parent]: { type: "busy" } },
+    })
     const local = deriveTasks(input).running.map((item) => item.key)
     const scope = ServerScope.fromServerKey(ServerConnection.Key.make("http://remote:4096"))
     const remote = deriveTasks({ ...input, scope }).running.map((item) => item.key)

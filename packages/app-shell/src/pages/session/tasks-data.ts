@@ -61,6 +61,8 @@ export type TasksInput = {
   message: Record<string, Message[] | undefined>
   part: Record<string, Part[] | undefined>
   status: Record<string, SessionStatus | undefined>
+  /** A successful status snapshot establishes that an absent session is idle. */
+  statusReady?: boolean
   permission: Record<string, PermissionRequest[] | undefined>
   question: Record<string, QuestionRequest[] | undefined>
   /** Synced agents, which turn the stable ids in Task calls and messages into labels. */
@@ -92,6 +94,7 @@ export function createTasksData() {
       message: store.data.message,
       part: store.data.part,
       status: store.data.session_status,
+      statusReady: store.data.load.session_status === "ready",
       permission: store.data.permission,
       question: store.data.question,
       agents: store.data.agent,
@@ -201,7 +204,8 @@ export function deriveTasks(input: TasksInput) {
     ...agentItem(input, waiting, childID, sessions.get(childID), taskCalls.get(childID)),
     ...source(taskCalls.get(childID)),
   }))
-  // Foreground shell tools surface as Shell cards while running.
+  // A retained open call does not prove its process survived an idle session or a reconnect.
+  const status = input.status[input.sessionID]
   const shells = new Map(
     calls
       .filter((part) => (part.tool === "bash" || part.tool === "shell") && !terminal(part.state))
@@ -211,7 +215,13 @@ export function deriveTasks(input: TasksInput) {
           key: ScopedKey.from(input.scope, input.sessionID, "shell", part.callID),
           kind: "shell",
           headline: toolTitle(part) ?? part.tool,
-          state: waiting.calls.has(part.callID) ? "needs-input" : "running",
+          state: waiting.calls.has(part.callID)
+            ? "needs-input"
+            : status?.type === "idle" || (!status && input.statusReady)
+              ? "interrupted"
+              : status
+                ? "running"
+                : "unknown",
           startTime: toolStart(part.state),
           sessionId: input.sessionID,
           ...source(part),

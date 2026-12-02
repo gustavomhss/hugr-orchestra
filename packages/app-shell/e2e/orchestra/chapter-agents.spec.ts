@@ -307,6 +307,7 @@ test("create agent writes the project agent file and reloads the roster", async 
         steps: 5,
         system: "Read the diff first.",
         permission: { bash: "deny" },
+        revision: "",
       },
     },
   ])

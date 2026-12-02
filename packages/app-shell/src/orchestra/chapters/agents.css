@@ -90,6 +90,9 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.agents-ic[data-directional]:dir(rtl) {
+  transform: scaleX(-1);
+}
 .agents-workspace {
   display: grid;
   flex: 1;
