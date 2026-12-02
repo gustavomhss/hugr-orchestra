@@ -1,0 +1,20 @@
+{
+  "schema": "sol-native-c2-round-qualification-artifact-r14",
+  "artifactName": "sol-native-c2-round-r14-qualification",
+  "expectedTests": 53,
+  "sourceSchema": "sol-native-c2-round-source-r14",
+  "workflow": ".github/workflows/sol-native-c2-round-r14.yml",
+  "publicSourceDirectory": "script/sol-native-c2-round-r14",
+  "requiredMembers": [
+    "source-manifest.json",
+    "source-roster.json",
+    "source-roster.log",
+    "run-metadata.json",
+    "test-results.json",
+    "test-outcomes.json",
+    "tests.log"
+  ],
+  "nativeOperationPerformedByQualification": false,
+  "historicalCaseTestsExecuted": false,
+  "ownerConsentCreated": false
+}
