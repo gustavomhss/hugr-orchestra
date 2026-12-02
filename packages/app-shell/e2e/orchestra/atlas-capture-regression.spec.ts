@@ -98,7 +98,8 @@ const invalidViews = [
   { name: "selection", selector: '[data-atlas-v2="inspector"]', attribute: "data-selected-id", value: "wrong", matcher: "toHaveAttribute" },
   { name: "pressed selection", selector: ".atv-node-select", attribute: "aria-pressed", value: "false", matcher: "toHaveAttribute" },
   { name: "visible map", selector: '[data-presentation="map"]', attribute: "style", value: "visibility:hidden", matcher: "toBeVisible" },
-  { name: "card viewport ratio", selector: "article", attribute: "style", value: "position:fixed;left:1400px;top:160px", matcher: "toBeInViewport" },
+  // Retain the only card in flow so its map stays visible while just 40 of 320 pixels remain in the viewport.
+  { name: "card viewport ratio", selector: "article", attribute: "style", value: "position:relative;left:1320px", matcher: "toBeInViewport" },
   { name: "inspector viewport ratio", selector: '[data-atlas-v2="inspector"]', attribute: "style", value: "left:1400px", matcher: "toBeInViewport" },
 ] as const
 
