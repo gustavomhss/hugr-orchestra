@@ -7,7 +7,8 @@ to the same search. Each row is a link to `/orchestra/agents/<id>`; display name
 The compact profile keeps one navigation bar with the project scope. Role and lifecycle ownership appear beside the
 agent's identity, leaving the summary focused on model, execution engine, turn limit and instructions. Capabilities
 remain direct destinations below that summary. A compact directory does not mark the desktop's default preview as
-the currently open profile.
+the currently open profile. Keyboard focus moves into the opened profile and returns to its directory row on Back;
+profile shortcuts focus the destination tab.
 
 Maestro appears first and its profile offers **Open Chat** for the main conversation. Other agents can be specialists,
 agents with direct access, or agents that support both direct and delegated work. A direct agent such as the meeting
@@ -47,9 +48,11 @@ instructions**, **Tool permissions** and removal where supported.
   controls. Older servers that do not report lifecycle ownership keep those controls read-only.
 
 Edits share one draft and a save bar with **Discard** and **Save**, including when you switch tabs. Opening another
-agent, going back or opening a conversation asks you to keep the draft or discard it before leaving. The create modal
-also protects unsaved values when closed with Cancel, Escape or the backdrop. A pending write keeps the modal open;
-a failed save leaves the draft available. Closing or reloading the window warns about unsaved edits. Saving writes
+agent, changing chapter through the sidebar, changing project or server, going back or opening a conversation asks
+you to keep the draft or discard it before leaving. The current project stays selected until that choice is resolved.
+The create modal also protects unsaved values when closed with Cancel, Escape or the backdrop, and when navigating
+away. A pending write keeps the modal open; a failed save leaves the draft available. Closing or reloading the window
+warns about unsaved edits. Saving writes
 `.orchestra/agent/<id>.md`. Existing sessions retain their model and permission choices; a project save does not
 rewrite those choices. Load failures keep the editor read-only and expose retry when supported. A save conflict keeps
 the draft so it can be recovered.
@@ -75,6 +78,7 @@ untouched.
   local installation state. An available manifest entry is not the same as an installed engine.
 - **Skill tree**: packaged roots that expand into their child nodes, followed by available catalog skills. **Opens
   when** explains a child node's loading condition. The tab's count is its top-level rows, not every nested node.
+  If the project catalog fails, packaged skills remain visible alongside the error and **Retry** action.
 - **Memory**: the agent's records in the project's Atlas, newest first, with a link to Atlas. The snapshot is requested
   only when this view is opened. Loading, unavailable sources and empty memory remain distinct.
 
