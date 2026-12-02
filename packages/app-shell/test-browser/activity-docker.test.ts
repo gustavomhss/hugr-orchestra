@@ -171,7 +171,7 @@ test("A01/A162–A174/A219 unsuccessful retries retain rows and last complete ag
     const panel = app.panel()
     for (const [index, attempt] of [
       { state: "partial", gap: "stdout-truncated", label: "Partial", detail: "stdout truncated" },
-      { state: "failed", gap: "nonzero-exit", label: "Failed", detail: "nonzero exit" },
+      { state: "failed", gap: "nonzero-exit", label: "Failed", detail: "Docker returned an error" },
       { state: "unavailable", gap: "executable-missing", label: "Unavailable", detail: "executable missing" },
     ].entries()) {
       app.button(manual).click()

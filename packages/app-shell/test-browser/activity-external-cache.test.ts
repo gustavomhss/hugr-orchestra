@@ -159,7 +159,7 @@ test("partial declared cache readings show observed bytes in the table and prese
       const line = declared()
       return !!line && column(line, "State") === "Partial · Observed bytes 64 B · Entries 3"
     })
-    expect(column(declared()!, "Logical")).toBe("unread")
+    expect(column(declared()!, "Logical")).toBe("No complete reading")
 
     const logical = { bytes: 321, sampledAt: 3_000 }
     app.setCacheRoot({ ...root, logical, attempt: {
