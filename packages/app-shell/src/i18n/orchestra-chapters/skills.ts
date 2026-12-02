@@ -1,5 +1,17 @@
 // Copy owned by the skills screen. Add new keys here instead of i18n/orchestra.ts so screens merge without conflicts.
 export const SKILLS_COPY = {
+  "orchestra.skills.allSources": "All sources",
+  "orchestra.skills.sourceFilter": "Filter by source",
+  "orchestra.skills.results": "Showing {{shown}} of {{total}}",
+  "orchestra.skills.clearFilters": "Clear filters",
+  "orchestra.skills.opening": "Opening…",
+  "orchestra.skills.openError": "Could not open {{name}}.",
+  "orchestra.skills.edit": "Edit",
+  "orchestra.skills.reader.view": "Reading view",
+  "orchestra.skills.reader.preview": "Preview",
+  "orchestra.skills.reader.source": "Source",
+  "orchestra.skills.reader.loading": "Preparing the reading view…",
+  "orchestra.skills.reader.sourceOnly": "This content is shown as source so HTML and images cannot load.",
   "orchestra.skills.eyebrow": "{{profile}} · Configuration",
   "orchestra.skills.add": "Add skill",
   "orchestra.skills.disabled": "Disabled",
@@ -52,6 +64,18 @@ export const SKILLS_COPY = {
 }
 
 export const SKILLS_COPY_BR: Record<keyof typeof SKILLS_COPY, string> = {
+  "orchestra.skills.allSources": "Todas as fontes",
+  "orchestra.skills.sourceFilter": "Filtrar por fonte",
+  "orchestra.skills.results": "Exibindo {{shown}} de {{total}}",
+  "orchestra.skills.clearFilters": "Limpar filtros",
+  "orchestra.skills.opening": "Abrindo…",
+  "orchestra.skills.openError": "Não foi possível abrir {{name}}.",
+  "orchestra.skills.edit": "Editar",
+  "orchestra.skills.reader.view": "Modo de leitura",
+  "orchestra.skills.reader.preview": "Prévia",
+  "orchestra.skills.reader.source": "Código-fonte",
+  "orchestra.skills.reader.loading": "Preparando o modo de leitura…",
+  "orchestra.skills.reader.sourceOnly": "Este conteúdo é exibido como código-fonte para impedir o carregamento de HTML e imagens.",
   "orchestra.skills.eyebrow": "{{profile}} · Configuração",
   "orchestra.skills.add": "Adicionar skill",
   "orchestra.skills.disabled": "Desativada",

@@ -1,44 +1,147 @@
-/* Skills screen additions to the shared kit (kit.css). */
+/* Skills uses the chapter kit's cards and float dialog; these rules only arrange their content. */
+.skills-catalog-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-block-end: 20px;
+}
+.skills-catalog-toolbar .mx-toolbar {
+  margin: 0;
+}
+.skills-catalog-toolbar .mx-search {
+  flex: 1;
+  min-inline-size: 0;
+}
+.skills-catalog-filters,
+.skills-reader-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.skills-source-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.skills-source-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 30px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--orchestra-radius-sm);
+  background: transparent;
+  color: var(--mx-dim);
+  font: 500 var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
+  cursor: pointer;
+}
+.skills-source-filter:hover {
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+}
+.skills-source-filter[aria-pressed="true"] {
+  border-color: var(--mx-line);
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+}
+.skills-source-filter:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.skills-source-filter:focus-visible {
+  outline: 2px solid var(--orchestra-accent);
+  outline-offset: 2px;
+}
+.skills-source-count,
+.skills-results,
+.skills-opening {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+.skills-source-count {
+  min-inline-size: 1ch;
+  text-align: end;
+}
+.skills-results {
+  margin-inline-start: auto;
+}
 .orchestra-skills-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.orchestra-skills-grid .skills-card {
+  gap: 14px;
+  padding: 20px;
+}
+.orchestra-skills-grid .mx-card-top {
+  align-items: flex-start;
+  gap: 12px;
+}
 .orchestra-skills-grid .mx-card h3 {
   min-inline-size: 0;
+  padding-block-start: 6px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.orchestra-skills-grid .skills-card > p {
+  margin: 0;
   overflow-wrap: anywhere;
 }
-/* Registered skills often carry long routing descriptions; the full text stays in the title and the dialog. */
-.orchestra-skills-grid .mx-card p {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow-wrap: anywhere;
+.orchestra-skills-grid .skills-card > .mx-meta {
+  margin: 0;
 }
-/* Mock `.ic`: 16px stroked line icons. */
+.orchestra-skills-grid .mx-card-foot {
+  flex-wrap: wrap;
+  padding-block-start: 4px;
+}
 .orchestra-skills-ic {
   display: block;
   inline-size: 16px;
   block-size: 16px;
+  flex: none;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.orchestra-skills-empty {
+.skills-read-arrow:dir(rtl) {
+  transform: scaleX(-1);
+}
+.skills-read-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.skills-read-error p {
+  margin: 0;
+  color: var(--mx-bad);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.orchestra-skills-empty,
+.orchestra-skills-empty p {
   margin: 0;
 }
 .orchestra-skills-retry {
   margin-block-start: 12px;
 }
-
-/* Native modal dialog, as in the mock. */
 .orchestra-skills-dialog:not([open]) {
   display: none;
 }
-/* The app's reset zeroes margins, which would pin the modal to the corner instead of centering it. */
+/* The reset zeroes margins; the native modal needs auto margins to remain centered. */
 .orchestra-skills-dialog:modal {
   position: fixed;
   inset: 0;
@@ -48,18 +151,39 @@
   background: var(--mx-backdrop);
   backdrop-filter: var(--orchestra-scrim-filter);
 }
+.orchestra-skills-dialog[data-mode="read"] {
+  inline-size: min(820px, calc(100vw - 48px));
+}
+.orchestra-skills-dialog[data-mode="read"] .mx-dialog-head,
+.orchestra-skills-dialog[data-mode="read"] .mx-dialog-body {
+  padding: 20px;
+}
+.orchestra-skills-dialog[data-mode="read"] .mx-dialog-foot {
+  padding-inline: 20px;
+}
+.skills-dialog-frame,
 .orchestra-skills-dialog form {
   display: flex;
   min-block-size: 0;
-  max-block-size: calc(100vh - 66px);
   flex-direction: column;
   margin: 0;
+}
+.skills-dialog-frame {
+  max-block-size: calc(100dvh - 66px);
+}
+.orchestra-skills-dialog .mx-dialog-head,
+.orchestra-skills-dialog .mx-dialog-foot,
+.skills-reader-toolbar {
+  flex: none;
+}
+.orchestra-skills-dialog .mx-dialog-body {
+  flex: 1 1 auto;
 }
 .orchestra-skills-dialog .mx-error[hidden] {
   display: none;
 }
 .orchestra-skills-dialog .mx-field textarea {
-  max-block-size: 50vh;
+  max-block-size: 50dvh;
 }
 .orchestra-skills-dialog .mx-field input:read-only,
 .orchestra-skills-dialog .mx-field textarea:read-only {
@@ -67,4 +191,94 @@
 }
 .orchestra-skills-dialog .mx-dialog-head p {
   overflow-wrap: anywhere;
+}
+.skills-reader-toolbar {
+  padding: 14px 20px;
+  border-block-end: 1px solid var(--mx-line);
+}
+.skills-reader-label {
+  color: var(--mx-dim);
+  font: 500 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
+}
+.skills-reader-body {
+  min-block-size: 0;
+}
+.skills-reader-summary {
+  margin: 0 0 20px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.skills-reader-content {
+  min-inline-size: 0;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-md);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.orchestra-skills-dialog .skills-reader-content [data-component="markdown"] {
+  color: var(--mx-strong);
+  font-family: var(--mx-sans);
+  font-size: inherit;
+  line-height: inherit;
+}
+.orchestra-skills-dialog .skills-reader-content [data-component="markdown"] :is(h1, h2) {
+  color: var(--mx-strong);
+  font-family: var(--mx-emphasis);
+  font-size: var(--orchestra-font-size-xl);
+}
+.orchestra-skills-dialog .skills-reader-content [data-component="markdown"] :is(h3, h4, h5, h6) {
+  font-size: var(--orchestra-font-size-lg);
+}
+.skills-reader-content [data-component="markdown"] table {
+  font-size: inherit;
+}
+.skills-reader-content :is(pre, table) {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+.skills-reader-notice {
+  margin-block: 0 14px;
+}
+.skills-reader-source {
+  display: block;
+  inline-size: 100%;
+  block-size: min(48dvh, 460px);
+  min-block-size: 180px;
+  padding: 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+  font: var(--orchestra-font-size-sm) / 1.65 var(--mx-mono);
+  resize: vertical;
+}
+.skills-reader-source:focus-visible {
+  outline: 2px solid var(--orchestra-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .skills-catalog-toolbar .mx-toolbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .skills-catalog-toolbar .mx-search {
+    flex-basis: 100%;
+    inline-size: 100%;
+  }
+  .skills-catalog-filters {
+    align-items: flex-start;
+  }
+  .skills-results {
+    margin-inline-start: 0;
+  }
+  .orchestra-skills-dialog[data-mode="read"] {
+    inline-size: calc(100vw - 32px);
+  }
+  .skills-reader-toolbar,
+  .orchestra-skills-dialog .mx-dialog-body {
+    padding: 18px 20px;
+  }
 }

@@ -28,6 +28,9 @@ export function AgentToolsPanel(props: { detail?: AgentDetail; detailFailed?: bo
         <h2 id="agent-tools-title" class="mx-section">{language.t("orchestra.agents.tools.title")}</h2>
         <p class="mx-note">{language.t("orchestra.agents.tools.note")}</p>
       </div>
+      <Show when={props.detail && props.detailFailed}>
+        <AgentDetailFailure cached onRetry={props.onRetry} />
+      </Show>
       <Switch>
         <Match when={props.detail}>
           {(detail) => (
@@ -139,6 +142,9 @@ export function AgentToolkit(props: { detail?: AgentDetail; detailFailed?: boole
         <h2 id="agent-toolkit-title" class="mx-section">{language.t("orchestra.agents.toolkit.engines")}</h2>
         <p class="mx-note">{language.t("orchestra.agents.toolkit.enginesNote")}</p>
       </div>
+      <Show when={props.detail && props.detailFailed}>
+        <AgentDetailFailure cached onRetry={props.onRetry} />
+      </Show>
       <Switch>
         <Match when={props.detail}>
           {(detail) => (
@@ -255,11 +261,13 @@ export function AgentToolkit(props: { detail?: AgentDetail; detailFailed?: boole
   )
 }
 
-function AgentDetailFailure(props: { onRetry?: () => void }) {
+function AgentDetailFailure(props: { cached?: boolean; onRetry?: () => void }) {
   const language = useLanguage()
   return (
-    <div class="mx-empty" role="alert">
-      <strong>{language.t("orchestra.agents.detail.error")}</strong>
+    <div class="mx-empty" classList={{ "agent-resource-refresh-error": props.cached }} role="alert">
+      <strong>
+        {language.t(props.cached ? "orchestra.agents.toolsBrowser.refreshError" : "orchestra.agents.detail.error")}
+      </strong>
       <Show when={props.onRetry}>
         <button type="button" class="mx-btn" onClick={props.onRetry}>
           {language.t("orchestra.agents.retry")}
