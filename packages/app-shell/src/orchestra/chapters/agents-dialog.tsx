@@ -3,6 +3,8 @@ import { createStore } from "solid-js/store"
 import type { Agent } from "@/v2-wire"
 import type { AgentFileInfo, AgentFileInput } from "@/v2-types"
 import { useLanguage } from "@/context/language"
+import { backdropDismiss } from "./dialog-backdrop"
+import { AgentIcon } from "./agents-icon"
 import { agentKey } from "@/context/agent-identity"
 import { AVATAR_LIBRARY, avatarFromFile, avatarUrl } from "../avatars"
 import {
@@ -98,7 +100,10 @@ export function AgentDialog(props: {
         if (removed && life.open) props.onRemoved?.(removed)
         finish()
       })
-      .catch((error: unknown) => setState({ saving: false, error: saveFailure(error) }))
+      .catch((error: unknown) => {
+        console.error("Could not save agent configuration", error)
+        setState({ saving: false, error: saveFailure(error) })
+      })
   }
   const load = () => {
     const agent = props.agent
@@ -111,9 +116,10 @@ export function AgentDialog(props: {
         setDraft(agentDraft(agent, file))
         setState({ phase: "edit", file })
       })
-      .catch((error: unknown) =>
-        setState({ phase: "edit", loadError: agentUnavailable(error) ? "unsupported" : "failed" }),
-      )
+      .catch((error: unknown) => {
+        console.error("Could not load agent configuration", error)
+        setState({ phase: "edit", loadError: agentUnavailable(error) ? "unsupported" : "failed" })
+      })
   }
 
   onMount(() => {
@@ -163,19 +169,11 @@ export function AgentDialog(props: {
         event.preventDefault()
         dismiss()
       }}
-      onClick={(event) => {
-        if (event.target !== event.currentTarget) return
-        const rect = event.currentTarget.getBoundingClientRect()
-        const inside =
-          event.clientX >= rect.left &&
-          event.clientX <= rect.right &&
-          event.clientY >= rect.top &&
-          event.clientY <= rect.bottom
-        if (!inside) dismiss()
-      }}
+      {...backdropDismiss(dismiss)}
     >
       <form
         autocomplete="off"
+        aria-busy={state.saving}
         onSubmit={(event) => {
           event.preventDefault()
           if (state.saving || readOnly() || state.phase === "loading") return
@@ -190,12 +188,8 @@ export function AgentDialog(props: {
       >
         <header class="mx-dialog-head">
           <div>
+            <span class="agents-dialog-kicker">{language.t("orchestra.agents.directory")}</span>
             <h2 id="agents-dialog-title">{title()}</h2>
-            <p>
-              {state.phase === "confirm"
-                ? language.t("orchestra.agents.removeDetail")
-                : language.t("orchestra.agents.dialog.subtitle")}
-            </p>
           </div>
           <button
             type="button"
@@ -208,6 +202,11 @@ export function AgentDialog(props: {
               <path d="m4 4 8 8m0-8-8 8" />
             </svg>
           </button>
+          <p>
+            {state.phase === "confirm"
+              ? language.t("orchestra.agents.removeDetail")
+              : language.t("orchestra.agents.dialog.subtitle")}
+          </p>
         </header>
         <div class="mx-dialog-body">
           <p class="mx-error" role="alert" hidden={!notice()}>
@@ -236,6 +235,7 @@ export function AgentDialog(props: {
               }
             >
               <fieldset class="agents-fieldset" disabled={readOnly() || state.saving}>
+                <h3 class="mx-section">{language.t("orchestra.agents.settingsTitle")}</h3>
                 <div class="mx-fields">
                   <label class="mx-field">
                     <span id="agents-field-name">{language.t("orchestra.agents.field.name")}</span>
@@ -273,62 +273,6 @@ export function AgentDialog(props: {
                     {language.t("orchestra.agents.maestroLocked")}
                   </p>
                 </Show>
-                <div class="mx-field agents-avatar" role="group" aria-labelledby="agents-field-avatar">
-                  <span id="agents-field-avatar">{language.t("orchestra.agents.field.avatar")}</span>
-                  <div class="agents-avatar-current">
-                    <Show
-                      when={avatarPreview()}
-                      fallback={
-                        <span class="mx-mark agents-avatar-image">
-                          <svg class="agents-ic" viewBox="0 0 16 16" aria-hidden="true">
-                            <path d="m8 1 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" />
-                          </svg>
-                        </span>
-                      }
-                    >
-                      {(url) => <img class="agents-avatar-image" src={url()} alt="" />}
-                    </Show>
-                    <label class="mx-btn agents-avatar-upload">
-                      {language.t("orchestra.agents.avatar.upload")}
-                      <input
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp"
-                        onChange={(event) => {
-                          upload(event.currentTarget.files?.[0])
-                          event.currentTarget.value = ""
-                        }}
-                      />
-                    </label>
-                    <button
-                      type="button"
-                      class="mx-btn"
-                      disabled={draft.avatar === ""}
-                      onClick={() => setDraft("avatar", "")}
-                    >
-                      {language.t("orchestra.agents.avatar.none")}
-                    </button>
-                  </div>
-                  <div class="agents-avatars" role="radiogroup" aria-label={language.t("orchestra.agents.avatar.library")}>
-                    <For each={AVATAR_LIBRARY}>
-                      {(item, index) => (
-                        <label class="agents-avatar-pick">
-                          <input
-                            type="radio"
-                            name="avatar"
-                            value={item.value}
-                            checked={draft.avatar === item.value}
-                            onChange={() => setDraft("avatar", item.value)}
-                          />
-                          <img
-                            src={item.url}
-                            alt={language.t("orchestra.agents.avatar.option", { index: index() + 1 })}
-                            loading="lazy"
-                          />
-                        </label>
-                      )}
-                    </For>
-                  </div>
-                </div>
                 <label class="mx-field">
                   <span id="agents-field-description">{language.t("orchestra.agents.field.description")}</span>
                   <input
@@ -424,6 +368,72 @@ export function AgentDialog(props: {
                     onInput={(event) => setDraft("system", event.currentTarget.value)}
                   />
                 </label>
+                <details class="agents-avatar-library agents-dialog-appearance">
+                  <summary>
+                    {language.t("orchestra.agents.avatar.choose")}
+                    <AgentIcon name="chevron" />
+                  </summary>
+                  <div class="mx-field agents-avatar" role="group" aria-labelledby="agents-field-avatar">
+                    <span id="agents-field-avatar">{language.t("orchestra.agents.field.avatar")}</span>
+                    <div class="agents-avatar-current">
+                      <Show
+                        when={avatarPreview()}
+                        fallback={
+                          <span class="mx-mark agents-avatar-image">
+                            <svg class="agents-ic" viewBox="0 0 16 16" aria-hidden="true">
+                              <path d="m8 1 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" />
+                            </svg>
+                          </span>
+                        }
+                      >
+                        {(url) => <img class="agents-avatar-image" src={url()} alt="" />}
+                      </Show>
+                      <label class="mx-btn agents-avatar-upload">
+                        {language.t("orchestra.agents.avatar.upload")}
+                        <input
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp"
+                          onChange={(event) => {
+                            upload(event.currentTarget.files?.[0])
+                            event.currentTarget.value = ""
+                          }}
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        class="mx-btn"
+                        disabled={draft.avatar === ""}
+                        onClick={() => setDraft("avatar", "")}
+                      >
+                        {language.t("orchestra.agents.avatar.none")}
+                      </button>
+                    </div>
+                    <div
+                      class="agents-avatars"
+                      role="radiogroup"
+                      aria-label={language.t("orchestra.agents.avatar.library")}
+                    >
+                      <For each={AVATAR_LIBRARY}>
+                        {(item, index) => (
+                          <label class="agents-avatar-pick">
+                            <input
+                              type="radio"
+                              name="avatar"
+                              value={item.value}
+                              checked={draft.avatar === item.value}
+                              onChange={() => setDraft("avatar", item.value)}
+                            />
+                            <img
+                              src={item.url}
+                              alt={language.t("orchestra.agents.avatar.option", { index: index() + 1 })}
+                              loading="lazy"
+                            />
+                          </label>
+                        )}
+                      </For>
+                    </div>
+                  </div>
+                </details>
                 <h3 class="mx-section">{language.t("orchestra.agents.toolPermissions")}</h3>
                 <p class="mx-note">{language.t("orchestra.agents.toolPermissionsNote")}</p>
                 <div class="mx-table">
@@ -486,7 +496,13 @@ export function AgentDialog(props: {
             type="submit"
             disabled={state.saving || readOnly() || state.phase === "loading"}
           >
-            {language.t(state.phase === "confirm" ? "orchestra.agents.confirm" : "orchestra.agents.save")}
+            {language.t(
+              state.saving
+                ? "orchestra.agents.saving"
+                : state.phase === "confirm"
+                  ? "orchestra.agents.confirm"
+                  : "orchestra.agents.save",
+            )}
           </button>
         </footer>
       </form>

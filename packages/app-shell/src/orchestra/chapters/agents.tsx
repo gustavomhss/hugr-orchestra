@@ -21,7 +21,9 @@ import { AgentDialog } from "./agents-dialog"
 import { agentModels, agentRoster, agentUnavailable, errorStatus, restoreInput } from "./agents-roster"
 import { modelUnavailable } from "@/components/subagent-model-rules"
 import { AgentsRoster } from "./agents-view"
-import { agentSkills, AgentScreen } from "./agents-detail"
+import { AgentScreen } from "./agents-detail"
+import { agentSkills } from "./agents-capabilities"
+import { AgentIcon } from "./agents-icon"
 import { AtlasAPIError, createAtlasAPI, isAtlasEmpty } from "./atlas/atlas-api"
 import { atlasHref } from "./atlas/atlas-route"
 import "./agents.css"
@@ -73,6 +75,11 @@ export default function Agents(props: ChapterPageProps) {
   const navigate = useNavigate()
   const serverSDK = useServerSDK()
   const queryClient = useQueryClient()
+  // Observe the server owner's active-session query without initiating another read.
+  const activity = useQuery(() => ({
+    queryKey: [serverSDK().scope, "activeSessions"] as const,
+    enabled: false,
+  }))
   // `/orchestra/agents/<id>` opens that agent's page; the bare chapter shows the roster.
   const selectedID = createMemo(() =>
     decodeURIComponent(location.pathname.match(/^\/orchestra\/agents\/([^/]+)/)?.[1] ?? ""),
@@ -213,9 +220,25 @@ export default function Agents(props: ChapterPageProps) {
         : language.t("orchestra.agents.noProviderTitle"),
     }
   }
-  // An agent is working while any of its Sessions in this directory is not idle.
-  const working = (agent: Agent) =>
-    sync()[0].session.some((session) => session.agent === agentKey(agent) && sync()[0].session_working(session.id))
+  // The V2 owner receives the active-session seed and live status events. The passive directory child owns
+  // the catalog and MCP configuration, but its session projection need not be bootstrapped on this page.
+  const workingAgents = createMemo(() => {
+    if (!activity.isSuccess) return
+    const sessions = serverSync().session
+    const active = Object.keys(sessions.data.session_status).filter((id) => sessions.data.session_working(id))
+    // The seed resolves each active session separately; an unresolved ID cannot yet be assigned to a project.
+    if (active.some((id) => !sessions.get(id))) return
+    const directory = directoryKey(props.directory)
+    return new Set(
+      active.flatMap((id) => {
+        const session = sessions.get(id)
+        return session?.agent && directoryKey(session.directory) === directory && session.time.archived === undefined
+          ? [session.agent]
+          : []
+      }),
+    )
+  })
+  const working = (agent: Agent) => workingAgents()?.has(agentKey(agent)) ?? false
 
   const openChat = () => {
     setState({ opening: true, failed: false })
@@ -239,6 +262,7 @@ export default function Agents(props: ChapterPageProps) {
           disabled={!query.isSuccess}
           onClick={() => setState("editing", {})}
         >
+          <AgentIcon name="plus" />
           {language.t("orchestra.agents.create")}
         </button>
       </header>
@@ -302,7 +326,7 @@ export default function Agents(props: ChapterPageProps) {
               availability={availability}
               modelName={modelName}
               stats={stats}
-              working={working}
+              working={workingAgents() ? working : undefined}
               onOpen={(agent) => navigate(`/orchestra/agents/${encodeURIComponent(agentKey(agent))}`)}
               onChat={openChat}
               opening={state.opening}
@@ -329,11 +353,13 @@ export default function Agents(props: ChapterPageProps) {
                   modelsStatus={providers.status}
                   onRetryModels={() => void providers.refetch()}
                   status={availability(agent())}
-                  working={working(agent())}
+                  working={workingAgents() ? working(agent()) : undefined}
                   modelName={modelName(agent())}
                   detail={detail(agent())?.data}
                   mcpServers={Object.keys(sync()[0].mcp)}
                   detailFailed={detail(agent())?.isError}
+                  onRetryDetail={() => void detail(agent())?.refetch()}
+                  onRetryMemory={() => void atlas.refetch()}
                   memory={memory(agent())}
                   memoryHref={atlasHref("memory", agentKey(agent()))}
                   load={load}

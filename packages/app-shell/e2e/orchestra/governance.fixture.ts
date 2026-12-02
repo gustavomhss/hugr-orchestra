@@ -130,7 +130,8 @@ export async function setupGovernance(
   page: Page,
   input: {
     scheme?: "dark" | "light"
-    locale?: "en" | "ar"
+    locale?: "en" | "ar" | "br"
+    selected?: boolean
     title?: string
     agents: (typeof build)[]
     config?: unknown
@@ -142,7 +143,7 @@ export async function setupGovernance(
 ) {
   const requests: { url: string; method: string }[] = []
   await page.addInitScript(
-    ({ server, scheme, locale, otherServer }) => {
+    ({ server, directory, scheme, locale, otherServer, selected }) => {
       localStorage.setItem("orchestra.settings.dat:defaultServerUrl", server)
       localStorage.setItem(
         "settings.v3",
@@ -154,8 +155,20 @@ export async function setupGovernance(
       localStorage.setItem("orchestra-color-scheme", scheme)
       localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale }))
       if (otherServer) localStorage.setItem("orchestra.global.dat:server", JSON.stringify({ list: [otherServer] }))
+      if (selected) {
+        const selection = JSON.stringify({ home: { selection: { server, directory } } })
+        localStorage.setItem("orchestra.global.dat:layout", selection)
+        localStorage.setItem(`orchestra.global.dat:${server}\0layout`, selection)
+      }
     },
-    { server, scheme: input.scheme ?? "dark", locale: input.locale ?? "en", otherServer: input.otherServer },
+    {
+      server,
+      directory,
+      scheme: input.scheme ?? "dark",
+      locale: input.locale ?? "en",
+      otherServer: input.otherServer,
+      selected: input.selected ?? false,
+    },
   )
   await mockOrchestraServer(page, {
     directory,

@@ -8,13 +8,13 @@ research itself: those go to the planning and research teammates.
 
 Each teammate has a role. You can rename any of them with the setting `agent.<id>.name`; Maestro's name is fixed.
 
-| Teammate id | Does |
-|---|---|
-| `backend` | Builds backend changes |
-| `archie` | Product, architecture, specs, plans and briefs |
-| `jimmy` | Discovery and research, at the depth Maestro asks for |
-| `lucy` | Cold review of finished work before it ships; records governed reviews |
-| `live` | Live meeting copilot you talk to directly |
+| Teammate id | Does                                                                   |
+| ----------- | ---------------------------------------------------------------------- |
+| `backend`   | Builds backend changes                                                 |
+| `archie`    | Product, architecture, specs, plans and briefs                         |
+| `jimmy`     | Discovery and research, at the depth Maestro asks for                  |
+| `lucy`      | Cold review of finished work before it ships; records governed reviews |
+| `live`      | Live meeting copilot you talk to directly                              |
 
 The other seats (frontend, security, docs, process audit) are not available yet.
 
@@ -59,6 +59,30 @@ Orchestra also keeps Maestro conducting rather than doing the work itself, in Cl
 - Maestro's own edits stay small: once its changes in a turn pass 20 lines or 2 files, further edits go to the
   teammate that owns the area. This needs snapshots on (the default) in a git project.
 - Maestro never merges a pull request itself; it queues the card and Orchestra merges it.
+
+## Reading Maestro's work
+
+Open **Maestro** in the sidebar while a conversation is open to inspect its recorded governance. The panel has four
+views:
+
+- **Overview** shows the conversation, the latest recorded approval result, and shortcuts to the other views.
+- **Plan & context** brings admission, plan revisions, and Atlas / Own records together.
+- **Reviews** shows validation and review receipts, including structured findings when the server returned them.
+- **Approval history** follows the presentations, decisions, and authorizations recorded in the loaded messages.
+
+Expand **Record details** to inspect identifiers, references, source messages, and retained server output. **Show in
+chat** returns to the originating turn; a held record offers **Inspect the reason**. Session identifiers and paths
+are available under **Session details**, instead of occupying the main reading area.
+
+These are historical records. The panel does not establish that an old approval or context is still current, and it
+does not approve or change work. Approvals still come from your own reply to a presentation in Chat. If older
+messages are available, **Load earlier messages** brings their records into the panel. A failed load keeps the
+existing records and offers another attempt.
+
+Outside a conversation, the Maestro entry explains what you can inspect and offers **Open Chat** and **Explore your
+agents**. Opening the panel sends no instruction to a model.
+
+See [Maestro governance](maestro-governance.md) for keyboard navigation and how to read the recorded evidence.
 
 ## The board
 

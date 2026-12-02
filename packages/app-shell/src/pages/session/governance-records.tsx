@@ -1,0 +1,303 @@
+import { Icon } from "@orchestra/ui/icon"
+import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
+import { createMemo, createUniqueId, For, Show } from "solid-js"
+import { useLanguage } from "@/context/language"
+import type { GovernanceKind, GovernanceRecord } from "./orchestra-governance-data"
+
+const kinds = {
+  admission: "orchestra.governance.kind.admission",
+  catalog: "orchestra.governance.kind.catalog",
+  plan: "orchestra.governance.kind.plan",
+  context: "orchestra.governance.kind.context",
+  validation: "orchestra.governance.kind.validation",
+  review: "orchestra.governance.kind.review",
+  lucy: "orchestra.governance.kind.lucy",
+  presentation: "orchestra.governance.kind.presentation",
+  decision: "orchestra.governance.kind.decision",
+  authorization: "orchestra.governance.kind.authorization",
+} as const satisfies Record<GovernanceKind, string>
+
+const states = {
+  recorded: "orchestra.governance.state.recorded",
+  hold: "orchestra.governance.state.hold",
+  running: "orchestra.governance.state.running",
+} as const
+
+const reasons = {
+  unreadable: "orchestra.governance.reason.unreadable",
+  foreign: "orchestra.governance.reason.foreign",
+  synthetic: "orchestra.governance.reason.synthetic",
+  superseded: "orchestra.governance.reason.superseded",
+  interrupted: "orchestra.governance.reason.interrupted",
+  unconfirmed: "orchestra.governance.reason.unconfirmed",
+} as const
+
+const outcomes = {
+  ORIENT: "orchestra.governance.outcome.orient",
+  CLARIFY: "orchestra.governance.outcome.clarify",
+  READY_TO_DRAFT: "orchestra.governance.outcome.ready",
+  GROUNDED: "orchestra.governance.outcome.grounded",
+  UNGROUNDED: "orchestra.governance.outcome.ungrounded",
+  VALID: "orchestra.governance.outcome.valid",
+  INVALID: "orchestra.governance.outcome.invalid",
+  HOLD: "orchestra.governance.state.hold",
+  APPROVE: "orchestra.governance.outcome.approved",
+  APPROVED: "orchestra.governance.outcome.approved",
+  FIX_FIRST: "orchestra.governance.outcome.changes",
+  REJECT: "orchestra.governance.outcome.rejected",
+  DECLINED: "orchestra.governance.outcome.declined",
+  PENDING: "orchestra.governance.outcome.pending",
+} as const
+
+export function GovernanceRecords(props: {
+  records: GovernanceRecord[]
+  empty: string
+  onShow: (turnID: string) => void
+}) {
+  const language = useLanguage()
+  return (
+    <Show
+      when={props.records.length > 0}
+      fallback={
+        <div class="orchestra-governance-empty">
+          <Icon name="archive" size="large" />
+          <strong>{language.t("orchestra.governance.empty.title")}</strong>
+          <p>{props.empty}</p>
+        </div>
+      }
+    >
+      <ul class="orchestra-governance-records">
+        <For each={props.records}>{(record) => <GovernanceRecordRow record={record} onShow={props.onShow} />}</For>
+      </ul>
+    </Show>
+  )
+}
+
+function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID: string) => void }) {
+  const language = useLanguage()
+  const id = createUniqueId()
+  const time = createMemo(() =>
+    props.record.time === undefined
+      ? undefined
+      : {
+          label: new Intl.DateTimeFormat(language.intl(), { dateStyle: "medium", timeStyle: "short" }).format(
+            props.record.time,
+          ),
+          iso: new Date(props.record.time).toISOString(),
+        },
+  )
+  const outcome = () => {
+    const value = props.record.outcome
+    return value && Object.hasOwn(outcomes, value) ? language.t(outcomes[value as keyof typeof outcomes]) : value
+  }
+  return (
+    <li class="orchestra-governance-record" data-kind={props.record.kind} data-state={props.record.state}>
+      <div class="orchestra-governance-record-mark" aria-hidden="true">
+        <Icon
+          name={
+            props.record.state === "hold" ? "warning" : props.record.state === "running" ? "status-active" : "archive"
+          }
+        />
+      </div>
+      <div class="orchestra-governance-record-main">
+        <div class="orchestra-governance-record-head">
+          <h4 class="orchestra-governance-kind" id={`${id}-kind`}>
+            {language.t(kinds[props.record.kind])}
+          </h4>
+          <span class="orchestra-governance-state">{language.t(states[props.record.state])}</span>
+          <Show when={outcome()}>
+            {(label) => (
+              <span class="orchestra-governance-verdict" data-outcome={props.record.outcome}>
+                {label()}
+              </span>
+            )}
+          </Show>
+        </div>
+        <Show when={governanceReason(language, props.record)}>
+          {(text) => (
+            <p class="orchestra-governance-reason" dir="auto">
+              {text()}
+            </p>
+          )}
+        </Show>
+        <Show when={props.record.review}>
+          {(review) => (
+            <div class="orchestra-governance-findings">
+              <div class="orchestra-governance-findings-heading">
+                <strong>{language.t("orchestra.governance.findings")}</strong>
+                <span>{review().findings.length}</span>
+              </div>
+              <Show
+                when={review().findings.length > 0}
+                fallback={<p class="orchestra-governance-note">{language.t("orchestra.governance.findings.empty")}</p>}
+              >
+                <ul>
+                  <For each={review().findings}>
+                    {(finding) => (
+                      <li
+                        class="orchestra-governance-finding"
+                        data-severity={finding.severity}
+                        data-finding-id={finding.id}
+                        data-path={finding.path}
+                        data-line={finding.line}
+                      >
+                        <div class="orchestra-governance-finding-head">
+                          <Show when={finding.severity}>
+                            {(severity) => <span class="orchestra-governance-severity">{severity()}</span>}
+                          </Show>
+                          <code dir="ltr">
+                            {finding.path}:{finding.line}
+                            {finding.endLine ? `–${finding.endLine}` : ""}
+                          </code>
+                          <Show when={finding.status}>
+                            {(status) => (
+                              <span class="orchestra-governance-note">
+                                {language.t(`orchestra.governance.finding.${status()}`)}
+                              </span>
+                            )}
+                          </Show>
+                        </div>
+                        <Show when={finding.message ?? finding.rule}>{(message) => <p dir="auto">{message()}</p>}</Show>
+                        <Show when={finding.suggestedTest}>
+                          {(suggestion) => (
+                            <p class="orchestra-governance-note" dir="auto">
+                              <strong>{language.t("orchestra.governance.finding.test")}</strong> {suggestion()}
+                            </p>
+                          )}
+                        </Show>
+                      </li>
+                    )}
+                  </For>
+                </ul>
+              </Show>
+            </div>
+          )}
+        </Show>
+        <details class="orchestra-governance-details">
+          {/* Keep native disclosure controls in Kobalte's explicit focusable selector. */}
+          <summary tabIndex={0}>
+            {language.t("orchestra.governance.record.details")}
+            <Icon name="chevron-down" size="small" />
+          </summary>
+          <dl class="orchestra-governance-facts">
+            <Show when={props.record.id}>
+              {(value) => (
+                <div>
+                  <dt>{language.t("orchestra.governance.record.id")}</dt>
+                  <dd>
+                    <code dir="ltr" title={value()}>
+                      {value()}
+                    </code>
+                  </dd>
+                </div>
+              )}
+            </Show>
+            <Show when={props.record.extra}>
+              {(value) => (
+                <div>
+                  <dt>{language.t("orchestra.governance.record.reference")}</dt>
+                  <dd>
+                    <code dir="ltr" title={value()}>
+                      {value()}
+                    </code>
+                  </dd>
+                </div>
+              )}
+            </Show>
+            <Show when={props.record.outcome}>
+              {(value) => (
+                <div>
+                  <dt>{language.t("orchestra.governance.record.outcome")}</dt>
+                  <dd>
+                    <code dir="ltr">{value()}</code>
+                  </dd>
+                </div>
+              )}
+            </Show>
+            <div>
+              <dt>{language.t("orchestra.governance.source")}</dt>
+              <dd>
+                <code dir="ltr" title={props.record.messageID}>
+                  {props.record.messageID}
+                </code>
+              </dd>
+            </div>
+            <Show when={props.record.review?.routingDigest}>
+              {(value) => (
+                <div>
+                  <dt>{language.t("orchestra.governance.record.routing")}</dt>
+                  <dd>
+                    <code dir="ltr">{value()}</code>
+                  </dd>
+                </div>
+              )}
+            </Show>
+            <Show when={props.record.review?.catalogDigest}>
+              {(value) => (
+                <div>
+                  <dt>{language.t("orchestra.governance.record.catalog")}</dt>
+                  <dd>
+                    <code dir="ltr">{value()}</code>
+                  </dd>
+                </div>
+              )}
+            </Show>
+          </dl>
+          <Show when={!props.record.turnID}>
+            <p class="orchestra-governance-note">{language.t("orchestra.governance.sourceUnavailable")}</p>
+          </Show>
+          <Show when={props.record.output}>
+            {(output) => (
+              <details class="orchestra-governance-output">
+                <summary tabIndex={0}>
+                  {language.t("orchestra.governance.output")}
+                  <Icon name="chevron-down" size="small" />
+                </summary>
+                <Show when={props.record.partial}>
+                  <p>{language.t("orchestra.governance.output.partial")}</p>
+                </Show>
+                <pre dir="auto">{output()}</pre>
+              </details>
+            )}
+          </Show>
+        </details>
+      </div>
+      <div class="orchestra-governance-side">
+        <Show
+          when={time()}
+          fallback={<span class="orchestra-governance-time">{language.t("orchestra.governance.time.unknown")}</span>}
+        >
+          {(value) => (
+            <time class="orchestra-governance-time" dateTime={value().iso}>
+              {value().label}
+            </time>
+          )}
+        </Show>
+        <Show when={props.record.turnID}>
+          {(turn) => (
+            <ButtonV2
+              id={`${id}-show`}
+              size="small"
+              variant="ghost"
+              aria-labelledby={`${id}-show ${id}-kind`}
+              onClick={() => props.onShow(turn())}
+            >
+              <bdi>
+                {language.t(
+                  props.record.state === "hold" ? "orchestra.governance.inspect" : "orchestra.governance.showInChat",
+                )}
+              </bdi>
+              <Icon name="arrow-right" size="small" />
+            </ButtonV2>
+          )}
+        </Show>
+      </div>
+    </li>
+  )
+}
+
+export function governanceReason(language: ReturnType<typeof useLanguage>, record: GovernanceRecord) {
+  if (record.reason) return language.t(reasons[record.reason])
+  if (record.detail) return record.detail
+  if (record.state === "hold") return language.t("orchestra.governance.reason.unknown")
+}

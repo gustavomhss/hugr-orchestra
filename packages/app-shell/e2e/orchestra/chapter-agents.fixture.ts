@@ -171,6 +171,7 @@ export async function setup(
     fileFailures?: number
     writeStatus?: number
     sessionStatus?: Record<string, unknown>
+    sessions?: ({ id: string } & Record<string, unknown>)[]
   } = {},
 ) {
   const requests: Array<{ url: string; method: string; directory: string | null }> = []
@@ -241,7 +242,7 @@ export async function setup(
       : { all: [], connected: [], default: {} },
     directory,
     project: project("Atlas"),
-    sessions: [],
+    sessions: input.sessions ?? [],
     sessionStatus: input.sessionStatus,
     pageMessages: () => ({ items: [] }),
   })
