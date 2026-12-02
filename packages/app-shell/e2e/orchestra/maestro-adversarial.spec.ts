@@ -150,7 +150,6 @@ test("an interrupted shell is not presented as running after the session becomes
             state: {
               status: "running",
               input: { command: "git status", description: "Recover interrupted command" },
-              title: "Recover interrupted command",
               metadata: {},
               time: { start: created + 10_000 },
             },
@@ -166,7 +165,15 @@ test("an interrupted shell is not presented as running after the session becomes
   })
   await page.goto(href)
   const workspace = page.getByRole("region", { name: "Maestro", exact: true })
-  const command = workspace.getByRole("button", { name: /^Recover interrupted command/ })
+  const work = workspace.getByRole("navigation", { name: "Work in this conversation", exact: true })
+  // V2 running calls retain their tool name; they do not expose a separate title.
+  const command = work.getByRole("button", { name: /^bash\b/ })
+  await expect(command).toHaveCount(1)
   await expect(command).toContainText("Interrupted")
   await expect(command).not.toContainText("Running")
+  await command.click()
+  const result = workspace.getByRole("region", { name: "bash", exact: true })
+  await expect(result.getByRole("heading", { name: "bash", exact: true })).toBeVisible()
+  await expect(result.getByText("Interrupted", { exact: true })).toBeVisible()
+  await expect(result.getByText("Running", { exact: true })).toHaveCount(0)
 })
