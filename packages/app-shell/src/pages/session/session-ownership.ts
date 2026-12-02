@@ -1,34 +1,33 @@
-import { createComputed, onCleanup } from "solid-js"
+import { createEffect, createMemo, onCleanup } from "solid-js"
+
+type SessionOwner = { session: string; key: string }
 
 export function createSessionOwnership(sessionKey: () => string) {
-  let current = sessionKey()
   let generation = 0
-  const transition = () => {
-    const next = sessionKey()
-    if (next === current) return
-    current = next
-    generation++
-  }
-  createComputed(transition)
-  onCleanup(() => generation++)
+  let disposed = false
+  let committed: SessionOwner | undefined
+  // Solid retains the committed token while a destination is prepared under Suspense.
+  const current = createMemo<SessionOwner>((previous) => {
+    const session = sessionKey()
+    if (committed?.session === session) return committed
+    if (previous?.session === session) return previous
+    return { session, key: `${generation++}:${session}` }
+  })
+  createEffect(() => {
+    committed = current()
+  })
+  onCleanup(() => (disposed = true))
 
   return {
-    key: () => {
-      transition()
-      return `${generation}:${current}`
-    },
+    key: () => current().key,
     capture() {
-      transition()
-      const captured = generation
+      const captured = current()
+      const active = () => !disposed && current() === captured
       return {
-        key: `${captured}:${current}`,
-        current: () => {
-          transition()
-          return generation === captured
-        },
+        key: captured.key,
+        current: active,
         run<T>(action: () => T) {
-          transition()
-          if (generation !== captured) return
+          if (!active()) return
           return action()
         },
       }

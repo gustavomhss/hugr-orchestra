@@ -454,10 +454,11 @@ export default function Page() {
   const [store, setStore] = createStore({
     ...sessionViewState(),
     newSessionWorktree: "main",
-    deferRender: false,
+    renderedKey: undefined as string | undefined,
     reviewPanelV2Rendered: false,
     initialContentKey: undefined as string | undefined,
   })
+  const deferRender = createMemo(() => store.renderedKey !== sessionKey())
 
   const followupOwner = { serverScopeKey: serverSDK().scope, directory: sdk().directory }
   const [followup, setFollowup] = createQueuedPromptStore(followupOwner)
@@ -522,16 +523,17 @@ export default function Page() {
   // Observe intermediate edit/removal generations even when the eventual payload returns to the same text.
   createComputed(queuedItemOwner)
 
-  createComputed((prev) => {
+  createEffect(() => {
     const key = sessionKey()
-    if (key !== prev) {
-      setStore("deferRender", true)
-      const owner = sessionOwnership.capture()
-      requestAnimationFrame(() => {
-        setTimeout(() => owner.run(() => setStore("deferRender", false)), 0)
-      })
-    }
-    return key
+    const owner = sessionOwnership.capture()
+    let timer: number | undefined
+    const frame = requestAnimationFrame(() => {
+      timer = window.setTimeout(() => owner.run(() => setStore("renderedKey", key)), 0)
+    })
+    onCleanup(() => {
+      cancelAnimationFrame(frame)
+      if (timer !== undefined) window.clearTimeout(timer)
+    })
   })
 
   let reviewFrame: number | undefined
@@ -703,8 +705,8 @@ export default function Page() {
     gitMutation.mutate()
   }
 
-  let inputRef!: HTMLDivElement
-  let promptDock: HTMLDivElement | undefined
+  let inputRef: HTMLDivElement | undefined
+  const [promptDock, setPromptDock] = createSignal<HTMLDivElement>()
   let dockHeight = 0
   let scroller: HTMLDivElement | undefined
   let content: HTMLDivElement | undefined
@@ -985,7 +987,7 @@ export default function Page() {
       if (!target?.isConnected) return
       if (target !== inputRef && !target.hasAttribute("tabindex")) target.tabIndex = -1
       target.focus({ preventScroll: true })
-      if (target === inputRef) setCursorPosition(inputRef, prompt.cursor() ?? promptLength(prompt.current()))
+      if (target === inputRef) setCursorPosition(target, prompt.cursor() ?? promptLength(prompt.current()))
     })
   }
   const focusInput = () => {
@@ -1133,7 +1135,7 @@ export default function Page() {
     loadingClass: string
     emptyClass: string
   }) => (
-    <Show when={!store.deferRender}>
+    <Show when={!deferRender()}>
       <SessionReviewTab
         title={changesTitle()}
         empty={reviewEmpty(input)}
@@ -1220,7 +1222,7 @@ export default function Page() {
       store.reviewPanelV2Rendered ||
       store.initialContentKey !== key ||
       !messagesReady() ||
-      store.deferRender
+      deferRender()
     )
       return
     const owner = sessionOwnership.capture()
@@ -1894,7 +1896,7 @@ export default function Page() {
   })
 
   createResizeObserver(
-    () => promptDock,
+    promptDock,
     ({ height }) => {
       const next = Math.ceil(height)
 
@@ -2112,7 +2114,7 @@ export default function Page() {
             sessionKey,
             sessionID: () => params.id,
             prompt,
-            ready: () => !store.deferRender && messagesReady(),
+            ready: () => !deferRender() && messagesReady(),
             centered,
             todo: {
               collapsed: () => view().todoCollapsed.get(),
@@ -2147,10 +2149,14 @@ export default function Page() {
               )
             },
             setPromptRef: (el) => {
-              inputRef = el
+              onMount(() => (inputRef = el))
+              onCleanup(() => {
+                if (inputRef === el) inputRef = undefined
+              })
             },
             setDockRef: (el) => {
-              promptDock = el
+              onMount(() => setPromptDock(el))
+              onCleanup(() => setPromptDock((current) => (current === el ? undefined : current)))
             },
           })
           // A component, so each mount of the composer slot creates its own controller under its own owner.
@@ -2160,7 +2166,10 @@ export default function Page() {
                 return inputController()
               },
               ref: (el) => {
-                inputRef = el
+                onMount(() => (inputRef = el))
+                onCleanup(() => {
+                  if (inputRef === el) inputRef = undefined
+                })
               },
               get newSessionWorktree() {
                 return newSessionWorktree()
@@ -2217,15 +2226,15 @@ export default function Page() {
             width: panelSizing.width(),
           }}
         >
-          <Show when={sessionPanelKey()} keyed>
-            {(_) => (
-              <SessionPanelFrame raised={!!params.id}>
-                <ErrorBoundary fallback={sessionErrorFallback}>
-                  <Suspense fallback={<SessionLoading />}>{sessionPanelContent()}</Suspense>
-                </ErrorBoundary>
-              </SessionPanelFrame>
-            )}
-          </Show>
+          <SessionPanelFrame raised={!!params.id}>
+            <ErrorBoundary fallback={sessionErrorFallback}>
+              <Suspense fallback={<SessionLoading />}>
+                <Show when={sessionPanelKey()} keyed>
+                  {(_) => sessionPanelContent()}
+                </Show>
+              </Suspense>
+            </ErrorBoundary>
+          </SessionPanelFrame>
 
           <Show when={desktopSessionResizeOpen()}>
             <div onPointerDown={() => size.start()}>
