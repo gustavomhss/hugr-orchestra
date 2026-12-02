@@ -28,6 +28,7 @@ const Handlers = Runtime.handlers(Commands, {
   db: {
     query: () => import("./commands/handlers/db/query"),
     path: () => import("./commands/handlers/db/path"),
+    "verify-backup": () => import("./commands/handlers/db/verify-backup"),
   },
   export: () => import("./commands/handlers/export"),
   import: () => import("./commands/handlers/import"),
