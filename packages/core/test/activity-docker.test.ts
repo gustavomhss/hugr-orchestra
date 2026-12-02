@@ -95,7 +95,7 @@ it.live(
     expect(calls[1]?.command).toEqual(
       ChildProcess.make("docker", ["container", "ls", "--all", "--no-trunc", "--size", "--format", "json"]),
     )
-    expect(calls[1]?.options).toEqual(calls[0]?.options)
+    expect(calls[1]?.options).toEqual({ timeout: 90_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 })
     expect(read).toMatchObject({
       instanceID: now.instanceID,
       snapshotRevision: "1",
@@ -152,6 +152,45 @@ it.live(
       { containerID: id, name: "kept", owner: "", logical: null, unique: "não colapsei", useProof: "unproved" },
     ])
   }),
+)
+
+it.live(
+  "Docker enriches the cached inventory when a large size lookup takes 28 seconds",
+  Effect.gen(function* () {
+    const processService = yield* AppProcess.Service
+    expectSpawn(import.meta.path)
+    const monitor = ActivityDocker.make()
+    const finished = yield* Deferred.make<void>()
+    const containerID = "large-container"
+    const sizeText = "2.3 GB (virtual 4.6 GB)"
+    const sizedRow = JSON.stringify({ ID: containerID, Size: sizeText })
+    const read = yield* withRun(monitor.read(), (command, options) => {
+      if (command._tag !== "StandardCommand" || !command.args.includes("--size")) {
+        return Effect.succeed(result(JSON.stringify({ ID: containerID, Names: "fixture" })))
+      }
+      return processService
+        .run(
+          ChildProcess.make(process.execPath, [
+            "-e",
+            `await Bun.sleep(28000); console.log(${JSON.stringify(sizedRow)})`,
+          ]),
+          options,
+        )
+        .pipe(Effect.ensuring(Deferred.succeed(finished, undefined)))
+    })
+    expect(read.snapshotRevision).toBe("1")
+    expect(read.inventory?.sizeState).toBe("pending")
+    expect(read.inventory?.containers[0]?.containerID).toBe(containerID)
+    expect(monitor.snapshot().snapshotRevision).toBe("1")
+    yield* Deferred.await(finished)
+    yield* waitForRevision(monitor, "2")
+    const sized = monitor.snapshot()
+    expect(sized.inventory?.sizeState).toBe("complete")
+    expect(sized.inventory?.containers[0]?.sizeText).toBe(sizeText)
+    expect(sized.inventory?.sampledAt).toBe(read.inventory?.sampledAt)
+    expect(sized.attempt).toEqual(read.attempt)
+  }),
+  55_000,
 )
 
 it.live(
