@@ -119,7 +119,8 @@ function eligibleIdentity(input: AtlasSnapshotResponseInput, context: SnapshotCo
   if (!manifest || !operation || !catalog || !manifest.manifestId || !operation.operationDigest || !operation.cacheKey) return false
   if (!operation.operation) return false
   const policy = operation.operation.policy
-  if (typeof policy !== "object" || policy === null || Array.isArray(policy)) return false
+  if (typeof policy !== "object" || policy === null || Array.isArray(policy)
+    || !("readMode" in policy) || !("accessContextId" in policy) || !("sources" in policy)) return false
   return manifest.projectId === input.location.project.id
     && manifest.policy?.accessContextId === context.accessContextId
     && operation.manifestId === manifest.manifestId
