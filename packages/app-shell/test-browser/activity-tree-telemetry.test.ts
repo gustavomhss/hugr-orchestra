@@ -89,6 +89,7 @@ function mount(locale: Locale, platform?: Platform) {
     return { server, ready: Promise.resolve(), orchestra: Orchestra.make({ baseUrl: http.url, fetch: transport }) }
   }
   const [sdk, setClient] = createSignal(client("activity.test"))
+  const [query, setQuery] = createSignal("")
   const dispose = render(
     () => createComponent(PlatformProvider, {
       value: platform ?? { platform: "web", openExternal() {}, restart: async () => {}, notify: async () => {} },
@@ -99,7 +100,7 @@ function mount(locale: Locale, platform?: Platform) {
             useLanguage().setLocale(locale)
             return createComponent(sdkContext.Provider, {
               value: sdk,
-              get children() { return createComponent(ActivityTrees, { query: "" }) },
+              get children() { return createComponent(ActivityTrees, { get query() { return query() } }) },
             })
           },
         })
@@ -110,6 +111,7 @@ function mount(locale: Locale, platform?: Platform) {
   return {
     host,
     calls,
+    setQuery,
     startPolling() { polling.startedAt = Date.now() },
     switchServer() { setClient(client("replacement.test")) },
     async call(index: number, path: string) {
@@ -436,16 +438,47 @@ test("a manual member read takes priority over a pending telemetry refresh", asy
   }
 })
 
-test("a manual inspection without a fresh sample identifies the affected row", async () => {
+test("a manual inspection without a fresh sample labels old data on the affected row", async () => {
+  const app = mount("en")
+  const read = (row: Element) => [...row.querySelectorAll("button")].find((item) => text(item) === "Read members")!
+  try {
+    ;(await app.call(0, "/api/activity")).respond(inspected)
+    await until("member buttons rendered", () => app.host.querySelectorAll("tbody button").length === 2)
+    const row = app.host.querySelector("tbody tr")!
+    const other = row.nextElementSibling!
+    read(row).click()
+    ;(await app.call(1, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
+    await until("inspection outcome rendered", () => text(row).includes("No new member reading"))
+    expect(text(row)).toContain("Last recorded members")
+    expect(text(other)).not.toContain("No new member reading")
+    read(other).click()
+    ;(await app.call(2, "/api/activity/other/inspection")).respond({
+      ...inspected,
+      records: [inspected.records[0]!, { ...base.records[1]!, sampledAt: 2_000, members: [] }],
+    })
+    await until("second inspection completed", () => text(other).includes("No live members"))
+    expect(text(row)).toContain("No new member reading")
+  } finally {
+    app.dispose()
+  }
+})
+
+test("a member-name filter keeps the requested row visible until the filter changes", async () => {
   const app = mount("en")
   try {
-    ;(await app.call(0, "/api/activity")).respond(measured)
-    await until("member button rendered", () => [...app.host.querySelectorAll("button")].some((button) => text(button) === "Read members"))
+    ;(await app.call(0, "/api/activity")).respond(inspected)
+    await until("member buttons rendered", () => app.host.querySelectorAll("tbody button").length === 2)
+    app.setQuery("fixture-member")
+    await until("filtered process", () => app.host.querySelectorAll("tbody tr").length === 1)
     const row = app.host.querySelector("tbody tr")!
     ;[...row.querySelectorAll("button")].find((item) => text(item) === "Read members")!.click()
-    ;(await app.call(1, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(measured)
-    await until("inspection outcome rendered", () => text(row).includes("No new member reading"))
-    expect(text(row.nextElementSibling!)).not.toContain("No new member reading")
+    ;(await app.call(1, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond({
+      ...inspected,
+      records: [{ ...record, sampledAt: 2_000, members: [], state: "unknown" }, base.records[1]!],
+    })
+    await until("empty member reading visible", () => text(app.host).includes("No live members"))
+    app.setQuery("fixture-beta")
+    await until("new filter applied", () => text(app.host).includes("fixture-beta") && !text(app.host).includes("fixture-alpha"))
   } finally {
     app.dispose()
   }

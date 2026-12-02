@@ -23,7 +23,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
     failure: false,
     inspecting: undefined as string | undefined,
     inspected: undefined as string | undefined,
-    inspectionError: undefined as { recordID: string; sampledAt?: number } | undefined,
+    inspectionErrors: new Map<string, number | undefined>(),
     includeHistory: false,
     stopping: false,
     technical: false,
@@ -53,7 +53,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
     clearTimeout(cpuFollowup)
     firstSnapshot = true
     setState({ snapshot: undefined, busy: false, failure: false, inspecting: undefined,
-      inspected: undefined, inspectionError: undefined, freeze: undefined, stopResult: undefined, queryResult: undefined })
+      inspected: undefined, inspectionErrors: new Map(), freeze: undefined, stopResult: undefined, queryResult: undefined })
     void refresh()
   }, { defer: true }))
   const age = (sampledAt: number | undefined) => {
@@ -71,12 +71,12 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
   const shown = createMemo(() => {
     const needle = props.query.trim().toLowerCase()
     return (
-      state.snapshot?.records.filter((row) =>
-        (state.includeHistory || row.state === "alive" || row.recordID === state.inspected) &&
-        [row.executable, row.owner, String(row.pid), ...(row.members?.map((member) => member.name ?? "") ?? [])].some(
-          (value) => value.toLowerCase().includes(needle),
-        ),
-      ).sort((left, right) => Number(right.state === "alive") - Number(left.state === "alive") || right.startedAt - left.startedAt) ?? []
+      state.snapshot?.records.filter((row) => {
+        if (row.recordID === state.inspected) return true
+        if (!state.includeHistory && row.state !== "alive") return false
+        return [row.executable, row.owner, String(row.pid), ...(row.members?.map((member) => member.name ?? "") ?? [])]
+          .some((value) => value.toLowerCase().includes(needle))
+      }).sort((left, right) => Number(right.state === "alive") - Number(left.state === "alive") || right.startedAt - left.startedAt) ?? []
     )
   })
   const stateKeys = {
@@ -125,7 +125,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
 
   createEffect(() => {
     props.query
-    setState("queryResult", undefined)
+    setState({ queryResult: undefined, inspected: undefined })
   })
 
   async function stopQuery() {
@@ -146,8 +146,13 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
     }
   }
 
+  function failedInspection(row: ActivityMonitor.Record) {
+    return state.inspectionErrors.has(row.recordID)
+  }
+
   function memberAvailable(row: ActivityMonitor.Record) {
-    return row.supervisorID && row.members?.length === 1 && row.state === "alive" && !row.inspectionFailed
+    return row.supervisorID && row.members?.length === 1 && row.state === "alive" &&
+      !row.inspectionFailed && !failedInspection(row)
   }
 
   function memberControl(row: ActivityMonitor.Record) {
@@ -210,7 +215,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
     setState({ busy: true, inspecting: recordID })
     if (recordID) {
       freezeRead++
-      setState({ inspected: recordID, inspectionError: undefined, freeze: undefined })
+      setState({ inspected: recordID, freeze: undefined })
     }
     try {
       await client.ready
@@ -221,14 +226,19 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
       if (stale()) return false
       const receivedAt = performance.now()
       if (state.snapshot && state.snapshot.instanceID !== snapshot.instanceID) {
-        setState({ inspected: undefined, inspectionError: undefined, freeze: undefined })
+        setState({ inspected: undefined, inspectionErrors: new Map(), freeze: undefined })
+      } else if (state.inspectionErrors.size) {
+        setState("inspectionErrors", new Map<string, number | undefined>(snapshot.records
+          .filter((row) => failedInspection(row) &&
+            (row.inspectionFailed || row.sampledAt === state.inspectionErrors.get(row.recordID)))
+          .map((row) => [row.recordID, state.inspectionErrors.get(row.recordID)])))
       }
       setState(applySnapshot(snapshot))
       setState({ failure: false, receivedAt, now: receivedAt })
       if (recordID) {
         const row = snapshot.records.find((row) => row.recordID === recordID)
         if (row?.sampledAt !== undefined && row.sampledAt !== previous && !row.inspectionFailed) return true
-        setState("inspectionError", { recordID, sampledAt: previous })
+        setState("inspectionErrors", new Map(state.inspectionErrors).set(recordID, previous))
         return false
       }
       if (firstSnapshot) {
@@ -243,7 +253,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
       return true
     } catch {
       if (!stale()) {
-        if (recordID) setState("inspectionError", { recordID, sampledAt: previous })
+        if (recordID) setState("inspectionErrors", new Map(state.inspectionErrors).set(recordID, previous))
         if (!recordID) setState("failure", true)
       }
       return false
@@ -395,7 +405,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
                             <span>{row.executable}</span><small>PID {row.pid}</small>
                           </summary>
                           <Show when={platform.stopActivityTree && stopScope() && row.supervisorID && row.members?.length &&
-                            row.state === "alive" && !row.inspectionFailed &&
+                            row.state === "alive" && !row.inspectionFailed && !failedInspection(row) &&
                             (platform.os !== "linux" || memberControl(row)?.state?.next === "suspend")}>
                             <button type="button" class="mx-btn" disabled={state.busy || state.stopping} onClick={() => void stop(row.recordID)}>
                               {language.t("orchestra.monitor.stopMembers")}
@@ -433,14 +443,13 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
                               <p class="mx-note">{row.source}</p>
                             </Show>
                           </Show>
-                          <Show when={state.inspectionError?.recordID === row.recordID &&
-                            (row.sampledAt === state.inspectionError.sampledAt || row.inspectionFailed)}>
+                          <Show when={failedInspection(row)}>
                             <p class="activity-error" role="alert">{language.t("orchestra.monitor.memberReadUnavailable")}</p>
                           </Show>
                           <Show when={row.members?.length === 0 && !row.inspectionFailed}>
                             <p class="mx-note">{language.t("orchestra.monitor.noMembersObserved")}</p>
                           </Show>
-                          <Show when={row.members?.length && (row.state === "unknown" || row.inspectionFailed)}>
+                          <Show when={row.members?.length && (row.state === "unknown" || row.inspectionFailed || failedInspection(row))}>
                             <p class="mx-note">{language.t("orchestra.monitor.previousMembers")}</p>
                           </Show>
                           <ul class="activity-members">
@@ -458,7 +467,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
                       <td>{row.owner || language.t("orchestra.monitor.ownerNotRecorded")}</td>
                       <td>
                         <div class="activity-member-reading">
-                          <Show when={row.members !== undefined && row.state !== "unknown" && !row.inspectionFailed}>
+                          <Show when={row.members !== undefined && row.state !== "unknown" && !row.inspectionFailed && !failedInspection(row)}>
                             <span>{row.members?.length}</span>
                           </Show>
                           <Show when={row.supervisorID && row.state !== "gone"} fallback={row.members === undefined ? "—" : undefined}>
@@ -487,6 +496,9 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
                           {(footprint) => (
                             <>
                               <span>{bytes(footprint().bytes)}</span>
+                              <Show when={failedInspection(row)}>
+                                <span class="mx-note">{language.t("orchestra.monitor.previousReading")}</span>
+                              </Show>
                               <Show when={state.technical}>
                                 <span class="mx-note">{footprint().source} · {language.t("orchestra.monitor.footprintAge", { age: age(footprint().sampledAt) })}</span>
                               </Show>

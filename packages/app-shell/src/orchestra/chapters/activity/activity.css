@@ -270,3 +270,11 @@
   max-inline-size: 40ch;
   overflow-wrap: anywhere;
 }
+
+[data-mx-page="activity"] .activity-section-heading > .activity-coverage {
+  margin: 0;
+}
+
+[data-mx-page="activity"] .activity-disk-details {
+  overflow-wrap: anywhere;
+}
