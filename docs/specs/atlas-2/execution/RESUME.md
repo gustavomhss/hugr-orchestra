@@ -1,3 +1,21 @@
+# R28 — reconciliação documental dos registros publicados
+
+Este prefácio e os registros atuais de campanha, continuação e 22 entradas de WP foram preparados novamente a partir dos registros publicados em `07561ad06bb18a3d49ddd3ccca6b0097ec032263`, preservados sem mudanças na base posterior `7db20fb07d19509c19d1ca9a2d76ec46085775bd`. O [mapa de reconciliação](evidence/r28-registry-reconciliation.json) identifica os blobs e os campos anteriores; os critérios, históricos, protocolo humano e demais requisitos de aceite foram preservados. Este é um novo candidato documental. Ele não recupera nem publica o rascunho perdido de 47 arquivos e não afirma adoção da branch ou atualização do PR.
+
+O [checkpoint R28 preservado](evidence/r28-recovery-checkpoint.json) continua sendo a evidência dos resultados já concluídos: normal source985 com 306/306 observações em três repetições; captura, integração isolada, instrumentação e diagnóstico de cache com suas próprias fontes e limites. O [índice de preservação](evidence/r28-preserved-evidence-index.json) mantém os seis blobs exatos disponíveis. O pacote completo de suporte continua pendente.
+
+O benchmark normal permanece **NOT_CERTIFIED** pelos p95 de primeiro mapa e seleção, que excedem seus respectivos orçamentos: 4.205,2 ms e 536,8 ms no recibo de bitmap. O p95 agregado de escopo, 494,9 ms, atende numericamente ao alvo de 500 ms. Seus p95 por repetição (513,6 / 505,9 / 442,6 ms) e cinco amostras acima de 500 ms são observações descritivas; o protocolo não exige zero excedências. Esses relógios incluem automação, asserções e captura; não medem isoladamente apresentação física, paint puro ou INP. Conforme PLAN§15/§17/§19, runtime idêntico, corpus/snapshot fixado e delta editorial revisado podem compor a prova no escopo declarado: publicar evidências não exige repetir o benchmark a cada documento e não equivale a medir este novo checkout.
+
+O experimento nativo de frames é suplementar e não acrescenta um gate de aceite AT2. Ele não tem coleção aceita nem p95. A [atualização posterior do provedor](evidence/r28-frame-timeout-followup.json) documenta que o job excedeu o limite de 45 minutos e complementa a observação histórica de 17:15 UTC preservada no checkpoint, sem reescrevê-la. A causa e a fase internas continuam desconhecidas; a população de 306 era planejada, e as contagens observadas e o cleanup nativo continuam sem comprovação. Não há repetição automática autorizada por este registro.
+
+Campanha e todos os WPs seguem **IN_PROGRESS**, aceite global **NOT_GRANTED**, C05 **NOT_VERIFIABLE** com `factCount:null`, e sessões humanas **0/5**. Integração isolada não equivale a promoção para a feature, merge no destino ou deploy. Os próximos trabalhos concretos são os requisitos de desempenho ainda abertos, o suporte completo de evidências e a preparação técnica C05 seguida das cinco sessões reais. O experimento suplementar de frames só será retomado se houver uma nova pergunta diagnóstica concreta.
+
+---
+
+## Registro anterior preservado literalmente — base 07561
+
+As visões “atuais” abaixo são históricas em relação a esta reconciliação. Todo o conteúdo anterior foi mantido byte por byte.
+
 # Atlas 2.0 — continuação da sessão peixe34
 
 ## Checkpoint atual — R28
