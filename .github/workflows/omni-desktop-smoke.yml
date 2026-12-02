@@ -430,12 +430,16 @@ jobs:
                 if (document.querySelector('[role="tab"][aria-selected="true"]')?.textContent.trim() !== "Cache") return;
                 const panel = document.querySelector('#activity-panel');
                 const table = panel?.querySelector('.activity-table');
-                const logicalIndex = [...table?.querySelectorAll('thead th') ?? []].findIndex((heading) => heading.textContent.trim() === "Logical");
-                const cell = table?.querySelectorAll('tbody tr:first-child td')[logicalIndex];
+                const headings = [...table?.querySelectorAll('thead th') ?? []].map((heading) => heading.textContent.trim());
+                const cells = table?.querySelectorAll('tbody tr:first-child td');
+                const cell = cells?.[headings.indexOf("Logical")];
                 const logical = ${JSON.stringify(reading.state === "complete" ? `${reading.observedBytes} B` : "No complete reading")};
                 if (cell?.textContent.trim() !== logical) return;
                 const details = panel?.querySelector('.activity-disk-details > summary')?.textContent ?? "";
-                return details.includes(${JSON.stringify(`Observed bytes ${reading.observedBytes} B`)}) &&
+                const observed = ${JSON.stringify(reading.state)} === "partial"
+                  ? cells?.[headings.indexOf("State")]?.textContent ?? ""
+                  : details;
+                return observed.includes(${JSON.stringify(`Observed bytes ${reading.observedBytes} B`)}) &&
                   details.includes(${JSON.stringify(`Gaps ${reading.issueCount}.`)}) ? true : undefined;
               })()`), 15_000).catch(async (error) => {
                 console.error("Renderer disk diagnosis", JSON.stringify({ selected: await evaluate<string>(`document.querySelector('[role="tab"][aria-selected="true"]')?.innerText`), panel: await evaluate<string>(`document.querySelector('#activity-panel')?.innerText?.slice(0, 2600)`) }))
