@@ -241,15 +241,6 @@ jobs:
             assert.equal(existsSync(profile), false, "The runner must not have launched this packaged Desktop")
             mkdirSync(profile, { recursive: true })
             await Bun.write(join(profile, "orchestra.settings"), JSON.stringify({ firstLaunchOnboardingComplete: true, oldLayoutEligible: false }))
-            const seed = Bun.spawn([process.execPath, "-e", `
-              import { Effect } from "effect"
-              import { Database } from "./src/database/database"
-              await Effect.runPromise(Effect.service(Database.Service).pipe(Effect.provide(Database.layerFromPath(Database.path()))))
-            `], { cwd: join(process.env.GITHUB_WORKSPACE!, "packages/core"), env: { ...process.env, ...profileEnv, TMPDIR: desktopTemp }, stdout: "inherit", stderr: "inherit" })
-            assert.equal(await seed.exited, 0, "The exact source must migrate the persisted fixture")
-            const manifestPath = database + ".migration-backups.json"
-            const manifest = await Bun.file(manifestPath).json()
-            assert.equal(manifest.active, null)
             const archive = join(desktopTemp, "historical.sqlite")
             const historical = new Database(archive)
             try {
@@ -259,17 +250,26 @@ jobs:
             } finally {
               historical.close()
             }
-            const sha = new Bun.CryptoHasher("sha256")
-            for await (const chunk of Bun.file(archive).stream()) sha.update(chunk)
-            const sha256 = sha.digest("hex")
-            const bytes = Bun.file(archive).size
-            manifest.legacyPins = Array.from({ length: 4 }, (_, index) => {
-              const name = `orchestra.db.backup-fixture-${index + 1}`
-              copyFileSync(archive, join(desktopTemp, name))
-              return { name, sha256, bytes }
-            })
-            pinnedBytes = bytes * manifest.legacyPins.length
-            await Bun.write(manifestPath, JSON.stringify(manifest))
+            for (let index = 1; index <= 4; index++) copyFileSync(archive, join(desktopTemp, `orchestra.db.backup-fixture-${index}`))
+            // Bootstrap the actual schema, then exercise the product's migration from the legacy journal format.
+            const seed = Bun.spawn([process.execPath, "-e", `
+              import { Database as Sqlite } from "bun:sqlite"
+              import { Effect } from "effect"
+              import { Database } from "./src/database/database"
+              const file = Database.path()
+              const open = () => Effect.runPromise(Effect.service(Database.Service).pipe(Effect.provide(Database.layerFromPath(file))))
+              await open()
+              const conn = new Sqlite(file)
+              conn.exec("BEGIN; CREATE TABLE __drizzle_migrations (name TEXT NOT NULL); INSERT INTO __drizzle_migrations SELECT id FROM migration; DROP TABLE migration; COMMIT")
+              conn.close()
+              await open()
+            `], { cwd: join(process.env.GITHUB_WORKSPACE!, "packages/core"), env: { ...process.env, ...profileEnv, TMPDIR: desktopTemp }, stdout: "inherit", stderr: "inherit" })
+            assert.equal(await seed.exited, 0, "The exact source must migrate the persisted fixture")
+            const manifest = await Bun.file(database + ".migration-backups.json").json()
+            assert.equal(manifest.active, null)
+            assert.equal(manifest.legacyPins.length, 4)
+            pinnedBytes = manifest.legacyPins.reduce((total: number, backup: { bytes: number }) => total + backup.bytes, 0)
+            assert.ok(pinnedBytes >= 1_380_000_000)
           }
           const desktopPaths = (file: string) => new Bun.Glob(migratedProfile ? file : `orchestra-onboarding-*/desktop/${file}`)
           const profileRoot = migratedProfile ? profile : desktopTemp
