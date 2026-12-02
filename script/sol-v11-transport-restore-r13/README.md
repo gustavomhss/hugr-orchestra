@@ -1,4 +1,24 @@
-# V11 interrupted-checkpoint restoration for a new r13 host
+# R13 restoration revision 2
+
+This revision preserves the frozen first package (manifest 83927557edbc495c87ee73438b43a2577d15356133d648691a9be7d67662bdf5) and the failed execution on run 46942025167 / job 143679129516 / attempt 1. That execution stopped before baseline acceptance, COLD, serving or a recovery input. Its generic error did not identify the last executed restoration stage. The prior 31-test Linux qualification remains historical evidence, not qualification of this revision.
+
+Source and upload reconciliation found a deterministic missing input: the driver required the existing owner's public age recipient, but the release upload roster omitted it and no preserved archive contained it. The original attempt did not upload that file. This is a demonstrated source/procedure defect; it is not proof that this was the first exception reached in that attempt. The complete original source checkpoint and private materialization remain preserved.
+
+Revision 2 adds that exact existing public input to preparation, validates it before installation, and creates its canonical destination exclusively. It also records durable redacted stages and an exclusive failure report, and the host template retains that small diagnostic directory before cleanup after a restore failure. It does not restart an attempt, change timers, change the source boundary, remove a preservation check, or create native authority.
+
+| Existing public input | Accepted bytes |
+| --- | --- |
+| Custody recipient | 63 bytes; SHA256 647a4ae36611483d04f2a31234f7df31976ab9140b8896c036dd83fbc735295b |
+| Prepared/uploaded filename | recipient.agepub, mode 0400, in the fresh transport-r13 namespace |
+| Canonical destination after complete input verification | operator/recipient.agepub, mode 0400, exclusive creation |
+
+Only the public recipient is read. The private age identity is not an input to this package. The descriptor is included as custodyRecipient in the binding, mapping and restoration readback. The driver verifies the uploaded bytes and the absence of the canonical destination before the first installation write; the installed bytes are rechecked in the filesystem readback and before restore-verified. The preserved COLD c670, native recovery a0bb and handoff 2f34 contracts permit this explicit additional transport descriptor without changing their native identities or authority.
+
+The trace contains fixed stage names, source code locations, error classes/numeric codes, and selected file size/hash/mode descriptors. It does not retain exception text, commands, subprocess output, credential material, ledger payloads or native messages. Every trace record is fsynced; new journal/report paths are exclusive and their parent entries are synced. A collision report contains a SHA256 of the target path and expected/observed descriptors, not the path or content. This is documentary failure evidence, not an encrypted native checkpoint or a completion receipt.
+
+The host workflow's failure artifact is sol-r13-restoration-failure-RUN-ATTEMPT. It contains only operator/transport-r13/failure-evidence-r2/ and is uploaded after a restoration failure before the existing cleanup step. An unsuccessful restoration still cannot reach baseline/COLD/serve, and no automatic retry is added.
+
+## Preserved restoration procedure
 
 This package prepares an observed-host binding, restores exact private filesystem and paired SQLite bytes into a fresh Actions Linux host, and renders its bounded host workflow. It creates no native prompt, plan, validation, review verdict, owner decision, grant, Task or completion. The source checkpoint remains an interrupted review until native recovery records its own result.
 
@@ -44,7 +64,7 @@ Old volatile markers and the source credential-rehydration-v10 files stay under 
 
 New controls live under /home/runner/work/_temp/sol-native-recovery/operator/transport-r13/. The uploaded actions-job-id contains the actually observed new job. After validating that job and restoring its complete source boundary, the driver also exclusively creates operator/actions-job-id for already qualified native consumers; the archived source marker is untouched. The new sshd receives GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT, GITHUB_SHA and GITHUB_REF_NAME from the actual Actions shell through SetEnv, after format checks.
 
-state(binding, False) and verify_cohort_files(binding) perform read-only filesystem checks and do not read the native database. They therefore remain usable after the recovery input changes database events, while the case remains at the restoration boundary. They are not post-Task guards: after Task changes the case/index, the separate handoff adapter must preserve all ROOT roster members and validate the four exact CASE exceptions through native Task/H3 evidence. Full table and prefix equality belongs to the COLD baseline before the recovery input.
+state(binding, False) and verify_cohort_files(binding) perform read-only filesystem checks and do not read the native database. They therefore remain usable after the recovery input changes database events, while the case remains at the restoration boundary. They are not post-Task guards: after Task changes the case/index, the separate handoff adapter must preserve all ROOT roster members and validate the three permitted CASE changes (the index and the two authorized write paths) through native Task/H3; record.ts remains immutable by bytes, mode and blob evidence. Full table and prefix equality belongs to the COLD baseline before the recovery input.
 
 ## Documentary graph
 
@@ -60,9 +80,9 @@ The restoration report's six preservation assertions are emitted only after the 
 
 2. After the new host/job is actually observed, record its exact five-key JSON object: runID, jobID, attempt, workflowSource, branch. Use branch sol-v10-transport. Prepare binding.json from that observed object and the exact retained private evidence:
 
-    python3 prepare_binding_r13.py --source-manifest-sha256 ACTUAL_MANIFEST_SHA --observed-host /private/actual-host.json --observed-host-sha256 ACTUAL_HOST_FILE_SHA --materialization-directory /private/actual-materialization --source-inventory /private/inventory.json --source-boundary-facts /private/native-boundary-facts-r13.json --operator-custody /private/operator-custody.json --checkpoint-receipt /private/checkpoint.receipt.json --checkpoint-source-restoration /private/restore-result.json --out /private/fresh-binding-directory
+    python3 prepare_binding_r13.py --source-manifest-sha256 ACTUAL_MANIFEST_SHA --observed-host /private/actual-host.json --observed-host-sha256 ACTUAL_HOST_FILE_SHA --materialization-directory /private/actual-materialization --source-inventory /private/inventory.json --source-boundary-facts /private/native-boundary-facts-r13.json --operator-custody /private/operator-custody.json --checkpoint-receipt /private/checkpoint.receipt.json --checkpoint-source-restoration /private/restore-result.json --custody-recipient /private/existing-checkpoint-recipient.txt --out /private/fresh-binding-directory
 
-3. Over the approved private attachment, install the prepared binding, native-boundary-facts, database-inventory, source-checkpoint-receipt and source-checkpoint-restoration JSON files into operator/transport-r13. Install the actual job marker there. Upload the exact base.zip, supplement.zip, orchestra.sqlite and authoring.sqlite3 into its incoming directory. Every input is compared against its full-byte oracle before use. The workflow itself supplies execution-source.json and the frozen public source packages.
+3. Over the approved private attachment, install the six prepared files binding.json, native-boundary-facts.json, database-inventory.json, source-checkpoint-receipt.json, source-checkpoint-restoration.json and recipient.agepub into operator/transport-r13, preserving mode 0400 for each. Install the actual job marker there. Upload the exact base.zip, supplement.zip, orchestra.sqlite and authoring.sqlite3 into its incoming directory. Every input is compared against its full-byte oracle before use. The workflow itself supplies execution-source.json and the frozen public source packages.
 
 4. Only after all private uploads are durable, exclusively create operator/transport-r13/upload-ready.json with schema sol-r13-private-upload-ready, the actual bindingSHA256 and automaticNativeAdmission false. The workflow runs the driver once, records the restored interrupted baseline through d327 and uploads the baseline artifact under the established sol-native-resume-RUN-ATTEMPT-baseline name.
 
@@ -76,6 +96,6 @@ An explicit technical stop is supported only with a newly observed current Step.
 
 ## Qualification
 
-The 31 synthetic tests cover exclusive writes and real file modes, preflight conflict refusal, old namespace remaps, exact paired-image copies, the real historical loader, verified-buffer imports, workflow rendering and Bash/Python syntax, complete native baseline including an unrelated session/table, the independent qualified table-digest oracle, and actual driver documents passed to the frozen COLD launcher.
+The 42 synthetic tests cover exclusive writes and real file modes, preflight conflict refusal, old namespace remaps, exact paired-image copies, the real historical loader, verified-buffer imports, workflow rendering and Bash/Python syntax, complete native baseline including an unrelated session/table, the independent qualified table-digest oracle, and actual driver documents passed to the frozen COLD launcher. Eleven revision-2 tests additionally exercise real target collision metadata, exception/command/output redaction, file and directory fsync, refusal to reopen a prior diagnostic, rejection of undeclared diagnostic payloads, failure-artifact ordering, qualified source-frame attribution, exact public-recipient installation, missing/changed inputs, destination/mode refusal and replacement-key rejection.
 
 Tests run only in Actions Linux. The cross-package tests require the unchanged sibling script/sol-v11-credentials-r13 at its c670 manifest. No private payload, actual database, private credential or network/native API is used by the tests. The qualification artifact retains source-roster and test logs in a nonhidden evidence directory. A synthetic CI PASS qualifies these operators; it is not a native H3, C6, review, Task, integration or final-return verdict.

@@ -1,5 +1,4 @@
 name: SOL V11 transport restoration r13 qualification
-# Publish the unchanged source suite through the owner Git transport.
 on:
   push:
     branches: [sol-v11-operators]
@@ -31,7 +30,7 @@ jobs:
           from pathlib import Path
           root = Path("script/sol-v11-transport-restore-r13")
           raw = (root / "source-manifest.json").read_bytes()
-          assert hashlib.sha256(raw).hexdigest() == "83927557edbc495c87ee73438b43a2577d15356133d648691a9be7d67662bdf5"
+          assert hashlib.sha256(raw).hexdigest() == "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab"
           manifest = json.loads(raw)
           assert manifest["schema"] == "sol-v11-transport-restore-source-r13"
           for entry in manifest["files"]:
@@ -42,7 +41,7 @@ jobs:
               assert hashlib.sha256(content).hexdigest() == entry["sha256"]
           tree = ast.parse((root / "test_restore_r13.py").read_text())
           tests = [node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef) and node.name.startswith("test_")]
-          assert len(tests) == manifest["expectedTestCount"] == 31
+          assert len(tests) == manifest["expectedTestCount"] == 42
           cold = Path("script/sol-v11-credentials-r13")
           cold_raw = (cold / "source-manifest.json").read_bytes()
           assert hashlib.sha256(cold_raw).hexdigest() == "c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523"
@@ -57,7 +56,7 @@ jobs:
           print(json.dumps(result))
           print("PASS frozen restore sources and COLD dependency")
           PY
-      - name: Run 31 synthetic restoration and composition tests on Linux
+      - name: Run 42 synthetic restoration and composition tests on Linux
         shell: bash
         run: |
           set -euo pipefail

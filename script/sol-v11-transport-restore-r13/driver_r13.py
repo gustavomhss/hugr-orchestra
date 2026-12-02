@@ -12,10 +12,166 @@ import shutil
 import sqlite3
 import sys
 import time
+import traceback
 import types
 import urllib.request
 
 HERE = Path(__file__).resolve().parent
+
+# Diagnostics contain only fixed phase labels, hashes, counts and qualified source
+# locations. Exception arguments, subprocess output and native payloads are omitted.
+DIAGNOSTIC_PHASES = {
+    "source-package", "binding-readback", "source-and-host", "job-readback", "incoming-boundary",
+    "source-facts", "source-inventory", "source-checkpoint-metadata", "source-archives",
+    "source-paired-images", "restore-attempt", "filesystem-dispatch", "filesystem-source-and-host",
+    "filesystem-case", "filesystem-supplement", "filesystem-legacy-binding", "filesystem-base-archive",
+    "filesystem-compose-roster", "filesystem-preflight-targets", "filesystem-attempt",
+    "filesystem-install-files", "filesystem-restore-git", "filesystem-install-index",
+    "filesystem-config", "filesystem-state-readback", "filesystem-cohort-readback",
+    "filesystem-receipt", "paired-images-install", "native-authoring-install", "native-baseline",
+    "paired-images-readback", "native-binary", "paired-installation-receipt", "transport-documents",
+    "custody-recipient-preflight", "custody-recipient-install", "custody-recipient", "restore-markers", "actions-outputs",
+}
+KNOWN_FAILURES = {
+    "Preexisting target conflicts with preserved bytes": "preserved-target-conflict",
+    "Unexpected conflicting restoration destination": "restoration-roster-conflict",
+    "Source path alias": "source-path-alias",
+    "Source member differs": "qualified-source-member-differs",
+    "Actual qualified source manifest differs": "qualified-source-manifest-differs",
+    "Cold source installation boundary is occupied": "cold-boundary-occupied",
+    "Initial isolated case is not the original clean case": "initial-case-differs",
+    "Actual Actions environment differs": "actions-environment-differs",
+    "Actual new-host markers differ": "new-host-markers-differ",
+    "Runtime differs": "runtime-differs",
+    "Current captured index is missing": "captured-index-absent",
+    "Current native index must be unique": "captured-index-ambiguous",
+    "Whole incoming database image differs": "incoming-pair-differs",
+    "Complete noncredential table baseline differs": "native-table-baseline-differs",
+    "Complete Session event prefixes differ": "native-event-prefixes-differ",
+    "Complete aggregate frontier differs": "native-aggregate-frontier-differs",
+    "Preserved Git object absent": "preserved-git-object-absent",
+    "Captured current index installation differs": "captured-index-readback-differs",
+    "Historical private refs differ": "historical-git-refs-differ",
+    "Original nine credential metadata identities differ": "credential-metadata-differs",
+    "The original raw credential placeholder is required before first custody": "credential-placeholder-differs",
+    "Original permission projection differs": "permission-projection-differs",
+    "Preserved filesystem member changed": "preserved-member-readback-differs",
+    "Original public custody recipient pin differs": "custody-recipient-pin-differs",
+    "Uploaded public custody recipient differs": "custody-recipient-upload-differs",
+    "Canonical public custody recipient is already present": "custody-recipient-destination-occupied",
+}
+_ACTIVE_TRACE = None
+_DIAGNOSTIC_PHASE = "argument-parsing"
+
+
+def sanitized_failure(error, phase):
+    message = str(error) if isinstance(error, (ValueError, RuntimeError)) else ""
+    kind = type(error).__name__
+    if kind not in {"Refusal", "ValueError", "RuntimeError", "KeyError", "TypeError", "AssertionError",
+                    "OSError", "FileNotFoundError", "FileExistsError", "PermissionError", "NotADirectoryError",
+                    "IsADirectoryError", "CalledProcessError", "HTTPError", "URLError",
+                    "OperationalError", "DatabaseError", "IntegrityError", "BadZipFile", "MemoryError"}:
+        kind = "other-exception"
+    frames = []
+    allowed = {"driver_r13.py", "restore_helper_r13.py", "sol-native-rehost-v10-qualified.py",
+               "sol-native-transport-recovery-r11.py"}
+    for frame in traceback.extract_tb(error.__traceback__)[-12:]:
+        name = Path(frame.filename).name
+        if name in allowed:
+            frames.append({"source": name, "function": frame.name if re.fullmatch(r"[A-Za-z0-9_<>]+", frame.name) else "unknown",
+                           "line": frame.lineno})
+    result = {"schema": "sol-r13-restoration-failure-diagnostic", "state": "stopped-reconcile-without-retry",
+              "phase": phase, "exceptionClass": kind,
+              "reasonCode": KNOWN_FAILURES.get(message, "see-qualified-source-frame"),
+              "sourceFrames": frames, "nativeVerdictCreated": False, "nativeInputSubmitted": False,
+              "automaticRetryPermitted": False, "privatePayloadIncluded": False, "diagnosticOnly": True}
+    for attribute, key in (("errno", "osErrorNumber"), ("returncode", "subprocessReturnCode"),
+                           ("code", "httpStatus"), ("sqlite_errorcode", "sqliteErrorCode")):
+        value = getattr(error, attribute, None)
+        if type(value) is int:
+            result[key] = value
+    filename = getattr(error, "filename", None)
+    if isinstance(filename, (str, bytes)):
+        raw = filename.encode() if isinstance(filename, str) else filename
+        result["failedPathSHA256"] = hashlib.sha256(raw).hexdigest()
+    return result
+
+
+class RestoreTrace:
+    """A new exclusive, fsynced diagnostic journal for one restoration attempt."""
+    def __init__(self, directory, source_manifest_sha):
+        self.directory = Path(directory)
+        if (not self.directory.is_absolute() or self.directory.parent.resolve(strict=True) != self.directory.parent
+                or not re.fullmatch(r"[a-f0-9]{64}", source_manifest_sha)):
+            raise ValueError("Physical diagnostic namespace and source hash required")
+        self.directory.mkdir(mode=0o700)
+        self._sync_parent(self.directory)
+        self.path = self.directory / "progress.jsonl"
+        self.fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        self._sync_parent(self.path)
+        self.phase = "source-package"
+        self.sequence = 0
+        self.write({"schema": "sol-r13-restoration-progress", "status": "opened",
+                    "sourceManifestSHA256": source_manifest_sha,
+                    "runID": os.environ.get("GITHUB_RUN_ID", ""), "attempt": os.environ.get("GITHUB_RUN_ATTEMPT", ""),
+                    "privatePayloadIncluded": False, "automaticRetryPermitted": False})
+
+    @staticmethod
+    def _sync_parent(path):
+        fd = os.open(Path(path).parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+    def write(self, value):
+        self.sequence += 1
+        raw = (json.dumps(dict(value, sequence=self.sequence, observedAtEpoch=time.time()),
+                          ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
+        written = 0
+        while written < len(raw):
+            written += os.write(self.fd, raw[written:])
+        os.fsync(self.fd)
+
+    def __call__(self, phase, details=None):
+        if phase == "target-conflict":
+            allowed = {"targetPathSHA256", "expectedBytes", "expectedSHA256", "expectedMode",
+                       "actualBytes", "actualSHA256", "actualMode"}
+            if not isinstance(details, dict) or set(details) != allowed:
+                raise ValueError("Diagnostic detail shape differs")
+            for key, value in details.items():
+                if key.endswith("SHA256"):
+                    if not isinstance(value, str) or not re.fullmatch(r"[a-f0-9]{64}", value):
+                        raise ValueError("Diagnostic detail hash differs")
+                elif type(value) is not int or value < 0:
+                    raise ValueError("Diagnostic detail count/mode differs")
+            self.write({"status": "target-conflict", "phase": self.phase, "metadata": details})
+            return
+        if phase not in DIAGNOSTIC_PHASES or details is not None:
+            raise ValueError("Unknown diagnostic phase")
+        self.phase = phase
+        self.write({"status": "entered", "phase": phase})
+
+    def failure(self, error):
+        value = sanitized_failure(error, self.phase)
+        self.write({"status": "failed", "phase": self.phase, "failure": value})
+        raw = (json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n").encode()
+        path = self.directory / "failure.json"
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "wb") as out:
+            out.write(raw); out.flush(); os.fsync(out.fileno())
+        self._sync_parent(path)
+        return value
+
+    def success(self):
+        self.write({"status": "restoration-complete", "phase": self.phase,
+                    "diagnosticOnly": True, "nativeVerdictCreated": False})
+
+    def close(self):
+        if self.fd is not None:
+            os.close(self.fd)
+            self.fd = None
+
 
 
 def load_helper(manifest_sha):
@@ -190,7 +346,7 @@ def transport_documents(H, b, binding_sha, binary, installed_raw, filesystem, ba
     shared = {key: b[key] for key in (
         "sourceHost", "historicalDeltaHost", "executionHost", "hostRoot", "caseDirectory", "runtime", "case",
         "parentSessionID", "projectID", "boundary", "currentPolicy", "nativeEvidence",
-        "hostedReview", "sourceDatabaseInventorySHA256", "sourceBoundaryFactsSHA256",
+        "hostedReview", "custodyRecipient", "sourceDatabaseInventorySHA256", "sourceBoundaryFactsSHA256",
         "pairedCheckpoint", "materializedSupplement", "configuration", "currentCase", "sourcePins")}
     mapping = {**shared, "schema": "sol-transport-recovery-map-r13",
                "bindingSHA256": binding_sha, "helperSHA256": helper_sha, "nativeBinary": binary,
@@ -217,8 +373,27 @@ def transport_documents(H, b, binding_sha, binary, installed_raw, filesystem, ba
     return mapping, map_raw, restored, restored_raw
 
 
-def restore(H, b, binding_sha, incoming, native_binary):
+
+def read_custody_recipient(H, b):
+    """Read the existing owner's exact public recipient before installation writes."""
+    H.need(b.get("custodyRecipient") == H.custody_recipient_expected(), "Original public custody recipient pin differs")
+    raw, actual = H.regular(H.TRANSPORT / "recipient.agepub", 1000)
+    expected = b["custodyRecipient"]
+    H.need(all(actual[key] == expected[key] for key in ("bytes", "sha256", "mode"))
+           and re.fullmatch(rb"age1[a-z0-9]{58}\n", raw) is not None,
+           "Uploaded public custody recipient differs")
+    H.need(not os.path.lexists(H.ROOT / "operator/recipient.agepub"),
+           "Canonical public custody recipient is already present")
+    return raw
+
+
+def restore(H, b, binding_sha, incoming, native_binary, diagnostic=None):
+    mark = diagnostic if diagnostic is not None else lambda phase, details=None: None
+    mark("source-and-host")
     H.validate_binding(b); H.host_readback(b); H.cold()
+    mark("custody-recipient-preflight")
+    recipient_raw = read_custody_recipient(H, b)
+    mark("job-readback")
     token = os.environ.get("GH_TOKEN", "")
     H.need(token, "Actual Actions job inspection credential is required")
     request = urllib.request.Request(
@@ -229,13 +404,17 @@ def restore(H, b, binding_sha, incoming, native_binary):
         job = json.load(response)
     H.need(job.get("run_id") == b["executionHost"]["runID"] and job.get("status") == "in_progress",
            "Supplied job is not active on the observed new run")
+    mark("incoming-boundary")
     H.need(not os.path.lexists(H.ROOT / "operator/actions-job-id"),
            "Canonical job marker must be absent; preserve historical source marker")
     H.need(incoming == H.TRANSPORT / "incoming", "Private upload namespace differs")
+    mark("source-facts")
     facts_raw = H.read_exact(H.TRANSPORT / "native-boundary-facts.json", {"bytes": 16340, "sha256": H.FACTS_SHA})
     facts = H.validate_facts(facts_raw, b)
+    mark("source-inventory")
     inventory_raw = H.read_exact(H.TRANSPORT / "database-inventory.json", {"bytes": 412927, "sha256": H.INVENTORY_SHA})
     inventory = H.parse(inventory_raw)
+    mark("source-checkpoint-metadata")
     receipt_raw = H.read_exact(H.TRANSPORT / "source-checkpoint-receipt.json",
                                {"bytes": 356, "sha256": H.CHECKPOINT_RECEIPT_SHA})
     source_restore_raw = H.read_exact(H.TRANSPORT / "source-checkpoint-restoration.json",
@@ -244,28 +423,40 @@ def restore(H, b, binding_sha, incoming, native_binary):
     H.need(source_restored["restored"] is True and source_restored["providerExecutionStarted"] is False,
            "d327 source restoration was not observed")
     # Authenticate every incoming archive and both entire SQLite images before the first installation write.
+    mark("source-archives")
     H.read_exact(incoming / "base.zip", b["legacy"]["archive"], H.MAX_ARCHIVE)
     H.read_exact(incoming / "supplement.zip", b["materializedSupplement"]["archive"], H.MAX_SUPPLEMENT)
+    mark("source-paired-images")
     for name, oracle in H.PAIR.items():
         actual = H.hash_file(incoming / name)
         H.need(all(actual[k] == oracle[k] for k in ("bytes", "sha256")), "Whole incoming database image differs")
+    mark("restore-attempt")
     H.need(not os.path.lexists(H.TRANSPORT / "restore-attempt.json"), "Preserve previous restore attempt")
     H.write_new(H.TRANSPORT / "restore-attempt.json", H.encoded({
         "schema": "sol-r13-paired-restore-attempt", "createdAt": H.now(), "executionHost": b["executionHost"],
         "sourceHost": H.SOURCE_HOST, "bindingSHA256": binding_sha, "automaticRetryPermitted": False,
         "nativeInputsCreated": False, "nativeVerdictCreated": False}))
-    filesystem = H.install(b, incoming / "base.zip", incoming / "supplement.zip")
+    mark("custody-recipient-install")
+    H.write_new(H.ROOT / "operator/recipient.agepub", recipient_raw, b["custodyRecipient"]["mode"])
+    mark("filesystem-dispatch")
+    filesystem = H.install(b, incoming / "base.zip", incoming / "supplement.zip", diagnostic=diagnostic)
+    mark("paired-images-install")
     pair = {}
     for name, oracle in H.PAIR.items():
         pair[name] = copy_exact(H, incoming / name, H.ROOT / name, oracle)
+    mark("native-authoring-install")
     native_authoring = H.ROOT / "data/orchestra/relay" / H.PROJECT / "authoring.sqlite3"
     native_authoring_desc = copy_exact(H, H.ROOT / "authoring.sqlite3", native_authoring, H.PAIR["authoring.sqlite3"])
+    mark("native-baseline")
     baseline = verify_native_baseline(H, H.ROOT / "orchestra.sqlite", inventory, facts)
+    mark("paired-images-readback")
     H.need(all(H.hash_file(H.ROOT / name)[k] == oracle[k] for name, oracle in H.PAIR.items()
                for k in ("bytes", "sha256")), "Readonly verification changed a source database")
+    mark("native-binary")
     binary_path = Path(native_binary).resolve(strict=True)
     binary = H.hash_file(binary_path, 512 * 1024 * 1024)
     H.need(os.access(binary_path, os.X_OK), "Observed Bun executable is not executable")
+    mark("paired-installation-receipt")
     installed = {"schema": "sol-r13-paired-source-installation", "observedAt": H.now(),
                  "sourceHost": H.SOURCE_HOST, "executionHost": b["executionHost"], "bindingSHA256": binding_sha,
                  "pairedFiles": pair, "nativeAuthoringDatabase": native_authoring_desc,
@@ -277,20 +468,25 @@ def restore(H, b, binding_sha, incoming, native_binary):
     H.write_new(H.TRANSPORT / "paired-source-installation.json", installed_raw)
     H.need(not os.path.lexists(H.ROOT / "orchestra.pid") and not os.path.lexists(H.ROOT / "runtime-ready"),
            "Runtime started before restoration was recorded")
+    mark("transport-documents")
     helper_raw = H.regular(H.TRANSPORT / "restore_helper_r13.py")[0]
     H.need(H.sha(helper_raw) == b["sourcePins"]["helperSHA256"], "Actual installed helper source differs")
     mapping, map_raw, restored, restored_raw = transport_documents(
         H, b, binding_sha, binary, installed_raw, filesystem, baseline, H.sha(helper_raw))
     H.write_new(H.TRANSPORT / "map.json", map_raw)
     H.write_new(H.TRANSPORT / "restoration-readback.json", restored_raw)
+    mark("custody-recipient")
+    H.verify_custody_recipient(b)
     recipient = H.regular(H.ROOT / "operator/recipient.agepub", 1000)[0].decode().rstrip("\n")
     H.need(re.fullmatch(r"age1[a-z0-9]{58}", recipient), "Existing owner public custody recipient required")
     marker = {"schema": "sol-r13-restore-verified", "bindingSHA256": binding_sha,
               "transportMapSHA256": H.sha(map_raw), "restorationReadbackSHA256": H.sha(restored_raw),
               "nativeProviderStarted": False, "nativeReviewTerminal": False}
+    mark("restore-markers")
     H.write_new(H.ROOT / "operator/actions-job-id",
                 (str(b["executionHost"]["jobID"]) + "\n").encode(), 0o600)
     H.write_new(H.ROOT / "restore-verified", H.encoded(marker))
+    mark("actions-outputs")
     output = os.environ.get("GITHUB_OUTPUT")
     if output:
         with open(output, "a") as stream:
@@ -332,6 +528,7 @@ def stop(H, b):
 
 
 def main():
+    global _ACTIVE_TRACE, _DIAGNOSTIC_PHASE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-manifest-sha256", required=True)
     parser.add_argument("--binding-sha256")
@@ -344,6 +541,12 @@ def main():
     sub.add_parser("stop")
     args = parser.parse_args()
     os.umask(0o077)
+    _DIAGNOSTIC_PHASE = args.phase
+    if args.phase == "restore":
+        _DIAGNOSTIC_PHASE = "diagnostic-initialization"
+        _ACTIVE_TRACE = RestoreTrace(Path("/home/runner/work/_temp/sol-native-recovery/operator/transport-r13/failure-evidence-r2"),
+                                     args.source_manifest_sha256)
+        _ACTIVE_TRACE("source-package")
     H = load_helper(args.source_manifest_sha256)
     if args.phase == "custody":
         result = custody(H)
@@ -351,14 +554,27 @@ def main():
         result = record_baseline(H)
     else:
         H.need(args.binding_sha256 and H.HEX64.fullmatch(args.binding_sha256), "Explicit binding hash required")
+        if _ACTIVE_TRACE is not None:
+            _ACTIVE_TRACE("binding-readback")
         binding = H.parse(H.read_exact(H.TRANSPORT / "binding.json", {"sha256": args.binding_sha256}))
-        result = restore(H, binding, args.binding_sha256, args.incoming, args.native_binary) if args.phase == "restore" else stop(H, binding)
+        result = restore(H, binding, args.binding_sha256, args.incoming, args.native_binary, _ACTIVE_TRACE) if args.phase == "restore" else stop(H, binding)
+        if _ACTIVE_TRACE is not None:
+            _ACTIVE_TRACE.success()
     print(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == "__main__":
     try:
         main()
-    except Exception:
-        print('{"state":"stopped-reconcile-without-retry","nativeVerdictCreated":false}', file=sys.stderr)
+    except Exception as error:
+        diagnostic = sanitized_failure(error, _ACTIVE_TRACE.phase if _ACTIVE_TRACE else _DIAGNOSTIC_PHASE)
+        if _ACTIVE_TRACE is not None:
+            try:
+                diagnostic = _ACTIVE_TRACE.failure(error)
+            except Exception:
+                diagnostic["diagnosticPersistenceFailed"] = True
+        print(json.dumps(diagnostic, ensure_ascii=False), file=sys.stderr)
         raise SystemExit(2)
+    finally:
+        if _ACTIVE_TRACE is not None:
+            _ACTIVE_TRACE.close()

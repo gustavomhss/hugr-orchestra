@@ -5,6 +5,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import types
 
@@ -63,6 +64,7 @@ def build_binding(H, host, materialization, readback, inventory, facts, old, sou
         "sourceDatabaseInventorySHA256": H.INVENTORY_SHA, "sourceBoundaryFactsSHA256": H.FACTS_SHA,
         "boundary": facts["boundary"], "currentPolicy": facts["currentPolicy"],
         "nativeEvidence": facts["nativeEvidence"], "hostedReview": H.hosted_expected(),
+        "custodyRecipient": H.custody_recipient_expected(),
         "pairedCheckpoint": {
             "sourceKind": "final-artifact", "checkpointID": H.CHECKPOINT_ID,
             "receiptSHA256": H.CHECKPOINT_RECEIPT_SHA, "ciphertextSHA256": H.CHECKPOINT_CIPHER_SHA,
@@ -127,10 +129,15 @@ def main():
     parser.add_argument("--operator-custody", required=True, type=Path)
     parser.add_argument("--checkpoint-receipt", required=True, type=Path)
     parser.add_argument("--checkpoint-source-restoration", required=True, type=Path)
+    parser.add_argument("--custody-recipient", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     os.umask(0o077)
     H = checked_package(args.source_manifest_sha256)
+    recipient_raw = H.read_exact(args.custody_recipient,
+                                {"bytes": H.CUSTODY_RECIPIENT_BYTES, "sha256": H.CUSTODY_RECIPIENT_SHA}, 1000)
+    H.need(re.fullmatch(rb"age1[a-z0-9]{58}\n", recipient_raw) is not None,
+           "Original public custody recipient format differs")
     host_raw = H.read_exact(args.observed_host, {"sha256": args.observed_host_sha256})
     host = H.parse(host_raw); H.validate_host(host)
     directory = args.materialization_directory
@@ -167,12 +174,14 @@ def main():
         "binding.json": H.encoded(binding), "native-boundary-facts.json": facts_raw,
         "database-inventory.json": inventory_raw, "source-checkpoint-receipt.json": source_receipt_raw,
         "source-checkpoint-restoration.json": source_restore_raw, "execution-host-observation.json": host_raw,
+        "recipient.agepub": recipient_raw,
     }
     for name, raw in outputs.items():
         H.write_new(out / name, raw, 0o400, out)
     readback = {
         "schema": "sol-r13-binding-preparation", "sourceHost": H.SOURCE_HOST, "executionHost": host,
-        "files": {name: {"bytes": len(raw), "sha256": H.sha(raw)} for name, raw in outputs.items()},
+        "files": {name: {"bytes": len(raw), "sha256": H.sha(raw), "mode": 0o400} for name, raw in outputs.items()},
+        "custodyRecipient": H.custody_recipient_expected(),
         "sourceManifestSHA256": args.source_manifest_sha256,
         "nativeInputsCreated": False, "nativeVerdictCreated": False, "automaticRetryPermitted": False,
     }

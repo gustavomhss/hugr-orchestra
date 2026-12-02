@@ -1,8 +1,8 @@
 {
   "schema": "sol-v11-transport-restore-source-r13",
-  "revision": 1,
-  "qualificationScope": "Synthetic Actions Linux qualification of new-host restoration, source-only workflow rendering, complete native baseline and frozen COLD composition",
-  "expectedTestCount": 31,
+  "revision": 2,
+  "qualificationScope": "Synthetic Actions Linux qualification of exact owner public-recipient input, durable redacted restore diagnostics, original preservation gates, complete native baseline and frozen COLD composition",
+  "expectedTestCount": 42,
   "sourceHost": {
     "runID": 46870857460,
     "jobID": 143434617692,
@@ -37,23 +37,23 @@
   "files": [
     {
       "file": "README.md",
-      "bytes": 11384,
-      "sha256": "150a41f576d5cf6c53936d59b89b3e7601ae74ac8f45a21b3ce18298f1771aed"
+      "bytes": 15287,
+      "sha256": "2dfe9f6b3baf8ecff77ca4ccb83e47b39911871b115587468ecba816f5d6e405"
     },
     {
       "file": "driver_r13.py",
-      "bytes": 23007,
-      "sha256": "9afb9b8dd4e45fd17d307fb617f399ab84ce09073c7f8166077b4de47e42fe82"
+      "bytes": 34762,
+      "sha256": "0573956493444e4cc1a8fe1cce396d3043b2912be9d10ab64a02f5f6086bbdd4"
     },
     {
       "file": "host_workflow_r13.template.yml",
-      "bytes": 34074,
-      "sha256": "9d0308059530c97a05ad4fa7a60e1fd9115fa23804d8a38d4290b785d9b1cd52"
+      "bytes": 34550,
+      "sha256": "3660ee43abad394c6d2f8c0950f9b7ab484c5b15766edc1a71e520cc82b43ff8"
     },
     {
       "file": "prepare_binding_r13.py",
-      "bytes": 11664,
-      "sha256": "a0729d147f727bad7c8b31e7229cbeade4be71f9179b0f2191a9157ac01a7235"
+      "bytes": 12232,
+      "sha256": "12d5f089ca57ec04f063903ff1799e923d0c1cc07c604a9a35f8c7e004c7a4cd"
     },
     {
       "file": "qualified/sol-native-rehost-v10-qualified.py",
@@ -72,13 +72,46 @@
     },
     {
       "file": "restore_helper_r13.py",
-      "bytes": 38625,
-      "sha256": "616d6c9988357b3d8752fd7d631cd9ae65cc279662cab15ab4820062859eb724"
+      "bytes": 40493,
+      "sha256": "5a9735da4d7bb74108d8cdb070a6a1739e8050929a6523b07bbbbed1df47fff2"
     },
     {
       "file": "test_restore_r13.py",
-      "bytes": 20231,
-      "sha256": "f275d9d07d5d2aaf1bfebc305217513d3c336818306e2f3f16939d666fb4018c"
+      "bytes": 29800,
+      "sha256": "da1ed481db518fc283e52b2bcb7d1f945ff55e2f592a7ef2229f20e50a6f4436"
     }
-  ]
+  ],
+  "previousSourceManifestSHA256": "83927557edbc495c87ee73438b43a2577d15356133d648691a9be7d67662bdf5",
+  "previousQualification": {
+    "sourceCommit": "a576013fd4d78b3fa77a53ab1bd31b5df2133c76",
+    "runID": 46941056961,
+    "jobID": 143675376741,
+    "attempt": 1,
+    "testsPassed": 31,
+    "artifactID": 15638782860,
+    "artifactBytes": 1967,
+    "artifactSHA256": "d47420b1996943653d9f562e9952e4fb70509658849ffdc219e8b998a78b9a21"
+  },
+  "preservedFailedExecution": {
+    "runID": 46942025167,
+    "jobID": 143679129516,
+    "attempt": 1,
+    "workflowSource": "ba03f819d2686cf5fa3a5320248cf5bcdd860517",
+    "conclusion": "failure",
+    "stage": "restoration-before-baseline",
+    "exactExceptionStageObserved": false,
+    "sourceReadbackSHA256": "9b6d848d1d2f6795636aafeaa1f7c1d3d2204217648d10aa08c72528c023d18a",
+    "recipientGapReadbackSHA256": "3c10a8c383b28d3e722cc2792582106eafcf73d9bbe45e7b729f4fe58675ff04",
+    "firstWatcherLaunched": false,
+    "coldExecuted": false,
+    "nativeServeStarted": false,
+    "nativeInputSubmitted": false
+  },
+  "custodyRecipient": {
+    "bytes": 63,
+    "sha256": "647a4ae36611483d04f2a31234f7df31976ab9140b8896c036dd83fbc735295b",
+    "mode": 256,
+    "privateIdentityRead": false
+  },
+  "testsExecutedBySourceAuthor": false
 }

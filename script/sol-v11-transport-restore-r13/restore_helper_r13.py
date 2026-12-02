@@ -61,6 +61,8 @@ CHECKPOINT_ZIP = {"artifactID": 15631595272, "bytes": 958082194,
                   "sha256": "bdb33580cdf2a63066a7ab230e9633578235cad53a7e06b7ce64a52376c8850f"}
 PUBLIC_KEY_SHA = "79b28c90f02cb1b765894195a412b85909e2cb430dce8a4287a7414d887f9a4a"
 ENVELOPE_SHA = "338877dd830f05cc171ec48e3e03fcb457f5a177c36460c20f600c6f10c4b3d6"
+CUSTODY_RECIPIENT_BYTES = 63
+CUSTODY_RECIPIENT_SHA = "647a4ae36611483d04f2a31234f7df31976ab9140b8896c036dd83fbc735295b"
 CASE_FILES = {"packages/tui/src/util/error.ts", "packages/tui/test/util/error.test.ts", "packages/tui/src/util/record.ts"}
 V10_TOKEN = "arm-9c59528e87ffa04cd249a27ec150be3d"
 MAX_ARCHIVE = 1024 * 1024 * 1024
@@ -241,6 +243,19 @@ def hosted_expected():
                     "ORCHESTRA_REVIEW_CI_GUARD_BASE": "d9785b747627c52e97b7647e94872973fb840c80"}}
 
 
+
+def custody_recipient_expected():
+    return {"path": str(ROOT / "operator/recipient.agepub"), "bytes": CUSTODY_RECIPIENT_BYTES,
+            "sha256": CUSTODY_RECIPIENT_SHA, "mode": 0o400}
+
+
+def verify_custody_recipient(b):
+    need(b.get("custodyRecipient") == custody_recipient_expected(), "Original public custody recipient pin differs")
+    actual = hash_file(ROOT / "operator/recipient.agepub", 1000)
+    need(actual == b["custodyRecipient"], "Installed public custody recipient differs")
+    return actual
+
+
 def validate_binding(b):
     need(b.get("schema") == "sol-transport-recovery-binding-r13"
          and b.get("sourceHost") == SOURCE_HOST and b.get("historicalDeltaHost") == DELTA_HOST,
@@ -271,6 +286,7 @@ def validate_binding(b):
          and supplement["archive"] == {"bytes": 7740720, "sha256": SUPPLEMENT_SHA},
          "Actual materialized supplement pins required")
     need(b["hostedReview"] == hosted_expected(), "Signed hosted review authority or placement differs")
+    need(b.get("custodyRecipient") == custody_recipient_expected(), "Original public custody recipient pin differs")
     need(b["currentCase"] == {"head": CASE_HEAD, "tree": CASE_TREE, "branch": "DETACHED",
                              "indexSHA256": INDEX_SHA, "refsSHA256": REFS_SHA,
                              "statusSHA256": sha(b""), "overlays": []},
@@ -497,6 +513,7 @@ def state(b, require_database=False):
     legacy = load_legacy()
     old, _ = read_manifests(b, legacy)
     case = verify_case(b)
+    verify_custody_recipient(b)
     for path in (ROOT / "operator/orchestra.json", ROOT / "config/orchestra/orchestra.json"):
         read_exact(path, {"sha256": b["configuration"]["sha256"]})
     need(b["configuration"] == old["configuration"], "Original configuration changed")
@@ -554,7 +571,7 @@ def payload_for(row, values):
     return raw
 
 
-def preflight_targets(rows, values):
+def preflight_targets(rows, values, diagnostic=None):
     index = None
     for row in rows:
         path = Path(row["path"])
@@ -570,8 +587,13 @@ def preflight_targets(rows, values):
             index = hash_file(path)
         elif os.path.lexists(path):
             existing = hash_file(path)
-            need(all(existing[k] == row[k] for k in ("bytes", "sha256", "mode")),
-                 "Preexisting target conflicts with preserved bytes")
+            matches = all(existing[k] == row[k] for k in ("bytes", "sha256", "mode"))
+            if not matches and diagnostic is not None:
+                diagnostic("target-conflict", {
+                    "targetPathSHA256": sha(str(path).encode()),
+                    "expectedBytes": row["bytes"], "expectedSHA256": row["sha256"], "expectedMode": row["mode"],
+                    "actualBytes": existing["bytes"], "actualSHA256": existing["sha256"], "actualMode": existing["mode"]})
+            need(matches, "Preexisting target conflicts with preserved bytes")
     need(index is not None, "Current captured index is missing")
     return index
 
@@ -620,16 +642,21 @@ def restore_git(legacy, old, payload):
     git(CASE, "worktree", "add", "--detach", old["candidate"]["path"], old["candidate"]["commit"])
 
 
-def install(b, base_archive, new_archive):
+def install(b, base_archive, new_archive, diagnostic=None):
+    mark = diagnostic if diagnostic is not None else lambda phase, details=None: None
+    mark("filesystem-source-and-host")
     validate_binding(b)
     validate_facts(regular(TRANSPORT / "native-boundary-facts.json")[0], b)
     host = host_readback(b); cold()
+    mark("filesystem-case")
     need(git(CASE, "rev-parse", "HEAD").decode().strip() == CASE_HEAD
          and git(CASE, "status", "--porcelain=v1", "--untracked-files=all") == b"",
          "Initial isolated case is not the original clean case")
     need(not os.path.lexists(TRANSPORT / "install-attempt.json"), "Preserve prior install attempt; no retry")
+    mark("filesystem-supplement")
     new_raw = read_exact(new_archive, b["materializedSupplement"]["archive"], MAX_SUPPLEMENT)
     manifest_raw, manifest, new_values = supplement_payload(new_raw, b)
+    mark("filesystem-legacy-binding")
     old_key = "supplement:root-relative/operator/rehost-binding-r11.json"
     old_raw = new_values[old_key]
     need(sha(old_raw) == LEGACY_BINDING_SHA, "Historical source binding changed")
@@ -638,26 +665,33 @@ def install(b, base_archive, new_archive):
          and b["configuration"] == old["configuration"] and b["gitSymbolicRefs"] == old["gitSymbolicRefs"],
          "Historical base configuration/refs changed")
     need(not os.path.lexists(old["candidate"]["path"]), "Diagnostic worktree destination is occupied")
+    mark("filesystem-base-archive")
     base_raw = read_exact(base_archive, b["legacy"]["archive"], MAX_ARCHIVE)
     payload = legacy.archive_payload(base_raw, old)
+    mark("filesystem-compose-roster")
     rows = compose_entries(legacy, old, payload["baseEntries"], payload["extraEntries"], manifest["entries"])
     rows = merge_entries(rows + metadata_entries(payload["original"], payload["supplementRaw"], manifest_raw))
     values = {"legacy:" + key: value for key, value in payload["values"].items()}
     values.update(new_values)
     values.update({"metadata:legacy-cohort": payload["original"],
                    "metadata:legacy-supplement": payload["supplementRaw"], "metadata:supplement": manifest_raw})
-    initial_index = preflight_targets(rows, values)
+    mark("filesystem-preflight-targets")
+    initial_index = preflight_targets(rows, values, diagnostic)
     # All conflicts have been resolved before creating an attempt or changing a file.
+    mark("filesystem-attempt")
     write_new(TRANSPORT / "install-attempt.json", encoded({
         "schema": "sol-r13-filesystem-install-attempt", "createdAt": now(), "executionHost": host,
         "sourceHost": SOURCE_HOST, "bindingSHA256": sha(regular(TRANSPORT / "binding.json")[0]),
         "currentIndexBefore": initial_index, "automaticRetryPermitted": False, "nativeEventsCreated": False}))
+    mark("filesystem-install-files")
     for row in rows:
         path = Path(row["path"])
         if path == CASE / ".git/index" or path.exists():
             continue
         write_new(path, payload_for(row, values), row["mode"], CASE if path.is_relative_to(CASE) else ROOT)
+    mark("filesystem-restore-git")
     restore_git(legacy, old, payload)
+    mark("filesystem-install-index")
     index_row = next(row for row in rows if Path(row["path"]) == CASE / ".git/index")
     index_path = CASE / ".git/index"
     need(hash_file(index_path) == initial_index, "Fresh index changed before exact captured-index installation")
@@ -670,9 +704,13 @@ def install(b, base_archive, new_archive):
     finally:
         os.close(index_parent_fd)
     need(hash_file(index_path)["sha256"] == INDEX_SHA, "Captured current index installation differs")
+    mark("filesystem-config")
     config = regular(ROOT / "operator/orchestra.json")[0]
     write_new(ROOT / "config/orchestra/orchestra.json", config, 0o600)
-    observed = state(b, False); roster = verify_cohort_files(b)
+    mark("filesystem-state-readback")
+    observed = state(b, False)
+    mark("filesystem-cohort-readback")
+    roster = verify_cohort_files(b)
     result = {"schema": "sol-r13-filesystem-installation", "completedAt": now(), "executionHost": host,
               "sourceHost": SOURCE_HOST, "historicalDeltaHost": DELTA_HOST,
               "materializationManifestSHA256": b["materializedSupplement"]["manifestSHA256"],
@@ -680,6 +718,7 @@ def install(b, base_archive, new_archive):
               "cohort": roster, "currentIndexRestoredLast": True, "nativeDatabasesPrecreated": False,
               "runtimeStarted": False, "nativeInputsCreated": False, "nativeVerdictCreated": False,
               "automaticRetryPermitted": False}
+    mark("filesystem-receipt")
     write_new(TRANSPORT / "filesystem-installation.json", encoded(result))
     return result
 

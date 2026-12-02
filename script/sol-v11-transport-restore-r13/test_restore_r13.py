@@ -327,7 +327,8 @@ class NativeAndCrossPackageTests(unittest.TestCase):
                         "case": {"head": H.CASE_HEAD, "tree": H.CASE_TREE},
                         "sourceBoundaryFactsSHA256": H.FACTS_SHA,
                         "materializedSupplement": {"manifestSHA256": "1" * 64},
-                        "currentCase": {"head": H.CASE_HEAD}, "sourcePins": {"helperSHA256": "e" * 64}})
+                        "currentCase": {"head": H.CASE_HEAD}, "sourcePins": {"helperSHA256": "e" * 64},
+                        "custodyRecipient": H.custody_recipient_expected()})
         binary = {"path": "/usr/local/bin/synthetic-bun", "bytes": 20, "sha256": "f" * 64, "mode": 0o755}
         mapping, raw, restored, restored_raw = D.transport_documents(
             H, binding, hashes["bindingSHA256"], binary, b"synthetic-observed-installation",
@@ -363,6 +364,183 @@ class NativeAndCrossPackageTests(unittest.TestCase):
             with self.assertRaisesRegex(H.Refusal, "actual terminal"):
                 D.stop(H, self.facts)
 
+
+
+class DiagnosticTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name).resolve()
+
+    def trace(self):
+        value = D.RestoreTrace(self.root / "diagnostic", "a" * 64)
+        self.addCleanup(value.close)
+        return value
+
+    def test_real_collision_records_metadata_and_preserves_every_target(self):
+        trace = self.trace()
+        trace("filesystem-preflight-targets")
+        first, occupied = self.root / "first", self.root / "PRIVATE-NAME"
+        private = b"PRIVATE-CONTENT-MUST-NEVER-BE-LOGGED"
+        occupied.write_bytes(private); occupied.chmod(0o600)
+        rows = [descriptor(first, b"first", "first"),
+                descriptor(occupied, b"expected", "second", 0o600)]
+        values = {"synthetic:first": b"first", "synthetic:second": b"expected"}
+        with mock.patch.object(H, "ROOT", self.root), mock.patch.object(H, "CASE", self.root / "case"):
+            try:
+                H.preflight_targets(rows, values, trace)
+            except H.Refusal as error:
+                report = trace.failure(error)
+            else:
+                self.fail("Actual conflicting target was accepted")
+        self.assertEqual(report["reasonCode"], "preserved-target-conflict")
+        self.assertEqual(report["phase"], "filesystem-preflight-targets")
+        self.assertFalse(first.exists())
+        self.assertEqual(occupied.read_bytes(), private)
+        records = [json.loads(line) for line in trace.path.read_bytes().splitlines()]
+        collision = next(row for row in records if row["status"] == "target-conflict")
+        self.assertEqual(collision["metadata"]["targetPathSHA256"], H.sha(str(occupied).encode()))
+        self.assertEqual(collision["metadata"]["actualSHA256"], H.sha(private))
+        content = trace.path.read_bytes() + (trace.directory / "failure.json").read_bytes()
+        self.assertNotIn(private, content)
+        self.assertNotIn(str(occupied).encode(), content)
+
+    def test_exceptions_never_publish_private_arguments_or_subprocess_output(self):
+        secret = "PRIVATE-EXCEPTION-SENTINEL"
+        errors = [
+            ValueError(secret),
+            subprocess.CalledProcessError(17, ["synthetic-command", secret], output=secret.encode(), stderr=secret.encode()),
+            FileNotFoundError(2, secret, "/private/" + secret),
+            KeyError(secret),
+        ]
+        for error in errors:
+            with self.subTest(kind=type(error).__name__):
+                result = D.sanitized_failure(error, "filesystem-install-files")
+                self.assertNotIn(secret, json.dumps(result))
+                self.assertFalse(result["automaticRetryPermitted"])
+                self.assertFalse(result["nativeVerdictCreated"])
+        result = D.sanitized_failure(errors[1], "filesystem-restore-git")
+        self.assertEqual(result["subprocessReturnCode"], 17)
+        self.assertEqual(D.sanitized_failure(errors[2], "source-facts")["osErrorNumber"], 2)
+
+    def test_journal_and_failure_are_durable_and_private(self):
+        calls = []
+        fsync = os.fsync
+        def tracked(fd):
+            calls.append(os.fstat(fd).st_mode)
+            return fsync(fd)
+        import stat
+        with mock.patch.object(os, "fsync", tracked):
+            trace = self.trace()
+            trace("native-baseline")
+            trace.failure(ValueError("Complete noncredential table baseline differs"))
+        self.assertTrue(any(stat.S_ISDIR(mode) for mode in calls))
+        self.assertTrue(any(stat.S_ISREG(mode) for mode in calls))
+        self.assertEqual(trace.directory.stat().st_mode & 0o777, 0o700)
+        self.assertEqual(trace.path.stat().st_mode & 0o777, 0o600)
+        report = json.loads((trace.directory / "failure.json").read_bytes())
+        self.assertEqual(report["phase"], "native-baseline")
+        self.assertEqual(report["reasonCode"], "native-table-baseline-differs")
+        self.assertTrue(report["diagnosticOnly"])
+
+    def test_existing_diagnostic_attempt_cannot_be_reopened_or_reset(self):
+        trace = self.trace()
+        trace("source-archives")
+        original = trace.path.read_bytes()
+        with self.assertRaises(FileExistsError):
+            D.RestoreTrace(trace.directory, "a" * 64)
+        self.assertEqual(trace.path.read_bytes(), original)
+
+    def test_unknown_phase_or_detail_payload_is_refused_without_logging_it(self):
+        trace = self.trace()
+        original = trace.path.read_bytes()
+        for phase, details in (("PRIVATE-PHASE", None),
+                               ("target-conflict", {"payload": "PRIVATE-DATA"}),
+                               ("source-facts", {"payload": "PRIVATE-DATA"})):
+            with self.subTest(phase=phase), self.assertRaises(ValueError):
+                trace(phase, details)
+        self.assertEqual(trace.path.read_bytes(), original)
+
+    def test_failure_artifact_is_retained_before_baseline_and_cleanup(self):
+        template = (HERE / "host_workflow_r13.template.yml").read_text()
+        capture = template.index("name: Retain redacted restoration diagnostics before cleanup")
+        baseline = template.index("name: Persist the restored interrupted baseline")
+        cleanup = template.index("name: Close the owner attachment")
+        self.assertLess(capture, baseline)
+        self.assertLess(capture, cleanup)
+        section = template[capture:baseline]
+        self.assertIn("if: always() && steps.restore.outcome == 'failure'", section)
+        self.assertIn("failure-evidence-r2/", section)
+        self.assertNotIn("orchestra.sqlite", section)
+        self.assertNotIn("continue-on-error", section)
+
+    def test_source_frame_points_to_qualified_guard_without_exception_text(self):
+        namespace = {"__name__": "synthetic_qualified_failure"}
+        code = compile("def call_guard():\n    raise ValueError('PRIVATE-GUARD-TEXT')\n",
+                       "/synthetic/restore_helper_r13.py", "exec")
+        exec(code, namespace)
+        try:
+            namespace["call_guard"]()
+        except ValueError as error:
+            result = D.sanitized_failure(error, "filesystem-cohort-readback")
+        self.assertEqual(result["sourceFrames"][-1],
+                         {"source": "restore_helper_r13.py", "function": "call_guard", "line": 2})
+        self.assertNotIn("PRIVATE-GUARD-TEXT", json.dumps(result))
+
+
+class RecipientTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name).resolve()
+        self.transport = self.root / "operator/transport-r13"
+        self.transport.mkdir(parents=True, mode=0o700)
+        self.recipient = b"age1" + b"q" * 58 + b"\n"
+        self.source = self.transport / "recipient.agepub"
+        self.source.write_bytes(self.recipient); self.source.chmod(0o400)
+        self.addCleanup(mock.patch.stopall)
+        mock.patch.multiple(H, ROOT=self.root, TRANSPORT=self.transport,
+                            CUSTODY_RECIPIENT_BYTES=len(self.recipient),
+                            CUSTODY_RECIPIENT_SHA=H.sha(self.recipient)).start()
+        self.binding = {"custodyRecipient": H.custody_recipient_expected()}
+
+    def test_exact_existing_public_recipient_is_read_before_any_destination_write(self):
+        raw = D.read_custody_recipient(H, self.binding)
+        self.assertEqual(raw, self.recipient)
+        target = self.root / "operator/recipient.agepub"
+        self.assertFalse(target.exists())
+        H.write_new(target, raw, 0o400, self.root)
+        self.assertEqual(H.verify_custody_recipient(self.binding), self.binding["custodyRecipient"])
+
+    def test_missing_or_changed_public_input_is_refused_without_installation(self):
+        self.source.unlink()
+        with self.assertRaises(FileNotFoundError):
+            D.read_custody_recipient(H, self.binding)
+        self.source.write_bytes(b"PRIVATE-WRONG-RECIPIENT"); self.source.chmod(0o400)
+        with self.assertRaises(H.Refusal):
+            D.read_custody_recipient(H, self.binding)
+        self.assertFalse((self.root / "operator/recipient.agepub").exists())
+        self.assertFalse((self.transport / "restore-attempt.json").exists())
+
+    def test_recipient_mode_pin_and_occupied_canonical_namespace_are_refused(self):
+        self.source.chmod(0o600)
+        with self.assertRaisesRegex(H.Refusal, "Uploaded public custody recipient"):
+            D.read_custody_recipient(H, self.binding)
+        self.source.chmod(0o400)
+        target = self.root / "operator/recipient.agepub"; target.write_bytes(self.recipient); target.chmod(0o400)
+        with self.assertRaisesRegex(H.Refusal, "already present"):
+            D.read_custody_recipient(H, self.binding)
+        self.assertEqual(target.read_bytes(), self.recipient)
+
+    def test_public_recipient_cannot_be_replaced_by_a_new_well_formed_key(self):
+        changed = b"age1" + b"p" * 58 + b"\n"
+        self.source.chmod(0o600); self.source.write_bytes(changed); self.source.chmod(0o400)
+        with self.assertRaisesRegex(H.Refusal, "Uploaded public custody recipient"):
+            D.read_custody_recipient(H, self.binding)
+        altered_binding = copy.deepcopy(self.binding)
+        altered_binding["custodyRecipient"]["sha256"] = H.sha(changed)
+        with self.assertRaisesRegex(H.Refusal, "Original public custody recipient pin"):
+            D.read_custody_recipient(H, altered_binding)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -401,6 +401,15 @@ jobs:
           )
           python3 "$root/operator/transport-r13/driver_r13.py" --source-manifest-sha256 "$SOL_RESTORE_MANIFEST_SHA" --binding-sha256 "$binding_sha" restore --incoming "$root/operator/transport-r13/incoming" --native-binary "$(command -v bun)"
 
+      - name: Retain redacted restoration diagnostics before cleanup
+        if: always() && steps.restore.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-r13-restoration-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sol-native-recovery/operator/transport-r13/failure-evidence-r2/
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Persist the restored interrupted baseline before credential initialization
         id: baseline
         uses: gustavomhss/hugr-orchestra/.github/actions/sol-native-checkpoint@d32765ac6e1884554709de78fe5308ae236ae257
