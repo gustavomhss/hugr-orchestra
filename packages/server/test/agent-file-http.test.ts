@@ -30,11 +30,22 @@ import { schemaErrorLayer } from "../src/middleware/schema-error"
 
 // Real agent handler, registry, config plugin and filesystem. No model execution is needed for configuration.
 const services = AppNodeBuilder.build(
-  LayerNode.group([Database.node, LocationServiceMap.node, AppProcess.node, FSUtil.node, ProjectV2.node, SessionV2.node, SessionExecution.node]),
+  LayerNode.group([
+    Database.node,
+    LocationServiceMap.node,
+    AppProcess.node,
+    FSUtil.node,
+    ProjectV2.node,
+    SessionV2.node,
+    SessionExecution.node,
+  ]),
   [[SessionExecution.node, SessionExecution.noopLayer]],
 )
 const routes = HttpApiBuilder.layer(
-  HttpApi.make("server").add(AgentGroup.middleware(LocationMiddleware)).middleware(Authorization).middleware(SchemaErrorMiddleware),
+  HttpApi.make("server")
+    .add(AgentGroup.middleware(LocationMiddleware))
+    .middleware(Authorization)
+    .middleware(SchemaErrorMiddleware),
 ).pipe(
   Layer.provide(AgentHandler),
   Layer.provide(layer),
@@ -42,11 +53,13 @@ const routes = HttpApiBuilder.layer(
   Layer.provide(authorizationLayer),
   Layer.provide(ServerAuth.Config.configLayer({ username: "orchestra", password: Option.none() })),
 )
-const it = testEffect(HttpRouter.serve(routes, { disableListenLog: true, disableLogger: true }).pipe(
-  Layer.provideMerge(NodeHttpServer.layerTest),
-  Layer.provideMerge(NodeServices.layer),
-  Layer.provideMerge(services),
-))
+const it = testEffect(
+  HttpRouter.serve(routes, { disableListenLog: true, disableLogger: true }).pipe(
+    Layer.provideMerge(NodeHttpServer.layerTest),
+    Layer.provideMerge(NodeServices.layer),
+    Layer.provideMerge(services),
+  ),
+)
 const write = (directory: string, id: string, payload: Record<string, unknown>) =>
   HttpClientRequest.put(`/api/agent/${id}/file`).pipe(
     HttpClientRequest.setUrlParam("location[directory]", directory),
@@ -54,36 +67,51 @@ const write = (directory: string, id: string, payload: Record<string, unknown>) 
     HttpClient.execute,
   )
 
-it.live("native lifecycle edits are rejected before disk changes while supported settings still save", () => Effect.gen(function* () {
-  const tmp = yield* Effect.acquireRelease(Effect.promise(() => tmpdir()), (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()))
-  const directory = yield* Effect.promise(() => fs.realpath(tmp.path))
-  const locations = yield* LocationServiceMap.Service
-  const context = yield* locations.contextEffect(Location.Ref.make({ directory: AbsolutePath.make(directory) }))
-  const agents = Context.get(context, AgentV2.Service)
-  // An arbitrary future native ID proves this is server ownership metadata, not an allowlist in the handler.
-  yield* agents.transform((draft) => draft.update(AgentV2.ID.make("future-seat"), (agent) => {
-    agent.native = true
-    agent.mode = "subagent"
-  }))
-  const accepted = yield* write(directory, "future-seat", { description: "Project-specific remit" })
-  expect(accepted.status).toBe(200)
-  const filepath = path.join(directory, ".orchestra", "agent", "future-seat.md")
-  const original = yield* Effect.promise(() => fs.readFile(filepath, "utf8"))
-  expect(original).toContain("Project-specific remit")
-  for (const payload of [{ mode: "primary" }, { disable: true }]) {
-    const refused = yield* write(directory, "future-seat", payload)
-    expect(refused.status).toBe(400)
-    expect(yield* refused.json).toMatchObject({ _tag: "InvalidRequestError", kind: "agent_file_protected", field: "agentID" })
-    expect(yield* Effect.promise(() => fs.readFile(filepath, "utf8"))).toBe(original)
-    expect(yield* agents.get(AgentV2.ID.make("future-seat"))).toMatchObject({ native: true, mode: "subagent" })
-  }
-  // Built-in general/explore are configurable; only lifecycle-owned native seats are locked.
-  expect(yield* agents.get(AgentV2.defaultID)).toMatchObject({ native: true })
-  expect(yield* agents.get(AgentV2.ID.make("general"))).toMatchObject({ native: false })
-  const configured = yield* write(directory, "general", { mode: "all", description: "Local general agent" })
-  expect(configured.status).toBe(200)
-  expect(yield* agents.get(AgentV2.ID.make("general"))).toMatchObject({ mode: "all", description: "Local general agent", native: false })
-  const removed = yield* write(directory, "general", { disable: true })
-  expect(removed.status).toBe(200)
-  expect(yield* agents.get(AgentV2.ID.make("general"))).toBeUndefined()
-}))
+it.live("native lifecycle edits are rejected before disk changes while supported settings still save", () =>
+  Effect.gen(function* () {
+    const tmp = yield* Effect.acquireRelease(
+      Effect.promise(() => tmpdir()),
+      (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
+    )
+    const directory = yield* Effect.promise(() => fs.realpath(tmp.path))
+    const locations = yield* LocationServiceMap.Service
+    const context = yield* locations.contextEffect(Location.Ref.make({ directory: AbsolutePath.make(directory) }))
+    const agents = Context.get(context, AgentV2.Service)
+    // An arbitrary future native ID proves this is server ownership metadata, not an allowlist in the handler.
+    yield* agents.transform((draft) =>
+      draft.update(AgentV2.ID.make("future-seat"), (agent) => {
+        agent.native = true
+        agent.mode = "subagent"
+      }),
+    )
+    const accepted = yield* write(directory, "future-seat", { description: "Project-specific remit" })
+    expect(accepted.status).toBe(200)
+    const filepath = path.join(directory, ".orchestra", "agent", "future-seat.md")
+    const original = yield* Effect.promise(() => fs.readFile(filepath, "utf8"))
+    expect(original).toContain("Project-specific remit")
+    for (const payload of [{ mode: "primary" }, { disable: true }]) {
+      const refused = yield* write(directory, "future-seat", payload)
+      expect(refused.status).toBe(400)
+      expect(yield* refused.json).toMatchObject({
+        _tag: "InvalidRequestError",
+        kind: "agent_file_protected",
+        field: "agentID",
+      })
+      expect(yield* Effect.promise(() => fs.readFile(filepath, "utf8"))).toBe(original)
+      expect(yield* agents.get(AgentV2.ID.make("future-seat"))).toMatchObject({ native: true, mode: "subagent" })
+    }
+    // Built-in general/explore are configurable; only lifecycle-owned native seats are locked.
+    expect(yield* agents.get(AgentV2.defaultID)).toMatchObject({ native: true })
+    expect(yield* agents.get(AgentV2.ID.make("general"))).toMatchObject({ native: false })
+    const configured = yield* write(directory, "general", { mode: "all", description: "Local general agent" })
+    expect(configured.status).toBe(200)
+    expect(yield* agents.get(AgentV2.ID.make("general"))).toMatchObject({
+      mode: "all",
+      description: "Local general agent",
+      native: false,
+    })
+    const removed = yield* write(directory, "general", { disable: true })
+    expect(removed.status).toBe(200)
+    expect(yield* agents.get(AgentV2.ID.make("general"))).toBeUndefined()
+  }),
+)

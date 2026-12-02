@@ -119,7 +119,11 @@ test("old strings and non-receipt reports are retained without a business HOLD o
     structured: { schema: "maestro-review-text-v1" },
     output: "LUCY_NO_RECEIPT: APPROVE: evt_model_claim",
   }).governance.evidence[0]
-  expect(report).toMatchObject({ state: "unavailable", output: "LUCY_NO_RECEIPT: APPROVE: evt_model_claim" })
+  expect(report).toMatchObject({
+    state: "unavailable",
+    reason: "noReceipt",
+    output: "LUCY_NO_RECEIPT: APPROVE: evt_model_claim",
+  })
   expect(report.id).toBeUndefined()
   expect(report.outcome).toBeUndefined()
 })

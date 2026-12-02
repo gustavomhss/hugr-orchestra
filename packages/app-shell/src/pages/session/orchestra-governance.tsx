@@ -191,26 +191,25 @@ export function DialogOrchestraGovernance(props: {
             </ButtonV2>
           </div>
         </Show>
-          <For each={views}>
-            {(view) => (
-              <div
-                class="maestro-view"
-                id={`${id}-${view.id}-panel`}
-                role="tabpanel"
-                aria-labelledby={`${id}-${view.id}-tab`}
-                tabIndex={0}
-                hidden={state.view !== view.id}
-              >
-                <Show when={state.view === view.id}>
-                  <Show
-          when={loaded()}
-          fallback={
-            <div class="orchestra-governance-empty" role="status" aria-busy="true">
-              <p>{language.t("orchestra.governance.loading")}</p>
-            </div>
-          }
-        >
-
+        <For each={views}>
+          {(view) => (
+            <div
+              class="maestro-view"
+              id={`${id}-${view.id}-panel`}
+              role="tabpanel"
+              aria-labelledby={`${id}-${view.id}-tab`}
+              tabIndex={0}
+              hidden={state.view !== view.id}
+            >
+              <Show when={state.view === view.id}>
+                <Show
+                  when={loaded()}
+                  fallback={
+                    <div class="orchestra-governance-empty" role="status" aria-busy="true">
+                      <p>{language.t("orchestra.governance.loading")}</p>
+                    </div>
+                  }
+                >
                   <Switch>
                     <Match when={state.view === "work"}>
                       <MaestroWork
@@ -241,11 +240,11 @@ export function DialogOrchestraGovernance(props: {
                       />
                     </Match>
                   </Switch>
-                  </Show>
                 </Show>
-              </div>
-            )}
-          </For>
+              </Show>
+            </div>
+          )}
+        </For>
       </DialogBody>
       <details class="orchestra-governance-session">
         <summary tabIndex={0}>

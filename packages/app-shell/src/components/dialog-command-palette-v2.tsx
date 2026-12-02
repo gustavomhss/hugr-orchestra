@@ -73,6 +73,7 @@ export function DialogHomeCommandPaletteV2(props: {
   onSelectSession: (entry: CommandPaletteEntry) => void
   sessionsOnly?: boolean
   placeholder?: string
+  owner?: { current: () => boolean; dispose: () => void }
 }) {
   const command = useCommand()
   const dialog = useDialog()
@@ -80,6 +81,9 @@ export function DialogHomeCommandPaletteV2(props: {
   const language = useLanguage()
   const serverCtx = global.ensureServerCtx(props.server)
   const state = { cleanup: undefined as (() => void) | void, committed: false }
+  createEffect(() => {
+    if (props.owner && !props.owner.current()) props.owner.dispose()
+  })
   const commandEntries = createMemo(() => {
     const category = language.t("palette.group.commands")
     return commandPaletteOptions(command.options).map((option) => createCommandPaletteCommandEntry(option, category))
@@ -102,6 +106,7 @@ export function DialogHomeCommandPaletteV2(props: {
   }
   const select = (item: CommandPaletteEntry | undefined) => {
     if (!item) return
+    if (props.owner && !props.owner.current()) return props.owner.dispose()
     state.committed = true
     state.cleanup = undefined
     dialog.close()

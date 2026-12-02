@@ -86,7 +86,7 @@ export function AgentScreen(props: {
   })
   const [draft, setDraft] = createStore(agentDraft(props.agent, undefined))
   const readOnly = () => state.loadError !== "" || state.file?.invalid === true
-  const dirty = () => state.phase === "edit" && !readOnly() && JSON.stringify(draft) !== state.baseline
+  const dirty = () => state.phase !== "loading" && !readOnly() && JSON.stringify(draft) !== state.baseline
   const relative = (filepath: string) =>
     filepath.startsWith(`${props.directory}/`) ? filepath.slice(props.directory.length + 1) : filepath
   const skills = createMemo(() => agentSkills(props.agent, props.detail))
@@ -98,7 +98,7 @@ export function AgentScreen(props: {
   const count = (tab: Capability) => {
     if (tab === "tools") return props.detail?.tools.length
     if (tab === "toolkit") return props.detail?.engines.length
-    if (tab === "skills") return props.detail || props.agent.skills?.length ? skills().length : undefined
+    if (tab === "skills") return props.detail ? skills().length : undefined
     if (tab === "memory") return memory()?.length
   }
 
@@ -424,7 +424,7 @@ export function AgentScreen(props: {
             <button type="button" class="mx-btn" disabled={state.saving} onClick={discard}>
               {language.t("orchestra.agents.discard")}
             </button>
-            <button type="submit" class="mx-btn primary" disabled={state.saving}>
+            <button type="submit" class="mx-btn primary" disabled={state.saving || state.phase !== "edit"}>
               {language.t(state.saving ? "orchestra.agents.saving" : "orchestra.agents.save")}
             </button>
           </div>

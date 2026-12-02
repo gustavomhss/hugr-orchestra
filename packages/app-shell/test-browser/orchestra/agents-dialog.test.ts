@@ -65,6 +65,7 @@ const agent: Agent = {
   id: "backend",
   name: "Services / 后端",
   mode: "subagent",
+  native: false,
   permission: [],
   options: {},
   description: "Backend role",
@@ -194,6 +195,23 @@ test("Maestro keeps its fixed name and mode and cannot be removed", async () => 
   expect(form.writes[0]).toMatchObject({ id: "maestro", input: { mode: "primary" } })
 })
 
+test("native and unknown agents have read-only lifecycle and resolved policy, while other settings save", async () => {
+  for (const native of [true, undefined]) {
+    const form = await mount({
+      agent: { ...agent, native, permission: [{ permission: "edit", pattern: "*", action: "allow" }] },
+      file: { ...file, mode: "primary", permission: { edit: "deny" } },
+    })
+    const mode = form.root.querySelector<HTMLSelectElement>('select[name="mode"]')!
+    expect(mode.disabled).toBe(true)
+    expect(mode.value).toBe("subagent")
+    expect(form.root.querySelector('select[name="perm-edit"]')).toBeNull()
+    expect(form.root.querySelector('[aria-label="Resolved permission rules"]')?.textContent).toContain("Allow")
+    expect([...form.root.querySelectorAll("button")].some((item) => item.textContent === "Remove agent")).toBe(false)
+    await submit(form.root)
+    expect(form.writes[0]?.input).toEqual({ permission: { edit: "deny" }, revision: "r1" })
+  }
+})
+
 test("inheritance is explicit; slash model choices survive a failed save and retry", async () => {
   const behavior = { agent: { ...agent, model: { providerID: "openrouter", modelID: "team/model" } }, fail: true }
   const form = await mount(behavior)
@@ -216,7 +234,7 @@ test("an unavailable configured model is retained until inheritance is selected"
   const form = await mount({ agent, file: { ...file, model: "offline/team/model" } })
   const model = form.root.querySelector<HTMLSelectElement>('select[name="model"]')!
   expect(model.value).toBe("offline/team/model")
-  expect(form.root.querySelector("#agents-model-issue")).not.toBeNull()
+  expect(form.root.querySelector("#agents-dialog-model-issue")).not.toBeNull()
   model.value = ""
   model.dispatchEvent(new Event("change", { bubbles: true }))
   await submit(form.root)

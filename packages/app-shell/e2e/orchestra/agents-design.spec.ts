@@ -177,6 +177,63 @@ test("native policy and missing lifecycle metadata never present unsupported edi
   await expect(screen(page).locator("summary").filter({ hasText: "Remove agent" })).toHaveCount(0)
 })
 
+test("a dirty profile stays intact until navigation is explicitly discarded", async ({ page }) => {
+  const mock = await setup(page, { models: true })
+  await openAgents(page)
+  await openAgent(page, "maestro")
+  await configuration(page)
+  const description = screen(page).getByLabel("Description")
+  await description.fill("Unsaved conductor remit")
+  await screen(page).getByRole("button", { name: "Open Chat", exact: true }).click()
+  await expect(page).toHaveURL(/\/orchestra\/agents\/maestro$/)
+  await page.getByRole("button", { name: "Keep editing", exact: true }).click()
+  await expect(description).toHaveValue("Unsaved conductor remit")
+  // Selecting the current row is a no-op; switching rows keeps the draft until the user chooses.
+  await card(page, "maestro").getByRole("link").click()
+  await expect(page.getByRole("button", { name: "Discard and continue", exact: true })).toHaveCount(0)
+  await card(page, "plan").getByRole("link").click()
+  await expect(description).toHaveValue("Unsaved conductor remit")
+  await page.getByRole("button", { name: "Discard and continue", exact: true }).click()
+  await expect(screen(page).getByRole("heading", { level: 2, name: "plan", exact: true })).toBeVisible()
+  await openAgent(page, "maestro")
+  await configuration(page)
+  await expect(description).toHaveValue("Orchestrates repository work")
+  expect(mock.writes).toEqual([])
+})
+
+test("the directory leaves Atlas unread until Memory is requested and does not turn missing data into zero", async ({
+  page,
+}) => {
+  const mock = await setup(page, { models: true })
+  const gate = Promise.withResolvers<void>()
+  let reads = 0
+  await page.route(/\/api\/atlas\/snapshot(?:\?.*)?$/, async (route) => {
+    reads += 1
+    await gate.promise
+    await route.fulfill({
+      status: 404,
+      contentType: "application/json",
+      body: JSON.stringify({ message: "Not provided" }),
+    })
+  })
+  try {
+    await openAgents(page)
+    await openAgent(page, "plan")
+    expect(reads).toBe(0)
+    await tab(page, "Capabilities").click()
+    await tab(page, "Memory").click()
+    await expect.poll(() => reads).toBe(1)
+    await expect(tab(page, "Memory").locator(".agent-tab-count")).toHaveCount(0)
+    await expect(screen(page)).toContainText("Reading the Atlas…")
+    gate.resolve()
+    await expect(screen(page)).toContainText("This server does not serve the Atlas.")
+    await expect(tab(page, "Memory").locator(".agent-tab-count")).toHaveCount(0)
+    expect(mock.writes).toEqual([])
+  } finally {
+    gate.resolve()
+  }
+})
+
 for (const scheme of ["dark", "light"] as const) {
   test(`${scheme}: native directory and profile have one compact navigable workspace`, async ({ page }) => {
     const mock = await setup(page, { scheme, models: true, roster: nativeAgents })
@@ -198,6 +255,9 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(screen(page).getByRole("heading", { level: 2, name: "Maestro", exact: true })).toBeVisible()
     await page.screenshot({ path: test.info().outputPath(`agents-native-${scheme}-desktop.png`), fullPage: true })
     await openAgent(page, "Backend specialist", true, "backend")
+    await expect(page.locator('.agent-row[aria-current="page"]')).toHaveCount(1)
+    await expect(card(page, "Backend specialist").getByRole("link")).toHaveAttribute("aria-current", "page")
+    await expect(card(page, "maestro").getByRole("link")).not.toHaveAttribute("aria-current", "page")
     expect(await auditAccessibility(page, [".orchestra-agents"])).toEqual([])
     await page.screenshot({ path: test.info().outputPath(`agent-native-${scheme}-profile.png`), fullPage: true })
     const contrast = await measureContrast(page, [
@@ -205,12 +265,10 @@ for (const scheme of ["dark", "light"] as const) {
       { name: "Roster", selector: ".agents-grid" },
       { name: "Profile", selector: ".agent-profile" },
     ])
-    await test
-      .info()
-      .attach(`agents-native-${scheme}-contrast.json`, {
-        body: JSON.stringify(contrast, null, 2),
-        contentType: "application/json",
-      })
+    await test.info().attach(`agents-native-${scheme}-contrast.json`, {
+      body: JSON.stringify(contrast, null, 2),
+      contentType: "application/json",
+    })
     for (const result of contrast) expect.soft(result.ratio, result.name).toBeGreaterThanOrEqual(result.required)
     expect(mock.writes).toEqual([])
   })

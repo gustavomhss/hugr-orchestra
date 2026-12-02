@@ -166,28 +166,11 @@
   opacity: 0.5;
   cursor: default;
 }
-.agents-results {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px;
-  min-block-size: 40px;
-  padding: 8px 8px 4px;
-}
-.agents-results p {
-  margin: 0;
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-2xs);
-}
-.agents-results .mx-link {
-  font-size: var(--orchestra-font-size-2xs);
-}
 .agents-grid {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin: 0;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -202,9 +185,6 @@
   border-radius: var(--orchestra-radius-md);
   color: var(--mx-strong);
   text-decoration: none;
-  transition:
-    background var(--orchestra-duration-fast),
-    border-color var(--orchestra-duration-fast);
 }
 .agent-row:hover {
   background: var(--agent-soft);

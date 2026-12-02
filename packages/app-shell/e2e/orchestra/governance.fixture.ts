@@ -163,7 +163,7 @@ export function workMessages() {
       child: "ses_work_done",
       background: false,
       output:
-        "The decision is recorded against the exact plan revision.\n\nThe review receipt, presentation and stakeholder reply can be traced through their source messages. The current authorization must still be checked against the active revision.",
+        "## Decision sources\n\nThe decision is recorded against the exact plan revision.\n\n- The review receipt identifies the reviewed change.\n- The presentation and stakeholder reply retain their source messages.\n\nThe current authorization must still be checked against the active revision.\n\n```ts\nconst revision = decision.planRevisionID\n```",
     },
     {
       id: "prt_work_unknown",

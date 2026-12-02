@@ -4,6 +4,8 @@ import { createMemo, createUniqueId, For, Show } from "solid-js"
 import { useLanguage } from "@/context/language"
 import type { GovernanceKind, GovernanceRecord } from "./orchestra-governance-data"
 import { MaestroRecordBrowser } from "./maestro-record-browser"
+import { MaestroResponse } from "./maestro-response"
+import { formatRecordTime } from "./maestro-record-time"
 
 const kinds = {
   admission: "orchestra.governance.kind.admission",
@@ -36,6 +38,7 @@ const reasons = {
   superseded: "orchestra.governance.reason.superseded",
   interrupted: "orchestra.governance.reason.interrupted",
   unconfirmed: "orchestra.governance.reason.unconfirmed",
+  noReceipt: "orchestra.governance.reason.noReceipt",
 } as const
 
 const outcomes = {
@@ -54,6 +57,10 @@ const outcomes = {
   DECLINED: "orchestra.governance.outcome.declined",
   PENDING: "orchestra.governance.outcome.pending",
 } as const
+
+function stateLabel(record: GovernanceRecord) {
+  return record.reason === "noReceipt" ? "orchestra.governance.state.noReceipt" : states[record.state]
+}
 
 export function GovernanceRecords(props: {
   records: GovernanceRecord[]
@@ -78,7 +85,7 @@ export function GovernanceRecords(props: {
         title={(record) => record.plan?.goal ?? language.t(kinds[record.kind])}
         meta={(record) => (
           <>
-            <span>{language.t(states[record.state])}</span>
+            <span>{language.t(stateLabel(record))}</span>
             <RecordTime time={record.time} />
           </>
         )}
@@ -121,10 +128,18 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
       </div>
       <div class="orchestra-governance-record-main">
         <div class="orchestra-governance-record-head">
-          <h2 class="orchestra-governance-kind" id={`${id}-kind`}>
-            {language.t(kinds[props.record.kind])}
+          <Show when={props.record.plan}>
+            <span class="orchestra-governance-eyebrow">{language.t(kinds[props.record.kind])}</span>
+          </Show>
+          <h2
+            class="orchestra-governance-kind"
+            classList={{ "maestro-plan-goal": !!props.record.plan }}
+            id={`${id}-kind`}
+            dir={props.record.plan ? "auto" : undefined}
+          >
+            {props.record.plan?.goal ?? language.t(kinds[props.record.kind])}
           </h2>
-          <span class="orchestra-governance-state">{language.t(states[props.record.state])}</span>
+          <span class="orchestra-governance-state">{language.t(stateLabel(props.record))}</span>
           <Show when={outcome()}>
             {(label) => (
               <span class="orchestra-governance-verdict" data-outcome={props.record.outcome}>
@@ -136,9 +151,6 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
         <Show when={props.record.plan}>
           {(plan) => (
             <div class="maestro-plan">
-              <p class="maestro-plan-goal" dir="auto">
-                {plan().goal}
-              </p>
               <For each={["acceptance", "scope", "constraints", "assumptions", "risks"] as const}>
                 {(field) => (
                   <Show when={plan()[field].length}>
@@ -179,6 +191,17 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
             <p class="orchestra-governance-reason" dir="auto">
               {text()}
             </p>
+          )}
+        </Show>
+        <Show when={props.record.reason === "noReceipt" && props.record.output}>
+          {(output) => (
+            <section class="maestro-review-result">
+              <h3>{language.t("orchestra.governance.review.output")}</h3>
+              <Show when={props.record.partial}>
+                <p class="orchestra-governance-note">{language.t("orchestra.governance.output.partial")}</p>
+              </Show>
+              <MaestroResponse text={output()} class="maestro-review-output" />
+            </section>
           )}
         </Show>
         <Show when={props.record.review}>
@@ -335,16 +358,7 @@ export function governanceReason(language: ReturnType<typeof useLanguage>, recor
 
 export function RecordTime(props: { time?: number }) {
   const language = useLanguage()
-  const time = createMemo(() =>
-    props.time === undefined
-      ? undefined
-      : {
-          label: new Intl.DateTimeFormat(language.intl(), { dateStyle: "medium", timeStyle: "short" }).format(
-            props.time,
-          ),
-          iso: new Date(props.time).toISOString(),
-        },
-  )
+  const time = createMemo(() => formatRecordTime(props.time, language.intl()))
   return (
     <Show
       when={time()}

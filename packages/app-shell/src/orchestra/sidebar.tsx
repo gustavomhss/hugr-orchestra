@@ -4,7 +4,7 @@ import { Icon } from "@orchestra/ui/v2/icon"
 import { ProjectAvatar } from "@orchestra/ui/v2/project-avatar-v2"
 import { useNavigate } from "@solidjs/router"
 import { skipToken, useQuery } from "@tanstack/solid-query"
-import { createMemo, For, lazy, onCleanup, Show } from "solid-js"
+import { createEffect, createMemo, For, lazy, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useDirectoryPicker } from "@/components/directory-picker"
 import { useCommand } from "@/context/command"
@@ -290,7 +290,7 @@ export function OrchestraSidebar(props: {
     home.project.openProjectNewSession(conn, project.worktree)
   }
 
-  function chooseProject(conn: ServerConnection.Any, draft = false) {
+  function chooseProject(conn: ServerConnection.Any, destination: "project" | "chat" | "new" = "project") {
     if (global.servers.health[ServerConnection.key(conn)]?.healthy === false) return
     const current = ++requests.profile
     const route = layout.route()
@@ -312,7 +312,10 @@ export function OrchestraSidebar(props: {
             .projects.list()
             .find((item) => item.worktree === directories[0])
           if (requests.disposed || requests.profile !== current || layout.route() !== route) return
-          if (project) selectProject(conn, project, draft)
+          if (project) {
+            if (destination === "new") return newConversation(conn, project.worktree)
+            selectProject(conn, project, destination === "chat")
+          }
         })
       },
     })
@@ -349,9 +352,23 @@ export function OrchestraSidebar(props: {
     })
   }
 
-  function openChat() {
+  function newConversation(conn: ServerConnection.Any, directory: string) {
+    const ctx = global.ensureServerCtx(conn)
+    ctx.projects.open(directory)
+    ctx.projects.touch(directory)
+    void tabs.newDraft({ server: ServerConnection.key(conn), directory }).catch((error) => {
+      console.error("Could not start a Maestro conversation", error)
+      showToast({
+        variant: "error",
+        title: language.t("common.requestFailed"),
+        description: errorMessage(error, language.t("common.requestFailed")),
+      })
+    })
+  }
+
+  function openChat(createNew = false) {
     const route = layout.route()
-    if (route.type === "session" || route.type === "draft") return
+    if (route.type === "draft" || (route.type === "session" && !createNew)) return
     const conn = profile().conn ?? home.server.focused()
     if (!conn) {
       showToast({
@@ -368,10 +385,11 @@ export function OrchestraSidebar(props: {
       ctx.projects.list().find((item) => item.worktree === ctx.projects.last()) ??
       ctx.projects.list()[0]
     if (project) {
+      if (createNew) return newConversation(conn, project.worktree)
       selectProject(conn, project, true)
       return
     }
-    chooseProject(conn, true)
+    chooseProject(conn, createNew ? "new" : "chat")
   }
 
   function openMaestro() {
@@ -381,51 +399,67 @@ export function OrchestraSidebar(props: {
       command.options.some((option) => option.id === "maestro.governance" && !option.disabled)
     )
       return command.trigger("maestro.governance")
-    const conn = profile().conn ?? home.server.focused()
-    void dialog.show((dispose) => (
-      <MaestroEntry
-        draft={layout.route().type === "draft"}
-        onConversations={
-          conn
-            ? () => {
-                dispose()
-                void openMaestroConversations(conn).catch((error) => {
-                  console.error("Failed to open Maestro conversation search", error)
-                  showToast({
-                    variant: "error",
-                    title: language.t("orchestra.governance.entry.choose.failed"),
-                    description: errorMessage(error, language.t("common.requestFailed")),
+    const route = layout.route()
+    const target = profile()
+    const conn = target.conn ?? home.server.focused()
+    void dialog.showOwned((dispose) => {
+      createEffect(() => {
+        if (layout.route() !== route || profile().server !== target.server || profile().directory !== target.directory)
+          dispose()
+      })
+      return (
+        <MaestroEntry
+          draft={route.type === "draft"}
+          onConversations={
+            conn
+              ? () => {
+                  dispose()
+                  void openMaestroConversations(conn).catch((error) => {
+                    console.error("Failed to open Maestro conversation search", error)
+                    showToast({
+                      variant: "error",
+                      title: language.t("orchestra.governance.entry.choose.failed"),
+                      description: errorMessage(error, language.t("common.requestFailed")),
+                    })
                   })
-                })
-              }
-            : undefined
-        }
-        onChat={() => {
-          dispose()
-          openChat()
-          if (layout.route().type === "draft") requestAnimationFrame(() => command.trigger("input.focus"))
-        }}
-        onAgents={() => {
-          dispose()
-          openChapter("agents")
-        }}
-      />
-    ))
+                }
+              : undefined
+          }
+          onChat={() => {
+            dispose()
+            openChat(true)
+            if (layout.route().type === "draft") requestAnimationFrame(() => command.trigger("input.focus"))
+          }}
+          onAgents={() => {
+            dispose()
+            openChapter("agents")
+          }}
+        />
+      )
+    })
   }
 
   async function openMaestroConversations(conn: ServerConnection.Any) {
     const current = ++requests.profile
     const route = layout.route()
+    const target = profile()
+    const owned = () =>
+      !requests.disposed &&
+      requests.profile === current &&
+      layout.route() === route &&
+      profile().server === target.server &&
+      profile().directory === target.directory
     const { DialogHomeCommandPaletteV2 } = await import("@/components/dialog-command-palette-v2")
-    if (requests.disposed || requests.profile !== current || layout.route() !== route) return
+    if (!owned()) return
     const ctx = global.ensureServerCtx(conn)
-    void dialog.show(() => (
+    void dialog.showOwned((dispose) => (
       <DialogHomeCommandPaletteV2
         server={conn}
         sessionsOnly
+        owner={{ current: owned, dispose }}
         placeholder={language.t("orchestra.governance.entry.search")}
         onSelectSession={(entry) => {
-          if (requests.disposed || requests.profile !== current || layout.route() !== route) return
+          if (!owned()) return
           if (!entry.sessionID || !entry.server) return
           const directory = entry.project?.worktree ?? entry.directory
           if (directory) {

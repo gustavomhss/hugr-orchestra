@@ -2,6 +2,10 @@ export const GOVERNANCE_COPY = {
   "orchestra.governance.view.work": "Work",
   "orchestra.governance.records": "Recorded events",
   "orchestra.governance.state.failed": "Failed",
+  "orchestra.governance.state.noReceipt": "No review receipt",
+  "orchestra.governance.reason.noReceipt":
+    "This result retains text only. It does not include a structured review receipt or a confirmed verdict.",
+  "orchestra.governance.review.output": "Retained review output",
   "orchestra.governance.state.interrupted": "Interrupted",
   "orchestra.governance.state.unavailable": "Details unavailable",
   "orchestra.governance.state.unverified": "Unverified source",
@@ -184,6 +188,10 @@ export const GOVERNANCE_COPY_BR: Record<keyof typeof GOVERNANCE_COPY, string> = 
   "orchestra.governance.view.work": "Trabalho",
   "orchestra.governance.records": "Eventos registrados",
   "orchestra.governance.state.failed": "Falhou",
+  "orchestra.governance.state.noReceipt": "Sem recibo de revisão",
+  "orchestra.governance.reason.noReceipt":
+    "Este resultado contém apenas texto. Ele não inclui um recibo estruturado de revisão nem um parecer confirmado.",
+  "orchestra.governance.review.output": "Resultado retido da revisão",
   "orchestra.governance.state.interrupted": "Interrompido",
   "orchestra.governance.state.unavailable": "Detalhes indisponíveis",
   "orchestra.governance.state.unverified": "Origem não verificada",

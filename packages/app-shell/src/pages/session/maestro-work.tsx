@@ -4,6 +4,7 @@ import { Show } from "solid-js"
 import { useLanguage } from "@/context/language"
 import { RecordTime } from "./governance-records"
 import { MaestroRecordBrowser } from "./maestro-record-browser"
+import { MaestroResponse } from "./maestro-response"
 import type { DelegationRecord } from "./orchestra-governance-data"
 import type { TasksItem } from "./tasks-data"
 
@@ -143,9 +144,7 @@ function WorkResult(props: {
               <Show when={props.record?.partial}>
                 <p class="orchestra-governance-note">{language.t("orchestra.governance.output.partial")}</p>
               </Show>
-              <div class="maestro-work-output" dir="auto">
-                {output()}
-              </div>
+              <MaestroResponse text={output()} class="maestro-work-output" />
             </section>
           )}
         </Show>
@@ -176,6 +175,17 @@ function WorkResult(props: {
               )}
             </Show>
           </dl>
+          <Show when={props.record?.output}>
+            {(output) => (
+              <details class="orchestra-governance-output">
+                <summary tabIndex={0}>
+                  {language.t("orchestra.governance.output")}
+                  <Icon name="chevron-down" size="small" />
+                </summary>
+                <pre dir="auto">{output()}</pre>
+              </details>
+            )}
+          </Show>
           <Show when={!props.task.originUserMessageID}>
             <p class="orchestra-governance-note">{language.t("orchestra.governance.sourceUnavailable")}</p>
           </Show>

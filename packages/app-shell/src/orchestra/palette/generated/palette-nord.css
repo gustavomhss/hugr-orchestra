@@ -2128,9 +2128,6 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] [da
   background: var(--agent-soft);
   color: var(--mx-strong);
 }
-[data-orchestra-palette="nord"] .agents-results p {
-  color: var(--mx-dim);
-}
 [data-orchestra-palette="nord"] .agent-row {
   border: 1px solid transparent;
   color: var(--mx-strong);
@@ -3186,6 +3183,7 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] .or
 }
 [data-orchestra-palette="nord"] .maestro-record-list button[aria-pressed="true"] {
   border-color: var(--mx-line);
+  border-inline-start-color: var(--mx-blue);
   background: color-mix(in srgb, var(--mx-blue) 9%, var(--mx-modal));
 }
 [data-orchestra-palette="nord"] .maestro-record-list-meta {
@@ -3237,7 +3235,8 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] .or
   color: var(--mx-dim);
 }
 [data-orchestra-palette="nord"] .maestro-plan-section h3,
-[data-orchestra-palette="nord"] .maestro-work-result h3 {
+[data-orchestra-palette="nord"] .maestro-work-result > h3,
+[data-orchestra-palette="nord"] .maestro-review-result > h3 {
   color: var(--mx-strong);
 }
 [data-orchestra-palette="nord"] .maestro-plan-section ul {
@@ -3249,8 +3248,28 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] .or
 [data-orchestra-palette="nord"] .maestro-work-agent bdi {
   color: var(--mx-strong);
 }
-[data-orchestra-palette="nord"] .maestro-work-result {
+[data-orchestra-palette="nord"] .maestro-work-result,
+[data-orchestra-palette="nord"] .maestro-review-result {
   border-block-start: 1px solid var(--mx-line);
+}
+[data-orchestra-palette="nord"] .maestro-response[data-component="markdown"] {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .maestro-response[data-component="markdown"] h1,
+[data-orchestra-palette="nord"] .maestro-response[data-component="markdown"] h2 {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .maestro-response[data-component="markdown"] h3,
+[data-orchestra-palette="nord"] .maestro-response[data-component="markdown"] h4,
+[data-orchestra-palette="nord"] .maestro-response[data-component="markdown"] h5,
+[data-orchestra-palette="nord"] .maestro-response[data-component="markdown"] h6 {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .maestro-response[data-component="markdown"] a {
+  color: var(--mx-blue);
+}
+[data-orchestra-palette="nord"] .maestro-response[data-component="markdown"] a:focus-visible {
+  outline: 2px solid var(--mx-blue);
 }
 [data-orchestra-palette="nord"] .orchestra-governance-details {
   border-block-start: 1px solid var(--mx-line);

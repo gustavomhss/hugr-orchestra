@@ -239,23 +239,36 @@ for (const scheme of ["dark", "light"] as const) {
     )
     await governance.getByText("Session details", { exact: true }).click()
     await governance.getByRole("tab", { name: "Plans & context", exact: true }).click()
-    results.push(...(await measureContrast(page, [
-      { name: "plan goal", selector: `${dialog} .maestro-plan-goal` },
-      { name: "plan sections", selector: `${dialog} .maestro-plan-section` },
-    ])))
-    await governance.getByRole("navigation", { name: "Recorded events", exact: true }).getByRole("button", { name: /^Atlas catalog check/ }).click()
+    results.push(
+      ...(await measureContrast(page, [
+        { name: "plan goal", selector: `${dialog} .maestro-plan-goal` },
+        { name: "plan sections", selector: `${dialog} .maestro-plan-section` },
+      ])),
+    )
+    await governance
+      .getByRole("navigation", { name: "Recorded events", exact: true })
+      .getByRole("button", { name: /^Atlas catalog check/ })
+      .click()
     const catalog = governance.locator('[data-kind="catalog"]')
     await catalog.getByText("Record details", { exact: true }).click()
     expect(await auditAccessibility(page, [dialog])).toEqual([])
     results.push(...(await measureContrast(page, governanceRecordText)))
-    await governance.getByRole("navigation", { name: "Recorded events", exact: true }).getByRole("button", { name: /^Context record/ }).click()
+    await governance
+      .getByRole("navigation", { name: "Recorded events", exact: true })
+      .getByRole("button", { name: /^Context record/ })
+      .click()
     await expect(governance.locator('[data-kind="context"]')).toHaveAttribute("data-state", "failed")
-    results.push(...(await measureContrast(page, [
-      { name: "failure reason", selector: `${dialog} .orchestra-governance-reason` },
-      { name: "failure state", selector: `${dialog} .orchestra-governance-state` },
-    ])))
+    results.push(
+      ...(await measureContrast(page, [
+        { name: "failure reason", selector: `${dialog} .orchestra-governance-reason` },
+        { name: "failure state", selector: `${dialog} .orchestra-governance-state` },
+      ])),
+    )
     await governance.getByRole("tab", { name: "Reviews", exact: true }).press("Enter")
-    await governance.getByRole("navigation", { name: "Recorded events", exact: true }).getByRole("button", { name: /^Validation record/ }).click()
+    await governance
+      .getByRole("navigation", { name: "Recorded events", exact: true })
+      .getByRole("button", { name: /^Validation record/ })
+      .click()
     // The source action precedes the reader disclosure in the visual and keyboard order.
     await governance.locator('[data-kind="validation"]').getByText("Record details", { exact: true }).focus()
     await page.keyboard.press("Shift+Tab")

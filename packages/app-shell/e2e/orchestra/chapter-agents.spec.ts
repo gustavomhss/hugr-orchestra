@@ -21,10 +21,12 @@ test.use({ viewport: { width: 1400, height: 900 }, serviceWorkers: "block" })
 test.setTimeout(120_000)
 
 // Eligibility is a read-only POST query; every other non-read request must still be absent.
-const unexpectedWrites = (requests: ReadonlyArray<{ method: string; url: string }>) => requests.filter((request) =>
-  !["GET", "HEAD", "OPTIONS"].includes(request.method) &&
-  !(request.method === "POST" && new URL(request.url).pathname === "/api/model/execution"),
-)
+const unexpectedWrites = (requests: ReadonlyArray<{ method: string; url: string }>) =>
+  requests.filter(
+    (request) =>
+      !["GET", "HEAD", "OPTIONS"].includes(request.method) &&
+      !(request.method === "POST" && new URL(request.url).pathname === "/api/model/execution"),
+  )
 
 for (const scheme of ["dark", "light"] as const) {
   test(`${scheme}: directory rows show returned roles and real configuration issues`, async ({ page }) => {
@@ -38,9 +40,7 @@ for (const scheme of ["dark", "light"] as const) {
       ),
     ).toHaveLength(1)
     await expect(roster).not.toContainText("secret")
-    await expect(page.locator(".orchestra-agents").getByRole("heading", { level: 1 })).toHaveText(
-      "Agents",
-    )
+    await expect(page.locator(".orchestra-agents").getByRole("heading", { level: 1 })).toHaveText("Agents")
     await expect(page.getByRole("button", { name: "Create agent", exact: true })).toBeEnabled()
     const plan = card(page, "plan")
     await expect(plan.locator(".agent-role")).toHaveText("Direct access")
@@ -436,9 +436,16 @@ test("Discard and confirmed Back drop the draft; remove keeps the definition and
   await expect(screen(page).getByLabel("Description")).toHaveValue("Plan file")
   expect(mock.writes).toEqual([])
 
+  await screen(page).getByLabel("Description").fill("Keep this draft through confirmation")
   await disclosure(page, "Remove agent")
   await expect(screen(page)).toContainText("Existing sessions keep their recorded model and conversation.")
   await screen(page).getByRole("button", { name: "Remove agent", exact: true }).click()
+  await expect(saveBar(page).getByRole("button", { name: "Save", exact: true })).toBeDisabled()
+  await screen(page).getByRole("button", { name: "Agents", exact: true }).click()
+  await expect(page).toHaveURL(/\/orchestra\/agents\/plan$/)
+  await page.getByRole("button", { name: "Keep editing", exact: true }).click()
+  await expect(screen(page).getByLabel("Description")).toHaveValue("Keep this draft through confirmation")
+  await expect(screen(page).getByRole("button", { name: "Remove plan", exact: true })).toBeVisible()
   await expect(screen(page)).toContainText(
     "Adds disable: true to .orchestra/agent/plan.md and keeps the rest of the definition. Restore plan from the notice that follows, or later by creating an agent with the same name.",
   )
@@ -598,7 +605,7 @@ for (const fileApi of [false, "html"] as const) {
     const mock = await setup(page, { fileApi })
     await openAgents(page)
     await openAgent(page, "plan")
-  await configuration(page)
+    await configuration(page)
     const form = screen(page)
     await expect(form.getByRole("alert")).toHaveText("This server cannot save agent configuration.")
     await expect(saveBar(page)).toHaveCount(0)

@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, onCleanup, Show } from "solid-js"
+import { createEffect, createMemo, onCleanup, Show } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
 import { useLocation, useNavigate } from "@solidjs/router"
 import { useQuery, useQueryClient } from "@tanstack/solid-query"
@@ -58,6 +58,7 @@ export default function Agents(props: ChapterPageProps) {
     // The agent just removed, until the person restores it or removes another.
     removed: undefined as { id: string; name: string } | undefined,
     restoring: false,
+    memoryRequested: false,
     dirty: false,
     saving: false,
     leave: undefined as { type: "route"; route: string } | { type: "chat" } | undefined,
@@ -108,9 +109,8 @@ export default function Agents(props: ChapterPageProps) {
     }
   })
   // Atlas can be large; open it only when someone asks for this agent's memory.
-  const [memoryRequested, setMemoryRequested] = createSignal(false)
   const atlas = useQuery(() => ({
-    enabled: memoryRequested(),
+    enabled: state.memoryRequested,
     queryKey: ["agent-atlas", props.directory],
     queryFn: ({ signal }) => createAtlasAPI(sdk(), serverSDK().orchestra).snapshot(signal),
     retry: false,
@@ -249,6 +249,7 @@ export default function Agents(props: ChapterPageProps) {
     startChat()
   }
   const open = (route: string) => {
+    if (route === location.pathname) return
     if (state.saving) return
     if (state.dirty) return setState("leave", { type: "route", route })
     navigate(route)
@@ -353,7 +354,7 @@ export default function Agents(props: ChapterPageProps) {
                     )}
                   </Show>
                   <Show
-                    when={displayedID()}
+                    when={displayedID() && `${displayedID()}:${selectedID() ? "detail" : "directory"}`}
                     keyed
                     fallback={
                       <div class="agents-empty">
@@ -382,7 +383,7 @@ export default function Agents(props: ChapterPageProps) {
                             detailFailed={detail.isError}
                             onRetryDetail={() => void detail.refetch()}
                             onRetryMemory={() => void atlas.refetch()}
-                            onMemoryRequested={() => setMemoryRequested(true)}
+                            onMemoryRequested={() => setState("memoryRequested", true)}
                             memory={memory(agent())}
                             memoryHref={atlasHref("memory", agentKey(agent()))}
                             load={load}

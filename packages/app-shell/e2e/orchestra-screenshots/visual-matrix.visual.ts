@@ -193,7 +193,11 @@ async function captureGovernance(page: Page, shot: Shot) {
     if (ends(shot.viewports).includes(viewport)) await capture(page, "governance", "plan-reader", rail)
     const compact = dialog.getByRole("combobox", { name: "Recorded events", exact: true })
     if (await compact.isVisible()) await compact.selectOption({ label: "Context record" })
-    else await dialog.getByRole("navigation", { name: "Recorded events", exact: true }).getByRole("button", { name: /^Context record/ }).click()
+    else
+      await dialog
+        .getByRole("navigation", { name: "Recorded events", exact: true })
+        .getByRole("button", { name: /^Context record/ })
+        .click()
     await expect(context).toHaveAttribute("data-state", "failed")
     await expect(context).toBeInViewport({ ratio: 1 })
     await capture(page, "governance", "failed-context", rail)

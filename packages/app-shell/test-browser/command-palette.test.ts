@@ -30,6 +30,31 @@ const session: SessionInfo = {
 }
 
 describe("command palette sessions", () => {
+  for (const includeRecent of [undefined, true]) {
+    test(`blank search ${includeRecent ? "loads recent conversations" : "preserves the ordinary palette"}`, async () => {
+      const searches: string[] = []
+      const mounted = createRoot((dispose) => ({
+        dispose,
+        search: createServerSessionEntries({
+          server: ServerConnection.Key.make("selected-server"),
+          opened: () => [],
+          stored: () => [stored],
+          includeRecent,
+          load: async (text) => {
+            searches.push(text)
+            return { data: [session, { ...session, id: "archived", time: { ...session.time, archived: 3 } }] }
+          },
+          untitled: () => "Untitled",
+          category: () => "Sessions",
+        }),
+      }))
+      const entries = await mounted.search("   ").finally(mounted.dispose)
+      expect(searches).toEqual(includeRecent ? [""] : [])
+      expect(entries.map((entry) => entry.sessionID)).toEqual(includeRecent ? [session.id] : [])
+      if (includeRecent) expect(entries[0]?.server).toBe("selected-server")
+    })
+  }
+
   test("uses the home project avatar and cancels superseded searches", async () => {
     const server = ServerConnection.Key.make("selected-server")
     const opened: LocalProject = {

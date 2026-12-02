@@ -242,11 +242,11 @@ export function AgentDialog(props: {
                 <h3 class="mx-section">{language.t("orchestra.agents.settingsTitle")}</h3>
                 <div class="mx-fields">
                   <label class="mx-field">
-                    <span id="agents-field-name">{language.t("orchestra.agents.field.name")}</span>
+                    <span id="agents-dialog-field-name">{language.t("orchestra.agents.field.name")}</span>
                     <input
                       name="name"
                       required
-                      aria-labelledby="agents-field-name"
+                      aria-labelledby="agents-dialog-field-name"
                       readOnly={!!props.agent}
                       dir="auto"
                       value={draft.name}
@@ -254,11 +254,11 @@ export function AgentDialog(props: {
                     />
                   </label>
                   <label class="mx-field">
-                    <span id="agents-field-mode">{language.t("orchestra.agents.mode")}</span>
+                    <span id="agents-dialog-field-mode">{language.t("orchestra.agents.mode")}</span>
                     <select
                       name="mode"
-                      aria-labelledby="agents-field-mode"
-                      aria-describedby={!configurableAgent(props.agent) ? "agents-maestro-note" : undefined}
+                      aria-labelledby="agents-dialog-field-mode"
+                      aria-describedby={!configurableAgent(props.agent) ? "agents-dialog-maestro-note" : undefined}
                       disabled={!configurableAgent(props.agent)}
                       onChange={(event) => setDraft("mode", AGENT_MODES[event.currentTarget.selectedIndex])}
                     >
@@ -273,16 +273,16 @@ export function AgentDialog(props: {
                   </label>
                 </div>
                 <Show when={!configurableAgent(props.agent)}>
-                  <p id="agents-maestro-note" class="mx-note">
+                  <p id="agents-dialog-maestro-note" class="mx-note">
                     {language.t(maestro ? "orchestra.agents.maestroLocked" : "orchestra.agents.nativeLocked")}
                   </p>
                 </Show>
                 <label class="mx-field">
-                  <span id="agents-field-description">{language.t("orchestra.agents.field.description")}</span>
+                  <span id="agents-dialog-field-description">{language.t("orchestra.agents.field.description")}</span>
                   <input
                     name="description"
                     required
-                    aria-labelledby="agents-field-description"
+                    aria-labelledby="agents-dialog-field-description"
                     value={draft.description}
                     dir="auto"
                     onInput={(event) => setDraft("description", event.currentTarget.value)}
@@ -290,11 +290,11 @@ export function AgentDialog(props: {
                 </label>
                 <div class="mx-fields">
                   <label class="mx-field">
-                    <span id="agents-field-model">{language.t("orchestra.agents.model")}</span>
+                    <span id="agents-dialog-field-model">{language.t("orchestra.agents.model")}</span>
                     <select
                       name="model"
-                      aria-labelledby="agents-field-model"
-                      aria-describedby={modelIssue() ? "agents-model-issue" : undefined}
+                      aria-labelledby="agents-dialog-field-model"
+                      aria-describedby={modelIssue() ? "agents-dialog-model-issue" : undefined}
                       onChange={(event) => setDraft("model", event.currentTarget.value)}
                     >
                       <option value="" selected={draft.model === ""}>
@@ -345,18 +345,18 @@ export function AgentDialog(props: {
                     </Show>
                     <Show when={modelIssue()}>
                       {(issue) => (
-                        <span id="agents-model-issue" class="mx-note" role="status">
+                        <span id="agents-dialog-model-issue" class="mx-note" role="status">
                           {language.t(`orchestra.agents.model.${issue()}`, { model: draft.model })}
                         </span>
                       )}
                     </Show>
                   </label>
                   <label class="mx-field">
-                    <span id="agents-field-steps">{language.t("orchestra.agents.steps")}</span>
+                    <span id="agents-dialog-field-steps">{language.t("orchestra.agents.steps")}</span>
                     <input
                       name="steps"
                       type="number"
-                      aria-labelledby="agents-field-steps"
+                      aria-labelledby="agents-dialog-field-steps"
                       placeholder={language.t("orchestra.agents.field.stepsPlaceholder")}
                       value={draft.steps}
                       onInput={(event) => setDraft("steps", event.currentTarget.value)}
@@ -364,10 +364,10 @@ export function AgentDialog(props: {
                   </label>
                 </div>
                 <label class="mx-field">
-                  <span id="agents-field-system">{language.t("orchestra.agents.field.system")}</span>
+                  <span id="agents-dialog-field-system">{language.t("orchestra.agents.field.system")}</span>
                   <textarea
                     name="system"
-                    aria-labelledby="agents-field-system"
+                    aria-labelledby="agents-dialog-field-system"
                     value={draft.system}
                     onInput={(event) => setDraft("system", event.currentTarget.value)}
                   />
@@ -377,8 +377,8 @@ export function AgentDialog(props: {
                     {language.t("orchestra.agents.avatar.choose")}
                     <AgentIcon name="chevron" />
                   </summary>
-                  <div class="mx-field agents-avatar" role="group" aria-labelledby="agents-field-avatar">
-                    <span id="agents-field-avatar">{language.t("orchestra.agents.field.avatar")}</span>
+                  <div class="mx-field agents-avatar" role="group" aria-labelledby="agents-dialog-field-avatar">
+                    <span id="agents-dialog-field-avatar">{language.t("orchestra.agents.field.avatar")}</span>
                     <div class="agents-avatar-current">
                       <Show
                         when={avatarPreview()}
@@ -449,12 +449,14 @@ export function AgentDialog(props: {
                       {(tool) => (
                         <div class="mx-row">
                           <div class="mx-grow">
-                            <strong id={`agents-tool-${tool}`}>{language.t(`orchestra.agents.tool.${tool}`)}</strong>
+                            <strong id={`agents-dialog-tool-${tool}`}>
+                              {language.t(`orchestra.agents.tool.${tool}`)}
+                            </strong>
                           </div>
                           <select
                             name={`perm-${tool}`}
                             class="mx-search"
-                            aria-labelledby={`agents-tool-${tool}`}
+                            aria-labelledby={`agents-dialog-tool-${tool}`}
                             onChange={(event) =>
                               setDraft("permission", tool, event.currentTarget.value as PermissionChoice)
                             }

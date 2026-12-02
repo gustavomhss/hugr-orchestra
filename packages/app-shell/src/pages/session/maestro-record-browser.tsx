@@ -1,4 +1,4 @@
-import { createMemo, createUniqueId, For, Show, type Accessor, type JSX } from "solid-js"
+import { createEffect, createMemo, createUniqueId, For, Show, type Accessor, type JSX } from "solid-js"
 import { createStore } from "solid-js/store"
 
 /** One selected record owns the reader. The compact select keeps that reader usable at browser zoom. */
@@ -12,6 +12,11 @@ export function MaestroRecordBrowser<T extends { key: string }>(props: {
   const id = createUniqueId()
   const [state, setState] = createStore({ key: "" })
   const byKey = createMemo(() => new Map(props.records.map((record) => [record.key, record])))
+  // Pin the initial item as well as explicit selections; new work must not replace a reader in use.
+  createEffect(() => {
+    if (byKey().has(state.key)) return
+    setState("key", props.records[0]?.key ?? "")
+  })
   const selected = createMemo(() => byKey().get(state.key) ?? props.records[0])
   let reader: HTMLDivElement | undefined
   const select = (key: string) => {
@@ -47,7 +52,11 @@ export function MaestroRecordBrowser<T extends { key: string }>(props: {
       </nav>
       <label class="maestro-record-select">
         <span id={`${id}-label`}>{props.label}</span>
-        <select aria-labelledby={`${id}-label`} value={selected()?.key} onChange={(event) => select(event.currentTarget.value)}>
+        <select
+          aria-labelledby={`${id}-label`}
+          value={selected()?.key}
+          onChange={(event) => select(event.currentTarget.value)}
+        >
           <For each={props.records}>{(record) => <option value={record.key}>{props.title(record)}</option>}</For>
         </select>
       </label>

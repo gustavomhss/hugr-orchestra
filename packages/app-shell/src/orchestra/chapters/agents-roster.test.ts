@@ -152,7 +152,9 @@ describe("Agent editor", () => {
     expect(agentFileInput(draft, withServer, plan).permission).toEqual({ "hugr-composer_*": "allow", "docs_*": "deny" })
     draft.permission["hugr-composer_*"] = "inherit"
     expect(agentFileInput(draft, withServer, plan).permission).toEqual({ "docs_*": "deny" })
-    expect(agentFileInput(agentDraft(plan, withServer), withServer, plan).permission).toEqual({ "hugr-composer_*": "deny" })
+    expect(agentFileInput(agentDraft(plan, withServer), withServer, plan).permission).toEqual({
+      "hugr-composer_*": "deny",
+    })
   })
 
   test("never freezes a resolved value the file does not set; the file's own values stay editable", () => {
@@ -246,7 +248,8 @@ describe("Agent editor", () => {
 
   test("model choices respect host execution without inferring an engine from a saved model", () => {
     const providers = [...mixedEngineCatalog().all.values()]
-    const choices = (engine?: Agent["engine"]) => agentModels(providers, engine).flatMap((group) => group.models.map((model) => model.value))
+    const choices = (engine?: Agent["engine"]) =>
+      agentModels(providers, engine).flatMap((group) => group.models.map((model) => model.value))
     expect(choices()).not.toContain("anthropic/claude-host")
     expect(choices("orchestra")).not.toContain("anthropic/claude-host")
     expect(choices("claude-code")).toContain("anthropic/claude-host")

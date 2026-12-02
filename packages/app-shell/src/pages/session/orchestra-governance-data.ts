@@ -38,7 +38,7 @@ export type GovernanceRecord = {
   detail?: string
   output?: string
   partial?: boolean
-  reason?: "unreadable" | "foreign" | "synthetic" | "superseded" | "interrupted" | "unconfirmed"
+  reason?: "unreadable" | "foreign" | "synthetic" | "superseded" | "interrupted" | "unconfirmed" | "noReceipt"
   messageID: string
   turnID?: string
   time?: number
@@ -313,6 +313,8 @@ function completed(
     if (!decoded) return { state: "unavailable", reason: "unreadable" }
     state = { ...state, metadata: decoded }
   }
+  if (tool.kind === "lucy" && state.metadata.schema === "maestro-review-text-v1")
+    return { state: "unavailable", reason: "noReceipt" }
   const id = text(state.metadata[tool.id])
   const extra = tool.extra ? text(state.metadata[tool.extra]) : undefined
   const review = tool.kind === "lucy" || tool.kind === "review" ? receiptReview(state.metadata) : undefined

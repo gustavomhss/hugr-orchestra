@@ -177,7 +177,7 @@ test("roster pagination and search keep stable agent identity with bounded DOM",
   )
   await page.getByRole("searchbox", { name: "Search agents" }).fill("seat-4999")
   await expect(roster.getByRole("listitem")).toHaveCount(1)
-  await roster.getByRole("button", { name: "Agent 04999", exact: true }).click()
+  await roster.getByRole("listitem", { name: "Agent 04999", exact: true }).getByRole("link").click()
   await expect(page.getByTestId("opened")).toHaveText("seat-4999")
 })
 
