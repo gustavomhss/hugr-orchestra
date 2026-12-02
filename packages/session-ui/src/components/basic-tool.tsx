@@ -270,7 +270,7 @@ export function BasicTool(props: BasicToolProps) {
         <Collapsible.Trigger
           as="a"
           href={props.triggerHref}
-          role={!props.triggerHref && props.clickable ? "button" : undefined}
+          role={props.triggerHref ? "link" : props.clickable ? "button" : undefined}
           tabIndex={!props.triggerHref && props.clickable ? 0 : undefined}
           data-hide-details={props.hideDetails ? "true" : undefined}
           onClick={props.onTriggerClick}

@@ -85,6 +85,8 @@ benchmark.describe("performance: review pane", () => {
       },
       {
         historyTurns,
+        eventTransport: "persistent-sse",
+        eventBatchIntervalMs: fixture.transport.batchIntervalMs,
         reviewDiffs: diffs.length,
       },
     )
@@ -164,6 +166,8 @@ async function runTimelineStreamBenchmark(page: Page, options: TimelineStreamOpt
       queuedDeltas: deltas.length,
       historyTurns,
       eventBatch,
+      eventTransport: "persistent-sse",
+      eventBatchIntervalMs: fixture.transport.batchIntervalMs,
       reviewPane: options.reviewPane === true ? "open" : "closed",
       reviewDiffs: diffs?.length ?? 0,
     },

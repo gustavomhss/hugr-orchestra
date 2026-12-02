@@ -70,6 +70,18 @@ destructive actions behave.
 - Specs in `e2e/orchestra`: `chapter-skills.spec.ts` (drag-select released on the backdrop, close blocked while saving),
   `chapter-atlas.spec.ts` (Enter confirms a sheet), `chapter-shortcuts.spec.ts` (reset asks first).
 
+### Dialog lifetime qualification
+
+Use `e2e/orchestra/governance-lifetime.spec.ts` for route-owned dialog disposal. Its isolated Vite entry imports the real `DialogProvider`, `Dialog` and dialog CSS, and runs the ownership assertions in Chromium under both motion preferences. Preserve its worker-owned listener/cache cleanup and page-error assertion. Keep the fixture out of the shipped app.
+
+Dispatch it through the supported production config:
+
+```sh
+bun run test:ci app e2e/orchestra/governance-lifetime.spec.ts --runner playwright --config e2e/playwright.production.config.ts --os linux
+```
+
+Report this as source-component lifetime qualification. The config selects the supported CI runner; the scenario loads its separate fixture, so it does not qualify the production bundle, packaged Electron, or native window hit zones. See `e2e/orchestra/INTEGRATION.md` for the remaining source-fixture boundaries.
+
 ## Traps
 
 - Copy goes in both locale objects of the chapter's file under `src/i18n/orchestra-chapters/` (English and pt-BR).

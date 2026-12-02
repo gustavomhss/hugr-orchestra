@@ -67,13 +67,13 @@ function mount(locale: Locale, platform?: Platform) {
   const storage = ["orchestra.global.dat:language", "language.v1"].map((key) => [key, localStorage.getItem(key)] as const)
   const cookie = document.cookie.split("; ").find((value) => value.startsWith("oc_locale="))
   const host = document.body.appendChild(document.createElement("div"))
-  const calls: { request: Request; respond: (value: ActivityMonitor.Snapshot) => void }[] = []
+  const calls: { request: Request; respond: (value: ActivityMonitor.Snapshot) => void; fail: () => void }[] = []
   const polling = { startedAt: 0 }
   const transport = Object.assign(
     (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
       const request = new Request(input, init)
       const response = Promise.withResolvers<Response>()
-      calls.push({ request, respond: (value) => response.resolve(Response.json(value)) })
+      calls.push({ request, respond: (value) => response.resolve(Response.json(value)), fail: () => response.reject(new Error("fixture read failed")) })
       if (polling.startedAt && request.method === "GET" && new URL(request.url).pathname === "/api/activity") {
         response.resolve(Response.json({ ...inspected, readAt: 3_000 + Date.now() - polling.startedAt }))
       }
@@ -142,8 +142,8 @@ function mount(locale: Locale, platform?: Platform) {
 
 const text = (element: Element) => element.textContent?.trim() ?? ""
 const cases = [
-  { locale: "en", age: "Age", cpu: "Host CPU · non-idle time", unread: "unread", footprintPending: "Read members to measure", footprintMissing: "No sample", hypothesis: "Hypothesis: insufficient", reachability: "Reachability: unread", read: "Read members", refresh: "Refresh", window: "Window 2.0 s", pressure: "Machine memory pressure is unread." },
-  { locale: "br", age: "Idade", cpu: "CPU da máquina · tempo não ocioso", unread: "não lido", footprintPending: "Leia os membros para medir", footprintMissing: "Sem amostra", hypothesis: "Hipótese: insuficiente", reachability: "Alcançabilidade: não lido", read: "Ler membros", refresh: "Atualizar", window: "Janela 2.0 s", pressure: "Pressão de memória da máquina não foi lida." },
+  { locale: "en", age: "Age", cpu: "Host CPU · non-idle time", unread: "unread", footprintPending: "Read members to measure", footprintMissing: "No sample", hypothesis: "Hypothesis: insufficient", reachability: "Reachability: unread", read: "Read members", refresh: "Refresh", window: "Window 2.0 s", pressure: "Machine memory pressure is unread.", loading: "Loading process trees…", retry: "Retry process reading", recent: "Show recent trees", treeCount: "Active trees: 2" },
+  { locale: "br", age: "Idade", cpu: "CPU da máquina · tempo não ocioso", unread: "não lido", footprintPending: "Leia os membros para medir", footprintMissing: "Sem amostra", hypothesis: "Hipótese: insuficiente", reachability: "Alcançabilidade: não lido", read: "Ler membros", refresh: "Atualizar", window: "Janela 2.0 s", pressure: "Pressão de memória da máquina não foi lida.", loading: "Carregando árvores de processos…", retry: "Tentar leitura novamente", recent: "Mostrar árvores recentes", treeCount: "Árvores ativas: 2" },
 ] as const
 
 for (const labels of cases) {
@@ -416,6 +416,32 @@ test("Trees keeps inactive observations behind an explicit history toggle", asyn
     history!.querySelector("input")!.click()
     expect(text(app.host)).toContain("finished-command")
     expect(app.calls).toHaveLength(1)
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Trees distinguishes first read and retry from available inactive history", async () => {
+  const labels = cases[0]
+  const app = mount(labels.locale)
+  try {
+    const first = await app.call(0, "/api/activity")
+    expect(text(app.host)).toContain(labels.loading)
+    first.fail()
+    await until("tree read failure with retry", () => text(app.host).includes(labels.retry))
+    expect(text(app.host)).toContain("The process snapshot could not be read.")
+
+    ;[...app.host.querySelectorAll("button")].find((button) => text(button) === labels.retry)!.click()
+    const retry = await app.call(1, "/api/activity")
+    const historical = { ...record, recordID: "historical", executable: "finished-command", state: "unknown" } as const
+    retry.respond({ ...measured, records: [historical] })
+    await until("inactive history offer", () => text(app.host).includes(labels.recent))
+    expect(text(app.host)).toContain("No active Orchestra trees observed.")
+    expect(text(app.host)).toContain("Active trees: 0")
+    const callsBeforeReveal = app.calls.length
+    ;[...app.host.querySelectorAll("button")].find((button) => text(button) === labels.recent)!.click()
+    expect(text(app.host)).toContain("finished-command")
+    expect(app.calls).toHaveLength(callsBeforeReveal)
   } finally {
     app.dispose()
   }

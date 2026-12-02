@@ -24,6 +24,13 @@ The app and TUI explicitly recover updates their global event subscription misse
 - In TUI, fully synced means history completeness for retry, not display readiness. Clear it only when an actual read starts and restore it only after successful complete history. A previously projected `store.message[sessionID]` (including `[]`) continues showing live events while refresh is held; a first cold hydration with no view still waits. Do not use `history.has` for this guard: the incoming event creates that entry before the projection check.
 - App recovery generations and TUI per-cache owner object tokens invalidate future work after deletion, eviction or disposal. Compare exact task/token identity in finalizers; an old request must not erase a replacement owner's pending or trailing entry. Do not replace this with a boolean or permanent Session tombstone.
 
+## Session navigation ownership
+
+- Keep the resolved `Suspense` boundary in `pages/session.tsx` stable while destination history is prepared. Keep its content keyed by server scope and Session ID, with the existing workspace/server route boundaries. Preserve cold-load and scoped error/Retry behavior; do not promise retained content before the first resolution.
+- Publish composer/dock refs in `onMount`, after commit, and clear them only if cleanup still owns that exact element. Release deferred rendering for the committed `sessionKey` from an effect (`renderedKey`), with owner-checked callbacks and frame/timer cleanup. Preparing a destination must not redirect source focus or strand mobile Changes behind the defer gate.
+- Derive the `session-ownership.ts` token in a Solid memo and record the committed owner in an effect. Keep `key()`, `capture()`, `current()` and `run()` free of imperative ownership transitions on read. Retain the committed token when a prepared destination is discarded; gate callbacks by exact token identity and disposal.
+- Preserve `e2e/regression/session-first-navigation.spec.ts`: held history for tab/child-task entry keeps source URL, content, editable draft and focus together; commit replaces the source; return restores the edited draft. Keep destination failure/Retry, superseded reads and mobile Changes witnesses. Keep benchmark probes, workload and assertions unchanged; use the existing before/after benchmark requirement below.
+
 ## Status authority
 
 - Register a bounded touched-ID set before each active HTTP read and release it in `finally`. Actual live execution/retry writes and lifecycle removal mark it before mutation. Snapshot application itself does not count as a live event.

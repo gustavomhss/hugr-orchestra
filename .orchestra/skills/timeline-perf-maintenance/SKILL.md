@@ -1,6 +1,6 @@
 ---
 name: timeline-perf-maintenance
-description: Streaming cost rules for the session timeline and the panels that derive from session parts (timeline/projection.ts, timeline/rows.ts, tasks-data.ts). Use before changing how rows or panel data are computed from messages and parts, or when a long chat janks while tokens stream.
+description: Streaming cost rules for the session timeline and the panels that derive from session parts (timeline/projection.ts, timeline/rows.ts, tasks-data.ts). Use before changing how rows or panel data are computed from messages and parts, when a long chat janks while tokens stream, or when maintaining streaming benchmark fixtures.
 ---
 
 # Timeline streaming cost
@@ -29,3 +29,13 @@ A streamed token changes one `text` or `reasoning` part. Anything that reads eve
 Reactive tests must live in `test-browser/`. The `src/` unit run uses `--conditions=solid`, which loads solid-js' server build, where memos never recompute, so a reactive test there passes without proving anything.
 
 When you change the projection, keep these green with `bun run test:ci app <files>`; the full suite is not needed.
+
+## Benchmark fixture contract
+
+- Keep `session-timeline-benchmark.fixture.ts` on the canonical server/session route and native V2 HTTP snapshots and `SessionEvent.*.Encoded` envelopes. Preserve the same text and call identities in snapshots and events; do not send legacy client events directly to the native stream.
+- Use `createPersistentEventStream` for streaming scenarios. A finite `route.fulfill` response sends EOF, causes another `server.connected`, and triggers HTTP resync that can overwrite streamed state. Keep one connection per page, register page-owned teardown, and await `close()` before asserting `assertSingleConnection()`.
+- Advance fixture HTTP state only in `onDeliver`, never in `enqueue`. Keep both consumers coherent: text Started/Delta in the timeline benchmark, and tool Input.Started/Called/Success in the research benchmark. Tool snapshots must retain pending/running/completed state, timestamps and provider fields from delivered events.
+- Preserve the workload when repairing transport: history, event count/batch, retained research payload, and heavy diff metadata in both `metadata` and `structured`. A smaller input is not a comparable fixture repair.
+- Fence every flush on closed state, including `releaseAll()`. Keep the real HTTP unit case that establishes a connection, starts `close()`, calls `releaseAll()` before awaiting close, and verifies no delivery or queue removal after cancellation.
+
+Qualify both publishing consumers through the two-suite CI command in `packages/app-shell/e2e/performance/README.md`, plus the focused transport unit test when that helper changes. Preserve existing completion assertions and raw metrics. A setup failure before metrics is not a performance baseline; compare runtime revisions only with the same repaired fixture and workload.
