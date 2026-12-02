@@ -79,7 +79,8 @@ export function tools(input: {
               if (!next || visited.has(next) || visited.size >= limits.ancestors)
                 return yield* failure("run is outside the bounded parent Session tree")
               visited.add(next)
-              const found = yield* SessionDiagnostics.locate(next, scope)
+              const found: Effect.Success<ReturnType<typeof SessionDiagnostics.locate>> =
+                yield* SessionDiagnostics.locate(next, scope)
               if (!found) return yield* failure("run is unavailable in this Location")
               next = found.parentID
             }

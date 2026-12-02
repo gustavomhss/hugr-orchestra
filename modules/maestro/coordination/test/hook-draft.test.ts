@@ -179,7 +179,7 @@ test("drafting creates an editable native hook without publishing, installing or
       expect(draft.meta.relay).toEqual({ schema: 1, kind: "hook", diagnostics: [] })
       expect((yield* store.get(original.id)).name).toBe("Existing draft")
       expect(yield* store.versions(draft.id)).toEqual([])
-      expect((yield* AuthoringHook.compile(draft)).nodes).toEqual(draft.nodes)
+      expect(draft.nodes).toEqual((yield* AuthoringHook.compile(draft)).nodes)
       expect(yield* exists(sentinel)).toBe(false)
       expect(yield* exists(relay.paths.hooks)).toBe(false)
       expect(yield* exists(relay.paths.key)).toBe(false)
