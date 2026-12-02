@@ -1,0 +1,59 @@
+{
+  "schema": "sol-native-credential-refresh-derivation-r14",
+  "originalPath": "qualified/credential-native-v10.ts",
+  "originalSHA256": "2076457e7f6b2db73e98c93db32116777a5204d70ef3accd3447f773579390ad",
+  "derivedPath": "native_refresh_r14.ts",
+  "derivedSHA256": "01be74ec35bda818e94a81c2924f0b25dce0d5a08ef30dea5f819e87b9ae16bc",
+  "exactReplacements": [
+    {
+      "old": "const OUT = ROOT + \"/operator/credential-rehydration-v10\"",
+      "replacement": "const OUT = ROOT + \"/operator/credential-refresh-r14\""
+    },
+    {
+      "old": "const tag = \"SOL_CREDENTIAL_READBACK_V10=\"",
+      "replacement": "const tag = \"SOL_CREDENTIAL_REFRESH_R14=\""
+    },
+    {
+      "old": "  const rawBefore = sealedRows()\n",
+      "replacement": "  const rawBefore = sealedRows()\n  need(typeof input.beforeCiphertextSHA256 === \"string\" && /^[a-f0-9]{64}$/.test(input.beforeCiphertextSHA256))\n  need(hash(rawBefore.find((row) => row.id === ID)!.value) === input.beforeCiphertextSHA256)\n"
+    },
+    {
+      "old": "      if (input.mode === \"verify\" && row.id === ID) continue",
+      "replacement": "      if (row.id === ID) continue"
+    },
+    {
+      "old": "    if (input.mode !== \"verify\") {\n      // The real stored identity exists, but \"{}\" is intentionally not a Key.\n      need(before === undefined)\n    } else {\n      need(before && before.id === ID && before.integrationID === \"xai\" && before.label === LABEL\n        && before.value.type === \"key\" && before.value.key === input.key)\n    }",
+      "replacement": "    need(before && before.id === ID && before.integrationID === \"xai\" && before.label === LABEL\n      && before.value.type === \"key\" && typeof before.value.key === \"string\" && before.value.key.length > 0)\n    const { key: _oldPrivate, ...beforeMetadata } = before.value\n    need(stable(beforeMetadata) === stable(input.keyMetadata) && hash(stable(beforeMetadata)) === META_SHA)\n    if (input.mode === \"verify\") need(before.value.key === input.key)\n    if (input.mode === \"apply\") need(before.value.key !== input.key)"
+    },
+    {
+      "old": "schema: \"sol-native-credential-rehydration-attempt-v10\"",
+      "replacement": "schema: \"sol-native-credential-refresh-attempt-r14\""
+    },
+    {
+      "old": "        inspectionSHA256: input.inspectionSHA256, metadataSHA256: META_SHA,",
+      "replacement": "        inspectionSHA256: input.inspectionSHA256, metadataSHA256: META_SHA,\n        beforeCiphertextSHA256: input.beforeCiphertextSHA256,"
+    },
+    {
+      "old": "    if (input.mode === \"inspect\") need(after === undefined)\n    else {\n      need(after && after.id === ID && after.integrationID === \"xai\" && after.label === LABEL\n        && after.value.type === \"key\" && after.value.key === input.key)\n      const { key: _private, ...metadata } = after.value\n      need(stable(metadata) === stable(input.keyMetadata) && hash(stable(metadata)) === META_SHA)\n    }",
+      "replacement": "    need(after && after.id === ID && after.integrationID === \"xai\" && after.label === LABEL\n      && after.value.type === \"key\")\n    if (input.mode === \"inspect\") need(after.value.key === before.value.key)\n    else need(after.value.key === input.key)\n    const { key: _private, ...metadata } = after.value\n    need(stable(metadata) === stable(input.keyMetadata) && hash(stable(metadata)) === META_SHA)"
+    },
+    {
+      "old": "schema: \"sol-native-credential-rehydration-api-v10\"",
+      "replacement": "schema: \"sol-native-credential-refresh-api-r14\""
+    },
+    {
+      "old": "      targetBeforeUndecodablePlaceholder: input.mode !== \"verify\",\n      targetAfterUndecodablePlaceholder: input.mode === \"inspect\",\n      sealedPlaceholdersVerifiedBeforeUpdate: input.mode !== \"verify\",",
+      "replacement": "      targetBeforeDecodedKey: true, targetAfterDecodedKey: true,"
+    },
+    {
+      "old": "      sourceMetadataReconstituted: input.mode !== \"inspect\",\n",
+      "replacement": ""
+    },
+    {
+      "old": "/** Same-ID rehydration through the exported Credential API.\n * The outer Python gate requires observed post-runtime sealing first. It hashes\n * all tables/other rows before and after; this module never normalizes plaintext.\n * Secrets enter only through stdin, and only sanitized tagged output is returned.\n */",
+      "replacement": "/** Same-ID refresh through the unchanged exported Credential.Service.update call.\n * A new qualified outer gate requires current idle authority and nine sealed rows.\n * Eight rows remain encrypted \"{}\"; the target must already be a decoded Key.\n * Secrets enter only through stdin; only sanitized tagged metadata is returned.\n */"
+    }
+  ],
+  "unchangedUpdateStatement": "yield* credentials.update(id, { value })",
+  "nativeUpdateCallCount": 1
+}
