@@ -24,8 +24,7 @@ async function capture(page: Page, name: string) {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
 }
 
-async function expectCardBesideDetails(page: Page, id: string) {
-  await expect(tile(page, id)).toHaveAttribute("aria-pressed", "true")
+async function expectCardInCanvas(page: Page, id: string) {
   // Chromium can report 0.99999976 for a fully contained transformed card. Measure clipping in pixels instead.
   await expect
     .poll(async () => {
@@ -39,6 +38,11 @@ async function expectCardBesideDetails(page: Page, id: string) {
       )
     })
     .toBeGreaterThanOrEqual(-0.5)
+}
+
+async function expectCardBesideDetails(page: Page, id: string) {
+  await expect(tile(page, id)).toHaveAttribute("aria-pressed", "true")
+  await expectCardInCanvas(page, id)
   await expect
     .poll(async () => {
       const [card, panel] = await Promise.all([tile(page, id).boundingBox(), details(page).boundingBox()])
@@ -90,7 +94,7 @@ for (const scheme of ["dark", "light"] as const) {
           .getByRole("group", { name: "View", exact: true })
           .getByRole("button", { name: "Canvas", exact: true }),
       ).toHaveAttribute("aria-pressed", "true")
-      await expect(tile(page, "relay-start")).toBeInViewport({ ratio: 1 })
+      await expectCardInCanvas(page, "relay-start")
       // A readable initial card is a product requirement; Fit remains a separate overview action.
       await expect.poll(async () => (await tile(page, "relay-start").boundingBox())!.width).toBeGreaterThan(160)
       await expect
@@ -119,7 +123,7 @@ for (const scheme of ["dark", "light"] as const) {
       await expect(tile(page, "relay-start")).toHaveAttribute("aria-pressed", "true")
       await page.keyboard.press("ArrowRight")
       await expect(tile(page, "bind.bind_scope")).toBeFocused()
-      await expect(tile(page, "bind.bind_scope")).toBeInViewport({ ratio: 1 })
+      await expectCardInCanvas(page, "bind.bind_scope")
       await page.keyboard.press("Enter")
       await expect(details(page).getByRole("textbox", { name: "Instructions", exact: true })).toBeEditable()
       await expect
@@ -205,7 +209,7 @@ test("relay design: dragging a projected card saves only its logical position an
     position: [number, number]
   }[]
   await page.goto("/orchestra/workflows/relay-wp-execute", { waitUntil: "domcontentloaded" })
-  await expect(tile(page, "relay-start")).toBeInViewport({ ratio: 1 })
+  await expectCardInCanvas(page, "relay-start")
   await expect(editor(page).locator('.wf-head [data-save="saved"]')).toHaveText("Saved")
   expect(state.writes).toEqual([])
   const start = (await tile(page, "relay-start").boundingBox())!
@@ -240,7 +244,7 @@ test("relay design: dragging a projected card saves only its logical position an
   const saved = await relative()
   const writes = state.writes.length
   await page.reload({ waitUntil: "domcontentloaded" })
-  await expect(tile(page, "relay-start")).toBeInViewport({ ratio: 1 })
+  await expectCardInCanvas(page, "relay-start")
   await expect(editor(page).locator('.wf-head [data-save="saved"]')).toHaveText("Saved")
   await expect
     .poll(async () => {
