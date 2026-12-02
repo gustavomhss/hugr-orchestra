@@ -2403,7 +2403,7 @@ html[data-orchestra-palette="gruvbox"][data-color-scheme] body[data-new-layout] 
 [data-orchestra-palette="gruvbox"] .agents-dialog-kicker {
   color: var(--mx-blue);
 }
-[data-orchestra-palette="gruvbox"] .agents-dialog .agents-close {
+[data-orchestra-palette="gruvbox"] .agents-dialog .mx-dialog-head > .mx-link.agents-close {
   border: 1px solid var(--mx-line);
   background: var(--agent-surface);
 }

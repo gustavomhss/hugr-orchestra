@@ -9,6 +9,7 @@
 }
 .agents-dialog form {
   display: flex;
+  min-inline-size: 0;
   min-block-size: 0;
   max-block-size: min(860px, calc(100dvh - 48px));
   flex-direction: column;
@@ -55,7 +56,7 @@
 .agents-avatars {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-  gap: 6px;
+  gap: 8px;
   max-block-size: 288px;
   overflow-y: auto;
 }
@@ -69,7 +70,10 @@
 .agents-avatar-pick input {
   position: absolute;
   inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
   margin: 0;
+  padding: 0;
   opacity: 0;
   cursor: pointer;
 }
@@ -106,11 +110,6 @@
   .agents-dialog .mx-fields {
     grid-template-columns: minmax(0, 1fr);
   }
-  .agents-dialog .mx-dialog-head,
-  .agents-dialog .mx-dialog-body,
-  .agents-dialog .mx-dialog-foot {
-    padding-inline: 12px;
-  }
   .agents-dialog .mx-row {
     flex-direction: column;
     align-items: stretch;
@@ -132,9 +131,17 @@
   box-shadow: var(--mx-shadow);
 }
 .agents-dialog .mx-dialog-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 0;
   align-items: flex-start;
+  flex: none;
   padding: 24px 26px 20px;
   border-block-end: 1px solid var(--mx-line);
+}
+.agents-dialog .mx-dialog-head > div {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .agents-dialog .mx-dialog-head h2 {
   margin: 5px 0 0;
@@ -142,20 +149,23 @@
   letter-spacing: -0.025em;
 }
 .agents-dialog .mx-dialog-head p {
+  grid-column: 1 / -1;
   max-inline-size: 48ch;
   margin-block-start: 8px;
   font-size: var(--orchestra-font-size-xs);
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 .agents-dialog-kicker {
   color: var(--mx-blue);
   font: 500 var(--orchestra-font-size-2xs) var(--mx-sans);
 }
-.agents-dialog .agents-close {
+.agents-dialog .mx-dialog-head > .mx-link.agents-close {
   display: grid;
   place-items: center;
   inline-size: 32px;
   block-size: 32px;
+  margin: 0;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
   background: var(--agent-surface);
@@ -211,12 +221,19 @@
   font-weight: 500;
 }
 .agents-dialog .mx-dialog-foot {
+  flex: none;
+  flex-wrap: wrap;
   padding: 16px 26px;
   border-block-start: 1px solid var(--mx-line);
   background: var(--agent-surface);
 }
 .agents-dialog .mx-dialog-foot .mx-btn.primary {
   min-inline-size: 110px;
+}
+.agents-dialog .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .agents-avatar-library {
   border: 1px solid var(--mx-line);
@@ -233,6 +250,7 @@
   font: 500 var(--orchestra-font-size-xs) var(--mx-sans);
   cursor: pointer;
   list-style: none;
+  overflow-wrap: anywhere;
 }
 .agents-avatar-library > summary::-webkit-details-marker {
   display: none;
@@ -272,14 +290,76 @@
   inline-size: 64px;
   block-size: 64px;
 }
-.agents-avatars {
-  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
-  gap: 8px;
-}
 @container (max-width: 440px) {
   .agents-dialog .mx-dialog-head,
   .agents-dialog .mx-dialog-body,
   .agents-dialog .mx-dialog-foot {
     padding-inline: 18px;
+  }
+}
+/* A compact dialog scrolls as one surface: a wrapped title cannot consume the form's usable height. */
+@container (max-width: 320px) {
+  .agents-dialog form {
+    overflow-y: auto;
+    scroll-padding-block-end: 144px;
+  }
+  .agents-dialog .mx-dialog-body {
+    flex: none;
+    overflow: visible;
+  }
+  .agents-dialog .mx-dialog-foot {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .agents-dialog .mx-dialog-foot .mx-btn,
+  .agents-dialog .mx-dialog-foot .mx-btn.primary {
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+}
+@container (max-width: 280px) {
+  .agents-dialog .mx-dialog-head,
+  .agents-dialog .mx-dialog-body,
+  .agents-dialog .mx-dialog-foot {
+    padding: 16px 12px;
+  }
+  .agents-dialog .mx-dialog-head {
+    column-gap: 8px;
+  }
+  .agents-dialog .mx-dialog-head > div {
+    display: contents;
+  }
+  .agents-dialog .agents-dialog-kicker {
+    grid-column: 1;
+    align-self: center;
+    overflow-wrap: anywhere;
+  }
+  .agents-dialog .mx-dialog-head h2 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow-wrap: anywhere;
+  }
+  .agents-dialog .mx-dialog-head > .agents-close {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .agents-dialog .mx-dialog-head p {
+    grid-row: 3;
+  }
+  .agents-dialog .mx-row {
+    padding-inline: 8px;
+  }
+  .agents-dialog .agents-avatar-library > summary {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  .agents-dialog .agents-avatar-library .agents-avatar {
+    padding: 8px;
+  }
+  .agents-dialog .agents-avatar-library .agents-avatars {
+    padding: 0;
   }
 }

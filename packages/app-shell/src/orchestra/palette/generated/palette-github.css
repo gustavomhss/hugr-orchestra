@@ -2416,7 +2416,7 @@ html[data-orchestra-palette="github"][data-color-scheme] body[data-new-layout] [
 [data-orchestra-palette="github"] .agents-dialog-kicker {
   color: var(--mx-blue);
 }
-[data-orchestra-palette="github"] .agents-dialog .agents-close {
+[data-orchestra-palette="github"] .agents-dialog .mx-dialog-head > .mx-link.agents-close {
   border: 1px solid var(--mx-line);
   background: var(--agent-surface);
 }

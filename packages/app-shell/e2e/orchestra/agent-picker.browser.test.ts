@@ -220,7 +220,9 @@ test("shared dialog Escape restores openers across push, removal and show replac
 })
 
 for (const width of [390, 195]) {
-  test(`agent editor stacks at ${width}px effective CSS viewport without horizontal overflow`, async ({ page }) => {
+  test(`agent editor stacks at ${width}px effective CSS viewport without horizontal overflow`, async ({
+    page,
+  }, info) => {
     await page.setViewportSize({ width, height: 844 })
     await page.goto("/e2e/orchestra/agent-picker.fixture.html?auto=0&dir=rtl")
     await page.getByTestId("open-agent").click()
@@ -236,6 +238,10 @@ for (const width of [390, 195]) {
           .map((field) => ({ name: field.getAttribute("name"), width: field.getBoundingClientRect().width })),
       })),
     ).toEqual({ overflow: false, pageOverflow: false, columns: 1, narrow: [] })
+    await info.attach(`agent-editor-${width}px-rtl`, {
+      body: await page.screenshot(),
+      contentType: "image/png",
+    })
   })
 }
 
@@ -281,6 +287,10 @@ test("native Chromium 200 percent zoom retains a usable 390px agent editor", asy
       })),
     ).toEqual({ overflow: false, pageOverflow: false, columns: 1 })
     await dialog.getByLabel("Description").fill("Edited at 200%")
+    await info.attach("agent-editor-native-200-percent", {
+      body: await page.screenshot(),
+      contentType: "image/png",
+    })
     await dialog.getByRole("button", { name: "Save", exact: true }).click()
     await expect(dialog).toHaveCount(0)
   } finally {

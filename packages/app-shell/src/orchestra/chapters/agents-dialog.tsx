@@ -190,11 +190,6 @@ export function AgentDialog(props: {
           <div>
             <span class="agents-dialog-kicker">{language.t("orchestra.agents.directory")}</span>
             <h2 id="agents-dialog-title">{title()}</h2>
-            <p>
-              {state.phase === "confirm"
-                ? language.t("orchestra.agents.removeDetail")
-                : language.t("orchestra.agents.dialog.subtitle")}
-            </p>
           </div>
           <button
             type="button"
@@ -207,6 +202,11 @@ export function AgentDialog(props: {
               <path d="m4 4 8 8m0-8-8 8" />
             </svg>
           </button>
+          <p>
+            {state.phase === "confirm"
+              ? language.t("orchestra.agents.removeDetail")
+              : language.t("orchestra.agents.dialog.subtitle")}
+          </p>
         </header>
         <div class="mx-dialog-body">
           <p class="mx-error" role="alert" hidden={!notice()}>
