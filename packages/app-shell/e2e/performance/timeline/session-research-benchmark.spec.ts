@@ -5,6 +5,7 @@ import {
   buildStreamDeltaEvents,
   setupTimelineBenchmark,
   textPartID,
+  type TimelineBenchmarkEvent,
 } from "./session-timeline-benchmark.fixture"
 import { startTimelineProfile } from "./session-timeline-profile"
 import {
@@ -93,20 +94,34 @@ benchmark("performance: common streaming then retained research result", async (
     sessionID: "ses_timeline_state_regression",
     assistantMessageID: "msg_assistant_regression",
     callID: task.id,
+    timestamp: 1700000002001 + deltaCount,
   }
+  const location = { directory: "C:/Orchestra/TimelineStateRegression" }
   const publication = [
-    { type: "session.tool.input.started", properties: { ...call, name: task.tool } },
-    { type: "session.tool.called", properties: { ...call, input: task.state.input, executed: false } },
     {
-      type: "session.tool.success",
-      properties: {
+      id: "evt_research_benchmark_input_started",
+      location,
+      type: "session.next.tool.input.started",
+      data: { ...call, name: task.tool },
+    },
+    {
+      id: "evt_research_benchmark_called",
+      location,
+      type: "session.next.tool.called",
+      data: { ...call, tool: task.tool, input: task.state.input, provider: { executed: false } },
+    },
+    {
+      id: "evt_research_benchmark_success",
+      location,
+      type: "session.next.tool.success",
+      data: {
         ...call,
         content: [{ type: "text", text: task.state.output }],
-        metadata: task.state.metadata,
-        executed: false,
+        structured: task.state.metadata,
+        provider: { executed: false },
       },
     },
-  ].map((payload) => ({ directory: "C:/Orchestra/TimelineStateRegression", payload }))
+  ] satisfies TimelineBenchmarkEvent[]
   const requests = await mockResearchArtifacts(page, [document])
   const publicationStarted = performance.now()
   fixture.transport.enqueue(publication)
@@ -152,6 +167,8 @@ benchmark("performance: common streaming then retained research result", async (
       historyTurns,
       deltaCount,
       eventBatch,
+      eventTransport: "persistent-sse",
+      eventBatchIntervalMs: fixture.transport.batchIntervalMs,
       cpuThrottle,
       profileCPU,
       profileVisual,

@@ -20,19 +20,36 @@ alignment, keyboard and focus checks, and asserts that no DebugBar direction
 control ships. Neither changing only `html.dir` nor adding a debug button to a
 production bundle substitutes for those proofs.
 
-Sixteen `@source-fixture` cases in `governance-lifetime.spec.ts`,
-`theme-first-paint.spec.ts` and `startup-branding.spec.ts` import unbundled
-fixture or renderer modules through Vite. Run them on the development server;
-they do not exist in production assets. All nineteen development/source cases
-remain in the default CI runner:
+Twelve `@source-fixture` cases in `theme-first-paint.spec.ts` and
+`startup-branding.spec.ts` import unbundled fixture or renderer modules through
+Vite. Run them on the development server; they do not exist in production assets.
+All fifteen development/source cases remain in the default CI runner:
 
 ```sh
 PLAYWRIGHT_PORT=5031 bunx playwright test --grep '@development-only|@source-fixture'
 ```
 
-The native-frame spec starts its own isolated real-component server and also
-runs alongside production verification. Passing it is not packaged Electron or OS hit-zone proof.
-Recorded screenshots and benchmark receipts must name their tested source/bundle.
+The native-frame spec and `governance-lifetime.spec.ts` start isolated component
+servers on loopback with an OS-assigned port and run alongside production
+verification. Governance keeps the real `DialogProvider`, dialog components and
+CSS: its four lifetime scenarios run in both motion preferences, check HTTP and
+renderer errors, and retain their assertions about stale owners, hidden roots,
+stacked overlays and Escape. The `@component-fixture` tag identifies these eight
+source-component executions; they do not exercise the app's production bundle.
+The server and temporary Vite cache are cleaned up even when a case fails, and
+the fixture entry is never added to the production build.
+
+The supported focused Linux request is:
+
+```sh
+bun run test:ci app e2e/orchestra/governance-lifetime.spec.ts \
+  --runner playwright --config e2e/playwright.production.config.ts --os linux
+```
+
+This uses the existing validated Playwright transport. A successful run qualifies
+the real source components under Chromium, not the app bundle, packaged Electron
+or OS hit zones. Recorded screenshots and benchmark receipts must name their
+tested source/bundle.
 
 ## Visual acceptance pack
 
