@@ -52,9 +52,14 @@ export function projectExplorerRelations(
       omitted: 0,
     }
   const candidates = [...visible].sort((a, b) => b.id.length - a.id.length || a.id.localeCompare(b.id))
+  const projected = new Map<string, string | undefined>()
   const project = (id: string) => {
     if (id === scope) return scope
-    return candidates.find((node) => explorerWithin(id, node.id))?.id
+    if (projected.has(id)) return projected.get(id)
+    const result = candidates.find((node) => explorerWithin(id, node.id))?.id
+    // Many native edges share endpoints; misses belong to this projection too.
+    projected.set(id, result)
+    return result
   }
   const grouped = new Map<string, Omit<ExplorerRelation, "links"> & { links: ExplorerNativeRelation[] }>()
   const unique = new Set<string>()
@@ -163,3 +168,4 @@ export function nextExplorerNode(
     })
     .sort((a, b) => a.score - b.score || a.id.localeCompare(b.id))[0]?.id
 }
+

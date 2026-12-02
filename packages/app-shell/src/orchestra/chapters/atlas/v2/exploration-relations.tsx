@@ -229,16 +229,19 @@ export function ExplorerObjectRelations(props: {
     selectedId()
     setView({ page: 0, open: false })
   })
-  const adjacent = createMemo(() =>
-    (props.nativeEdges ?? []).flatMap((edge) => {
-      if (edge.relation !== "depends-on") return []
-      const fromInside = explorerWithin(edge.from, props.node.id)
-      const toInside = explorerWithin(edge.to, props.node.id)
-      if (fromInside === toInside) return []
-      const other = fromInside ? edge.to : edge.from
-      return [{ edge, other, direction: fromInside ? "dependencies" : "consumers" }]
-    }),
-  )
+  const adjacent = createMemo(() => {
+    const id = selectedId()
+    return (props.nativeEdges ?? [])
+      .filter(
+        (edge) =>
+          edge.relation === "depends-on" && explorerWithin(edge.from, id) !== explorerWithin(edge.to, id),
+      )
+      .map((edge) => {
+        const fromInside = explorerWithin(edge.from, id)
+        const other = fromInside ? edge.to : edge.from
+        return { edge, other, direction: fromInside ? "dependencies" : "consumers" }
+      })
+  })
   const page = createMemo(() => explorerPage(adjacent(), view.page, 6))
   return (
     <section class="atv-inspector-section atv-object-relations">
@@ -319,3 +322,4 @@ export function ExplorerPagination(props: {
     </nav>
   )
 }
+

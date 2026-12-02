@@ -75,6 +75,11 @@ type AtlasWorkspaceContentProps = AtlasViewProps & {
 export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
   const atlas = useAtlas()
   const language = useLanguage()
+  const selectedId = createMemo(() => (props.panel() ? undefined : (props.context().selectedId ?? "")))
+  const selection = createMemo(() => {
+    const id = selectedId()
+    return id === undefined ? undefined : props.current().detail(id)
+  })
   function bindPerspectives(nav: HTMLElement) {
     const reveal = () => {
       const selected = nav.querySelector<HTMLElement>(`[data-atlas-perspective="${props.surface()}"]`)
@@ -338,7 +343,7 @@ export function AtlasWorkspaceContent(props: AtlasWorkspaceContentProps) {
                     : "standard"
               }
               onChangeDetailLevel={(level) => atlas.setQuery({ mapDetail: level }, true)}
-              selection={props.panel() ? undefined : props.current().detail(props.context().selectedId ?? "")}
+              selection={selection()}
               loading={atlas.controller.state.loading}
               error={atlas.controller.state.error}
               preparationTarget={props.current().nodes.get(props.context().preparationTarget)}
@@ -376,3 +381,4 @@ function RetainedWorkspace(props: ParentProps<{ active: boolean }>) {
   const mounted = createMemo<boolean>((previous) => previous || props.active, false)
   return <Show when={mounted()}>{props.children}</Show>
 }
+

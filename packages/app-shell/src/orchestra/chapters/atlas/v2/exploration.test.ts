@@ -91,6 +91,53 @@ describe("Atlas exploration native relation projection", () => {
     expect(new Set(result.relations.map((relation) => relation.id)).size).toBe(2)
   })
 
+  test("shared endpoints keep the most specific visible ancestor and count each missing link", () => {
+    const native = Object.freeze([
+      edge("consumers/start.ts", "modules/core/api/a.ts"),
+      edge("consumers/start.ts", "modules/core/api/b.ts"),
+      edge("modules/core/api/a.ts", "consumers/start.ts"),
+      edge("modules/core/api/a.ts", "modules/core/api/b.ts"),
+      edge("missing/shared.ts", "modules/core/api/a.ts"),
+      edge("missing/shared.ts", "modules/core/api/b.ts"),
+      edge("modules/core/api-extra/a.ts", "modules/core/api/a.ts"),
+    ])
+    const result = projectExplorerRelations(
+      ".",
+      [node("modules/core"), node("consumers"), node("modules/core/api")],
+      [],
+      native,
+    )
+    expect(result.relations).toHaveLength(3)
+    const incoming = result.relations.find((relation) => relation.from === "consumers")!
+    expect(incoming.to).toBe("modules/core/api")
+    expect(incoming.links).toEqual(native.slice(0, 2))
+    expect(incoming.links[0]).toBe(native[0])
+    expect(incoming.links[1]).toBe(native[1])
+    expect(result.relations.find((relation) => relation.from === "modules/core/api")?.links).toEqual([native[2]])
+    expect(result.relations.find((relation) => relation.from === "modules/core")?.links).toEqual([native[6]])
+    expect(result.collapsed).toBe(1)
+    expect(result.omitted).toBe(2)
+  })
+
+  test("endpoint projection follows each invocation's visible ancestors and active scope", () => {
+    const native = Object.freeze([
+      edge("source/a.ts", "target/deep/b.ts"),
+      edge("source/a.ts", "target/deep/c.ts"),
+    ])
+    const first = projectExplorerRelations(".", [node("source"), node("target")], [], native)
+    const absent = projectExplorerRelations(".", [node("source")], [], native)
+    const deeper = projectExplorerRelations(".", [node("source"), node("target/deep")], [], native)
+    const selectedScope = projectExplorerRelations("target/deep/b.ts", [node("source")], [], native)
+    const restored = projectExplorerRelations(".", [node("source"), node("target")], [], native)
+
+    expect(first.relations).toMatchObject([{ from: "source", to: "target", links: native }])
+    expect(absent).toEqual({ relations: [], collapsed: 0, omitted: 2 })
+    expect(deeper.relations).toMatchObject([{ from: "source", to: "target/deep", links: native }])
+    expect(selectedScope.relations).toMatchObject([{ from: "source", to: "target/deep/b.ts", links: [native[0]] }])
+    expect(selectedScope.omitted).toBe(0)
+    expect(restored).toEqual(first)
+  })
+
   test("containment is separate from code dependencies and only direct membership is projected", () => {
     const result = projectExplorerRelations(
       "modules",
@@ -224,3 +271,4 @@ describe("Atlas bounded presentation and keyboard movement", () => {
     expect(nextExplorerNode(points, "missing", "ArrowDown")).toBeUndefined()
   })
 })
+
