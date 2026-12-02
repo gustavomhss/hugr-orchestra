@@ -66,7 +66,9 @@ test("Monitor keeps a separate filter for each tab and tab navigation only reads
       new KeyboardEvent("keydown", { key: "Home", bubbles: true, cancelable: true }),
     )
     expect(filter().value).toBe("tree filter")
-    app.host.querySelector<HTMLButtonElement>(".mx-toolbar button")!.click()
+    const clearFilter = [...app.host.querySelectorAll("button")].find((button) => text(button) === "Clear filter")
+    expect(clearFilter).toBeDefined()
+    clearFilter!.click()
     expect(filter().value).toBe("")
     expect(document.activeElement).toBe(filter())
 
