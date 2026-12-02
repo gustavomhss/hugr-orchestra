@@ -30,6 +30,7 @@
     "../../../apps/desktop/src/main/omni-process.ts",
     "../../../apps/desktop/src/main/live-overlay-state.ts",
     "../../core/src/flag/flag.ts",
+    "../../server/src/atlas-snapshot-response.ts",
     "../playwright.config.ts",
     "./playwright.production.config.ts",
     "./orchestra/**/*.ts",
