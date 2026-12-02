@@ -3,6 +3,10 @@ name: omni-desktop-smoke
 on:
   workflow_dispatch:
     inputs:
+      startup_ui_only:
+        description: Verify the Desktop entry with held initialization in Chromium only
+        type: boolean
+        default: false
       source_sha:
         description: Exact source commit for the Mac demonstration
         required: true
@@ -38,6 +42,7 @@ permissions:
 
 jobs:
   mac-preview:
+    if: ${{ !inputs.startup_ui_only }}
     name: Package current dev for Mac Intel
     runs-on: macos-15-intel
     timeout-minutes: 35
@@ -595,3 +600,21 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+
+  startup-ui:
+    if: inputs.startup_ui_only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ inputs.source_sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+      - name: Verify startup feedback while initialization is held
+        working-directory: packages/app-shell
+        run: |
+          bunx playwright install --with-deps chromium
+          bunx playwright test e2e/orchestra/startup-branding.spec.ts --retries=0
