@@ -1,0 +1,71 @@
+name: SOL V11 transport restoration r13 qualification
+on:
+  push:
+    branches: [sol-v11-operators]
+    paths:
+      - script/sol-v11-transport-restore-r13/**
+      - .github/workflows/sol-v11-transport-restore-r13.yml
+permissions:
+  contents: read
+concurrency:
+  group: sol-v11-transport-restore-r13-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify the frozen source roster and test contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p r13-restore-evidence
+          python3 - <<'PY' | tee r13-restore-evidence/source-roster.log
+          import ast, hashlib, json, os
+          from pathlib import Path
+          root = Path("script/sol-v11-transport-restore-r13")
+          raw = (root / "source-manifest.json").read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == "83927557edbc495c87ee73438b43a2577d15356133d648691a9be7d67662bdf5"
+          manifest = json.loads(raw)
+          assert manifest["schema"] == "sol-v11-transport-restore-source-r13"
+          for entry in manifest["files"]:
+              name = entry["file"]
+              assert not Path(name).is_absolute() and ".." not in Path(name).parts
+              content = (root / name).read_bytes()
+              assert len(content) == entry["bytes"]
+              assert hashlib.sha256(content).hexdigest() == entry["sha256"]
+          tree = ast.parse((root / "test_restore_r13.py").read_text())
+          tests = [node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef) and node.name.startswith("test_")]
+          assert len(tests) == manifest["expectedTestCount"] == 31
+          cold = Path("script/sol-v11-credentials-r13")
+          cold_raw = (cold / "source-manifest.json").read_bytes()
+          assert hashlib.sha256(cold_raw).hexdigest() == "c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523"
+          for entry in json.loads(cold_raw)["files"]:
+              content = (cold / entry["path"]).read_bytes()
+              assert len(content) == entry["bytes"] and hashlib.sha256(content).hexdigest() == entry["sha256"]
+          result = {"schema": "sol-r13-restoration-source-qualification", "sourceManifestSHA256": hashlib.sha256(raw).hexdigest(),
+                    "sourceCommit": os.environ["GITHUB_SHA"], "runID": int(os.environ["GITHUB_RUN_ID"]),
+                    "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]), "sourceMembers": len(manifest["files"]),
+                    "expectedSyntheticTests": len(tests), "nativeInputsCreated": False, "nativeVerdictCreated": False}
+          Path("r13-restore-evidence/source-roster.json").write_text(json.dumps(result, indent=2) + "\n")
+          print(json.dumps(result))
+          print("PASS frozen restore sources and COLD dependency")
+          PY
+      - name: Run 31 synthetic restoration and composition tests on Linux
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s script/sol-v11-transport-restore-r13 -p 'test_restore_r13.py' -v 2>&1 | tee r13-restore-evidence/tests.log
+      - name: Retain the actual qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-v11-transport-restore-r13-${{ github.run_id }}-${{ github.run_attempt }}
+          path: r13-restore-evidence/
+          retention-days: 30
+          if-no-files-found: error

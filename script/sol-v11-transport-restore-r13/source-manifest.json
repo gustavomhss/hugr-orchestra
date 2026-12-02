@@ -1,0 +1,84 @@
+{
+  "schema": "sol-v11-transport-restore-source-r13",
+  "revision": 1,
+  "qualificationScope": "Synthetic Actions Linux qualification of new-host restoration, source-only workflow rendering, complete native baseline and frozen COLD composition",
+  "expectedTestCount": 31,
+  "sourceHost": {
+    "runID": 46870857460,
+    "jobID": 143434617692,
+    "attempt": 2
+  },
+  "historicalDeltaHost": {
+    "runID": 46811122274,
+    "jobID": 143221740085,
+    "attempt": 1
+  },
+  "runtimeRevision": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "sourceDatabaseInventorySHA256": "85bf47eecb22e7f1e20640c2f692f706e48cc47ff9a7dffda4b0407d7b25f2f9",
+  "sourceNativeBoundaryFactsSHA256": "f353bf51c402460762a1349b2cc1ac19266b6335ad6f01ae9005c55ca29c25b5",
+  "materializationManifestSHA256": "29b54a56cdc6fc99cc836b31a333a11b494c0e0391aa69707f4baddd849ca6c6",
+  "materializerSourceManifestSHA256": "810376d65de43551cd53b766d513eb0e311674f6c0499d1d1bf3e118b2a5c888",
+  "dependencies": [
+    {
+      "directory": "script/sol-v11-credentials-r13",
+      "manifest": "source-manifest.json",
+      "sha256": "c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523",
+      "qualifiedSourceCommit": "8a459107b6e7577b6bbcdd9451129c64d7badd8c",
+      "purpose": "Frozen COLD gate and cross-package synthetic fixture oracle"
+    }
+  ],
+  "executionHostAssigned": false,
+  "nativeInputsCreated": false,
+  "nativeVerdictCreated": false,
+  "nativeReviewTerminal": false,
+  "privatePayloadsIncluded": false,
+  "hostWorkflowDispatched": false,
+  "qualificationReceipt": false,
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 11384,
+      "sha256": "150a41f576d5cf6c53936d59b89b3e7601ae74ac8f45a21b3ce18298f1771aed"
+    },
+    {
+      "file": "driver_r13.py",
+      "bytes": 23007,
+      "sha256": "9afb9b8dd4e45fd17d307fb617f399ab84ce09073c7f8166077b4de47e42fe82"
+    },
+    {
+      "file": "host_workflow_r13.template.yml",
+      "bytes": 34074,
+      "sha256": "9d0308059530c97a05ad4fa7a60e1fd9115fa23804d8a38d4290b785d9b1cd52"
+    },
+    {
+      "file": "prepare_binding_r13.py",
+      "bytes": 11664,
+      "sha256": "a0729d147f727bad7c8b31e7229cbeade4be71f9179b0f2191a9157ac01a7235"
+    },
+    {
+      "file": "qualified/sol-native-rehost-v10-qualified.py",
+      "bytes": 28937,
+      "sha256": "2935e9a7fb2c4cbfa6c446c133a08c0ef2b57b69e4a553074d5f3a34cf566823"
+    },
+    {
+      "file": "qualified/sol-native-transport-recovery-r11.py",
+      "bytes": 58140,
+      "sha256": "2e931071b34bb85145d1fb193827816906be5b0cb0ce0a574bab3713dabc1bd2"
+    },
+    {
+      "file": "render_host_workflow_r13.py",
+      "bytes": 2875,
+      "sha256": "b4d605090444922c75bed5ba68df3b9ca4e588e394dc3b24d6565681f8ea3971"
+    },
+    {
+      "file": "restore_helper_r13.py",
+      "bytes": 38625,
+      "sha256": "616d6c9988357b3d8752fd7d631cd9ae65cc279662cab15ab4820062859eb724"
+    },
+    {
+      "file": "test_restore_r13.py",
+      "bytes": 20231,
+      "sha256": "f275d9d07d5d2aaf1bfebc305217513d3c336818306e2f3f16939d666fb4018c"
+    }
+  ]
+}
