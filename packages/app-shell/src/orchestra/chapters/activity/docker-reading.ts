@@ -66,6 +66,7 @@ export function createDockerReading(input: {
         attemptAnchor,
         now,
         awaitingCache: false,
+        cache: { ...current.cache, failed: false },
       }))
     } catch (error) {
       if (pending.get(operation) !== flight) return

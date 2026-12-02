@@ -307,7 +307,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
           </button>
         </Show>
         <button type="button" class="mx-btn" disabled={state.busy} onClick={() => void refresh()}>
-          {language.t("orchestra.monitor.refresh")}
+          {language.t(state.failure ? "orchestra.monitor.retryTrees" : "orchestra.monitor.refresh")}
         </button>
       </div>
       <Show when={platform.platform === "desktop" && platform.os === "linux" && stopScope() && !queryAvailable()}>
@@ -320,9 +320,6 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
         <p class="activity-error" role="alert">
           {language.t("orchestra.monitor.processFailed")}
         </p>
-        <button type="button" class="mx-btn" disabled={state.busy} onClick={() => void refresh()}>
-          {language.t("orchestra.monitor.retryTrees")}
-        </button>
       </Show>
       <Show when={state.stopResult?.scope === stopScope() && state.stopResult}>
         {(result) => <p role="status">{language.t(result().uncertain ? "orchestra.monitor.stopUncertain" : "orchestra.monitor.stopConfirmed")}</p>}
@@ -332,7 +329,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
           <span>{language.t("orchestra.monitor.treeOverviewTitle")}</span>
           <Show when={state.snapshot} fallback={<strong>{language.t(state.busy
             ? "orchestra.monitor.loadingTrees"
-            : state.failure ? "orchestra.monitor.processFailed" : "orchestra.monitor.unread")}</strong>}>
+            : "orchestra.monitor.unread")}</strong>}>
             <strong>{language.t("orchestra.monitor.treeCount", { count: activeCount() })}</strong>
           </Show>
         </div>
@@ -369,24 +366,13 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
       </details>
       <Show
         when={state.snapshot}
-        fallback={state.busy ? (
-          <div class="mx-empty" role="status">
-            <strong>{language.t("orchestra.monitor.loadingTrees")}</strong>
-          </div>
-        ) : state.failure ? (
-          <div class="mx-empty" role="status">
-            <strong>{language.t("orchestra.monitor.processFailed")}</strong>
-          </div>
-        ) : (
-          <div class="mx-empty" role="status">
-            <strong>{language.t("orchestra.monitor.noObserved")}</strong>
-            <Show when={!props.query.trim() && props.onReadCache}>
-              <button type="button" class="mx-btn" onClick={props.onReadCache}>
-                {language.t("orchestra.monitor.measureCache")}
-              </button>
-            </Show>
-          </div>
-        )}
+        fallback={
+          <Show when={!state.busy && !state.failure}>
+            <div class="activity-panel-status" role="status">
+              {language.t("orchestra.monitor.processUnread")}
+            </div>
+          </Show>
+        }
       >
         <Show when={state.technical}>
           <p class="mx-note">{language.t("orchestra.monitor.processCount", { count: state.snapshot?.records.length ?? 0 })}</p>

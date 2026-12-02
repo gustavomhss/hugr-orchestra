@@ -422,23 +422,24 @@ test("Trees keeps inactive observations behind an explicit history toggle", asyn
 })
 
 test("Trees distinguishes first read and retry from available inactive history", async () => {
-  const app = mount("en")
+  const labels = cases[0]
+  const app = mount(labels.locale)
   try {
     const first = await app.call(0, "/api/activity")
-    expect(text(app.host)).toContain("Reading process trees…")
+    expect(text(app.host)).toContain(labels.loading)
     first.fail()
-    await until("tree read failure with retry", () => text(app.host).includes("Retry tree read"))
+    await until("tree read failure with retry", () => text(app.host).includes(labels.retry))
     expect(text(app.host)).toContain("The process snapshot could not be read.")
 
-    ;[...app.host.querySelectorAll("button")].find((button) => text(button) === "Retry tree read")!.click()
+    ;[...app.host.querySelectorAll("button")].find((button) => text(button) === labels.retry)!.click()
     const retry = await app.call(1, "/api/activity")
     const historical = { ...record, recordID: "historical", executable: "finished-command", state: "unknown" } as const
     retry.respond({ ...measured, records: [historical] })
-    await until("inactive history offer", () => text(app.host).includes("Show recent trees"))
+    await until("inactive history offer", () => text(app.host).includes(labels.recent))
     expect(text(app.host)).toContain("No active Orchestra trees observed.")
     expect(text(app.host)).toContain("Active trees: 0")
     const callsBeforeReveal = app.calls.length
-    ;[...app.host.querySelectorAll("button")].find((button) => text(button) === "Show recent trees")!.click()
+    ;[...app.host.querySelectorAll("button")].find((button) => text(button) === labels.recent)!.click()
     expect(text(app.host)).toContain("finished-command")
     expect(app.calls).toHaveLength(callsBeforeReveal)
   } finally {

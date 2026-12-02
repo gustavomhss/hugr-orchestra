@@ -16,7 +16,7 @@ const text = (element: Element) => element.textContent?.trim() ?? ""
 const rows = (panel: HTMLElement) => [...panel.querySelectorAll("tbody tr")]
 const cells = (line: Element) => [...line.querySelectorAll("th, td")].map(text)
 const headings = (panel: HTMLElement) => [...panel.querySelectorAll("thead th")].map(text)
-function age(panel: HTMLElement, _line: Element) {
+function age(panel: HTMLElement) {
   const seconds = text(panel).match(/Age: (\d+) s/)
   return Number.parseInt(seconds?.[1] ?? "", 10)
 }
@@ -98,7 +98,7 @@ test("A01–A13/A83–A88/A152–A160/A216/A218/A345–A348 only manual POST rea
     expect(text(panel).split(otherSize)).toHaveLength(2)
     expect(text(panel)).not.toMatch(/18 kB|124 MB|18,000|18 000|\btotal\b/i)
     expect(text(panel)).toContain(source)
-    expect(age(panel, rows(panel)[0]!)).toBeGreaterThanOrEqual(2)
+    expect(age(panel)).toBeGreaterThanOrEqual(2)
     expect([...panel.querySelectorAll("button")].map(text)).toEqual([refresh, manual])
     expect(
       panel.querySelectorAll(
@@ -110,8 +110,8 @@ test("A01–A13/A83–A88/A152–A160/A216/A218/A345–A348 only manual POST rea
     )
 
     expect(app.calls).toHaveLength(2)
-    const startingAge = age(panel, rows(panel)[0]!)
-    await until("local age tick advances a displayed sample", () => age(panel, rows(panel)[0]!) > startingAge)
+    const startingAge = age(panel)
+    await until("local age tick advances a displayed sample", () => age(panel) > startingAge)
     expect(app.calls).toHaveLength(2)
     expect(cells(rows(panel)[0]!)[1]).toBe(rawSize)
     app.filter("FIXTURE-BETA")
@@ -154,7 +154,7 @@ test("A172–A174/A219 errors without a sample stay unread while a complete zero
       await until(attempt.state + " status displayed", () => text(app.panel()).includes(attempt.label))
       expect(text(app.panel())).toContain(unreadText)
       expect(text(app.panel())).not.toContain(emptyText)
-        expect(rows(app.panel())).toHaveLength(0)
+      expect(rows(app.panel())).toHaveLength(0)
     }
     app.button(manual).click()
     ;(await app.call(4, "POST", readPath)).respond(complete("4", []))
@@ -191,7 +191,7 @@ test("A01/A162–A174/A219 unsuccessful retries retain rows and last complete ag
       expect(text(panel)).toContain(attempt.detail)
       expect(text(panel)).toMatch(new RegExp("Latest attempt: " + attempt.label + " · [0-2] s"))
       expect(cells(rows(panel)[0]!)[0]).toContain(alpha.name!)
-      expect(age(panel, rows(panel)[0]!)).toBeGreaterThanOrEqual(10)
+      expect(age(panel)).toBeGreaterThanOrEqual(10)
       expect(text(panel)).not.toContain(emptyText)
     }
     app.button(manual).click()
@@ -205,7 +205,7 @@ test("A01/A162–A174/A219 unsuccessful retries retain rows and last complete ag
     )
     await until("transport failure alert", () => panel.querySelector("[role='alert']") !== null)
     expect(cells(rows(panel)[0]!)[0]).toContain(alpha.name!)
-    expect(age(panel, rows(panel)[0]!)).toBeGreaterThanOrEqual(10)
+    expect(age(panel)).toBeGreaterThanOrEqual(10)
     expect(text(panel)).not.toContain(emptyText)
     expect(app.calls).toHaveLength(6)
   } finally {
@@ -228,14 +228,14 @@ test("Docker orders concurrent, older and equal revisions without resetting the 
     await until("older cache request settled", () => !app.button(refresh).disabled)
     expect(text(app.panel())).not.toContain(beta.name!)
 
-    await until("age advances before the equal revision", () => age(app.panel(), rows(app.panel())[0]!) >= 11)
-    const localAge = age(app.panel(), rows(app.panel())[0]!)
+    await until("age advances before the equal revision", () => age(app.panel()) >= 11)
+    const localAge = age(app.panel())
     app.button(refresh).click()
     ;(await app.call(3, "GET", cachePath)).respond(complete("9007199254740993", [beta], { readAt: 11_000 }))
     await until("equal cache request settled", () => !app.button(refresh).disabled)
     expect(text(app.panel())).toContain(alpha.name!)
     expect(text(app.panel())).not.toContain(beta.name!)
-    expect(age(app.panel(), rows(app.panel())[0]!)).toBeGreaterThanOrEqual(localAge)
+    expect(age(app.panel())).toBeGreaterThanOrEqual(localAge)
 
     app.button(refresh).click()
     ;(await app.call(4, "GET", cachePath)).respond(complete("9999999999999999", [beta]))
@@ -487,15 +487,21 @@ test("a late initial cache response cannot overwrite a newer manual reading", as
   }
 })
 
-test("a failed initial cache request shows failure instead of an unread inventory", async () => {
+test("a successful manual read clears an overlapping first cache failure", async () => {
   const app = await mount()
   try {
     await app.select("Docker")
-    ;(await app.call(0, "GET", cachePath)).respond({ message: "Unavailable" }, 503)
+    const cache = await app.call(0, "GET", cachePath)
+    app.button(manual).click()
+    const read = await app.call(1, "POST", readPath)
+    cache.respond({ message: "Unavailable" }, 503)
     await until("cache failure", () => app.panel().querySelector("[role='alert']") !== null)
     expect(text(app.panel())).not.toContain(unreadText)
     expect(rows(app.panel())).toHaveLength(0)
-    expect(app.calls).toHaveLength(1)
+    read.respond(complete("1", [alpha]))
+    await until("manual reading clears cache failure", () => rows(app.panel()).length === 1)
+    expect(app.panel().querySelector("[role='alert']")).toBeNull()
+    expect(app.calls).toHaveLength(2)
   } finally {
     app.dispose()
   }
