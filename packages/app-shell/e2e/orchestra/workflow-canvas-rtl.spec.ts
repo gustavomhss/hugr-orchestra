@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { setupRelay } from "./relay.fixture"
+import { fitRelayCanvas, setupRelay } from "./relay.fixture"
 
 // The Relay canvas in a right-to-left UI. The canvas plane is a coordinate space that reads left to right in every
 // language, so steps, wires and the "+" stub have to stay inside the canvas, and a step dropped from the add panel has
@@ -28,7 +28,7 @@ async function openArabic(page: Page) {
   await expect(canvas(page)).toBeVisible({ timeout: 60_000 })
   await expect(canvas(page).locator(".wf-node")).toHaveCount(14)
   // This suite exercises an overview of the whole graph; opening the editor prioritizes a readable entry.
-  await canvas(page).getByRole("button", { name: "Fit view (1)" }).click()
+  await fitRelayCanvas(page)
 }
 
 // What the canvas draws, and which of it lies outside the canvas's own box: a step is its tile, a wire its path and a
@@ -79,7 +79,7 @@ test("rtl canvas: steps, wires and the + stub are inside the canvas after Fit vi
   await zoomIn.click()
   await zoomIn.click()
   expect((await drawn(page)).outside.length).toBeGreaterThan(0)
-  await canvas(page).getByRole("button", { name: "Fit view (1)" }).click()
+  await fitRelayCanvas(page)
   await expect.poll(async () => (await drawn(page)).outside).toEqual([])
   expect(await drawn(page)).toMatchObject({ steps: 14, wires: loaded.wires, stubs: loaded.stubs })
 })

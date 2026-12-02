@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { setupRelay, type RelayState } from "./relay.fixture"
+import { fitRelayCanvas, setupRelay, type RelayState } from "./relay.fixture"
 
 // Copy, paste and duplicate on the Relay canvas. The keys act through the browser's own copy and paste events, so these
 // press the real shortcuts with focus on the canvas and read what the editor then saves.
@@ -27,7 +27,7 @@ async function open(page: Page) {
   await page.goto("/orchestra/workflows/relay-wp-execute", { waitUntil: "domcontentloaded" })
   await expect(canvas(page).locator(".wf-node")).toHaveCount(14, { timeout: 60_000 })
   // These gestures select steps from later phases, so explicitly request the full-graph overview.
-  await canvas(page).getByRole("button", { name: "Fit view (1)" }).click()
+  await fitRelayCanvas(page)
 }
 
 // The autosave that follows an edit, as the editor sent it and the server accepted it.

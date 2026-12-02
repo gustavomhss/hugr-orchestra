@@ -272,6 +272,14 @@ export function adopt(state: RelayState, id: string) {
   const meta = state.documents.find((document) => document.id === id)!.meta as { relay: Json }
   delete meta.relay.profile
 }
+
+// Fit updates the view before its animated plane settles; pointer gestures need the final displayed coordinates.
+export async function fitRelayCanvas(page: Page) {
+  const canvas = page.locator('[data-component="relay-canvas"]')
+  await canvas.getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await expect.poll(() => canvas.locator(".wf-world").evaluate((element) => element.getAnimations().length)).toBe(0)
+}
+
 // Observe the actual client continuation, including a discarded write, rather than transport completion.
 export async function authoringSettlement(page: Page, kind: "save" | "navigation", owner: string) {
   const settled = Promise.withResolvers<void>()

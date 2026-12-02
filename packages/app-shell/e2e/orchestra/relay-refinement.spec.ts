@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test"
-import { setupRelay, type RelayState } from "./relay.fixture"
+import { fitRelayCanvas, setupRelay, type RelayState } from "./relay.fixture"
 
 test.use({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, serviceWorkers: "block", locale: "en-US" })
 
@@ -191,7 +191,7 @@ test("relay refinement: a template's missing context leads to its field, then ph
   await expect(publish).toBeEnabled()
   await expect(editor(page).locator(".wf-issues")).toHaveCount(0)
 
-  await canvas(page).getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await fitRelayCanvas(page)
   await canvas(page).locator('[data-protocol="implement"]').click()
   await expect(details(page)).toHaveAccessibleName("Workflow start")
   const instructions = details(page).getByRole("textbox", { name: "Implement (TDD) instructions", exact: true })
@@ -209,7 +209,7 @@ test("relay refinement: a template's missing context leads to its field, then ph
   await capture(page, info, "workflow-phase-instructions")
   await details(page).getByRole("button", { name: "Done", exact: true }).click()
 
-  await canvas(page).getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await fitRelayCanvas(page)
   await tile(page, "review.checklist").click()
   await canvas(page).press("n")
   const add = page.locator('[data-component="relay-add-panel"]')
@@ -314,7 +314,7 @@ test("relay refinement: a new hook invalidates an edited sample and only install
   await expect(canvas(page).locator(".wf-banner")).toContainText("Draft test")
 
   // A closed simulation is still tied to its draft; editing the rule must clear the canvas's old result too.
-  await canvas(page).getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await fitRelayCanvas(page)
   await capture(page, info, "hook-simulated-path")
   await tile(page, "push").dblclick()
   await expect(details(page)).toHaveAccessibleName("Push command")
@@ -371,7 +371,7 @@ test("relay refinement: independent view choices survive reload and a dragged no
   await expect(page.locator('[data-component="relay-rule"]')).toBeVisible()
   await editor(page).getByRole("button", { name: "Canvas", exact: true }).click()
   await expect(canvas(page).locator(".wf-node")).toHaveCount(4)
-  await canvas(page).getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await fitRelayCanvas(page)
   expect(state.writes).toEqual([])
   expect(positions(state, "protect-generated")).toEqual(before)
 
@@ -406,7 +406,7 @@ test("relay refinement: independent view choices survive reload and a dragged no
   expect(Math.abs(rendered.x - target.x - delta.x)).toBeLessThanOrEqual(unit.x * 4 + 0.5)
   expect(Math.abs(rendered.y - target.y - delta.y)).toBeLessThanOrEqual(unit.y * 4 + 0.5)
 
-  await canvas(page).getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await fitRelayCanvas(page)
   const placed = (await tile(page, "c").boundingBox())!
   const placedOrigin = (await tile(page, "t").boundingBox())!
   const writes = state.writes.length
@@ -416,7 +416,7 @@ test("relay refinement: independent view choices survive reload and a dragged no
     "aria-pressed",
     "true",
   )
-  await canvas(page).getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await fitRelayCanvas(page)
   await expect
     .poll(async () => {
       const restored = (await tile(page, "c").boundingBox())!

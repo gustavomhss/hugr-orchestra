@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { adopt, directory, relayState, setupRelay } from "./relay.fixture"
+import { adopt, directory, fitRelayCanvas, relayState, setupRelay } from "./relay.fixture"
 import { expandAdvanced } from "./compact-navigation.fixture"
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block", locale: "en-US" })
@@ -299,7 +299,7 @@ test("canvas: inspect a step, walk to its neighbour and close only the top layer
   await expect(editor(page).getByRole("button", { name: "Run", exact: true })).toHaveCount(0)
   await expect(editor(page).getByRole("button", { name: "Use in chat", exact: true })).toBeVisible()
 
-  await canvas(page).getByRole("button", { name: "Fit view (1)" }).click()
+  await fitRelayCanvas(page)
   await canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile').dblclick()
   await expect(page).toHaveURL(/\/relay-wp-execute\/node\/green\.implement$/)
   const details = page.locator('[data-component="relay-node-details"]')
@@ -327,7 +327,7 @@ test("edit: a step added from the panel autosaves the loaded version with whole-
   const state = await setupRelay(page)
   await page.goto("/orchestra/workflows/relay-wp-execute")
   await expect(canvas(page).locator(".wf-node")).toHaveCount(14)
-  await canvas(page).getByRole("button", { name: "Fit view (1)" }).click()
+  await fitRelayCanvas(page)
   await canvas(page).locator('.wf-node[data-id="green.gate"] .wf-tile').click()
   await canvas(page).focus()
   await page.keyboard.press("n")
