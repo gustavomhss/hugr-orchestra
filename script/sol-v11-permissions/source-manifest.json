@@ -1,0 +1,46 @@
+{
+  "schema": "sol-v11-permissions-source-package",
+  "sourcePreparationOnly": true,
+  "independentReview": {
+    "reviewer": "/root/v11_independent_review",
+    "kind": "static source and data review",
+    "outcome": "REVIEWED_NO_BLOCKER",
+    "nativeApproval": false,
+    "testsExecuted": false
+  },
+  "executionQualification": "NOT_RUN_REQUIRES_ACTUAL_GITHUB_ACTIONS_LINUX",
+  "expectedTestMethods": 23,
+  "nativeAPISupport": {
+    "commit": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+    "route": "/api/session/:sessionID/permission-rules",
+    "nativeAtomicCAS": false,
+    "singleOperatorRequired": true,
+    "automaticRetryPermitted": false
+  },
+  "privateInputsIncluded": false,
+  "realNativeEventFixturesIncluded": false,
+  "realOwnerApprovalIncluded": false,
+  "realPermissionRequestFileIncluded": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 9833,
+      "sha256": "c9987844ef5ab916425b9589cd642c84914c20a2e2d3624edf28b85e61835132"
+    },
+    {
+      "path": "permissions_v11.py",
+      "bytes": 30198,
+      "sha256": "9e7d59ec237c846bd76237ea48690f9804af63e6dd0e44a55645dad7698667cd"
+    },
+    {
+      "path": "qualified/continuation_r11.py",
+      "bytes": 47800,
+      "sha256": "f1e10a8007f87a0f1dae82509e00720fa113eaa45e8b46c9e0e45db6ed1e7ee6"
+    },
+    {
+      "path": "test_permissions_v11.py",
+      "bytes": 23492,
+      "sha256": "d5cd296db8cd8390446932d7d168e57247ab189c91afc44e77501fc57068fa35"
+    }
+  ]
+}
