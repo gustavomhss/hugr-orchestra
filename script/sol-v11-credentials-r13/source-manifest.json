@@ -1,0 +1,110 @@
+{
+  "schema": "sol-v11-transport-r13-credentials-source",
+  "revision": 1,
+  "preparedAtUTC": "2026-12-02T17:46:11.027Z",
+  "runtimeRevision": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "sourceHost": {
+    "runID": 46870857460,
+    "jobID": 143434617692,
+    "attempt": 2
+  },
+  "qualifiedWatcherSHA256": "319f3cfadb9c57b9e1926b287f5cdc2ef3a29fab81f00fcc94b9767dbbed2afd",
+  "sourceDatabaseInventorySHA256": "85bf47eecb22e7f1e20640c2f692f706e48cc47ff9a7dffda4b0407d7b25f2f9",
+  "sourceNativeBoundaryFactsSHA256": "f353bf51c402460762a1349b2cc1ac19266b6335ad6f01ae9005c55ca29c25b5",
+  "expectedTestCount": 28,
+  "qualification": "Requires actual GitHub Actions Linux outcome; no local or Mac tests executed",
+  "nativeInputsCreated": false,
+  "nativeVerdictCreated": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 19688,
+      "sha256": "fd6dc28f3e0150bbeffb4ff6c2eeb9a1ab196f0d7d0ced795b3bec172a509d62"
+    },
+    {
+      "path": "credential-native-v10.ts",
+      "bytes": 6295,
+      "sha256": "2076457e7f6b2db73e98c93db32116777a5204d70ef3accd3447f773579390ad"
+    },
+    {
+      "path": "credential_cold_owner_r13.py",
+      "bytes": 11375,
+      "sha256": "904363d43da5ad8c2dd64a146d3f0cde3400d7173fc5f075ef2740229e2b8339"
+    },
+    {
+      "path": "credential_cold_remote_r13.py",
+      "bytes": 33204,
+      "sha256": "f6798c550c8d6cdc1f5751eba1654d70092f1893cf8c03ace7e2f213ad588af3"
+    },
+    {
+      "path": "custody_common_r11.py",
+      "bytes": 14659,
+      "sha256": "ed9dcccbb4a1e6fe63deed8551c31c0e5ed0e8de523cf18ebe78c3d2f3ceb18d"
+    },
+    {
+      "path": "custody_ssh_r11.py",
+      "bytes": 2853,
+      "sha256": "29e30904151abf812179a159f8eb9fa499601fde6e21fd529cfea9a003ffe7d5"
+    },
+    {
+      "path": "custody_watch_r11.py",
+      "bytes": 9302,
+      "sha256": "5629438f542b46a670fc20d1b42f6c361fb767dfca212e76c343372514401431"
+    },
+    {
+      "path": "historical-key-metadata-proof.json",
+      "bytes": 880,
+      "sha256": "d8024fb91723551cf8e9667a27cf9cc3b766a0a05cfda00632de4c724edb8419"
+    },
+    {
+      "path": "initialize-credential-cold-r13.ts",
+      "bytes": 2802,
+      "sha256": "21b7fef69fa19fbf3c983747655a7711abdbd1f988b4e47e1c22687cd00ae79a"
+    },
+    {
+      "path": "launch_custody_r13.py",
+      "bytes": 13504,
+      "sha256": "b6c815fd6ea572b31165d7b86d1c6820fe7b5cf6d62940518d1d4e4f834cfaf8"
+    },
+    {
+      "path": "next_host_preflight_r13.py",
+      "bytes": 5489,
+      "sha256": "ef33f05e110b0ff1aa3cae7fd1e475df8b361fac56e19e4607149ae3be0bcb2d"
+    },
+    {
+      "path": "qualified_credential_r12.py",
+      "bytes": 29097,
+      "sha256": "89f9afc7a02c6bffd8941c8d86d07f84f6f9732a75a56376f8495fdbb5197b55"
+    },
+    {
+      "path": "qualified_custody_common_r12.py",
+      "bytes": 15197,
+      "sha256": "0cf94e3c15a37e915a2e289d0064edb50b0f3eea08833d34b1835a843d32e752"
+    },
+    {
+      "path": "qualified_owner_r12.py",
+      "bytes": 10454,
+      "sha256": "24d1df1bb15d7e205a9ea365359796e118a2534c195298981efa20635d630c79"
+    },
+    {
+      "path": "source-proof-v9.json",
+      "bytes": 6806,
+      "sha256": "c54b7b59c7cb4ea2ebc052fbc8161bf71a43c3facfbb75d7f6fb2356835a66a5"
+    },
+    {
+      "path": "test_credentials_r13.py",
+      "bytes": 33274,
+      "sha256": "cff82bdc7ef7dd1ffdd4e9c0a518957be4744ab575e3f48f6df01f4fc918e1ba"
+    },
+    {
+      "path": "transport_contract_r13.py",
+      "bytes": 13486,
+      "sha256": "5cb7951cf20603f9b766e02082e654f99b8ee85d8694d4a0fa2dba3b4d376d6b"
+    },
+    {
+      "path": "verify_cold_gate_r13.py",
+      "bytes": 3961,
+      "sha256": "49c3466e3a2a605187d038f5e266917a03797d3afce5bf8033dba8cb7248b244"
+    }
+  ]
+}
