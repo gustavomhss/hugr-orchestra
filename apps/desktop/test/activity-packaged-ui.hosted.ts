@@ -111,7 +111,7 @@ export async function exercisePackagedMonitor(input: {
   }
 
   async function setFilter(value: string) {
-    const field = select(`${chapter} input[type="search"][aria-label="Filter"]`)
+    const field = select(`${chapter} input[type="search"][aria-label="Filter Trees"]`)
     await waitFor("focus the Monitor filter", () => evaluate<boolean>(`(() => {
       const field = ${field}
       if (!(field instanceof HTMLInputElement) || field.disabled || !field.getClientRects().length) return
