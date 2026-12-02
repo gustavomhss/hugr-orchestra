@@ -33,9 +33,10 @@ import { SkillGuidance } from "@orchestra/core/skill/guidance"
 import { Snapshot } from "@orchestra/core/snapshot"
 import { SystemContext } from "@orchestra/core/system-context"
 import { TaskTool } from "@orchestra/core/tool/task"
+import { TaskBackground } from "@orchestra/core/tool/task-background"
 import { TaskGovernance } from "@orchestra/core/tool/task-governance"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
-import { Context, DateTime, Deferred, Effect, Layer, LayerMap, Schema, Stream } from "effect"
+import { Context, DateTime, Deferred, Effect, Fiber, Layer, LayerMap, Schema, Stream } from "effect"
 import { testEffect } from "./lib/effect"
 import { settleTool } from "./lib/tool"
 
@@ -131,7 +132,7 @@ const execution = Layer.effect(SessionExecution.Service, Effect.gen(function* ()
 const it = testEffect(AppNodeBuilder.build(LayerNode.group([
   Database.node, EventV2.node, AgentV2.node, Catalog.node, Integration.node, PermissionV2.node, PermissionSaved.node,
   SessionSubagentModels.node, SessionExecution.node, SessionV2.node, SessionStore.node, Credential.node,
-  ToolRegistry.node, ToolRegistry.toolsNode, TaskTool.node, node,
+  ToolRegistry.node, ToolRegistry.toolsNode, TaskTool.node, TaskBackground.node, node,
 ]), [
   [Location.node, Layer.succeed(Location.Service, {
     directory, project: { id: ProjectV2.ID.global, directory },
@@ -227,6 +228,7 @@ describe("TaskTool with a Location TaskGovernance", () => {
       text: "settled:answer:governed prompt",
       structured: { receipt: "receipt-1", child: childID },
     })
+    expect(output.background).toBeUndefined()
     expect(yield* f.store.permissions(childID)).toEqual([{ action: "bash", resource: "*", effect: "deny" }])
     expect(f.harness.requests).toHaveLength(1)
 
@@ -244,6 +246,7 @@ describe("TaskTool with a Location TaskGovernance", () => {
     f.harness.decision = { background: true }
     const output = result(yield* settleTool(f.registry, yield* record(f.parent.id, "background work")))
     expect(output.text).toBe("Task started in the background")
+    expect(output.background).toBe(true)
     expect(output.structured).toBeUndefined()
     expect(f.harness.resumes).toEqual([])
     // The child drain was woken and is held at its provider turn while Task has already returned.
@@ -254,6 +257,25 @@ describe("TaskTool with a Location TaskGovernance", () => {
     const messages = yield* f.sessions.messages({ sessionID: output.sessionID, order: "asc" })
     expect(messages.findLast((message) => message.type === "assistant")).toMatchObject({
       content: [expect.objectContaining({ type: "text", text: "answer:background work" })],
+    })
+  }))
+
+  it.effect("moving a waiting foreground Task to the background retains an explicit handoff", () => Effect.gen(function* () {
+    const f = yield* setup
+    const gate = { started: yield* Deferred.make<void>(), release: yield* Deferred.make<void>() }
+    f.harness.gates.set("move work", gate)
+    const task = yield* settleTool(f.registry, yield* record(f.parent.id, "move work")).pipe(Effect.forkChild)
+    yield* Deferred.await(gate.started)
+    const background = yield* TaskBackground.Service
+    yield* Effect.repeat(background.request(f.parent.id), { until: (released) => released > 0 })
+    const output = result(yield* Fiber.join(task))
+    expect(output).toMatchObject({ text: "Task moved to the background", background: true, parentSessionId: f.parent.id })
+    expect(output.structured).toBeUndefined()
+    yield* Deferred.succeed(gate.release, undefined)
+    const execution = yield* SessionExecution.Service
+    yield* Effect.repeat(execution.active, { until: (active) => !active.has(output.sessionID) })
+    expect((yield* f.sessions.messages({ sessionID: output.sessionID, order: "asc" })).at(-1)).toMatchObject({
+      content: [expect.objectContaining({ type: "text", text: "answer:move work" })],
     })
   }))
 

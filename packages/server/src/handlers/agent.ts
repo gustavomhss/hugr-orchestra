@@ -75,6 +75,16 @@ export const AgentHandler = HttpApiBuilder.group(Api, "server.agent", (handlers)
           const name = yield* requireName(ctx.params.agentID)
           const location = yield* Location.Service
           const agents = yield* AgentV2.Service
+          const current = yield* agents.get(AgentV2.ID.make(name))
+          if (
+            current?.native &&
+            (ctx.payload.disable || (ctx.payload.mode !== undefined && ctx.payload.mode !== current.mode))
+          )
+            return yield* new InvalidRequestError({
+              message: "This agent's mode and removal are managed by Orchestra.",
+              kind: "agent_file_protected",
+              field: "agentID",
+            })
           const file = yield* ConfigAgentFile.write(location.directory, name, ctx.payload).pipe(
             Effect.provideService(FSUtil.Service, fs),
             Effect.mapError((error) =>

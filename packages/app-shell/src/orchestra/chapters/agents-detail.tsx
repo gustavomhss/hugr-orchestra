@@ -1,4 +1,4 @@
-import { createMemo, For, Match, onMount, Show, Switch } from "solid-js"
+import { createEffect, createMemo, For, Match, onCleanup, onMount, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { Agent } from "@/v2-wire"
 import type { AgentFileInfo, AgentFileInput } from "@/v2-types"
@@ -14,10 +14,14 @@ import {
   errorKind,
   errorStatus,
   isMaestro,
+  configurableAgent,
+  editablePermissions,
+  agentRole,
   removeInput,
   type ModelGroup,
 } from "./agents-roster"
-import { AgentPortrait } from "./agents-view"
+import { AgentProfile, AgentPromptEditor } from "./agents-profile"
+import { AgentPortrait, AgentToolPermissions, AgentResolvedPermissions } from "./agents-view"
 import { AgentIcon } from "./agents-icon"
 import { AgentOverview } from "./agents-overview"
 import { tabKeydown } from "../tab-keys"
@@ -31,7 +35,9 @@ import {
   type AgentMemoryState,
 } from "./agents-capabilities"
 
-const TABS = ["overview", "prompt", "tools", "toolkit", "skills", "memory"] as const
+const TABS = ["overview", "configuration", "capabilities"] as const
+const CAPABILITIES = ["tools", "toolkit", "skills", "memory"] as const
+type Capability = (typeof CAPABILITIES)[number]
 type Tab = (typeof TABS)[number]
 
 // The page for one agent (`/orchestra/agents/<id>`): who it is, what it is told, what it can use and what it remembers.
@@ -49,6 +55,7 @@ export function AgentScreen(props: {
   detailFailed?: boolean
   onRetryDetail?: () => void
   onRetryMemory?: () => void
+  onMemoryRequested: () => void
   /** Configured MCP servers in this project; each gets one permission row. */
   mcpServers: readonly string[]
   memory: AgentMemoryState
@@ -56,6 +63,7 @@ export function AgentScreen(props: {
   load: (id: string) => Promise<AgentFileInfo>
   save: (id: string, input: AgentFileInput) => Promise<void>
   onRemoved: (removed: { id: string; name: string }) => void
+  onDraftState: (dirty: boolean, saving: boolean) => void
   onBack: () => void
   onOpenAtlas: () => void
   onChat: () => void
@@ -66,6 +74,7 @@ export function AgentScreen(props: {
   const maestro = isMaestro(props.agent)
   const [state, setState] = createStore({
     tab: "overview" as Tab,
+    capability: "tools" as Capability,
     phase: "loading" as "loading" | "edit" | "confirm",
     file: undefined as AgentFileInfo | undefined,
     loadError: "" as "" | "unsupported" | "failed",
@@ -86,7 +95,7 @@ export function AgentScreen(props: {
     if (!memory || !("records" in memory)) return
     return [...memory.records].sort((a, b) => b.seq - a.seq)
   })
-  const count = (tab: Tab) => {
+  const count = (tab: Capability) => {
     if (tab === "tools") return props.detail?.tools.length
     if (tab === "toolkit") return props.detail?.engines.length
     if (tab === "skills") return props.detail || props.agent.skills?.length ? skills().length : undefined
@@ -117,7 +126,8 @@ export function AgentScreen(props: {
     if (kind === "agent_file_outside") return language.t("orchestra.agents.error.outside")
     if (kind === "agent_file_unparseable")
       return language.t("orchestra.agents.error.invalid", { path: relative(state.file?.path ?? "") })
-    if (kind === "agent_file_protected") return language.t("orchestra.agents.maestroLocked")
+    if (kind === "agent_file_protected")
+      return language.t(maestro ? "orchestra.agents.maestroLocked" : "orchestra.agents.nativeLocked")
     return language.t("orchestra.agents.error.save")
   }
   const notice = () => {
@@ -143,7 +153,7 @@ export function AgentScreen(props: {
       })
   }
   const remove = () => {
-    if (state.saving || maestro) return
+    if (state.saving || !configurableAgent(props.agent)) return
     // The roster refresh after the write can rewrite this agent in place, so what restoring needs is read first.
     const removed = { id: agentKey(props.agent), name: props.agent.name }
     setState({ saving: true, error: "" })
@@ -168,77 +178,44 @@ export function AgentScreen(props: {
       setDraft("avatar", avatar)
     })
   }
-  const customized = () => state.file?.system !== undefined && draft.system !== ""
-  const words = () => draft.system.trim().split(/\s+/).filter(Boolean).length
-  const steps = () =>
-    props.agent.steps === undefined
-      ? language.t("orchestra.agents.stepsUnlimited")
-      : props.agent.steps === 1
-        ? language.t("orchestra.agents.stepsOne")
-        : language.t("orchestra.agents.stepsCount", { count: props.agent.steps })
+  createEffect(() => props.onDraftState(dirty(), state.saving))
+  onCleanup(() => props.onDraftState(false, false))
+  createEffect(() => {
+    if (state.tab === "capabilities" && state.capability === "memory") props.onMemoryRequested()
+  })
+  const selectCapability = (capability: Capability) => setState({ tab: "capabilities", capability })
 
   return (
     <div class="agent-screen">
       <button type="button" class="mx-link agent-back" onClick={props.onBack} disabled={state.saving}>
-        <svg class="agents-ic" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M10 3 5 8l5 5" />
-        </svg>
+        <AgentIcon name="back" />
         {language.t("orchestra.agents.back")}
       </button>
       <header class="agent-hero">
-        <AgentPortrait
-          agent={props.agent}
-          avatar={draft.avatar || undefined}
-          class="agent-hero-avatar"
-          working={props.working}
-        />
+        <AgentPortrait agent={props.agent} avatar={draft.avatar} class="agent-hero-avatar" working={props.working} />
         <div class="agent-hero-text">
-          <h1 id="agents-title">
-            <bdi>{props.agent.name}</bdi>
-          </h1>
-          <p class="agent-hero-desc">{props.agent.description ?? language.t("orchestra.agents.noDescription")}</p>
-          <div class="mx-meta">
-            <Show when={props.status}>
-              {(status) => (
-                <span class={status().ok ? "mx-badge good" : "mx-badge bad"} title={status().title}>
-                  {status().modelIssue
-                    ? language.t("orchestra.agents.modelIssue")
-                    : language.t(
-                        status().ok
-                          ? props.working
-                            ? "orchestra.agents.filter.working"
-                            : "orchestra.agents.available"
-                          : "orchestra.agents.providerMissing",
-                      )}
-                </span>
-              )}
-            </Show>
-            <span class="mx-badge">
-              {language.t(
-                props.agent.mode === "subagent" ? "orchestra.agents.kind.subagent" : "orchestra.agents.kind.primary",
-              )}
+          <span class="agent-role">{language.t(`orchestra.agents.kind.${agentRole(props.agent)}`)}</span>
+          <h2>
+            <bdi>{maestro ? language.t("orchestra.nav.maestro") : props.agent.name}</bdi>
+          </h2>
+          <Show when={props.working !== undefined}>
+            <span class="agent-activity" data-active={props.working || undefined}>
+              {language.t(props.working ? "orchestra.agents.activity.active" : "orchestra.agents.activity.idle")}
             </span>
-            <span
-              class="mx-badge"
-              title={props.agent.model ? `${props.agent.model.providerID}/${props.agent.model.modelID}` : undefined}
-            >
-              <bdi>{props.modelName ?? props.agent.model?.modelID ?? language.t("orchestra.agents.defaultModel")}</bdi>
-            </span>
-            <span class="mx-badge">{steps()}</span>
-          </div>
+          </Show>
         </div>
         <Show when={maestro}>
           <button
             type="button"
-            class="mx-btn"
-            disabled={props.opening || props.chatReady === false}
+            class="mx-btn primary"
+            disabled={state.saving || props.opening || props.chatReady === false}
             onClick={props.onChat}
           >
             {language.t("orchestra.agents.openChat")}
+            <AgentIcon name="arrow" />
           </button>
         </Show>
       </header>
-
       <div
         class="agent-tabs"
         role="tablist"
@@ -256,16 +233,11 @@ export function AgentScreen(props: {
               tabIndex={state.tab === tab ? 0 : -1}
               onClick={() => setState("tab", tab)}
             >
-              <AgentIcon name={tab} />
               {language.t(`orchestra.agents.tab.${tab}`)}
-              <Show when={count(tab) !== undefined}>
-                <span class="agent-tab-count">{count(tab)}</span>
-              </Show>
             </button>
           )}
         </For>
       </div>
-
       <p class="mx-error" role="alert" hidden={!notice()}>
         {notice()}
       </p>
@@ -276,7 +248,6 @@ export function AgentScreen(props: {
           </button>
         </p>
       </Show>
-
       <form
         id="agent-panel"
         class="agent-panel"
@@ -289,16 +260,25 @@ export function AgentScreen(props: {
           submit()
         }}
       >
-        <Show
-          when={state.phase !== "loading"}
-          fallback={<p class="mx-note">{language.t("orchestra.agents.loadingFile")}</p>}
-        >
-          <fieldset
-            class="agents-fieldset"
-            disabled={state.saving || (readOnly() && (state.tab === "overview" || state.tab === "prompt"))}
-          >
-            <Switch>
-              <Match when={state.tab === "overview"}>
+        <Switch>
+          <Match when={state.tab === "overview"}>
+            <AgentProfile
+              agent={props.agent}
+              modelName={props.modelName}
+              modelIssue={props.status?.ok === false ? props.status.title : undefined}
+              file={state.file}
+              fileReady={state.phase !== "loading" && !readOnly()}
+              fileLoading={state.phase === "loading"}
+              onConfigure={() => setState("tab", "configuration")}
+              onCapability={selectCapability}
+            />
+          </Match>
+          <Match when={state.tab === "configuration"}>
+            <Show
+              when={state.phase !== "loading"}
+              fallback={<p class="mx-note">{language.t("orchestra.agents.loadingFile")}</p>}
+            >
+              <fieldset class="agents-fieldset" disabled={state.saving || readOnly()}>
                 <AgentOverview
                   agent={props.agent}
                   draft={draft}
@@ -308,135 +288,136 @@ export function AgentScreen(props: {
                   onRetryModels={props.onRetryModels}
                   onUpload={upload}
                 />
-                <Show when={!maestro && !readOnly()}>
-                  <section class="agent-group agent-danger" aria-labelledby="agent-remove-title">
-                    <div class="agent-group-head">
-                      <div>
-                        <h2 id="agent-remove-title" class="mx-section">
-                          {language.t("orchestra.agents.remove")}
-                        </h2>
-                        <p class="mx-note">
-                          {state.phase === "confirm"
-                            ? language.t("orchestra.agents.removeNote", {
-                                name: props.agent.name,
-                                path: relative(state.file?.path ?? ""),
-                              })
-                            : language.t("orchestra.agents.removeDetail")}
-                        </p>
-                      </div>
-                      <div class="agent-group-actions">
-                        <Show
-                          when={state.phase === "confirm"}
-                          fallback={
-                            <button
-                              type="button"
-                              class="mx-btn"
-                              onClick={() => setState({ phase: "confirm", error: "" })}
-                            >
-                              {language.t("orchestra.agents.remove")}
-                            </button>
-                          }
-                        >
-                          <button type="button" class="mx-btn" onClick={() => setState("phase", "edit")}>
-                            {language.t("orchestra.agents.cancel")}
-                          </button>
-                          <button type="button" class="mx-btn agent-remove" onClick={remove}>
-                            {language.t("orchestra.agents.removeConfirm", { name: props.agent.name })}
-                          </button>
-                        </Show>
-                      </div>
-                    </div>
-                  </section>
-                </Show>
-              </Match>
-
-              <Match when={state.tab === "prompt"}>
-                <section class="agent-group">
-                  <div class="agent-group-head">
-                    <div>
-                      <h2 class="mx-section" id="agent-prompt-title">
-                        {language.t("orchestra.agents.field.system")}
-                      </h2>
-                      <p class="mx-note">{language.t("orchestra.agents.promptNote")}</p>
-                    </div>
-                    <span class="mx-badge">
-                      {language.t(customized() ? "orchestra.agents.prompt.custom" : "orchestra.agents.prompt.builtin")}
-                    </span>
-                  </div>
-                  <textarea
-                    name="system"
-                    class="agent-prompt"
-                    aria-labelledby="agent-prompt-title"
-                    dir="auto"
-                    spellcheck={false}
-                    placeholder={language.t("orchestra.agents.prompt.placeholder")}
-                    value={draft.system}
-                    onInput={(event) => setDraft("system", event.currentTarget.value)}
+                <details class="agent-disclosure">
+                  <summary>
+                    {language.t("orchestra.agents.field.system")}
+                    <AgentIcon name="chevron" />
+                  </summary>
+                  <AgentPromptEditor
+                    file={state.file}
+                    inherited={props.agent.prompt ?? ""}
+                    system={draft.system}
+                    onChange={(value) => setDraft("system", value)}
                   />
-                  <div class="agent-prompt-foot">
-                    <span class="mx-note">
-                      {language.t("orchestra.agents.prompt.size", {
-                        words: words().toLocaleString(language.intl()),
-                        chars: draft.system.length.toLocaleString(language.intl()),
-                      })}
-                    </span>
-                    <Show when={state.file?.system !== undefined}>
-                      <button
-                        type="button"
-                        class="mx-btn"
-                        disabled={draft.system === ""}
-                        onClick={() => setDraft("system", "")}
-                      >
-                        {language.t("orchestra.agents.prompt.reset")}
-                      </button>
-                    </Show>
-                  </div>
-                  <Show when={state.file?.system !== undefined && draft.system === ""}>
-                    <p class="mx-note" role="status">
-                      {language.t("orchestra.agents.prompt.resetNote")}
-                    </p>
+                </details>
+                <details class="agent-disclosure">
+                  <summary>
+                    {language.t("orchestra.agents.toolPermissions")}
+                    <AgentIcon name="chevron" />
+                  </summary>
+                  <Show
+                    when={editablePermissions(props.agent)}
+                    fallback={<AgentResolvedPermissions agent={props.agent} />}
+                  >
+                    <p class="mx-note">{language.t("orchestra.agents.toolPermissionsNote")}</p>
+                    <AgentToolPermissions
+                      rules={props.agent.permission}
+                      file={state.file?.permission}
+                      draft={draft.permission}
+                      servers={props.mcpServers}
+                      onChange={(tool, choice) => setDraft("permission", tool, choice)}
+                    />
                   </Show>
-                </section>
-              </Match>
-
-              <Match when={state.tab === "tools"}>
-                <AgentToolsPanel
-                  disabled={readOnly() || state.saving}
-                  detail={props.detail}
-                  detailFailed={props.detailFailed}
-                  onRetry={props.onRetryDetail}
-                  rules={props.agent.permission}
-                  file={state.file?.permission}
-                  draft={draft.permission}
-                  servers={props.mcpServers}
-                  onChange={(tool, choice) => setDraft("permission", tool, choice)}
-                />
-              </Match>
-
-              <Match when={state.tab === "toolkit"}>
-                <AgentToolkit detail={props.detail} detailFailed={props.detailFailed} onRetry={props.onRetryDetail} />
-              </Match>
-
-              <Match when={state.tab === "skills"}>
-                <AgentSkillsPanel
-                  agent={props.agent}
-                  detail={props.detail}
-                  detailFailed={props.detailFailed}
-                  onRetry={props.onRetryDetail}
-                />
-              </Match>
-
-              <Match when={state.tab === "memory"}>
-                <AgentMemoryPanel
-                  memory={props.memory}
-                  memoryHref={props.memoryHref}
-                  onOpenAtlas={props.onOpenAtlas}
-                  onRetry={props.onRetryMemory}
-                />
-              </Match>
-            </Switch>
-          </fieldset>
-        </Show>
+                </details>
+                <Show when={configurableAgent(props.agent) && !readOnly()}>
+                  <details class="agent-disclosure agent-danger">
+                    <summary>
+                      {language.t("orchestra.agents.remove")}
+                      <AgentIcon name="chevron" />
+                    </summary>
+                    <p class="mx-note">
+                      {state.phase === "confirm"
+                        ? language.t("orchestra.agents.removeNote", {
+                            name: props.agent.name,
+                            path: relative(state.file?.path ?? ""),
+                          })
+                        : language.t("orchestra.agents.removeDetail")}
+                    </p>
+                    <div class="agent-group-actions">
+                      <Show
+                        when={state.phase === "confirm"}
+                        fallback={
+                          <button
+                            type="button"
+                            class="mx-btn agent-remove"
+                            onClick={() => setState("phase", "confirm")}
+                          >
+                            {language.t("orchestra.agents.remove")}
+                          </button>
+                        }
+                      >
+                        <button type="button" class="mx-btn" onClick={() => setState("phase", "edit")}>
+                          {language.t("orchestra.agents.cancel")}
+                        </button>
+                        <button type="button" class="mx-btn agent-remove" onClick={remove}>
+                          {language.t("orchestra.agents.removeConfirm", { name: props.agent.name })}
+                        </button>
+                      </Show>
+                    </div>
+                  </details>
+                </Show>
+              </fieldset>
+            </Show>
+          </Match>
+          <Match when={state.tab === "capabilities"}>
+            <div
+              class="agent-capability-tabs"
+              role="tablist"
+              aria-label={language.t("orchestra.agents.capabilities")}
+              onKeyDown={tabKeydown}
+            >
+              <For each={CAPABILITIES}>
+                {(tab) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`agent-capability-${tab}`}
+                    aria-selected={state.capability === tab}
+                    aria-controls="agent-capability-panel"
+                    tabIndex={state.capability === tab ? 0 : -1}
+                    onClick={() => setState("capability", tab)}
+                  >
+                    <AgentIcon name={tab} />
+                    {language.t(`orchestra.agents.tab.${tab}`)}
+                    <Show when={count(tab) !== undefined}>
+                      <span class="agent-tab-count">{count(tab)}</span>
+                    </Show>
+                  </button>
+                )}
+              </For>
+            </div>
+            <div id="agent-capability-panel" role="tabpanel" aria-labelledby={`agent-capability-${state.capability}`}>
+              <Switch>
+                <Match when={state.capability === "tools"}>
+                  <AgentToolsPanel
+                    detail={props.detail}
+                    detailFailed={props.detailFailed}
+                    onRetry={props.onRetryDetail}
+                  />
+                </Match>
+                <Match when={state.capability === "toolkit"}>
+                  <AgentToolkit detail={props.detail} detailFailed={props.detailFailed} onRetry={props.onRetryDetail} />
+                </Match>
+                <Match when={state.capability === "skills"}>
+                  <AgentSkillsPanel
+                    agent={props.agent}
+                    detail={props.detail}
+                    detailFailed={props.detailFailed}
+                    onRetry={props.onRetryDetail}
+                  />
+                </Match>
+                <Match when={state.capability === "memory"}>
+                  <AgentMemoryPanel
+                    memory={props.memory}
+                    memoryHref={props.memoryHref}
+                    onOpenAtlas={props.onOpenAtlas}
+                    onRetry={props.onRetryMemory}
+                  />
+                </Match>
+              </Switch>
+            </div>
+          </Match>
+        </Switch>
         <Show when={dirty() || state.saving}>
           <div class="agent-savebar" role="region" aria-label={language.t("orchestra.agents.unsaved")}>
             <span>{language.t("orchestra.agents.unsaved")}</span>

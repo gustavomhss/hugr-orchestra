@@ -17,6 +17,16 @@ test("a review seat's floor denies by default and grants only its profile", () =
   expect(MaestroSeatsV2.floor(undefined)).toEqual([])
 })
 
+test("native policy also replaces a project deny with its allowed role capability", () => {
+  const configured = [
+    { action: "read", resource: "*", effect: "deny" as const },
+    { action: "bash", resource: "*", effect: "allow" as const },
+  ]
+  const native = MaestroSeatsV2.floor(nativeProfiles.lucy)
+  expect(PermissionV2.evaluate("read", "src/example.ts", configured, native).effect).toBe("allow")
+  expect(PermissionV2.evaluate("bash", "ls", configured, native).effect).toBe("deny")
+})
+
 // The earlier runtime's per-agent tool filter, as rules after the floor: each Maestro or Atlas Memory tool stays with its owners only.
 const rulesOf = (id: string) => [...MaestroSeatsV2.floor(nativeProfiles[id]), ...MaestroSeatsV2.visibility(id)]
 const configured = [{ action: "*", resource: "*", effect: "allow" as const }]

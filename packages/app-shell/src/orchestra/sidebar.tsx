@@ -381,15 +381,58 @@ export function OrchestraSidebar(props: {
       command.options.some((option) => option.id === "maestro.governance" && !option.disabled)
     )
       return command.trigger("maestro.governance")
+    const conn = profile().conn ?? home.server.focused()
     void dialog.show((dispose) => (
       <MaestroEntry
+        draft={layout.route().type === "draft"}
+        onConversations={
+          conn
+            ? () => {
+                dispose()
+                void openMaestroConversations(conn).catch((error) => {
+                  console.error("Failed to open Maestro conversation search", error)
+                  showToast({
+                    variant: "error",
+                    title: language.t("orchestra.governance.entry.choose.failed"),
+                    description: errorMessage(error, language.t("common.requestFailed")),
+                  })
+                })
+              }
+            : undefined
+        }
         onChat={() => {
           dispose()
           openChat()
+          if (layout.route().type === "draft") requestAnimationFrame(() => command.trigger("input.focus"))
         }}
         onAgents={() => {
           dispose()
           openChapter("agents")
+        }}
+      />
+    ))
+  }
+
+  async function openMaestroConversations(conn: ServerConnection.Any) {
+    const current = ++requests.profile
+    const route = layout.route()
+    const { DialogHomeCommandPaletteV2 } = await import("@/components/dialog-command-palette-v2")
+    if (requests.disposed || requests.profile !== current || layout.route() !== route) return
+    const ctx = global.ensureServerCtx(conn)
+    void dialog.show(() => (
+      <DialogHomeCommandPaletteV2
+        server={conn}
+        sessionsOnly
+        placeholder={language.t("orchestra.governance.entry.search")}
+        onSelectSession={(entry) => {
+          if (requests.disposed || requests.profile !== current || layout.route() !== route) return
+          if (!entry.sessionID || !entry.server) return
+          const directory = entry.project?.worktree ?? entry.directory
+          if (directory) {
+            ctx.projects.open(directory)
+            ctx.projects.touch(directory)
+          }
+          tabs.select(tabs.addSessionTab({ server: entry.server, sessionId: entry.sessionID }))
         }}
       />
     ))

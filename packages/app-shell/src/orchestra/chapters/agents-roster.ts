@@ -1,22 +1,20 @@
 import type { Agent, Provider } from "@/v2-wire"
-import type {
-  AgentFileAction,
-  AgentFileInfo,
-  AgentFileInput,
-  AgentFilePermission,
-} from "@/v2-types"
+import type { AgentFileAction, AgentFileInfo, AgentFileInput, AgentFilePermission } from "@/v2-types"
 import { agentKey } from "@/context/agent-identity"
 import { modelUnavailable } from "@/components/subagent-model-rules"
+import { modelSupportsExecution } from "@/hooks/model-execution"
 
-export function agentModels(providers: readonly Provider[]) {
+export function agentModels(providers: readonly Provider[], engine?: Agent["engine"]) {
   return providers.map((provider) => ({
     id: provider.id,
     name: provider.name,
-    models: Object.values(provider.models).map((model) => ({
-      value: `${provider.id}/${model.id}`,
-      label: model.name,
-      unavailable: modelUnavailable(model),
-    })),
+    models: Object.values(provider.models)
+      .filter((model) => modelSupportsExecution(provider.id, provider, model, engine))
+      .map((model) => ({
+        value: `${provider.id}/${model.id}`,
+        label: model.name,
+        unavailable: modelUnavailable(model),
+      })),
   }))
 }
 
@@ -70,7 +68,7 @@ export function agentRoster(agents: readonly Agent[]) {
     .map((agent) => ({
       agent,
       subagent: agent.mode === "subagent",
-      // The user talks only to Maestro; every other agent works through it.
+      // This action opens the main conversation. Direct seats have their own entry point.
       chat: agentKey(agent) === "maestro",
     }))
 }
@@ -102,9 +100,25 @@ export function modelKey(agent: Agent) {
   return agent.model ? `${agent.model.providerID}/${agent.model.modelID}` : ""
 }
 
-/** Every session runs on Maestro, so the editor keeps it primary and never removes it. */
+/** The conductor keeps its stable identity and main-conversation role. */
 export function isMaestro(agent: Agent | undefined) {
   return !!agent && agentKey(agent) === "maestro"
+}
+
+/** Older servers do not expose lifecycle ownership; an absent fact never enables a destructive control. */
+export function configurableAgent(agent: Agent | undefined) {
+  return !agent || (agent.native === false && !isMaestro(agent))
+}
+
+/** Native specialist policy is appended after project configuration; its file cannot edit that policy. */
+export function editablePermissions(agent: Agent | undefined) {
+  return !agent || isMaestro(agent) || agent.native === false
+}
+
+export function agentRole(agent: Agent) {
+  if (isMaestro(agent)) return "coordinator" as const
+  if (agent.mode === "subagent") return "subagent" as const
+  return agent.mode === "all" ? ("all" as const) : ("primary" as const)
 }
 
 /** Existing agents are always addressed by id, including removal and labels containing spaces. */
@@ -124,7 +138,11 @@ export function agentDraft(
   const steps = file?.steps ?? agent?.steps
   return {
     name: isMaestro(agent) ? "maestro" : (agent?.name ?? ""),
-    mode: isMaestro(agent) ? "primary" : (file?.mode ?? agent?.mode ?? "subagent"),
+    mode: isMaestro(agent)
+      ? "primary"
+      : agent && !configurableAgent(agent)
+        ? agent.mode
+        : (file?.mode ?? agent?.mode ?? "subagent"),
     description: file?.description ?? agent?.description ?? "",
     model: file?.model ?? "",
     avatar: file?.avatar ?? agent?.avatar ?? "",
@@ -165,14 +183,20 @@ export function agentFileInput(
     ),
   ])
   return {
-    ...(isMaestro(agent) ? { mode: "primary" } : keep("mode", draft.mode) ? { mode: draft.mode } : {}),
+    ...(isMaestro(agent)
+      ? { mode: "primary" }
+      : !configurableAgent(agent)
+        ? {}
+        : keep("mode", draft.mode)
+          ? { mode: draft.mode }
+          : {}),
     ...(keep("description", description) ? { description } : {}),
     // The empty choice removes the file override. Any chosen model is explicit, even if it matches inheritance.
     ...(draft.model ? { model: draft.model } : {}),
     ...(keep("avatar", draft.avatar) ? { avatar: draft.avatar } : {}),
     ...(keep("steps", steps) ? { steps: Number(steps) } : {}),
     ...(keep("system", system) ? { system } : {}),
-    permission,
+    permission: editablePermissions(agent) ? permission : current,
     ...(file ? { revision: file.revision } : {}),
   }
 }

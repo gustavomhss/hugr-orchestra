@@ -4,6 +4,7 @@ import type { Agent } from "@/v2-wire"
 import type { AgentFileInfo, AgentFileInput } from "@/v2-types"
 import { useLanguage } from "@/context/language"
 import { backdropDismiss } from "./dialog-backdrop"
+import { AgentResolvedPermissions } from "./agents-view"
 import { AgentIcon } from "./agents-icon"
 import { agentKey } from "@/context/agent-identity"
 import { AVATAR_LIBRARY, avatarFromFile, avatarUrl } from "../avatars"
@@ -19,6 +20,8 @@ import {
   errorStatus,
   inheritedAction,
   isMaestro,
+  configurableAgent,
+  editablePermissions,
   PERMISSION_TOOLS,
   removeInput,
   type PermissionChoice,
@@ -27,7 +30,7 @@ import {
 
 export type { ModelGroup } from "./agents-roster"
 
-// Mock `editAgent` dialog: a native modal dialog, like the approved preview, so focus and Escape behave the same.
+// Native modal editor; write failures stay in the same focus and dismissal boundary.
 export function AgentDialog(props: {
   agent?: Agent
   agents: readonly Agent[]
@@ -80,7 +83,8 @@ export function AgentDialog(props: {
     if (kind === "agent_file_unparseable")
       return language.t("orchestra.agents.error.invalid", { path: relative(state.file?.path ?? "") })
     // A fallback: configuration cannot hide Maestro, so the editor never sends a disabled or demoted Maestro file.
-    if (kind === "agent_file_protected") return language.t("orchestra.agents.maestroLocked")
+    if (kind === "agent_file_protected")
+      return language.t(maestro ? "orchestra.agents.maestroLocked" : "orchestra.agents.nativeLocked")
     return language.t("orchestra.agents.error.save")
   }
   const notice = () => {
@@ -178,7 +182,7 @@ export function AgentDialog(props: {
           event.preventDefault()
           if (state.saving || readOnly() || state.phase === "loading") return
           if (state.phase === "confirm") {
-            if (maestro) return
+            if (!configurableAgent(props.agent)) return
             return commit(agentFileTarget(draft, props.agent), removeInput(state.file), true)
           }
           const problem = draftError(draft, props.agents.map(agentKey), !props.agent)
@@ -254,8 +258,8 @@ export function AgentDialog(props: {
                     <select
                       name="mode"
                       aria-labelledby="agents-field-mode"
-                      aria-describedby={maestro ? "agents-maestro-note" : undefined}
-                      disabled={maestro}
+                      aria-describedby={!configurableAgent(props.agent) ? "agents-maestro-note" : undefined}
+                      disabled={!configurableAgent(props.agent)}
                       onChange={(event) => setDraft("mode", AGENT_MODES[event.currentTarget.selectedIndex])}
                     >
                       <For each={AGENT_MODES}>
@@ -268,9 +272,9 @@ export function AgentDialog(props: {
                     </select>
                   </label>
                 </div>
-                <Show when={maestro}>
+                <Show when={!configurableAgent(props.agent)}>
                   <p id="agents-maestro-note" class="mx-note">
-                    {language.t("orchestra.agents.maestroLocked")}
+                    {language.t(maestro ? "orchestra.agents.maestroLocked" : "orchestra.agents.nativeLocked")}
                   </p>
                 </Show>
                 <label class="mx-field">
@@ -435,44 +439,49 @@ export function AgentDialog(props: {
                   </div>
                 </details>
                 <h3 class="mx-section">{language.t("orchestra.agents.toolPermissions")}</h3>
-                <p class="mx-note">{language.t("orchestra.agents.toolPermissionsNote")}</p>
-                <div class="mx-table">
-                  <For each={PERMISSION_TOOLS}>
-                    {(tool) => (
-                      <div class="mx-row">
-                        <div class="mx-grow">
-                          <strong id={`agents-tool-${tool}`}>{language.t(`orchestra.agents.tool.${tool}`)}</strong>
-                        </div>
-                        <select
-                          name={`perm-${tool}`}
-                          class="mx-search"
-                          aria-labelledby={`agents-tool-${tool}`}
-                          onChange={(event) =>
-                            setDraft("permission", tool, event.currentTarget.value as PermissionChoice)
-                          }
-                        >
-                          <option value="inherit" selected={draft.permission[tool] === "inherit"}>
-                            {inheritLabel(tool)}
-                          </option>
-                          <Show when={typeof state.file?.permission?.[tool] === "object"}>
-                            <option value="custom" selected={draft.permission[tool] === "custom"}>
-                              {language.t("orchestra.agents.choice.custom")}
+                <Show
+                  when={editablePermissions(props.agent)}
+                  fallback={<Show when={props.agent}>{(agent) => <AgentResolvedPermissions agent={agent()} />}</Show>}
+                >
+                  <p class="mx-note">{language.t("orchestra.agents.toolPermissionsNote")}</p>
+                  <div class="mx-table">
+                    <For each={PERMISSION_TOOLS}>
+                      {(tool) => (
+                        <div class="mx-row">
+                          <div class="mx-grow">
+                            <strong id={`agents-tool-${tool}`}>{language.t(`orchestra.agents.tool.${tool}`)}</strong>
+                          </div>
+                          <select
+                            name={`perm-${tool}`}
+                            class="mx-search"
+                            aria-labelledby={`agents-tool-${tool}`}
+                            onChange={(event) =>
+                              setDraft("permission", tool, event.currentTarget.value as PermissionChoice)
+                            }
+                          >
+                            <option value="inherit" selected={draft.permission[tool] === "inherit"}>
+                              {inheritLabel(tool)}
                             </option>
-                          </Show>
-                          <For each={["allow", "ask", "deny"] as const}>
-                            {(action) => (
-                              <option value={action} selected={draft.permission[tool] === action}>
-                                {language.t(`orchestra.agents.action.${action}`)}
+                            <Show when={typeof state.file?.permission?.[tool] === "object"}>
+                              <option value="custom" selected={draft.permission[tool] === "custom"}>
+                                {language.t("orchestra.agents.choice.custom")}
                               </option>
-                            )}
-                          </For>
-                        </select>
-                      </div>
-                    )}
-                  </For>
-                </div>
+                            </Show>
+                            <For each={["allow", "ask", "deny"] as const}>
+                              {(action) => (
+                                <option value={action} selected={draft.permission[tool] === action}>
+                                  {language.t(`orchestra.agents.action.${action}`)}
+                                </option>
+                              )}
+                            </For>
+                          </select>
+                        </div>
+                      )}
+                    </For>
+                  </div>
+                </Show>
               </fieldset>
-              <Show when={props.agent && !readOnly() && !maestro}>
+              <Show when={props.agent && !readOnly() && configurableAgent(props.agent)}>
                 <p class="mx-note">
                   <button
                     type="button"

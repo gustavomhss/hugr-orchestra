@@ -1,11 +1,16 @@
 import { describe, expect, test } from "bun:test"
 import type { Agent } from "@/v2-wire"
+import { mixedEngineCatalog } from "@/testing/model-execution-fixture"
 
 import {
   agentAvatar,
   agentDraft,
   agentFileInput,
   agentFileTarget,
+  agentModels,
+  agentRole,
+  configurableAgent,
+  editablePermissions,
   agentRoster,
   agentUnavailable,
   draftError,
@@ -19,6 +24,7 @@ import {
 
 const agent = (name: string, mode: Agent["mode"], hidden = false): Agent => ({
   name,
+  native: false,
   mode,
   hidden,
   permission: [],
@@ -203,6 +209,50 @@ describe("Agent editor", () => {
     })
     // Other agents still take the file's mode first.
     expect(agentDraft(plan, { ...file, mode: "subagent" }).mode).toBe("subagent")
+  })
+
+  test("native and unknown ownership keep their resolved mode and cannot send lifecycle or policy edits", () => {
+    const native = { ...plan, id: "future-native-seat", native: true, mode: "subagent" as const }
+    const local = { ...file, mode: "primary" as const }
+    const draft = agentDraft(native, local)
+    expect(configurableAgent(native)).toBe(false)
+    expect(editablePermissions(native)).toBe(false)
+    expect(draft.mode).toBe("subagent")
+    draft.mode = "all"
+    draft.description = "Revised remit"
+    draft.permission.edit = "allow"
+    const payload = agentFileInput(draft, local, native)
+    expect(payload).not.toHaveProperty("mode")
+    expect(payload).not.toHaveProperty("disable")
+    expect(payload.permission).toEqual(local.permission)
+    expect(payload.description).toBe("Revised remit")
+    const unknown = { ...native, native: undefined }
+    expect(configurableAgent(unknown)).toBe(false)
+    expect(editablePermissions(unknown)).toBe(false)
+    expect(agentDraft(unknown, local).mode).toBe("subagent")
+    expect(agentFileInput(draft, local, unknown)).not.toHaveProperty("mode")
+    expect(configurableAgent(plan)).toBe(true)
+    expect(editablePermissions(plan)).toBe(true)
+    expect(configurableAgent(undefined)).toBe(true)
+    expect(editablePermissions({ ...native, id: "maestro" })).toBe(true)
+  })
+
+  test("roles describe access without turning every primary or all-mode agent into a coordinator", () => {
+    expect(agentRole({ ...plan, id: "maestro", name: "Renamed" })).toBe("coordinator")
+    expect(agentRole({ ...plan, id: "direct-seat" })).toBe("primary")
+    expect(agentRole({ ...plan, mode: "all" })).toBe("all")
+    expect(agentRole({ ...plan, id: "other", name: "maestro", mode: "subagent" })).toBe("subagent")
+  })
+
+  test("model choices respect host execution without inferring an engine from a saved model", () => {
+    const providers = [...mixedEngineCatalog().all.values()]
+    const choices = (engine?: Agent["engine"]) => agentModels(providers, engine).flatMap((group) => group.models.map((model) => model.value))
+    expect(choices()).not.toContain("anthropic/claude-host")
+    expect(choices("orchestra")).not.toContain("anthropic/claude-host")
+    expect(choices("claude-code")).toContain("anthropic/claude-host")
+    expect(choices("orchestra")).toContain("anthropic#api-key/claude-api")
+    expect(choices("claude-code")).not.toContain("custom/host-only-model")
+    expect(choices()).toContain("custom/api-model")
   })
 
   test("disabling keeps the file's own fields and its revision", () => {

@@ -29,6 +29,8 @@ export const Info = Schema.Struct({
   id: ID,
   /** Display label; the id stays the address. */
   name: Schema.String.pipe(optional),
+  /** Runtime-managed agents keep their mode and identity; configuration can customize their other settings. */
+  native: Schema.Boolean.pipe(optional),
   engine: Schema.Literals(["orchestra", "claude-code"]).pipe(optional),
   model: Model.Ref.pipe(optional),
   request: Provider.Request,
@@ -60,6 +62,6 @@ export const Info = Schema.Struct({
   .pipe(
     statics((schema) => ({
       empty: (id: ID) =>
-        schema.make({ id, request: { headers: {}, body: {} }, mode: "all", hidden: false, permissions: [] }),
+        schema.make({ id, native: false, request: { headers: {}, body: {} }, mode: "all", hidden: false, permissions: [] }),
     })),
   )

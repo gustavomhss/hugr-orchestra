@@ -3,7 +3,7 @@ import type { SetStoreFunction } from "solid-js/store"
 import type { Agent } from "@/v2-wire"
 import { useLanguage } from "@/context/language"
 import { AVATAR_LIBRARY } from "../avatars"
-import { AGENT_MODES, isMaestro, type AgentDraft, type ModelGroup } from "./agents-roster"
+import { AGENT_MODES, configurableAgent, isMaestro, type AgentDraft, type ModelGroup } from "./agents-roster"
 import { AgentIcon } from "./agents-icon"
 
 export function AgentOverview(props: {
@@ -51,8 +51,8 @@ export function AgentOverview(props: {
             <select
               name="mode"
               aria-labelledby="agents-field-mode"
-              disabled={maestro}
-              aria-describedby={maestro ? "agents-maestro-note" : undefined}
+              disabled={!configurableAgent(props.agent)}
+              aria-describedby={!configurableAgent(props.agent) ? "agents-maestro-note" : undefined}
               onChange={(event) => props.setDraft("mode", AGENT_MODES[event.currentTarget.selectedIndex])}
             >
               <For each={AGENT_MODES}>
@@ -117,9 +117,9 @@ export function AgentOverview(props: {
             />
           </label>
         </div>
-        <Show when={maestro}>
+        <Show when={!configurableAgent(props.agent)}>
           <p id="agents-maestro-note" class="mx-note">
-            {language.t("orchestra.agents.maestroLocked")}
+            {language.t(maestro ? "orchestra.agents.maestroLocked" : "orchestra.agents.nativeLocked")}
           </p>
         </Show>
         <Show when={!modelsReady() || props.models.every((group) => group.models.length === 0)}>

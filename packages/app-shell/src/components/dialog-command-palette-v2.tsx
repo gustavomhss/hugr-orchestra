@@ -71,6 +71,8 @@ export function DialogCommandPaletteV2(props: { onOpenFile?: (path: string) => v
 export function DialogHomeCommandPaletteV2(props: {
   server: ServerConnection.Any
   onSelectSession: (entry: CommandPaletteEntry) => void
+  sessionsOnly?: boolean
+  placeholder?: string
 }) {
   const command = useCommand()
   const dialog = useDialog()
@@ -86,9 +88,10 @@ export function DialogHomeCommandPaletteV2(props: {
     server: ServerConnection.key(props.server),
     opened: serverCtx.projects.list,
     stored: () => serverCtx.sync.data.project,
-    load: (search, signal) => serverCtx.sdk.api.session.list({ search, limit: 50 }, { signal }),
+    load: (search, signal) => serverCtx.sdk.api.session.list({ search: search || undefined, limit: 50 }, { signal }),
     untitled: () => language.t("command.session.new"),
     category: () => language.t("command.category.session"),
+    includeRecent: props.sessionsOnly,
   })
 
   const highlight = (item: CommandPaletteEntry | undefined) => {
@@ -110,6 +113,7 @@ export function DialogHomeCommandPaletteV2(props: {
   }
   const loadItems = async (text: string) => {
     const query = text.trim()
+    if (props.sessionsOnly) return sessions(query)
     if (!query) return commandEntries().slice(0, 5)
     return [...commandEntries().filter((entry) => matchesEntry(entry, query)), ...(await sessions(query))]
   }
@@ -121,7 +125,7 @@ export function DialogHomeCommandPaletteV2(props: {
 
   return (
     <CommandPaletteView
-      placeholder={language.t("palette.search.placeholder.home")}
+      placeholder={props.placeholder ?? language.t("palette.search.placeholder.home")}
       loadItems={loadItems}
       highlight={highlight}
       select={select}
@@ -246,7 +250,12 @@ function CommandPaletteView(props: {
             {status()}
           </div>
           <Show when={visibleEntries().length > 0}>
-            <div id={resultsID} class="command-palette-v2-results" role="listbox" aria-label={language.t("palette.results")}>
+            <div
+              id={resultsID}
+              class="command-palette-v2-results"
+              role="listbox"
+              aria-label={language.t("palette.results")}
+            >
               <For each={groupedEntries()}>
                 {(group) => (
                   <div class="command-palette-v2-group">

@@ -12,6 +12,7 @@ import {
   sessionID,
   setupGovernance,
   title,
+  workMessages,
 } from "./governance.fixture"
 
 test.use({ viewport: { width: 1400, height: 900 }, serviceWorkers: "block" })
@@ -31,29 +32,29 @@ for (const locale of ["en", "ar"] as const) {
       .locator('[data-component="orchestra-sidebar"]')
       .getByRole("button", { name: "Maestro", exact: true })
       .click()
-    const dialog = page.getByRole("dialog", { name: "Maestro governance", exact: true })
-    const tabs = dialog.getByRole("tablist", { name: "Governance views", exact: true })
-    const overview = tabs.getByRole("tab", { name: "Overview", exact: true })
+    const dialog = page.getByRole("dialog", { name: "Maestro", exact: true })
+    const tabs = dialog.getByRole("tablist", { name: "Maestro views", exact: true })
+    const overview = tabs.getByRole("tab", { name: "Work", exact: true })
     await expect(overview).toHaveAttribute("aria-selected", "true")
     await overview.focus()
     const before = requests.length
     await page.keyboard.press("ArrowRight")
     const adjacent = tabs.getByRole("tab", {
-      name: locale === "ar" ? "Approval history" : "Plan & context",
+      name: locale === "ar" ? "Decision history" : "Plans & context",
       exact: true,
     })
     await expect(adjacent).toBeFocused()
     await expect(adjacent).toHaveAttribute("aria-selected", "true")
     await page.keyboard.press("End")
-    const history = tabs.getByRole("tab", { name: "Approval history", exact: true })
+    const history = tabs.getByRole("tab", { name: "Decision history", exact: true })
     await expect(history).toBeFocused()
     await expect(history).toHaveAttribute("aria-selected", "true")
-    await expect(dialog.getByRole("tabpanel", { name: "Approval history", exact: true })).toBeVisible()
-    await expect(dialog.getByRole("tabpanel", { name: "Overview", exact: true })).toHaveCount(0)
+    await expect(dialog.getByRole("tabpanel", { name: "Decision history", exact: true })).toBeVisible()
+    await expect(dialog.getByRole("tabpanel", { name: "Work", exact: true })).toHaveCount(0)
     await page.keyboard.press("Home")
     await expect(overview).toBeFocused()
     await expect(overview).toHaveAttribute("aria-selected", "true")
-    await expect(dialog.locator(".orchestra-governance-summary")).toHaveAttribute("data-state", "awaiting")
+    await expect(dialog.getByText(title, { exact: true })).toBeVisible()
     expect(
       requests
         .slice(before)
@@ -139,7 +140,7 @@ test("review findings are readable before provenance is expanded and retain the 
     .locator('[data-component="orchestra-sidebar"]')
     .getByRole("button", { name: "Maestro", exact: true })
     .click()
-  const dialog = page.getByRole("dialog", { name: "Maestro governance", exact: true })
+  const dialog = page.getByRole("dialog", { name: "Maestro", exact: true })
   await dialog.getByRole("tab", { name: "Reviews", exact: true }).click()
   const record = dialog.locator('[data-kind="lucy"]')
   await expect(record).toHaveAttribute("data-state", "recorded")
@@ -169,14 +170,22 @@ test("Brazilian Portuguese names the views and retains technical identifiers", a
   const more = sidebar.getByRole("button", { name: "Mais", exact: true })
   if ((await more.getAttribute("aria-expanded")) !== "true") await more.click()
   await sidebar.getByRole("button", { name: "Maestro", exact: true }).click()
-  const dialog = page.getByRole("dialog", { name: "Governança do Maestro", exact: true })
-  await expect(dialog.getByRole("tab", { name: "Visão geral", exact: true })).toHaveAttribute("aria-selected", "true")
-  await dialog.getByRole("tab", { name: "Plano e contexto", exact: true }).click()
+  const dialog = page.getByRole("dialog", { name: "Maestro", exact: true })
+  await expect(dialog.getByRole("tab", { name: "Trabalho", exact: true })).toHaveAttribute("aria-selected", "true")
+  await dialog.getByRole("tab", { name: "Planos e contexto", exact: true }).click()
+  await dialog
+    .getByRole("navigation", { name: "Eventos registrados", exact: true })
+    .getByRole("button", { name: /^Verificação do catálogo Atlas/ })
+    .click()
   const catalog = dialog.locator('[data-kind="catalog"]')
   await catalog.getByText("Detalhes do registro", { exact: true }).click()
   await expect(catalog.getByText("cat-7", { exact: true })).toBeVisible()
   await expect(catalog.getByText("snap-1001", { exact: true })).toBeVisible()
   await dialog.getByRole("tab", { name: "Revisões", exact: true }).click()
+  await dialog
+    .getByRole("navigation", { name: "Eventos registrados", exact: true })
+    .getByRole("button", { name: /^Registro de validação/ })
+    .click()
   await expect(dialog.locator('[data-kind="validation"]')).toHaveAttribute("data-state", "recorded")
 })
 
@@ -191,19 +200,21 @@ for (const scheme of ["dark", "light"] as const) {
       .getByRole("button", { name: "Maestro", exact: true })
       .click()
     await page.setViewportSize({ width: 560, height: 720 })
-    const dialog = page.getByRole("dialog", { name: "Maestro governance", exact: true })
-    await expect(dialog.locator(".orchestra-governance-summary")).toBeVisible()
+    const dialog = page.getByRole("dialog", { name: "Maestro", exact: true })
+    await dialog.getByRole("tab", { name: "Plans & context", exact: true }).click()
+    await expect(dialog.getByRole("combobox", { name: "Recorded events", exact: true })).toBeVisible()
+    await expect(dialog.locator(".maestro-plan-goal")).toHaveText("Keep approval tied to the reviewed change")
     await expect.poll(() => dialog.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
     await expect
       .poll(() => dialog.evaluate((element) => element.getBoundingClientRect().height <= innerHeight * 0.8 + 1))
       .toBe(true)
     await page.screenshot({ path: test.info().outputPath(`governance-${scheme}-narrow.png`) })
-    const history = dialog.getByRole("tab", { name: "Approval history", exact: true })
+    const history = dialog.getByRole("tab", { name: "Decision history", exact: true })
     await history.click()
     await expect(history).toHaveAttribute("aria-selected", "true")
     await expect(history).toBeInViewport()
     await expect(dialog.locator('[data-kind="presentation"]')).toBeVisible()
-    await expect(dialog.getByRole("heading", { name: "Maestro governance", exact: true })).toBeInViewport()
+    await expect(dialog.getByRole("heading", { name: "Maestro", exact: true })).toBeInViewport()
     await page.keyboard.press("Escape")
     await expect(dialog).toHaveCount(0)
   })
@@ -218,25 +229,70 @@ test("the session-free Maestro entry fits a short viewport and opens the agent d
     .getByRole("button", { name: "Maestro", exact: true })
   await entry.click()
   await page.setViewportSize({ width: 560, height: 480 })
-  const dialog = page.getByRole("dialog", { name: "Maestro governance", exact: true })
-  await expect(dialog).toContainText("Open a session in Chat to see its Maestro governance.")
+  const dialog = page.getByRole("dialog", { name: "Maestro", exact: true })
+  await expect(dialog).toContainText("Open a conversation to inspect its work, plans and recorded decisions.")
   await expect.poll(() => dialog.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
-  const agents = dialog.getByRole("button", { name: "Explore your agents", exact: true })
-  const body = dialog.locator(".maestro-entry-body")
-  await body.hover()
-  await page.mouse.wheel(0, 1000)
-  await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+  const agents = dialog.getByRole("button", { name: "Configure agents", exact: true })
   await expect(agents).toBeInViewport()
-  await expect(dialog.getByRole("button", { name: "Open Chat", exact: true })).toBeInViewport()
+  await expect(dialog.getByRole("button", { name: "Choose conversation", exact: true })).toBeInViewport()
   await page.screenshot({ path: test.info().outputPath("maestro-entry-short.png") })
   const before = requests.length
   await agents.click()
   await expect(dialog).toHaveCount(0)
   await expect(page).toHaveURL(/\/orchestra\/agents$/)
-  await expect(page.getByRole("list", { name: "Configured agents", exact: true })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Agents", level: 1, exact: true })).toBeVisible()
   expect(
     requests
       .slice(before)
       .filter((request) => new URL(request.url).pathname.startsWith("/api/session") && request.method !== "GET"),
   ).toEqual([])
 })
+
+for (const scheme of ["dark", "light"] as const) {
+  test(`${scheme}: Maestro begins with canonical work and keeps background handoffs honest`, async ({ page }) => {
+    await setupGovernance(page, {
+      scheme,
+      agents: [build, maestro, { ...build, name: "backend", mode: "subagent" }],
+      config,
+      messages: workMessages(),
+      sessionStatus: { ses_work_running: { type: "busy" } },
+    })
+    await page.goto(`/${base64Encode(directory)}/session/${sessionID}`)
+    await expectSessionTitle(page, title)
+    await expandAdvanced(page)
+    await page
+      .locator('[data-component="orchestra-sidebar"]')
+      .getByRole("button", { name: "Maestro", exact: true })
+      .click()
+    const dialog = page.getByRole("dialog", { name: "Maestro", exact: true })
+    const list = dialog.getByRole("navigation", { name: "Work in this conversation", exact: true })
+    await expect(dialog.getByRole("tab", { name: "Work", exact: true })).toHaveAttribute("aria-selected", "true")
+    await expect(dialog.locator(".maestro-work-record")).toHaveAttribute("data-state", "running")
+    await expect(dialog.getByRole("heading", { name: "Review approval binding", exact: true })).toBeVisible()
+    await expect(dialog.getByText(title, { exact: true })).toBeInViewport()
+    await page.screenshot({ path: test.info().outputPath(`maestro-work-${scheme}.png`) })
+    await list.getByRole("button", { name: /^Check permission boundaries/ }).click()
+    await expect(dialog.locator(".maestro-work-record")).toHaveAttribute("data-state", "unknown")
+    await expect(dialog.locator(".maestro-work-record")).not.toContainText("Completed")
+    await expect(dialog.locator(".maestro-work-output")).toHaveText("Task started in the agent conversation.")
+    await list.getByRole("button", { name: /^Map the decision sources/ }).click()
+    await expect(dialog.locator(".maestro-work-record")).toHaveAttribute("data-state", "completed")
+    await expect(dialog.locator(".maestro-work-output")).toContainText(
+      "The decision is recorded against the exact plan revision.",
+    )
+    await expect(dialog.getByText("ses_work_done", { exact: true })).toBeHidden()
+    await page.screenshot({ path: test.info().outputPath(`maestro-work-response-${scheme}.png`) })
+    await page.setViewportSize({ width: 390, height: 560 })
+    const selector = dialog.getByRole("combobox", { name: "Work in this conversation", exact: true })
+    await expect(selector).toBeInViewport()
+    await expect(dialog.getByRole("heading", { name: "Map the decision sources", exact: true })).toBeInViewport()
+    await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeInViewport()
+    await expect.poll(() => dialog.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
+    await expect
+      .poll(() => dialog.evaluate((element) => element.getBoundingClientRect().height <= innerHeight - 20))
+      .toBe(true)
+    await selector.selectOption({ label: "Check permission boundaries" })
+    await expect(dialog.locator(".maestro-work-record")).toHaveAttribute("data-state", "unknown")
+    await page.screenshot({ path: test.info().outputPath(`maestro-work-compact-${scheme}.png`) })
+  })
+}

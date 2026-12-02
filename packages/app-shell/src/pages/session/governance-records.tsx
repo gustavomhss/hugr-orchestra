@@ -3,6 +3,7 @@ import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
 import { createMemo, createUniqueId, For, Show } from "solid-js"
 import { useLanguage } from "@/context/language"
 import type { GovernanceKind, GovernanceRecord } from "./orchestra-governance-data"
+import { MaestroRecordBrowser } from "./maestro-record-browser"
 
 const kinds = {
   admission: "orchestra.governance.kind.admission",
@@ -21,6 +22,11 @@ const states = {
   recorded: "orchestra.governance.state.recorded",
   hold: "orchestra.governance.state.hold",
   running: "orchestra.governance.state.running",
+  failed: "orchestra.governance.state.failed",
+  interrupted: "orchestra.governance.state.interrupted",
+  unavailable: "orchestra.governance.state.unavailable",
+  unverified: "orchestra.governance.state.unverified",
+  superseded: "orchestra.governance.state.superseded",
 } as const
 
 const reasons = {
@@ -66,9 +72,19 @@ export function GovernanceRecords(props: {
         </div>
       }
     >
-      <ul class="orchestra-governance-records">
-        <For each={props.records}>{(record) => <GovernanceRecordRow record={record} onShow={props.onShow} />}</For>
-      </ul>
+      <MaestroRecordBrowser
+        records={props.records}
+        label={language.t("orchestra.governance.records")}
+        title={(record) => record.plan?.goal ?? language.t(kinds[record.kind])}
+        meta={(record) => (
+          <>
+            <span>{language.t(states[record.state])}</span>
+            <RecordTime time={record.time} />
+          </>
+        )}
+      >
+        {(record) => <GovernanceRecordRow record={record()} onShow={props.onShow} />}
+      </MaestroRecordBrowser>
     </Show>
   )
 }
@@ -76,34 +92,38 @@ export function GovernanceRecords(props: {
 function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID: string) => void }) {
   const language = useLanguage()
   const id = createUniqueId()
-  const time = createMemo(() =>
-    props.record.time === undefined
-      ? undefined
-      : {
-          label: new Intl.DateTimeFormat(language.intl(), { dateStyle: "medium", timeStyle: "short" }).format(
-            props.record.time,
-          ),
-          iso: new Date(props.record.time).toISOString(),
-        },
-  )
   const outcome = () => {
     const value = props.record.outcome
     return value && Object.hasOwn(outcomes, value) ? language.t(outcomes[value as keyof typeof outcomes]) : value
   }
   return (
-    <li class="orchestra-governance-record" data-kind={props.record.kind} data-state={props.record.state}>
-      <div class="orchestra-governance-record-mark" aria-hidden="true">
-        <Icon
-          name={
-            props.record.state === "hold" ? "warning" : props.record.state === "running" ? "status-active" : "archive"
-          }
-        />
+    <article class="orchestra-governance-record" data-kind={props.record.kind} data-state={props.record.state}>
+      <div class="orchestra-governance-side">
+        <RecordTime time={props.record.time} />
+        <Show when={props.record.turnID}>
+          {(turn) => (
+            <ButtonV2
+              id={`${id}-show`}
+              size="small"
+              variant="ghost"
+              aria-labelledby={`${id}-show ${id}-kind`}
+              onClick={() => props.onShow(turn())}
+            >
+              <bdi>
+                {language.t(
+                  props.record.state === "hold" ? "orchestra.governance.inspect" : "orchestra.governance.showInChat",
+                )}
+              </bdi>
+              <Icon name="arrow-right" size="small" />
+            </ButtonV2>
+          )}
+        </Show>
       </div>
       <div class="orchestra-governance-record-main">
         <div class="orchestra-governance-record-head">
-          <h4 class="orchestra-governance-kind" id={`${id}-kind`}>
+          <h2 class="orchestra-governance-kind" id={`${id}-kind`}>
             {language.t(kinds[props.record.kind])}
-          </h4>
+          </h2>
           <span class="orchestra-governance-state">{language.t(states[props.record.state])}</span>
           <Show when={outcome()}>
             {(label) => (
@@ -113,6 +133,47 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
             )}
           </Show>
         </div>
+        <Show when={props.record.plan}>
+          {(plan) => (
+            <div class="maestro-plan">
+              <p class="maestro-plan-goal" dir="auto">
+                {plan().goal}
+              </p>
+              <For each={["acceptance", "scope", "constraints", "assumptions", "risks"] as const}>
+                {(field) => (
+                  <Show when={plan()[field].length}>
+                    <section class="maestro-plan-section">
+                      <h3>{language.t(`orchestra.governance.plan.${field}`)}</h3>
+                      <ul>
+                        <For each={plan()[field]}>{(item) => <li dir="auto">{item}</li>}</For>
+                      </ul>
+                    </section>
+                  </Show>
+                )}
+              </For>
+            </div>
+          )}
+        </Show>
+        <Show when={props.record.context}>
+          {(context) => (
+            <dl class="orchestra-governance-facts maestro-context-facts">
+              <div>
+                <dt>{language.t("orchestra.governance.context.mode")}</dt>
+                <dd>
+                  {language.t(
+                    context().mode === "GROUNDED"
+                      ? "orchestra.governance.outcome.grounded"
+                      : "orchestra.governance.outcome.ungrounded",
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt>{language.t("orchestra.governance.context.skills")}</dt>
+                <dd>{context().skillCount}</dd>
+              </div>
+            </dl>
+          )}
+        </Show>
         <Show when={governanceReason(language, props.record)}>
           {(text) => (
             <p class="orchestra-governance-reason" dir="auto">
@@ -262,37 +323,7 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
           </Show>
         </details>
       </div>
-      <div class="orchestra-governance-side">
-        <Show
-          when={time()}
-          fallback={<span class="orchestra-governance-time">{language.t("orchestra.governance.time.unknown")}</span>}
-        >
-          {(value) => (
-            <time class="orchestra-governance-time" dateTime={value().iso}>
-              {value().label}
-            </time>
-          )}
-        </Show>
-        <Show when={props.record.turnID}>
-          {(turn) => (
-            <ButtonV2
-              id={`${id}-show`}
-              size="small"
-              variant="ghost"
-              aria-labelledby={`${id}-show ${id}-kind`}
-              onClick={() => props.onShow(turn())}
-            >
-              <bdi>
-                {language.t(
-                  props.record.state === "hold" ? "orchestra.governance.inspect" : "orchestra.governance.showInChat",
-                )}
-              </bdi>
-              <Icon name="arrow-right" size="small" />
-            </ButtonV2>
-          )}
-        </Show>
-      </div>
-    </li>
+    </article>
   )
 }
 
@@ -300,4 +331,30 @@ export function governanceReason(language: ReturnType<typeof useLanguage>, recor
   if (record.reason) return language.t(reasons[record.reason])
   if (record.detail) return record.detail
   if (record.state === "hold") return language.t("orchestra.governance.reason.unknown")
+}
+
+export function RecordTime(props: { time?: number }) {
+  const language = useLanguage()
+  const time = createMemo(() =>
+    props.time === undefined
+      ? undefined
+      : {
+          label: new Intl.DateTimeFormat(language.intl(), { dateStyle: "medium", timeStyle: "short" }).format(
+            props.time,
+          ),
+          iso: new Date(props.time).toISOString(),
+        },
+  )
+  return (
+    <Show
+      when={time()}
+      fallback={<span class="orchestra-governance-time">{language.t("orchestra.governance.time.unknown")}</span>}
+    >
+      {(value) => (
+        <time class="orchestra-governance-time" dateTime={value().iso}>
+          {value().label}
+        </time>
+      )}
+    </Show>
+  )
 }

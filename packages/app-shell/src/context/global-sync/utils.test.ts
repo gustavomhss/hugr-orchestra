@@ -11,11 +11,22 @@ describe("normalizeAgentList", () => {
       ["secondary", "claude-code"],
     ])
   })
+  test("preserves server-owned native and toolkit facts without deriving them from names", () => {
+    const wire = (id: string, native?: boolean) => ({
+      id, name: "Project label", native, mode: "subagent" as const, hidden: false,
+      request: { headers: {}, body: {} }, permissions: [], toolkit: "backend" as const,
+    })
+    const agents = normalizeAgentList([wire("future-seat", true), wire("general", false), wire("backend")])
+    expect(agents.map((agent) => [agent.id, agent.native, agent.toolkit])).toEqual([
+      ["future-seat", true, "backend"], ["general", false, "backend"], ["backend", undefined, "backend"],
+    ])
+  })
   test("adapts current agents to the app agent shape", () => {
     const result = normalizeAgentList([
       {
         id: "build",
         name: "Build",
+        native: false,
         mode: "primary",
         hidden: false,
         color: "primary",
@@ -30,6 +41,7 @@ describe("normalizeAgentList", () => {
       {
         id: "build",
         name: "Build",
+        native: false,
         description: undefined,
         mode: "primary",
         hidden: false,

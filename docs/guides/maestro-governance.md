@@ -1,28 +1,30 @@
-# Maestro governance
+# Maestro
 
-Open **Maestro** in the sidebar while a conversation is open in **Chat**. The workspace shows the plans, reviews, and approval results recorded in that conversation. Without an open conversation, the entry offers **Open Chat** and **Explore your agents**.
+Open **Maestro** in the sidebar while a conversation is open in **Chat**. Its title stays visible while you inspect work and recorded decisions. Without an open conversation, **Choose conversation** searches existing conversations. **Start a conversation** opens an ordinary draft; if a draft is already open, **Return to draft** preserves it and returns focus to the composer. **Configure agents** opens agent settings.
 
-## Find the right record
+## Find the work or record
 
-| View                 | What you can inspect                                                                                                                                                              |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Overview**         | The latest approval observation, the conversation name, and shortcuts to the other views. Open **Session details** for the session ID, project, directory, and server capability. |
-| **Plan & context**   | Admission, plan revisions, Atlas catalog checks, and context records.                                                                                                             |
-| **Reviews**          | Validation and review results. When the server retained structured findings, each finding shows its location, reported severity, status, and suggested check when available.      |
-| **Approval history** | Recorded presentations, user decisions, and authorizations, with the most recent records first.                                                                                   |
+| View | What you can inspect |
+| --- | --- |
+| **Work** | Delegated tasks and running commands from the conversation, with the same states and ordering as Tasks. Select a task to inspect its retained response, open its agent conversation, or return to the originating turn. |
+| **Plans & context** | The latest confirmed plan first, followed by admission, other plan revisions, Atlas catalog checks, and context records. Structured plans expose their goal, acceptance criteria, scope, constraints, assumptions, and risks when the server retained those fields. |
+| **Reviews** | Validation and review records. Structured findings show their location, reported severity, status, and suggested check when available. |
+| **Decision history** | Presentations, stakeholder decisions, and authorizations, with the most recent records first. These are historical observations. |
 
-Use the arrow keys, Home, or End while a view tab has focus. The views remain reachable on narrow screens, and the records scroll beneath the header.
+Select an item in the list to read it. On narrow screens the list becomes a **Recorded events** or **Work in this conversation** selector, leaving space for the selected result. Arrow keys, Home, and End switch the focused view tab; Tab moves through the selected view. The conversation header, views, and close control remain available while the reader scrolls.
+
+## Understand the state
+
+**Work** uses the canonical Tasks projection: child activity, pending input, completed foreground calls, and loaded child outcomes. A background handoff returning does not prove that the child finished. If the loaded state cannot establish its outcome, the task remains **Status unknown**. A retained response is displayed as a **Recorded response**; it does not override that current task state.
+
+Plans, reviews, and decisions come from recorded server tool results. Proposed tool arguments and model prose do not establish those facts. A failed call is **Failed**, an interrupted call is **Interrupted**, and a completed call whose details cannot be decoded has **Details unavailable**. **On hold** is reserved for an explicit recorded hold. A result with a mismatched source is marked **Unverified source**. The original completed output remains inspectable when it was retained.
+
+A historical approval does not establish current authorization. Approval remains a response to Maestro’s presentation in Chat. Tool permissions and agent questions do not approve a plan. This workspace does not approve, decline, authorize, or change work.
 
 ## Inspect the source
 
-Each record shows its observed state and reported result. **Record details** contains its identifiers, source message, original outcome, and available review digests. **Retained server output** opens the saved output; it does not rerun a tool. **Show in chat** or **Inspect the reason** opens the corresponding turn in the conversation.
+**Record details** contains the selected record’s identifiers, source message, original outcome, and available review digests. **Retained server output** opens saved output; it does not rerun a tool. **Show in chat** or **Inspect the reason** opens the corresponding turn. **Session details** contains the conversation ID, project, directory, server capability, and the scope of the available data.
 
-If earlier messages are not loaded, use **Load earlier messages**. The view reports a failed read and lets you try again. A missing result in the loaded messages does not prove that no durable record exists.
+If earlier messages are not loaded, use **Load earlier messages**. A failed read reports an error and lets you try again. An empty view only describes the loaded messages; it does not prove that no older or durable record exists.
 
-## Understand the status
-
-This workspace is read-only and historical. It reports server-written results found in the conversation; model prose and proposed tool arguments do not establish governance. A recorded approval does not establish that it is still valid. Open **Historical records** for the scope of the available data.
-
-Approval remains a response to Maestro's presentation in Chat. Tool permissions and agent questions do not approve a plan. The governance workspace does not approve, decline, grant authorization, or change work.
-
-Closing the workspace returns focus to its opener. Opening a source turn preserves the conversation and ordinary draft. Changing the owning conversation or server closes the old workspace so its records cannot be mistaken for the new one.
+Closing Maestro returns focus to its opener. Opening a source turn preserves the conversation and ordinary draft. Changing the owning conversation or server closes the old workspace so its records cannot be mistaken for the new one.
