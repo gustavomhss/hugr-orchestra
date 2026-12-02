@@ -58,6 +58,117 @@ for (const scheme of ["dark", "light"] as const) {
   })
 }
 
+test("hook filters follow project state and keep the search when returning from the editor", async ({ page }) => {
+  const state = await setupRelay(page)
+  state.installs.find((item) => item.installID === "inst-ask")!.enabled = false
+  await page.goto("/orchestra/hooks")
+  const view = page.locator('[data-mx-page="orchestra-hooks"]')
+  const rows = view.getByRole("listitem")
+  const filters = view.getByRole("group", { name: "Filter hooks" })
+  const search = view.getByRole("searchbox", { name: "Search hooks" })
+  await expect(rows).toHaveCount(4)
+  await expect(filters.getByRole("button", { name: /^Active/ })).toHaveText("Active1")
+  await expect(filters.getByRole("button", { name: /^Paused/ })).toHaveText("Paused1")
+  await expect(filters.getByRole("button", { name: /^Drafts/ })).toHaveText("Drafts1")
+
+  await filters.getByRole("button", { name: /^Active/ }).click()
+  await search.fill("generated")
+  await expect(rows).toHaveCount(1)
+  await expect(rows).toContainText("Protect generated files")
+  await rows.getByText("Protect generated files", { exact: true }).click()
+  await expect(page).toHaveURL(/\/orchestra\/hooks\/protect-generated$/)
+  await expect(page.getByRole("textbox", { name: "Hook name", exact: true })).toHaveValue("Protect generated files")
+  await page.getByRole("link", { name: "Back to Hooks", exact: true }).click()
+  await expect(search).toHaveValue("generated")
+  await expect(filters.getByRole("button", { name: /^Active/ })).toHaveAttribute("aria-pressed", "true")
+  await expect(rows).toHaveCount(1)
+
+  await search.fill("no such hook")
+  await expect(view.getByText("No hooks match", { exact: true })).toBeVisible()
+  await expect(rows).toHaveCount(0)
+  await view.getByRole("button", { name: "Clear filters", exact: true }).click()
+  await expect(search).toHaveValue("")
+  await expect(filters.getByRole("button", { name: /^All hooks/ })).toHaveAttribute("aria-pressed", "true")
+  await expect(rows).toHaveCount(4)
+
+  await filters.getByRole("button", { name: /^Paused/ }).click()
+  await expect(rows).toHaveCount(1)
+  await expect(rows).toContainText("Ask before risky commands")
+  await expect(rows.getByRole("switch")).toHaveAttribute("aria-checked", "false")
+  await filters.getByRole("button", { name: /^Drafts/ }).click()
+  await expect(rows).toHaveCount(1)
+  await expect(rows).toContainText("Read instructions first")
+  await expect(rows.getByRole("switch")).toBeDisabled()
+  expect(state.writes).toEqual([])
+})
+
+test("an enabled installation whose hook is unpublished needs attention and is not active", async ({ page }) => {
+  const state = await setupRelay(page)
+  state.installs.find((item) => item.installID === "inst-protect")!.unpublished = true
+  const document = state.documents.find((item) => item.id === "protect-generated")!
+  Object.assign(document, { active: false, activeVersionId: null, activeVersion: null })
+  await page.goto("/orchestra/hooks")
+  const view = page.locator('[data-mx-page="orchestra-hooks"]')
+  const filters = view.getByRole("group", { name: "Filter hooks" })
+  const rows = view.getByRole("listitem")
+  const protect = rows.filter({ hasText: "Protect generated files" })
+  await expect(protect.getByRole("switch")).toHaveAttribute("aria-checked", "true")
+  await expect(protect.getByText("Unpublished", { exact: true })).toBeVisible()
+  await expect(protect).toContainText("Installed, but it does not fire.")
+  await expect(filters.getByRole("button", { name: /^Active/ })).toHaveText("Active1")
+  await expect(filters.getByRole("button", { name: /^Needs attention/ })).toHaveText("Needs attention1")
+  await filters.getByRole("button", { name: /^Active/ }).click()
+  await expect(rows).toHaveCount(1)
+  await expect(rows).toContainText("Ask before risky commands")
+  await filters.getByRole("button", { name: /^Needs attention/ }).click()
+  await expect(rows).toHaveCount(1)
+  await expect(rows).toContainText("Protect generated files")
+  expect(state.writes).toEqual([])
+})
+
+test("unknown installation states keep hooks searchable and disable state filters until retry succeeds", async ({
+  page,
+}) => {
+  const state = await setupRelay(page)
+  const response = { failed: true }
+  await page.route(/\/api\/relay\/hook(\?|$)/, (route) =>
+    response.failed
+      ? route.fulfill({
+          status: 500,
+          contentType: "application/json",
+          headers: { "access-control-allow-origin": "*" },
+          body: JSON.stringify({ _tag: "RelayInvalidError", code: "invalid-request", message: "Read unavailable" }),
+        })
+      : route.fallback(),
+  )
+  await page.goto("/orchestra/hooks")
+  const view = page.locator('[data-mx-page="orchestra-hooks"]')
+  const filters = view.getByRole("group", { name: "Filter hooks" })
+  const status = view.locator('[data-hook-status="installs"]')
+  const rows = view.getByRole("listitem")
+  await expect(status).toContainText("Could not load hook installation status")
+  await expect(rows).toHaveCount(4)
+  await expect(view.getByRole("switch")).toHaveCount(0)
+  for (const name of [/^Active/, /^Paused/, /^Needs attention/]) {
+    await expect(filters.getByRole("button", { name })).toBeDisabled()
+    await expect(filters.getByRole("button", { name })).toContainText("—")
+  }
+  await expect(filters.getByRole("button", { name: /^Drafts/ })).toBeEnabled()
+  await view.getByRole("searchbox", { name: "Search hooks" }).fill("generated")
+  await expect(rows).toHaveCount(1)
+  await expect(rows).toContainText("Installation status unknown")
+  await expect(rows).not.toContainText("Not installed")
+  await expect(rows).not.toContainText("Not fired yet")
+
+  response.failed = false
+  await status.getByRole("button", { name: "Try again", exact: true }).click()
+  await expect(status).toHaveCount(0)
+  await expect(filters.getByRole("button", { name: /^Active/ })).toBeEnabled()
+  await expect(filters.getByRole("button", { name: /^Active/ })).toHaveText("Active1")
+  await expect(rows.getByRole("switch")).toHaveAttribute("aria-checked", "true")
+  expect(state.writes).toEqual([])
+})
+
 test("install sends the document only; the server pins the published version", async ({ page }) => {
   const state = await setupRelay(page)
   await page.goto("/orchestra/hooks")
@@ -144,6 +255,7 @@ test("outside git the page refuses new hooks and offers to remove the ones insta
   )
   await expect(view.locator(".hk-scope")).not.toContainText("Applies to every agent session")
   await expect(view.getByRole("button", { name: "New hook", exact: true })).toBeDisabled()
+  await view.getByText("Start from a template", { exact: true }).click()
   await expect(view.locator('[data-template="ask-shell"]')).toBeDisabled()
   const row = (name: string) => view.getByRole("listitem").filter({ hasText: name })
   await expect(row("Typecheck when a session stops").getByRole("switch")).toBeDisabled()
@@ -203,6 +315,8 @@ test("New hook starts from Blank, even after a template was opened and cancelled
   await setupRelay(page)
   await page.goto("/orchestra/hooks")
   const view = page.locator('[data-mx-page="orchestra-hooks"]')
+  await expect(view.locator('[data-template="ask-shell"]')).not.toBeVisible()
+  await view.getByText("Start from a template", { exact: true }).click()
   await view.locator('[data-template="ask-shell"]').click()
   const dialog = page.getByRole("dialog", { name: "New hook", exact: true })
   await expect(dialog.getByRole("radio", { name: /Ask before risky commands/ })).toHaveAttribute("aria-checked", "true")

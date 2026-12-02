@@ -23,7 +23,11 @@ export function PhaseHead(props: {
     <div class="wf-group-head" data-grip={props.id}>
       <Show
         when={props.editing && props.editable}
-        fallback={<b onDblClick={() => props.editable && props.onEdit()}>{props.name}</b>}
+        fallback={
+          <b title={props.name} onDblClick={() => props.editable && props.onEdit()}>
+            {props.name}
+          </b>
+        }
       >
         <input
           class="wf-group-name"

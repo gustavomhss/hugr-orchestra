@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { setupRelay } from "./relay.fixture"
+import { fitRelayCanvas, setupRelay } from "./relay.fixture"
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block", locale: "en-US" })
 test.setTimeout(180_000)
@@ -20,6 +20,7 @@ async function workflows(page: Page) {
   // The seeded profiles are templates, not library rows, so the editor opens by its address.
   await page.goto("/orchestra/workflows/relay-wp-execute", { waitUntil: "domcontentloaded" })
   await expect(canvas(page)).toBeVisible()
+  await fitRelayCanvas(page)
 }
 
 test("cold review: pending save fails after navigation; returning restores exact draft and explicit retry", async ({ page }) => {
@@ -43,6 +44,7 @@ test("cold review: pending save fails after navigation; returning restores exact
   await expect(page.getByText("Could not save changes to Relay · wp-execute", { exact: false })).toBeVisible()
   await page.getByRole("button", { name: "Open", exact: true }).click()
   await expect(editor(page).locator('[data-save="error"]')).toContainText("Disk full")
+  await fitRelayCanvas(page)
   await canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile').dblclick()
   await expect(details(page).getByRole("textbox", { name: "Instructions", exact: true })).toHaveValue("Keep these instructions after a late 503.")
   await page.unroute("**/api/relay/document/relay-wp-execute*")
@@ -130,6 +132,7 @@ test("cold review: unknown hook installations show loading/error/retry and never
   await page.unroute("**/api/relay/hook**")
   await page.locator('[data-hook-status="installs"]').getByRole("button", { name: "Try again" }).click()
   await expect(page.getByRole("switch", { name: "Installed in this project" })).toHaveAttribute("aria-checked", "true")
+  await fitRelayCanvas(page)
   await canvas(page).locator('.wf-node[data-id="b"] .wf-tile').dblclick()
   const name = details(page).getByRole("textbox", { name: "Name", exact: true })
   await name.fill("Block")

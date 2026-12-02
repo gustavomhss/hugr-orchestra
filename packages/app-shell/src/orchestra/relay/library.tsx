@@ -73,7 +73,9 @@ export function WorkflowLibrary(props: Props) {
   const owned = createMemo(() => props.source.list().filter((document) => documentProfile(document) === undefined))
   const searched = createMemo(() => {
     const text = view.query.trim().toLowerCase()
-    return owned().filter((document) => !text || `${document.name} ${document.description}`.toLowerCase().includes(text))
+    return owned().filter(
+      (document) => !text || `${document.name} ${document.description}`.toLowerCase().includes(text),
+    )
   })
   const shown = createMemo(() => searched().filter(STATES[view.filter]))
   // A refetch that failed keeps the list that was loaded, so the page does not turn into an error.
@@ -81,7 +83,9 @@ export function WorkflowLibrary(props: Props) {
   const emptyCopy = () => {
     if (view.query.trim() || view.filter === "all") return copy.t("orchestra.workflows.noMatches")
     return copy.t(
-      view.filter === "published" ? "orchestra.workflows.filter.emptyPublished" : "orchestra.workflows.filter.emptyDraft",
+      view.filter === "published"
+        ? "orchestra.workflows.filter.emptyPublished"
+        : "orchestra.workflows.filter.emptyDraft",
     )
   }
   const duplicate = (document: RelayDocument) =>
@@ -138,7 +142,7 @@ export function WorkflowLibrary(props: Props) {
       id="orchestra-workflows"
       eyebrow={copy.t("orchestra.workflows.eyebrow", { profile: props.profile })}
       title={copy.t("orchestra.workflows.title")}
-      description={copy.t("orchestra.workflows.description")}
+      description={copy.t("orchestra.relay.design.workflowDescription")}
       action={
         <div style={{ display: "flex", gap: "8px" }}>
           <button type="button" class="mx-btn" disabled={!loaded() || props.shared} onClick={() => setImporting(true)}>
@@ -157,18 +161,27 @@ export function WorkflowLibrary(props: Props) {
         </div>
       }
     >
-      <p class="wf-xlink">
-        <Show when={!props.shared}>{copy.t("orchestra.workflows.scope", { project: props.profile })} </Show>
-        {copy.t("orchestra.workflows.xlink")}
-        <button type="button" class="mx-link" onClick={() => props.go(relayPath.library("hook"))}>
-          {copy.t("orchestra.hooks.title")}
-        </button>
-        {copy.t("orchestra.workflows.xlinkRuns")}
-        <button type="button" class="mx-link" onClick={() => props.go(relayPath.runs("workflow"))}>
-          {copy.t("orchestra.palette.executions")}
-        </button>
-        .
-      </p>
+      <details class="wf-library-guide">
+        <summary>
+          <Ic name="chevron" />
+          {copy.t("orchestra.relay.design.workflowGuide")}
+        </summary>
+        <div>
+          <p>{copy.t("orchestra.workflows.description")}</p>
+          <p class="wf-xlink">
+            <Show when={!props.shared}>{copy.t("orchestra.workflows.scope", { project: props.profile })} </Show>
+            {copy.t("orchestra.workflows.xlink")}
+            <button type="button" class="mx-link" onClick={() => props.go(relayPath.library("hook"))}>
+              {copy.t("orchestra.hooks.title")}
+            </button>
+            {copy.t("orchestra.workflows.xlinkRuns")}
+            <button type="button" class="mx-link" onClick={() => props.go(relayPath.runs("workflow"))}>
+              {copy.t("orchestra.palette.executions")}
+            </button>
+            .
+          </p>
+        </div>
+      </details>
       <Show when={props.shared && props.route.tab !== "runs"}>
         <p class="wf-retained" role="status" data-slot="relay-repository-required">
           <span>{copy.t("orchestra.workflows.scope.repositoryRequired")}</span>
@@ -337,30 +350,36 @@ export function WorkflowLibrary(props: Props) {
           </Show>
           {/* With no template there is only Blank, and the New workflow button already starts it. */}
           <Show when={templates(props.source.list()).length}>
-            <div class="wf-sub" style={{ "margin-top": "30px" }}>
-              <h3 class="mx-section">{copy.t("orchestra.workflows.templates.title")}</h3>
-              <span class="mx-meta">{copy.t("orchestra.workflows.templates.meta")}</span>
-            </div>
-            <div class="wf-tpl-grid">
-              <TemplateCard
-                id="blank"
-                flows={flows()}
-                documents={props.source.list()}
-                disabled={props.shared}
-                onPick={openTemplate}
-              />
-              <For each={templates(props.source.list())}>
-                {(document) => (
-                  <TemplateCard
-                    id={document.id}
-                    flows={flows()}
-                    documents={props.source.list()}
-                    disabled={props.shared}
-                    onPick={openTemplate}
-                  />
-                )}
-              </For>
-            </div>
+            <details class="wf-template-shelf" open={!owned().length}>
+              <summary>
+                <span class="wf-template-heading">
+                  <Ic name="plus" />
+                  <span>{copy.t("orchestra.workflows.templates.title")}</span>
+                </span>
+                <span class="mx-meta">{copy.t("orchestra.workflows.templates.meta")}</span>
+                <Ic name="chevron" />
+              </summary>
+              <div class="wf-tpl-grid">
+                <TemplateCard
+                  id="blank"
+                  flows={flows()}
+                  documents={props.source.list()}
+                  disabled={props.shared}
+                  onPick={openTemplate}
+                />
+                <For each={templates(props.source.list())}>
+                  {(document) => (
+                    <TemplateCard
+                      id={document.id}
+                      flows={flows()}
+                      documents={props.source.list()}
+                      disabled={props.shared}
+                      onPick={openTemplate}
+                    />
+                  )}
+                </For>
+              </div>
+            </details>
           </Show>
         </Match>
       </Switch>
@@ -592,10 +611,12 @@ export function AllRuns(props: {
               // An external run (Relay for LangGraph) has no document: its receipt opens from the executions list.
               const external = run.documentID.startsWith("external:")
               const name = () =>
-                external ? run.label : props.source.list().find((item) => item.id === run.documentID)?.name ?? ""
+                external ? run.label : (props.source.list().find((item) => item.id === run.documentID)?.name ?? "")
               const open = () =>
                 props.go(
-                  external ? relayPath.runs("workflow", run.runID) : relayPath.history("workflow", run.documentID, run.runID),
+                  external
+                    ? relayPath.runs("workflow", run.runID)
+                    : relayPath.history("workflow", run.documentID, run.runID),
                 )
               return (
                 <div
@@ -611,8 +632,8 @@ export function AllRuns(props: {
                   </span>
                   <div class="mx-grow">
                     <strong>
-                      {/* An external run ID is the thread the user chose, so it shows whole. */}
-                      #{external ? run.runID : runHandle(run.runID)} · {name()}
+                      {/* An external run ID is the thread the user chose, so it shows whole. */}#
+                      {external ? run.runID : runHandle(run.runID)} · {name()}
                       <Show when={external}>
                         {" "}
                         <span class="mx-badge">{copy.t("orchestra.workflows.receipt.external")}</span>
@@ -663,7 +684,14 @@ function ExternalReceipt(props: { run: RelayRun | undefined; source: RelaySource
   const copy = useRelayCopy()
   const flow = (run: RelayRun): Flow => ({
     kind: "workflow",
-    nodes: run.steps.map((step) => ({ id: step.wp, name: step.wp, type: "relay.external", x: 0, y: 0, parameters: {} })),
+    nodes: run.steps.map((step) => ({
+      id: step.wp,
+      name: step.wp,
+      type: "relay.external",
+      x: 0,
+      y: 0,
+      parameters: {},
+    })),
     edges: run.steps.slice(1).map((step, index) => ({ from: run.steps[index].wp, to: step.wp, port: 0 })),
     phases: [],
   })

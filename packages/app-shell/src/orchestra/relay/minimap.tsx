@@ -1,5 +1,5 @@
 import { For } from "solid-js"
-import { minimapBox, minimapPoint, NODE, type Point, type Rect, type View } from "./geometry"
+import { CARD_HEIGHT, CARD_WIDTH, minimapBox, minimapPoint, type Point, type Rect, type View } from "./geometry"
 
 // Overview in the bottom corner: phase boxes, nodes and the visible area. A click moves the view there.
 export function Minimap(props: {
@@ -34,7 +34,16 @@ export function Minimap(props: {
           {(group) => <rect class="mm-group" x={group.x} y={group.y} width={group.w} height={group.h} rx="6" />}
         </For>
         <For each={props.nodes}>
-          {(node) => <rect class={`mm-node ${node.tone}`} x={node.x} y={node.y} width={NODE} height={NODE} rx="8" />}
+          {(node) => (
+            <rect
+              class={`mm-node ${node.tone}`}
+              x={node.x}
+              y={node.y}
+              width={CARD_WIDTH}
+              height={CARD_HEIGHT}
+              rx="12"
+            />
+          )}
         </For>
         <rect
           class="mm-view"

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { adopt, directory, relayState, setupRelay } from "./relay.fixture"
+import { adopt, directory, fitRelayCanvas, relayState, setupRelay } from "./relay.fixture"
 import { expandAdvanced } from "./compact-navigation.fixture"
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block", locale: "en-US" })
@@ -45,6 +45,10 @@ for (const scheme of ["dark", "light"] as const) {
 
     // A profile that can run is a template under its own name. One whose tools are missing stays listed after it,
     // marked unavailable, so the choice does not shrink silently.
+    const shelf = view.locator("details.wf-template-shelf")
+    await expect(shelf).not.toHaveAttribute("open")
+    await shelf.locator("summary").click()
+    await expect(shelf).toHaveAttribute("open")
     const templates = view.locator(".wf-tpl-grid .wf-tpl h3")
     await expect(templates).toHaveText([
       "Start from scratch",
@@ -80,6 +84,7 @@ test("shipped profiles are templates only, so a project with none of its own sho
   await openWorkflows(page)
   const view = page.locator('[data-mx-page="orchestra-workflows"]')
   await expect(view.getByRole("listitem")).toHaveCount(0)
+  await expect(view.locator("details.wf-template-shelf")).toHaveAttribute("open")
   await expect(view.locator(".wf-empty strong")).toHaveText("No workflows in this project yet")
   await expect(view.locator(".wf-tpl-grid .wf-tpl h3")).toHaveText([
     "Start from scratch",
@@ -297,6 +302,7 @@ test("canvas: inspect a step, walk to its neighbour and close only the top layer
   await expect(editor(page).getByRole("button", { name: "Run", exact: true })).toHaveCount(0)
   await expect(editor(page).getByRole("button", { name: "Use in chat", exact: true })).toBeVisible()
 
+  await fitRelayCanvas(page)
   await canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile').dblclick()
   await expect(page).toHaveURL(/\/relay-wp-execute\/node\/green\.implement$/)
   const details = page.locator('[data-component="relay-node-details"]')
@@ -324,6 +330,7 @@ test("edit: a step added from the panel autosaves the loaded version with whole-
   const state = await setupRelay(page)
   await page.goto("/orchestra/workflows/relay-wp-execute")
   await expect(canvas(page).locator(".wf-node")).toHaveCount(14)
+  await fitRelayCanvas(page)
   await canvas(page).locator('.wf-node[data-id="green.gate"] .wf-tile').click()
   await canvas(page).focus()
   await page.keyboard.press("n")

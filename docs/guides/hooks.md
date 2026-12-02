@@ -11,6 +11,8 @@ Open **Hooks** in the sidebar's Extensions group. The page has two tabs:
 
 A hook is installed for the project and its other checkouts. Its conditions decide which events it affects. Creating or installing a hook requires a git repository with its own project identity; folders outside one share the global project and cannot create new hooks.
 
+Search the library by name or rule, and use the status filters to find active hooks, paused hooks, drafts or hooks needing attention. Counts describe the matching hooks in the current search. Your search and filter remain in place when you return from the editor. Installation status and the last recorded activity have separate columns; unavailable activity does not mean a hook is paused.
+
 ## Draft, publish, install
 
 A hook has three states.
@@ -34,7 +36,7 @@ To create a hook directly in the editor:
 1. Open **Hooks** and choose **New hook**.
 2. Pick **Protect generated files**. It refuses edits, overwrites and shell commands under `src/generated/**` and tells the agent how to regenerate.
 3. Under **If**, change the path to a folder you want to protect. Under **Then**, open **Block** and edit the message the agent will read.
-4. Choose **Test**. The dialog runs sample calls so you can see what the hook would answer.
+4. Choose **Test**. The dialog simulates the route of a sample event so you can see which conditions and actions it reaches. This does not execute the check commands or install the hook.
 5. Choose **Publish and install**.
 6. Ask an agent to edit a file in that folder. The attempt is refused, and **Activity** shows a row for it.
 
@@ -48,14 +50,16 @@ The editor shows a hook as one rule in **List**, top to bottom:
 
 **Canvas** draws the same rule as nodes and wires. A hook drawn on the canvas with other branches does not read as one rule; the list then says so and sends you to the canvas.
 
+Hooks open in the rule view initially and remember their last view separately from Workflows. Opening a card in Canvas shows its details in a side panel. Templates are folded below an existing library and expanded when there are no hooks yet.
+
 ## Templates
 
-| Template | What it does |
-| --- | --- |
-| Protect generated files | Blocks edits and shell commands under a generated path |
-| Ask before risky commands | Pauses push and recursive-delete commands until a human approves |
-| Check at session stop | Runs a check when an agent stops and records whether it passed. It cannot send the agent back |
-| Remind on every edit | Adds a short note to the result of each edit |
+| Template                  | What it does                                                                                  |
+| ------------------------- | --------------------------------------------------------------------------------------------- |
+| Protect generated files   | Blocks edits and shell commands under a generated path                                        |
+| Ask before risky commands | Pauses push and recursive-delete commands until a human approves                              |
+| Check at session stop     | Runs a check when an agent stops and records whether it passed. It cannot send the agent back |
+| Remind on every edit      | Adds a short note to the result of each edit                                                  |
 
 **Check at session stop** starts with `bun typecheck` as its check. Change it to your project's own command. A stop hook only records. To keep an agent from finishing while checks fail, use a workflow.
 

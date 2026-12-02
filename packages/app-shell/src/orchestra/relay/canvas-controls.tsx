@@ -18,12 +18,13 @@ export function CanvasControls(props: {
       <div class="wf-rail">
         <button
           type="button"
-          class="mx-btn icon"
+          class="mx-btn wf-canvas-add"
           aria-label={props.add}
           title={props.add}
           onClick={() => props.onAdd()}
         >
           <Ic name="plus" />
+          <span>{props.add}</span>
         </button>
       </div>
       <div class="wf-controls">

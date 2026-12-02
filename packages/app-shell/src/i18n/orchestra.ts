@@ -9,6 +9,8 @@ import { PLUGINS_COPY, PLUGINS_COPY_BR } from "./orchestra-chapters/plugins"
 import { HOOKS_COPY, HOOKS_COPY_BR } from "./orchestra-chapters/hooks"
 import { WORKFLOWS_COPY, WORKFLOWS_COPY_BR } from "./orchestra-chapters/workflows"
 import { WORKFLOWS_STUDIO_COPY, WORKFLOWS_STUDIO_COPY_BR } from "./orchestra-chapters/workflows-studio"
+import { RELAY_DESIGN_COPY, RELAY_DESIGN_COPY_BR } from "./orchestra-chapters/relay-design"
+import { RELAY_DESIGN_HOOKS_COPY, RELAY_DESIGN_HOOKS_COPY_BR } from "./orchestra-chapters/relay-design-hooks"
 import { PROVIDERS_COPY, PROVIDERS_COPY_BR } from "./orchestra-chapters/providers"
 import { INTEGRATIONS_COPY, INTEGRATIONS_COPY_BR } from "./orchestra-chapters/integrations"
 import { CAPABILITIES_COPY, CAPABILITIES_COPY_BR } from "./orchestra-chapters/capabilities"
@@ -288,6 +290,8 @@ export const ORCHESTRA_COPY = {
   ...HOOKS_COPY,
   ...WORKFLOWS_COPY,
   ...WORKFLOWS_STUDIO_COPY,
+  ...RELAY_DESIGN_COPY,
+  ...RELAY_DESIGN_HOOKS_COPY,
   ...PROVIDERS_COPY,
   ...INTEGRATIONS_COPY,
   ...CAPABILITIES_COPY,
@@ -338,7 +342,8 @@ export const ORCHESTRA_BASE_COPY_BR: Partial<Record<keyof typeof ORCHESTRA_COPY,
   "orchestra.env.import": "Abrir .env",
   "orchestra.env.add": "Adicionar chave",
   "orchestra.env.download": "Baixar .env",
-  "orchestra.env.memory": "Nada é lido até você abrir um arquivo. Os valores ficam nesta página até você sair ou recarregar; Baixar .env salva o arquivo editado.",
+  "orchestra.env.memory":
+    "Nada é lido até você abrir um arquivo. Os valores ficam nesta página até você sair ou recarregar; Baixar .env salva o arquivo editado.",
   "orchestra.env.empty": "Nenhuma chave de ambiente ainda.",
   "orchestra.env.unavailable": "Este navegador não oferece suporte a importação e download de arquivos locais.",
   "orchestra.env.loading": "Lendo seu arquivo…",
@@ -352,9 +357,11 @@ export const ORCHESTRA_BASE_COPY_BR: Partial<Record<keyof typeof ORCHESTRA_COPY,
   "orchestra.env.cancel": "Cancelar",
   "orchestra.env.readonly": "Preservado, somente leitura",
   "orchestra.env.preserved.one": "{{count}} linha não suportada é preservada como está no download (somente leitura).",
-  "orchestra.env.preserved.other": "{{count}} linhas não suportadas são preservadas como estão no download (somente leitura).",
+  "orchestra.env.preserved.other":
+    "{{count}} linhas não suportadas são preservadas como estão no download (somente leitura).",
   "orchestra.env.mask": "••••••••••••",
-  "orchestra.env.error.read": "Não foi possível ler este arquivo como texto. Seu rascunho anterior continua disponível.",
+  "orchestra.env.error.read":
+    "Não foi possível ler este arquivo como texto. Seu rascunho anterior continua disponível.",
   "orchestra.env.error.invalid": "Use um nome de chave de ambiente válido.",
   "orchestra.env.error.duplicate": "Esta chave já existe.",
   "orchestra.env.error.readonly": "Esta linha é preservada como somente leitura.",
@@ -395,7 +402,8 @@ export const ORCHESTRA_BASE_COPY_BR: Partial<Record<keyof typeof ORCHESTRA_COPY,
   "orchestra.nav.hooks": "Hooks",
   "orchestra.nav.cicd": "CI/CD",
   "orchestra.cicd.title": "CI/CD",
-  "orchestra.cicd.description": "Compile, verifique, teste e veja as evidências. Os pipelines pertencem a este projeto.",
+  "orchestra.cicd.description":
+    "Compile, verifique, teste e veja as evidências. Os pipelines pertencem a este projeto.",
   "orchestra.cicd.refresh": "Tentar de novo",
   "orchestra.cicd.workflows": "Workflows do repositório",
   "orchestra.cicd.source": "Ver",
@@ -410,7 +418,8 @@ export const ORCHESTRA_BASE_COPY_BR: Partial<Record<keyof typeof ORCHESTRA_COPY,
   "orchestra.cicd.askMaestro": "Pedir ao Maestro para corrigir",
   "orchestra.cicd.fixPrompt":
     'O pipeline "{{name}}" falhou. Ele executa `{{command}}` na branch {{branch}}. Encontre a causa na saída abaixo, corrija neste repositório e me diga o que mudou.\n\n{{log}}',
-  "orchestra.cicd.prompt": "Vamos discutir o workflow de CI em {{path}} neste repositório. Explique seus gatilhos e jobs e sugira melhorias.",
+  "orchestra.cicd.prompt":
+    "Vamos discutir o workflow de CI em {{path}} neste repositório. Explique seus gatilhos e jobs e sugira melhorias.",
   "orchestra.nav.schedule": "Agendamento",
   "orchestra.nav.env": ".env",
   "orchestra.nav.dock": "MCP Dock",
@@ -420,7 +429,8 @@ export const ORCHESTRA_BASE_COPY_BR: Partial<Record<keyof typeof ORCHESTRA_COPY,
   "orchestra.nav.search": "Buscar",
   "orchestra.profile.choose": "Escolher projeto",
   "orchestra.profile.empty": "Escolha um projeto",
-  "orchestra.profile.emptyHint": "Escolha uma pasta de projeto e os agentes, sessões e ferramentas dela aparecerão aqui.",
+  "orchestra.profile.emptyHint":
+    "Escolha uma pasta de projeto e os agentes, sessões e ferramentas dela aparecerão aqui.",
   "orchestra.sidebar.footer": "Construa o que importa.\nCom agentes.",
   "orchestra.model.running": "Executando",
   "orchestra.model.waiting": "Aguardando sua resposta",
@@ -436,7 +446,8 @@ export const ORCHESTRA_BASE_COPY_BR: Partial<Record<keyof typeof ORCHESTRA_COPY,
   "orchestra.dock.terminal": "Terminal",
   "orchestra.dock.panes": "Painéis do Dock",
   "orchestra.dock.unavailable.title": "Navegador indisponível aqui",
-  "orchestra.dock.unavailable.body": "O navegador embutido exige o app de desktop. Arquivos, docs e terminal continuam disponíveis quando há suporte.",
+  "orchestra.dock.unavailable.body":
+    "O navegador embutido exige o app de desktop. Arquivos, docs e terminal continuam disponíveis quando há suporte.",
   "orchestra.dock.connection.title": "Não foi possível abrir esta página",
   "orchestra.dock.openExternal": "Abrir no navegador externo",
   "orchestra.dock.openInFiles": "Abrir em Arquivos",
@@ -522,24 +533,31 @@ export const ORCHESTRA_BASE_COPY_BR: Partial<Record<keyof typeof ORCHESTRA_COPY,
   "orchestra.evidence.rerun.directory": "Workspace",
   "orchestra.evidence.rerun.session": "Sessão",
   "orchestra.evidence.rerun.origin": "Resultado anterior",
-  "orchestra.evidence.rerun.warning": "Executa como um novo processo com os arquivos e o ambiente atuais; o ambiente anterior não é reproduzido.",
+  "orchestra.evidence.rerun.warning":
+    "Executa como um novo processo com os arquivos e o ambiente atuais; o ambiente anterior não é reproduzido.",
   "orchestra.evidence.rerun.confirm": "Executar comando",
   "orchestra.evidence.rerun.sending": "Enviando…",
-  "orchestra.evidence.rerun.unknown": "Estado da requisição desconhecido — verifique esta sessão para ver se há uma nova execução. {{detail}}",
+  "orchestra.evidence.rerun.unknown":
+    "Estado da requisição desconhecido — verifique esta sessão para ver se há uma nova execução. {{detail}}",
   "orchestra.evidence.rerun.copy": "Copiar comando",
   "orchestra.evidence.rerun.copied": "Comando copiado",
-  "orchestra.evidence.rerun.block.session": "Este resultado pertence a outra sessão ou workspace, então não será executado aqui.",
-  "orchestra.evidence.rerun.block.workdir": "Esta execução usou outro diretório de trabalho. Copie o comando para executá-lo você mesmo.",
+  "orchestra.evidence.rerun.block.session":
+    "Este resultado pertence a outra sessão ou workspace, então não será executado aqui.",
+  "orchestra.evidence.rerun.block.workdir":
+    "Esta execução usou outro diretório de trabalho. Copie o comando para executá-lo você mesmo.",
   "orchestra.evidence.rerun.block.blocked": "Esta sessão está aguardando sua resposta. Responda antes.",
-  "orchestra.evidence.rerun.block.busy": "Esta sessão está trabalhando. Execute o comando de novo quando ela estiver ociosa.",
+  "orchestra.evidence.rerun.block.busy":
+    "Esta sessão está trabalhando. Execute o comando de novo quando ela estiver ociosa.",
   "orchestra.evidence.rerun.block.pending": "Um pedido de comando ainda está sendo enviado. Aguarde a resposta.",
   "orchestra.evidence.rerun.block.model": "Selecione um modelo para executar comandos.",
   "orchestra.evidence.sessionChanged": "A sessão mudou; nenhum texto foi inserido.",
   "orchestra.pr.append.title": "Adicionar ao seu rascunho?",
-  "orchestra.pr.append.body": "Seu rascunho não está vazio. O pedido será adicionado após o seu texto; anexos e contexto permanecem como estão. Nada é enviado.",
+  "orchestra.pr.append.body":
+    "Seu rascunho não está vazio. O pedido será adicionado após o seu texto; anexos e contexto permanecem como estão. Nada é enviado.",
   "orchestra.pr.append.confirm": "Adicionar ao rascunho",
   "orchestra.pr.shell": "Mude o compositor para o modo de mensagem para preparar um pull request.",
-  "orchestra.pr.request": "Prepare um pull request para as alterações desta sessão. Revise o diff, a branch e os testes. Apresente as alterações e me peça confirmação antes de qualquer commit, push ou publicação.",
+  "orchestra.pr.request":
+    "Prepare um pull request para as alterações desta sessão. Revise o diff, a branch e os testes. Apresente as alterações e me peça confirmação antes de qualquer commit, push ou publicação.",
   "orchestra.pr.request.title": "Título sugerido: {{title}}",
   "orchestra.pr.request.branch": "Branch: {{branch}}",
   "orchestra.pr.request.changes": "Alterações da sessão: {{files}} arquivos (+{{additions}} −{{deletions}})",
@@ -550,7 +568,8 @@ export const ORCHESTRA_BASE_COPY_BR: Partial<Record<keyof typeof ORCHESTRA_COPY,
   "orchestra.evidence.revisionUnlinked": "Execução desta sessão; não vinculada à revisão atual.",
   "orchestra.evidence.duration": "Duração observada do processo: {{duration}} ms",
   "orchestra.evidence.durationUnknown": "Duração do processo não informada",
-  "orchestra.evidence.partialRetained": "Apenas a parte retida está disponível aqui. As contagens completas de testes não estão disponíveis.",
+  "orchestra.evidence.partialRetained":
+    "Apenas a parte retida está disponível aqui. As contagens completas de testes não estão disponíveis.",
   "orchestra.evidence.copyFailed": "Não foi possível copiar o comando. Selecione-o e copie pelo diálogo.",
   ...GOVERNANCE_COPY_BR,
 }
@@ -566,6 +585,8 @@ export const ORCHESTRA_COPY_BR: Partial<Record<keyof typeof ORCHESTRA_COPY, stri
   ...HOOKS_COPY_BR,
   ...WORKFLOWS_COPY_BR,
   ...WORKFLOWS_STUDIO_COPY_BR,
+  ...RELAY_DESIGN_COPY_BR,
+  ...RELAY_DESIGN_HOOKS_COPY_BR,
   ...PROVIDERS_COPY_BR,
   ...INTEGRATIONS_COPY_BR,
   ...CAPABILITIES_COPY_BR,

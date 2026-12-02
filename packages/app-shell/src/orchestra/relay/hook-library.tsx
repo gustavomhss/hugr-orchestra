@@ -1,22 +1,23 @@
 import { skipToken, useQuery } from "@tanstack/solid-query"
-import { useLocation } from "@solidjs/router"
 import { createEffect, createMemo, createSignal, For, Match, on, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import { MxPage } from "../chapters/kit"
+import { tabKeydown } from "../tab-keys"
 import { decisionTime, documentDiagnostics, RelayError, type RelayDocument, type RelayInstall } from "./client"
-import { createAction, DeleteDialog } from "./dialogs"
+import { DeleteDialog } from "./dialogs"
 import { profileDrafts } from "./drafts"
 import { rememberDocument } from "./cache"
 import { type Flow, flowFromDocument, issues, nodeOf, TRIGGER } from "./graph"
 import { ActivityRows } from "./hook-activity"
+import { CreateHookDialog } from "./hook-create"
 import { OrderDialog, UninstallDialog } from "./hook-dialogs"
 import { type InstallChange, installNotice, refreshInstalls } from "./hook-install"
 import { HookQueryStatus } from "./hook-status"
 import { Chain, VersionBadges } from "./parts"
-import { hookDocument, type HookPresetID, hookPresets, presetChain, type PresetKey } from "./presets"
+import { type HookPresetID, hookPresets, presetChain, type PresetKey } from "./presets"
 import { type RelayRoute, relayPath } from "./route"
 import type { RelaySource } from "./source"
-import { Ic, Menu, type MenuItem, RelayDialog, useRelayCopy } from "./ui"
+import { Ic, Menu, type MenuItem, useRelayCopy } from "./ui"
 
 type Props = {
   source: RelaySource
@@ -24,9 +25,15 @@ type Props = {
   profile: string
   // The folder is outside git: its hooks would apply to every such folder, so nothing new is installed here.
   shared: boolean
+  view?: HookLibraryView
   go: (path: string, replace?: boolean) => void
   close: (path: string) => void
 }
+
+const FILTERS = ["all", "active", "paused", "draft", "attention"] as const
+export const createHookLibraryView = () =>
+  createStore({ query: "", filter: "all" as (typeof FILTERS)[number], templates: undefined as boolean | undefined })
+export type HookLibraryView = ReturnType<typeof createHookLibraryView>
 
 // A ledger the server cannot read, or an install it no longer has, only hides that hook's activity.
 const ledgerIssue = (error: unknown) =>
@@ -45,6 +52,7 @@ export function hookChain(flow: Flow) {
 
 export function HookLibrary(props: Props) {
   const copy = useRelayCopy()
+  const [view, setView] = props.view ?? createHookLibraryView()
   const [menu, setMenu] = createSignal<{ anchor: HTMLElement; document: RelayDocument }>()
   const [remove, setRemove] = createSignal<RelayDocument>()
   const [preset, setPreset] = createSignal<HookPresetID | "blank">("blank")
@@ -61,7 +69,7 @@ export function HookLibrary(props: Props) {
   const presets = () => hookPresets(props.source.nodeTypes.isSuccess ? props.source.nodeTypes.data.hook : undefined)
   // The list stays on screen when a background refresh fails; only a first load can leave nothing to show.
   const loaded = () => props.source.loaded()
-  const installs = () => props.source.installs.isSuccess ? props.source.installs.data ?? [] : []
+  const installs = () => (props.source.installs.isSuccess ? (props.source.installs.data ?? []) : [])
   const installOf = (id: string) => installs().find((item) => item.document === id)
   const nameOf = (documentID: string | undefined) =>
     props.source.list().find((item) => item.id === documentID)?.name ?? copy.t("orchestra.hooks.editor.missing")
@@ -135,6 +143,35 @@ export function HookLibrary(props: Props) {
     if (draft && (draft.state.save.dirty || draft.state.save.state !== "saved")) return "draft"
     return issues(flows().get(document.id)!, [...documentDiagnostics(document)]).length ? "issues" : undefined
   }
+  const matches = (document: RelayDocument, filter: (typeof FILTERS)[number]) => {
+    const installed = installOf(document.id)
+    if (filter === "all") return true
+    if (filter === "draft") return !document.activeVersionId
+    if (!props.source.installs.isSuccess) return false
+    if (filter === "active") return !!installed?.enabled && !installed.unpublished
+    if (filter === "paused") return !!installed && !installed.enabled && !installed.unpublished
+    return !!(
+      (!document.activeVersionId && blocker(document)) ||
+      installed?.unpublished ||
+      (installed && document.activeVersionId && installed.version !== document.activeVersionId) ||
+      (installed && layer.unreadable.includes(installed.installID))
+    )
+  }
+  const searched = createMemo(() => {
+    const query = view.query.trim().toLowerCase()
+    return props.source
+      .list()
+      .filter(
+        (document) =>
+          !query ||
+          `${document.name} ${document.description ?? ""} ${hookChain(flows().get(document.id)!).join(" ")}`
+            .toLowerCase()
+            .includes(query),
+      )
+  })
+  // A failed installation read must never turn unknown states into an empty "Active" list.
+  const filter = () => (props.source.installs.isSuccess || view.filter === "draft" ? view.filter : "all")
+  const shown = createMemo(() => searched().filter((document) => matches(document, filter())))
   const rowMenu = (document: RelayDocument): MenuItem[] => {
     const install = installOf(document.id)
     return [
@@ -186,7 +223,7 @@ export function HookLibrary(props: Props) {
       id="orchestra-hooks"
       eyebrow={copy.t("orchestra.hooks.eyebrow", { profile: props.profile })}
       title={copy.t("orchestra.hooks.title")}
-      description={copy.t("orchestra.hooks.description")}
+      description={copy.t("orchestra.hooks.library.description")}
       action={
         <div class="hk-actions">
           <Show when={installs().length > 1}>
@@ -235,12 +272,13 @@ export function HookLibrary(props: Props) {
           </p>
         </Show>
       </Show>
-      <div class="wf-tabs" role="tablist" aria-label={copy.t("orchestra.hooks.tabs")}>
+      <div class="wf-tabs" role="tablist" aria-label={copy.t("orchestra.hooks.tabs")} onKeyDown={tabKeydown}>
         <button
           type="button"
           class="wf-tab"
           role="tab"
           aria-selected={props.route.tab === "list"}
+          tabindex={props.route.tab === "list" ? 0 : -1}
           onClick={() => props.go(relayPath.library("hook"))}
         >
           {copy.t("orchestra.hooks.tab.list")}
@@ -251,6 +289,7 @@ export function HookLibrary(props: Props) {
           class="wf-tab"
           role="tab"
           aria-selected={props.route.tab === "runs"}
+          tabindex={props.route.tab === "runs" ? 0 : -1}
           onClick={() => props.go(relayPath.runs("hook"))}
         >
           {copy.t("orchestra.hooks.tab.activity")}
@@ -259,13 +298,24 @@ export function HookLibrary(props: Props) {
           </Show>
         </button>
       </div>
-      <For each={profileDrafts(props.source).filter((draft) => draft.state.flow.kind === "hook" && (draft.state.save.dirty || draft.state.save.state === "saving"))}>
-        {(draft) => <p class="mx-note" role="status">
-          {copy.t("orchestra.workflows.drafts.retained", { name: draft.state.name })}
-          <button type="button" class="mx-btn" onClick={() => props.go(relayPath.editor("hook", draft.state.base.id))}>
-            {copy.t("orchestra.workflows.menu.open")}
-          </button>
-        </p>}
+      <For
+        each={profileDrafts(props.source).filter(
+          (draft) =>
+            draft.state.flow.kind === "hook" && (draft.state.save.dirty || draft.state.save.state === "saving"),
+        )}
+      >
+        {(draft) => (
+          <p class="mx-note" role="status">
+            {copy.t("orchestra.workflows.drafts.retained", { name: draft.state.name })}
+            <button
+              type="button"
+              class="mx-btn"
+              onClick={() => props.go(relayPath.editor("hook", draft.state.base.id))}
+            >
+              {copy.t("orchestra.workflows.menu.open")}
+            </button>
+          </p>
+        )}
       </For>
       <Show when={loaded() && !props.source.installs.isSuccess}>
         <HookQueryStatus kind="installs" query={props.source.installs} source={props.source} />
@@ -304,7 +354,12 @@ export function HookLibrary(props: Props) {
             {copy.t("orchestra.workflows.retry")}
           </button>
         </Match>
-        <Match when={props.route.tab === "runs" && (!props.source.installs.isSuccess || (installs().length && !decisions.isSuccess))}>
+        <Match
+          when={
+            props.route.tab === "runs" &&
+            (!props.source.installs.isSuccess || (installs().length && !decisions.isSuccess))
+          }
+        >
           <></>
         </Match>
         <Match when={props.route.tab === "runs"}>
@@ -333,6 +388,43 @@ export function HookLibrary(props: Props) {
           </Show>
         </Match>
         <Match when={true}>
+          <Show when={props.source.list().length}>
+            <div class="hk-library-tools">
+              <input
+                class="mx-search"
+                type="search"
+                aria-label={copy.t("orchestra.hooks.library.search")}
+                placeholder={copy.t("orchestra.hooks.library.search")}
+                value={view.query}
+                onInput={(event) => setView("query", event.currentTarget.value)}
+              />
+              <span class="hk-result-count" role="status" aria-live="polite">
+                {copy.t("orchestra.hooks.library.results", {
+                  shown: shown().length,
+                  total: props.source.list().length,
+                })}
+              </span>
+              <div class="hk-filters" role="group" aria-label={copy.t("orchestra.hooks.filter.label")}>
+                <For each={FILTERS}>
+                  {(item) => (
+                    <button
+                      type="button"
+                      aria-pressed={filter() === item}
+                      disabled={item !== "all" && item !== "draft" && !props.source.installs.isSuccess}
+                      onClick={() => setView("filter", item)}
+                    >
+                      {copy.t(`orchestra.hooks.filter.${item}`)}
+                      <span class="wf-count">
+                        {item !== "all" && item !== "draft" && !props.source.installs.isSuccess
+                          ? "—"
+                          : searched().filter((document) => matches(document, item)).length}
+                      </span>
+                    </button>
+                  )}
+                </For>
+              </div>
+            </div>
+          </Show>
           <Show
             when={props.source.list().length}
             fallback={
@@ -347,171 +439,214 @@ export function HookLibrary(props: Props) {
               </div>
             }
           >
-            <div class="wf-lhead hk" aria-hidden="true">
-              <span />
-              <span>{copy.t("orchestra.hooks.head.hook")}</span>
-              <span>{copy.t("orchestra.workflows.head.version")}</span>
-              <span>{copy.t("orchestra.hooks.head.installed")}</span>
-              <span />
-            </div>
-            <div class="mx-table" role="list" aria-label={copy.t("orchestra.hooks.title")}>
-              <For each={props.source.list()}>
-                {(document) => {
-                  const install = () => installOf(document.id)
-                  const fired = () => lastFire(document.id)
-                  const enabled = () => !!install()?.enabled
-                  // Installed, but its document was unpublished: the install stays and does not fire.
-                  const withdrawn = () => !!install()?.unpublished
-                  const label = () =>
-                    withdrawn()
-                      ? "orchestra.hooks.row.unpublished"
-                      : enabled()
-                        ? "orchestra.hooks.installed"
-                        : install()
-                          ? "orchestra.hooks.row.paused"
-                          : "orchestra.hooks.notInstalled"
-                  // Never published and never installed: the switch cannot work yet.
-                  const unpublished = () => !document.activeVersionId && !install()
-                  // A newer publish leaves the install on the version it pinned until it is updated.
-                  const stale = () => {
-                    const current = install()
-                    return current && document.activeVersionId && current.version !== document.activeVersionId
-                      ? current
-                      : undefined
-                  }
-                  const summary = () => {
-                    const current = install()
-                    if (!current) return ""
-                    if (layer.unreadable.includes(current.installID))
-                      return copy.t("orchestra.hooks.row.activityUnavailable")
-                    if (!decisions.isSuccess) return ""
-                    const last = fired()
-                    return last
-                      ? `${copy.t(`orchestra.hooks.outcome.${last.outcome}`)} · ${copy.when(decisionTime(last))}`
-                      : copy.t("orchestra.hooks.row.notFired")
-                  }
-                  const open = () => props.go(relayPath.editor("hook", document.id))
-                  return (
-                    <div
-                      class="mx-row wf-lrow hk"
-                      role="listitem"
-                      tabindex="0"
-                      data-document={document.id}
-                      onClick={open}
-                      onKeyDown={(event) => {
-                        if (event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " ")) return
-                        event.preventDefault()
-                        open()
-                      }}
-                    >
+            <Show
+              when={shown().length}
+              fallback={
+                <div class="hk-no-matches" role="status">
+                  <strong>{copy.t("orchestra.hooks.filter.emptyTitle")}</strong>
+                  <p>{copy.t("orchestra.hooks.filter.emptyBody")}</p>
+                  <button type="button" class="mx-btn" onClick={() => setView({ query: "", filter: "all" })}>
+                    {copy.t("orchestra.hooks.filter.clear")}
+                  </button>
+                </div>
+              }
+            >
+              <div class="wf-lhead hk" aria-hidden="true">
+                <span />
+                <span>{copy.t("orchestra.hooks.head.hook")}</span>
+                <span>{copy.t("orchestra.hooks.head.state")}</span>
+                <span>{copy.t("orchestra.hooks.head.activity")}</span>
+                <span />
+              </div>
+              <div class="mx-table hk-list" role="list" aria-label={copy.t("orchestra.hooks.title")}>
+                <For each={shown()}>
+                  {(document) => {
+                    const install = () => installOf(document.id)
+                    const fired = () => lastFire(document.id)
+                    const enabled = () => !!install()?.enabled
+                    // Installed, but its document was unpublished: the install stays and does not fire.
+                    const withdrawn = () => !!install()?.unpublished
+                    const label = () =>
+                      withdrawn()
+                        ? "orchestra.hooks.row.unpublished"
+                        : enabled()
+                          ? "orchestra.hooks.installed"
+                          : install()
+                            ? "orchestra.hooks.row.paused"
+                            : "orchestra.hooks.notInstalled"
+                    // Never published and never installed: the switch cannot work yet.
+                    const unpublished = () => !document.activeVersionId && !install()
+                    // A newer publish leaves the install on the version it pinned until it is updated.
+                    const stale = () => {
+                      const current = install()
+                      return current && document.activeVersionId && current.version !== document.activeVersionId
+                        ? current
+                        : undefined
+                    }
+                    const summary = () => {
+                      const current = install()
+                      if (!current) return ""
+                      if (layer.unreadable.includes(current.installID))
+                        return copy.t("orchestra.hooks.row.activityUnavailable")
+                      if (decisions.isError) return copy.t("orchestra.hooks.row.activityUnavailable")
+                      if (!decisions.isSuccess) return copy.t("orchestra.hooks.activity.loading")
+                      const last = fired()
+                      return last
+                        ? `${copy.t(`orchestra.hooks.outcome.${last.outcome}`)} · ${copy.when(decisionTime(last))}`
+                        : copy.t("orchestra.hooks.row.notFired")
+                    }
+                    const open = () => props.go(relayPath.editor("hook", document.id))
+                    return (
+                      <div
+                        class="mx-row wf-lrow hk"
+                        role="listitem"
+                        tabindex="0"
+                        data-document={document.id}
+                        onClick={open}
+                        onKeyDown={(event) => {
+                          if (event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " "))
+                            return
+                          event.preventDefault()
+                          open()
+                        }}
+                      >
+                        <span class="mx-mark">
+                          <Ic name="hooks" />
+                        </span>
+                        <div class="mx-grow hk-identity">
+                          <strong>{document.name}</strong>
+                          <Show when={document.description}>
+                            <small>{document.description}</small>
+                          </Show>
+                          <small class="wf-oneline">
+                            {(hookChain(flows().get(document.id)!) ?? []).join(" → ") ||
+                              copy.t("orchestra.hooks.row.noTrigger")}
+                          </small>
+                          <div class="wf-badges">
+                            <VersionBadges document={document} />
+                          </div>
+                        </div>
+                        <div class="wf-state hk-state" onClick={(event) => event.stopPropagation()}>
+                          <Show
+                            when={props.source.installs.isSuccess}
+                            fallback={
+                              <strong class="hk-state-label">{copy.t("orchestra.workflows.hookState.unknown")}</strong>
+                            }
+                          >
+                            <button
+                              type="button"
+                              class="mx-toggle"
+                              role="switch"
+                              aria-checked={enabled()}
+                              aria-label={copy.t("orchestra.hooks.row.install", {
+                                name: document.name,
+                                profile: props.profile,
+                              })}
+                              disabled={unpublished() || busy() || (props.shared && !enabled())}
+                              onClick={() => void toggle(document, !enabled())}
+                            />
+                            <span>
+                              <strong class="hk-state-label">{copy.t(label())}</strong>
+                              <Show when={withdrawn()}>
+                                <small>{copy.t("orchestra.hooks.row.unpublishedHint")}</small>
+                              </Show>
+                              <Show when={stale()}>
+                                {(current) => (
+                                  <StaleInstall
+                                    source={props.source}
+                                    document={document}
+                                    install={current()}
+                                    busy={busy() || props.shared}
+                                    onUpdate={() =>
+                                      void change("update", () => props.source.client.update(current().installID))
+                                    }
+                                  />
+                                )}
+                              </Show>
+                              <Show when={unpublished() && !props.shared}>
+                                <small>{copy.t(`orchestra.hooks.row.reason.${blocker(document) ?? "publish"}`)}</small>
+                                <Show when={!blocker(document)}>
+                                  <button
+                                    type="button"
+                                    class="mx-btn primary"
+                                    aria-label={copy.t("orchestra.hooks.row.publishInstallLabel", {
+                                      name: document.name,
+                                    })}
+                                    disabled={busy()}
+                                    onClick={() => void publishAndInstall(document)}
+                                  >
+                                    {copy.t("orchestra.hooks.row.publishInstall")}
+                                  </button>
+                                </Show>
+                              </Show>
+                            </span>
+                          </Show>
+                        </div>
+                        <div class="hk-last-activity">
+                          <Show
+                            when={props.source.installs.isSuccess}
+                            fallback={<span>{copy.t("orchestra.workflows.hookState.unknown")}</span>}
+                          >
+                            <Show
+                              when={summary()}
+                              fallback={<span aria-label={copy.t("orchestra.hooks.notInstalled")}>—</span>}
+                            >
+                              <span>{summary()}</span>
+                            </Show>
+                          </Show>
+                        </div>
+                        <div class="wf-actions" onClick={(event) => event.stopPropagation()}>
+                          <button
+                            type="button"
+                            class="mx-btn icon"
+                            aria-haspopup="menu"
+                            aria-label={copy.t("orchestra.workflows.row.more", { name: document.name })}
+                            onClick={(event) => setMenu({ anchor: event.currentTarget, document })}
+                          >
+                            <Ic name="more" />
+                          </button>
+                        </div>
+                      </div>
+                    )
+                  }}
+                </For>
+              </div>
+            </Show>
+          </Show>
+          <details
+            class="hk-templates"
+            open={view.templates ?? !props.source.list().length}
+            onToggle={(event) => setView("templates", event.currentTarget.open)}
+          >
+            <summary>
+              <Ic name="plus" />
+              <strong>{copy.t("orchestra.workflows.templates.title")}</strong>
+              <span>{copy.t("orchestra.hooks.templates.meta")}</span>
+              <Ic name="chevron" />
+            </summary>
+            <div class="wf-tpl-grid four">
+              <For each={presets()}>
+                {(item) => (
+                  <button
+                    type="button"
+                    class="mx-card wf-tpl"
+                    data-template={item.id}
+                    disabled={props.shared}
+                    onClick={() => pickTemplate(item.id)}
+                  >
+                    <div class="mx-card-top">
                       <span class="mx-mark">
                         <Ic name="hooks" />
                       </span>
-                      <div class="mx-grow">
-                        <strong>{document.name}</strong>
-                        <Show when={document.description}>
-                          <small>{document.description}</small>
-                        </Show>
-                        <small class="wf-oneline">
-                          {(hookChain(flows().get(document.id)!) ?? []).join(" → ") ||
-                            copy.t("orchestra.hooks.row.noTrigger")}
-                        </small>
-                      </div>
-                      <div class="wf-badges">
-                        <VersionBadges document={document} />
-                      </div>
-                      <div class="wf-state hk-state" onClick={(event) => event.stopPropagation()}>
-                        <Show when={props.source.installs.isSuccess} fallback={<span>{copy.t("orchestra.workflows.hookState.unknown")}</span>}>
-                        <button
-                          type="button"
-                          class="mx-toggle"
-                          role="switch"
-                          aria-checked={enabled()}
-                          aria-label={copy.t("orchestra.hooks.row.install", {
-                            name: document.name,
-                            profile: props.profile,
-                          })}
-                          disabled={unpublished() || busy() || (props.shared && !enabled())}
-                          onClick={() => void toggle(document, !enabled())}
-                        />
-                        <span>
-                          {copy.t(label())}
-                          <Show when={withdrawn()} fallback={<Show when={summary()}><small>{summary()}</small></Show>}>
-                            <small>{copy.t("orchestra.hooks.row.unpublishedHint")}</small>
-                          </Show>
-                          <Show when={stale()}>
-                            {(current) => (
-                              <StaleInstall
-                                source={props.source}
-                                document={document}
-                                install={current()}
-                                busy={busy() || props.shared}
-                                onUpdate={() =>
-                                  void change("update", () => props.source.client.update(current().installID))
-                                }
-                              />
-                            )}
-                          </Show>
-                          <Show when={unpublished() && !props.shared}>
-                            <small>{copy.t(`orchestra.hooks.row.reason.${blocker(document) ?? "publish"}`)}</small>
-                            <Show when={!blocker(document)}>
-                              <button
-                                type="button"
-                                class="mx-btn primary"
-                                aria-label={copy.t("orchestra.hooks.row.publishInstallLabel", { name: document.name })}
-                                disabled={busy()}
-                                onClick={() => void publishAndInstall(document)}
-                              >
-                                {copy.t("orchestra.hooks.row.publishInstall")}
-                              </button>
-                            </Show>
-                          </Show>
-                        </span>
-                        </Show>
-                      </div>
-                      <div class="wf-actions" onClick={(event) => event.stopPropagation()}>
-                        <button
-                          type="button"
-                          class="mx-btn icon"
-                          aria-haspopup="menu"
-                          aria-label={copy.t("orchestra.workflows.row.more", { name: document.name })}
-                          onClick={(event) => setMenu({ anchor: event.currentTarget, document })}
-                        >
-                          <Ic name="more" />
-                        </button>
-                      </div>
+                      <h3>{copy.t(`orchestra.hooks.preset.${item.id}`)}</h3>
                     </div>
-                  )
-                }}
+                    <p>{copy.t(`orchestra.hooks.preset.${item.id}.body`)}</p>
+                    <Chain names={presetChain(item, text)} />
+                  </button>
+                )}
               </For>
             </div>
-          </Show>
-          <div class="wf-sub" style={{ "margin-top": "30px" }}>
-            <h3 class="mx-section">{copy.t("orchestra.workflows.templates.title")}</h3>
-            <span class="mx-meta">{copy.t("orchestra.hooks.templates.meta")}</span>
-          </div>
-          <div class="wf-tpl-grid four">
-            <For each={presets()}>
-              {(item) => (
-                <button
-                  type="button"
-                  class="mx-card wf-tpl"
-                  data-template={item.id}
-                  disabled={props.shared}
-                  onClick={() => pickTemplate(item.id)}
-                >
-                  <div class="mx-card-top">
-                    <span class="mx-mark">
-                      <Ic name="hooks" />
-                    </span>
-                    <h3>{copy.t(`orchestra.hooks.preset.${item.id}`)}</h3>
-                  </div>
-                  <p>{copy.t(`orchestra.hooks.preset.${item.id}.body`)}</p>
-                  <Chain names={presetChain(item, text)} />
-                </button>
-              )}
-            </For>
-          </div>
+          </details>
         </Match>
       </Switch>
       <Show when={props.route.create && loaded() && !props.shared}>
@@ -581,7 +716,7 @@ function StaleInstall(props: {
   )
   return (
     <small class="hk-stale">
-      {installed.data && props.document.publishedCounter !== undefined
+      {installed.isSuccess && props.document.publishedCounter !== undefined
         ? copy.t("orchestra.hooks.row.stale", {
             installed: installed.data.versionCounter,
             published: props.document.publishedCounter,
@@ -597,115 +732,5 @@ function StaleInstall(props: {
         {copy.t("orchestra.hooks.row.update")}
       </button>
     </small>
-  )
-}
-
-function CreateHookDialog(props: {
-  source: RelaySource
-  initial: HookPresetID | "blank"
-  onClose: () => void
-  onCreated: (id: string) => void
-}) {
-  const copy = useRelayCopy()
-  const action = createAction(useLocation())
-  const text = (key: PresetKey) => copy.t(`orchestra.hooks.${key}`)
-  const presets = () => hookPresets(props.source.nodeTypes.isSuccess ? props.source.nodeTypes.data.hook : undefined)
-  const [pick, setPick] = createSignal<HookPresetID | "blank">(props.initial)
-  const [name, setName] = createSignal(
-    props.initial === "blank"
-      ? copy.t("orchestra.hooks.create.defaultName")
-      : copy.t(`orchestra.hooks.preset.${props.initial}`),
-  )
-  const create = () =>
-    action.run(async (current) => {
-      const preset = presets().find((item) => item.id === pick())
-      const created = await props.source.client.create(
-        hookDocument(name().trim() || copy.t("orchestra.hooks.create.defaultName"), preset, text),
-      )
-      await rememberDocument(props.source.queryClient(), props.source.key("documents"), created)
-      if (!current()) return
-      props.onCreated(created.id)
-    })
-  return (
-    <RelayDialog
-      title={copy.t("orchestra.hooks.create.title")}
-      description={copy.t("orchestra.hooks.create.description")}
-      wide
-      busy={action.busy()}
-      onClose={props.onClose}
-      onSubmit={create}
-      foot={
-        <>
-          <button type="button" class="mx-btn" disabled={action.busy()} onClick={props.onClose}>
-            {copy.t("orchestra.workflows.dialog.cancel")}
-          </button>
-          <button type="submit" class="mx-btn primary" disabled={action.busy()}>
-            {copy.t("orchestra.workflows.create.submit")}
-          </button>
-        </>
-      }
-    >
-      <label class="mx-field">
-        <span>{copy.t("orchestra.workflows.create.name")}</span>
-        <input
-          ref={(element) => queueMicrotask(() => element.select())}
-          name="name"
-          disabled={action.busy()}
-          value={name()}
-          onInput={(event) => setName(event.currentTarget.value)}
-        />
-      </label>
-      <div class="mx-field">
-        <span id="wf-hook-template">{copy.t("orchestra.workflows.create.template")}</span>
-        <div class="wf-tpl-grid two" role="radiogroup" aria-labelledby="wf-hook-template">
-          <For each={["blank" as const, ...presets().map((item) => item.id)]}>
-            {(id) => (
-              <button
-                type="button"
-                class="mx-card wf-tpl"
-                role="radio"
-                disabled={action.busy()}
-                aria-checked={pick() === id}
-                data-template={id}
-                onClick={() => {
-                  setPick(id)
-                  setName(
-                    id === "blank"
-                      ? copy.t("orchestra.hooks.create.defaultName")
-                      : copy.t(`orchestra.hooks.preset.${id}`),
-                  )
-                }}
-              >
-                <div class="mx-card-top">
-                  <span class="mx-mark">
-                    <Ic name={id === "blank" ? "plus" : "hooks"} />
-                  </span>
-                  <h3>
-                    {id === "blank" ? copy.t("orchestra.hooks.create.blank") : copy.t(`orchestra.hooks.preset.${id}`)}
-                  </h3>
-                </div>
-                <p>
-                  {id === "blank"
-                    ? copy.t("orchestra.hooks.create.blankBody")
-                    : copy.t(`orchestra.hooks.preset.${id}.body`)}
-                </p>
-                <Chain
-                  names={
-                    id === "blank"
-                      ? [text("trigger.before.edit")]
-                      : presetChain(presets().find((item) => item.id === id)!, text)
-                  }
-                />
-              </button>
-            )}
-          </For>
-        </div>
-      </div>
-      <Show when={action.error()}>
-        <p class="mx-error" role="alert" style={{ margin: "14px 0 0" }}>
-          {action.error()}
-        </p>
-      </Show>
-    </RelayDialog>
   )
 }

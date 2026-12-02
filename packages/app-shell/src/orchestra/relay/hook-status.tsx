@@ -29,13 +29,15 @@ export function HookQueryStatus(props: HookQueryState) {
       when={props.kind === "installs" && props.query.isError && hooksDamaged(props.query.error)}
       fallback={
         <div
-          class={props.query.isError ? "mx-error" : "mx-note"}
+          class={props.query.isError ? "mx-error hk-query-status" : "mx-note hk-query-status"}
           role={props.query.isError ? "alert" : "status"}
           data-hook-status={props.kind}
         >
-          {copy.t(`orchestra.workflows.hookState.${props.kind}.${props.query.isError ? "error" : "loading"}`, {
-            reason: props.query.isError ? failure(props.query.error) : "",
-          })}
+          <span>
+            {copy.t(`orchestra.workflows.hookState.${props.kind}.${props.query.isError ? "error" : "loading"}`, {
+              reason: props.query.isError ? failure(props.query.error) : "",
+            })}
+          </span>
           <Show when={props.query.isError}>
             <button type="button" class="mx-btn" onClick={() => void props.query.refetch()}>
               {copy.t("orchestra.workflows.retry")}

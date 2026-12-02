@@ -176,7 +176,7 @@ function DangerFoot(props: { busy: boolean; submit: string; onCancel: () => void
 function Failure(props: { message: string | undefined }) {
   return (
     <Show when={props.message}>
-      <p class="mx-error" role="alert" style={{ margin: "14px 0 0" }}>
+      <p class="mx-error hk-dialog-error" role="alert">
         {props.message}
       </p>
     </Show>

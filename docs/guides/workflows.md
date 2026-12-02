@@ -14,7 +14,7 @@ The app never starts a run itself. Run and Use in chat open a Maestro chat with 
 ## Your first workflow
 
 1. Open **Workflows** and choose **New workflow**. Pick a template, or start from scratch.
-2. Edit the steps in the editor. It opens in **List**: the steps top to bottom, each a card you open to edit in place. Click **+** between two steps to add one there, and pick what it does: an agent step, a review or a checkpoint. Use the arrows on a step to move it, and the Phase field to group it with its neighbours. Autosave keeps your draft.
+2. Edit the steps in the editor. It opens in **Canvas**, with each step's name, kind and checks inside its card. Open a card to edit its details in the side panel, or choose **List** to edit steps in place. Click **+** between two steps to add one there, and pick what it does: an agent step, a review or a checkpoint. In List, use the arrows on a step to move it and the Phase field to group it with its neighbours. Autosave keeps your draft.
 3. Fix anything listed under the issues count in the editor head. Publish when the count is clear.
 4. Click **Run** in the editor head or on the row. A chat opens with "Run workflow …" filled in. Add the goal after "for:" and send it.
 5. Watch the run in **Executions**, or in the chat.
@@ -27,12 +27,16 @@ You can also describe the workflow you want in a Maestro chat, for example "make
 
 ## List and canvas
 
-The editor has two views of the same workflow, switched at the top right. **List** is the plan as you read it: the **Goal and settings** card at the top holds the goal every step sees and the retries; it is not a step. Below it come the steps in order. **Canvas** draws the same steps as nodes and wires, for when you want to see the shape or drag steps around. A change in one view shows in the other. The editor opens in the view you used last.
+The editor has two views of the same workflow, switched at the top right. **List** is the plan as you read it: the **Goal and settings** card at the top holds the goal every step sees and the retries; it is not a step. Below it come the steps in order. **Canvas** draws the same steps as connected cards, for when you want to see the shape or drag steps around. A change in one view shows in the other. Workflows remember their last view independently of Hooks.
+
+The canvas opens at a readable scale near the beginning of the workflow. Use **Fit** to see the complete graph, the minimap to move to another area, or the zoom controls to inspect a section. Opening an existing workflow changes its presentation, not its saved node positions or version. The header keeps publication actions separate from save status and issues.
 
 In List the editor has three columns. On the left, **Steps** lists every step in order, with phases as rails. Click one to open it, drag one to move it, or drop a file from Finder on the editor to attach it as context to the open step. In the middle is the step you are editing. On the right, the inspector has two tabs:
 
 - **Agent receives** shows what the open step's agent gets at run time: its phase instructions, the context right before it, its instructions (and whether a skill replaces or adds to them), its self-check and its checks. It is built by the same compiler a run uses, so what you see is what the agent gets.
 - **Ready to publish** lists what stands between the draft and publishing: whether it compiles, any errors, steps without a check, and whether the AI judge is set up. Each problem names its step; **Fix** repairs it in one click where there is one obvious fix, and **Show** opens the step otherwise. An AI check alone does not gate a step: the list asks for at least one command check on every work step.
+
+In a narrower editor, the inspector follows the plan below it so its information remains available. The redundant outline is hidden while the same steps remain in the plan.
 
 Shortcuts: **N** adds a step after the open one, **⌥↑** and **⌥↓** move the open step, **⌘D** duplicates it, and **⌘K** finds a step or adds one by kind. They do nothing while you type in a field.
 
@@ -48,17 +52,19 @@ Shortcuts: **N** adds a step after the open one, **⌥↑** and **⌥↓** move 
 
 Templates are the ready-made workflows that ship with the app. Each has a name and a one-line description in the create dialog.
 
-| Template | What it does | Status |
-| --- | --- | --- |
-| Fix a bug with proof | A failing test reproduces the bug, a root-cause fix turns it green, a short note explains it | Can run |
-| Refactor safely | Writes down the invariants, pins them with tests, refactors, then proves each one still holds | Can run |
-| Launch a feature end to end | Six phases and fifteen steps, from exploring the code to a pull request, with every acceptance criterion traced from spec to test to review | Can run |
-| Test-driven feature | Builds a feature test first, then the code that passes it | Can run |
-| Build one work package | Builds one work package test first, and marks it done only when its checks pass | Can run |
-| Design a product from an idea | Turns a raw idea into a ratified product design | Can be read and edited, cannot run yet |
-| Plan from a frozen spec | Turns an approved spec into an ordered plan of work packages | Can be read and edited, cannot run yet |
-| Research a question | Weighs competing explanations and sources | Can be read and edited, cannot run yet |
-| Break a spec into work packages | Splits a frozen intent into work packages | Can be read and edited, cannot run yet |
+When your library already has workflows, expand **Start from a template** to browse them. In an empty library, templates are already open. **New workflow** always opens the full choice of starting points.
+
+| Template                        | What it does                                                                                                                                | Status                                 |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| Fix a bug with proof            | A failing test reproduces the bug, a root-cause fix turns it green, a short note explains it                                                | Can run                                |
+| Refactor safely                 | Writes down the invariants, pins them with tests, refactors, then proves each one still holds                                               | Can run                                |
+| Launch a feature end to end     | Six phases and fifteen steps, from exploring the code to a pull request, with every acceptance criterion traced from spec to test to review | Can run                                |
+| Test-driven feature             | Builds a feature test first, then the code that passes it                                                                                   | Can run                                |
+| Build one work package          | Builds one work package test first, and marks it done only when its checks pass                                                             | Can run                                |
+| Design a product from an idea   | Turns a raw idea into a ratified product design                                                                                             | Can be read and edited, cannot run yet |
+| Plan from a frozen spec         | Turns an approved spec into an ordered plan of work packages                                                                                | Can be read and edited, cannot run yet |
+| Research a question             | Weighs competing explanations and sources                                                                                                   | Can be read and edited, cannot run yet |
+| Break a spec into work packages | Splits a frozen intent into work packages                                                                                                   | Can be read and edited, cannot run yet |
 
 The three example workflows (bugfix, safe refactor, feature launch) name their commands and paths as parameters: `test_cmd`, `lint_cmd`, `src_path`, `test_path`, `docs_path`, `notes_dir` and `base_ref`. Maestro lists them when it plans a run and asks you for any value it cannot read from the project. Their judges read the diff of each step, so a fix that only hides a symptom, a refactor that edits a pinned test or a test that asserts the bug does not pass.
 
@@ -90,6 +96,5 @@ A failed run shows the step that stopped it and the reason. Open the step in the
 - Hooks are a different feature. A hook records what happens in a session and can ask before a command. A workflow is what gates a run. See [Hooks](hooks.md).
 - Runs are read in the app. Release, rerun and cancel happen in Maestro's chat.
 - A step's MCP list does not reach the MCP servers that a Claude Code engine brings on its own. Its bash commands are limited.
-
 
 Dispatching a workflow with no supplied inputs omits the inputs field. GitLab's pipeline-input capability is required only when the dispatch actually supplies inputs; defined boolean and numeric inputs retain `false` and `0`.

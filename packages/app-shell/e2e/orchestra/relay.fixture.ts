@@ -456,10 +456,17 @@ function answerHook(state: RelayState, json: Answer, call: Call) {
   return json(state.installs[index])
 }
 
-export async function setupRelay(page: Page, input: { scheme?: "dark" | "light"; state?: RelayState } = {}) {
+export async function setupRelay(
+  page: Page,
+  input: {
+    scheme?: "dark" | "light"
+    state?: RelayState
+    views?: Partial<Record<"workflow" | "hook", "list" | "canvas">>
+  } = {},
+) {
   const state = input.state ?? relayState()
   await page.addInitScript(
-    ({ server, directory, scheme }) => {
+    ({ server, directory, scheme, views }) => {
       const general = { shouldDisplayTabsToast: false }
       const projects = {
         local: [{ worktree: directory, expanded: true }],
@@ -474,10 +481,14 @@ export async function setupRelay(page: Page, input: { scheme?: "dark" | "light";
       localStorage.setItem("orchestra.global.dat:server", JSON.stringify({ list: [server], projects }))
       localStorage.setItem("orchestra.global.dat:layout", layout)
       localStorage.setItem(`orchestra.global.dat:${server}\0layout`, layout)
-      // These specs drive the canvas; the editor opens in the list until a view is chosen.
-      localStorage.setItem("orchestra.global.dat:relay.view", JSON.stringify({ mode: "canvas" }))
+      // Existing graph specs choose the canvas explicitly for both kinds. Passing views: {} exercises the product
+      // defaults and lets choices survive a full navigation, instead of resetting preferences on each document load.
+      for (const kind of ["workflow", "hook"] as const) {
+        if (views[kind])
+          localStorage.setItem(`orchestra.global.dat:relay.view.${kind}`, JSON.stringify({ mode: views[kind] }))
+      }
     },
-    { server, directory, scheme: input.scheme ?? "dark" },
+    { server, directory, scheme: input.scheme ?? "dark", views: input.views ?? { workflow: "canvas", hook: "canvas" } },
   )
   const time = { created: 1, updated: 1 }
   await mockOrchestraServer(page, {
@@ -490,4 +501,30 @@ export async function setupRelay(page: Page, input: { scheme?: "dark" | "light";
   })
   await mockRelay(page, state)
   return state
+}
+
+// Large graphs open at reading scale. Tests that operate a distant step first use the same overview control a user
+// would, then wait for the fitted cards to be inside the canvas before clicking them.
+export async function fitRelayCanvas(page: Page) {
+  const canvas = page.locator('[data-component="relay-canvas"]')
+  await expect(canvas.locator(".wf-node")).not.toHaveCount(0)
+  await canvas.getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await expect
+    .poll(() =>
+      canvas.evaluate((host) => {
+        const area = host.getBoundingClientRect()
+        return Array.from(host.querySelectorAll<HTMLElement>(".wf-node"))
+          .filter((node) => {
+            const box = node.getBoundingClientRect()
+            return (
+              box.left < area.left - 1 ||
+              box.right > area.right + 1 ||
+              box.top < area.top - 1 ||
+              box.bottom > area.bottom + 1
+            )
+          })
+          .map((node) => node.dataset.id)
+      }),
+    )
+    .toEqual([])
 }

@@ -1,5 +1,5 @@
-import { Index, Show } from "solid-js"
-import { NODE, portY } from "./geometry"
+import { For, Index, Show } from "solid-js"
+import { CARD_WIDTH, portY } from "./geometry"
 import type { FlowEdge, FlowNode } from "./graph"
 import { Ic } from "./ui"
 
@@ -35,9 +35,22 @@ export function Wires(props: {
   return (
     <svg class="wf-wires" width="1" height="1" aria-hidden="true">
       <defs>
-        <marker id={props.marker} viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0 0.8 7.4 4 0 7.2z" class="wf-arrow" />
-        </marker>
+        <For each={["base", "on", "ok"]}>
+          {(tone) => (
+            <marker
+              id={`${props.marker}-${tone}`}
+              viewBox="0 0 8 8"
+              refX="7.2"
+              refY="4"
+              markerWidth="7"
+              markerHeight="7"
+              markerUnits="userSpaceOnUse"
+              orient="auto"
+            >
+              <path d="M1 1 7 4 1 7" class={`wf-arrow ${tone}`} />
+            </marker>
+          )}
+        </For>
       </defs>
       <Index each={props.wires}>
         {(wire) => {
@@ -53,22 +66,27 @@ export function Wires(props: {
                   sel: edgeKey(wire().edge) === props.selected,
                 }}
                 d={wire().d}
-                marker-end={`url(#${props.marker})`}
+                marker-end={`url(#${props.marker}-${wire().ok ? "ok" : wire().on || edgeKey(wire().edge) === props.selected ? "on" : "base"})`}
               />
               <Show when={wire().back}>
                 <path
-                  class="wf-arrow"
+                  class="wf-return-arrow"
+                  classList={{ on: wire().on || edgeKey(wire().edge) === props.selected, ok: wire().ok }}
                   d={`M${wire().mx + 4} ${wire().my - 4} L${wire().mx - 3} ${wire().my} L${wire().mx + 4} ${wire().my + 4}z`}
                 />
               </Show>
               <Show when={labels().length === 2 && labels()[wire().edge.port]}>
-                <text
-                  class="wf-port-label"
-                  x={wire().from.x + NODE + 9}
-                  y={portY(wire().from, wire().edge.port, 2) - 5}
-                >
-                  {labels()[wire().edge.port]}
-                </text>
+                {(label) => (
+                  <g
+                    class="wf-port-caption"
+                    transform={`translate(${wire().from.x + CARD_WIDTH + 12} ${portY(wire().from, wire().edge.port, 2) - 27})`}
+                  >
+                    <rect width={Math.max(36, label().length * 7 + 16)} height="22" rx="7" />
+                    <text class="wf-port-label" x="8" y="15">
+                      {label()}
+                    </text>
+                  </g>
+                )}
               </Show>
             </>
           )

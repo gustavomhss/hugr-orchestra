@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { setupRelay } from "./relay.fixture"
+import { fitRelayCanvas, setupRelay } from "./relay.fixture"
 
 // Work the server has not accepted must not be lost: it survives a reload through the page's own storage, and a change
 // made elsewhere asks what to keep instead of overwriting either side.
@@ -48,6 +48,7 @@ test("unsaved edits: an edit whose save fails survives a reload, and opening it 
   await expect(retained).toContainText("Could not save changes to Relay · wp-execute", { timeout: 60_000 })
   await retained.getByRole("button", { name: "Open", exact: true }).click()
   await expect(canvas(page)).toBeVisible({ timeout: 60_000 })
+  await fitRelayCanvas(page)
   await canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile').dblclick()
   await expect(instructions(page)).toHaveValue("Keep these instructions through a reload.")
   await expect(details(page).locator('[data-save="error"]')).toBeVisible()

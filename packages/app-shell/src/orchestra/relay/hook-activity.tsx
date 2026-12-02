@@ -55,10 +55,10 @@ export function ActivityRows(props: {
   // The chapter belongs to the selected server, so its sessions open there.
   const openSession = (sessionID: string) => navigate(sessionHref(layout.home.selection().server, sessionID))
   return (
-    <>
-      <div class="mx-toolbar" style={{ "flex-wrap": "wrap" }}>
+    <section class="hk-activity" aria-label={copy.t("orchestra.hooks.tab.activity")}>
+      <div class="mx-toolbar hk-activity-tools">
         <Show when={props.hookName && hooks().length > 1}>
-          <div class="mx-field" style={{ margin: "0", "min-inline-size": "180px" }}>
+          <div class="mx-field hk-activity-select">
             <select
               aria-label={copy.t("orchestra.hooks.activity.hookFilter")}
               value={filter.hook}
@@ -107,22 +107,22 @@ export function ActivityRows(props: {
         </Show>
       </div>
       <Show when={shown().length} fallback={<p class="mx-empty">{copy.t("orchestra.hooks.activity.noMatches")}</p>}>
-        <div class="wf-lhead" aria-hidden="true">
+        <div class="wf-lhead hk-activity-head" aria-hidden="true">
           <span />
           <span>{copy.t("orchestra.hooks.head.event")}</span>
           <span>{copy.t("orchestra.hooks.head.result")}</span>
           <span>{copy.t("orchestra.hooks.head.when")}</span>
           <span />
         </div>
-        <div class="mx-table" role="list" aria-label={copy.t("orchestra.hooks.tab.activity")}>
+        <div class="mx-table hk-activity-list" role="list" aria-label={copy.t("orchestra.hooks.tab.activity")}>
           <For each={shown()}>
             {(decision) => (
-              <div class="mx-row wf-lrow static" role="listitem" data-decision={decision.decision}>
+              <div class="mx-row wf-lrow static hk-activity-row" role="listitem" data-decision={decision.decision}>
                 <span class="mx-mark wf-mark-glyph">
                   <NodeGlyph name={operationGlyph(operation(decision.trigger))} />
                 </span>
                 <div class="mx-grow">
-                  <strong style={{ font: "11.5px var(--mx-mono)" }}>{title(decision)}</strong>
+                  <strong class="hk-activity-subject">{title(decision)}</strong>
                   <small>
                     {triggerName(copy, operation(decision.trigger), timing(decision.trigger))}
                     <Show when={decision.tool}>
@@ -141,14 +141,13 @@ export function ActivityRows(props: {
                     {copy.t(`orchestra.hooks.outcome.${decision.outcome}`)}
                   </span>
                 </div>
-                <div class="wf-state">
+                <div class="wf-state hk-event-time">
                   <span>
                     {copy.clock(decisionTime(decision))}
                     <small> · {copy.when(decisionTime(decision))}</small>
                     <button
                       type="button"
                       class="mx-link"
-                      style={{ display: "block", "margin-top": "2px" }}
                       title={decision.session}
                       onClick={() => openSession(decision.session)}
                     >
@@ -175,7 +174,7 @@ export function ActivityRows(props: {
           </For>
         </div>
       </Show>
-    </>
+    </section>
   )
 }
 

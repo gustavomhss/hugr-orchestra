@@ -1,8 +1,10 @@
-// Canvas geometry in world units (CSS pixels at 100%). Node tiles are 56px squares; ports sit on the
-// vertical centre, or at 18/38 when a node has two outputs.
+// Documents keep their original 56px logical nodes. Presentation expands that coordinate space so existing
+// documents gain readable cards without moving or saving anything merely because they were opened.
 
 export const NODE = 56
-export const MIN_ZOOM = 0.3
+export const CARD_WIDTH = 224
+export const CARD_HEIGHT = 112
+export const MIN_ZOOM = 0.05
 export const MAX_ZOOM = 2
 export const GRID = 8
 // The width of the add drawer, which covers that much of the canvas.
@@ -14,19 +16,33 @@ export type View = { k: number; x: number; y: number }
 
 export const snap = (value: number) => Math.round(value / GRID) * GRID
 
-export function portY(node: Point, port: number, outputs: number) {
-  if (outputs === 2) return node.y + (port ? 38 : 18)
-  return node.y + NODE / 2
+export const canvasPoint = (point: Point): Point => ({ x: point.x * 2.25, y: point.y * 1.5 })
+export const documentPoint = (point: Point): Point => ({ x: point.x / 2.25, y: point.y / 1.5 })
+
+// A drag snaps in document coordinates, then projects back. Repeated moves never accumulate rounding drift.
+export function snapCanvas(point: Point): Point {
+  const logical = documentPoint(point)
+  return canvasPoint({ x: snap(logical.x), y: snap(logical.y) })
 }
 
-// A phase box: room for the 44px header above the tiles and the two label lines below them.
+export function portY(node: Point, port: number, outputs: number) {
+  if (outputs === 2) return node.y + (port ? 80 : 32)
+  return node.y + CARD_HEIGHT / 2
+}
+
+// Cards contain their own labels; phases need one header above and quiet breathing room around the cards.
 export function groupRect(members: Point[]): Rect | undefined {
   if (!members.length) return
   const xs = members.map((node) => node.x)
   const ys = members.map((node) => node.y)
-  const x = Math.min(...xs) - 40
-  const y = Math.min(...ys) - 72
-  return { x, y, w: Math.max(...xs) - Math.min(...xs) + NODE + 80, h: Math.max(...ys) - Math.min(...ys) + NODE + 118 }
+  const x = Math.min(...xs) - 28
+  const y = Math.min(...ys) - 64
+  return {
+    x,
+    y,
+    w: Math.max(...xs) - Math.min(...xs) + CARD_WIDTH + 56,
+    h: Math.max(...ys) - Math.min(...ys) + CARD_HEIGHT + 92,
+  }
 }
 
 // Forward wires are a horizontal S-curve. A wire that has to go back (the next phase row) leaves to the right,
@@ -39,10 +55,10 @@ export function edgePath(input: {
   fromGroup?: Rect
   toGroup?: Rect
 }) {
-  const sx = input.from.x + NODE
+  const sx = input.from.x + CARD_WIDTH
   const sy = portY(input.from, input.port, input.outputs)
   const tx = input.to.x
-  const ty = input.to.y + NODE / 2
+  const ty = input.to.y + CARD_HEIGHT / 2
   if (tx - sx >= 36) {
     const c = Math.max(36, (tx - sx) / 2)
     return {
@@ -68,7 +84,7 @@ export function edgePath(input: {
     [left, ty],
     [tx, ty],
   ]
-  return { d: rounded(points, 10), mx: (right + left) / 2, my: midY, back: true }
+  return { d: rounded(points, 16), mx: (right + left) / 2, my: midY, back: true }
 }
 
 export function rounded(points: [number, number][], radius: number) {
@@ -88,11 +104,11 @@ export function rounded(points: [number, number][], radius: number) {
   return `M${first[0]} ${first[1]}${corners.join("")} L${last[0]} ${last[1]}`
 }
 
-// Room around the nodes for labels below and phase headers above.
+// Room for phase headers, ports and the controls beyond each card.
 export function bounds(nodes: Point[]): Rect {
   if (!nodes.length) return { x: 0, y: 0, w: 400, h: 300 }
-  const xs = nodes.flatMap((node) => [node.x - 30, node.x + NODE + 40])
-  const ys = nodes.flatMap((node) => [node.y - 80, node.y + NODE + 50])
+  const xs = nodes.flatMap((node) => [node.x - 40, node.x + CARD_WIDTH + 64])
+  const ys = nodes.flatMap((node) => [node.y - 72, node.y + CARD_HEIGHT + 36])
   return {
     x: Math.min(...xs),
     y: Math.min(...ys),
@@ -111,7 +127,7 @@ export function viewInset(drawer: boolean, rtl: boolean) {
 }
 
 // One mouse-wheel notch reports a deltaY of about 100 and a trackpad pinch single digits; either zooms by at most 10%
-// per event, so a wheel has usable steps between 30% and 200%.
+// per event. The low floor is for an explicit overview; initialView opens at a reading scale.
 export const wheelFactor = (deltaY: number) => Math.min(1.1, Math.max(0.9, Math.exp(-deltaY * 0.01)))
 
 // Fits the content inside the area the overlays leave free, never above 100%.
@@ -130,6 +146,26 @@ export function fitView(
   }
 }
 
+// Large workflows open at a reading scale with their entry in view. Explicit Fit still gives the full overview.
+export function initialView(
+  content: Rect,
+  viewport: { w: number; h: number },
+  inset: { left: number; top: number; right: number; bottom: number },
+  entry: Point | undefined,
+): View {
+  const fitted = fitView(content, viewport, inset)
+  if (!entry || fitted.k >= 0.75) return fitted
+  const w = Math.max(1, viewport.w - inset.left - inset.right)
+  const h = Math.max(1, viewport.h - inset.top - inset.bottom)
+  const k = Math.min(0.85, clampZoom(Math.min(w / CARD_WIDTH, h / CARD_HEIGHT)))
+  // Keep the preferred breathing room only when it fits; short canvases must show the whole entry above the controls.
+  return {
+    k,
+    x: inset.left + Math.min(12, Math.max(0, (w - CARD_WIDTH * k) / 2)) - entry.x * k,
+    y: inset.top + Math.min(64, Math.max(0, (h - CARD_HEIGHT * k) / 2)) - entry.y * k,
+  }
+}
+
 // Zooms around a screen point so the world point under it stays put.
 export function zoomAt(view: View, factor: number, px: number, py: number): View {
   const k = clampZoom(view.k * factor)
@@ -142,8 +178,8 @@ export function zoomAt(view: View, factor: number, px: number, py: number): View
 export function centerOn(view: View, point: Point, viewport: { w: number; h: number; x?: number }): View {
   return {
     k: view.k,
-    x: (viewport.x ?? 0) + viewport.w / 2 - (point.x + NODE / 2) * view.k,
-    y: viewport.h / 2 - (point.y + NODE / 2) * view.k,
+    x: (viewport.x ?? 0) + viewport.w / 2 - (point.x + CARD_WIDTH / 2) * view.k,
+    y: viewport.h / 2 - (point.y + CARD_HEIGHT / 2) * view.k,
   }
 }
 
@@ -165,7 +201,7 @@ export function minimapPoint(box: Rect, size: { w: number; h: number }, click: P
 }
 
 export function intersects(node: Point, box: Rect) {
-  return node.x + NODE > box.x && node.x < box.x + box.w && node.y + NODE > box.y && node.y < box.y + box.h
+  return node.x + CARD_WIDTH > box.x && node.x < box.x + box.w && node.y + CARD_HEIGHT > box.y && node.y < box.y + box.h
 }
 
 export const contains = (rect: Rect, point: Point) =>

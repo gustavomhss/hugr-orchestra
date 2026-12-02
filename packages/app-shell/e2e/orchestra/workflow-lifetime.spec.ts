@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { adopt, authoringSettlement, setupRelay } from "./relay.fixture"
+import { adopt, authoringSettlement, fitRelayCanvas, setupRelay } from "./relay.fixture"
 import { expandAdvanced } from "./compact-navigation.fixture"
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block", locale: "en-US" })
@@ -43,6 +43,7 @@ function version(document: Record<string, unknown>, counter: number, instruction
 async function openNode(page: Page, kind = "workflows", id = workflow, node = "green.implement") {
   await page.goto(`/orchestra/${kind}/${id}`, { waitUntil: "domcontentloaded" })
   await expect(canvas(page)).toBeVisible({ timeout: 60_000 })
+  await fitRelayCanvas(page)
   await canvas(page).locator(`.wf-node[data-id="${node}"] .wf-tile`).dblclick()
   await expect(details(page)).toBeVisible()
 }
@@ -330,6 +331,7 @@ for (const queued of [false, true]) {
     await expect(editor(page).locator('[data-save="saving"]')).toBeVisible()
     pending.resolve()
     await expect(editor(page).locator(`[data-save="${queued ? "conflict" : "saved"}"]`)).toBeVisible()
+    await fitRelayCanvas(page)
     await canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile').dblclick()
     await expect(details(page).getByRole("textbox", { name: "Instructions", exact: true })).toHaveValue(queued ? "Queued local instructions" : "Remote v3 instructions")
     if (!queued) await expect(editor(page).locator(".wf-name")).toHaveValue("Known v3 workflow")
@@ -364,6 +366,7 @@ test("lifetime: conflict reload updates shared cache before clean editor is rele
   const row = page.locator(`[data-document="${workflow}"]`)
   await expect(row).toContainText("Reloaded v2 workflow")
   await row.click()
+  await fitRelayCanvas(page)
   await canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile').dblclick()
   await expect(details(page).getByRole("textbox", { name: "Instructions", exact: true })).toHaveValue("Reloaded v2 instructions")
 })

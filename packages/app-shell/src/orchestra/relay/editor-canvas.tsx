@@ -93,9 +93,12 @@ export function CanvasTab(props: Props) {
   const [anchor, setAnchor] = createSignal<{ id: string; port: number }>()
   const [focusPhase, setFocusPhase] = createSignal<string>()
   const [confirming, setConfirming] = createSignal<{ ids: string[]; count: number }>()
-  // The list is where a document is written; the canvas shows the same graph drawn, for wiring a hook by hand. The
-  // editor reopens in the view last chosen.
-  const [view, setView] = persisted(Persist.global("relay.view"), createStore({ mode: "list" as "list" | "canvas" }))
+  // Each kind remembers its own representation. A workflow opens as a connected plan; a hook opens as a rule.
+  // Choosing the graph of a hook must not change how the user next opens a workflow, or vice versa.
+  const [view, setView] = persisted(
+    Persist.global(`relay.view.${props.kind}`),
+    createStore({ mode: (props.kind === "workflow" ? "canvas" : "list") as "list" | "canvas" }),
+  )
   let api: CanvasApi | undefined
   const workflow = () => props.kind === "workflow"
   const types = () => (props.source.nodeTypes.isSuccess ? props.source.nodeTypes.data[props.kind] : undefined)

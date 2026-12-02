@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { setupRelay } from "./relay.fixture"
+import { fitRelayCanvas, setupRelay } from "./relay.fixture"
 
 // The Relay canvas in a right-to-left UI. The canvas plane is a coordinate space that reads left to right in every
 // language, so steps, wires and the "+" stub have to stay inside the canvas, and a step dropped from the add panel has
@@ -52,8 +52,12 @@ function drawn(page: Page) {
   })
 }
 
-test("rtl canvas: steps, wires and the + stub are inside the canvas after load and after Fit view", async ({ page }) => {
+test("rtl canvas: the entry opens at reading scale, and Fit view contains steps, wires and the + stub", async ({ page }) => {
   await openArabic(page)
+  await expect(tile(page, "relay-start")).toBeInViewport()
+  await expect.poll(async () => (await tile(page, "relay-start").boundingBox())!.width).toBeGreaterThan(160)
+  // The initial view favours reading the entry. The explicit overview must still contain the complete graph.
+  await fitRelayCanvas(page)
   await expect.poll(async () => (await drawn(page)).outside).toEqual([])
   const loaded = await drawn(page)
   expect(loaded.steps).toBe(14)
@@ -78,6 +82,7 @@ test("rtl canvas: steps, wires and the + stub are inside the canvas after load a
 
 test("rtl canvas: a step dropped from the add panel lands where it was released", async ({ page }) => {
   await openArabic(page)
+  await fitRelayCanvas(page)
   await canvas(page).getByRole("button", { name: "Add step (N)" }).click()
   const drawer = page.locator('[data-component="relay-add-panel"]')
   await expect(drawer).toBeVisible()

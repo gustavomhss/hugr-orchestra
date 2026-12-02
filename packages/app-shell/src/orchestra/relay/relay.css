@@ -1,33 +1,44 @@
-/* Workflows and Hooks, ported from the owner-approved Relay mock (relay-mock/relay.css). Page parts reuse the
-   `.mx-*` kit; `wf-*` classes are the only new parts: library rows, the editor frame, the node canvas, node
-   details and receipts. The canvas keeps the approved node look: dotted field, translucent phase groups, square
-   tiles with a label below, thin wires and small port dots. */
+@import "./canvas.css";
+@import "./hooks.css";
 
-html[data-color-scheme] body[data-new-layout] {
+/* Relay is a solid working surface inside the Orchestra shell. Shared kit tokens stay scoped here so the
+   libraries, editor, menus and portaled dialogs share the same contrast, spacing and interaction language. */
+
+.wf-scope {
+  --wf-page: var(--orchestra-shell-background);
+  --wf-panel: #17212c;
+  --mx-modal: #141d27;
+  --mx-raised: var(--wf-panel);
+  --mx-soft: #1b2835;
+  --mx-line: #2b3b4b;
+  --mx-rim: #42566b;
+  --mx-strong: var(--orchestra-text);
+  --mx-dim: #acbac9;
+  --mx-blue: var(--orchestra-accent);
+  --mx-good: var(--orchestra-success);
+  --mx-bad: var(--orchestra-danger);
   --mx-warm: #c9b78f;
   --wf-warm-card: linear-gradient(180deg, rgba(48, 42, 32, 0.72), rgba(30, 28, 25, 0.8));
   --wf-warm-line: rgba(201, 183, 143, 0.3);
   --wf-warm-title: #f0e4cc;
-  --cv-field: rgba(7, 11, 16, 0.34);
-  --cv-dot: rgba(166, 189, 211, 0.15);
-  --cv-group-head: rgba(23, 33, 44, 0.82);
-  --cv-group-body: rgba(170, 196, 220, 0.045);
-  --cv-group-line: rgba(166, 189, 211, 0.16);
-  --cv-node: rgba(16, 24, 33, 0.94);
-  --cv-node-line: rgba(166, 189, 211, 0.24);
-  --cv-node-hover: rgba(166, 189, 211, 0.42);
-  --cv-wire: rgba(166, 189, 211, 0.36);
+  --cv-field: var(--wf-page);
+  --cv-dot: #263645;
+  --cv-group-head: #192531;
+  --cv-group-body: #121c26;
+  --cv-group-line: #2b3b4b;
+  --cv-node: #1d2a38;
+  --cv-node-line: #3c5165;
+  --cv-node-hover: #7892aa;
+  --cv-wire: #7891a8;
   --cv-port: #8d9cab;
-  --cv-label: #c7d0d9;
+  --cv-label: var(--orchestra-text);
   --kind-step: #9abfe5;
   --kind-gate: #92bea7;
   --kind-warm: #c9b78f;
   --wf-tile-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
   --wf-drag-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
   --wf-drawer-shadow: -18px 0 40px rgba(0, 0, 0, 0.22);
-  --wf-wait-shadow:
-    inset 0 1px 0 rgba(255, 240, 214, 0.07),
-    0 10px 26px rgba(0, 0, 0, 0.2);
+  --wf-wait-shadow: inset 0 1px 0 rgba(255, 240, 214, 0.07), 0 10px 26px rgba(0, 0, 0, 0.2);
   --wf-warm-rule: rgba(201, 183, 143, 0.16);
   --wf-warm-tint: rgba(201, 183, 143, 0.07);
   --wf-well: rgba(0, 0, 0, 0.18);
@@ -36,29 +47,34 @@ html[data-color-scheme] body[data-new-layout] {
   --wf-run-selected: linear-gradient(90deg, rgba(55, 80, 108, 0.58), rgba(41, 57, 75, 0.48));
   --wf-run-accent: #65aef2;
 }
-html[data-color-scheme="light"] body[data-new-layout] {
+html[data-color-scheme="light"] .wf-scope {
+  --wf-page: #f3f5f8;
+  --wf-panel: #ffffff;
+  --mx-modal: #ffffff;
+  --mx-soft: #edf2f7;
+  --mx-line: #d6dee7;
+  --mx-rim: #a9bacb;
+  --mx-dim: #526477;
   --mx-warm: #846f45;
   --wf-warm-card: linear-gradient(180deg, rgba(255, 253, 248, 0.96), rgba(250, 247, 240, 0.94));
   --wf-warm-line: rgba(160, 130, 80, 0.34);
   --wf-warm-title: #4a3a1c;
-  --cv-field: rgba(255, 255, 255, 0.3);
-  --cv-dot: rgba(65, 86, 107, 0.2);
-  --cv-group-head: rgba(255, 255, 255, 0.78);
-  --cv-group-body: rgba(60, 87, 118, 0.06);
-  --cv-group-line: rgba(65, 86, 107, 0.16);
-  --cv-node: rgba(255, 255, 255, 0.96);
-  --cv-node-line: rgba(65, 86, 107, 0.24);
-  --cv-node-hover: rgba(65, 86, 107, 0.45);
-  --cv-wire: rgba(65, 86, 107, 0.42);
+  --cv-field: var(--wf-page);
+  --cv-dot: #dce3eb;
+  --cv-group-head: #eaf0f6;
+  --cv-group-body: #f8fafc;
+  --cv-group-line: #d6dee7;
+  --cv-node: #ffffff;
+  --cv-node-line: #b3c2d1;
+  --cv-node-hover: #6a839b;
+  --cv-wire: #698198;
   --cv-port: #5d6672;
   --cv-label: #263341;
   --kind-step: #376ea5;
   --kind-gate: #3d7e5e;
   --kind-warm: #846f45;
   --wf-drawer-shadow: -18px 0 40px rgba(28, 46, 65, 0.12);
-  --wf-wait-shadow:
-    inset 0 1px 0 #fff,
-    0 10px 26px rgba(60, 50, 30, 0.08);
+  --wf-wait-shadow: inset 0 1px 0 #fff, 0 10px 26px rgba(60, 50, 30, 0.08);
   --wf-warm-rule: rgba(160, 130, 80, 0.2);
   --wf-warm-tint: rgba(160, 130, 80, 0.08);
   --wf-well: rgba(160, 130, 80, 0.08);
@@ -66,6 +82,102 @@ html[data-color-scheme="light"] body[data-new-layout] {
   --wf-well-foot: rgba(160, 130, 80, 0.05);
   --wf-run-selected: linear-gradient(90deg, rgba(96, 138, 180, 0.28), rgba(120, 160, 200, 0.18));
   --wf-run-accent: #3f6f9f;
+}
+
+.wf-scope[data-relay] {
+  container: relay / inline-size;
+  isolation: isolate;
+  background: var(--wf-page);
+  color: var(--mx-strong);
+}
+.wf-scope .mx-page .mx-inner {
+  inline-size: min(1160px, calc(100% - 64px));
+  padding-block: 36px 48px;
+}
+.wf-scope .mx-heading {
+  gap: 24px;
+  align-items: center;
+  margin-block-end: 20px;
+}
+.wf-scope .mx-heading p {
+  max-inline-size: 66ch;
+  font-size: var(--orchestra-font-size-lg);
+}
+.wf-scope .mx-heading h1 {
+  letter-spacing: -0.035em;
+}
+.wf-scope .mx-btn {
+  min-block-size: 36px;
+  border-radius: var(--orchestra-radius-md);
+  font-size: var(--orchestra-font-size-md);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+.wf-scope .mx-btn:focus-visible,
+.wf-scope summary:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 3px;
+}
+.wf-scope .mx-btn.primary {
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--wf-page) 24%, transparent);
+}
+.wf-scope .mx-search {
+  block-size: 40px;
+  max-inline-size: 420px;
+  font-size: var(--orchestra-font-size-md);
+  padding-inline: 14px;
+}
+.wf-scope .mx-field input,
+.wf-scope .mx-field textarea,
+.wf-scope .mx-field select {
+  min-block-size: 38px;
+  border-radius: var(--orchestra-radius-md);
+  background: var(--wf-page);
+  font-size: var(--orchestra-font-size-md);
+  line-height: 1.6;
+}
+.wf-scope .mx-field input:focus,
+.wf-scope .mx-field textarea:focus,
+.wf-scope .mx-field select:focus {
+  outline: 2px solid color-mix(in srgb, var(--mx-blue) 60%, transparent);
+  outline-offset: 2px;
+}
+.wf-scope .mx-field > span:first-child {
+  color: var(--mx-strong);
+}
+.wf-scope .mx-dialog {
+  border-radius: var(--orchestra-radius-xl);
+  border-color: var(--mx-rim);
+}
+.wf-scope .mx-dialog-head,
+.wf-scope .mx-dialog-foot {
+  padding: 20px 24px;
+  background: var(--mx-modal);
+}
+.wf-scope .mx-dialog-body {
+  padding: 24px;
+}
+.wf-scope .mx-menu {
+  padding: 6px;
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+}
+.wf-scope .mx-menu button {
+  min-block-size: 36px;
+  border-radius: var(--orchestra-radius-sm);
+}
+@container relay (max-width: 760px) {
+  .wf-scope .mx-page .mx-inner {
+    inline-size: calc(100% - 32px);
+    padding-block-start: 24px;
+  }
+  .wf-scope .mx-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
 }
 
 /* ---------- Kit additions used by these screens (mock kit values) ---------- */
@@ -76,7 +188,7 @@ html[data-color-scheme="light"] body[data-new-layout] {
   color: var(--mx-blue);
 }
 .wf-scope .mx-btn.icon {
-  inline-size: 30px;
+  inline-size: 36px;
   padding: 0;
 }
 .wf-scope .mx-btn.primary:hover {
@@ -154,7 +266,7 @@ html[data-color-scheme="light"] body[data-new-layout] {
   align-items: center;
 }
 .wf-scope .mx-dialog.wide {
-  inline-size: min(880px, calc(100vw - 48px));
+  inline-size: min(960px, calc(100vw - 32px));
 }
 
 /* Approved shared controls: Home's range switch and Chat's rail tabs. */
@@ -164,20 +276,20 @@ html[data-color-scheme="light"] body[data-new-layout] {
   padding: 3px;
   border: 1px solid var(--orchestra-border-muted);
   border-radius: var(--orchestra-radius-sm);
-  background: var(--orchestra-surface);
+  background: var(--mx-modal);
 }
 .wf-range button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  block-size: 26px;
+  min-block-size: 32px;
   padding: 0 11px;
   border: 0;
   border-radius: var(--orchestra-radius-sm);
   background: transparent;
   color: var(--orchestra-muted);
   font: inherit;
-  font-size: var(--orchestra-font-size-xs);
+  font-size: var(--orchestra-font-size-sm);
   cursor: pointer;
 }
 .wf-range button:hover {
@@ -313,7 +425,10 @@ html[data-color-scheme="light"] body[data-new-layout] {
 }
 .wf-lrow {
   cursor: pointer;
-  transition: background-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+  min-block-size: 88px;
+  transition:
+    background-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    border-color 140ms ease;
 }
 .wf-lrow:hover {
   background: var(--mx-soft);
@@ -346,6 +461,94 @@ html[data-color-scheme="light"] body[data-new-layout] {
 }
 .wf-badges > .mx-badge {
   justify-self: start;
+}
+.wf-scope .wf-lib .wf-lrow {
+  padding-block: 18px;
+  column-gap: 16px;
+  background: var(--wf-panel);
+}
+.wf-scope .wf-lib .wf-lrow:hover,
+.wf-scope .wf-lib .wf-lrow:focus-within {
+  background: color-mix(in srgb, var(--wf-panel) 94%, var(--mx-blue));
+}
+.wf-scope .wf-lib .mx-grow strong {
+  font-size: var(--orchestra-font-size-lg);
+  letter-spacing: -0.015em;
+  line-height: 1.5;
+}
+.wf-scope .wf-lib .mx-grow small {
+  margin-block-start: 5px;
+  line-height: 1.6;
+  font-size: var(--orchestra-font-size-sm);
+}
+.wf-scope .wf-lib .mx-mark {
+  inline-size: 36px;
+  block-size: 36px;
+  border: 0;
+  border-radius: var(--orchestra-radius-lg);
+  background: color-mix(in srgb, var(--mx-blue) 12%, var(--wf-panel));
+}
+.wf-template-shelf {
+  margin-block-start: 28px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.wf-template-shelf > summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-block-size: 68px;
+  color: var(--mx-strong);
+  list-style: none;
+  cursor: pointer;
+}
+.wf-template-shelf > summary::-webkit-details-marker {
+  display: none;
+}
+.wf-template-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 var(--orchestra-font-size-lg) var(--mx-emphasis);
+}
+.wf-template-shelf > summary > .wf-ic:last-child {
+  margin-inline-start: auto;
+  transition: transform 140ms ease;
+}
+.wf-template-shelf[open] > summary > .wf-ic:last-child {
+  transform: rotate(90deg);
+}
+.wf-library-guide {
+  margin-block: 0 24px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+}
+.wf-library-guide > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  inline-size: fit-content;
+  min-block-size: 32px;
+  cursor: pointer;
+  list-style: none;
+}
+.wf-library-guide > summary::-webkit-details-marker {
+  display: none;
+}
+.wf-library-guide[open] > summary .wf-ic {
+  transform: rotate(90deg);
+}
+.wf-library-guide > div {
+  max-inline-size: 76ch;
+  padding: 16px 20px;
+  border-inline-start: 2px solid var(--mx-line);
+  line-height: 1.7;
+}
+.wf-library-guide p {
+  margin-block: 0 10px;
+}
+.wf-library-guide p:last-child {
+  margin-block-end: 0;
 }
 /* The library: the Updated column needs only a short time, and a narrow window gives the name that room back. */
 .wf-lhead.wf-lib,
@@ -422,7 +625,7 @@ html[data-color-scheme="light"] body[data-new-layout] {
 }
 .mx-row small.wf-oneline {
   overflow: hidden;
-  font: var(--orchestra-font-size-2xs)/15px var(--mx-mono);
+  font: var(--orchestra-font-size-2xs) / 15px var(--mx-mono);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -437,7 +640,7 @@ html[data-color-scheme="light"] body[data-new-layout] {
   gap: 5px;
   margin: 0 0 14px;
   color: var(--mx-dim);
-  font: var(--orchestra-font-size-2xs)/16px var(--mx-mono);
+  font: var(--orchestra-font-size-2xs) / 16px var(--mx-mono);
 }
 .wf-chain i {
   font-style: normal;
@@ -461,27 +664,30 @@ html[data-color-scheme="light"] body[data-new-layout] {
 }
 .wf-tpl[aria-checked="true"] {
   border-color: var(--mx-blue);
-  background: var(--mx-enabled);
+  background: color-mix(in srgb, var(--mx-blue) 10%, var(--wf-panel));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mx-blue) 16%, transparent);
 }
 .wf-tpl p {
-  margin: 8px 0 12px;
+  margin: 12px 0 16px;
+  font-size: var(--orchestra-font-size-md);
+  line-height: 1.65;
 }
 .wf-tpl-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
 }
 .wf-tpl-grid.four {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
 }
 .wf-tpl-grid.two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
 .wf-tpl-grid .mx-card {
-  padding: 14px;
+  padding: 20px;
 }
 .wf-tpl-grid .mx-card h3 {
-  font-size: var(--orchestra-font-size-md);
+  font-size: var(--orchestra-font-size-lg);
 }
 .wf-tpl-grid .wf-chain {
   margin: 0;
@@ -503,131 +709,6 @@ html[data-color-scheme="light"] body[data-new-layout] {
 }
 .wf-toolbar {
   margin-block-start: 22px;
-}
-
-/* ---------- Hook library ---------- */
-.hk-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.hk-scope {
-  margin: 0 0 16px;
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-sm);
-  line-height: 1.6;
-}
-/* The state column carries the install state, the last decision, and an update or publish action, so it wraps. */
-.wf-lhead.hk,
-.wf-lrow.hk {
-  grid-template-columns: 32px minmax(0, 1fr) 168px minmax(230px, 300px) 74px;
-}
-.wf-state.hk-state {
-  align-items: flex-start;
-  white-space: normal;
-}
-.hk-state .mx-toggle {
-  flex: none;
-  margin-block-start: 1px;
-}
-.hk-state > span {
-  display: flex;
-  min-inline-size: 0;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-}
-.hk-state small {
-  display: block;
-  margin: 0;
-}
-.hk-state small.hk-stale {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  color: var(--mx-strong);
-}
-.hk-state .mx-btn {
-  min-block-size: 24px;
-  padding-inline: 8px;
-}
-@media (max-width: 1000px) {
-  .wf-lhead.hk {
-    display: none;
-  }
-  .wf-lrow.hk {
-    grid-template-columns: 32px minmax(0, 1fr) auto;
-  }
-  .wf-lrow.hk > .wf-badges,
-  .wf-lrow.hk > .hk-state {
-    grid-column: 2 / -1;
-  }
-  .wf-lrow.hk > .wf-actions {
-    grid-column: 3;
-    grid-row: 1;
-  }
-}
-.hk-damaged {
-  display: grid;
-  gap: 6px;
-  margin: 0 0 16px;
-  padding: 12px 14px;
-  border: 1px solid color-mix(in srgb, var(--mx-bad) 55%, transparent);
-  border-radius: var(--orchestra-radius-md);
-  background: color-mix(in srgb, var(--mx-bad) 10%, transparent);
-  color: var(--mx-bad);
-  font-size: var(--orchestra-font-size-sm);
-  line-height: 1.5;
-}
-.hk-damaged p,
-.hk-damaged small {
-  margin: 0;
-}
-.hk-damaged small {
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-xs);
-}
-.hk-damaged-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-block-start: 4px;
-}
-.hk-order {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.hk-order li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 8px 7px 12px;
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-md);
-  background: var(--mx-soft);
-}
-.hk-order-n {
-  color: var(--mx-dim);
-  font: var(--orchestra-font-size-xs) var(--mx-mono);
-}
-.hk-order-name {
-  flex: 1;
-  min-inline-size: 0;
-  overflow: hidden;
-  color: var(--mx-strong);
-  font-size: var(--orchestra-font-size-sm);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.hk-order .hk-up {
-  transform: rotate(-90deg);
-}
-.hk-order .hk-down {
-  transform: rotate(90deg);
 }
 
 /* ---------- Editor frame ---------- */
@@ -652,20 +733,24 @@ html[data-color-scheme="light"] .wf-editor {
 .wf-head {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "identity actions" "state tabs";
   align-items: center;
-  gap: 8px 12px;
-  min-block-size: 56px;
+  gap: 12px 20px;
+  min-block-size: 96px;
   flex: none;
-  padding: 6px 14px 6px 12px;
+  padding: 16px 22px 12px;
+  background: var(--mx-modal);
   border-block-end: 1px solid var(--mx-line);
 }
-@media (max-width: 1100px) {
+@container relay (max-width: 850px) {
   .wf-head {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "identity" "actions" "state" "tabs";
+    padding-inline: 16px;
   }
   .wf-head .wf-head-right {
-    grid-column: 1 / -1;
+    justify-content: flex-start;
   }
 }
 /* A failed save, with its reason and its ways out, below the head. */
@@ -678,15 +763,17 @@ html[data-color-scheme="light"] .wf-editor {
   max-inline-size: none;
 }
 .wf-head-left {
+  grid-area: identity;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   min-inline-size: 0;
 }
 .wf-crumb {
   display: flex;
-  align-items: center;
-  gap: 7px;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 2px;
   min-inline-size: 0;
   font-size: var(--orchestra-font-size-md);
 }
@@ -695,6 +782,8 @@ html[data-color-scheme="light"] .wf-editor {
   text-decoration: none;
   border-radius: var(--orchestra-radius-xs);
   white-space: nowrap;
+  font-size: var(--orchestra-font-size-xs);
+  padding-inline: 6px;
 }
 .wf-crumb a:hover {
   color: var(--mx-strong);
@@ -704,18 +793,20 @@ html[data-color-scheme="light"] .wf-editor {
   outline-offset: 2px;
 }
 .wf-crumb .sep {
-  color: var(--mx-dim);
+  display: none;
 }
 .wf-name {
   min-inline-size: 60px;
-  max-inline-size: 280px;
-  block-size: 28px;
+  max-inline-size: 100%;
+  inline-size: min(44ch, 100%);
+  block-size: 30px;
   padding: 0 6px;
   border: 1px solid transparent;
   border-radius: var(--orchestra-radius-sm);
   background: transparent;
   color: var(--mx-strong);
-  font: 600 var(--orchestra-font-size-md) var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-xl) var(--mx-emphasis);
+  letter-spacing: -0.025em;
   text-overflow: ellipsis;
 }
 .wf-name:hover {
@@ -745,12 +836,28 @@ html[data-color-scheme="light"] .wf-editor {
   }
 }
 .wf-head-right {
+  grid-area: actions;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 6px 8px;
   min-inline-size: 0;
+}
+.wf-head-state {
+  grid-area: state;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-inline-size: 0;
+  gap: 8px 14px;
+}
+.wf-head-tabs {
+  grid-area: tabs;
+  justify-self: end;
+}
+.wf-head-state .wf-save {
+  font-size: var(--orchestra-font-size-xs);
 }
 .wf-save {
   display: inline-flex;
@@ -808,12 +915,11 @@ html[data-color-scheme="light"] .wf-editor {
 /* The visible reason Publish is off; the full text is in the title when the width cuts it. */
 .wf-publish-reason {
   min-inline-size: 0;
-  max-inline-size: 28ch;
+  max-inline-size: none;
   overflow: hidden;
   color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-sm);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: var(--orchestra-font-size-xs);
+  white-space: normal;
 }
 .wf-dialog-switch {
   display: flex;
@@ -896,784 +1002,6 @@ html[data-color-scheme="light"] .wf-editor {
   align-self: flex-start;
 }
 
-/* ---------- Canvas ---------- */
-.wf-canvas {
-  position: relative;
-  min-block-size: 0;
-  flex: 1;
-  overflow: hidden;
-  background-color: var(--cv-field);
-  background-image: radial-gradient(circle, var(--cv-dot) 1px, transparent 1.3px);
-  background-size: 20px 20px;
-  cursor: default;
-  outline: 0;
-  touch-action: none;
-  user-select: none;
-}
-.wf-canvas.panning {
-  cursor: grabbing;
-}
-.wf-canvas:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--mx-blue);
-}
-/* The canvas plane is a coordinate space, not text: its origin is the top-left corner and x grows to the right in
-   every language, so positions, wires and the transform mean the same thing in a right-to-left UI. */
-.wf-world {
-  position: absolute;
-  left: 0;
-  top: 0;
-  direction: ltr;
-  transform-origin: 0 0;
-}
-.wf-world.animate {
-  transition: transform var(--orchestra-duration-base) var(--orchestra-ease-out);
-}
-.wf-wires {
-  position: absolute;
-  left: 0;
-  top: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-.wf-wire {
-  fill: none;
-  stroke: var(--cv-wire);
-  stroke-width: 1.25;
-}
-.wf-wire.on {
-  stroke: var(--mx-blue);
-  stroke-width: 1.6;
-}
-.wf-wire.ok {
-  stroke: var(--mx-good);
-}
-.wf-wire.dim {
-  opacity: 0.35;
-}
-.wf-wire.sel {
-  stroke: var(--mx-blue);
-  stroke-width: 2;
-}
-.wf-wire-hit {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 14;
-  pointer-events: stroke;
-  cursor: pointer;
-}
-.wf-arrow {
-  fill: var(--cv-wire);
-}
-.wf-wire-temp {
-  fill: none;
-  stroke: var(--mx-blue);
-  stroke-width: 1.4;
-  stroke-dasharray: 4 4;
-}
-.wf-port-label {
-  fill: var(--mx-dim);
-  font: var(--orchestra-font-size-2xs) var(--mx-sans);
-}
-.wf-group {
-  position: absolute;
-  border: 1px solid var(--cv-group-line);
-  border-radius: var(--orchestra-radius-md);
-  background: var(--cv-group-body);
-}
-.wf-group-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  block-size: 44px;
-  padding: 0 10px 0 14px;
-  border-block-end: 1px solid var(--cv-group-line);
-  border-radius: var(--orchestra-radius-md) var(--orchestra-radius-md) 0 0;
-  background: var(--cv-group-head);
-  color: var(--mx-strong);
-  font-size: var(--orchestra-font-size-sm);
-  cursor: grab;
-}
-.wf-group-head b {
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-family: var(--mx-emphasis);
-  font-weight: 600;
-  unicode-bidi: plaintext;
-  white-space: nowrap;
-}
-.wf-group-head small {
-  flex: none;
-  color: var(--mx-dim);
-  font: var(--orchestra-font-size-2xs) var(--mx-mono);
-  white-space: nowrap;
-}
-.wf-group-head .mx-link {
-  flex: none;
-  margin-inline-start: auto;
-  font-size: var(--orchestra-font-size-xs);
-}
-.wf-group-name {
-  min-inline-size: 0;
-  inline-size: 120px;
-  padding: 2px 6px;
-  border: 1px solid var(--mx-blue);
-  border-radius: var(--orchestra-radius-sm);
-  background: var(--mx-modal);
-  color: var(--mx-strong);
-  font: 600 var(--orchestra-font-size-xs) var(--mx-emphasis);
-  outline: 0;
-}
-/* A narrow phase box has no room for the buttons next to its name, so they open up on hover or focus; a wide one
-   shows them all the time. */
-.wf-group {
-  container-type: inline-size;
-}
-.wf-group-tools {
-  display: flex;
-  flex: none;
-  gap: 2px;
-  max-inline-size: 0;
-  overflow: hidden;
-  opacity: 0;
-}
-.wf-group:hover .wf-group-tools,
-.wf-group-tools:focus-within {
-  max-inline-size: 48px;
-  opacity: 1;
-}
-@container (min-width: 280px) {
-  .wf-group-tools {
-    max-inline-size: 48px;
-    opacity: 0.55;
-  }
-  .wf-group:hover .wf-group-tools,
-  .wf-group-tools:focus-within {
-    opacity: 1;
-  }
-}
-.wf-group-tools button {
-  display: grid;
-  inline-size: 22px;
-  block-size: 22px;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: var(--orchestra-radius-sm);
-  background: transparent;
-  color: var(--mx-dim);
-  cursor: pointer;
-}
-.wf-group-tools button:hover {
-  background: var(--mx-soft);
-  color: var(--mx-strong);
-}
-.wf-group-tools button:focus-visible {
-  outline: 2px solid var(--mx-blue);
-  outline-offset: -1px;
-}
-.wf-group-tools .wf-ic {
-  inline-size: 12px;
-  block-size: 12px;
-}
-.wf-node {
-  position: absolute;
-  inline-size: 56px;
-  block-size: 56px;
-}
-.wf-tile {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 1px solid var(--cv-node-line);
-  border-radius: var(--orchestra-radius-md);
-  background: var(--cv-node);
-  box-shadow: var(--wf-tile-shadow);
-  cursor: grab;
-  transition:
-    border-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
-    box-shadow var(--orchestra-duration-fast) var(--orchestra-ease-out);
-}
-.wf-node:hover .wf-tile {
-  border-color: var(--cv-node-hover);
-}
-.wf-tile:focus-visible {
-  outline: 2px solid var(--mx-blue);
-  outline-offset: 2px;
-}
-.wf-node.sel .wf-tile {
-  border-color: var(--mx-blue);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mx-blue) 26%, transparent);
-}
-.wf-node.dragging .wf-tile {
-  cursor: grabbing;
-  box-shadow: var(--wf-drag-shadow);
-}
-.wf-node.round .wf-tile {
-  border-radius: 28px var(--orchestra-radius-md) var(--orchestra-radius-md) 28px;
-}
-.wf-node.issue .wf-tile {
-  border-color: var(--mx-bad);
-}
-.wf-node.dim {
-  opacity: 0.4;
-}
-.wf-tile svg,
-.wf-pick-tile svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.wf-tile svg {
-  inline-size: 26px;
-  block-size: 26px;
-}
-.k-execute,
-.k-inject,
-.k-condition,
-.k-remind,
-.k-record {
-  color: var(--kind-step);
-}
-.k-gate,
-.k-allow,
-.k-verify {
-  color: var(--kind-gate);
-}
-.k-review,
-.k-start,
-.k-human,
-.k-ask,
-.k-repair {
-  color: var(--kind-warm);
-}
-.k-block {
-  color: var(--mx-bad);
-}
-.wf-bolt {
-  position: absolute;
-  inset-inline-start: -22px;
-  inset-block-start: 19px;
-  inline-size: 14px;
-  block-size: 18px;
-  color: var(--mx-blue);
-}
-.wf-bolt svg {
-  inline-size: 14px;
-  block-size: 18px;
-  fill: currentColor;
-  stroke: none;
-}
-.wf-label {
-  position: absolute;
-  left: 50%;
-  top: 63px;
-  inline-size: 132px;
-  transform: translateX(-50%);
-  color: var(--cv-label);
-  font-size: var(--orchestra-font-size-xs);
-  line-height: 14px;
-  text-align: center;
-  /* The canvas plane reads left to right; a name in another script still sets its own direction. */
-  unicode-bidi: plaintext;
-  pointer-events: none;
-  overflow-wrap: anywhere;
-}
-.wf-label small {
-  display: -webkit-box;
-  margin-block-start: 2px;
-  overflow: hidden;
-  color: var(--mx-dim);
-  font: var(--orchestra-font-size-2xs)/13px var(--mx-mono);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
-.wf-label small.good {
-  color: var(--mx-good);
-}
-.wf-label small.bad {
-  color: var(--mx-bad);
-}
-.wf-label small.warm {
-  color: var(--mx-warm);
-}
-.wf-node.sel .wf-label {
-  color: var(--mx-strong);
-}
-.wf-port {
-  position: absolute;
-  inline-size: 9px;
-  block-size: 9px;
-  border: 2px solid var(--cv-node);
-  border-radius: 50%;
-  background: var(--cv-port);
-}
-.wf-port.in {
-  left: -5px;
-  top: 23.5px;
-}
-.wf-port.out {
-  right: -5px;
-  top: 23.5px;
-  cursor: crosshair;
-}
-.wf-port.out::before {
-  /* A 9px dot is too small to hit, so the pointer target reaches past it, mostly into the tile (the "+" stub sits
-     just outside). Two outputs are 20px apart, so it stays under that tall. */
-  content: "";
-  position: absolute;
-  inset: -5px -2px -5px -9px;
-}
-.wf-port.out:hover {
-  background: var(--mx-blue);
-  transform: scale(1.25);
-}
-.wf-port.out.p0 {
-  top: 13.5px;
-}
-.wf-port.out.p1 {
-  top: 33.5px;
-}
-.wf-state-badge {
-  position: absolute;
-  right: -7px;
-  top: -7px;
-  display: grid;
-  inline-size: 17px;
-  block-size: 17px;
-  place-items: center;
-  border: 1px solid var(--cv-node);
-  border-radius: 50%;
-  background: var(--mx-dim);
-  color: var(--cv-node);
-}
-.wf-state-badge svg {
-  inline-size: 10px;
-  block-size: 10px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.wf-state-badge.good {
-  background: var(--mx-good);
-}
-.wf-state-badge.bad {
-  background: var(--mx-bad);
-}
-.wf-state-badge.warm {
-  background: var(--mx-warm);
-}
-.wf-state-badge.run {
-  background: var(--mx-blue);
-  animation: wf-pulse 1.6s ease-in-out infinite;
-}
-.wf-node-tools {
-  position: absolute;
-  left: 50%;
-  top: -34px;
-  display: none;
-  transform: translateX(-50%);
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-sm);
-  background: var(--mx-modal);
-  box-shadow: var(--mx-pop-shadow);
-}
-/* The toolbar floats a few pixels above the tile. This bridge makes that gap part of the toolbar, so the pointer can
-   travel from the tile to the buttons without the toolbar going away. */
-.wf-node-tools::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 100%;
-  block-size: 6px;
-}
-.wf-node:hover .wf-node-tools,
-.wf-node:focus-within .wf-node-tools,
-.wf-node.solo .wf-node-tools {
-  display: flex;
-}
-.wf-node.dragging .wf-node-tools {
-  display: none;
-}
-.wf-node-tools button {
-  display: grid;
-  inline-size: 24px;
-  block-size: 24px;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: var(--orchestra-radius-sm);
-  background: transparent;
-  color: var(--mx-dim);
-  cursor: pointer;
-}
-.wf-node-tools button:hover {
-  background: var(--mx-soft);
-  color: var(--mx-strong);
-}
-.wf-node-tools button:focus-visible {
-  outline: 2px solid var(--mx-blue);
-  outline-offset: -1px;
-}
-.wf-node-tools .wf-ic {
-  inline-size: 13px;
-  block-size: 13px;
-}
-.wf-stub {
-  position: absolute;
-  display: flex;
-  align-items: center;
-}
-.wf-stub i {
-  display: block;
-  inline-size: 26px;
-  block-size: 1.25px;
-  background: var(--cv-wire);
-}
-.wf-stub button,
-.wf-edge-tools button {
-  display: grid;
-  inline-size: 22px;
-  block-size: 22px;
-  place-items: center;
-  padding: 0;
-  border: 1px solid var(--cv-node-line);
-  border-radius: var(--orchestra-radius-sm);
-  background: var(--cv-node);
-  color: var(--mx-dim);
-  cursor: pointer;
-}
-.wf-stub button:hover,
-.wf-edge-tools button:hover {
-  border-color: var(--mx-blue);
-  color: var(--mx-strong);
-}
-.wf-stub button:focus-visible,
-.wf-edge-tools button:focus-visible {
-  outline: 2px solid var(--mx-blue);
-  outline-offset: 1px;
-}
-.wf-stub .wf-ic,
-.wf-edge-tools .wf-ic {
-  inline-size: 12px;
-  block-size: 12px;
-}
-.wf-edge-tools {
-  position: absolute;
-  display: flex;
-  gap: 3px;
-  transform: translate(-50%, -50%);
-}
-.wf-rubber {
-  position: absolute;
-  border: 1px solid var(--mx-blue);
-  background: color-mix(in srgb, var(--mx-blue) 8%, transparent);
-  pointer-events: none;
-}
-.wf-ctx {
-  position: absolute;
-  z-index: 8;
-  display: flex;
-  min-inline-size: 168px;
-  flex-direction: column;
-  padding: 4px;
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-md);
-  background: var(--mx-modal);
-  box-shadow: var(--mx-pop-shadow);
-}
-.wf-ctx button {
-  padding: 7px 10px;
-  border: 0;
-  border-radius: var(--orchestra-radius-sm);
-  background: transparent;
-  color: var(--mx-strong);
-  font: inherit;
-  font-size: var(--orchestra-font-size-sm);
-  text-align: start;
-  cursor: pointer;
-}
-.wf-ctx button:hover:not(:disabled),
-.wf-ctx button:focus-visible {
-  background: var(--mx-soft);
-  outline: 0;
-}
-.wf-ctx button.danger {
-  color: var(--mx-bad);
-}
-.wf-ctx button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-/* Canvas overlays: status banner, controls, minimap, add button. */
-.wf-banner {
-  position: absolute;
-  z-index: 5;
-  inset-inline-start: 14px;
-  inset-block-start: 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-inline-size: calc(100% - 90px);
-  padding: 7px 8px 7px 12px;
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-md);
-  background: var(--mx-modal);
-  box-shadow: var(--mx-pop-shadow);
-  color: var(--mx-strong);
-  font-size: var(--orchestra-font-size-sm);
-}
-.wf-banner.warm {
-  border-color: var(--wf-warm-line);
-}
-.wf-banner > span:not(.wf-dot) {
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.wf-banner small {
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-xs);
-}
-.wf-controls {
-  position: absolute;
-  z-index: 5;
-  inset-inline-start: 14px;
-  inset-block-end: 14px;
-  display: flex;
-  gap: 6px;
-}
-.wf-controls .mx-btn,
-.wf-rail .mx-btn {
-  background: var(--mx-modal);
-  box-shadow: var(--mx-pop-shadow);
-}
-.wf-controls .mx-btn:hover,
-.wf-rail .mx-btn:hover {
-  background: var(--mx-modal);
-}
-.wf-zoom {
-  display: inline-flex;
-  align-items: center;
-  min-inline-size: 46px;
-  justify-content: center;
-  color: var(--mx-dim);
-  font: var(--orchestra-font-size-2xs) var(--mx-mono);
-}
-.wf-rail {
-  position: absolute;
-  z-index: 5;
-  inset-inline-end: 14px;
-  inset-block-start: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.wf-minimap {
-  position: absolute;
-  z-index: 5;
-  inset-inline-end: 14px;
-  inset-block-end: 14px;
-  inline-size: 168px;
-  block-size: 108px;
-  overflow: hidden;
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-md);
-  background: var(--mx-modal);
-  box-shadow: var(--mx-pop-shadow);
-  cursor: pointer;
-}
-.wf-minimap svg {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-}
-.wf-minimap .mm-node {
-  fill: var(--mx-dim);
-  opacity: 0.7;
-}
-.wf-minimap .mm-node.sel {
-  fill: var(--mx-blue);
-  opacity: 1;
-}
-.wf-minimap .mm-node.bad {
-  fill: var(--mx-bad);
-  opacity: 1;
-}
-.wf-minimap .mm-node.warm {
-  fill: var(--mx-warm);
-  opacity: 1;
-}
-.wf-minimap .mm-group {
-  fill: var(--mx-soft);
-  stroke: var(--mx-line);
-}
-.wf-minimap .mm-view {
-  fill: color-mix(in srgb, var(--mx-blue) 8%, transparent);
-  stroke: var(--mx-blue);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-}
-.wf-empty-canvas {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  /* The one node sits in the middle of the canvas; the card goes below it and its label, never over it. */
-  top: calc(50% + 72px);
-  inline-size: 320px;
-  transform: translateX(-50%);
-  text-align: center;
-  background: var(--mx-modal);
-  box-shadow: var(--mx-pop-shadow);
-  border-style: solid;
-}
-
-/* Add-step panel (right drawer). */
-.wf-drawer {
-  position: absolute;
-  z-index: 20;
-  inset-block: 0;
-  inset-inline-end: 0;
-  display: flex;
-  inline-size: 340px;
-  flex-direction: column;
-  border-inline-start: 1px solid var(--mx-line);
-  background: var(--mx-modal);
-  box-shadow: var(--wf-drawer-shadow);
-  animation: wf-slide var(--orchestra-duration-base) var(--orchestra-ease-out);
-}
-@keyframes wf-slide {
-  from {
-    transform: translateX(16px);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-.wf-drawer-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 16px 16px 12px;
-}
-.wf-drawer-head h2 {
-  margin: 0;
-  color: var(--mx-strong);
-  font: 600 var(--orchestra-font-size-lg) var(--mx-emphasis);
-  letter-spacing: -0.015em;
-}
-.wf-drawer-head p {
-  margin: 3px 0 0;
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-xs);
-}
-.wf-drawer .mx-search {
-  max-inline-size: none;
-  margin: 0 16px 8px;
-  flex: none;
-}
-.wf-drawer-list {
-  min-block-size: 0;
-  flex: 1;
-  overflow: auto;
-  padding: 0 8px 16px;
-}
-.wf-drawer-group {
-  padding: 12px 8px 6px;
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-2xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.wf-plan-picker-head .mx-btn:not(:hover, :focus-visible) {
-  border-color: transparent;
-  background: transparent;
-}
-.wf-pick {
-  display: flex;
-  inline-size: 100%;
-  align-items: flex-start;
-  gap: 11px;
-  padding: 9px 8px;
-  border: 1px solid transparent;
-  border-radius: var(--orchestra-radius-md);
-  background: transparent;
-  color: var(--mx-strong);
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-}
-.wf-pick:hover,
-.wf-pick[aria-selected="true"] {
-  background: var(--mx-soft);
-  border-color: var(--mx-line);
-}
-.wf-pick:focus-visible {
-  outline: 2px solid var(--mx-blue);
-  outline-offset: -2px;
-}
-.wf-pick:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-/* A disabled entry that says why stays readable: only its tile and name are dimmed. */
-.wf-pick[data-reason]:disabled {
-  opacity: 1;
-}
-.wf-pick[data-reason]:disabled .wf-pick-tile,
-.wf-pick[data-reason]:disabled strong {
-  opacity: 0.45;
-}
-.wf-pick[data-reason]:disabled small {
-  color: var(--mx-warm);
-}
-.wf-pick-tile {
-  display: grid;
-  inline-size: 34px;
-  block-size: 34px;
-  flex: none;
-  place-items: center;
-  border: 1px solid var(--cv-node-line);
-  border-radius: var(--orchestra-radius-sm);
-  background: var(--cv-node);
-}
-.wf-pick-tile svg {
-  inline-size: 19px;
-  block-size: 19px;
-}
-.wf-pick strong {
-  display: block;
-  font: 600 var(--orchestra-font-size-sm) var(--mx-emphasis);
-}
-.wf-pick small {
-  display: block;
-  margin-block-start: 3px;
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-xs);
-  line-height: 1.45;
-}
-.wf-drawer-foot {
-  padding: 10px 16px;
-  border-block-start: 1px solid var(--mx-line);
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-xs);
-  line-height: 1.5;
-}
-
 /* ---------- Node details (three columns, kit dialog parts) ---------- */
 .wf-modal-layer {
   position: fixed;
@@ -1689,7 +1017,7 @@ html[data-color-scheme="light"] .wf-editor {
   position: absolute;
   inset: 0;
   background: var(--mx-backdrop);
-  backdrop-filter: var(--orchestra-scrim-filter);
+  backdrop-filter: none;
 }
 .wf-modal-layer > .mx-dialog {
   position: relative;
@@ -1894,7 +1222,7 @@ html[data-color-scheme="light"] .wf-editor {
 .wf-check pre {
   margin: 7px 0 0;
   color: var(--mx-dim);
-  font: var(--orchestra-font-size-2xs)/1.55 var(--mx-mono);
+  font: var(--orchestra-font-size-2xs) / 1.55 var(--mx-mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -1947,7 +1275,7 @@ html[data-color-scheme="light"] .wf-editor {
   border-radius: var(--orchestra-radius-sm);
   background: transparent;
   color: var(--mx-strong);
-  font: var(--orchestra-font-size-xs)/1.6 var(--mx-mono);
+  font: var(--orchestra-font-size-xs) / 1.6 var(--mx-mono);
   outline: 0;
 }
 /* The AI criterion is plain words, not code. */
@@ -2001,7 +1329,7 @@ html[data-color-scheme="light"] .wf-editor {
   block-size: 28px;
   margin-block-end: 8px;
   padding: 0 10px;
-  font: var(--orchestra-font-size-xs)/1.5 var(--mx-sans);
+  font: var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
 }
 .wf-ctl-params {
   margin-block-start: 8px;
@@ -2015,7 +1343,7 @@ html[data-color-scheme="light"] .wf-editor {
 }
 .wf-ctl-params code {
   color: var(--mx-strong);
-  font: var(--orchestra-font-size-2xs)/1.5 var(--mx-mono);
+  font: var(--orchestra-font-size-2xs) / 1.5 var(--mx-mono);
 }
 .wf-proto {
   margin-block-end: 8px;
@@ -2070,7 +1398,7 @@ html[data-color-scheme="light"] .wf-editor {
   border-radius: var(--orchestra-radius-sm);
   background: transparent;
   color: var(--mx-strong);
-  font: var(--orchestra-font-size-md)/1.6 var(--mx-sans);
+  font: var(--orchestra-font-size-md) / 1.6 var(--mx-sans);
   outline: 0;
   resize: vertical;
 }
@@ -2106,7 +1434,7 @@ html[data-color-scheme="light"] .wf-editor {
   color: var(--mx-warm);
 }
 .wf-ndv .mx-field textarea.prose {
-  font: var(--orchestra-font-size-sm)/1.6 var(--mx-sans);
+  font: var(--orchestra-font-size-sm) / 1.6 var(--mx-sans);
 }
 /* A step's MCP servers, one switch each. */
 .wf-tools {
@@ -2121,9 +1449,41 @@ html[data-color-scheme="light"] .wf-editor {
   font-size: var(--orchestra-font-size-sm);
   color: var(--mx-strong);
 }
-/* Without run data the parameters stand alone, in a dialog sized for one column. */
+/* Editing stays beside the graph. A run with input/output evidence keeps the wider comparison dialog. */
+.wf-modal-layer:has(.wf-ndv.single) {
+  place-items: stretch end;
+  padding: 14px;
+}
+.wf-modal-layer:has(.wf-ndv.single) .wf-modal-backdrop {
+  background: color-mix(in srgb, var(--wf-page) 36%, transparent);
+}
 .wf-ndv.single {
-  inline-size: min(760px, 100%);
+  inline-size: min(600px, 100%);
+  block-size: 100%;
+  margin: 0;
+  box-shadow: var(--mx-shadow);
+}
+.wf-ndv.single .wf-ndv-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+.wf-ndv.single .wf-ndv-col.mid {
+  padding: 24px;
+}
+.wf-ndv.single .mx-dialog-foot {
+  gap: 16px;
+  justify-content: space-between;
+}
+@media (max-width: 640px) {
+  .wf-modal-layer:has(.wf-ndv.single) {
+    padding: 8px;
+  }
+  .wf-ndv.single .wf-ndv-col.mid {
+    padding: 18px;
+  }
+  .wf-ndv.single .mx-dialog-head,
+  .wf-ndv.single .mx-dialog-foot {
+    padding: 16px 18px;
+  }
 }
 .wf-ndv-summary {
   margin-block-start: 26px;
@@ -2245,7 +1605,7 @@ html[data-color-scheme="light"] .wf-editor {
 .wf-rhead p {
   margin: 6px 0 0;
   color: var(--mx-dim);
-  font: var(--orchestra-font-size-2xs)/1.6 var(--mx-mono);
+  font: var(--orchestra-font-size-2xs) / 1.6 var(--mx-mono);
 }
 .wf-rhead-actions {
   display: flex;
@@ -2296,7 +1656,7 @@ html[data-color-scheme="light"] .wf-editor {
   border-radius: var(--orchestra-radius-sm);
   background: var(--wf-well-input);
   color: var(--mx-strong);
-  font: var(--orchestra-font-size-sm)/1.5 var(--mx-sans);
+  font: var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
   outline: 0;
   resize: vertical;
 }
@@ -2493,13 +1853,13 @@ html[data-color-scheme="light"] .wf-editor {
 .wf-viewbar {
   position: absolute;
   z-index: 6;
-  inset-inline-end: 14px;
-  inset-block-start: 12px;
+  inset-inline-end: 18px;
+  inset-block-start: 16px;
   display: flex;
   gap: 2px;
-  padding: 2px;
+  padding: 4px;
   border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-md);
+  border-radius: var(--orchestra-radius-lg);
   background: var(--mx-modal);
   box-shadow: var(--mx-pop-shadow);
 }
@@ -2511,18 +1871,19 @@ html[data-color-scheme="light"] .wf-editor {
 }
 /* The canvas rail shares the top corner with the view toggle, so it starts below it. */
 .wf-mode .wf-rail {
-  inset-block-start: 56px;
+  inset-block-start: 72px;
 }
 .wf-viewbar button {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  min-block-size: 32px;
+  padding: 6px 14px;
   border: 0;
   border-radius: var(--orchestra-radius-sm);
   background: transparent;
   color: var(--mx-dim);
-  font: 500 var(--orchestra-font-size-xs) var(--mx-sans);
+  font: 500 var(--orchestra-font-size-sm) var(--mx-sans);
   cursor: pointer;
 }
 .wf-viewbar button[aria-pressed="true"] {
@@ -2574,7 +1935,7 @@ html[data-color-scheme="light"] .wf-editor {
 .wf-step-text strong {
   display: block;
   color: var(--mx-strong);
-  font: 600 var(--orchestra-font-size-sm) var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-lg) var(--mx-emphasis);
 }
 .wf-step-text small {
   display: block;
@@ -2688,7 +2049,7 @@ html[data-color-scheme="light"] .wf-editor {
 .wf-step-main {
   min-inline-size: 0;
   flex: 1;
-  padding: 10px 8px 10px 14px;
+  padding: 16px 10px 16px 18px;
   border: 0;
   background: transparent;
   color: inherit;
@@ -2838,115 +2199,6 @@ html[data-color-scheme="light"] .wf-editor {
   padding: 8px 16px 12px;
   border-block-start: 1px solid var(--mx-line);
 }
-/* The hook rule: When / If / Then, read top to bottom. */
-.wf-rule-part {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-block-end: 24px;
-}
-.wf-rule-label {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 0;
-  color: var(--mx-strong);
-  font: 600 var(--orchestra-font-size-md) var(--mx-emphasis);
-}
-.wf-rule-label small {
-  color: var(--mx-dim);
-  font: 400 var(--orchestra-font-size-xs) var(--mx-sans);
-}
-.wf-rule-box {
-  padding: 4px 16px 14px;
-}
-.wf-rule-case {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 10px;
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-md);
-  background: var(--mx-raised);
-}
-.wf-rule-cond {
-  display: grid;
-  grid-template-columns: minmax(110px, auto) auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-}
-.wf-rule-cond :is(select, input) {
-  min-inline-size: 0;
-  padding: 6px 8px;
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-sm);
-  background: var(--mx-soft);
-  color: var(--mx-strong);
-  font: var(--orchestra-font-size-sm) var(--mx-sans);
-}
-.wf-rule-cond input {
-  font-family: var(--mx-mono);
-}
-.wf-rule-cond :is(select, input):focus-visible {
-  outline: 2px solid var(--mx-blue);
-  outline-offset: -1px;
-}
-.wf-rule-cond.issue input {
-  border-color: var(--wf-warm-line);
-}
-.wf-rule-word,
-.wf-rule-and {
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-xs);
-}
-.wf-rule-and {
-  padding-inline-start: 4px;
-  text-transform: uppercase;
-}
-.wf-rule-issue {
-  display: flex;
-  grid-column: 1 / -1;
-  align-items: center;
-  gap: 6px;
-  color: var(--mx-warm);
-  font-size: var(--orchestra-font-size-xs);
-}
-.wf-rule-or {
-  align-self: center;
-  padding: 2px 10px;
-  border: 1px solid var(--mx-line);
-  border-radius: 999px;
-  color: var(--mx-dim);
-  font: 600 var(--orchestra-font-size-2xs) var(--mx-sans);
-  text-transform: uppercase;
-}
-.wf-rule-more {
-  display: flex;
-  align-self: flex-start;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 8px;
-  border: 0;
-  border-radius: var(--orchestra-radius-sm);
-  background: transparent;
-  color: var(--mx-blue);
-  font: 500 var(--orchestra-font-size-xs) var(--mx-sans);
-  cursor: pointer;
-}
-.wf-rule-more:hover,
-.wf-rule-more:focus-visible {
-  background: var(--mx-soft);
-  outline: 0;
-}
-.wf-rule-hint {
-  margin: 0;
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-sm);
-}
-.wf-rule .wf-step + .wf-step {
-  margin-block-start: 8px;
-}
-
 /* Less common check fields, folded under the check. */
 .wf-ctl-more summary {
   color: var(--mx-dim);
@@ -2998,26 +2250,34 @@ html[data-color-scheme="light"] .wf-editor {
   display: grid;
   min-block-size: 0;
   flex: 1;
-  grid-template-columns: clamp(184px, 20%, 232px) minmax(0, 1fr) clamp(272px, 28%, 320px);
-}
-/* The scrolling columns fade at both edges instead of cutting content flat. */
-.wf-studio-grid > .wf-plan-list,
-.wf-outline,
-.wf-inspector-body {
-  mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+  grid-template-columns: clamp(172px, 18%, 216px) minmax(0, 1fr) clamp(248px, 25%, 296px);
 }
 .wf-studio-grid > .wf-plan-list {
   padding-block-start: 32px;
 }
 @container wf-studio (max-width: 900px) {
   .wf-studio-grid {
-    grid-template-columns: clamp(176px, 24%, 220px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+    align-content: start;
   }
   .wf-studio-grid > .wf-plan-list {
     padding-block-start: 56px;
+    overflow: visible;
+    flex: none;
   }
-  .wf-inspector {
+  .wf-studio-grid > .wf-outline {
     display: none;
+  }
+  .wf-studio-grid > .wf-inspector {
+    display: flex;
+    min-block-size: 240px;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--mx-line);
+    padding-block-start: 20px;
+  }
+  .wf-inspector-body {
+    overflow: visible;
   }
 }
 @container wf-studio (max-width: 680px) {
@@ -3349,7 +2609,7 @@ html[data-color-scheme="light"] .wf-editor {
   border-radius: var(--orchestra-radius-sm);
   background: var(--mx-soft);
   overflow: auto;
-  font: var(--orchestra-font-size-xs)/1.5 var(--mx-mono);
+  font: var(--orchestra-font-size-xs) / 1.5 var(--mx-mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

@@ -13,7 +13,7 @@ import "../chapters/kit.css"
 import { setCrumbTrail } from "../crumbs"
 import type { RelayKind } from "./client"
 import { Editor } from "./editor"
-import { HookLibrary } from "./hook-library"
+import { createHookLibraryView, HookLibrary } from "./hook-library"
 import { createLibraryView, WorkflowLibrary } from "./library"
 import { chapterOf, parseRelayRoute, type RelayRoute } from "./route"
 import { createRelaySource, relayKey } from "./source"
@@ -88,6 +88,7 @@ export function RelayChapter(props: ChapterPageProps & { kind: RelayKind }) {
   }
   // Search and filter of the Workflows library outlive its view, so coming back from an editor finds them as left.
   const libraryView = createLibraryView()
+  const hookLibraryView = createHookLibraryView()
   createEffect(() => {
     const current = route()
     if (current.page === "library")
@@ -142,39 +143,39 @@ export function RelayChapter(props: ChapterPageProps & { kind: RelayKind }) {
         </Match>
         <Match when={route().page === "library"}>
           {props.kind === "workflow" ? (
-              <WorkflowLibrary
-                source={source}
-                directory={props.directory}
-                route={library()!}
-                profile={profile()}
-                shared={shared()}
-                view={libraryView}
-                go={go}
-                close={close}
-              />
-            ) : (
-              <HookLibrary
-                source={source}
-                route={library()!}
-                profile={profile()}
-                shared={shared()}
-                go={go}
-                close={close}
-              />
-            )
-          }
-        </Match>
-        <Match when={route().page === "editor"}>
-            <Editor
+            <WorkflowLibrary
               source={source}
               directory={props.directory}
-              route={editor()!}
+              route={library()!}
               profile={profile()}
+              shared={shared()}
+              view={libraryView}
               go={go}
               close={close}
-              crumbs={setCrumbTrail}
-              openSession={(sessionID) => navigate(sessionHref(ServerConnection.key(props.server), sessionID))}
             />
+          ) : (
+            <HookLibrary
+              source={source}
+              route={library()!}
+              profile={profile()}
+              shared={shared()}
+              view={hookLibraryView}
+              go={go}
+              close={close}
+            />
+          )}
+        </Match>
+        <Match when={route().page === "editor"}>
+          <Editor
+            source={source}
+            directory={props.directory}
+            route={editor()!}
+            profile={profile()}
+            go={go}
+            close={close}
+            crumbs={setCrumbTrail}
+            openSession={(sessionID) => navigate(sessionHref(ServerConnection.key(props.server), sessionID))}
+          />
         </Match>
       </Switch>
     </div>
