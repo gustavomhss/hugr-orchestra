@@ -140,56 +140,62 @@ export function RuleView(props: Props) {
     const update = (parameters: Record<string, unknown>) =>
       props.edit(updateNode(props.flow, node.id, { parameters: { ...node.parameters, ...parameters } }))
     return (
-      <div class="wf-rule-cond" classList={{ issue: issuesOf(node.id).length > 0 }} data-node={node.id}>
-        <select
-          aria-label={copy.t("orchestra.hooks.details.field")}
-          aria-invalid={issuesOf(node.id).length > 0}
-          aria-describedby={issuesOf(node.id).length ? "wf-rule-issues-" + node.id : undefined}
-          value={field()}
-          disabled={props.readOnly}
-          onChange={(event) => update({ field: event.currentTarget.value })}
-        >
-          <For each={fields()}>{(item) => <option value={item}>{copy.t(`orchestra.hooks.field.${item}`)}</option>}</For>
-        </select>
-        <span class="wf-rule-word">{copy.t("orchestra.hooks.rule.matches")}</span>
-        <input
-          aria-label={copy.t("orchestra.hooks.details.matches")}
-          aria-invalid={issuesOf(node.id).length > 0}
-          aria-describedby={issuesOf(node.id).length ? "wf-rule-issues-" + node.id : undefined}
-          spellcheck={false}
-          autocomplete="off"
-          value={String(node.parameters.pattern ?? "")}
-          placeholder={copy.t(`orchestra.hooks.details.placeholder.${field()}`)}
-          list={suggestions().length ? `wf-rule-${node.id}` : undefined}
-          readOnly={props.readOnly}
-          onInput={(event) => update({ pattern: event.currentTarget.value })}
-        />
-        <datalist id={`wf-rule-${node.id}`}>
-          <For each={suggestions()}>{(item) => <option value={item} />}</For>
-        </datalist>
-        <Show when={!props.readOnly}>
-          <button
-            type="button"
-            class="mx-btn icon"
-            aria-label={copy.t("orchestra.workflows.canvas.remove", { name: node.name })}
-            title={copy.t("orchestra.workflows.canvas.remove", { name: node.name })}
-            onClick={() => removeCondition(node.id)}
+      <div class="wf-rule-condition" role="group" aria-label={node.name}>
+        <div class="wf-rule-condition-name">
+          <NodeGlyph name="condition" />
+          <span>{node.name}</span>
+        </div>
+        <div class="wf-rule-cond" classList={{ issue: issuesOf(node.id).length > 0 }} data-node={node.id}>
+          <select
+            aria-label={copy.t("orchestra.hooks.details.field")}
+            aria-invalid={issuesOf(node.id).length > 0}
+            aria-describedby={issuesOf(node.id).length ? "wf-rule-issues-" + node.id : undefined}
+            value={field()}
+            disabled={props.readOnly}
+            onChange={(event) => update({ field: event.currentTarget.value })}
           >
-            <Ic name="close" />
-          </button>
-        </Show>
-        <Show when={issuesOf(node.id).length}>
-          <div class="wf-rule-issues" id={"wf-rule-issues-" + node.id} role="alert">
-            <For each={issuesOf(node.id)}>
-              {(issue) => (
-                <span class="wf-rule-issue">
-                  <Ic name="warn" />
-                  {issue}
-                </span>
-              )}
-            </For>
-          </div>
-        </Show>
+            <For each={fields()}>{(item) => <option value={item}>{copy.t(`orchestra.hooks.field.${item}`)}</option>}</For>
+          </select>
+          <span class="wf-rule-word">{copy.t("orchestra.hooks.rule.matches")}</span>
+          <input
+            aria-label={copy.t("orchestra.hooks.details.matches")}
+            aria-invalid={issuesOf(node.id).length > 0}
+            aria-describedby={issuesOf(node.id).length ? "wf-rule-issues-" + node.id : undefined}
+            spellcheck={false}
+            autocomplete="off"
+            value={String(node.parameters.pattern ?? "")}
+            placeholder={copy.t(`orchestra.hooks.details.placeholder.${field()}`)}
+            list={suggestions().length ? `wf-rule-${node.id}` : undefined}
+            readOnly={props.readOnly}
+            onInput={(event) => update({ pattern: event.currentTarget.value })}
+          />
+          <datalist id={`wf-rule-${node.id}`}>
+            <For each={suggestions()}>{(item) => <option value={item} />}</For>
+          </datalist>
+          <Show when={!props.readOnly}>
+            <button
+              type="button"
+              class="mx-btn icon"
+              aria-label={copy.t("orchestra.workflows.canvas.remove", { name: node.name })}
+              title={copy.t("orchestra.workflows.canvas.remove", { name: node.name })}
+              onClick={() => removeCondition(node.id)}
+            >
+              <Ic name="close" />
+            </button>
+          </Show>
+          <Show when={issuesOf(node.id).length}>
+            <div class="wf-rule-issues" id={"wf-rule-issues-" + node.id} role="alert">
+              <For each={issuesOf(node.id)}>
+                {(issue) => (
+                  <span class="wf-rule-issue">
+                    <Ic name="warn" />
+                    {issue}
+                  </span>
+                )}
+              </For>
+            </div>
+          </Show>
+        </div>
       </div>
     )
   }
@@ -236,6 +242,9 @@ export function RuleView(props: Props) {
             </span>
             <span class="wf-step-text">
               <strong>{node.name || (key ? copy.t(`orchestra.hooks.type.${key}`) : node.type)}</strong>
+              <Show when={opened() && key}>
+                <small>{copy.t(`orchestra.hooks.typeDesc.${key}`)}</small>
+              </Show>
               <Show when={!opened()}>
                 <em classList={{ empty: !message() }}>{message() || copy.t(`orchestra.hooks.typeDesc.${key}`)}</em>
               </Show>
@@ -348,7 +357,14 @@ export function RuleView(props: Props) {
                       </div>
                     }
                   >
-                    {(node) => <div class="wf-rule-box">{params(node())}</div>}
+                    {(node) => (
+                      <div class="wf-rule-box wf-rule-event">
+                        <span class="wf-pick-tile k-start">
+                          <NodeGlyph name={operationGlyph(String(node().parameters.operation ?? ""))} />
+                        </span>
+                        {params(node())}
+                      </div>
+                    )}
                   </Show>
                 </div>
               </section>

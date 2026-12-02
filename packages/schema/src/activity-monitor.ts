@@ -180,7 +180,8 @@ export const WorktreeUseProof = Schema.Struct({
 }).annotate({ identifier: "ActivityMonitor.WorktreeUseProof" })
 export type WorktreeUseProof = typeof WorktreeUseProof.Type
 
-export const dockerSource = "docker container ls --all --no-trunc --size --format json"
+export const dockerSource = "docker container ls --all --no-trunc --format json"
+export const dockerSizeSource = "docker container ls --all --no-trunc --size --format json"
 export const dockerRowLimit = 1000
 
 export const DockerRevision = Schema.String.annotate({ identifier: "ActivityMonitor.DockerRevision" }).check(
@@ -206,6 +207,7 @@ export interface DockerContainer extends Schema.Schema.Type<typeof DockerContain
 export const DockerInventory = Schema.Struct({
   sampledAt: NonNegativeInt,
   containers: Schema.Array(DockerContainer).check(Schema.isMaxLength(dockerRowLimit)),
+  sizeState: optional(Schema.Literals(["pending", "complete", "unavailable"])),
 }).annotate({ identifier: "ActivityMonitor.DockerInventory" })
 export interface DockerInventory extends Schema.Schema.Type<typeof DockerInventory> {}
 
@@ -250,7 +252,7 @@ export type DockerAttempt = typeof DockerAttempt.Type
 const dockerSnapshotHeader = {
   instanceID: Schema.NonEmptyString,
   readAt: NonNegativeInt,
-  source: Schema.Literal(dockerSource),
+  source: Schema.Literals([dockerSource, dockerSizeSource]),
   coverage: Schema.Literal("containers"),
 }
 

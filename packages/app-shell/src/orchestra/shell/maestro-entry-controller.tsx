@@ -1,6 +1,5 @@
-import { useDialog } from "@orchestra/ui/context/dialog"
 import { useNavigate } from "@solidjs/router"
-import { createEffect, lazy, onCleanup } from "solid-js"
+import { onCleanup } from "solid-js"
 import { useDirectoryPicker } from "@/components/directory-picker"
 import { useCommand } from "@/context/command"
 import { useGlobal } from "@/context/global"
@@ -12,17 +11,13 @@ import type { HomeController } from "@/pages/home/home-controller"
 import { errorMessage, homeProjectDirectories, profileProject } from "@/pages/layout/helpers"
 import { showToast } from "@/utils/toast"
 
-const MaestroEntry = lazy(() => import("../maestro-entry"))
-
-/** Own entry and search in the shell, so a responsive sidebar unmount cannot close either dialog. */
+/** Navigation belongs to the shell; conversation data stays in its existing session owner. */
 export function createMaestroEntryController(input: {
   target: () => HomeProjectSelection
   connection: () => ServerConnection.Any | undefined
   home: HomeController
-  openAgents: () => void
 }) {
   const command = useCommand()
-  const dialog = useDialog()
   const global = useGlobal()
   const layout = useLayout()
   const language = useLanguage()
@@ -116,76 +111,18 @@ export function createMaestroEntryController(input: {
     })
   }
 
-  async function chooseConversation(conn: ServerConnection.Any) {
-    const owned = owner()
-    const { DialogHomeCommandPaletteV2 } = await import("@/components/dialog-command-palette-v2")
-    if (!owned.owns()) return
-    void dialog.showOwned((dispose) => (
-      <DialogHomeCommandPaletteV2
-        server={conn}
-        sessionsOnly
-        owner={{ current: owned.owns, dispose }}
-        placeholder={language.t("orchestra.governance.entry.search")}
-        onSelectSession={(entry) => {
-          if (!owned.owns() || !entry.sessionID || !entry.server) return
-          const selected = global.servers.list().find((item) => ServerConnection.key(item) === entry.server)
-          if (!selected) return
-          const directory = entry.project?.worktree ?? entry.directory
-          if (directory) {
-            const ctx = global.ensureServerCtx(selected)
-            ctx.projects.open(directory)
-            ctx.projects.touch(directory)
-          }
-          tabs.select(tabs.addSessionTab({ server: entry.server, sessionId: entry.sessionID }))
-        }}
-      />
-    ))
-  }
-
-  return () => {
-    if (
-      layout.route().type === "session" &&
-      command.options.some((option) => option.id === "maestro.governance" && !option.disabled)
-    )
-      return command.trigger("maestro.governance")
-    const owned = owner()
-    const route = layout.route()
-    const conn = input.connection()
-    void dialog.showOwned((dispose) => {
-      createEffect(() => {
-        if (!owned.owns()) dispose()
-      })
-      return (
-        <MaestroEntry
-          draft={route.type === "draft"}
-          onConversations={
-            conn
-              ? () => {
-                  if (!owned.owns()) return
-                  dispose()
-                  void chooseConversation(conn).catch((error) => {
-                    console.error("Failed to open Maestro conversation search", error)
-                    showToast({
-                      variant: "error",
-                      title: language.t("orchestra.governance.entry.choose.failed"),
-                      description: errorMessage(error, language.t("common.requestFailed")),
-                    })
-                  })
-                }
-              : undefined
-          }
-          onChat={() => {
-            if (!owned.owns()) return
-            dispose()
-            startConversation()
-          }}
-          onAgents={() => {
-            if (!owned.owns()) return
-            dispose()
-            input.openAgents()
-          }}
-        />
+  return {
+    start: startConversation,
+    open: () => {
+      const route = layout.route()
+      if (
+        route.type === "session" &&
+        command.options.some((option) => option.id === "maestro.governance" && !option.disabled)
       )
-    })
+        return command.trigger("maestro.governance")
+      layout.home.setSelection(input.target())
+      const query = route.type === "draft" ? "?" + new URLSearchParams({ draft: route.draftID }) : ""
+      navigate("/orchestra/maestro" + query)
+    },
   }
 }

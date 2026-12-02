@@ -11,6 +11,7 @@ import {
   isMaestro,
   inheritedAction,
   mcpPermission,
+  permissionChoice,
   PERMISSION_TOOLS,
   type PermissionChoice,
 } from "./agents-roster"
@@ -22,6 +23,8 @@ const PAGE_SIZE = 24
 export function AgentsRoster(props: {
   agents: readonly Agent[]
   selected?: string
+  /** The default profile is previewed only while the wide workspace can show it beside the roster. */
+  preview?: string
   availability: (agent: Agent) => { ok: boolean; title?: string; modelIssue?: boolean } | undefined
   modelName?: (agent: Agent) => string | undefined
   working?: (agent: Agent) => boolean
@@ -121,6 +124,7 @@ export function AgentsRoster(props: {
                     class="agent-row"
                     href={`/orchestra/agents/${encodeURIComponent(agentKey(item.agent))}`}
                     aria-current={props.selected === agentKey(item.agent) ? "page" : undefined}
+                    data-preview={props.preview === agentKey(item.agent) || undefined}
                     onClick={(event) => {
                       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
                       event.preventDefault()
@@ -205,6 +209,7 @@ export function AgentPortrait(props: { agent: Agent; avatar?: string; class: str
 export function AgentToolPermissions(props: {
   rules: Agent["permission"]
   file: AgentFileInfo["permission"]
+  filePath?: string
   draft: Record<string, PermissionChoice>
   servers: readonly string[]
   onChange: (tool: string, choice: PermissionChoice) => void
@@ -217,8 +222,16 @@ export function AgentToolPermissions(props: {
       label: language.t("orchestra.agents.tool.mcp", { server }),
     })),
   ]
+  // The MCP catalog may arrive after the file. Read its untouched value without inventing an Inherit draft.
+  const choice = (tool: string) => props.draft[tool] ?? permissionChoice(props.file, tool, props.filePath)
+  const customLabel = (tool: string) => {
+    const value = props.file?.[tool]
+    return typeof value === "string"
+      ? language.t("orchestra.agents.choice.overridden", { action: language.t(`orchestra.agents.action.${value}`) })
+      : language.t("orchestra.agents.choice.custom")
+  }
   const inheritLabel = (tool: string) => {
-    const action = inheritedAction(props.rules, tool, props.file?.[tool])
+    const action = inheritedAction(props.rules, tool, props.file?.[tool], props.filePath)
     if (!action) return language.t("orchestra.agents.choice.inherit")
     return language.t("orchestra.agents.choice.inheritValue", { action })
   }
@@ -238,17 +251,17 @@ export function AgentToolPermissions(props: {
               aria-labelledby={`agents-tool-${row.tool}`}
               onChange={(event) => props.onChange(row.tool, event.currentTarget.value as PermissionChoice)}
             >
-              <option value="inherit" selected={props.draft[row.tool] === "inherit"}>
+              <option value="inherit" selected={choice(row.tool) === "inherit"}>
                 {inheritLabel(row.tool)}
               </option>
-              <Show when={typeof props.file?.[row.tool] === "object"}>
-                <option value="custom" selected={props.draft[row.tool] === "custom"}>
-                  {language.t("orchestra.agents.choice.custom")}
+              <Show when={permissionChoice(props.file, row.tool, props.filePath) === "custom"}>
+                <option value="custom" selected={choice(row.tool) === "custom"}>
+                  {customLabel(row.tool)}
                 </option>
               </Show>
               <For each={["allow", "ask", "deny"] as const}>
                 {(action) => (
-                  <option value={action} selected={props.draft[row.tool] === action}>
+                  <option value={action} selected={choice(row.tool) === action}>
                     {language.t(`orchestra.agents.action.${action}`)}
                   </option>
                 )}

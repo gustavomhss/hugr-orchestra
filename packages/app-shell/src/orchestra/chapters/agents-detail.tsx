@@ -2,6 +2,7 @@ import { createEffect, createMemo, For, Match, onCleanup, onMount, Show, Switch 
 import { createStore } from "solid-js/store"
 import type { Agent } from "@/v2-wire"
 import type { AgentFileInfo, AgentFileInput } from "@/v2-types"
+import { getFilename } from "@orchestra/core/util/path"
 import { useLanguage } from "@/context/language"
 import { agentKey } from "@/context/agent-identity"
 import { avatarFromFile } from "../avatars"
@@ -72,6 +73,7 @@ export function AgentScreen(props: {
 }) {
   const language = useLanguage()
   const maestro = isMaestro(props.agent)
+  const view = { element: undefined as HTMLDivElement | undefined }
   const [state, setState] = createStore({
     tab: "overview" as Tab,
     capability: "tools" as Capability,
@@ -116,7 +118,16 @@ export function AgentScreen(props: {
         setState({ phase: "edit", loadError: agentUnavailable(error) ? "unsupported" : "failed" })
       })
   }
-  onMount(load)
+  onMount(() => {
+    load()
+    const beforeUnload = (event: BeforeUnloadEvent) => {
+      if (!dirty() && !state.saving) return
+      event.preventDefault()
+      event.returnValue = ""
+    }
+    window.addEventListener("beforeunload", beforeUnload)
+    onCleanup(() => window.removeEventListener("beforeunload", beforeUnload))
+  })
 
   const saveFailure = (error: unknown) => {
     if (agentUnavailable(error)) return language.t("orchestra.agents.error.unsupported")
@@ -183,19 +194,38 @@ export function AgentScreen(props: {
   createEffect(() => {
     if (state.tab === "capabilities" && state.capability === "memory") props.onMemoryRequested()
   })
-  const selectCapability = (capability: Capability) => setState({ tab: "capabilities", capability })
+  const selectCapability = (capability: Capability) => {
+    setState({ tab: "capabilities", capability })
+    queueMicrotask(() => view.element?.querySelector<HTMLButtonElement>(`#agent-capability-${capability}`)?.focus())
+  }
 
   return (
-    <div class="agent-screen">
-      <button type="button" class="mx-link agent-back" onClick={props.onBack} disabled={state.saving}>
-        <AgentIcon name="back" />
-        {language.t("orchestra.agents.back")}
-      </button>
+    <div ref={(element) => (view.element = element)} class="agent-screen">
+      <div class="agent-compact-navigation">
+        <button type="button" class="mx-link agent-back" onClick={props.onBack} disabled={state.saving}>
+          <AgentIcon name="back" />
+          {language.t("orchestra.agents.back")}
+        </button>
+        <span class="agent-project" title={props.directory}>
+          <bdi>{getFilename(props.directory) || props.directory}</bdi>
+        </span>
+      </div>
       <header class="agent-hero">
         <AgentPortrait agent={props.agent} avatar={draft.avatar} class="agent-hero-avatar" working={props.working} />
         <div class="agent-hero-text">
-          <span class="agent-role">{language.t(`orchestra.agents.kind.${agentRole(props.agent)}`)}</span>
-          <h2>
+          <div class="agent-identity-meta">
+            <span class="agent-role">{language.t(`orchestra.agents.kind.${agentRole(props.agent)}`)}</span>
+            <span class="agent-origin">
+              {language.t(
+                props.agent.native === true
+                  ? "orchestra.agents.native"
+                  : props.agent.native === false
+                    ? "orchestra.agents.configurable"
+                    : "orchestra.agents.sourceUnknown",
+              )}
+            </span>
+          </div>
+          <h2 tabIndex={-1}>
             <bdi>{maestro ? language.t("orchestra.nav.maestro") : props.agent.name}</bdi>
           </h2>
           <Show when={props.working !== undefined}>
@@ -269,7 +299,10 @@ export function AgentScreen(props: {
               file={state.file}
               fileReady={state.phase !== "loading" && !readOnly()}
               fileLoading={state.phase === "loading"}
-              onConfigure={() => setState("tab", "configuration")}
+              onConfigure={() => {
+                setState("tab", "configuration")
+                queueMicrotask(() => view.element?.querySelector<HTMLButtonElement>("#agent-tab-configuration")?.focus())
+              }}
               onCapability={selectCapability}
             />
           </Match>
@@ -313,6 +346,7 @@ export function AgentScreen(props: {
                     <AgentToolPermissions
                       rules={props.agent.permission}
                       file={state.file?.permission}
+                      filePath={state.file?.path}
                       draft={draft.permission}
                       servers={props.mcpServers}
                       onChange={(tool, choice) => setDraft("permission", tool, choice)}

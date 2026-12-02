@@ -21,6 +21,7 @@ import { useRelayCopy } from "./ui"
 import "./relay.css"
 import "./relay-canvas-refinement.css"
 import "./relay-hooks-refinement.css"
+import "./relay-list-refinement.css"
 
 // The Workflows and Hooks chapters: one library, one editor, every view and layer on its own URL.
 export function RelayChapter(props: ChapterPageProps & { kind: RelayKind }) {

@@ -72,9 +72,13 @@ test("A01–A13/A83–A88/A152–A160/A216/A218/A345–A348 only manual POST rea
     app.button(manual).click()
     const read = await app.call(0, "POST", readPath)
     expect(app.button(manual).disabled).toBe(true)
+    const progress = app.panel().querySelector('[aria-live="polite"]')!
+    expect(text(progress)).toBe("Reading Docker containers…")
+    expect(progress.closest('[aria-busy="true"]')).toBeNull()
     expect(app.calls).toHaveLength(1)
     read.respond(complete("1", [alpha, beta, gamma]))
     await until("manual reading rows", () => rows(app.panel()).length === 3)
+    expect(text(app.panel())).not.toContain("Reading Docker containers…")
 
     const panel = app.panel()
     expect(headings(panel)).toEqual(["Container", "Owner", "Logical", "Unique", "Use check", "Age", "Reading"])
@@ -336,6 +340,87 @@ test("A83–A88/A153/A161/A216 Portuguese still displays the literal unique obse
     expect(cells(rows(app.panel())[0]!).slice(1, 5)).toEqual(["", "não lido", "não colapsei", "não provado"])
     expect(app.tabs().map(text)).toEqual(labels)
     expect(app.calls).toHaveLength(1)
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Docker displays inventory before sizes and polls only the cache until sizing settles", async () => {
+  const app = await mount()
+  try {
+    await app.select("Docker")
+    app.button(manual).click()
+    const fullID = "a".repeat(64)
+    const initial = complete("1", [row(fullID, alpha.name!)])
+    ;(await app.call(0, "POST", readPath)).respond({
+      ...initial,
+      source: "docker container ls --all --no-trunc --format json",
+      inventory: { ...initial.inventory!, sizeState: "pending" },
+    })
+    await until("inventory before sizing", () => text(app.panel()).includes(alpha.name!))
+    expect(text(app.panel())).toContain(fullID)
+    expect(text(app.panel())).toContain("Reading container sizes…")
+    expect(text(app.panel())).not.toContain(rawSize)
+    expect(app.button(manual).disabled).toBe(true)
+    const poll = await app.call(1, "GET", cachePath)
+    poll.respond({
+      ...initial,
+      snapshotRevision: "2",
+      source: "docker container ls --all --no-trunc --format json",
+      inventory: { ...initial.inventory!, sizeState: "complete", containers: [row(fullID, alpha.name!, rawSize)] },
+    })
+    await until("sizes settled", () => text(app.panel()).includes(rawSize))
+    expect(text(app.panel())).not.toContain("Reading container sizes…")
+    expect(app.button(manual).disabled).toBe(false)
+    await Bun.sleep(1_100)
+    expect(app.calls).toHaveLength(2)
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Docker retains inventory when sizes are unavailable and stops polling", async () => {
+  const app = await mount()
+  try {
+    await app.select("Docker")
+    app.button(manual).click()
+    const initial = complete("1", [row(alpha.containerID, alpha.name!)])
+    ;(await app.call(0, "POST", readPath)).respond({
+      ...initial,
+      inventory: { ...initial.inventory!, sizeState: "pending" },
+    })
+    const poll = await app.call(1, "GET", cachePath)
+    poll.respond({ ...initial, snapshotRevision: "2", inventory: { ...initial.inventory!, sizeState: "unavailable" } })
+    await until("size unavailable", () => text(app.panel()).includes("Container sizes are unavailable."))
+    expect(text(app.panel())).toContain(alpha.containerID)
+    expect(app.button(manual).disabled).toBe(false)
+    await Bun.sleep(1_100)
+    expect(app.calls).toHaveLength(2)
+  } finally {
+    app.dispose()
+  }
+})
+
+test("Docker stops pending size polling after a request error and on dispose", async () => {
+  const app = await mount()
+  try {
+    await app.select("Docker")
+    app.button(manual).click()
+    const initial = complete("1", [row(alpha.containerID, alpha.name!)])
+    ;(await app.call(0, "POST", readPath)).respond({
+      ...initial,
+      inventory: { ...initial.inventory!, sizeState: "pending" },
+    })
+    ;(await app.call(1, "GET", cachePath)).respond({ message: "Unavailable" }, 503)
+    await until("poll error", () => app.panel().querySelector("[role='alert']") !== null)
+    await Bun.sleep(1_100)
+    expect(app.calls).toHaveLength(2)
+    app.button("Refresh").click()
+    const retry = await app.call(2, "GET", cachePath)
+    await app.select("Quarantine")
+    expect(retry.request.signal.aborted).toBe(true)
+    await Bun.sleep(1_100)
+    expect(app.calls).toHaveLength(3)
   } finally {
     app.dispose()
   }

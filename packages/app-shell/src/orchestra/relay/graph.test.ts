@@ -549,9 +549,39 @@ describe("edits", () => {
     const flow = layoutWorkflow(workflow())
     const at = (id: string) => flow.nodes.find((item) => item.id === id)
     expect([at("start")?.x, at("start")?.y]).toEqual([96, 132])
-    expect([at("a")?.x, at("g")?.x, at("a")?.y]).toEqual([240, 376, 132])
+    expect([at("a")?.x, at("g")?.x, at("a")?.y]).toEqual([240, 408, 132])
     // The unphased step after the phase starts the second column of the first row.
-    expect([at("b")?.x, at("b")?.y]).toEqual([200 + 272 + 32 + 40, 132])
+    expect([at("b")?.x, at("b")?.y]).toEqual([240 + 336 - 24, 132])
+  })
+
+  test("Context is positioned above its receiver without changing its sequence or phase", () => {
+    const base = workflow()
+    const context = { id: "context", name: "Context", type: "relay.inject", x: 0, y: 0, parameters: { text: "Brief" } }
+    const source = insertNode(base, context, { id: "start", port: 0 })
+    const flow = layoutWorkflow(source)
+    const at = (id: string) => flow.nodes.find((item) => item.id === id)!
+    expect(at("context").x).toBe(at("a").x)
+    expect(at("a").y - at("context").y).toBe(116)
+    expect(at("start").y).toBe(at("a").y)
+    expect(chain(flow).map((item) => item.id)).toEqual(["start", "context", "a", "g", "b"])
+    expect(flow.edges).toEqual(source.edges)
+    expect(flow.phases).toEqual(source.phases)
+    expect(new Set(flow.nodes.map((item) => `${item.x},${item.y}`)).size).toBe(flow.nodes.length)
+  })
+
+  test("several Context nodes share a clear row above the receiving step", () => {
+    const context = (id: string) => ({ id, name: id, type: "relay.inject", x: 0, y: 0, parameters: { text: id } })
+    const first = insertNode(workflow(), context("one"), { id: "start", port: 0 })
+    const source = insertNode(first, context("two"), { id: "one", port: 0 })
+    const flow = layoutWorkflow(source)
+    const at = (id: string) => flow.nodes.find((item) => item.id === id)!
+    expect(at("one").y).toBe(at("two").y)
+    expect(at("two").x - at("one").x).toBe(168)
+    expect(at("two").x).toBe(at("a").x)
+    expect(at("a").y - at("two").y).toBe(116)
+    expect(at("g").x - at("a").x).toBe(168)
+    expect(chain(flow).map((item) => item.id)).toEqual(["start", "one", "two", "a", "g", "b"])
+    expect(flow.edges).toEqual(source.edges)
   })
 
   test("steps outside the sequence go to a row of their own below the tidied ones", () => {
@@ -559,7 +589,7 @@ describe("edits", () => {
     const loose = (id: string) => ({ id, name: id, type: "relay.execute", x: 300, y: 132, parameters: {} })
     const flow = layoutWorkflow({ ...base, nodes: [...base.nodes, loose("x"), loose("y")] })
     const at = (id: string) => flow.nodes.find((item) => item.id === id)
-    expect([at("x")?.x, at("x")?.y, at("y")?.x, at("y")?.y]).toEqual([240, 372, 376, 372])
+    expect([at("x")?.x, at("x")?.y, at("y")?.x, at("y")?.y]).toEqual([240, 372, 408, 372])
     // No two steps share a spot.
     expect(new Set(flow.nodes.map((item) => `${item.x},${item.y}`)).size).toBe(flow.nodes.length)
   })

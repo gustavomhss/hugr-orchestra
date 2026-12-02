@@ -1,45 +1,70 @@
 /* Relay canvas: the same coordinate plane in both writing directions. Geometry supplies the tile and label sizes. */
 .wf-canvas {
-  --wf-glyph-size: 40px;
-  --wf-trigger-radius: 36px;
-  --wf-label-gap: 12px;
+  --wf-glyph-size: 44px;
+  --wf-trigger-radius: 40px;
+  --wf-label-gap: 14px;
   --wf-name-line-height: 20px;
   --wf-sub-line-height: 18px;
-  --wf-port-size: 12px;
-  --wf-input-width: 10px;
-  --wf-input-height: 16px;
-  --wf-port-border: 1.5px;
-  --wf-port-halo: 0 0 0 2px var(--cv-field);
+  --wf-port-size: 14px;
+  --wf-input-width: 12px;
+  --wf-input-height: 18px;
+  --wf-port-border: 2px;
+  --wf-port-halo: 0 0 0 2px var(--cv-field), inset 0 1px 0 var(--cv-node-shine);
   --wf-port-label-offset: 14px;
   --wf-port-label-rise: 24px;
-  --wf-wire-width: 2.1px;
-  --wf-wire-active-width: 2.5px;
+  --wf-wire-width: 3px;
+  --wf-wire-active-width: 3.5px;
   --wf-wire-hit-width: 20px;
   --wf-group-header-height: 44px;
-  --wf-group-divider: color-mix(in srgb, var(--cv-group-line) 60%, transparent);
   --wf-phase-tools-top: 48px;
   --wf-tool-size: 28px;
   --wf-toolbar-offset: -40px;
   --wf-validation-size: 21px;
   --wf-validation-inset: 7px;
-  --wf-validation-fill: color-mix(in srgb, var(--mx-warm) 8%, transparent);
-  --wf-dot-radius: 0.6px;
-  --wf-dot-edge: 0.8px;
+  --wf-dot-radius: 1px;
+  --wf-dot-edge: 1.3px;
+  --wf-grid-size: 22px;
   --wf-control-size: 32px;
   --wf-add-size: 40px;
-  --wf-pulse-duration: 1.6s;
+  --wf-pulse-duration: 2.4s;
+  --wf-bevel-inset: 3px;
+  --wf-glyph-hover-y: -1px;
+  --wf-glyph-press-y: 1px;
+  --wf-glyph-shadow: 0 1px 1px var(--cv-node-contact);
+  --wf-glyph-hover-shadow: 0 2px 1px var(--cv-node-contact);
+  --wf-tile-shadow:
+    inset 0 1px 0 var(--cv-node-shine), inset 0 -2px 1px var(--cv-node-inset),
+    0 3px 0 -1px var(--cv-node-base), 0 4px 4px -1px var(--cv-node-contact),
+    0 12px 18px -8px var(--cv-node-shadow);
+  --wf-hover-shadow:
+    inset 0 1px 0 var(--cv-node-shine), inset 0 -2px 1px var(--cv-node-inset),
+    0 3px 0 -1px var(--cv-node-base), 0 5px 6px -2px var(--cv-node-contact),
+    0 16px 22px -9px var(--cv-node-shadow);
+  --wf-selected-shadow: var(--wf-hover-shadow);
+  --wf-drag-shadow:
+    inset 0 1px 0 var(--cv-node-shine), inset 0 -2px 1px var(--cv-node-inset),
+    0 3px 0 -1px var(--cv-node-base), 0 8px 8px -3px var(--cv-node-contact),
+    0 20px 28px -10px var(--cv-node-shadow);
   position: relative;
   min-block-size: 0;
   flex: 1;
   overflow: hidden;
   background-color: var(--cv-field);
   background-image: radial-gradient(circle, var(--cv-dot) var(--wf-dot-radius), transparent var(--wf-dot-edge));
-  background-size: 20px 20px;
+  background-size: var(--wf-grid-size) var(--wf-grid-size);
   cursor: default;
   outline: 0;
   touch-action: none;
   user-select: none;
   container: relay-canvas / inline-size;
+}
+.wf-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 10%, var(--cv-node-shine), transparent 72%);
+  opacity: 0.3;
+  pointer-events: none;
 }
 .wf-canvas.panning {
   cursor: grabbing;
@@ -150,9 +175,8 @@
   gap: 8px;
   block-size: var(--wf-group-header-height);
   padding: 0 12px;
-  border-block-end: 1px solid var(--wf-group-divider);
   border-radius: var(--orchestra-radius-lg) var(--orchestra-radius-lg) 0 0;
-  background: var(--cv-group-head);
+  background: transparent;
   color: var(--cv-label);
   font-size: var(--orchestra-font-size-sm);
   cursor: grab;
@@ -166,9 +190,11 @@
   unicode-bidi: plaintext;
   white-space: nowrap;
 }
-.wf-group-head small {
+.wf-phase-count {
   flex: none;
-  margin-inline-start: auto;
+  max-inline-size: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--mx-dim);
   font: var(--orchestra-font-size-xs) var(--mx-sans);
   white-space: nowrap;
@@ -176,6 +202,7 @@
 .wf-phase-protocol {
   display: grid;
   flex: none;
+  margin-inline-start: auto;
   inline-size: var(--wf-tool-size);
   block-size: var(--wf-tool-size);
   place-items: center;
@@ -201,6 +228,7 @@
 .wf-group-name {
   min-inline-size: 0;
   inline-size: 120px;
+  flex-shrink: 1;
   padding: 2px 6px;
   border: 1px solid var(--mx-blue);
   border-radius: var(--orchestra-radius-sm);
@@ -222,14 +250,9 @@
   transition: opacity var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 .wf-group:hover .wf-group-tools,
-.wf-group-tools:focus-within {
+.wf-group:focus-within .wf-group-tools {
   opacity: 1;
   pointer-events: auto;
-}
-@container (max-width: 280px) {
-  .wf-group-head small {
-    display: none;
-  }
 }
 .wf-group-tools button {
   display: grid;
@@ -272,12 +295,21 @@
   padding: 0;
   border: 1px solid var(--cv-node-line);
   border-radius: var(--orchestra-radius-xl);
-  background: linear-gradient(160deg, var(--cv-node-top), var(--cv-node-bottom));
+  background: linear-gradient(145deg, var(--cv-node-top), var(--cv-node-mid) 52%, var(--cv-node-bottom));
   box-shadow: var(--wf-tile-shadow);
   cursor: grab;
   transition:
-    border-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
-    box-shadow var(--orchestra-duration-fast) var(--orchestra-ease-out);
+    border-color var(--orchestra-duration-base) var(--orchestra-ease-out),
+    box-shadow var(--orchestra-duration-base) var(--orchestra-ease-out);
+}
+.wf-tile::before {
+  content: "";
+  position: absolute;
+  inset: var(--wf-bevel-inset);
+  border-block-start: 1px solid color-mix(in srgb, var(--cv-node-shine) 50%, transparent);
+  border-block-end: 1px solid color-mix(in srgb, var(--cv-node-inset) 50%, transparent);
+  border-radius: calc(var(--orchestra-radius-xl) - var(--wf-bevel-inset));
+  pointer-events: none;
 }
 .wf-node:hover .wf-tile {
   border-color: var(--cv-node-hover);
@@ -288,11 +320,13 @@
 }
 .wf-tile:focus-visible {
   outline: 2px solid var(--mx-blue);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 .wf-node.sel .wf-tile {
-  border-color: var(--mx-blue);
+  border-color: var(--cv-node-hover);
   box-shadow: var(--wf-selected-shadow);
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 3px;
 }
 .wf-node.dragging .wf-tile {
   cursor: grabbing;
@@ -300,12 +334,14 @@
 }
 .wf-node.round .wf-tile {
   border-radius: var(--wf-trigger-radius) var(--orchestra-radius-xl) var(--orchestra-radius-xl) var(--wf-trigger-radius);
-  color: var(--mx-strong);
+}
+.wf-node.round .wf-tile::before {
+  border-top-left-radius: calc(var(--wf-trigger-radius) - var(--wf-bevel-inset));
+  border-bottom-left-radius: calc(var(--wf-trigger-radius) - var(--wf-bevel-inset));
 }
 .wf-node.dim {
   opacity: 0.4;
 }
-.wf-tile svg,
 .wf-pick-tile svg {
   fill: none;
   stroke: currentColor;
@@ -313,28 +349,53 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.wf-tile svg {
+/* Only the glyph responds to hover and press. The tile, ports and paths share fixed geometry. */
+.wf-node-glyph {
+  display: block;
   inline-size: var(--wf-glyph-size);
   block-size: var(--wf-glyph-size);
+  fill: currentColor;
+  stroke: none;
+  filter: drop-shadow(var(--wf-glyph-shadow));
+  pointer-events: none;
+  transition:
+    transform var(--orchestra-duration-base) var(--orchestra-ease-out),
+    filter var(--orchestra-duration-base) var(--orchestra-ease-out);
 }
-.k-execute,
+@media (hover: hover) {
+  .wf-node:not(.dragging):hover .wf-node-glyph {
+    transform: translateY(var(--wf-glyph-hover-y));
+    filter: drop-shadow(var(--wf-glyph-hover-shadow));
+  }
+}
+.wf-tile:focus-visible .wf-node-glyph {
+  transform: translateY(var(--wf-glyph-hover-y));
+}
+.wf-node:not(.dragging) .wf-tile:active .wf-node-glyph {
+  transform: translateY(var(--wf-glyph-press-y));
+  filter: drop-shadow(var(--wf-glyph-shadow));
+}
+.wf-node.dragging .wf-node-glyph {
+  transform: none;
+}
+.k-start,
 .k-inject,
-.k-condition,
+.k-allow,
 .k-remind,
 .k-record {
-  color: var(--kind-step);
+  color: var(--cv-icon-blue);
+}
+.k-execute,
+.k-review,
+.k-condition {
+  color: var(--cv-icon-violet);
 }
 .k-gate,
-.k-allow,
-.k-verify {
-  color: var(--kind-gate);
-}
-.k-review,
-.k-start,
+.k-verify,
 .k-human,
 .k-ask,
 .k-repair {
-  color: var(--kind-warm);
+  color: var(--cv-icon-amber);
 }
 .k-block {
   color: var(--mx-bad);
@@ -384,6 +445,10 @@
 .wf-node.sel .wf-label {
   color: var(--mx-strong);
 }
+.wf-node[data-output-side="bottom"] .wf-label {
+  top: auto;
+  bottom: calc(100% + var(--wf-label-gap));
+}
 .wf-port {
   position: absolute;
   box-sizing: border-box;
@@ -391,7 +456,7 @@
   block-size: var(--wf-port-size);
   border: var(--wf-port-border) solid var(--cv-node-line);
   border-radius: var(--orchestra-radius-full);
-  background: var(--cv-node);
+  background: var(--cv-node-bottom);
   box-shadow: var(--wf-port-halo);
   transform: translateY(-50%);
   transition:
@@ -426,6 +491,21 @@
 .wf-port.out.p1 {
   top: calc(var(--wf-node-size) * 2 / 3);
 }
+/* Context remains an ordinary node in the stored graph. Its real edge can use the vertical sockets when the
+   canvas places it above the receiving step; the default sockets remain left and right. */
+.wf-node[data-input-side="top"] .wf-port.in {
+  left: 50%;
+  top: 0;
+  inline-size: var(--wf-input-height);
+  block-size: var(--wf-input-width);
+  transform: translate(-50%, -50%);
+}
+.wf-node[data-output-side="bottom"] .wf-port.out {
+  left: 50%;
+  right: auto;
+  top: 100%;
+  transform: translate(-50%, -50%);
+}
 .wf-validation-badge {
   position: absolute;
   right: var(--wf-validation-inset);
@@ -435,7 +515,8 @@
   block-size: var(--wf-validation-size);
   place-items: center;
   border-radius: var(--orchestra-radius-xs);
-  background: var(--wf-validation-fill);
+  border: 1px solid color-mix(in srgb, var(--mx-warm) 32%, transparent);
+  background: var(--cv-node-bottom);
   color: var(--mx-warm);
   pointer-events: none;
 }
@@ -476,7 +557,16 @@
 }
 .wf-state-badge.run {
   background: var(--mx-blue);
-  animation: wf-pulse var(--wf-pulse-duration) ease-in-out infinite;
+  animation: wf-node-running var(--wf-pulse-duration) ease-in-out infinite;
+}
+@keyframes wf-node-running {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
 }
 .wf-node-tools {
   position: absolute;
@@ -515,6 +605,20 @@
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
+}
+/* A vertical Context link needs the label above the tile and the tools beside it, clear of the real wire. */
+.wf-node[data-output-side="bottom"] .wf-node-tools {
+  left: calc(100% + var(--wf-label-gap));
+  top: 50%;
+  flex-direction: column;
+  transform: translateY(-50%);
+}
+.wf-node[data-output-side="bottom"] .wf-node-tools::before {
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--wf-label-gap));
+  inset-inline-end: auto;
+  inline-size: var(--wf-label-gap);
+  block-size: auto;
 }
 .wf-node-tools button {
   display: grid;
@@ -794,5 +898,17 @@
   .wf-canvas {
     --wf-control-size: 44px;
     --wf-add-size: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-canvas *,
+  .wf-canvas *::before,
+  .wf-canvas *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wf-canvas .wf-node-glyph {
+    transform: none !important;
   }
 }

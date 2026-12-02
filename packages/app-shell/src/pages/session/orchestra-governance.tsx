@@ -1,8 +1,7 @@
 import { useNavigate } from "@solidjs/router"
 import { Icon } from "@orchestra/ui/icon"
-import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
-import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@orchestra/ui/v2/dialog-v2"
-import { createEffect, createMemo, createUniqueId, For, Match, onCleanup, Show, Switch } from "solid-js"
+import { Popover } from "@orchestra/ui/popover"
+import { createEffect, createMemo, createUniqueId, For, Match, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useSync } from "@/context/sync"
@@ -18,39 +17,41 @@ import { maestroCapability, readDelegations, readGovernance, sessionWorking } fr
 import "./orchestra-governance.css"
 
 const views = [
-  { id: "work", label: "orchestra.governance.view.work", icon: "branch" },
-  { id: "plan", label: "orchestra.governance.view.plan", icon: "brain" },
-  { id: "reviews", label: "orchestra.governance.view.reviews", icon: "shield" },
-  { id: "history", label: "orchestra.governance.section.approval", icon: "archive" },
+  { id: "work", label: "orchestra.governance.view.work", compact: "orchestra.governance.view.work" },
+  { id: "plan", label: "orchestra.governance.view.plan", compact: "orchestra.governance.view.plan.compact" },
+  { id: "reviews", label: "orchestra.governance.view.reviews", compact: "orchestra.governance.view.reviews" },
+  {
+    id: "history",
+    label: "orchestra.governance.section.approval",
+    compact: "orchestra.governance.view.history.compact",
+  },
 ] as const
 
 type GovernanceView = (typeof views)[number]["id"]
 
 // This reader follows one conversation. Selecting a retained record never authorizes or changes work.
-export function DialogOrchestraGovernance(props: {
+export function OrchestraGovernanceWorkspace(props: {
   sessionID: string
   current: () => boolean
   dispose: () => void
   onShowMessage: (turnID: string) => void
+  loadError: unknown
+  retrying: boolean
+  onRetry: () => void
 }) {
   const sync = useSync()()
   const language = useLanguage()
   const serverSDK = useServerSDK()
   const navigate = useNavigate()
   const id = createUniqueId()
-  const [state, setState] = createStore({ view: "work" as GovernanceView, loadError: false })
+  const [state, setState] = createStore({
+    view: "work" as GovernanceView,
+    visited: { work: true, plan: false, reviews: false, history: false },
+    loadError: false,
+  })
   createEffect(() => {
     if (!props.current()) props.dispose()
   })
-  const origin = document.activeElement
-  onCleanup(() =>
-    requestAnimationFrame(() => {
-      if (!props.current()) return
-      if (!(origin instanceof HTMLElement) || !origin.isConnected) return
-      if (document.activeElement && document.activeElement !== document.body) return
-      origin.focus({ preventScroll: true })
-    }),
-  )
   // Streaming prose and unrelated tools do not remount the selected result or its disclosures.
   const records = createMemo(
     () => {
@@ -75,6 +76,7 @@ export function DialogOrchestraGovernance(props: {
         message: sync.data.message,
         part: sync.data.part,
         status: sync.data.session_status,
+        statusReady: sync.data.load.session_status === "ready",
         permission: sync.data.permission,
         question: sync.data.question,
         agents: sync.data.agent,
@@ -108,12 +110,6 @@ export function DialogOrchestraGovernance(props: {
         .toReversed(),
     ]
   }
-  const counts = () => ({
-    work: tasks().length,
-    plan: plan().length,
-    reviews: records().governance.evidence.length,
-    history: records().governance.trail.length,
-  })
   const loadEarlier = () => {
     setState("loadError", false)
     void sync.session.history.loadMore(props.sessionID).catch((error) => {
@@ -123,178 +119,220 @@ export function DialogOrchestraGovernance(props: {
   }
 
   return (
-    <Dialog fit containerClass="orchestra-governance-dialog">
-      <DialogHeader>
-        <div class="orchestra-governance-identity">
-          <img class="orchestra-governance-portrait" src={avatarUrl("lib:seat-maestro")} alt="" />
-          <DialogTitleGroup
-            title={language.t("orchestra.governance.title")}
-            description={<bdi>{session()?.title ?? language.t("orchestra.governance.session.untitled")}</bdi>}
-          />
-        </div>
-      </DialogHeader>
-      <div
-        class="orchestra-governance-tabs"
-        role="tablist"
-        aria-label={language.t("orchestra.governance.views")}
-        onKeyDown={tabKeydown}
-      >
-        <For each={views}>
-          {(view) => (
-            <button
-              type="button"
-              role="tab"
-              id={`${id}-${view.id}-tab`}
-              aria-selected={state.view === view.id}
-              aria-controls={`${id}-${view.id}-panel`}
-              tabIndex={state.view === view.id ? 0 : -1}
-              onClick={() => setState("view", view.id)}
-            >
-              <Icon name={view.icon} size="small" />
-              <span>{language.t(view.label)}</span>
-              <Show when={loaded() && counts()[view.id] > 0}>
-                <span class="orchestra-governance-tab-count" aria-hidden="true">
-                  {counts()[view.id]}
-                </span>
-              </Show>
-            </button>
-          )}
-        </For>
-      </div>
-      <DialogBody class="orchestra-governance-body">
-        <Show when={waiting()}>
-          <div class="orchestra-governance-notice" data-tone="warning" role="status">
-            <Icon name="warning" />
-            <div>
-              <strong>{language.t("orchestra.governance.waiting.title")}</strong>
-              <p>{language.t("orchestra.governance.waiting.body")}</p>
-            </div>
-            <ButtonV2 size="small" variant="neutral" onClick={props.dispose}>
-              <bdi>{language.t("orchestra.governance.waiting.action")}</bdi>
-            </ButtonV2>
-          </div>
-        </Show>
-        <Show when={partial()}>
-          <div class="orchestra-governance-notice" data-tone="partial">
-            <div>
-              <p>{language.t("orchestra.governance.partial")}</p>
-              <Show when={state.loadError}>
-                <p role="alert">{language.t("orchestra.governance.loadEarlier.failed")}</p>
-              </Show>
-            </div>
-            <ButtonV2 size="small" variant="ghost" disabled={loadingEarlier()} onClick={loadEarlier}>
-              <bdi>
-                {language.t(
-                  loadingEarlier() ? "orchestra.governance.loadingEarlier" : "orchestra.governance.loadEarlier",
-                )}
-              </bdi>
-            </ButtonV2>
-          </div>
-        </Show>
-        <For each={views}>
-          {(view) => (
-            <div
-              class="maestro-view"
-              id={`${id}-${view.id}-panel`}
-              role="tabpanel"
-              aria-labelledby={`${id}-${view.id}-tab`}
-              tabIndex={0}
-              hidden={state.view !== view.id}
-            >
-              <Show when={state.view === view.id}>
-                <Show
-                  when={loaded()}
-                  fallback={
-                    <div class="orchestra-governance-empty" role="status" aria-busy="true">
-                      <p>{language.t("orchestra.governance.loading")}</p>
-                    </div>
+    <section
+      class="mx-page orchestra-governance-workspace"
+      id={`${id}-workspace`}
+      data-component="maestro-workspace"
+      role="region"
+      aria-label={language.t("orchestra.governance.title")}
+    >
+      <div class="maestro-workspace-inner">
+        <header class="maestro-workspace-heading">
+          <div class="orchestra-governance-identity">
+            <img class="orchestra-governance-portrait" src={avatarUrl("lib:seat-maestro")} alt="" />
+            <div class="maestro-workspace-title">
+              <div class="maestro-workspace-context">
+                <span>{language.t("orchestra.governance.title")}</span>
+                <Popover
+                  triggerAs="button"
+                  triggerProps={{ type: "button", class: "maestro-session-trigger" }}
+                  trigger={
+                    <>
+                      {language.t("orchestra.governance.session.details")}
+                      <Icon name="chevron-down" size="small" />
+                    </>
                   }
+                  title={language.t("orchestra.governance.session.details")}
+                  placement="bottom-start"
+                  portal={false}
+                  gutter={10}
+                  class="maestro-session-popover"
                 >
-                  <Switch>
-                    <Match when={state.view === "work"}>
-                      <MaestroWork
-                        tasks={tasks()}
-                        records={records().work}
-                        partial={partial()}
-                        onShow={props.onShowMessage}
-                        onOpen={openTask}
-                        onChat={props.dispose}
-                      />
-                    </Match>
-                    <Match when={state.view === "plan"}>
-                      <GovernanceRecords records={plan()} empty={empty()} onShow={props.onShowMessage} />
-                    </Match>
-                    <Match when={state.view === "reviews"}>
-                      <GovernanceRecords
-                        records={records().governance.evidence}
-                        empty={empty()}
-                        onShow={props.onShowMessage}
-                      />
-                    </Match>
-                    <Match when={state.view === "history"}>
-                      <p class="maestro-history-note">{language.t("orchestra.governance.currentness")}</p>
-                      <GovernanceRecords
-                        records={records().governance.trail}
-                        empty={empty()}
-                        onShow={props.onShowMessage}
-                      />
-                    </Match>
-                  </Switch>
-                </Show>
-              </Show>
+                  <dl class="orchestra-governance-facts">
+                    <div>
+                      <dt>{language.t("orchestra.governance.session")}</dt>
+                      <dd>
+                        <code dir="ltr">{props.sessionID}</code>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>{language.t("orchestra.governance.project")}</dt>
+                      <dd>
+                        <code dir="ltr">{session()?.projectID ?? language.t("orchestra.governance.unknown")}</code>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>{language.t("orchestra.governance.directory")}</dt>
+                      <dd>
+                        <code dir="ltr">{session()?.directory ?? language.t("orchestra.governance.unknown")}</code>
+                      </dd>
+                    </div>
+                  </dl>
+                  <p
+                    class="orchestra-governance-note"
+                    data-slot={capability() === "unavailable" ? "maestro-unavailable" : undefined}
+                  >
+                    {language.t(
+                      capability() === "available"
+                        ? "orchestra.governance.agent.available"
+                        : capability() === "checking"
+                          ? "orchestra.governance.checking"
+                          : capability() === "unknown"
+                            ? "orchestra.governance.capabilityUnknown"
+                            : "orchestra.governance.unavailable.title",
+                    )}
+                  </p>
+                  <p class="orchestra-governance-note" data-slot="reader-unavailable">
+                    {language.t("orchestra.governance.reader.body")}
+                  </p>
+                  <p class="orchestra-governance-note">{language.t("orchestra.governance.approval.note")}</p>
+                </Popover>
+              </div>
+              <h1 data-slot="maestro-context">
+                <bdi>{session()?.title ?? language.t("orchestra.governance.session.untitled")}</bdi>
+              </h1>
             </div>
-          )}
-        </For>
-      </DialogBody>
-      <details class="orchestra-governance-session">
-        <summary tabIndex={0}>
-          <Icon name="server" size="small" />
-          {language.t("orchestra.governance.session.details")}
-          <Icon name="chevron-down" size="small" />
-        </summary>
-        <div class="maestro-session-details">
-          <dl class="orchestra-governance-facts">
-            <div>
-              <dt>{language.t("orchestra.governance.session")}</dt>
-              <dd>
-                <code dir="ltr" title={props.sessionID}>
-                  {props.sessionID}
-                </code>
-              </dd>
-            </div>
-            <div>
-              <dt>{language.t("orchestra.governance.project")}</dt>
-              <dd>
-                <code dir="ltr">{session()?.projectID ?? language.t("orchestra.governance.unknown")}</code>
-              </dd>
-            </div>
-            <div>
-              <dt>{language.t("orchestra.governance.directory")}</dt>
-              <dd>
-                <code dir="ltr">{session()?.directory ?? language.t("orchestra.governance.unknown")}</code>
-              </dd>
-            </div>
-          </dl>
-          <p
-            class="orchestra-governance-note"
-            data-slot={capability() === "unavailable" ? "maestro-unavailable" : undefined}
+          </div>
+          <button
+            type="button"
+            class="mx-btn primary maestro-workspace-chat"
+            aria-label={language.t("orchestra.governance.workspace.chat")}
+            title={language.t("orchestra.governance.workspace.chat")}
+            onClick={props.dispose}
           >
-            {language.t(
-              capability() === "available"
-                ? "orchestra.governance.agent.available"
-                : capability() === "checking"
-                  ? "orchestra.governance.checking"
-                  : capability() === "unknown"
-                    ? "orchestra.governance.capabilityUnknown"
-                    : "orchestra.governance.unavailable.title",
-            )}
-          </p>
-          <p class="orchestra-governance-note" data-slot="reader-unavailable">
-            {language.t("orchestra.governance.reader.body")}
-          </p>
-          <p class="orchestra-governance-note">{language.t("orchestra.governance.approval.note")}</p>
+            <span>{language.t("orchestra.governance.workspace.chat")}</span>
+            <Icon name="arrow-right" size="small" />
+          </button>
+        </header>
+        <div class="maestro-workspace-panel">
+          <div
+            class="orchestra-governance-tabs"
+            role="tablist"
+            aria-label={language.t("orchestra.governance.views")}
+            onKeyDown={tabKeydown}
+          >
+            <For each={views}>
+              {(view) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`${id}-${view.id}-tab`}
+                  aria-selected={state.view === view.id}
+                  aria-controls={`${id}-${view.id}-panel`}
+                  tabIndex={state.view === view.id ? 0 : -1}
+                  onClick={() => {
+                    setState("visited", view.id, true)
+                    setState("view", view.id)
+                  }}
+                >
+                  <span class="maestro-tab-full">{language.t(view.label)}</span>
+                  <span class="maestro-tab-compact">{language.t(view.compact)}</span>
+                </button>
+              )}
+            </For>
+          </div>
+          <div class="orchestra-governance-body">
+            <Show when={props.loadError}>
+              <div class="orchestra-governance-notice" data-tone="warning" role="alert">
+                <Icon name="warning" />
+                <div>
+                  <strong>{language.t("orchestra.chat.loadFailed.title")}</strong>
+                  <p>{language.t("orchestra.chat.loadFailed.description")}</p>
+                </div>
+                <button type="button" class="mx-btn" disabled={props.retrying} onClick={props.onRetry}>
+                  {language.t("orchestra.chat.loadFailed.retry")}
+                </button>
+              </div>
+            </Show>
+            <Show when={waiting()}>
+              <div class="orchestra-governance-notice" data-tone="warning" role="status">
+                <Icon name="warning" />
+                <div>
+                  <strong>{language.t("orchestra.governance.waiting.title")}</strong>
+                  <p>{language.t("orchestra.governance.waiting.body")}</p>
+                </div>
+                <button type="button" class="mx-btn" onClick={props.dispose}>
+                  <bdi>{language.t("orchestra.governance.waiting.action")}</bdi>
+                </button>
+              </div>
+            </Show>
+            <Show when={partial()}>
+              <div class="orchestra-governance-notice" data-tone="partial">
+                <div>
+                  <p>{language.t("orchestra.governance.partial")}</p>
+                  <Show when={state.loadError}>
+                    <p role="alert">{language.t("orchestra.governance.loadEarlier.failed")}</p>
+                  </Show>
+                </div>
+                <button type="button" class="mx-btn" disabled={loadingEarlier()} onClick={loadEarlier}>
+                  <bdi>
+                    {language.t(
+                      loadingEarlier() ? "orchestra.governance.loadingEarlier" : "orchestra.governance.loadEarlier",
+                    )}
+                  </bdi>
+                </button>
+              </div>
+            </Show>
+            <For each={views}>
+              {(view) => (
+                <div
+                  class="maestro-view"
+                  id={`${id}-${view.id}-panel`}
+                  role="tabpanel"
+                  aria-labelledby={`${id}-${view.id}-tab`}
+                  tabIndex={0}
+                  hidden={state.view !== view.id}
+                >
+                  <Show when={state.visited[view.id]}>
+                    <Show
+                      when={loaded()}
+                      fallback={
+                        <Show when={!props.loadError}>
+                          <div class="mx-empty orchestra-governance-empty" role="status" aria-busy="true">
+                            <p>{language.t("orchestra.governance.loading")}</p>
+                          </div>
+                        </Show>
+                      }
+                    >
+                      <Switch>
+                        <Match when={view.id === "work"}>
+                          <MaestroWork
+                            tasks={tasks()}
+                            records={records().work}
+                            agents={sync.data.agent}
+                            partial={partial()}
+                            onShow={props.onShowMessage}
+                            onOpen={openTask}
+                            onChat={props.dispose}
+                          />
+                        </Match>
+                        <Match when={view.id === "plan"}>
+                          <GovernanceRecords records={plan()} empty={empty()} onShow={props.onShowMessage} />
+                        </Match>
+                        <Match when={view.id === "reviews"}>
+                          <GovernanceRecords
+                            records={records().governance.evidence}
+                            empty={empty()}
+                            onShow={props.onShowMessage}
+                          />
+                        </Match>
+                        <Match when={view.id === "history"}>
+                          <p class="maestro-history-note">{language.t("orchestra.governance.currentness")}</p>
+                          <GovernanceRecords
+                            records={records().governance.trail}
+                            empty={empty()}
+                            onShow={props.onShowMessage}
+                          />
+                        </Match>
+                      </Switch>
+                    </Show>
+                  </Show>
+                </div>
+              )}
+            </For>
+          </div>
         </div>
-      </details>
-    </Dialog>
+      </div>
+    </section>
   )
 }

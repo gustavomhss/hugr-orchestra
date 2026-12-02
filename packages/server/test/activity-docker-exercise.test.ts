@@ -31,7 +31,7 @@ test("Docker authenticated exercise probe uses the same daemon-free collector fi
     expect(Schema.decodeUnknownSync(ActivityMonitor.DockerSnapshot)(authed.body)).toMatchObject({
       snapshotRevision: "1",
       attempt: { state: "complete" },
-      inventory: { containers: [{ containerID: "exercise-container" }] },
+      inventory: { containers: [{ containerID: "exercise-container" }], sizeState: "pending" },
     })
   } finally {
     await app.dispose()

@@ -49,7 +49,7 @@ describe("document projection", () => {
   test("dragging snaps in document space and round-trips to the same visible position", () => {
     const start = toCanvas({ x: 240, y: 240 })
     const moved = snapCanvas({ x: start.x + 93, y: start.y + 43 })
-    expect(toDocument(moved)).toEqual({ x: 312, y: 264 })
+    expect(toDocument(moved)).toEqual({ x: 296, y: 264 })
     expect(toCanvas(toDocument(moved))).toEqual(moved)
   })
 
@@ -67,9 +67,9 @@ describe("document projection", () => {
 
 describe("ports and groups", () => {
   test("ports sit on the vertical centre, or at one third and two thirds for two outputs", () => {
-    expect(portY({ x: 0, y: 100 }, 0, 1)).toBe(148)
-    expect(portY({ x: 0, y: 100 }, 0, 2)).toBe(132)
-    expect(portY({ x: 0, y: 100 }, 1, 2)).toBe(164)
+    expect(portY({ x: 0, y: 100 }, 0, 1)).toBe(100 + NODE / 2)
+    expect(portY({ x: 0, y: 100 }, 0, 2)).toBe(100 + NODE / 3)
+    expect(portY({ x: 0, y: 100 }, 1, 2)).toBe(100 + (NODE * 2) / 3)
   })
 
   test("a phase box leaves room for its header above and the labels below", () => {
@@ -82,6 +82,13 @@ describe("ports and groups", () => {
     ).toEqual({ x: 196, y: 44, w: 136 + NODE + 88, h: NODE + 172 })
   })
 
+  test("a Context label above the tile clears the phase header and remains in Fit bounds", () => {
+    const nodes = [{ x: 240, y: 132 }, { x: 240, y: 364 }]
+    const group = groupRect(nodes, 132)!
+    expect(group.y + 44 + 8).toBeLessThanOrEqual(nodes[0].y - 75)
+    expect(contains(bounds(nodes, [group]), group)).toBe(true)
+  })
+
   test("snaps to the 8px grid", () => {
     expect([snap(3), snap(4), snap(-5), snap(130)]).toEqual([0, 8, -8, 128])
   })
@@ -91,8 +98,8 @@ describe("wires", () => {
   test("a forward wire is one S-curve from the output port to the input port", () => {
     const path = edgePath({ from: { x: 0, y: 0 }, to: { x: 200, y: 40 }, port: 0, outputs: 1 })
     expect(path.back).toBe(false)
-    expect(path.d).toBe(`M${NODE} 48 C148 48 148 88 200 88`)
-    expect([path.mx, path.my]).toEqual([(NODE + 200) / 2, 68])
+    expect(path.d).toBe(`M${NODE} 52 C152 52 152 92 200 92`)
+    expect([path.mx, path.my]).toEqual([(NODE + 200) / 2, 72])
   })
 
   test("a wire into the next row runs through the gap between the two phase boxes", () => {
@@ -108,11 +115,35 @@ describe("wires", () => {
     })
     expect(path.back).toBe(true)
     expect(path.my).toBe((fromGroup.y + fromGroup.h + toGroup.y) / 2)
-    expect(path.d.startsWith(`M${1100 + NODE} 180 L`)).toBe(true)
-    expect(path.d.endsWith("L240 660")).toBe(true)
+    expect(path.d.startsWith(`M${1100 + NODE} ${132 + NODE / 2} L`)).toBe(true)
+    expect(path.d.endsWith(`L240 ${612 + NODE / 2}`)).toBe(true)
     // The return route leaves right of the source box and enters left of the target box.
     expect(path.d).toContain(`${fromGroup.x + fromGroup.w + 12}`)
     expect(path.d).toContain(`${toGroup.x - 12}`)
+  })
+
+  test("midpoint arrows follow forward curves and keep their direction on a return route", () => {
+    const level = edgePath({ from: { x: 0, y: 0 }, to: { x: 320, y: 0 }, port: 0, outputs: 1 })
+    const lower = edgePath({ from: { x: 0, y: 0 }, to: { x: 320, y: 180 }, port: 0, outputs: 1 })
+    const upper = edgePath({ from: { x: 0, y: 180 }, to: { x: 320, y: 0 }, port: 0, outputs: 1 })
+    const back = edgePath({ from: { x: 320, y: 0 }, to: { x: 0, y: 320 }, port: 0, outputs: 1 })
+    expect(level.angle).toBe(0)
+    expect(lower.angle).toBeGreaterThan(0)
+    expect(lower.angle).toBeLessThan(90)
+    expect(upper.angle).toBe(-lower.angle)
+    expect(back.angle).toBe(180)
+  })
+
+  test("a Context above its receiver keeps a real vertical connection between the bottom and top ports", () => {
+    const path = edgePath({
+      from: { x: 200, y: 0 },
+      to: { x: 200, y: 240 },
+      port: 0,
+      outputs: 1,
+      vertical: true,
+    })
+    expect(path.d).toBe(`M252 ${NODE} C252 172 252 172 252 240`)
+    expect([path.mx, path.my, path.angle, path.back]).toEqual([252, 172, 90, false])
   })
 
   test("rounded corners never exceed half of either adjacent segment", () => {

@@ -59,7 +59,7 @@ export function ShellNavigationCommands() {
     layout.home.setSelection(target())
     navigate(`/orchestra/${chapter}${view}`)
   }
-  const openMaestro = createMaestroEntryController({ target, connection, home, openAgents: () => open("agents") })
+  const maestro = createMaestroEntryController({ target, connection, home })
   // The macOS menu sends these ids; the retired legacy layout was their only registrant.
   const showProject = (conn: ServerConnection.Any, worktree: string) => {
     const key = ServerConnection.key(conn)
@@ -126,7 +126,13 @@ export function ShellNavigationCommands() {
       id: "maestro.entry",
       title: language.t("orchestra.governance.title"),
       hidden: true,
-      onSelect: openMaestro,
+      onSelect: maestro.open,
+    },
+    {
+      id: "maestro.start",
+      title: language.t("orchestra.governance.entry.chat"),
+      hidden: true,
+      onSelect: maestro.start,
     },
     {
       id: "project.open",

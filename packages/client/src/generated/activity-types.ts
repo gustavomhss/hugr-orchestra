@@ -12,6 +12,10 @@ export type {
   ActivityReadExternalCacheOutput,
   ActivityDiskOutput,
   ActivityReadDiskInput,
-  ActivityReadDiskOutput,
 } from "./activity-types-part-1"
-export type { ActivitySnapshotOutput, ActivityInspectInput, ActivityInspectOutput } from "./activity-types-part-2"
+export type {
+  ActivityReadDiskOutput,
+  ActivitySnapshotOutput,
+  ActivityInspectInput,
+  ActivityInspectOutput,
+} from "./activity-types-part-2"

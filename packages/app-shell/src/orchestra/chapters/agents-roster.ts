@@ -3,6 +3,7 @@ import type { AgentFileAction, AgentFileInfo, AgentFileInput, AgentFilePermissio
 import { agentKey } from "@/context/agent-identity"
 import { modelUnavailable } from "@/components/subagent-model-rules"
 import { modelSupportsExecution } from "@/hooks/model-execution"
+import { permissionPatternMatches, permissionPatternsOverlap } from "./agents-permission-pattern"
 
 export function agentModels(providers: readonly Provider[], engine?: Agent["engine"]) {
   return providers.map((provider) => ({
@@ -149,15 +150,18 @@ export function agentDraft(
     steps: steps === undefined ? "" : String(steps),
     system: file?.system ?? agent?.prompt ?? "",
     permission: Object.fromEntries(
-      [...PERMISSION_TOOLS, ...servers.map(mcpPermission)].map((tool) => [tool, choiceOf(file?.permission?.[tool])]),
+      [...PERMISSION_TOOLS, ...servers.map(mcpPermission)].map((tool) => [
+        tool,
+        permissionChoice(file?.permission, tool, file?.path),
+      ]),
     ),
   }
 }
 
 /**
  * Builds the file payload. A value the file does not set and the user left at the resolved value stays out,
- * so saving never freezes a built-in default into the file. Rules keep the file's order (later entries win):
- * a changed tool is replaced in place, a new one goes last, and pattern maps or tools the draft does not list stay.
+ * so saving never freezes a built-in default into the file. Untouched rules keep their order; explicit changes
+ * go last so a later wildcard cannot silently undo the selected action. Pattern maps and unlisted tools stay.
  */
 export function agentFileInput(
   draft: AgentDraft,
@@ -174,12 +178,14 @@ export function agentFileInput(
   const permission = Object.fromEntries([
     ...Object.entries(current).flatMap(([tool, value]): [string, AgentFilePermission][] => {
       const choice = draft.permission[tool]
-      if (choice === undefined) return [[tool, value]]
-      if (choice === "inherit") return []
-      return [[tool, choice === "custom" ? value : choice]]
+      if (choice === undefined || choice === "custom") return [[tool, value]]
+      if (choice === "inherit" || choice !== permissionChoice(current, tool, file?.path)) return []
+      return [[tool, choice]]
     }),
     ...Object.entries(draft.permission).flatMap(([tool, choice]): [string, AgentFilePermission][] =>
-      Object.hasOwn(current, tool) || choice === "inherit" || choice === "custom" ? [] : [[tool, choice]],
+      choice === "inherit" || choice === "custom" || choice === permissionChoice(current, tool, file?.path)
+        ? []
+        : [[tool, choice]],
     ),
   ])
   return {
@@ -197,7 +203,7 @@ export function agentFileInput(
     ...(keep("steps", steps) ? { steps: Number(steps) } : {}),
     ...(keep("system", system) ? { system } : {}),
     permission: editablePermissions(agent) ? permission : current,
-    ...(file ? { revision: file.revision } : {}),
+    revision: file?.revision ?? "",
   }
 }
 
@@ -233,7 +239,12 @@ export function draftError(draft: AgentDraft, names: readonly string[], creating
  * What a tool falls back to without this agent's override. The server returns the merged ruleset with
  * the file's rules last, so drop the last copy of each override rule and read the remaining `*` rule.
  */
-export function inheritedAction(rules: Agent["permission"], tool: string, override: AgentFilePermission | undefined) {
+export function inheritedAction(
+  rules: Agent["permission"],
+  tool: string,
+  override: AgentFilePermission | undefined,
+  filePath?: string,
+) {
   const own = override === undefined ? [] : typeof override === "string" ? [["*", override]] : Object.entries(override)
   const remaining = own.reduce((list, [pattern, action]) => {
     const index = list.findLastIndex(
@@ -241,21 +252,24 @@ export function inheritedAction(rules: Agent["permission"], tool: string, overri
     )
     return index === -1 ? list : list.toSpliced(index, 1)
   }, rules)
-  return remaining.findLast((rule) => rule.pattern === "*" && wildcard(rule.permission, tool))?.action
+  return remaining.findLast(
+    (rule) => rule.pattern === "*" && permissionPatternMatches(rule.permission, tool, filePath),
+  )?.action
 }
 
-function choiceOf(value: AgentFilePermission | undefined): PermissionChoice {
+/** A scalar overridden by a later rule must not appear as an effective action in the editor. */
+export function permissionChoice(
+  permission: AgentFileInfo["permission"],
+  tool: string,
+  filePath?: string,
+): PermissionChoice {
+  const value = permission?.[tool]
   if (value === undefined) return "inherit"
-  if (typeof value === "string") return value
-  return "custom"
-}
-
-function wildcard(pattern: string, value: string) {
-  if (pattern === value || pattern === "*") return true
-  if (!pattern.includes("*")) return false
-  const source = pattern
-    .split("*")
-    .map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))
-    .join(".*")
-  return new RegExp(`^${source}$`).test(value)
+  if (typeof value !== "string") return "custom"
+  const entries = Object.entries(permission ?? {})
+  const later = entries.slice(entries.findIndex(([key]) => key === tool) + 1)
+  // MCP rows name a family: intersect the two pattern languages, not their literal spellings.
+  return later.some(([key, action]) => action !== value && permissionPatternsOverlap(key, tool, filePath))
+    ? "custom"
+    : value
 }

@@ -48,6 +48,8 @@ The editor first opens in **Canvas**, showing the real event, conditions, action
 
 Both views edit the same graph. A hook with other branches does not read as one rule; the list then says so and sends you to the canvas. Hooks remember their view independently from Workflows. **Editor** and **Activity** remain separate: publishing creates a version, while the installation switch determines whether the hook handles real events.
 
+Conditions in List show the same names as their canvas nodes. Cases are separated visually, with And inside a case and Or between cases. The canvas uses solid colored glyphs, neutral curves and midpoint arrows to keep the real branching structure readable.
+
 The canvas opens at a readable scale. For a large graph, it starts at the event; choose **Fit** to see the whole hook. Loading activity or installation details keeps your chosen zoom and position.
 
 ## Templates

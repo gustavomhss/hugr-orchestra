@@ -116,3 +116,11 @@ You talk to it during a live call. It answers fast and labels where each answer 
 - **Work goes through Maestro.** When you ask or agree, it sends Maestro a note, which Maestro reads as a teammate's note, never your approval; Maestro's prompt says to run nothing until you confirm. At the end, one call writes a summary card (decisions, commitments, open questions). You pick what to send on; the handoff adds items to Maestro's session without waking it.
 
 *Example:* a customer says "you promised the double-charge fix for this week". The seat answers "**Yes: you committed to Friday in the last call with them.**", labelled as recalled with that meeting's date. After the call you send the commitment to Maestro from the meeting card; Maestro receives it without being woken.
+
+## Project configuration and recovery
+
+The [Agents screen](agent-screen.md) manages project defaults for configurable agents. Creating an agent cannot
+replace an existing definition silently. A removed agent can be restored from its notice or by entering its name in
+**Create agent** and confirming **Restore**; restoration preserves its saved settings. Permission choices marked
+**overridden** have a later matching rule. Selecting a new action writes that override last, while untouched rules
+retain their order.

@@ -1,7 +1,8 @@
-import { For, Show } from "solid-js"
+import { createUniqueId, For, Show } from "solid-js"
 import { nodeGlyph, nodeTone } from "./catalog"
+import { CanvasGlyph } from "./canvas-glyph"
 import { type FlowNode, isEntry } from "./graph"
-import { Ic, NodeGlyph } from "./ui"
+import { Ic } from "./ui"
 
 export type NodeOverlay = {
   badge?: "good" | "bad" | "warm" | "run"
@@ -25,6 +26,8 @@ export function CanvasNode(props: {
   y: number
   // The labels of its output ports.
   outputs: string[]
+  inputSide?: "top"
+  outputSide?: "bottom"
   overlay?: NodeOverlay
   sub: string
   selected: boolean
@@ -43,6 +46,7 @@ export function CanvasNode(props: {
   onOpen: () => void
   onDelete: () => void
 }) {
+  const description = createUniqueId()
   const round = () => isEntry(props.node)
   return (
     <div
@@ -56,6 +60,10 @@ export function CanvasNode(props: {
         solo: props.solo,
       }}
       data-id={props.node.id}
+      data-kind={nodeTone(props.node)}
+      data-state={props.overlay?.badge}
+      data-input-side={props.inputSide}
+      data-output-side={props.outputSide}
       style={{ left: `${props.x}px`, top: `${props.y}px` }}
     >
       <div
@@ -64,6 +72,7 @@ export function CanvasNode(props: {
         tabindex="0"
         aria-label={props.issue ? props.issueLabel : props.node.name}
         aria-pressed={props.selected}
+        aria-describedby={description}
         title={props.issue ? props.issueLabel : props.node.name}
         // Keyboard focus selects the node, so Enter opens it and Space adds it to the selection or takes it out. A
         // mouse press keeps focus on the canvas.
@@ -77,7 +86,7 @@ export function CanvasNode(props: {
           props.onToggle()
         }}
       >
-        <NodeGlyph name={nodeGlyph(props.node)} />
+        <CanvasGlyph name={nodeGlyph(props.node)} />
       </div>
       <Show when={!round()}>
         <span class="wf-port in" />
@@ -114,7 +123,7 @@ export function CanvasNode(props: {
         <span class="wf-node-name" dir="auto" title={props.node.name}>
           {props.node.name}
         </span>
-        <small class={props.overlay?.subTone ?? ""} dir="auto" title={props.sub}>
+        <small id={description} class={props.overlay?.subTone ?? ""} dir="auto" title={props.sub}>
           {props.sub}
         </small>
       </div>

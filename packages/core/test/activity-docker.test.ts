@@ -13,7 +13,7 @@ import { expectSpawn } from "./fixture/omni-expect"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(LayerNode.compile(AppProcess.node))
-const docker = "docker container ls --all --no-trunc --size --format json"
+const docker = "docker container ls --all --no-trunc --format json"
 
 const result = (stdout: string, overrides: Partial<AppProcess.RunResult> = {}) => ({
   command: docker,
@@ -37,11 +37,19 @@ const withRun = <A, E>(read: Effect.Effect<A, E, AppProcess.Service>, run: AppPr
     return yield* read.pipe(Effect.provideService(AppProcess.Service, { ...processService, run }))
   })
 
+const waitForRevision = (monitor: ActivityDocker.Monitor, revision: string) =>
+  Effect.gen(function* () {
+    for (let turn = 0; turn < 1_000 && monitor.snapshot().snapshotRevision !== revision; turn++) yield* Effect.yieldNow
+    expect(monitor.snapshot().snapshotRevision).toBe(revision)
+  })
+
 it.live(
-  "A02–A04 runs only the fixed capped command and keeps Docker size as labelled text",
+  "A02–A04 inventories first and enriches Docker size as labelled text",
   Effect.gen(function* () {
     const monitor = ActivityDocker.make()
     const calls: { command: ChildProcess.Command; options: AppProcess.RunOptions | undefined }[] = []
+    const sizeStarted = yield* Deferred.make<void>()
+    const finishSizes = yield* Deferred.make<void>()
     const now = monitor.snapshot()
     expect(now).toMatchObject({ snapshotRevision: "0", source: docker, coverage: "containers" })
     expect(now.inventory).toBeUndefined()
@@ -53,13 +61,20 @@ it.live(
     const secondID = "a".repeat(63) + "b"
     const read = yield* withRun(monitor.read(), (command, options) => {
       calls.push({ command, options })
+      if (command._tag === "StandardCommand" && command.args.includes("--size")) {
+        return Effect.gen(function* () {
+          yield* Deferred.succeed(sizeStarted, undefined)
+          yield* Deferred.await(finishSizes)
+          return result(JSON.stringify({ ID: firstID, Size: "35.58 kB (virtual 109.2 MB)" }))
+        })
+      }
       return Effect.succeed(
         result(
           [
             JSON.stringify({
               ID: firstID,
               Names: "front",
-              Size: "35.58 kB (virtual 109.2 MB)",
+              Size: "ignored by the size-free inventory command",
               State: "exited",
               Owner: "agent",
               Labels: "scope=agent",
@@ -73,11 +88,14 @@ it.live(
       )
     })
 
-    expect(calls).toHaveLength(1)
-    expect(calls[0]?.command).toEqual(
+    yield* Deferred.await(sizeStarted)
+    expect(calls).toHaveLength(2)
+    expect(calls[0]?.command).toEqual(ChildProcess.make("docker", ["container", "ls", "--all", "--no-trunc", "--format", "json"]))
+    expect(calls[0]?.options).toEqual({ timeout: 12_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 })
+    expect(calls[1]?.command).toEqual(
       ChildProcess.make("docker", ["container", "ls", "--all", "--no-trunc", "--size", "--format", "json"]),
     )
-    expect(calls[0]?.options).toEqual({ timeout: 5_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 })
+    expect(calls[1]?.options).toEqual(calls[0]?.options)
     expect(read).toMatchObject({
       instanceID: now.instanceID,
       snapshotRevision: "1",
@@ -90,7 +108,6 @@ it.live(
       {
         containerID: firstID,
         name: "front",
-        sizeText: "35.58 kB (virtual 109.2 MB)",
         owner: "",
         logical: null,
         unique: "não colapsei",
@@ -98,9 +115,42 @@ it.live(
       },
       { containerID: secondID, owner: "", logical: null, unique: "não colapsei", useProof: "unproved" },
     ])
+    expect(read.inventory?.sizeState).toBe("pending")
     expect(monitor.snapshot().snapshotRevision).toBe("1")
     expect(monitor.snapshot().inventory).toEqual(read.inventory)
-    expect(calls).toHaveLength(1)
+    yield* Deferred.succeed(finishSizes, undefined)
+    yield* waitForRevision(monitor, "2")
+    const refreshed = monitor.snapshot()
+    expect(refreshed.inventory?.sizeState).toBe("unavailable")
+    expect(refreshed.inventory?.containers[0]?.sizeText).toBe("35.58 kB (virtual 109.2 MB)")
+    expect(refreshed.inventory?.sampledAt).toBe(read.inventory?.sampledAt)
+    expect(refreshed.inventory?.containers.map((row) => row.containerID)).toEqual([firstID, secondID])
+    expect(calls).toHaveLength(2)
+  }),
+)
+
+it.live(
+  "Docker size failure preserves the inventory rows, sample age and successful attempt",
+  Effect.gen(function* () {
+    const monitor = ActivityDocker.make()
+    const id = "stable-container"
+    const read = yield* withRun(monitor.read(), (command) =>
+      Effect.succeed(
+        command._tag === "StandardCommand" && command.args.includes("--size")
+          ? result("", { exitCode: 1 })
+          : result(JSON.stringify({ ID: id, Names: "kept" })),
+      ),
+    )
+    expect(read.snapshotRevision).toBe("1")
+    expect(read.inventory?.sizeState).toBe("pending")
+    yield* waitForRevision(monitor, "2")
+    const settled = monitor.snapshot()
+    expect(settled.attempt).toEqual(read.attempt)
+    expect(settled.inventory?.sampledAt).toBe(read.inventory?.sampledAt)
+    expect(settled.inventory?.sizeState).toBe("unavailable")
+    expect(settled.inventory?.containers).toEqual([
+      { containerID: id, name: "kept", owner: "", logical: null, unique: "não colapsei", useProof: "unproved" },
+    ])
   }),
 )
 
@@ -111,7 +161,7 @@ it.live(
     expect(monitor.snapshot().inventory).toBeUndefined()
     const read = yield* withRun(monitor.read(), () => Effect.succeed(result("")))
     expect(read.attempt?.state).toBe("complete")
-    expect(read.inventory).toEqual({ sampledAt: read.attempt?.sampledAt ?? -1, containers: [] })
+    expect(read.inventory).toEqual({ sampledAt: read.attempt?.sampledAt ?? -1, containers: [], sizeState: "complete" })
   }),
 )
 
@@ -258,7 +308,17 @@ it.effect(
   Effect.gen(function* () {
     const monitor = ActivityDocker.make()
     yield* TestClock.setTime(10_000)
-    const complete = yield* withRun(monitor.read(), () => Effect.succeed(result('{"ID":"previous","Size":"0B"}')))
+    yield* withRun(monitor.read(), (command) =>
+      Effect.succeed(
+        result(
+          command._tag === "StandardCommand" && command.args.includes("--size")
+            ? '{"ID":"previous","Size":"0B"}'
+            : '{"ID":"previous"}',
+        ),
+      ),
+    )
+    yield* waitForRevision(monitor, "2")
+    const complete = monitor.snapshot()
     expect(complete.attempt?.state).toBe("complete")
     expect(complete.inventory?.sampledAt).toBe(10_000)
     for (const [index, fixture] of [
@@ -271,7 +331,7 @@ it.effect(
       const read = yield* withRun(monitor.read(), fixture.run)
       expect(read).toMatchObject({
         instanceID: complete.instanceID,
-        snapshotRevision: String(index + 2),
+        snapshotRevision: String(index + 3),
         attempt: { state: fixture.state, sampledAt },
       })
       expect(read.inventory).toEqual(complete.inventory)
@@ -282,10 +342,10 @@ it.effect(
     const empty = yield* withRun(monitor.read(), () => Effect.succeed(result("")))
     expect(empty).toMatchObject({
       instanceID: complete.instanceID,
-      snapshotRevision: "5",
+      snapshotRevision: "6",
       attempt: { state: "complete", sampledAt: 30_000, gaps: [] },
     })
-    expect(empty.inventory).toEqual({ sampledAt: 30_000, containers: [] })
+    expect(empty.inventory).toEqual({ sampledAt: 30_000, containers: [], sizeState: "complete" })
     expect(monitor.snapshot().inventory).toEqual(empty.inventory)
   }),
 )
@@ -317,10 +377,12 @@ it.live(
     const joined = yield* Fiber.join(second)
     expect(yield* Fiber.join(third)).toEqual(joined)
     expect(joined.snapshotRevision).toBe("1")
-    expect(monitor.snapshot().snapshotRevision).toBe("1")
-    expect(yield* read).toMatchObject({ snapshotRevision: "2" })
-    expect(calls).toBe(2)
+    yield* waitForRevision(monitor, "2")
     expect(monitor.snapshot().snapshotRevision).toBe("2")
+    expect(yield* read).toMatchObject({ snapshotRevision: "3" })
+    yield* waitForRevision(monitor, "4")
+    expect(calls).toBe(4)
+    expect(monitor.snapshot().snapshotRevision).toBe("4")
   }),
 )
 
@@ -379,5 +441,33 @@ it.live(
     expect(read.attempt?.gaps.toSorted()).toEqual(["stdout-truncated", "timeout"])
     expect(read.inventory).toBeUndefined()
   }),
-  15_000,
+  25_000,
+)
+
+
+it.live(
+  "a slow manual Docker result can complete after the previous deadline",
+  Effect.gen(function* () {
+    const processService = yield* AppProcess.Service
+    expectSpawn(import.meta.path)
+    const monitor = ActivityDocker.make()
+    expect(monitor.snapshot().snapshotRevision).toBe("0")
+    const reading = yield* withRun(monitor.read(), (command, options) => {
+      if (command._tag === "StandardCommand" && command.args.includes("--size")) {
+        return Effect.succeed(result('{"ID":"slow-docker","Size":"0B"}'))
+      }
+      return processService.run(
+        ChildProcess.make(process.execPath, [
+          "-e",
+          'await Bun.sleep(5500); console.log(JSON.stringify({ ID: "slow-docker", Names: "fixture" }))',
+        ]),
+        options,
+      )
+    })
+    expect(reading.attempt?.state).toBe("complete")
+    expect(reading.inventory?.containers.map((row) => row.containerID)).toEqual(["slow-docker"])
+    expect(reading.snapshotRevision).toBe("1")
+    yield* waitForRevision(monitor, "2")
+  }),
+  25_000,
 )

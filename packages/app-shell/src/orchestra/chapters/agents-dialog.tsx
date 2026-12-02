@@ -23,7 +23,9 @@ import {
   configurableAgent,
   editablePermissions,
   PERMISSION_TOOLS,
+  permissionChoice,
   removeInput,
+  restoreInput,
   type PermissionChoice,
   type ModelGroup,
 } from "./agents-roster"
@@ -43,22 +45,30 @@ export function AgentDialog(props: {
   // Called once a Remove has been written, so the page can offer to take it back.
   onRemoved?: (removed: { id: string; name: string }) => void
   onClose: () => void
+  onLeaveGuard?: (guard: ((proceed: () => void) => boolean) | undefined) => void
 }) {
   const language = useLanguage()
   const [state, setState] = createStore({
-    phase: (props.agent ? "loading" : "edit") as "loading" | "edit" | "confirm",
+    phase: (props.agent ? "loading" : "edit") as "loading" | "edit" | "confirm" | "restore",
     file: undefined as AgentFileInfo | undefined,
     loadError: "" as "" | "unsupported" | "failed",
     saving: false,
+    discarding: false,
+    baseline: JSON.stringify(agentDraft(props.agent, undefined)),
     error: "",
   })
   const [draft, setDraft] = createStore(agentDraft(props.agent, undefined))
   const maestro = isMaestro(props.agent)
   // Focus goes back to the button that opened the dialog; the roster stays mounted underneath.
   const opener = document.activeElement instanceof HTMLElement ? document.activeElement : undefined
-  const life = { open: true, element: undefined as HTMLDialogElement | undefined }
+  const life = {
+    open: true,
+    element: undefined as HTMLDialogElement | undefined,
+    proceed: undefined as (() => void) | undefined,
+  }
   onCleanup(() => {
     life.open = false
+    props.onLeaveGuard?.(undefined)
   })
   const finish = () => {
     if (!life.open) return
@@ -68,10 +78,26 @@ export function AgentDialog(props: {
     if (opener?.isConnected) opener.focus()
   }
   // A person closing the dialog never abandons a write in flight: a late failure would have no dialog to show it in.
+  const leave = (proceed: () => void) => {
+    if (!life.open) return true
+    if (state.saving) return false
+    if (!dirty()) return true
+    life.proceed = proceed
+    setState("discarding", true)
+    queueMicrotask(() => life.element?.querySelector<HTMLButtonElement>("#agents-dialog-keep-editing")?.focus())
+    return false
+  }
   const dismiss = () => {
-    if (!state.saving) finish()
+    if (leave(finish)) finish()
+  }
+  const complete = () => {
+    const proceed = life.proceed
+    life.proceed = undefined
+    finish()
+    proceed?.()
   }
   const readOnly = () => state.loadError !== "" || state.file?.invalid === true
+  const dirty = () => state.phase !== "loading" && !readOnly() && JSON.stringify(draft) !== state.baseline
   const relative = (filepath: string) =>
     filepath.startsWith(`${props.directory}/`) ? filepath.slice(props.directory.length + 1) : filepath
   const saveFailure = (error: unknown) => {
@@ -97,16 +123,45 @@ export function AgentDialog(props: {
     // The roster refresh after the write can rewrite this agent in place (an agent can lose its id there), so what the
     // page needs to restore it is read before the write.
     const removed = removing && props.agent ? { id: agentKey(props.agent), name: props.agent.name } : undefined
-    setState({ saving: true, error: "" })
+    setState({ saving: true, error: "", discarding: false })
     props
       .save(name, input)
       .then(() => {
         if (removed && life.open) props.onRemoved?.(removed)
-        finish()
+        complete()
       })
       .catch((error: unknown) => {
         console.error("Could not save agent configuration", error)
-        setState({ saving: false, error: saveFailure(error) })
+        setState({ saving: false, discarding: !!life.proceed, error: saveFailure(error) })
+      })
+  }
+  const create = () => {
+    const name = draft.name.trim()
+    setState({ saving: true, error: "", discarding: false })
+    props
+      .load(name)
+      .then((file) => {
+        if (file.invalid) {
+          setState({
+            saving: false,
+            error: language.t("orchestra.agents.error.invalid", { path: relative(file.path) }),
+          })
+          return
+        }
+        if (file.exists) {
+          if (file.disable) {
+            setState({ saving: false, phase: "restore", file })
+            return
+          }
+          setState({ saving: false, error: language.t("orchestra.agents.error.duplicate") })
+          return
+        }
+        // The empty revision is a create-only precondition, including if another client writes after this read.
+        commit(name, { ...agentFileInput(draft, undefined, undefined), revision: "" })
+      })
+      .catch((error: unknown) => {
+        console.error("Could not inspect agent configuration before creation", error)
+        setState({ saving: false, discarding: !!life.proceed, error: saveFailure(error) })
       })
   }
   const load = () => {
@@ -118,7 +173,7 @@ export function AgentDialog(props: {
       .load(agentKey(agent))
       .then((file) => {
         setDraft(agentDraft(agent, file))
-        setState({ phase: "edit", file })
+        setState({ phase: "edit", file, baseline: JSON.stringify(agentDraft(agent, file)) })
       })
       .catch((error: unknown) => {
         console.error("Could not load agent configuration", error)
@@ -128,17 +183,33 @@ export function AgentDialog(props: {
 
   onMount(() => {
     life.element?.showModal()
+    props.onLeaveGuard?.(leave)
     load()
+    const beforeUnload = (event: BeforeUnloadEvent) => {
+      if (!dirty() && !state.saving) return
+      event.preventDefault()
+      event.returnValue = ""
+    }
+    window.addEventListener("beforeunload", beforeUnload)
+    onCleanup(() => window.removeEventListener("beforeunload", beforeUnload))
   })
 
   const title = () => {
+    if (state.phase === "restore") return language.t("orchestra.agents.restoreTitle", { name: draft.name })
     if (state.phase === "confirm") return language.t("orchestra.agents.removeTitle", { name: draft.name })
     if (!props.agent) return language.t("orchestra.agents.dialog.create")
     return language.t("orchestra.agents.dialog.configure", { name: props.agent.name })
   }
   // A new agent inherits only profile rules this page cannot see, so it names no value.
+  const customLabel = (tool: string) => {
+    const value = state.file?.permission?.[tool]
+    return typeof value === "string"
+      ? language.t("orchestra.agents.choice.overridden", { action: language.t(`orchestra.agents.action.${value}`) })
+      : language.t("orchestra.agents.choice.custom")
+  }
   const inheritLabel = (tool: (typeof PERMISSION_TOOLS)[number]) => {
-    const action = props.agent && inheritedAction(props.agent.permission, tool, state.file?.permission?.[tool])
+    const action =
+      props.agent && inheritedAction(props.agent.permission, tool, state.file?.permission?.[tool], state.file?.path)
     if (!action) return language.t("orchestra.agents.choice.inherit")
     return language.t("orchestra.agents.choice.inheritValue", { action })
   }
@@ -181,12 +252,17 @@ export function AgentDialog(props: {
         onSubmit={(event) => {
           event.preventDefault()
           if (state.saving || readOnly() || state.phase === "loading") return
+          if (state.phase === "restore") {
+            if (!state.file) return
+            return commit(draft.name.trim(), restoreInput(state.file))
+          }
           if (state.phase === "confirm") {
             if (!configurableAgent(props.agent)) return
             return commit(agentFileTarget(draft, props.agent), removeInput(state.file), true)
           }
           const problem = draftError(draft, props.agents.map(agentKey), !props.agent)
           if (problem) return setState("error", language.t(`orchestra.agents.error.${problem}`))
+          if (!props.agent) return create()
           commit(agentFileTarget(draft, props.agent), agentFileInput(draft, state.file, props.agent))
         }}
       >
@@ -216,6 +292,9 @@ export function AgentDialog(props: {
           <p class="mx-error" role="alert" hidden={!notice()}>
             {notice()}
           </p>
+          <Show when={state.discarding}>
+            <p class="mx-note" role="alert">{language.t("orchestra.agents.leaveNote")}</p>
+          </Show>
           <Show when={state.loadError === "failed"}>
             <p class="agents-retry">
               <button type="button" class="mx-btn" onClick={load}>
@@ -231,10 +310,12 @@ export function AgentDialog(props: {
               when={state.phase === "edit"}
               fallback={
                 <p class="mx-note">
-                  {language.t("orchestra.agents.removeNote", {
-                    name: draft.name,
-                    path: relative(state.file?.path ?? ""),
-                  })}
+                  {state.phase === "restore"
+                    ? language.t("orchestra.agents.restoreNote", { path: relative(state.file?.path ?? "") })
+                    : language.t("orchestra.agents.removeNote", {
+                        name: draft.name,
+                        path: relative(state.file?.path ?? ""),
+                      })}
                 </p>
               }
             >
@@ -464,9 +545,9 @@ export function AgentDialog(props: {
                             <option value="inherit" selected={draft.permission[tool] === "inherit"}>
                               {inheritLabel(tool)}
                             </option>
-                            <Show when={typeof state.file?.permission?.[tool] === "object"}>
+                            <Show when={permissionChoice(state.file?.permission, tool, state.file?.path) === "custom"}>
                               <option value="custom" selected={draft.permission[tool] === "custom"}>
-                                {language.t("orchestra.agents.choice.custom")}
+                                {customLabel(tool)}
                               </option>
                             </Show>
                             <For each={["allow", "ask", "deny"] as const}>
@@ -499,9 +580,34 @@ export function AgentDialog(props: {
           </Show>
         </div>
         <footer class="mx-dialog-foot">
-          <button type="button" class="mx-btn" disabled={state.saving} onClick={dismiss}>
-            {language.t("orchestra.agents.cancel")}
+          <button
+            id="agents-dialog-keep-editing"
+            type="button"
+            class="mx-btn"
+            disabled={state.saving}
+            onClick={() => {
+              if (state.discarding) {
+                life.proceed = undefined
+                setState("discarding", false)
+                return
+              }
+              if (state.phase === "restore") return setState({ phase: "edit", file: undefined, error: "" })
+              dismiss()
+            }}
+          >
+            {language.t(
+              state.discarding
+                ? "orchestra.agents.keepEditing"
+                : state.phase === "restore"
+                  ? "orchestra.agents.restoreAnotherName"
+                  : "orchestra.agents.cancel",
+            )}
           </button>
+          <Show when={state.discarding}>
+            <button type="button" class="mx-btn" disabled={state.saving} onClick={complete}>
+              {language.t("orchestra.agents.discard")}
+            </button>
+          </Show>
           <button
             class="mx-btn primary"
             type="submit"
@@ -510,9 +616,11 @@ export function AgentDialog(props: {
             {language.t(
               state.saving
                 ? "orchestra.agents.saving"
-                : state.phase === "confirm"
-                  ? "orchestra.agents.confirm"
-                  : "orchestra.agents.save",
+                : state.phase === "restore"
+                  ? "orchestra.agents.restore"
+                  : state.phase === "confirm"
+                    ? "orchestra.agents.confirm"
+                    : "orchestra.agents.save",
             )}
           </button>
         </footer>

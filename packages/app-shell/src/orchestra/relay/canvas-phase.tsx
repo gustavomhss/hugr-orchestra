@@ -51,6 +51,9 @@ export function PhaseHead(props: {
           onBlur={(event) => props.onCommit(event.currentTarget.value)}
         />
       </Show>
+      <small class="wf-phase-count" title={props.steps}>
+        {props.steps}
+      </small>
       <Show when={props.protocol}>
         <button
           type="button"
@@ -63,7 +66,6 @@ export function PhaseHead(props: {
           <Ic name="edit" />
         </button>
       </Show>
-      <small>{props.steps}</small>
       <Show when={props.editable}>
         <span class="wf-group-tools">
           <button type="button" aria-label={props.renameLabel} title={props.renameLabel} onClick={props.onEdit}>

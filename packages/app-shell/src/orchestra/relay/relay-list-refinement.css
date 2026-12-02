@@ -1,0 +1,680 @@
+/* The two List editors share Orchestra's content material. Color belongs to glyphs and real states. */
+.wf-plan {
+  --wf-list-card: color-mix(in srgb, var(--mx-modal) 94%, var(--mx-strong));
+  --wf-list-inset: color-mix(in srgb, var(--mx-modal) 74%, var(--mx-raised));
+  --wf-list-tile-size: 36px;
+  --wf-list-text-mask: linear-gradient(to bottom, #000 calc(100% - 3px), transparent);
+  min-inline-size: 0;
+  background: var(--mx-modal);
+}
+.wf-plan .wf-pick-tile {
+  inline-size: var(--wf-list-tile-size);
+  block-size: var(--wf-list-tile-size);
+  border-color: var(--mx-rim);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--wf-list-inset);
+  color: var(--kind-step, var(--mx-blue));
+  box-shadow: var(--mx-card-shadow);
+}
+.wf-plan .wf-pick-tile:is(.k-start, .k-inject, .k-record, .k-allow) {
+  color: var(--kind-context, var(--mx-blue));
+}
+.wf-plan .wf-pick-tile:is(.k-gate, .k-verify) {
+  color: var(--kind-gate, var(--mx-warm));
+}
+.wf-plan .wf-pick-tile:is(.k-review, .k-condition, .k-ask, .k-remind, .k-repair) {
+  color: var(--kind-warm, var(--mx-warm));
+}
+.wf-plan .wf-pick-tile.k-block {
+  color: var(--mx-bad);
+}
+.wf-plan .wf-pick-tile svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.wf-plan .wf-step {
+  flex: none;
+  min-inline-size: 0;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--wf-list-card);
+  box-shadow: var(--mx-card-shadow);
+  transition: border-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.wf-plan .wf-step:is(:hover, :focus-within) {
+  border-color: var(--mx-rim);
+}
+.wf-plan .wf-step.issue {
+  border-color: color-mix(in srgb, var(--mx-warm) 44%, var(--mx-line));
+}
+.wf-plan .wf-step.open {
+  box-shadow: var(--mx-pop-shadow);
+}
+.wf-plan .wf-step-text strong {
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.wf-plan .wf-step-text em {
+  line-height: 1.55;
+  font-style: normal;
+}
+.wf-plan .wf-step-n {
+  min-inline-size: 20px;
+  font-family: var(--mx-sans);
+  font-variant-numeric: tabular-nums;
+}
+.wf-plan .wf-step-tools {
+  flex: none;
+}
+.wf-plan .wf-step-tools .mx-btn {
+  min-inline-size: 28px;
+  min-block-size: 28px;
+}
+.wf-plan .wf-step-body {
+  padding: 16px 18px 20px;
+  border-block-start: 1px solid var(--mx-line);
+}
+.wf-plan .wf-step-main:focus-visible {
+  border-radius: var(--orchestra-radius-md);
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.wf-plan .wf-plan-kinds {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+.wf-plan .wf-plan-picker {
+  flex: none;
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--wf-list-card);
+}
+.wf-plan .wf-plan-plus {
+  min-block-size: 28px;
+  border-radius: var(--orchestra-radius-sm);
+  opacity: 1;
+}
+.wf-plan .wf-plan-gap::before {
+  background: var(--mx-line);
+}
+.wf-plan .wf-plan-gap.last {
+  padding-block: 10px;
+}
+.wf-plan .wf-plan-gap.last::before {
+  display: none;
+}
+.wf-plan .wf-plan-gap.last .wf-plan-plus {
+  min-block-size: 32px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--orchestra-body);
+}
+.wf-plan .wf-plan-gap.last .wf-plan-plus:hover {
+  border-color: var(--mx-line);
+  background: var(--mx-soft);
+}
+
+/* Workflows preserve the Studio outline and inspector; the editor gets every remaining pixel. */
+.wf-plan[data-component="relay-plan"] {
+  container: wf-studio / inline-size;
+}
+.wf-plan[data-component="relay-plan"] .wf-studio-grid {
+  min-inline-size: 0;
+  grid-template-columns: clamp(176px, 18%, 208px) minmax(0, 1fr) clamp(260px, 26%, 300px);
+}
+.wf-plan[data-studio="false"] .wf-studio-grid {
+  grid-template-columns: clamp(176px, 20%, 220px) minmax(0, 1fr);
+}
+.wf-plan[data-component="relay-plan"] .wf-plan-list {
+  container: wf-plan-column / inline-size;
+  max-inline-size: none;
+  padding: 24px 20px 32px;
+  scrollbar-gutter: stable;
+}
+.wf-plan[data-component="relay-plan"] .wf-step-head {
+  min-block-size: 72px;
+  gap: 4px;
+  padding: 0 10px 0 0;
+}
+.wf-plan[data-component="relay-plan"] .wf-step-main {
+  align-self: stretch;
+  gap: 12px;
+  padding: 12px 8px 12px 14px;
+}
+.wf-plan .wf-step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-block-start: 2px;
+  line-height: 1.5;
+}
+.wf-step-checks {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 5px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-xs);
+  background: var(--mx-soft);
+  color: var(--mx-dim);
+}
+.wf-step-checks .wf-ic {
+  inline-size: 12px;
+  block-size: 12px;
+}
+.wf-step-skill {
+  overflow-wrap: anywhere;
+}
+.wf-plan[data-component="relay-plan"] .wf-goal {
+  background: var(--wf-list-inset);
+  box-shadow: none;
+}
+.wf-plan[data-component="relay-plan"] .wf-goal .wf-step-main {
+  padding: 12px 14px;
+}
+.wf-plan-budget {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin-inline-start: auto;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+}
+.wf-plan-budget strong {
+  color: var(--orchestra-body);
+  font: inherit;
+}
+.wf-plan[data-component="relay-plan"] .wf-plan-phase {
+  flex: none;
+  margin-block: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-soft);
+}
+.wf-plan[data-component="relay-plan"] .wf-plan-phase-head {
+  flex-wrap: wrap;
+  min-block-size: 48px;
+  gap: 8px;
+  padding-block: 10px;
+}
+.wf-plan[data-component="relay-plan"] .wf-plan-phase-kicker {
+  color: var(--mx-dim);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.wf-plan-phase-head > .mx-field {
+  min-inline-size: 96px;
+  margin: 0;
+}
+.wf-plan-phase-head > .mx-field input {
+  min-block-size: 30px;
+  padding: 4px 6px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-md);
+  font-weight: 600;
+}
+.wf-plan-phase-head > .mx-field input:is(:hover, :focus-visible) {
+  border-color: var(--mx-rim);
+  background: var(--wf-list-inset);
+}
+.wf-plan-phase-head .wf-plan-phase-settings {
+  gap: 5px;
+  min-block-size: 30px;
+  padding-inline: 6px;
+  border-color: transparent;
+  background: transparent;
+  font-size: var(--orchestra-font-size-xs);
+}
+.wf-plan-phase-settings .wf-ic {
+  inline-size: 12px;
+  block-size: 12px;
+}
+.wf-plan[data-component="relay-plan"] .wf-plan-phase-brief {
+  margin-block-end: 12px;
+  padding-inline: 6px;
+  line-height: 1.6;
+}
+.wf-plan[data-component="relay-plan"] .wf-plan-protocol {
+  padding: 4px 6px 8px;
+}
+.wf-plan-contexts {
+  border-block-start: 1px solid var(--mx-line);
+  border-radius: 0 0 var(--orchestra-radius-lg) var(--orchestra-radius-lg);
+  background: var(--wf-list-inset);
+}
+.wf-plan-context {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 58px;
+  padding: 10px 16px 10px 46px;
+  border: 0;
+  background: transparent;
+  color: var(--orchestra-body);
+  text-align: start;
+  cursor: pointer;
+}
+.wf-plan-context + .wf-plan-context {
+  border-block-start: 1px solid var(--mx-line);
+}
+.wf-plan-context:hover {
+  background: var(--mx-soft);
+}
+.wf-plan-context:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.wf-plan-context:last-child {
+  border-radius: 0 0 var(--orchestra-radius-lg) var(--orchestra-radius-lg);
+}
+.wf-plan-context-glyph {
+  display: grid;
+  inline-size: var(--wf-list-tile-size);
+  flex: none;
+  place-items: center;
+  color: var(--kind-context, var(--mx-blue));
+}
+.wf-plan-context-glyph svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.wf-plan-context-copy {
+  display: flex;
+  min-inline-size: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+.wf-plan-context-label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.4;
+}
+.wf-plan-context-value {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--orchestra-body);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  mask-image: var(--wf-list-text-mask);
+}
+.wf-plan-context-value.file {
+  font-family: var(--mx-mono);
+}
+.wf-plan-context:is(.empty, .issue) .wf-plan-context-value {
+  color: var(--mx-warm);
+}
+.wf-plan-context > .wf-ic {
+  flex: none;
+  color: var(--mx-dim);
+}
+.wf-plan-context > .wf-step-warn {
+  color: var(--mx-warm);
+}
+.wf-plan[data-component="relay-plan"] .wf-plan-loose {
+  padding-block-start: 18px;
+  border-block-start: 1px solid var(--mx-line);
+}
+
+/* Hooks remain one readable rule. Cases are OR; conditions inside each case are AND. */
+.wf-rule {
+  container: hook-rule / inline-size;
+}
+.wf-rule .wf-plan-list {
+  max-inline-size: 940px;
+  padding: 28px 32px 36px;
+  scrollbar-gutter: stable;
+}
+.wf-rule-part {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  margin-block-end: 24px;
+}
+.wf-rule-label {
+  margin: 0;
+  padding-block-start: 18px;
+  color: var(--mx-dim);
+  font: 600 var(--orchestra-font-size-sm) var(--mx-emphasis);
+  line-height: 1.5;
+}
+.wf-rule-content {
+  min-inline-size: 0;
+}
+.wf-rule-box,
+.wf-rule-conditions {
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--wf-list-card);
+  box-shadow: var(--mx-card-shadow);
+}
+.wf-rule-box,
+.wf-rule-conditions {
+  padding: 18px 20px;
+}
+.wf-rule-event {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.wf-rule-event > .wf-pick-tile {
+  margin-block-start: 22px;
+}
+.wf-rule-fields {
+  min-inline-size: 0;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.wf-rule-fields > .mx-field:first-child,
+.wf-rule-fields > .mx-fields:first-child {
+  margin-block-start: 0;
+}
+.wf-rule-conditions[data-empty="true"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.wf-rule-hint {
+  margin: 0 0 16px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+}
+.wf-rule-conditions[data-empty="true"] > .wf-rule-hint {
+  margin: 0;
+}
+.wf-rule-case {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--wf-list-inset);
+}
+.wf-rule-condition-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-block-end: 8px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.wf-rule-condition-name svg {
+  inline-size: 16px;
+  block-size: 16px;
+  flex: none;
+  color: var(--kind-warm, var(--mx-warm));
+}
+.wf-rule-cond {
+  display: grid;
+  grid-template-columns: minmax(106px, 126px) auto minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 10px;
+}
+.wf-rule-cond :is(select, input) {
+  min-inline-size: 0;
+  min-block-size: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-modal);
+  color: var(--mx-strong);
+  font: var(--orchestra-font-size-sm) var(--mx-sans);
+  line-height: 1.5;
+}
+.wf-rule-cond input {
+  font-family: var(--mx-mono);
+}
+.wf-rule-cond :is(select, input):hover:not(:disabled):not([readonly]) {
+  border-color: var(--mx-rim);
+}
+.wf-rule-cond :is(select, input):focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 2px;
+}
+.wf-rule-cond.issue :is(input, select) {
+  border-color: color-mix(in srgb, var(--mx-warm) 60%, transparent);
+}
+.wf-rule-word,
+.wf-rule-and {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
+}
+.wf-rule-and {
+  padding-inline-start: 4px;
+  font-weight: 600;
+}
+.wf-rule-issues {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 6px;
+}
+.wf-rule-issue {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--mx-warm);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+}
+.wf-rule-issue .wf-ic {
+  flex: none;
+  margin-block-start: 2px;
+}
+.wf-rule-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  color: var(--mx-dim);
+  font: 600 var(--orchestra-font-size-xs) var(--mx-sans);
+  line-height: 1.5;
+}
+.wf-rule-or::before,
+.wf-rule-or::after {
+  content: "";
+  flex: 1;
+  block-size: 1px;
+  background: var(--mx-line);
+}
+.wf-rule-more {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 32px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--orchestra-radius-sm);
+  background: transparent;
+  color: var(--orchestra-body);
+  font: 500 var(--orchestra-font-size-sm) var(--mx-sans);
+  cursor: pointer;
+}
+.wf-rule-more:hover {
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+}
+.wf-rule-more:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 2px;
+}
+.wf-rule-conditions > .wf-rule-more {
+  margin-block-start: 12px;
+}
+.wf-rule-conditions[data-empty="true"] > .wf-rule-more {
+  margin-block-start: 0;
+}
+.wf-rule .wf-step + .wf-step {
+  margin-block-start: 10px;
+}
+.wf-rule .wf-step-head {
+  gap: 8px;
+  padding: 16px 18px;
+}
+.wf-rule .wf-step-main {
+  min-inline-size: 0;
+  gap: 12px;
+  padding: 0;
+}
+.wf-rule .wf-step-text small {
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.55;
+}
+.wf-rule .wf-step-text em {
+  font-size: var(--orchestra-font-size-sm);
+}
+.wf-rule .wf-step-body {
+  padding: 0 18px 18px;
+  border-block-start: 0;
+}
+.wf-rule .wf-step-tools {
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.wf-rule .wf-step:is(:hover, :focus-within) .wf-step-tools {
+  opacity: 1;
+}
+.wf-rule .wf-plan-gap {
+  min-block-size: 40px;
+}
+.wf-rule .wf-plan-gap::before {
+  display: none;
+}
+.wf-rule .wf-plan-plus {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.wf-rule .wf-plan-empty {
+  gap: 10px;
+  padding: 36px 24px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--wf-list-card);
+  box-shadow: var(--mx-card-shadow);
+}
+
+@container wf-studio (max-width: 900px) {
+  .wf-plan[data-component="relay-plan"] .wf-studio-grid {
+    grid-template-columns: clamp(176px, 24%, 220px) minmax(0, 1fr);
+  }
+}
+@container wf-studio (max-width: 680px) {
+  .wf-plan[data-component="relay-plan"] .wf-studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wf-plan[data-component="relay-plan"] .wf-plan-list {
+    padding: 20px 16px 28px;
+  }
+}
+@container wf-plan-column (max-width: 440px) {
+  .wf-plan[data-component="relay-plan"] .wf-step-head {
+    flex-wrap: wrap;
+    padding-inline-end: 0;
+  }
+  .wf-plan[data-component="relay-plan"] .wf-step-main {
+    flex-basis: 100%;
+  }
+  .wf-plan[data-component="relay-plan"] .wf-step-tools {
+    margin-inline-start: auto;
+    padding: 0 10px 8px;
+    opacity: 1;
+  }
+  .wf-plan[data-component="relay-plan"] .wf-goal .wf-step-main {
+    flex-wrap: wrap;
+  }
+  .wf-plan-budget {
+    flex-basis: calc(100% - 58px);
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    margin-inline-start: 48px;
+  }
+  .wf-plan[data-component="relay-plan"] .wf-plan-phase-kicker {
+    display: none;
+  }
+  .wf-plan-phase-head .wf-plan-phase-settings {
+    margin-inline-start: auto;
+  }
+  .wf-plan-context {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+}
+@container hook-rule (max-width: 620px) {
+  .wf-rule .wf-plan-list {
+    padding: 22px 16px 28px;
+  }
+  .wf-rule-part {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .wf-rule-label {
+    padding: 0;
+  }
+  .wf-rule-box,
+  .wf-rule-conditions {
+    padding: 14px;
+  }
+  .wf-rule-event {
+    gap: 10px;
+  }
+  .wf-rule-cond {
+    grid-template-columns: minmax(104px, 1fr) auto 28px;
+    gap: 8px;
+  }
+  .wf-rule-cond input {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+  .wf-rule-cond > .mx-btn {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .wf-rule .wf-step-head {
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+  .wf-rule .wf-step-main {
+    flex-basis: 100%;
+  }
+  .wf-rule .wf-step-tools {
+    margin-inline-start: auto;
+    opacity: 1;
+  }
+  .wf-rule .wf-step-body {
+    padding: 0 14px 16px;
+  }
+}
+@media (hover: none) {
+  .wf-plan .wf-step-tools {
+    opacity: 1;
+  }
+}

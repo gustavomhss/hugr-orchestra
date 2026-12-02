@@ -1,11 +1,12 @@
-import { createEffect, createMemo, onCleanup, Show } from "solid-js"
+import { createEffect, createMemo, on, onCleanup, Show } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
-import { useLocation, useNavigate } from "@solidjs/router"
+import { useBeforeLeave, useLocation, useNavigate } from "@solidjs/router"
 import { useQuery, useQueryClient } from "@tanstack/solid-query"
 import type { Agent } from "@/v2-wire"
 import type { AgentFileInput } from "@/v2-types"
 import { getFilename } from "@orchestra/core/util/path"
 import { useLanguage } from "@/context/language"
+import { useLayout } from "@/context/layout"
 import { withServerReason } from "@/utils/server-errors"
 import { ServerConnection } from "@/context/server"
 import { useServerSync } from "@/context/server-sync"
@@ -30,6 +31,12 @@ import "./agents.css"
 
 export default function Agents(props: ChapterPageProps) {
   const language = useLanguage()
+  const layout = useLayout()
+  const elements = {
+    root: undefined as HTMLElement | undefined,
+    leaveTrigger: undefined as HTMLElement | undefined,
+    modalGuard: undefined as ((proceed: () => void) => boolean) | undefined,
+  }
   const sdk = useSDK()
   const serverSync = useServerSync()
   // The chapter owns its catalog query. Full directory bootstrap would read /agent again in its owner cache.
@@ -61,7 +68,7 @@ export default function Agents(props: ChapterPageProps) {
     memoryRequested: false,
     dirty: false,
     saving: false,
-    leave: undefined as { type: "route"; route: string } | { type: "chat" } | undefined,
+    leave: undefined as { proceed: () => void } | undefined,
     restoreFailed: false,
   })
   createEffect(() => {
@@ -98,7 +105,7 @@ export default function Agents(props: ChapterPageProps) {
   const detail = useQuery(() => {
     const id = displayedID() ?? ""
     return {
-      queryKey: ["agent-detail", props.directory, id],
+      queryKey: [serverSDK().scope, "agent-detail", directoryKey(props.directory), id],
       enabled: !!id,
       queryFn: ({ signal }) =>
         sdk()
@@ -111,7 +118,7 @@ export default function Agents(props: ChapterPageProps) {
   // Atlas can be large; open it only when someone asks for this agent's memory.
   const atlas = useQuery(() => ({
     enabled: state.memoryRequested,
-    queryKey: ["agent-atlas", props.directory],
+    queryKey: [serverSDK().scope, "agent-atlas", directoryKey(props.directory)],
     queryFn: ({ signal }) => createAtlasAPI(sdk(), serverSDK().orchestra).snapshot(signal),
     retry: false,
     staleTime: 60_000,
@@ -162,7 +169,9 @@ export default function Agents(props: ChapterPageProps) {
       .orchestra.agents.updateFile({ agentID: name, location: { directory: props.directory }, ...input })
       .catch(requestError)
     await query.refetch()
-    await queryClient.invalidateQueries({ queryKey: ["agent-detail", props.directory, name] })
+    await queryClient.invalidateQueries({
+      queryKey: [serverSDK().scope, "agent-detail", directoryKey(props.directory), name],
+    })
   }
   const restore = (removed: { id: string; name: string }) => {
     setState({ restoring: true, restoreFailed: false })
@@ -243,20 +252,57 @@ export default function Agents(props: ChapterPageProps) {
       })
   }
 
+  const requestLeave = (proceed: () => void): boolean => {
+    if (state.saving || state.restoring) return false
+    // Native dialogs must present their refusal in the top layer, before a page-level draft can ask.
+    if (elements.modalGuard && !elements.modalGuard(() => {
+      if (requestLeave(proceed)) proceed()
+    })) return false
+    if (state.editing) setState("editing", undefined)
+    if (!state.dirty) return true
+    elements.leaveTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : undefined
+    setState("leave", { proceed })
+    return false
+  }
+  useBeforeLeave((event) => {
+    if (event.defaultPrevented) return
+    if (!requestLeave(() => event.retry())) event.preventDefault()
+  })
+  onCleanup(layout.home.beforeSelectionChange((_selection, retry) => requestLeave(retry)))
+  createEffect(() => {
+    const target = state.leave
+    if (!target) return
+    if (!state.dirty && !state.saving) {
+      setState("leave", undefined)
+      target.proceed()
+      return
+    }
+    queueMicrotask(() => elements.root?.querySelector<HTMLButtonElement>(".agent-leave button")?.focus())
+  })
+  // Route changes keep the list mounted, including its search and scroll, and move focus to the destination.
+  createEffect(on(selectedID, (id, previous) => {
+    queueMicrotask(() => {
+      if (id) return elements.root?.querySelector<HTMLElement>(".agent-hero h2")?.focus()
+      const row = [...(elements.root?.querySelectorAll<HTMLAnchorElement>(".agent-row") ?? [])]
+        .find((item) => item.getAttribute("href") === `/orchestra/agents/${encodeURIComponent(previous ?? "")}`)
+      ;(row ?? elements.root?.querySelector<HTMLInputElement>(".agents-search input"))?.focus()
+    })
+  }, { defer: true }))
   const openChat = () => {
-    if (state.saving) return
-    if (state.dirty) return setState("leave", { type: "chat" })
-    startChat()
+    if (requestLeave(startChat)) startChat()
   }
   const open = (route: string) => {
     if (route === location.pathname) return
-    if (state.saving) return
-    if (state.dirty) return setState("leave", { type: "route", route })
     navigate(route)
   }
 
   return (
-    <section class="mx-page orchestra-agents" aria-labelledby="agents-title">
+    <section
+      ref={(element) => { elements.root = element }}
+      class="mx-page orchestra-agents"
+      aria-labelledby="agents-title"
+      data-detail={!!selectedID() || undefined}
+    >
       <div class="agents-inner">
         <header class="agents-heading">
           <div>
@@ -322,7 +368,8 @@ export default function Agents(props: ChapterPageProps) {
               <div class="agents-workspace" data-detail={!!selectedID() || undefined}>
                 <AgentsRoster
                   agents={query.data ?? []}
-                  selected={displayedID()}
+                  selected={selectedID()}
+                  preview={!selectedID() ? displayedID() : undefined}
                   availability={availability}
                   modelName={modelName}
                   working={workingAgents() ? working : undefined}
@@ -334,7 +381,17 @@ export default function Agents(props: ChapterPageProps) {
                       <div class="agent-leave" role="alert">
                         <p>{language.t("orchestra.agents.leaveNote")}</p>
                         <div>
-                          <button type="button" class="mx-btn" onClick={() => setState("leave", undefined)}>
+                          <button
+                            type="button"
+                            class="mx-btn"
+                            onClick={() => {
+                              setState("leave", undefined)
+                              const target = elements.leaveTrigger?.isConnected
+                                ? elements.leaveTrigger
+                                : elements.root?.querySelector<HTMLButtonElement>('.agent-tabs [aria-selected="true"]')
+                              target?.focus()
+                            }}
+                          >
                             {language.t("orchestra.agents.keepEditing")}
                           </button>
                           <button
@@ -343,8 +400,7 @@ export default function Agents(props: ChapterPageProps) {
                             onClick={() => {
                               const target = action()
                               setState({ leave: undefined, dirty: false })
-                              if (target.type === "chat") startChat()
-                              else navigate(target.route)
+                              target.proceed()
                             }}
                           >
                             {language.t("orchestra.agents.discardAndOpen")}
@@ -390,7 +446,7 @@ export default function Agents(props: ChapterPageProps) {
                             save={save}
                             onDraftState={(dirty, saving) => setState({ dirty, saving })}
                             onRemoved={(removed) => {
-                              setState({ removed, restoreFailed: false, dirty: false })
+                              setState({ removed, restoreFailed: false, dirty: false, saving: false })
                               navigate("/orchestra/agents")
                             }}
                             onBack={() => open("/orchestra/agents")}
@@ -426,6 +482,7 @@ export default function Agents(props: ChapterPageProps) {
             load={load}
             save={save}
             onRemoved={(removed) => setState({ removed, restoreFailed: false })}
+            onLeaveGuard={(guard) => { elements.modalGuard = guard }}
             onClose={() => {
               if (state.editing === editing) setState("editing", undefined)
             }}

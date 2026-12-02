@@ -60,7 +60,7 @@ export function AgentProfile(props: {
               )}
             </dd>
           </div>
-          <div>
+          <div class="agent-fact-mode">
             <dt>{language.t("orchestra.agents.mode")}</dt>
             <dd>{language.t(`orchestra.agents.kind.${agentRole(props.agent)}`)}</dd>
           </div>
@@ -76,7 +76,7 @@ export function AgentProfile(props: {
             <dt>{language.t("orchestra.agents.field.system")}</dt>
             <dd>{source()}</dd>
           </div>
-          <div>
+          <div class="agent-fact-management">
             <dt>{language.t("orchestra.agents.management")}</dt>
             <dd>
               {language.t(

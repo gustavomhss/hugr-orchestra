@@ -37,11 +37,13 @@ export const PALETTE_SOURCES = [
   "orchestra/relay/relay.css",
   "orchestra/relay/relay-canvas-refinement.css",
   "orchestra/relay/relay-hooks-refinement.css",
+  "orchestra/relay/relay-list-refinement.css",
   "components/settings-v2/view/settings-view.css",
   "pages/session/apps-panel.css",
   "pages/session/orchestra-cockpit.css",
   "pages/session/orchestra-dock.css",
   "pages/session/orchestra-governance.css",
+  "pages/session/maestro-record-reader.css",
   "pages/session/linux-menu.css",
 ]
 
@@ -55,6 +57,7 @@ const SESSION_SOURCES = new Set([
   "pages/session/orchestra-cockpit.css",
   "pages/session/orchestra-dock.css",
   "pages/session/orchestra-governance.css",
+  "pages/session/maestro-record-reader.css",
 ])
 
 // Role tokens every palette holds at AA even where no Orchestra stylesheet sets them as `color`.

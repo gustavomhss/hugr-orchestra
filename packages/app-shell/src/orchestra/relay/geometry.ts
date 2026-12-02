@@ -1,13 +1,13 @@
 // Canvas geometry in world units (CSS pixels at 100%). Document coordinates retain the original 56px
-// layout; the reversible projection makes room for 96px tiles and their labels without editing a graph on open.
+// layout; the reversible projection makes room for 104px tiles and their labels without editing a graph on open.
 
 export const DOCUMENT_NODE = 56
-export const NODE = 96
+export const NODE = 104
 export const LABEL_WIDTH = 160
 export const MIN_ZOOM = 0.1
 export const MAX_ZOOM = 2
 export const GRID = 8
-const SCALE_X = 1.25
+const SCALE_X = 1.75
 const SCALE_Y = 2
 // The width of the add drawer, which covers that much of the canvas.
 export const DRAWER = 340
@@ -42,13 +42,13 @@ export function portY(node: Point, port: number, outputs: number) {
 export const stubLine = (outputs: number) => (outputs === 2 ? 44 : 20)
 
 // A phase box: a 44px header, breathing room above the tiles, and a two-line name plus subtitle below.
-export function groupRect(members: Point[]): Rect | undefined {
+export function groupRect(members: Point[], headroom = 88): Rect | undefined {
   if (!members.length) return
   const xs = members.map((node) => node.x)
   const ys = members.map((node) => node.y)
   const x = Math.min(...xs) - 44
-  const y = Math.min(...ys) - 88
-  return { x, y, w: Math.max(...xs) - Math.min(...xs) + NODE + 88, h: Math.max(...ys) - Math.min(...ys) + NODE + 172 }
+  const y = Math.min(...ys) - headroom
+  return { x, y, w: Math.max(...xs) - Math.min(...xs) + NODE + 88, h: Math.max(...ys) - Math.min(...ys) + NODE + headroom + 84 }
 }
 
 // Forward wires are a horizontal S-curve. A wire that has to go back (the next phase row) leaves to the right,
@@ -60,7 +60,23 @@ export function edgePath(input: {
   outputs: number
   fromGroup?: Rect
   toGroup?: Rect
+  vertical?: boolean
 }) {
+  // An attached Context keeps its real edge and enters its receiving step from above.
+  if (input.vertical) {
+    const sx = input.from.x + NODE / 2
+    const sy = input.from.y + NODE
+    const tx = input.to.x + NODE / 2
+    const ty = input.to.y
+    const c = Math.max(36, (ty - sy) / 2)
+    return {
+      d: `M${sx} ${sy} C${sx} ${sy + c} ${tx} ${ty - c} ${tx} ${ty}`,
+      mx: (sx + tx) / 2,
+      my: (sy + ty) / 2,
+      angle: (Math.atan2(ty - sy - c, tx - sx) * 180) / Math.PI,
+      back: false,
+    }
+  }
   const sx = input.from.x + NODE
   const sy = portY(input.from, input.port, input.outputs)
   const tx = input.to.x
@@ -71,6 +87,7 @@ export function edgePath(input: {
       d: `M${sx} ${sy} C${sx + c} ${sy} ${tx - c} ${ty} ${tx} ${ty}`,
       mx: (sx + tx) / 2,
       my: (sy + ty) / 2,
+      angle: (Math.atan2(ty - sy, tx - sx - c) * 180) / Math.PI,
       back: false,
     }
   }
@@ -90,7 +107,7 @@ export function edgePath(input: {
     [left, ty],
     [tx, ty],
   ]
-  return { d: rounded(points, 16), mx: (right + left) / 2, my: midY, back: true }
+  return { d: rounded(points, 16), mx: (right + left) / 2, my: midY, angle: 180, back: true }
 }
 
 export function rounded(points: [number, number][], radius: number) {
@@ -111,10 +128,10 @@ export function rounded(points: [number, number][], radius: number) {
 }
 
 // Includes the outer phase padding, return-wire corridors, external labels and the final add-step stub.
-export function bounds(nodes: Point[]): Rect {
+export function bounds(nodes: Point[], groups: Rect[] = []): Rect {
   if (!nodes.length) return { x: 0, y: 0, w: 400, h: 300 }
-  const xs = nodes.flatMap((node) => [node.x - 64, node.x + NODE + 88])
-  const ys = nodes.flatMap((node) => [node.y - 96, node.y + NODE + 88])
+  const xs = [...nodes.flatMap((node) => [node.x - 64, node.x + NODE + 88]), ...groups.flatMap((group) => [group.x - 8, group.x + group.w + 8])]
+  const ys = [...nodes.flatMap((node) => [node.y - 96, node.y + NODE + 88]), ...groups.flatMap((group) => [group.y - 8, group.y + group.h + 8])]
   return {
     x: Math.min(...xs),
     y: Math.min(...ys),

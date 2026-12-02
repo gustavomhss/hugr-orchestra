@@ -1,7 +1,9 @@
 import { Icon } from "@orchestra/ui/icon"
-import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
 import { Show } from "solid-js"
 import { useLanguage } from "@/context/language"
+import { agentKey } from "@/context/agent-identity"
+import { avatarUrl } from "@/orchestra/avatars"
+import type { Agent } from "@/v2-wire"
 import { RecordTime } from "./governance-records"
 import { MaestroRecordBrowser } from "./maestro-record-browser"
 import { MaestroResponse } from "./maestro-response"
@@ -21,37 +23,49 @@ const states = {
 export function MaestroWork(props: {
   tasks: readonly TasksItem[]
   records: readonly DelegationRecord[]
+  agents?: readonly Agent[]
   partial: boolean
   onShow: (turnID: string) => void
   onOpen: (task: TasksItem) => void
   onChat: () => void
 }) {
   const language = useLanguage()
+  const portrait = (task: TasksItem) => {
+    const agent = props.agents?.find((item) => agentKey(item) === task.agentID)
+    return avatarUrl(agent?.avatar || (task.agentID ? `lib:seat-${task.agentID}` : undefined))
+  }
   return (
     <Show
       when={props.tasks.length}
       fallback={
-        <div class="orchestra-governance-empty maestro-work-empty">
-          <Icon name="branch" size="large" />
+        <div class="mx-empty orchestra-governance-empty maestro-work-empty">
+          <span class="mx-mark">
+            <Icon name="branch" size="small" />
+          </span>
           <strong>{language.t("orchestra.governance.work.empty.title")}</strong>
           <p>
             {language.t(
               props.partial ? "orchestra.governance.work.empty.loaded" : "orchestra.governance.work.empty.body",
             )}
           </p>
-          <ButtonV2 size="small" variant="neutral" onClick={props.onChat}>
+          <button type="button" class="mx-btn" onClick={props.onChat}>
             {language.t("orchestra.governance.work.chat")}
-          </ButtonV2>
+          </button>
         </div>
       }
     >
       <MaestroRecordBrowser
         records={props.tasks}
         label={language.t("orchestra.governance.work.list")}
+        backLabel={language.t("orchestra.governance.records.back")}
         title={(task) => task.headline}
+        state={(task) => task.state}
+        leading={(task) => <WorkPortrait task={task} portrait={portrait(task)} />}
         meta={(task) => (
           <>
-            <span>{language.t(states[task.state])}</span>
+            <span class="maestro-row-state" data-state={task.state}>
+              {language.t(states[task.state])}
+            </span>
             <RecordTime time={task.startTime} />
           </>
         )}
@@ -59,6 +73,7 @@ export function MaestroWork(props: {
         {(task) => (
           <WorkResult
             task={task()}
+            portrait={portrait(task())}
             record={props.records.find(
               (record) =>
                 record.key === task().sourcePartID &&
@@ -76,6 +91,7 @@ export function MaestroWork(props: {
 
 function WorkResult(props: {
   task: TasksItem
+  portrait?: string
   record?: DelegationRecord
   onShow: (turnID: string) => void
   onOpen: (task: TasksItem) => void
@@ -87,44 +103,48 @@ function WorkResult(props: {
       data-kind={props.task.kind}
       data-state={props.task.state}
     >
-      <div class="orchestra-governance-side">
-        <RecordTime time={props.task.startTime} />
-        <Show when={props.task.originUserMessageID}>
-          {(turn) => (
-            <ButtonV2 size="small" variant="ghost" onClick={() => props.onShow(turn())}>
-              {language.t("orchestra.governance.showInChat")}
-              <Icon name="arrow-right" size="small" />
-            </ButtonV2>
-          )}
-        </Show>
-      </div>
       <div class="orchestra-governance-record-main">
-        <div class="maestro-work-byline">
-          <span class="orchestra-governance-eyebrow">
-            {language.t(
-              props.task.kind === "agent" ? "orchestra.governance.work.delegation" : "orchestra.governance.work.shell",
-            )}
-          </span>
-          <span class="orchestra-governance-state">{language.t(states[props.task.state])}</span>
-        </div>
-        <h2 class="orchestra-governance-kind" dir="auto">
-          {props.task.headline}
-        </h2>
-        <Show when={props.task.agent}>
-          {(name) => (
-            <p class="maestro-work-agent">
-              {language.t("orchestra.governance.work.agent")} <bdi>{name()}</bdi>
-            </p>
-          )}
-        </Show>
-        <Show when={props.task.childId}>
-          <div>
-            <ButtonV2 size="small" variant="neutral" onClick={() => props.onOpen(props.task)}>
-              {language.t("orchestra.governance.work.open")}
-              <Icon name="arrow-right" size="small" />
-            </ButtonV2>
+        <header class="maestro-record-heading">
+          <div class="maestro-record-title-row">
+            <h2 class="orchestra-governance-kind" dir="auto">
+              {props.task.headline}
+            </h2>
+            <Show when={props.task.childId}>
+              <button type="button" class="mx-btn maestro-record-action" onClick={() => props.onOpen(props.task)}>
+                {language.t("orchestra.governance.work.openAgent")}
+                <Icon name="arrow-right" size="small" />
+              </button>
+            </Show>
           </div>
-        </Show>
+          <div class="maestro-record-meta">
+            <span class="maestro-work-agent">
+              <WorkPortrait task={props.task} portrait={props.portrait} />
+              <bdi>
+                {props.task.agent ??
+                  language.t(
+                    props.task.kind === "agent"
+                      ? "orchestra.governance.work.delegation"
+                      : "orchestra.governance.work.shell",
+                  )}
+              </bdi>
+            </span>
+            <span
+              class="mx-badge orchestra-governance-state"
+              classList={{ good: props.task.state === "completed", bad: props.task.state === "error" }}
+            >
+              {language.t(states[props.task.state])}
+            </span>
+            <RecordTime time={props.task.startTime} />
+            <Show when={props.task.originUserMessageID}>
+              {(turn) => (
+                <button type="button" class="mx-link maestro-record-source" onClick={() => props.onShow(turn())}>
+                  {language.t("orchestra.governance.work.source")}
+                  <Icon name="arrow-right" size="small" />
+                </button>
+              )}
+            </Show>
+          </div>
+        </header>
         <Show when={props.record?.detail}>
           {(detail) => (
             <p class="orchestra-governance-reason" dir="auto">
@@ -135,7 +155,13 @@ function WorkResult(props: {
         <Show
           when={props.record?.output}
           fallback={
-            <p class="orchestra-governance-note">{language.t("orchestra.governance.work.result.unavailable")}</p>
+            <p class="orchestra-governance-note maestro-work-pending">
+              {language.t(
+                props.task.state === "running" || props.task.state === "needs-input"
+                  ? "orchestra.governance.work.result.pending"
+                  : "orchestra.governance.work.result.unavailable",
+              )}
+            </p>
           }
         >
           {(output) => (
@@ -192,5 +218,20 @@ function WorkResult(props: {
         </details>
       </div>
     </article>
+  )
+}
+
+function WorkPortrait(props: { task: TasksItem; portrait?: string }) {
+  return (
+    <Show
+      when={props.portrait}
+      fallback={
+        <span class="maestro-work-mark">
+          <Icon name={props.task.kind === "shell" ? "terminal" : "branch"} size="small" />
+        </span>
+      }
+    >
+      {(url) => <img class="maestro-work-portrait" src={url()} alt="" />}
+    </Show>
   )
 }

@@ -38,6 +38,7 @@ import {
   type Flow,
   type FlowEdge,
   type FlowNode,
+  INJECT,
   isEntry,
   moveNodes,
   type Outputs,
@@ -99,7 +100,6 @@ const OVERLAYS = [
 ].join(",")
 // Ctrl-click toggles the selection everywhere but on a Mac, where it opens the context menu.
 const IS_MAC = typeof navigator === "object" && /(Mac|iPod|iPhone|iPad)/.test(navigator.platform)
-let instances = 0
 
 export const sameEdge = (a: FlowEdge, b: FlowEdge) => a.from === b.from && a.to === b.to && a.port === b.port
 
@@ -145,7 +145,6 @@ export function Canvas(props: {
   api?: (api: CanvasApi) => void
 }) {
   let host!: HTMLDivElement
-  const marker = `wf-arrow-${++instances}`
   const [view, setView] = createSignal<View>({ k: 1, x: 0, y: 0 })
   const [size, setSize] = createSignal({ w: 0, h: 0 })
   const [animate, setAnimate] = createSignal(false)
@@ -164,14 +163,37 @@ export function Canvas(props: {
   const nodes = createMemo(() => props.flow.nodes.map((node) => ({ node, ...position(node) })))
   const byID = createMemo(() => new Map(nodes().map((item) => [item.node.id, item])))
   const at = (id: string) => byID().get(id)
+  const outs = (node: FlowNode) => outputsOf(props.flow, node, props.outputs)
+  // Context is still part of the persisted sequence. Only its port direction changes when placed above its receiver.
+  const vertical = createMemo(() =>
+    props.flow.kind !== "workflow"
+      ? []
+      : props.flow.edges.filter((edge) => {
+          const from = at(edge.from)
+          const to = at(edge.to)
+          return (
+            from?.node.type === INJECT &&
+            !!to &&
+            to.node.type !== INJECT &&
+            to.y - from.y >= NODE + 72 &&
+            Math.abs(to.x - from.x) <= NODE / 2 &&
+            props.flow.edges.filter((item) => item.from === edge.from).length === 1 &&
+            props.flow.edges.filter((item) => item.to === edge.to).length === 1
+          )
+        }),
+  )
+  const inputSide = (id: string): "top" | undefined => (vertical().some((edge) => edge.to === id) ? "top" : undefined)
+  const outputSide = (id: string): "bottom" | undefined => (vertical().some((edge) => edge.from === id) ? "bottom" : undefined)
   const groups = createMemo(() =>
     props.flow.phases.flatMap((phase) => {
-      const rect = groupRect(phase.nodeIds.flatMap((id) => at(id) ?? []))
+      const rect = groupRect(
+        phase.nodeIds.flatMap((id) => at(id) ?? []),
+        phase.nodeIds.some((id) => outputSide(id) === "bottom") ? 132 : 88,
+      )
       return rect ? [{ phase, rect }] : []
     }),
   )
   const groupOf = (id: string) => groups().find((item) => item.phase.nodeIds.includes(id))?.rect
-  const outs = (node: FlowNode) => outputsOf(props.flow, node, props.outputs)
   const wires = createMemo(() =>
     props.flow.edges.flatMap((edge) => {
       const from = at(edge.from)
@@ -184,13 +206,14 @@ export function Canvas(props: {
         outputs: outs(from.node).length,
         fromGroup: groupOf(edge.from),
         toGroup: groupOf(edge.to),
+        vertical: vertical().some((item) => sameEdge(item, edge)),
       })
       const on = selected().has(edge.from) || selected().has(edge.to)
       const ok = !!props.path && props.path.includes(edge.from) && props.path.includes(edge.to)
       return [{ edge, ...path, on, ok, dim: !!props.path && !ok }]
     }),
   )
-  const content = createMemo(() => bounds(nodes()))
+  const content = createMemo(() => bounds(nodes(), groups().map((item) => item.rect)))
   // The canvas coordinate space is always left to right; the add drawer sits at the end of the reading direction.
   const rtl = () => getComputedStyle(host).direction === "rtl"
   const inset = () => viewInset(props.drawer, rtl())
@@ -480,9 +503,10 @@ export function Canvas(props: {
     if (current?.mode !== "connect" || !current.at) return
     const from = at(current.from)
     if (!from) return
-    const sx = from.x + NODE
-    const sy = portY(from, current.port, outs(from.node).length)
-    return `M${sx} ${sy} C${sx + 60} ${sy} ${current.at.x - 60} ${current.at.y} ${current.at.x} ${current.at.y}`
+    const bottom = outputSide(current.from) === "bottom"
+    const sx = from.x + (bottom ? NODE / 2 : NODE)
+    const sy = bottom ? from.y + NODE : portY(from, current.port, outs(from.node).length)
+    return `M${sx} ${sy} C${sx + (bottom ? 0 : 60)} ${sy + (bottom ? 60 : 0)} ${current.at.x - 60} ${current.at.y} ${current.at.x} ${current.at.y}`
   }
 
   return (
@@ -499,7 +523,7 @@ export function Canvas(props: {
         "--wf-node-size": `${NODE}px`,
         "--wf-label-width": `${LABEL_WIDTH}px`,
         "--wf-view-zoom": `${view().k}`,
-        "background-size": `${20 * view().k}px ${20 * view().k}px`,
+        "background-size": `${22 * view().k}px ${22 * view().k}px`,
         "background-position": `${view().x}px ${view().y}px`,
       }}
       onPointerDown={down}
@@ -574,7 +598,10 @@ export function Canvas(props: {
               <PhaseHead
                 id={group().phase.id}
                 name={group().phase.name}
-                steps={props.text.steps(group().phase.nodeIds.length)}
+                steps={props.text.steps(
+                  group().phase.nodeIds.filter((id) => props.flow.kind !== "workflow" || at(id)?.node.type !== INJECT)
+                    .length,
+                )}
                 editing={ui.renaming === group().phase.id}
                 editable={!props.readOnly && !!props.onRenamePhase}
                 renameLabel={props.text.renamePhase(group().phase.name)}
@@ -593,7 +620,6 @@ export function Canvas(props: {
           )}
         </Index>
         <Wires
-          marker={marker}
           wires={wires()}
           selected={ui.edge}
           temp={temp()}
@@ -609,6 +635,8 @@ export function Canvas(props: {
                 x={position(node()).x}
                 y={position(node()).y}
                 outputs={outs(node())}
+                inputSide={inputSide(node().id)}
+                outputSide={outputSide(node().id)}
                 overlay={overlay()}
                 sub={overlay()?.sub ?? props.sub(node())}
                 selected={selected().has(node().id)}

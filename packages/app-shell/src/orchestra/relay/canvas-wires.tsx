@@ -3,7 +3,6 @@ import type { FlowEdge } from "./graph"
 import { Ic } from "./ui"
 
 export const edgeKey = (edge: FlowEdge) => `${edge.from}>${edge.to}:${edge.port}`
-const MARKER_TONES = ["normal", "blue", "good"]
 
 export type Wire = {
   edge: FlowEdge
@@ -11,7 +10,8 @@ export type Wire = {
   d: string
   mx: number
   my: number
-  // A wire that has to go back to an earlier row, drawn with an arrow of its own.
+  // Direction of the curve at its midpoint, so the arrow follows the actual connection.
+  angle: number
   back: boolean
   on: boolean
   ok: boolean
@@ -21,7 +21,6 @@ export type Wire = {
 // Every wire as one SVG: visible curves, a wider invisible target, and the temporary connection. Labels live with
 // the node's ports so an unconnected output keeps its meaning visible too.
 export function Wires(props: {
-  marker: string
   wires: Wire[]
   // The key of the selected wire.
   selected?: string
@@ -36,24 +35,6 @@ export function Wires(props: {
   }
   return (
     <svg class="wf-wires" width="1" height="1" aria-hidden="true">
-      <defs>
-        <Index each={MARKER_TONES}>
-          {(color) => (
-            <marker
-              id={`${props.marker}-${color()}`}
-              viewBox="0 0 8 8"
-              refX="7.2"
-              refY="4"
-              markerWidth="8"
-              markerHeight="8"
-              markerUnits="userSpaceOnUse"
-              orient="auto"
-            >
-              <path d="M0 0.8 7.4 4 0 7.2z" class={`wf-arrow ${color()}`} />
-            </marker>
-          )}
-        </Index>
-      </defs>
       <Index each={props.wires}>
         {(wire) => (
           <>
@@ -66,15 +47,13 @@ export function Wires(props: {
                 sel: edgeKey(wire().edge) === props.selected,
               }}
               d={wire().d}
-              marker-end={`url(#${props.marker}-${tone(wire())})`}
             />
-            <Show when={wire().back}>
-              <path
-                class={`wf-arrow ${tone(wire())}`}
-                classList={{ dim: wire().dim }}
-                d={`M${wire().mx + 4} ${wire().my - 4} L${wire().mx - 3} ${wire().my} L${wire().mx + 4} ${wire().my + 4}z`}
-              />
-            </Show>
+            <path
+              class={`wf-arrow ${tone(wire())}`}
+              classList={{ dim: wire().dim }}
+              d="M-4 -4 4 0 -4 4z"
+              transform={`translate(${wire().mx} ${wire().my}) rotate(${wire().angle})`}
+            />
           </>
         )}
       </Index>

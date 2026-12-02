@@ -42,24 +42,37 @@ export function ActivityDocker(props: { query: string }) {
   )
 
   return (
-    <div aria-busy={state().cache.busy || state().read.busy}>
+    <div>
       <div class="activity-section-heading activity-docker-heading">
         <p class="mx-note">
           {language.t("orchestra.monitor.dockerSource")} <code>{snapshot()?.source ?? unread()}</code>
         </p>
         <div class="activity-docker-actions">
-          <button type="button" class="mx-btn" disabled={state().cache.busy} onClick={() => void reading().refresh()}>
+          <button type="button" class="mx-btn" aria-busy={state().cache.busy} disabled={state().cache.busy} onClick={() => void reading().refresh()}>
             {language.t("orchestra.monitor.refresh")}
           </button>
           <button
             type="button"
             class="mx-btn primary"
-            disabled={state().read.busy || state().awaitingCache}
+            aria-busy={state().read.busy}
+            disabled={state().read.busy || state().awaitingCache || inventory()?.sizeState === "pending"}
             onClick={() => void reading().read()}
           >
             {language.t("orchestra.monitor.dockerRead")}
           </button>
         </div>
+      </div>
+
+      <div aria-live="polite">
+        <Show when={state().read.busy}>
+          <p class="mx-note">{language.t("orchestra.monitor.dockerReading")}</p>
+        </Show>
+        <Show when={inventory()?.sizeState === "pending"}>
+          <p class="mx-note" role="status">{language.t("orchestra.monitor.dockerSizePending")}</p>
+        </Show>
+        <Show when={inventory()?.sizeState === "unavailable"}>
+          <p class="mx-note" role="status">{language.t("orchestra.monitor.dockerSizeUnavailable")}</p>
+        </Show>
       </div>
 
       <Show when={state().cache.failed || state().read.failed}>
@@ -102,7 +115,7 @@ export function ActivityDocker(props: { query: string }) {
                     : "orchestra.monitor.filterMiss",
               )}
             </strong>
-            <Show when={!inventory() && !snapshot()?.attempt}>
+            <Show when={!inventory() && !snapshot()?.attempt && !state().read.busy}>
               <p>{language.t("orchestra.monitor.dockerReadHint")}</p>
             </Show>
             <p>{language.t("orchestra.monitor.dockerAge", { age: inventoryAge() })}</p>

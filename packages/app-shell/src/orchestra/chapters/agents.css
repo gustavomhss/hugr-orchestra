@@ -54,8 +54,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.orchestra-agents .mx-btn,
-.agents-dialog .mx-btn {
+.orchestra-agents .mx-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -67,9 +66,14 @@
   font-size: var(--orchestra-font-size-sm);
   font-weight: 500;
 }
-.orchestra-agents .mx-btn:not(.primary),
-.agents-dialog .mx-btn:not(.primary) {
+.orchestra-agents .mx-btn:not(.primary) {
   background: var(--agent-surface);
+}
+.agents-dialog .mx-btn:not(.primary, :hover) {
+  background: transparent;
+}
+.agents-dialog .mx-btn:not(.primary):hover {
+  background: var(--orchestra-surface-hover);
 }
 .orchestra-agents .mx-btn:disabled,
 .agents-dialog .mx-btn:disabled {
@@ -85,6 +89,9 @@
   stroke-width: 1.55;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.agents-ic[data-directional]:dir(rtl) {
+  transform: scaleX(-1);
 }
 .agents-workspace {
   display: grid;
@@ -299,7 +306,63 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
 }
+.agents-clear {
+  align-self: flex-start;
+}
+
+/* A default profile is a desktop preview, not a selected destination in the compact directory. */
+@container agents-shell (width > 840px) {
+  .agent-row[data-preview] {
+    border-color: var(--mx-line);
+    background: var(--agent-accent);
+    box-shadow: inset 2px 0 var(--mx-blue);
+  }
+  [dir="rtl"] .agent-row[data-preview] {
+    box-shadow: inset -2px 0 var(--mx-blue);
+  }
+}
+
+/* Light uses the kit's own contrast and elevation tokens, just like the approved dark surface. */
+html[data-color-scheme="light"] .orchestra-agents .agents-roster {
+  background: var(--mx-soft);
+}
+html[data-color-scheme="light"] .orchestra-agents :is(.agents-roster, .agents-detail-pane) {
+  mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
+}
+html[data-color-scheme="light"] .orchestra-agents .mx-btn {
+  gap: 7px;
+  min-block-size: 30px;
+  padding: 0 10px;
+  border-radius: var(--orchestra-radius-sm);
+  font-weight: 400;
+}
+html[data-color-scheme="light"] .orchestra-agents .agents-heading {
+  min-block-size: 36px;
+}
+html[data-color-scheme="light"] .orchestra-agents .mx-btn:not(.primary, :hover) {
+  background: transparent;
+}
+html[data-color-scheme="light"] .orchestra-agents .mx-btn:not(.primary):hover {
+  background: var(--orchestra-surface-hover);
+}
+html[data-color-scheme="light"] .agent-screen .mx-field :is(input, select, textarea) {
+  border-radius: var(--orchestra-radius-sm);
+}
+
 @container agents-shell (max-width: 840px) {
+  /* Keep the page heading accessible while the profile supplies the only visible navigation bar. */
+  .orchestra-agents[data-detail] .agents-heading {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .orchestra-agents[data-detail] .agents-heading > button,
+  .orchestra-agents[data-detail] .agents-heading .agents-scope {
+    display: none;
+  }
   .agents-workspace {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -307,25 +370,90 @@
   .agents-workspace[data-detail] .agents-roster {
     display: none;
   }
+  .orchestra-agents .mx-btn {
+    gap: 7px;
+    min-block-size: 30px;
+    padding: 0 10px;
+    border-radius: var(--orchestra-radius-sm);
+    font-weight: 400;
+  }
+  .orchestra-agents .mx-btn:not(.primary, :hover) {
+    background: transparent;
+  }
+  .orchestra-agents .mx-btn:not(.primary):hover {
+    background: var(--orchestra-surface-hover);
+  }
   .agents-roster {
+    padding: 20px;
     border-inline-end: 0;
   }
+  .agents-roster-controls {
+    gap: 10px;
+    padding-inline: 0;
+  }
+  .agents-search {
+    block-size: 34px;
+    gap: 10px;
+  }
+  .agents-search input {
+    font-size: var(--orchestra-font-size-sm);
+  }
+  .agent-row-title {
+    font-size: var(--orchestra-font-size-lg);
+  }
+  .agents-filters button {
+    min-block-size: 30px;
+    padding-inline: 10px;
+  }
+  .agents-grid {
+    margin-block-start: 8px;
+    gap: 2px;
+  }
+  .agent-row {
+    padding: 14px 10px;
+  }
+  .agent-row .agent-role {
+    font-size: var(--orchestra-font-size-sm);
+  }
+  .agent-row .agent-desc {
+    font-size: var(--orchestra-font-size-md);
+    line-height: 1.5;
+  }
   .agents-detail-pane {
-    padding: 22px;
+    padding: 0 20px 20px;
+  }
+  .agents-roster,
+  .agents-detail-pane {
+    mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
   }
   .agent-screen .agent-back {
     display: inline-flex;
   }
+  html[data-color-scheme="light"] .orchestra-agents .agents-roster {
+    background: transparent;
+  }
 }
+
 @media (max-width: 640px) {
+  .orchestra-agents {
+    background: var(--agent-canvas);
+  }
   .orchestra-agents .agents-inner {
-    inline-size: calc(100% - 24px);
-    max-inline-size: calc(100% - 24px);
-    padding-block: 18px 12px;
-    gap: 14px;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    padding-block: 0;
+    gap: 0;
+  }
+  .agents-workspace {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .agents-heading {
+    padding: 20px 20px 14px;
   }
   .agents-heading h1 {
-    font-size: var(--orchestra-font-size-xl);
+    font-size: var(--orchestra-font-size-2xl);
   }
   .agents-heading > div {
     flex-wrap: wrap;
@@ -335,11 +463,7 @@
     max-inline-size: 16ch;
     padding-inline-start: 6px;
   }
-  .agents-detail-pane {
-    padding: 18px 14px;
+  .agents-roster {
+    padding-block-start: 0;
   }
-}
-
-.agents-clear {
-  align-self: flex-start;
 }
