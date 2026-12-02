@@ -1,0 +1,85 @@
+{
+  "schema": "sol-post-hold-source-r11",
+  "sourceOnly": true,
+  "runtimeRevision": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "historicalPreparationSHA256": "95ff8ed9821d3635e67da32c3641a58d1517eee9ba68be95cbb88614185be9c6",
+  "liveIndexAuthority": "actual native Task.IndexPinned and unchanged qualified H3 reader",
+  "testEntryPoint": "python -m unittest discover -s post-hold-source -p test_post_hold_r11.py -v",
+  "testMethods": 9,
+  "testExecution": "not-executed; separate real Linux Actions guard required",
+  "syntaxInspection": "AST/source inspection only",
+  "nativeInputsCreated": false,
+  "qualificationComplete": false,
+  "files": [
+    {
+      "path": "OPERATIONS.md",
+      "bytes": 11646,
+      "sha256": "3db5c2a9ce13b7058ad32994715314bf449c6d50dd362d7cb37ca56bde980adb"
+    },
+    {
+      "path": "historical-data/historical-transport-map-v9.json",
+      "bytes": 4457,
+      "sha256": "0add8aa8a402d7ab11e139e9f835ba19790bc66df3bb7c482144a63ab0760b5d"
+    },
+    {
+      "path": "historical-data/transport-map.json",
+      "bytes": 7232,
+      "sha256": "8845a7a38dea9776c7f8f7190aa97eb7f9eee249ac9cb2853f191384c930505f"
+    },
+    {
+      "path": "observe_held_r11.py",
+      "bytes": 3593,
+      "sha256": "9c3bdf37f69517009232ea5341e767c856066f808f4865a441287514853145b8"
+    },
+    {
+      "path": "qualified-source/c6_readable_v10.py",
+      "bytes": 11590,
+      "sha256": "e5a7c358922bd999f175a1a4d194edf653be15dc658db0d79f18ca7ff87ee5e5"
+    },
+    {
+      "path": "qualified-source/continuation_r11.py",
+      "bytes": 47800,
+      "sha256": "f1e10a8007f87a0f1dae82509e00720fa113eaa45e8b46c9e0e45db6ed1e7ee6"
+    },
+    {
+      "path": "qualified-source/held_candidate_v10.py",
+      "bytes": 47475,
+      "sha256": "0865af9b3c814adce31426633c763b133dcbf84273f9a05c4533fe44e53a41e3"
+    },
+    {
+      "path": "qualified-source/historical_evidence_v9.py",
+      "bytes": 6500,
+      "sha256": "3c0c1b3febcd4f72b6c9dd33388368d38420e2e4ddb3766f309830ceae8358ae"
+    },
+    {
+      "path": "qualified-source/native_v10_common.py",
+      "bytes": 19401,
+      "sha256": "01304f4720ffd9d1d5bc802d191f72d73cdf2fb521ec7d4bdd2bbd5e5cf40ae7"
+    },
+    {
+      "path": "qualified-source/readable_evidence_v5b.py",
+      "bytes": 32849,
+      "sha256": "1e124190a6b27247fca87b28946125b0f5541511859e7cd41e50de6e5f085faa"
+    },
+    {
+      "path": "qualified-source/runtime_authority_v5.py",
+      "bytes": 10297,
+      "sha256": "0dcb674ea7c3af2b54660f5c003be327a0462f9fa9e7b17884e69309cfb36716"
+    },
+    {
+      "path": "qualified-source/runtime_delta_v10.py",
+      "bytes": 201968,
+      "sha256": "28dee740d413800e30cb7d0c4a59252e47195a906c2c596528b9f660c34752f5"
+    },
+    {
+      "path": "r11_later_transport.py",
+      "bytes": 22497,
+      "sha256": "36dd4812a15a060187f61b9ac11aea73fab2d5672c27f18a64a69223b055b765"
+    },
+    {
+      "path": "test_post_hold_r11.py",
+      "bytes": 7383,
+      "sha256": "543250b6a819c03ce4cc22fd4a7743f8404d76e0abe4e2d03c69072960ffb046"
+    }
+  ]
+}

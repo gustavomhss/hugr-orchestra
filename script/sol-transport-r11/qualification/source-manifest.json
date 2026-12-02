@@ -1,0 +1,65 @@
+{
+  "schema": "sol-candidate-qualification-source-r11",
+  "preparedAtUTC": "2026-12-02T10:51:02.288080+00:00",
+  "sourceOnly": true,
+  "files": [
+    {
+      "path": "OPERATIONS.md",
+      "bytes": 7683,
+      "sha256": "d91a67a264847bf627a1157b5dfb8ef1e1852f6b505ebe8f2a6c096852b476fe"
+    },
+    {
+      "path": "candidate-c-r11.py",
+      "bytes": 24406,
+      "sha256": "c8bc3f33f0a56af7cede7d40b340266dabbd35e87bc1892984ef8c46ecb55393"
+    },
+    {
+      "path": "owner-transport-r11.patch",
+      "bytes": 21974,
+      "sha256": "5ce9c5e0d9d81520206a69cff417102dc6ee713027c977d45ba7bda31663ab55"
+    },
+    {
+      "path": "qualified/candidate-c-v10.py",
+      "bytes": 15576,
+      "sha256": "b76b04f5f1ebbaef458fbfce2af47b7ed2c9369a42e3eda252f9d87787a478dd"
+    },
+    {
+      "path": "qualified/candidate_c_remote.py",
+      "bytes": 34607,
+      "sha256": "418e04a7855e1c07ec5d4deef72dcf43c49dd92018a577c190a22924775cc3a6"
+    },
+    {
+      "path": "qualified/candidate_c_v10.py",
+      "bytes": 4399,
+      "sha256": "d2e428206d1e4665e2598dd67b6ba55f10d43528ccfc44793aef34bc9bdfe6cd"
+    },
+    {
+      "path": "source-provenance.json",
+      "bytes": 1809,
+      "sha256": "6efc3cf86a3ed3bc73dfd80acb087d67d13be7195b4d276e5aa965633cc28f9a"
+    },
+    {
+      "path": "test-qualification-transport-r11.py",
+      "bytes": 10530,
+      "sha256": "d60cb6ae9e6f1394b697c8e54b8f138e6873c4629ba275f5286771701a03f795"
+    }
+  ],
+  "runtimeRevision": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "plannedLinuxTests": 17,
+  "linuxValidationPending": true,
+  "testsExecutedLocally": false,
+  "testsExecutedOnMac": false,
+  "qualifiedRemoteBodyChanged": false,
+  "qualifiedCaptureChanged": false,
+  "historicalNativeStateRewritten": false,
+  "nativeAuthorityCreated": false,
+  "sshExecuted": false,
+  "githubAPICalled": false,
+  "nativeInputsCreated": false,
+  "sharedPackage": {
+    "schema": "sol-post-hold-source-r11",
+    "manifestSHA256": "20b12ba2b63231e1d1f6343bd18d1f0066101559581553fb3b32615fc1d6fd64",
+    "bridgeSHA256": "36dd4812a15a060187f61b9ac11aea73fab2d5672c27f18a64a69223b055b765",
+    "runtimeArgumentsRequired": true
+  }
+}

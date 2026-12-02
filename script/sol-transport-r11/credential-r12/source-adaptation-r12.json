@@ -1,0 +1,172 @@
+{
+  "addedFunctions": [
+    "filesystem_readback"
+  ],
+  "changedExistingFunctions": [
+    "preflight"
+  ],
+  "credentialKeyOrAuthOpened": false,
+  "custodyFreshnessSeconds": 900,
+  "environmentScope": {
+    "callsOnly": [
+      "module.state(binding, False)",
+      "module.verify_cohort_files(binding)"
+    ],
+    "fullPatchOnly": "qualified state uses full git diff HEAD --; no name-only diff added; H2/H3 behavior not changed",
+    "mechanism": "append one process environment Git config slot at inherited GIT_CONFIG_COUNT",
+    "nativeAndProviderOperationsOutsideScope": true,
+    "option": "diff.autoRefreshIndex",
+    "repositoryOrGlobalConfigWritten": false,
+    "restoration": "finally restores exact original presence/value of COUNT and the touched KEY/VALUE slot; other slots unchanged",
+    "value": "false"
+  },
+  "filesystemReadbackASTSHA256": "63f92c4c23400f56afba71b6a4452136d2d3538f25acc78c69800bf762831aff",
+  "nativeCredentialAndDatabaseGuardsUnchanged": true,
+  "nativeProgram": {
+    "byteExactToR11": true,
+    "bytes": 6295,
+    "path": "credential-native-v10.ts",
+    "sha256": "2076457e7f6b2db73e98c93db32116777a5204d70ef3accd3447f773579390ad"
+  },
+  "nativeProgramExecuted": false,
+  "ownerSourceByteExact": true,
+  "ownerSourceSHA256": "24d1df1bb15d7e205a9ea365359796e118a2534c195298981efa20635d630c79",
+  "preflight": {
+    "currentASTSHA256": "eb54b967317c00a80666790b56e86d0daf420ad3f1e528899983fa672bebd129",
+    "onlyStatementReplacement": "filesystem=module.state(binding,False);cohort=module.verify_cohort_files(binding) -> filesystem,cohort=filesystem_readback(module,binding)",
+    "priorASTSHA256": "810e5c48c6e6691623d41f27fd56eefd81a34a37a9e497558cd12f77b59769ae"
+  },
+  "priorPackageManifestPath": "qualified-source/package-manifest-r11.json",
+  "priorPackageManifestSHA256": "8f984c3f179875988eb67f6850270344ed55c11ab06fdefb9cec17ac30b77b61",
+  "priorRemotePath": "qualified-source/rehydrate-credential-remote-r11.py",
+  "priorRemoteSourceSHA256": "efb4dd52d7c3d6a4d8da7ed52d75b5fa24368e84cee06d07bc5e182c010dcc8f",
+  "protectedRemoteFunctions": [
+    {
+      "astSHA256": "27837a75c15f9482c7de918c1fe84527072d85a29c927f53e55db12a379aa4a8",
+      "functionOrClass": "Refused",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "552aa61df2c900512fb25ce3c613c7a1fccd1c0a569cc341f2ac0ef469ccccc7",
+      "functionOrClass": "need",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "5d2f17cf600e426b5b233fbac6acbf635ebc09f06bca0fad37d5385c1d852ed6",
+      "functionOrClass": "sha",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "8090dff9f8c8ccdc36735665543f976695248ceec750f76c61419470d33e6ff0",
+      "functionOrClass": "validate_host",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "74e000831566271f4c41f9dd4831db8bed0fcbba3fbc7a506331ca23831ef77d",
+      "functionOrClass": "validate_restoration",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "698e3acf3a4af805f2eae8dd43d36a37370a13a2645844c9523cfaeceb910be6",
+      "functionOrClass": "canonical",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "d8eaa7df4569a7febae05a42d58c627e983cfe94d794956db6ddaf731ab3e920",
+      "functionOrClass": "encoded",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "510c92e9f027c816860b11644bc589c8ed96206dffd85ba4fcc48b8d00f50b44",
+      "functionOrClass": "regular",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "49696dd87abb78097d68633ce54ead7baf7773a30141b995bbbf6ccd7559c378",
+      "functionOrClass": "save",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "981aecc8cb2de080cd72b5ee3c907a84508672fadee2d09f7b055af0c1675f26",
+      "functionOrClass": "table_digest",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "12bb50cf5ff8672860b6bf0d810d3c3e2c8c0e31bf4b609ec0b4646198f17727",
+      "functionOrClass": "snapshot",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "e48309e74985efac2c37c83f8a096304fc4254c3c8688d4cd6aea0454b4494fb",
+      "functionOrClass": "without_credentials",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "2182a73721674e1a1a6851fea334917b0e9788ce73debf05d16abca16ec1ef8a",
+      "functionOrClass": "initialization_delta",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "632fb5b46818f7ba2478c1dc2bb66f78c43af860789ca511ddc88c80d1a27929",
+      "functionOrClass": "same_id_delta",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "191c06d0e5771accb3c263dbfbe055974d626176b7de80696c03006a8535d19a",
+      "functionOrClass": "NoRedirect",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "591709f6592bafe573fbd8626009298d0906d61d25e835f541029d8298669093",
+      "functionOrClass": "idle",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "9b2c25598a60e0125d24afb532aaeb6b262efba85e792d1eb2d2a0dc459d39da",
+      "functionOrClass": "process_boundary",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "cebb850d32e43daa1527531b5f822fb30a0ffe690d9210293fba8b635c9ddc5b",
+      "functionOrClass": "load_bootstrap_module",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "3f131f8d57f103af47dcf3b998ddfa6339f7bdd5a284f1ab97596b4eb37bc6f0",
+      "functionOrClass": "stable",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "c39053e5e46c2c794006115ca31e51ef7aa52aa06ea81bd45adc2c8ea50a9aaf",
+      "functionOrClass": "checkpoint_snapshot",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "e83ba4c61a128671b0b3d1b2ba54ef596cf87ec68bb9e86f2e39a125e89a29a0",
+      "functionOrClass": "native",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "d77444778eadd1199376b286297e43d68162ecfbc9314b6de55e16f0640cbc39",
+      "functionOrClass": "probe",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "ac3cd0d9220c697dff4a6fc3aedb7d6ec8346c1616a8719012eb1db70a8764bc",
+      "functionOrClass": "main",
+      "unchanged": true
+    }
+  ],
+  "remoteSourceSHA256": "89f9afc7a02c6bffd8941c8d86d07f84f6f9732a75a56376f8495fdbb5197b55",
+  "restorationHelperUnchanged": true,
+  "rootActionsQualificationRequiredBeforeUse": true,
+  "schema": "sol-credential-source-scope-adaptation-r12",
+  "sourceRevision": "r12",
+  "sourceSyntaxParsed": true,
+  "sshExecuted": false,
+  "state": "source-prepared-not-executed",
+  "testsExecuted": false,
+  "testsPrepared": 25,
+  "transportRevision": "r11",
+  "transportSchemasUnchanged": true
+}

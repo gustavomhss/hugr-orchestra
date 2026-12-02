@@ -1,0 +1,125 @@
+{
+  "branch": "sol-v10-transport",
+  "createdAt": "2026-12-02T10:51:34.838587+00:00",
+  "credentialKeyOrAuthOpened": false,
+  "files": [
+    {
+      "bytes": 10812,
+      "path": "OPERATIONS.md",
+      "sha256": "2a50bb8b2f8f1b870c9f456297b75b3b644c9a4f0f1856818d17894d6f30ca6c"
+    },
+    {
+      "bytes": 6295,
+      "path": "credential-native-v10.ts",
+      "sha256": "2076457e7f6b2db73e98c93db32116777a5204d70ef3accd3447f773579390ad"
+    },
+    {
+      "bytes": 880,
+      "path": "historical-key-metadata-proof.json",
+      "sha256": "d8024fb91723551cf8e9667a27cf9cc3b766a0a05cfda00632de4c724edb8419"
+    },
+    {
+      "bytes": 1641,
+      "path": "native-api-source-map.json",
+      "sha256": "3789f1a3eb637570b3892e3b05643f5e1d1519cb6d65a92a381d18ac682aaea0"
+    },
+    {
+      "bytes": 3735,
+      "path": "qualified-source/package-manifest-r11.json",
+      "sha256": "8f984c3f179875988eb67f6850270344ed55c11ab06fdefb9cec17ac30b77b61"
+    },
+    {
+      "bytes": 2842,
+      "path": "qualified-source/package-manifest-v10.json",
+      "sha256": "be6845ee3a8cdc7555330ceb31646c82f10b9e92d1b517ed8ba66174e9db7b75"
+    },
+    {
+      "bytes": 28087,
+      "path": "qualified-source/rehydrate-credential-remote-r11.py",
+      "sha256": "efb4dd52d7c3d6a4d8da7ed52d75b5fa24368e84cee06d07bc5e182c010dcc8f"
+    },
+    {
+      "bytes": 26702,
+      "path": "qualified-source/rehydrate-credential-remote-v10.py",
+      "sha256": "7bf9880394a8ba9856ba79726ad9b756cc3a2f2bbd72d3972e200ce5bc1a8986"
+    },
+    {
+      "bytes": 8559,
+      "path": "qualified-source/rehydrate-credential-v10.py",
+      "sha256": "68d8a6d29afc0b7d1508cd91922348918b957d373dd7ecee0891ff9e9effdc4c"
+    },
+    {
+      "bytes": 10454,
+      "path": "rehydrate-credential-r11.py",
+      "sha256": "24d1df1bb15d7e205a9ea365359796e118a2534c195298981efa20635d630c79"
+    },
+    {
+      "bytes": 29097,
+      "path": "rehydrate-credential-remote-r11.py",
+      "sha256": "89f9afc7a02c6bffd8941c8d86d07f84f6f9732a75a56376f8495fdbb5197b55"
+    },
+    {
+      "bytes": 6875,
+      "path": "source-541ca/credential-cipher.ts",
+      "sha256": "200d4840acfb32e37534cc7fb1c8e6d0778f3e205e0a198da46a5823666d4447"
+    },
+    {
+      "bytes": 1263,
+      "path": "source-541ca/credential-schema.ts",
+      "sha256": "141f051d45fbb49d08b72154d5ddc4d398b87f18b106b948e67fa05a72e4bef6"
+    },
+    {
+      "bytes": 12749,
+      "path": "source-541ca/credential.ts",
+      "sha256": "d091c6c02c5ba51b930ac55cf8ca473d048f8b336e9dccf310e2c2f6f978b2e8"
+    },
+    {
+      "bytes": 2632,
+      "path": "source-541ca/database.ts",
+      "sha256": "9d3beacaf3ee327c0ea2d62f24907833c925a259b289e3d931419cfdbdec54a8"
+    },
+    {
+      "bytes": 6343,
+      "path": "source-adaptation-r11.json",
+      "sha256": "cac6916b94cb21dc53be60503cec98cab1ad9855ebad31e9dd05c56ccaf0bd95"
+    },
+    {
+      "bytes": 6331,
+      "path": "source-adaptation-r12.json",
+      "sha256": "f89b1181f193c525dcc57e1942f13b35170241b2efa4ad4bc6460707e1336a0d"
+    },
+    {
+      "bytes": 6806,
+      "path": "source-proof-v9.json",
+      "sha256": "c54b7b59c7cb4ea2ebc052fbc8161bf71a43c3facfbb75d7f6fb2356835a66a5"
+    },
+    {
+      "bytes": 17716,
+      "path": "test-rehydrate-credential-r11.py",
+      "sha256": "f051e119b06182eb45097deef7a8eb1219336d100d30462ea4e5d0a5704edbd9"
+    },
+    {
+      "bytes": 2666,
+      "path": "validate-rehydration-source-on-actions-r11.py",
+      "sha256": "65b077cc2925b92651bfd4b23323ce88576bd0651c127ba2eaed702426eb8301"
+    }
+  ],
+  "futureHostIdentityRequired": true,
+  "historicalMetadataReceiptSHA256": "1b560a1e4c73da9edb8885e8a5158e68aaf211fd1e75762a5701693f5c049e95",
+  "linuxSourceValidationPending": true,
+  "metadataSHA256": "dfdc079a9180eb7b1e4bd2f7364a9eb23efe4a0e9072bc29a19e24ea4ec843b1",
+  "nativeInputsCreated": false,
+  "nativeProgramByteExact": true,
+  "nativeProgramExecuted": false,
+  "nativeProgramSHA256": "2076457e7f6b2db73e98c93db32116777a5204d70ef3accd3447f773579390ad",
+  "priorPackageManifestSHA256": "8f984c3f179875988eb67f6850270344ed55c11ab06fdefb9cec17ac30b77b61",
+  "qualifiedManifestSHA256": "be6845ee3a8cdc7555330ceb31646c82f10b9e92d1b517ed8ba66174e9db7b75",
+  "schema": "sol-credential-rehydration-source-package-r11",
+  "sourceAdaptationR12SHA256": "f89b1181f193c525dcc57e1942f13b35170241b2efa4ad4bc6460707e1336a0d",
+  "sourceProofSHA256": "c54b7b59c7cb4ea2ebc052fbc8161bf71a43c3facfbb75d7f6fb2356835a66a5",
+  "sourceRevision": "r12",
+  "sshExecuted": false,
+  "syntaxParsed": true,
+  "testsExecuted": false,
+  "testsPrepared": 25
+}

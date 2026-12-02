@@ -1,0 +1,36 @@
+{
+  "schema": "sol-candidate-qualification-source-provenance-r11",
+  "preparedAtUTC": "2026-12-02T10:51:02.283776+00:00",
+  "qualifiedSourceDirectory": "/Users/gustavoschneiter/Documents/HuGR/orchestra-sol-native-return/operator-state/recovery-20261130/tutubom-recovery-v10-20261202/native-helpers-v10-held-private-index-r1",
+  "runtimeRevision": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "sourceHost": {
+    "runID": 46811122274,
+    "jobID": 143221740085,
+    "attempt": 1
+  },
+  "originalPreparationSHA256": "95ff8ed9821d3635e67da32c3641a58d1517eee9ba68be95cbb88614185be9c6",
+  "originalActiveReviewSHA256": "f4df7364ef41d542ad36015518bcad2cf0559f775e60115933363c2bc43fdad1",
+  "sharedPackage": {
+    "schema": "sol-post-hold-source-r11",
+    "manifestSHA256": "20b12ba2b63231e1d1f6343bd18d1f0066101559581553fb3b32615fc1d6fd64",
+    "bridgeSHA256": "36dd4812a15a060187f61b9ac11aea73fab2d5672c27f18a64a69223b055b765",
+    "runtimeArgumentsRequired": true
+  },
+  "actualExecutionHost": null,
+  "actualCandidateTree": null,
+  "futureOperationPerformed": false,
+  "changes": [
+    "Explicit current tuple/source/map/first-bundle validation separate from unchanged historical native state.",
+    "Compose reviewed post-hold H3 preflight with byte-exact candidate capture/config and remote qualification body.",
+    "Signing request compares current verified four-field host; authentication/signature semantics unchanged.",
+    "Require explicit actual candidate tree and held-observation SHA; retain transport source and map provenance."
+  ],
+  "qualifiedRemoteBodyChanged": false,
+  "qualifiedCaptureChanged": false,
+  "historicalNativeStateRewritten": false,
+  "nativeAuthorityCreated": false,
+  "testsExecuted": false,
+  "sshExecuted": false,
+  "githubAPICalled": false,
+  "nativeInputsCreated": false
+}

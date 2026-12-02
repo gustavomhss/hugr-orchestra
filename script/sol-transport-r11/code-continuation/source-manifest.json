@@ -1,0 +1,60 @@
+{
+  "schema": "sol-review-task-source-r11",
+  "sourceOnly": true,
+  "runtimeRevision": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "sharedPackageSHA256": "20b12ba2b63231e1d1f6343bd18d1f0066101559581553fb3b32615fc1d6fd64",
+  "historicalPreparationSHA256": "95ff8ed9821d3635e67da32c3641a58d1517eee9ba68be95cbb88614185be9c6",
+  "testEntryPoint": "python -m unittest discover -s code-continuation-source -p test_review_task_r11.py -v",
+  "testMethods": 12,
+  "testExecution": "not-executed; separate real Linux Actions guard required",
+  "syntaxInspection": "AST/source inspection only",
+  "nativeInputsCreated": false,
+  "qualificationComplete": false,
+  "files": [
+    {
+      "path": "OPERATIONS.md",
+      "bytes": 18432,
+      "sha256": "423cfd94578c883837c18cd8e858a875275984d2231471e629fae71ecec97665"
+    },
+    {
+      "path": "qualified-source/admit-code-review-v10.py",
+      "bytes": 11425,
+      "sha256": "b56bf2dea543fb8acca4807201186a89fb252e95658efb4b1ed4bb663718aadf"
+    },
+    {
+      "path": "qualified-source/candidate_c_v10.py",
+      "bytes": 4399,
+      "sha256": "d2e428206d1e4665e2598dd67b6ba55f10d43528ccfc44793aef34bc9bdfe6cd"
+    },
+    {
+      "path": "qualified-source/code_review_v10.py",
+      "bytes": 14838,
+      "sha256": "4246449ed972c449c708065199bd1ee9883b7e64040586728623bd89796071fb"
+    },
+    {
+      "path": "qualified-source/observe-code-review-v10.py",
+      "bytes": 7473,
+      "sha256": "6f4770b98352c026d46d1f6a93f18108d36d72c4c129ed5e7bca8650081b5973"
+    },
+    {
+      "path": "qualified-source/task_continuation_remote_v10.py",
+      "bytes": 21372,
+      "sha256": "3abe5288be4f5d514af8bc2de4816b6753a27745262b9868406409aa24950f3a"
+    },
+    {
+      "path": "qualified-source/task_continuation_v10.py",
+      "bytes": 14082,
+      "sha256": "20e986e72c6aa2f6b03b4b7a86ee3fcd69c2ee6e2a56234d3cd1cd3ba6e7e682"
+    },
+    {
+      "path": "review_task_r11.py",
+      "bytes": 26958,
+      "sha256": "e21735607c37840ee48707c5f50b3208d271d55bfb3fff8b7bce34d939de23e3"
+    },
+    {
+      "path": "test_review_task_r11.py",
+      "bytes": 14181,
+      "sha256": "356a4420480682cff7de59d9fc8e33b6e061f04f0c17a3c6290ed7de46230e53"
+    }
+  ]
+}

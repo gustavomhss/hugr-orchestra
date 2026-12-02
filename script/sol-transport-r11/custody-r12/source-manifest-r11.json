@@ -1,0 +1,57 @@
+{
+  "branch": "sol-v10-transport",
+  "change": "Permit exactly one optional ssh-keygen runner@ comment while retaining raw route pins and all transport limits.",
+  "files": [
+    {
+      "bytes": 7150,
+      "path": "OPERATIONS.md",
+      "sha256": "56a46e7fff3d37a9cc826d262e0a6faa74f575f57e921fca8ad8121e1bcda5c1"
+    },
+    {
+      "bytes": 1748,
+      "path": "REVISION.md",
+      "sha256": "5df50c20ae63f7ad22e0ef9260ade6c39be20da8c749e8d7e779469ccad9ac80"
+    },
+    {
+      "bytes": 882,
+      "path": "SOURCE-DIFF.md",
+      "sha256": "ecf55f66f7ba657a579a9825cdadb89b9391d89599b3d003590f047cc9aae7a7"
+    },
+    {
+      "bytes": 15197,
+      "path": "custody_common_r11.py",
+      "sha256": "0cf94e3c15a37e915a2e289d0064edb50b0f3eea08833d34b1835a843d32e752"
+    },
+    {
+      "bytes": 2853,
+      "path": "custody_ssh_r11.py",
+      "sha256": "29e30904151abf812179a159f8eb9fa499601fde6e21fd529cfea9a003ffe7d5"
+    },
+    {
+      "bytes": 9302,
+      "path": "custody_watch_r11.py",
+      "sha256": "5629438f542b46a670fc20d1b42f6c361fb767dfca212e76c343372514401431"
+    },
+    {
+      "bytes": 1010,
+      "path": "previous-source-manifest-r11.json",
+      "sha256": "fcdbf0ab6bd181757f6956bc67682a1b2390d81b477ac207b0cb75662c97e270"
+    },
+    {
+      "bytes": 9886,
+      "path": "test_custody_r11.py",
+      "sha256": "436b2eb8de7cebcc9da9949dffba85ce99c1cc2fc5d6e36a6f663050c4fbf2c4"
+    }
+  ],
+  "nativeInputsCreated": false,
+  "plannedLinuxTests": 20,
+  "preparedAtUTC": "2026-12-02T10:55:15.611685+00:00",
+  "previousSourceManifestSHA256": "fcdbf0ab6bd181757f6956bc67682a1b2390d81b477ac207b0cb75662c97e270",
+  "qualifiedWatcherSHA256": "319f3cfadb9c57b9e1926b287f5cdc2ef3a29fab81f00fcc94b9767dbbed2afd",
+  "revision": 12,
+  "schema": "sol-custody-source-package-r11",
+  "sourceOnly": true,
+  "sshExecuted": false,
+  "testsExecuted": false,
+  "watcherLaunched": false
+}

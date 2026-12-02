@@ -1,0 +1,168 @@
+{
+  "allThirteenOriginalSourceFilesMatchedQualifiedManifest": true,
+  "bindingPath": "/home/runner/work/_temp/sol-native-recovery/operator/rehost-binding-r11.json",
+  "bindingSchema": "sol-transport-recovery-binding-r11",
+  "changes": [
+    "R11 outer filenames, receipt namespaces and provenance",
+    "Exact new execution tuple and sol-v10-transport branch; retired hosts refused",
+    "R11 binding/map/restoration schema and hashes; exact 7447/38/125 roster",
+    "R11 helper path; helper owns clean case, config, index, arms, cohort and runtime-object validation",
+    "Apply receipt bound to actual host/map/restoration/binding before owner auth read"
+  ],
+  "credentialKeyOrAuthOpened": false,
+  "executionHostRequired": "actual positive run/job/attempt, actual 40-hex workflow source, exact branch; no defaults",
+  "expectedBranch": "sol-v10-transport",
+  "helperInterface": [
+    "validate_binding(binding)",
+    "state(binding, False)",
+    "verify_cohort_files(binding)",
+    "git(path, *args)"
+  ],
+  "mapSchema": "sol-transport-recovery-map-r11",
+  "nativeInputsCreated": false,
+  "nativeProgram": {
+    "byteExact": true,
+    "bytes": 6295,
+    "exclusiveDirectoryCreationRequired": true,
+    "existingDirectoryNeverDeleted": true,
+    "outputDirectory": "/home/runner/work/_temp/sol-native-recovery/operator/credential-rehydration-v10",
+    "path": "credential-native-v10.ts",
+    "sha256": "2076457e7f6b2db73e98c93db32116777a5204d70ef3accd3447f773579390ad"
+  },
+  "nativeProgramExecuted": false,
+  "preserved": [
+    "Native TS byte exact, exported Credential.Service.update same ID exactly once",
+    "Normal startup 9 sealed placeholders compared with restored paired checkpoint",
+    "Only target value/time_updated may change after inspection; other 8 rows and all noncredential tables unchanged",
+    "Owner auth reader, anonymous stdin key transport, native environment/cipher source guards unchanged",
+    "Owner custody freshness remains 900 seconds",
+    "No retry on uncertainty; old SSH helper unchanged"
+  ],
+  "protectedRemoteFunctions": [
+    {
+      "astSHA256": "552aa61df2c900512fb25ce3c613c7a1fccd1c0a569cc341f2ac0ef469ccccc7",
+      "functionOrClass": "need",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "5d2f17cf600e426b5b233fbac6acbf635ebc09f06bca0fad37d5385c1d852ed6",
+      "functionOrClass": "sha",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "698e3acf3a4af805f2eae8dd43d36a37370a13a2645844c9523cfaeceb910be6",
+      "functionOrClass": "canonical",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "d8eaa7df4569a7febae05a42d58c627e983cfe94d794956db6ddaf731ab3e920",
+      "functionOrClass": "encoded",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "510c92e9f027c816860b11644bc589c8ed96206dffd85ba4fcc48b8d00f50b44",
+      "functionOrClass": "regular",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "49696dd87abb78097d68633ce54ead7baf7773a30141b995bbbf6ccd7559c378",
+      "functionOrClass": "save",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "981aecc8cb2de080cd72b5ee3c907a84508672fadee2d09f7b055af0c1675f26",
+      "functionOrClass": "table_digest",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "e48309e74985efac2c37c83f8a096304fc4254c3c8688d4cd6aea0454b4494fb",
+      "functionOrClass": "without_credentials",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "2182a73721674e1a1a6851fea334917b0e9788ce73debf05d16abca16ec1ef8a",
+      "functionOrClass": "initialization_delta",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "632fb5b46818f7ba2478c1dc2bb66f78c43af860789ca511ddc88c80d1a27929",
+      "functionOrClass": "same_id_delta",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "191c06d0e5771accb3c263dbfbe055974d626176b7de80696c03006a8535d19a",
+      "functionOrClass": "NoRedirect",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "591709f6592bafe573fbd8626009298d0906d61d25e835f541029d8298669093",
+      "functionOrClass": "idle",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "9b2c25598a60e0125d24afb532aaeb6b262efba85e792d1eb2d2a0dc459d39da",
+      "functionOrClass": "process_boundary",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "810e5c48c6e6691623d41f27fd56eefd81a34a37a9e497558cd12f77b59769ae",
+      "functionOrClass": "preflight",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "3f131f8d57f103af47dcf3b998ddfa6339f7bdd5a284f1ab97596b4eb37bc6f0",
+      "functionOrClass": "stable",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "c39053e5e46c2c794006115ca31e51ef7aa52aa06ea81bd45adc2c8ea50a9aaf",
+      "functionOrClass": "checkpoint_snapshot",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "e83ba4c61a128671b0b3d1b2ba54ef596cf87ec68bb9e86f2e39a125e89a29a0",
+      "functionOrClass": "native",
+      "unchanged": true
+    },
+    {
+      "astSHA256": "d77444778eadd1199376b286297e43d68162ecfbc9314b6de55e16f0640cbc39",
+      "functionOrClass": "probe",
+      "unchanged": true
+    }
+  ],
+  "qualifiedManifestSHA256": "be6845ee3a8cdc7555330ceb31646c82f10b9e92d1b517ed8ba66174e9db7b75",
+  "restorationHelper": "/home/runner/work/_temp/sol-native-recovery/operator/sol-native-transport-recovery-r11.py",
+  "restorationSchema": "sol-current-state-restoration-r11",
+  "retiredRunsRefused": [
+    46773168140,
+    46811122274
+  ],
+  "runtimeRevision": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "runtimeTree": "5151455c82e888bcfdfd019fb46870326bf9de59",
+  "schema": "sol-credential-source-adaptation-r11",
+  "sessionHeads": {
+    "ses_ddcdd167effe1eV28PIu3oGtEJ": 7447,
+    "ses_maestro_dispatch_ea8350e12bc52d92e82e1292aedc3efb308571a7a00189059c321149e5046744": 125,
+    "ses_maestro_dispatch_f66b49765674129ba3f2e23d368b3a0b6717c9b735f11ef6d95972420d465a5f": 38
+  },
+  "snapshotOnlyChange": {
+    "allReadOnlySQLAndRowGuardsUnchanged": true,
+    "parentHead": {
+      "from": 6956,
+      "to": 7447
+    }
+  },
+  "sourceDirectory": "/Users/gustavoschneiter/Documents/HuGR/orchestra-sol-native-return/operator-state/recovery-20261130/tutubom-recovery-v9-20261201/provider/credential-rehydration-v10",
+  "sourceSyntaxParsed": true,
+  "sshExecuted": false,
+  "state": "source-prepared-not-executed",
+  "testsExecuted": false,
+  "unchangedOwnerFunctions": [
+    "need",
+    "sha",
+    "enc",
+    "read",
+    "save",
+    "candidate"
+  ]
+}

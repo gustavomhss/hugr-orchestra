@@ -1,0 +1,81 @@
+{
+  "schema": "sol-credential-rehydration-source-package-v10",
+  "createdAt": "2026-12-02T03:46:51.761795+00:00",
+  "files": [
+    {
+      "path": "credential-native-v10.ts",
+      "bytes": 6295,
+      "sha256": "2076457e7f6b2db73e98c93db32116777a5204d70ef3accd3447f773579390ad"
+    },
+    {
+      "path": "rehydrate-credential-remote-v10.py",
+      "bytes": 26702,
+      "sha256": "7bf9880394a8ba9856ba79726ad9b756cc3a2f2bbd72d3972e200ce5bc1a8986"
+    },
+    {
+      "path": "rehydrate-credential-v10.py",
+      "bytes": 8559,
+      "sha256": "68d8a6d29afc0b7d1508cd91922348918b957d373dd7ecee0891ff9e9effdc4c"
+    },
+    {
+      "path": "test-rehydrate-credential-v10.py",
+      "bytes": 3966,
+      "sha256": "c8bb18d42b49852150f3227dc54080b85d8475df6e4a97a3b46d2dbc109707d9"
+    },
+    {
+      "path": "validate-rehydration-source-on-actions-v10.py",
+      "bytes": 2036,
+      "sha256": "51dace2630b42ab04005e5aedb540b9dd2bd5db4f82126198eb133398da8741e"
+    },
+    {
+      "path": "OPERATIONS.md",
+      "bytes": 6767,
+      "sha256": "01e7f92b08d5c07c267132c66aa4b1ec341e04d11798796481982a7d73400479"
+    },
+    {
+      "path": "source-541ca/credential.ts",
+      "bytes": 12749,
+      "sha256": "d091c6c02c5ba51b930ac55cf8ca473d048f8b336e9dccf310e2c2f6f978b2e8"
+    },
+    {
+      "path": "source-541ca/credential-cipher.ts",
+      "bytes": 6875,
+      "sha256": "200d4840acfb32e37534cc7fb1c8e6d0778f3e205e0a198da46a5823666d4447"
+    },
+    {
+      "path": "source-541ca/credential-schema.ts",
+      "bytes": 1263,
+      "sha256": "141f051d45fbb49d08b72154d5ddc4d398b87f18b106b948e67fa05a72e4bef6"
+    },
+    {
+      "path": "source-541ca/database.ts",
+      "bytes": 2632,
+      "sha256": "9d3beacaf3ee327c0ea2d62f24907833c925a259b289e3d931419cfdbdec54a8"
+    },
+    {
+      "path": "source-proof-v9.json",
+      "bytes": 6806,
+      "sha256": "c54b7b59c7cb4ea2ebc052fbc8161bf71a43c3facfbb75d7f6fb2356835a66a5"
+    },
+    {
+      "path": "historical-key-metadata-proof.json",
+      "bytes": 880,
+      "sha256": "d8024fb91723551cf8e9667a27cf9cc3b766a0a05cfda00632de4c724edb8419"
+    },
+    {
+      "path": "native-api-source-map.json",
+      "bytes": 1641,
+      "sha256": "3789f1a3eb637570b3892e3b05643f5e1d1519cb6d65a92a381d18ac682aaea0"
+    }
+  ],
+  "nativeProgramSHA256": "2076457e7f6b2db73e98c93db32116777a5204d70ef3accd3447f773579390ad",
+  "sourceProofSHA256": "c54b7b59c7cb4ea2ebc052fbc8161bf71a43c3facfbb75d7f6fb2356835a66a5",
+  "historicalMetadataReceiptSHA256": "1b560a1e4c73da9edb8885e8a5158e68aaf211fd1e75762a5701693f5c049e95",
+  "metadataSHA256": "dfdc079a9180eb7b1e4bd2f7364a9eb23efe4a0e9072bc29a19e24ea4ec843b1",
+  "futureHostIdentityRequired": true,
+  "syntaxParsed": true,
+  "linuxSourceValidationPending": true,
+  "nativeProgramExecuted": false,
+  "credentialKeyOrAuthOpened": false,
+  "nativeInputsCreated": false
+}

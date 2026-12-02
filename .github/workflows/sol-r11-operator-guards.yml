@@ -1,0 +1,71 @@
+name: SOL resumed operator guards
+on:
+  push:
+    branches: [sol-r11-operators]
+    paths:
+      - .github/workflows/sol-r11-operator-guards.yml
+      - script/sol-transport-r11/**
+permissions:
+  contents: read
+concurrency:
+  group: sol-r11-operator-guards-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  guard:
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: custody-r12
+            command: python3 script/sol-transport-r11/custody-r12/test_custody_r11.py -v
+          - suite: credential-r12
+            command: python3 script/sol-transport-r11/credential-r12/validate-rehydration-source-on-actions-r11.py --manifest-sha256 f33700ca439c7e90307331090d52d68e8c62be01844d8e286e87db87ed160ab3 --output-directory /tmp/sol-r12-credential-validation
+          - suite: post-hold
+            command: python3 -m unittest discover -s script/sol-transport-r11/post-hold -p test_post_hold_r11.py -v
+          - suite: qualification
+            command: python3 script/sol-transport-r11/qualification/test-qualification-transport-r11.py -v
+          - suite: code-task
+            command: python3 -m unittest discover -s script/sol-transport-r11/code-continuation -p test_review_task_r11.py -v
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify exact operator source roster
+        id: roster
+        run: python3 script/sol-transport-r11/verify-operator-roster.py
+      - name: Run the selected synthetic source guards
+        id: tests
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/operator-guards"
+          ${{ matrix.command }} 2>&1 | tee "$RUNNER_TEMP/operator-guards/tests.log"
+      - name: Record actual suite outcome
+        if: always()
+        env:
+          SUITE: ${{ matrix.suite }}
+          ROSTER_OUTCOME: ${{ steps.roster.outcome }}
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "operator-guards"
+          out.mkdir(parents=True, exist_ok=True)
+          value = {"schema": "sol-r11-operator-source-guard-outcome", "runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]), "commit": os.environ["GITHUB_SHA"], "suite": os.environ["SUITE"], "roster": os.environ["ROSTER_OUTCOME"], "tests": os.environ["TEST_OUTCOME"], "nativeInputsCreated": False, "nativeQualificationClaimed": False}
+          (out / "suite-outcome.json").write_text(json.dumps(value, indent=2) + "\n")
+          PY
+      - name: Preserve actual logs and source proof
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-r11-operator-${{ matrix.suite }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/operator-guards
+            /tmp/sol-r12-credential-validation
+          if-no-files-found: error
+          retention-days: 30
