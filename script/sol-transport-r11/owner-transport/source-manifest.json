@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "bytes": 6681,
+      "file": "OPERATIONS.md",
+      "sha256": "6cd6ccbace7150bdd5b9a0e70f90fbb7a0f4b851f88e727872c31d2d56cf1e33"
+    },
+    {
+      "bytes": 11576,
+      "file": "owner-transport-r11.py",
+      "sha256": "3c2fff334172e5a4a9a23c1dbc191934f9d9c55b4a72f5c7d627a1b4ee2129df"
+    },
+    {
+      "bytes": 14510,
+      "file": "owner-transport-v10-to-r11.diff",
+      "sha256": "91dce8c8e7c8c6a50a0ceabf4f61e4ee413d673f7cfb34fb9304c54a307a5242"
+    },
+    {
+      "bytes": 8794,
+      "file": "source-v10/owner-transport-v10.py",
+      "sha256": "1956ec3358644bd02ba0009eaf07ccacd57fbaf3bcdb2b0b714a955677d4f996"
+    }
+  ],
+  "nativeAuthorityChanged": false,
+  "nativeInputsCreated": false,
+  "qualifiedSource": {
+    "bytes": 8794,
+    "path": "/Users/gustavoschneiter/Documents/HuGR/orchestra-sol-native-return/operator-state/recovery-20261130/tutubom-recovery-v9-20261201/rehost-preparation-v10/revision-02/owner-transport-v10.py",
+    "sha256": "1956ec3358644bd02ba0009eaf07ccacd57fbaf3bcdb2b0b714a955677d4f996"
+  },
+  "runtimeStarted": false,
+  "schema": "sol-owner-transport-source-manifest-r11",
+  "sourcePreparationOnly": true,
+  "sshExecuted": false,
+  "testsExecuted": false
+}

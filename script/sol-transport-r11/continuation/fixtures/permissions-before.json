@@ -1,0 +1,39 @@
+{
+  "permission": [
+    {
+      "permission": "edit",
+      "pattern": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/maestro-arsenal/a848c24c22da392198b9cb537cd54580281ff97a4b7eb54ff50edecf52f81558/6d2de99a197af9c167f4291bc31321b4dd341c0c/completion",
+      "action": "allow"
+    },
+    {
+      "permission": "edit",
+      "pattern": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/maestro-arsenal/a848c24c22da392198b9cb537cd54580281ff97a4b7eb54ff50edecf52f81558/6d2de99a197af9c167f4291bc31321b4dd341c0c/completion/arm-e83a7339a5cc27d800e9ea1ab1349f47.json",
+      "action": "allow"
+    },
+    {
+      "permission": "edit",
+      "pattern": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/maestro-arsenal/a848c24c22da392198b9cb537cd54580281ff97a4b7eb54ff50edecf52f81558/6d2de99a197af9c167f4291bc31321b4dd341c0c/completion/arm-e83a7339a5cc27d800e9ea1ab1349f47.json.lock",
+      "action": "allow"
+    },
+    {
+      "permission": "edit",
+      "pattern": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/maestro-arsenal/a848c24c22da392198b9cb537cd54580281ff97a4b7eb54ff50edecf52f81558/6d2de99a197af9c167f4291bc31321b4dd341c0c/completion/.arm-e83a7339a5cc27d800e9ea1ab1349f47-*.tmp",
+      "action": "allow"
+    },
+    {
+      "permission": "edit",
+      "pattern": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/maestro-arsenal/a848c24c22da392198b9cb537cd54580281ff97a4b7eb54ff50edecf52f81558/6d2de99a197af9c167f4291bc31321b4dd341c0c/completion/arm-af0518570b1bd29c3575c7bd948fd2a9.json",
+      "action": "allow"
+    },
+    {
+      "permission": "edit",
+      "pattern": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/maestro-arsenal/a848c24c22da392198b9cb537cd54580281ff97a4b7eb54ff50edecf52f81558/6d2de99a197af9c167f4291bc31321b4dd341c0c/completion/arm-af0518570b1bd29c3575c7bd948fd2a9.json.lock",
+      "action": "allow"
+    },
+    {
+      "permission": "edit",
+      "pattern": "/home/runner/work/_temp/sol-native-recovery/data/orchestra/maestro-arsenal/a848c24c22da392198b9cb537cd54580281ff97a4b7eb54ff50edecf52f81558/6d2de99a197af9c167f4291bc31321b4dd341c0c/completion/.arm-af0518570b1bd29c3575c7bd948fd2a9-*.tmp",
+      "action": "allow"
+    }
+  ]
+}

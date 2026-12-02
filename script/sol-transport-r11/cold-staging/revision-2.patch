@@ -1,0 +1,53 @@
+--- revision-1/cold-stage-remote-r11.py
++++ revision-2/cold-stage-remote-r11.py
+@@ -28,7 +28,7 @@
+  for name in ('run','job','attempt','route-artifact-id'):p.add_argument('--'+name,type=int,required=True)
+  for name in ('workflow-source','route-artifact-sha256','helper-sha256','binding-sha256'):p.add_argument('--'+name,required=True)
+  p.add_argument('--private-readback-sha256');a=p.parse_args()
+- a.branch='sol-r11-transport'
++ a.branch='sol-v10-transport'
+  host={'runID':a.run,'jobID':a.job,'attempt':a.attempt,'workflowSource':a.workflow_source,'branch':a.branch}
+  need(all(type(host[k]) is int and host[k]>0 for k in ('runID','jobID','attempt')) and a.run not in (46773168140,46811122274) and a.job not in (143091863607,143221740085),'Actual distinct host required')
+  actual=json.loads(read(ROOT/'operator/execution-source.json'))
+--- revision-1/test-cold-staging-r11.py
++++ revision-2/test-cold-staging-r11.py
+@@ -33,6 +33,10 @@
+  def test_actual_distinct_host_is_required(self):
+   for args in ((46773168140,150000000000,1,'a'*40),(50000000000,143091863607,1,'a'*40),(50000000000,150000000000,0,'a'*40),(46811122274,150000000000,1,'a'*40),(50000000000,143221740085,1,'a'*40)):
+    with self.assertRaises(ValueError):c.host(*args)
++class AgreedBranchGuard(unittest.TestCase):
++ def test_owner_host_uses_exact_approved_transport_branch(self):
++  self.assertEqual(c.BRANCH,'sol-v10-transport')
++  self.assertEqual(c.host(50000000000,150000000000,1,'a'*40)['branch'],'sol-v10-transport')
+ class OriginGuards(unittest.TestCase):
+  def test_exact_origin_accepted(self):
+   identity,run,job,artifact=api_fixture();c.check_api(run,job,artifact,identity,1,'b'*64)
+@@ -134,6 +138,7 @@
+  def test_public_preflight_reaches_success_with_only_mocked_writes(self):
+   module,helper,root,out,binding,receipt=self.run_remote_fixture('public')
+   self.assertEqual(receipt['schema'],'sol-r11-public-bootstrap-stage')
++  self.assertEqual(receipt['executionHost']['branch'],'sol-v10-transport')
+   self.assertFalse(receipt['uploadCompleteCreated']);self.assertFalse(receipt['nativeInputsCreated'])
+   helper.cold.assert_called_once_with();helper.host.assert_called_once()
+   self.assertEqual([call.args[0] for call in helper.write_new.call_args_list],
+@@ -143,6 +148,7 @@
+  def test_complete_preflight_validates_binding_before_mocked_final_marker(self):
+   module,helper,root,out,binding,receipt=self.run_remote_fixture('complete')
+   self.assertEqual(receipt['schema'],'sol-r11-upload-complete-readback')
++  self.assertEqual(receipt['executionHost']['branch'],'sol-v10-transport')
+   helper.validate_binding.assert_called_once_with(binding);helper.state.assert_called_once_with(binding,False)
+   helper.verify_cohort_files.assert_called_once_with(binding)
+   self.assertEqual([call.args[0] for call in helper.write_new.call_args_list],
+--- revision-1/OPERATIONS.md
++++ revision-2/OPERATIONS.md
+@@ -46,7 +46,9 @@
+ python3 script/sol-transport-r11/cold-staging/test-cold-staging-r11.py -v
+ ```
+ 
+-The test entry point refuses execution outside Linux Actions. Its 20 cases use synthetic temporary files and mocks. They exercise actual guard functions, mock public/complete remote phases, enforce final-marker ordering, and reject source relabeling, incomplete filesystem verification, changed uploaded database members, wrong approval/grant prefixes and a different final receipt. They create no remote connection or native input.
++Revision 2 corrects the remote branch literal to the already agreed `sol-v10-transport` and adds explicit branch assertions in owner/public/complete fixtures. Revision 1 remains untouched as review evidence.
++
++The test entry point refuses execution outside Linux Actions. Its 21 cases use synthetic temporary files and mocks. They exercise actual guard functions, mock public/complete remote phases, enforce final-marker ordering, and reject source relabeling, incomplete filesystem verification, changed uploaded database members, wrong approval/grant prefixes and a different final receipt. They create no remote connection or native input.
+ 
+ ## Operator arguments and phase order
+ 

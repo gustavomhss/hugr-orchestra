@@ -1,0 +1,116 @@
+{
+  "schema": "sol-cold-host-staging-source-package-v10",
+  "createdAt": "2026-12-02T04:16:49.204392+00:00",
+  "files": [
+    {
+      "path": "OPERATIONS.md",
+      "bytes": 6658,
+      "sha256": "9832d693a2416474233b3c3115112c553906d4ab0b2962ae14febf68cfef4ad7"
+    },
+    {
+      "path": "attach-cold-host-v10.py",
+      "bytes": 5036,
+      "sha256": "541cbeb0f6e0d938c190d1157588d17c4d949710dbf7b4e94c97187ad8a9aa9e"
+    },
+    {
+      "path": "cold-stage-remote-v10.py",
+      "bytes": 10089,
+      "sha256": "360d9f5b362ce090f2da060db6de53aede4c2ca63d4abc0ecce9f14326cc1c3e"
+    },
+    {
+      "path": "cold_stage_common_v10.py",
+      "bytes": 5921,
+      "sha256": "b4137af1daf3d49c2433c15152e62c25773980dcaa54f9965132c7c91631d1d6"
+    },
+    {
+      "path": "stage-cold-inputs-v10.py",
+      "bytes": 7570,
+      "sha256": "d9fbe290cebdd94ab570af3975a321347912de881120bc32b25c1cc2a46b2a68"
+    },
+    {
+      "path": "test-cold-staging-v10.py",
+      "bytes": 11234,
+      "sha256": "cd42ee13252f0eb88df51acc2b82914fcb6eb968addd40e5671899f291971d5b"
+    },
+    {
+      "path": "validate-cold-staging-on-actions-v10.py",
+      "bytes": 1572,
+      "sha256": "e12fe3d374ddb2405fd601b104278a37611bdcc9ffba05a8aced997b2cc637f3"
+    },
+    {
+      "path": "need-guard-fix.patch",
+      "bytes": 10498,
+      "sha256": "4a492d5e145298a07c7fdc1246b5c0d3cd002df0f37f68feeb8678eeef3c9b51"
+    },
+    {
+      "path": "validation-status.json",
+      "bytes": 892,
+      "sha256": "6521bcb9bdfd512041814c4e7b761d57049a092a152d360384c1c3ca303630fb"
+    },
+    {
+      "path": "REVISION.md",
+      "bytes": 2359,
+      "sha256": "d480627352ac43e2b6a091fb569d2041348c16dc7043dd417e5800daea9aeb32"
+    },
+    {
+      "path": "source-original/OPERATIONS.md",
+      "bytes": 6658,
+      "sha256": "9832d693a2416474233b3c3115112c553906d4ab0b2962ae14febf68cfef4ad7"
+    },
+    {
+      "path": "source-original/attach-cold-host-v10.py",
+      "bytes": 5036,
+      "sha256": "541cbeb0f6e0d938c190d1157588d17c4d949710dbf7b4e94c97187ad8a9aa9e"
+    },
+    {
+      "path": "source-original/cold-stage-remote-v10.py",
+      "bytes": 9938,
+      "sha256": "34d40341a4e6beab502b0c354b0127eb9881fda35dd7e20cb3807c7f9c0c371c"
+    },
+    {
+      "path": "source-original/cold_stage_common_v10.py",
+      "bytes": 5921,
+      "sha256": "b4137af1daf3d49c2433c15152e62c25773980dcaa54f9965132c7c91631d1d6"
+    },
+    {
+      "path": "source-original/stage-cold-inputs-v10.py",
+      "bytes": 7570,
+      "sha256": "d9fbe290cebdd94ab570af3975a321347912de881120bc32b25c1cc2a46b2a68"
+    },
+    {
+      "path": "source-original/test-cold-staging-v10.py",
+      "bytes": 4319,
+      "sha256": "c154e9e93c2a5ed6408d168ea7045708855ae0f977d88135e9781c996eb56b51"
+    },
+    {
+      "path": "source-original/validate-cold-staging-on-actions-v10.py",
+      "bytes": 1572,
+      "sha256": "e12fe3d374ddb2405fd601b104278a37611bdcc9ffba05a8aced997b2cc637f3"
+    },
+    {
+      "path": "source-original/cold-host-staging-v10-deploy-source.py",
+      "bytes": 45597,
+      "sha256": "9f0fdd65bd45eb0e0215ebb441d91bb001cd2cc105e212e092c306f8d04133d0"
+    },
+    {
+      "path": "revision-manifest.json",
+      "bytes": 5187,
+      "sha256": "064a0975eafcd5c70a9387f88a23e88a282a5cc5ff0b7a08049e63c847005363"
+    },
+    {
+      "path": "public-input-source-binding.json",
+      "bytes": 1263,
+      "sha256": "7d7d2e0babdb1892f39c460cd41ccb136ed18ed3a725d8cf6387eec7952b3c17"
+    }
+  ],
+  "trustedSSHHelperSHA256": "6afad101f34cbe593e6b15f5a447b6cbd59cdfa1f75404e1bcb6979d48eccad2",
+  "publicBootstrapSourceReadbackSHA256": "868e9550de0ebac7a0b0409ccc43ea0b9b9cdbe81ffc45e9c1398ed628bd7f10",
+  "actualFutureIDsRequired": true,
+  "syntaxParsed": true,
+  "linuxValidationPending": true,
+  "sshExecuted": false,
+  "githubAPICalled": false,
+  "nativeDatabaseOpened": false,
+  "privateKeyRead": false,
+  "nativeInputsCreated": false
+}

@@ -1,5 +1,6 @@
 name: SOL native workflow recovery host
 # Restore the approved V10 boundary 7447 on the unchanged qualified runtime/model; no native replay.
+# Launch is conditioned on all transport, custody, credential and first-dispatch source guards.
 
 # This host restores a real private checkpoint. It never submits a prompt or approves a plan.
 on:
@@ -56,6 +57,18 @@ jobs:
         run: |
           set -euo pipefail
           python3 script/sol-transport-r11/credential/validate-rehydration-source-on-actions-r11.py --manifest-sha256 8f984c3f179875988eb67f6850270344ed55c11ab06fdefb9cec17ac30b77b61 --output-directory "$RUNNER_TEMP/sol-r11-source-guards/credential" 2>&1 | tee "$RUNNER_TEMP/sol-r11-source-guards/credential.log"
+      - name: Run single-dispatch continuation guards
+        id: continuation
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s script/sol-transport-r11/continuation -p 'test_continuation_r11.py' -v 2>&1 | tee "$RUNNER_TEMP/sol-r11-source-guards/continuation.log"
+      - name: Run cold staging transport guards
+        id: coldstaging
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/sol-transport-r11/cold-staging/test-cold-staging-r11.py -v 2>&1 | tee "$RUNNER_TEMP/sol-r11-source-guards/cold-staging.log"
       - name: Record actual guard outcomes
         if: always()
         env:
@@ -64,12 +77,14 @@ jobs:
           RESTORATION_OUTCOME: ${{ steps.restoration.outcome }}
           CUSTODY_OUTCOME: ${{ steps.custody.outcome }}
           CREDENTIAL_OUTCOME: ${{ steps.credential.outcome }}
+          CONTINUATION_OUTCOME: ${{ steps.continuation.outcome }}
+          COLDSTAGING_OUTCOME: ${{ steps.coldstaging.outcome }}
         run: |
           python3 - <<'PY'
           import json, os, pathlib
           out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "sol-r11-source-guards"
           out.mkdir(parents=True, exist_ok=True)
-          value = {"schema": "sol-r11-source-guard-outcomes", "runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]), "commit": os.environ["GITHUB_SHA"], "branch": os.environ["GITHUB_REF_NAME"], "sourceRoster": os.environ["ROSTER_OUTCOME"], "suites": {name: os.environ[name.upper()+"_OUTCOME"] for name in ("controller", "restoration", "custody", "credential")}, "nativeInputsCreated": False, "nativeQualificationClaimed": False}
+          value = {"schema": "sol-r11-source-guard-outcomes", "runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]), "commit": os.environ["GITHUB_SHA"], "branch": os.environ["GITHUB_REF_NAME"], "sourceRoster": os.environ["ROSTER_OUTCOME"], "suites": {name: os.environ[name.upper()+"_OUTCOME"] for name in ("controller", "restoration", "custody", "credential", "continuation", "coldstaging")}, "nativeInputsCreated": False, "nativeQualificationClaimed": False}
           (out / "suite-outcomes.json").write_text(json.dumps(value, indent=2) + "\n")
           PY
       - name: Preserve source hashes and guard logs

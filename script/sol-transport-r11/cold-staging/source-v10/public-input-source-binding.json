@@ -1,0 +1,28 @@
+{
+  "schema": "sol-cold-public-input-source-binding-v10",
+  "sourceReadbackPath": "/Users/gustavoschneiter/Documents/HuGR/orchestra-sol-native-return/operator-state/recovery-20261130/tutubom-recovery-v9-20261201/public-bootstrap-inputs-v10/source-readback.json",
+  "sourceReadbackSHA256": "868e9550de0ebac7a0b0409ccc43ea0b9b9cdbe81ffc45e9c1398ed628bd7f10",
+  "sourceHost": {
+    "runID": 46773168140,
+    "jobID": 143091863607,
+    "attempt": 1
+  },
+  "publicFiles": [
+    {
+      "name": "recipient.agepub",
+      "bytes": 63,
+      "sha256": "647a4ae36611483d04f2a31234f7df31976ab9140b8896c036dd83fbc735295b"
+    },
+    {
+      "name": "hosted-review-public-key",
+      "bytes": 60,
+      "sha256": "79b28c90f02cb1b765894195a412b85909e2cb430dce8a4287a7414d887f9a4a"
+    }
+  ],
+  "privateKeyRead": false,
+  "trustedSSHHelperPath": "/Users/gustavoschneiter/Documents/HuGR/orchestra-sol-native-return/operator-state/sol-ratified-ssh",
+  "trustedSSHHelperSHA256": "6afad101f34cbe593e6b15f5a447b6cbd59cdfa1f75404e1bcb6979d48eccad2",
+  "sourceWorkflowCommit": "93ac8676f91a43296dde2e6984b745360b72f9e7",
+  "currentReviewedRehostSourceManifest": "f4cecef8645032cf9b49b963d6f861fb863c6ac3cd22ba10c2cdfdd7ef97a003",
+  "routeArtifactIdentityRequiredAtInvocation": true
+}

@@ -1,0 +1,506 @@
+--- source-v10/cold_stage_common_v10.py
++++ cold_stage_common_r11.py
+@@ -1,4 +1,4 @@
+-"""Pure guards and owner-file utilities for explicit v10 cold-host staging."""
++"""Pure guards and owner-file utilities for explicit r11 cold-host staging."""
+ import base64,hashlib,json,os,pathlib,re,stat
+ ROOT='/home/runner/work/_temp/sol-native-recovery'
+ CASE='/home/runner/work/hugr-orchestra/hugr-orchestra'
+@@ -6,7 +6,7 @@
+ CASE_HEAD='3c199f8ba92a808da542b387ef869dacf73cf9a2'
+ REPO='gustavomhss/hugr-orchestra'
+ WORKFLOW='.github/workflows/sol-native-resume.yml'
+-BRANCH='sol-tutubom-v10'
++BRANCH='sol-v10-transport'
+ P9=pathlib.Path('/Users/gustavoschneiter/Documents/HuGR/orchestra-sol-native-return/operator-state/recovery-20261130/tutubom-recovery-v9-20261201')
+ SSH=P9.parents[1]/'sol-ratified-ssh'
+ PUBLIC={'recipient.agepub':{'bytes':63,'sha256':'647a4ae36611483d04f2a31234f7df31976ab9140b8896c036dd83fbc735295b'},
+@@ -32,20 +32,55 @@
+  with os.fdopen(fd,'wb') as stream:stream.write(raw);stream.flush();os.fsync(stream.fileno())
+  return sha(raw)
+ def package(directory,expected):
+- raw=read(directory/'package-manifest.json');need(sha(raw)==expected,'Exact reviewed source package required');m=json.loads(raw)
+- for e in m['files']:need(digest(directory/e['path'])==e['sha256'],'Source helper changed')
++ raw=read(directory/'source-manifest.json');need(sha(raw)==expected,'Exact reviewed source package required');m=json.loads(raw)
++ need(m.get('schema')=='sol-cold-host-staging-source-package-r11','Wrong source package schema')
++ seen=set()
++ for e in m['files']:
++  relative=pathlib.PurePosixPath(e['path']);need(not relative.is_absolute() and '..' not in relative.parts and str(relative)==e['path'] and e['path'] not in seen,'Unsafe or duplicate source path');seen.add(e['path'])
++  path=directory/e['path'];need(digest(path)==e['sha256'] and path.stat().st_size==e['bytes'],'Source helper changed')
+  need(digest(SSH)==m['trustedSSHHelperSHA256'] and os.access(SSH,os.X_OK),'Existing trusted SSH helper changed')
+  return m
++PREPARED_FILES={'repository/.github/workflows/sol-native-resume.yml','repository/script/sol-native-transport-recovery-r11.py','repository/script/sol-native-rehost-v10-qualified.py'}
++def preparation_descriptor(m):
++ need(m.get('schema')=='sol-cold-staging-preparation-r11' and m.get('futureExecutionHost') is None and m.get('workflowDispatched') is False,'Wrong source preparation')
++ need(isinstance(m.get('preparedAtUTC'),str) and bool(m['preparedAtUTC']) and m.get('bindingRelativePath')=='bound-source/rehost-binding-r11.json','Prepared binding path/time differs')
++ need(re.fullmatch('[a-f0-9]{64}',m.get('bindingSHA256','')) is not None,'Prepared binding digest required')
++ files=m.get('files');need(isinstance(files,list) and len(files)==len(PREPARED_FILES) and {e.get('path') for e in files}==PREPARED_FILES,'Exact workflow/helper/vendor source roster required')
++ for e in files:need(type(e.get('bytes')) is int and e['bytes']>0 and re.fullmatch('[a-f0-9]{64}',e.get('sha256','')) is not None,'Prepared source descriptor differs')
++ return files
+ def prepared(directory,expected):
+- raw=read(directory/'source-preparation-v10.json');need(sha(raw)==expected,'Prepared source manifest differs');m=json.loads(raw)
+- need(m['schema']=='sol-rehost-source-preparation-v10' and m['futureExecutionHost'] is None and m['workflowDispatched'] is False,'Wrong source preparation')
++ raw=read(directory/'source-preparation-r11.json');need(sha(raw)==expected,'Prepared source manifest differs');m=json.loads(raw)
+  values={}
+- for e in m['files']:
++ for e in preparation_descriptor(m):
+   path=directory/e['path'];need(digest(path)==e['sha256'] and path.stat().st_size==e['bytes'],'Prepared repository bytes changed');values[e['path']]=e
+- braw=read(directory/'rehost-binding-v10.json');need(sha(braw)==m['bindingSHA256'],'Prepared binding differs')
+- return m,json.loads(braw),values
++ braw=read(directory/m['bindingRelativePath']);need(sha(braw)==m['bindingSHA256'],'Prepared binding differs')
++ b=json.loads(braw);need(b.get('schema')=='sol-transport-recovery-binding-r11','Wrong transport recovery binding')
++ return m,b,values
++def validate_private(private,b,identity,binding_sha):
++ need(private['schema']=='sol-private-current-state-restoration-r11' and private['executionHost']==identity and private['bindingSHA256']==binding_sha
++      and private['sourceHost']==b['sourceHost'] and private['historicalCohortSourceHost']==b['cohort']['sourceHost']
++      and private['cohortManifestSHA256']==b['cohort']['manifestSHA256'] and private['supplementManifestSHA256']==b['supplement']['manifestSHA256']
++      and private['installationArchiveSHA256']==b['installationArchive']['sha256'] and private['currentCase']==b['currentCase']
++      and private['fullSourceFilesystemCaptureClaimed'] is False and private['finalHostIndexByteIdentityClaimed'] is False
++      and private['nativeDatabasesPrecreated'] is False and private['runtimeStarted'] is False and private['nativeInputsCreated'] is False,'Actual cold composed installation did not complete')
++def validate_paired(paired,b,readback_sha):
++ cp=b['pairedCheckpoint']
++ need(readback_sha==cp['pairedReadbackSHA256']=='4bc97097b36e10c97ea165a442f4d11b3dbaf17ef6a2bb58ebffcb539700b476','Exact verified final checkpoint receipt required')
++ need(paired['schema']=='sol-v10-final-paired-checkpoint-restoration' and paired['sourceKind']==cp['sourceKind']=='final-artifact'
++      and paired['sourceHost']==b['sourceHost']=={'runID':46811122274,'jobID':143221740085,'attempt':1}
++      and paired['checkpointID']==cp['checkpointID'] and paired['artifactID']==cp['artifactID'] and paired['artifactSHA256']==cp['artifactDigest']
++      and paired['ciphertextSHA256']==cp['ciphertextSHA256'] and paired['ciphertextBytes']==cp['ciphertextBytes']
++      and paired['transportSHA256']==cp['zipSHA256'] and paired['transportBytes']==cp['zipBytes'] and paired['pairedFiles']==cp['pairedFiles']
++      and paired['qualifiedRestoreSourceSHA256']==cp['qualifiedRestoreSourceSHA256'] and paired['decryptedReadback'] is True
++      and paired['credentialIdentities']==cp['credentialCount']==9 and paired['credentialValuesAbsent'] is True,'Actual final paired transport binding differs')
++ need(paired['pendingInputs']==paired['enabledSchedules']==paired['runningSchedules']==0
++      and paired['nativeEventsRewritten'] is False and paired['nativeInputSubmitted'] is False and paired['permissionsChanged'] is False
++      and paired['providerExecutionStarted'] is False and paired['filesystemRestorationClaimed'] is False,'Final native source boundary differs')
++ expected=b['boundary']['sessions']
++ need(len(paired['sessions'])==len(expected) and [{key:row[key] for key in pin} for row,pin in zip(paired['sessions'],expected)]==expected
++      and paired['nativeEvidence']==b['nativeEvidence'],'Final native event prefixes differ')
+ def host(run,job,attempt,source):
+- need(all(type(x) is int and x>0 for x in (run,job,attempt)) and run!=46773168140 and job!=143091863607 and re.fullmatch('[a-f0-9]{40}',source),'Actual distinct new host required')
++ need(all(type(x) is int and x>0 for x in (run,job,attempt)) and run not in (46773168140,46811122274) and job not in (143091863607,143221740085) and re.fullmatch('[a-f0-9]{40}',source),'Actual distinct new host required')
+  return {'runID':run,'jobID':job,'attempt':attempt,'workflowSource':source,'branch':BRANCH}
+ def check_api(run,job,artifact,identity,artifact_id,artifact_sha):
+  need(type(artifact_id) is int and artifact_id>0 and re.fullmatch('[a-f0-9]{64}',artifact_sha),'Real route artifact required')
+--- source-v10/attach-cold-host-v10.py
++++ attach-cold-host-r11.py
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+ """Attach only an actual new Actions route artifact; no SSH or runtime operation."""
+ import argparse,base64,datetime,json,os,pathlib,stat,subprocess,sys,zipfile
+-import cold_stage_common_v10 as c
++import cold_stage_common_r11 as c
+ P=pathlib.Path(__file__).resolve().parent
+ def api(path):
+  run=subprocess.run(['gh','api','repos/'+c.REPO+'/'+path],capture_output=True,timeout=60)
+@@ -13,13 +13,13 @@
+  a=p.parse_args();c.package(P,a.package_manifest_sha256);identity=c.host(a.run,a.job,a.attempt,a.workflow_source)
+  prepared,b,files=c.prepared(pathlib.Path(a.prepared_directory),a.preparation_sha256)
+  out=pathlib.Path(a.output_directory);c.need(not out.exists(),'New exclusive attachment evidence directory required');out.mkdir(mode=0o700)
+- c.save(out/'attachment-attempt.json',{'schema':'sol-v10-attachment-attempt','executionHost':identity,'routeArtifactID':a.route_artifact_id,
++ c.save(out/'attachment-attempt.json',{'schema':'sol-r11-attachment-attempt','executionHost':identity,'routeArtifactID':a.route_artifact_id,
+           'routeArtifactSHA256':a.route_artifact_sha256,'preparationSHA256':a.preparation_sha256,'createdAt':datetime.datetime.now(datetime.timezone.utc).isoformat()})
+  run,runraw=api('actions/runs/'+str(a.run));job,jobraw=api('actions/jobs/'+str(a.job));artifact,araw=api('actions/artifacts/'+str(a.route_artifact_id))
+  c.check_api(run,job,artifact,identity,a.route_artifact_id,a.route_artifact_sha256)
+  c.save(out/'actual-run.json',runraw);c.save(out/'actual-job.json',jobraw);c.save(out/'actual-route-artifact.json',araw)
+  source_receipts=[]
+- for relative in ('.github/workflows/sol-native-resume.yml','script/sol-native-rehost-v10.py'):
++ for relative in ('.github/workflows/sol-native-resume.yml','script/sol-native-transport-recovery-r11.py','script/sol-native-rehost-v10-qualified.py'):
+   remote,raw=api('contents/'+relative+'?ref='+a.workflow_source)
+   value=base64.b64decode(remote['content'],validate=False);expected=files['repository/'+relative]
+   c.need(len(value)==expected['bytes'] and c.sha(value)==expected['sha256'],'Actual workflow commit does not contain prepared source')
+@@ -40,14 +40,15 @@
+  target=base/('host-'+str(a.run));c.need(not target.exists() and not target.is_symlink(),'New route directory already exists; reconcile')
+  target.mkdir(mode=0o700)
+  for name,raw in contents.items():c.save(target/name,raw)
+- receipt={'schema':'sol-v10-cold-attachment-readback','executionHost':identity,'routeArtifactID':a.route_artifact_id,
++ receipt={'schema':'sol-r11-cold-attachment-readback','executionHost':identity,'routeArtifactID':a.route_artifact_id,
+           'routeArtifactSHA256':a.route_artifact_sha256,'routeArtifactBytes':archive_path.stat().st_size,'routeDirectory':str(target),
+           'route':route,'routeFiles':[{'name':name,'bytes':len(raw),'sha256':c.sha(raw)} for name,raw in contents.items()],
+           'preparationSHA256':a.preparation_sha256,'bindingSHA256':prepared['bindingSHA256'],
+-          'helperSHA256':files['repository/script/sol-native-rehost-v10.py']['sha256'],'workflowSourcesVerified':source_receipts,
++          'helperSHA256':files['repository/script/sol-native-transport-recovery-r11.py']['sha256'],
++          'qualifiedVendorSHA256':files['repository/script/sol-native-rehost-v10-qualified.py']['sha256'],'workflowSourcesVerified':source_receipts,
+           'runAPIReadbackSHA256':c.sha(runraw),'jobAPIReadbackSHA256':c.sha(jobraw),'artifactAPIReadbackSHA256':c.sha(araw),
+           'completedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sshExecuted':False,'nativeInputsCreated':False}
+- raw=c.encode(receipt);c.save(out/'attachment-readback-v10.json',raw);print(json.dumps({'state':'ACTUAL_NEW_HOST_ROUTE_BOUND','readback':str(out/'attachment-readback-v10.json'),'readbackSHA256':c.sha(raw),'executionHost':identity}))
++ raw=c.encode(receipt);c.save(out/'attachment-readback-r11.json',raw);print(json.dumps({'state':'ACTUAL_NEW_HOST_ROUTE_BOUND','readback':str(out/'attachment-readback-r11.json'),'readbackSHA256':c.sha(raw),'executionHost':identity}))
+ if __name__=='__main__':
+  try:main()
+  except Exception:
+--- source-v10/stage-cold-inputs-v10.py
++++ stage-cold-inputs-r11.py
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+ """Stage public inputs, paired ZIP, then the final marker in separate explicit phases."""
+ import argparse,base64,datetime,json,os,pathlib,shlex,subprocess,sys
+-import cold_stage_common_v10 as c
++import cold_stage_common_r11 as c
+ P=pathlib.Path(__file__).resolve().parent
+ def main():
+  os.umask(0o077);p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=('public','checkpoint','complete'))
+@@ -13,10 +13,10 @@
+  a=p.parse_args();c.package(P,a.package_manifest_sha256);host=c.host(a.run,a.job,a.attempt,a.workflow_source)
+  pre,b,files=c.prepared(pathlib.Path(a.prepared_directory),a.preparation_sha256)
+  ar=c.read(pathlib.Path(a.attachment_readback));c.need(c.sha(ar)==a.attachment_sha256,'Actual attachment receipt hash required');attachment=json.loads(ar)
+- c.need(attachment['schema']=='sol-v10-cold-attachment-readback' and attachment['executionHost']==host
++ c.need(attachment['schema']=='sol-r11-cold-attachment-readback' and attachment['executionHost']==host
+         and attachment['routeArtifactID']==a.route_artifact_id and attachment['routeArtifactSHA256']==a.route_artifact_sha256
+         and attachment['preparationSHA256']==a.preparation_sha256 and attachment['bindingSHA256']==pre['bindingSHA256'],'Attachment/prepared source binding differs')
+- helper_sha=files['repository/script/sol-native-rehost-v10.py']['sha256'];c.need(helper_sha==attachment['helperSHA256'],'Attached helper source differs')
++ helper_sha=files['repository/script/sol-native-transport-recovery-r11.py']['sha256'];c.need(helper_sha==attachment['helperSHA256'],'Attached helper source differs')
+  route=pathlib.Path(attachment['routeDirectory']);expected=pathlib.Path('/tmp/sol-native-reopen').resolve(strict=True)/('host-'+str(a.run));c.need(route==expected,'Trusted route path differs')
+  for row in attachment['routeFiles']:
+   value=c.read(route/row['name']);c.need(len(value)==row['bytes'] and c.sha(value)==row['sha256'],'Bound route file changed')
+@@ -25,28 +25,23 @@
+  if a.phase!='public':
+   c.need(a.private_install_readback is not None and a.private_install_sha256 is not None,'Actual private installation proof required')
+   raw=c.read(pathlib.Path(a.private_install_readback));c.need(c.sha(raw)==a.private_install_sha256,'Private installation receipt hash differs');private=json.loads(raw)
+-  c.need(private['schema']=='sol-private-current-state-restoration-v10' and private['executionHost']==host and private['bindingSHA256']==pre['bindingSHA256']
+-         and private['cohortManifestSHA256']==b['cohort']['manifestSHA256'] and private['nativeDatabasesPrecreated'] is False
+-         and private['runtimeStarted'] is False and private['nativeInputsCreated'] is False,'Actual cold private installation did not complete')
++  c.validate_private(private,b,host,pre['bindingSHA256'])
+   c.need(a.paired_readback is not None and a.paired_readback_sha256 is not None,'Verified paired transport readback required')
+   raw=c.read(pathlib.Path(a.paired_readback));c.need(c.sha(raw)==a.paired_readback_sha256,'Paired readback hash differs');paired=json.loads(raw);cp=b['pairedCheckpoint']
+-  c.need(paired['schema']=='sol-current-paired-transport-v9' and paired['checkpointID']==cp['checkpointID']
+-         and paired['transportSHA256']==cp['zipSHA256'] and paired['transportBytes']==cp['zipBytes']
+-         and paired['pairedFiles']==cp['pairedFiles'] and paired['decryptedReadback'] is True
+-         and paired['credentialIdentities']==9 and paired['credentialValuesAbsent'] is True,'Actual paired transport binding differs')
++  c.validate_paired(paired,b,a.paired_readback_sha256)
+   checkpoint=c.regular(pathlib.Path(paired['transportPath']),True)
+   c.need(checkpoint.stat().st_size==cp['zipBytes'] and c.digest(checkpoint)==cp['zipSHA256'],'Exact private transport bytes changed')
+  else:c.need(a.private_install_readback is None and a.paired_readback is None,'Public stage precedes private installation')
+  out=pathlib.Path(a.output_directory);c.need(not out.exists(),'Exclusive phase output directory required');out.mkdir(mode=0o700)
+- source=c.read(P/'cold-stage-remote-v10.py');source_sha=c.sha(source)
++ source=c.read(P/'cold-stage-remote-r11.py');source_sha=c.sha(source)
+  args=['--phase',a.phase,'--run',str(a.run),'--job',str(a.job),'--attempt',str(a.attempt),'--workflow-source',a.workflow_source,
+        '--route-artifact-id',str(a.route_artifact_id),'--route-artifact-sha256',a.route_artifact_sha256,
+        '--helper-sha256',helper_sha,'--binding-sha256',pre['bindingSHA256']]
+  if a.phase!='public':args+=['--private-readback-sha256',a.private_install_sha256]
+  # Only reviewed source and public identity are in argv. Private ZIP travels stdin.
+- loader="import base64,hashlib,sys; s=base64.b64decode(sys.argv[1],validate=True); assert hashlib.sha256(s).hexdigest()==sys.argv[2]; sys.argv=['cold-stage-remote-v10.py']+sys.argv[3:]; exec(compile(s,'cold-stage-remote-v10.py','exec'),{'__name__':'__main__'})"
++ loader="import base64,hashlib,sys; s=base64.b64decode(sys.argv[1],validate=True); assert hashlib.sha256(s).hexdigest()==sys.argv[2]; sys.argv=['cold-stage-remote-r11.py']+sys.argv[3:]; exec(compile(s,'cold-stage-remote-r11.py','exec'),{'__name__':'__main__'})"
+  command=[str(c.SSH),str(a.run),shlex.join(['python3','-c',loader,base64.b64encode(source).decode(),source_sha,*args])]
+- c.save(out/'stage-attempt.json',{'schema':'sol-v10-cold-stage-owner-attempt','phase':a.phase,**identity,'attachmentReadbackSHA256':a.attachment_sha256,
++ c.save(out/'stage-attempt.json',{'schema':'sol-r11-cold-stage-owner-attempt','phase':a.phase,**identity,'attachmentReadbackSHA256':a.attachment_sha256,
+         'privateInstallReadbackSHA256':a.private_install_sha256,'pairedTransportReadbackSHA256':a.paired_readback_sha256,
+         'remoteSourceSHA256':source_sha,'createdAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'nativeInputsCreated':False})
+  if a.phase=='public':
+@@ -58,15 +53,16 @@
+  elif a.phase=='checkpoint':
+   with checkpoint.open('rb') as stream:run=subprocess.run(command,stdin=stream,capture_output=True,timeout=300)
+  else:run=subprocess.run(command,stdin=subprocess.DEVNULL,capture_output=True,timeout=180)
++ c.save(out/'stage-response.private.json',run.stdout,0o600)
+  if run.returncode:
+   c.save(out/'stage-error.private.log',run.stderr,0o600);raise ValueError('Cold stage refused; retain evidence without retry')
+  try:result=json.loads(run.stdout)
+  except Exception:raise ValueError('Cold stage result is uncertain; do not retry') from None
+- expected={'public':'sol-v10-public-bootstrap-stage','checkpoint':'sol-v10-paired-checkpoint-upload','complete':'sol-v10-upload-complete-readback'}[a.phase]
++ expected={'public':'sol-r11-public-bootstrap-stage','checkpoint':'sol-r11-paired-checkpoint-upload','complete':'sol-r11-upload-complete-readback'}[a.phase]
+  c.need(result['schema']==expected and all(result[k]==v for k,v in identity.items()) and result['nativeInputsCreated'] is False,'Cold stage result identity differs')
+  c.need(result['uploadCompleteCreated']==(a.phase=='complete'),'Final marker state differs')
+- raw=c.encode(result);c.save(out/('stage-'+a.phase+'-readback-v10.json'),raw)
+- print(json.dumps({'state':'COLD_STAGE_'+a.phase.upper()+'_OBSERVED','executionHost':host,'readback':str(out/('stage-'+a.phase+'-readback-v10.json')),
++ raw=c.encode(result);c.save(out/('stage-'+a.phase+'-readback-r11.json'),raw)
++ print(json.dumps({'state':'COLD_STAGE_'+a.phase.upper()+'_OBSERVED','executionHost':host,'readback':str(out/('stage-'+a.phase+'-readback-r11.json')),
+                    'readbackSHA256':c.sha(raw),'uploadCompleteCreated':result['uploadCompleteCreated'],'nativeInputsCreated':False}))
+ if __name__=='__main__':
+  try:main()
+--- source-v10/cold-stage-remote-v10.py
++++ cold-stage-remote-r11.py
+@@ -2,7 +2,7 @@
+ """Exclusive cold-host file staging. Does not start runtime or submit native input."""
+ import argparse,base64,datetime,hashlib,importlib.util,json,os,pathlib,socket,stat,sys,zipfile
+ ROOT=pathlib.Path('/home/runner/work/_temp/sol-native-recovery')
+-OUT=ROOT/'operator/cold-staging-v10'
++OUT=ROOT/'operator/cold-staging-r11'
+ PUBLIC={'recipient.agepub':{'bytes':63,'sha256':'647a4ae36611483d04f2a31234f7df31976ab9140b8896c036dd83fbc735295b'},
+         'hosted-review-public-key':{'bytes':60,'sha256':'79b28c90f02cb1b765894195a412b85909e2cb430dce8a4287a7414d887f9a4a'}}
+ def need(ok,message):
+@@ -28,12 +28,12 @@
+  for name in ('run','job','attempt','route-artifact-id'):p.add_argument('--'+name,type=int,required=True)
+  for name in ('workflow-source','route-artifact-sha256','helper-sha256','binding-sha256'):p.add_argument('--'+name,required=True)
+  p.add_argument('--private-readback-sha256');a=p.parse_args()
+- a.branch='sol-tutubom-v10'
++ a.branch='sol-v10-transport'
+  host={'runID':a.run,'jobID':a.job,'attempt':a.attempt,'workflowSource':a.workflow_source,'branch':a.branch}
+- need(all(type(host[k]) is int and host[k]>0 for k in ('runID','jobID','attempt')) and a.run!=46773168140 and a.job!=143091863607,'Actual distinct host required')
++ need(all(type(host[k]) is int and host[k]>0 for k in ('runID','jobID','attempt')) and a.run not in (46773168140,46811122274) and a.job not in (143091863607,143221740085),'Actual distinct host required')
+  actual=json.loads(read(ROOT/'operator/execution-source.json'))
+  need(actual=={k:host[k] for k in ('runID','attempt','workflowSource','branch')},'Actual workflow/run binding differs')
+- helper=ROOT/'operator/sol-native-rehost-v10.py';need(sha(read(helper))==a.helper_sha256,'Reviewed helper source differs')
++ helper=ROOT/'operator/sol-native-transport-recovery-r11.py';need(sha(read(helper))==a.helper_sha256,'Reviewed helper source differs')
+  spec=importlib.util.spec_from_file_location('cold_rehost',helper);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+  need(m.git(m.RUNTIME,'rev-parse','HEAD').decode().strip()==m.REV and m.git(m.RUNTIME,'rev-parse','HEAD^{tree}').decode().strip()==m.TREE,'Runtime commit/tree differs from reviewed pins')
+  identity={'executionHost':host,'routeArtifactID':a.route_artifact_id,'routeArtifactSHA256':a.route_artifact_sha256,
+@@ -52,21 +52,28 @@
+   m.write_new(OUT/'public-stage-attempt.json',encoded({**identity,'state':'attempted','nativeInputsCreated':False}),0o400)
+   for name,value in values.items():m.write_new(ROOT/'operator'/name,value,0o400)
+   observed=m.host(a);need(observed==host,'Public staging readback host identity differs')
+-  receipt={'schema':'sol-v10-public-bootstrap-stage',**identity,'files':[{'path':str(ROOT/'operator'/name),'bytes':len(value),'sha256':sha(value)} for name,value in values.items()],
++  receipt={'schema':'sol-r11-public-bootstrap-stage',**identity,'files':[{'path':str(ROOT/'operator'/name),'bytes':len(value),'sha256':sha(value)} for name,value in values.items()],
+            'completedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'uploadCompleteCreated':False,'nativeInputsCreated':False}
+   m.write_new(OUT/'public-stage-readback.json',encoded(receipt),0o400);print(json.dumps(receipt));return
+  need(m.host(a)==host,'Existing marker/source identity differs')
+  public=json.loads(read(OUT/'public-stage-readback.json'));need(all(public[k]==v for k,v in identity.items()),'Public stage proof differs')
+  for row in public['files']:
+   value=read(pathlib.Path(row['path']));need(len(value)==row['bytes'] and sha(value)==row['sha256'],'Staged public bytes changed')
+- braw=read(ROOT/'operator/rehost-binding-v10.json');need(sha(braw)==a.binding_sha256,'Restored binding bytes differ from reviewed binding')
++ braw=read(ROOT/'operator/rehost-binding-r11.json');need(sha(braw)==a.binding_sha256,'Restored binding bytes differ from reviewed binding')
+  b=m.validate_binding(json.loads(braw))
+- private_raw=read(ROOT/'operator/current-private-state-restored-v10.json');need(a.private_readback_sha256 is not None and sha(private_raw)==a.private_readback_sha256,'Actual private install proof required')
++ private_raw=read(ROOT/'operator/current-private-state-restored-r11.json');need(a.private_readback_sha256 is not None and sha(private_raw)==a.private_readback_sha256,'Actual private install proof required')
+  private=json.loads(private_raw)
+- need(private['schema']=='sol-private-current-state-restoration-v10' and private['executionHost']==host and private['bindingSHA256']==a.binding_sha256
+-      and private['cohortManifestSHA256']==b['cohort']['manifestSHA256'] and private['currentCase']==b['currentCase']
++ need(private['schema']=='sol-private-current-state-restoration-r11' and private['executionHost']==host and private['bindingSHA256']==a.binding_sha256
++      and private['sourceHost']==b['sourceHost'] and private['historicalCohortSourceHost']==b['cohort']['sourceHost']
++      and private['cohortManifestSHA256']==b['cohort']['manifestSHA256'] and private['supplementManifestSHA256']==b['supplement']['manifestSHA256']
++      and private['installationArchiveSHA256']==b['installationArchive']['sha256'] and private['currentCase']==b['currentCase']
++      and private['fullSourceFilesystemCaptureClaimed'] is False and private['finalHostIndexByteIdentityClaimed'] is False
+       and private['nativeDatabasesPrecreated'] is False and private['runtimeStarted'] is False and private['nativeInputsCreated'] is False,'Private cohort was not restored at this boundary')
+  m.state(b,False);cohort=m.verify_cohort_files(b);cp=b['pairedCheckpoint'];destination=ROOT/'checkpoint.zip'
++ need(set(cohort)=={'historicalManifestSHA256','historicalEntriesVerified','supplementManifestSHA256','supplementEntriesVerified'}
++      and cohort['historicalManifestSHA256']==b['cohort']['manifestSHA256'] and cohort['historicalEntriesVerified']==218
++      and cohort['supplementManifestSHA256']==b['supplement']['manifestSHA256'] and cohort['supplementEntriesVerified']==b['supplement']['entryCount']==34,'Composed filesystem verification differs')
++ need(cp['sourceKind']=='final-artifact' and cp['pairedReadbackSHA256']=='4bc97097b36e10c97ea165a442f4d11b3dbaf17ef6a2bb58ebffcb539700b476','Final checkpoint provenance differs')
+  if a.phase=='checkpoint':
+   need(not destination.exists() and not destination.is_symlink(),'Paired checkpoint destination already exists')
+   m.write_new(OUT/'checkpoint-upload-attempt.json',encoded({**identity,'privateInstallReadbackSHA256':a.private_readback_sha256,'checkpointID':cp['checkpointID'],'zipSHA256':cp['zipSHA256'],'zipBytes':cp['zipBytes'],'state':'attempted'}),0o400)
+@@ -88,25 +95,35 @@
+     need(size==pin['bytes'] and h.hexdigest()==pin['sha256'],'Paired database member differs')
+   absent();partial.chmod(0o400);os.link(partial,destination,follow_symlinks=False);partial.unlink()
+   fd=os.open(ROOT,os.O_RDONLY);os.fsync(fd);os.close(fd)
+-  receipt={'schema':'sol-v10-paired-checkpoint-upload',**identity,'checkpointID':cp['checkpointID'],'sourceKind':cp['sourceKind'],
++  receipt={'schema':'sol-r11-paired-checkpoint-upload',**identity,'checkpointID':cp['checkpointID'],'sourceKind':cp['sourceKind'],
+            'privateInstallReadbackSHA256':a.private_readback_sha256,'zipSHA256':digest(destination),'zipBytes':destination.stat().st_size,
+-           'pairedFiles':cp['pairedFiles'],'cohortManifestSHA256':cohort['manifestSHA256'],'nativeDatabasesCreated':False,'uploadCompleteCreated':False,'nativeInputsCreated':False}
++           'pairedFiles':cp['pairedFiles'],'sourceHost':b['sourceHost'],'pairedReadbackSHA256':cp['pairedReadbackSHA256'],
++           'cohortManifestSHA256':cohort['historicalManifestSHA256'],'supplementManifestSHA256':cohort['supplementManifestSHA256'],
++           'composedFilesystem':cohort,'fullSourceFilesystemCaptureClaimed':False,'nativeDatabasesCreated':False,'uploadCompleteCreated':False,'nativeInputsCreated':False}
+   m.write_new(OUT/'checkpoint-upload-readback.json',encoded(receipt),0o400);print(json.dumps(receipt));return
+  uploaded_raw=read(OUT/'checkpoint-upload-readback.json');uploaded=json.loads(uploaded_raw)
+- need(all(uploaded[k]==v for k,v in identity.items()) and uploaded['privateInstallReadbackSHA256']==a.private_readback_sha256
++ need(uploaded['schema']=='sol-r11-paired-checkpoint-upload' and uploaded['sourceKind']==cp['sourceKind']
++      and uploaded['sourceHost']==b['sourceHost'] and uploaded['pairedReadbackSHA256']==cp['pairedReadbackSHA256']
++      and uploaded['pairedFiles']==cp['pairedFiles'] and uploaded['composedFilesystem']==cohort
++      and uploaded['cohortManifestSHA256']==cohort['historicalManifestSHA256'] and uploaded['supplementManifestSHA256']==cohort['supplementManifestSHA256']
++      and uploaded['fullSourceFilesystemCaptureClaimed'] is False and uploaded['nativeDatabasesCreated'] is False
++      and uploaded['uploadCompleteCreated'] is False and uploaded['nativeInputsCreated'] is False
++      and all(uploaded[k]==v for k,v in identity.items()) and uploaded['privateInstallReadbackSHA256']==a.private_readback_sha256
+       and uploaded['checkpointID']==cp['checkpointID'] and uploaded['zipSHA256']==cp['zipSHA256'] and uploaded['zipBytes']==cp['zipBytes'],'Actual paired upload proof differs')
+  need(destination.stat().st_size==cp['zipBytes'] and digest(destination)==cp['zipSHA256'],'Staged paired checkpoint changed')
+  absent()
+- ready={'schema':'sol-v10-cold-inputs-ready',**identity,'privateInstallReadbackSHA256':a.private_readback_sha256,
++ ready={'schema':'sol-r11-cold-inputs-ready',**identity,'privateInstallReadbackSHA256':a.private_readback_sha256,
+         'checkpointUploadReadbackSHA256':sha(uploaded_raw),'checkpointID':cp['checkpointID'],'zipSHA256':cp['zipSHA256'],
+-        'cohortManifestSHA256':cohort['manifestSHA256'],'cohortEntriesVerified':cohort['entriesVerified'],
+-        'observedBeforeMarker':{'nativeDatabasesAbsent':True,'runtimeAbsent':True,'globalConfigAbsent':True,'caseHeldStatePreserved':True},
++        'sourceHost':b['sourceHost'],'pairedReadbackSHA256':cp['pairedReadbackSHA256'],
++        'cohortManifestSHA256':cohort['historicalManifestSHA256'],'supplementManifestSHA256':cohort['supplementManifestSHA256'],
++        'composedFilesystem':cohort,'fullSourceFilesystemCaptureClaimed':False,
++        'observedBeforeMarker':{'nativeDatabasesAbsent':True,'runtimeAbsent':True,'globalConfigAbsent':True,'approvedCleanCasePreserved':True},
+         'nativeInputsCreated':False,'observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+  m.write_new(OUT/'inputs-ready-readback.json',encoded(ready),0o400)
+  # Last cold-host write. The workflow owns DB restore and idle startup after this.
+  marker=b'paired current-state inputs complete\n'
+  m.write_new(ROOT/'operator/upload-complete',marker,0o400)
+- print(json.dumps({**ready,'schema':'sol-v10-upload-complete-readback','uploadCompleteCreated':True,'markerSHA256':sha(marker),'workflowControllerMayProceed':True}))
++ print(json.dumps({**ready,'schema':'sol-r11-upload-complete-readback','uploadCompleteCreated':True,'markerSHA256':sha(marker),'workflowControllerMayProceed':True}))
+ if __name__=='__main__':
+  try:main()
+  except Exception:
+--- source-v10/test-cold-staging-v10.py
++++ test-cold-staging-r11.py
+@@ -1,7 +1,7 @@
+ """Pure source guards; synthetic fixtures never attach or access native state."""
+ import base64,contextlib,copy,importlib.util,io,json,os,pathlib,platform,tempfile,types,unittest
+ from unittest import mock
+-import cold_stage_common_v10 as c
++import cold_stage_common_r11 as c
+ P=pathlib.Path(__file__).resolve().parent
+ def route():
+  host='fixture-only.trycloudflare.com'
+@@ -31,8 +31,12 @@
+    else:value.pop('known_hosts')
+    with self.assertRaises(ValueError):c.validate_route(value)
+  def test_actual_distinct_host_is_required(self):
+-  for args in ((46773168140,150000000000,1,'a'*40),(50000000000,143091863607,1,'a'*40),(50000000000,150000000000,0,'a'*40)):
++  for args in ((46773168140,150000000000,1,'a'*40),(50000000000,143091863607,1,'a'*40),(50000000000,150000000000,0,'a'*40),(46811122274,150000000000,1,'a'*40),(50000000000,143221740085,1,'a'*40)):
+    with self.assertRaises(ValueError):c.host(*args)
++class AgreedBranchGuard(unittest.TestCase):
++ def test_owner_host_uses_exact_approved_transport_branch(self):
++  self.assertEqual(c.BRANCH,'sol-v10-transport')
++  self.assertEqual(c.host(50000000000,150000000000,1,'a'*40)['branch'],'sol-v10-transport')
+ class OriginGuards(unittest.TestCase):
+  def test_exact_origin_accepted(self):
+   identity,run,job,artifact=api_fixture();c.check_api(run,job,artifact,identity,1,'b'*64)
+@@ -49,22 +53,29 @@
+    with self.assertRaises(FileExistsError):c.save(path,b'new')
+    self.assertEqual(path.read_bytes(),b'preserve')
+  def test_runtime_or_database_marker_refuses_cold_phase(self):
+-  spec=importlib.util.spec_from_file_location('cold_stage_remote',P/'cold-stage-remote-v10.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
++  spec=importlib.util.spec_from_file_location('cold_stage_remote',P/'cold-stage-remote-r11.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+   for name in ('orchestra.sqlite','orchestra.pid','runtime-ready','operator/upload-complete','config/orchestra/orchestra.json'):
+    with tempfile.TemporaryDirectory() as directory:
+     root=pathlib.Path(directory);path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'existing')
+     with mock.patch.object(module,'ROOT',root):
+      with self.assertRaises(ValueError):module.absent()
+ class RemotePreflightGuards(unittest.TestCase):
+- def run_remote_fixture(self,phase):
++ def run_remote_fixture(self,phase,private_drift=None,upload_drift=None,cohort_drift=None):
+   # Exercise main()/need() themselves. All remote IO and helper effects are mocks.
+-  spec=importlib.util.spec_from_file_location('cold_stage_remote_fixture',P/'cold-stage-remote-v10.py')
++  spec=importlib.util.spec_from_file_location('cold_stage_remote_fixture',P/'cold-stage-remote-r11.py')
+   module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+-  root=pathlib.Path('/fixture-only/cold-host');out=root/'operator/cold-staging-v10'
++  root=pathlib.Path('/fixture-only/cold-host');out=root/'operator/cold-staging-r11'
+   host=c.host(50000000000,150000000000,1,'a'*40)
+   helper_raw=b'fixture-only reviewed helper source\n'
+-  cp={'checkpointID':'fixture-checkpoint','sourceKind':'owner-periodic','zipSHA256':'c'*64,'zipBytes':42}
+-  binding={'cohort':{'manifestSHA256':'d'*64},'currentCase':{'head':c.CASE_HEAD},'pairedCheckpoint':cp}
++  cp={'checkpointID':'fixture-checkpoint','sourceKind':'final-artifact','zipSHA256':'c'*64,'zipBytes':42,
++      'pairedReadbackSHA256':'4bc97097b36e10c97ea165a442f4d11b3dbaf17ef6a2bb58ebffcb539700b476',
++      'pairedFiles':{'orchestra.sqlite':{'bytes':1,'sha256':'a'*64},'authoring.sqlite3':{'bytes':1,'sha256':'b'*64}}}
++  binding={'sourceHost':{'runID':46811122274,'jobID':143221740085,'attempt':1},
++           'cohort':{'manifestSHA256':'d'*64,'sourceHost':{'runID':46773168140,'jobID':143091863607,'attempt':1}},
++           'supplement':{'manifestSHA256':'f'*64,'entryCount':34},'installationArchive':{'sha256':'1'*64},
++           'currentCase':{'head':c.CASE_HEAD},'pairedCheckpoint':cp}
++  cohort={'historicalManifestSHA256':binding['cohort']['manifestSHA256'],'historicalEntriesVerified':218,
++          'supplementManifestSHA256':binding['supplement']['manifestSHA256'],'supplementEntriesVerified':34}
+   braw=module.encoded(binding)
+   identity={'executionHost':host,'routeArtifactID':1,'routeArtifactSHA256':'b'*64,
+             'bindingSHA256':module.sha(braw),'helperSHA256':module.sha(helper_raw)}
+@@ -72,26 +83,37 @@
+   public_pins={name:{'bytes':len(value),'sha256':module.sha(value)} for name,value in public_values.items()}
+   staged_values={**public_values,'actions-job-id':(str(host['jobID'])+'\n').encode()}
+   public={**identity,'files':[{'path':str(root/'operator'/name),'bytes':len(value),'sha256':module.sha(value)} for name,value in staged_values.items()]}
+-  private={'schema':'sol-private-current-state-restoration-v10','executionHost':host,'bindingSHA256':identity['bindingSHA256'],
++  private={'schema':'sol-private-current-state-restoration-r11','executionHost':host,'bindingSHA256':identity['bindingSHA256'],
+            'cohortManifestSHA256':binding['cohort']['manifestSHA256'],'currentCase':binding['currentCase'],
++           'sourceHost':binding['sourceHost'],'historicalCohortSourceHost':binding['cohort']['sourceHost'],
++           'supplementManifestSHA256':binding['supplement']['manifestSHA256'],'installationArchiveSHA256':binding['installationArchive']['sha256'],
++           'fullSourceFilesystemCaptureClaimed':False,'finalHostIndexByteIdentityClaimed':False,
+            'nativeDatabasesPrecreated':False,'runtimeStarted':False,'nativeInputsCreated':False}
++  if private_drift:private.update(private_drift)
+   private_raw=module.encoded(private)
+   uploaded={**identity,'privateInstallReadbackSHA256':module.sha(private_raw),
+-            'checkpointID':cp['checkpointID'],'zipSHA256':cp['zipSHA256'],'zipBytes':cp['zipBytes']}
++            'schema':'sol-r11-paired-checkpoint-upload','sourceHost':binding['sourceHost'],'sourceKind':'final-artifact',
++            'checkpointID':cp['checkpointID'],'zipSHA256':cp['zipSHA256'],'zipBytes':cp['zipBytes'],
++            'pairedReadbackSHA256':cp['pairedReadbackSHA256'],'pairedFiles':cp['pairedFiles'],'composedFilesystem':copy.deepcopy(cohort),
++            'cohortManifestSHA256':cohort['historicalManifestSHA256'],'supplementManifestSHA256':cohort['supplementManifestSHA256'],
++            'fullSourceFilesystemCaptureClaimed':False,'nativeDatabasesCreated':False,'uploadCompleteCreated':False,'nativeInputsCreated':False}
++  if upload_drift:uploaded.update(upload_drift)
++  if cohort_drift:cohort.update(cohort_drift)
+   reads={root/'operator/execution-source.json':module.encoded({k:host[k] for k in ('runID','attempt','workflowSource','branch')}),
+-         root/'operator/sol-native-rehost-v10.py':helper_raw,out/'public-stage-readback.json':module.encoded(public),
+-         root/'operator/rehost-binding-v10.json':braw,root/'operator/current-private-state-restored-v10.json':private_raw,
++         root/'operator/sol-native-transport-recovery-r11.py':helper_raw,out/'public-stage-readback.json':module.encoded(public),
++         root/'operator/rehost-binding-r11.json':braw,root/'operator/current-private-state-restored-r11.json':private_raw,
+          out/'checkpoint-upload-readback.json':module.encoded(uploaded)}
+   reads.update({root/'operator'/name:value for name,value in staged_values.items()})
+   helper=types.SimpleNamespace(RUNTIME=pathlib.Path('/fixture-only/runtime'),REV=c.REV,TREE='e'*40,
+    git=mock.Mock(side_effect=lambda directory,*args:((c.REV if args==('rev-parse','HEAD') else 'e'*40)+'\n').encode()),
+    cold=mock.Mock(),host=mock.Mock(return_value=copy.deepcopy(host)),write_new=mock.Mock(),
+    validate_binding=mock.Mock(side_effect=lambda value:value),state=mock.Mock(),
+-   verify_cohort_files=mock.Mock(return_value={'manifestSHA256':binding['cohort']['manifestSHA256'],'entriesVerified':3}))
++   verify_cohort_files=mock.Mock(return_value=cohort))
++  self.fixture_helper=helper;self.fixture_root=root
+   loader=types.SimpleNamespace(exec_module=mock.Mock())
+   connection=mock.MagicMock();connection.__enter__.return_value=connection;connection.connect_ex.return_value=111
+   payload={'identity':identity,'files':{name:base64.b64encode(value).decode() for name,value in public_values.items()}}
+-  argv=['cold-stage-remote-v10.py','--phase',phase,'--run',str(host['runID']),'--job',str(host['jobID']),'--attempt','1',
++  argv=['cold-stage-remote-r11.py','--phase',phase,'--run',str(host['runID']),'--job',str(host['jobID']),'--attempt','1',
+         '--route-artifact-id','1','--workflow-source',host['workflowSource'],'--route-artifact-sha256','b'*64,
+         '--helper-sha256',identity['helperSHA256'],'--binding-sha256',identity['bindingSHA256'],
+         '--private-readback-sha256',module.sha(private_raw)]
+@@ -115,7 +137,8 @@
+   return module,helper,root,out,binding,json.loads(stdout.getvalue())
+  def test_public_preflight_reaches_success_with_only_mocked_writes(self):
+   module,helper,root,out,binding,receipt=self.run_remote_fixture('public')
+-  self.assertEqual(receipt['schema'],'sol-v10-public-bootstrap-stage')
++  self.assertEqual(receipt['schema'],'sol-r11-public-bootstrap-stage')
++  self.assertEqual(receipt['executionHost']['branch'],'sol-v10-transport')
+   self.assertFalse(receipt['uploadCompleteCreated']);self.assertFalse(receipt['nativeInputsCreated'])
+   helper.cold.assert_called_once_with();helper.host.assert_called_once()
+   self.assertEqual([call.args[0] for call in helper.write_new.call_args_list],
+@@ -124,13 +147,80 @@
+   helper.validate_binding.assert_not_called();helper.state.assert_not_called()
+  def test_complete_preflight_validates_binding_before_mocked_final_marker(self):
+   module,helper,root,out,binding,receipt=self.run_remote_fixture('complete')
+-  self.assertEqual(receipt['schema'],'sol-v10-upload-complete-readback')
++  self.assertEqual(receipt['schema'],'sol-r11-upload-complete-readback')
++  self.assertEqual(receipt['executionHost']['branch'],'sol-v10-transport')
+   helper.validate_binding.assert_called_once_with(binding);helper.state.assert_called_once_with(binding,False)
+   helper.verify_cohort_files.assert_called_once_with(binding)
+   self.assertEqual([call.args[0] for call in helper.write_new.call_args_list],
+                    [out/'inputs-ready-readback.json',root/'operator/upload-complete'])
+   self.assertEqual(helper.write_new.call_args.args,(root/'operator/upload-complete',b'paired current-state inputs complete\n',0o400))
+   self.assertTrue(receipt['uploadCompleteCreated']);self.assertFalse(receipt['nativeInputsCreated'])
++ def test_complete_refuses_private_supplement_or_source_relabel(self):
++  for drift in ({'supplementManifestSHA256':'0'*64},{'sourceHost':{'runID':1}}, {'fullSourceFilesystemCaptureClaimed':True}, {'nativeDatabasesPrecreated':True}):
++   with self.subTest(drift=drift):
++    with self.assertRaises(ValueError):self.run_remote_fixture('complete',private_drift=drift)
++    self.fixture_helper.write_new.assert_not_called()
++ def test_complete_refuses_uploaded_source_or_member_drift(self):
++  for drift in ({'sourceKind':'owner-periodic'},{'pairedFiles':{}},{'privateInstallReadbackSHA256':'0'*64},{'uploadCompleteCreated':True}):
++   with self.subTest(drift=drift):
++    with self.assertRaises(ValueError):self.run_remote_fixture('complete',upload_drift=drift)
++    self.fixture_helper.write_new.assert_not_called()
++ def test_complete_refuses_incomplete_composed_inventory(self):
++  for drift in ({'historicalEntriesVerified':217},{'supplementEntriesVerified':33},{'historicalManifestSHA256':'0'*64}):
++   with self.subTest(drift=drift):
++    with self.assertRaises(ValueError):self.run_remote_fixture('complete',cohort_drift=drift)
++    self.fixture_helper.write_new.assert_not_called()
++class PreparationGuards(unittest.TestCase):
++ def fixture(self):
++  return {'schema':'sol-cold-staging-preparation-r11','preparedAtUTC':'2026-12-02T00:00:00Z',
++          'futureExecutionHost':None,'workflowDispatched':False,'bindingRelativePath':'bound-source/rehost-binding-r11.json','bindingSHA256':'a'*64,
++          'files':[{'path':path,'bytes':1,'sha256':'b'*64} for path in sorted(c.PREPARED_FILES)]}
++ def test_exact_three_prepared_sources_accepted(self):self.assertEqual(len(c.preparation_descriptor(self.fixture())),3)
++ def test_missing_vendor_duplicate_or_escaping_source_refused(self):
++  for operation in ('missing','duplicate','escape'):
++   value=self.fixture()
++   if operation=='missing':value['files'].pop()
++   elif operation=='duplicate':value['files'][2]=copy.deepcopy(value['files'][0])
++   else:value['files'][0]['path']='../outside.py'
++   with self.subTest(operation=operation):
++    with self.assertRaises(ValueError):c.preparation_descriptor(value)
++ def test_wrong_preparation_boundary_or_binding_path_refused(self):
++  for key,value in [('schema','sol-rehost-source-preparation-v10'),('futureExecutionHost',{}),('workflowDispatched',True),('bindingRelativePath','../binding.json')]:
++   candidate=self.fixture();candidate[key]=value
++   with self.subTest(key=key):
++    with self.assertRaises(ValueError):c.preparation_descriptor(candidate)
++class FinalPairedGuards(unittest.TestCase):
++ def fixture(self):
++  receipt_sha='4bc97097b36e10c97ea165a442f4d11b3dbaf17ef6a2bb58ebffcb539700b476'
++  host={'runID':46811122274,'jobID':143221740085,'attempt':1}
++  paired={'schema':'sol-v10-final-paired-checkpoint-restoration','sourceKind':'final-artifact','sourceHost':host,
++          'checkpointID':'fixture-final-checkpoint','artifactID':1,'artifactSHA256':'a'*64,'ciphertextSHA256':'b'*64,'ciphertextBytes':42,
++          'transportSHA256':'c'*64,'transportBytes':20,'pairedFiles':{'orchestra.sqlite':{'bytes':1,'sha256':'d'*64},'authoring.sqlite3':{'bytes':1,'sha256':'e'*64}},
++          'qualifiedRestoreSourceSHA256':'f'*64,'decryptedReadback':True,'credentialIdentities':9,'credentialValuesAbsent':True,
++          'pendingInputs':0,'enabledSchedules':0,'runningSchedules':0,'nativeEventsRewritten':False,'nativeInputSubmitted':False,
++          'permissionsChanged':False,'providerExecutionStarted':False,'filesystemRestorationClaimed':False,
++          'sessions':[{'id':'fixture-parent','head':7447,'headType':'fixture-terminal'}],'nativeEvidence':[{'id':'fixture-grant','seq':7406}]}
++  cp={'sourceKind':paired['sourceKind'],'checkpointID':paired['checkpointID'],'artifactID':paired['artifactID'],
++      'artifactDigest':paired['artifactSHA256'],'ciphertextSHA256':paired['ciphertextSHA256'],'ciphertextBytes':paired['ciphertextBytes'],
++      'zipSHA256':paired['transportSHA256'],'zipBytes':paired['transportBytes'],'pairedFiles':copy.deepcopy(paired['pairedFiles']),
++      'qualifiedRestoreSourceSHA256':paired['qualifiedRestoreSourceSHA256'],'credentialCount':9,'pairedReadbackSHA256':receipt_sha}
++  binding={'sourceHost':host,'pairedCheckpoint':cp,'boundary':{'sessions':[{'id':'fixture-parent','head':7447}]},'nativeEvidence':copy.deepcopy(paired['nativeEvidence'])}
++  return paired,binding,receipt_sha
++ def test_final_paired_proof_normalizes_only_extra_event_type(self):
++  c.validate_paired(*self.fixture())
++ def test_periodic_source_wrong_artifact_or_credentials_refused(self):
++  for key,value in [('sourceKind','owner-periodic'),('artifactID',2),('credentialIdentities',8),('credentialValuesAbsent',False),('pendingInputs',1),('filesystemRestorationClaimed',True)]:
++   paired,binding,receipt=self.fixture();paired[key]=value
++   with self.subTest(key=key):
++    with self.assertRaises(ValueError):c.validate_paired(paired,binding,receipt)
++ def test_event_prefix_or_grant_drift_refused(self):
++  for field in ('sessions','nativeEvidence'):
++   paired,binding,receipt=self.fixture();paired[field][0]['id']='different'
++   with self.subTest(field=field):
++    with self.assertRaises(ValueError):c.validate_paired(paired,binding,receipt)
++ def test_other_checkpoint_receipt_hash_refused(self):
++  paired,binding,receipt=self.fixture()
++  with self.assertRaises(ValueError):c.validate_paired(paired,binding,'0'*64)
+ if __name__=='__main__':
+  if platform.system()!='Linux' or os.environ.get('GITHUB_ACTIONS')!='true':raise SystemExit('Linux Actions only.')
+  unittest.main()

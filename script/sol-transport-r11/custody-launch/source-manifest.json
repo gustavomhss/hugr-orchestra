@@ -1,0 +1,20 @@
+{
+  "schema": "sol-root-custody-launch-source-r11",
+  "files": [
+    {
+      "path": "next_host_preflight_r11.py",
+      "bytes": 5464,
+      "sha256": "f35791efb6a3153cf289e4bcf00e3297d76c6388609348d417133a03bd4d7edf"
+    },
+    {
+      "path": "launch-custody-r11.py",
+      "bytes": 7156,
+      "sha256": "5262f5f1a12a354b922908f3405872239b091d8edd66e54fa39cd3054d3f9d00"
+    }
+  ],
+  "sourceOnly": true,
+  "testsExecuted": false,
+  "watcherLaunched": false,
+  "qualificationClaimed": false,
+  "changes": "Read-only preflight has four transport naming substitutions from preserved v10 source; root launcher supplies actual observed inputs to already qualified r11 custody guards."
+}

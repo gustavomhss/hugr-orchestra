@@ -1,0 +1,55 @@
+{
+  "schema": "sol-first-dispatch-source-package-r11",
+  "version": 1,
+  "sourceOnly": true,
+  "runtimeRevision": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "testExecution": "not-executed; actual GitHub Actions Linux required",
+  "syntaxInspection": "AST parse only; no module import or phase execution",
+  "testEntryPoint": "python -m unittest discover -s continuation-source -p test_continuation_r11.py -v",
+  "testMethods": 22,
+  "nativeAPICalls": 0,
+  "SSHCalls": 0,
+  "qualificationComplete": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 11424,
+      "sha256": "ebb650b0945746b08303b88774728bc8eef8dc4d76e225ac3a2293a5be57bd7f"
+    },
+    {
+      "path": "continuation_r11.py",
+      "bytes": 47800,
+      "sha256": "f1e10a8007f87a0f1dae82509e00720fa113eaa45e8b46c9e0e45db6ed1e7ee6"
+    },
+    {
+      "path": "fixtures/execution-intent.txt",
+      "bytes": 5681,
+      "sha256": "29aca99641d3f1e0829f29b2db3ccb33e84129dd252769a4b401e5abeabdc932"
+    },
+    {
+      "path": "fixtures/permissions-before.json",
+      "bytes": 2230,
+      "sha256": "d449e941844fa218bcefbf1df3993a95c73e034228f6fcff5b2394bce72c9a70"
+    },
+    {
+      "path": "fixtures/permissions-request.json",
+      "bytes": 3194,
+      "sha256": "1e8b70c25d38be0d291599978f15802130533e28077e0a64e51667c4809cee73"
+    },
+    {
+      "path": "fixtures/restoration-binding.json",
+      "bytes": 11823,
+      "sha256": "fd29f4a2befd194a398821366110e6bf5743215fffc27846a6826da3d3dcdf09"
+    },
+    {
+      "path": "immutable-inventory.template.json",
+      "bytes": 79226,
+      "sha256": "432dae91a8b633d6ed3763b64908944ccf399c84785488102b70ca67f8b3263b"
+    },
+    {
+      "path": "test_continuation_r11.py",
+      "bytes": 17504,
+      "sha256": "b0786fc6206ecac0cfef8b80b3eafa005f499a5b96185b4ea54360fdaa297c6c"
+    }
+  ]
+}

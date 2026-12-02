@@ -1,0 +1,97 @@
+{
+  "schema": "sol-cold-host-staging-source-package-r11",
+  "createdAtUTC": "2026-12-02T10:15:59.471123+00:00",
+  "files": [
+    {
+      "path": "OPERATIONS.md",
+      "bytes": 7523,
+      "sha256": "95b0fe446d84a1d7eb0c0a405da6d77a4184bf6d86ecceeca8cacc9cd1eed22e"
+    },
+    {
+      "path": "attach-cold-host-r11.py",
+      "bytes": 5211,
+      "sha256": "aebdac54a1f92274a00c993db1b13c96d58b9e2dcad9239f2a394b29517f66f1"
+    },
+    {
+      "path": "cold-stage-remote-r11.py",
+      "bytes": 12302,
+      "sha256": "89584752959387290d98c91e893dd8876d4cf5bcd0dd8ef283cc58f21056acf0"
+    },
+    {
+      "path": "cold-staging-r11.patch",
+      "bytes": 46948,
+      "sha256": "8bd5e22cf578800afb496c40ae110da6b4fa3de908a90d705be51b0d4c8aa58b"
+    },
+    {
+      "path": "cold_stage_common_r11.py",
+      "bytes": 10061,
+      "sha256": "d70eced4e4d24bbd091f1974461b3d25ea7060ed77108c8a9a2ad49a241f2d81"
+    },
+    {
+      "path": "source-v10/OPERATIONS.md",
+      "bytes": 6658,
+      "sha256": "9832d693a2416474233b3c3115112c553906d4ab0b2962ae14febf68cfef4ad7"
+    },
+    {
+      "path": "source-v10/attach-cold-host-v10.py",
+      "bytes": 5036,
+      "sha256": "541cbeb0f6e0d938c190d1157588d17c4d949710dbf7b4e94c97187ad8a9aa9e"
+    },
+    {
+      "path": "source-v10/cold-stage-remote-v10.py",
+      "bytes": 10089,
+      "sha256": "360d9f5b362ce090f2da060db6de53aede4c2ca63d4abc0ecce9f14326cc1c3e"
+    },
+    {
+      "path": "source-v10/cold_stage_common_v10.py",
+      "bytes": 5921,
+      "sha256": "b4137af1daf3d49c2433c15152e62c25773980dcaa54f9965132c7c91631d1d6"
+    },
+    {
+      "path": "source-v10/package-manifest.json",
+      "bytes": 3887,
+      "sha256": "592b789eb5036f9db22d8366482d0a100d8fa8627606697228654ef95dc1e0f8"
+    },
+    {
+      "path": "source-v10/public-input-source-binding.json",
+      "bytes": 1263,
+      "sha256": "7d7d2e0babdb1892f39c460cd41ccb136ed18ed3a725d8cf6387eec7952b3c17"
+    },
+    {
+      "path": "source-v10/stage-cold-inputs-v10.py",
+      "bytes": 7570,
+      "sha256": "d9fbe290cebdd94ab570af3975a321347912de881120bc32b25c1cc2a46b2a68"
+    },
+    {
+      "path": "source-v10/test-cold-staging-v10.py",
+      "bytes": 11234,
+      "sha256": "cd42ee13252f0eb88df51acc2b82914fcb6eb968addd40e5671899f291971d5b"
+    },
+    {
+      "path": "stage-cold-inputs-r11.py",
+      "bytes": 6888,
+      "sha256": "bbd187b5fba15481f203bddfe74aaed5093ce360eff4731f4398364ae4988f49"
+    },
+    {
+      "path": "test-cold-staging-r11.py",
+      "bytes": 18477,
+      "sha256": "28abea6e493c6ef4cab5be30bf9b4b6b8e4fd9aac579db18a7b2eb782cddcbb7"
+    }
+  ],
+  "qualifiedSourceDirectory": "/Users/gustavoschneiter/Documents/HuGR/orchestra-sol-native-return/operator-state/recovery-20261130/tutubom-recovery-v9-20261201/cold-host-staging-v10-revision-01",
+  "trustedSSHHelperSHA256": "6afad101f34cbe593e6b15f5a447b6cbd59cdfa1f75404e1bcb6979d48eccad2",
+  "publicBootstrapSourceReadbackSHA256": "868e9550de0ebac7a0b0409ccc43ea0b9b9cdbe81ffc45e9c1398ed628bd7f10",
+  "preparedDescriptorSchema": "sol-cold-staging-preparation-r11",
+  "bindingSchema": "sol-transport-recovery-binding-r11",
+  "finalPairedReadbackSHA256": "4bc97097b36e10c97ea165a442f4d11b3dbaf17ef6a2bb58ebffcb539700b476",
+  "branch": "sol-v10-transport",
+  "plannedLinuxTests": 20,
+  "testsExecutedLocally": false,
+  "testsExecutedOnMac": false,
+  "linuxValidationPending": true,
+  "sshExecuted": false,
+  "githubAPICalled": false,
+  "nativeDatabaseOpened": false,
+  "privateKeyRead": false,
+  "nativeInputsCreated": false
+}
