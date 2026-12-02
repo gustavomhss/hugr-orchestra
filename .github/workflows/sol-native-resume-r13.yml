@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: a576013fd4d78b3fa77a53ab1bd31b5df2133c76
+          ref: f7994c2ee0af80e87fcded42186e7965280d55bc
           persist-credentials: false
       - name: Verify both frozen source rosters
         run: |
@@ -30,7 +30,7 @@ jobs:
           import hashlib, json
           from pathlib import Path
           packages = {
-              "script/sol-v11-transport-restore-r13": "83927557edbc495c87ee73438b43a2577d15356133d648691a9be7d67662bdf5",
+              "script/sol-v11-transport-restore-r13": "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab",
               "script/sol-v11-credentials-r13": "c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523",
           }
           for directory, digest in packages.items():
@@ -62,8 +62,8 @@ jobs:
       SOL_CASE_TREE: e31ac27d009ee9112a62ebce499f7f0b12225614
       SOL_SESSION: ses_ddcdd167effe1eV28PIu3oGtEJ
       SOL_PROJECT: 6d2de99a197af9c167f4291bc31321b4dd341c0c
-      SOL_OPERATOR_SOURCE: a576013fd4d78b3fa77a53ab1bd31b5df2133c76
-      SOL_RESTORE_MANIFEST_SHA: 83927557edbc495c87ee73438b43a2577d15356133d648691a9be7d67662bdf5
+      SOL_OPERATOR_SOURCE: f7994c2ee0af80e87fcded42186e7965280d55bc
+      SOL_RESTORE_MANIFEST_SHA: 14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab
       SOL_CREDENTIAL_MANIFEST_SHA: c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
@@ -400,6 +400,15 @@ jobs:
           PY
           )
           python3 "$root/operator/transport-r13/driver_r13.py" --source-manifest-sha256 "$SOL_RESTORE_MANIFEST_SHA" --binding-sha256 "$binding_sha" restore --incoming "$root/operator/transport-r13/incoming" --native-binary "$(command -v bun)"
+
+      - name: Retain redacted restoration diagnostics before cleanup
+        if: always() && steps.restore.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-r13-restoration-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sol-native-recovery/operator/transport-r13/failure-evidence-r2/
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Persist the restored interrupted baseline before credential initialization
         id: baseline
