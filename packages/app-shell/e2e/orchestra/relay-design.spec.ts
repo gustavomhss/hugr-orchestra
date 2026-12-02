@@ -25,7 +25,20 @@ async function capture(page: Page, name: string) {
 }
 
 async function expectCardBesideDetails(page: Page, id: string) {
-  await expect(tile(page, id)).toBeInViewport({ ratio: 1 })
+  await expect(tile(page, id)).toHaveAttribute("aria-pressed", "true")
+  // Chromium can report 0.99999976 for a fully contained transformed card. Measure clipping in pixels instead.
+  await expect
+    .poll(async () => {
+      const [card, area] = await Promise.all([tile(page, id).boundingBox(), canvas(page).boundingBox()])
+      if (!card || !area) return -Infinity
+      return Math.min(
+        card.x - area.x,
+        card.y - area.y,
+        area.x + area.width - card.x - card.width,
+        area.y + area.height - card.y - card.height,
+      )
+    })
+    .toBeGreaterThanOrEqual(-0.5)
   await expect
     .poll(async () => {
       const [card, panel] = await Promise.all([tile(page, id).boundingBox(), details(page).boundingBox()])

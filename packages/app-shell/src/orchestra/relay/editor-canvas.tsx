@@ -278,6 +278,7 @@ export function CanvasTab(props: Props) {
     startAdd({ id: edge.from, port: edge.port })
   }
   const open = (id: string, options?: { replace?: boolean; center?: boolean }) => {
+    if (workflow() && view.mode === "canvas") props.select([id])
     props.go(relayPath.node(props.kind, props.document.id, id, props.route.view), options?.replace)
     // An inserted node must reach the canvas first. Only the existing canvas is measured, and no reserved area
     // persists after this one pan, so closing the panel restores the usual fit and keyboard navigation behaviour.
