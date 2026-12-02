@@ -16,8 +16,10 @@ import {
 } from "../src/atlas-snapshot-response"
 import { schemaErrorLayer } from "../src/middleware/schema-error"
 
+const endpoint = AtlasGroup.endpoints["atlas.snapshot"]
+if (endpoint.name !== "atlas.snapshot") throw new Error("Atlas snapshot endpoint is missing")
 const api = HttpApi.make("atlas-snapshot-response-test")
-  .add(HttpApiGroup.make("server.atlas").add(AtlasGroup.endpoints["atlas.snapshot"]))
+  .add(HttpApiGroup.make("server.atlas").add(endpoint))
   .middleware(SchemaErrorMiddleware)
 
 function snapshot() {
@@ -140,6 +142,28 @@ async function equivalent(server: ReturnType<typeof serve>, control: ReturnType<
 }
 
 describe("Atlas snapshot validated HTTP response", () => {
+  test("preserves canonical record property order before reusing response bytes", async () => {
+    const original = snapshot()
+    original.data.langs = { ts: 2, py: 1 }
+    const input = source(original)
+    const server = serve(input)
+    const control = serve(input, { cached: false })
+    try {
+      const first = await equivalent(server, control)
+      const reordered = snapshot()
+      reordered.data.langs = { py: 1, ts: 2 }
+      input.value = reordered
+      const second = await equivalent(server, control)
+      expect(second.status).toBe(200)
+      expect(JSON.parse(second.body)).toEqual(JSON.parse(first.body))
+      expect(second.body).not.toBe(first.body)
+      expect(await equivalent(server, control)).toEqual(second)
+      expect(server.calls).toEqual({ reads: 3, encodes: 2 })
+    } finally {
+      await Promise.all([server.dispose(), control.dispose()])
+    }
+  })
+
   test("reads for every request, reuses the validated encoding, and exposes independent response bytes", async () => {
     const input = source()
     const server = serve(input)

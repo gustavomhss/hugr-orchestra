@@ -2,20 +2,26 @@ import { Buffer } from "node:buffer"
 import { isDeepStrictEqual, types } from "node:util"
 import { AtlasGroup } from "@orchestra/protocol/groups/atlas"
 import { Location } from "@orchestra/schema/location"
-import { Effect, Exit, Option, Schema, SchemaIssue } from "effect"
+import { Effect, Exit, Option, Schema, SchemaAST, SchemaIssue } from "effect"
 import { HttpServerResponse } from "effect/unstable/http"
 import { HttpApiError, HttpApiSchema } from "effect/unstable/httpapi"
 
 const endpoint = AtlasGroup.endpoints["atlas.snapshot"]
+if (endpoint.name !== "atlas.snapshot") throw new Error("Atlas snapshot endpoint is missing")
 if (endpoint.success.size !== 1) throw new Error("Atlas snapshot requires one success schema")
 // `success` erases the endpoint's generic type. This is its sole declared success codec, already transformed
 // by HttpApiEndpoint; retaining it avoids a second contract definition or different JSON conversion.
 const success = [...endpoint.success][0] as (typeof endpoint)["~Success"]
-const encoding = HttpApiSchema.getResponseEncoding(success.ast)
+// Match the canonical builder through the public annotation resolver; its convenience getters are internal.
+const encoding = SchemaAST.resolveAt<HttpApiSchema.Encoding>("~httpApiEncoding")(success.ast)
+  ?? { _tag: "Json", contentType: "application/json" }
 if (encoding._tag !== "Json" || HttpApiSchema.isNoContent(success.ast)) {
   throw new Error("Atlas snapshot requires a JSON response body")
 }
-const responseOptions = { status: HttpApiSchema.getStatusSuccess(success.ast), contentType: encoding.contentType }
+const responseOptions = {
+  status: SchemaAST.resolveAt<number>("httpApiStatus")(success.ast) ?? 200,
+  contentType: encoding.contentType,
+}
 const encode = Schema.encodeUnknownEffect(success)
 const MAX_RESPONSE_BYTES = 64 * 1024 * 1024
 // Bound the retained input too: the wire codec can omit arbitrarily large extra properties. These are logical
@@ -63,7 +69,7 @@ export function makeAtlasSnapshotResponse<E, R>(
       generation++
       return input
     }
-    if (entry && isDeepStrictEqual(binding, entry.context) && isDeepStrictEqual(input, entry.input)) {
+    if (entry && isDeepStrictEqual(binding, entry.context) && sameData(input, entry.input)) {
       // A new response encodes the retained immutable string into a new body; consumers never receive cache bytes.
       return HttpServerResponse.text(entry.text, responseOptions)
     }
@@ -71,10 +77,13 @@ export function makeAtlasSnapshotResponse<E, R>(
     const candidate = ++generation
     // Encode the same independent capture that could be admitted. Cloning after an Effectful encoder would allow
     // an external mutation during a yield to associate newly changed input with previously validated bytes.
-    const captured = yield* Effect.try(() => freeze({
-      location: new Location.Info(structuredClone({ ...input.location })),
-      data: structuredClone(input.data),
-    })).pipe(Effect.option)
+    const captured = yield* Effect.try({
+      try: () => freeze({
+        location: new Location.Info(structuredClone({ ...input.location })),
+        data: structuredClone(input.data),
+      }),
+      catch: (cause) => cause,
+    }).pipe(Effect.option)
     if (Option.isNone(captured)) return input
     const text = yield* serialize(captured.value).pipe(Effect.option)
     if (Option.isNone(text) || Buffer.byteLength(text.value, "utf8") > MAX_RESPONSE_BYTES) return input
@@ -161,6 +170,18 @@ function plainData(value: unknown, budget: InputBudget, prototype: object = Obje
 function consume(budget: InputBudget, weight: number): boolean {
   budget.weight -= weight
   return budget.weight >= 0
+}
+
+// Eligibility has already excluded getters, symbols, cycles and non-data prototypes. Record property order
+// still matters: the canonical schema encoder and JSON.stringify preserve it in the response bytes.
+function sameData(left: unknown, right: unknown): boolean {
+  if (Object.is(left, right)) return true
+  if (typeof left !== "object" || left === null || typeof right !== "object" || right === null) return false
+  if (Object.getPrototypeOf(left) !== Object.getPrototypeOf(right)) return false
+  const keys = Object.keys(left)
+  const previous = Object.keys(right)
+  return keys.length === previous.length && keys.every((key, index) =>
+    key === previous[index] && sameData((left as Record<string, unknown>)[key], (right as Record<string, unknown>)[key]))
 }
 
 // Only the independent capture is frozen; no object owned by Location or the native reader is modified.
