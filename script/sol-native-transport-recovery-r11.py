@@ -271,7 +271,7 @@ def verify_case(b):
             "branch":"DETACHED" if branch=="HEAD" else branch,"indexSHA256":index,
             "refsSHA256":sha(git(CASE,"show-ref","--head")),
             "statusSHA256":sha(git(CASE,"status","--porcelain=v1","--untracked-files=all")),"overlays":[]}
-    need(actual==b["currentCase"] and git(CASE,"diff","HEAD","--")==b"", "Approved detached clean case evidence differs.")
+    need(actual==b["currentCase"] and git(CASE,"-c","diff.autoRefreshIndex=false","diff","HEAD","--")==b"", "Approved detached clean case evidence differs.")
     symbolic=[]
     for line in git(CASE,"for-each-ref","--format=%(refname)\t%(symref)").decode().splitlines():
         name,_,target=line.partition("\t")

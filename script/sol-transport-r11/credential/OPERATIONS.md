@@ -1,4 +1,4 @@
-# Existing-ID credential rehydration r11 — source only
+# Existing-ID credential rehydration r11 — source revision r12
 
 This package adapts the qualified v10 owner/remote gate to the new r11 transport.
 The original native TypeScript and its runtime source proofs are byte identical.
@@ -6,6 +6,43 @@ Preparing this package does not inspect credentials, read owner authentication,
 start SSH, invoke native services, run tests or create a successful receipt.
 Root is the sole operator of the actual new host. The existing authorization for
 continuation covers the existing owner credential flow; no new auth flow is added.
+
+## Source revision r12: scoped filesystem readback
+
+This isolated package supersedes only the r11 credential source's filesystem
+readback call. It preserves the r11 transport, host/receipt schemas, owner CLI and
+private native namespace. The prior r11 package remains unchanged. Its manifest
+and remote source are retained under `qualified-source/`, and
+`source-adaptation-r11.json` remains the historical r11 construction proof.
+`source-adaptation-r12.json` describes the current narrow source delta.
+
+The original restore helper's full `git diff HEAD --` can refresh the captured
+raw index. Root's private-copy Actions probe observed that disabling Git's
+`diff.autoRefreshIndex` for that full-patch read preserves the raw index and the
+same empty full patch. That observation does not change the separate name-only
+H2 result, the native runtime, H3 or any qualification predicate.
+
+`filesystem_readback(module, binding)` appends exactly
+`diff.autoRefreshIndex=false` to the inherited process-level
+`GIT_CONFIG_COUNT`/`GIT_CONFIG_KEY_n`/`GIT_CONFIG_VALUE_n` settings, only while
+calling `module.state(binding, False)` and `module.verify_cohort_files(binding)`.
+It restores the previous presence and exact value of all three touched variables
+in `finally`, including any dormant slot. Existing earlier slots are untouched.
+An invalid inherited count refuses before any helper call. No repository or
+global Git configuration is written, and no helper predicate is replaced.
+
+The scope ends before `process_boundary`, idle/database reads, provider probing,
+native environment construction, Bun or `Credential.Service.update`. The native
+TypeScript remains byte exact. All native storage, startup sealing, same-ID,
+event prefix, custody freshness and uncertainty guards remain in force.
+
+The source contains 25 pure tests for Linux Actions: the original 18 guards plus
+7 scope/provenance guards. New tests use synthetic helpers and environment maps;
+they verify exact restoration on success and both helper failures, append order,
+dormant slots, malformed counts, the complete remote AST delta and the real
+preflight's environment boundary before a mocked native subprocess. Preparing
+this package does not run those tests. A successful Actions source guard remains
+required before root uses this source for inspect or apply.
 
 ## Exact source and identity
 

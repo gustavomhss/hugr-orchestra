@@ -1,0 +1,21 @@
+{
+  "schema": "sol-cold-full-diff-source-revision-r12",
+  "sourcePreparationOnly": true,
+  "testsExecuted": false,
+  "nativeAuthorityChanged": false,
+  "previousSourceManifestSHA256": "ea0fde39d5045848cc11b963154689ea99cb224ca38f59ce1063a7c654e4ee9f",
+  "previousHelperSHA256": "2ef0da4e956a0529c453fedc9d50562758b0237f91d8bccd008c45939aa2b14f",
+  "helperSHA256": "2e931071b34bb85145d1fb193827816906be5b0cb0ce0a574bab3713dabc1bd2",
+  "helperFilename": "sol-native-transport-recovery-r11.py",
+  "qualifiedVendorSHA256": "2935e9a7fb2c4cbfa6c446c133a08c0ef2b57b69e4a553074d5f3a34cf566823",
+  "operationChanged": "verify_case: full git diff HEAD -- only",
+  "configurationScope": "one Git subprocess -c argument; no environment or configuration file writes",
+  "unchangedBindingSHA256": "fd29f4a2befd194a398821366110e6bf5743215fffc27846a6826da3d3dcdf09",
+  "changedInvocationBefore": "git(CASE,\"diff\",\"HEAD\",\"--\")==b\"\"",
+  "changedInvocationAfter": "git(CASE,\"-c\",\"diff.autoRefreshIndex=false\",\"diff\",\"HEAD\",\"--\")==b\"\"",
+  "originalTestMethods": 20,
+  "addedTestMethods": 3,
+  "totalTestMethods": 23,
+  "nativeInputsCreated": false,
+  "runtimeLaunched": false
+}

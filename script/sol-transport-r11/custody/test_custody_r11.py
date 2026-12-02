@@ -5,6 +5,8 @@ import copy
 import os
 import shlex
 import unittest
+from unittest import mock
+from pathlib import Path
 from types import SimpleNamespace
 import custody_common_r11 as c
 
@@ -85,6 +87,38 @@ class CustodyGuards(unittest.TestCase):
         ]:
             with self.subTest(host=host, account=account), self.assertRaises(ValueError):
                 c.validate_route_text(host, account, keys)
+
+    def test_actual_ssh_keygen_runner_comment_shape_is_accepted(self):
+        # Same four-field/comment form emitted by this actual Actions ssh-keygen.
+        c.validate_route_text('fixture.trycloudflare.com', 'runner',
+                              'fixture.trycloudflare.com ssh-ed25519 AAAA runner@ip-10-0-131-24\n')
+
+    def test_optional_comment_never_allows_wrong_pinned_host_key(self):
+        directory = Path('/private/tmp/sol-native-reopen') / ('host-' + str(self.host['runID']))
+        correct = {'hostname': b'fixture.trycloudflare.com\n', 'username': b'runner\n',
+                   'known_hosts': b'fixture.trycloudflare.com ssh-ed25519 AAAA runner@ip-10-0-131-24\n'}
+        changed = {**correct, 'known_hosts': correct['known_hosts'].replace(b' AAAA ', b' BBBB ')}
+        binding = {'executionHost':self.host, 'routeDirectory':str(directory),
+                   'routeSHA256':{name:c.sha(raw) for name,raw in correct.items()},
+                   'cloudflaredPath':'/private/tmp/sol-native-reopen/cloudflared','cloudflaredSHA256':'1'*64}
+        def regular(path, private=False):
+            return SimpleNamespace(read_bytes=lambda:changed[Path(path).name])
+        with mock.patch.object(Path,'resolve',lambda path,strict=False:path), \
+             mock.patch.object(Path,'is_symlink',return_value=False), \
+             mock.patch.object(c,'regular',side_effect=regular):
+            with self.assertRaisesRegex(ValueError,'Pinned route changed'):
+                c.route(binding)
+
+    def test_optional_comment_rejects_wrong_identity_or_extra_fields(self):
+        for line in (
+            'other.trycloudflare.com ssh-ed25519 AAAA runner@ip-10-0-131-24',
+            'fixture.trycloudflare.com ssh-rsa AAAA runner@ip-10-0-131-24',
+            'fixture.trycloudflare.com ssh-ed25519 AAAA root@ip-10-0-131-24',
+            'fixture.trycloudflare.com ssh-ed25519 AAAA runner@ip/other',
+            'fixture.trycloudflare.com ssh-ed25519 AAAA runner@ip-10-0-131-24 extra',
+        ):
+            with self.subTest(line=line), self.assertRaises(ValueError):
+                c.validate_route_text('fixture.trycloudflare.com','runner',line)
 
     def test_qualified_capture_template_is_exact(self):
         command = shlex.join(['python3', '-c', self.module.REMOTE_SAVE, c.REMOTE_ROOT, c.PROJECT,

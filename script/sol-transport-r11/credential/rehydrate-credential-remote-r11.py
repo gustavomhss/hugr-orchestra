@@ -179,6 +179,25 @@ def load_bootstrap_module(mapping):
  helper=ROOT/'operator/sol-native-transport-recovery-r11.py';raw=regular(helper,limit=200000)[0]
  need(sha(raw)==mapping['helperSHA256'],'restoration-helper-source-changed')
  spec=importlib.util.spec_from_file_location('bound_rehost_helper',helper);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+def filesystem_readback(module,binding):
+ # Scope only the qualified helper's full-patch filesystem reads. Git inherits
+ # this process environment; no repository/global configuration is changed.
+ count_raw=os.environ.get('GIT_CONFIG_COUNT')
+ need(count_raw is None or re.fullmatch('[0-9]+',count_raw),'git-config-count-unrecognized')
+ count=0 if count_raw is None else int(count_raw)
+ key='GIT_CONFIG_KEY_'+str(count);value='GIT_CONFIG_VALUE_'+str(count)
+ prior={name:os.environ.get(name) for name in ('GIT_CONFIG_COUNT',key,value)}
+ try:
+  os.environ[key]='diff.autoRefreshIndex';os.environ[value]='false'
+  os.environ['GIT_CONFIG_COUNT']=str(count+1)
+  filesystem=module.state(binding,False);cohort=module.verify_cohort_files(binding)
+  return filesystem,cohort
+ finally:
+  # Restore presence and exact values, including an inherited dormant slot,
+  # before process/native environment inspection, provider probes or native API.
+  for name,old in prior.items():
+   if old is None:os.environ.pop(name,None)
+   else:os.environ[name]=old
 def preflight(host,binding,mapping,proof,module):
  need(sys.platform.startswith('linux'),'linux-required')
  actual=json.loads(regular(ROOT/'operator/execution-source.json',limit=16384)[0])
@@ -194,7 +213,7 @@ def preflight(host,binding,mapping,proof,module):
   raw=regular(RUNTIME/item['path'],limit=1000000)[0];need(sha(raw)==item['sha256'] and len(raw)==item['bytes'],'qualified-source-file-changed')
  need(module.git(RUNTIME,'rev-parse','HEAD').decode().strip()==REV and module.git(RUNTIME,'rev-parse','HEAD^{tree}').decode().strip()==TREE
       and module.git(RUNTIME,'status','--porcelain=v1','--untracked-files=all')==b'','qualified-runtime-changed')
- filesystem=module.state(binding,False);cohort=module.verify_cohort_files(binding)
+ filesystem,cohort=filesystem_readback(module,binding)
  need(sha(regular(ROOT/'config/orchestra/orchestra.json',limit=200000)[0])==binding['configuration']['sha256'],'effective-config-changed')
  process,binary,env=process_boundary(host);idle();db=snapshot(DB,proof,binding)
  need(db['journalMode']=='wal' and all(r['valueClass']=='sealed' for r in db['credentials']),'post-runtime-sealing-not-observed')

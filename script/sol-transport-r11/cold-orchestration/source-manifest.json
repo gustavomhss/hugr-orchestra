@@ -1,0 +1,37 @@
+{
+  "schema": "sol-cold-orchestration-source-r12",
+  "sourcePreparationOnly": true,
+  "testsExecuted": false,
+  "sourceReviewOnly": true,
+  "plannedLinuxTests": 6,
+  "nativeInputsCreated": false,
+  "nativePermissionsChanged": false,
+  "sshExecuted": false,
+  "githubDispatched": false,
+  "driverExecuted": false,
+  "preparedDirectory": "/Users/gustavoschneiter/Documents/HuGR/orchestra-sol-native-return/operator-state/recovery-20261130/tutubom-recovery-v10-20261202/transport-recovery-r11/integration-r12",
+  "approvedRestorationBindingSHA256": "fd29f4a2befd194a398821366110e6bf5743215fffc27846a6826da3d3dcdf09",
+  "helperSHA256": "2e931071b34bb85145d1fb193827816906be5b0cb0ce0a574bab3713dabc1bd2",
+  "coldSourceManifestSHA256": "63c88244a4c35237365f23c5eeb85d03673b01b5b752ce316bf9d463011f239f",
+  "ownerSourceManifestSHA256": "4ba60a0930414572cb28a85b45e81813efb130e5267a1028266fdafd74dca2b0",
+  "custodySourceManifestSHA256": "c6c0323988e106c5df969e5f7a702a06610dee016220258a24c932e23baabbb2",
+  "reviewedLauncherManifestSHA256": "48861b1382bb4caf9ad1a7bdb5e6beb00b74284014a42d15fd5d0fe2d85237d5",
+  "launcherManifestSuppliedExplicitly": true,
+  "files": [
+    {
+      "path": "OPERATIONS.md",
+      "bytes": 6733,
+      "sha256": "5efa4072d519f3b8e84ebabafb8700298c7d9baa08946cc717af8a505eb5ff2f"
+    },
+    {
+      "path": "drive-cold-host-r12.py",
+      "bytes": 21039,
+      "sha256": "0c7345e66a7bb6b2e281d351f63b9f762a5e52fc0cbeb6b304382100953c0693"
+    },
+    {
+      "path": "test_cold_driver_r12.py",
+      "bytes": 8213,
+      "sha256": "c1c2a3299395c17d4aba465f9e941d41fb0639e49dc2f794c4efd4f3986c0803"
+    }
+  ]
+}

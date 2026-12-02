@@ -1,20 +1,55 @@
 {
-  "schema": "sol-root-custody-launch-source-r11",
+  "automaticRetryPermitted": false,
+  "baselinePollSeconds": 8,
+  "baselineWaitSeconds": 600,
+  "custodyCommonSHA256": "0cf94e3c15a37e915a2e289d0064edb50b0f3eea08833d34b1835a843d32e752",
+  "custodySourceManifestSHA256": "c6c0323988e106c5df969e5f7a702a06610dee016220258a24c932e23baabbb2",
   "files": [
     {
-      "path": "next_host_preflight_r11.py",
+      "bytes": 7131,
+      "path": "OPERATIONS.md",
+      "sha256": "89e7d29ff91cb907cfe01308130528f9912337cdb24ff77a9c9eedff6ef64924"
+    },
+    {
+      "bytes": 12325,
+      "path": "launch-custody-r12.py",
+      "sha256": "94f3778a1ddcad425c6b4cc79127707121f5a9f32f29358ffac2596d77aec398"
+    },
+    {
       "bytes": 5464,
+      "path": "next_host_preflight_r11.py",
       "sha256": "f35791efb6a3153cf289e4bcf00e3297d76c6388609348d417133a03bd4d7edf"
     },
     {
-      "path": "launch-custody-r11.py",
+      "bytes": 15197,
+      "path": "qualified/custody_common_r12.py",
+      "sha256": "0cf94e3c15a37e915a2e289d0064edb50b0f3eea08833d34b1835a843d32e752"
+    },
+    {
       "bytes": 7156,
+      "path": "qualified/launch-custody-r11.py",
       "sha256": "5262f5f1a12a354b922908f3405872239b091d8edd66e54fa39cd3054d3f9d00"
+    },
+    {
+      "bytes": 2080,
+      "path": "source-provenance-r12.json",
+      "sha256": "253eef9da57fe35ec2ccd92124829aa8e7f27b40e7d94a6a363d25744cf86367"
+    },
+    {
+      "bytes": 8552,
+      "path": "test_launch_custody_r12.py",
+      "sha256": "8e290ef124b56d12b96d45f0caf3644b26bea5f269751031c101ef653bc35b73"
     }
   ],
-  "sourceOnly": true,
-  "testsExecuted": false,
-  "watcherLaunched": false,
+  "nativeAckMaxAgeSeconds": 900,
+  "nativeInputsCreated": false,
+  "preparedAtUTC": "2026-12-02T11:21:32.626754+00:00",
   "qualificationClaimed": false,
-  "changes": "Read-only preflight has four transport naming substitutions from preserved v10 source; root launcher supplies actual observed inputs to already qualified r11 custody guards."
+  "qualifiedColdPreflightByteExact": true,
+  "schema": "sol-root-custody-launch-source-r12",
+  "sourceOnly": true,
+  "sourceSyntaxParsed": true,
+  "testsExecuted": false,
+  "testsPrepared": 10,
+  "watcherLaunched": false
 }

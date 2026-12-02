@@ -224,6 +224,70 @@ class GitIndexBoundary(unittest.TestCase):
             (case/"tracked.txt").write_text("changed\n")
             with mock.patch.object(M,"CASE",case),self.assertRaises(ValueError):M.verify_case(b)
 
+
+class ColdFullDiffProcessIsolation(unittest.TestCase):
+    """Exercise the observed stale-stat failure with real Git, only in Linux Actions."""
+    def fixture(self,directory):
+        case,b,run=GitIndexBoundary.make_case(self,directory)
+        run("config","--local","diff.autoRefreshIndex","true")
+        target=case/"tracked.txt";info=target.stat()
+        os.utime(target,ns=(info.st_atime_ns,info.st_mtime_ns+2_000_000_000))
+        return case,b,run
+
+    def immutable_snapshot(self,case):
+        index=case/".git/index";info=index.stat()
+        return {"index":index.read_bytes(),"indexIdentity":(info.st_size,info.st_mtime_ns,info.st_ino),
+                "config":(case/".git/config").read_bytes(),"environment":dict(os.environ)}
+
+    def test_stale_stat_full_diff_is_empty_without_refresh_or_parent_configuration_leak(self):
+        with tempfile.TemporaryDirectory() as directory:
+            case,b,run=self.fixture(directory)
+            inherited={"GIT_CONFIG_COUNT":"1","GIT_CONFIG_KEY_0":"diff.autoRefreshIndex","GIT_CONFIG_VALUE_0":"true"}
+            with mock.patch.dict(os.environ,inherited):
+                before=self.immutable_snapshot(case)
+                with mock.patch.object(M,"CASE",case),mock.patch.object(M,"git",wraps=M.B.git) as calls:
+                    self.assertEqual(M.verify_case(b),b["currentCase"])
+                    self.assertEqual(M.verify_case(b),b["currentCase"])
+                self.assertEqual(self.immutable_snapshot(case),before)
+                full=(case,"-c","diff.autoRefreshIndex=false","diff","HEAD","--")
+                self.assertEqual(sum(call.args==full for call in calls.call_args_list),2)
+                for call in calls.call_args_list:
+                    if call.args!=full:
+                        self.assertNotIn("-c",call.args)
+                        self.assertNotIn("diff.autoRefreshIndex=false",call.args)
+                # The unmodified command reproduces the refresh on a PRIVATE copy only.
+                private=pathlib.Path(directory)/"private.index";private.write_bytes(before["index"])
+                environment=dict(os.environ);environment["GIT_INDEX_FILE"]=str(private)
+                result=subprocess.run(["git","--no-optional-locks","--no-replace-objects","-C",str(case),
+                                       "diff","HEAD","--"],env=environment,stdout=subprocess.PIPE,
+                                      stderr=subprocess.PIPE,check=True)
+                self.assertEqual(result.stdout,b"")
+                self.assertNotEqual(private.read_bytes(),before["index"])
+                self.assertEqual(self.immutable_snapshot(case),before)
+
+    def test_full_diff_still_rejects_content_change_without_writing_index_or_configuration(self):
+        with tempfile.TemporaryDirectory() as directory:
+            case,b,run=self.fixture(directory)
+            (case/"tracked.txt").write_text("changed\n")
+            # Match the synthetic status field so the full-diff guard is exercised.
+            b["currentCase"]["statusSHA256"]=M.sha(M.B.git(case,"status","--porcelain=v1","--untracked-files=all"))
+            before=self.immutable_snapshot(case)
+            with mock.patch.object(M,"CASE",case),self.assertRaisesRegex(ValueError,"Approved detached clean case"):
+                M.verify_case(b)
+            self.assertEqual(self.immutable_snapshot(case),before)
+
+    def test_failed_full_diff_does_not_change_parent_environment_config_or_raw_index(self):
+        with tempfile.TemporaryDirectory() as directory:
+            case,b,run=self.fixture(directory)
+            before=self.immutable_snapshot(case);original_git=M.B.git
+            def fail_full_diff(directory,*args):
+                if args==("-c","diff.autoRefreshIndex=false","diff","HEAD","--"):
+                    raise subprocess.CalledProcessError(128,["git","diff","HEAD","--"],stderr=b"fixture failure")
+                return original_git(directory,*args)
+            with mock.patch.object(M,"CASE",case),mock.patch.object(M,"git",side_effect=fail_full_diff):
+                with self.assertRaises(subprocess.CalledProcessError):M.verify_case(b)
+            self.assertEqual(self.immutable_snapshot(case),before)
+
 if __name__=="__main__":
     if platform.system()!="Linux" or os.environ.get("GITHUB_ACTIONS")!="true":
         raise SystemExit("These synthetic guards run only in Linux GitHub Actions.")

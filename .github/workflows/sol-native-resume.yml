@@ -1,6 +1,7 @@
 name: SOL native workflow recovery host
 # Restore the approved V10 boundary 7447 on the unchanged qualified runtime/model; no native replay.
 # Launch is conditioned on all transport, custody, credential and first-dispatch source guards.
+# R12 scopes the cold full-diff option to one Git process and chains custody immediately after bootstrap.
 
 # This host restores a real private checkpoint. It never submits a prompt or approves a plan.
 on:
@@ -56,7 +57,7 @@ jobs:
         if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
         run: |
           set -euo pipefail
-          python3 script/sol-transport-r11/credential/validate-rehydration-source-on-actions-r11.py --manifest-sha256 8f984c3f179875988eb67f6850270344ed55c11ab06fdefb9cec17ac30b77b61 --output-directory "$RUNNER_TEMP/sol-r11-source-guards/credential" 2>&1 | tee "$RUNNER_TEMP/sol-r11-source-guards/credential.log"
+          python3 script/sol-transport-r11/credential/validate-rehydration-source-on-actions-r11.py --manifest-sha256 f33700ca439c7e90307331090d52d68e8c62be01844d8e286e87db87ed160ab3 --output-directory "$RUNNER_TEMP/sol-r11-source-guards/credential" 2>&1 | tee "$RUNNER_TEMP/sol-r11-source-guards/credential.log"
       - name: Run single-dispatch continuation guards
         id: continuation
         if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
@@ -69,6 +70,18 @@ jobs:
         run: |
           set -euo pipefail
           python3 script/sol-transport-r11/cold-staging/test-cold-staging-r11.py -v 2>&1 | tee "$RUNNER_TEMP/sol-r11-source-guards/cold-staging.log"
+      - name: Run immediate custody launcher guards
+        id: custodylaunch
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/sol-transport-r11/custody-launch/test_launch_custody_r12.py -v 2>&1 | tee "$RUNNER_TEMP/sol-r11-source-guards/custody-launch.log"
+      - name: Run ordered cold orchestration guards
+        id: orchestration
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/sol-transport-r11/cold-orchestration/test_cold_driver_r12.py -v 2>&1 | tee "$RUNNER_TEMP/sol-r11-source-guards/orchestration.log"
       - name: Record actual guard outcomes
         if: always()
         env:
@@ -79,12 +92,14 @@ jobs:
           CREDENTIAL_OUTCOME: ${{ steps.credential.outcome }}
           CONTINUATION_OUTCOME: ${{ steps.continuation.outcome }}
           COLDSTAGING_OUTCOME: ${{ steps.coldstaging.outcome }}
+          CUSTODYLAUNCH_OUTCOME: ${{ steps.custodylaunch.outcome }}
+          ORCHESTRATION_OUTCOME: ${{ steps.orchestration.outcome }}
         run: |
           python3 - <<'PY'
           import json, os, pathlib
           out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "sol-r11-source-guards"
           out.mkdir(parents=True, exist_ok=True)
-          value = {"schema": "sol-r11-source-guard-outcomes", "runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]), "commit": os.environ["GITHUB_SHA"], "branch": os.environ["GITHUB_REF_NAME"], "sourceRoster": os.environ["ROSTER_OUTCOME"], "suites": {name: os.environ[name.upper()+"_OUTCOME"] for name in ("controller", "restoration", "custody", "credential", "continuation", "coldstaging")}, "nativeInputsCreated": False, "nativeQualificationClaimed": False}
+          value = {"schema": "sol-r11-source-guard-outcomes", "runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]), "commit": os.environ["GITHUB_SHA"], "branch": os.environ["GITHUB_REF_NAME"], "sourceRoster": os.environ["ROSTER_OUTCOME"], "suites": {name: os.environ[name.upper()+"_OUTCOME"] for name in ("controller", "restoration", "custody", "credential", "continuation", "coldstaging", "custodylaunch", "orchestration")}, "nativeInputsCreated": False, "nativeQualificationClaimed": False}
           (out / "suite-outcomes.json").write_text(json.dumps(value, indent=2) + "\n")
           PY
       - name: Preserve source hashes and guard logs
@@ -131,7 +146,7 @@ jobs:
           # Only operator source is read from this workflow commit; the runtime stays at 541ca.
           git fetch --no-tags origin "$GITHUB_SHA"
           git show "$GITHUB_SHA:script/sol-native-transport-recovery-r11.py" > "$root/operator/sol-native-transport-recovery-r11.py"
-          test "$(sha256sum "$root/operator/sol-native-transport-recovery-r11.py" | cut -d ' ' -f1)" = "2ef0da4e956a0529c453fedc9d50562758b0237f91d8bccd008c45939aa2b14f"
+          test "$(sha256sum "$root/operator/sol-native-transport-recovery-r11.py" | cut -d ' ' -f1)" = "2e931071b34bb85145d1fb193827816906be5b0cb0ce0a574bab3713dabc1bd2"
           chmod 400 "$root/operator/sol-native-transport-recovery-r11.py"
           git show "$GITHUB_SHA:script/sol-native-rehost-v10-qualified.py" > "$root/operator/sol-native-rehost-v10-qualified.py"
           test "$(sha256sum "$root/operator/sol-native-rehost-v10-qualified.py" | cut -d ' ' -f1)" = "2935e9a7fb2c4cbfa6c446c133a08c0ef2b57b69e4a553074d5f3a34cf566823"
@@ -169,7 +184,7 @@ jobs:
           CHECKPOINT_BYTES = 249738455
           CREDENTIAL_COUNT = 9
           REHOST_BINDING_SHA256 = "fd29f4a2befd194a398821366110e6bf5743215fffc27846a6826da3d3dcdf09"
-          REHOST_HELPER_SHA256 = "2ef0da4e956a0529c453fedc9d50562758b0237f91d8bccd008c45939aa2b14f"
+          REHOST_HELPER_SHA256 = "2e931071b34bb85145d1fb193827816906be5b0cb0ce0a574bab3713dabc1bd2"
           CHECKPOINT_ID = "8a91c4c0c4984ef091f68817d5600e35"
           CHECKPOINT_SOURCE_KIND = "final-artifact"
           CHECKPOINT_ARTIFACT_ID = 15589455373

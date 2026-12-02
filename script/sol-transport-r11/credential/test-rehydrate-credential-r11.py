@@ -1,5 +1,7 @@
 """Synthetic guards only; no runtime imports, native DB, cipher key or provider access."""
 import ast,copy,hashlib,importlib.util,json,os,pathlib,platform,unittest
+from types import SimpleNamespace
+from unittest import mock
 P=pathlib.Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('rehydration_guards',P/'rehydrate-credential-remote-r11.py')
 M=importlib.util.module_from_spec(spec);spec.loader.exec_module(M)
@@ -65,7 +67,14 @@ def transport_fixture():
 def function_ast(path,name):
  tree=ast.parse(path.read_bytes());rows=[x for x in tree.body if isinstance(x,(ast.FunctionDef,ast.ClassDef)) and x.name==name]
  if len(rows)!=1:raise AssertionError(name)
+ if name=='preflight' and path.parent==P:restore_original_readback(rows[0])
  return ast.dump(rows[0],include_attributes=False)
+def restore_original_readback(preflight):
+ expected=ast.parse('filesystem,cohort=filesystem_readback(module,binding)').body[0]
+ slots=[i for i,node in enumerate(preflight.body) if ast.dump(node,include_attributes=False)==ast.dump(expected,include_attributes=False)]
+ if len(slots)!=1:raise AssertionError('exactly one scoped filesystem readback required')
+ offset=slots[0]
+ preflight.body[offset:offset+1]=ast.parse('filesystem=module.state(binding,False);cohort=module.verify_cohort_files(binding)').body
 class R11ProvenanceAndBoundaryGuards(unittest.TestCase):
  def test_exact_new_tuple_and_7447_boundary_are_accepted(self):
   for module in (M,O):module.validate_restoration(*transport_fixture())
@@ -136,6 +145,111 @@ class R11ProvenanceAndBoundaryGuards(unittest.TestCase):
  def test_both_transport_guards_are_identical(self):
   for name in ('validate_host','validate_restoration'):
    self.assertEqual(function_ast(P/'rehydrate-credential-r11.py',name),function_ast(P/'rehydrate-credential-remote-r11.py',name))
+
+class ScopedFilesystemReadbackGuards(unittest.TestCase):
+ def observed_module(self,initial,binding,failure=None):
+  calls=[];slot=int(initial.get('GIT_CONFIG_COUNT','0'))
+  expected={**initial,'GIT_CONFIG_COUNT':str(slot+1),
+            'GIT_CONFIG_KEY_'+str(slot):'diff.autoRefreshIndex','GIT_CONFIG_VALUE_'+str(slot):'false'}
+  def observe(name,actual,*args):
+   self.assertIs(actual,binding);self.assertEqual(dict(os.environ),expected)
+   if name=='state':self.assertEqual(args,(False,))
+   else:self.assertEqual(args,())
+   calls.append(name)
+   if failure==name:raise RuntimeError('synthetic '+name+' failure')
+   return {'synthetic':name}
+  return SimpleNamespace(state=lambda b,*a:observe('state',b,*a),
+                         verify_cohort_files=lambda b:observe('cohort',b)),calls
+ def test_absent_count_and_dormant_slots_restore_exactly(self):
+  for initial in ({'UNCHANGED_FIXTURE':'yes'},
+                  {'UNCHANGED_FIXTURE':'yes','GIT_CONFIG_KEY_0':'dormant.name','GIT_CONFIG_VALUE_0':'',
+                   'GIT_CONFIG_KEY_7':'unrelated.name','GIT_CONFIG_VALUE_7':'retained'}):
+   binding={};module,calls=self.observed_module(initial,binding)
+   with mock.patch.dict(os.environ,initial,clear=True):
+    self.assertEqual(M.filesystem_readback(module,binding),({'synthetic':'state'},{'synthetic':'cohort'}))
+    self.assertEqual(dict(os.environ),initial)
+   self.assertEqual(calls,['state','cohort'])
+ def test_existing_config_is_appended_then_exactly_restored(self):
+  initial={'GIT_CONFIG_COUNT':'02','GIT_CONFIG_KEY_0':'diff.autoRefreshIndex','GIT_CONFIG_VALUE_0':'true',
+           'GIT_CONFIG_KEY_1':'fixture.preserved','GIT_CONFIG_VALUE_1':'two words',
+           'GIT_CONFIG_KEY_2':'dormant.original','GIT_CONFIG_VALUE_2':'original value','UNRELATED':'fixture'}
+  binding={};module,calls=self.observed_module(initial,binding)
+  with mock.patch.dict(os.environ,initial,clear=True):
+   M.filesystem_readback(module,binding);self.assertEqual(dict(os.environ),initial)
+  self.assertEqual(calls,['state','cohort'])
+ def test_state_exception_restores_environment_before_propagation(self):
+  initial={'GIT_CONFIG_COUNT':'0','GIT_CONFIG_VALUE_0':'dormant value'}
+  binding={};module,calls=self.observed_module(initial,binding,'state')
+  with mock.patch.dict(os.environ,initial,clear=True):
+   with self.assertRaisesRegex(RuntimeError,'synthetic state failure'):M.filesystem_readback(module,binding)
+   self.assertEqual(dict(os.environ),initial)
+  self.assertEqual(calls,['state'])
+ def test_cohort_exception_restores_environment_before_propagation(self):
+  initial={'GIT_CONFIG_KEY_0':'dormant key','KEEP':'fixture'}
+  binding={};module,calls=self.observed_module(initial,binding,'cohort')
+  with mock.patch.dict(os.environ,initial,clear=True):
+   with self.assertRaisesRegex(RuntimeError,'synthetic cohort failure'):M.filesystem_readback(module,binding)
+   self.assertEqual(dict(os.environ),initial)
+  self.assertEqual(calls,['state','cohort'])
+ def test_invalid_inherited_count_refuses_without_any_helper_call(self):
+  for value in ('','-1','1.0','+1',' 1','1e2','not-a-count'):
+   initial={'GIT_CONFIG_COUNT':value,'GIT_CONFIG_KEY_0':'retained','GIT_CONFIG_VALUE_0':'retained'}
+   module=SimpleNamespace(state=mock.Mock(),verify_cohort_files=mock.Mock())
+   with mock.patch.dict(os.environ,initial,clear=True):
+    with self.assertRaises(M.Refused):M.filesystem_readback(module,{})
+    self.assertEqual(dict(os.environ),initial)
+   module.state.assert_not_called();module.verify_cohort_files.assert_not_called()
+ def test_r11_remote_has_only_the_scoped_source_adaptation(self):
+  previous=(P/'qualified-source/rehydrate-credential-remote-r11.py').read_bytes()
+  self.assertEqual(hashlib.sha256(previous).hexdigest(),'efb4dd52d7c3d6a4d8da7ed52d75b5fa24368e84cee06d07bc5e182c010dcc8f')
+  before=ast.parse(previous);after=ast.parse((P/'rehydrate-credential-remote-r11.py').read_bytes())
+  added=[node for node in after.body if isinstance(node,ast.FunctionDef) and node.name=='filesystem_readback']
+  self.assertEqual(len(added),1);after.body.remove(added[0])
+  preflight=next(node for node in after.body if isinstance(node,ast.FunctionDef) and node.name=='preflight')
+  restore_original_readback(preflight)
+  self.assertEqual(ast.dump(after,include_attributes=False),ast.dump(before,include_attributes=False))
+ def test_real_preflight_restores_before_process_and_native_phases(self):
+  initial={'GIT_CONFIG_COUNT':'1','GIT_CONFIG_KEY_0':'fixture.original','GIT_CONFIG_VALUE_0':'keep'}
+  host=transport_fixture()[0];config=b'fixture configuration';binding={'configuration':{'sha256':M.sha(config)}}
+  module,calls=self.observed_module(initial,binding)
+  native_env={'FIXTURE_NATIVE_ENV':'preserved'};observed=[]
+  def outside_scope(name):
+   self.assertEqual(dict(os.environ),initial);observed.append(name)
+  def git(path,*args):
+   outside_scope('runtime-git')
+   return (M.REV+'\n').encode() if args==('rev-parse','HEAD') else (M.TREE+'\n').encode() if args==('rev-parse','HEAD^{tree}') else b''
+  module.git=git
+  def process(actual_host):
+   self.assertEqual(actual_host,host);outside_scope('process_boundary')
+   return {'fixture':'process'},'/fixture/bun',native_env
+  def idle():outside_scope('idle')
+  def snapshot(*args):
+   outside_scope('snapshot');return {'journalMode':'wal','credentials':[{'valueClass':'sealed'}]}
+  records={
+   str(M.ROOT/'operator/execution-source.json'):json.dumps({k:host[k] for k in ('runID','attempt','workflowSource','branch')}).encode(),
+   str(M.ROOT/'operator/actions-job-id'):str(host['jobID']).encode(),
+   str(M.ROOT/'baseline-accepted.json'):json.dumps({'artifactID':'1','artifactDigest':'a'*64}).encode(),
+   str(M.ROOT/'checkpoint-ack.json'):json.dumps({'operatorFilesDurable':True,'receivedAt':1000}).encode(),
+   str(M.ROOT/'config/orchestra/orchestra.json'):config,
+  }
+  def regular(path,*args,**kwargs):return records[str(path)],None
+  db=SimpleNamespace(stat=lambda:SimpleNamespace(st_dev=1,st_ino=2))
+  result={'schema':'sol-native-credential-rehydration-api-v10','mode':'inspect','credentialID':M.CID,
+          'metadataSHA256':M.META_SHA,'nativeUpdateCount':0,'otherCredentialCiphertextsUnchanged':True,'identityPreserved':True}
+  def subprocess_run(*args,**kwargs):
+   outside_scope('native-subprocess');self.assertIs(kwargs['env'],native_env)
+   self.assertFalse(any(key.startswith('GIT_CONFIG_') for key in kwargs['env']))
+   return SimpleNamespace(returncode=0,stdout=b'SOL_CREDENTIAL_READBACK_V10='+json.dumps(result).encode()+b'\n',stderr=b'')
+  with mock.patch.dict(os.environ,initial,clear=True),mock.patch.object(M,'regular',side_effect=regular),\
+       mock.patch.object(pathlib.Path,'is_file',return_value=True),mock.patch.object(M.os.path,'lexists',return_value=False),\
+       mock.patch.object(M.time,'time',return_value=1001),mock.patch.object(M,'process_boundary',side_effect=process),\
+       mock.patch.object(M,'idle',side_effect=idle),mock.patch.object(M,'snapshot',side_effect=snapshot),\
+       mock.patch.object(M,'DB',db),mock.patch.object(M.subprocess,'run',side_effect=subprocess_run):
+   _,binary,env=M.preflight(host,binding,{}, {'files':[]},module)
+   self.assertEqual(M.native('inspect',b'fixture source is never executed',binary,env),result)
+   self.assertEqual(dict(os.environ),initial)
+  self.assertEqual(calls,['state','cohort'])
+  self.assertEqual(observed,['runtime-git','runtime-git','runtime-git','process_boundary','idle','snapshot','native-subprocess'])
 
 if __name__=='__main__':
  if platform.system()!='Linux' or os.environ.get('GITHUB_ACTIONS')!='true':raise SystemExit('Linux Actions only.')

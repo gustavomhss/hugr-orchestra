@@ -1,12 +1,15 @@
 {
   "bindingSHA256": "fd29f4a2befd194a398821366110e6bf5743215fffc27846a6826da3d3dcdf09",
+  "coldOrchestrationSourceManifestSHA256": "20f82a61bcecd5d24ed858ef81959cad963e2b1230af114383bb0af84fde95ac",
   "coldStagingSourceManifestSHA256": "63c88244a4c35237365f23c5eeb85d03673b01b5b752ce316bf9d463011f239f",
   "continuationSourceManifestSHA256": "c28b524045d311acbabe5928be0f114e81c5fc1e41fb4b58ea00b47903d6dbc1",
+  "credentialSourceManifestSHA256": "f33700ca439c7e90307331090d52d68e8c62be01844d8e286e87db87ed160ab3",
+  "custodySourceManifestSHA256": "c6c0323988e106c5df969e5f7a702a06610dee016220258a24c932e23baabbb2",
   "files": [
     {
-      "bytes": 62889,
+      "bytes": 63855,
       "path": ".github/workflows/sol-native-resume.yml",
-      "sha256": "a55a1718d2c18db44644677351a1e83624e325011ed01bb0b1675ee5f14cddee"
+      "sha256": "0d146e2007c5bcf4c820ebfc25d09d8c3153a47744edbf528ec20716d6f7e66d"
     },
     {
       "bytes": 28937,
@@ -14,9 +17,29 @@
       "sha256": "2935e9a7fb2c4cbfa6c446c133a08c0ef2b57b69e4a553074d5f3a34cf566823"
     },
     {
-      "bytes": 58105,
+      "bytes": 58140,
       "path": "script/sol-native-transport-recovery-r11.py",
-      "sha256": "2ef0da4e956a0529c453fedc9d50562758b0237f91d8bccd008c45939aa2b14f"
+      "sha256": "2e931071b34bb85145d1fb193827816906be5b0cb0ce0a574bab3713dabc1bd2"
+    },
+    {
+      "bytes": 6733,
+      "path": "script/sol-transport-r11/cold-orchestration/OPERATIONS.md",
+      "sha256": "5efa4072d519f3b8e84ebabafb8700298c7d9baa08946cc717af8a505eb5ff2f"
+    },
+    {
+      "bytes": 21039,
+      "path": "script/sol-transport-r11/cold-orchestration/drive-cold-host-r12.py",
+      "sha256": "0c7345e66a7bb6b2e281d351f63b9f762a5e52fc0cbeb6b304382100953c0693"
+    },
+    {
+      "bytes": 1630,
+      "path": "script/sol-transport-r11/cold-orchestration/source-manifest.json",
+      "sha256": "20f82a61bcecd5d24ed858ef81959cad963e2b1230af114383bb0af84fde95ac"
+    },
+    {
+      "bytes": 8213,
+      "path": "script/sol-transport-r11/cold-orchestration/test_cold_driver_r12.py",
+      "sha256": "c1c2a3299395c17d4aba465f9e941d41fb0639e49dc2f794c4efd4f3986c0803"
     },
     {
       "bytes": 7732,
@@ -154,9 +177,9 @@
       "sha256": "b0786fc6206ecac0cfef8b80b3eafa005f499a5b96185b4ea54360fdaa297c6c"
     },
     {
-      "bytes": 8480,
+      "bytes": 10812,
       "path": "script/sol-transport-r11/credential/OPERATIONS.md",
-      "sha256": "2d3a06601173a95e5a8132b13fe077614025cee9460f7dedecb3d9b4d808b1ed"
+      "sha256": "2a50bb8b2f8f1b870c9f456297b75b3b644c9a4f0f1856818d17894d6f30ca6c"
     },
     {
       "bytes": 6295,
@@ -174,14 +197,24 @@
       "sha256": "3789f1a3eb637570b3892e3b05643f5e1d1519cb6d65a92a381d18ac682aaea0"
     },
     {
-      "bytes": 3735,
+      "bytes": 4537,
       "path": "script/sol-transport-r11/credential/package-manifest.json",
+      "sha256": "f33700ca439c7e90307331090d52d68e8c62be01844d8e286e87db87ed160ab3"
+    },
+    {
+      "bytes": 3735,
+      "path": "script/sol-transport-r11/credential/qualified-source/package-manifest-r11.json",
       "sha256": "8f984c3f179875988eb67f6850270344ed55c11ab06fdefb9cec17ac30b77b61"
     },
     {
       "bytes": 2842,
       "path": "script/sol-transport-r11/credential/qualified-source/package-manifest-v10.json",
       "sha256": "be6845ee3a8cdc7555330ceb31646c82f10b9e92d1b517ed8ba66174e9db7b75"
+    },
+    {
+      "bytes": 28087,
+      "path": "script/sol-transport-r11/credential/qualified-source/rehydrate-credential-remote-r11.py",
+      "sha256": "efb4dd52d7c3d6a4d8da7ed52d75b5fa24368e84cee06d07bc5e182c010dcc8f"
     },
     {
       "bytes": 26702,
@@ -199,9 +232,9 @@
       "sha256": "24d1df1bb15d7e205a9ea365359796e118a2534c195298981efa20635d630c79"
     },
     {
-      "bytes": 28087,
+      "bytes": 29097,
       "path": "script/sol-transport-r11/credential/rehydrate-credential-remote-r11.py",
-      "sha256": "efb4dd52d7c3d6a4d8da7ed52d75b5fa24368e84cee06d07bc5e182c010dcc8f"
+      "sha256": "89f9afc7a02c6bffd8941c8d86d07f84f6f9732a75a56376f8495fdbb5197b55"
     },
     {
       "bytes": 6875,
@@ -229,14 +262,19 @@
       "sha256": "cac6916b94cb21dc53be60503cec98cab1ad9855ebad31e9dd05c56ccaf0bd95"
     },
     {
+      "bytes": 6331,
+      "path": "script/sol-transport-r11/credential/source-adaptation-r12.json",
+      "sha256": "f89b1181f193c525dcc57e1942f13b35170241b2efa4ad4bc6460707e1336a0d"
+    },
+    {
       "bytes": 6806,
       "path": "script/sol-transport-r11/credential/source-proof-v9.json",
       "sha256": "c54b7b59c7cb4ea2ebc052fbc8161bf71a43c3facfbb75d7f6fb2356835a66a5"
     },
     {
-      "bytes": 9605,
+      "bytes": 17716,
       "path": "script/sol-transport-r11/credential/test-rehydrate-credential-r11.py",
-      "sha256": "d461be80e3af5aaeac6f5f28b9f1e38de28a35a5ae453cbb7e790dcb05c06b03"
+      "sha256": "f051e119b06182eb45097deef7a8eb1219336d100d30462ea4e5d0a5704edbd9"
     },
     {
       "bytes": 2666,
@@ -244,9 +282,19 @@
       "sha256": "65b077cc2925b92651bfd4b23323ce88576bd0651c127ba2eaed702426eb8301"
     },
     {
+      "bytes": 7131,
+      "path": "script/sol-transport-r11/custody-launch/OPERATIONS.md",
+      "sha256": "89e7d29ff91cb907cfe01308130528f9912337cdb24ff77a9c9eedff6ef64924"
+    },
+    {
       "bytes": 7156,
       "path": "script/sol-transport-r11/custody-launch/launch-custody-r11.py",
       "sha256": "5262f5f1a12a354b922908f3405872239b091d8edd66e54fa39cd3054d3f9d00"
+    },
+    {
+      "bytes": 12325,
+      "path": "script/sol-transport-r11/custody-launch/launch-custody-r12.py",
+      "sha256": "94f3778a1ddcad425c6b4cc79127707121f5a9f32f29358ffac2596d77aec398"
     },
     {
       "bytes": 5464,
@@ -254,9 +302,29 @@
       "sha256": "f35791efb6a3153cf289e4bcf00e3297d76c6388609348d417133a03bd4d7edf"
     },
     {
-      "bytes": 686,
+      "bytes": 15197,
+      "path": "script/sol-transport-r11/custody-launch/qualified/custody_common_r12.py",
+      "sha256": "0cf94e3c15a37e915a2e289d0064edb50b0f3eea08833d34b1835a843d32e752"
+    },
+    {
+      "bytes": 7156,
+      "path": "script/sol-transport-r11/custody-launch/qualified/launch-custody-r11.py",
+      "sha256": "5262f5f1a12a354b922908f3405872239b091d8edd66e54fa39cd3054d3f9d00"
+    },
+    {
+      "bytes": 1804,
       "path": "script/sol-transport-r11/custody-launch/source-manifest.json",
-      "sha256": "d2fccd6479a6989380948bdf0f4746666460edd1f3eb606da0d8848aa3d5a37d"
+      "sha256": "48861b1382bb4caf9ad1a7bdb5e6beb00b74284014a42d15fd5d0fe2d85237d5"
+    },
+    {
+      "bytes": 2080,
+      "path": "script/sol-transport-r11/custody-launch/source-provenance-r12.json",
+      "sha256": "253eef9da57fe35ec2ccd92124829aa8e7f27b40e7d94a6a363d25744cf86367"
+    },
+    {
+      "bytes": 8552,
+      "path": "script/sol-transport-r11/custody-launch/test_launch_custody_r12.py",
+      "sha256": "8e290ef124b56d12b96d45f0caf3644b26bea5f269751031c101ef653bc35b73"
     },
     {
       "bytes": 7150,
@@ -264,9 +332,19 @@
       "sha256": "56a46e7fff3d37a9cc826d262e0a6faa74f575f57e921fca8ad8121e1bcda5c1"
     },
     {
-      "bytes": 15048,
+      "bytes": 1748,
+      "path": "script/sol-transport-r11/custody/REVISION.md",
+      "sha256": "5df50c20ae63f7ad22e0ef9260ade6c39be20da8c749e8d7e779469ccad9ac80"
+    },
+    {
+      "bytes": 882,
+      "path": "script/sol-transport-r11/custody/SOURCE-DIFF.md",
+      "sha256": "ecf55f66f7ba657a579a9825cdadb89b9391d89599b3d003590f047cc9aae7a7"
+    },
+    {
+      "bytes": 15197,
       "path": "script/sol-transport-r11/custody/custody_common_r11.py",
-      "sha256": "7841b28ef43b7dc85d51fe46e633df7589e4acb3ee8cede35048defd82dcf8d8"
+      "sha256": "0cf94e3c15a37e915a2e289d0064edb50b0f3eea08833d34b1835a843d32e752"
     },
     {
       "bytes": 2853,
@@ -280,13 +358,18 @@
     },
     {
       "bytes": 1010,
-      "path": "script/sol-transport-r11/custody/source-manifest-r11.json",
+      "path": "script/sol-transport-r11/custody/previous-source-manifest-r11.json",
       "sha256": "fcdbf0ab6bd181757f6956bc67682a1b2390d81b477ac207b0cb75662c97e270"
     },
     {
-      "bytes": 7674,
+      "bytes": 1885,
+      "path": "script/sol-transport-r11/custody/source-manifest-r11.json",
+      "sha256": "c6c0323988e106c5df969e5f7a702a06610dee016220258a24c932e23baabbb2"
+    },
+    {
+      "bytes": 9886,
       "path": "script/sol-transport-r11/custody/test_custody_r11.py",
-      "sha256": "b215eaf986ff025e8fd27129e35c414ee4018fd72aa96f3256345d68946e3ef8"
+      "sha256": "436b2eb8de7cebcc9da9949dffba85ce99c1cc2fc5d6e36a6f663050c4fbf2c4"
     },
     {
       "bytes": 6681,
@@ -314,6 +397,21 @@
       "sha256": "1956ec3358644bd02ba0009eaf07ccacd57fbaf3bcdb2b0b714a955677d4f996"
     },
     {
+      "bytes": 5913,
+      "path": "script/sol-transport-r11/restoration-r12/REVISION-r12.md",
+      "sha256": "7179f3bd1e8490259260d51b4d15190c41670f29bb66f0629ce353a5f38fc348"
+    },
+    {
+      "bytes": 832,
+      "path": "script/sol-transport-r11/restoration-r12/helper-source-diff-r12.patch",
+      "sha256": "ce4c74ac9f665c7be391c647b186af5aa527f6537043a12af2a77fe73a34f5ec"
+    },
+    {
+      "bytes": 1178,
+      "path": "script/sol-transport-r11/restoration-r12/source-provenance-r12.json",
+      "sha256": "2aaed490c7342c4c4e5761aac317621eccded247da408f79ca875f5e7bb5fd74"
+    },
+    {
       "bytes": 1299,
       "path": "script/sol-transport-r11/verify-source-roster.py",
       "sha256": "87135429189d5d07befa7c7106fd203bb828926dae4c567a2ab7eaebd452764d"
@@ -324,13 +422,15 @@
       "sha256": "4cb849aa61ab5cf4d6894b38401075f9245dab3f884e1a020b0dd74db4a63ba5"
     },
     {
-      "bytes": 15647,
+      "bytes": 19843,
       "path": "script/test-sol-native-transport-recovery-r11.py",
-      "sha256": "a1fb553af1aad5f235578d2628fe48d53c358927982063f13c668e3db0982f90"
+      "sha256": "7f98b84789df2fb6d5b9009343daab7a0b0ef28fb961b7d16cfa6af47213c8bd"
     }
   ],
   "nativeQualificationClaimed": false,
   "ownerTransportSourceManifestSHA256": "4ba60a0930414572cb28a85b45e81813efb130e5267a1028266fdafd74dca2b0",
-  "rootCustodyLauncherSourceManifestSHA256": "d2fccd6479a6989380948bdf0f4746666460edd1f3eb606da0d8848aa3d5a37d",
+  "restorationSourceManifestSHA256": "942365fa5b2f8a9f4b4318211aa912b87354144793b42f6c85ff0aff2f82dbbd",
+  "revision": 12,
+  "rootCustodyLauncherSourceManifestSHA256": "48861b1382bb4caf9ad1a7bdb5e6beb00b74284014a42d15fd5d0fe2d85237d5",
   "schema": "sol-approved-v10-transport-source-roster-r11"
 }
