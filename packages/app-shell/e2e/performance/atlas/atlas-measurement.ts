@@ -5,6 +5,7 @@ import type { CDPSession, Locator, Page, TestInfo } from "@playwright/test"
 import { expect } from "../benchmark"
 
 export type AtlasOperation = "localSelection" | "cachedScope" | "indexedFirstUsefulMap"
+export type AtlasCaptureVariant = "current" | "fast-png" | "fast-png-input"
 export interface AtlasExpectedView {
   manifestId: string
   scope: string
@@ -87,13 +88,23 @@ export async function armClick(action: Locator) {
   })
 }
 
-export async function captureUsefulBitmap(page: Page, cdp: CDPSession, testInfo: TestInfo, sample: AtlasSample) {
+export async function captureUsefulBitmap(
+  page: Page,
+  cdp: CDPSession,
+  testInfo: TestInfo,
+  sample: AtlasSample,
+  variant: AtlasCaptureVariant = "current",
+) {
   await readyView(page, sample.expected)
-  const before = await inspectView(page)
+  const before = await inspectView(page, variant === "fast-png-input")
   sample.before = before
   validateView(before, sample.expected)
   const input =
-    sample.operation === "indexedFirstUsefulMap" ? undefined : await page.evaluate(() => window.__atlasPerformanceInput)
+    sample.operation === "indexedFirstUsefulMap"
+      ? undefined
+      : variant === "fast-png-input"
+        ? before.input
+        : await page.evaluate(() => window.__atlasPerformanceInput)
   if (sample.operation !== "indexedFirstUsefulMap") {
     assert.ok(input, "The instrumented click was not observed")
     assert.equal(input.isTrusted, true)
@@ -108,6 +119,8 @@ export async function captureUsefulBitmap(page: Page, cdp: CDPSession, testInfo:
     format: "png",
     fromSurface: true,
     captureBeyondViewport: false,
+    // Diagnostic variants change lossless PNG compression only; the normal caller keeps its existing default.
+    ...(variant === "current" ? {} : { optimizeForSpeed: true }),
   })
   const bytes = Buffer.from(bitmap.data, "base64")
   const path = testInfo.outputPath(`${sample.operation}-${String(sample.index).padStart(3, "0")}.png`)
@@ -131,8 +144,8 @@ export async function captureUsefulBitmap(page: Page, cdp: CDPSession, testInfo:
   }
 }
 
-async function inspectView(page: Page) {
-  return page.evaluate(() => {
+async function inspectView(page: Page, includeInput = false) {
+  return page.evaluate((includeInput) => {
     const workspace = document.querySelector('.atw-workspace[data-atlas-experience="2"]')
     const explorer = workspace?.querySelector('[data-atlas-v2="explorer"]')
     const inspector = explorer?.querySelector('[data-atlas-v2="inspector"]')
@@ -168,8 +181,10 @@ async function inspectView(page: Page) {
       fonts: document.fonts.status,
       cards,
       navigation: navigation instanceof PerformanceNavigationTiming ? navigation.toJSON() : null,
+      // This synchronous observation shares the existing browser clock. No next action is armed during capture.
+      ...(includeInput ? { input: window.__atlasPerformanceInput } : {}),
     }
-  })
+  }, includeInput)
 }
 
 function validateView(view: Awaited<ReturnType<typeof inspectView>>, expected: AtlasExpectedView) {
