@@ -97,6 +97,7 @@ try {
   assert.equal(server.pid, launched.pid)
   const desktopIdentity = roots.find((root) => root.pid === server.pid)
   if (!desktopIdentity) throw new Error("packaged Desktop process identity was not captured")
+  const desktopBirth = desktopIdentity.startTime
   assert.notEqual(server.utilityPID, server.pid)
   assert.equal(server.packaged, true)
   assert.equal(server.db, ":memory:")
@@ -221,7 +222,7 @@ try {
     await click(title, control)
     const file = path.join(output, (title.startsWith("Stop") ? "stop-" : "empty-") + (label === "Cancel" ? "cancel" : "confirm") + ".png")
     const child = Bun.spawn(["powershell.exe", "-NoLogo", "-NoProfile", "-File", path.join(import.meta.dir, "windows-monitor-dialog.ps1"),
-      String(server.pid), desktopIdentity.startTime, title, label, Buffer.from(JSON.stringify(expected)).toString("base64"), file],
+      String(server.pid), desktopBirth, title, label, Buffer.from(JSON.stringify(expected)).toString("base64"), file],
       { stdout: "pipe", stderr: "pipe", timeout: 30_000 })
     const [code, out, err] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()])
     if (code !== 0) {
