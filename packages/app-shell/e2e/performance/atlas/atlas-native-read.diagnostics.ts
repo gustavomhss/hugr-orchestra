@@ -18,7 +18,10 @@ type ReadObservation = {
 }
 
 /** Per-request observation of the unchanged route; never retains the native value or reads it a second time. */
-export function createAtlasReadDiagnostics(emit: (record: ReadObservation) => void) {
+export function createAtlasReadDiagnostics(
+  emit: (record: ReadObservation) => void,
+  emitNativeSpan?: (record: NativeReadSpan & { sequence: number; spanIndex: number; requestStartedAt: string }) => void,
+) {
   let sequence = 0
   const summary = {
     enabled: true,
@@ -53,11 +56,20 @@ export function createAtlasReadDiagnostics(emit: (record: ReadObservation) => vo
             end(endTime, exit)
             if (options.name !== "AtlasSurface.snapshot") return
             record.nativeSpanCount++
-            if (record.nativeSpans.length < summary.capacity) record.nativeSpans.push({
+            if (record.nativeSpans.length >= summary.capacity) return
+            const completed: NativeReadSpan = {
               name: options.name,
               durationMs: Number(endTime - options.startTime) / 1_000_000,
               outcome: exit._tag,
-            })
+            }
+            record.nativeSpans.push(completed)
+            // Preserve a completed native read even if later response work never returns.
+            try {
+              emitNativeSpan?.({
+                ...completed, sequence: record.sequence, spanIndex: record.nativeSpanCount,
+                requestStartedAt: record.requestStartedAt,
+              })
+            } catch { summary.emissionFailures++ }
           }
           return span
         },

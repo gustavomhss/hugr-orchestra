@@ -250,8 +250,10 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
       { disableLogger: true },
     )
     const readDiagnosticModule = readDiagnostics ? await import("./atlas-native-read.diagnostics") : undefined
-    const readObserver = readDiagnosticModule?.createAtlasReadDiagnostics((record) =>
-      progress("http-snapshot-observation", record))
+    const readObserver = readDiagnosticModule?.createAtlasReadDiagnostics(
+      (record) => progress("http-snapshot-observation", record),
+      (record) => progress("http-snapshot-native-complete", record),
+    )
     if (readObserver) receipt.readDiagnostics = readObserver.summary
     const requests: { method: string; path: string; status: number }[] = []
     const server = Bun.serve({
