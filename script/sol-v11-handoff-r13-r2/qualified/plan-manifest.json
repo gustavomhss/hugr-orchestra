@@ -1,0 +1,133 @@
+{
+  "schema": "sol-v11-plan-operator-source-package",
+  "state": "SOURCE_PREPARED_AWAITING_ACTIONS_LINUX_QUALIFICATION",
+  "testsExecutedLocally": false,
+  "nativeOperationsPerformed": false,
+  "syntheticTestMethods": 22,
+  "historicalSources": {
+    "runtime_delta_v10.py": "28dee740d413800e30cb7d0c4a59252e47195a906c2c596528b9f660c34752f5",
+    "c6_evidence_v5.py": "e9b1aeb0e4b6bb471c94d4ba5eec17dfaa8ab7c29b6e1556600acc8a8a4e52e3"
+  },
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 10947,
+      "sha256": "e6dfb5d613d643e8c9a470c7f5b8212797dc8207199ae49e5f4ed42ea076d674"
+    },
+    {
+      "file": "admit-native-phase-v11.py",
+      "bytes": 13869,
+      "sha256": "af204178b1269910a8395c7b9e5308f0439ebbac9ea38f24187de3db630c2f4d"
+    },
+    {
+      "file": "bind-plan-v11.py",
+      "bytes": 6289,
+      "sha256": "7609388a4fb2d63d7a9cc6b38dc0272f15d125daf770f790f1cca3ab5010f7b9"
+    },
+    {
+      "file": "c6-manifest-v11.json",
+      "bytes": 361,
+      "sha256": "249e909847a7ec63415f978dce38634b1168c6daaaa04c9614355a0585858eea"
+    },
+    {
+      "file": "c6_evidence_v5.py",
+      "bytes": 22354,
+      "sha256": "e9b1aeb0e4b6bb471c94d4ba5eec17dfaa8ab7c29b6e1556600acc8a8a4e52e3"
+    },
+    {
+      "file": "c6_readable_v11.py",
+      "bytes": 11590,
+      "sha256": "f04b565ff73a6ae36dd7bdd07fd9ff879a20ff653d6f896d5d8e73fdb85cac47"
+    },
+    {
+      "file": "generate_native_finish_v11.py",
+      "bytes": 50372,
+      "sha256": "ffacc53fe415e4320a91205653207190b05ad8d44227d2ca90492783834d4faf"
+    },
+    {
+      "file": "historical_evidence_v9.py",
+      "bytes": 6500,
+      "sha256": "3c0c1b3febcd4f72b6c9dd33388368d38420e2e4ddb3766f309830ceae8358ae"
+    },
+    {
+      "file": "native_v11_common.py",
+      "bytes": 19865,
+      "sha256": "ae8ce5db4d3ecef312cc4ea3e10897aa71c608d09027289380784988a328ab68"
+    },
+    {
+      "file": "observe-native-v11.py",
+      "bytes": 3997,
+      "sha256": "23462bf81d2538deed8c2b527a6ead0a69b843797ce9cd28a83eee1eca5cf4e4"
+    },
+    {
+      "file": "observe-review-v11.py",
+      "bytes": 8047,
+      "sha256": "6e2ce7a99d0a220f2cc91f2ef7308d2698de9e2355276db5b4cc0fad1939c3f4"
+    },
+    {
+      "file": "prepare-plan-v11.py",
+      "bytes": 13377,
+      "sha256": "d8fc15dbd701caf5b361f5d5a57d78ba9367fb81ae254f91b948fed2809b5e4e"
+    },
+    {
+      "file": "qualified_adapt_delta.py",
+      "bytes": 1895,
+      "sha256": "7d94f9eb1ffa20768c39b6a211c67333bd86b7cea7138e9fb41c028bda5abb8b"
+    },
+    {
+      "file": "readable_evidence_v5b.py",
+      "bytes": 32849,
+      "sha256": "1e124190a6b27247fca87b28946125b0f5541511859e7cd41e50de6e5f085faa"
+    },
+    {
+      "file": "run-c6-binding-v11.sh",
+      "bytes": 4309,
+      "sha256": "6fb4fad5517561274d748c4db14390048e7d13ce5288a141dfbf9da92d9798f1"
+    },
+    {
+      "file": "run-c6-v11.py",
+      "bytes": 6258,
+      "sha256": "41a429efaf89d9196df3b8ff31f76a472354f2cb718e4bf766cddffbaac87932"
+    },
+    {
+      "file": "runtime_authority_v5.py",
+      "bytes": 10297,
+      "sha256": "0dcb674ea7c3af2b54660f5c003be327a0462f9fa9e7b17884e69309cfb36716"
+    },
+    {
+      "file": "runtime_delta_v10.py",
+      "bytes": 201968,
+      "sha256": "28dee740d413800e30cb7d0c4a59252e47195a906c2c596528b9f660c34752f5"
+    },
+    {
+      "file": "source-derivation.json",
+      "bytes": 1198,
+      "sha256": "dde006e9b0161069c4a29d4dcb65624ae53d2092dd9efb575439d1253d3b9cd7"
+    },
+    {
+      "file": "stage-active-review-v11.py",
+      "bytes": 5430,
+      "sha256": "dc035907f3988976b196e94e242eb34e074f0d121c45713092b9333faa3b86ed"
+    },
+    {
+      "file": "stage-c6-evidence-v11.py",
+      "bytes": 4936,
+      "sha256": "09c5cf58f1b96143d167c4e806974c91e6c9bcab5c450be467999dc298671ece"
+    },
+    {
+      "file": "test_v11_plan.py",
+      "bytes": 17830,
+      "sha256": "71b6dbbdf6aa89a49b8566c1f08dfaeb268428cbbecaa09cc4e4b0669893eca0"
+    },
+    {
+      "file": "v11_plan_support.py",
+      "bytes": 11081,
+      "sha256": "6124bf13f20c2adabfa28730272066c70c7dba8d4b567cb4c4c3b14f272de03a"
+    },
+    {
+      "file": "verify-native-handoff-v11.py",
+      "bytes": 7774,
+      "sha256": "9b90a1ba3855cc830aa5613e7e0633e732d5c90df4e93691b867adc2dd593ac9"
+    }
+  ]
+}
