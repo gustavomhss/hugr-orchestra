@@ -56,6 +56,15 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
   const local = useLocal()
   const navigate = useNavigate()
   const location = useLocation()
+  const maestroOpen = () => new URLSearchParams(location.search).get("view") === "maestro"
+  const showChat = () => {
+    if (!maestroOpen()) return false
+    const search = new URLSearchParams(location.search)
+    search.delete("view")
+    const query = search.toString()
+    navigate(`${location.pathname}${query ? `?${query}` : ""}${location.hash}`, { replace: true })
+    return true
+  }
   const { params, sessionKey, tabs, view } = useSessionLayout()
   const sessionOwnership = createSessionOwnership(sessionKey)
   const sessionArchive = useSessionArchive()
@@ -199,6 +208,7 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
   }
 
   const openFile = () => {
+    showChat()
     void openDialog(
       () => import("@/components/dialog-select-file"),
       (x) => dialog.show(() => <x.DialogSelectFile onOpenFile={showAllFiles} />),
@@ -231,6 +241,7 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
   }
 
   const openTerminal = () => {
+    showChat()
     if (terminal.all().length > 0) terminal.new({ focus: true })
     if (terminal.all().length === 0) terminal.requestFocus()
     view().terminal.open()
@@ -365,27 +376,13 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
     )
   }
 
-  // Read-only S20 destination; "Show in chat" reuses the existing #message-<id> navigation.
+  // Maestro is a view of the same session: changing it must not replace the composer or timeline owner.
   const openGovernance = () => {
-    const sessionID = params.id
-    if (!sessionID) return
-    const owner = sessionOwnership.capture()
-    const route = `${location.pathname}${location.search}`
-    void openDialog(
-      () => import("./orchestra-governance"),
-      (x) =>
-        dialog.showOwned((dispose) => (
-          <x.DialogOrchestraGovernance
-            sessionID={sessionID}
-            current={owner.current}
-            dispose={dispose}
-            onShowMessage={(id) => {
-              dispose()
-              owner.run(() => navigate(`${route}#message-${id}`, { replace: true }))
-            }}
-          />
-        )),
-    )
+    if (!params.id) return
+    const search = new URLSearchParams(location.search)
+    if (search.get("view") === "maestro") return
+    search.set("view", "maestro")
+    navigate(`${location.pathname}?${search.toString()}${location.hash}`, { replace: true })
   }
 
   const sessionCmds = () => [
@@ -448,7 +445,11 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
       title: language.t("command.session.archive"),
       description: sessionArchive.available() ? undefined : language.t("session.archive.unavailable"),
       keybind: "mod+shift+backspace",
-      disabled: !params.id || info()?.time.archived !== undefined || !sessionArchive.available() || sessionArchive.busy(params.id),
+      disabled:
+        !params.id ||
+        info()?.time.archived !== undefined ||
+        !sessionArchive.available() ||
+        sessionArchive.busy(params.id),
       onSelect: () => {
         const id = params.id
         if (id) void sessionArchive.archive(id)
@@ -457,7 +458,11 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
     sessionCommand({
       id: "session.restore",
       title: language.t("session.restore.title"),
-      disabled: !params.id || info()?.time.archived === undefined || !sessionArchive.restorable() || sessionArchive.busy(params.id),
+      disabled:
+        !params.id ||
+        info()?.time.archived === undefined ||
+        !sessionArchive.restorable() ||
+        sessionArchive.busy(params.id),
       onSelect: () => {
         const id = params.id
         if (id) void sessionArchive.restore(id)
@@ -469,9 +474,12 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
       disabled: !sessionArchive.restorable(),
       onSelect: () => {
         const directory = sdk().directory
-        void openDialog(() => import("@/components/dialog-archived-sessions"), (module) => {
-          dialog.show(() => <module.DialogArchivedSessions directory={directory} />)
-        })
+        void openDialog(
+          () => import("@/components/dialog-archived-sessions"),
+          (module) => {
+            dialog.show(() => <module.DialogArchivedSessions directory={directory} />)
+          },
+        )
       },
     }),
   ]
@@ -515,7 +523,8 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
       keybind: "ctrl+`",
       slash: "terminal",
       onSelect: () => {
-        if (view().terminal.opened()) {
+        const fromMaestro = showChat()
+        if (view().terminal.opened() && !fromMaestro) {
           terminal.cancelFocus()
           view().terminal.close()
           return
@@ -528,14 +537,18 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
       id: "review.toggle",
       title: language.t("command.review.toggle"),
       keybind: "mod+shift+r",
-      onSelect: () => view().reviewPanel.toggle(),
+      onSelect: () => {
+        if (showChat()) return view().reviewPanel.open()
+        view().reviewPanel.toggle()
+      },
     }),
     viewCommand({
       id: "tasks.toggle",
       title: language.t("command.tasks.toggle"),
       onSelect: () => {
+        const fromMaestro = showChat()
         // Orchestra's rail keeps a permanent Tasks tab: reveal it and toggle the Tasks detail.
-        const shown = view().reviewPanel.opened() && tabs().active() === "tasks"
+        const shown = !fromMaestro && view().reviewPanel.opened() && tabs().active() === "tasks"
         updateCockpitView(sessionKey(), { tasks: !(shown && cockpitView(sessionKey()).tasks) })
         view().reviewPanel.open()
         tabs().open("tasks")
@@ -561,7 +574,10 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
             id: "fileTree.toggle",
             title: language.t("command.fileTree.toggle"),
             keybind: "mod+\\",
-            onSelect: () => layout.fileTree.toggle(),
+            onSelect: () => {
+              if (showChat()) return layout.fileTree.open()
+              layout.fileTree.toggle()
+            },
           }),
         ]
       : []),
@@ -597,7 +613,7 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
       title: language.t("command.message.previous"),
       description: language.t("command.message.previous.description"),
       keybind: "mod+alt+[",
-      disabled: !params.id,
+      disabled: !params.id || maestroOpen(),
       onSelect: () => navigateMessageByOffset(-1),
     }),
     sessionCommand({
@@ -605,7 +621,7 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
       title: language.t("command.message.next"),
       description: language.t("command.message.next.description"),
       keybind: "mod+alt+]",
-      disabled: !params.id,
+      disabled: !params.id || maestroOpen(),
       onSelect: () => navigateMessageByOffset(1),
     }),
   ]

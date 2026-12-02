@@ -6,6 +6,7 @@ import { smoothScroll } from "@/utils/motion"
 import { messageIdFromHash } from "./message-id-from-hash"
 
 export const useSessionHashScroll = (input: {
+  active?: () => boolean
   sessionKey: () => string
   sessionID: () => string | undefined
   messagesReady: () => boolean
@@ -28,14 +29,19 @@ export const useSessionHashScroll = (input: {
   const messageById = createMemo(() => new Map(visibleUserMessages().map((m) => [m.id, m])))
   let pendingKey = ""
   let clearing = false
+  const active = () => input.active?.() ?? true
+  let ownerKey = input.sessionKey()
+  let appliedHash: { key: string; hash: string } | undefined
 
   const location = useLocation()
   const navigate = useNavigate()
 
   const frames = new Set<number>()
   const queue = (fn: () => void) => {
+    const key = input.sessionKey()
     const id = requestAnimationFrame(() => {
       frames.delete(id)
+      if (!active() || key !== input.sessionKey()) return
       fn()
     })
     frames.add(id)
@@ -46,6 +52,7 @@ export const useSessionHashScroll = (input: {
   }
 
   const clearMessageHash = () => {
+    if (!active()) return
     cancel()
     input.consumePendingMessage(input.sessionKey())
     if (input.pendingMessage()) input.setPendingMessage(undefined)
@@ -79,7 +86,10 @@ export const useSessionHashScroll = (input: {
   const seek = (id: string, behavior: ScrollBehavior, left = 4): boolean => {
     input.revealMessage?.(id)
     const el = document.getElementById(input.anchor(id))
-    if (el) return scrollToElement(el, behavior)
+    if (el && scrollToElement(el, behavior)) {
+      appliedHash = { key: input.sessionKey(), hash: `#${input.anchor(id)}` }
+      return true
+    }
     if (left <= 0) return false
     queue(() => {
       seek(id, behavior, left - 1)
@@ -88,60 +98,65 @@ export const useSessionHashScroll = (input: {
   }
 
   const scrollToMessage = (message: UserMessage, behavior: ScrollBehavior = smoothScroll()) => {
+    if (!active()) return false
     cancel()
     if (input.currentMessageId() !== message.id) input.setActiveMessage(message)
     input.revealMessage?.(message.id)
 
-    if (seek(message.id, behavior)) {
-      updateHash(message.id)
-      return
-    }
-
+    const reached = seek(message.id, behavior)
     updateHash(message.id)
+    return reached
   }
 
   const applyHash = (behavior: ScrollBehavior) => {
+    if (!active()) return false
     const hash = location.hash.slice(1)
     if (!hash) {
       input.autoScroll.forceScrollToBottom()
       const el = input.scroller()
       if (el) input.scheduleScrollState(el)
-      return
+      return true
     }
 
     const messageId = messageIdFromHash(hash)
     if (messageId) {
       input.autoScroll.pause()
       const msg = messageById().get(messageId)
-      if (msg) {
-        scrollToMessage(msg, behavior)
-        return
-      }
-      return
+      return msg ? scrollToMessage(msg, behavior) : false
     }
 
     const target = document.getElementById(hash)
     if (target) {
       input.autoScroll.pause()
-      scrollToElement(target, behavior)
-      return
+      return scrollToElement(target, behavior)
     }
 
     input.autoScroll.forceScrollToBottom()
     const el = input.scroller()
     if (el) input.scheduleScrollState(el)
+    return true
   }
 
   createEffect(() => {
+    const key = input.sessionKey()
+    if (ownerKey !== key) {
+      ownerKey = key
+      appliedHash = undefined
+      pendingKey = ""
+    }
     const hash = location.hash
     if (!hash) clearing = false
-    if (!input.sessionID() || !input.messagesReady()) return
     cancel()
-    queue(() => applyHash("auto"))
+    if (!active() || !input.sessionID() || !input.messagesReady()) return
+    // Returning from another view must not turn an unchanged, hashless reading position into "latest".
+    if (appliedHash?.key === key && appliedHash.hash === hash) return
+    queue(() => {
+      if (applyHash("auto")) appliedHash = { key, hash }
+    })
   })
 
   createEffect(() => {
-    if (!input.sessionID() || !input.messagesReady()) return
+    if (!active() || !input.sessionID() || !input.messagesReady()) return
 
     visibleUserMessages()
 
@@ -175,7 +190,7 @@ export const useSessionHashScroll = (input: {
 
   createEffect(() => {
     const sessionID = input.sessionID()
-    if (!sessionID || !input.messagesReady()) return
+    if (!active() || !sessionID || !input.messagesReady()) return
 
     visibleUserMessages()
 

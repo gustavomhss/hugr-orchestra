@@ -1,4 +1,13 @@
 export const GOVERNANCE_COPY = {
+  "orchestra.governance.workspace.chat": "Back to chat",
+  "orchestra.governance.workspace.conversation": "Conversation",
+  "orchestra.governance.work.openAgent": "Open agent conversation",
+  "orchestra.governance.work.source": "View request in chat",
+  "orchestra.governance.records.back": "Back to list",
+  "orchestra.governance.work.result.pending": "The response will appear here when the task returns.",
+  "orchestra.governance.view.plan.compact": "Plan",
+  "orchestra.governance.view.history.compact": "Decisions",
+  "orchestra.governance.entry.retry": "Retry",
   "orchestra.governance.view.work": "Work",
   "orchestra.governance.records": "Recorded events",
   "orchestra.governance.state.failed": "Failed",
@@ -185,6 +194,15 @@ export const GOVERNANCE_COPY = {
 } as const
 
 export const GOVERNANCE_COPY_BR: Record<keyof typeof GOVERNANCE_COPY, string> = {
+  "orchestra.governance.workspace.chat": "Voltar ao chat",
+  "orchestra.governance.workspace.conversation": "Conversa",
+  "orchestra.governance.work.openAgent": "Abrir conversa do agente",
+  "orchestra.governance.work.source": "Ver pedido no chat",
+  "orchestra.governance.records.back": "Voltar à lista",
+  "orchestra.governance.work.result.pending": "A resposta aparecerá aqui quando a tarefa retornar.",
+  "orchestra.governance.view.plan.compact": "Plano",
+  "orchestra.governance.view.history.compact": "Decisões",
+  "orchestra.governance.entry.retry": "Tentar de novo",
   "orchestra.governance.view.work": "Trabalho",
   "orchestra.governance.records": "Eventos registrados",
   "orchestra.governance.state.failed": "Falhou",

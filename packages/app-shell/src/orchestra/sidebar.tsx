@@ -1,7 +1,7 @@
 import { DropdownMenu } from "@kobalte/core/dropdown-menu"
 import { Icon } from "@orchestra/ui/v2/icon"
 import { ProjectAvatar } from "@orchestra/ui/v2/project-avatar-v2"
-import { useNavigate } from "@solidjs/router"
+import { useLocation, useNavigate } from "@solidjs/router"
 import { skipToken, useQuery } from "@tanstack/solid-query"
 import { createMemo, For, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -94,6 +94,7 @@ export function OrchestraSidebar(props: {
   const language = useLanguage()
   const command = useCommand()
   const navigate = useNavigate()
+  const location = useLocation()
   const pickDirectory = useDirectoryPicker()
   const platform = usePlatform()
   const home = createHomeController()
@@ -331,6 +332,8 @@ export function OrchestraSidebar(props: {
     const route = layout.route()
     if (route.type === "chapter") return route.chapter === id
     if (id === "home") return route.type === "home"
+    if (route.type === "session" && new URLSearchParams(location.search).get("view") === "maestro")
+      return id === "maestro"
     if (id === "chat") return route.type === "session" || route.type === "draft"
     return false
   }
@@ -347,6 +350,16 @@ export function OrchestraSidebar(props: {
 
   function openChat() {
     const route = layout.route()
+    if (route.type === "session" && new URLSearchParams(location.search).get("view") === "maestro") {
+      if (command.options.some((option) => option.id === "input.focus" && !option.disabled)) {
+        command.trigger("input.focus")
+        return
+      }
+      const query = new URLSearchParams(location.search)
+      query.delete("view")
+      navigate(location.pathname + (query.size ? "?" + query : "") + location.hash)
+      return
+    }
     if (route.type === "draft" || route.type === "session") return
     const conn = profile().conn ?? home.server.focused()
     if (!conn) {

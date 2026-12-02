@@ -343,3 +343,115 @@
 .agents-clear {
   align-self: flex-start;
 }
+
+/* A default profile is a desktop preview, not a selected destination in the compact directory. */
+@container agents-shell (width > 840px) {
+  .agent-row[data-preview] {
+    border-color: var(--mx-line);
+    background: var(--agent-accent);
+    box-shadow: inset 2px 0 var(--mx-blue);
+  }
+  [dir="rtl"] .agent-row[data-preview] {
+    box-shadow: inset -2px 0 var(--mx-blue);
+  }
+}
+
+/* These surfaces are opaque. Their secondary text need not use the stronger glass-background token. */
+html[data-color-scheme="light"] .orchestra-agents .agents-workspace {
+  --mx-dim: color-mix(in srgb, var(--mx-strong) 77%, var(--agent-canvas));
+  --agent-roster-surface: color-mix(in srgb, var(--agent-canvas) 97%, var(--mx-strong));
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--mx-strong) 8%, transparent);
+}
+html[data-color-scheme="light"] .orchestra-agents .agents-roster {
+  background: var(--agent-roster-surface);
+}
+html[data-color-scheme="light"] .orchestra-agents .agent-profile-description {
+  color: var(--mx-strong);
+}
+
+@container agents-shell (max-width: 840px) {
+  /* Keep the page heading accessible while the profile supplies the only visible navigation bar. */
+  .orchestra-agents[data-detail] .agents-heading {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .orchestra-agents[data-detail] .agents-heading > button,
+  .orchestra-agents[data-detail] .agents-heading .agents-scope {
+    display: none;
+  }
+  .agents-workspace {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .agents-roster {
+    --agent-roster-surface: transparent;
+    padding: 12px;
+  }
+  .agents-roster-controls {
+    gap: 10px;
+    padding-inline: 4px;
+  }
+  .agents-search {
+    block-size: 42px;
+  }
+  .agents-search input,
+  .agent-row-title {
+    font-size: var(--orchestra-font-size-lg);
+  }
+  .agents-filters button {
+    min-block-size: 34px;
+    padding-inline: 10px;
+  }
+  .agents-grid {
+    margin-block-start: 8px;
+    gap: 2px;
+  }
+  .agent-row {
+    padding: 13px 8px;
+  }
+  .agent-row .agent-role {
+    font-size: var(--orchestra-font-size-sm);
+  }
+  .agent-row .agent-desc {
+    font-size: var(--orchestra-font-size-md);
+    line-height: 1.5;
+  }
+  .agents-detail-pane {
+    padding: 4px 22px 22px;
+  }
+  html[data-color-scheme="light"] .orchestra-agents .agents-workspace {
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .orchestra-agents {
+    background: var(--agent-canvas);
+  }
+  .orchestra-agents .agents-inner {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    padding-block: 0;
+    gap: 0;
+  }
+  .agents-heading {
+    padding: 16px 16px 12px;
+  }
+  .agents-heading h1 {
+    font-size: var(--orchestra-font-size-2xl);
+  }
+  .agents-heading > .mx-btn {
+    min-block-size: 42px;
+  }
+  .agents-roster {
+    padding-block-start: 0;
+  }
+  .agents-detail-pane {
+    padding: 4px 20px 20px;
+  }
+}

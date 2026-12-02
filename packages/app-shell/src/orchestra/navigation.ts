@@ -3,7 +3,7 @@ import type { LayoutRoute } from "../context/layout-route"
 // Sidebar destinations. Primary items stay visible, Settings keeps the last place, and the entries
 // between them sit in one collapsible Advanced group. `wip` marks screens the owner approved as they are but wants
 // revisited before production. The mark is for developers: `showWip` hides it in production builds, while `isWip`
-// stays the plain data lookup. Every id here has a page in chapterPages, except maestro, which opens a dialog.
+// stays the plain data lookup. Maestro opens the current conversation's workspace or its conversation directory.
 export const primaryNavigation = [
   { id: "home", label: "home.title" },
   { id: "chat", label: "orchestra.nav.chat" },

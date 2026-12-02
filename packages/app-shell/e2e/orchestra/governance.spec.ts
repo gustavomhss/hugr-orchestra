@@ -36,7 +36,7 @@ async function openRecord(dialog: Locator, title: string) {
 }
 
 for (const scheme of ["dark", "light"] as const) {
-  test(`${scheme}: shows the session's real Maestro records read-only and returns with Escape`, async ({ page }) => {
+  test(`${scheme}: shows the session's real Maestro records read-only and returns to Chat`, async ({ page }) => {
     const requests = await setupGovernance(page, {
       scheme,
       agents: [build, maestro],
@@ -57,14 +57,14 @@ for (const scheme of ["dark", "light"] as const) {
       .getByRole("button", { name: "Maestro", exact: true })
     const before = requests.length
     await entry.click()
-    const dialog = page.getByRole("dialog", { name: "Maestro" })
+    const dialog = page.getByRole("region", { name: "Maestro", exact: true })
     await expect(dialog).toBeVisible()
 
     await expect(dialog.getByRole("tab", { name: "Work", exact: true })).toHaveAttribute("aria-selected", "true")
     await expect(dialog.getByText(title, { exact: true })).toBeInViewport()
     await expect(dialog.locator(".orchestra-governance-summary")).toHaveCount(0)
     await expect(dialog).not.toContainText("No approval recorded")
-    await dialog.getByText("Session details", { exact: true }).click()
+    await dialog.getByRole("button", { name: "Session details", exact: true }).click()
     const identity = dialog.locator(".orchestra-governance-facts").filter({ hasText: sessionID })
     await expect(identity).toContainText(sessionID)
     await expect(identity).toContainText(projectID)
@@ -73,7 +73,7 @@ for (const scheme of ["dark", "light"] as const) {
       "Historical decisions do not confirm current authorization",
     )
     await expect(dialog.locator('[data-slot="maestro-unavailable"]')).toHaveCount(0)
-    await dialog.getByText("Session details", { exact: true }).click()
+    await dialog.getByRole("button", { name: "Session details", exact: true }).click()
 
     // Model prose claims approval; the selected server record confirms only a historical presentation.
     await openView(dialog, "Decision history")
@@ -119,13 +119,13 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(validation).toContainText("VALID")
     await expect(validation).toContainText("evt_maestro_validation_1")
     await expect(dialog.getByText(title, { exact: true })).toBeInViewport()
-    await expect(dialog.getByRole("heading", { name: "Maestro", exact: true })).toBeInViewport()
+    await expect(dialog.getByRole("heading", { name: title, exact: true })).toBeInViewport()
     await expect(validation).toBeInViewport()
     await page.screenshot({ path: test.info().outputPath(`governance-${scheme}-reviews.png`) })
 
-    await page.keyboard.press("Escape")
+    await dialog.getByRole("button", { name: "Back to chat", exact: true }).click()
     await expect(dialog).toHaveCount(0)
-    await expect(entry).toBeFocused()
+    await expect(page.locator('[contenteditable="true"][data-component="prompt-input"]')).toBeFocused()
     await expect(page).toHaveURL(new RegExp(`/session/${sessionID}$`))
     // Model eligibility is a read-only query despite its POST transport; prompts/actions remain forbidden.
     expect(
@@ -195,7 +195,7 @@ test("Show in chat moves to the record's turn through the existing message hash"
     .locator('[data-component="orchestra-sidebar"]')
     .getByRole("button", { name: "Maestro", exact: true })
     .click()
-  const dialog = page.getByRole("dialog", { name: "Maestro" })
+  const dialog = page.getByRole("region", { name: "Maestro", exact: true })
   await openView(dialog, "Reviews")
   await dialog.locator('[data-kind="validation"]').getByText("Record details", { exact: true }).click()
   await expect(dialog.locator('[data-kind="validation"]')).toContainText("evt_current_validation")
@@ -229,8 +229,8 @@ test("a server without Maestro is unavailable, and a pending question is not an 
     .locator('[data-component="orchestra-sidebar"]')
     .getByRole("button", { name: "Maestro", exact: true })
     .click()
-  const dialog = page.getByRole("dialog", { name: "Maestro" })
-  await dialog.getByText("Session details", { exact: true }).click()
+  const dialog = page.getByRole("region", { name: "Maestro", exact: true })
+  await dialog.getByRole("button", { name: "Session details", exact: true }).click()
   await expect(dialog.locator('[data-slot="maestro-unavailable"]')).toContainText(
     "Maestro is not available on this server",
   )
@@ -266,30 +266,30 @@ for (const locale of ["en", "ar"] as const) {
       .getByRole("button", { name: "Maestro", exact: true })
     await entry.focus()
     await page.keyboard.press("Enter")
-    const dialog = page.getByRole("dialog", { name: "Maestro" })
+    const dialog = page.getByRole("region", { name: "Maestro", exact: true })
     await expect(dialog).toBeVisible()
-    await dialog.getByText("Session details", { exact: true }).click()
-    await expect(dialog.getByTitle(sessionID, { exact: true })).toHaveCSS("direction", "ltr")
+    await dialog.getByRole("button", { name: "Session details", exact: true }).click()
+    await expect(dialog.getByText(sessionID, { exact: true })).toHaveCSS("direction", "ltr")
     await expect(dialog.getByText("مراجعة approval / خطة-42", { exact: true })).toHaveCSS("unicode-bidi", "isolate")
-    // Untranslated copy keeps its own punctuation while the dialog keeps RTL alignment.
-    const description = dialog.locator('[data-slot="dialog-description"]')
+    // Untranslated context keeps its punctuation while the workspace keeps RTL alignment.
+    const description = dialog.locator('[data-slot="maestro-context"]')
     expectTrailing(await glyphs(description), (await description.textContent())!)
     await expectStartAligned(description, "rtl")
     await expect.poll(() => dialog.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
     await expect
-      .poll(() => dialog.evaluate((element) => element.getBoundingClientRect().height <= innerHeight * 0.8 + 1))
+      .poll(() => dialog.evaluate((element) => element.getBoundingClientRect().bottom <= innerHeight + 1))
       .toBe(true)
     await page.keyboard.press("Tab")
     await expect.poll(() => dialog.evaluate((element) => element.contains(document.activeElement))).toBe(true)
     await page.screenshot({ path: test.info().outputPath(`governance-rtl-${locale}.png`) })
-    await page.keyboard.press("Escape")
+    await dialog.getByRole("button", { name: "Back to chat", exact: true }).click()
     await expect(dialog).toHaveCount(0)
-    await expect(entry).toBeFocused()
+    await expect(composer).toBeFocused()
     await expect(composer).toHaveText("Keep my ordinary edit draft")
   })
 }
 
-test("without an open session the entry explains how to reach governance", async ({ page }) => {
+test("without an open session Maestro lists real conversations in the application shell", async ({ page }) => {
   await setupGovernance(page, { agents: [build, maestro], config, messages: [] })
   await page.goto("/")
   await expandAdvanced(page)
@@ -297,10 +297,13 @@ test("without an open session the entry explains how to reach governance", async
     .locator('[data-component="orchestra-sidebar"]')
     .getByRole("button", { name: "Maestro", exact: true })
   await entry.click()
-  const dialog = page.getByRole("dialog", { name: "Maestro" })
+  const dialog = page.getByRole("region", { name: "Maestro", exact: true })
   await expect(dialog).toContainText("Open a conversation to inspect its work, plans and recorded decisions.")
-  await expect(dialog.locator(".orchestra-governance-summary")).toHaveCount(0)
-  await page.keyboard.press("Escape")
+  await expect(dialog.getByRole("searchbox", { name: "Search conversations…", exact: true })).toBeVisible()
+  await expect(dialog.getByRole("button", { name: new RegExp(title) })).toBeVisible()
+  await expect(page).toHaveURL(/\/orchestra\/maestro$/)
+  await expect(entry).toHaveAttribute("aria-current", "page")
+  await page.locator('[data-component="orchestra-sidebar"]').getByRole("button", { name: "Home", exact: true }).click()
   await expect(dialog).toHaveCount(0)
   await expect(page).toHaveURL(/\/$/)
 })
@@ -318,16 +321,13 @@ test("route disposal closes governance when the session leaves for Home", async 
     .locator('[data-component="orchestra-sidebar"]')
     .getByRole("button", { name: "Maestro", exact: true })
     .click()
-  const dialog = page.getByRole("dialog", { name: "Maestro" })
+  const dialog = page.getByRole("region", { name: "Maestro", exact: true })
   await openView(dialog, "Decision history")
   await dialog.locator('[data-kind="presentation"]').getByText("Record details", { exact: true }).click()
   await expect(dialog.locator('[data-kind="presentation"]')).toContainText("apr_1")
 
-  // Host/browser navigation can happen with a modal open. Exercise the real SPA router, not a reload.
-  await page.evaluate(() => {
-    window.history.pushState(null, "", "/")
-    window.dispatchEvent(new PopStateEvent("popstate"))
-  })
+  // The application navigation remains available from the workspace.
+  await page.locator('[data-component="orchestra-sidebar"]').getByRole("button", { name: "Home", exact: true }).click()
   await expect(page).toHaveURL(/\/$/)
   await expect(dialog).toHaveCount(0)
   await expect(page.locator('[data-component="dialog-overlay"]')).toHaveCount(0)
@@ -364,7 +364,7 @@ test("cross-server remount closes old governance even when the session ID is reu
     .locator('[data-component="orchestra-sidebar"]')
     .getByRole("button", { name: "Maestro", exact: true })
   await entry.click()
-  const dialog = page.getByRole("dialog", { name: "Maestro" })
+  const dialog = page.getByRole("region", { name: "Maestro", exact: true })
   await openView(dialog, "Decision history")
   await dialog.locator('[data-kind="presentation"]').getByText("Record details", { exact: true }).click()
   await expect(dialog.locator('[data-kind="presentation"]')).toContainText("apr_1")
@@ -392,6 +392,6 @@ test("cross-server remount closes old governance even when the session ID is reu
   await dialog.locator('[data-kind="presentation"]').getByText("Record details", { exact: true }).click()
   await expect(dialog.locator('[data-kind="presentation"]')).toContainText("apr_1")
   await expect(dialog).not.toHaveAttribute("id", previous!)
-  await page.keyboard.press("Escape")
+  await dialog.getByRole("button", { name: "Back to chat", exact: true }).click()
   await expect(dialog).toHaveCount(0)
 })

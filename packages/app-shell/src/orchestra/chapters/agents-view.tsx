@@ -22,6 +22,8 @@ const PAGE_SIZE = 24
 export function AgentsRoster(props: {
   agents: readonly Agent[]
   selected?: string
+  /** The default profile is previewed only while the wide workspace can show it beside the roster. */
+  preview?: string
   availability: (agent: Agent) => { ok: boolean; title?: string; modelIssue?: boolean } | undefined
   modelName?: (agent: Agent) => string | undefined
   working?: (agent: Agent) => boolean
@@ -121,6 +123,7 @@ export function AgentsRoster(props: {
                     class="agent-row"
                     href={`/orchestra/agents/${encodeURIComponent(agentKey(item.agent))}`}
                     aria-current={props.selected === agentKey(item.agent) ? "page" : undefined}
+                    data-preview={props.preview === agentKey(item.agent) || undefined}
                     onClick={(event) => {
                       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
                       event.preventDefault()

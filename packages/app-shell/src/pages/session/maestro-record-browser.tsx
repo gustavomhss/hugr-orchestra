@@ -1,18 +1,34 @@
-import { createEffect, createMemo, createUniqueId, For, Show, type Accessor, type JSX } from "solid-js"
+import {
+  createEffect,
+  createMemo,
+  createUniqueId,
+  For,
+  onCleanup,
+  onMount,
+  Show,
+  type Accessor,
+  type JSX,
+} from "solid-js"
 import { createStore } from "solid-js/store"
 
-/** One selected record owns the reader. The compact select keeps that reader usable at browser zoom. */
+/** Keep one reader alive while the compact layout moves between its list and detail. */
 export function MaestroRecordBrowser<T extends { key: string }>(props: {
   records: readonly T[]
   label: string
+  backLabel?: string
   title: (record: T) => string
   meta: (record: T) => JSX.Element
+  leading?: (record: T) => JSX.Element
+  state?: (record: T) => string
   children: (record: Accessor<T>) => JSX.Element
 }) {
   const id = createUniqueId()
-  const [state, setState] = createStore({ key: "" })
+  const [state, setState] = createStore({ key: "", detail: false })
   const byKey = createMemo(() => new Map(props.records.map((record) => [record.key, record])))
   let list: HTMLElement | undefined
+  let browser: HTMLDivElement | undefined
+  let reader: HTMLDivElement | undefined
+  const compact = () => !!browser && getComputedStyle(browser).getPropertyValue("--maestro-compact").trim() === "1"
   const keys = createMemo(() => {
     const keys = props.records.map((record) => record.key)
     const focused = list && document.activeElement
@@ -30,13 +46,28 @@ export function MaestroRecordBrowser<T extends { key: string }>(props: {
     setState("key", props.records[0]?.key ?? "")
   })
   const selected = createMemo(() => byKey().get(state.key) ?? props.records[0])
-  let reader: HTMLDivElement | undefined
   const select = (key: string) => {
-    setState("key", key)
-    if (reader) reader.scrollTop = 0
+    const changed = state.key !== key
+    setState({ key, detail: true })
+    if (changed && reader) reader.scrollTop = 0
+    if (compact()) queueMicrotask(() => reader?.focus({ preventScroll: true }))
   }
+  const back = () => {
+    setState("detail", false)
+    queueMicrotask(() =>
+      list?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus({ preventScroll: true }),
+    )
+  }
+  onMount(() => {
+    if (!browser || typeof ResizeObserver === "undefined") return
+    const resize = new ResizeObserver(() => {
+      if (compact() && state.detail && list?.contains(document.activeElement)) reader?.focus({ preventScroll: true })
+    })
+    resize.observe(browser)
+    onCleanup(() => resize.disconnect())
+  })
   return (
-    <div class="maestro-record-browser">
+    <div class="maestro-record-browser" data-detail={state.detail} ref={browser}>
       <nav class="maestro-record-list" aria-label={props.label} ref={list}>
         <h3>{props.label}</h3>
         <ul>
@@ -49,12 +80,21 @@ export function MaestroRecordBrowser<T extends { key: string }>(props: {
                     type="button"
                     aria-pressed={selected()?.key === key}
                     aria-controls={`${id}-reader`}
+                    data-state={props.state?.(record())}
                     onClick={() => select(key)}
                   >
-                    <span class="maestro-record-list-title" dir="auto">
-                      {props.title(record())}
+                    <Show when={props.leading}>
+                      {(leading) => <span class="maestro-record-list-leading">{leading()(record())}</span>}
+                    </Show>
+                    <span class="maestro-record-list-content">
+                      <span class="maestro-record-list-title" dir="auto">
+                        {props.title(record())}
+                      </span>
+                      <span class="maestro-record-list-meta">{props.meta(record())}</span>
                     </span>
-                    <span class="maestro-record-list-meta">{props.meta(record())}</span>
+                    <svg class="maestro-record-chevron" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="m6 4 4 4-4 4" />
+                    </svg>
                   </button>
                 </li>
               )
@@ -62,17 +102,20 @@ export function MaestroRecordBrowser<T extends { key: string }>(props: {
           </For>
         </ul>
       </nav>
-      <label class="maestro-record-select">
-        <span id={`${id}-label`}>{props.label}</span>
-        <select
-          aria-labelledby={`${id}-label`}
-          value={selected()?.key}
-          onChange={(event) => select(event.currentTarget.value)}
-        >
-          <For each={props.records}>{(record) => <option value={record.key}>{props.title(record)}</option>}</For>
-        </select>
-      </label>
-      <div class="orchestra-governance-scroll" id={`${id}-reader`} ref={reader}>
+      <div
+        class="orchestra-governance-scroll"
+        id={`${id}-reader`}
+        role="region"
+        aria-label={selected() && props.title(selected()!)}
+        tabIndex={-1}
+        ref={reader}
+      >
+        <button type="button" class="maestro-record-back" onClick={back}>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M13 8H3m4-4L3 8l4 4" />
+          </svg>
+          {props.backLabel ?? props.label}
+        </button>
         <Show when={selected()?.key} keyed>
           {(key) => props.children(() => byKey().get(key) ?? props.records[0]!)}
         </Show>

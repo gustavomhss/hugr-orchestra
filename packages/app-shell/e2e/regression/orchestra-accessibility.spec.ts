@@ -32,6 +32,7 @@ const profileMenu = '[data-component="orchestra-profile-picker"]'
 const home = '[data-component="orchestra-home"]'
 const chapter = '[data-component="orchestra-chapter"]'
 const cockpit = ".orchestra-cockpit"
+const maestroWorkspace = '[data-component="maestro-workspace"]'
 const dialog = '[role="dialog"]'
 const evidence = "[data-orchestra-evidence]"
 
@@ -215,89 +216,116 @@ for (const scheme of ["dark", "light"] as const) {
 }
 
 for (const scheme of ["dark", "light"] as const) {
-  test(`${scheme}: Maestro dialog traps focus, returns it and meets contrast`, async ({ page }) => {
+  test(`${scheme}: Maestro workspace, tabs and records are keyboard-reachable and meet contrast`, async ({ page }) => {
     await setupGovernance(page, { scheme, agents: [build, maestro], config, messages: governedMessages() })
     await page.goto(`/${base64Encode(directory)}/session/${sessionID}`)
     await expectSessionTitle(page, title)
     await expandAdvanced(page)
     const entry = page.locator(sidebar).getByRole("button", { name: "Maestro", exact: true })
-    const governance = page.getByRole("dialog", { name: "Maestro" })
+    const governance = page.getByRole("region", { name: "Maestro", exact: true })
+    const work = governance.getByRole("tab", { name: "Work", exact: true })
+    const details = governance.getByRole("button", { name: "Session details", exact: true })
+    const back = governance.getByRole("button", { name: "Back to chat", exact: true })
     await entry.focus()
     await page.keyboard.press("Enter")
-    await expect(governance.getByRole("tab", { name: "Work", exact: true })).toHaveAttribute("aria-selected", "true")
+    await expect(page).toHaveURL(/(?:\?|&)view=maestro(?:&|$)/)
+    await expect(governance.getByRole("heading", { name: title, level: 1, exact: true })).toBeVisible()
+    await expect(work).toHaveAttribute("aria-selected", "true")
     await expect(governance.getByText("No work to show yet", { exact: true })).toBeVisible()
-    await governance.getByText("Session details", { exact: true }).click()
-    await expect.poll(() => governance.evaluate((element) => element.contains(document.activeElement))).toBe(true)
-    expect(await auditAccessibility(page, [dialog])).toEqual([])
-    await expectTabOrder(page, [dialog], { trap: true })
+    expect(await auditAccessibility(page, [maestroWorkspace])).toEqual([])
+    // This is a page within the shell: Tab must leave the workspace in both directions.
+    await expectTabOrder(page, [maestroWorkspace], { trap: false })
+    await work.focus()
+    for (const name of ["Plans & context", "Reviews", "Decision history", "Work"]) {
+      await page.keyboard.press("ArrowRight")
+      const tab = governance.getByRole("tab", { name, exact: true })
+      await expect(tab).toBeFocused()
+      await expect(tab).toHaveAttribute("aria-selected", "true")
+    }
+    await details.press("Enter")
+    await expect(details).toHaveAttribute("aria-expanded", "true")
+    await expect(governance.locator(".maestro-session-popover")).toBeVisible()
+    expect(await auditAccessibility(page, [maestroWorkspace])).toEqual([])
     const results = await measureContrast(page, governanceWorkText)
-    await governance.getByRole("button", { name: "Close", exact: true }).focus()
+    await details.press("Enter")
+    await expect(details).toHaveAttribute("aria-expanded", "false")
+    await back.focus()
     results.push(
       ...(await measureContrast(page, [
-        ring("close button focus ring", `${dialog} [data-slot="dialog-close-button"]`),
+        ring("Back to chat focus ring", `${maestroWorkspace} .maestro-workspace-chat`),
       ])),
     )
-    await governance.getByText("Session details", { exact: true }).click()
-    await governance.getByRole("tab", { name: "Plans & context", exact: true }).click()
+    await governance.getByRole("tab", { name: "Plans & context", exact: true }).press("Enter")
     results.push(
       ...(await measureContrast(page, [
-        { name: "plan goal", selector: `${dialog} .maestro-plan-goal` },
-        { name: "plan sections", selector: `${dialog} .maestro-plan-section` },
+        ring("Maestro tab focus ring", `${maestroWorkspace} [role="tab"]`),
+        { name: "plan goal", selector: `${maestroWorkspace} .maestro-plan-goal` },
+        { name: "plan sections", selector: `${maestroWorkspace} .maestro-plan-section` },
       ])),
     )
-    await governance
+    const catalogEntry = governance
       .getByRole("navigation", { name: "Recorded events", exact: true })
       .getByRole("button", { name: /^Atlas catalog check/ })
-      .click()
+    await catalogEntry.press("Enter")
+    await expect(catalogEntry).toHaveAttribute("aria-pressed", "true")
+    results.push(
+      ...(await measureContrast(page, [
+        ring("record list focus ring", `${maestroWorkspace} .maestro-record-list button`),
+      ])),
+    )
     const catalog = governance.locator('[data-kind="catalog"]')
-    await catalog.getByText("Record details", { exact: true }).click()
-    expect(await auditAccessibility(page, [dialog])).toEqual([])
+    await catalog.getByText("Record details", { exact: true }).press("Enter")
+    expect(await auditAccessibility(page, [maestroWorkspace])).toEqual([])
     results.push(...(await measureContrast(page, governanceRecordText)))
     await governance
       .getByRole("navigation", { name: "Recorded events", exact: true })
       .getByRole("button", { name: /^Context record/ })
-      .click()
+      .press("Enter")
     await expect(governance.locator('[data-kind="context"]')).toHaveAttribute("data-state", "failed")
     results.push(
       ...(await measureContrast(page, [
-        { name: "failure reason", selector: `${dialog} .orchestra-governance-reason` },
-        { name: "failure state", selector: `${dialog} .orchestra-governance-state` },
+        { name: "failure reason", selector: `${maestroWorkspace} .orchestra-governance-reason` },
+        { name: "failure state", selector: `${maestroWorkspace} .orchestra-governance-state` },
       ])),
     )
     await governance.getByRole("tab", { name: "Reviews", exact: true }).press("Enter")
     await governance
       .getByRole("navigation", { name: "Recorded events", exact: true })
       .getByRole("button", { name: /^Validation record/ })
-      .click()
+      .press("Enter")
     // The source action precedes the reader disclosure in the visual and keyboard order.
     await governance.locator('[data-kind="validation"]').getByText("Record details", { exact: true }).focus()
     await page.keyboard.press("Shift+Tab")
     await expect(governance.getByRole("button", { name: "Show in chat Validation record", exact: true })).toBeFocused()
     results.push(
       ...(await measureContrast(page, [
-        ring(
-          "record action focus ring",
-          `${dialog} [data-kind="validation"] .orchestra-governance-side [data-component="button-v2"]`,
-        ),
+        ring("record action focus ring", `${maestroWorkspace} [data-kind="validation"] .maestro-record-source`),
       ])),
     )
-    await governance.getByRole("tab", { name: "Decision history", exact: true }).click()
-    await governance.locator('[data-kind="presentation"]').getByText("Record details", { exact: true }).click()
+    await governance.getByRole("tab", { name: "Decision history", exact: true }).press("Enter")
+    await governance.locator('[data-kind="presentation"]').getByText("Record details", { exact: true }).press("Enter")
     await expect(governance.locator('[data-kind="presentation"]').getByText("apr_1", { exact: true })).toBeVisible()
-    await expectTabOrder(page, [dialog], { trap: true })
-    await page.keyboard.press("Escape")
+    await expectTabOrder(page, [maestroWorkspace], { trap: false })
+    await back.press("Enter")
     await expect(governance).toHaveCount(0)
-    await expect(entry).toBeFocused()
+    await expect(page).toHaveURL(new RegExp(`/session/${sessionID}$`))
+    await expectSessionTitle(page, title)
+    await entry.focus()
     await page.keyboard.press("Enter")
-    await expect(governance).toBeVisible()
-    await governance.getByRole("button", { name: "Close", exact: true }).press("Enter")
+    await expect(work).toHaveAttribute("aria-selected", "true")
+    // The shell remains operable while reading Maestro; its Chat destination is a second keyboard exit.
+    const chat = page.locator(sidebar).getByRole("button", { name: "Chat", exact: true })
+    await chat.focus()
+    await expect(chat).toBeFocused()
+    await page.keyboard.press("Enter")
     await expect(governance).toHaveCount(0)
-    await expect(entry).toBeFocused()
+    await expect(page).toHaveURL(new RegExp(`/session/${sessionID}$`))
+    await expectSessionTitle(page, title)
     await report(results, `governance-${scheme}`)
   })
 }
 
-test("Arabic RTL: governance focus trap and return", async ({ page }) => {
+test("Arabic RTL: Maestro tabs follow reading direction and workspace navigation stays reachable", async ({ page }) => {
   await setupGovernance(page, {
     locale: "ar",
     agents: [build, maestro],
@@ -309,21 +337,42 @@ test("Arabic RTL: governance focus trap and return", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
   await expandAdvanced(page)
   const entry = page.locator(sidebar).getByRole("button", { name: "Maestro", exact: true })
-  const governance = page.getByRole("dialog", { name: "Maestro" })
+  const governance = page.getByRole("region", { name: "Maestro", exact: true })
   await entry.focus()
   await page.keyboard.press("Enter")
-  await governance.getByRole("tab", { name: "Decision history", exact: true }).click()
-  await governance.locator('[data-kind="presentation"]').getByText("Record details", { exact: true }).click()
+  await expect(page).toHaveURL(/(?:\?|&)view=maestro(?:&|$)/)
+  const work = governance.getByRole("tab", { name: "Work", exact: true })
+  await expect(work).toHaveAttribute("aria-selected", "true")
+  await work.focus()
+  await page.keyboard.press("ArrowLeft")
+  const plan = governance.getByRole("tab", { name: "Plans & context", exact: true })
+  await expect(plan).toBeFocused()
+  await expect(plan).toHaveAttribute("aria-selected", "true")
+  await page.keyboard.press("ArrowRight")
+  await expect(work).toBeFocused()
+  await expect(work).toHaveAttribute("aria-selected", "true")
+  await page.keyboard.press("End")
+  const history = governance.getByRole("tab", { name: "Decision history", exact: true })
+  await expect(history).toBeFocused()
+  await expect(history).toHaveAttribute("aria-selected", "true")
+  await governance.locator('[data-kind="presentation"]').getByText("Record details", { exact: true }).press("Enter")
   await expect(governance.locator('[data-kind="presentation"]').getByText("apr_1", { exact: true })).toBeVisible()
-  await expectTabOrder(page, [dialog], { trap: true })
-  await page.keyboard.press("Escape")
+  expect(await auditAccessibility(page, [maestroWorkspace])).toEqual([])
+  await expectTabOrder(page, [maestroWorkspace], { trap: false })
+  await governance.getByRole("button", { name: "Back to chat", exact: true }).press("Enter")
   await expect(governance).toHaveCount(0)
-  await expect(entry).toBeFocused()
+  await expect(page).toHaveURL(new RegExp(`/session/${sessionID}$`))
+  await expectSessionTitle(page, title)
+  await entry.focus()
   await page.keyboard.press("Enter")
-  // Existing Arabic dictionary copy for the shared close control.
-  await governance.getByRole("button", { name: "إغلاق", exact: true }).press("Enter")
+  await expect(work).toHaveAttribute("aria-selected", "true")
+  const chat = page.locator(sidebar).getByRole("button", { name: "Chat", exact: true })
+  await chat.focus()
+  await expect(chat).toBeFocused()
+  await page.keyboard.press("Enter")
   await expect(governance).toHaveCount(0)
-  await expect(entry).toBeFocused()
+  await expect(page).toHaveURL(new RegExp(`/session/${sessionID}$`))
+  await expectSessionTitle(page, title)
 })
 
 for (const scheme of ["dark", "light"] as const) {
@@ -677,25 +726,27 @@ const expandedText: ContrastTarget[] = [
 ]
 
 const governanceWorkText: ContrastTarget[] = [
-  { name: "dialog title", selector: `${dialog} [data-slot="dialog-title"]` },
-  { name: "dialog description", selector: `${dialog} [data-slot="dialog-description"]` },
-  { name: "fact term", selector: `${dialog} .orchestra-governance-facts dt` },
-  { name: "fact value", selector: `${dialog} .orchestra-governance-facts dd` },
-  { name: "work empty state", selector: `${dialog} .maestro-work-empty` },
-  { name: "note", selector: `${dialog} .orchestra-governance-note` },
-  { name: "view tabs", selector: `${dialog} [role="tab"]` },
+  { name: "workspace title", selector: `${maestroWorkspace} [data-slot="maestro-context"]` },
+  { name: "workspace label", selector: `${maestroWorkspace} .maestro-workspace-context > span` },
+  { name: "Back to chat label", selector: `${maestroWorkspace} .maestro-workspace-chat` },
+  { name: "session details label", selector: `${maestroWorkspace} .maestro-session-trigger` },
+  { name: "fact term", selector: `${maestroWorkspace} .orchestra-governance-facts dt` },
+  { name: "fact value", selector: `${maestroWorkspace} .orchestra-governance-facts dd` },
+  { name: "work empty state", selector: `${maestroWorkspace} .maestro-work-empty` },
+  { name: "note", selector: `${maestroWorkspace} .orchestra-governance-note` },
+  { name: "view tabs", selector: `${maestroWorkspace} [role="tab"]` },
 ]
 
 const governanceRecordText: ContrastTarget[] = [
-  { name: "record list heading", selector: `${dialog} .maestro-record-list h3` },
-  { name: "record list titles", selector: `${dialog} .maestro-record-list-title` },
-  { name: "record list metadata", selector: `${dialog} .maestro-record-list-meta` },
-  { name: "record kind", selector: `${dialog} .orchestra-governance-kind` },
-  { name: "record state", selector: `${dialog} .orchestra-governance-state` },
-  { name: "record id", selector: `${dialog} .orchestra-governance-details .orchestra-governance-facts code` },
-  { name: "record time", selector: `${dialog} .orchestra-governance-time` },
-  { name: "record action", selector: `${dialog} .orchestra-governance-side [data-component="button-v2"]` },
-  { name: "retained output", selector: `${dialog} .orchestra-governance-output summary` },
+  { name: "record list heading", selector: `${maestroWorkspace} .maestro-record-list h3` },
+  { name: "record list titles", selector: `${maestroWorkspace} .maestro-record-list-title` },
+  { name: "record list metadata", selector: `${maestroWorkspace} .maestro-record-list-meta` },
+  { name: "record kind", selector: `${maestroWorkspace} .orchestra-governance-kind` },
+  { name: "record state", selector: `${maestroWorkspace} .orchestra-governance-state` },
+  { name: "record id", selector: `${maestroWorkspace} .orchestra-governance-details .orchestra-governance-facts code` },
+  { name: "record time", selector: `${maestroWorkspace} .orchestra-governance-time` },
+  { name: "record action", selector: `${maestroWorkspace} .maestro-record-source` },
+  { name: "retained output", selector: `${maestroWorkspace} .orchestra-governance-output summary` },
 ]
 
 const evidenceText: ContrastTarget[] = [

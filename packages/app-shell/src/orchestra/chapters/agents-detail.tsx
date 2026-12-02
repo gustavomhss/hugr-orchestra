@@ -2,6 +2,7 @@ import { createEffect, createMemo, For, Match, onCleanup, onMount, Show, Switch 
 import { createStore } from "solid-js/store"
 import type { Agent } from "@/v2-wire"
 import type { AgentFileInfo, AgentFileInput } from "@/v2-types"
+import { getFilename } from "@orchestra/core/util/path"
 import { useLanguage } from "@/context/language"
 import { agentKey } from "@/context/agent-identity"
 import { avatarFromFile } from "../avatars"
@@ -187,14 +188,30 @@ export function AgentScreen(props: {
 
   return (
     <div class="agent-screen">
-      <button type="button" class="mx-link agent-back" onClick={props.onBack} disabled={state.saving}>
-        <AgentIcon name="back" />
-        {language.t("orchestra.agents.back")}
-      </button>
+      <div class="agent-compact-navigation">
+        <button type="button" class="mx-link agent-back" onClick={props.onBack} disabled={state.saving}>
+          <AgentIcon name="back" />
+          {language.t("orchestra.agents.back")}
+        </button>
+        <span class="agent-project" title={props.directory}>
+          <bdi>{getFilename(props.directory) || props.directory}</bdi>
+        </span>
+      </div>
       <header class="agent-hero">
         <AgentPortrait agent={props.agent} avatar={draft.avatar} class="agent-hero-avatar" working={props.working} />
         <div class="agent-hero-text">
-          <span class="agent-role">{language.t(`orchestra.agents.kind.${agentRole(props.agent)}`)}</span>
+          <div class="agent-identity-meta">
+            <span class="agent-role">{language.t(`orchestra.agents.kind.${agentRole(props.agent)}`)}</span>
+            <span class="agent-origin">
+              {language.t(
+                props.agent.native === true
+                  ? "orchestra.agents.native"
+                  : props.agent.native === false
+                    ? "orchestra.agents.configurable"
+                    : "orchestra.agents.sourceUnknown",
+              )}
+            </span>
+          </div>
           <h2>
             <bdi>{maestro ? language.t("orchestra.nav.maestro") : props.agent.name}</bdi>
           </h2>
