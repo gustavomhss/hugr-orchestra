@@ -84,8 +84,10 @@ export function GovernanceRecords(props: {
     <Show
       when={props.records.length > 0}
       fallback={
-        <div class="orchestra-governance-empty">
-          <Icon name="archive" size="large" />
+        <div class="mx-empty orchestra-governance-empty">
+          <span class="mx-mark">
+            <Icon name="archive" size="small" />
+          </span>
           <strong>{language.t("orchestra.governance.empty.title")}</strong>
           <p>{props.empty}</p>
         </div>
@@ -141,11 +143,17 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
           </h2>
           <div class="maestro-record-meta">
             <Show when={props.record.state !== "recorded" || !outcome()}>
-              <span class="orchestra-governance-state">{language.t(stateLabel(props.record))}</span>
+              <span class="mx-badge orchestra-governance-state" classList={{ bad: props.record.state === "failed" }}>
+                {language.t(stateLabel(props.record))}
+              </span>
             </Show>
             <Show when={outcome()}>
               {(label) => (
-                <span class="orchestra-governance-verdict" data-outcome={props.record.outcome}>
+                <span
+                  class="mx-badge orchestra-governance-verdict"
+                  classList={{ bad: props.record.outcome === "REJECT" }}
+                  data-outcome={props.record.outcome}
+                >
                   {label()}
                 </span>
               )}
@@ -156,7 +164,7 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
                 <button
                   type="button"
                   id={`${id}-show`}
-                  class="maestro-record-source"
+                  class="mx-link maestro-record-source"
                   aria-labelledby={`${id}-show ${id}-kind`}
                   onClick={() => props.onShow(turn())}
                 >

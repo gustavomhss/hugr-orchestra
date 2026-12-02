@@ -1,5 +1,10 @@
 @import "./maestro-record-reader.css";
 
+/* Reuse the session's reading material without adding another glass filter. */
+body[data-new-layout] [data-session-layout="maestro-workspace"] {
+  background: var(--orchestra-session-background, var(--v2-background-bg-base));
+}
+
 /* Maestro shares the Agents workspace: one conversation, one calm list and one reader. */
 .orchestra-governance-workspace {
   container: maestro-workspace / inline-size;
@@ -10,7 +15,8 @@
   min-block-size: 0;
   overflow: hidden;
   color: var(--mx-strong);
-  font: var(--orchestra-font-size-md) / 1.65 var(--mx-sans);
+  font-size: var(--orchestra-font-size-md);
+  line-height: 24px;
 }
 .maestro-workspace-inner {
   display: flex;
@@ -29,7 +35,7 @@
   flex: none;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
 }
 .orchestra-governance-identity {
   display: flex;
@@ -68,8 +74,9 @@
 .maestro-session-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 0 0 0 12px;
+  gap: 6px;
+  padding: 0;
+  padding-inline-start: 12px;
   border: 0;
   border-inline-start: 1px solid var(--mx-line);
   background: transparent;
@@ -77,38 +84,23 @@
   font: inherit;
   cursor: pointer;
 }
-[dir="rtl"] .maestro-session-trigger {
-  padding-inline: 12px 0;
-}
 .maestro-session-trigger:hover {
   color: var(--mx-strong);
 }
 .maestro-workspace-chat,
 .maestro-record-action {
-  display: inline-flex;
   flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-block-size: 36px;
-  padding: 7px 12px;
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-md);
-  background: var(--mx-soft);
-  color: var(--mx-strong);
-  font: 500 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
-  cursor: pointer;
+  min-inline-size: 0;
+  white-space: normal;
 }
-.maestro-workspace-chat {
-  border-color: transparent;
-  background: var(--mx-primary);
-  color: var(--mx-primary-text);
+.orchestra-governance-workspace .mx-btn:not(.primary) {
+  background: transparent;
 }
-.maestro-workspace-chat:hover {
-  filter: brightness(1.08);
+.orchestra-governance-workspace .mx-btn:not(.primary):hover {
+  background: var(--orchestra-surface-hover);
 }
-.maestro-record-action:hover {
-  background: var(--orchestra-overlay-hover);
+.orchestra-governance-workspace :is(.mx-btn, .mx-link, .maestro-session-trigger) [data-component="icon"] {
+  color: inherit;
 }
 .maestro-workspace-panel {
   display: flex;
@@ -125,15 +117,15 @@
 .orchestra-governance-tabs {
   display: flex;
   flex: none;
-  gap: 24px;
-  padding-inline: 24px;
+  gap: 20px;
+  padding-inline: 20px;
   border-block-end: 1px solid var(--mx-line);
 }
 .orchestra-governance-tabs > button {
   display: inline-flex;
   flex: none;
   align-items: center;
-  min-block-size: 46px;
+  min-block-size: 44px;
   padding: 10px 0;
   border: 0;
   border-block-end: 2px solid transparent;
@@ -183,14 +175,14 @@
 }
 .maestro-record-list h3 {
   margin: 0;
-  padding: 19px 20px 12px;
+  padding: 20px 20px 14px;
   color: var(--mx-dim);
-  font: 500 var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
+  font: 500 var(--orchestra-font-size-xs) / 18px var(--mx-sans);
 }
 .maestro-record-list ul {
   min-block-size: 0;
   margin: 0;
-  padding: 0 10px 16px;
+  padding: 0 10px 20px;
   overflow-y: auto;
   overscroll-behavior: contain;
   list-style: none;
@@ -231,7 +223,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
   min-inline-size: 0;
 }
 .maestro-record-list-title {
@@ -249,7 +241,7 @@
   align-items: center;
   gap: 4px 10px;
   color: var(--mx-dim);
-  font: var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
+  font: var(--orchestra-font-size-xs) / 18px var(--mx-sans);
 }
 .maestro-record-list-meta .orchestra-governance-time {
   font-size: var(--orchestra-font-size-2xs);
@@ -267,21 +259,19 @@
 }
 .maestro-record-chevron {
   display: none;
-  inline-size: 16px;
-  block-size: 16px;
   flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
   color: var(--mx-dim);
+}
+.maestro-record-chevron [data-component="icon"] {
+  color: inherit;
 }
 .orchestra-governance-scroll {
   min-inline-size: 0;
   min-block-size: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-gutter: stable;
-  padding: 28px 32px 36px;
+  scrollbar-width: thin;
+  padding: 20px;
 }
 .maestro-record-back {
   display: none;
@@ -291,7 +281,7 @@
   flex: none;
   align-items: center;
   gap: 12px;
-  padding: 12px 24px;
+  padding: 14px 20px;
   border-block-end: 1px solid var(--mx-line);
   color: var(--mx-dim);
   background: var(--mx-soft);
@@ -315,50 +305,30 @@
 .maestro-history-note {
   flex: none;
   margin: 0;
-  padding: 10px 24px;
+  padding: 10px 20px;
   border-block-end: 1px solid var(--mx-line);
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
 }
 .orchestra-governance-empty {
-  display: flex;
   flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
   min-block-size: 0;
-  padding: 32px;
-  color: var(--mx-dim);
   overflow-y: auto;
-}
-.orchestra-governance-empty > [data-component="icon"] {
-  color: var(--mx-blue);
-  margin-block-end: 4px;
-}
-.orchestra-governance-empty strong {
-  color: var(--mx-strong);
-  font-size: var(--orchestra-font-size-xl);
-  font-weight: 600;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 .orchestra-governance-empty p {
   max-inline-size: 48ch;
-  margin: 0;
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-md);
-  line-height: 1.75;
-}
-.orchestra-governance-empty [data-component="button-v2"] {
-  min-block-size: 36px;
-  margin-block-start: 4px;
+  margin-inline: auto;
 }
 .maestro-session-popover[data-component="popover-content"] {
   inline-size: 420px;
   max-inline-size: calc(100dvw - 32px);
   max-block-size: min(520px, calc(100dvh - 80px));
   overflow-y: auto;
-  border-color: var(--mx-line);
-  border-radius: var(--orchestra-radius-lg);
-  background: var(--mx-modal);
+  border-radius: var(--orchestra-radius-md);
   color: var(--mx-strong);
   font-family: var(--mx-sans);
 }
@@ -411,15 +381,10 @@
   }
   .maestro-record-list button {
     align-items: center;
-    min-block-size: 82px;
-    padding-inline: 12px;
+    min-block-size: 80px;
   }
   .maestro-record-chevron {
     display: block;
-  }
-  [dir="rtl"] .maestro-record-chevron,
-  [dir="rtl"] .maestro-record-back svg {
-    transform: rotate(180deg);
   }
   .maestro-record-browser[data-detail="true"] > .maestro-record-list,
   .maestro-record-browser[data-detail="false"] > .orchestra-governance-scroll {
@@ -427,28 +392,14 @@
   }
   .orchestra-governance-scroll {
     flex: 1;
-    padding: 16px 20px 28px;
   }
   .maestro-record-back {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-block-size: 36px;
+    min-block-size: 30px;
     padding: 0;
-    margin-block-end: 8px;
-    border: 0;
-    background: transparent;
-    color: var(--mx-blue);
-    font: 500 var(--orchestra-font-size-sm) var(--mx-sans);
-    cursor: pointer;
-  }
-  .maestro-record-back svg {
-    flex: none;
-    inline-size: 16px;
-    block-size: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
+    margin-block-end: 14px;
   }
   .orchestra-governance-record-main {
     gap: 20px;
@@ -460,7 +411,7 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
-    padding-inline: 12px;
+    padding-inline: 20px;
   }
   .orchestra-governance-tabs > button {
     justify-content: center;
@@ -492,9 +443,8 @@
 }
 @container maestro-workspace (max-width: 480px) {
   .maestro-workspace-chat {
-    inline-size: 38px;
-    min-block-size: 38px;
-    padding: 8px;
+    inline-size: 30px;
+    padding: 0;
   }
   .maestro-workspace-chat > span {
     display: none;

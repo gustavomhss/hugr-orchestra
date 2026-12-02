@@ -1,7 +1,6 @@
 import { useNavigate } from "@solidjs/router"
 import { Icon } from "@orchestra/ui/icon"
 import { Popover } from "@orchestra/ui/popover"
-import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
 import { createEffect, createMemo, createUniqueId, For, Match, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
@@ -113,7 +112,7 @@ export function OrchestraGovernanceWorkspace(props: {
 
   return (
     <section
-      class="orchestra-governance-workspace"
+      class="mx-page orchestra-governance-workspace"
       id={`${id}-workspace`}
       data-component="maestro-workspace"
       role="region"
@@ -188,7 +187,7 @@ export function OrchestraGovernanceWorkspace(props: {
           </div>
           <button
             type="button"
-            class="maestro-workspace-chat"
+            class="mx-btn primary maestro-workspace-chat"
             aria-label={language.t("orchestra.governance.workspace.chat")}
             title={language.t("orchestra.governance.workspace.chat")}
             onClick={props.dispose}
@@ -229,9 +228,9 @@ export function OrchestraGovernanceWorkspace(props: {
                   <strong>{language.t("orchestra.governance.waiting.title")}</strong>
                   <p>{language.t("orchestra.governance.waiting.body")}</p>
                 </div>
-                <ButtonV2 size="small" variant="neutral" onClick={props.dispose}>
+                <button type="button" class="mx-btn" onClick={props.dispose}>
                   <bdi>{language.t("orchestra.governance.waiting.action")}</bdi>
-                </ButtonV2>
+                </button>
               </div>
             </Show>
             <Show when={partial()}>
@@ -242,13 +241,13 @@ export function OrchestraGovernanceWorkspace(props: {
                     <p role="alert">{language.t("orchestra.governance.loadEarlier.failed")}</p>
                   </Show>
                 </div>
-                <ButtonV2 size="small" variant="ghost" disabled={loadingEarlier()} onClick={loadEarlier}>
+                <button type="button" class="mx-btn" disabled={loadingEarlier()} onClick={loadEarlier}>
                   <bdi>
                     {language.t(
                       loadingEarlier() ? "orchestra.governance.loadingEarlier" : "orchestra.governance.loadEarlier",
                     )}
                   </bdi>
-                </ButtonV2>
+                </button>
               </div>
             </Show>
             <For each={views}>
@@ -265,7 +264,7 @@ export function OrchestraGovernanceWorkspace(props: {
                     <Show
                       when={loaded()}
                       fallback={
-                        <div class="orchestra-governance-empty" role="status" aria-busy="true">
+                        <div class="mx-empty orchestra-governance-empty" role="status" aria-busy="true">
                           <p>{language.t("orchestra.governance.loading")}</p>
                         </div>
                       }

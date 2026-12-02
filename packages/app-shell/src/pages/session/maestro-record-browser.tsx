@@ -10,6 +10,7 @@ import {
   type JSX,
 } from "solid-js"
 import { createStore } from "solid-js/store"
+import { Icon } from "@orchestra/ui/icon"
 
 /** Keep one reader alive while the compact layout moves between its list and detail. */
 export function MaestroRecordBrowser<T extends { key: string }>(props: {
@@ -92,9 +93,9 @@ export function MaestroRecordBrowser<T extends { key: string }>(props: {
                       </span>
                       <span class="maestro-record-list-meta">{props.meta(record())}</span>
                     </span>
-                    <svg class="maestro-record-chevron" viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="m6 4 4 4-4 4" />
-                    </svg>
+                    <span class="maestro-record-chevron">
+                      <Icon name="chevron-right" size="small" />
+                    </span>
                   </button>
                 </li>
               )
@@ -110,10 +111,8 @@ export function MaestroRecordBrowser<T extends { key: string }>(props: {
         tabIndex={-1}
         ref={reader}
       >
-        <button type="button" class="maestro-record-back" onClick={back}>
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M13 8H3m4-4L3 8l4 4" />
-          </svg>
+        <button type="button" class="mx-link maestro-record-back" onClick={back}>
+          <Icon name="arrow-left" size="small" />
           {props.backLabel ?? props.label}
         </button>
         <Show when={selected()?.key} keyed>

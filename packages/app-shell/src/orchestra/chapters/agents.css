@@ -54,8 +54,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.orchestra-agents .mx-btn,
-.agents-dialog .mx-btn {
+.orchestra-agents .mx-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -67,9 +66,14 @@
   font-size: var(--orchestra-font-size-sm);
   font-weight: 500;
 }
-.orchestra-agents .mx-btn:not(.primary),
-.agents-dialog .mx-btn:not(.primary) {
+.orchestra-agents .mx-btn:not(.primary) {
   background: var(--agent-surface);
+}
+.agents-dialog .mx-btn:not(.primary, :hover) {
+  background: transparent;
+}
+.agents-dialog .mx-btn:not(.primary):hover {
+  background: var(--orchestra-surface-hover);
 }
 .orchestra-agents .mx-btn:disabled,
 .agents-dialog .mx-btn:disabled {
@@ -299,47 +303,6 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
 }
-@container agents-shell (max-width: 840px) {
-  .agents-workspace {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .agents-workspace:not([data-detail]) .agents-detail-pane,
-  .agents-workspace[data-detail] .agents-roster {
-    display: none;
-  }
-  .agents-roster {
-    border-inline-end: 0;
-  }
-  .agents-detail-pane {
-    padding: 22px;
-  }
-  .agent-screen .agent-back {
-    display: inline-flex;
-  }
-}
-@media (max-width: 640px) {
-  .orchestra-agents .agents-inner {
-    inline-size: calc(100% - 24px);
-    max-inline-size: calc(100% - 24px);
-    padding-block: 18px 12px;
-    gap: 14px;
-  }
-  .agents-heading h1 {
-    font-size: var(--orchestra-font-size-xl);
-  }
-  .agents-heading > div {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .agents-scope {
-    max-inline-size: 16ch;
-    padding-inline-start: 6px;
-  }
-  .agents-detail-pane {
-    padding: 18px 14px;
-  }
-}
-
 .agents-clear {
   align-self: flex-start;
 }
@@ -356,17 +319,31 @@
   }
 }
 
-/* These surfaces are opaque. Their secondary text need not use the stronger glass-background token. */
-html[data-color-scheme="light"] .orchestra-agents .agents-workspace {
-  --mx-dim: color-mix(in srgb, var(--mx-strong) 77%, var(--agent-canvas));
-  --agent-roster-surface: color-mix(in srgb, var(--agent-canvas) 97%, var(--mx-strong));
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--mx-strong) 8%, transparent);
-}
+/* Light uses the kit's own contrast and elevation tokens, just like the approved dark surface. */
 html[data-color-scheme="light"] .orchestra-agents .agents-roster {
-  background: var(--agent-roster-surface);
+  background: var(--mx-soft);
 }
-html[data-color-scheme="light"] .orchestra-agents .agent-profile-description {
-  color: var(--mx-strong);
+html[data-color-scheme="light"] .orchestra-agents :is(.agents-roster, .agents-detail-pane) {
+  mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
+}
+html[data-color-scheme="light"] .orchestra-agents .mx-btn {
+  gap: 7px;
+  min-block-size: 30px;
+  padding: 0 10px;
+  border-radius: var(--orchestra-radius-sm);
+  font-weight: 400;
+}
+html[data-color-scheme="light"] .orchestra-agents .agents-heading {
+  min-block-size: 36px;
+}
+html[data-color-scheme="light"] .orchestra-agents .mx-btn:not(.primary, :hover) {
+  background: transparent;
+}
+html[data-color-scheme="light"] .orchestra-agents .mx-btn:not(.primary):hover {
+  background: var(--orchestra-surface-hover);
+}
+html[data-color-scheme="light"] .agent-screen .mx-field :is(input, select, textarea) {
+  border-radius: var(--orchestra-radius-sm);
 }
 
 @container agents-shell (max-width: 840px) {
@@ -384,27 +361,45 @@ html[data-color-scheme="light"] .orchestra-agents .agent-profile-description {
     display: none;
   }
   .agents-workspace {
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agents-workspace:not([data-detail]) .agents-detail-pane,
+  .agents-workspace[data-detail] .agents-roster {
+    display: none;
+  }
+  .orchestra-agents .mx-btn {
+    gap: 7px;
+    min-block-size: 30px;
+    padding: 0 10px;
+    border-radius: var(--orchestra-radius-sm);
+    font-weight: 400;
+  }
+  .orchestra-agents .mx-btn:not(.primary, :hover) {
+    background: transparent;
+  }
+  .orchestra-agents .mx-btn:not(.primary):hover {
+    background: var(--orchestra-surface-hover);
   }
   .agents-roster {
-    --agent-roster-surface: transparent;
-    padding: 12px;
+    padding: 20px;
+    border-inline-end: 0;
   }
   .agents-roster-controls {
     gap: 10px;
-    padding-inline: 4px;
+    padding-inline: 0;
   }
   .agents-search {
-    block-size: 42px;
+    block-size: 34px;
+    gap: 10px;
   }
-  .agents-search input,
+  .agents-search input {
+    font-size: var(--orchestra-font-size-sm);
+  }
   .agent-row-title {
     font-size: var(--orchestra-font-size-lg);
   }
   .agents-filters button {
-    min-block-size: 34px;
+    min-block-size: 30px;
     padding-inline: 10px;
   }
   .agents-grid {
@@ -412,7 +407,7 @@ html[data-color-scheme="light"] .orchestra-agents .agent-profile-description {
     gap: 2px;
   }
   .agent-row {
-    padding: 13px 8px;
+    padding: 14px 10px;
   }
   .agent-row .agent-role {
     font-size: var(--orchestra-font-size-sm);
@@ -422,10 +417,17 @@ html[data-color-scheme="light"] .orchestra-agents .agent-profile-description {
     line-height: 1.5;
   }
   .agents-detail-pane {
-    padding: 4px 22px 22px;
+    padding: 0 20px 20px;
   }
-  html[data-color-scheme="light"] .orchestra-agents .agents-workspace {
-    box-shadow: none;
+  .agents-roster,
+  .agents-detail-pane {
+    mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
+  }
+  .agent-screen .agent-back {
+    display: inline-flex;
+  }
+  html[data-color-scheme="light"] .orchestra-agents .agents-roster {
+    background: transparent;
   }
 }
 
@@ -439,19 +441,26 @@ html[data-color-scheme="light"] .orchestra-agents .agent-profile-description {
     padding-block: 0;
     gap: 0;
   }
+  .agents-workspace {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
   .agents-heading {
-    padding: 16px 16px 12px;
+    padding: 20px 20px 14px;
   }
   .agents-heading h1 {
     font-size: var(--orchestra-font-size-2xl);
   }
-  .agents-heading > .mx-btn {
-    min-block-size: 42px;
+  .agents-heading > div {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .agents-scope {
+    max-inline-size: 16ch;
+    padding-inline-start: 6px;
   }
   .agents-roster {
     padding-block-start: 0;
-  }
-  .agents-detail-pane {
-    padding: 4px 20px 20px;
   }
 }

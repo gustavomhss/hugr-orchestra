@@ -1,5 +1,4 @@
 import { Icon } from "@orchestra/ui/icon"
-import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
 import { Show } from "solid-js"
 import { useLanguage } from "@/context/language"
 import { agentKey } from "@/context/agent-identity"
@@ -39,17 +38,19 @@ export function MaestroWork(props: {
     <Show
       when={props.tasks.length}
       fallback={
-        <div class="orchestra-governance-empty maestro-work-empty">
-          <Icon name="branch" size="large" />
+        <div class="mx-empty orchestra-governance-empty maestro-work-empty">
+          <span class="mx-mark">
+            <Icon name="branch" size="small" />
+          </span>
           <strong>{language.t("orchestra.governance.work.empty.title")}</strong>
           <p>
             {language.t(
               props.partial ? "orchestra.governance.work.empty.loaded" : "orchestra.governance.work.empty.body",
             )}
           </p>
-          <ButtonV2 size="small" variant="neutral" onClick={props.onChat}>
+          <button type="button" class="mx-btn" onClick={props.onChat}>
             {language.t("orchestra.governance.work.chat")}
-          </ButtonV2>
+          </button>
         </div>
       }
     >
@@ -109,7 +110,7 @@ function WorkResult(props: {
               {props.task.headline}
             </h2>
             <Show when={props.task.childId}>
-              <button type="button" class="maestro-record-action" onClick={() => props.onOpen(props.task)}>
+              <button type="button" class="mx-btn maestro-record-action" onClick={() => props.onOpen(props.task)}>
                 {language.t("orchestra.governance.work.openAgent")}
                 <Icon name="arrow-right" size="small" />
               </button>
@@ -127,11 +128,16 @@ function WorkResult(props: {
                   )}
               </bdi>
             </span>
-            <span class="orchestra-governance-state">{language.t(states[props.task.state])}</span>
+            <span
+              class="mx-badge orchestra-governance-state"
+              classList={{ good: props.task.state === "completed", bad: props.task.state === "error" }}
+            >
+              {language.t(states[props.task.state])}
+            </span>
             <RecordTime time={props.task.startTime} />
             <Show when={props.task.originUserMessageID}>
               {(turn) => (
-                <button type="button" class="maestro-record-source" onClick={() => props.onShow(turn())}>
+                <button type="button" class="mx-link maestro-record-source" onClick={() => props.onShow(turn())}>
                   {language.t("orchestra.governance.work.source")}
                   <Icon name="arrow-right" size="small" />
                 </button>

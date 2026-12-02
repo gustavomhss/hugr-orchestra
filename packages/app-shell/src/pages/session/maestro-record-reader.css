@@ -3,7 +3,7 @@
 .orchestra-governance-record-main {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
   min-inline-size: 0;
 }
 .maestro-record-heading {
@@ -33,14 +33,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
+  gap: 6px 14px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
 }
 .maestro-work-agent {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   margin: 0;
   min-inline-size: 0;
   color: var(--mx-dim);
@@ -72,14 +72,7 @@
 }
 .orchestra-governance-state,
 .orchestra-governance-verdict {
-  display: inline-flex;
-  align-items: center;
   max-inline-size: 100%;
-  padding: 2px 7px;
-  border-radius: var(--orchestra-radius-sm);
-  background: var(--mx-soft);
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-xs);
 }
 .orchestra-governance-record[data-state="needs-input"] .orchestra-governance-state,
 .orchestra-governance-record[data-state="hold"] .orchestra-governance-state,
@@ -87,6 +80,7 @@
 .orchestra-governance-verdict[data-outcome="FIX_FIRST"],
 .orchestra-governance-verdict[data-outcome="INVALID"] {
   color: var(--orchestra-warm);
+  border-color: transparent;
   background: color-mix(in srgb, var(--orchestra-warm) 9%, transparent);
 }
 .orchestra-governance-record[data-state="error"] .orchestra-governance-state,
@@ -103,14 +97,10 @@
 .maestro-record-source {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 0;
-  border: 0;
+  gap: 6px;
   margin-inline-start: auto;
-  background: transparent;
-  color: var(--mx-blue);
-  font: 500 var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
-  cursor: pointer;
+  font-size: var(--orchestra-font-size-xs);
+  text-align: start;
 }
 .maestro-record-source:hover {
   text-decoration: underline;
@@ -128,7 +118,7 @@
 .orchestra-governance-note {
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
-  line-height: 1.7;
+  line-height: 20px;
 }
 .orchestra-governance-reason {
   padding: 14px 16px;
@@ -147,7 +137,7 @@
   max-inline-size: 70ch;
 }
 .maestro-plan-section + .maestro-plan-section {
-  margin-block-start: 26px;
+  margin-block-start: 20px;
 }
 .maestro-plan-section h3 {
   margin: 0 0 10px;
@@ -161,13 +151,13 @@
   color: var(--mx-dim);
 }
 .maestro-plan-section li + li {
-  margin-block-start: 7px;
+  margin-block-start: 6px;
 }
 .maestro-work-result,
 .maestro-review-result,
 .maestro-work-pending {
   border-block-start: 1px solid var(--mx-line);
-  padding-block-start: 22px;
+  padding-block-start: 20px;
 }
 .maestro-work-result > h3,
 .maestro-review-result > h3 {
@@ -180,7 +170,7 @@
   color: var(--mx-strong);
   font-family: var(--mx-sans);
   font-size: var(--orchestra-font-size-md);
-  line-height: 1.75;
+  line-height: 24px;
   overflow-wrap: anywhere;
 }
 .maestro-response[data-component="markdown"] h1,
@@ -210,6 +200,16 @@
   overflow-wrap: normal;
   font-size: var(--orchestra-font-size-sm);
 }
+.maestro-response[data-component="markdown"] pre.shiki {
+  padding: 14px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+.maestro-response[data-component="markdown"] [data-slot="markdown-copy-button"] {
+  transition-duration: var(--orchestra-duration-fast);
+  transition-timing-function: var(--orchestra-ease-out);
+}
 .orchestra-governance-details {
   border-block-start: 1px solid var(--mx-line);
 }
@@ -218,7 +218,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-block: 13px;
+  padding-block: 14px;
   list-style: none;
   cursor: pointer;
   color: var(--mx-dim);
@@ -299,7 +299,7 @@
 .orchestra-governance-finding-head {
   display: flex;
   align-items: baseline;
-  gap: 9px;
+  gap: 10px;
 }
 .orchestra-governance-finding .maestro-finding-message {
   margin: 0;
@@ -311,7 +311,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-block-start: 7px;
+  margin-block-start: 6px;
   color: var(--mx-dim);
 }
 .orchestra-governance-severity {
@@ -342,8 +342,8 @@
     display: grid;
     grid-area: 1 / 1;
     grid-template-columns: 96px minmax(0, 1fr);
-    grid-template-rows: minmax(36px, auto);
-    gap: 8px;
+    grid-template-rows: minmax(30px, auto);
+    gap: 14px;
     align-items: start;
   }
   .maestro-work-record .orchestra-governance-record-main,
@@ -363,7 +363,7 @@
   }
   .maestro-work-record .maestro-record-meta {
     grid-area: 3 / 1 / auto / -1;
-    gap: 6px 8px;
+    gap: 6px 14px;
   }
   .maestro-work-record .orchestra-governance-record-main > :not(header) {
     grid-column: 1 / -1;
@@ -371,10 +371,10 @@
   .maestro-work-result,
   .maestro-review-result,
   .maestro-work-pending {
-    padding-block-start: 12px;
+    padding-block-start: 14px;
   }
   .maestro-work-result > h3,
   .maestro-review-result > h3 {
-    margin-block-end: 8px;
+    margin-block-end: 14px;
   }
 }

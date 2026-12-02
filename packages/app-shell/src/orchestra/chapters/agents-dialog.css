@@ -16,7 +16,8 @@
   margin: 0;
 }
 .agents-dialog::backdrop {
-  background: var(--mx-backdrop);
+  background: var(--orchestra-scrim);
+  -webkit-backdrop-filter: var(--orchestra-scrim-filter);
   backdrop-filter: var(--orchestra-scrim-filter);
 }
 .agents-fieldset {
@@ -122,13 +123,15 @@
   }
 }
 
-.agents-dialog {
+.mx-dialog.agents-dialog {
   padding: 0;
-  border: 1px solid var(--mx-rim);
+  border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-xl);
-  background: var(--agent-canvas);
+  background: var(--orchestra-float-background);
   color: var(--mx-strong);
-  box-shadow: var(--mx-shadow);
+  box-shadow: var(--mx-highlight), var(--mx-shadow);
+  -webkit-backdrop-filter: var(--orchestra-float-filter);
+  backdrop-filter: var(--orchestra-float-filter);
 }
 .agents-dialog .mx-dialog-head {
   display: grid;
@@ -136,7 +139,7 @@
   row-gap: 0;
   align-items: flex-start;
   flex: none;
-  padding: 24px 26px 20px;
+  padding: 22px 24px 18px;
   border-block-end: 1px solid var(--mx-line);
 }
 .agents-dialog .mx-dialog-head > div {
@@ -144,7 +147,7 @@
   overflow-wrap: anywhere;
 }
 .agents-dialog .mx-dialog-head h2 {
-  margin: 5px 0 0;
+  margin: 6px 0 0;
   font-size: var(--orchestra-font-size-2xl);
   letter-spacing: -0.025em;
 }
@@ -157,26 +160,30 @@
   overflow-wrap: anywhere;
 }
 .agents-dialog-kicker {
-  color: var(--mx-blue);
-  font: 500 var(--orchestra-font-size-2xs) var(--mx-sans);
+  color: var(--mx-dim);
+  font: 500 var(--orchestra-font-size-xs) var(--mx-sans);
 }
 .agents-dialog .mx-dialog-head > .mx-link.agents-close {
   display: grid;
   place-items: center;
-  inline-size: 32px;
-  block-size: 32px;
-  margin: 0;
-  border: 1px solid var(--mx-line);
-  border-radius: var(--orchestra-radius-md);
-  background: var(--agent-surface);
+  inline-size: 28px;
+  block-size: 28px;
+  margin-block: -6px 0;
+  margin-inline: 0 -6px;
+  border: 0;
+  border-radius: var(--orchestra-radius-sm);
+  background: transparent;
+}
+.agents-dialog .mx-dialog-head > .mx-link.agents-close:hover {
+  background: var(--mx-soft);
 }
 .agents-dialog .mx-dialog-body {
-  padding: 24px 26px;
+  padding: 22px 24px;
 }
 .agents-dialog .agents-fieldset {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 .agents-dialog .mx-field,
 .agents-dialog .mx-fields {
@@ -188,15 +195,15 @@
 }
 .agents-dialog .mx-field :is(input, select, textarea),
 .agents-dialog .mx-row select {
-  border-radius: var(--orchestra-radius-md);
-  background: var(--agent-surface);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-raised);
 }
 .agents-dialog .mx-field input,
 .agents-dialog .mx-field select {
-  min-block-size: 40px;
+  min-block-size: 35px;
 }
 .agents-dialog .mx-field textarea {
-  min-block-size: 108px;
+  min-block-size: 120px;
   line-height: 1.6;
 }
 .agents-dialog .mx-section {
@@ -214,7 +221,7 @@
   overflow: hidden;
 }
 .agents-dialog .mx-row {
-  padding: 10px 14px;
+  padding: 12px 15px;
 }
 .agents-dialog .mx-row strong {
   font-size: var(--orchestra-font-size-xs);
@@ -223,12 +230,9 @@
 .agents-dialog .mx-dialog-foot {
   flex: none;
   flex-wrap: wrap;
-  padding: 16px 26px;
+  padding: 14px 24px;
   border-block-start: 1px solid var(--mx-line);
-  background: var(--agent-surface);
-}
-.agents-dialog .mx-dialog-foot .mx-btn.primary {
-  min-inline-size: 110px;
+  background: var(--mx-soft);
 }
 .agents-dialog .mx-btn {
   max-inline-size: 100%;
@@ -294,7 +298,7 @@
   .agents-dialog .mx-dialog-head,
   .agents-dialog .mx-dialog-body,
   .agents-dialog .mx-dialog-foot {
-    padding-inline: 18px;
+    padding-inline: 20px;
   }
 }
 /* A compact dialog scrolls as one surface: a wrapped title cannot consume the form's usable height. */
@@ -313,6 +317,8 @@
     z-index: 1;
     flex-direction: column;
     align-items: stretch;
+    /* The form scrolls behind the sticky actions at this width; the existing content fill keeps them legible. */
+    background: var(--mx-modal);
   }
   .agents-dialog .mx-dialog-foot .mx-btn,
   .agents-dialog .mx-dialog-foot .mx-btn.primary {

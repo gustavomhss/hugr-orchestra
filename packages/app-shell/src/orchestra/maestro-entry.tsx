@@ -3,7 +3,6 @@ import { For, Show } from "solid-js"
 import type { CommandPaletteEntry } from "@/components/command-palette"
 import { useLanguage } from "@/context/language"
 import { getRelativeTime } from "@/utils/time"
-import { avatarUrl } from "./avatars"
 import "./maestro-entry.css"
 
 /** Conversation discovery uses the existing server search; opening an item only changes the view. */
@@ -22,19 +21,15 @@ export default function MaestroEntry(props: {
 }) {
   const language = useLanguage()
   return (
-    <section class="maestro-entry" aria-label={language.t("orchestra.governance.title")}>
-      <div class="maestro-entry-inner">
-        <header class="maestro-entry-heading">
-          <div class="maestro-entry-identity">
-            <img class="maestro-entry-portrait" src={avatarUrl("lib:seat-maestro")} alt="" />
-            <div>
-              <div class="maestro-entry-titleline">
-                <h1>{language.t("orchestra.governance.title")}</h1>
-                <span class="maestro-entry-scope" title={props.scope} dir="auto">
-                  {props.scope}
-                </span>
-              </div>
+    <section class="mx-page maestro-entry" aria-label={language.t("orchestra.governance.title")}>
+      <div class="mx-inner maestro-entry-inner">
+        <header class="mx-heading maestro-entry-heading">
+          <div class="maestro-entry-title">
+            <div class="mx-eyebrow" dir="auto">
+              {props.scope}
             </div>
+            <h1>{language.t("orchestra.governance.title")}</h1>
+            <p>{language.t("orchestra.governance.entry.description")}</p>
           </div>
           <div class="maestro-entry-heading-actions">
             <button type="button" class="mx-btn" classList={{ primary: !props.onDraft }} onClick={props.onChat}>
@@ -52,15 +47,10 @@ export default function MaestroEntry(props: {
           </div>
         </header>
 
-        <div class="maestro-entry-workspace">
+        <div class="mx-card maestro-entry-workspace">
           <div class="maestro-entry-intro">
-            <div>
-              <h2>{language.t("orchestra.governance.entry.choose")}</h2>
-              <p>{language.t("orchestra.governance.entry.description")}</p>
-            </div>
-          </div>
-          <div class="maestro-entry-searchbar">
-            <label class="maestro-entry-search">
+            <h2>{language.t("orchestra.governance.entry.choose")}</h2>
+            <label class="mx-search maestro-entry-search">
               <Icon name="magnifying-glass" size="small" />
               <input
                 type="search"
@@ -75,8 +65,10 @@ export default function MaestroEntry(props: {
             <Show
               when={!props.failed}
               fallback={
-                <div class="maestro-entry-empty" role="alert">
-                  <Icon name="warning" size="large" />
+                <div class="mx-empty maestro-entry-empty" role="alert">
+                  <span class="mx-mark">
+                    <Icon name="warning" size="small" />
+                  </span>
                   <strong>{language.t("orchestra.governance.entry.choose.failed")}</strong>
                   <button type="button" class="mx-btn" onClick={props.onRetry}>
                     {language.t("orchestra.governance.entry.retry")}
@@ -87,8 +79,10 @@ export default function MaestroEntry(props: {
               <Show
                 when={props.entries.length}
                 fallback={
-                  <div class="maestro-entry-empty" role="status">
-                    <Icon name="bubble-5" size="large" />
+                  <div class="mx-empty maestro-entry-empty" role="status">
+                    <span class="mx-mark">
+                      <Icon name="bubble-5" size="small" />
+                    </span>
                     <strong>{language.t(props.loading ? "common.loading" : "palette.empty")}</strong>
                   </div>
                 }
@@ -121,7 +115,7 @@ export default function MaestroEntry(props: {
               </Show>
             </Show>
           </div>
-          <footer class="maestro-entry-footer">
+          <footer class="mx-card-foot maestro-entry-footer">
             <span>
               <Icon name="settings-gear" size="small" />
               {language.t("orchestra.governance.entry.settings")}
