@@ -15,7 +15,12 @@ export function AgentSkillsPanel(props: {
 }) {
   const language = useLanguage()
   const id = createUniqueId()
-  const [state, setState] = createStore({ search: "", expanded: [] as string[], closedMatches: [] as string[] })
+  const [state, setState] = createStore({
+    search: "",
+    expanded: [] as string[],
+    openedMatches: [] as string[],
+    closedMatches: [] as string[],
+  })
   const skills = createMemo(() => agentSkills(props.agent, props.detail))
   const query = createMemo(() => state.search.trim().toLocaleLowerCase())
   const search = createMemo(() => matchingSkills(skills(), query()))
@@ -23,11 +28,15 @@ export function AgentSkillsPanel(props: {
   let input: HTMLInputElement | undefined
 
   const clearSearch = () => {
-    setState({ search: "", closedMatches: [] })
+    setState({ search: "", openedMatches: [], closedMatches: [] })
     input?.focus()
   }
   const expand = (name: string, open: boolean) => {
     if (query()) {
+      setState("openedMatches", (current) => {
+        if (open) return current.includes(name) ? current : [...current, name]
+        return current.filter((entry) => entry !== name)
+      })
       setState("closedMatches", (current) => {
         if (open) return current.filter((entry) => entry !== name)
         return current.includes(name) ? current : [...current, name]
@@ -57,7 +66,7 @@ export function AgentSkillsPanel(props: {
               value={state.search}
               aria-label={language.t("orchestra.agents.skillsBrowser.search")}
               placeholder={language.t("orchestra.agents.skillsBrowser.search")}
-              onInput={(event) => setState({ search: event.currentTarget.value, closedMatches: [] })}
+              onInput={(event) => setState({ search: event.currentTarget.value, openedMatches: [], closedMatches: [] })}
             />
           </label>
           <Show
@@ -101,9 +110,6 @@ export function AgentSkillsPanel(props: {
       <Show when={skills().length && !visible().length}>
         <div class="mx-empty agent-skill-notice">
           <p>{language.t("orchestra.agents.noCapabilities")}</p>
-          <button type="button" class="mx-btn" onClick={clearSearch}>
-            {language.t("orchestra.agents.skillsBrowser.clearSearch")}
-          </button>
         </div>
       </Show>
 
@@ -134,6 +140,7 @@ export function AgentSkillsPanel(props: {
                       query={query()}
                       search={search()}
                       expanded={state.expanded}
+                      openedMatches={state.openedMatches}
                       closedMatches={state.closedMatches}
                       onExpand={expand}
                       topLevel
@@ -158,6 +165,7 @@ function SkillNode(props: {
   query: string
   search: ReturnType<typeof matchingSkills>
   expanded: readonly string[]
+  openedMatches: readonly string[]
   closedMatches: readonly string[]
   onExpand: (name: string, open: boolean) => void
   topLevel?: boolean
@@ -167,7 +175,8 @@ function SkillNode(props: {
   const matched = createMemo(() => !!props.query && props.search.matches.has(props.skill.name))
   const visible = createMemo(() => !props.query || props.ancestorMatches || props.search.branches.has(props.skill.name))
   const open = createMemo(() => props.query
-    ? props.search.branches.has(props.skill.name) && !props.closedMatches.includes(props.skill.name)
+    ? (props.search.branches.has(props.skill.name) || props.openedMatches.includes(props.skill.name)) &&
+      !props.closedMatches.includes(props.skill.name)
     : props.expanded.includes(props.skill.name))
 
   return (
@@ -223,7 +232,7 @@ function SkillNode(props: {
               </dl>
             )}
           </Show>
-          <Show when={props.skill.children.length}>
+          <Show when={open() && props.skill.children.length}>
             <ul class="agent-skill-children">
               <For each={props.skill.children}>
                 {(skill) => (
@@ -232,6 +241,7 @@ function SkillNode(props: {
                     query={props.query}
                     search={props.search}
                     expanded={props.expanded}
+                    openedMatches={props.openedMatches}
                     closedMatches={props.closedMatches}
                     onExpand={props.onExpand}
                     ancestorMatches={props.ancestorMatches || matched()}
