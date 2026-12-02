@@ -557,9 +557,8 @@ jobs:
               if (memberProof?.error) console.error("Packaged Monitor live tree proof failed", memberProof.error)
               assert.ok(monitorReadyMs <= 5000, `Monitor click to live data exceeded 5 seconds (${monitorReadyMs} ms)`)
               assert.ok(authenticatedMs >= 0, "The owned server must record authenticated readiness")
-              const meetsStartupTarget = sidebarReadyMs <= 5000 && authenticatedMs <= 5000
-              const startupResult = `Cold launch exceeded 5 seconds (interactive Desktop ${sidebarReadyMs} ms, authenticated sidecar ${authenticatedMs} ms)`
-              if (!meetsStartupTarget) console.warn(startupResult)
+              assert.ok(sidebarReadyMs <= 5000 && authenticatedMs <= 5000,
+                `Cold launch exceeded 5 seconds (interactive Desktop ${sidebarReadyMs} ms, authenticated sidecar ${authenticatedMs} ms)`)
               if (memberProof?.error) throw memberProof.error
             } finally {
               socket.close()
