@@ -52,7 +52,7 @@ for (const scheme of ["light", "dark"] as const) {
         },
         { scheme, stage },
       )
-      await page.route("**/startup-branding", async (route) => {
+      await page.route(/\/startup-branding(?:\?.*)?$/, async (route) => {
         await route.fulfill({
           contentType: "text/html",
           body: (await readFile(resolve(renderer, "../index.html"), "utf8")).replace(
