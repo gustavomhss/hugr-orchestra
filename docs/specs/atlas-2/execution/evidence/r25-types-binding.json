@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "round": "R25",
+  "lane": "types",
+  "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "sourceTree": "cc9c2bf8ed38edacf4d97b11efaf14de73880742",
+  "snapshot": "6ae0dfe770a580f7b959e5e918db2d2b7efbc9c6",
+  "snapshotTree": "b3da1ace4c5ad2e4cdc119b1c567ebb2898849d5",
+  "snapshotParents": [
+    "b84ca98c57d067a46a89848dec4fe7c3953a6091"
+  ],
+  "snapshotFiles": [
+    {
+      "sha": "fc4c722d6e61349b664da6091b734092e67c40f0",
+      "filename": ".ci-run.json",
+      "status": "added",
+      "additions": 10,
+      "deletions": 0,
+      "changes": 10,
+      "blob_url": "https://github.com/gustavomhss/hugr-orchestra/blob/6ae0dfe770a580f7b959e5e918db2d2b7efbc9c6/.ci-run.json",
+      "raw_url": "https://github.com/gustavomhss/hugr-orchestra/raw/6ae0dfe770a580f7b959e5e918db2d2b7efbc9c6/.ci-run.json",
+      "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/.ci-run.json?ref=6ae0dfe770a580f7b959e5e918db2d2b7efbc9c6",
+      "patch": "@@ -0,0 +1,10 @@\n+{\n+  \"package\": \"app\",\n+  \"directory\": \"packages/app-shell\",\n+  \"packageSelector\": \"packages/app\",\n+  \"runner\": \"bun\",\n+  \"args\": [\n+    \"./test-browser/lean-types.test.ts\"\n+  ],\n+  \"env\": {}\n+}\n\\ No newline at end of file"
+    }
+  ],
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "args": [
+      "./test-browser/lean-types.test.ts"
+    ],
+    "env": {}
+  },
+  "run": {
+    "id": 46802249780,
+    "name": "test-ci",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46802249780",
+    "headSha": "6ae0dfe770a580f7b959e5e918db2d2b7efbc9c6",
+    "headBranch": "ci-run-linux-atlasr25types-mx5ka56f",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "attempt": 1,
+    "createdAt": "2026-12-02T03:23:46Z",
+    "updatedAt": "2026-12-02T03:23:50Z"
+  },
+  "status": "PASS_SOURCE_BOUND"
+}

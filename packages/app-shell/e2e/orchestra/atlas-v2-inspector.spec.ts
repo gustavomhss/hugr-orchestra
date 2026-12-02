@@ -4,8 +4,9 @@ import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
 import { readyView } from "../performance/atlas/atlas-measurement"
 import { ATLAS_CORPUS_ANCHOR, ATLAS_CORPUS_SCOPE, createAtlasCorpus } from "./atlas-v2-corpus.fixture"
 
+// Exercise the desktop fallback in a shorter window with unchanged corpus and card detail.
 test.use({
-  viewport: { width: 1440, height: 900 },
+  viewport: { width: 1440, height: 800 },
   deviceScaleFactor: 1,
   locale: "pt-BR",
   colorScheme: "light",
@@ -121,7 +122,7 @@ test("Atlas keeps a long object inspector readable beside a scrolling desktop ma
     const scrolled = await capture("scrolled-body")
 
     // Cross the existing responsive investigation-bar breakpoint while retaining this reading.
-    await page.setViewportSize({ width: 1024, height: 900 })
+    await page.setViewportSize({ width: 1024, height: 800 })
     await expect(explorer).toHaveAttribute("data-contained", "false")
     await expect.poll(async () => (await readInspector(page)).bar.height).toBeGreaterThan(scrolled.bar.height)
     await capture("responsive-1024")

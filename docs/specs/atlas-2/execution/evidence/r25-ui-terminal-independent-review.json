@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "status": "TERMINAL_REVIEW_COMPLETE_UI_LANE_FAILED",
+  "reviewer": "atlas_r18_review",
+  "createdAtUtc": "2026-12-02T03:36:07.085808+00:00",
+  "binding": {
+    "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+    "sourceTree": "cc9c2bf8ed38edacf4d97b11efaf14de73880742",
+    "snapshot": "a0b08f6019522885f5acfc2fd31749c1ad0fac69",
+    "snapshotTree": "4f388344d59058755ead246a2fab8ba7ec04da16",
+    "directParentVerified": true,
+    "onlySnapshotDelta": [
+      ".ci-run.json"
+    ],
+    "runId": 46802266411,
+    "jobId": 143191400404,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46802266411",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-inspector.spec.ts",
+        "e2e/orchestra/atlas-measurement.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "requestGitBlob": "f0891d7f4c13a18b2954602723c15f8e34aac3da",
+    "requestAndRuntimeMetadataMatch": true,
+    "workers": 1,
+    "repeatEach": 1,
+    "retries": 0,
+    "bundle": "production",
+    "methods": [
+      "Local Git commit/tree/diff and source blobs.",
+      "Read-only GitHub fetch_commit/compare_commits/fetch_file corroborate direct parent, single request delta and exact request bytes."
+    ]
+  },
+  "aggregate": {
+    "pass": 1,
+    "fail": 1,
+    "skipped": 0,
+    "flaky": 0,
+    "runtimeStats": {
+      "startTime": "2026-12-02T03:25:19.487Z",
+      "duration": 60418.451,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "globalErrors": [],
+    "cases": [
+      {
+        "file": "orchestra/atlas-measurement.spec.ts",
+        "status": "passed",
+        "durationMs": 1845,
+        "retry": 0
+      },
+      {
+        "file": "orchestra/atlas-v2-inspector.spec.ts",
+        "status": "failed",
+        "durationMs": 22848,
+        "retry": 0
+      }
+    ]
+  },
+  "helper": {
+    "status": "PASS_INSTRUMENTATION_ONLY",
+    "qualification": "INSTRUMENTATION_REGRESSION_ONLY_NOT_PERFORMANCE",
+    "provenance": {
+      "kind": "synthetic-ui-fixture",
+      "productionStore": false,
+      "nativeEvidence": false,
+      "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+      "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+      "snapshotDigest": "5f019405db7ab8099670ecf3a84d6584312f889d1c1173eaf45cfbebc439d743"
+    },
+    "samples": [
+      {
+        "operation": "indexedFirstUsefulMap",
+        "expected": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "selection": null
+        },
+        "beforeNowMs": 1058.2999999999884,
+        "afterNowMs": 1237.3999999999942,
+        "timeOrigin": 1796181954986.8,
+        "input": null,
+        "domReadyObservationMs": 1058.2999999999884,
+        "usefulBitmapReceiptMs": 1237.3999999999942,
+        "clockAndBinding": "PASS",
+        "bitmap": {
+          "path": "r25-ui-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/indexedFirstUsefulMap-000.png",
+          "bytes": 282937,
+          "sha256": "789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00"
+        }
+      },
+      {
+        "operation": "localSelection",
+        "expected": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+        },
+        "beforeNowMs": 1509.1000000000058,
+        "afterNowMs": 1660.2999999999884,
+        "timeOrigin": 1796181954986.8,
+        "input": {
+          "timeOrigin": 1796181954986.8,
+          "eventTimeStamp": 1312.1000000000058,
+          "handlerObservedAt": 1313.7000000000116,
+          "isTrusted": true
+        },
+        "domReadyObservationMs": 197,
+        "usefulBitmapReceiptMs": 348.19999999998254,
+        "clockAndBinding": "PASS",
+        "bitmap": {
+          "path": "r25-ui-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/localSelection-000.png",
+          "bytes": 310614,
+          "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6"
+        }
+      }
+    ],
+    "unexpectedRequests": [],
+    "pageErrors": [],
+    "visualReview": {
+      "status": "PASS_USEFUL_SYNTHETIC_UI_FRAMES",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "framesViewed": 2,
+      "observations": [
+        "Initial frame: atlas scope map, expected cards and explicit partial-coverage notice are legible; no inspector.",
+        "Selected frame: atlas-route.ts has a blue selected border; matching inspector title, purpose reading, close and footer actions are legible. The lower atlas.tsx card is partially clipped with an explicit below-item indicator."
+      ],
+      "rawBitmapReviewField": "PENDING preserved in original receipt; this review records the separate visual conclusion."
+    },
+    "cleanup": "The case passed after finally completed CDP detach, page.close and fixture.dispose. No separate cleanup-flag receipt exists for this helper.",
+    "rawReceipt": {
+      "path": "r25-ui-review/atlas-measurement-binding.json",
+      "bytes": 19665,
+      "sha256": "6a66e2d808bb7056d6dc4b37b62169373f2b72873ab924d65ae7078cb77db6e9"
+    },
+    "limits": [
+      "Synthetic fixture: productionStore=false and nativeEvidence=false.",
+      "Two observations qualify helper binding/clock/PNG capture only; they do not establish p95, budget acceptance or the focal long fallback scenario."
+    ]
+  },
+  "focal": {
+    "status": "FAIL_PRECONDITION_CONTAINED_TRUE",
+    "failure": {
+      "line": 70,
+      "expected": "false",
+      "received": "true",
+      "assertionTimeoutMs": 10000,
+      "trueResolutions": 14,
+      "interpretation": "The source-tree corpus naturally rendered contained=true. The focal test stopped before its intended fallback/scrolling steps and remains FAIL."
+    },
+    "outcome": {
+      "completed": false,
+      "primaryFailed": true,
+      "cleanupJoined": true
+    },
+    "plannedCaptures": 4,
+    "capturesProduced": 0,
+    "explicitCaptureFilesPresent": 0,
+    "cleanupErrors": [],
+    "pageErrors": [],
+    "profile": "atlas-ui-source-tree",
+    "sourceFileAudit": {
+      "count": 137,
+      "sourceGitTreeBlobBytesAndSha256Matches": 137,
+      "indexInputMatches": 137,
+      "sourceWorkingTreeChanges": []
+    },
+    "corpus": {
+      "revision": "c2c1829de191c3736a3bdcc30099e02819c4e822",
+      "tree": "89abfcf89a534144cbad5be096f7fdb4c427368e",
+      "projectId": "948b55140d59e1a5cff107166ed83923011dd7e9",
+      "productionStore": false,
+      "declaredTestAuthority": {
+        "actor": "atlas-ci@example.invalid",
+        "owner": "atlas-integration-reviewer",
+        "tier": "T2",
+        "productionAuthority": false
+      },
+      "productionCompilerConfiguration": false,
+      "indexResult": {
+        "state": "ok",
+        "ran": true,
+        "tool": "scip-typescript",
+        "exitCode": 0,
+        "documents": 137,
+        "message": null
+      }
+    },
+    "manifest": {
+      "id": "22448d7688de931629ec39fec9d8416653fc0fd7f9cae8dcb4fe1325043fef01",
+      "code": {
+        "revision": "c2c1829de191c3736a3bdcc30099e02819c4e822",
+        "tree": "89abfcf89a534144cbad5be096f7fdb4c427368e",
+        "trackedDigest": "77ba5dadbd0199d5f05a2b8baeac2c3cedd08d519d5f8651399d6981ebfc982e",
+        "mode": "git-index",
+        "enumeration": "complete",
+        "workingTreeConsumed": false
+      },
+      "indexState": "available",
+      "indexSourceRevision": null,
+      "consistency": {
+        "state": "mixed",
+        "sources": [
+          "code",
+          "index",
+          "knowledge",
+          "ownership",
+          "memory",
+          "policy"
+        ],
+        "limitations": [
+          "independent-domain-reads-not-a-single-revision-proof",
+          "code-index-source-revision-unavailable",
+          "own-snapshot-missing",
+          "missing:.atlas/staging.json",
+          "missing:OWN-SNAPSHOT.json"
+        ]
+      },
+      "matchesActualHttpSnapshotExactly": true
+    },
+    "selectedObject": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+    "selectedNodeIndexed": true,
+    "catalog": {
+      "nodes": 163,
+      "edges": 1021,
+      "dependsOnEdgesTouchingSelectedObject": 20
+    },
+    "nativeHttpRequests": [
+      {
+        "method": "GET",
+        "path": "/api/atlas/snapshot",
+        "scope": null,
+        "status": 200,
+        "responseSha256": "a656dfa37d7e75f78187323d7eafe5df76e1cf0a707c4e758fbfa8df6dfd33b3"
+      },
+      {
+        "method": "GET",
+        "path": "/api/atlas/review",
+        "scope": null,
+        "status": 200,
+        "responseSha256": "cd706db0b4e835fb1f15b36c091a071527e36154a9ff2fb2219e5f7f418550b2"
+      },
+      {
+        "method": "GET",
+        "path": "/api/atlas/genesis/knowledge",
+        "scope": null,
+        "status": 501,
+        "responseSha256": "af0a0db1b29e5ceadf80d227ca7d5b1aabdeedc1ed040afb9cdc696657f727d6"
+      }
+    ],
+    "snapshotAndReviewResponseHashesMatchTrace": true,
+    "rawReceipt": {
+      "path": "r25-ui-review/atlas-v2-inspector-reading.json",
+      "bytes": 104144,
+      "sha256": "cdd69aa01ccf6cfcd0c0dd0d48baf5d2c2353a71fb79ec9970fa82052c339dbc"
+    },
+    "trace": {
+      "path": "r25-ui-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/trace.zip",
+      "bytes": 1613934,
+      "sha256": "54d7b71e728c6f577441d7cf894b335680c2bd8b59f819ae4a7532dac0a4f2a1"
+    },
+    "limits": [
+      "No live owner store",
+      "Only the copied source corpus is indexed; dependency coverage remains partial and source revision unattested",
+      "No publication verification",
+      "No agent delivery",
+      "Host HttpApi/auth/session integration and optional Genesis service are outside this bridge",
+      "Successful readyView is inferred from reaching the subsequent failed assertion; no four-capture layout proof was produced.",
+      "cleanupJoined=true records awaited disposal without reported errors; no independent post-disposal filesystem observation is included.",
+      "Trace/video/error context are failure evidence, not replacements for the four planned captures."
+    ]
+  },
+  "integrity": {
+    "artifactId": 15566863200,
+    "archive": {
+      "path": "atlas-r25-ui.zip",
+      "bytes": 6351202,
+      "sha256": "dce01bc01708a2fed98a3b86d6bae47f2582843c2edce41e4ff1af203259123e"
+    },
+    "filesVerified": 34,
+    "allInventoryBytesAndSha256Matched": true,
+    "inventory": {
+      "path": "r25-ui-artifact-inventory.json",
+      "bytes": 7721,
+      "sha256": "0194f944bf781ad391bb402eb934097046f21ac3ebf7d8844588fc5523a7fc83"
+    },
+    "runtime": {
+      "path": "r25-ui-artifacts/test-ci-evidence/playwright-runtime.json",
+      "bytes": 180173,
+      "sha256": "ea2e2444700fa17cf1257e2c749f3b78903e7530a42d12337cea53e135c80dab"
+    },
+    "log": {
+      "path": "r25-ui-job.log",
+      "bytes": 105209,
+      "sha256": "d98982abaa78e01d78a8cd324e140c6f479fe043a783c0babad50d17e5e639aa"
+    },
+    "decodedAttachments": "Original base64-decoded bytes preserved in r25-ui-review; artifact inputs unchanged."
+  },
+  "limits": [
+    "The UI lane remains FAILED: one passing helper and one failing focal case.",
+    "No local product/test/build/typecheck, repository edit, CI dispatch, retry, cancellation or protocol change.",
+    "No whole-checkout performance, C05, human UX, RES05, BASE or merge qualification. An isolated fixture projection is not C05 evidence for the real store."
+  ]
+}

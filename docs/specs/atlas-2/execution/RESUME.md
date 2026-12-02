@@ -1,10 +1,30 @@
 # Atlas 2.0 — retomada da sessão pudim2
 
-## Checkpoint atual — R25: leitura do painel e trabalho do mapa
+## Checkpoint atual — R25.1: reprodução focal do fallback
+
+O produto R25 `b84ca98c57d067a46a89848dec4fe7c3953a6091` passou pelos
+três programas completos de tipos e por 17 testes de projeção/modelo.
+O helper de medição passou, com dois PNGs sintéticos revisados.
+A regressão do inspector falhou na precondição: o corpus menor coube no modo
+contido a 1440×900, antes das quatro capturas focais. A falha e o cleanup
+permanecem no [recibo terminal](evidence/r25-ui-terminal-independent-review.json).
+
+Este seguimento conserva todos os bytes de produto e muda somente duas
+alturas de janela de 900 para 800 no spec focal, com comentário explicativo.
+As larguras 1440 e 1024, corpus, objeto e assertions permanecem iguais.
+O fallback deve ocorrer naturalmente e a leitura completa ainda precisa
+passar no Actions. [Plano e alcance](evidence/r25b-inspector-scenario-correction.json).
+O programa completo de tipos E2E e o spec afetado serão executados novamente.
+
+O benchmark normal mantém 1440×900 e o pedido exato de 306 observações;
+ainda não foi disparado para a nova fonte. Campanha **IN_PROGRESS / NOT_GRANTED**,
+C05 **NOT_VERIFIABLE**, humanos **0/5**, sem merge/deploy.
+
+## Checkpoint anterior — R25: leitura do painel e trabalho do mapa
 
 R25 corrige a altura e o posicionamento do inspector no desktop, o acúmulo de
-relações e os recálculos espaciais em mudanças de seleção. A fonte é o commit
-que contém este checkpoint, descendente documental de
+relações e os recálculos espaciais em mudanças de seleção. A fonte publicada desse checkpoint é
+`b84ca98c57d067a46a89848dec4fe7c3953a6091`, descendente documental de
 `d1b686ed2ab24633b2165310212c0c8fdbc3f2c0`; os arquivos e hashes estão no
 [plano R25](evidence/r25-ui-candidate.json). A qualificação no Actions/Linux
 está **pendente** nesta publicação. Nenhum ganho de tempo foi ainda medido.
