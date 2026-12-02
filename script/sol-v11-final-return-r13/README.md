@@ -27,7 +27,8 @@ The adapter requires actual retained Actions evidence for these packages:
 | Crosslink key | Source/test role |
 | --- | --- |
 | materializer | Retained private-file materializer, 29 tests |
-| nativeRecovery | Native review recovery adapter, 30 tests |
+| nativeRecovery | Historical original native recovery package a0bb, 30 tests; its failed inspection is retained separately |
+| nativeRecoveryAdapter | Separately qualified readonly-view adapter supplied to the CLI; its own manifest, operator and actual test count are required |
 | credentials | COLD credential/custody adapter, 28 tests |
 | historicalRestorationR1 | Historical restoration source, 31 tests |
 | restoration | Current R2 restoration source, 42 tests |
@@ -54,12 +55,12 @@ The original crosslinks stay intact except for the current transport fields and 
 - transport.historicalR11 preserves the four exact original r11 map, bootstrap, binding and helper sources.
 - transport.historicalFailedR13 preserves the two exact failed first-r13 readbacks.
 - v11.preparationState, ownerPreparation and firstDispatch retain their existing meanings. The owner preparation contains thirteen exact sourceFilesB64 values and the exact ownerScopeB64, all private.
-- r13.recovery links the exact request, original review input, preparation and actual recovery observation. The observation must contain one new recovery admission, the original interrupted call failure, the reissued same review input and the actual plan APPROVE used by the later presentation.
+- r13.recovery links the exact request, original review input, preparation, actual recovery observation, historicalInspectionFailure and historicalMapsView. The observation must contain one new recovery admission, the original interrupted call failure, the reissued same review input and the actual plan APPROVE used by the later presentation.
 - r13.heldObservation is the actual first-HOLD observation. It binds twelve unchanged native records, including the real IndexPinned event and original first Task outcome, to the eventual completion observation.
 - r13.tailProvenance is a separate sidecar binding the exact first-dispatch, H3, completion observation and completion-record bytes to the actual tail source and r13 executor.
 - r13.sourceQualifications carries the nine packages listed above.
 
-For each qualification retain the manifest, source-roster report, actual run response, actual jobs response, numeric selected jobID and raw tests.log. Preserve each package's native artifact schema: materializer/native recovery use outcomes; COLD uses its result object; restoration uses its source summary; the historical final validator uses outcomes and results; current handoff/tail/final adapters use runMetadata and results. The numeric job identity comes from the actual jobs response. GITHUB_JOB is a job key and is never relabeled as that numeric ID.
+For each qualification retain the manifest, source-roster report, actual run response, actual jobs response, numeric selected jobID and raw tests.log. Preserve each package's native artifact schema: materializer/historical native recovery use outcomes; COLD uses its result object; restoration uses its source summary; the historical final validator uses outcomes and results; current native-recovery/handoff/tail/final adapters use runMetadata and results. The numeric job identity comes from the actual jobs response. GITHUB_JOB is a job key and is never relabeled as that numeric ID.
 
 Current adapter metadata uses workflow as the workflow file path, with workflowName optional and separate. Its result object uses schema sol-r13-unittest-results, expectedTests, discoveredTests and testsRun equal to the actual manifest count, successful true, and empty failures/errors/skipped/expectedFailures/unexpectedSuccesses arrays.
 
@@ -95,6 +96,7 @@ Use the source directory acquired from its successful actual Linux qualification
       --restoration-readback-sha256 ACTUAL_RESTORATION_SHA256 \
       --cold-gate-sha256 ACTUAL_COLD_GATE_SHA256 \
       --restoration-helper-sha256 5a9735da4d7bb74108d8cdb070a6a1739e8050929a6523b07bbbbed1df47fff2 \
+      --native-recovery-adapter-package-sha256 ACTUAL_NATIVE_RECOVERY_ADAPTER_MANIFEST_SHA256 \
       --handoff-package-sha256 ACTUAL_HANDOFF_MANIFEST_SHA256 \
       --tail-package-sha256 ACTUAL_TAIL_MANIFEST_SHA256 \
       --previous-return-sha256 741dcb79a39ca616bc3f6e53d8aa84244ab7d2a6a35736e1a5e33d069ef87f59 \
@@ -114,6 +116,50 @@ The unchanged packer SHA256 is ee5710ed864b39ed4c33d42836a612f0643b736dc4b3e8024
 
 ## Test boundary
 
-The 34 synthetic tests exercise the full composed chain and deliberate failures at real boundaries: source/executor attribution; R1/R2 separation; missing or substituted recipient; noncircular map hashes; complete checkpoint identity; COLD noncredential and unrelated-credential drift; the confined offline reader; one-input review recovery; original failure preservation; owner source bytes/scope; H3 IndexPinned and first Task outcome; tail projection and source sidecar; actual Linux qualification metadata/count; C/merge/blob parity; landed Atlas; independent audit projection; stage-specific proof references; packer identity; and verified-buffer source loading.
+The 43 synthetic tests exercise the full composed chain and deliberate failures at real boundaries: source/executor attribution; R1/R2 separation; missing or substituted recipient; noncircular map hashes; complete checkpoint identity; COLD noncredential and unrelated-credential drift; the confined offline reader; one-input review recovery; original failure preservation; owner source bytes/scope; H3 IndexPinned and first Task outcome; tail projection and source sidecar; actual Linux qualification metadata/count; C/merge/blob parity; landed Atlas; independent audit projection; stage-specific proof references; packer identity; and verified-buffer source loading.
 
 Fixtures carry public synthetic labels and data. Their PASS, approvals, grants, audits and credentials are never native evidence. Tests execute only in the root-published GitHub Actions Linux workflow. No local or Mac test result qualifies this package.
+
+## Final-validator revision R3: readonly-view evidence
+
+The qualified R2 final validator remains frozen at manifest
+448fb0b3860a8b7884554e1e9d1f6a696bdb1f9cdcac7327a1bdfa88cf9b50e6,
+source f88882cc4e018e0e28ab7ec6bf58665df83ad643, Actions run 46955927745,
+job 143730087793, attempt 1, 34 passing tests. Its artifact is
+15646791178, 7318 bytes, SHA256
+07683a355a0e2e185a0c24e19d9c84eac48decefb81ff0500e5a4a988034a0e5.
+R3 adds evidence checks; that earlier result does not qualify these new bytes.
+
+The original a0bb package remains a historical source qualification with its own
+30-test result. Its inspection on the restored host stopped before any native
+POST: the original maps correctly retained their materialized 0600 mode, while
+the historical reader requires 0400. The exact failed-inspection report,
+4528cd7179019ab1dfbd1e7f5b1eee752878da20447ecce2e05192a3910d51e0,
+is required under recovery.historicalInspectionFailure. A successful later
+adapter cannot relabel this failure, change its request, or claim an admission
+occurred in that inspection.
+
+The new nativeRecoveryAdapter qualification is independent. Supply its actual
+manifest digest, retain its actual Linux job/attempt/source report and tests,
+and preserve the contract 1926983315adc13ab57f560c82601070de4b440d935a2a3d2c2d43b0e19983f3
+and remote 8a449a9897716133670d0704a84b078e50b6f5a381d4e28ddae6aa60d51a8035
+unchanged. The final guard checks its exact helper digest from that qualified
+manifest and its single-anchor source composition.
+
+recovery.historicalMapsView refers to the raw readonly-view receipt, not a
+reformatted copy. Both original maps retain their byte lengths, SHA256 and 0600
+mode in operator/native-v11-historical. Separate physical 0400 copies live in
+operator/native-v11-historical-readonly-r13. The retained receipt must carry the
+actual executor, original transport pins, metadata, unchanged-originals result,
+and the new adapter manifest. The native observation must embed that exact
+receipt with its raw hash, raw byte length and canonical readback path.
+No self-referential hash is accepted.
+
+The nine additional synthetic methods cover distinct qualifications, unchanged
+contract/remote modules, exact failed-inspection preservation, absence of input
+at that failure, original modes and map bytes, separate physical copies,
+observation-to-receipt linkage, and the single-anchor adapter composition.
+All 43 methods must execute without skips in the actual Linux qualification.
+No tests or native operations were performed while authoring this source.
+
+The current Handoff package must preserve the separately qualified native adapter metadata in owner preparation, first dispatch and H3 provenance. Its executed first-dispatch and H3 reports must retain the same exact readonly-view wrapper; data-only owner preparation cannot claim an executed view. The historical dependency dictionaries remain unchanged.

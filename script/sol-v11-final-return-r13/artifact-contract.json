@@ -43,11 +43,14 @@
     "request",
     "reviewInput",
     "preparation",
-    "observation"
+    "observation",
+    "historicalInspectionFailure",
+    "historicalMapsView"
   ],
   "sourceQualificationSlots": [
     "materializer",
     "nativeRecovery",
+    "nativeRecoveryAdapter",
     "credentials",
     "historicalRestorationR1",
     "restoration",
@@ -91,6 +94,10 @@
     "finalValidator": [
       "runMetadata",
       "results"
+    ],
+    "nativeRecoveryAdapter": [
+      "runMetadata",
+      "results"
     ]
   },
   "additionalStageReferences": {
@@ -100,7 +107,9 @@
       "transport.coldGate"
     ],
     "native_plan_review": [
-      "r13.recovery.observation"
+      "r13.recovery.observation",
+      "r13.recovery.historicalInspectionFailure",
+      "r13.recovery.historicalMapsView"
     ],
     "native_presentation": [
       "v11.ownerPreparation"
@@ -138,7 +147,10 @@
     "historicalRuntimeDeltaRetained": true,
     "actualExecutionHostSuppliedExplicitly": true,
     "historicalEvidenceRelabeled": false,
-    "freshC6Claimed": false
+    "freshC6Claimed": false,
+    "historicalNativeRecoveryQualificationRetained": true,
+    "originalMapBytesAndModesPreserved": true,
+    "separatelyQualifiedReadonlyViewRequired": true
   },
   "nativeEvidenceCreated": false
 }

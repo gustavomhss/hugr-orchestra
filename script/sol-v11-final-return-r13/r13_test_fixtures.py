@@ -28,6 +28,7 @@ def event(identity, seq, kind, data, aggregate=None):
 class Fixture:
     def __init__(self, root, package):
         self.root, self.package = root, package
+        self.N = package.native_adapter
         self.S, self.V, self.Q, self.T, self.A = (package.support, package.support.base,
             package.qualifications, package.transport, package.authority)
         V, S = self.V, self.S
@@ -163,12 +164,17 @@ class Fixture:
         for name, policy in self.policies.items():
             members = [{"path": path, "bytes": 1, "sha256": digest} for path, digest in policy["modules"].items()]
             policy["manifest"] = self.source_report(name, policy, raw({"files": members}))
-        self.operators = {"handoff": self.V.sha(b"SYNTHETIC HANDOFF SOURCE"), "tail": self.V.sha(b"SYNTHETIC TAIL SOURCE"),
+        self.operators = {"nativeRecoveryAdapter": self.V.sha(b"SYNTHETIC NATIVE ADAPTER SOURCE"),
+                          "handoff": self.V.sha(b"SYNTHETIC HANDOFF SOURCE"), "tail": self.V.sha(b"SYNTHETIC TAIL SOURCE"),
                           "finalValidator": self.V.sha(self.package.sourceBuffers[M.ENTRY])}
         self.dynamic = {}
         for name, config in M.DYNAMIC_PACKAGES.items():
             modules = {config["entry"]: self.operators[name]}
-            if name == "handoff":
+            if name == "nativeRecoveryAdapter":
+                modules.update({"native_recovery_contract_r13.py": self.N.CONTRACT_SHA,
+                                "native_recovery_remote_r13.py": self.N.REMOTE_SHA,
+                                self.N.VIEW_HELPER: self.V.sha(b"SYNTHETIC READONLY VIEW HELPER")})
+            elif name == "handoff":
                 modules.update(self.A.HANDOFF_DEPENDENCIES)
             elif name == "tail":
                 modules.update({"qualified/task_continuation_v11.py": self.V.CONTINUATION_SOURCE_SHA,
@@ -311,7 +317,13 @@ class Fixture:
             "historicalEvidenceRelabeled": False}
         if package == "handoff":
             value.update(qualifiedDependencies=copy.deepcopy(self.A.HANDOFF_DEPENDENCIES),
-                         qualifiedManifests=copy.deepcopy(self.A.HANDOFF_MANIFESTS))
+                         qualifiedManifests=copy.deepcopy(self.A.HANDOFF_MANIFESTS),
+                         nativeRecoveryAdapter={
+                             "sourceManifestSHA256": self.dynamic["nativeRecoveryAdapter"],
+                             "historicalSourceManifestSHA256": self.N.HISTORICAL_NATIVE_MANIFEST_SHA,
+                             "entrypoint": "native_recovery_r13.py", "contractSHA256": self.N.CONTRACT_SHA,
+                             "remoteSHA256": self.N.REMOTE_SHA,
+                             "viewHelperSHA256": self.V.sha(b"SYNTHETIC READONLY VIEW HELPER"), "testCount": 3})
         if executed:
             value["operationSourceSHA256"] = self.V.sha(("SYNTHETIC OPERATION " + package).encode())
         return value
@@ -375,7 +387,7 @@ class Fixture:
         prepared = {"schema": "sol-native-review-recovery-preparation-r13", "executionHost": copy.deepcopy(self.host),
             "v11SourceHost": self.A.V11_HOST, "runtimeDeltaSourceHost": self.A.DELTA_HOST, "historicalEvidenceRelabeled": False,
             "requestSHA256": f.hash("recovery-request"), "transportPins": pins,
-            "nativeManifestSHA256": self.T.NATIVE_MANIFEST_SHA, "credentialManifestSHA256": self.T.COLD_MANIFEST_SHA,
+            "nativeManifestSHA256": self.dynamic["nativeRecoveryAdapter"], "credentialManifestSHA256": self.T.COLD_MANIFEST_SHA,
             "nativeInputSubmitted": False}
         f.add("recovery-preparation", prepared)
         admitted = event("synthetic-recovery-input", 7575, "session.next.prompt.admitted.1",
@@ -388,7 +400,7 @@ class Fixture:
         chain = {"schema": "sol-native-review-recovery-r13", "executionHost": copy.deepcopy(self.host),
             "v11SourceHost": self.A.V11_HOST, "runtimeDeltaSourceHost": self.A.DELTA_HOST, "historicalEvidenceRelabeled": False,
             "transportPins": pins, "credentialGateSHA256": self.pins["coldGateSHA256"],
-            "nativeSourceManifestSHA256": self.T.NATIVE_MANIFEST_SHA, "qualifiedV11ManifestSHA256": c.QUALIFIED_MANIFEST_SHA,
+            "nativeSourceManifestSHA256": self.dynamic["nativeRecoveryAdapter"], "qualifiedV11ManifestSHA256": c.QUALIFIED_MANIFEST_SHA,
             "sourceCheckpointID": c.CHECKPOINT, "sourceDatabaseInventorySHA256": self.inventory_sha,
             "preservedPrefixes": [{"sessionID": row["id"], "sourceHead": row["head"], "rawEventsSHA256": row["rawEventsSHA256"]}
                                   for row in f.values["r13-binding"]["boundary"]["sessions"]],
@@ -398,9 +410,57 @@ class Fixture:
             "originalCall": {"originalCallOutcomes": [original_failed], "reviewReceipts": [receipt]}}
         observed = {**self.host4, "active": {}, "leadID": c.LEAD, "leadObserved": True, "parentHead": receipt["seq"] + 1,
                     "events": [admitted, original_failed, called, receipt], "r13Recovery": chain}
+        N = self.N
+        view = {"schema": "sol-native-historical-readonly-view-r13", "executionHost": copy.deepcopy(self.host),
+            "transportPins": copy.deepcopy(pins), "nativeSourceManifestSHA256": self.dynamic["nativeRecoveryAdapter"],
+            "historicalSourceManifestSHA256": N.HISTORICAL_NATIVE_MANIFEST_SHA,
+            "originalDirectory": N.ORIGINAL_DIRECTORY, "viewDirectory": N.VIEW_DIRECTORY,
+            "originalsUnchanged": True, "nativeInputSubmitted": False, "files": []}
+        actual_maps = []
+        for index, (name, oracle) in enumerate(N.MAPS.items()):
+            common = dict(oracle, mode=0o600, uid=1001, gid=1001, nlink=1, device=1,
+                          inode=100 + index, mtimeNS=1000000000, ctimeNS=1000000000)
+            source = dict(common, path=N.ORIGINAL_DIRECTORY + "/" + name)
+            copied = dict(common, path=N.VIEW_DIRECTORY + "/" + name, mode=0o400, inode=200 + index)
+            view["files"].append({"name": name, "source": source, "view": copied})
+            actual_maps.append(dict(oracle, relativePath="operator/native-v11-historical/" + name,
+                                    mode=0o600, nlink=1, uid=1001))
+        f.add("recovery-readonly-view", view)
+        observed["r13HistoricalReadonlyView"] = {
+            "receipt": view, "readbackSHA256": f.hash("recovery-readonly-view"),
+            "readbackBytes": len(raw(view)), "readbackPath": N.VIEW_DIRECTORY + "/readback.json"}
+        observed["r13NativeRecoveryAdapter"] = {
+            "schema": "sol-native-review-recovery-adapter-r13-r2",
+            "sourceManifestSHA256": self.dynamic["nativeRecoveryAdapter"],
+            "historicalSourceManifestSHA256": N.HISTORICAL_NATIVE_MANIFEST_SHA,
+            "contractSHA256": N.CONTRACT_SHA, "remoteSHA256": N.REMOTE_SHA,
+            "viewHelperSHA256": V.sha(b"SYNTHETIC READONLY VIEW HELPER"),
+            "compositionBeforeSHA256": V.sha(b"SYNTHETIC ORIGINAL COMPOSITION"),
+            "compositionAfterSHA256": V.sha(b"SYNTHETIC VIEW COMPOSITION"), "sourceAnchorCount": 1}
+        prepared["r13NativeRecoveryAdapter"] = copy.deepcopy(observed["r13NativeRecoveryAdapter"])
+        f.add("recovery-preparation", prepared)
+        failed = {"schema": "sol-native-review-recovery-inspection-failure-r13",
+            "executionHost": copy.deepcopy(self.host), "phase": "inspect",
+            "sourceManifestSHA256": N.HISTORICAL_NATIVE_MANIFEST_SHA, "sourceContractSHA256": N.CONTRACT_SHA,
+            "failureCode": "historical-map-reader-mode-mismatch", "expectedReaderMode": 0o400,
+            "retainedActualMode": 0o600, "actualMaps": actual_maps, "diagnosticReadbackSHA256": N.DIAGNOSTIC_SHA,
+            "readOnlyInspectionFailedBeforeNativeExecute": True, "recoveryAttemptMarkerPresent": False,
+            "nativeInputSubmitted": False, "qualifiedHistoricalSourceRemainsPreserved": True,
+            "sourceArtifacts": [{"path": "recovery-request.json", "bytes": len(raw(request)),
+                                 "sha256": f.hash("recovery-request")}]}
+        f.add("recovery-failed-inspection", failed)
+        self.native_failure_sha = f.hash("recovery-failed-inspection")
         f.add("recovery-observation", observed)
+        for identity in ("dispatch", "held-r13"):
+            value = copy.deepcopy(f.values[identity])
+            value["r13HistoricalReadonlyView"] = copy.deepcopy(observed["r13HistoricalReadonlyView"])
+            f.add(identity, value)
+            if identity == "dispatch":
+                f.dispatch = value
         f.links["r13"]["recovery"] = {"request": "recovery-request", "reviewInput": "recovery-input",
-                                     "preparation": "recovery-preparation", "observation": "recovery-observation"}
+            "preparation": "recovery-preparation", "observation": "recovery-observation",
+            "historicalInspectionFailure": "recovery-failed-inspection",
+            "historicalMapsView": "recovery-readonly-view"}
 
     def tail(self):
         f = self.f
@@ -422,6 +482,7 @@ class Fixture:
             stack.enter_context(mock.patch.object(self.T, "HISTORICAL_PINS", self.historical))
             stack.enter_context(mock.patch.object(self.T, "FAILED_R13_PINS", self.failed_pins))
             stack.enter_context(mock.patch.object(self.Q, "STATIC_PACKAGES", self.policies))
+            stack.enter_context(mock.patch.object(self.N, "INSPECTION_FAILURE_SHA", self.native_failure_sha))
             stack.enter_context(mock.patch.multiple(S.restoration, INVENTORY_SHA=self.inventory_sha, FACTS_SHA=self.facts_sha))
             stack.enter_context(mock.patch.object(S.transport, "SOURCE_INVENTORY_SHA256", self.inventory_sha))
             stack.enter_context(mock.patch.multiple(S.recovery, STATE_SHA=f.hash("state"), CARD_SHA=f.card_hash,

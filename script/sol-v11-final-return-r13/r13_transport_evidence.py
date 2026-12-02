@@ -152,8 +152,10 @@ def check(support, frozen, index, links, evidence, host, expected):
             "freshC6Claimed": False, "nativeVerdictCreated": False}
 
 
-def recovery(support, links, evidence, host, pins, owner):
+def recovery(support, links, evidence, host, pins, owner, native_manifest_sha):
     """Connect the actual one-input review recovery to the later native plan APPROVE."""
+    support.base.need(support.base.digest(native_manifest_sha) and native_manifest_sha != NATIVE_MANIFEST_SHA,
+                      "A separately qualified current native adapter is required")
     V, c = support.base, support.recovery
     refs = links["r13"]["recovery"]
     request_raw = evidence.raw[evidence.require(refs["request"])]
@@ -169,7 +171,7 @@ def recovery(support, links, evidence, host, pins, owner):
            and prepared.get("historicalEvidenceRelabeled") is False
            and prepared.get("requestSHA256") == V.sha(request_raw)
            and prepared.get("transportPins") == expected
-           and prepared.get("nativeManifestSHA256") == NATIVE_MANIFEST_SHA
+           and prepared.get("nativeManifestSHA256") == native_manifest_sha
            and prepared.get("credentialManifestSHA256") == COLD_MANIFEST_SHA
            and prepared.get("nativeInputSubmitted") is False,
            "Original recovery preparation differs")
@@ -183,7 +185,7 @@ def recovery(support, links, evidence, host, pins, owner):
            and chain.get("runtimeDeltaSourceHost") == DELTA_HOST
            and chain.get("historicalEvidenceRelabeled") is False
            and chain.get("transportPins") == expected and chain.get("credentialGateSHA256") == pins["coldGateSHA256"]
-           and chain.get("nativeSourceManifestSHA256") == NATIVE_MANIFEST_SHA
+           and chain.get("nativeSourceManifestSHA256") == native_manifest_sha
            and chain.get("qualifiedV11ManifestSHA256") == c.QUALIFIED_MANIFEST_SHA
            and chain.get("sourceCheckpointID") == c.CHECKPOINT
            and chain.get("sourceDatabaseInventorySHA256") == c.INVENTORY_SHA,

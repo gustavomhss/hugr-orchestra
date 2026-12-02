@@ -34,7 +34,7 @@ class ReturnR13Tests(unittest.TestCase):
         refs = self.f.links["r13"]["sourceQualifications"][name]
         if name in M.DYNAMIC_PACKAGES:
             value, _ = M.dynamic_policy(self.V, self.package.qualifications, refs, self.f.evidence(),
-                                        name, self.x.dynamic[name], self.package.authority)
+                                        name, self.x.dynamic[name], self.package.authority, self.package.native_adapter)
             return value
         return self.x.policies[name]
 
@@ -53,7 +53,13 @@ class ReturnR13Tests(unittest.TestCase):
         with self.x.oracles():
             return self.package.transport.recovery(
                 self.package.support, self.f.links, self.f.evidence(),
-                self.x.host, self.x.pins, self.f.values["owner"])
+                self.x.host, self.x.pins, self.f.values["owner"], self.x.dynamic["nativeRecoveryAdapter"])
+
+    def native_adapter(self):
+        with self.x.oracles():
+            return self.package.native_adapter.check(
+                self.package.support, self.f.links, self.f.evidence(), self.x.host, self.x.pins,
+                self.policy("nativeRecoveryAdapter"), self.x.operators["nativeRecoveryAdapter"])
 
     def tail(self):
         with self.x.oracles():
@@ -403,6 +409,129 @@ class ReturnR13Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Adapter member changed"):
             M.load_package(self.package.sourceManifestSHA256, directory)
         self.assertFalse(marker.exists())
+
+
+    def test_native_adapter_qualification_remains_distinct_from_original_thirty_tests(self):
+        result = self.x.validate()["sourceQualifications"]["r13ActualPackages"]
+        self.assertEqual(result["nativeRecovery"]["testsRun"], 30)
+        self.assertNotEqual(result["nativeRecovery"]["sourceManifestSHA256"],
+                            result["nativeRecoveryAdapter"]["sourceManifestSHA256"])
+        refs = self.f.links["r13"]["sourceQualifications"]
+        refs["nativeRecoveryAdapter"] = refs["nativeRecovery"]
+        with self.assertRaisesRegex(self.V.InvalidReturn, "package digest differs"):
+            self.qualification("nativeRecoveryAdapter")
+
+    def test_native_adapter_cannot_replace_the_frozen_contract_or_remote(self):
+        ref = self.f.links["r13"]["sourceQualifications"]["nativeRecoveryAdapter"]["manifest"]
+        original = self.f.values[ref]
+        old_sha = self.x.dynamic["nativeRecoveryAdapter"]
+        for name in ("native_recovery_contract_r13.py", "native_recovery_remote_r13.py"):
+            with self.subTest(name=name):
+                manifest = json.loads(original)
+                next(row for row in manifest["files"] if row["path"] == name)["sha256"] = "0" * 64
+                self.f.add(ref, raw(manifest))
+                self.x.dynamic["nativeRecoveryAdapter"] = self.f.hash(ref)
+                with self.assertRaisesRegex(self.V.InvalidReturn, "unchanged recovery contract/remote"):
+                    self.policy("nativeRecoveryAdapter")
+        self.f.add(ref, original)
+        self.x.dynamic["nativeRecoveryAdapter"] = old_sha
+
+    def test_failed_native_inspection_is_preserved_before_post_with_exact_bytes(self):
+        report = self.native_adapter()
+        self.assertFalse(report["historicalFailureNativeInputSubmitted"])
+        self.assertTrue(report["originalMapsUnchanged"])
+        self.change("recovery-failed-inspection", lambda value: value.update(phase="admit"))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "exact failed pre-POST inspection"):
+            self.native_adapter()
+
+    def test_failed_native_inspection_cannot_be_promoted_to_admission(self):
+        original = copy.deepcopy(self.f.values["recovery-failed-inspection"])
+        for key in ("nativeInputSubmitted", "recoveryAttemptMarkerPresent"):
+            with self.subTest(key=key):
+                value = copy.deepcopy(original); value[key] = True
+                self.f.add("recovery-failed-inspection", value)
+                self.x.native_failure_sha = self.f.hash("recovery-failed-inspection")
+                with self.assertRaisesRegex(self.V.InvalidReturn, "relabeled or submitted native input"):
+                    self.native_adapter()
+        self.f.add("recovery-failed-inspection", original)
+        self.x.native_failure_sha = self.f.hash("recovery-failed-inspection")
+
+    def test_readonly_view_preserves_original_modes_and_exact_map_bytes(self):
+        original = copy.deepcopy(self.f.values["recovery-readonly-view"])
+        for mutate in (
+            lambda value: value["files"][0]["source"].update(mode=0o400),
+            lambda value: value["files"][1]["view"].update(sha256="0" * 64),
+            lambda value: value.update(originalsUnchanged=False),
+            lambda value: value.update(historicalSourceManifestSHA256="0" * 64),
+        ):
+            with self.subTest():
+                value = copy.deepcopy(original); mutate(value)
+                self.f.add("recovery-readonly-view", value)
+                with self.assertRaisesRegex(self.V.InvalidReturn, "Readonly view"):
+                    self.native_adapter()
+        self.f.add("recovery-readonly-view", original)
+
+    def test_readonly_view_requires_a_separate_physical_copy_in_the_new_namespace(self):
+        original = copy.deepcopy(self.f.values["recovery-readonly-view"])
+        for mutate in (
+            lambda value: value.update(viewDirectory=self.package.native_adapter.ORIGINAL_DIRECTORY),
+            lambda value: value["files"][0]["view"].update(inode=value["files"][0]["source"]["inode"]),
+            lambda value: value["files"][0]["source"].pop("ctimeNS"),
+        ):
+            with self.subTest():
+                value = copy.deepcopy(original); mutate(value)
+                self.f.add("recovery-readonly-view", value)
+                with self.assertRaisesRegex(self.V.InvalidReturn, "Readonly view"):
+                    self.native_adapter()
+        self.f.add("recovery-readonly-view", original)
+
+    def test_native_observation_binds_the_exact_readonly_view_receipt(self):
+        original = copy.deepcopy(self.f.values["recovery-observation"])
+        for mutate in (
+            lambda value: value["r13HistoricalReadonlyView"].update(readbackSHA256="0" * 64),
+            lambda value: value["r13HistoricalReadonlyView"]["receipt"].update(originalsUnchanged=False),
+            lambda value: value["r13HistoricalReadonlyView"].update(readbackPath="/tmp/substituted.json"),
+        ):
+            with self.subTest():
+                value = copy.deepcopy(original); mutate(value)
+                self.f.add("recovery-observation", value)
+                with self.assertRaisesRegex(self.V.InvalidReturn, "exact readonly view receipt"):
+                    self.native_adapter()
+        self.f.add("recovery-observation", original)
+
+    def test_native_view_composition_cannot_change_more_than_one_source_anchor(self):
+        original = copy.deepcopy(self.f.values["recovery-observation"])
+        for mutate in (
+            lambda value: value["r13NativeRecoveryAdapter"].update(sourceAnchorCount=2),
+            lambda value: value["r13NativeRecoveryAdapter"].update(contractSHA256="0" * 64),
+            lambda value: value["r13NativeRecoveryAdapter"].update(sourceManifestSHA256=self.package.native_adapter.HISTORICAL_NATIVE_MANIFEST_SHA),
+        ):
+            with self.subTest():
+                value = copy.deepcopy(original); mutate(value)
+                self.f.add("recovery-observation", value)
+                with self.assertRaisesRegex(self.V.InvalidReturn, "qualified single-anchor"):
+                    self.native_adapter()
+        self.f.add("recovery-observation", original)
+        self.change("recovery-preparation",
+                    lambda value: value["r13NativeRecoveryAdapter"].update(compositionBeforeSHA256="0" * 64))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "Prepared native adapter composition"):
+            self.native_adapter()
+
+    def test_handoff_keeps_the_same_native_adapter_and_readonly_view(self):
+        for identity in ("owner", "dispatch", "held-r13"):
+            with self.subTest(identity=identity):
+                original = copy.deepcopy(self.f.values[identity])
+                self.change(identity, lambda value: value["r13Provenance"]["nativeRecoveryAdapter"].update(testCount=30))
+                with self.assertRaisesRegex(self.V.InvalidReturn, "separately qualified native adapter"):
+                    self.native_adapter()
+                self.f.add(identity, original)
+        for identity in ("dispatch", "held-r13"):
+            with self.subTest(identity=identity):
+                original = copy.deepcopy(self.f.values[identity])
+                self.change(identity, lambda value: value["r13HistoricalReadonlyView"].update(readbackSHA256="0" * 64))
+                with self.assertRaisesRegex(self.V.InvalidReturn, "exact native readonly view"):
+                    self.native_adapter()
+                self.f.add(identity, original)
 
     def test_no_extra_final_key_or_missing_stage_is_accepted(self):
         for mutate in (lambda value: value.update(preparation={}), lambda value: value["native_stages"].pop()):

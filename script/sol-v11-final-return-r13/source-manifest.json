@@ -1,17 +1,17 @@
 {
   "schema": "sol-v11-final-return-r13-source-package",
   "entrypoint": "validate_final_return_r13.py",
-  "testCount": 34,
+  "testCount": 43,
   "files": [
     {
       "path": "README.md",
-      "bytes": 13428,
-      "sha256": "8ed140dcff632ecfb48aa129c139ff82e8cbf882ee1e95d487b0eabd68fdbcd6"
+      "bytes": 16725,
+      "sha256": "5517b4f148d9a6bfc8d32b31d6cdcddc27b42537395158a33588e36d31f2def8"
     },
     {
       "path": "artifact-contract.json",
-      "bytes": 3048,
-      "sha256": "38e5aa5a50c362b7e37c04b0105808af5e81dc8c572f2fa648c50eba13250e86"
+      "bytes": 3463,
+      "sha256": "7fd292c7241a4141e27ee7f1c2d00349cf70b6f5a46015f001146a9170feb2aa"
     },
     {
       "path": "qualified/credential_cold_remote_r13.py",
@@ -64,6 +64,11 @@
       "sha256": "4e03e6b4ee7b46bd5483238eeac9f105604a41768e61f7abf5e681a6f6b25553"
     },
     {
+      "path": "r13_native_adapter_evidence.py",
+      "bytes": 10211,
+      "sha256": "9f2456692fd012753993e0c2d706d60483baf0caf7b8b0f354331427fe383694"
+    },
+    {
       "path": "r13_qualification.py",
       "bytes": 11390,
       "sha256": "549f74a8e4ff2b83cce4ae7d144c4967594b96442a1176319fc6717161e0ae3c"
@@ -75,23 +80,23 @@
     },
     {
       "path": "r13_test_fixtures.py",
-      "bytes": 32045,
-      "sha256": "14c2123804641f90bfd4c46f531eef18dd441f26f46bc4586e94285769548de9"
+      "bytes": 36764,
+      "sha256": "91b41edf1303068752b5c5d96d1029bce890006e501824b4b4de523e1060b2e3"
     },
     {
       "path": "r13_transport_evidence.py",
-      "bytes": 17388,
-      "sha256": "2cf463e80fa5b9b2a165c012c599958cbe7872d209bab4e17a845fd6002b7d47"
+      "bytes": 17603,
+      "sha256": "5f40aa646337dbc7236c677fefb3af489cd11c2d4d916a27bb34e59d57ba9660"
     },
     {
       "path": "test_final_return_r13.py",
-      "bytes": 24026,
-      "sha256": "9493b7c9a67827943b0526bc486bb2209400a0391205de890d7f44839649edf8"
+      "bytes": 31926,
+      "sha256": "a69099f261ce0a4e1edfab44709c289636e86a11863493577d9bba157c687b9a"
     },
     {
       "path": "validate_final_return_r13.py",
-      "bytes": 13729,
-      "sha256": "e8cb06a7370bbeda62ec5fc832bc5a89f99d5472116a803613350928d0913c69"
+      "bytes": 14844,
+      "sha256": "24802edba1da2f89430eb049551baf2b5f6228234a6b3eef3b08c9b4ae0b287a"
     }
   ],
   "contract": {
@@ -112,26 +117,67 @@
   "nativeVerdictCreated": false,
   "independentAuditCreated": false,
   "zipCreated": false,
-  "revision": 2,
+  "revision": 3,
   "previousQualification": {
-    "sourceManifestSHA256": "4db20d52490285a12e565dab35c8b8369d5d347feacc1f90a66ea6569cf7eb1f",
-    "sourceCommit": "64de946106ddb94a2a1adebb3190329608b37ad6",
-    "runID": 46954409928,
-    "jobID": 143724510205,
+    "sourceManifestSHA256": "448fb0b3860a8b7884554e1e9d1f6a696bdb1f9cdcac7327a1bdfa88cf9b50e6",
+    "sourceCommit": "f88882cc4e018e0e28ab7ec6bf58665df83ad643",
+    "runID": 46955927745,
+    "jobID": 143730087793,
     "attempt": 1,
-    "conclusion": "failure",
+    "conclusion": "success",
     "testsRun": 34,
-    "failedMethods": 1,
-    "failedSubtests": 2,
-    "otherMethodsPassed": 33,
-    "unittestSummary": "Ran 34 tests; FAILED (failures=2)",
-    "reason": "The test expected an abbreviated refusal message; both native-record mismatch guards correctly refused.",
     "artifact": {
-      "id": 15645373753,
-      "bytes": 7586,
-      "sha256": "3925eb84dc61b45ed9153acf35d00da4138b5b7bcd0c8437cee5e2bf2fa8e27e"
+      "id": 15646791178,
+      "bytes": 7318,
+      "sha256": "07683a355a0e2e185a0c24e19d9c84eac48decefb81ff0500e5a4a988034a0e5"
     },
     "preserved": true
   },
-  "change": "Only the test expectation now matches the full existing H3 refusal message; operational source bytes are unchanged."
+  "change": "Require separately qualified native readonly-view adapter, preserve failed pre-POST inspection, bind exact source/view metadata and prepared composition, and keep the same verified view across Handoff without changing the original 24-key/20-stage contract.",
+  "qualificationHistory": [
+    {
+      "sourceManifestSHA256": "4db20d52490285a12e565dab35c8b8369d5d347feacc1f90a66ea6569cf7eb1f",
+      "sourceCommit": "64de946106ddb94a2a1adebb3190329608b37ad6",
+      "runID": 46954409928,
+      "jobID": 143724510205,
+      "attempt": 1,
+      "conclusion": "failure",
+      "testsRun": 34,
+      "failedMethods": 1,
+      "failedSubtests": 2,
+      "otherMethodsPassed": 33,
+      "unittestSummary": "Ran 34 tests; FAILED (failures=2)",
+      "reason": "The test expected an abbreviated refusal message; both native-record mismatch guards correctly refused.",
+      "artifact": {
+        "id": 15645373753,
+        "bytes": 7586,
+        "sha256": "3925eb84dc61b45ed9153acf35d00da4138b5b7bcd0c8437cee5e2bf2fa8e27e"
+      },
+      "preserved": true
+    },
+    {
+      "sourceManifestSHA256": "448fb0b3860a8b7884554e1e9d1f6a696bdb1f9cdcac7327a1bdfa88cf9b50e6",
+      "sourceCommit": "f88882cc4e018e0e28ab7ec6bf58665df83ad643",
+      "runID": 46955927745,
+      "jobID": 143730087793,
+      "attempt": 1,
+      "conclusion": "success",
+      "testsRun": 34,
+      "artifact": {
+        "id": 15646791178,
+        "bytes": 7318,
+        "sha256": "07683a355a0e2e185a0c24e19d9c84eac48decefb81ff0500e5a4a988034a0e5"
+      },
+      "preserved": true
+    }
+  ],
+  "nativeRecovery": {
+    "historicalSourceManifestSHA256": "a0bb18a05e7b6b2dc9c0e2b8cb276764099a71b875c5c302444b72b9a8f92f53",
+    "historicalInspectionFailureSHA256": "4528cd7179019ab1dfbd1e7f5b1eee752878da20447ecce2e05192a3910d51e0",
+    "currentAdapterManifestSuppliedExplicitly": true,
+    "contractSHA256": "1926983315adc13ab57f560c82601070de4b440d935a2a3d2c2d43b0e19983f3",
+    "remoteSHA256": "8a449a9897716133670d0704a84b078e50b6f5a381d4e28ddae6aa60d51a8035",
+    "originalMapBytesAndModesPreserved": true,
+    "sourceAnchorCount": 1
+  }
 }
