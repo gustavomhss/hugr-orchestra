@@ -9,7 +9,7 @@ const rendererURL = `/@fs/${renderer.replaceAll("\\", "/").replace(/^\//, "")}`
 test.setTimeout(120_000)
 
 for (const scheme of ["light", "dark"] as const) {
-  for (const stage of ["window", "initialization", "error"] as const) {
+  for (const stage of ["window", "initialization", "intro", "error"] as const) {
     test(`${scheme}: Orchestra branding during ${stage}`, { tag: "@source-fixture" }, async ({ page }) => {
       const startupPages = new Set<string>()
       if (stage === "initialization") {
@@ -61,7 +61,8 @@ for (const scheme of ["light", "dark"] as const) {
           ),
         })
       })
-      await page.goto("/startup-branding")
+      if (stage === "intro") await page.emulateMedia({ reducedMotion: "reduce" })
+      await page.goto(stage === "intro" ? "/startup-branding?splash" : "/startup-branding")
       if (stage !== "window") {
         await expect(page.locator("html")).toHaveAttribute("data-initialization-requested", "true", { timeout: 60_000 })
       }
@@ -82,6 +83,7 @@ for (const scheme of ["light", "dark"] as const) {
         await expect(loading).toBeVisible({ timeout: 60_000 })
         await expect(loading.getByRole("status")).toHaveText("Starting Orchestra…")
         await expect(page.locator("#desktop-startup-status")).toHaveCount(0)
+        await expect(page.locator(".comet-splash")).toHaveCount(0)
         await expect(page.getByRole("img", { name: "HuGR", exact: true })).toHaveCount(0)
         return
       }
@@ -113,5 +115,8 @@ test("startup status is visible before the Desktop renderer module executes", { 
   })
   await page.route("**/desktop-paused-module.js", (route) => route.fulfill({ contentType: "text/javascript", body: "" }))
   await page.goto("/desktop-first-paint")
-  await expect(page.getByRole("status")).toHaveText("Starting Orchestra…")
+  const status = page.getByRole("status")
+  await expect(status).toBeVisible()
+  await expect(status).toHaveText("Starting Orchestra…")
+  await expect(status).toHaveCSS("background-color", "rgba(0, 0, 0, 0)")
 })
