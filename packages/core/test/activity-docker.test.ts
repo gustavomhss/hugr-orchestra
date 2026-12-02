@@ -95,7 +95,7 @@ it.live(
     expect(calls[1]?.command).toEqual(
       ChildProcess.make("docker", ["container", "ls", "--all", "--no-trunc", "--size", "--format", "json"]),
     )
-    expect(calls[1]?.options).toEqual(calls[0]?.options)
+    expect(calls[1]?.options).toEqual({ timeout: 90_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 })
     expect(read).toMatchObject({
       instanceID: now.instanceID,
       snapshotRevision: "1",
@@ -163,6 +163,7 @@ it.live(
     const finished = yield* Deferred.make<void>()
     const containerID = "large-container"
     const sizeText = "2.3 GB (virtual 4.6 GB)"
+    const sizedRow = JSON.stringify({ ID: containerID, Size: sizeText })
     const read = yield* withRun(monitor.read(), (command, options) => {
       if (command._tag !== "StandardCommand" || !command.args.includes("--size")) {
         return Effect.succeed(result(JSON.stringify({ ID: containerID, Names: "fixture" })))
@@ -171,7 +172,7 @@ it.live(
         .run(
           ChildProcess.make(process.execPath, [
             "-e",
-            "await Bun.sleep(28000); console.log(" + JSON.stringify(JSON.stringify({ ID: containerID, Size: sizeText })) + ")",
+            `await Bun.sleep(28000); console.log(${JSON.stringify(sizedRow)})`,
           ]),
           options,
         )

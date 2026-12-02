@@ -200,9 +200,10 @@ request a bounded inventory of containers. The server uses Omni to run
 `docker container ls --all --no-trunc --format json` and returns the full IDs
 and names when that command completes. A complete empty response includes
 `inventory.containers: []`. For a nonempty inventory, the same manual request
-starts a second Omni command with `--size` in the background. Both commands
-have a 12-second deadline and separate limits of 256 KiB for stdout and 16 KiB
-for stderr. Concurrent POSTs share the flight through both commands.
+starts a second Omni command with `--size` in the background. The inventory
+command has a 12-second deadline. The background size calculation has a
+90-second deadline. Both commands limit stdout to 256 KiB and stderr to
+16 KiB. Concurrent POSTs share the same reading through both commands.
 
 While the size command runs, `inventory.sizeState` is `pending`. When it
 settles, the server publishes a new cache revision with `complete` or
