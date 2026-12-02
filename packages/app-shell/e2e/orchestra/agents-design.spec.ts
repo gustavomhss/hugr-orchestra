@@ -6,6 +6,7 @@ import {
   directory,
   openAgent,
   openAgents,
+  otherDirectory,
   saveBar,
   saveChanges,
   screen,
@@ -50,16 +51,40 @@ test("Working includes only agents with an active session in this project", asyn
         title: "Idle implementation",
         time: { created: 2, updated: 2 },
       },
+      {
+        id: "ses_other_review",
+        agent: "review",
+        directory: otherDirectory,
+        title: "Active review in another project",
+        time: { created: 3, updated: 3 },
+      },
     ],
-    sessionStatus: { ses_working_plan: { type: "busy" }, ses_idle_build: { type: "idle" } },
+    sessionStatus: {
+      ses_working_plan: { type: "busy" },
+      ses_idle_build: { type: "idle" },
+      ses_other_review: { type: "busy" },
+    },
+  })
+  const gate = { release: () => {} }
+  const activity = new Promise<void>((resolve) => {
+    gate.release = resolve
+  })
+  await page.route(/\/api\/session\/active(?:\?.*)?$/, async (route) => {
+    await activity
+    await route.fallback()
   })
   await openAgents(page)
-  await page.getByRole("button", { name: "Working", exact: true }).click()
+  const working = page.getByRole("button", { name: "Working", exact: true })
+  await expect(working).toBeDisabled()
+  await expect(working).toContainText("–")
+  gate.release()
+  await working.click()
   const roster = page.getByRole("list", { name: "Configured agents" })
   await expect(roster.getByRole("listitem")).toHaveCount(1)
   await expect(card(page, "plan")).toBeVisible()
   await expect(card(page, "plan")).toContainText("Working")
   await expect(card(page, "build")).toHaveCount(0)
+  await expect(card(page, "review")).toHaveCount(0)
   await expect(card(page, "maestro")).toHaveCount(0)
   await page.getByRole("button", { name: "All agents", exact: true }).click()
   await expect(roster.getByRole("listitem")).toHaveCount(5)
@@ -69,6 +94,7 @@ test("detail keyboard navigation keeps a draft and avatar selection stays revers
   const mock = await setup(page, { models: true })
   await openAgents(page)
   await openAgent(page, "plan")
+  await page.screenshot({ path: test.info().outputPath("agent-overview-desktop.png"), fullPage: true })
   await screen(page).getByLabel("Description").fill("Plans changes with care")
   await tab(page, "Overview").focus()
   await page.keyboard.press("End")
@@ -136,12 +162,10 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(form.getByRole("button", { name: "Save", exact: true })).toBeInViewport()
     expect(await auditAccessibility(page, ["dialog.agents-dialog"])).toEqual([])
     contrast.push(...(await measureContrast(page, [{ name: "Create agent dialog", selector: "dialog.agents-dialog" }])))
-    await test
-      .info()
-      .attach(`agents-${scheme}-contrast.json`, {
-        body: JSON.stringify(contrast, null, 2),
-        contentType: "application/json",
-      })
+    await test.info().attach(`agents-${scheme}-contrast.json`, {
+      body: JSON.stringify(contrast, null, 2),
+      contentType: "application/json",
+    })
     for (const result of contrast) expect.soft(result.ratio, result.name).toBeGreaterThanOrEqual(result.required)
     await page.screenshot({ path: test.info().outputPath(`agent-create-${scheme}-narrow.png`) })
     await page.keyboard.press("Escape")

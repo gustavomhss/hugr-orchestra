@@ -15,7 +15,10 @@
   font-family: var(--orchestra-font-family-sans);
 }
 
-[data-component="dialog-v2"] .maestro-entry [data-slot="dialog-header"] {
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].maestro-entry-container
+  .maestro-entry[data-slot="dialog-content"]
+  [data-slot="dialog-header"] {
   align-items: center;
   gap: 14px;
   padding: 24px 28px;
@@ -38,19 +41,27 @@
   block-size: 44px;
 }
 
-[data-component="dialog-v2"] .maestro-entry [data-slot="dialog-title"] {
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].maestro-entry-container
+  .maestro-entry[data-slot="dialog-content"]
+  [data-slot="dialog-title"] {
   color: var(--orchestra-text);
   font-size: var(--orchestra-font-size-lg);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-[data-component="dialog-v2"] .maestro-entry [data-slot="dialog-description"] {
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].maestro-entry-container
+  .maestro-entry[data-slot="dialog-content"]
+  [data-slot="dialog-description"] {
   color: var(--orchestra-muted);
   font-size: var(--orchestra-font-size-sm);
 }
 
-[data-component="dialog-v2"] .maestro-entry-body[data-slot="dialog-body"] {
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].maestro-entry-container
+  .maestro-entry-body[data-slot="dialog-body"] {
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -143,11 +154,16 @@
 }
 
 @media (max-width: 600px), (max-height: 640px) {
-  [data-component="dialog-v2"] .maestro-entry [data-slot="dialog-header"] {
+  [data-component="dialog-v2"]
+    [data-slot="dialog-container"].maestro-entry-container
+    .maestro-entry[data-slot="dialog-content"]
+    [data-slot="dialog-header"] {
     padding: 16px 20px;
   }
 
-  [data-component="dialog-v2"] .maestro-entry-body[data-slot="dialog-body"] {
+  [data-component="dialog-v2"]
+    [data-slot="dialog-container"].maestro-entry-container
+    .maestro-entry-body[data-slot="dialog-body"] {
     gap: 20px;
     padding: 20px;
   }

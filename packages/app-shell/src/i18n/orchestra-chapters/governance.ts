@@ -18,7 +18,7 @@ export const GOVERNANCE_COPY = {
     "The loaded agent list does not offer native Maestro. Older servers may not support it. Historical results below remain readable.",
   "orchestra.governance.reader.title": "Current governance is unavailable here",
   "orchestra.governance.reader.body":
-    "The connected protocol exposes historical tool results, not a session-scoped Maestro read projection. Current validity and full record bindings are unavailable in this view.",
+    "This view shows results recorded in this conversation. It cannot confirm whether an earlier approval still applies or whether records outside the loaded messages exist.",
   "orchestra.governance.waiting.title": "Waiting for your input in Chat",
   "orchestra.governance.waiting.body":
     "An agent question or a tool permission is open. Answering it does not approve a plan.",
@@ -44,7 +44,7 @@ export const GOVERNANCE_COPY = {
     "Maestro records an approval only from your own reply to its presentation in Chat. Tool permissions and agent questions are not approvals.",
   "orchestra.governance.hold.title": "Latest approval result: on hold",
   "orchestra.governance.inspect": "Inspect the reason",
-  "orchestra.governance.currentness": "Still current: unknown. Confirming it needs a durable record reader.",
+  "orchestra.governance.currentness": "This history does not confirm the current approval status.",
   "orchestra.governance.own": "Own source",
   "orchestra.governance.own.configured": "Configured for Atlas project {{project}}. Not verified here.",
   "orchestra.governance.own.missing": "Not configured for this project. Grounded plans hold.",
@@ -88,7 +88,7 @@ export const GOVERNANCE_COPY = {
   "orchestra.governance.view.overview": "Overview",
   "orchestra.governance.view.plan": "Plan & context",
   "orchestra.governance.view.reviews": "Reviews",
-  "orchestra.governance.latest": "Latest approval observation",
+  "orchestra.governance.latest": "Latest approval record",
   "orchestra.governance.historical": "Historical records",
   "orchestra.governance.readOnly": "Read-only · current validity unknown",
   "orchestra.governance.overview.description":
@@ -166,7 +166,7 @@ export const GOVERNANCE_COPY_BR: Record<keyof typeof GOVERNANCE_COPY, string> = 
     "A lista de agentes carregada não oferece o Maestro nativo. Servidores mais antigos podem não oferecer suporte. Os resultados históricos abaixo continuam legíveis.",
   "orchestra.governance.reader.title": "A governança atual não está disponível aqui",
   "orchestra.governance.reader.body":
-    "O protocolo conectado expõe resultados históricos de ferramentas, não uma projeção de leitura do Maestro por sessão. A validade atual e os vínculos completos dos registros não estão disponíveis nesta visão.",
+    "Esta visão mostra os resultados registrados nesta conversa. Ela não confirma se uma aprovação anterior ainda vale ou se existem registros fora das mensagens carregadas.",
   "orchestra.governance.waiting.title": "Aguardando sua resposta no Chat",
   "orchestra.governance.waiting.body":
     "Há uma pergunta de agente ou uma permissão de ferramenta em aberto. Responder a ela não aprova um plano.",
@@ -193,8 +193,7 @@ export const GOVERNANCE_COPY_BR: Record<keyof typeof GOVERNANCE_COPY, string> = 
     "O Maestro registra uma aprovação somente a partir da sua própria resposta à apresentação no Chat. Permissões de ferramentas e perguntas de agentes não são aprovações.",
   "orchestra.governance.hold.title": "Último resultado de aprovação: em espera",
   "orchestra.governance.inspect": "Inspecionar o motivo",
-  "orchestra.governance.currentness":
-    "Ainda vigente: desconhecido. Confirmar isso exige um leitor de registros duráveis.",
+  "orchestra.governance.currentness": "Este histórico não confirma o estado atual da aprovação.",
   "orchestra.governance.own": "Origem Own",
   "orchestra.governance.own.configured": "Configurada para o projeto Atlas {{project}}. Não verificada aqui.",
   "orchestra.governance.own.missing": "Não configurada para este projeto. Planos com embasamento ficam retidos.",
@@ -240,7 +239,7 @@ export const GOVERNANCE_COPY_BR: Record<keyof typeof GOVERNANCE_COPY, string> = 
   "orchestra.governance.view.overview": "Visão geral",
   "orchestra.governance.view.plan": "Plano e contexto",
   "orchestra.governance.view.reviews": "Revisões",
-  "orchestra.governance.latest": "Última observação de aprovação",
+  "orchestra.governance.latest": "Último registro de aprovação",
   "orchestra.governance.historical": "Registros históricos",
   "orchestra.governance.readOnly": "Somente leitura · validade atual desconhecida",
   "orchestra.governance.overview.description":

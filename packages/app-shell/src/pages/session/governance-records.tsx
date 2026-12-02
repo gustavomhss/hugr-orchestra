@@ -174,7 +174,8 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
           )}
         </Show>
         <details class="orchestra-governance-details">
-          <summary>
+          {/* Keep native disclosure controls in Kobalte's explicit focusable selector. */}
+          <summary tabIndex={0}>
             {language.t("orchestra.governance.record.details")}
             <Icon name="chevron-down" size="small" />
           </summary>
@@ -248,7 +249,7 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
           <Show when={props.record.output}>
             {(output) => (
               <details class="orchestra-governance-output">
-                <summary>
+                <summary tabIndex={0}>
                   {language.t("orchestra.governance.output")}
                   <Icon name="chevron-down" size="small" />
                 </summary>

@@ -66,7 +66,7 @@ for (const scheme of ["dark", "light"] as const) {
     const summary = dialog.locator(".orchestra-governance-summary")
     await expect(summary).toHaveAttribute("data-state", "awaiting")
     await expect(summary).toContainText("Presentation recorded; no later decision result is loaded.")
-    await expect(summary).toContainText("Still current: unknown.")
+    await expect(summary).toContainText("This history does not confirm the current approval status.")
     await expect(dialog.getByRole("button", { name: /approve|decline|grant|authorize/i })).toHaveCount(0)
     await dialog.getByText("Session details", { exact: true }).click()
     await page.screenshot({ path: test.info().outputPath(`governance-${scheme}.png`) })

@@ -341,7 +341,10 @@ html[data-orchestra-palette="github"][data-color-scheme] body[data-new-layout] [
   background: var(--orchestra-shell-background);
   color: var(--orchestra-text);
 }
-[data-orchestra-palette="github"] [data-component="dialog-v2"] .maestro-entry [data-slot="dialog-header"] {
+[data-orchestra-palette="github"] [data-component="dialog-v2"]
+  [data-slot="dialog-container"].maestro-entry-container
+  .maestro-entry[data-slot="dialog-content"]
+  [data-slot="dialog-header"] {
   border-block-end: 1px solid var(--orchestra-shell-border);
 }
 [data-orchestra-palette="github"] .maestro-entry-mark,
@@ -350,10 +353,16 @@ html[data-orchestra-palette="github"][data-color-scheme] body[data-new-layout] [
   background: var(--orchestra-surface);
   border: 1px solid var(--orchestra-border);
 }
-[data-orchestra-palette="github"] [data-component="dialog-v2"] .maestro-entry [data-slot="dialog-title"] {
+[data-orchestra-palette="github"] [data-component="dialog-v2"]
+  [data-slot="dialog-container"].maestro-entry-container
+  .maestro-entry[data-slot="dialog-content"]
+  [data-slot="dialog-title"] {
   color: var(--orchestra-text);
 }
-[data-orchestra-palette="github"] [data-component="dialog-v2"] .maestro-entry [data-slot="dialog-description"] {
+[data-orchestra-palette="github"] [data-component="dialog-v2"]
+  [data-slot="dialog-container"].maestro-entry-container
+  .maestro-entry[data-slot="dialog-content"]
+  [data-slot="dialog-description"] {
   color: var(--orchestra-muted);
 }
 [data-orchestra-palette="github"] .maestro-entry-intro h2 {

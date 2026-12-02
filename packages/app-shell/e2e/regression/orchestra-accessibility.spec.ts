@@ -52,6 +52,15 @@ for (const scheme of ["dark", "light"] as const) {
     expect(await auditAccessibility(page, [sidebar])).toEqual([])
     await expectTabOrder(page, [sidebar], { trap: false })
     const results = await measureContrast(page, [...sidebarText, { name: "Home text", selector: home }])
+    // showWip is a development-server affordance; a production bundle must contain no developer marks.
+    const production = test.info().config.metadata.bundle === "production"
+    if (production) await expect(nav.locator('[data-slot="orchestra-nav-wip"]')).toHaveCount(0)
+    else
+      results.push(
+        ...(await measureContrast(page, [
+          { name: "WIP mark", selector: `${sidebar} [data-slot="orchestra-nav-wip"]` },
+        ])),
+      )
     await nav.getByRole("button", { name: "MCP", exact: true }).focus()
     results.push(...(await measureContrast(page, [ring("nav focus ring", `${sidebar} .orchestra-nav-button`)])))
     await nav.getByRole("button", { name: "Home", exact: true }).focus()
@@ -109,8 +118,14 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(page.getByRole("heading", { name: ".env", level: 1 })).toBeVisible()
     results.push(...(await measureContrast(page, [{ name: "chapter text", selector: chapter }])))
     await nav.getByRole("button", { name: "MCP", exact: true }).click()
-    await expect(page.locator('[data-slot="orchestra-wip"]')).toBeVisible()
-    results.push(...(await measureContrast(page, [{ name: "page WIP mark", selector: '[data-slot="orchestra-wip"]' }])))
+    await expect(page.getByRole("heading", { name: "MCP", level: 1, exact: true })).toBeVisible()
+    if (production) await expect(page.locator('[data-slot="orchestra-wip"]')).toHaveCount(0)
+    else {
+      await expect(page.locator('[data-slot="orchestra-wip"]')).toBeVisible()
+      results.push(
+        ...(await measureContrast(page, [{ name: "page WIP mark", selector: '[data-slot="orchestra-wip"]' }])),
+      )
+    }
     await report(results, `sidebar-${scheme}`)
   })
 }
@@ -593,7 +608,6 @@ const sidebarText: ContrastTarget[] = [
     kind: "graphic",
   },
   { name: "search key", selector: `${sidebar} .orchestra-nav-button kbd` },
-  { name: "WIP mark", selector: `${sidebar} [data-slot="orchestra-nav-wip"]` },
   { name: "profile name", selector: `${sidebar} .orchestra-profile-text strong` },
   { name: "profile meta", selector: `${sidebar} .orchestra-profile-text small` },
   { name: "sidebar footer", selector: `${sidebar} .orchestra-sidebar-footer` },

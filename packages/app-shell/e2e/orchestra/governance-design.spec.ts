@@ -210,7 +210,7 @@ for (const scheme of ["dark", "light"] as const) {
 }
 
 test("the session-free Maestro entry fits a short viewport and opens the agent directory", async ({ page }) => {
-  const requests = await setupGovernance(page, { agents: [build, maestro], config, messages: [] })
+  const requests = await setupGovernance(page, { agents: [build, maestro], config, messages: [], selected: true })
   await page.goto("/")
   await expandAdvanced(page)
   const entry = page
@@ -222,8 +222,10 @@ test("the session-free Maestro entry fits a short viewport and opens the agent d
   await expect(dialog).toContainText("Open a session in Chat to see its Maestro governance.")
   await expect.poll(() => dialog.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
   const agents = dialog.getByRole("button", { name: "Explore your agents", exact: true })
-  await dialog.locator(".maestro-entry-body").hover()
+  const body = dialog.locator(".maestro-entry-body")
+  await body.hover()
   await page.mouse.wheel(0, 1000)
+  await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
   await expect(agents).toBeInViewport()
   await expect(dialog.getByRole("button", { name: "Open Chat", exact: true })).toBeInViewport()
   await page.screenshot({ path: test.info().outputPath("maestro-entry-short.png") })

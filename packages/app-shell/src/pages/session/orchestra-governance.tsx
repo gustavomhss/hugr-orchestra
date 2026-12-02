@@ -271,7 +271,8 @@ export function DialogOrchestraGovernance(props: {
                             </For>
                           </div>
                           <details class="orchestra-governance-session">
-                            <summary>
+                            {/* Kobalte's focus scope needs explicit tabindex to include native summary controls. */}
+                            <summary tabIndex={0}>
                               <Icon name="server" size="small" />
                               {language.t("orchestra.governance.session.details")}
                               <Icon name="chevron-down" size="small" />
@@ -385,7 +386,7 @@ export function DialogOrchestraGovernance(props: {
             </For>
           </Show>
           <details class="orchestra-governance-reader" data-slot="reader-unavailable">
-            <summary>
+            <summary tabIndex={0}>
               <Icon name="archive" size="small" />
               <span>{language.t("orchestra.governance.historical")}</span>
               <span class="orchestra-governance-note">{language.t("orchestra.governance.readOnly")}</span>
