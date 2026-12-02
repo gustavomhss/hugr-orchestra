@@ -89,7 +89,10 @@ const write = (directory: string, id: string, payload: Record<string, unknown>) 
 function concurrentWrites(
   directory: string,
   id: string,
-  payloads: readonly [Record<string, unknown>, Record<string, unknown>],
+  payloads: readonly [
+    Record<string, unknown> & { description: string },
+    Record<string, unknown> & { description: string },
+  ],
   otherDirectory: string,
 ) {
   return Effect.gen(function* () {
@@ -349,7 +352,7 @@ it.live("question-mark and intersecting MCP rules retain their meaning before an
           { name: "other_search", before: "ask", after: "ask" },
         ],
       },
-    ]
+    ] as const
     for (const example of cases) {
       for (const phase of ["before", "after"] as const) {
         const current = yield* ConfigAgentFile.read(directory, "reviewer")
