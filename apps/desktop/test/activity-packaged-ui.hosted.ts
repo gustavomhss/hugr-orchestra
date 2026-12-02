@@ -13,10 +13,10 @@ const moveFeedback = `${moveSection} :is([role="status"], [role="alert"])`
 const attestationSection = `${panel} section[aria-label="Attest landed commits"]`
 
 const tabs = [
-  { label: "Trees", marker: "Source: orchestra.omni.ledger" },
-  { label: "Worktrees", marker: "registered Git worktrees" },
+  { label: "Trees", marker: "Active trees:" },
+  { label: "Worktrees", marker: "Registered worktrees:" },
   { label: "Cache", marker: "External caches" },
-  { label: "Docker", marker: "Container source" },
+  { label: "Docker", marker: "Read containers" },
   { label: "Temporary", marker: "Read disk usage" },
   { label: "Logs", marker: "Read disk usage" },
   { label: "IN/OUT", marker: "Move files" },
