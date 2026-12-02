@@ -41,6 +41,7 @@ import { childrenOf, langCounts, trackedStore, withDrift } from "./read-git.js"
 import { readMemoryState, readOrientationState, readOwn, readTerritoryState } from "./read-own-memory.js"
 import { readCatalogCode, structuralCatalog } from "./read-catalog.js"
 import { readCatalogIndex } from "./read-catalog-index.js"
+import type { CatalogIndexRead, CatalogIndexVerificationRead } from "./read-catalog-index.js"
 import { createReadSources, identifyReadOperation } from "./read-source.js"
 import { snapshotReadManifest } from "./read-manifest.js"
 import type { AtlasSurfaceOptions } from "./types-read.js"
@@ -184,13 +185,15 @@ export function openSurface(repoPath: string, options: AtlasSurfaceOptions = {})
   }
 }
 
-function capturedSnapshot(repoPath: string, options: AtlasSurfaceOptions) {
+function capturedSnapshot(repoPath: string, options: AtlasSurfaceOptions, verification: true): { snapshot: AtlasSnapshot; index: CatalogIndexVerificationRead }
+function capturedSnapshot(repoPath: string, options: AtlasSurfaceOptions, verification?: false): { snapshot: AtlasSnapshot; index: CatalogIndexRead }
+function capturedSnapshot(repoPath: string, options: AtlasSurfaceOptions, verification = false) {
   const sources = createReadSources(repoPath)
   const code = readCatalogCode(repoPath)
   const files = readStoreFiles(repoPath, sources)
   const rows = pendingFacts(files)
   sources.read(".atlas/policy.json")
-  const index = readCatalogIndex(repoPath, sources)
+  const index = verification ? readCatalogIndex(repoPath, sources) : readCatalogIndex(repoPath, sources, "summary")
   const memory = readMemoryState(repoPath)
   const orientation = readOrientationState(repoPath)
   const territory = readTerritoryState(repoPath, sources)
@@ -230,7 +233,7 @@ function capturedSnapshot(repoPath: string, options: AtlasSurfaceOptions) {
 
 /** Verification and its identity consume exactly the same decoded index, including equal-size replacements. */
 function verifyRead(repoPath: string, input: AtlasVerifyInput, options: AtlasSurfaceOptions): AtlasVerifyReadResult {
-  const captured = capturedSnapshot(repoPath, options)
+  const captured = capturedSnapshot(repoPath, options, true)
   const index = captured.index
   if (index.identityConflicts > 0 || index.discardedDocuments > 0 || index.failures > 0) {
     return {

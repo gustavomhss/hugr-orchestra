@@ -1,17 +1,15 @@
 import { readdirSync } from "node:fs"
-import { join, posix } from "node:path"
+import { join, posix, resolve } from "node:path"
 import { deserializeSCIP, SymbolRole } from "@c4312/scip"
 import { build, nodeHashOfPath } from "@atlas/index"
 import type { ScipDocument } from "@atlas/index"
 import { rootedPath, SCIP_INDEX_DIR_REL, SCIP_INDEX_REL, SCIP_ROOTS_FILE } from "../scip.js"
-import { readDigest } from "./read-source.js"
+import { freezeRead, readDigest } from "./read-source.js"
 import type { AtlasReadSources } from "./read-source.js"
 import type { AtlasCatalogEdge, AtlasReadManifest } from "./types-read.js"
 
 export interface CatalogIndexRead {
   readonly source: NonNullable<AtlasReadManifest["index"]>
-  /** Decoded from the same captured bytes as source; used by the native verification oracle. */
-  readonly documents: readonly ScipDocument[]
   readonly files: readonly string[]
   readonly edges: readonly AtlasCatalogEdge[]
   readonly unresolved: number
@@ -25,12 +23,27 @@ export interface CatalogIndexRead {
   readonly scip: boolean
 }
 
+export interface CatalogIndexVerificationRead extends CatalogIndexRead {
+  /** Decoded from the same captured bytes as source; never supplied by the compact catalog cache. */
+  readonly documents: readonly ScipDocument[]
+}
+
+// One immutable compact generation globally. Switching repositories or source bytes evicts it; no captured
+// sources, Buffers, protobufs or occurrence documents survive in this cache.
+let catalog: { readonly key: string; readonly value: CatalogIndexRead } | undefined
+
 /**
  * Decode the exact bytes whose digest is returned. The general SCIP reader's mtime/size memo cannot identify a
  * repeated UI read: an equal-length replacement on the same mtime would otherwise attach new identity to old edges.
  * Dependency derivation remains the native `build` operation, including its symbol canonicalization and local guard.
  */
-export function readCatalogIndex(repoPath: string, sources: AtlasReadSources): CatalogIndexRead {
+export function readCatalogIndex(repoPath: string, sources: AtlasReadSources, mode: "summary"): CatalogIndexRead
+export function readCatalogIndex(repoPath: string, sources: AtlasReadSources, mode?: "verification"): CatalogIndexVerificationRead
+export function readCatalogIndex(
+  repoPath: string,
+  sources: AtlasReadSources,
+  mode: "summary" | "verification" = "verification",
+): CatalogIndexRead | CatalogIndexVerificationRead {
   const directory = dumpFiles(repoPath)
   const single = sources.read(SCIP_INDEX_REL)
   const rootsPath = `${SCIP_INDEX_DIR_REL}/${SCIP_ROOTS_FILE}`
@@ -39,20 +52,30 @@ export function readCatalogIndex(repoPath: string, sources: AtlasReadSources): C
     ...(single.artifact.state === "missing" ? [] : [{ path: SCIP_INDEX_REL, root: "" }]),
     ...directory.files.map((file) => ({ path: `${SCIP_INDEX_DIR_REL}/${file}`, root: roots?.[file] ?? "" })),
   ]
+  const captured = dumps.map((dump) => ({ ...dump, read: sources.read(dump.path) }))
+  // Capture every current artifact before considering reuse. Roots, dump order/names and enumeration failures
+  // participate independently; identical dump bytes under a different root do not describe the same catalog.
+  const key = readDigest({
+    repository: resolve(repoPath),
+    directoryUnreadable: directory.unreadable,
+    artifacts: indexArtifacts(sources),
+    dumps: captured.map((dump) => ({ path: dump.path, root: dump.root })),
+  })
+  if (mode === "summary" && catalog?.key === key) return catalog.value
+  catalog = undefined
   const documents: ScipDocument[] = []
   const extractors: NonNullable<AtlasReadManifest["index"]>["extractors"][number][] = []
   const discarded: string[] = []
   const failed: string[] = directory.unreadable ? [SCIP_INDEX_DIR_REL] : []
   if (roots === undefined) failed.push(rootsPath)
-  for (const dump of dumps) {
-    const captured = sources.read(dump.path)
-    if (captured.bytes === undefined) {
+  for (const dump of captured) {
+    if (dump.read.bytes === undefined) {
       failed.push(dump.path)
       continue
     }
     if (roots === undefined) continue
     try {
-      const raw = deserializeSCIP(captured.bytes)
+      const raw = deserializeSCIP(dump.read.bytes)
       extractors.push({
         artifact: dump.path,
         name: raw.metadata?.toolInfo?.name || null,
@@ -103,13 +126,12 @@ export function readCatalogIndex(repoPath: string, sources: AtlasReadSources): C
     users.set(edge.to, (users.get(edge.to) ?? new Set<string>()).add(edge.from))
   }
   const dependents = Object.fromEntries([...users].map(([path, values]) => [path, [...values].sort()]))
-  const artifacts = sources.artifacts().filter((artifact) => artifact.path === SCIP_INDEX_REL || artifact.path.startsWith(`${SCIP_INDEX_DIR_REL}/`))
+  const artifacts = indexArtifacts(sources)
   const state = failed.length > 0
     ? extractors.length > 0 ? "partial" : "unreadable"
     : dumps.length === 0 ? "missing" : "available"
-  return {
+  const summary: CatalogIndexRead = freezeRead({
     source: { state, digest: readDigest({ artifacts, directoryUnreadable: directory.unreadable }), sourceRevision: null, artifacts, extractors },
-    documents,
     files,
     edges,
     unresolved: ledger.filter((edge) => edge.kind === "unresolved").length,
@@ -121,7 +143,15 @@ export function readCatalogIndex(repoPath: string, sources: AtlasReadSources): C
     dependents,
     dependentCount: Object.fromEntries(Object.entries(dependents).map(([path, values]) => [path, values.length])),
     scip: dumps.length > 0,
+  })
+  if (state === "available" && summary.discardedDocuments === 0 && summary.identityConflicts === 0) {
+    catalog = { key, value: summary }
   }
+  return mode === "verification" ? { ...summary, documents } : summary
+}
+
+function indexArtifacts(sources: AtlasReadSources) {
+  return sources.artifacts().filter((artifact) => artifact.path === SCIP_INDEX_REL || artifact.path.startsWith(`${SCIP_INDEX_DIR_REL}/`))
 }
 
 function dumpFiles(repoPath: string): { readonly files: readonly string[]; readonly unreadable: boolean } {

@@ -23,7 +23,7 @@
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
   "criteriaAudit": "evidence/criteria-audit-r12.json",
-  "currentPublishedCandidate": "a4bbee38ee9fea785b22738d65672bf136e91aba",
+  "currentPublishedCandidate": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
   "remainingWork": [
     {
       "kind": "experiment",
@@ -270,15 +270,24 @@
       "uiReceipt": "evidence/r19-ui-review.json",
       "nextAction": "Qualify the R20 test-only correction and inspect real viewport captures.",
       "followupPlan": "evidence/r20-genesis-ci-correction.json"
+    },
+    {
+      "kind": "experiment",
+      "item": "R20 normal whole-checkout performance",
+      "status": "INCOMPLETE_CAUSE_UNKNOWN",
+      "evidence": "evidence/r20-performance-review.json",
+      "observedSamples": 0,
+      "nativeIndexedDocuments": 8724,
+      "next": "R21 corrects the demonstrated workspace selector defect and repeated snapshot work; budgets, corpus, sample count and deadlines remain unchanged."
     }
   ],
-  "candidateKind": "Published Genesis v2 consumer restoration with test corrections prepared; native R18 receipt review pending.",
-  "currentSourceTree": "8b1589081dd8db46246522681346e9baa765bda7",
-  "technicalProfileStatus": "R18_NATIVE_DIAGNOSTIC_PASS_ORDINARY_BENCHMARK_PENDING",
-  "currentQualification": "evidence/r17-node-heap-candidate.json",
+  "candidateKind": "R20 published source, with R21 content-identified read reuse, measurement binding correction and reviewed dev integration being prepared in this commit.",
+  "currentSourceTree": "564e2c256e675eb52c571cea36278e57b7133e9e",
+  "technicalProfileStatus": "R20_NATIVE_INDEX_SUCCEEDED_NORMAL_BENCHMARK_INTERRUPTED_WITHOUT_OBSERVED_SAMPLE",
+  "currentQualification": "evidence/r20-performance-review.json",
   "completedWork": [
     {
-      "item": "PLAN \u00a76/\u00a719 four-layer historical impact",
+      "item": "PLAN §6/§19 four-layer historical impact",
       "status": "IMPLEMENTED_WITH_SOURCE_BOUND_NATIVE_CORE_SCHEMA_CLIENT_AND_TYPE_PROOFS",
       "evidence": "evidence/r5-historical-impact-contract-review.json"
     },
@@ -344,11 +353,30 @@
       "passed": 1,
       "failed": 0,
       "filteredOut": 2
+    },
+    {
+      "item": "R20 complete App/product/E2E type programs",
+      "status": "PASS_SEPARATELY_EXECUTED",
+      "evidence": "evidence/r20-types-review.json",
+      "runId": 46776168281,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "item": "Genesis in default Atlas v2 discovery",
+      "status": "PASS_FUNCTIONAL_AND_FOCUSED_VISUAL",
+      "evidence": "evidence/r20-ui-review.json",
+      "runId": 46776179043,
+      "passed": 2,
+      "failed": 0,
+      "limit": "Synthetic production UI proof; does not establish native Genesis corpus consumption or C05."
     }
   ],
-  "technicalProfileScope": "R18 completed 3 native index/read/cleanup repeats with 8723 indexed documents and 20912 catalog objects. This supplies diagnostic readiness only and zero benchmark samples. The project knowledge projection remains missing, so C05 is not verifiable. R19 two UI cases passed; R20 corrects the test type declaration and mobile capture before final qualification.",
-  "updatedAt": "2026-12-02T00:04:40.223973+00:00",
-  "currentCandidateStatus": "R19_UI_FUNCTIONAL_PASS_TYPES_FAIL_VISUAL_MOBILE_INCOMPLETE_R20_PREPARED",
+  "technicalProfileScope": "R20 full type harness passed 3 cases; Genesis UI passed 2 cases with independent 1440/390 viewport review. Normal performance reached an 8724-document native index and snapshot readiness, then recorded one attempted/unobserved sample before SIGTERM 143 and runner shutdown. No artifacts or final cleanup receipt were recovered. Cause remains unknown. R18 diagnostic success and historical declared-corpus metrics retain their original source scope. C05 remains NOT_VERIFIABLE and human sessions remain 0/5.",
+  "updatedAt": "2026-12-02T00:35:36.367838+00:00",
+  "currentCandidateStatus": "R20_TYPES_UI_PASS_NORMAL_PERFORMANCE_INCOMPLETE_R21_PREPARED",
   "latestDiagnostic": "evidence/r18-node-heap-candidate.json",
-  "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b"
+  "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b",
+  "sourceReuseAudit": "evidence/r20-source-reuse-audit.json",
+  "integrationPreflight": "evidence/r20-integration-review.json"
 }

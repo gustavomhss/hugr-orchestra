@@ -17,7 +17,7 @@ const root = path.resolve(import.meta.dir, "../../..")
 const boundary = path.join(root, "modules/atlas/boundary")
 const artifact = path.join(root, "test-ci-evidence/atlas-generated")
 const generated = [
-  ...["boundary", "materialize", "native-header", "native-memory", "surface", "mine", "context", "record", "record-log"]
+  ...["boundary", "materialize", "native-header", "native-memory", "surface", "mine", "genesis-knowledge", "context", "record", "record-log"]
     .flatMap((name) => [`src/generated/${name}.js`, `src/generated/${name}.d.ts`]),
   ...["read", "workspace", "impact", "host"].map((group) => `src/generated/surface-${group}.d.ts`),
 ].sort()
@@ -142,7 +142,7 @@ test.skipIf(!isAtlasGeneratedRequest(request))("official Atlas producer and inst
     const lockFiles = ["bun.lock", "modules/atlas/package-lock.json"]
     proof.locks = yield* Effect.promise(() => hashes(root, lockFiles))
     proof.before = yield* Effect.promise(() => hashes(boundary, generated))
-    expect(proof.before).toHaveLength(22)
+    expect(proof.before).toHaveLength(24)
     yield* command("generate-first", process.execPath, ["run", "generate"], boundary)
     proof.first = yield* Effect.promise(() => hashes(boundary, generated))
     yield* Effect.promise(persist)

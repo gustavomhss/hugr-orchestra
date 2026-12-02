@@ -1,6 +1,6 @@
 import { readFileSync, statSync } from "node:fs"
-import { join } from "node:path"
-import { id } from "@atlas/kernel"
+import { join, resolve } from "node:path"
+import { defaultEncoder, id } from "@atlas/kernel"
 import type { AtlasReadArtifact, AtlasReadManifest, AtlasReadOperation, AtlasReadOperationIdentity } from "./types-read.js"
 
 export interface AtlasArtifactRead {
@@ -14,6 +14,11 @@ export interface AtlasReadSources {
   invalid(path: string): void
   artifacts(): readonly AtlasReadArtifact[]
 }
+
+// Only short identities survive a capture. Bound retention across artifacts and repositories; never retain the
+// input Buffer, hexadecimal or canonical preimage. A fresh byte fingerprint, not file metadata, permits a hit.
+const artifactDigests = new Map<string, { readonly fingerprint: string; readonly bytes: number; readonly digest: string }>()
+const ARTIFACT_DIGEST_LIMIT = 32
 
 export function createReadSources(repoPath: string): AtlasReadSources {
   const reads = new Map<string, AtlasArtifactRead>()
@@ -40,11 +45,28 @@ export function readArtifact(repoPath: string, path: string): AtlasArtifactRead 
       return { artifact: { path, state: "unreadable", digest: null, bytes: null } }
     }
     const bytes = readFileSync(join(repoPath, path))
-    return { artifact: { path, state: "available", digest: String(id({ bytes: bytes.toString("hex") })), bytes: bytes.length }, bytes }
+    return { artifact: { path, state: "available", digest: artifactDigest(repoPath, path, bytes), bytes: bytes.length }, bytes }
   } catch (cause) {
     const missing = typeof cause === "object" && cause !== null && "code" in cause && cause.code === "ENOENT"
     return { artifact: { path, state: missing ? "missing" : "unreadable", digest: null, bytes: null } }
   }
+}
+
+function artifactDigest(repoPath: string, path: string, bytes: Buffer): string {
+  const key = JSON.stringify([resolve(repoPath), path])
+  // This raw digest is a private cache discriminator. Artifacts and manifests keep the original canonical id.
+  const fingerprint = String(defaultEncoder.hash(bytes))
+  const previous = artifactDigests.get(key)
+  const digest = previous?.fingerprint === fingerprint && previous.bytes === bytes.length
+    ? previous.digest
+    : String(id({ bytes: bytes.toString("hex") }))
+  artifactDigests.delete(key)
+  artifactDigests.set(key, { fingerprint, bytes: bytes.length, digest })
+  if (artifactDigests.size > ARTIFACT_DIGEST_LIMIT) {
+    const oldest = artifactDigests.keys().next().value
+    if (oldest !== undefined) artifactDigests.delete(oldest)
+  }
+  return digest
 }
 
 /**
@@ -113,7 +135,7 @@ function compare(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0
 }
 
-function freezeRead<T>(value: T): T {
+export function freezeRead<T>(value: T): T {
   if (typeof value !== "object" || value === null || Object.isFrozen(value)) return value
   Object.values(value).forEach(freezeRead)
   return Object.freeze(value)

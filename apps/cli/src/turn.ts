@@ -112,12 +112,14 @@ async function answerPermissions(
   const answered = new Set<string>()
   const decisions = new Map<string, Reply>()
   const family = new Map<string, boolean>([[sessionID, true]])
-  const belongs = async (id: string): Promise<boolean> => {
+  const belongs = async (id: string): Promise<boolean | undefined> => {
     const known = family.get(id)
     if (known !== undefined) return known
-    const parent = (await client.sessions.get({ sessionID: id }, { signal }).catch(() => undefined))?.parentID
-    const result = parent ? await belongs(parent) : false
-    family.set(id, result)
+    const session = await client.sessions.get({ sessionID: id }, { signal }).catch(() => undefined)
+    if (!session) return undefined
+    const result = session.parentID ? await belongs(session.parentID) : false
+    // A failed ancestor read is unknown, not evidence that this Session belongs to another root.
+    if (result !== undefined) family.set(id, result)
     return result
   }
   while (!signal.aborted) {

@@ -138,12 +138,54 @@ TS2353 em `test.use.reducedMotion`, no [run 46774070990](https://github.com/gust
 A falha e as imagens originais permanecem registradas. Não modifica BASE,
 contrato, C05, APIs, stores ou benchmark. [Resultado R19](evidence/r19-genesis-v2-plan.json).
 
-**R20** prepara uma correção somente no spec: usa
+**R20** publicou uma correção somente no spec: usa
 `contextOptions.reducedMotion`, conforme o padrão da migração existente, e
 captura o viewport após rolagem real, exigindo o corpo e parecer dentro da área
-visível. O produto Genesis e o Core permanecem iguais. Tipos, os dois casos e
-a inspeção dos novos PNGs precisam passar antes da qualificação deste recorte.
-[Plano R20](evidence/r20-genesis-ci-correction.json).
+visível. O produto Genesis e o Core permanecem iguais. Na fonte
+`ace4a20179d7fc0142ecd71318e28548eb83c4af`, os **três programas de tipos passaram**
+no [run 46776168281](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46776168281),
+e os **dois casos Genesis passaram sem retry** no
+[run 46776179043](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46776179043).
+A revisão independente das capturas de viewport 1440×900 e 390×900 confirmou
+corpo, parecer, fontes e limites legíveis. Essa prova usa dados sintéticos e
+não declara consumo dos 190 documentos do Mac nem certifica C05.
+[Tipos](evidence/r20-types-review.json) e [interface](evidence/r20-ui-review.json).
+
+O benchmark normal R20 terminou **INCOMPLETE / NOT_CERTIFIED** no
+[run 46777064001](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46777064001).
+O indexador concluiu com exit 0 e **8.724 documentos**, seguido de snapshot e
+readiness. A leitura do snapshot durou **30.904,792 ms**; o evento final registrou
+RSS de **14.454.431.744 bytes no processo da fixture**. A primeira amostra foi
+tentada e não observada; depois houve SIGTERM/143 e shutdown do runner.
+Não foram recuperados artefatos, PNGs ou recibo final de limpeza. O emissor e
+a causa do sinal continuam desconhecidos. Esses dados não demonstram OOM nem
+fornecem um p95. [Revisão terminal](evidence/r20-performance-review.json),
+[progresso completo extraído](evidence/r20-performance-progress.json) e
+[log integral comprimido sem perdas](evidence/r20-performance-job.log.gz).
+
+**R21 em preparação** corrige dois defeitos independentes dessa causa desconhecida:
+o helper buscava o marcador v2 tanto no frame externo como no workspace que
+publica o manifesto; agora ambos os pontos de leitura usam esse workspace.
+Um caso de produção exercita o helper real antes e depois de uma seleção,
+mantendo os dados sintéticos explicitamente fora da evidência de desempenho.
+A leitura nativa recebe reutilização limitada e identificada pelos bytes
+atuais, preservando o digest canônico e o caminho completo do verificador.
+O primeiro miss continua sujeito ao custo de decode e derivação.
+[Escopo, invariantes e gates R21](evidence/r21-content-read-candidate.json).
+
+A base `dev` foi conferida em `03b2c8e3ee52d21ba9867ed759a3928492c494c7`.
+A composição com R20 não tem conflitos textuais e passou por revisão estática
+independente. Os 52 caminhos de integração foram aplicados ao candidato, sem
+colisão com as correções Atlas. Ainda faltam geração/promoção da fronteira,
+gates próprios do cache, tipos integrados e o benchmark normal contratado.
+Isso não é merge de PR nem qualificação da árvore integrada.
+[Revisão de integração](evidence/r20-integration-review.json).
+
+A [auditoria de reutilização](evidence/r20-source-reuse-audit.json) preserva
+16 de 18 escopos de árvore R12 e identifica os deltas Core/App. No corpus
+declarado R8, 136 de 137 arquivos permanecem idênticos em R20; portanto seus
+percentis históricos não são apresentados como nova medição R20. Contrato,
+BASE, corpus, metas, amostragem e prazos permanecem fixados.
 
 ### Fontes localizadas no GitHub e no Mac
 

@@ -2,12 +2,13 @@ import { expect } from "bun:test"
 import { mkdtemp, readFile, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { Effect, Fiber, Result, Schema, Stream } from "effect"
+import { Effect, Fiber, Result, Schema } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { AppProcess } from "@orchestra/core/process"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { testEffect } from "@orchestra/core/test/lib/effect"
+import { observeNativeFixture } from "./native-fixture-diagnostics.fixture"
 
 const it = testEffect(LayerNode.compile(AppProcess.node))
 const evidenceSchema = Schema.Struct({ pid: Schema.Number, profileID: Schema.String, recordID: Schema.String, segmentID: Schema.String, sha256: Schema.String, node: Schema.String })
@@ -28,9 +29,9 @@ it.live("actual Node abrupt death after committed append preserves profile, IDs,
     const child = yield* proc.spawn(ChildProcess.make(node, ["--experimental-strip-types", join(import.meta.dir, "live-outbox-crash.fixture.ts"), mode, directory, marker], {
       cwd: directory, env: {}, extendEnv: false, stdin: "ignore", stdout: "pipe", stderr: "pipe",
     }))
-    const output = yield* Stream.runCollect(child.stdout).pipe(Effect.forkChild)
-    const errors = yield* Stream.runCollect(child.stderr).pipe(Effect.forkChild)
-    return yield* Effect.gen(function* () {
+    const diagnostic = yield* observeNativeFixture(child, { fixture: "live-outbox-crash", mode, privateValues: ["Committed crash fixture café e\u0301."] })
+    return yield* diagnostic.finish(Effect.gen(function* () {
+      diagnostic.phase(mode === "commit" ? "committed-marker" : "reopen-exit")
       const evidence = mode === "commit" ? yield* Effect.raceFirst(
         Effect.gen(function* () {
           while (!(yield* Effect.promise(() => Bun.file(marker).exists()))) yield* Effect.sleep("10 millis")
@@ -39,26 +40,35 @@ it.live("actual Node abrupt death after committed append preserves profile, IDs,
         child.exitCode.pipe(Effect.result, Effect.andThen(Effect.die("Node fixture exited before parent could validate COMMITTED and kill"))),
       ) : undefined
       if (evidence) {
+        diagnostic.phase("validate-marker")
         expect(evidence.pid).toBe(Number(child.pid))
-        expect(yield* child.isRunning).toBe(true)
+        expect(yield* diagnostic.isRunning).toBe(true)
       }
+      diagnostic.phase(mode === "commit" ? "parent-kill" : "reopen-exit")
+      if (mode === "commit") diagnostic.beforeOwnerStop()
       const killPerformed = mode === "commit" ? yield* child.kill({ killSignal: "SIGKILL" }).pipe(Effect.as(true)) : false
       // Exit numbers/signals are diagnostic only. Validated live PID + explicit parent kill + absent normal-exit witnesses prove this path.
+      diagnostic.phase("exit-code")
       const exit = yield* child.exitCode.pipe(Effect.result)
-      const stdout = Buffer.concat([...(yield* Fiber.join(output))]).toString("utf8")
-      const stderr = Buffer.concat([...(yield* Fiber.join(errors))]).toString("utf8")
-      expect(yield* child.isRunning).toBe(false)
+      diagnostic.phase("stdout-join")
+      const stdout = Buffer.concat([...(yield* Fiber.join(diagnostic.output))]).toString("utf8")
+      diagnostic.phase("stderr-join")
+      const stderr = Buffer.concat([...(yield* Fiber.join(diagnostic.errors))]).toString("utf8")
+      expect(yield* diagnostic.isRunning).toBe(false)
       if (mode === "commit") {
         expect(killPerformed).toBe(true)
         expect(stdout).not.toContain("live-outbox-normal-exit")
         expect(yield* Effect.promise(() => Bun.file(`${marker}.normal-exit`).exists())).toBe(false)
       }
       return { exit, stdout, stderr, evidence, killPerformed }
-    }).pipe(Effect.timeout("3 seconds"), Effect.ensuring(
-      child.isRunning.pipe(Effect.flatMap((running) => running ? child.kill({ forceKillAfter: "1 second" }) : Effect.void),
-        Effect.andThen(child.isRunning), Effect.flatMap((running) => running ? Effect.die("Owned Node fixture still running") : Effect.void),
-        Effect.andThen(Fiber.await(output)), Effect.andThen(Fiber.await(errors)), Effect.timeout("2 seconds"), Effect.orDie),
-    ))
+    }).pipe(Effect.timeout("3 seconds")),
+      diagnostic.cleanupStep("handle-state", diagnostic.isRunning).pipe(
+        Effect.flatMap((running) => running ? diagnostic.cleanupStep("kill", child.kill({ forceKillAfter: "1 second" })) : Effect.void),
+        Effect.andThen(diagnostic.cleanupStep("confirm-stopped", diagnostic.isRunning)),
+        Effect.flatMap((running) => running ? Effect.die("Owned Node fixture still running") : Effect.void),
+        Effect.andThen(diagnostic.cleanupStep("stdout-join", Fiber.await(diagnostic.output))),
+        Effect.andThen(diagnostic.cleanupStep("stderr-join", Fiber.await(diagnostic.errors))), Effect.timeout("2 seconds"), Effect.orDie),
+    )
   }))
   const crashed = yield* run("commit")
   const evidence = crashed.evidence

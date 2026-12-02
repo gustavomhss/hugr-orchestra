@@ -52,7 +52,7 @@ export function nodeCard(page: Page, id: string) {
 }
 
 export async function readyView(page: Page, expected: AtlasExpectedView) {
-  const workspace = page.locator('[data-atlas-experience="2"]')
+  const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
   const explorer = workspace.locator('[data-atlas-v2="explorer"]')
   await expect(workspace).toHaveAttribute("data-manifest-id", expected.manifestId)
   await expect(explorer.getByRole("heading", { level: 1 })).toHaveAttribute("title", expected.scope)
@@ -133,7 +133,7 @@ export async function captureUsefulBitmap(page: Page, cdp: CDPSession, testInfo:
 
 async function inspectView(page: Page) {
   return page.evaluate(() => {
-    const workspace = document.querySelector('[data-atlas-experience="2"]')
+    const workspace = document.querySelector('.atw-workspace[data-atlas-experience="2"]')
     const explorer = workspace?.querySelector('[data-atlas-v2="explorer"]')
     const inspector = explorer?.querySelector('[data-atlas-v2="inspector"]')
     const cards = [...(explorer?.querySelectorAll(".atv-lane-inside article[data-node-id]") ?? [])].map((card) => {

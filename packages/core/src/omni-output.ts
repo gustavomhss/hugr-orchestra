@@ -14,6 +14,22 @@ export const DRAIN_GRACE_MS = 2_000
 const HIGH_WATER = 8 * 1024 * 1024
 
 export type Kind = "stdout" | "stderr"
+export type Completion = {
+  readonly state: "pending" | "natural-eof" | "drain-grace" | "owner-stop" | "scope-close" | "stream-error" | "gap" | "ignored" | "unknown"
+  readonly bytes?: number
+}
+const completionWitness = Symbol("orchestra.output-completion")
+type ObservedOutput = { readonly [completionWitness]?: (stream: Kind) => Completion }
+
+/** Internal evidence from the output pump; successful stream termination alone does not prove physical EOF. */
+export function outputCompletion(child: object, stream: Kind): Completion {
+  return (child as ObservedOutput)[completionWitness]?.(stream) ?? { state: "unknown" }
+}
+
+/** Enumerable so lossless handle decorators preserve the witness. Consumers also compare the collected byte count. */
+export function observeOutput<A extends object>(child: A, completion: (stream: Kind) => Completion): A {
+  return Object.defineProperty(child, completionWitness, { value: completion, enumerable: true })
+}
 export type Item = { stream: "stdout" | "stderr" | "pty"; data: Uint8Array; lostBefore?: number }
 
 /**
@@ -32,6 +48,9 @@ export function drain(
   },
 ) {
   let seq = 0
+  let completion: Completion["state"] = "pending"
+  const received = { stdout: 0, stderr: 0 }
+  const gapped = { stdout: false, stderr: false }
   let ended = false
   let discard = false
   let spill: OmniBackground.Sink | undefined
@@ -64,17 +83,19 @@ export function drain(
       const error = systemError("Unknown", "output", `reading the output failed: ${toError(err).message}`, err)
       for (const key of ["stdout", "stderr"] as const) failed[key] ??= error
     }
-    finish()
+    finish("natural-eof")
   })()
 
   function push(item: Item) {
+    const key: Kind = item.stream === "stderr" ? "stderr" : "stdout"
+    if (!ended) received[key] = Math.min(Number.MAX_SAFE_INTEGER, received[key] + item.data.byteLength)
     if (discard) {
       spill?.write(item.data)
       return
     }
-    const key: Kind = item.stream === "stderr" ? "stderr" : "stdout"
     if (input.ignored[key] || failed[key]) return
     if (item.lostBefore) {
+      gapped[key] = true
       input.gap(key, item.lostBefore)
       if (input.policy === "fail") {
         failed[key] = systemError("InvalidData", `fromOmni(${key})`, `${item.lostBefore} bytes of ${key} were lost`)
@@ -91,8 +112,9 @@ export function drain(
     queues[key].bytes += data.length
   }
 
-  function finish() {
+  function finish(reason: Completion["state"]) {
     if (ended) return
+    if (completion === "pending") completion = reason
     ended = true
     clearTimeout(grace)
     discard = true
@@ -118,7 +140,7 @@ export function drain(
         )
     if (!force) spill = input.overflow?.()
     resume()
-    finish()
+    finish("drain-grace")
   }
 
   function resume() {
@@ -172,6 +194,11 @@ export function drain(
     })
 
   return {
+    completion: (stream: Kind): Completion => ({
+      state: input.ignored[stream] ? "ignored" : failed[stream] ? "stream-error" : gapped[stream] ? "gap" : completion,
+      bytes: received[stream],
+    }),
+    stopping: () => { if (completion === "pending") completion = "owner-stop" },
     stream: (kinds: readonly Kind[]): Stream.Stream<Uint8Array, PlatformError.PlatformError> =>
       Stream.fromPull(
         Effect.sync(() => {
@@ -192,7 +219,7 @@ export function drain(
     close: (adopted: boolean) => {
       spill = adopted ? (spill ?? input.overflow?.()) : undefined
       resume()
-      finish()
+      finish("scope-close")
     },
   }
 }
