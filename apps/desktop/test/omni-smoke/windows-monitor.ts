@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { spawn, spawnSync } from "node:child_process"
 import { createHash, randomUUID } from "node:crypto"
-import { lstat, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises"
+import { lstat, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { BUN, fakeLLM, identity, isolated, matches, provider, table, writeConfig } from "@orchestra/omni-campaign/lib"
 import { WindowsInventory } from "@orchestra/omni-campaign/windows-inventory"
@@ -14,10 +14,12 @@ import { emergency } from "./inventory"
 assert.equal(process.platform, "win32")
 assert.equal(process.env.CI, "true")
 assert.ok(process.env.GITHUB_RUN_ID && /^[0-9a-f]{40}$/.test(process.env.WINDOWS_MONITOR_BASE ?? ""))
+assert.ok(process.env.RUNNER_TEMP)
 const build = provenance()
 const scratch = isolated("windows-monitor", {})
 const config = path.join(scratch.home, "config")
-const temporary = path.join(scratch.home, "tmp")
+// The fresh Electron profile includes a UUID and a hash-qualified CLI install directory.
+const temporary = await mkdtemp(path.join(process.env.RUNNER_TEMP, "om-"))
 const toolkit = path.join(scratch.home, "toolkit")
 const report = path.join(scratch.home, "monitor.json")
 const output = path.join(logs, "activity-monitor-windows")
@@ -47,7 +49,7 @@ const launchEnv: Record<string, string> = { ...scratch.env, TMP: temporary, TEMP
 // Match the existing packaged launcher's default native-spawner configuration.
 delete launchEnv.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER
 try {
-  await Promise.all([config, output, temporary].map((directory) => mkdir(directory, { recursive: true })))
+  await Promise.all([config, output].map((directory) => mkdir(directory, { recursive: true })))
   const commit = spawnSync("git", ["-c", "user.name=Monitor Fixture", "-c", "user.email=monitor@example.invalid",
     "commit", "--allow-empty", "-qm", "Monitor fixture"], { cwd: scratch.project, env: scratch.env })
   assert.equal(commit.status, 0, "isolated repository did not get a HEAD")
@@ -269,7 +271,7 @@ try {
       app?.kill()
       await WindowsInventory.stop()
     }
-    await rm(scratch.home, { recursive: true, force: true })
+    await Promise.all([scratch.home, temporary].map((directory) => rm(directory, { recursive: true, force: true })))
   } catch (error) {
     evidence.status = "fail"
     evidence.cleanup = String(error)
