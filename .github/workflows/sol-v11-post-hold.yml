@@ -1,0 +1,75 @@
+name: SOL V11 post-dispatch operator qualification
+
+on:
+  push:
+    branches: [sol-v11-operators]
+    paths:
+      - .github/workflows/sol-v11-post-hold.yml
+      - script/sol-v11-post-hold/**
+
+permissions:
+  contents: read
+
+jobs:
+  post-hold-guards:
+    name: Verify V11 post-dispatch operator sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify frozen source roster
+        id: roster
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sol-v11-post-hold-guards"
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path('script/sol-v11-post-hold')
+          raw = (root / 'manifest.json').read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == 'f1d73c45d650867841ff9dd00c89dbbefa3f71725d876d3813ce82c6434f0b73', 'Frozen source manifest differs'
+          manifest = json.loads(raw)
+          assert manifest['schema'] == 'sol-v11-post-dispatch-source-package' and manifest['syntheticTestMethods'] == 22, 'Wrong source package/test roster'
+          observed = []
+          for entry in manifest['files']:
+              path = root / entry['file']
+              assert path.is_file() and not path.is_symlink(), 'Source must be a regular file'
+              body = path.read_bytes()
+              digest = hashlib.sha256(body).hexdigest()
+              assert len(body) == entry['bytes'] and digest == entry['sha256'], 'Source member differs'
+              observed.append({'path': entry['file'], 'bytes': len(body), 'sha256': digest})
+          out = Path(os.environ['RUNNER_TEMP']) / 'sol-v11-post-hold-guards'
+          (out / 'source-roster.json').write_text(json.dumps({'schema': 'sol-v11-post-hold-source-roster', 'manifestSHA256': hashlib.sha256(raw).hexdigest(), 'commit': os.environ['GITHUB_SHA'], 'runID': int(os.environ['GITHUB_RUN_ID']), 'attempt': int(os.environ['GITHUB_RUN_ATTEMPT']), 'files': observed, 'nativeInputsCreated': False, 'nativeQualificationClaimed': False}, indent=2) + '\n')
+          PY
+      - name: Run post-dispatch operator guards on Linux
+        id: guards
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s script/sol-v11-post-hold -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/sol-v11-post-hold-guards/guards.log"
+      - name: Record actual outcomes
+        if: always()
+        env:
+          ROSTER_OUTCOME: ${{ steps.roster.outcome }}
+          GUARDS_OUTCOME: ${{ steps.guards.outcome }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out = Path(os.environ['RUNNER_TEMP']) / 'sol-v11-post-hold-guards'
+          out.mkdir(parents=True, exist_ok=True)
+          record = {'schema': 'sol-v11-post-hold-guard-outcomes', 'sourceCommit': os.environ['GITHUB_SHA'], 'runID': int(os.environ['GITHUB_RUN_ID']), 'attempt': int(os.environ['GITHUB_RUN_ATTEMPT']), 'branch': os.environ['GITHUB_REF_NAME'], 'sourceRoster': os.environ['ROSTER_OUTCOME'], 'guards': os.environ['GUARDS_OUTCOME'], 'nativeInputsCreated': False, 'nativePermissionsChanged': False, 'nativeQualificationClaimed': False}
+          (out / 'outcomes.json').write_text(json.dumps(record, indent=2) + '\n')
+          PY
+      - name: Preserve source roster and actual guard logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-v11-post-hold-guards-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sol-v11-post-hold-guards
+          if-no-files-found: error
+          retention-days: 14
