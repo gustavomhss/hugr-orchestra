@@ -113,7 +113,9 @@ export function load(file: string, needed: boolean, options: Options = {}) {
       session.state = { ...session.state, legacyPins: pins }
       // The first prepared publication adopts these pins atomically, before allocating a snapshot.
     }
-    yield* session.validateFiles()
+    // Only migrations and interrupted backup operations use the contents of these files.
+    // A settled open checks path and size without scanning every historical snapshot.
+    yield* session.validateFiles(!state || needed || state.active !== null || state.garbage.length > 0)
     return session
   })
 }
@@ -197,11 +199,21 @@ class Session {
     })
   }
 
-  validateFiles() {
+  validateFiles(verifyContents: boolean) {
     const self = this
     return Effect.gen(function* () {
       const protectedCopies = self.protected()
-      yield* Effect.forEach(protectedCopies, (copy) => self.verify(copy))
+      yield* Effect.forEach(protectedCopies, (copy) =>
+        verifyContents
+          ? self.verify(copy)
+          : Effect.gen(function* () {
+              const stat = yield* io(() => info(join(dirname(self.file), copy.name)))
+              if (!stat?.isFile() || stat.isSymbolicLink())
+                return yield* Effect.fail(new Error(`Invalid migration backup: ${copy.name}`))
+              if (stat.size !== BigInt(copy.bytes))
+                return yield* Effect.fail(new Error(`Migration backup bytes changed: ${copy.name}`))
+            }),
+      )
       const allowed = new Set([...protectedCopies, ...self.state.garbage].map((copy) => copy.name))
       if (self.state.active) allowed.add(self.state.active.finalName)
       const names = yield* io(() => readdir(dirname(self.file)))
