@@ -96,6 +96,7 @@ try {
   assert.ok(path.resolve(server.userData).startsWith(path.resolve(temporary) + path.sep), "Electron profile escaped fixture root")
   const ownURL = new URL(server.url)
   assert.equal(ownURL.hostname, "127.0.0.1")
+  evidence.ownedRuntime = { packaged: server.packaged, desktopPID: server.pid, sidecarPID: server.utilityPID }
 
   async function api<T>(route: string, body?: unknown): Promise<T> {
     const url = new URL(route, ownURL)
@@ -145,6 +146,7 @@ try {
     assert.ok(children.every((child) => current.some((row) => matches(row, child))), "cancelling Stop changed the owned workloads")
   }
   bothRemain()
+  evidence.workloads = children
 
   stage = "packaged renderer and Monitor navigation"
   const port = await waitFor("loopback renderer debugger", async () => {
@@ -157,7 +159,7 @@ try {
     const response = await fetch(new URL("/json/list", endpoint), { signal: AbortSignal.timeout(2_000), redirect: "error" }).catch(() => undefined)
     if (!response?.ok) return undefined
     const targets = await response.json() as { url: string; type: string; webSocketDebuggerUrl?: string }[]
-    return targets.find((page) => page.type === "page" && packagedRenderer(page.url) && !page.url.includes("?splash") && page.webSocketDebuggerUrl)
+    return targets.find((page) => page.type === "page" && packagedRenderer(page.url) && page.webSocketDebuggerUrl)
   }, 90_000)
   const socket = new URL(target.webSocketDebuggerUrl!)
   assert.equal(socket.origin, "ws://127.0.0.1:" + port)
@@ -181,7 +183,9 @@ try {
     await waitFor(needle, () => evaluate<boolean>(selector(panel) + "?.innerText.includes(" + JSON.stringify(needle) + ") || undefined"))
   }
   const extension = 'nav#orchestra-navigation button[aria-controls="orchestra-advanced-navigation"]'
+  // The loading window keeps its startup URL as the normal content takes over.
   await waitFor("normal Extensions sidebar", () => evaluate<boolean>("Boolean(" + selector(extension) + ") || undefined"), 120_000)
+  evidence.renderer = { url: target.url, extensionsSidebar: true }
   if (!await evaluate<number>(selector(extension) + ".getClientRects().length"))
     await click("reveal sidebar", selector('button[aria-controls="orchestra-navigation"][aria-expanded="false"]'))
   if (await evaluate<string>(selector(extension) + '.getAttribute("aria-expanded")') === "false")
