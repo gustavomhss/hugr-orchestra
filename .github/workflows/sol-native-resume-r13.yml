@@ -609,3 +609,5 @@ jobs:
           if [[ -f "$root/ssh/tunnel.pid" ]]; then kill "$(cat "$root/ssh/tunnel.pid")" 2>/dev/null || true; fi
           if [[ -f "$root/ssh/sshd.pid" ]]; then sudo kill "$(cat "$root/ssh/sshd.pid")" 2>/dev/null || true; fi
 
+
+# Owner activation: start a fresh R13 recovery host from the qualified revision-2 source.
