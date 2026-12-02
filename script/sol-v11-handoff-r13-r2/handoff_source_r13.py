@@ -13,6 +13,8 @@ POST_MANIFEST = 'c2444b12922a425638cd49619f44b06eb56cb4287f3294a855716f85442644b
 RECOVERY_MANIFEST = 'a0bb18a05e7b6b2dc9c0e2b8cb276764099a71b875c5c302444b72b9a8f92f53'
 NATIVE_RECOVERY_ADAPTER_MANIFEST = '0cbd66843db8835dc0216b0e8d2a3e6755aaf82be680f365c7ad2e0f42c6f889'
 NATIVE_VIEW_HELPER_SHA256 = '9a17b0fe51da7b5a3606d8feb9bcae4ffbf0a009f4858c494b5d7f11f2e9ba68'
+NATIVE_OBSERVATION_ADAPTER_MANIFEST = 'd1892b9f9310d32bb2bb816335a98f97d6c32fa0972792975b14272db66a6d8c'
+INDEX_EPOCH_HELPER_SHA256 = '7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454'
 ORDER = (
     'runtime_authority_v5', 'readable_evidence_v5b', 'historical_evidence_v9',
     'c6_evidence_v5', 'c6_readable_v11', 'runtime_delta_v10', 'qualified_adapt_delta',
@@ -87,6 +89,33 @@ def native_adapter_provenance(files):
             'entrypoint': 'native_recovery_r13.py', 'contractSHA256': contract, 'remoteSHA256': remote,
             'viewHelperSHA256': NATIVE_VIEW_HELPER_SHA256, 'testCount': 42}
 
+def observation_adapter_provenance(files):
+    raw = files['native-observation-adapter-manifest.json']
+    need(sha(raw) == NATIVE_OBSERVATION_ADAPTER_MANIFEST, 'Qualified readonly observer manifest differs')
+    manifest = json.loads(raw)
+    need(manifest.get('schema') == 'sol-native-review-observer-source-r13-r3'
+         and manifest.get('entrypoint') == 'native_observer_r13.py' and manifest.get('testCount') == 66
+         and manifest.get('nativeAdmissionSourceManifestSHA256') == NATIVE_RECOVERY_ADAPTER_MANIFEST,
+         'Qualified readonly observer identity differs')
+    rows = {row['path']: row for row in manifest['files']}
+    need(len(rows) == len(manifest['files']), 'Qualified observer source roster differs')
+    helper = files['index_stat_epoch_r13.py']
+    need(len(helper) == rows['index_stat_epoch_r13.py']['bytes']
+         and sha(helper) == rows['index_stat_epoch_r13.py']['sha256'] == INDEX_EPOCH_HELPER_SHA256,
+         'Qualified index epoch helper differs')
+    native_rows = {row['path']: row for row in json.loads(files['native-recovery-adapter-manifest.json'])['files']}
+    need(all(rows[name] == native_rows[name] for name in (
+         'native_recovery_r13.py', 'native_recovery_contract_r13.py',
+         'native_recovery_remote_r13.py', 'historical_readonly_view_r13.py')),
+         'Observer relabeled or changed an original native admission dependency')
+    return {'sourceManifestSHA256': NATIVE_OBSERVATION_ADAPTER_MANIFEST,
+        'entrypoint': 'native_observer_r13.py', 'testCount': 66,
+        'indexEpochHelperSHA256': INDEX_EPOCH_HELPER_SHA256,
+        'nativeAdmissionSourceManifestSHA256': NATIVE_RECOVERY_ADAPTER_MANIFEST,
+        'originalIndexSHA256': manifest['indexEpoch']['originalSHA256'],
+        'observedIndexSHA256': manifest['indexEpoch']['observedSHA256'],
+        'normalizedIndexSHA256': manifest['indexEpoch']['normalizedSHA256']}
+
 def load_qualified(files, directory):
     oracle = json.loads(files['qualified-oracles.json'])
     need(oracle['schema'] == 'sol-r13-handoff-qualified-dependencies', 'Qualified oracle schema differs')
@@ -104,6 +133,10 @@ def load_qualified(files, directory):
     result['historical_readonly_view_r13'] = load_bytes('historical_readonly_view_r13',
         files['historical_readonly_view_r13.py'], Path(directory) / 'historical_readonly_view_r13.py',
         NATIVE_VIEW_HELPER_SHA256)
+    observation_adapter_provenance(files)
+    result['index_stat_epoch_r13'] = load_bytes('index_stat_epoch_r13',
+        files['index_stat_epoch_r13.py'], Path(directory) / 'index_stat_epoch_r13.py',
+        INDEX_EPOCH_HELPER_SHA256)
     return result
 
 def adapted_checked_inputs(source):

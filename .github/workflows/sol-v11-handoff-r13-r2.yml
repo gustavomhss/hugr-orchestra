@@ -1,4 +1,4 @@
-name: SOL V11 Handoff r13-r2 Qualification
+name: SOL V11 Handoff r13-r3 Qualification
 on:
   push:
     branches: [sol-v11-operators]
@@ -27,7 +27,7 @@ jobs:
           source = Path("script/sol-v11-handoff-r13-r2").resolve()
           evidence = Path("r13-handoff-r2-evidence")
           evidence.mkdir()
-          expected = "c29da3d34cbdd0f1fb0c8d8720f249f46a83dff5a1bf00c5184eddcb403ee43d"
+          expected = "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -46,9 +46,9 @@ jobs:
           assert hashlib.sha256(raw).hexdigest() == expected, "Frozen source manifest differs"
           manifest = json.loads(raw)
           assert manifest["schema"] == "sol-v11-handoff-r13-source-package"
-          assert manifest["testCount"] == 39
-          assert len(manifest["files"]) == 37
-          assert len({r["path"] for r in manifest["files"]}) == 37
+          assert manifest["testCount"] == 47
+          assert len(manifest["files"]) == 40
+          assert len({r["path"] for r in manifest["files"]}) == 40
           rows = []
           for row in manifest["files"]:
               path = source / row["path"]
@@ -67,7 +67,7 @@ jobs:
               "nativeOperationPerformed": False,
           })
           (evidence / "source-manifest.json").write_bytes(raw)
-          print("Verified 37 frozen members and Python syntax; no native operation.")
+          print("Verified 40 frozen members and Python syntax; no native operation.")
           PY
       - name: Run synthetic qualification and retain every actual outcome
         run: |
@@ -114,11 +114,11 @@ jobs:
               result = unittest.TextTestRunner(stream=stream, verbosity=2, resultclass=Result).run(suite)
           tests = list(result.observed.values())
           counts = dict(collections.Counter(row["status"] for row in tests))
-          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 39
-                    and counts == {"PASS": 39} and not result.skipped
+          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 47
+                    and counts == {"PASS": 47} and not result.skipped
                     and not result.expectedFailures and not result.unexpectedSuccesses)
           report = {
-              "schema": "sol-r13-unittest-results", "expectedTests": 39, "discoveredTests": discovered,
+              "schema": "sol-r13-unittest-results", "expectedTests": 47, "discoveredTests": discovered,
               "testsRun": result.testsRun, "successful": passed,
               "failures": [{"id": t.id(), "traceback": trace} for t, trace in result.failures],
               "errors": [{"id": t.id(), "traceback": trace} for t, trace in result.errors],

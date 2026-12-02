@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-from handoff_source_r13 import COLD_MANIFEST, definition, need, sha
+from handoff_source_r13 import COLD_MANIFEST, NATIVE_OBSERVATION_ADAPTER_MANIFEST, definition, need, sha
 
 ROOT = Path('/home/runner/work/_temp/sol-native-recovery')
 CASE = Path('/home/runner/work/hugr-orchestra/hugr-orchestra')
@@ -50,6 +50,33 @@ def preserved_files(context, post_task):
             'checkedMembers': len(checked), 'rosterSHA256': sha(context['helper'].encoded(rows)),
             'postTask': post_task, 'delegatedToNativeTaskIndexAndH3': sorted(POST_DELEGATED) if post_task else [],
             'recordHelperPreserved': True, 'historicalFilesPreserved': True}
+
+def preserved_epoch_files(context, epoch):
+    """One explicit pre-Task stat epoch; every other original member stays byte/mode exact."""
+    epoch.verify_epoch(context, NATIVE_OBSERVATION_ADAPTER_MANIFEST)
+    rows = historical_rows(context)
+    transitions = 0
+    unchanged = 0
+    for row in rows:
+        actual = context['helper'].hash_file(row['path'])
+        if row['path'] == str(CASE / '.git/index'):
+            need(row['sha256'] == epoch.ORIGINAL_SHA256 and row['bytes'] == epoch.INDEX_BYTES
+                 and actual['sha256'] == epoch.OBSERVED_SHA256
+                 and actual['bytes'] == row['bytes'] and actual['mode'] == row['mode'],
+                 'The historical canonical index must match the qualified stat epoch')
+            transitions += 1
+        else:
+            need(all(actual[key] == row[key] for key in ('bytes', 'sha256', 'mode')),
+                 'Historical filesystem member changed: ' + row['path'])
+            unchanged += 1
+    need(transitions == 1 and unchanged + transitions == len(rows), 'Exactly one index epoch member required')
+    proof = epoch.verify_epoch(context, NATIVE_OBSERVATION_ADAPTER_MANIFEST)
+    return {'schema': 'sol-r13-handoff-preserved-files-index-epoch', 'members': len(rows),
+        'checkedUnchangedMembers': unchanged, 'epochVerifiedIndexMembers': transitions,
+        'historicalRosterSHA256': sha(context['helper'].encoded(rows)), 'r13IndexEpoch': proof,
+        'postTask': False, 'delegatedToNativeTaskIndexAndH3': [],
+        'recordHelperPreserved': True, 'otherHistoricalFilesPreserved': True,
+        'canonicalIndexBytesUnchanged': False}
 
 def held_git(module, files):
     """Reuse the qualified private-index read-only Git primitive, including its cleanup."""
@@ -175,11 +202,14 @@ def guard(context, cold, modules, files, payload, *, post_task, require_idle=Fal
         source_manifest_sha=COLD_MANIFEST, hashes=context['hashes'])
     state = source_state(context, modules, payload)
     identity = runtime_identity(context, cold, modules)
-    preserved = preserved_files(context, post_task)
     if post_task:
+        preserved = preserved_files(context, True)
         case = post_case(context, held_git(modules['held_candidate_v11'], files))
     else:
-        case = context['helper'].state(context['binding'], False)
+        epoch = modules['index_stat_epoch_r13']
+        preserved = preserved_epoch_files(context, epoch)
+        adapted_context, _ = epoch.adapt_context(context, NATIVE_OBSERVATION_ADAPTER_MANIFEST)
+        case = adapted_context['helper'].state(context['binding'], False)
         modules['permissions_v11'].new_arm_absent(modules['continuation_r11'])
     q = modules['continuation_r11']; native = modules['native_recovery_contract_r13']
     with sqlite3.connect((ROOT / 'orchestra.sqlite').as_uri() + '?mode=ro', uri=True) as db:

@@ -1,3 +1,27 @@
+# Handoff revision3: proved pre-Task index epoch
+
+This revision retains the same public path script/sol-v11-handoff-r13-r2 and workflow .github/workflows/sol-v11-handoff-r13-r2.yml. It uses a new independently qualified manifest; historical revision2 manifestc29da3d34cbdd0f1fb0c8d8720f249f46a83dff5a1bf00c5184eddcb403ee43d remains historical.
+
+The original entrypoint71dbf96f1794bbfd294b8faa24c30b9baf00250e5dc5976dbae32fee3814d9af, IO module,24 vendored qualified members, source-oracle dictionary and all native admission/Task/H3 source dependencies remain byte-exact. The historical qualifiedManifests and qualifiedDependencies dictionaries retain their original meaning. NativeR2 manifest0cbd continues to identify the actual sole recovery admission.
+
+This package additionally depends on separately qualified observer manifestd1892b9f9310d32bb2bb816335a98f97d6c32fa0972792975b14272db66a6d8c and exact index_stat_epoch_r13.py helper7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454. The new data-only observationAdapter provenance is separate from nativeRecoveryAdapter and historical source dictionaries.
+
+Before presentation, owner inspection/application or unused-grant fallback inspection/application, the runtime verifies the already staged index epoch. The preTask filesystem branch permits exactly the proven8172→28fd canonical index stat transition, with strict first24-byte-per-entry comparison; every other member remains bytes/hash/mode exact. Original restoration helper state is reused in isolated globals with only the explicit case check changed; original helper, binding, source manifests, native review contract and actual index are never modified.
+
+The original preserved_files and post_case functions remain unchanged. After native Task, the established two-write-path and native Task/H3 index authority remains intact. Dispatch/H3 read only the retained epoch receipt and do not require the current index to remain28fd. The runtime also switches to historical receipt-only evidence immediately after owner-apply or fallback-apply, because a legitimate native Task may start after submission. All inspection and presentation phases continue fresh preTask verification. Top-level and report r13IndexEpoch wrappers distinguish a fresh current verification from the retained historical receipt by the presence of verification.
+
+No stage or implicit creation occurs in this package. The separately qualified observer must explicitly stage the original0400 index copy first. Missing, partial, changed or improperly attributed epoch/view evidence refuses before composition. Actual native source, original successful admission, transport pins and both historical/current index descriptors remain separately attributed.
+
+## Current source and qualification
+
+The current manifest contains40 members and47 synthetic tests: the historical33 tests,6 readonly-view tests with only fixture changes needed for the new dependency, and8 new index-handoff tests. No local operation or test was executed by the source author. Actual Linux qualification must verify all source bytes and pass all47 tests before the root operator runs this package.
+
+The CLI and packet shapes are unchanged. Global --source-dir, --source-manifest-sha256 and --cold-source-dir precede the subcommand. Use the new actually acquired manifest SHA. Existing concrete presentation→capture→owner→dispatch→H3 recipes apply, with actual observed review/presentation/event sequence facts. No future native event ID or sequence is inferred.
+
+## Historical revision2 implementation notes
+
+The notes below are retained for operational detail. Their source manifest/test-count statements describe historical revision2; the current revision3 manifest,47-test Linux run and separate observationAdapter dependency are authoritative for this revision.
+
 # Handoff r13-r2: preserved historical maps through a qualified readonly view
 
 This new source package continues the native presentation, delegated owner reply, dispatch observation, guarded fallback and H3 procedures of the qualified handoff package 2f34a5f41f5a0d62a5bf3de55639c7fa4f10b49c6668332b7dacc2a7247a1c3a. It addresses the separate historical-map mode mismatch diagnosed before the first native recovery input. The original maps remain mode0600 with identical bytes and metadata. The original source package, qualification and failed native inspection remain historical evidence.

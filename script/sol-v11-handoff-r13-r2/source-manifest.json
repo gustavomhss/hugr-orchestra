@@ -1,7 +1,7 @@
 {
   "schema": "sol-v11-handoff-r13-source-package",
-  "revision": "historical-readonly-view-r2",
-  "testCount": 39,
+  "revision": "proved-index-stat-epoch-r3",
+  "testCount": 47,
   "entrypoint": "handoff_r13.py",
   "operationPlatform": "Actions Linux",
   "nativeOperationPerformedByQualification": false,
@@ -9,13 +9,19 @@
   "historicalHandoffManifestSHA256": "2f34a5f41f5a0d62a5bf3de55639c7fa4f10b49c6668332b7dacc2a7247a1c3a",
   "externalDependencies": {
     "coldSourceManifestSHA256": "c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523",
-    "nativeRecoveryAdapterManifestSHA256": "0cbd66843db8835dc0216b0e8d2a3e6755aaf82be680f365c7ad2e0f42c6f889"
+    "nativeRecoveryAdapterManifestSHA256": "0cbd66843db8835dc0216b0e8d2a3e6755aaf82be680f365c7ad2e0f42c6f889",
+    "nativeObservationAdapterManifestSHA256": "d1892b9f9310d32bb2bb816335a98f97d6c32fa0972792975b14272db66a6d8c"
   },
   "files": [
     {
+      "path": "README.md",
+      "bytes": 23619,
+      "sha256": "6bff67bc914f5125a413f8955569669841f50bcc307ad58c4ac359e56dcf6b7b"
+    },
+    {
       "path": "handoff_guard_r13.py",
-      "bytes": 16340,
-      "sha256": "c395d359cee96b60c3d21bb0c994b2666808a8970a5dda4dc82271d645ebb33e"
+      "bytes": 18213,
+      "sha256": "4958ef9381ba80bf0e69a2b18e23c40e59cbec471c488206f4f550d03a3b8ad7"
     },
     {
       "path": "handoff_io_r13.py",
@@ -24,8 +30,8 @@
     },
     {
       "path": "handoff_prepare_r13.py",
-      "bytes": 14986,
-      "sha256": "08f43b3fc143e22139cafb4da4f89d380a7752d74564048be6cf45c143312717"
+      "bytes": 15095,
+      "sha256": "f4e50ed95f7f533ba097d7ec0281c5201c469a99325e26a7fe068aa2cf364301"
     },
     {
       "path": "handoff_r13.py",
@@ -34,18 +40,28 @@
     },
     {
       "path": "handoff_runtime_r13.py",
-      "bytes": 13350,
-      "sha256": "a2ded52cf08856f98ff70b99a6057d16b170170a1f5980e10ec118140c7d2c77"
+      "bytes": 14084,
+      "sha256": "ddf5aec64b2d0d3d792ed7fbc5927dac155be66676b95dcfa46e7ea93ebd4d3b"
     },
     {
       "path": "handoff_source_r13.py",
-      "bytes": 11281,
-      "sha256": "415c1b5eceb89184d46944655762c369d20ab1dc3fea3cf5c8f7e190475563ad"
+      "bytes": 13617,
+      "sha256": "17129a60a0210bf0a13dc3b77cd6f51e332f3e27256244e7f9b31653ba6ecd00"
     },
     {
       "path": "historical_readonly_view_r13.py",
       "bytes": 8424,
       "sha256": "9a17b0fe51da7b5a3606d8feb9bcae4ffbf0a009f4858c494b5d7f11f2e9ba68"
+    },
+    {
+      "path": "index_stat_epoch_r13.py",
+      "bytes": 22470,
+      "sha256": "7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454"
+    },
+    {
+      "path": "native-observation-adapter-manifest.json",
+      "bytes": 2603,
+      "sha256": "d1892b9f9310d32bb2bb816335a98f97d6c32fa0972792975b14272db66a6d8c"
     },
     {
       "path": "native-recovery-adapter-manifest.json",
@@ -78,6 +94,11 @@
       "sha256": "f1e10a8007f87a0f1dae82509e00720fa113eaa45e8b46c9e0e45db6ed1e7ee6"
     },
     {
+      "path": "qualified/execution-manifest.json",
+      "bytes": 2732,
+      "sha256": "9e830fa73d45435d9e5ae9d3b1df985af0cbe0a7ba3daceb7b1c2cfc2756bb5c"
+    },
+    {
       "path": "qualified/execution_remote_v11.py",
       "bytes": 19945,
       "sha256": "e34bfbcd09ea92bb564f102baa5bbd195e3f9afd8d185fbd4e128fe71954a19f"
@@ -86,11 +107,6 @@
       "path": "qualified/execution_support_v11.py",
       "bytes": 13696,
       "sha256": "8a99e86f0681700352b4204a1796a23899ac3a4f0729cfcd5a85ad7b312d6a4f"
-    },
-    {
-      "path": "qualified/execution-manifest.json",
-      "bytes": 2732,
-      "sha256": "9e830fa73d45435d9e5ae9d3b1df985af0cbe0a7ba3daceb7b1c2cfc2756bb5c"
     },
     {
       "path": "qualified/first_task_v11.py",
@@ -178,24 +194,25 @@
       "sha256": "9b90a1ba3855cc830aa5613e7e0633e732d5c90df4e93691b867adc2dd593ac9"
     },
     {
-      "path": "README.md",
-      "bytes": 19772,
-      "sha256": "13898fd446350c7c541a1085b5282a9ff0ec2e58e21c8d7ef4788268db888052"
-    },
-    {
       "path": "synthetic_handoff_fixture.py",
       "bytes": 15336,
       "sha256": "5fe27efa35d1cbd83044410d0473a00e51ff272af03c5affe8ae1f52a4964f99"
     },
     {
       "path": "test_handoff_r13.py",
-      "bytes": 36396,
-      "sha256": "cc22d8631d2d5c17d859681343f4e57ed7872c8108372996bd36c620d9842ef9"
+      "bytes": 36625,
+      "sha256": "fb744672a81a58dc1870e9bb22a54dc7a7b73f66dd6efaefa9099647ef1851fa"
     },
     {
       "path": "test_historical_handoff_r13.py",
-      "bytes": 5273,
-      "sha256": "9545c4ebb1008be326d6c3fab4350cf84b2523947ac7c30cbe77d938b6ddced1"
+      "bytes": 5505,
+      "sha256": "7ebd701de9592d1b3d4599fe5df92dc941392b49fbcac01b080e0076dd75a2de"
+    },
+    {
+      "path": "test_index_epoch_handoff_r13.py",
+      "bytes": 7490,
+      "sha256": "c87b1f43b24591c24487befc5aca001b69495cc6307742284c66d145426bd1b9"
     }
-  ]
+  ],
+  "historicalHandoffR2ManifestSHA256": "c29da3d34cbdd0f1fb0c8d8720f249f46a83dff5a1bf00c5184eddcb403ee43d"
 }

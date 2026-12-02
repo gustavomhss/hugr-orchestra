@@ -26,6 +26,7 @@ ORACLE = json.loads((HERE / 'qualified-oracles.json').read_bytes())
 FILES = {p['path']: (HERE / p['path']).read_bytes() for p in ORACLE['files']}
 FILES['qualified-oracles.json'] = (HERE / 'qualified-oracles.json').read_bytes()
 FILES['native-recovery-adapter-manifest.json'] = (HERE / 'native-recovery-adapter-manifest.json').read_bytes()
+FILES['native-observation-adapter-manifest.json'] = (HERE / 'native-observation-adapter-manifest.json').read_bytes()
 for path in HERE.glob('*.py'):
     FILES[path.name] = path.read_bytes()
 MODULES = A.load_qualified(FILES, HERE)
@@ -142,7 +143,8 @@ second = json.load(sys.stdin)
 print(json.dumps({'schema':'synthetic-framing','same':first==second}))
 """
         with patch.object(R,'build',return_value=(program,{'synthetic':'á'},{})), \
-             patch.object(MODULES['historical_readonly_view_r13'], 'verify_view', return_value={'synthetic': True}):
+             patch.object(MODULES['historical_readonly_view_r13'], 'verify_view', return_value={'synthetic': True}), \
+             patch.object(MODULES['index_stat_epoch_r13'], 'verify_epoch', return_value={'synthetic': True}):
             got = R.execute({'phase':'presentation-inspect'},CONTEXT,object(),MODULES,FILES,MANIFEST,OPERATOR)
         self.assertTrue(got['same'])
         self.assertEqual(got['r13Provenance']['operationSourceSHA256'],I.sha(program.encode()))

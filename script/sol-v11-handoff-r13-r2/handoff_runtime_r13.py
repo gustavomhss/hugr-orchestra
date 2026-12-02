@@ -199,10 +199,20 @@ print(json.dumps(observed, ensure_ascii=False))
     program = source.evidence_program(modules, host, state, include_c6) + '\n' + PRELUDE + '\n' + code
     return program, payload, provenance
 
+def index_epoch_readback(context, modules, phase, *, after=False):
+    need(phase in prep.PHASES and type(after) is bool, 'Explicit handoff index boundary required')
+    epoch = modules['index_stat_epoch_r13']
+    historical = phase in ('dispatch-observe', 'held-observe') or (
+        after and phase in ('owner-apply', 'fallback-apply'))
+    if historical:
+        return epoch.receipt_readback(context, source.NATIVE_OBSERVATION_ADAPTER_MANIFEST)
+    return epoch.verify_epoch(context, source.NATIVE_OBSERVATION_ADAPTER_MANIFEST)
+
 def execute(packet, context, cold, modules, files, manifest_sha, operator_sha):
     need(sys.platform.startswith('linux'), 'Operational phases require the actual Actions Linux host')
     view = modules['historical_readonly_view_r13']
     view.verify_view(context, source.NATIVE_RECOVERY_ADAPTER_MANIFEST)
+    index_epoch_readback(context, modules, packet['phase'])
     program, payload, provenance = build(packet, context, modules, files, manifest_sha, operator_sha)
     environment = {'__name__': 'sol_r13_handoff_operation', '_r13_context': context, '_r13_cold': cold,
                    '_r13_modules': modules, '_r13_files': files, '_r13_guard': guards}
@@ -221,12 +231,13 @@ def execute(packet, context, cold, modules, files, manifest_sha, operator_sha):
     value = json.loads(captured.getvalue())
     need(isinstance(value, dict), 'Qualified operation did not return a JSON object')
     readonly_view = view.verify_view(context, source.NATIVE_RECOVERY_ADAPTER_MANIFEST)
+    index_epoch = index_epoch_readback(context, modules, packet['phase'], after=True)
     proof = dict(provenance, operationSourceSHA256=sha(program.encode()))
     value.update(r13Provenance=proof, operatorSourceSHA256=operator_sha, executionHost=context['mapping']['executionHost'],
-                 r13HistoricalReadonlyView=readonly_view)
+                 r13HistoricalReadonlyView=readonly_view, r13IndexEpoch=index_epoch)
     if isinstance(value.get('report'), dict):
         value['report'].update(r13Provenance=proof, operatorSourceSHA256=operator_sha,
-                               r13HistoricalReadonlyView=readonly_view)
+                               r13HistoricalReadonlyView=readonly_view, r13IndexEpoch=index_epoch)
     if packet['phase'] == 'held-observe':
         source.checked_held(modules, files, json.dumps(value).encode(), payload['state'], context['mapping']['executionHost'])
     return value

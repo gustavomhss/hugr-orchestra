@@ -9,7 +9,8 @@ from types import SimpleNamespace
 
 from handoff_io_r13 import encoded, need, output, regular, sha
 from handoff_source_r13 import (COLD_MANIFEST, PLAN_MANIFEST, EXECUTION_MANIFEST, POST_MANIFEST,
-    RECOVERY_MANIFEST, bind_function, checked_inputs, definition, replace_once, native_adapter_provenance)
+    RECOVERY_MANIFEST, bind_function, checked_inputs, definition, replace_once, native_adapter_provenance,
+    observation_adapter_provenance)
 
 CONTEXT_FILES = {'binding.json': 'bindingSHA256', 'map.json': 'transportMapSHA256',
                  'restoration-readback.json': 'restorationReadbackSHA256'}
@@ -61,6 +62,7 @@ def provenance(context, modules, files, manifest_sha, operator_sha):
             'qualifiedManifests': {'plan': PLAN_MANIFEST, 'execution': EXECUTION_MANIFEST,
                 'postHold': POST_MANIFEST, 'cold': COLD_MANIFEST, 'nativeRecovery': RECOVERY_MANIFEST},
             'nativeRecoveryAdapter': native_adapter_provenance(files),
+            'observationAdapter': observation_adapter_provenance(files),
             'historicalEvidenceRelabeled': False}
 
 def check_provenance(value, expected, execution=False):

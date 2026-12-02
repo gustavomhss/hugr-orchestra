@@ -51,7 +51,8 @@ class HandoffReadonlyViewTests(unittest.TestCase):
         verify = Mock(return_value=observed)
         modules = dict(F.MODULES, historical_readonly_view_r13=types.SimpleNamespace(verify_view=verify))
         program = "import json\nprint(json.dumps({'schema':'synthetic-operation','report':{}}))\n"
-        with patch.object(R, 'build', return_value=(program, {}, {})):
+        with patch.object(R, 'build', return_value=(program, {}, {})), \
+             patch.object(modules['index_stat_epoch_r13'], 'receipt_readback', return_value={'synthetic': True}):
             got = R.execute({'phase': 'dispatch-observe'}, F.CONTEXT, object(), modules, F.FILES,
                             F.MANIFEST, F.OPERATOR)
         self.assertEqual(verify.call_count, 2)
@@ -77,7 +78,8 @@ class HandoffReadonlyViewTests(unittest.TestCase):
             verify_view=Mock(return_value=observed)))
         program = "import json\nprint(json.dumps({'schema':'synthetic-held'}))\n"
         with patch.object(R, 'build', return_value=(program, {'state': {}}, {})), \
-             patch.object(A, 'checked_held') as checked:
+             patch.object(A, 'checked_held') as checked, \
+             patch.object(modules['index_stat_epoch_r13'], 'receipt_readback', return_value={'synthetic': True}):
             got = R.execute({'phase': 'held-observe'}, F.CONTEXT, object(), modules, F.FILES,
                             F.MANIFEST, F.OPERATOR)
         self.assertEqual(got['r13HistoricalReadonlyView'], observed)
