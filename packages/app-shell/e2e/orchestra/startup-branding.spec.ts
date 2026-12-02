@@ -77,9 +77,10 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(page.locator("html")).toHaveAttribute("data-color-scheme", scheme)
       await expect(page.locator('[data-component="logo-splash"]')).toHaveCount(0)
       await expect(page.locator("#root svg[viewBox='0 0 234 42']")).toHaveCount(0)
-      // Loading is a plain surface: the comet splash is the only opening mark, so no pulsing logo waits under it.
       if (stage !== "error") {
-        await expect(page.locator("#root [data-app-loading]")).toBeVisible({ timeout: 60_000 })
+        const loading = page.locator("#root [data-app-loading]")
+        await expect(loading).toBeVisible({ timeout: 60_000 })
+        await expect(loading.getByRole("status")).toHaveText("Starting Orchestra…")
         await expect(page.getByRole("img", { name: "HuGR", exact: true })).toHaveCount(0)
         return
       }
@@ -97,3 +98,19 @@ for (const scheme of ["light", "dark"] as const) {
     })
   }
 }
+
+
+test("startup status is visible before the Desktop renderer module executes", { tag: "@source-fixture" }, async ({ page }) => {
+  await page.route("**/desktop-first-paint", async (route) => {
+    await route.fulfill({
+      contentType: "text/html",
+      body: (await readFile(resolve(renderer, "../index.html"), "utf8")).replace(
+        'src="./boot.tsx"',
+        'src="/desktop-paused-module.js"',
+      ),
+    })
+  })
+  await page.route("**/desktop-paused-module.js", (route) => route.fulfill({ contentType: "text/javascript", body: "" }))
+  await page.goto("/desktop-first-paint")
+  await expect(page.getByRole("status")).toHaveText("Starting Orchestra…")
+})
