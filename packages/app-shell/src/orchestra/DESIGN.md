@@ -335,7 +335,7 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   The dotted field has a 22px world grid. Document coordinates retain their original meaning through a
   reversible ×1.75 horizontal / ×2 vertical projection. Opening a saved graph never rearranges or saves it.
   New template copies arrange neighbouring work steps 168 document units apart and Context 116 units above
-  the receiving step. Workflows remain a linear sequence; Hooks retain their actual branches.
+  the receiving step when they share a phase. Context from another phase keeps its own segment. Workflows remain a linear sequence; Hooks retain their actual branches.
   Only the glyph shifts 1px on hover/press over the base 180ms transition. A 2.4s status pulse is reserved
   for an observed running step. Idle nodes, historical outcomes and wires do not imply execution; reduced
   motion disables all Relay canvas transitions and animations, including pseudo-elements.

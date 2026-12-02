@@ -16,13 +16,13 @@
   color: var(--kind-step, var(--mx-blue));
   box-shadow: var(--mx-card-shadow);
 }
-.wf-plan .wf-pick-tile:is(.k-start, .k-inject, .k-record, .k-allow) {
+.wf-plan .wf-pick-tile:is(.k-start, .k-inject, .k-remind, .k-record, .k-allow) {
   color: var(--kind-context, var(--mx-blue));
 }
 .wf-plan .wf-pick-tile:is(.k-gate, .k-verify) {
   color: var(--kind-gate, var(--mx-warm));
 }
-.wf-plan .wf-pick-tile:is(.k-review, .k-condition, .k-ask, .k-remind, .k-repair) {
+.wf-plan .wf-pick-tile:is(.k-ask, .k-repair) {
   color: var(--kind-warm, var(--mx-warm));
 }
 .wf-plan .wf-pick-tile.k-block {
@@ -427,7 +427,7 @@
   inline-size: 16px;
   block-size: 16px;
   flex: none;
-  color: var(--kind-warm, var(--mx-warm));
+  color: var(--kind-step, var(--mx-blue));
 }
 .wf-rule-cond {
   display: grid;

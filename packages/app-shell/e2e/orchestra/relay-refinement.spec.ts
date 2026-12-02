@@ -1,11 +1,13 @@
 import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test"
-import { fitRelayCanvas, setupRelay, type RelayState } from "./relay.fixture"
+import { directory, fitRelayCanvas, setupRelay, type RelayState } from "./relay.fixture"
 
 test.use({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, serviceWorkers: "block", locale: "en-US" })
 
 const editor = (page: Page) => page.locator('[data-component="relay-editor"]')
 const canvas = (page: Page) => page.locator('[data-component="relay-canvas"]')
 const details = (page: Page) => page.locator('[data-component="relay-node-details"]')
+const plan = (page: Page) => page.locator('[data-component="relay-plan"]')
+const rule = (page: Page) => page.locator('[data-component="relay-rule"]')
 const tile = (page: Page, id: string) => canvas(page).locator(`.wf-node[data-id="${id}"] .wf-tile`)
 const saved = (page: Page) => editor(page).locator('.wf-head [data-save="saved"]')
 const errors = new WeakMap<Page, string[]>()
@@ -44,6 +46,33 @@ async function noPageOverflow(page: Page) {
     .toBeLessThanOrEqual(1)
 }
 
+async function createAskHook(page: Page, name: string) {
+  await page.goto("/orchestra/hooks")
+  const createButton = page.getByRole("button", { name: "New hook", exact: true })
+  await expect(createButton).toBeEnabled()
+  await createButton.click()
+  const create = page.getByRole("dialog", { name: "New hook", exact: true })
+  await expect(create.getByRole("radio", { name: /Blank hook/ })).toHaveAttribute("aria-checked", "true")
+  await create.getByRole("radio", { name: /Ask before risky commands/ }).click()
+  await create.getByRole("textbox", { name: "Name", exact: true }).fill(name)
+  await create.getByRole("button", { name: "Create and open", exact: true }).click()
+  await expect(page).toHaveURL(/\/orchestra\/hooks\/doc-\d+$/)
+  await expect(canvas(page).locator(".wf-node")).toHaveCount(4)
+  return page.url().split("/").at(-1)!
+}
+
+async function loopingAnimations(target: Locator) {
+  return target.evaluate(
+    (element) =>
+      element
+        .getAnimations({ subtree: true })
+        .filter(
+          (animation) => animation.playState === "running" && animation.effect?.getTiming().iterations === Infinity,
+        )
+        .length,
+  )
+}
+
 type StoredNode = { id: string; position: number[]; parameters: Record<string, unknown> }
 type SavedDocument = { nodes: StoredNode[]; nodeGroups: { id: string; description: string }[] }
 
@@ -54,7 +83,7 @@ function positions(state: RelayState, id: string) {
 
 for (const scheme of ["dark", "light"] as const) {
   for (const width of [1280, 390]) {
-    test(`relay refinement: ${scheme} ${width} canvases and keyboard inspectors remain usable`, async ({
+    test(`relay refinement: ${scheme} ${width} canvases, lists and keyboard inspectors remain usable`, async ({
       page,
     }, info) => {
       await page.setViewportSize({ width, height: 900 })
@@ -105,6 +134,15 @@ for (const scheme of ["dark", "light"] as const) {
       await expect(details(page)).toHaveCount(0)
       await expect(canvas(page)).toBeFocused()
 
+      await editor(page).getByRole("button", { name: "List", exact: true }).click()
+      await expect(plan(page).locator("[data-phase]")).toHaveCount(2)
+      await expect(
+        plan(page).locator('[data-step="implement.write"] [data-slot="step-context"]'),
+      ).toContainText("Task: add a token-bucket rate limiter to the gateway.")
+      await expect(plan(page).locator('[data-step="implement.checklist"] .wf-step-checks')).toHaveText("3 checks")
+      await noPageOverflow(page)
+      await capture(page, info, `${scheme}-${width}-workflow-list`)
+
       await page.goto("/orchestra/hooks")
       await expect(page.getByRole("button", { name: "New hook", exact: true })).toBeVisible()
       await expect(
@@ -147,6 +185,28 @@ for (const scheme of ["dark", "light"] as const) {
       expect(state.writes).toEqual([])
       expect(positions(state, "relay-tdd_feature")).toEqual(workflowPositions)
       expect(positions(state, "ask-shell")).toEqual(hookPositions)
+
+      // The legacy hook has an alternate Allow branch. List must not silently discard that wiring.
+      await editor(page).getByRole("button", { name: "List", exact: true }).click()
+      await expect(rule(page).getByText("This hook has its own wiring", { exact: true })).toBeVisible()
+      await rule(page).getByRole("button", { name: "Open canvas", exact: true }).click()
+      await expect(canvas(page).locator(".wf-node")).toHaveCount(5)
+      expect(state.writes).toEqual([])
+      expect(positions(state, "ask-shell")).toEqual(hookPositions)
+
+      // Capture the supported rule composition from the shipped template through the real create flow.
+      await createAskHook(page, `List review ${scheme} ${width}`)
+      await editor(page).getByRole("button", { name: "List", exact: true }).click()
+      await expect(rule(page).locator('[data-slot="hook-rule-when"]')).toBeVisible()
+      await expect(
+        rule(page).locator('.wf-rule-cond[data-node="push"]').getByRole("textbox", { name: "Matches", exact: true }),
+      ).toHaveValue("git push *")
+      await expect(
+        rule(page).locator('.wf-rule-cond[data-node="delete"]').getByRole("textbox", { name: "Matches", exact: true }),
+      ).toHaveValue("rm -rf *")
+      await expect(rule(page).locator('[data-slot="hook-rule-then"]')).toBeVisible()
+      await noPageOverflow(page)
+      await capture(page, info, `${scheme}-${width}-hook-list`)
     })
   }
 }
@@ -245,16 +305,7 @@ test("relay refinement: a new hook invalidates an edited sample and only install
   page,
 }, info) => {
   const state = await setupRelay(page, { view: "defaults" })
-  await page.goto("/orchestra/hooks")
-  await page.getByRole("button", { name: "New hook", exact: true }).click()
-  const create = page.getByRole("dialog", { name: "New hook", exact: true })
-  await expect(create.getByRole("radio", { name: /Blank hook/ })).toHaveAttribute("aria-checked", "true")
-  await create.getByRole("radio", { name: /Ask before risky commands/ }).click()
-  await create.getByRole("textbox", { name: "Name", exact: true }).fill("Shell approval refinement")
-  await create.getByRole("button", { name: "Create and open", exact: true }).click()
-  await expect(page).toHaveURL(/\/orchestra\/hooks\/doc-\d+$/)
-  await expect(canvas(page).locator(".wf-node")).toHaveCount(4)
-  const id = page.url().split("/").at(-1)!
+  const id = await createAskHook(page, "Shell approval refinement")
   await capture(page, info, "hook-created-from-approved-template")
   const install = editor(page).getByRole("switch", { name: "Installed in this project", exact: true })
   await expect(install).toBeDisabled()
@@ -429,4 +480,212 @@ test("relay refinement: independent view choices survive reload and a dragged no
     .toBeLessThanOrEqual(0.5)
   expect(positions(state, "protect-generated")).toEqual(after)
   expect(state.writes).toHaveLength(writes)
+})
+
+test("relay refinement: List exposes attached context, real checks and phase instructions without changing topology", async ({
+  page,
+}, info) => {
+  const state = await setupRelay(page, { view: "defaults" })
+  const id = "relay-tdd_feature"
+  const before = positions(state, id)
+  const connections = structuredClone(state.documents.find((item) => item.id === id)!.connections)
+  await page.goto("/orchestra/workflows/relay-tdd_feature")
+  await expect(canvas(page).locator(".wf-node")).toHaveCount(6)
+  await editor(page).getByRole("button", { name: "List", exact: true }).click()
+  const writing = plan(page).locator('[data-step="implement.write"]')
+  const attachment = writing.locator('[data-slot="step-context"]').getByRole("button")
+  await expect(attachment).toContainText("Task: add a token-bucket rate limiter to the gateway.")
+  await expect(writing.locator(".wf-context")).toHaveCount(0)
+  await attachment.click()
+  await expect(writing.locator(".wf-step-main")).toHaveAttribute("aria-expanded", "true")
+  const text = writing.getByRole("textbox", { name: "Text", exact: true })
+  await expect(text).toHaveValue("Task: add a token-bucket rate limiter to the gateway.")
+  const contextSaved = page.waitForRequest(
+    (request) => request.method() === "PATCH" && new URL(request.url()).pathname === `/api/relay/document/${id}`,
+  )
+  await text.fill("Context edited from the workflow list.")
+  expect(
+    ((await contextSaved).postDataJSON() as SavedDocument).nodes.find(
+      (node) => node.id === "implement.inject_context",
+    )?.parameters.text,
+  ).toBe("Context edited from the workflow list.")
+  await expect(saved(page)).toBeVisible()
+  await capture(page, info, "workflow-list-context")
+  await writing.locator(".wf-step-main").click()
+  await expect(attachment).toContainText("Context edited from the workflow list.")
+
+  const gate = plan(page).locator('[data-step="implement.checklist"]')
+  await expect(gate.locator("[data-check]")).toHaveCount(0)
+  await gate.locator(".wf-step-checks").click()
+  await expect(gate.locator(".wf-step-main")).toHaveAttribute("aria-expanded", "true")
+  await expect(gate.locator("[data-check]")).toHaveCount(3)
+  expect(
+    await gate.locator("[data-check]").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-check"))),
+  ).toEqual(["tests_written", "implementation_done", "suite_green"])
+  const command = gate.locator('[data-check="suite_green"]').getByRole("combobox", { name: "Command", exact: true })
+  await expect(command).toHaveValue("${test_cmd}")
+  const checkSaved = page.waitForRequest(
+    (request) => request.method() === "PATCH" && new URL(request.url()).pathname === `/api/relay/document/${id}`,
+  )
+  await command.fill("bun test")
+  const checked = ((await checkSaved).postDataJSON() as SavedDocument).nodes.find(
+    (node) => node.id === "implement.checklist",
+  )!
+  expect(JSON.parse(String(checked.parameters.checklist))).toEqual(
+    expect.arrayContaining([expect.objectContaining({ id: "suite_green", cmd: "bun test" })]),
+  )
+  await expect(saved(page)).toBeVisible()
+  await capture(page, info, "workflow-list-checks")
+  await gate.locator(".wf-step-main").click()
+
+  const phase = plan(page).locator('[data-phase="implement"]')
+  const protocol = phase.getByRole("button", { name: /^Instructions(?: |$)/ })
+  await protocol.click()
+  await expect(protocol).toHaveAttribute("aria-expanded", "true")
+  const instructions = phase.getByRole("textbox", { name: /^Implement \(TDD\) instructions/ })
+  const phaseSaved = page.waitForRequest(
+    (request) => request.method() === "PATCH" && new URL(request.url()).pathname === `/api/relay/document/${id}`,
+  )
+  await instructions.fill("Keep the implementation small and run the declared checks.")
+  expect(
+    ((await phaseSaved).postDataJSON() as SavedDocument).nodeGroups.find((item) => item.id === "implement"),
+  ).toMatchObject({ description: "Keep the implementation small and run the declared checks." })
+  await expect(saved(page)).toBeVisible()
+  await protocol.click()
+  await expect(
+    phase.getByRole("button", { name: "Keep the implementation small and run the declared checks.", exact: true }),
+  ).toBeVisible()
+  await capture(page, info, "workflow-list-phase")
+  expect(positions(state, id)).toEqual(before)
+  expect(state.documents.find((item) => item.id === id)!.connections).toEqual(connections)
+
+  await page.reload()
+  await expect(editor(page).getByRole("button", { name: "List", exact: true })).toHaveAttribute("aria-pressed", "true")
+  await expect(attachment).toContainText("Context edited from the workflow list.")
+  await gate.locator(".wf-step-checks").click()
+  await expect(command).toHaveValue("bun test")
+  await expect(
+    phase.getByRole("button", { name: "Keep the implementation small and run the declared checks.", exact: true }),
+  ).toBeVisible()
+})
+
+test("relay refinement: Hook List edits the same conditions and approval message shown on Canvas", async ({
+  page,
+}, info) => {
+  const state = await setupRelay(page, { view: "defaults" })
+  const id = await createAskHook(page, "List approval refinement")
+  const before = positions(state, id)
+  const connections = structuredClone(state.documents.find((item) => item.id === id)!.connections)
+  await editor(page).getByRole("button", { name: "List", exact: true }).click()
+  const matches = rule(page)
+    .locator('.wf-rule-cond[data-node="push"]')
+    .getByRole("textbox", { name: "Matches", exact: true })
+  await expect(matches).toHaveValue("git push *")
+  const conditionSaved = page.waitForRequest(
+    (request) => request.method() === "PATCH" && new URL(request.url()).pathname === `/api/relay/document/${id}`,
+  )
+  await matches.fill("git push origin *")
+  expect(
+    ((await conditionSaved).postDataJSON() as SavedDocument).nodes.find((node) => node.id === "push")?.parameters.pattern,
+  ).toBe("git push origin *")
+  await expect(saved(page)).toBeVisible()
+
+  const action = rule(page).locator('article[data-node="ask"]')
+  const message = action.getByRole("textbox", { name: /^Shown to the approver/ })
+  const messageSaved = page.waitForRequest(
+    (request) => request.method() === "PATCH" && new URL(request.url()).pathname === `/api/relay/document/${id}`,
+  )
+  await message.fill("Confirm this push with the project owner.")
+  expect(
+    ((await messageSaved).postDataJSON() as SavedDocument).nodes.find((node) => node.id === "ask")?.parameters.message,
+  ).toBe("Confirm this push with the project owner.")
+  await expect(saved(page)).toBeVisible()
+  await action.locator(".wf-step-main").click()
+  await expect(action.locator(".wf-step-main")).toHaveAttribute("aria-expanded", "false")
+  await expect(action.locator(".wf-step-main")).toContainText("Confirm this push with the project owner.")
+  await capture(page, info, "hook-list-edited")
+
+  await editor(page).getByRole("button", { name: "Canvas", exact: true }).click()
+  await expect(canvas(page).locator(".wf-node")).toHaveCount(4)
+  await fitRelayCanvas(page)
+  await tile(page, "push").dblclick()
+  await expect(details(page).getByRole("textbox", { name: "Matches", exact: true })).toHaveValue("git push origin *")
+  await details(page).getByRole("button", { name: "Done", exact: true }).click()
+  await fitRelayCanvas(page)
+  await tile(page, "ask").dblclick()
+  await expect(details(page).getByRole("textbox", { name: /^Shown to the approver/ })).toHaveValue(
+    "Confirm this push with the project owner.",
+  )
+  await details(page).getByRole("button", { name: "Done", exact: true }).click()
+  expect(positions(state, id)).toEqual(before)
+  expect(state.documents.find((item) => item.id === id)!.connections).toEqual(connections)
+  expect(state.writes.some((write) => write.path.startsWith("/api/relay/run"))).toBe(false)
+})
+
+test("relay refinement: only an observed running step animates and reduced motion preserves its readable state", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  const state = await setupRelay(page, { view: "defaults" })
+  const before = positions(state, "relay-tdd_feature")
+  let running = false
+  await page.route(/\/api\/relay\/run(?:\?|$)/, async (route) => {
+    const request = route.request()
+    if (request.method() !== "GET") return route.fallback()
+    const run = {
+      runID: "run-relay-refinement",
+      documentID: "relay-tdd_feature",
+      status: "running",
+      position: "implement.write",
+      startedAt: 1_700_000_000_000,
+      steps: [{ wp: "implement.write", status: "running", attempts: 1, checks: [] }],
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: { "access-control-allow-origin": "*" },
+      body: JSON.stringify({ location: { directory }, data: running ? [run] : [] }),
+    })
+  })
+  await page.goto("/orchestra/workflows/relay-tdd_feature")
+  await expect(canvas(page).locator(".wf-node")).toHaveCount(6)
+  await expect(canvas(page).locator('[data-state="run"]')).toHaveCount(0)
+  await expect.poll(() => loopingAnimations(canvas(page))).toBe(0)
+
+  running = true
+  await page.reload()
+  const active = canvas(page).locator('.wf-node[data-id="implement.write"]')
+  await expect(active).toHaveAttribute("data-state", "run")
+  await expect(tile(page, "implement.write")).toHaveAccessibleDescription("running")
+  await fitRelayCanvas(page)
+  await expect.poll(() => loopingAnimations(active)).toBe(1)
+  await expect.poll(() => loopingAnimations(canvas(page))).toBe(1)
+  const plate = tile(page, "implement.write")
+  const box = (await plate.boundingBox())!
+  const glyph = active.locator(".wf-node-glyph")
+  await plate.hover()
+  await expect
+    .poll(() =>
+      glyph.evaluate((element) => {
+        const transform = getComputedStyle(element).transform
+        return transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42
+      }),
+    )
+    .toBeLessThan(0)
+  await expect.poll(() => glyph.evaluate((element) => element.getAnimations().length)).toBe(0)
+  const hovered = (await plate.boundingBox())!
+  expect(Math.max(Math.abs(hovered.x - box.x), Math.abs(hovered.y - box.y))).toBeLessThanOrEqual(0.5)
+
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expect.poll(() => loopingAnimations(canvas(page))).toBe(0)
+  await expect(plate).toHaveAccessibleDescription("running")
+  await expect(active).toHaveAttribute("data-state", "run")
+  await expect(glyph).toHaveCSS("transform", "none")
+  await plate.click()
+  await canvas(page).press("Enter")
+  await expect(details(page)).toHaveAccessibleName("Write code (TDD)")
+  await details(page).getByRole("button", { name: "Done", exact: true }).click()
+  await expect(canvas(page)).toBeFocused()
+  expect(state.writes).toEqual([])
+  expect(positions(state, "relay-tdd_feature")).toEqual(before)
 })

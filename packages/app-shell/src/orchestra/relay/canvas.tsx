@@ -165,7 +165,7 @@ export function Canvas(props: {
   const at = (id: string) => byID().get(id)
   const outs = (node: FlowNode) => outputsOf(props.flow, node, props.outputs)
   // Context is still part of the persisted sequence. Only its port direction changes when placed above its receiver.
-  const vertical = createMemo(() =>
+  const attachments = createMemo(() =>
     props.flow.kind !== "workflow"
       ? []
       : props.flow.edges.filter((edge) => {
@@ -182,8 +182,14 @@ export function Canvas(props: {
           )
         }),
   )
-  const inputSide = (id: string): "top" | undefined => (vertical().some((edge) => edge.to === id) ? "top" : undefined)
-  const outputSide = (id: string): "bottom" | undefined => (vertical().some((edge) => edge.from === id) ? "bottom" : undefined)
+  const inputSide = (id: string): "top" | undefined =>
+    attachments().some(
+      (edge) => edge.to === id && phaseOf(props.flow, edge.from)?.id === phaseOf(props.flow, edge.to)?.id,
+    )
+      ? "top"
+      : undefined
+  const outputSide = (id: string): "bottom" | undefined =>
+    attachments().some((edge) => edge.from === id) ? "bottom" : undefined
   const groups = createMemo(() =>
     props.flow.phases.flatMap((phase) => {
       const rect = groupRect(
@@ -206,7 +212,8 @@ export function Canvas(props: {
         outputs: outs(from.node).length,
         fromGroup: groupOf(edge.from),
         toGroup: groupOf(edge.to),
-        vertical: vertical().some((item) => sameEdge(item, edge)),
+        vertical: outputSide(edge.from) === "bottom" && inputSide(edge.to) === "top",
+        fromBottom: outputSide(edge.from) === "bottom",
       })
       const on = selected().has(edge.from) || selected().has(edge.to)
       const ok = !!props.path && props.path.includes(edge.from) && props.path.includes(edge.to)

@@ -61,6 +61,7 @@ export function edgePath(input: {
   fromGroup?: Rect
   toGroup?: Rect
   vertical?: boolean
+  fromBottom?: boolean
 }) {
   // An attached Context keeps its real edge and enters its receiving step from above.
   if (input.vertical) {
@@ -76,6 +77,27 @@ export function edgePath(input: {
       angle: (Math.atan2(ty - sy - c, tx - sx) * 180) / Math.PI,
       back: false,
     }
+  }
+  // A Context outside the receiving phase keeps its bottom socket, but enters from the left. The corridor
+  // stays outside the header instead of drawing the real connection through the phase name and controls.
+  if (input.fromBottom) {
+    const sx = input.from.x + NODE / 2
+    const sy = input.from.y + NODE
+    const tx = input.to.x
+    const ty = input.to.y + NODE / 2
+    const left = Math.min(tx - 22, input.toGroup ? input.toGroup.x - 12 : tx - 22)
+    const turn =
+      input.toGroup && sy < input.toGroup.y
+        ? Math.max(sy, Math.min(sy + 28, input.toGroup.y - 16))
+        : sy + 28
+    const points: [number, number][] = [
+      [sx, sy],
+      [sx, turn],
+      [left, turn],
+      [left, ty],
+      [tx, ty],
+    ]
+    return { d: rounded(points, 16), mx: left, my: (turn + ty) / 2, angle: 90, back: false }
   }
   const sx = input.from.x + NODE
   const sy = portY(input.from, input.port, input.outputs)
@@ -170,7 +192,8 @@ export function fitView(
 }
 
 // Flows that fit legibly open as an overview. Extensive graphs and narrow screens start at their entry with
-// readable tiles; Fit remains an explicit overview. Height also constrains the entry so a short viewport cannot cut it off.
+// readable tiles; Fit remains an explicit overview. Height constrains the entry when there is enough room at 10%;
+// the minimum zoom still applies when the overlays leave less space than one tile.
 export function initialView(
   content: Rect,
   entry: Point | undefined,

@@ -31,6 +31,7 @@ import {
   wildcard,
 } from "./graph"
 import { hookDocument, hookPresets } from "./presets"
+import { groupRect, toCanvas } from "./geometry"
 
 const node = (id: string, type: string, parameters: Record<string, unknown> = {}) => ({
   id,
@@ -557,7 +558,8 @@ describe("edits", () => {
   test("Context is positioned above its receiver without changing its sequence or phase", () => {
     const base = workflow()
     const context = { id: "context", name: "Context", type: "relay.inject", x: 0, y: 0, parameters: { text: "Brief" } }
-    const source = insertNode(base, context, { id: "start", port: 0 })
+    const inserted = insertNode(base, context, { id: "start", port: 0 })
+    const source = { ...inserted, phases: [{ ...base.phases[0], nodeIds: ["context", "a", "g"] }] }
     const flow = layoutWorkflow(source)
     const at = (id: string) => flow.nodes.find((item) => item.id === id)!
     expect(at("context").x).toBe(at("a").x)
@@ -572,7 +574,8 @@ describe("edits", () => {
   test("several Context nodes share a clear row above the receiving step", () => {
     const context = (id: string) => ({ id, name: id, type: "relay.inject", x: 0, y: 0, parameters: { text: id } })
     const first = insertNode(workflow(), context("one"), { id: "start", port: 0 })
-    const source = insertNode(first, context("two"), { id: "one", port: 0 })
+    const inserted = insertNode(first, context("two"), { id: "one", port: 0 })
+    const source = { ...inserted, phases: [{ ...first.phases[0], nodeIds: ["one", "two", "a", "g"] }] }
     const flow = layoutWorkflow(source)
     const at = (id: string) => flow.nodes.find((item) => item.id === id)!
     expect(at("one").y).toBe(at("two").y)
@@ -582,6 +585,27 @@ describe("edits", () => {
     expect(at("g").x - at("a").x).toBe(168)
     expect(chain(flow).map((item) => item.id)).toEqual(["start", "one", "two", "a", "g", "b"])
     expect(flow.edges).toEqual(source.edges)
+  })
+
+  test("a Context in the preceding phase does not pull its phase over the receiving one", () => {
+    const base = workflow()
+    const context = { id: "context", name: "Context", type: "relay.inject", x: 0, y: 0, parameters: { text: "Brief" } }
+    const inserted = insertNode(base, context, { id: "g", port: 0 })
+    const source = {
+      ...inserted,
+      phases: [
+        { ...base.phases[0], nodeIds: ["a", "g", "context"] },
+        { id: "next", name: "Next phase", description: "", nodeIds: ["b"] },
+      ],
+    }
+    const flow = layoutWorkflow(source)
+    const frames = flow.phases.map((phase) =>
+      groupRect(flow.nodes.filter((node) => phase.nodeIds.includes(node.id)).map(toCanvas))!,
+    )
+    expect(frames[0].x + frames[0].w).toBeLessThan(frames[1].x)
+    expect(chain(flow).map((item) => item.id)).toEqual(["start", "a", "g", "context", "b"])
+    expect(flow.edges).toEqual(source.edges)
+    expect(flow.phases).toEqual(source.phases)
   })
 
   test("steps outside the sequence go to a row of their own below the tidied ones", () => {

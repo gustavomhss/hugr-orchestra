@@ -12,6 +12,7 @@ import {
   intersects,
   LABEL_WIDTH,
   minimapPoint,
+  MIN_ZOOM,
   neighbour,
   NODE,
   nudge,
@@ -141,9 +142,36 @@ describe("wires", () => {
       port: 0,
       outputs: 1,
       vertical: true,
+      fromBottom: true,
     })
     expect(path.d).toBe(`M252 ${NODE} C252 172 252 172 252 240`)
     expect([path.mx, path.my, path.angle, path.back]).toEqual([252, 172, 90, false])
+  })
+
+  test("a Context outside its receiving phase reaches the left input without crossing the phase header", () => {
+    const from = toCanvas({ x: 240, y: 132 })
+    const to = toCanvas({ x: 240, y: 248 })
+    const group = groupRect([to, toCanvas({ x: 408, y: 248 })])!
+    const path = edgePath({ from, to, port: 0, outputs: 1, fromBottom: true, toGroup: group })
+    // The upper bend is above the header; the long vertical section is outside the phase's left border.
+    expect(path.d).toBe(
+      "M472 368 L472 380 Q472 392 460 392 L380 392 Q364 392 364 408 L364 532 Q364 548 380 548 L420 548",
+    )
+    expect(path.mx).toBeLessThan(group.x)
+    expect([path.my, path.angle]).toEqual([470, 90])
+    expect(contains(bounds([from, to], [group]), { x: path.mx, y: path.my })).toBe(true)
+  })
+
+  test("moving an external Context near the header keeps its output and the target port attached", () => {
+    const from = { x: 420, y: 288 }
+    const to = { x: 434, y: 496 }
+    const group = groupRect([to])!
+    const path = edgePath({ from, to, port: 0, outputs: 1, fromBottom: true, toGroup: group })
+    // With only 16px above the header, the connection turns immediately and continues through the side corridor.
+    expect(path.d.startsWith("M472 392 L472 392 Q472 392 472 392")).toBe(true)
+    expect(path.d.endsWith("L434 548")).toBe(true)
+    expect(path.mx).toBeLessThan(group.x)
+    expect(path.angle).toBe(90)
   })
 
   test("rounded corners never exceed half of either adjacent segment", () => {
@@ -217,12 +245,25 @@ describe("view", () => {
 
   test("the entry remains fully visible when the viewport is too short for the normal initial scale", () => {
     const entry = { x: 300, y: 480 }
-    const viewport = { w: 1280, h: 200 }
+    const viewport = { w: 1280, h: 220 }
     const inset = viewInset(false, false)
     const view = initialView({ x: 236, y: 384, w: 4000, h: 1800 }, entry, viewport, inset)
     expect(view.k).toBeLessThan(0.85)
     expect(view.y + entry.y * view.k).toBeGreaterThanOrEqual(inset.top)
     expect(view.y + (entry.y + NODE) * view.k).toBeLessThanOrEqual(viewport.h - inset.bottom)
+  })
+
+  test("the minimum zoom remains 10% when the reserved overlays leave less room than one tile", () => {
+    const entry = { x: 300, y: 480 }
+    const viewport = { w: 1280, h: 200 }
+    const inset = viewInset(false, false)
+    const view = initialView({ x: 236, y: 384, w: 4000, h: 1800 }, entry, viewport, inset)
+    expect(viewport.h - inset.top - inset.bottom).toBeLessThan(NODE * MIN_ZOOM)
+    expect(view.k).toBe(MIN_ZOOM)
+    // The tile remains in the canvas, but a 10px reserved region cannot contain a 104px tile at the minimum zoom.
+    expect(view.y + entry.y * view.k).toBe(inset.top)
+    expect(view.y + (entry.y + NODE) * view.k).toBeGreaterThan(viewport.h - inset.bottom)
+    expect(view.y + (entry.y + NODE) * view.k).toBeLessThan(viewport.h)
   })
 
   test("zoom keeps the point under the cursor fixed and clamps between 10% and 200%", () => {

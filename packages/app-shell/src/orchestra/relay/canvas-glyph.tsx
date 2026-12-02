@@ -46,7 +46,6 @@ export function CanvasGlyph(props: { name: Glyph }) {
       fill-rule="evenodd"
       clip-rule="evenodd"
       aria-hidden="true"
-      focusable="false"
       innerHTML={GLYPHS[props.name]}
     />
   )

@@ -669,8 +669,15 @@ export function wildcard(pattern: string, value: string) {
 // Phases occupy two columns with generous space between steps. Attached Context stays above its receiver;
 // the persisted linear sequence and phase membership remain unchanged.
 export function layoutWorkflow(flow: Flow): Flow {
-  const order = listedSteps(flow)
-  const contexts = new Map(order.map((node) => [node.id, node.type === INJECT ? [] : contextOf(flow, node.id)]))
+  const sequence = steps(flow)
+  const contexts = new Map(sequence.map((node) => [
+    node.id,
+    node.type === INJECT
+      ? []
+      : contextOf(flow, node.id).filter((context) => phaseOf(flow, context.id)?.id === phaseOf(flow, node.id)?.id),
+  ]))
+  const attached = new Set([...contexts.values()].flatMap((nodes) => nodes.map((node) => node.id)))
+  const order = sequence.filter((node) => !attached.has(node.id))
   const segments = order.reduce<{ key: string; ids: string[] }[]>((acc, node) => {
     const key = phaseOf(flow, node.id)?.id ?? `~${node.id}`
     const last = acc.at(-1)
