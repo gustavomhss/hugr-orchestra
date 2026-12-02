@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "qualification": "PASS_INSTRUMENTATION_AND_E2E_TYPES_ONLY",
+  "observedAtUtc": "2026-12-02 18:35:54 UTC",
+  "source": {
+    "sha": "780b034421fbe02afce998e8c9cd755a08baa313",
+    "tree": "ce7e930002252a1792afd29c950a6bf273427441",
+    "parent": "f4af2862c99fda04e8b1056af0ba8e1c0cc69663",
+    "changedFiles": [
+      "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts"
+    ],
+    "helperBlob": "14678908eeacc8412edf23fd86ae5fd8fbd24ad4",
+    "helperSha256": "5533000ddf3187c4814b58985520f080c26a36b683c89266758c992620c21772",
+    "helperBaseBlob": "175e8550d6865920db558b1bf40beeae37c73092"
+  },
+  "change": {
+    "purpose": "Remove one browser-automation round trip between font readiness and the inspection before the screenshot.",
+    "serialMatchers": "Original matcher bytes and order preserved in shared assertView; selected identity still precedes inspector viewport validation.",
+    "readyView": "Warmup/preparation retains serial matchers then fonts.ready, returning void without inspecting all cards.",
+    "before": "inspectView(page, true) awaits document.fonts.ready and then performs the original inspection in one browser evaluation.",
+    "after": "inspectView(page) calls the same inspection synchronously without a new font wait.",
+    "preserved": [
+      "trusted input",
+      "clock definitions and same-document checks",
+      "real CDP PNG capture",
+      "before and after validation",
+      "sample counts",
+      "percentile definition",
+      "budgets",
+      "product runtime"
+    ],
+    "browserEvaluationsRemovedPerCapture": 1,
+    "millisecondsSaved": null
+  },
+  "helper": {
+    "qualification": "INSTRUMENTATION_REGRESSION_ONLY_NOT_PERFORMANCE",
+    "snapshot": {
+      "sha": "4a352a1f858347eaeadff3e1f6a51924b0b4e8f8",
+      "tree": "f480ae222f79ee0b0aede62e31e5db8a2fe52f8c",
+      "sourceDelta": [
+        ".ci-run.json"
+      ],
+      "requestBlob": "2b92d9e1b60334b5747c8ea38952bfdc1c2f6d24",
+      "requestSha256": "e5429d8b1be1a9f40747742f74e77bb68ad10b3445fca9e1f46be73c37c6bf3a"
+    },
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-measurement.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "ci": {
+      "run": 46940721212,
+      "attempt": 1,
+      "job": 143674220095,
+      "runner": "ubuntu-24.04",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46940721212",
+      "testsPassed": 1,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "flaky": 0,
+      "retries": 0,
+      "testResults": 1,
+      "samples": 2,
+      "runtimeErrors": 0,
+      "pageErrors": 0,
+      "unexpectedRequests": 0
+    },
+    "cleanup": {
+      "job": 143676240070,
+      "status": "completed",
+      "conclusion": "success",
+      "branch": "ci-run-linux-mx6glw4l-4a352a1",
+      "branchGetStatus": 404,
+      "scope": "temporary snapshot branch only"
+    },
+    "artifact": {
+      "id": 15639444385,
+      "members": 12,
+      "file": "r28-measurement-helper.zip.xz",
+      "compression": "xz preset 6",
+      "xz": {
+        "bytes": 697596,
+        "sha256": "5d70ade4144f9bbc711d17d9f2a3fe8f44a3536cc6b204fc7b906c35c404f7b4",
+        "gitBlob": "a8bb482b3ece0253261345fac9e15ada878617c8"
+      },
+      "originalZip": {
+        "bytes": 1965479,
+        "sha256": "31fc40cbbc8f6b58bb3a258c637a2e78f167c84e5608e3224f98d7251224a7fc",
+        "gitBlob": "58a2b48627b1a976940c1a2d7118bf7c507f19f5"
+      },
+      "roundtripExact": true,
+      "restoreCommand": "xz -dc r28-measurement-helper.zip.xz > r28-measurement-helper.zip"
+    },
+    "binding": {
+      "file": "r28-measurement-binding.json",
+      "bytes": 19807,
+      "sha256": "cc905b5c8b4335b018046ad7e38f46dca1e11de26b46c175c1fdd3e554ee5942",
+      "gitBlob": "bcc27f65974238ea144887a1af6ca8d521f27de4",
+      "derivation": {
+        "zipMember": "test-ci-evidence/playwright-runtime.json",
+        "attachmentName": "atlas-measurement-binding.json",
+        "field": "tests[].results[].attachments[].body, reached recursively through suites",
+        "encoding": "Base64 decoded directly to bytes; no JSON reserialization"
+      }
+    },
+    "samples": [
+      {
+        "operation": "indexedFirstUsefulMap",
+        "index": 0,
+        "state": "observed",
+        "selection": null,
+        "bytes": 282937,
+        "sha256": "789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00",
+        "rgbaSha256": "9bf89776411eb8b6825f53fc3af8ee697a1b84289d94e8948310d0b1b8d274b7",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "identicalPngEntries": 3,
+        "visualReview": "PASS: independent full-resolution inspection of the expected map or selected card and inspector",
+        "zipMember": "packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/indexedFirstUsefulMap-000.png"
+      },
+      {
+        "operation": "localSelection",
+        "index": 0,
+        "state": "observed",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "bytes": 310614,
+        "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6",
+        "rgbaSha256": "627f65d19403045c31cea2216374859e6f55a12987c5ce5fbb5b8c0e8869313b",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "identicalPngEntries": 3,
+        "visualReview": "PASS: independent full-resolution inspection of the expected map or selected card and inspector",
+        "zipMember": "packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/localSelection-000.png"
+      }
+    ],
+    "bindingChecks": {
+      "manifest": "synthetic-ui-manifest-head",
+      "expectedScopeAndSelectionBeforeAndAfter": true,
+      "selectionInputIsTrusted": true,
+      "fontsLoadedBeforeAndAfter": true,
+      "sameTimeOrigin": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "deviceScaleFactor": 1
+    }
+  },
+  "e2eTypes": {
+    "snapshot": {
+      "sha": "3079e4caf25db1abda9927ee141cf24e209ecf98",
+      "tree": "b85d2c26b0d884d25c455d2f4a2920e493a37ddf",
+      "parent": "780b034421fbe02afce998e8c9cd755a08baa313",
+      "soleDelta": ".ci-run.json",
+      "requestSha256": "8e830bbe58d4d736e6069b018ec5604bcc89d90dd8a3f4b904545cdf3b85ec19",
+      "requestGitBlob": "6e9d3f82a3ae5983c9388f02f119f6e971cf195d"
+    },
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "-t",
+        "^app e2e types, including the Lean visual capture spec$"
+      ],
+      "env": {}
+    },
+    "run": {
+      "id": 46940732502,
+      "attempt": 1,
+      "branch": "ci-run-linux-mx6gmrom-3079e4c",
+      "status": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-12-02T18:31:36Z",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46940732502"
+    },
+    "testJob": {
+      "id": 143674260948,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-02T18:31:22Z",
+      "runTestsStep": {
+        "name": "Run tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-02T18:30:44Z",
+        "completed_at": "2026-12-02T18:31:12Z"
+      },
+      "pass": 1,
+      "filteredOut": 2,
+      "fail": 0,
+      "files": 1,
+      "wrapperMs": 28030.97,
+      "reportedTotalSeconds": 28.26,
+      "command": "tsgo -p e2e/tsconfig.json",
+      "proofLines": [
+        "2026-12-02T18:31:12.7052825Z $ tsgo -p e2e/tsconfig.json",
+        "2026-12-02T18:31:12.7077348Z (pass) app e2e types, including the Lean visual capture spec [28030.97ms]",
+        "2026-12-02T18:31:12.8204674Z  1 pass",
+        "2026-12-02T18:31:12.8205009Z  2 filtered out",
+        "2026-12-02T18:31:12.8205230Z  0 fail",
+        "2026-12-02T18:31:12.8205579Z Ran 1 test across 1 file. [28.26s]"
+      ]
+    },
+    "cleanup": {
+      "jobId": 143675792713,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-02T18:31:31Z",
+      "logNamesExpectedBranch": true,
+      "matchingRefsAfterCleanup": [],
+      "branchAbsenceVerified": true,
+      "scope": "temporary CI snapshot branch only"
+    },
+    "logs": {
+      "test": {
+        "file": "r28-measurement-types.log.gz",
+        "gzip": {
+          "bytes": 17601,
+          "sha256": "d6f055c9da671c90262a05147a1d58c7f5e9f3b1767bf23c58e50de4fe6a7f5a",
+          "gitBlob": "ec3037d6acf51f4c7e1e4371beaf351b07ebb07b"
+        },
+        "decodedUtf8Bytes": 69884,
+        "decodedUtf8Sha256": "acd352407acf848d2c7d2d51e7cba25b0c1f00a760fc116e22cbc98702e4ee9c",
+        "roundtripExact": true
+      },
+      "cleanup": {
+        "file": "r28-measurement-types-cleanup.log.gz",
+        "gzip": {
+          "bytes": 922,
+          "sha256": "a0225714c224dd6d1926e9c17ad653531914533d983e8ab2b68316538c8884a9",
+          "gitBlob": "288f5cee2f39ac5ed7c6f00dcef0a6de9cb4a8a6"
+        },
+        "decodedUtf8Bytes": 2296,
+        "decodedUtf8Sha256": "fcae842c958d3583f64a481c361df1185cd196eb0d04456156c920585738d9bf",
+        "roundtripExact": true
+      }
+    },
+    "logEncodingScope": "The connector returned decoded GitHub job-log text. Hashes cover its exact UTF-8 encoding, including the original decoded BOM when present; no claim about the original HTTP transport encoding. Gzip roundtrip is byte-exact."
+  },
+  "priorArchiveCorrection": {
+    "commit": "f4af2862c99fda04e8b1056af0ba8e1c0cc69663",
+    "index": "r28-log-preservation.json",
+    "guards": {
+      "run": 46940257062,
+      "job": 143672576906,
+      "conclusion": "success",
+      "rules": 78,
+      "changedPaths": 747,
+      "gates": 0,
+      "warnings": 81,
+      "errors": 0
+    },
+    "atlasGuard": {
+      "run": 46940257031,
+      "job": 143672576422,
+      "conclusion": "success",
+      "scope": "Own change detection; no Own-anchored changes detected"
+    }
+  },
+  "acceptance": {
+    "campaign": "IN_PROGRESS",
+    "global": "NOT_GRANTED",
+    "performance": "NOT_CERTIFIED",
+    "C05": "NOT_VERIFIABLE",
+    "humanSessionsCompleted": 0,
+    "humanSessionsRequired": 5,
+    "historicalNormalSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+    "historicalNormalResultsUnchanged": true,
+    "newBenchmarkCollection": false,
+    "newAcceptanceGate": false
+  },
+  "limits": [
+    "Synthetic data with the production UI qualifies the helper, not native performance or product speedup.",
+    "The two qualification snapshots add only their own .ci-run.json to source780b; requests are not added to the feature branch.",
+    "The normal R28 measurements remain bound to source985 and its previous helper; no prior latency is recalculated or transferred to this instrument.",
+    "No local product, repository test, typecheck, build or generator was executed; local work was source review and offline evidence processing."
+  ]
+}

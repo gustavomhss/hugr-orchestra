@@ -1,3 +1,17 @@
+# R28 — medidor qualificado e preservação corrigida
+
+A continuação da sessão peixe34 qualificou uma correção limitada do medidor na fonte **780b034421fbe02afce998e8c9cd755a08baa313**. A espera pelas fontes e a inspeção anterior ao screenshot passaram a compartilhar uma avaliação no navegador. Isso elimina uma chamada de automação por captura, mantendo os matchers seriais, a preparação, o clique confiável, os relógios, o screenshot e a revalidação posterior. O ganho em milissegundos ainda não foi medido.
+
+O [teste do medidor](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46940721212) passou com **1 teste, 2 amostras observadas, zero falhas e zero retries**. Os dois PNGs foram inspecionados em resolução integral e mostram o mapa e a seleção esperados na UI de produção com dados sintéticos. O [gate de tipos E2E](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46940732502) passou com **1 teste, 2 filtrados e zero falhas**. Ambos os cleanups das branches temporárias passaram. O [registro de qualificação e restauração](evidence/r28-measurement-qualification.json) fixa fonte, snapshots, requests, artefatos e limites.
+
+A correção dos quatro logs soltos foi publicada em **f4af2862c99fda04e8b1056af0ba8e1c0cc69663**, preservando seus bytes em gzip e os originais no histórico. Os [guards](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46940257062) passaram com 78 regras, zero gates e zero erros; o [Atlas guard](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46940257031) também terminou com sucesso. Esses resultados identificam o commit documental f4af; a qualificação do medidor identifica separadamente a fonte 780b.
+
+**Campanha IN_PROGRESS / NOT_GRANTED; performance NOT_CERTIFIED; C05 NOT_VERIFIABLE; UX-FIND 0/5 humanos.** Esta correção não altera o runtime do produto, os critérios de aceite ou os resultados do normal 985. Ela não certifica os budgets e não repete a coleta de 306 observações. As frentes restantes são os requisitos de desempenho, a preparação técnica C05 e do protocolo UX-FIND seguida das cinco sessões reais, e a composição/qualificação da integração final. O experimento de frames permanece suplementar.
+
+---
+
+## Registros anteriores preservados literalmente
+
 # R28 — reconciliação documental dos registros publicados
 
 Este prefácio e os registros atuais de campanha, continuação e 22 entradas de WP foram preparados novamente a partir dos registros publicados em `07561ad06bb18a3d49ddd3ccca6b0097ec032263`, preservados sem mudanças na base posterior `7db20fb07d19509c19d1ca9a2d76ec46085775bd`. O [mapa de reconciliação](evidence/r28-registry-reconciliation.json) identifica os blobs e os campos anteriores; os critérios, históricos, protocolo humano e demais requisitos de aceite foram preservados. Este é um novo candidato documental. Ele não recupera nem publica o rascunho perdido de 47 arquivos e não afirma adoção da branch ou atualização do PR.
