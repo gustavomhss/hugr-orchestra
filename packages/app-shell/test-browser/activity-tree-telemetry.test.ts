@@ -169,6 +169,8 @@ for (const labels of cases) {
       expect(delay).toBeLessThan(1_800)
       followup.respond(measured)
       await until("host CPU", () => text(app.host.querySelector(".activity-cpu")!).includes("50.0%"))
+      expect(text(app.host.querySelector(".activity-cpu")!)).not.toContain("node.os.cpus")
+      app.host.querySelector<HTMLInputElement>(".activity-technical input")!.click()
       expect(text(app.host.querySelector(".activity-cpu")!)).toContain("node.os.cpus")
       expect(text(app.host.querySelector(".activity-cpu")!)).toContain(labels.window)
       expect(text(app.host.querySelector(".activity-cpu")!)).toMatch(/\b2 s\b/)
@@ -200,7 +202,6 @@ for (const labels of cases) {
       ;(await app.call(before, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
       await until("member reading", () => text(details[0]!).includes("fixture-member"))
       expect(text(details[0]!)).toContain("omni.processes")
-      app.host.querySelector<HTMLInputElement>('.activity-technical input')!.click()
       const ageColumn = [...app.host.querySelectorAll("thead th")].map(text).indexOf(labels.age)
       expect(ageColumn).toBeGreaterThanOrEqual(0)
       const age = () => text(rows()[0]!.querySelectorAll("td")[ageColumn]!)
@@ -258,7 +259,7 @@ test("an instance change during the cold follow-up waits for the regular poll", 
   try {
     ;(await app.call(0, "/api/activity")).respond(base)
     ;(await app.call(1, "/api/activity")).respond({ ...base, instanceID: "monitor-restarted", records: [] })
-    await until("replacement snapshot rendered", () => text(app.host).includes("Observed records: 0"))
+    await until("replacement snapshot rendered", () => text(app.host).includes("No pipe spawns have been observed"))
     await Bun.sleep(500)
     expect(app.calls).toHaveLength(2)
   } finally {
@@ -287,7 +288,8 @@ for (const labels of cases) {
       const rows = () => [...app.host.querySelectorAll<HTMLTableRowElement>("tbody tr")]
       const column = [...app.host.querySelectorAll("thead th")].map(text).indexOf("Footprint")
       const footprint = (index: number) => text(rows()[index]!.querySelectorAll("td")[column]!)
-      expect(footprint(0)).toContain("512 B")
+      expect(footprint(0)).toBe("512 B")
+      app.host.querySelector<HTMLInputElement>(".activity-technical input")!.click()
       expect(footprint(0)).toContain("omni.darwin.phys-footprint")
       expect(footprint(0)).toContain("2 s")
       expect(footprint(1)).toBe(labels.footprintPending)
@@ -396,3 +398,55 @@ test("the selected Linux member offers suspend and resume after the manual read"
   }
 })
 
+
+test("Trees keeps inactive observations behind an explicit history toggle", async () => {
+  const app = mount("en")
+  try {
+    const historical = { ...record, recordID: "historical", executable: "finished-command", state: "unknown" } as const
+    ;(await app.call(0, "/api/activity")).respond({ ...measured, records: [historical, record] })
+    await until("active process shown", () => text(app.host).includes("fixture-alpha"))
+    expect(text(app.host)).not.toContain("finished-command")
+    expect(text(app.host.querySelector("tbody")!)).toContain("PID 123")
+    const history = [...app.host.querySelectorAll("label")].find((label) => text(label).includes("Include recent history"))
+    expect(history).toBeDefined()
+    history!.querySelector("input")!.click()
+    expect(text(app.host)).toContain("finished-command")
+    expect(app.calls).toHaveLength(1)
+  } finally {
+    app.dispose()
+  }
+})
+
+test("a manual member read takes priority over a pending telemetry refresh", async () => {
+  const app = mount("en")
+  try {
+    ;(await app.call(0, "/api/activity")).respond(measured)
+    await until("member button rendered", () => [...app.host.querySelectorAll("button")].some((button) => text(button) === "Read members"))
+    const button = (name: string) => [...app.host.querySelectorAll("button")].find((item) => text(item) === name)!
+    button("Refresh").click()
+    const pending = await app.call(1, "/api/activity")
+    button("Read members").click()
+    const read = await app.call(2, `/api/activity/${encodeURIComponent(recordID)}/inspection`)
+    expect(pending.request.signal.aborted).toBe(true)
+    read.respond(inspected)
+    pending.respond(measured)
+    await until("requested member rendered", () => text(app.host).includes("fixture-member"))
+  } finally {
+    app.dispose()
+  }
+})
+
+test("a manual inspection without a fresh sample identifies the affected row", async () => {
+  const app = mount("en")
+  try {
+    ;(await app.call(0, "/api/activity")).respond(measured)
+    await until("member button rendered", () => [...app.host.querySelectorAll("button")].some((button) => text(button) === "Read members"))
+    const row = app.host.querySelector("tbody tr")!
+    ;[...row.querySelectorAll("button")].find((item) => text(item) === "Read members")!.click()
+    ;(await app.call(1, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(measured)
+    await until("inspection outcome rendered", () => text(row).includes("No new member reading"))
+    expect(text(row.nextElementSibling!)).not.toContain("No new member reading")
+  } finally {
+    app.dispose()
+  }
+})
