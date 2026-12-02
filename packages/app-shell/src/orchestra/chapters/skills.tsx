@@ -27,6 +27,7 @@ import {
   sortSkills,
   type SkillEntry,
   type SkillCatalogEntry,
+  type SkillSource,
 } from "./skills-data"
 import "./skills.css"
 
@@ -46,20 +47,29 @@ export default function Skills(props: ChapterPageProps) {
     cause: undefined as unknown,
     skills: warmed ?? ([] as SkillCatalogEntry[]),
     query: "",
+    source: "all" as SkillSource | "all",
+    opening: undefined as string | undefined,
+    readFailure: undefined as { name: string; location: string; cause: unknown } | undefined,
     // A saved file the server has not listed yet (its configuration predates the skill folder).
     pending: undefined as string | undefined,
   })
   // A signal, not a store field: setting a store path to an object merges into the previous object, so the keyed
   // dialog would not remount and the previous dialog's pending close event would clear the next one.
   const [dialog, setDialog] = createSignal<SkillDialogState>()
-  const [opening, setOpening] = createSignal(false)
   const close = (current: SkillDialogState) => {
     if (dialog() === current) setDialog(undefined)
   }
   const unlisted = createMemo(() =>
     state.pending && !state.skills.some((skill) => skill.location === state.pending) ? state.pending : undefined,
   )
-  const filtered = createMemo(() => filterSkills(state.skills, state.query))
+  const matches = createMemo(() => filterSkills(state.skills, state.query))
+  const filtered = createMemo(() =>
+    matches().filter((skill) => state.source === "all" || skillSource(skill.location, props.directory) === state.source),
+  )
+  const sourceCount = (source: SkillSource | "all") =>
+    source === "all"
+      ? matches().length
+      : matches().filter((skill) => skillSource(skill.location, props.directory) === source).length
   const profile = createMemo(() => {
     const directory = pathKey(props.directory)
     const project = global
@@ -94,17 +104,20 @@ export default function Skills(props: ChapterPageProps) {
   }
 
   async function open(selected: SkillCatalogEntry) {
-    if (opening()) return
-    setOpening(true)
+    if (state.opening) return
+    setState({ opening: selected.location, readFailure: undefined })
     const result = await skillReply(
       async () => (await sdk().orchestra.skills.get({ name: selected.name, location: { directory: props.directory } }, { signal: abort.signal })).data,
       async () => readSkills((await serverSDK().currentApi.skill.list({ location: { directory: props.directory } }, { signal: abort.signal })).data)
         .find((skill) => skill.name === selected.name),
     ).then((value) => ({ skill: readSkill(value, selected) })).catch((cause: unknown) => ({ cause }))
     if (abort.signal.aborted) return
-    setOpening(false)
-    if ("cause" in result) return setState({ status: "error", cause: result.cause })
-    setDialog({ type: "edit", skill: result.skill, access: skillAccess(result.skill.location, props.directory) })
+    setState("opening", undefined)
+    if ("cause" in result) {
+      console.error("Could not open skill", result.cause)
+      return setState("readFailure", { name: selected.name, location: selected.location, cause: result.cause })
+    }
+    setDialog({ type: "read", skill: result.skill, access: skillAccess(result.skill.location, props.directory) })
   }
 
   function refresh(quiet = false) {
@@ -152,7 +165,6 @@ export default function Skills(props: ChapterPageProps) {
     return (error instanceof ClientError ? undefined : skillErrorMessage(error)) ?? language.t("orchestra.skills.writeFailed")
   }
 
-
   onMount(() => refresh(warmed !== undefined))
   onCleanup(() => abort.abort())
 
@@ -166,30 +178,60 @@ export default function Skills(props: ChapterPageProps) {
         <button
           type="button"
           class="mx-btn primary"
-          disabled={state.status !== "ready" || opening()}
+          disabled={state.status !== "ready" || !!state.opening}
           onClick={() => setDialog({ type: "add" })}
         >
           {language.t("orchestra.skills.add")}
         </button>
       }
     >
-      <div class="mx-toolbar">
-        <input
-          class="mx-search"
-          type="text"
-          aria-label={language.t("orchestra.skills.search")}
-          placeholder={language.t("orchestra.skills.search")}
-          value={state.query}
-          disabled={state.status !== "ready"}
-          onInput={(event) => setState("query", event.currentTarget.value)}
-        />
-        <MxBadge>
-          <bdi>{profile()}</bdi>
-        </MxBadge>
+      <div class="skills-catalog-toolbar">
+        <div class="mx-toolbar">
+          <input
+            class="mx-search"
+            type="text"
+            aria-label={language.t("orchestra.skills.search")}
+            placeholder={language.t("orchestra.skills.search")}
+            value={state.query}
+            disabled={state.status !== "ready"}
+            onInput={(event) => setState("query", event.currentTarget.value)}
+          />
+          <MxBadge>
+            <bdi>{profile()}</bdi>
+          </MxBadge>
+        </div>
+        <Show when={state.status === "ready" && state.skills.length}>
+          <div class="skills-catalog-filters">
+            <div class="skills-source-filters" role="group" aria-label={language.t("orchestra.skills.sourceFilter")}>
+              <For each={["all", "project", "global", "builtin"] as const}>
+                {(source) => (
+                  <button
+                    type="button"
+                    class="skills-source-filter"
+                    aria-pressed={state.source === source}
+                    onClick={() => setState("source", source)}
+                  >
+                    <span>{language.t(source === "all" ? "orchestra.skills.allSources" : `orchestra.skills.source.${source}`)}</span>
+                    <span class="skills-source-count">{sourceCount(source).toLocaleString(language.intl())}</span>
+                  </button>
+                )}
+              </For>
+            </div>
+            <span class="skills-results" aria-live="polite" aria-atomic="true">
+              {language.t("orchestra.skills.results", {
+                shown: filtered().length.toLocaleString(language.intl()),
+                total: state.skills.length.toLocaleString(language.intl()),
+              })}
+            </span>
+          </div>
+        </Show>
       </div>
-      <div role="status" aria-live="polite">
-        <Show when={message()}>
-          <p class="mx-empty orchestra-skills-empty">{message()}</p>
+      <div class="orchestra-skills-empty" classList={{ "mx-empty": !!message() }}>
+        <p role="status" aria-live="polite">{message()}</p>
+        <Show when={state.status === "ready" && state.skills.length && !filtered().length}>
+          <button type="button" class="mx-btn" onClick={() => setState({ query: "", source: "all" })}>
+            {language.t("orchestra.skills.clearFilters")}
+          </button>
         </Show>
       </div>
       <Show when={state.status === "error" || state.status === "unavailable"}>
@@ -208,7 +250,7 @@ export default function Skills(props: ChapterPageProps) {
                   <div class="mx-card-top">
                     <span class="mx-mark">
                       <svg class="orchestra-skills-ic" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="m8 1 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" />
+                        <path d="M8 3v11M2 2.5h3c1.5 0 3 .5 3 1.5 0-1 1.5-1.5 3-1.5h3v10h-3c-1.5 0-3 .5-3 1.5 0-1-1.5-1.5-3-1.5H2Z" />
                       </svg>
                     </span>
                     <h3>
@@ -225,12 +267,30 @@ export default function Skills(props: ChapterPageProps) {
                     <button
                       type="button"
                       class="mx-btn"
-                      disabled={opening()}
+                      disabled={!!state.opening}
                       onClick={() => void open(skill)}
                     >
                       {language.t(access() === "edit" ? "orchestra.skills.read" : "orchestra.skills.readOnly")}
+                      <svg class="orchestra-skills-ic skills-read-arrow" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M3 8h10m-4-4 4 4-4 4" />
+                      </svg>
                     </button>
+                    <Show when={state.opening === skill.location}>
+                      <span class="skills-opening" role="status">{language.t("orchestra.skills.opening")}</span>
+                    </Show>
                   </footer>
+                  <Show when={state.readFailure?.location === skill.location ? state.readFailure : undefined}>
+                    {(failure) => (
+                      <div class="skills-read-error" role="alert">
+                        <p>
+                          <bdi>{withServerReason(language.t("orchestra.skills.openError", { name: failure().name }), failure().cause)}</bdi>
+                        </p>
+                        <button type="button" class="mx-btn" disabled={!!state.opening} onClick={() => void open(skill)}>
+                          {language.t("orchestra.skills.retry")}
+                        </button>
+                      </div>
+                    )}
+                  </Show>
                 </li>
               )
             }}
@@ -252,6 +312,10 @@ export default function Skills(props: ChapterPageProps) {
           <SkillDialog
             state={current}
             onClose={() => close(current)}
+            onEdit={() => {
+              if (dialog() === current && current.type === "read" && current.access === "edit")
+                setDialog({ ...current, type: "edit" })
+            }}
             onSave={(input) => save(current, input)}
             onRemove={(skill) => remove(current, skill)}
             onAskRemove={(skill) => {
