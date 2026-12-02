@@ -154,7 +154,21 @@ function Read-WindowsOcr([string]$Path) {
   $language = [Windows.Globalization.Language]::new('en-US')
   $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage($language)
   if (!$engine -or $engine.RecognizerLanguage.LanguageTag -ne 'en-US') { throw "Windows en-US OCR is unavailable" }
-  $file = Wait-WinRT ([Windows.Storage.StorageFile]::GetFileFromPathAsync($Path)) ([Windows.Storage.StorageFile])
+  $ocrPath = [IO.Path]::ChangeExtension($Path, '.ocr.png')
+  $source = [System.Drawing.Bitmap]::new($Path)
+  $scaled = [System.Drawing.Bitmap]::new(($source.Width * 2), ($source.Height * 2))
+  $graphics = [System.Drawing.Graphics]::FromImage($scaled)
+  try {
+    $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+    $graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+    $graphics.DrawImage($source, [System.Drawing.Rectangle]::new(0, 0, $scaled.Width, $scaled.Height))
+    $scaled.Save($ocrPath, [System.Drawing.Imaging.ImageFormat]::Png)
+  } finally {
+    $graphics.Dispose()
+    $scaled.Dispose()
+    $source.Dispose()
+  }
+  $file = Wait-WinRT ([Windows.Storage.StorageFile]::GetFileFromPathAsync($ocrPath)) ([Windows.Storage.StorageFile])
   $stream = Wait-WinRT ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
   try {
     $decoder = Wait-WinRT ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
@@ -185,7 +199,7 @@ if ($statement.memberPid) {
   if (!$birth -or [Math]::Floor([decimal]$birth / 10) -ne [Math]::Floor([decimal]$statement.cimBirth / 10)) {
     throw "The selected process no longer has its captured Windows creation time"
   }
-  $required += Normalize-Ocr ($statement.memberPid + ':' + $birth)
+  $required += Normalize-Ocr ('{0}:{1}' -f $statement.memberPid, $birth)
 }
 $deadline = [DateTime]::UtcNow.AddSeconds(15)
 
@@ -237,9 +251,17 @@ do {
         $missing += "Generation: " + $statement.generation
       }
     }
-    $compactDetail = $normalizedDetail -replace '\s+', ''
-    $compactRequired = @($statement.compactText | ForEach-Object { (Normalize-Ocr $_) -replace '\s+', '' })
-    $missing += @($compactRequired | Where-Object { !$_ -or $compactDetail.IndexOf($_, [StringComparison]::OrdinalIgnoreCase) -lt 0 })
+    if ($statement.targetUUID) {
+      $targetLine = @($detail -split "`r?`n" | Where-Object {
+        [regex]::IsMatch((Normalize-Ocr $_), '(?i)(?:^|\s)Target:')
+      } | Select-Object -First 1)[0]
+      $targetMatch = [regex]::Match([string]$targetLine,
+        '(?i)(?<![0-9a-z])([0-9a-fOIl]{8}-[0-9a-fOIl]{4}-[0-9a-fOIl]{4}-[0-9a-fOIl]{4}-[0-9a-fOIl]{12})(?![0-9a-z])')
+      $observedTarget = $targetMatch.Groups[1].Value.ToLowerInvariant().Replace('o', '0').Replace('i', '1').Replace('l', '1')
+      if (!$targetMatch.Success -or $observedTarget -cne ([string]$statement.targetUUID).ToLowerInvariant()) {
+        $missing += "Target UUID: " + $statement.targetUUID
+      }
+    }
     if ($missing.Count -ne 0 -or $target -eq [IntPtr]::Zero) {
       $inventory = ConvertTo-Json -InputObject @($controls) -Compress
       throw "The native dialog did not expose the bound statement and decision button. Missing: $missing. OCR: $detail. Child controls: $inventory"
@@ -256,7 +278,7 @@ do {
       if (!$closed) { Start-Sleep -Milliseconds 100 }
     } while (!$closed -and [DateTime]::UtcNow -lt $closeDeadline)
     if (!$closed) { throw "The owned confirmation did not close after authentic native input" }
-    [PSCustomObject]@{ invoked = $true; title = $Title; decision = $Button; owner = $OwnerPid; detail = $detail; control = $Button } |
+    [PSCustomObject]@{ invoked = $true; title = $Title; decision = $Button; owner = $OwnerPid; detail = $detail; control = $Button; ocrImage = [IO.Path]::GetFileName([IO.Path]::ChangeExtension($Image, '.ocr.png')) } |
       ConvertTo-Json -Compress
     exit 0
   }

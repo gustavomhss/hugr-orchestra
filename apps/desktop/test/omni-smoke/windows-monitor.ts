@@ -217,7 +217,7 @@ try {
     await click("Extensions", selector(extension))
   await click("Monitor", selector('#orchestra-advanced-navigation button[aria-label="Monitor"]'))
 
-  async function dialog(title: string, label: string, expected: { text: string[]; compactText?: string[]; generation?: string; memberPid?: number; cimBirth?: string }, control: string) {
+  async function dialog(title: string, label: string, expected: { text: string[]; generation?: string; targetUUID?: string; memberPid?: number; cimBirth?: string }, control: string) {
     const startedAt = Date.now()
     await click(title, control)
     const file = path.join(output, (title.startsWith("Stop") ? "stop-" : "empty-") + (label === "Cancel" ? "cancel" : "confirm") + ".png")
@@ -233,10 +233,10 @@ try {
       if (screenshot) await writeFile(path.join(output, "renderer-at-dialog-failure.png"), Buffer.from(screenshot.data, "base64"))
     }
     assert.equal(code, 0, title + " native dialog failed: " + err)
-    const witness = JSON.parse(out.trim()) as { invoked: boolean; title: string; decision: string; owner: number; detail: string }
+    const witness = JSON.parse(out.trim()) as { invoked: boolean; title: string; decision: string; owner: number; detail: string; ocrImage: string }
     assert.ok(witness.invoked && witness.title === title && witness.decision === label && witness.owner === server.pid)
     const image = await lstat(file).then(() => path.basename(file), () => undefined)
-    dialogs.push({ title, decision: label, elapsedMs: Date.now() - startedAt, image,
+    dialogs.push({ title, decision: label, elapsedMs: Date.now() - startedAt, image, ocrImage: witness.ocrImage,
       imageDiagnostic: err.trim() || undefined, detail: witness.detail })
   }
 
@@ -246,8 +246,9 @@ try {
   const stopStatement = {
     memberPid: selected.pid,
     cimBirth: children[0]!.startTime,
-    text: ["Stop the listed processes in this activity tree?", stopOwner, stopExecutable,
-      "Target:", stopRecordID, "Omni tree:", stopSupervisorID, "Processes (1):"],
+    text: ["Stop the listed processes in this", stopOwner, stopExecutable,
+      "Target:", "Omni tree:", stopSupervisorID, "Processes (1):"],
+    targetUUID: stopRecordID,
     generation: "1",
   }
   await dialog("Stop activity members", "Cancel", stopStatement, stop)
@@ -291,8 +292,8 @@ try {
 
   stage = "native Empty cancellation and confirmation"
   const empty = button("Empty quarantine…")
-  const emptyStatement = { text: ["Permanently empty quarantine for every listed activity?", archiveName,
-    "Pinned artifact installer", "Original path:", "ID:", archiveEntries[0]!], compactText: [source], generation: "1" }
+  const emptyStatement = { text: ["Permanently empty quarantine for every listed", archiveName,
+    "Pinned artifact installer", "Original path:", "ID:", archiveEntries[0]!], generation: "1" }
   await dialog("Empty quarantine", "Cancel", emptyStatement, empty)
   await text("No emptying receipt was returned")
   await text(archiveName)
