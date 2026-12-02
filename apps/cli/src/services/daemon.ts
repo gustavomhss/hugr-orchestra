@@ -1,7 +1,7 @@
 import { Global } from "@orchestra/core/global"
 import { InstallationVersion } from "@orchestra/core/installation/version"
 import { Flock } from "@orchestra/core/util/flock"
-import { ClientError, Orchestra } from "@orchestra/client"
+import type { Orchestra } from "@orchestra/client"
 import { ServerAuth } from "@orchestra/server/auth"
 import { Context, Effect, FileSystem, Layer, Option, Schedule, Schema, Scope } from "effect"
 import { HttpServer } from "effect/unstable/http"
@@ -107,6 +107,7 @@ export const layer = Layer.effect(
     const healthy = Effect.fnUntraced(function* () {
       const info = yield* registration().pipe(Effect.mapError(() => new Error("registration-unavailable")))
       const value = yield* readPassword.pipe(Effect.mapError(() => new Error("password-unavailable")))
+      const { ClientError, Orchestra } = yield* Effect.promise(() => import("@orchestra/client"))
       const client = Orchestra.make({ baseUrl: info.url, headers: ServerAuth.headers({ password: value }) })
       // The client throws on any non-success status where the legacy client resolved without data, so only
       // transport failures stay "unreachable"; every other failure keeps reporting "unhealthy".
@@ -228,6 +229,7 @@ export const layer = Layer.effect(
 
     const startOn = Effect.fn("cli.daemon.startOn")(function* (port: number) {
       const url = `http://127.0.0.1:${port}`
+      const { Orchestra } = yield* Effect.promise(() => import("@orchestra/client"))
       // A rotation can finish before the newly launched listener acquires its credential. Every
       // probe reads the current winner instead of retaining the pre-launch password in one client.
       const answering = Effect.gen(function* () {
@@ -258,6 +260,7 @@ export const layer = Layer.effect(
 
     const client = Effect.fn("cli.daemon.client")(function* () {
       const connection = yield* transport()
+      const { Orchestra } = yield* Effect.promise(() => import("@orchestra/client"))
       return Orchestra.make({ baseUrl: connection.url, headers: connection.headers })
     })
 
