@@ -1,10 +1,9 @@
 import { DropdownMenu } from "@kobalte/core/dropdown-menu"
-import { useDialog } from "@orchestra/ui/context/dialog"
 import { Icon } from "@orchestra/ui/v2/icon"
 import { ProjectAvatar } from "@orchestra/ui/v2/project-avatar-v2"
 import { useNavigate } from "@solidjs/router"
 import { skipToken, useQuery } from "@tanstack/solid-query"
-import { createMemo, For, lazy, onCleanup, Show } from "solid-js"
+import { createMemo, For, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useDirectoryPicker } from "@/components/directory-picker"
 import { useCommand } from "@/context/command"
@@ -37,8 +36,6 @@ import { createMenuDismissController } from "@/utils/menu-dismiss-controller"
 import { pathKey } from "@/utils/path-key"
 import { isLocalSessionNotFoundError, isSessionNotFoundError } from "@/utils/server-errors"
 import { showToast } from "@/utils/toast"
-
-const MaestroEntry = lazy(() => import("./maestro-entry"))
 
 // Navigation marks copied from the approved Orchestra reference.
 const icons = {
@@ -97,7 +94,6 @@ export function OrchestraSidebar(props: {
   const language = useLanguage()
   const command = useCommand()
   const navigate = useNavigate()
-  const dialog = useDialog()
   const pickDirectory = useDirectoryPicker()
   const platform = usePlatform()
   const home = createHomeController()
@@ -290,7 +286,7 @@ export function OrchestraSidebar(props: {
     home.project.openProjectNewSession(conn, project.worktree)
   }
 
-  function chooseProject(conn: ServerConnection.Any, draft = false) {
+  function chooseProject(conn: ServerConnection.Any, destination: "project" | "chat" = "project") {
     if (global.servers.health[ServerConnection.key(conn)]?.healthy === false) return
     const current = ++requests.profile
     const route = layout.route()
@@ -312,7 +308,7 @@ export function OrchestraSidebar(props: {
             .projects.list()
             .find((item) => item.worktree === directories[0])
           if (requests.disposed || requests.profile !== current || layout.route() !== route) return
-          if (project) selectProject(conn, project, draft)
+          if (project) selectProject(conn, project, destination === "chat")
         })
       },
     })
@@ -351,7 +347,7 @@ export function OrchestraSidebar(props: {
 
   function openChat() {
     const route = layout.route()
-    if (route.type === "session" || route.type === "draft") return
+    if (route.type === "draft" || route.type === "session") return
     const conn = profile().conn ?? home.server.focused()
     if (!conn) {
       showToast({
@@ -371,28 +367,7 @@ export function OrchestraSidebar(props: {
       selectProject(conn, project, true)
       return
     }
-    chooseProject(conn, true)
-  }
-
-  function openMaestro() {
-    // Governance belongs to the open session; the session page registers its command.
-    if (
-      layout.route().type === "session" &&
-      command.options.some((option) => option.id === "maestro.governance" && !option.disabled)
-    )
-      return command.trigger("maestro.governance")
-    void dialog.show((dispose) => (
-      <MaestroEntry
-        onChat={() => {
-          dispose()
-          openChat()
-        }}
-        onAgents={() => {
-          dispose()
-          openChapter("agents")
-        }}
-      />
-    ))
+    chooseProject(conn, "chat")
   }
 
   function afterProfileClose(action: () => void) {
@@ -432,7 +407,7 @@ export function OrchestraSidebar(props: {
               props.onNavigate?.()
               if (item.id === "home") return navigate("/")
               if (item.id === "chat") return openChat()
-              if (item.id === "maestro") return openMaestro()
+              if (item.id === "maestro") return command.trigger("maestro.entry")
               if (item.id === "search") return command.show()
               if (chapterPages[item.id]) return openChapter(item.id)
             }}

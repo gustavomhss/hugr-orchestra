@@ -226,6 +226,7 @@ export function createServerSessionEntries(props: {
   load: (search: string, signal: AbortSignal) => Promise<{ data: SessionInfo[] }>
   untitled: () => string
   category: () => string
+  includeRecent?: boolean
 }) {
   let abort: AbortController | undefined
 
@@ -233,7 +234,7 @@ export function createServerSessionEntries(props: {
 
   return async (text: string): Promise<CommandPaletteEntry[]> => {
     const search = text.trim()
-    if (!search) {
+    if (!search && !props.includeRecent) {
       abort?.abort()
       return []
     }

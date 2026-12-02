@@ -29,6 +29,7 @@ import { SessionExecution } from "@orchestra/core/session/execution"
 import { TaskTool } from "@orchestra/core/tool/task"
 import { Tool } from "@orchestra/core/tool/tool"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
+import { MaestroToolResult } from "@orchestra/schema/maestro-tool-result"
 import { SessionMessage } from "@orchestra/schema/session-message"
 import { validateWorkContract, workContractSections, type WorkContractValidation } from "../../work-contract"
 import { GovernanceEvidenceV2 } from "../governance/evidence"
@@ -39,6 +40,8 @@ import { ReviewArtifactsV2 } from "./review-artifacts"
 import { ReviewAnalysisV2 } from "./review-analysis"
 import { ReviewBindingV2 } from "./review-binding"
 import { MaestroReviewRecords } from "./review-records"
+import { MaestroReviewOutput } from "./review-output"
+import { MaestroToolOutput } from "./output"
 import { ReviewPRRequestV2 } from "./review-pr"
 import { ReviewRoundV2 } from "./review-round"
 import { ReviewChecksV2 } from "../workflow/review-checks"
@@ -157,7 +160,7 @@ export function tools(input: {
     [names.validation]: Tool.make({
       description: "Record validation evidence for one routed work card. Maestro only.",
       input: ValidationInput,
-      output: Schema.String,
+      ...MaestroToolOutput.projection(MaestroToolResult.Validation),
       execute: (params, context) =>
         Effect.gen(function* () {
           yield* input.gate(context, AgentV2.defaultID, "Validation recording requires Maestro")
@@ -208,14 +211,17 @@ export function tools(input: {
             workCardHash: recorded.workCardHash,
             ...("reviewBaseSHA" in recorded ? { reviewBaseSHA: recorded.reviewBaseSHA } : {}),
           }
-          return `${recorded.outcome}: ${recorded.id}\n\nBindings: ${JSON.stringify(bindings)}`
+          return {
+            record: { schema: "maestro-validation-result-v1" as const, validationRecordID: recorded.id, outcome: recorded.outcome },
+            text: `${recorded.outcome}: ${recorded.id}\n\nBindings: ${JSON.stringify(bindings)}`,
+          }
         }),
     }),
     [names.request]: Tool.make({
       description:
         'Delegate one read-only cold review to the native cold reviewer (`lucy`). Maestro only. Stage "plan" (default) reviews the plan and its committed spec before approval; stage "code" reviews what the workers committed after it. Kind "pr" reviews local refs. Kind "engagement" requests an independent audit, diligence, artifact or compliance report over captured files with a request ID and host time box; it requires no validation and returns no merge verdict. A compliance request may select one captured path for each host control with complianceChecks [{tool,path}]. To rerun those controls on a new revision, use compliancePriorReportID and the same tool and path selections. Set fixReview with an original report ID and its finding IDs to retest findings against a local revision.',
       input: RequestInput,
-      output: Schema.String,
+      ...MaestroToolOutput.projection(MaestroToolResult.ReviewOutput),
       execute: (params, context) =>
         Effect.gen(function* () {
           yield* input.gate(context, AgentV2.defaultID, "Review delegation requires Maestro")
@@ -229,15 +235,15 @@ export function tools(input: {
                 settings: (projectID) => reviewSettings(services.db, projectID),
               }
               if (params.fixReview === undefined)
-                return yield* ReviewEngagementRequestV2.run(params, engagement).pipe(Effect.scoped)
+                return yield* ReviewEngagementRequestV2.run(params, engagement).pipe(Effect.scoped, Effect.map(MaestroReviewOutput.retained))
               const { ReviewFixRequestV2 } = yield* Effect.promise(() => import("./review-fix-request"))
-              return yield* ReviewFixRequestV2.run(params, params.fixReview, engagement, input.permission, context).pipe(Effect.scoped)
+              return yield* ReviewFixRequestV2.run(params, params.fixReview, engagement, input.permission, context).pipe(Effect.scoped, Effect.map(MaestroReviewOutput.retained))
             }
             return yield* ReviewPRRequestV2.run(params, {
               sessionID: context.sessionID, services, sessions: input.sessions, execution: input.execution,
               analyze, stages, processes: input.processes, binding: ReviewBindingV2.reviewBinding, analysisStore: ReviewBindingV2.analysisStore,
               settings: (projectID) => reviewSettings(services.db, projectID),
-            }).pipe(Effect.scoped)
+            }).pipe(Effect.scoped, Effect.map(MaestroReviewOutput.retained))
           }
           const card = params.card ? yield* BoardThread.card(services.db, params.card).pipe(Effect.orDie) : undefined
           if (params.card && !card) return yield* new Tool.Failure({ message: `Card ${params.card} is not on the board` })
@@ -362,7 +368,7 @@ export function tools(input: {
                   Effect.orElseSucceed(() => false),
                 )
               : yield* GovernanceEvidenceV2.contextIsCurrent(services, record)
-          if (!current) return "LUCY_ERROR: Error: Review context changed before provider execution"
+          if (!current) return MaestroReviewOutput.retained("LUCY_ERROR: Error: Review context changed before provider execution")
           const requestID = `bno_review_${lead}_${stage}_${card?.id ?? "unlinked"}`
           const attempt = card ? yield* BoardThread.association(services.db, requestID, card.id).pipe(Effect.orDie) : null
           const sessionID = (key: string) =>
@@ -496,7 +502,7 @@ export function tools(input: {
             port,
           ))
           if (ran.status === "unaddressed")
-            return `${WorkflowReviewV2.UNADDRESSED}: the workers left the reviewed tree ${artifact.headSHA} unchanged since the last review round.`
+            return MaestroReviewOutput.retained(`${WorkflowReviewV2.UNADDRESSED}: the workers left the reviewed tree ${artifact.headSHA} unchanged since the last review round.`)
           const review = planned
             ? yield* WorkflowReviewV2.receipt(services.db, parent.id, params.validationRecordID, artifact.headSHA).pipe(
                 Effect.map((row) => (row ? { id: row.id, ...row.data } : undefined)),
@@ -508,15 +514,15 @@ export function tools(input: {
             )
             if (card)
               yield* BoardThread.write(services.db, { id: `bno_verdict_${review.id}_${card.id}`, issue: card.id, kind: "review", author: "lucy", body: verdict, attempt, sessionID: lead }).pipe(Effect.orDie)
-            return verdict
+            return MaestroReviewOutput.recorded(review, verdict, lead)
           }
-          return ran.reply ? `LUCY_NO_RECEIPT: ${ran.reply}` : `LUCY_NO_RECEIPT: ${ran.lead}`
+          return MaestroReviewOutput.retained(ran.reply ? `LUCY_NO_RECEIPT: ${ran.reply}` : `LUCY_NO_RECEIPT: ${ran.lead}`)
         }),
     }),
     [names.review]: Tool.make({
       description: "Record cold review evidence for one validation record. Cold reviewer (`lucy`) only.",
       input: ReviewInput,
-      output: Schema.String,
+      ...MaestroToolOutput.projection(MaestroToolResult.Review),
       execute: (params, context) =>
         Effect.gen(function* () {
           yield* input.gate(context, "lucy", "Review recording requires the cold reviewer (`lucy`)")
@@ -584,7 +590,7 @@ export function tools(input: {
             ...(hostRouting ? { hostRouting, ...(hostExecutionTier ? { hostExecutionTier } : {}) } : {}),
           })
           if (hostOutcomes) yield* admitPrecision(services, { review: recorded.id, project: recorded.projectID, reads: hostOutcomes })
-          return `${recorded.verdict}: ${recorded.id}`
+          return MaestroReviewOutput.recorded(recorded, `${recorded.verdict}: ${recorded.id}`, child.id)
         }),
     }),
   }

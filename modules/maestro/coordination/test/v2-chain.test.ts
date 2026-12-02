@@ -34,6 +34,7 @@ import { SkillV2 } from "@orchestra/core/skill"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { ToolOutputStore } from "@orchestra/core/tool-output-store"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
+import { MaestroToolResult } from "@orchestra/schema/maestro-tool-result"
 import { GovernanceBackgroundV2 } from "../src/v2/governance/background"
 import { MaestroSeats } from "../src/v2/seats-service"
 import { MaestroToolsV2 } from "../src/v2/tools"
@@ -328,6 +329,7 @@ test("the governed chain records the earlier runtime's events end to end, refuse
       const database = yield* Database.Service
       const registry = yield* ToolRegistry.Service
       const db = database.db
+      const outputs = new Map<string, unknown>()
       const call = (
         agent: string,
         name: string,
@@ -343,7 +345,10 @@ test("the governed chain records the earlier runtime's events end to end, refuse
               call: { type: "tool-call", id: options.callID ?? `call_${name}`, name, input },
             }),
           ),
-          Effect.map((settled) => ({ type: settled.result.type, text: String(settled.result.value) })),
+          Effect.map((settled) => {
+            if (settled.output) outputs.set(name, settled.output.structured)
+            return { type: settled.result.type, text: String(settled.result.value) }
+          }),
         )
       const seq = { next: 1 }
       const insert = (messages: readonly SessionMessage.Message[]) =>
@@ -461,6 +466,8 @@ test("the governed chain records the earlier runtime's events end to end, refuse
       const catalog = yield* call("maestro", "maestro_catalog_context", {})
       expect(catalog.type).toBe("text")
       expect(catalog.text).toContain(units[0])
+      expect(Schema.decodeUnknownSync(MaestroToolResult.Catalog)(outputs.get("maestro_catalog_context")))
+        .toMatchObject({ projectID })
 
       // Out of order: no context before the plan, and a plan on an unknown admission.
       expect((yield* call("maestro", "maestro_record_context", { planRevisionID: "evt_missing" })).text).toStartWith(
@@ -473,12 +480,16 @@ test("the governed chain records the earlier runtime's events end to end, refuse
       const planned = yield* call("maestro", "maestro_record_plan_revision", plan)
       expect(planned.text).toStartWith("PROPOSED: evt_maestro_plan_revision_")
       const revision = bindings(planned.text)
+      expect(Schema.decodeUnknownSync(MaestroToolResult.Plan)(outputs.get("maestro_record_plan_revision")))
+        .toMatchObject({ ...revision, plan: { goal: plan.goal.value, scope: plan.scope.map((field) => field.value) } })
       // An exact retry replays the same revision.
       expect((yield* call("maestro", "maestro_record_plan_revision", plan)).text).toBe(planned.text)
 
       const context = yield* call("maestro", "maestro_record_context", { planRevisionID: revision.planRevisionID })
       expect(context.text).toStartWith("GROUNDED: evt_maestro_context_")
       const contextBindings = bindings(context.text)
+      expect(Schema.decodeUnknownSync(MaestroToolResult.Context)(outputs.get("maestro_record_context")))
+        .toMatchObject({ ...contextBindings, skillCount: plan.units.length })
 
       const validationInput = {
         planRevisionID: revision.planRevisionID,
@@ -501,6 +512,8 @@ test("the governed chain records the earlier runtime's events end to end, refuse
       const validated = yield* call("maestro", "maestro_record_validation", validationInput)
       expect(validated.text).toStartWith("VALID: evt_maestro_validation_")
       const validation = bindings(validated.text)
+      expect(Schema.decodeUnknownSync(MaestroToolResult.Validation)(outputs.get("maestro_record_validation")))
+        .toMatchObject({ validationRecordID: validation.validationRecordID, outcome: "VALID" })
       expect(validation.reviewBaseSHA).toBe(yield* runGit(directory, ["rev-parse", "main"]))
 
       const presentInput = {
@@ -559,6 +572,10 @@ test("the governed chain records the earlier runtime's events end to end, refuse
         throw new Error(`no receipt. tool=${reviewed.text} prompts=${child.prompts.map((prompt) => prompt.slice(0, 80)).join(" || ")}`)
       expect(child.reviews).toEqual([{ type: "text", text: expect.stringMatching(/^APPROVE: evt_maestro_review_/) }])
       expect(reviewed.text).toStartWith("APPROVE: evt_maestro_review_")
+      const reviewResult = Schema.decodeUnknownSync(MaestroToolResult.Review)(outputs.get("maestro_request_review"))
+      const recordedReview = Schema.decodeUnknownSync(MaestroToolResult.Review)(outputs.get("maestro_record_review"))
+      expect(reviewResult).toMatchObject({ reviewReceiptID: recordedReview.reviewReceiptID, verdict: "APPROVE", findings: [] })
+      expect(reviewed.text).toBe(`APPROVE: ${reviewResult.reviewReceiptID}`)
       expect(promptJSON(child.prompts.findLast((prompt) => prompt.includes("artifact JSON:")) ?? "", "artifact")).toMatchObject({
         baseSHA: validation.reviewBaseSHA,
         changedPaths: ["docs/export.md"],
@@ -569,6 +586,8 @@ test("the governed chain records the earlier runtime's events end to end, refuse
         callID: "call_present",
       })
       expect(presented.type).toBe("text")
+      const presentationResult = Schema.decodeUnknownSync(MaestroToolResult.Presentation)(outputs.get("maestro_present_approval"))
+      expect(presentationResult).toMatchObject({ planRevisionID: revision.planRevisionID })
       yield* insert([
         assistant("msg_presenting", [
           {
@@ -579,7 +598,7 @@ test("the governed chain records the earlier runtime's events end to end, refuse
               status: "completed",
               input: {},
               content: [{ type: "text", text: presented.text }],
-              structured: {},
+              structured: { ...presentationResult },
             },
             time,
           },
@@ -599,9 +618,17 @@ test("the governed chain records the earlier runtime's events end to end, refuse
       yield* Effect.promise(() => fs.rm(path.join(directory, "docs/stray.md")))
       const granted = yield* call("maestro", "maestro_grant_authorization", grant, { message: "msg_after" })
       expect(granted.text).toStartWith("evt_maestro_authorization_")
+      expect(Schema.decodeUnknownSync(MaestroToolResult.Authorization)(outputs.get("maestro_grant_authorization")))
+        .toMatchObject({ authorizationID: granted.text })
       expect((yield* call("maestro", "maestro_grant_authorization", grant, { message: "msg_after" })).text).toBe(
         granted.text,
       )
+      for (const name of ["maestro_catalog_context", "maestro_record_plan_revision", "maestro_record_context",
+        "maestro_record_validation", "maestro_request_review", "maestro_record_review", "maestro_present_approval",
+        "maestro_grant_authorization"]) {
+        expect(outputs.get(name)).not.toHaveProperty("text")
+        expect(outputs.get(name)).not.toHaveProperty("record")
+      }
 
       expect((yield* maestroEvents()).toSorted()).toEqual(
         [

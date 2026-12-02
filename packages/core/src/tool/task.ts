@@ -66,6 +66,8 @@ export const Output = Schema.Struct({
   sessionId: SessionSchema.ID,
   parentSessionId: SessionSchema.ID,
   agentId: AgentV2.ID,
+  /** A handoff proves dispatch, not completion; the child session owns its eventual outcome. */
+  background: Schema.optionalKey(Schema.Literal(true)),
   /** The child's worktree when it is not this Session's directory. */
   directory: Schema.String.pipe(Schema.optional),
   /** Structured result a Location's TaskGovernance derived from the child's reply. */
@@ -225,6 +227,7 @@ const layer = Layer.effectDiscard(
               sessionId: child.id,
               parentSessionId: context.sessionID,
               agentId: target.id,
+              background: true as const,
               ...moved,
             })
             if (admission.background) {

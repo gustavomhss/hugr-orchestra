@@ -8,7 +8,11 @@ export const serverA = "http://127.0.0.1:4096"
 export const serverB = "http://127.0.0.1:4097"
 export const directory = "/repo/shared"
 export const otherDirectory = "/repo/other"
-type MockAgent = {
+export type MockAgent = {
+  id?: string
+  engine?: "orchestra" | "claude-code"
+  toolkit?: "backend" | "research"
+  avatar?: string
   name: string
   description?: string
   mode: string
@@ -25,9 +29,9 @@ type MockAgent = {
 const agents: MockAgent[] = [
   {
     name: "maestro",
+    native: true,
     description: "Orchestrates repository work",
     mode: "primary",
-    native: true,
     model: { providerID: "example", modelID: "reasoner" },
     permission: [{ permission: "*", pattern: "*", action: "allow" }],
     options: {},
@@ -36,7 +40,7 @@ const agents: MockAgent[] = [
     name: "build",
     description: "Implements repository changes",
     mode: "primary",
-    native: true,
+    native: false,
     permission: [{ permission: "*", pattern: "*", action: "allow" }],
     options: {},
   },
@@ -44,7 +48,7 @@ const agents: MockAgent[] = [
     name: "plan",
     description: "Plans repository work",
     mode: "primary",
-    native: true,
+    native: false,
     model: { providerID: "example", modelID: "reasoner" },
     steps: 7,
     prompt: "Plan before acting.",
@@ -59,7 +63,7 @@ const agents: MockAgent[] = [
     name: "research",
     description: "Investigates dependencies",
     mode: "subagent",
-    native: true,
+    native: false,
     permission: [],
     options: {},
     // A seat's skill tree as the server sends it: depth first, each child naming its parent.
@@ -77,18 +81,92 @@ const agents: MockAgent[] = [
     name: "review",
     description: "Reviews repository changes",
     mode: "all",
-    native: true,
+    native: false,
     model: { providerID: "offline", modelID: "solo" },
     permission: [],
     options: {},
   },
   { name: "secret", mode: "primary", hidden: true, permission: [], options: {} },
 ]
+// Stable native IDs and role summaries are verified against coordination/src/seats/*.ts.
+// These display labels are illustrative project choices, never seat identity or default-label contracts.
+export const nativeAgents: MockAgent[] = [
+  { ...agents[0], id: "maestro", name: "Maestro" },
+  {
+    id: "archie",
+    name: "Planning",
+    mode: "subagent",
+    native: true,
+    description:
+      "Product, architecture, specification and planning. Authors proposals for owner review; does not execute workflows.",
+    permission: [
+      { permission: "*", pattern: "*", action: "deny" },
+      { permission: "read", pattern: "*", action: "allow" },
+    ],
+    options: {},
+  },
+  {
+    id: "backend",
+    name: "Backend specialist",
+    mode: "subagent",
+    native: true,
+    toolkit: "backend",
+    description:
+      "Implements complete backend work packets within dispatch write paths. Returns changes, check evidence and blockers.",
+    permission: [
+      { permission: "*", pattern: "*", action: "deny" },
+      { permission: "read", pattern: "*", action: "allow" },
+      { permission: "edit", pattern: "*", action: "allow" },
+    ],
+    options: {},
+  },
+  {
+    id: "jimmy",
+    name: "Research",
+    mode: "subagent",
+    native: true,
+    toolkit: "research",
+    description: "Investigates code and primary sources. Returns cited findings, coverage, limits and next steps.",
+    permission: [
+      { permission: "*", pattern: "*", action: "deny" },
+      { permission: "read", pattern: "*", action: "allow" },
+    ],
+    options: {},
+  },
+  {
+    id: "lucy",
+    name: "Review",
+    mode: "subagent",
+    native: true,
+    description:
+      "Cold review and audit. Reads code and runs confined verification; records a cited verdict without editing product files.",
+    permission: [
+      { permission: "*", pattern: "*", action: "deny" },
+      { permission: "read", pattern: "*", action: "allow" },
+    ],
+    options: {},
+  },
+  {
+    id: "live",
+    name: "Live",
+    mode: "primary",
+    native: true,
+    description: "Live meeting copilot the owner talks to directly. Not dispatchable.",
+    permission: [
+      { permission: "*", pattern: "*", action: "deny" },
+      { permission: "read", pattern: "*", action: "allow" },
+    ],
+    options: {},
+  },
+]
+
 export type AgentFile = { path: string; exists: boolean; revision: string } & Record<string, unknown>
 type Write = { url: string; directory: string | null; body: Record<string, unknown> }
 
 export function card(page: Page, name: string) {
-  return page.getByRole("list", { name: "Configured agents" }).getByRole("listitem", { name, exact: true })
+  return page
+    .getByRole("list", { name: "Configured agents" })
+    .getByRole("listitem", { name: name === "maestro" ? "Maestro" : name, exact: true })
 }
 
 export function dialog(page: Page) {
@@ -109,11 +187,22 @@ export function tab(page: Page, name: string) {
 }
 
 /** Opens an agent's page from its roster card; `loaded: false` returns without waiting for the agent file. */
-export async function openAgent(page: Page, name: string, loaded = true) {
-  await card(page, name).getByRole("button", { name, exact: true }).click()
-  await expect(page).toHaveURL(new RegExp(`/orchestra/agents/${name}$`))
-  await expect(screen(page).getByRole("heading", { level: 1, name, exact: true })).toBeVisible()
+export async function openAgent(page: Page, name: string, loaded = true, id = name) {
+  await card(page, name).getByRole("link").click()
+  await expect(page).toHaveURL(new RegExp(`/orchestra/agents/${id}$`))
+  await expect(
+    screen(page).getByRole("heading", { level: 2, name: name === "maestro" ? "Maestro" : name, exact: true }),
+  ).toBeVisible()
   if (loaded) await expect(page.getByText("Loading configuration…", { exact: true })).toHaveCount(0)
+}
+
+export async function configuration(page: Page) {
+  await tab(page, "Configuration").click()
+}
+
+export async function disclosure(page: Page, name: string) {
+  const summary = screen(page).locator("summary").filter({ hasText: name })
+  if (!(await summary.evaluate((element) => (element.parentElement as HTMLDetailsElement).open))) await summary.click()
 }
 
 /** Saves through the save bar, which only shows while the draft differs from the loaded file. */
@@ -123,6 +212,11 @@ export async function saveChanges(page: Page) {
 
 export async function openAgents(page: Page, ready = true) {
   await page.goto("/", { waitUntil: "domcontentloaded" })
+  // The shell starts with navigation hidden below 1024px. Open the real responsive entry before choosing a chapter.
+  const width = await page.evaluate(() => innerWidth)
+  if (width < 768) await page.getByRole("button", { name: "Navigation", exact: true }).click()
+  if (width >= 768 && width < 1024)
+    await page.locator('[data-slot="titlebar-v2"]').getByRole("button", { name: "Expand sidebar", exact: true }).click()
   await page
     .locator('[data-component="orchestra-sidebar"]')
     .getByRole("button", { name: "Agents", exact: true })
@@ -160,6 +254,7 @@ export async function setup(
   page: Page,
   input: {
     scheme?: "dark" | "light"
+    roster?: MockAgent[]
     wait?: Promise<void>
     waitOther?: Promise<void>
     response?: { state: string }
@@ -169,6 +264,7 @@ export async function setup(
     fileApi?: false | "html"
     fileGate?: Promise<void>
     fileFailures?: number
+    fileFailureAgent?: string
     writeStatus?: number
     sessionStatus?: Record<string, unknown>
     sessions?: ({ id: string } & Record<string, unknown>)[]
@@ -179,7 +275,7 @@ export async function setup(
   const disposed: (string | null)[] = []
   const answered: string[] = []
   const failures = { left: input.fileFailures ?? 0 }
-  const roster = agents.map((agent) => ({ ...agent }))
+  const roster = (input.roster ?? agents).map((agent) => ({ ...agent }))
   const files = { ...input.files }
   const project = (name: string, worktree = directory) => ({
     id: name,
@@ -287,7 +383,7 @@ export async function setup(
       if (request.method() === "GET") {
         await input.fileGate
         answered.push(name)
-        if (failures.left > 0) {
+        if (failures.left > 0 && name === (input.fileFailureAgent ?? "plan")) {
           failures.left -= 1
           return json({ _tag: "UnknownError", message: "boom" }, 500)
         }
@@ -297,11 +393,12 @@ export async function setup(
       writes.push({ url: url.toString(), directory: requestDirectory(request), body })
       if (input.writeStatus) return json({ _tag: "ConflictError", message: "changed" }, input.writeStatus)
       // Mirror the server: the next roster read reflects the written definition.
-      const index = roster.findIndex((agent) => agent.name === name)
+      const index = roster.findIndex((agent) => (agent.id ?? agent.name) === name)
       if (body.disable === true && index !== -1) roster.splice(index, 1)
       if (body.disable !== true && index === -1)
         roster.push({
           name,
+          native: false,
           description: String(body.description),
           mode: String(body.mode),
           permission: [],
@@ -331,9 +428,13 @@ export async function setup(
       return json({
         location: { directory: selectedDirectory },
         data: data.map((agent) => ({
-          id: agent.name,
+          id: agent.id ?? agent.name,
           name: agent.name,
           description: agent.description,
+          native: agent.native,
+          engine: agent.engine,
+          toolkit: agent.toolkit,
+          avatar: agent.avatar,
           mode: agent.mode,
           hidden: agent.hidden ?? false,
           // The shape this fork's server sends: no `settings`.

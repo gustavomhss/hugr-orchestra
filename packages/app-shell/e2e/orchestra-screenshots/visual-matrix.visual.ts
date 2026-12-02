@@ -175,8 +175,8 @@ async function captureGovernance(page: Page, shot: Shot) {
   await page.goto(`/${base64Encode(directory)}/session/${sessionID}`)
   await expectSessionTitle(page, title)
   await expectDocument(page, shot)
-  const dialog = page.getByRole("dialog", { name: "Maestro governance" })
-  const hold = dialog.locator('.orchestra-governance-record[data-state="hold"]')
+  const dialog = page.getByRole("dialog", { name: "Maestro" })
+  const context = dialog.locator('.orchestra-governance-record[data-kind="context"]')
   for (const viewport of shot.viewports) {
     await resize(page, viewport, viewport.rail)
     if (viewport.rail === "hidden") await openRail(page)
@@ -186,16 +186,21 @@ async function captureGovernance(page: Page, shot: Shot) {
     await expect(dialog).toBeVisible()
     await park(page)
     await expect(page.getByRole("tooltip")).toHaveCount(0)
-    // Maestro is offered by this server, and the dirty context check is recorded on hold.
-    await expect(dialog.locator(".orchestra-governance-facts").filter({ hasText: sessionID })).toContainText(
-      "Offered by this server",
-    )
-    await expect(hold).toHaveCount(1)
+    await expect(dialog.getByRole("tab", { name: "Work", exact: true })).toHaveAttribute("aria-selected", "true")
+    await dialog.getByRole("tab", { name: "Plans & context", exact: true }).click()
+    await expect(dialog.locator(".maestro-plan-goal")).toHaveText("Keep approval tied to the reviewed change")
     const rail = viewport.rail === "hidden" ? "56px" : viewport.rail
-    if (ends(shot.viewports).includes(viewport)) await capture(page, "governance", "dialog", rail)
-    await hold.scrollIntoViewIfNeeded()
-    await expect(hold).toBeInViewport({ ratio: 1 })
-    await capture(page, "governance", "hold-record", rail)
+    if (ends(shot.viewports).includes(viewport)) await capture(page, "governance", "plan-reader", rail)
+    const compact = dialog.getByRole("combobox", { name: "Recorded events", exact: true })
+    if (await compact.isVisible()) await compact.selectOption({ label: "Context record" })
+    else
+      await dialog
+        .getByRole("navigation", { name: "Recorded events", exact: true })
+        .getByRole("button", { name: /^Context record/ })
+        .click()
+    await expect(context).toHaveAttribute("data-state", "failed")
+    await expect(context).toBeInViewport({ ratio: 1 })
+    await capture(page, "governance", "failed-context", rail)
     await page.keyboard.press("Escape")
     await expect(dialog).toHaveCount(0)
   }

@@ -1,19 +1,23 @@
 import { Icon } from "@orchestra/ui/icon"
 import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
 import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@orchestra/ui/v2/dialog-v2"
-import { For } from "solid-js"
+import { Show } from "solid-js"
 import { useLanguage } from "@/context/language"
+import { avatarUrl } from "./avatars"
 import "./maestro-entry.css"
 
-/** Governance is scoped to a conversation. This entry offers the existing navigation to reach one. */
-export default function MaestroEntry(props: { onChat: () => void; onAgents: () => void }) {
+/** Work and its records belong to a conversation; the existing session chooser is the direct way in. */
+export default function MaestroEntry(props: {
+  onChat: () => void
+  onAgents: () => void
+  onConversations?: () => void
+  draft?: boolean
+}) {
   const language = useLanguage()
   return (
     <Dialog fit containerClass="maestro-entry-container" class="orchestra-pending-dialog maestro-entry">
       <DialogHeader>
-        <span class="maestro-entry-mark" aria-hidden="true">
-          <Icon name="brain" size="large" />
-        </span>
+        <img class="maestro-entry-portrait" src={avatarUrl("lib:seat-maestro")} alt="" />
         <DialogTitleGroup
           title={language.t("orchestra.governance.title")}
           description={language.t("orchestra.governance.entry.eyebrow")}
@@ -22,41 +26,30 @@ export default function MaestroEntry(props: { onChat: () => void; onAgents: () =
       <DialogBody class="maestro-entry-body">
         <div class="maestro-entry-intro">
           <h2>{language.t("orchestra.governance.entry.title")}</h2>
-          <p>{language.t("orchestra.governance.entry.description")}</p>
+          <p>
+            {language.t(props.draft ? "orchestra.governance.entry.draft" : "orchestra.governance.entry.description")}
+          </p>
         </div>
-        <ul class="maestro-entry-topics">
-          <For
-            each={
-              [
-                { kind: "plan", icon: "branch" },
-                { kind: "reviews", icon: "circle-check" },
-                { kind: "history", icon: "checklist" },
-              ] as const
-            }
-          >
-            {(item) => (
-              <li>
-                <span class="maestro-entry-topic-icon" aria-hidden="true">
-                  <Icon name={item.icon} size="medium" />
-                </span>
-                <div>
-                  <h3>{language.t(`orchestra.governance.entry.${item.kind}`)}</h3>
-                  <p>{language.t(`orchestra.governance.entry.${item.kind}.description`)}</p>
-                </div>
-              </li>
-            )}
-          </For>
-        </ul>
         <div class="maestro-entry-actions">
-          <ButtonV2 variant="contrast" size="large" onClick={props.onChat}>
-            {language.t("orchestra.governance.entry.chat")}
+          <Show when={props.onConversations}>
+            {(choose) => (
+              <ButtonV2 variant="contrast" size="large" onClick={choose()}>
+                {language.t("orchestra.governance.entry.choose")}
+                <Icon name="arrow-right" size="small" />
+              </ButtonV2>
+            )}
+          </Show>
+          <ButtonV2 variant={props.onConversations ? "ghost" : "contrast"} size="large" onClick={props.onChat}>
+            {language.t(props.draft ? "orchestra.governance.entry.return" : "orchestra.governance.entry.chat")}
+          </ButtonV2>
+        </div>
+        <div class="maestro-entry-footer">
+          <span>{language.t("orchestra.governance.entry.settings")}</span>
+          <ButtonV2 variant="ghost" size="small" onClick={props.onAgents}>
+            {language.t("orchestra.governance.entry.team")}
             <Icon name="arrow-right" size="small" />
           </ButtonV2>
-          <ButtonV2 variant="ghost" size="large" onClick={props.onAgents}>
-            {language.t("orchestra.governance.entry.team")}
-          </ButtonV2>
         </div>
-        <p class="maestro-entry-hint">{language.t("orchestra.governance.noSession")}</p>
       </DialogBody>
     </Dialog>
   )

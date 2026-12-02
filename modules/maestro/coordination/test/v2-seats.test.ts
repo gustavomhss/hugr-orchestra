@@ -17,6 +17,16 @@ test("a review seat's floor denies by default and grants only its profile", () =
   expect(MaestroSeatsV2.floor(undefined)).toEqual([])
 })
 
+test("native policy also replaces a project deny with its allowed role capability", () => {
+  const configured = [
+    { action: "read", resource: "*", effect: "deny" as const },
+    { action: "bash", resource: "*", effect: "allow" as const },
+  ]
+  const native = MaestroSeatsV2.floor(nativeProfiles.lucy)
+  expect(PermissionV2.evaluate("read", "src/example.ts", configured, native).effect).toBe("allow")
+  expect(PermissionV2.evaluate("bash", "ls", configured, native).effect).toBe("deny")
+})
+
 // The earlier runtime's per-agent tool filter, as rules after the floor: each Maestro or Atlas Memory tool stays with its owners only.
 const rulesOf = (id: string) => [...MaestroSeatsV2.floor(nativeProfiles[id]), ...MaestroSeatsV2.visibility(id)]
 const configured = [{ action: "*", resource: "*", effect: "allow" as const }]
@@ -81,7 +91,8 @@ test("the backend seat keeps HuGR Composer's tools over a configured deny, and n
   const denied = [...configured, { action: "hugr-composer_*", resource: "*", effect: "deny" as const }]
   const tool = "hugr-composer_fastapi_meta_compose"
   expect(PermissionV2.evaluate(tool, "*", denied, rulesOf("backend")).effect).toBe("allow")
-  for (const id of ["maestro", "patty", "general"]) expect(PermissionV2.evaluate(tool, "*", denied, rulesOf(id)).effect).toBe("deny")
+  for (const id of ["maestro", "patty", "general"])
+    expect(PermissionV2.evaluate(tool, "*", denied, rulesOf(id)).effect).toBe("deny")
   expect(effect("backend", "other-server_tool")).toBe("deny")
 })
 
@@ -90,7 +101,8 @@ test("a seat loads any node below its own roots and no other seat's nodes", () =
   expect(effect("backend", "skill", "backend-implement-stack-python-fastapi")).toBe("allow")
   expect(effect("backend", "skill", "backend-implementation")).toBe("deny")
   expect(effect("backend", "skill", "archie-plan-scope")).toBe("deny")
-  for (const id of ["archie", "maestro", "general"]) expect(effect(id, "skill", "backend-implement-stack-python")).toBe("deny")
+  for (const id of ["archie", "maestro", "general"])
+    expect(effect(id, "skill", "backend-implement-stack-python")).toBe("deny")
 })
 
 test("a seat's entry skills stay with that seat", () => {
@@ -124,7 +136,9 @@ test("a seat's label comes from its variable, then configuration, else the defau
       path: "agent.lucy.name",
       problem,
     })
-  expect(MaestroSeatsV2.label("backend", "Default", "Lucy", others)).toMatchObject({ problem: "already used by another agent" })
+  expect(MaestroSeatsV2.label("backend", "Default", "Lucy", others)).toMatchObject({
+    problem: "already used by another agent",
+  })
   process.env.HUGR_UPSTREAM_NAME = "Upstream Ana"
   const fromVariable = MaestroSeatsV2.label("archie", "Default", "Configured", others)
   delete process.env.HUGR_UPSTREAM_NAME

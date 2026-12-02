@@ -5,9 +5,6 @@ import type { AgentsDetailOutput } from "@orchestra/client"
 import { useLanguage } from "@/context/language"
 import type { AtlasSnapshot } from "./atlas/atlas-types"
 import { AgentIcon } from "./agents-icon"
-import { AgentToolPermissions } from "./agents-view"
-import type { AgentFileInfo } from "@/v2-types"
-import type { PermissionChoice } from "./agents-roster"
 
 export type AgentDetail = AgentsDetailOutput["data"]
 export type AgentMemory = AtlasSnapshot["memory"][string]
@@ -54,17 +51,7 @@ export type AgentSkill = {
   children: AgentSkill[]
 }
 
-export function AgentToolsPanel(props: {
-  disabled?: boolean
-  detail?: AgentDetail
-  detailFailed?: boolean
-  onRetry?: () => void
-  rules: Agent["permission"]
-  file: AgentFileInfo["permission"]
-  draft: Record<string, PermissionChoice>
-  servers: readonly string[]
-  onChange: (tool: string, choice: PermissionChoice) => void
-}) {
+export function AgentToolsPanel(props: { detail?: AgentDetail; detailFailed?: boolean; onRetry?: () => void }) {
   const language = useLanguage()
   const [state, setState] = createStore({ search: "" })
   const tools = createMemo(
@@ -139,19 +126,6 @@ export function AgentToolsPanel(props: {
             <p class="mx-note">{language.t("orchestra.agents.detail.loading")}</p>
           </Match>
         </Switch>
-      </section>
-      <section class="agent-group">
-        <h2 class="mx-section">{language.t("orchestra.agents.toolPermissions")}</h2>
-        <p class="mx-note">{language.t("orchestra.agents.toolPermissionsNote")}</p>
-        <fieldset class="agents-fieldset" disabled={props.disabled}>
-          <AgentToolPermissions
-            rules={props.rules}
-            file={props.file}
-            draft={props.draft}
-            servers={props.servers}
-            onChange={props.onChange}
-          />
-        </fieldset>
       </section>
     </>
   )

@@ -98,6 +98,7 @@ const layer = Layer.effectDiscard(
                   ? skillRoot?.SeatSkillRoot.shared
                   : undefined
                 agent.name = resolved.label
+                agent.native = true
                 agent.system ??= roster?.renderPrompt(member, resolved.label)
                 agent.description ??= Seats.all[member.memberId].description
                 agent.mode = Seats.all[member.memberId].direct ? "primary" : "subagent"

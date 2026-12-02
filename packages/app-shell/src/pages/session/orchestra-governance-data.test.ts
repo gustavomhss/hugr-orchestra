@@ -2,7 +2,6 @@ import { describe, expect, test } from "bun:test"
 import type { Agent } from "@/v2-wire"
 import type { AssistantMessage, Message, Part, ToolPart, UserMessage } from "@/v2-wire"
 
-
 import { normalizeSessionMessages } from "@/utils/session-message"
 import type { SessionMessageAssistantTool } from "@/v2-wire"
 
@@ -83,14 +82,16 @@ describe("readGovernance", () => {
     })
     expect(result.records.map((record) => [record.kind, record.state, record.id, record.reason])).toEqual([
       ["presentation", "running", undefined, undefined],
-      ["validation", "hold", undefined, "unreadable"],
+      ["validation", "unavailable", undefined, "unreadable"],
     ])
     expect(result.approval.state).toBe("running")
-    expect(JSON.stringify(result)).not.toContain("evt_model")
+    expect(result.records.at(-1)).toMatchObject({ state: "unavailable", output: "VALID: evt_model" })
+    expect(result.records.at(-1)?.id).toBeUndefined()
+    expect(result.records.at(-1)?.outcome).toBeUndefined()
     expect(JSON.stringify(result)).not.toContain("apr_model")
   })
 
-  test("an open call left in an idle session is an interrupted hold, not live work", () => {
+  test("an open call left in an idle session is interrupted, not a business hold", () => {
     const open = (id: string, tool: string, state: ToolPart["state"]): ToolPart => ({
       id,
       sessionID,
@@ -116,10 +117,10 @@ describe("readGovernance", () => {
 
     const stopped = read(messages, parts, false)
     expect(stopped.records.map((record) => [record.state, record.reason, record.time])).toEqual([
-      ["hold", "interrupted", 3],
-      ["hold", "interrupted", 2],
+      ["interrupted", "interrupted", 3],
+      ["interrupted", "interrupted", 2],
     ])
-    expect(stopped.approval.state).toBe("hold")
+    expect(stopped.approval.state).toBe("interrupted")
     expect(stopped.approval.record?.reason).toBe("interrupted")
 
     const unread = readGovernance({ sessionID, working: undefined, messages, parts: () => parts.msg_a })
@@ -179,7 +180,7 @@ describe("readGovernance", () => {
     expect(result.approval.state).toBe("none")
   })
 
-  test("refusals, HOLD outcomes and malformed results hold with the server reason", () => {
+  test("tool errors, explicit HOLD outcomes and unavailable results remain distinct", () => {
     const result = read([user("msg_user", 1), assistant("msg_a", 2)], {
       msg_a: [
         {
@@ -202,10 +203,10 @@ describe("readGovernance", () => {
       ],
     })
     expect(result.records.map((record) => [record.kind, record.state, record.detail, record.reason])).toEqual([
-      ["context", "hold", "context-dirty: src/a.ts", undefined],
+      ["context", "failed", "context-dirty: src/a.ts", undefined],
       ["validation", "hold", undefined, undefined],
-      ["validation", "hold", undefined, "unreadable"],
-      ["lucy", "hold", "LUCY_NO_RECEIPT: ses_lucy", undefined],
+      ["validation", "unavailable", undefined, "unreadable"],
+      ["lucy", "unavailable", undefined, "unreadable"],
     ])
   })
 
@@ -223,7 +224,7 @@ describe("readGovernance", () => {
       ],
     })
     expect(result.records.map((record) => [record.id, record.state, record.reason])).toEqual([
-      ["apr_old", "hold", "superseded"],
+      ["apr_old", "superseded", "superseded"],
       ["msg_reply", "recorded", undefined],
       ["apr_new", "recorded", undefined],
     ])
@@ -246,10 +247,10 @@ describe("readGovernance", () => {
     const hold = decide({ status: "HOLD", approvalMessageID: "" }, "HOLD: reply-not-immediate")
     expect([hold.state, hold.record?.detail]).toEqual(["hold", "reply-not-immediate"])
     const unbound = decide({ status: "APPROVED", approvalMessageID: "" }, "APPROVED: evt_plan")
-    expect([unbound.state, unbound.record?.reason]).toEqual(["hold", "unreadable"])
+    expect([unbound.state, unbound.record?.reason]).toEqual(["unavailable", "unreadable"])
   })
 
-  test("results recorded outside this session's Maestro agent hold as foreign", () => {
+  test("results outside this session's Maestro provenance are unverified", () => {
     const result = read([user("msg_user", 1), assistant("msg_a", 2, { agent: "build" }), assistant("msg_b", 3)], {
       msg_a: [done("prt_1", "maestro_present_approval", { presentationID: "apr_build" })],
       msg_b: [
@@ -257,10 +258,10 @@ describe("readGovernance", () => {
       ],
     })
     expect(result.records.map((record) => [record.id, record.state, record.reason])).toEqual([
-      [undefined, "hold", "foreign"],
-      [undefined, "hold", "foreign"],
+      [undefined, "unverified", "foreign"],
+      [undefined, "unverified", "foreign"],
     ])
-    expect(result.approval.state).toBe("hold")
+    expect(result.approval.state).toBe("unverified")
   })
 
   test("direct review receipts come from Lucy; Maestro exposes the delegated receipt instead", () => {
@@ -271,7 +272,7 @@ describe("readGovernance", () => {
       outcome: "FIX_FIRST",
     })
     expect(read([assistant("msg_a", 1)], { msg_a: [receipt] }).evidence[0]).toMatchObject({
-      state: "hold",
+      state: "unverified",
       reason: "foreign",
     })
   })
@@ -289,9 +290,9 @@ describe("readGovernance", () => {
         ],
       }).evidence[0]
     expect(check("APPROVE: evt_receipt")).toMatchObject({ state: "recorded", outcome: "APPROVE" })
-    expect(check("APPROVE: evt_other")).toMatchObject({ state: "hold", reason: "unreadable" })
-    expect(check("APPROVE: evt_receipt\nREJECT")).toMatchObject({ state: "hold", reason: "unreadable" })
-    expect(check("APPROVE: evt_receipt", true)).toMatchObject({ state: "hold", reason: "unreadable" })
+    expect(check("APPROVE: evt_other")).toMatchObject({ state: "unavailable", reason: "unreadable" })
+    expect(check("APPROVE: evt_receipt\nREJECT")).toMatchObject({ state: "unavailable", reason: "unreadable" })
+    expect(check("APPROVE: evt_receipt", true)).toMatchObject({ state: "unavailable", reason: "unreadable" })
   })
 
   test("routed receipts carry their richer findings, digests and item outcomes; earlier receipts still read", () => {
@@ -318,7 +319,11 @@ describe("readGovernance", () => {
     const review = (metadata: Record<string, unknown>) =>
       read([assistant("msg_a", 1, { agent: "lucy" })], {
         msg_a: [
-          done("prt_review", "maestro_record_review", { reviewReceiptID: "evt_review", verdict: "FIX_FIRST", ...metadata }),
+          done("prt_review", "maestro_record_review", {
+            reviewReceiptID: "evt_review",
+            verdict: "FIX_FIRST",
+            ...metadata,
+          }),
         ],
       }).evidence[0]
     expect(
@@ -333,10 +338,13 @@ describe("readGovernance", () => {
     expect(legacy?.review).toEqual({ findings: [{ path: "src/a.ts", line: 3, message: "missing guard" }] })
     expect(review({}).review).toBeUndefined()
     expect(review({ findings: [{ path: "src/a.ts", line: 0, message: "x" }] })).toMatchObject({
-      state: "hold",
+      state: "unavailable",
       reason: "unreadable",
     })
-    expect(review({ findings: [], routingDigest: "short" })).toMatchObject({ state: "hold", reason: "unreadable" })
+    expect(review({ findings: [], routingDigest: "short" })).toMatchObject({
+      state: "unavailable",
+      reason: "unreadable",
+    })
 
     const delegated = read([assistant("msg_a", 1)], {
       msg_a: [
@@ -348,7 +356,11 @@ describe("readGovernance", () => {
         ),
       ],
     }).evidence[0]
-    expect(delegated).toMatchObject({ state: "recorded", outcome: "FIX_FIRST", review: { findings: [finding], items: [item] } })
+    expect(delegated).toMatchObject({
+      state: "recorded",
+      outcome: "FIX_FIRST",
+      review: { findings: [finding], items: [item] },
+    })
   })
 
   test("a task to the review seat reaches the governance data with its card's findings and routing record", () => {
@@ -359,7 +371,14 @@ describe("readGovernance", () => {
       tier: { id: "standard", source: "risk", signals: ["path: db/migrations/0042.sql"] },
       overlays: [{ id: "concurrency", source: "content", signal: "src/jobs/drain.ts" }],
       languages: [{ id: "typescript", source: "path" }],
-      lenses: [{ id: "concurrency", node: "lucy-lens-correctness-concurrency", because: "overlay:concurrency", source: "catalog" }],
+      lenses: [
+        {
+          id: "concurrency",
+          node: "lucy-lens-correctness-concurrency",
+          because: "overlay:concurrency",
+          source: "catalog",
+        },
+      ],
       packs: [{ id: "oxlint", lane: "no-build", status: "ran", source: "catalog" }],
       budget: {
         lensChildren: 3,
@@ -389,7 +408,14 @@ describe("readGovernance", () => {
       evidence: { kind: "quote", path: "src/jobs/drain.ts", startLine: 41, endLine: 48 },
       status: "open",
     }
-    const card = { outcome: "done", verdict: "FIX_FIRST", profile: "code", tier: "standard", routing, findings: [finding] }
+    const card = {
+      outcome: "done",
+      verdict: "FIX_FIRST",
+      profile: "code",
+      tier: "standard",
+      routing,
+      findings: [finding],
+    }
     const task = (workResult: Record<string, unknown>, agent?: string) =>
       read([user("msg_user", 1), assistant("msg_a", 2, { agent })], {
         msg_a: [
@@ -420,13 +446,13 @@ describe("readGovernance", () => {
     expect(blocked.reason).toBeUndefined()
     expect(blocked.outcome).toBeUndefined()
     const unreadable = task({ card: { parsed: false, messageID: "msg_card" } })[0]
-    expect(unreadable).toMatchObject({ state: "hold", reason: "unreadable" })
+    expect(unreadable).toMatchObject({ state: "unavailable", reason: "unreadable" })
     expect(unreadable.review).toBeUndefined()
     expect(task({ review: { ...card, routing: { ...routing, version: "route-v0" } } })[0]).toMatchObject({
-      state: "hold",
+      state: "unavailable",
       reason: "unreadable",
     })
-    expect(task({ review: card }, "build")[0]).toMatchObject({ state: "hold", reason: "foreign" })
+    expect(task({ review: card }, "build")[0]).toMatchObject({ state: "unverified", reason: "foreign" })
     expect(
       read([assistant("msg_a", 2)], {
         msg_a: [done("prt_task", "task", { workResult: { schema: "backend-work-result-v1", outcome: "done" } })],
@@ -438,12 +464,12 @@ describe("readGovernance", () => {
     const synthetic = { ...assistant("msg_a", 1), synthetic: true }
     const presentation = done("prt_1", "maestro_present_approval", { presentationID: "apr_synthetic" })
     expect(read([synthetic], { msg_a: [presentation] }).approval.record).toMatchObject({
-      state: "hold",
+      state: "unverified",
       reason: "synthetic",
     })
     expect(
       read([assistant("msg_a", 1)], { msg_a: [{ ...presentation, messageID: "msg_other" }] }).approval.record,
-    ).toMatchObject({ state: "hold", reason: "foreign" })
+    ).toMatchObject({ state: "unverified", reason: "foreign" })
   })
 
   test("source navigation requires a loaded user turn from this session", () => {
