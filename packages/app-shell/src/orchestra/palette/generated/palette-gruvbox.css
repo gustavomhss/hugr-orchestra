@@ -2630,7 +2630,7 @@ html[data-orchestra-palette="gruvbox"][data-color-scheme] body[data-new-layout] 
   --cv-dot: #504d45;
   --cv-group-body: rgba(255, 255, 255, 0.018);
   --cv-group-line: rgba(162, 152, 127, 0.2);
-  --cv-node: #b0ada3;
+  --cv-node: #504d45;
   --cv-node-top: #5b574d;
   --cv-node-mid: #504d45;
   --cv-node-base: #393834;
@@ -3693,11 +3693,10 @@ html[data-orchestra-palette="gruvbox"][data-color-scheme] body[data-new-layout] 
 [data-orchestra-palette="gruvbox"] .wf-state-badge {
   border: 1px solid var(--cv-node);
   background: var(--mx-dim);
-  color: var(--cv-node);
 }
 [data-orchestra-palette="gruvbox"] .wf-state-badge svg {
   fill: none;
-  stroke: currentColor;
+  stroke: var(--cv-node-bottom);
 }
 [data-orchestra-palette="gruvbox"] .wf-state-badge.good {
   background: var(--mx-good);
@@ -3734,7 +3733,7 @@ html[data-orchestra-palette="gruvbox"][data-color-scheme] body[data-new-layout] 
 [data-orchestra-palette="gruvbox"] .wf-stub button,
 [data-orchestra-palette="gruvbox"] .wf-edge-tools button {
   border: 1px solid var(--cv-node-line);
-  background: var(--cv-node);
+  background: var(--cv-node-mid);
   box-shadow: var(--wf-tile-shadow);
   color: var(--mx-dim);
 }
@@ -3783,7 +3782,7 @@ html[data-orchestra-palette="gruvbox"][data-color-scheme] body[data-new-layout] 
 }
 [data-orchestra-palette="gruvbox"] .wf-controls {
   border: 1px solid var(--cv-node-line);
-  background: var(--cv-node);
+  background: var(--cv-node-mid);
   box-shadow: var(--wf-tile-shadow);
 }
 [data-orchestra-palette="gruvbox"] .wf-controls .mx-btn {
@@ -3796,7 +3795,7 @@ html[data-orchestra-palette="gruvbox"][data-color-scheme] body[data-new-layout] 
 }
 [data-orchestra-palette="gruvbox"] .wf-rail .mx-btn.icon {
   border-color: var(--cv-node-line);
-  background: var(--cv-node);
+  background: var(--cv-node-mid);
   box-shadow: var(--wf-tile-shadow);
 }
 [data-orchestra-palette="gruvbox"] .wf-rail .mx-btn:hover {
@@ -3804,7 +3803,7 @@ html[data-orchestra-palette="gruvbox"][data-color-scheme] body[data-new-layout] 
   background: var(--cv-node-top);
 }
 [data-orchestra-palette="gruvbox"] .wf-zoom {
-  color: var(--mx-dim);
+  color: var(--cv-label);
 }
 [data-orchestra-palette="gruvbox"] .wf-minimap {
   border: 1px solid var(--mx-line);
@@ -4030,6 +4029,11 @@ html[data-orchestra-palette="gruvbox"][data-color-scheme] body[data-new-layout] 
 }
 [data-orchestra-palette="gruvbox"] .wf-plan-context-glyph {
   color: var(--kind-context, var(--mx-blue));
+}
+[data-orchestra-palette="gruvbox"] .wf-plan-context-glyph svg,
+[data-orchestra-palette="gruvbox"] .wf-rule-condition-name svg {
+  fill: none;
+  stroke: currentColor;
 }
 [data-orchestra-palette="gruvbox"] .wf-plan-context-label {
   color: var(--mx-dim);

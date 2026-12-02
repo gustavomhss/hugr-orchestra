@@ -589,10 +589,20 @@ test("relay refinement: Hook List edits the same conditions and approval message
     .locator('.wf-rule-cond[data-node="push"]')
     .getByRole("textbox", { name: "Matches", exact: true })
   await expect(matches).toHaveValue("git push *")
-  const conditionSaved = page.waitForRequest(
-    (request) => request.method() === "PATCH" && new URL(request.url()).pathname === `/api/relay/document/${id}`,
-  )
-  await matches.fill("git push origin *")
+  const conditionSaved = page.waitForRequest((request) => {
+    if (request.method() !== "PATCH" || new URL(request.url()).pathname !== `/api/relay/document/${id}`) return false
+    return (
+      (request.postDataJSON() as SavedDocument).nodes.find((node) => node.id === "push")?.parameters.pattern ===
+      "git push origin *"
+    )
+  })
+  // Typing must preserve the same focused field as each input updates the rule graph.
+  await matches.focus()
+  await matches.press("End")
+  await matches.press("ArrowLeft")
+  await matches.pressSequentially("origin ")
+  await expect(matches).toBeFocused()
+  await expect(matches).toHaveValue("git push origin *")
   expect(
     ((await conditionSaved).postDataJSON() as SavedDocument).nodes.find((node) => node.id === "push")?.parameters.pattern,
   ).toBe("git push origin *")

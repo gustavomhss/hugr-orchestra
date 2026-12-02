@@ -3718,11 +3718,10 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 [data-orchestra-palette="github"] .wf-state-badge {
   border: 1px solid var(--cv-node);
   background: var(--mx-dim);
-  color: var(--cv-node);
 }
 [data-orchestra-palette="github"] .wf-state-badge svg {
   fill: none;
-  stroke: currentColor;
+  stroke: var(--cv-node-bottom);
 }
 [data-orchestra-palette="github"] .wf-state-badge.good {
   background: var(--mx-good);
@@ -3759,7 +3758,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 [data-orchestra-palette="github"] .wf-stub button,
 [data-orchestra-palette="github"] .wf-edge-tools button {
   border: 1px solid var(--cv-node-line);
-  background: var(--cv-node);
+  background: var(--cv-node-mid);
   box-shadow: var(--wf-tile-shadow);
   color: var(--mx-dim);
 }
@@ -3808,7 +3807,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 }
 [data-orchestra-palette="github"] .wf-controls {
   border: 1px solid var(--cv-node-line);
-  background: var(--cv-node);
+  background: var(--cv-node-mid);
   box-shadow: var(--wf-tile-shadow);
 }
 [data-orchestra-palette="github"] .wf-controls .mx-btn {
@@ -3821,7 +3820,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 }
 [data-orchestra-palette="github"] .wf-rail .mx-btn.icon {
   border-color: var(--cv-node-line);
-  background: var(--cv-node);
+  background: var(--cv-node-mid);
   box-shadow: var(--wf-tile-shadow);
 }
 [data-orchestra-palette="github"] .wf-rail .mx-btn:hover {
@@ -3829,7 +3828,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
   background: var(--cv-node-top);
 }
 [data-orchestra-palette="github"] .wf-zoom {
-  color: var(--mx-dim);
+  color: var(--cv-label);
 }
 [data-orchestra-palette="github"] .wf-minimap {
   border: 1px solid var(--mx-line);
@@ -4055,6 +4054,11 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 }
 [data-orchestra-palette="github"] .wf-plan-context-glyph {
   color: var(--kind-context, var(--mx-blue));
+}
+[data-orchestra-palette="github"] .wf-plan-context-glyph svg,
+[data-orchestra-palette="github"] .wf-rule-condition-name svg {
+  fill: none;
+  stroke: currentColor;
 }
 [data-orchestra-palette="github"] .wf-plan-context-label {
   color: var(--mx-dim);

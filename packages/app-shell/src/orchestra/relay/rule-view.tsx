@@ -1,4 +1,4 @@
-import { createEffect, createMemo, For, type JSX, on, Show } from "solid-js"
+import { createEffect, createMemo, For, Index, type JSX, on, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { RelayNodeType } from "./client"
 import { eventSuggestions, hookEntries, hookKey, nodeGlyph, nodeTone, operationGlyph, toolSuggestions } from "./catalog"
@@ -382,14 +382,14 @@ export function RuleView(props: Props) {
                     <p class="wf-rule-hint">
                       {copy.t(current().cases.length ? "orchestra.hooks.rule.ifAny" : "orchestra.hooks.rule.always")}
                     </p>
-                    <For each={current().cases}>
+                    <Index each={current().cases}>
                       {(conditions, row) => (
                         <>
-                          <Show when={row() > 0}>
+                          <Show when={row > 0}>
                             <div class="wf-rule-or">{copy.t("orchestra.hooks.rule.or")}</div>
                           </Show>
                           <div class="wf-rule-case">
-                            <For each={conditions}>
+                            <For each={conditions()}>
                               {(id, column) => (
                                 <Show when={nodeOf(props.flow, id)}>
                                   {(node) => (
@@ -410,7 +410,7 @@ export function RuleView(props: Props) {
                                 onClick={() =>
                                   condition((rule, id) => ({
                                     ...rule,
-                                    cases: rule.cases.map((item, index) => (index === row() ? [...item, id] : item)),
+                                    cases: rule.cases.map((item, index) => (index === row ? [...item, id] : item)),
                                   }))
                                 }
                               >
@@ -421,7 +421,7 @@ export function RuleView(props: Props) {
                           </div>
                         </>
                       )}
-                    </For>
+                    </Index>
                     <Show when={!props.readOnly}>
                       <button
                         type="button"
