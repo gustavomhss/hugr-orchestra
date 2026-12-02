@@ -1,8 +1,12 @@
 import { base64Encode } from "@orchestra/core/util/encode"
+import type { SessionEvent } from "@orchestra/schema/session-event"
+import type { SessionMessage } from "@orchestra/schema/session-message"
 import type { Page } from "@playwright/test"
 import { mockOrchestraServer } from "../../utils/mock-server"
 import { expectAppVisible, expectSessionTitle } from "../../utils/waits"
 import { expect } from "../benchmark"
+import { registerPageResource } from "../page-resources"
+import { createPersistentEventStream } from "./persistent-event-stream"
 
 const directory = "C:/Orchestra/TimelineStateRegression"
 const projectID = "proj_timeline_state_regression"
@@ -10,81 +14,62 @@ const sessionID = "ses_timeline_state_regression"
 const userMessageID = "msg_user_regression"
 const assistantMessageID = "msg_assistant_regression"
 const editPartID = "prt_0001_edit"
-// V2 text has no part ID of its own: the timeline derives it from the message and the text ordinal.
-export const textPartID = `${assistantMessageID}:text:0`
+// The HTTP snapshot and native V2 stream carry this same canonical text identity.
+export const textPartID = "prt_0002_streaming"
 const title = "Timeline collapse state regression"
-const model = { providerID: "opencode", modelID: "claude-opus-4-6", variant: "max" }
+const model = { providerID: "opencode", id: "claude-opus-4-6", variant: "max" }
 
-type EventPayload = {
-  directory: string
-  payload: Record<string, unknown>
-}
+export type TimelineBenchmarkEvent =
+  | typeof SessionEvent.Text.Started.Encoded
+  | typeof SessionEvent.Text.Delta.Encoded
+  | typeof SessionEvent.Tool.Input.Started.Encoded
+  | typeof SessionEvent.Tool.Called.Encoded
+  | typeof SessionEvent.Tool.Success.Encoded
 
 const userMessage = {
-  info: {
-    id: userMessageID,
-    sessionID,
-    role: "user",
-    time: { created: 1700000000000 },
-    summary: { diffs: [] },
-    agent: "build",
-    model,
-  },
-  parts: [
-    {
-      id: "prt_user_text",
-      sessionID,
-      messageID: userMessageID,
-      type: "text",
-      text: "Please edit the file.",
-    },
-  ],
-}
+  id: userMessageID,
+  type: "user",
+  time: { created: 1700000000000 },
+  text: "Please edit the file.",
+  files: [],
+  agents: [],
+} satisfies typeof SessionMessage.User.Encoded
 
-const editPart = {
-  id: editPartID,
-  sessionID,
-  messageID: assistantMessageID,
-  type: "tool",
-  callID: "call_edit_regression",
-  tool: "edit",
-  state: {
-    status: "completed",
-    input: { filePath: "src/regression.ts" },
-    output: "Edited src/regression.ts",
-    title: "src/regression.ts",
-    metadata: {
-      filediff: {
-        file: "src/regression.ts",
-        additions: 1,
-        deletions: 1,
-        before: "export const value = 'before'\n",
-        after: "export const value = 'after'\n",
-      },
-      diff: "diff --git a/src/regression.ts b/src/regression.ts\n-export const value = 'before'\n+export const value = 'after'\n",
-    },
-    time: { start: 1700000001000, end: 1700000002000 },
+const editMetadata = {
+  filediff: {
+    file: "src/regression.ts",
+    additions: 1,
+    deletions: 1,
+    before: "export const value = 'before'\n",
+    after: "export const value = 'after'\n",
   },
+  diff: "diff --git a/src/regression.ts b/src/regression.ts\n-export const value = 'before'\n+export const value = 'after'\n",
 }
 
 const assistantMessage = {
-  info: {
-    id: assistantMessageID,
-    sessionID,
-    role: "assistant",
-    time: { created: 1700000001000 },
-    parentID: userMessageID,
-    modelID: model.modelID,
-    providerID: model.providerID,
-    mode: "build",
-    agent: "build",
-    path: { cwd: directory, root: directory },
-    cost: 0.01,
-    tokens: { input: 100, output: 200, reasoning: 0, cache: { read: 0, write: 0 } },
-    variant: "max",
-  },
-  parts: [editPart],
-}
+  id: assistantMessageID,
+  type: "assistant",
+  time: { created: 1700000001000 },
+  agent: "maestro",
+  model,
+  cost: 0.01,
+  tokens: { input: 100, output: 200, reasoning: 0, cache: { read: 0, write: 0 } },
+  content: [
+    {
+      id: editPartID,
+      type: "tool",
+      name: "edit",
+      time: { created: 1700000001000, completed: 1700000002000 },
+      state: {
+        status: "completed",
+        input: { filePath: "src/regression.ts" },
+        content: [{ type: "text", text: "Edited src/regression.ts" }],
+        metadata: editMetadata,
+        structured: editMetadata,
+      },
+    },
+  ],
+} satisfies typeof SessionMessage.Assistant.Encoded
 
 export async function setupTimelineBenchmark(
   page: Page,
@@ -95,47 +80,117 @@ export async function setupTimelineBenchmark(
     turnDiffs?: { file: string; patch: string; additions: number; deletions: number }[]
   },
 ) {
-  const events: EventPayload[] = []
-  let eventBatch = options.eventBatch
-  const currentUserMessage = options.turnDiffs
-    ? { ...userMessage, info: { ...userMessage.info, summary: { diffs: options.turnDiffs } } }
-    : userMessage
+  const history = Array.from({ length: options.historyTurns }, (_, index) => performanceTurn(index)).flat()
+  const streamed = { started: false, text: "" }
+  const tools = new Map<string, typeof SessionMessage.AssistantTool.Encoded>()
+  const transport = await createPersistentEventStream<TimelineBenchmarkEvent>({
+    eventBatch: options.eventBatch,
+    batchIntervalMs: 16,
+    onDeliver: (events) => events.forEach((event) => {
+      if (event.data.sessionID !== sessionID || event.data.assistantMessageID !== assistantMessageID)
+        throw new Error("Timeline benchmark event targets an unknown assistant")
+      if (event.type === "session.next.text.started") {
+        streamed.started = true
+        return
+      }
+      if (event.type === "session.next.text.delta") {
+        streamed.started = true
+        streamed.text += event.data.delta
+        return
+      }
+      if (event.type === "session.next.tool.input.started") {
+        if (tools.has(event.data.callID)) return
+        tools.set(event.data.callID, {
+          type: "tool",
+          id: event.data.callID,
+          name: event.data.name,
+          time: { created: event.data.timestamp },
+          state: { status: "pending", input: "" },
+        })
+        return
+      }
+      const tool = tools.get(event.data.callID)
+      if (!tool) throw new Error("Timeline benchmark tool event has no preceding input.started")
+      if (event.type === "session.next.tool.called") {
+        tools.set(tool.id, {
+          ...tool,
+          name: event.data.tool,
+          provider: event.data.provider,
+          time: { ...tool.time, ran: event.data.timestamp },
+          state: { status: "running", input: event.data.input, structured: {}, content: [] },
+        })
+        return
+      }
+      if (tool.state.status !== "running")
+        throw new Error("Timeline benchmark tool.success requires a running tool")
+      tools.set(tool.id, {
+        ...tool,
+        provider: {
+          ...tool.provider,
+          executed: event.data.provider.executed,
+          resultMetadata: event.data.provider.metadata,
+        },
+        time: { ...tool.time, completed: event.data.timestamp },
+        state: {
+          status: "completed",
+          input: tool.state.input,
+          structured: event.data.structured,
+          content: event.data.content,
+          metadata: event.data.metadata,
+          outputPaths: event.data.outputPaths,
+          result: event.data.result,
+        },
+      })
+    }),
+  })
+  registerPageResource(page, async () => {
+    await transport.close()
+    transport.assertSingleConnection()
+  })
   await mockOrchestraServer(page, {
     directory,
     project: project(),
     provider: provider(),
     sessions: [session()],
     vcsDiff: options.vcsDiff,
-    pageMessages: () => ({
-      items: [
-        ...Array.from({ length: options.historyTurns }, (_, index) => performanceTurn(index)).flat(),
-        currentUserMessage,
-        assistantMessage,
-      ],
-    }),
+    // The exact message route below serves native V2 snapshots without the legacy fixture conversion.
+    pageMessages: () => ({ items: [] }),
     diffs: (_, messageID) =>
       messageID === userMessageID
         ? (options.turnDiffs ?? []).map((diff) => ({ ...diff, path: diff.file, status: "modified" }))
         : [],
-    events: () => events.splice(0, eventBatch),
-    eventRetry: 16,
   })
-  // The build retains the base config's default backend port while performance workers mock the app port.
-  // Bridge that authority through the shared mock so failed health probes cannot select a different server.
-  const server = new URL(`http://${process.env.PLAYWRIGHT_SERVER_HOST ?? "127.0.0.1"}:4096`)
-  const mock = new URL(
-    `http://${process.env.PLAYWRIGHT_SERVER_HOST ?? "127.0.0.1"}:${process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"}`,
+  const server = `http://${process.env.PLAYWRIGHT_SERVER_HOST ?? "127.0.0.1"}:${process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"}`
+  await page.route(
+    (url) => url.origin === server && ["/api/event", "/global/event", "/event"].includes(url.pathname),
+    (route) => {
+      const url = new URL(route.request().url())
+      return route.continue({ url: `${transport.origin}${url.pathname}${url.search}` })
+    },
   )
-  if (server.origin !== mock.origin) {
-    await page.route(
-      (url) => url.origin === server.origin,
-      (route) => {
-        const url = new URL(route.request().url())
-        url.host = mock.host
-        return route.fallback({ url: url.href })
-      },
-    )
-  }
+  await page.route(
+    (url) => url.origin === server && url.pathname === `/api/session/${sessionID}/message`,
+    (route) => route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: { "access-control-allow-origin": "*" },
+      body: JSON.stringify({
+        data: [
+          ...history,
+          userMessage,
+          {
+            ...assistantMessage,
+            content: [
+              ...assistantMessage.content,
+              ...(streamed.started ? [{ type: "text", id: textPartID, text: streamed.text }] : []),
+              ...tools.values(),
+            ],
+          },
+        ].toReversed(),
+        cursor: {},
+      }),
+    }),
+  )
   await page.addInitScript(() => {
     localStorage.setItem(
       "settings.v3",
@@ -150,24 +205,17 @@ export async function setupTimelineBenchmark(
   })
   await page.setViewportSize({ width: 1366, height: 768 })
   const scroller = page.locator(".scroll-view__viewport", { has: page.locator("[data-timeline-row]") })
-  const text = page.locator(`[data-timeline-part-id="${textPartID}"]`).first()
-  await page.goto(`/${base64Encode(directory)}/session/${sessionID}`)
+  const text = scroller.locator(`[data-timeline-part-id="${textPartID}"]`)
+  await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
   await expectSessionTitle(page, title)
   await expectAppVisible(scroller)
+  // The streamed assistant must already be hydrated; transport receipt alone cannot establish that.
+  await expect(scroller.locator(`[data-timeline-part-id="${editPartID}"]`)).toBeVisible()
+  await expect.poll(() => transport.snapshot().active).toBe(1)
   return {
     scroller,
     text,
-    transport: {
-      enqueue(payload: EventPayload | EventPayload[]) {
-        events.push(...(Array.isArray(payload) ? payload : [payload]))
-      },
-      pendingCount() {
-        return events.length
-      },
-      releaseAll() {
-        eventBatch = events.length
-      },
-    },
+    transport,
     async scrollToBottom() {
       await scroller.evaluate((element) => {
         element.scrollTop = element.scrollHeight
@@ -195,35 +243,39 @@ export async function setupTimelineBenchmark(
   }
 }
 
-// The streamed text opens as a new V2 text slot after the history edit; its first delta carries the initial text.
-export function buildInitialStreamEvent(deltaCount: number): EventPayload[] {
-  const base = { sessionID, assistantMessageID, ordinal: 0 }
+// The native V2 stream opens a canonical text part after the hydrated edit tool.
+export function buildInitialStreamEvent(deltaCount: number): TimelineBenchmarkEvent[] {
+  const data = { sessionID, assistantMessageID, textID: textPartID, timestamp: 1700000002000 }
   return [
-    { directory, payload: { type: "session.text.started", properties: base } },
     {
-      directory,
-      payload: {
-        type: "session.text.delta",
-        properties: {
-          ...base,
-          delta: `Streaming${streamChunk(0, deltaCount + 1)}\n\n\`\`\`ts\nconst initial = true\n\`\`\``,
-        },
+      id: "evt_timeline_text_started",
+      location: { directory },
+      type: "session.next.text.started",
+      data,
+    },
+    {
+      id: "evt_timeline_text_delta_0",
+      location: { directory },
+      type: "session.next.text.delta",
+      data: {
+        ...data,
+        delta: `Streaming${streamChunk(0, deltaCount + 1)}\n\n\`\`\`ts\nconst initial = true\n\`\`\``,
       },
     },
   ]
 }
 
-export function buildStreamDeltaEvents(deltaCount: number): EventPayload[] {
+export function buildStreamDeltaEvents(deltaCount: number): TimelineBenchmarkEvent[] {
   return Array.from({ length: deltaCount }, (_, index) => ({
-    directory,
-    payload: {
-      type: "session.text.delta",
-      properties: {
-        sessionID,
-        assistantMessageID,
-        ordinal: 0,
-        delta: streamChunk(index + 1, deltaCount + 1),
-      },
+    id: `evt_timeline_text_delta_${index + 1}`,
+    location: { directory },
+    type: "session.next.text.delta",
+    data: {
+      sessionID,
+      assistantMessageID,
+      textID: textPartID,
+      timestamp: 1700000002001 + index,
+      delta: streamChunk(index + 1, deltaCount + 1),
     },
   }))
 }
@@ -234,23 +286,40 @@ function performanceTurn(index: number) {
   const assistantID = `msg_0000_${suffix}_b_assistant`
   const before = historicalSource(index, false)
   const after = historicalSource(index, true)
-  const parts = [
+  // Preserve both native result channels, including the full diff payload the legacy fixture served in each.
+  const edit = {
+    filediff: { file: `src/history-${index}.ts`, additions: 48, deletions: 48, before, after },
+  }
+  const write = {
+    filediff: { file: `src/generated-${index}.tsx`, additions: 32, deletions: 0, before: "", after },
+  }
+  const patch = {
+    files: [
+      {
+        filePath: "src/components/SessionCard.tsx",
+        relativePath: "src/components/SessionCard.tsx",
+        type: "update",
+        additions: 8,
+        deletions: 3,
+        patch: realisticPatch(index),
+        before,
+        after,
+      },
+    ],
+  }
+  const content: (typeof SessionMessage.AssistantContent.Encoded)[] = [
     ...(index % 5 === 0
       ? [
           {
             id: `prt_0000_${suffix}_reasoning`,
-            sessionID,
-            messageID: assistantID,
             type: "reasoning",
             text: `Reviewing the existing implementation. ${"constraint analysis ".repeat(20)}`,
-            time: { start: 1690000001000 + index * 2_000, end: 1690000001200 + index * 2_000 },
-          },
+            time: { created: 1690000001000 + index * 2_000, completed: 1690000001200 + index * 2_000 },
+          } satisfies typeof SessionMessage.AssistantReasoning.Encoded,
         ]
       : []),
     {
       id: `prt_0000_${suffix}_assistant`,
-      sessionID,
-      messageID: assistantID,
       type: "text",
       text: historicalMarkdown(index),
     },
@@ -258,121 +327,75 @@ function performanceTurn(index: number) {
       ? [
           {
             id: `prt_0000_${suffix}_edit`,
-            sessionID,
-            messageID: assistantID,
             type: "tool",
-            callID: `call_0000_${suffix}_edit`,
-            tool: "edit",
+            name: "edit",
             state: {
               status: "completed",
               input: { filePath: `src/history-${index}.ts` },
-              output: `Edited src/history-${index}.ts`,
-              title: `src/history-${index}.ts`,
-              metadata: {
-                filediff: { file: `src/history-${index}.ts`, additions: 48, deletions: 48, before, after },
-              },
-              time: { start: 1690000001200 + index * 2_000, end: 1690000001400 + index * 2_000 },
+              content: [{ type: "text", text: `Edited src/history-${index}.ts` }],
+              structured: edit,
+              metadata: edit,
             },
-          },
+            time: { created: 1690000001200 + index * 2_000, completed: 1690000001400 + index * 2_000 },
+          } satisfies typeof SessionMessage.AssistantTool.Encoded,
         ]
       : []),
     ...(index % 12 === 0
       ? [
           {
             id: `prt_0000_${suffix}_write`,
-            sessionID,
-            messageID: assistantID,
             type: "tool",
-            callID: `call_0000_${suffix}_write`,
-            tool: "write",
+            name: "write",
             state: {
               status: "completed",
               input: { filePath: `src/generated-${index}.tsx`, content: after },
-              output: `Wrote src/generated-${index}.tsx`,
-              title: `src/generated-${index}.tsx`,
-              metadata: {
-                filediff: { file: `src/generated-${index}.tsx`, additions: 32, deletions: 0, before: "", after },
-              },
-              time: { start: 1690000001400 + index * 2_000, end: 1690000001500 + index * 2_000 },
+              content: [{ type: "text", text: `Wrote src/generated-${index}.tsx` }],
+              structured: write,
+              metadata: write,
             },
-          },
+            time: { created: 1690000001400 + index * 2_000, completed: 1690000001500 + index * 2_000 },
+          } satisfies typeof SessionMessage.AssistantTool.Encoded,
         ]
       : []),
     ...(index % 16 === 0
       ? [
           {
             id: `prt_0000_${suffix}_patch`,
-            sessionID,
-            messageID: assistantID,
             type: "tool",
-            callID: `call_0000_${suffix}_patch`,
-            tool: "apply_patch",
+            name: "apply_patch",
             state: {
               status: "completed",
               input: { patchText: realisticPatch(index) },
-              output: "Success. Updated src/components/SessionCard.tsx",
-              title: "src/components/SessionCard.tsx",
-              metadata: {
-                files: [
-                  {
-                    filePath: "src/components/SessionCard.tsx",
-                    relativePath: "src/components/SessionCard.tsx",
-                    type: "update",
-                    additions: 8,
-                    deletions: 3,
-                    patch: realisticPatch(index),
-                    before,
-                    after,
-                  },
-                ],
-              },
-              time: { start: 1690000001500 + index * 2_000, end: 1690000001700 + index * 2_000 },
+              content: [{ type: "text", text: "Success. Updated src/components/SessionCard.tsx" }],
+              structured: patch,
+              metadata: patch,
             },
-          },
+            time: { created: 1690000001500 + index * 2_000, completed: 1690000001700 + index * 2_000 },
+          } satisfies typeof SessionMessage.AssistantTool.Encoded,
         ]
       : []),
   ]
   return [
     {
-      info: {
-        id: userID,
-        sessionID,
-        role: "user",
-        time: { created: 1690000000000 + index * 2_000 },
-        summary: { diffs: [] },
-        agent: "build",
-        model,
-      },
-      parts: [
-        {
-          id: `prt_0000_${suffix}_user`,
-          sessionID,
-          messageID: userID,
-          type: "text",
-          text: `Historical prompt ${index}`,
-        },
-      ],
+      id: userID,
+      type: "user",
+      time: { created: 1690000000000 + index * 2_000 },
+      text: `Historical prompt ${index}`,
+      files: [],
+      agents: [],
     },
     {
-      info: {
-        id: assistantID,
-        sessionID,
-        role: "assistant",
-        time: { created: 1690000001000 + index * 2_000, completed: 1690000001500 + index * 2_000 },
-        parentID: userID,
-        modelID: model.modelID,
-        providerID: model.providerID,
-        mode: "build",
-        agent: "build",
-        path: { cwd: directory, root: directory },
-        cost: 0.01,
-        tokens: { input: 100, output: 200, reasoning: 0, cache: { read: 0, write: 0 } },
-        variant: "max",
-        finish: "stop",
-      },
-      parts,
+      id: assistantID,
+      type: "assistant",
+      time: { created: 1690000001000 + index * 2_000, completed: 1690000001500 + index * 2_000 },
+      agent: "maestro",
+      model,
+      cost: 0.01,
+      tokens: { input: 100, output: 200, reasoning: 0, cache: { read: 0, write: 0 } },
+      finish: "stop",
+      content,
     },
-  ]
+  ] satisfies (typeof SessionMessage.Message.Encoded)[]
 }
 
 function historicalMarkdown(index: number) {
@@ -495,6 +518,8 @@ function session() {
     projectID,
     directory,
     title,
+    agent: "maestro",
+    model,
     version: "dev",
     time: { created: 1700000000000, updated: 1700000000000 },
   }

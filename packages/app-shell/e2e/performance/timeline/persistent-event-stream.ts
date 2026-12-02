@@ -3,13 +3,41 @@ import type { Socket } from "node:net"
 
 const paths = new Set(["/api/event", "/global/event", "/event"])
 
+type EventPayload = { id: string; type: string; data: unknown; location?: { directory: string } }
+
 /** A real HTTP response stays open; route.fulfill sends EOF and makes the SDK reconnect every 250 ms. */
-export async function createPersistentEventStream() {
+export async function createPersistentEventStream<Payload extends EventPayload = EventPayload>(options: {
+  eventBatch?: number
+  batchIntervalMs?: number
+  onDeliver?: (events: Payload[]) => void
+} = {}) {
+  const batchIntervalMs = options.batchIntervalMs ?? 16
+  let eventBatch = options.eventBatch ?? 1
+  if (!Number.isInteger(eventBatch) || eventBatch < 1) throw new Error("SSE eventBatch must be a positive integer")
+  if (!Number.isFinite(batchIntervalMs) || batchIntervalMs <= 0)
+    throw new Error("SSE batchIntervalMs must be positive")
+  const pending: Payload[] = []
+  let delivery: ReturnType<typeof setInterval> | undefined
   const responses = new Set<ServerResponse>()
   const sockets = new Set<Socket>()
   const heartbeats = new Set<ReturnType<typeof setInterval>>()
   const state = { connections: 0, peak: 0, closed: false }
   const heartbeat = () => responses.forEach((response) => response.write(": heartbeat\n\n"))
+  const stopDelivery = () => {
+    if (delivery !== undefined) clearInterval(delivery)
+    delivery = undefined
+  }
+  const flush = () => {
+    if (state.closed || !responses.size || [...responses].some((response) => response.writableNeedDrain)) return
+    const batch = pending.splice(0, eventBatch)
+    if (batch.length) {
+      // Keep fixture HTTP snapshots coherent with the events actually sent, never with queued future deltas.
+      options.onDeliver?.(batch)
+      const body = batch.map((event) => `data: ${JSON.stringify(event)}\n\n`).join("")
+      responses.forEach((response) => response.write(body))
+    }
+    if (!pending.length) stopDelivery()
+  }
   const server = createServer((request, response) => {
     response.setHeader("access-control-allow-origin", request.headers.origin ?? "*")
     response.setHeader("access-control-allow-credentials", "true")
@@ -64,7 +92,27 @@ export async function createPersistentEventStream() {
   return {
     origin: `http://127.0.0.1:${address.port}`,
     heartbeat,
-    snapshot: () => ({ ...state, active: responses.size, sockets: sockets.size, heartbeats: heartbeats.size, listening: server.listening }),
+    batchIntervalMs,
+    enqueue(payload: Payload | Payload[]) {
+      if (state.closed) throw new Error("Cannot enqueue events on a closed benchmark SSE stream")
+      pending.push(...(Array.isArray(payload) ? payload : [payload]))
+      // This timer models the producer workload, not UI readiness; assertions observe rendered outcomes.
+      if (pending.length && delivery === undefined) delivery = setInterval(flush, batchIntervalMs)
+    },
+    pendingCount: () => pending.length,
+    releaseAll() {
+      eventBatch = Math.max(eventBatch, pending.length)
+      flush()
+    },
+    snapshot: () => ({
+      ...state,
+      active: responses.size,
+      sockets: sockets.size,
+      heartbeats: heartbeats.size,
+      listening: server.listening,
+      pending: pending.length,
+      delivering: delivery !== undefined,
+    }),
     assertSingleConnection() {
       if (state.connections !== 1 || state.peak !== 1)
         throw new Error(`A timeline benchmark page must keep one SSE connection: ${JSON.stringify(state)}`)
@@ -72,6 +120,7 @@ export async function createPersistentEventStream() {
     close() {
       if (closing) return closing
       state.closed = true
+      stopDelivery()
       heartbeats.forEach(clearInterval)
       heartbeats.clear()
       closing = new Promise<void>((resolve, reject) => {
