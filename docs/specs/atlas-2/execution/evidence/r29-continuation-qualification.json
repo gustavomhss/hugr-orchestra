@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "R29",
+  "repository": "gustavomhss/hugr-orchestra",
+  "pullRequest": 1784,
+  "state": "IN_PROGRESS",
+  "qualification": {
+    "acceptance": "NOT_GRANTED",
+    "performance": "NOT_CERTIFIED",
+    "sourcePerformanceGains": "NOT_ESTABLISHED",
+    "c05": "NOT_VERIFIABLE",
+    "c05FactCount": null,
+    "uxFindHumanSessionsCompleted": 0,
+    "uxFindHumanSessionsRequired": 5,
+    "t2NativePreparation": "TYPES_PASS_UI_UNQUALIFIED_ISOLATED",
+    "retainedResponseCache": "STATIC_SOURCE_PROOF_ONLY",
+    "liveCacheHits": "NOT_MEASURED_BY_THIS_CONTINUATION"
+  },
+  "runtimePatch": {
+    "source": "59ed33de57910218c9c58f2a5b0926165fe31e98",
+    "tree": "58d5ea5f7288cc04bf369f10f0a17432a16ddc65",
+    "parent": "8dd8561e7d50468393e24488902496a30a4d6a2a",
+    "adoptedBranch": "atlas-foundation",
+    "title": "fix(atlas): reuse relation projections and selected object details",
+    "files": [
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-relations.tsx",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx"
+    ],
+    "measurementHelperAlreadyInParent": "780b034421fbe02afce998e8c9cd755a08baa313",
+    "limit": "A retenção do cache por handler foi conferida estaticamente no ciclo de vida das layers de Effect 4.0.0-beta.83. Não é evidência de hits ao vivo nem de ganho de latência. O medidor anterior também permanece sem nova comparação numérica."
+  },
+  "completedValidation": {
+    "unit": {
+      "runId": 46964194359,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46964194359",
+      "snapshot": "4ff62de1ab19232147c90505d3359bf39bed17ad",
+      "passed": 22,
+      "failed": 0,
+      "assertions": 80
+    },
+    "types": {
+      "runId": 46964206998,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46964206998",
+      "snapshot": "e5da6115380f164cf8d781d3531e280d2f5400f6",
+      "packages": 7,
+      "combinedTestsPassed": 1,
+      "filtered": 2,
+      "failed": 0,
+      "durationSeconds": 139
+    },
+    "productionUi": {
+      "runId": 46964214072,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46964214072",
+      "snapshot": "d19d37d78c7989ba9373da160b9a0eb1d315be48",
+      "scenariosPassed": 2,
+      "durationSeconds": 50.6,
+      "skipped": 0,
+      "retries": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "distinctBitmapsReviewed": 6,
+      "artifactId": 15651286796,
+      "originalZipSha256": "81340a5e38f453aac8acb5ac4123b695f079171684c093360903d13280187005",
+      "preservation": {
+        "state": "PRESERVED_IN_THIS_COMMIT",
+        "xzSha256": "8919a50d1e921f4e22083da21abd2905aefff3f41ece751cd99f9e8561c3ca99",
+        "gitBlob": "7e0a766f4391907d6758a0e6c467a88a8100fd9f",
+        "path": "docs/specs/atlas-2/execution/evidence/r29-ui.zip.xz"
+      },
+      "limit": "Qualificação funcional e visual dos cenários executados; não constitui o ensaio nativo completo de desempenho nem sessões humanas.",
+      "reviewRecord": "r29-ui-review.json"
+    },
+    "guards": {
+      "runId": 46965434412,
+      "jobId": 143764916989,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46965434412",
+      "result": "PASS",
+      "rules": 78,
+      "changedPaths": 752,
+      "gates": 0,
+      "warnings": 84,
+      "errors": 0,
+      "source": "59ed33de57910218c9c58f2a5b0926165fe31e98"
+    },
+    "atlasGuard": {
+      "runId": 46965434561,
+      "jobId": 143764917289,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46965434561",
+      "result": "PASS",
+      "source": "59ed33de57910218c9c58f2a5b0926165fe31e98"
+    }
+  },
+  "performance": {
+    "source": "59ed33de57910218c9c58f2a5b0926165fe31e98",
+    "snapshot": "528b4d1d0a3b2b9ce43b503cf3f437580c19e4eb",
+    "detailedRecord": "r29-interrupted-performance.json",
+    "attempts": [
+      {
+        "runId": 46965271682,
+        "jobId": 143764318827,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46965271682",
+        "result": "FAILED_AFTER_NATIVE_READY",
+        "terminalObservation": "SIGTERM / exit 143; runner shutdown",
+        "cause": "NOT_ESTABLISHED",
+        "snapshotCompletionMemory": {
+          "rssBytes": 15110365184,
+          "availableMemoryBytes": 125087744
+        },
+        "memoryInterpretation": "Evidência de pressão de memória; não comprova OOM nem atribui a falha às mudanças de UI.",
+        "executedSamples": null,
+        "retainedMeasurements": 0,
+        "uploadedArtifacts": [],
+        "rawUpload": "SKIPPED",
+        "newP95": null,
+        "nativeCleanupAndStorePreservation": "NOT_VERIFIABLE_NO_ARTIFACTS",
+        "branchCleanup": {
+          "jobId": 143770473644,
+          "result": "PASS"
+        }
+      },
+      {
+        "runId": 46967616971,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46967616971",
+        "branch": "ci-run-linux-mx6ln3r6-528b4d1",
+        "result": "FAILED_PARTIAL",
+        "purpose": "Uma repetição de infraestrutura no mesmo snapshot, após análise da interrupção.",
+        "protocolChanges": false,
+        "corpusChanges": false,
+        "gateChanges": false,
+        "retainedMeasurements": 2,
+        "newP95": null,
+        "jobId": 143772943275,
+        "cleanupJobId": 143779235363,
+        "samples": {
+          "planned": 306,
+          "attempted": 3,
+          "observed": 2,
+          "failed": 1,
+          "notAttempted": 303
+        },
+        "repeatsExecuted": 1,
+        "repeatsNotRun": 2,
+        "failure": "Third first-map observation timed out after 10 seconds while Atlas was still loading.",
+        "nativeCleanup": "CONFIRMED_REPEAT_0_ONLY",
+        "nativeExitCode": 0,
+        "reviewRecord": "r29-performance-retry-review.json"
+      }
+    ],
+    "lastRetainedNormal": {
+      "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+      "snapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
+      "runId": 46907535052,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46907535052",
+      "observations": 306,
+      "bitmapReceiptP95Ms": {
+        "indexedFirstUsefulMap": 4205.2,
+        "cachedScope": 494.9,
+        "localSelection": 536.8
+      },
+      "qualification": "NOT_CERTIFIED",
+      "limit": "Resultados da fonte 985; não transferidos à fonte 59ed."
+    },
+    "capacityContext": {
+      "indexedDocumentsInBothRuns": 8741,
+      "nativeBenchmarkAndIndexingSourcesByteIdenticalFrom985To59ed": true,
+      "priorSuccessfulReadyRssBytes": [
+        15036010496,
+        15017316352
+      ],
+      "interruptedReadyRssBytes": 14883954688,
+      "interpretation": "Risco de capacidade preexistente. A identidade do fixture/runtime nativo e das fontes de indexação não torna o runtime do produto idêntico, não comprova OOM e não atribui a interrupção às alterações de UI."
+    },
+    "partialReviewRecord": "r29-performance-retry-review.json",
+    "partialObservationLimit": "Two retained first-map observations, one failed observation and 303 not attempted samples do not establish a qualifying percentile or performance gain. Scope and local selection were not observed."
+  },
+  "t2NativePreparation": {
+    "source": "cb7573ec5513ea1610bb14355b44925fce3f6588",
+    "tree": "fb47440e1e286204c827304dff206097f05a4f0b",
+    "branch": "atlas-finding-proof",
+    "promotion": "ISOLATED_NOT_ADOPTED",
+    "spec": "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts",
+    "target": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+    "decision": "C06-2026-12-01",
+    "ui": {
+      "result": "UNQUALIFIED",
+      "exactSourceRun": null,
+      "t2Proof": "NOT_ESTABLISHED",
+      "lastAttemptSource": "a4b3a353a71af8bb88275e453f81e4b51a8f07de",
+      "lastAttemptRunId": 46974183448,
+      "lastAttemptResult": "FAILED_RUNNER_SHUTDOWN_WITHOUT_ARTIFACTS"
+    },
+    "types": {
+      "runId": 46975744887,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46975744887",
+      "snapshot": "ec6a22225b3c32ee37517048fdf55b58f80297c9",
+      "testJobId": 143802562881,
+      "cleanupJobId": 143803847769,
+      "result": "PASS",
+      "cleanup": "PASS",
+      "passed": 1,
+      "filtered": 2,
+      "failed": 0,
+      "command": "tsgo -p e2e/tsconfig.json"
+    },
+    "limit": "Preparação técnica do percurso real de C06/T2. Não torna C05 legível, não conta como sessão humana e não concede aceite.",
+    "protocol": "docs/specs/atlas-2/execution/UX-FIND.md",
+    "protocolDelta": "Somente nota de fonte atual com workspace-content.tsx; decisão histórica C06, corpus, requisitos e sessões 0/5 preservados.",
+    "priorAttempts": [
+      {
+        "source": "50cbcba00e7829f7e49a5f4cbeb5b09e97591572",
+        "ui": {
+          "runId": 46967425955,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46967425955",
+          "snapshot": "77a2a4cb46407132003852915a804f5377c1b6a7",
+          "result": "FAILED_TEST_BOOTSTRAP",
+          "testJobId": 143772231287,
+          "cleanupJobId": 143791131682,
+          "branchCleanup": "PASS",
+          "reviewRecord": "r29-t2-first-review.json",
+          "nativeCleanup": "NOT_VERIFIABLE_AFTER_DEADLINE"
+        },
+        "types": {
+          "runId": 46967433857,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46967433857",
+          "snapshot": "40511d33a810602a7a51a56d3c0e6e30cb032286",
+          "testJobId": 143772257799,
+          "cleanupJobId": 143773444295,
+          "result": "PASS",
+          "cleanup": "PASS",
+          "passed": 1,
+          "filtered": 2,
+          "failed": 0,
+          "durationSeconds": 27.22,
+          "command": "tsgo -p e2e/tsconfig.json"
+        }
+      },
+      {
+        "source": "a4b3a353a71af8bb88275e453f81e4b51a8f07de",
+        "tree": "e66d5cb579ffd2f8d895ae4742dca72c8ed0e648",
+        "ui": {
+          "runId": 46974183448,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46974183448",
+          "snapshot": "6b527b50088a2318f02ffb6139f21d7d42edfbad",
+          "result": "FAILED_RUNNER_SHUTDOWN",
+          "testJobId": 143796923470,
+          "cleanupJobId": 143803080182,
+          "branchCleanup": "PASS",
+          "nativeCleanup": "NOT_VERIFIABLE_NO_ARTIFACTS",
+          "uploadedArtifacts": [],
+          "cause": "NOT_ESTABLISHED"
+        },
+        "types": {
+          "runId": 46974192752,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46974192752",
+          "snapshot": "ed5b9a6515882dece7c828481b27bc5d721a6b99",
+          "result": "FAIL_TS6307",
+          "testJobId": 143796958797,
+          "cleanupJobId": 143797975525,
+          "branchCleanup": "PASS"
+        }
+      }
+    ],
+    "correction": {
+      "firstCandidate": "50cbcba00e7829f7e49a5f4cbeb5b09e97591572",
+      "scopedLayoutCandidate": "a4b3a353a71af8bb88275e453f81e4b51a8f07de",
+      "finalCandidate": "cb7573ec5513ea1610bb14355b44925fce3f6588",
+      "scope": "Only the new spec: same real checkout selection in the server-scoped layout, visible Atlas chapter boundary and explicit 30-second UI waits; final candidate removes app helper imports and uses the equivalent validated HTTP-origin plus NUL layout key.",
+      "runtimeChanges": false,
+      "assertionsPreserved": true,
+      "staticReview": "PASS_STATIC_ONLY",
+      "uiQualification": "NOT_ESTABLISHED"
+    },
+    "reviewRecord": "r29-t2-qualification.json"
+  },
+  "resume": {
+    "path": "docs/specs/atlas-2/execution/RESUME.md",
+    "method": "PREPEND_ONLY",
+    "preservedHistorySource": "59ed33de57910218c9c58f2a5b0926165fe31e98",
+    "preservedHistoryGitBlob": "f36faa11148df8f0c884bcbc4ac85c4c06d70f37",
+    "nextActions": [
+      "Investigar a capacidade da preparação nativa e a leitura viva de snapshot/review antes de outra execução completa; preservar os encerramentos do runner e os dados parciais sem inferir OOM.",
+      "Manter o candidato T2 cb isolado: tipos PASS, mas nenhuma prova funcional de UI; obter essa evidência após o diagnóstico antes de promover o teste.",
+      "Manter C05 não verificável até existir evidência idônea da projeção raiz; não converter ausência em zero fatos.",
+      "Prosseguir com a preparação e as cinco sessões humanas do protocolo existente quando suas condições forem atendidas, sem ampliar os critérios."
+    ],
+    "scope": "Checkpoint limitado desta continuação; nenhuma reconstrução do antigo rascunho de 47 arquivos."
+  }
+}

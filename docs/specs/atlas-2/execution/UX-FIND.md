@@ -54,6 +54,23 @@ A inspeção de código, consolidada no candidato `0e5a82dfaf4359494a3432959be1c
 
 A decisão está registrada em `corpus.requiredReviews`, vinculada ao candidato e com horário UTC de registro explicitamente rotulado. A tabela acima permanece como inventário histórico de BASE; a lista de execução aplica a substituição a C06 e mantém C01–C05. `base-status.json` não foi alterado. A revisão técnica prévia satisfaz a exigência contratual para essa adaptação; não há uma etapa adicional de permissão pessoal do usuário. C05 e a vinculação à leitura real continuam pendentes, portanto a coleta permanece **não iniciada**.
 
+### Vínculo de fonte atual de C06 — 8dd8561
+
+Na fonte `8dd8561e7d50468393e24488902496a30a4d6a2a`, a composição inclui
+`workspace-content.tsx` entre o workspace e o documento. A inspeção do código
+fixado confirma este encadeamento:
+
+- [chapter-route.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/8dd8561e7d50468393e24488902496a30a4d6a2a/packages/app-shell/src/orchestra/chapter-route.tsx) registra o capítulo Atlas por importação de `./chapters/atlas/atlas`.
+- [atlas.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/8dd8561e7d50468393e24488902496a30a4d6a2a/packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx) carrega e monta `AtlasWorkspace` de `./v2/workspace`.
+- [workspace.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/8dd8561e7d50468393e24488902496a30a4d6a2a/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx) monta `AtlasWorkspaceContent` de `./workspace-content`.
+- [workspace-content.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/8dd8561e7d50468393e24488902496a30a4d6a2a/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx) importa e monta `AtlasOwnershipDocument` no ramo `props.route.view === "ownership"`, condicionado também à resolução do escopo.
+- [ownership-document.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/8dd8561e7d50468393e24488902496a30a4d6a2a/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx) continua sendo o alvo C06 aprovado.
+
+Esta nota atualiza o vínculo de fonte para a preparação da rodada e preserva a
+decisão histórica `C06-2026-12-01`, o alvo, o corpus e os critérios. A inspeção de
+código não demonstra que uma pessoa percorreu essa cadeia na interface; a
+vinculação ao manifesto e ao estímulo real e as cinco sessões continuam pendentes.
+
 ### Condições do corpus que precisam ser conferidas
 
 - Confirmar os seis objetos no catálogo real do candidato, com IDs canônicos. Os dois `index.ts` devem permanecer distintos e o componente compartilhado deve conservar uma única identidade, mesmo se aparecer em mais de uma perspectiva.

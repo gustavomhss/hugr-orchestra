@@ -1,3 +1,45 @@
+# R29 — sessão retomada, correção incorporada e leitura nativa em diagnóstico
+
+A sessão **Atualização Atlas 2.0** foi recuperada no draft [PR 1784](https://github.com/gustavomhss/hugr-orchestra/pull/1784). A correção [59ed33d](https://github.com/gustavomhss/hugr-orchestra/commit/59ed33de57910218c9c58f2a5b0926165fe31e98), tree `58d5ea5f7288cc04bf369f10f0a17432a16ddc65`, foi adotada em `atlas-foundation`: reuso da resolução de endpoints em cada projeção, estabilização do detalhe do objeto selecionado e eliminação de trabalho por relação descartada, com dois testes de regressão semântica. **O ganho de latência não foi estabelecido.**
+
+**Campanha IN_PROGRESS; aceite NOT_GRANTED; performance NOT_CERTIFIED; C05 NOT_VERIFIABLE (`factCount:null`); UX-FIND 0/5 humanos.**
+
+## Qualificação concluída da fonte 59ed
+
+| Evidência | Resultado |
+|---|---|
+| [Unidades focadas](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46964194359) | 22 PASS, 0 FAIL, 80 assertions. |
+| [Tipos combinados](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46964206998) | Sete pacotes; 1 PASS, 2 filtrados, 0 FAIL. |
+| [UI de produção](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46964214072) | Dois cenários PASS; zero skips, retries, unexpected ou flaky; seis imagens distintas revisadas em resolução integral. |
+| [Guards](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46965434412) / [Atlas guard](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46965434561) | PASS para 59ed; 78 regras, 0 gates, 0 erros e 84 warnings existentes. |
+
+O [registro R29](evidence/r29-continuation-qualification.json) fixa fontes, snapshots, runs e limites. A [revisão visual focal](evidence/r29-ui-review.json) identifica as seis imagens e o artefato exato, preservado em [r29-ui.zip.xz](evidence/r29-ui.zip.xz). Esses cenários sintéticos e de corpus derivado não demonstram C05, encontrabilidade humana ou desempenho do checkout inteiro.
+
+## Benchmark: duas tentativas preservadas, coleta incompleta
+
+A fonte de produto é `59ed33de57910218c9c58f2a5b0926165fe31e98`; ambas as tentativas usaram exatamente o snapshot `528b4d1d0a3b2b9ce43b503cf3f437580c19e4eb`, sem alterar corpus, protocolo, metas ou retries do teste.
+
+1. [Run 46965271682](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46965271682): SIGTERM/exit 143 e sinal de encerramento do runner após prontidão nativa. O upload foi pulado; não há artefatos ou medições retidas. A quantidade de amostras executadas é desconhecida. Cleanup da branch PASS; cleanup nativo e preservação final do store não verificáveis. O [registro da interrupção](evidence/r29-interrupted-performance.json) preserva a evidência disponível. A pressão de memória não comprova OOM; o fixture/runtime nativo e as fontes de indexação eram byte-idênticos ao R28 bem-sucedido e já operavam perto da capacidade.
+2. [Única repetição de infraestrutura, run 46967616971](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46967616971): **2 observações, 1 falha e 303 amostras não tentadas**, das 306 planejadas. O terceiro primeiro mapa permaneceu carregando durante a assertion de 10 segundos. Escopo e seleção não foram observados; as outras duas repetições não rodaram. A [revisão do retry](evidence/r29-performance-retry-review.json) e o [arquivo original compactado](evidence/r29-performance-retry.zip.xz) preservam recibos, trace, capturas e contagens. O cleanup nativo foi confirmado para a repetição 0, com store e fontes preservados, somente o índice gerado removido e saída real 0, sem sinal.
+
+**Não há novo p95 qualificado, ganho demonstrado ou comparação representativa contra R28.** Os dois limites de recebimento de bitmap observados, 10.178,3 e 8.884,9 ms, pertencem à coleta parcial e não substituem a população contratada. O trace registra aproximadamente 7.776, 6.119 e 8.875 ms de espera por headers de snapshot. Na terceira navegação, a conclusão do corpo e do review ainda não estava registrada; o controller aguarda ambos antes de publicar o modelo. As duas imagens úteis mostram o mapa e a captura da falha mostra “Carregando o Atlas...”, sem erro explícito. Isso localiza uma espera no caminho de leitura anterior à montagem do workspace, sem atribuir causa exclusiva, OOM ou regressão ao patch de UI.
+
+Os últimos p95 completos continuam sendo os da fonte **985cbc25c338fe754b4cf0c8fe891b91c5132237**, [run 46907535052](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46907535052): mapa **4.205,2 ms**, escopo **494,9 ms** e seleção **536,8 ms**. Não medem a fonte 59ed. O ajuste anterior do medidor em 780b já estava na base 8dd, portanto uma futura comparação também não isola causalmente o patch de produto. Esses relógios incluem automação e captura; não são paint puro ou INP.
+
+## T2 e próximo ponto de retomada
+
+O spec nativo de C06/T2 permanece isolado na fonte [cb7573e](https://github.com/gustavomhss/hugr-orchestra/commit/cb7573ec5513ea1610bb14355b44925fce3f6588), branch `atlas-finding-proof`, sem incorporação em `atlas-foundation`. Ele foi preparado para verificar relações e bytes reais no percurso `chapter-route.tsx → atlas.tsx → workspace.tsx → workspace-content.tsx → ownership-document.tsx`. [Tipos E2E do candidato exato](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46975744887): **1 PASS, 2 filtrados, 0 FAIL**; cleanup da branch PASS. **UI UNQUALIFIED; prova T2 NOT_ESTABLISHED.**
+
+A [primeira execução](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46967425955), fonte 50cbcba, ficou em “Escolha um projeto”: o seed de layout global não selecionava o diretório no escopo do servidor nativo. O deadline real de 25 minutos terminou em SIGKILL, sem cleanup nativo verificável. A [revisão](evidence/r29-t2-first-review.json) e o [artefato original compactado](evidence/r29-t2-first.zip.xz) preservam essa falha. O candidato a4 corrigiu a chave do layout, mas sua [UI](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46974183448) terminou por SIGTERM/143 e shutdown do runner logo após prontidão nativa, sem artefatos. Seu gate de tipos encontrou TS6307; cb removeu os imports que escapavam do projeto E2E e passou tipos, preservando a chave equivalente e as verificações. A [qualificação T2](evidence/r29-t2-qualification.json) separa as fontes, resultados e limites: nenhum desses runs comprova o percurso na interface.
+
+O próximo alvo técnico é diagnosticar a capacidade da preparação nativa e o caminho vivo de `/api/atlas/snapshot` e `/api/atlas/review`, incluindo leitura nativa, admissão/hits do cache e serialização, antes de outra execução nativa completa. Os dois encerramentos do runner ocorreram perto da capacidade de memória, mas a causa permanece não estabelecida. O cache por handler tem retenção comprovada por inspeção de fonte, mas hits reais continuam desconhecidos. Remover apenas o `Promise.all` não é uma correção suficiente: o loading do mapa e a disponibilidade de ações dependentes de review precisam continuar coerentes.
+
+Manter o teste T2 isolado até obter evidência funcional de UI após o diagnóstico; tipos e revisão estática não substituem essa prova. Manter C05 não verificável até existir evidência idônea da projeção raiz e seguir as condições do protocolo humano existente. A nota de fonte em [UX-FIND](UX-FIND.md) explicita o intermediário `workspace-content.tsx`; decisão histórica C06, corpus, requisitos e 0/5 sessões permanecem preservados.
+
+---
+
+## Histórico anterior preservado literalmente — fonte 59ed / blob f36faa
+
 # R28 — medidor qualificado e preservação corrigida
 
 A continuação da sessão peixe34 qualificou uma correção limitada do medidor na fonte **780b034421fbe02afce998e8c9cd755a08baa313**. A espera pelas fontes e a inspeção anterior ao screenshot passaram a compartilhar uma avaliação no navegador. Isso elimina uma chamada de automação por captura, mantendo os matchers seriais, a preparação, o clique confiável, os relógios, o screenshot e a revalidação posterior. O ganho em milissegundos ainda não foi medido.

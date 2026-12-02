@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "qualification": "PASS_FOCAL_PRODUCTION_UI_READING_AND_MEASUREMENT_BINDING_ONLY",
+  "recordedAtUtc": "2026-12-02T20:58:30Z",
+  "purpose": "Persist the completed R29 focal UI and bitmap-binding review; this record adds no test or acceptance gate.",
+  "source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "sha": "59ed33de57910218c9c58f2a5b0926165fe31e98",
+    "snapshot": {
+      "sha": "d19d37d78c7989ba9373da160b9a0eb1d315be48",
+      "parent": "59ed33de57910218c9c58f2a5b0926165fe31e98",
+      "soleSourceDelta": [
+        ".ci-run.json"
+      ]
+    },
+    "relationshipEvidence": "The snapshot parent and source-to-snapshot GitHub compare were checked during the prior review: one snapshot commit and only .ci-run.json added. Native derived-corpus code revision is a separate identity."
+  },
+  "ci": {
+    "run": 46964214072,
+    "attempt": 1,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46964214072",
+    "artifact": 15651286796,
+    "platform": "linux",
+    "arch": "x64",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-measurement.spec.ts",
+        "e2e/orchestra/atlas-v2-inspector.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "bundle": "production",
+    "project": "chromium",
+    "configuredWorkers": 1,
+    "actualWorkers": 1,
+    "configuredRepeatEach": 1,
+    "configuredRetries": 0,
+    "runtime": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "testCases": 2,
+      "resultAttempts": 2,
+      "actualRetries": 0,
+      "errors": 0,
+      "cases": [
+        {
+          "file": "orchestra/atlas-measurement.spec.ts",
+          "title": "Atlas bitmap measurement binds the current workspace and selection @production-channel",
+          "status": "passed",
+          "attempts": 1,
+          "retry": 0,
+          "durationMs": 1781
+        },
+        {
+          "file": "orchestra/atlas-v2-inspector.spec.ts",
+          "title": "Atlas keeps a long object inspector readable beside a scrolling desktop map @production-channel",
+          "status": "passed",
+          "attempts": 1,
+          "retry": 0,
+          "durationMs": 13072
+        }
+      ]
+    },
+    "stability": {
+      "result": "clean",
+      "admitted": true,
+      "executed": 2,
+      "attempts": 2,
+      "retried": 0
+    },
+    "selectionReport": "Discovery lists exactly the same two tests with empty results. Its listing-only skipped count is not a runtime skip; executed counts come from playwright-runtime.json and stability.json."
+  },
+  "archive": {
+    "artifactId": 15651286796,
+    "file": "r29-ui.zip.xz",
+    "xz": {
+      "bytes": 1728476,
+      "sha256": "8919a50d1e921f4e22083da21abd2905aefff3f41ece751cd99f9e8561c3ca99",
+      "gitBlob": "7e0a766f4391907d6758a0e6c467a88a8100fd9f"
+    },
+    "originalZip": {
+      "bytes": 5201389,
+      "sha256": "81340a5e38f453aac8acb5ac4123b695f079171684c093360903d13280187005",
+      "members": 24
+    },
+    "xzDecompressesToExactOriginalZip": true,
+    "allZipMemberCrcChecksPassed": true,
+    "allExtractedMemberBytesEqualArchive": true,
+    "pngEntries": 18,
+    "distinctPngBytes": 6,
+    "distinctRgbaPixelBuffers": 6,
+    "copiesPerDistinctImage": 3,
+    "rgbaDigestDefinition": "SHA-256 of the full decoded image converted to RGBA, in row-major byte order; dimensions are recorded separately.",
+    "restoreCommand": "xz -dc r29-ui.zip.xz > r29-ui.zip",
+    "memberDigests": [
+      {
+        "zipMember": "test-ci-evidence/request.json",
+        "bytes": 374,
+        "sha256": "f240f317de009640d900dc224a433dc5ca750ab2609efa30357bd45f7469cc0a"
+      },
+      {
+        "zipMember": "test-ci-evidence/playwright-selection.json",
+        "bytes": 3782,
+        "sha256": "0629a66e9b14bba8c5891afab077c2494796b72d9e4dc18c987d49f7f1d81cb8"
+      },
+      {
+        "zipMember": "test-ci-evidence/playwright-runtime.json",
+        "bytes": 187925,
+        "sha256": "4b105c540d5def005047920750f94e9c9f818d2d9a5fa2bd6b7dade42f10f353"
+      },
+      {
+        "zipMember": "packages/app-shell/e2e/test-results/stability.json",
+        "bytes": 927,
+        "sha256": "a04d703a4328ec7d283ce82aafdda2fd744648363f7834b1cbc5f0e6e4a18535"
+      }
+    ]
+  },
+  "receiptAttachments": [
+    {
+      "name": "atlas-measurement-binding.json",
+      "zipMember": "test-ci-evidence/playwright-runtime.json",
+      "testFile": "orchestra/atlas-measurement.spec.ts",
+      "derivation": "Select the uniquely named application/json attachment in the test result, then Base64-decode attachments[].body directly to bytes.",
+      "bytes": 19533,
+      "sha256": "7e02172fbd927695bbbba52f1419d02c9d22c22c8ecc571be5f915baedeaa3b7",
+      "localDecodedFileEqualsArchiveAttachmentBytes": true,
+      "preservation": "Exact original attachment bytes remain embedded in the archived runtime report; this review does not reserialize or duplicate the full receipt."
+    },
+    {
+      "name": "atlas-v2-inspector-reading.json",
+      "zipMember": "test-ci-evidence/playwright-runtime.json",
+      "testFile": "orchestra/atlas-v2-inspector.spec.ts",
+      "derivation": "Select the uniquely named application/json attachment in the test result, then Base64-decode attachments[].body directly to bytes.",
+      "bytes": 114047,
+      "sha256": "51de52f39550fc4ff9864facc89994d4b62d79fd67638458c2550d24a3f7a8fb",
+      "localDecodedFileEqualsArchiveAttachmentBytes": true,
+      "preservation": "Exact original attachment bytes remain embedded in the archived runtime report; this review does not reserialize or duplicate the full receipt."
+    }
+  ],
+  "measurementBinding": {
+    "qualification": "INSTRUMENTATION_REGRESSION_ONLY_NOT_PERFORMANCE",
+    "provenanceKind": "synthetic-ui-fixture",
+    "productionStore": false,
+    "nativeEvidence": false,
+    "snapshotDigest": "5f019405db7ab8099670ecf3a84d6584312f889d1c1173eaf45cfbebc439d743",
+    "helperObservations": 2,
+    "observationsPerOperation": {
+      "indexedFirstUsefulMap": 1,
+      "localSelection": 1
+    },
+    "cachedScopeObservations": 0,
+    "manifestId": "synthetic-ui-manifest-head",
+    "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+    "selectionObject": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+    "expectedIdentityBeforeAndAfter": true,
+    "selectionInputIsTrusted": true,
+    "fontsLoadedBeforeAndAfter": true,
+    "sameTimeOriginWithinEachObservation": true,
+    "selectionInputSharesTimeOrigin": true,
+    "viewport": [
+      1440,
+      900
+    ],
+    "deviceScaleFactor": 1,
+    "pageErrors": 0,
+    "unexpectedRequests": 0,
+    "receiptBitmapReviewMarkers": "The original receipts retain PENDING as captured. The completed visual reviews are recorded separately in images below; original evidence bytes are unchanged.",
+    "timingQualification": "These two helper observations establish instrumentation binding only. No percentile, budget attainment, speedup or full benchmark result is inferred."
+  },
+  "inspectorReading": {
+    "qualification": "FOCAL_PRODUCTION_UI_READING_NOT_PERFORMANCE_OR_BASE_ACCEPTANCE",
+    "outcome": {
+      "completed": true,
+      "primaryFailed": false,
+      "cleanupJoined": true
+    },
+    "provenanceKind": "native-integration-on-derived-source-corpus",
+    "profile": "atlas-ui-source-tree",
+    "productionStore": false,
+    "sourceRevision": "d19d37d78c7989ba9373da160b9a0eb1d315be48",
+    "sourceTree": "a5310db9cd1feed9c0245d8c3b9e558629104825",
+    "corpusRevision": "648946ed473ce2429c77151f80a065e2c2dafab5",
+    "corpusTree": "c1bd53f038e79e9b850e8d69498106dd6b883446",
+    "sourceWorkingTreeChanges": [],
+    "uiWrites": [],
+    "selectedObject": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+    "captures": 4,
+    "sameSelectedIdentityAndManifestAcrossCaptures": true,
+    "readManifest": {
+      "manifestId": "3835751bb0486a19188f26de0b4521fae69d071644bd46dd4d85708a5c3e35a0",
+      "projectId": "a1671c15b20c4c831719f1d5deb012de03b52b07",
+      "codeRevision": "648946ed473ce2429c77151f80a065e2c2dafab5",
+      "codeTree": "c1bd53f038e79e9b850e8d69498106dd6b883446",
+      "indexSourceRevision": null,
+      "ownershipVerification": "not-performed",
+      "consistency": {
+        "state": "mixed",
+        "sources": [
+          "code",
+          "index",
+          "knowledge",
+          "ownership",
+          "memory",
+          "policy"
+        ],
+        "limitations": [
+          "independent-domain-reads-not-a-single-revision-proof",
+          "code-index-source-revision-unavailable",
+          "own-snapshot-missing",
+          "missing:.atlas/staging.json",
+          "missing:OWN-SNAPSHOT.json"
+        ]
+      }
+    },
+    "nativeHttpRequests": [
+      {
+        "method": "GET",
+        "path": "/api/atlas/snapshot",
+        "scope": null,
+        "status": 200,
+        "responseSha256": "8c99fd29eb51c5505a44fa3f627b24049a94110be94b9ebf733fe9fe16c36c3d"
+      },
+      {
+        "method": "GET",
+        "path": "/api/atlas/review",
+        "scope": null,
+        "status": 200,
+        "responseSha256": "033ccbf3c83c869d0e05adad21e78eea51195e6966d3b3332491fd83bb0428a5"
+      },
+      {
+        "method": "GET",
+        "path": "/api/atlas/genesis/knowledge",
+        "scope": null,
+        "status": 501,
+        "responseSha256": "af0a0db1b29e5ceadf80d227ca7d5b1aabdeedc1ed040afb9cdc696657f727d6"
+      }
+    ],
+    "optionalGenesis501": "The focal bridge returned 501 for /api/atlas/genesis/knowledge, an optional capability explicitly allowed by this test. This evidence does not claim all native requests returned 200 or full host HttpApi integration.",
+    "pageErrors": 0,
+    "cleanupErrors": 0,
+    "sourceTabOpened": false,
+    "currentSourceBytesVerified": false,
+    "sourceTabScope": "The four inspector captures do not open Fontes. Source-tab contents, source counts and current source bytes are outside this visual review.",
+    "provenanceLimits": [
+      "No live owner store",
+      "Only the copied source corpus is indexed; dependency coverage remains partial and source revision unattested",
+      "No publication verification",
+      "No agent delivery",
+      "Host HttpApi/auth/session integration and optional Genesis service are outside this bridge"
+    ]
+  },
+  "images": [
+    {
+      "capture": "indexedFirstUsefulMap",
+      "receiptAttachment": "atlas-measurement-binding.json",
+      "zipMember": "packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/indexedFirstUsefulMap-000.png",
+      "bytes": 282937,
+      "sha256": "789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00",
+      "rgbaSha256": "9bf89776411eb8b6825f53fc3af8ee697a1b84289d94e8948310d0b1b8d274b7",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "identicalPngEntries": 3,
+      "receiptDigestMatches": true,
+      "expectedManifestId": "synthetic-ui-manifest-head",
+      "selectedObject": null,
+      "visualReview": {
+        "result": "PASS_FOCAL",
+        "reviewer": "root assistant",
+        "resolution": "full original resolution",
+        "findings": [
+          "Expected Atlas v2 synthetic map is visible with legible cards.",
+          "No object inspector is selected in this capture."
+        ],
+        "noFocalVisualRegressionObserved": true
+      }
+    },
+    {
+      "capture": "localSelection",
+      "receiptAttachment": "atlas-measurement-binding.json",
+      "zipMember": "packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/localSelection-000.png",
+      "bytes": 310614,
+      "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6",
+      "rgbaSha256": "627f65d19403045c31cea2216374859e6f55a12987c5ce5fbb5b8c0e8869313b",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "identicalPngEntries": 3,
+      "receiptDigestMatches": true,
+      "expectedManifestId": "synthetic-ui-manifest-head",
+      "selectedObject": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+      "visualReview": {
+        "result": "PASS_FOCAL",
+        "reviewer": "root assistant",
+        "resolution": "full original resolution",
+        "findings": [
+          "The atlas-route.ts card is highlighted.",
+          "The visible inspector shows the matching object path with legible controls."
+        ],
+        "noFocalVisualRegressionObserved": true
+      }
+    },
+    {
+      "capture": "selected",
+      "receiptAttachment": "atlas-v2-inspector-reading.json",
+      "zipMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/atlas-v2-inspector-selected.png",
+      "bytes": 292818,
+      "sha256": "85ca8a06c18e8976175ad491700d33b077fe00be560ed5e6cfe63193c15fab2c",
+      "rgbaSha256": "06b5f7ffce83c4c45279a1a6c4740397f8ac0cc4afe7691a819d74914a36634c",
+      "dimensions": [
+        1440,
+        800
+      ],
+      "identicalPngEntries": 3,
+      "receiptDigestMatches": true,
+      "manifestId": "3835751bb0486a19188f26de0b4521fae69d071644bd46dd4d85708a5c3e35a0",
+      "selectedObject": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+      "inspectorBodyClientHeightCssPx": 140,
+      "visualReview": {
+        "result": "PASS_FOCAL",
+        "reviewer": "atlas_measurement_review assistant",
+        "resolution": "full original resolution",
+        "findings": [
+          "The selected atlas-api.ts card and inspector identify the same object.",
+          "The wrapped path, heading, tabs, close control and actions remain readable."
+        ],
+        "noFocalVisualRegressionObserved": true
+      }
+    },
+    {
+      "capture": "before-pin",
+      "receiptAttachment": "atlas-v2-inspector-reading.json",
+      "zipMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/atlas-v2-inspector-before-pin.png",
+      "bytes": 285759,
+      "sha256": "b4567cf9715b6232192dc81a0cde6a7ed70ba89d43b56a6e6fca4617a7e54e43",
+      "rgbaSha256": "fb9824a7c091bb0bf78749e41e008749ea0c8f234d31df79dedd89cc4b35710d",
+      "dimensions": [
+        1440,
+        800
+      ],
+      "identicalPngEntries": 3,
+      "receiptDigestMatches": true,
+      "manifestId": "3835751bb0486a19188f26de0b4521fae69d071644bd46dd4d85708a5c3e35a0",
+      "selectedObject": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+      "inspectorBodyClientHeightCssPx": 60,
+      "visualReview": {
+        "result": "PASS_FOCAL",
+        "reviewer": "atlas_measurement_review assistant",
+        "resolution": "full original resolution",
+        "findings": [
+          "The selected object identity and critical controls remain visible.",
+          "The inspector body has only 60 CSS pixels of client height before the sticky position; this constrained reading area is recorded without claiming a new regression or complete body visibility."
+        ],
+        "noFocalVisualRegressionObserved": true
+      }
+    },
+    {
+      "capture": "scrolled-body",
+      "receiptAttachment": "atlas-v2-inspector-reading.json",
+      "zipMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/atlas-v2-inspector-scrolled-body.png",
+      "bytes": 298439,
+      "sha256": "74cb25617f592018aa21b36dae0b796080865d5f1d51375dfaa2db892cc67f51",
+      "rgbaSha256": "63aada7fe94695a56336b1f40bd6501a3c186cd77cd8765993c76032ad635ef0",
+      "dimensions": [
+        1440,
+        800
+      ],
+      "identicalPngEntries": 3,
+      "receiptDigestMatches": true,
+      "manifestId": "3835751bb0486a19188f26de0b4521fae69d071644bd46dd4d85708a5c3e35a0",
+      "selectedObject": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+      "inspectorBodyClientHeightCssPx": 236,
+      "visualReview": {
+        "result": "PASS_FOCAL",
+        "reviewer": "atlas_measurement_review assistant",
+        "resolution": "full original resolution",
+        "findings": [
+          "After scrolling, the inspector stays beside the map with identity and controls preserved.",
+          "The body has 236 CSS pixels of client height; the displayed relation count is 19 and the fact count is 0."
+        ],
+        "noFocalVisualRegressionObserved": true
+      }
+    },
+    {
+      "capture": "responsive-1024",
+      "receiptAttachment": "atlas-v2-inspector-reading.json",
+      "zipMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/atlas-v2-inspector-responsive-1024.png",
+      "bytes": 187583,
+      "sha256": "44d8d528f9c9a3941f3003ee76006648d61e8a7d7f2755aaae2dcb34d78f7d95",
+      "rgbaSha256": "d11d0a93f4bd89f5470c152b623ae0e975f01f74f113bf796c9c44b04026653c",
+      "dimensions": [
+        1024,
+        800
+      ],
+      "identicalPngEntries": 3,
+      "receiptDigestMatches": true,
+      "manifestId": "3835751bb0486a19188f26de0b4521fae69d071644bd46dd4d85708a5c3e35a0",
+      "selectedObject": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+      "inspectorBodyClientHeightCssPx": 204,
+      "visualReview": {
+        "result": "PASS_FOCAL",
+        "reviewer": "atlas_measurement_review assistant",
+        "resolution": "full original resolution",
+        "findings": [
+          "At 1024 by 800 the selected identity and inspector actions remain readable without overlapping critical controls.",
+          "The body has 204 CSS pixels of client height; the displayed relation count remains 19 and the fact count remains 0."
+        ],
+        "noFocalVisualRegressionObserved": true
+      }
+    }
+  ],
+  "acceptance": {
+    "scope": "Two production UI tests: one synthetic measurement-binding test with two observations, and one native integration reading test on a derived source corpus with four captures.",
+    "focalVisualReview": "PASS",
+    "performance": "NOT_CERTIFIED_BY_THIS_EVIDENCE",
+    "C05": "NOT_PROVEN_BY_THIS_EVIDENCE",
+    "wholeCheckoutCovered": false,
+    "humanSessionsCompleted": 0,
+    "humanAcceptance": "NOT_GRANTED",
+    "globalAcceptance": "NOT_GRANTED",
+    "newBenchmarkCollection": false,
+    "newAcceptanceGate": false
+  },
+  "limits": [
+    "A production UI bundle does not convert the synthetic measurement fixture into native whole-checkout evidence.",
+    "The inspector reads a copied and indexed Atlas source corpus, with no live owner store, partial dependency coverage and an unattested index source revision. Its mixed manifest is not C05 proof.",
+    "Six unique screenshots are six reviewed views, not six tests or six performance samples. Duplicate report and attachment PNG entries do not add observations.",
+    "The before-pin view has a constrained 60 CSS pixel inspector body. The review confirms identity and access to controls at the captured viewports, not full simultaneous visibility of every body item or all responsive layouts.",
+    "No current source tab, current source bytes, human finding session, whole-checkout benchmark, performance target or global acceptance is certified here.",
+    "Local work for this record was offline archive, byte, JSON and image-digest verification plus persistence of previously completed full-resolution visual reviews. No repository test, typecheck, build, generator or product execution was run locally."
+  ]
+}
