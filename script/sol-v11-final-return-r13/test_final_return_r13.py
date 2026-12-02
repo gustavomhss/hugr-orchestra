@@ -1,0 +1,416 @@
+"""Actions Linux composition tests. All evidence is public synthetic data."""
+import contextlib
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest import mock
+
+import validate_final_return_r13 as M
+from r13_test_fixtures import Fixture, b64, raw
+
+
+HERE = Path(__file__).resolve().parent
+
+
+class ReturnR13Tests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        manifest = (HERE / "source-manifest.json").read_bytes()
+        self.package = M.load_package(M.sha(manifest))
+        self.x = Fixture(self.root, self.package)
+        self.f, self.V = self.x.f, self.package.support.base
+
+    def change(self, identity, update):
+        value = copy.deepcopy(self.f.values[identity])
+        update(value)
+        self.f.add(identity, value)
+        return value
+
+    def policy(self, name):
+        refs = self.f.links["r13"]["sourceQualifications"][name]
+        if name in M.DYNAMIC_PACKAGES:
+            value, _ = M.dynamic_policy(self.V, self.package.qualifications, refs, self.f.evidence(),
+                                        name, self.x.dynamic[name], self.package.authority)
+            return value
+        return self.x.policies[name]
+
+    def qualification(self, name):
+        return self.package.qualifications.check(
+            self.V, self.f.links["r13"]["sourceQualifications"][name],
+            self.f.evidence(), self.policy(name), name)
+
+    def handoff(self):
+        with self.x.oracles():
+            return self.package.authority.handoff(
+                self.package.support, self.f.links, self.f.evidence(), self.f.observation,
+                self.f.completion, self.x.host, self.x.pins, self.policy("handoff"), self.x.operators["handoff"])
+
+    def recovery(self):
+        with self.x.oracles():
+            return self.package.transport.recovery(
+                self.package.support, self.f.links, self.f.evidence(),
+                self.x.host, self.x.pins, self.f.values["owner"])
+
+    def tail(self):
+        with self.x.oracles():
+            return self.package.tail.check(
+                self.package.support, self.package.authority, self.f.links, self.f.evidence(),
+                self.f.values["observation"], self.f.values["complete"], self.x.host, self.x.pins,
+                self.policy("tail"), self.x.operators["tail"], self.policy("handoff"), self.x.operators["handoff"])
+
+    def save_mapping(self, value):
+        self.f.add("r13-map", value)
+        restored = copy.deepcopy(self.f.values["r13-restored"])
+        restored["transportMapSHA256"] = self.f.hash("r13-map")
+        self.f.add("r13-restored", restored)
+        self.x.pins["transportMapSHA256"] = self.f.hash("r13-map")
+        self.x.pins["restorationReadbackSHA256"] = self.f.hash("r13-restored")
+
+    def save_cold(self, inspection=None, receipt=None):
+        inspection = copy.deepcopy(self.f.values["cold-inspection"] if inspection is None else inspection)
+        receipt = copy.deepcopy(self.f.values["cold-rehydration"] if receipt is None else receipt)
+        self.f.add("cold-inspection", inspection)
+        receipt["inspectionSHA256"] = self.f.hash("cold-inspection")
+        self.f.add("cold-rehydration", receipt)
+        gate = copy.deepcopy(self.f.values["cold-gate"])
+        gate["inspectionSHA256"] = self.f.hash("cold-inspection")
+        gate["rehydrationReadbackSHA256"] = self.f.hash("cold-rehydration")
+        gate["postCredentialDatabaseSHA256"] = self.V.sha(
+            self.package.support.credential.canonical(receipt["after"]["database"]))
+        self.f.add("cold-gate", gate)
+        self.x.pins["coldGateSHA256"] = self.f.hash("cold-gate")
+
+    def test_full_chain_preserves_24_keys_20_stages_and_three_provenances(self):
+        result = self.x.validate()
+        self.assertEqual(result["validation"], "PASS")
+        self.assertEqual((result["topLevelKeys"], result["nativeStages"]), (24, 20))
+        self.assertEqual(result["executionHost"], self.x.host)
+        self.assertEqual(result["v11SourceHost"], self.package.frozen.V11_HOST)
+        self.assertEqual(result["runtimeDeltaSourceHost"], self.package.frozen.DELTA_HOST)
+        self.assertEqual(result["currentAuthority"]["authorizationID"], self.f.grant_id)
+        self.assertEqual(result["candidateCommit"], self.f.candidate)
+        self.assertEqual(result["landedCommit"], self.f.landed)
+        for key in ("nativeQualificationCreated", "independentAuditCreated", "zipCreated",
+                    "historicalEvidenceRelabeled", "freshC6Claimed", "liveHostObservedByThisGuard"):
+            self.assertIs(result[key], False)
+
+    def test_full_chain_does_not_call_live_or_mutating_primitives(self):
+        S = self.package.support
+        original_reader = S.credential.regular
+        with contextlib.ExitStack() as stack:
+            for module, names in ((S.credential, ("native", "probe", "idle", "process_boundary")),
+                                  (S.cold, ("preflight", "initialize")),
+                                  (S.restoration, ("state", "git", "install", "verify_cohort_files"))):
+                for name in names:
+                    stack.enter_context(mock.patch.object(
+                        module, name, side_effect=AssertionError("No live operation in offline validation")))
+            self.assertEqual(self.x.validate()["validation"], "PASS")
+        self.assertIs(S.credential.regular, original_reader)
+
+    def test_current_operators_do_not_relabel_historical_qualifications(self):
+        old_owner = self.V.OWNER_REPLY_SOURCE_SHA
+        old_first = self.V.FIRST_TASK_SOURCE_SHA
+        result = self.x.validate()
+        packages = result["sourceQualifications"]["r13ActualPackages"]
+        self.assertEqual(packages["historicalRestorationR1"]["testsRun"], 31)
+        self.assertEqual(packages["restoration"]["testsRun"], 42)
+        self.assertNotEqual(packages["historicalRestorationR1"]["sourceManifestSHA256"],
+                            packages["restoration"]["sourceManifestSHA256"])
+        self.assertEqual((self.V.OWNER_REPLY_SOURCE_SHA, self.V.FIRST_TASK_SOURCE_SHA), (old_owner, old_first))
+        self.assertEqual(result["currentAuthority"]["r13Handoff"]["handoffSourceSHA256"], self.x.operators["handoff"])
+
+    def test_failed_first_host_retains_uncertain_first_exception(self):
+        report = self.x.transport_check()["historicalFailedR13"]
+        self.assertEqual(report["conclusion"], "failure")
+        self.assertFalse(report["firstExceptionPhaseEstablished"])
+        self.assertFalse(report["nativeExecutionStarted"])
+        self.assertTrue(report["custodyRecipientGapObserved"])
+        changed = self.change("failed-r13-host", lambda value: value.update(failureCauseIdentified=True))
+        pins = dict(self.x.failed_pins, observation=self.f.hash("failed-r13-host"))
+        with self.x.oracles(), mock.patch.object(self.package.transport, "FAILED_R13_PINS", pins):
+            with self.assertRaisesRegex(self.V.InvalidReturn, "Failed first restoration"):
+                self.package.transport.retained_failed_restoration(
+                    self.V, self.package.support.restoration, self.f.links, self.f.evidence())
+        self.assertTrue(changed["failureCauseIdentified"])
+
+    def test_public_recipient_is_bound_without_reading_private_identity(self):
+        binding = copy.deepcopy(self.f.values["r13-binding"])
+        binding["custodyRecipient"]["sha256"] = "0" * 64
+        with self.x.oracles(), self.assertRaisesRegex(ValueError, "custody recipient"):
+            self.package.support.restoration.validate_binding(binding)
+        mapping = copy.deepcopy(self.f.values["r13-map"])
+        mapping.pop("custodyRecipient")
+        self.save_mapping(mapping)
+        with self.assertRaisesRegex(self.V.InvalidReturn, "public custody recipient"):
+            self.x.transport_check()
+
+    def test_transport_map_cannot_hash_its_own_downstream_readback(self):
+        mapping = copy.deepcopy(self.f.values["r13-map"])
+        mapping["restorationReadbackSHA256"] = self.f.hash("r13-restored")
+        self.save_mapping(mapping)
+        with self.assertRaisesRegex(self.V.InvalidReturn, "circular raw hash"):
+            self.x.transport_check()
+
+    def test_source_host_and_entire_checkpoint_pair_are_fixed(self):
+        H = self.package.support.restoration
+        for mutate, expected in (
+            (lambda value: value.update(sourceHost=self.x.host), "Source provenance"),
+            (lambda value: value["pairedCheckpoint"]["pairedFiles"]["authoring.sqlite3"].update(sha256="0" * 64),
+             "final checkpoint provenance"),
+        ):
+            with self.subTest(expected=expected):
+                binding = copy.deepcopy(self.f.values["r13-binding"]); mutate(binding)
+                with self.x.oracles(), self.assertRaisesRegex(ValueError, expected):
+                    H.validate_binding(binding)
+
+    def test_cold_rejects_noncredential_drift_across_initialization(self):
+        inspection = copy.deepcopy(self.f.values["cold-inspection"])
+        inspection["before"]["database"]["nonCredentialTables"]["synthetic-table-74"]["sha256"] = "0" * 64
+        self.save_cold(inspection=inspection)
+        with self.assertRaisesRegex(ValueError, "normal-startup-changed-unrelated-storage"):
+            self.x.transport_check()
+
+    def test_cold_rejects_change_to_another_credential_row(self):
+        receipt = copy.deepcopy(self.f.values["cold-rehydration"])
+        receipt["after"]["database"]["credentials"][1]["valueSHA256"] = "0" * 64
+        self.save_cold(receipt=receipt)
+        with self.assertRaisesRegex(ValueError, "other-credential-row-changed"):
+            self.x.transport_check()
+
+    def test_offline_cold_reader_is_confined_and_restored_after_refusal(self):
+        S, F = self.package.support, self.package.frozen
+        original = S.credential.regular
+        def unexpected_reader(*args, **kwargs):
+            return S.credential.regular(Path("/synthetic-private-identity.agekey"), True, 4096)
+        raws = {key: (self.root / (identity + ".json")).read_bytes() for key, identity in
+                (("gate", "cold-gate"), ("inspection", "cold-inspection"), ("rehydration", "cold-rehydration"))}
+        with mock.patch.object(S.cold, "completed_evidence", side_effect=unexpected_reader):
+            with self.assertRaisesRegex(ValueError, "undeclared evidence file"):
+                F.completed_cold_evidence(S, self.f.values["r13-binding"], self.f.values["r13-map"],
+                    self.f.values["r13-restored"], self.x.pins, raws, self.package.transport.COLD_MANIFEST_SHA)
+        self.assertIs(S.credential.regular, original)
+
+    def test_recovery_has_exactly_one_real_admission_for_same_native_review(self):
+        self.assertEqual(self.recovery()["sameReviewLeadID"], self.package.support.recovery.LEAD)
+        def duplicate(value):
+            item = copy.deepcopy(value["events"][0]); item["id"] = "synthetic-second-recovery-input"
+            item["seq"] += 1; value["events"].append(item)
+        self.change("recovery-observation", duplicate)
+        with self.assertRaisesRegex(self.V.InvalidReturn, "Exactly one actual native recovery input"):
+            self.recovery()
+
+    def test_recovery_preserves_the_interrupted_tool_failure(self):
+        self.change("recovery-observation", lambda value: value["r13Recovery"]["originalCall"].update(originalCallOutcomes=[]))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "original interrupted call outcome"):
+            self.recovery()
+
+    def test_recovery_rejects_different_lead_or_nonapprove_receipt(self):
+        original = copy.deepcopy(self.f.values["recovery-observation"])
+        for mutate in (
+            lambda value: value.update(leadID="ses_synthetic_wrong_lead"),
+            lambda value: value["events"][-1]["data"].update(verdict="REJECT"),
+        ):
+            with self.subTest():
+                value = copy.deepcopy(original); mutate(value); self.f.add("recovery-observation", value)
+                with self.assertRaises(self.V.InvalidReturn):
+                    self.recovery()
+        self.f.add("recovery-observation", original)
+
+    def test_recovery_request_cannot_add_new_owner_authority(self):
+        self.change("recovery-request", lambda value: value.update(authorizationID="synthetic-new-authority"))
+        with self.assertRaisesRegex(ValueError, "Recovery request differs"):
+            self.recovery()
+
+    def test_owner_state_cannot_be_relabeled_to_execution_host(self):
+        state = copy.deepcopy(self.f.values["state"])
+        for key, host_key in (("hostRun", "runID"), ("hostJob", "jobID"), ("hostAttempt", "attempt")):
+            state[key] = self.x.host[host_key]
+        self.f.add("state", state)
+        owner = copy.deepcopy(self.f.values["owner"])
+        owner["state"] = state
+        owner["sourceFilesB64"]["preparation-state.json"] = b64(raw(state))
+        owner["sourcePins"]["preparation-state.json"] = self.f.hash("state")
+        self.f.add("owner", owner)
+        with self.x.oracles(), self.assertRaisesRegex(ValueError, "Source V11 host was relabeled"):
+            self.package.authority.owner_sources(self.package.support, self.f.links, self.f.evidence(), owner)
+
+    def test_owner_retains_all_thirteen_exact_sources_and_delegation(self):
+        self.change("owner", lambda value: value["sourceFilesB64"].pop("active-review.json"))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "all thirteen"):
+            self.handoff()
+        self.f.add("owner", self.f.owner)
+        self.change("owner", lambda value: value.update(ownerScopeB64=b64(b"SYNTHETIC DIFFERENT DELEGATION")))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "owner delegation scope changed"):
+            self.handoff()
+
+    def test_first_dispatch_provenance_cannot_use_old_executor(self):
+        self.change("dispatch", lambda value: value["r13Provenance"].update(executionHost=self.package.frozen.V11_HOST))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "actual executor"):
+            self.handoff()
+
+    def test_h3_requires_native_index_pin_and_immutable_two_path_overlay(self):
+        original = copy.deepcopy(self.f.values["held-r13"])
+        for mutate, expected in (
+            (lambda value: value["index"].update(sha256="0" * 64), "native IndexPinned"),
+            (lambda value: value["artifact"]["changedPaths"].append(self.V.HELPER), "two-path candidate"),
+            (lambda value: value["authorization"].update(id="synthetic-other-grant"), "H3 native fact changed"),
+        ):
+            with self.subTest(expected=expected):
+                value = copy.deepcopy(original); mutate(value); self.f.add("held-r13", value)
+                with self.assertRaisesRegex(self.V.InvalidReturn, expected):
+                    self.handoff()
+        self.f.add("held-r13", original)
+
+    def test_h3_keeps_index_event_and_first_task_outcome_until_completion(self):
+        original = copy.deepcopy(self.f.values["held-r13"])
+        for name in ("indexPinned", "taskOutcome"):
+            with self.subTest(name=name):
+                value = copy.deepcopy(original); value[name]["id"] = "synthetic-divergent-native-record"
+                self.f.add("held-r13", value)
+                with self.assertRaisesRegex(self.V.InvalidReturn, "H3 native fact changed: " + name):
+                    self.handoff()
+        self.f.add("held-r13", original)
+
+    def test_tail_provenance_is_outside_the_pure_completion_projection(self):
+        self.assertFalse(self.tail()["completionProjectionChanged"])
+        self.change("complete", lambda value: value.update(r13Provenance={"synthetic": True}))
+        self.change("tail-proof", lambda value: value.update(completionRecordSHA256=self.f.hash("complete")))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "outside the unchanged completion"):
+            self.tail()
+
+    def test_tail_binds_exact_first_task_and_original_projection_sources(self):
+        self.change("tail-proof", lambda value: value.update(firstDispatchSHA256="0" * 64))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "exact observed completion"):
+            self.tail()
+        self.x.tail()
+        def change_dependency(value):
+            value["qualifiedDependencies"]["qualified/task_continuation_v11.py"] = "0" * 64
+        self.change("tail-proof", change_dependency)
+        with self.assertRaisesRegex(self.V.InvalidReturn, "dependency attribution"):
+            self.tail()
+
+    def test_dynamic_qualification_requires_actual_workflow_path_and_linux_job(self):
+        prefix = "r13-qualification-handoff"
+        metadata = copy.deepcopy(self.f.values[prefix + "-runMetadata"])
+        self.change(prefix + "-runMetadata", lambda value: value.update(workflow="SOL V11 Handoff r13 Qualification"))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "adapter metadata"):
+            self.qualification("handoff")
+        self.f.add(prefix + "-runMetadata", metadata)
+        self.change(prefix + "-jobs", lambda value: value["jobs"][0].update(labels=["macos-latest"]))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "successful Linux job"):
+            self.qualification("handoff")
+
+    def test_dynamic_qualification_rejects_count_drift_and_skips(self):
+        identity = "r13-qualification-handoff-results"
+        original = copy.deepcopy(self.f.values[identity])
+        for mutate in (
+            lambda value: value.update(discoveredTests=value["discoveredTests"] + 1),
+            lambda value: value.update(testsRun=value["testsRun"] - 1),
+            lambda value: value.update(skipped=[["synthetic-case", "synthetic skip"]]),
+        ):
+            with self.subTest():
+                value = copy.deepcopy(original); mutate(value); self.f.add(identity, value)
+                with self.assertRaisesRegex(self.V.InvalidReturn, "did not all pass"):
+                    self.qualification("handoff")
+        self.f.add(identity, original)
+
+    def test_actual_source_manifest_pin_cannot_be_replaced_by_a_new_report(self):
+        identity = self.f.links["r13"]["sourceQualifications"]["tail"]["manifest"]
+        manifest = json.loads(self.f.values[identity])
+        manifest["files"][0]["sha256"] = "0" * 64
+        self.f.add(identity, raw(manifest))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "package digest differs"):
+            self.qualification("tail")
+
+    def test_historical_restoration_qualification_cannot_stand_for_r2(self):
+        refs = self.f.links["r13"]["sourceQualifications"]
+        with self.assertRaisesRegex(self.V.InvalidReturn, "manifest changed"):
+            self.package.qualifications.check(self.V, refs["historicalRestorationR1"],
+                self.f.evidence(), self.x.policies["restoration"], "restoration")
+
+    def test_original_completion_still_requires_all_five_controls(self):
+        observation = copy.deepcopy(self.f.observation)
+        observation["terminalControls"][2]["verdict"] = "fail"
+        completion = self.V.projected_completion(observation)
+        with self.assertRaises(self.V.InvalidReturn):
+            self.V.check_completion(observation, completion, self.x.host)
+
+    def test_candidate_commit_and_landed_merge_are_not_tree_ids(self):
+        for key, wrong in (("candidate_sha", self.f.tree), ("integration_sha", self.f.tree)):
+            with self.subTest(key=key):
+                index = copy.deepcopy(self.f.index); index["source"][key] = wrong
+                with self.assertRaises(self.V.InvalidReturn):
+                    self.V.check_candidate_and_merge(index, self.f.links, self.f.evidence(),
+                                                      self.f.completion, self.x.host)
+
+    def test_landed_record_helper_blob_remains_immutable(self):
+        value = copy.deepcopy(self.f.values["landed-tree"])
+        next(row for row in value["tree"] if row["path"] == self.V.HELPER)["sha"] = "0" * 40
+        self.f.add("landed-tree", value)
+        with self.assertRaises(self.V.InvalidReturn):
+            self.V.check_candidate_and_merge(self.f.index, self.f.links, self.f.evidence(),
+                                              self.f.completion, self.x.host)
+
+    def test_atlas_still_uses_actual_structured_receipt_after_landing(self):
+        value = copy.deepcopy(self.f.values["atlas-events"])
+        value[1]["data"]["structured"]["atlasContext"]["coverage"]["freshness"] = "STALE"
+        self.f.add("atlas-events", value)
+        with self.assertRaises(self.V.InvalidReturn):
+            self.V.check_atlas(self.f.links, self.f.evidence(), self.x.host,
+                              self.f.candidate, self.f.landed, self.f.blobs)
+
+    def test_pre_audit_projection_matches_final_and_does_not_hide_evidence_changes(self):
+        result = self.x.validate()
+        draft = copy.deepcopy(self.f.index)
+        draft["overall_status"] = "PARTIAL"; draft["final_review"] = None
+        draft["evidence"] = [row for row in draft["evidence"] if row["id"] != "audit"]
+        next(row for row in draft["native_stages"] if row["stage"] == "independent_evidence_review").update(
+            state="UNRUN", evidence_refs=[])
+        with self.x.oracles():
+            projected = M.validate(self.package, self.root, raw(draft), "links", self.x.host, self.x.pins,
+                self.x.dynamic, self.f.hash("previous"), self.V.PACKER_SHA, True)
+        self.assertEqual(projected["scope"], "pre-audit-projection-only")
+        self.assertEqual(projected["auditProjectionSHA256"], result["auditProjectionSHA256"])
+        changed = copy.deepcopy(draft)
+        next(row for row in changed["evidence"] if row["id"] == "held-r13")["sha256"] = "0" * 64
+        self.assertNotEqual(self.V.audit_projection(changed, "audit"), projected["auditProjectionSHA256"])
+
+    def test_added_r13_stages_must_cite_their_actual_bound_proof(self):
+        stage = next(row for row in self.f.index["native_stages"] if row["stage"] == "worker_execution")
+        stage["evidence_refs"].remove("held-r13")
+        self.f.rows[:] = [row for row in self.f.rows if row["id"] != "audit"]
+        self.f.audit()
+        with self.assertRaisesRegex(self.V.InvalidReturn, "Stage omits its actual r13 proof: worker_execution"):
+            self.x.validate()
+
+    def test_original_v6_packer_is_pinned_without_execution(self):
+        with self.x.oracles(), self.assertRaisesRegex(self.V.InvalidReturn, "original v6 packer"):
+            M.validate(self.package, self.root, raw(self.f.index), "links", self.x.host, self.x.pins,
+                self.x.dynamic, self.f.hash("previous"), "0" * 64)
+
+    def test_loader_rejects_changed_executable_member_before_execution(self):
+        directory = self.root / "changed-source"; directory.mkdir()
+        for name, value in self.package.sourceBuffers.items():
+            target = directory / name; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(value)
+        (directory / "source-manifest.json").write_bytes(self.package.sourceManifestRaw)
+        marker = self.root / "unexpected-execution"
+        changed = directory / "r13_tail_evidence.py"
+        changed.write_text("from pathlib import Path\nPath(" + repr(str(marker)) + ").touch()\n")
+        with self.assertRaisesRegex(ValueError, "Adapter member changed"):
+            M.load_package(self.package.sourceManifestSHA256, directory)
+        self.assertFalse(marker.exists())
+
+    def test_no_extra_final_key_or_missing_stage_is_accepted(self):
+        for mutate in (lambda value: value.update(preparation={}), lambda value: value["native_stages"].pop()):
+            with self.subTest():
+                index = copy.deepcopy(self.f.index); mutate(index)
+                with self.assertRaises(self.V.InvalidReturn):
+                    self.V.contract_shape(index, self.f.contract)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

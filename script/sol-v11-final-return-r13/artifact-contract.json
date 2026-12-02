@@ -1,0 +1,144 @@
+{
+  "schema": "sol-final-return-r13-artifact-contract",
+  "purpose": "Documentary slots only; all evidence IDs, hosts, bytes and hashes come from actual retained observations.",
+  "topLevelContract": {
+    "keys": 24,
+    "nativeStages": 20,
+    "unchangedBaseValidatorSHA256": "88ba00a2224510a1562009690f9c58564c665ddfbbf698defae71b4722e9bd03"
+  },
+  "crosslinksSchema": "sol-final-return-crosslinks-r13",
+  "requiredTransportSlots": [
+    "restorationBinding",
+    "mapping",
+    "bootstrap",
+    "restorationHelper",
+    "sourceBoundaryFacts",
+    "sourceInventory",
+    "coldGate",
+    "coldInspection",
+    "coldRehydration"
+  ],
+  "historicalR11Slots": [
+    "mapping",
+    "bootstrap",
+    "restorationBinding",
+    "restorationHelper"
+  ],
+  "historicalFailedR13Slots": [
+    "observation",
+    "recipientGap"
+  ],
+  "v11Slots": [
+    "ownerPreparation",
+    "preparationState",
+    "firstDispatch"
+  ],
+  "r13Slots": [
+    "recovery",
+    "heldObservation",
+    "tailProvenance",
+    "sourceQualifications"
+  ],
+  "recoverySlots": [
+    "request",
+    "reviewInput",
+    "preparation",
+    "observation"
+  ],
+  "sourceQualificationSlots": [
+    "materializer",
+    "nativeRecovery",
+    "credentials",
+    "historicalRestorationR1",
+    "restoration",
+    "historicalFinalValidator",
+    "handoff",
+    "tail",
+    "finalValidator"
+  ],
+  "qualificationCommonSlots": [
+    "manifest",
+    "roster",
+    "run",
+    "jobs",
+    "jobID",
+    "log"
+  ],
+  "qualificationAdditionalSlots": {
+    "materializer": [
+      "outcomes"
+    ],
+    "nativeRecovery": [
+      "outcomes"
+    ],
+    "credentials": [
+      "results"
+    ],
+    "historicalRestorationR1": [],
+    "restoration": [],
+    "historicalFinalValidator": [
+      "outcomes",
+      "results"
+    ],
+    "handoff": [
+      "runMetadata",
+      "results"
+    ],
+    "tail": [
+      "runMetadata",
+      "results"
+    ],
+    "finalValidator": [
+      "runMetadata",
+      "results"
+    ]
+  },
+  "additionalStageReferences": {
+    "readiness": [
+      "transport.mapping",
+      "transport.bootstrap",
+      "transport.coldGate"
+    ],
+    "native_plan_review": [
+      "r13.recovery.observation"
+    ],
+    "native_presentation": [
+      "v11.ownerPreparation"
+    ],
+    "worker_execution": [
+      "r13.heldObservation"
+    ],
+    "relay_evaluations": [
+      "r13.heldObservation",
+      "r13.tailProvenance"
+    ]
+  },
+  "nativeRecordLinksFromH3": [
+    "plan",
+    "context",
+    "validation",
+    "planReview",
+    "authorization",
+    "reservation",
+    "taskCall",
+    "taskOutcome",
+    "indexPinned",
+    "hold",
+    "workflowBound",
+    "taskBound"
+  ],
+  "tailSidecarBytePins": [
+    "completionObservationSHA256",
+    "completionRecordSHA256",
+    "firstDispatchSHA256",
+    "heldObservationSHA256"
+  ],
+  "provenancePolicy": {
+    "originalV11StateRetained": true,
+    "historicalRuntimeDeltaRetained": true,
+    "actualExecutionHostSuppliedExplicitly": true,
+    "historicalEvidenceRelabeled": false,
+    "freshC6Claimed": false
+  },
+  "nativeEvidenceCreated": false
+}

@@ -1,0 +1,146 @@
+{
+  "schema": "sol-original-return-contract-extract-r12",
+  "source": {
+    "path": "final-return-v6/staging/history/original-return-20261128/receipt-index.json",
+    "bytes": 40374,
+    "sha256": "73dfc7feb0fef49fba0d3b419ae1cdbf66bcba15fa143dfc65bb8b65a77a74af"
+  },
+  "schemaVersion": "1.0.0",
+  "topLevelKeys": [
+    "schema_version",
+    "record_type",
+    "instructions",
+    "handoff_id",
+    "overall_status",
+    "allowed_final_statuses",
+    "recorded_at_utc",
+    "chosen_case",
+    "source",
+    "environment",
+    "native_stages",
+    "evidence",
+    "evidence_record_fields",
+    "code_changes",
+    "metrics",
+    "failures_and_holds",
+    "failure_record_fields",
+    "resume",
+    "sol",
+    "team",
+    "capacity",
+    "final_review",
+    "next_chatgpt_action",
+    "policy_binding"
+  ],
+  "allowedFinalStatuses": [
+    "COMPLETE_NATIVE_QUALIFICATION",
+    "PARTIAL",
+    "HOLD",
+    "WAITING_OWNER_APPROVAL",
+    "FAILED"
+  ],
+  "evidenceRecordFields": [
+    "id",
+    "kind",
+    "relative_path_or_durable_url",
+    "sha256",
+    "observed_at",
+    "source_revision",
+    "scope",
+    "redaction_note"
+  ],
+  "failureRecordFields": [
+    "stage",
+    "operation",
+    "observed_result",
+    "evidence_refs",
+    "attempts_used",
+    "remaining_budget",
+    "blocking_input",
+    "required_owner",
+    "next_action"
+  ],
+  "stages": [
+    {
+      "stage": "readiness",
+      "requirement": "Actual host/source/model eligibility and authorized placement; readiness alone is not execution."
+    },
+    {
+      "stage": "live_planning_task",
+      "requirement": "Actual Maestro parent task and planning-seat child Session, real model turn and returned result."
+    },
+    {
+      "stage": "upstream_attribution",
+      "requirement": "Actual author message, logical Task and source attribution."
+    },
+    {
+      "stage": "published_workflow",
+      "requirement": "Actual published version, parameters and identity; not a draft."
+    },
+    {
+      "stage": "atlas_before",
+      "requirement": "Exact units, catalog/Own source identities and freshness."
+    },
+    {
+      "stage": "governed_admission",
+      "requirement": "Actual admission outcome bound to the current direct request."
+    },
+    {
+      "stage": "plan_context_validation",
+      "requirement": "Real plan revision, work card, brief, hashes and observed checks."
+    },
+    {
+      "stage": "native_plan_review",
+      "requirement": "Required native reviewer result with event ID and exact input binding."
+    },
+    {
+      "stage": "relay_arm",
+      "requirement": "Actual session/label/arm and workflow bindings in the current supported order."
+    },
+    {
+      "stage": "native_presentation",
+      "requirement": "Real owner-facing presentation; preserve exact hashes and input."
+    },
+    {
+      "stage": "owner_reply",
+      "requirement": "Actual direct owner reply if the current product requires it; never a synthetic message."
+    },
+    {
+      "stage": "authorization",
+      "requirement": "Actual authorization and exact permitted intent."
+    },
+    {
+      "stage": "worker_execution",
+      "requirement": "Actual Task/Session/model turns and bounded changes."
+    },
+    {
+      "stage": "relay_evaluations",
+      "requirement": "Actual deterministic and semantic results, attempts, feedback and limits."
+    },
+    {
+      "stage": "native_code_review",
+      "requirement": "Real code-stage reviewer result tied to the candidate tree."
+    },
+    {
+      "stage": "negative_control",
+      "requirement": "Declared expected refusal/failure and the observed safe result."
+    },
+    {
+      "stage": "current_linux_ci",
+      "requirement": "Applicable current checks with exact source/run/job/attempt and logs."
+    },
+    {
+      "stage": "integration",
+      "requirement": "Actual authorized integration and receipt/commit; not merely a worker return."
+    },
+    {
+      "stage": "atlas_after",
+      "requirement": "Supported update or evidence operation, source/freshness checks and actual consumer read."
+    },
+    {
+      "stage": "independent_evidence_review",
+      "requirement": "Fresh-context reconciliation of real evidence; not a substitute for native review."
+    }
+  ],
+  "missingReferencedSource": "agent-v5-finite-completion/POST-OWNER-CLOSURE.md was unavailable; no content inferred"
+}
