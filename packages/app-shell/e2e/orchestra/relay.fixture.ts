@@ -1,6 +1,9 @@
 import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { expect, type Page, type Route } from "@playwright/test"
+import { AuthoringGraph } from "@orchestra/relay/authoring/graph"
+import { AuthoringLint } from "@orchestra/relay/authoring/lint"
+import { Effect, Struct } from "effect"
 import { mockOrchestraServer } from "../utils/mock-server"
 
 // The Relay routes as the server answers them after WP14 (server.relay.{document,publish,hook}), for the Workflows and
@@ -353,9 +356,29 @@ export async function mockRelay(page: Page, state: RelayState) {
     const call = { method, id, action, extra, body }
     if (group === "run") return id ? missing() : json([])
     if (group === "node-types") return json(nodeTypes)
+    if (group === "preview" && !id && method === "POST") return answerPreview(json, body)
     if (group === "document") return answerDocument(state, json, call)
     if (group === "hook") return answerHook(state, json, call)
     return missing()
+  })
+}
+
+// Use the server's compiler and lint for draft previews, including genuine refusals while editing.
+// This fixture's skill catalog is empty and no API judge is configured.
+async function answerPreview(json: Answer, fields: Json | undefined) {
+  const compiled = await Effect.runPromise(
+    AuthoringGraph.compile(fields, () =>
+      Effect.fail(new AuthoringGraph.Refusal({ status: 404, code: "skill-unavailable", message: "Skill unavailable" })),
+    ).pipe(Effect.result),
+  )
+  const sprint = compiled._tag === "Success" ? compiled.success.sprint : null
+  return json({
+    sprint,
+    refusal: compiled._tag === "Failure" ? { code: compiled.failure.code, message: compiled.failure.message } : null,
+    skillBindings:
+      compiled._tag === "Success" ? compiled.success.bindings.map((binding) => Struct.omit(binding, ["content"])) : [],
+    findings: sprint ? AuthoringLint.lint(sprint) : [],
+    judge: "stub",
   })
 }
 

@@ -140,6 +140,12 @@ for (const scheme of ["dark", "light"] as const) {
         plan(page).locator('[data-step="implement.write"] [data-slot="step-context"]'),
       ).toContainText("Task: add a token-bucket rate limiter to the gateway.")
       await expect(plan(page).locator('[data-step="implement.checklist"] .wf-step-checks')).toHaveText("3 checks")
+      if (width === 390) {
+        await expect(plan(page).locator('[data-step="implement.write"] .wf-step-main')).toBeInViewport({ ratio: 0.9 })
+      }
+      if (width === 1280) {
+        await expect(plan(page).locator(".wf-inspector .wf-recv").first()).toBeVisible()
+      }
       await noPageOverflow(page)
       await capture(page, info, `${scheme}-${width}-workflow-list`)
 

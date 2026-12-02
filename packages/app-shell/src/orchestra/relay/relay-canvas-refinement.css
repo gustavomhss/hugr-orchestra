@@ -339,7 +339,9 @@
   border-top-left-radius: calc(var(--wf-trigger-radius) - var(--wf-bevel-inset));
   border-bottom-left-radius: calc(var(--wf-trigger-radius) - var(--wf-bevel-inset));
 }
-.wf-node.dim {
+/* Simulation dims unvisited tiles and ports while keeping their labels readable. */
+.wf-node.dim .wf-tile,
+.wf-node.dim .wf-port {
   opacity: 0.4;
 }
 .wf-pick-tile svg {
@@ -535,13 +537,12 @@
   border: 1px solid var(--cv-node);
   border-radius: var(--orchestra-radius-full);
   background: var(--mx-dim);
-  color: var(--cv-node);
 }
 .wf-state-badge svg {
   inline-size: 10px;
   block-size: 10px;
   fill: none;
-  stroke: currentColor;
+  stroke: var(--cv-node-bottom);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -558,6 +559,10 @@
 .wf-state-badge.run {
   background: var(--mx-blue);
   animation: wf-node-running var(--wf-pulse-duration) ease-in-out infinite;
+}
+/* The running node badge carries motion; the canvas banner keeps its status dot still. */
+.wf-canvas .wf-dot.run {
+  animation: none;
 }
 @keyframes wf-node-running {
   0%,
@@ -665,7 +670,7 @@
   padding: 0;
   border: 1px solid var(--cv-node-line);
   border-radius: var(--orchestra-radius-sm);
-  background: var(--cv-node);
+  background: var(--cv-node-mid);
   box-shadow: var(--wf-tile-shadow);
   color: var(--mx-dim);
   cursor: pointer;
@@ -775,7 +780,7 @@
   padding: 3px;
   border: 1px solid var(--cv-node-line);
   border-radius: var(--orchestra-radius-sm);
-  background: var(--cv-node);
+  background: var(--cv-node-mid);
   box-shadow: var(--wf-tile-shadow);
 }
 .wf-controls .mx-btn {
@@ -797,7 +802,7 @@
   inline-size: var(--wf-add-size);
   block-size: var(--wf-add-size);
   border-color: var(--cv-node-line);
-  background: var(--cv-node);
+  background: var(--cv-node-mid);
   box-shadow: var(--wf-tile-shadow);
 }
 .wf-rail .mx-btn:hover {
@@ -809,7 +814,7 @@
   align-items: center;
   min-inline-size: 46px;
   justify-content: center;
-  color: var(--mx-dim);
+  color: var(--cv-label);
   font: var(--orchestra-font-size-xs) var(--mx-sans);
   font-variant-numeric: tabular-nums;
 }

@@ -126,8 +126,11 @@ export function RuleView(props: Props) {
         entry.group === "actions" && !(FINAL.includes(entry.type) && rule()?.actions.some((id) => isFinal(id))),
     )
 
-  const conditionRow = (node: FlowNode) => {
-    const field = () => (isConditionField(node.parameters.field) ? node.parameters.field : "path")
+  const conditionRow = (node: () => FlowNode) => {
+    const field = () => {
+      const value = node().parameters.field
+      return isConditionField(value) ? value : "path"
+    }
     const fields = () => {
       const listed = conditionFields(operation())
       return listed.includes(field()) ? listed : [field(), ...listed]
@@ -138,18 +141,18 @@ export function RuleView(props: Props) {
       return []
     }
     const update = (parameters: Record<string, unknown>) =>
-      props.edit(updateNode(props.flow, node.id, { parameters: { ...node.parameters, ...parameters } }))
+      props.edit(updateNode(props.flow, node().id, { parameters: { ...node().parameters, ...parameters } }))
     return (
-      <div class="wf-rule-condition" role="group" aria-label={node.name}>
+      <div class="wf-rule-condition" role="group" aria-label={node().name}>
         <div class="wf-rule-condition-name">
           <NodeGlyph name="condition" />
-          <span>{node.name}</span>
+          <span>{node().name}</span>
         </div>
-        <div class="wf-rule-cond" classList={{ issue: issuesOf(node.id).length > 0 }} data-node={node.id}>
+        <div class="wf-rule-cond" classList={{ issue: issuesOf(node().id).length > 0 }} data-node={node().id}>
           <select
             aria-label={copy.t("orchestra.hooks.details.field")}
-            aria-invalid={issuesOf(node.id).length > 0}
-            aria-describedby={issuesOf(node.id).length ? "wf-rule-issues-" + node.id : undefined}
+            aria-invalid={issuesOf(node().id).length > 0}
+            aria-describedby={issuesOf(node().id).length ? "wf-rule-issues-" + node().id : undefined}
             value={field()}
             disabled={props.readOnly}
             onChange={(event) => update({ field: event.currentTarget.value })}
@@ -159,33 +162,33 @@ export function RuleView(props: Props) {
           <span class="wf-rule-word">{copy.t("orchestra.hooks.rule.matches")}</span>
           <input
             aria-label={copy.t("orchestra.hooks.details.matches")}
-            aria-invalid={issuesOf(node.id).length > 0}
-            aria-describedby={issuesOf(node.id).length ? "wf-rule-issues-" + node.id : undefined}
+            aria-invalid={issuesOf(node().id).length > 0}
+            aria-describedby={issuesOf(node().id).length ? "wf-rule-issues-" + node().id : undefined}
             spellcheck={false}
             autocomplete="off"
-            value={String(node.parameters.pattern ?? "")}
+            value={String(node().parameters.pattern ?? "")}
             placeholder={copy.t(`orchestra.hooks.details.placeholder.${field()}`)}
-            list={suggestions().length ? `wf-rule-${node.id}` : undefined}
+            list={suggestions().length ? `wf-rule-${node().id}` : undefined}
             readOnly={props.readOnly}
             onInput={(event) => update({ pattern: event.currentTarget.value })}
           />
-          <datalist id={`wf-rule-${node.id}`}>
+          <datalist id={`wf-rule-${node().id}`}>
             <For each={suggestions()}>{(item) => <option value={item} />}</For>
           </datalist>
           <Show when={!props.readOnly}>
             <button
               type="button"
               class="mx-btn icon"
-              aria-label={copy.t("orchestra.workflows.canvas.remove", { name: node.name })}
-              title={copy.t("orchestra.workflows.canvas.remove", { name: node.name })}
-              onClick={() => removeCondition(node.id)}
+              aria-label={copy.t("orchestra.workflows.canvas.remove", { name: node().name })}
+              title={copy.t("orchestra.workflows.canvas.remove", { name: node().name })}
+              onClick={() => removeCondition(node().id)}
             >
               <Ic name="close" />
             </button>
           </Show>
-          <Show when={issuesOf(node.id).length}>
-            <div class="wf-rule-issues" id={"wf-rule-issues-" + node.id} role="alert">
-              <For each={issuesOf(node.id)}>
+          <Show when={issuesOf(node().id).length}>
+            <div class="wf-rule-issues" id={"wf-rule-issues-" + node().id} role="alert">
+              <For each={issuesOf(node().id)}>
                 {(issue) => (
                   <span class="wf-rule-issue">
                     <Ic name="warn" />
@@ -200,16 +203,16 @@ export function RuleView(props: Props) {
     )
   }
 
-  const params = (node: FlowNode) => (
+  const params = (node: () => FlowNode) => (
     <fieldset class="wf-rule-fields" disabled={props.readOnly}>
       <HookParams
         inline
         flow={props.flow}
-        node={node}
+        node={node()}
         outputs={props.outputs}
         types={props.types}
         decision={undefined}
-        issues={issuesOf(node.id)}
+        issues={issuesOf(node().id)}
         save={props.save}
         readOnly={props.readOnly}
         onChange={props.edit}
@@ -221,35 +224,39 @@ export function RuleView(props: Props) {
     </fieldset>
   )
 
-  const actionCard = (node: FlowNode, index: number, count: number) => {
-    const opened = () => state.open === node.id || (state.open === undefined && count === 1)
-    const key = hookKey(node.type)
-    const message = () => String(node.parameters.check || node.parameters.message || "").split("\n")[0]
+  const actionCard = (node: () => FlowNode, index: () => number, count: () => number) => {
+    const opened = () => state.open === node().id || (state.open === undefined && count() === 1)
+    const key = () => hookKey(node().type)
+    const message = () => String(node().parameters.check || node().parameters.message || "").split("\n")[0]
     return (
-      <article class="wf-step" classList={{ open: opened(), issue: issuesOf(node.id).length > 0 }} data-node={node.id}>
+      <article
+        class="wf-step"
+        classList={{ open: opened(), issue: issuesOf(node().id).length > 0 }}
+        data-node={node().id}
+      >
         <div class="wf-step-head">
           <button
             type="button"
             class="wf-step-main"
             aria-expanded={opened()}
-            onClick={() => setState("open", opened() ? null : node.id)}
+            onClick={() => setState("open", opened() ? null : node().id)}
           >
-            <Show when={count > 1}>
-              <span class="wf-step-n">{index + 1}</span>
+            <Show when={count() > 1}>
+              <span class="wf-step-n">{index() + 1}</span>
             </Show>
-            <span class={`wf-pick-tile k-${nodeTone(node)}`}>
-              <NodeGlyph name={nodeGlyph(node)} />
+            <span class={`wf-pick-tile k-${nodeTone(node())}`}>
+              <NodeGlyph name={nodeGlyph(node())} />
             </span>
             <span class="wf-step-text">
-              <strong>{node.name || (key ? copy.t(`orchestra.hooks.type.${key}`) : node.type)}</strong>
-              <Show when={opened() && key}>
-                <small>{copy.t(`orchestra.hooks.typeDesc.${key}`)}</small>
+              <strong>{node().name || (key() ? copy.t(`orchestra.hooks.type.${key()}`) : node().type)}</strong>
+              <Show when={opened() && key()}>
+                <small>{copy.t(`orchestra.hooks.typeDesc.${key()}`)}</small>
               </Show>
               <Show when={!opened()}>
-                <em classList={{ empty: !message() }}>{message() || copy.t(`orchestra.hooks.typeDesc.${key}`)}</em>
+                <em classList={{ empty: !message() }}>{message() || copy.t(`orchestra.hooks.typeDesc.${key()}`)}</em>
               </Show>
             </span>
-            <Show when={issuesOf(node.id).length}>
+            <Show when={issuesOf(node().id).length}>
               <span class="wf-step-warn">
                 <Ic name="warn" />
               </span>
@@ -261,29 +268,29 @@ export function RuleView(props: Props) {
               <button
                 type="button"
                 class="mx-btn icon"
-                aria-label={copy.t("orchestra.workflows.plan.moveUp", { name: node.name })}
-                title={copy.t("orchestra.workflows.plan.moveUp", { name: node.name })}
-                disabled={index === 0 || isFinal(node.id)}
-                onClick={() => moveAction(node.id, -1)}
+                aria-label={copy.t("orchestra.workflows.plan.moveUp", { name: node().name })}
+                title={copy.t("orchestra.workflows.plan.moveUp", { name: node().name })}
+                disabled={index() === 0 || isFinal(node().id)}
+                onClick={() => moveAction(node().id, -1)}
               >
                 <Ic name="up" />
               </button>
               <button
                 type="button"
                 class="mx-btn icon"
-                aria-label={copy.t("orchestra.workflows.plan.moveDown", { name: node.name })}
-                title={copy.t("orchestra.workflows.plan.moveDown", { name: node.name })}
-                disabled={index === count - 1 || isFinal(rule()?.actions[index + 1])}
-                onClick={() => moveAction(node.id, 1)}
+                aria-label={copy.t("orchestra.workflows.plan.moveDown", { name: node().name })}
+                title={copy.t("orchestra.workflows.plan.moveDown", { name: node().name })}
+                disabled={index() === count() - 1 || isFinal(rule()?.actions[index() + 1])}
+                onClick={() => moveAction(node().id, 1)}
               >
                 <Ic name="down" />
               </button>
               <button
                 type="button"
                 class="mx-btn icon"
-                aria-label={copy.t("orchestra.workflows.canvas.remove", { name: node.name })}
-                title={copy.t("orchestra.workflows.canvas.remove", { name: node.name })}
-                onClick={() => removeAction(node.id)}
+                aria-label={copy.t("orchestra.workflows.canvas.remove", { name: node().name })}
+                title={copy.t("orchestra.workflows.canvas.remove", { name: node().name })}
+                onClick={() => removeAction(node().id)}
               >
                 <Ic name="trash" />
               </button>
@@ -362,7 +369,7 @@ export function RuleView(props: Props) {
                         <span class="wf-pick-tile k-start">
                           <NodeGlyph name={operationGlyph(String(node().parameters.operation ?? ""))} />
                         </span>
-                        {params(node())}
+                        {params(node)}
                       </div>
                     )}
                   </Show>
@@ -390,7 +397,7 @@ export function RuleView(props: Props) {
                                       <Show when={column() > 0}>
                                         <div class="wf-rule-and">{copy.t("orchestra.hooks.rule.and")}</div>
                                       </Show>
-                                      {conditionRow(node())}
+                                      {conditionRow(node)}
                                     </>
                                   )}
                                 </Show>
@@ -438,7 +445,7 @@ export function RuleView(props: Props) {
                     <For each={current().actions}>
                       {(id, index) => (
                         <Show when={nodeOf(props.flow, id)}>
-                          {(node) => actionCard(node(), index(), current().actions.length)}
+                          {(node) => actionCard(node, index, () => current().actions.length)}
                         </Show>
                       )}
                     </For>

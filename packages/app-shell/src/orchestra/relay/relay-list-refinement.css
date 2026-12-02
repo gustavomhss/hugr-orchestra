@@ -286,6 +286,15 @@
   inline-size: 20px;
   block-size: 20px;
 }
+.wf-plan-context-glyph svg,
+.wf-rule-condition-name svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .wf-plan-context-copy {
   display: flex;
   min-inline-size: 0;
@@ -585,10 +594,16 @@
   .wf-plan[data-component="relay-plan"] .wf-studio-grid {
     grid-template-columns: clamp(176px, 24%, 220px) minmax(0, 1fr);
   }
+  .wf-plan[data-component="relay-plan"] .wf-inspector {
+    display: none;
+  }
 }
 @container wf-studio (max-width: 680px) {
   .wf-plan[data-component="relay-plan"] .wf-studio-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .wf-plan[data-component="relay-plan"] .wf-outline {
+    display: none;
   }
   .wf-plan[data-component="relay-plan"] .wf-plan-list {
     padding: 20px 16px 28px;
