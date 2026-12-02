@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "kind": "R25.2 narrow source composition for future consolidation",
+  "status": "PASS_STATIC_SOURCE_COMPOSITION_NOT_GLOBAL_ACCEPTANCE",
+  "recordedAtUtc": "2026-12-02T04:16:37.984772+00:00",
+  "documentState": "SCRATCH_ONLY_NOT_PUBLISHED_QUALIFICATION",
+  "sources": {
+    "R24": {
+      "commit": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "tree": "656fc80c860b9cae4d92875688885c2327ef6a60"
+    },
+    "B84": {
+      "commit": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+      "tree": "cc9c2bf8ed38edacf4d97b11efaf14de73880742"
+    },
+    "C59": {
+      "commit": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "tree": "6d00ea4e2f1c7de4ad62f19e223797c106800453"
+    }
+  },
+  "productIdentity": {
+    "B84ToC59OnlyNonDocumentDelta": [
+      "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts"
+    ],
+    "B84ToC59DocumentPathsChanged": 41,
+    "B84ToC59AllOtherTrackedBytesUnchanged": true,
+    "exactProductTrees": [
+      {
+        "path": "packages/app-shell/src",
+        "B84C59Tree": "3a5ff679276dbe1e0bbb74879980dcb5ff3f728d"
+      },
+      {
+        "path": "packages/core",
+        "B84C59Tree": "ab0c5b146b205d517208d12733f97fdd1209429f"
+      },
+      {
+        "path": "packages/server",
+        "B84C59Tree": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0"
+      },
+      {
+        "path": "packages/client",
+        "B84C59Tree": "c8b810abea6fc283c26c6815691da1292faa2578"
+      },
+      {
+        "path": "packages/schema",
+        "B84C59Tree": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa"
+      },
+      {
+        "path": "packages/session-ui",
+        "B84C59Tree": "f06b93bcc1ecfb903ecac739669e90bad878d43c"
+      },
+      {
+        "path": "packages/ui",
+        "B84C59Tree": "f2448a610dada0ef543f20b43abf4b1955167421"
+      },
+      {
+        "path": "modules/atlas",
+        "B84C59Tree": "f4fdd3d4e8f9b9342ed7a0351f707501708313c2"
+      }
+    ],
+    "R24ToB84ProductChanges": [
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+        "R24Sha256": "eb3136f808cba4481b9ec2ad9b6a3a4385b6eeed022c56ace321df4d9b958909",
+        "B84C59Sha256": "e3aedb6e893d86a7e77a276b769ae7649166d5b9f8ae1a526074a46b933d5739",
+        "R24Blob": "d8ffa8f8febf57da17ddfa69c062beb68cbf2bc5",
+        "B84C59Blob": "0456e857b666d3e60716cbfbf658bd5ad907d86b"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+        "R24Sha256": "0d7ecf7a3f94f101ee877275f56a42349d971ea2c89a298dfbaa1c989898768b",
+        "B84C59Sha256": "5fe04cccd8d25b8281773cd1299c1a0b8f98b41605ddf193f1f08a8b54bfe877",
+        "R24Blob": "9b4db36f75d8da40fbea8afaac78d4246e686b38",
+        "B84C59Blob": "6f35ae9df8cff9da97da8e0a48637b0d4f7b4a0d"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+        "R24Sha256": "fdec66e3937f3a1a6b950be90d5b6a8d95c3cccdac57ff444d9678c34b159408",
+        "B84C59Sha256": "062e003ff15a02042d2704e7577b93dda98a5434de6f5b63ffbf18b30b19ef5e",
+        "R24Blob": "82dfaf8c1631d8f46615a16ad4867aef5a9998a2",
+        "B84C59Blob": "253a41e6b17d6d687243567c3852a5365c5190c7"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+        "R24Sha256": "d119703be2cf574ed1ce2d8d6c9ccb83ef29674532dbe19f275a2a7f87fdeb12",
+        "B84C59Sha256": "4f4aad54b7921b6d2e41fbaba08dd027d3cfb8f9e56eb9d3ee3fa7c8797dc550",
+        "R24Blob": "0e313dc12884e60caae0538d29bf91b9483356e1",
+        "B84C59Blob": "0000405f72daeafce076070b586d8f31d8124c48"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+        "R24Sha256": "1d50ef4f6d78f53188b90f2982318c6c8721df11d927216b1af2160c83fac9ef",
+        "B84C59Sha256": "5a2a0f33662095119433d2534e991ee85bd14e16ad389be47c2c7b25e5bd4de0",
+        "R24Blob": "6659f19f2eb3dfd0323ff39164d6488b533c6c6e",
+        "B84C59Blob": "a9dbcbcad3dded9809681d3cb618e0662e1b5916"
+      }
+    ],
+    "R24ToB84OtherNonDocumentDelta": [
+      {
+        "status": "ADDED",
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts"
+      }
+    ],
+    "meaning": "R25.1/R25.2 changed only the focal test and documentary evidence after B84. The five App product changes were already present in the executed R25 candidate; native, generated and other product code did not change."
+  },
+  "nativeBoundaryAndFrozenIdentity": {
+    "proof": "/workspace/scratch/2d1e0de37a31/c59-native-boundary-source-reuse-proof.json",
+    "proofSha256": "8f5ad433b7bb1a2f2e1a4d4c4091d608aa023029a08e957b15450f711640c14a",
+    "nativePackagesTree": "6df2c6e3e9c86bae910df29ebf7387d7a9185be6",
+    "generatedTree": "b4119c999e86c6dbf44b1585c08cbc48efb68ed0",
+    "generatedOutputsExact": 24,
+    "publicDeclarationsExact": 14,
+    "boundaryControlsExact": 10,
+    "surfaceSha256": "964ab2cd1b65545c8b9174a1e689ddd8e601584725af559d0b87cbd9738c7d17",
+    "frozenFilesExact": [
+      {
+        "path": "docs/specs/atlas-2/PLAN.md",
+        "sha256": "3ef34d4cbe90b0503321c3b727c681fdbabe6394c990805f7009bb4d417b71c3",
+        "origin": "5feb6851cada9e1a763cb6cb4c71c99bd8339391"
+      },
+      {
+        "path": "docs/specs/atlas-2/CONTRACTS.md",
+        "sha256": "38135696f5145805cd84021e57b0b4029988cc2cdf707d443a9170555a54409b",
+        "origin": "5feb6851cada9e1a763cb6cb4c71c99bd8339391"
+      },
+      {
+        "path": "docs/specs/atlas-2/acceptance.json",
+        "sha256": "195f0b226c716cddffe5741b8b0dc896851b8466aa8426f2cb138a64ba1d4a49",
+        "origin": "5feb6851cada9e1a763cb6cb4c71c99bd8339391"
+      },
+      {
+        "path": "docs/specs/atlas-2/README.md",
+        "sha256": "2a856414ff26bf2587e458dd3e7156934448766aa7b4aebe343c840748f8f9cf",
+        "origin": "5feb6851cada9e1a763cb6cb4c71c99bd8339391"
+      },
+      {
+        "path": "docs/specs/atlas-2/REVIEW.md",
+        "sha256": "9e3be3db4af15fb05bcf288b646229fe130c63ae2e9f07004ec86800b4dcd73f",
+        "origin": "5feb6851cada9e1a763cb6cb4c71c99bd8339391"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/BASE.md",
+        "sha256": "7c8c3fe1c806aeb43fc03f3da1ce9b23be4519a3b58c4dbc07639a3327f6f3e1",
+        "origin": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/base-status.json",
+        "sha256": "95fcfaeda4bcb3b7ca1e98c0657c26e774aa9be9d08a979fbdb3dec98ace993a",
+        "origin": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f"
+      }
+    ],
+    "performanceProtocol": {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "R24B84C59Exact": true
+    },
+    "qualifiedHistoricalScopes": {
+      "native": {
+        "executedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+        "runId": 46787827795,
+        "passed": 4594,
+        "skipped": 17,
+        "todo": 3,
+        "failed": 0,
+        "typecheck": "PASS",
+        "guardsPassed": 13
+      },
+      "producer": {
+        "executedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+        "runId": 46787838274,
+        "outputs": 24,
+        "status": "PASS_PROMOTED_OUTPUTS_RETAINED_EXACT"
+      },
+      "boundary": {
+        "executedSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+        "runId": 46789404634,
+        "passed": 6,
+        "failed": 0,
+        "assertions": 203
+      }
+    },
+    "limit": "Retained exact scopes of earlier executions; no new native, producer or boundary execution on C59."
+  },
+  "appEvidenceComposition": {
+    "R25Types": {
+      "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+      "runId": 46802249780,
+      "passed": 3,
+      "failed": 0,
+      "scope": [
+        "Actual App/Lean complete program",
+        "Combined Schema/Core/Client/Server/App/session-ui/UI",
+        "Complete E2E program"
+      ],
+      "currentReuse": "Unchanged non-E2E inputs/subprograms retain their executed R25 scope. Both App/Lean and combined cases invoke the package typecheck script, which also runs E2E; the affected E2E portion is supplied by the separate C59 PASS below, not relabelled as an exact old program."
+    },
+    "R25Units": {
+      "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+      "runId": 46802258629,
+      "passed": 17,
+      "failed": 0,
+      "assertions": 58,
+      "scope": [
+        "13 exploration cases",
+        "4 model cases"
+      ],
+      "currentReuse": "Product, test and runner/config bytes unchanged B84 to C59."
+    },
+    "R25Helper": {
+      "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+      "runId": 46802266411,
+      "passed": 1,
+      "retries": 0,
+      "scope": "Synthetic production UI; real helper binding/clock/isTrusted input and two useful PNGs already reviewed. No native store or normal-performance claim.",
+      "currentReuse": "Helper, fixture, product and config bytes unchanged B84 to C59. The containing R25 UI lane remains1PASS/1FAIL."
+    },
+    "currentE2ETypes": {
+      "runId": 46806788690,
+      "snapshot": "2dce869159c490a0040b159e32bcbb79cabefd9c",
+      "directParent": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "onlySnapshotDelta": [
+        ".ci-run.json"
+      ],
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "-t",
+          "^app e2e types, including the Lean visual capture spec$"
+        ],
+        "env": {}
+      },
+      "jobId": 143206705661,
+      "status": "PASS_LOG_REVIEWED",
+      "passed": 1,
+      "failed": 0,
+      "filtered": 2,
+      "command": "tsgo -p e2e/tsconfig.json",
+      "omni": "NOT_APPLICABLE; nonce3530194c3bd3633c64062adac4274648; no spawn/delegation claimed.",
+      "review": "r25c-types-review.json",
+      "cleanup": "success"
+    },
+    "currentFocalUI": {
+      "runId": 46806797591,
+      "snapshot": "a28d0b3a357b00ecd777509bc9887c6952ac9766",
+      "directParent": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "onlySnapshotDelta": [
+        ".ci-run.json"
+      ],
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-v2-inspector.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "jobId": 143206735222,
+      "apiTerminal": "SUCCESS_REVIEWED",
+      "qualification": "PASS_FOCAL_PRODUCTION_UI_READING",
+      "limit": "One derived native 137-input source corpus, not a production store or whole checkout. Before-pin body60px clips its paragraph; responsive1024 shows Fatos heading with partly clipped message. The nominal pass covers final close/reselect/close, but no separate screenshot captures those final interactions. No bar-height change, general UI matrix, human acceptance or performance claim.",
+      "passed": 1,
+      "failed": 0,
+      "retries": 0,
+      "flaky": 0,
+      "outcome": {
+        "completed": true,
+        "primaryFailed": false,
+        "cleanupJoined": true
+      },
+      "sourceTupleMatches": 137,
+      "rootReview": "r25c-ui-root-review.json",
+      "independentReview": "r25c-ui-terminal-independent-review.json",
+      "fourOriginalSizePngsReviewed": true,
+      "captures": [
+        {
+          "name": "selected",
+          "sha256": "1196050b5caad34c4674fe4db60c0b537f7e6b2e82fe2fb24b69c44f9a0a209a",
+          "viewport": {
+            "width": 1440,
+            "height": 800
+          }
+        },
+        {
+          "name": "before-pin",
+          "sha256": "2fe1f7048df9679a6abc82ea9fa518d91e8179c6ce1ec0d1c280bdb4733e5b6d",
+          "viewport": {
+            "width": 1440,
+            "height": 800
+          }
+        },
+        {
+          "name": "scrolled-body",
+          "sha256": "a863bfd28e64efd0a806da62032333de29c48db9f8f91a7906b616a55ff90f2f",
+          "viewport": {
+            "width": 1440,
+            "height": 800
+          }
+        },
+        {
+          "name": "responsive-1024",
+          "sha256": "9eb877ffe3a27d22328cd452a9c866b300c0541faf5776951ed852278dab6ca6",
+          "viewport": {
+            "width": 1024,
+            "height": 800
+          }
+        }
+      ]
+    },
+    "priorFocalFailures": "R25 contained=true precondition failure and R25.1 unsupported bar-growth assertion failure remain terminal failures. Three observed R25.1 frames are partial evidence, not a passing case."
+  },
+  "residues": [
+    {
+      "id": "RES-01",
+      "dispositionInThisReport": "SCOPED_TECHNICAL_COMPOSITION",
+      "limit": "Native R23, producer R23 and boundary R24 retain exact source/artifact scopes. R25 type subprograms compose with the current C59 E2E type PASS; this is not a new aggregate three-case run.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/0"
+    },
+    {
+      "id": "RES-02",
+      "dispositionInThisReport": "HISTORICAL_JOURNEYS_PLUS_CURRENT_FOCAL_UI_AND_R25_HELPER",
+      "limit": "R25 helper1PASS and C59 focal inspector1PASS/four reviewed PNGs qualify their own cases. R25/R25.1 failures remain. Older R10/R22 screenshots are not exact-source evidence for the five changed App files; no new full UI matrix.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/1"
+    },
+    {
+      "id": "RES-03",
+      "dispositionInThisReport": "REPRESENTATIVE_MIGRATION_HISTORY_RETAINED",
+      "limit": "Persisted/public native contracts and the previous representative Genesis/legacy evidence remain in their executed scopes. Shared workspace code changed; no new complete migration UI run or all-stores qualification is inferred.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/2"
+    },
+    {
+      "id": "RES-04",
+      "dispositionInThisReport": "FOCAL_INSPECTOR_READING_PASS_WITH_PRIOR_ACCESSIBILITY_SCOPES",
+      "limit": "C59 focal case covers viewport, useful control placement, scrolling and close/reselection under reduced motion; it is not a fresh general accessibility or human-findability audit. Historical scope remains limited.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/3"
+    },
+    {
+      "id": "RES-05",
+      "dispositionInThisReport": "NORMAL_C59_IN_PROGRESS_NOT_CERTIFIED",
+      "limit": "Normal run46808206719 is source-bound and dispatched; no samples or metrics reviewed here. R8 paint profile and the incomplete/failing R24 result retain their historical scopes.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/4"
+    },
+    {
+      "id": "RES-06",
+      "dispositionInThisReport": "SCRATCH_COMPOSITION_ONLY_CONSOLIDATION_PENDING",
+      "limit": "This report does not update or publish the seven active qualification/work-package documents and does not close campaign acceptance.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/5"
+    },
+    {
+      "id": "RES-07",
+      "dispositionInThisReport": "SOURCE_INTEGRATION_ONLY_DESTINATION_MERGE_PENDING",
+      "limit": "The source retains the integrated dev ancestry. Scoped gates do not establish an actual merge into the destination or deployment; neither is performed or asserted here.",
+      "historicalDefinition": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/residues/6"
+    }
+  ],
+  "journeys": {
+    "count": 12,
+    "disposition": "HISTORICAL_AND_SOURCE_SCOPED_COMPOSITION_ONLY",
+    "items": [
+      {
+        "number": 1,
+        "name": "Encontrar uma unidade e aprofundar",
+        "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/0"
+      },
+      {
+        "number": 2,
+        "name": "Entender ownership",
+        "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/1"
+      },
+      {
+        "number": 3,
+        "name": "Investigar impacto de um objeto",
+        "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/2"
+      },
+      {
+        "number": 4,
+        "name": "Comparar uma mudança",
+        "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/3"
+      },
+      {
+        "number": 5,
+        "name": "Consultar uma regra",
+        "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/4"
+      },
+      {
+        "number": 6,
+        "name": "Verificar uma afirmação",
+        "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/5"
+      },
+      {
+        "number": 7,
+        "name": "Revisar e ratificar",
+        "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/6"
+      },
+      {
+        "number": 8,
+        "name": "Partir de uma tela",
+        "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/7"
+      },
+      {
+        "number": 9,
+        "name": "Seguir um fluxo",
+        "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/8"
+      },
+      {
+        "number": 10,
+        "name": "Comparar código e proposta",
+        "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/9"
+      },
+      {
+        "number": 11,
+        "name": "Entregar e retomar contexto",
+        "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/10"
+      },
+      {
+        "number": 12,
+        "name": "Retomar investigação salva",
+        "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/11"
+      }
+    ],
+    "limit": "No complete current browser journey is inferred from old screenshots, unit/types, unchanged native trees or the helper. Existing individual limits remain; changed shared workspace/explorer inputs prevent whole-App byte-identity claims against R10/R22."
+  },
+  "externalAndAcceptance": {
+    "C05": "NOT_VERIFIABLE",
+    "humanSessionsCompleted": 0,
+    "humanSessionsRequired": 5,
+    "globalAcceptance": "IN_PROGRESS_NOT_GRANTED",
+    "normalR25Metrics": null,
+    "mergeOrDeployClaimed": false,
+    "identifiedDevAncestor": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+    "devIsAncestorOfC59": true
+  },
+  "evidenceReferences": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r24-final-qualification.json",
+      "readFrom": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "sha256": "7cdcbb93c11e9e35da1f9c725ccd34314bc09b3e4a7d09ef60026e5983af9557"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json",
+      "readFrom": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "sha256": "da8bc5f71b44e8d40244c8864121528474e8d99bb13e35a831113236e5bef59d"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25-types-review.json",
+      "readFrom": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "sha256": "3353a3d152bf016627a3ae948ab3a98bc888d1c306ab260af28825f039b426f4"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25-appUnit-review.json",
+      "readFrom": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "sha256": "364d4aaab47c5ac15209a1c607168d7e1983ce56fb3e014c88cc907acf0d27e6"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25-ui-terminal-independent-review.json",
+      "readFrom": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "sha256": "a0bd7171760c17abdbbffd3a3d80efa8f3caa27782a85976cbf6c0e8b5656972"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r25b-ui-terminal-independent-review.json",
+      "readFrom": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "sha256": "9c32c9b736a1f4e183946dc7493927acaf19a4e2edc3e7584eef69c6a9ff011f"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/c59-native-boundary-source-reuse-proof.json",
+      "sha256": "8f5ad433b7bb1a2f2e1a4d4c4091d608aa023029a08e957b15450f711640c14a"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-types-job.log",
+      "sha256": "31d9af76d5085e3cf13ae361f8257a772612ad36970bb3340980ac814daa2159"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-types-binding.json",
+      "sha256": "2b6c3d542563b9d79648c9ff18b23f71d28974a43349ea88cedfb327fe42ddd4"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-ui-binding.json",
+      "sha256": "47cdf89640ae4d2a3a2dd624fe623d23caa16089c99f36449f23be9f0982a330"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-ui-root-review.json",
+      "sha256": "8809d22a99d0643f03d29b7d3167fab7eb1043bb1f4fe429829aae5d1d655114"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-ui-terminal-independent-review.json",
+      "sha256": "4b523947f7dfc25266b945237bf929f04a9888ccbeaf5c1fea4745a82b023a20"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-types-review.json",
+      "sha256": "fe839b0b2e5c44933f6b4ba0ef38a65843fcea0ac71077009993aa807d310b8a"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-qualification-terminal-api.json",
+      "sha256": "0500fac2ef43c2cc098536d8437e340891c17045e4e658b8b603e216e1c46700"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-binding.json",
+      "sha256": "2c71f65abcde7d71a9775d88fb62417df2d2432c5450b9d274474b9e8e5065de"
+    }
+  ],
+  "actions": {
+    "repositoryEdited": false,
+    "activeDocumentsEdited": 0,
+    "localTestsTypecheckProductBuild": false,
+    "CIOrBenchmarkDispatched": false,
+    "newGateOrMatrixAdded": false
+  },
+  "normalBenchmark": {
+    "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+    "snapshot": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+    "snapshotTree": "2c76bdd64597de159517727b713534fcb6596ad0",
+    "runId": 46808206719,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46808206719",
+    "state": "IN_PROGRESS",
+    "qualification": "NOT_CERTIFIED",
+    "runStatusAtBinding": "queued",
+    "runConclusion": null,
+    "terminalReview": null,
+    "observedSamples": null,
+    "p95": null,
+    "binding": "r25c-performance-binding.json",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-performance.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    },
+    "protocolChanged": false,
+    "limit": "A source-bound dispatch only. No observation or terminal result inferred."
+  },
+  "supersededUnpublishedCutoff": {
+    "scope": "An earlier scratch observation had UI review pending and no normal run. It was superseded by the reviewed terminal UI/types evidence and the source-bound normal dispatch.",
+    "publishedHistoryCreated": false,
+    "externalArtifactRequired": false
+  }
+}

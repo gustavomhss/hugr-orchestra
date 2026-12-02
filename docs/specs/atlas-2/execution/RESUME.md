@@ -1,6 +1,62 @@
 # Atlas 2.0 — retomada da sessão pudim2
 
-## Checkpoint atual — R25.2: resultado correto do redimensionamento
+## Checkpoint atual — R25.2: painel aprovado, preparação normal bloqueada
+
+A fonte qualificada é `c59cb563c05ee71973576d755157bf38edf0e771`, árvore
+`6d00ea4e2f1c7de4ad62f19e223797c106800453`. O produto continua byte a byte
+igual a R25 `b84ca98c57d067a46a89848dec4fe7c3953a6091` nos cinco arquivos
+alterados; os dois seguimentos corrigiram somente o cenário do teste focal.
+Este checkpoint documental não é uma nova fonte de produto ou de medição.
+
+- [Tipos E2E atuais](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46806788690):
+  **1 PASS / 0 FAIL / 2 casos filtrados**, programa E2E completo, cleanup PASS.
+- [Inspector de produção](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46806797591):
+  **1 PASS / 0 FAIL**, 1 worker, 1 repeat, 0 retries. As quatro capturas reais
+  passaram pela revisão do root e pela revisão independente. Os 137 arquivos
+  declarados do corpus foram conferidos por path, bytes, SHA256 e blob Git.
+  O cenário concluiu seleção, rolagem externa/interna, resize e fechar/reselecionar/fechar,
+  com identidade preservada, cleanup concluído e sem erros de página ou limpeza.
+- Tipos completos R25 **3 PASS**, projeção/modelo **17 PASS / 58 assertions**
+  e helper sintético **1 PASS** permanecem nos respectivos alcances. O E2E recém-executado
+  cobre a parte alterada do programa de tipos; não há nova execução agregada dos três casos.
+
+Os controles do painel ficam visíveis nas quatro imagens. A área interna mede
+140/60/236/204 px. Antes de fixar o painel, o corpo de 60 px recorta parte do
+parágrafo; na captura 1024×800, a mensagem de Fatos está parcialmente recortada
+na posição atual da rolagem. O corpo permanece rolável. Essas limitações visuais
+estão registradas e não equivalem a aceite humano. A barra mede 62 px em todos
+os frames; o teste não afirma que ela mudou de altura.
+[PNGs, geometria e originais](evidence/r25c-scoped-evidence-index.json) ·
+[Revisão independente](evidence/r25c-ui-terminal-independent-review.json) ·
+[Revisão do root](evidence/r25c-ui-root-review.json).
+
+O [benchmark normal atual](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46808206719)
+terminou **FINAL_BLOCKED_PREPARATION_ENOBUFS / NOT_CERTIFIED**, snapshot
+`1da6ea38816df4978e119c12c02989fe7bf2f228`, filho direto de C59 com somente
+`.ci-run.json` de diferença. Foram **zero tentativas e zero observações** das
+306 previstas: 1 FAIL, 2 repeats não executados, nenhum p95 e nenhum PNG medido.
+A indexação concluiu 8.738 documentos e o snapshot foi construído; a contagem
+preparatória `git ls-files -z` falhou no limite de stdout antes do handshake READY.
+A listagem derivada da árvore do snapshot mede 1.048.672 bytes, 96 acima de 1 MiB.
+O processo nativo saiu com code 1, signal null, antes do deadline e sem corte de stdio.
+Os três flags de preservação/limpeza nativa estão true no recibo standalone;
+o recibo final contém apenas receiptPath porque a inicialização rejeitou antes
+de entregar o handle ao teste. O cleanup do workflow passou.
+
+O perfil conserva 1440×900, 3 repeats ×34 amostras ×3 operações, workers1 e retries0;
+nove inputs de protocolo/instrumentação eram exatos nesta execução. A correção
+de transporte será uma fonte separada, preservando corpus, relógios, metas e prazos.
+R24 continua histórico, com 68/306 observações; seus tempos parciais não são R25.
+[Revisão terminal independente](evidence/r25c-performance-terminal-independent-review.json) ·
+[Originais completos e inventário](evidence/r25c-performance-evidence-index.json) ·
+[Qualificação consolidada](evidence/r25c-final-qualification.json).
+
+Campanha **IN_PROGRESS / NOT_GRANTED**, C05 **NOT_VERIFIABLE**, humanos **0/5**.
+A busca no GitHub/Mac foi concluída; Genesis e legado não certificam a projeção
+atual do projeto. Nenhum produto, teste, typecheck, build ou gerador foi executado
+localmente; o app do dono não foi reiniciado. Sem merge ou deploy.
+
+## Checkpoint anterior — R25.2: resultado correto do redimensionamento
 
 R25.1 confirmou o fallback e produziu três capturas reais: seleção, antes de
 fixar o painel e leitura interna após rolar. O inspector passou de 375 para 551 px

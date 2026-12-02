@@ -1,0 +1,103 @@
+{
+  "artifactId": 15569641308,
+  "runId": 46806797591,
+  "jobId": 143206735222,
+  "sourceCommit": "c59cb563c05ee71973576d755157bf38edf0e771",
+  "snapshot": "a28d0b3a357b00ecd777509bc9887c6952ac9766",
+  "zip": {
+    "bytes": 3436059,
+    "sha256": "2ecc53e9a09a2093e3e44f887747147dc52aa20ec983a4b099fbb806efa84472"
+  },
+  "files": [
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/075db4d618cde6bd3eaec13896aa90b9b49f1486.png",
+      "bytes": 285811,
+      "sha256": "2fe1f7048df9679a6abc82ea9fa518d91e8179c6ce1ec0d1c280bdb4733e5b6d"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/22b0f850a7ca40abf992f65f0ba0d449123075ea.png",
+      "bytes": 292977,
+      "sha256": "1196050b5caad34c4674fe4db60c0b537f7e6b2e82fe2fb24b69c44f9a0a209a"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/3e15b67762e568b69f5c9e75e76035c5207e86fa.png",
+      "bytes": 187631,
+      "sha256": "9eb877ffe3a27d22328cd452a9c866b300c0541faf5776951ed852278dab6ca6"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/93cab5452ca0db302888ff069fdfc1f9652bf5f7.png",
+      "bytes": 298661,
+      "sha256": "a863bfd28e64efd0a806da62032333de29c48db9f8f91a7906b616a55ff90f2f"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/index.html",
+      "bytes": 568848,
+      "sha256": "3eacc7b010efcecde40da7a1e3ecf0d8f7c7ade92c96c8aa7bd26891d62e42cd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/atlas-v2-inspector-before-pin.png",
+      "bytes": 285811,
+      "sha256": "2fe1f7048df9679a6abc82ea9fa518d91e8179c6ce1ec0d1c280bdb4733e5b6d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/atlas-v2-inspector-responsive-1024.png",
+      "bytes": 187631,
+      "sha256": "9eb877ffe3a27d22328cd452a9c866b300c0541faf5776951ed852278dab6ca6"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/atlas-v2-inspector-scrolled-body.png",
+      "bytes": 298661,
+      "sha256": "a863bfd28e64efd0a806da62032333de29c48db9f8f91a7906b616a55ff90f2f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/atlas-v2-inspector-selected.png",
+      "bytes": 292977,
+      "sha256": "1196050b5caad34c4674fe4db60c0b537f7e6b2e82fe2fb24b69c44f9a0a209a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/attachments/atlas-v2-inspector-before-pin-png-4a4b2cda55948a209804634d8dcfddc668bf36ae.png",
+      "bytes": 285811,
+      "sha256": "2fe1f7048df9679a6abc82ea9fa518d91e8179c6ce1ec0d1c280bdb4733e5b6d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/attachments/atlas-v2-inspector-responsive-1024-png-a74e11f0b7aa22545f814c523fd7372df84fdc1a.png",
+      "bytes": 187631,
+      "sha256": "9eb877ffe3a27d22328cd452a9c866b300c0541faf5776951ed852278dab6ca6"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/attachments/atlas-v2-inspector-scrolled-body-png-969607c9e97c670f3b8a013366c7234feb3bbdc4.png",
+      "bytes": 298661,
+      "sha256": "a863bfd28e64efd0a806da62032333de29c48db9f8f91a7906b616a55ff90f2f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/attachments/atlas-v2-inspector-selected-png-29e3ebf1b388d207f85c8f3893cbf5a40140c830.png",
+      "bytes": 292977,
+      "sha256": "1196050b5caad34c4674fe4db60c0b537f7e6b2e82fe2fb24b69c44f9a0a209a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 621,
+      "sha256": "96d11992b1f64a0c8ae38cab4680a3a746432cbe3bff33734fae1f22b14aaf58"
+    },
+    {
+      "path": "test-ci-evidence/benchmark-runtime.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": "test-ci-evidence/playwright-runtime.json",
+      "bytes": 159598,
+      "sha256": "46833957da1f120f57174a154ce9e4187d3125a318c35895c292c3f3e048d182"
+    },
+    {
+      "path": "test-ci-evidence/playwright-selection.json",
+      "bytes": 2900,
+      "sha256": "a3e2b59d9a2a25524a7c6933be65089f3f4ebb0596de55c97319753f8d87f6b1"
+    },
+    {
+      "path": "test-ci-evidence/request.json",
+      "bytes": 332,
+      "sha256": "e3bcd8756e42f1dc3a4151a4a707154cf3dda93d0f7283cfe61228cabb2affb2"
+    }
+  ]
+}

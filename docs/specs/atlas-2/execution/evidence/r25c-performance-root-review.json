@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "root",
+  "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+  "sourceTree": "6d00ea4e2f1c7de4ad62f19e223797c106800453",
+  "snapshot": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+  "snapshotTree": "2c76bdd64597de159517727b713534fcb6596ad0",
+  "runId": 46808206719,
+  "jobId": 143211472526,
+  "cleanupJobId": 143216704887,
+  "status": "FINAL_BLOCKED_PREPARATION_ENOBUFS",
+  "qualification": "NOT_CERTIFIED",
+  "nominal": {
+    "passed": 0,
+    "failed": 1,
+    "didNotRun": 2,
+    "flaky": 0,
+    "retries": 0
+  },
+  "collection": {
+    "planned": 306,
+    "attempted": 0,
+    "observed": 0,
+    "failedMeasuredSamples": 0,
+    "notAttempted": 306,
+    "p95": null,
+    "measurementPNGs": 0
+  },
+  "failure": {
+    "operation": "git ls-files -z",
+    "phase": "corpus-audit before READY handshake",
+    "error": "Error: spawnSync git ENOBUFS (stdout or stderr buffer reached maxBuffer size limit)\n    at spawnSync (node:child_process:256:35)\n    at execFileSync (node:child_process:264:54)\n    at git (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts:461:10)\n    at serveAtlas (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts:320:28)\n    at processTicksAndRejections (native:7:39)",
+    "trackedFileCountAssignmentCompleted": false,
+    "readyObjectConstructed": true,
+    "readyHandshakeEmitted": false,
+    "clockOrBrowserCollectionStarted": false,
+    "derivedListingSizeEvidence": "r25c-tracked-listing-size-analysis.json",
+    "nativeErrorVsMemory": "The explicit failure is ENOBUFS capture capacity. Phase RSS is not a peak measurement or proof of OOM; no OOM cause is inferred."
+  },
+  "native": {
+    "state": "blocked",
+    "indexing": {
+      "state": "ok",
+      "ran": true,
+      "tool": "scip-typescript",
+      "exitCode": 0,
+      "documents": 8738,
+      "message": null
+    },
+    "indexArtifact": {
+      "path": ".atlas/index.scip",
+      "sha256": "d8419d6a9a3b13e76092df57e25c578aaf41c3a8628c24fdb167baf2872a5200",
+      "bytes": 424218011
+    },
+    "ready": {
+      "origin": "http://127.0.0.1:37705",
+      "directory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+      "manifestId": "f217f4b0a8d8128cdc006356ea723f5a669a249f3849dec1522b46cab3768e9e",
+      "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+      "scopeAChild": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+      "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+      "scopeBChild": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+      "selections": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      ],
+      "catalogObjects": 21097,
+      "catalogEdges": 69614,
+      "indexedDocuments": 8738
+    },
+    "cleanup": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true
+    },
+    "processExit": {
+      "schemaVersion": 1,
+      "kind": "atlas-native-process-exit",
+      "revision": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+      "repeatEachIndex": 0,
+      "at": "2026-12-02T04:25:28.190Z",
+      "elapsedMs": 565284.842845,
+      "deadlineMs": 1500000,
+      "deadlineSignal": "SIGKILL",
+      "code": 1,
+      "signal": null,
+      "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-02T04:25:26.871Z\",\"elapsedMs\":563753.089938,\"rssBytes\":14573559808,\"heapUsedBytes\":8034649501,\"availableMemoryBytes\":1162362880,\"state\":\"blocked\"}",
+      "stdioCutoff": false,
+      "qualification": "NOT_CERTIFIED",
+      "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+    },
+    "standaloneReceipt": {
+      "path": "r25c-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-receipt.json",
+      "bytes": 9304,
+      "sha256": "1c0c8b350f16e18d559614097bc4a9abdf3dd12c8bee8e8cc998125cfe107813"
+    },
+    "embeddingLimit": "The final benchmark receipt contains only receiptPath because startAtlasNative rejected before assignment. Use the standalone native receipt for executed cleanup/store claims; preserve the partial NOT_CONFIRMED value unchanged.",
+    "SCIPBytesIndependentlyRehashed": false,
+    "findabilityObservationEmitted": false
+  },
+  "runnerProfile": {
+    "os": "linux",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "deviceScaleFactor": 1,
+    "theme": "light",
+    "applicationLocale": "pt-BR",
+    "browserLocale": "default fresh context; navigator.language/languages and Intl locale observed in each sample",
+    "renderer": "production",
+    "network": "loopback; no artificial throttle",
+    "workers": 1,
+    "retries": 0,
+    "runnerRepeats": 3,
+    "isolation": "Temporary Global/Database/credentials; project config, file watchers and remote model fetch disabled; no API response mocks",
+    "deadlines": "25 minutes per attempted repeat; existing Actions job deadline remains 45 minutes for all three repeats and setup. Deadline exhaustion is incomplete evidence, not a retry or target change.",
+    "browser": "147.0.7727.15",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logicalCPUs": 4,
+    "memoryBytes": 16760320000,
+    "nativeEnvironment": "isolated Global/Database and credentials; project config, watchers and remote model fetch disabled",
+    "trace": null
+  },
+  "runtimeStats": {
+    "startTime": "2026-12-02T04:15:19.604Z",
+    "duration": 609882.7799999999,
+    "expected": 0,
+    "skipped": 2,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "runtimeErrors": [
+    {
+      "message": "Testing stopped early after 1 maximum allowed failures."
+    }
+  ],
+  "artifactInventory": {
+    "path": "r25c-performance-artifact-inventory.json",
+    "bytes": 9309,
+    "sha256": "9fbcbba1b492908974e963ab447aa1bbff6d0b54c1a49a5cb4845723304328ee"
+  },
+  "artifact": {
+    "file": "atlas-r25c-performance.zip",
+    "bytes": 826183,
+    "sha256": "d5f830b68b41278c5e58b7c0e78715f1c9ed5628213ce24986056f62a3d0d312"
+  },
+  "rawFinal": {
+    "path": "r25c-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-receipt.json",
+    "bytes": 3148,
+    "sha256": "b3efd035db88942cfc24148910dcf7a855bf157d5bf1873d152502a488348901"
+  },
+  "rawPartial": {
+    "path": "r25c-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-partial-receipt.json",
+    "bytes": 1922,
+    "sha256": "aa26466e66d6ae098db1d4e88041c984b63526568dfb54b47dad66176375b815"
+  },
+  "sourceStoreHashes": {
+    "path": "r25c-source-original-store-hashes.json",
+    "bytes": 1137,
+    "sha256": "d8d5e491671ce166b2f600e8881fcd54566dd2d9c3a6904b703405ef7248dfdd"
+  },
+  "checks": {
+    "sourceAndSnapshotBound": true,
+    "allArtifactFilesHashed": 39,
+    "originalStoreHashesExact": 3,
+    "cleanupFlagsTrue": 3,
+    "zeroSamplesPreserved": true,
+    "protocolExact": true,
+    "exitBeforeDeadline": true,
+    "noMeasurementImagesOrNetworkTrace": true
+  },
+  "limitations": [
+    "No operation has any measurement in this round; no performance improvement or regression is established.",
+    "The constructed ready object and successful preparatory snapshot do not mean the browser received READY.",
+    "The previous R24 partial metrics and C59 focal UI pass retain their own scopes.",
+    "C05 global remains NOT_VERIFIABLE and human participation remains0/5; this run emitted no findability observation.",
+    "No product/test/build/generator was run locally."
+  ]
+}

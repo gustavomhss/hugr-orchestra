@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "atlas-continuation-qualification",
-  "recordedAt": "2026-12-02T02:46:52.677345+00:00",
-  "status": "R24_SOURCE_BOUND_EVIDENCE_RETAINED_NORMAL_BENCHMARK_FINAL_INCOMPLETE_DOCUMENTS_CONSOLIDATED",
+  "recordedAt": "2026-12-02T04:22:04.722102+00:00",
+  "status": "R25_2_SCOPED_GATES_PASS_NORMAL_BLOCKED_PREPARATION",
   "campaignAcceptance": "IN_PROGRESS",
   "contract": {
     "id": "AT2-R1",
@@ -11,13 +11,14 @@
   },
   "source": {
     "branch": "atlas-foundation",
-    "commit": "21dbef930d32b47d55321a6aa214c7702801953d",
-    "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+    "commit": "c59cb563c05ee71973576d755157bf38edf0e771",
+    "tree": "6d00ea4e2f1c7de4ad62f19e223797c106800453",
     "concurrentSourceReconciled": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
     "targetBranch": "atlas-foundation",
     "pr": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
     "publishedByThisContinuation": true,
-    "sourceScope": "Published R24 contains the R23 lazy review graph/private native SHA256 correction and exact 24-output promotion. R23 native quality passed 4594 tests, native types and 13 guards; R24 committed boundary build/read passed 6 cases with 203 assertions. Exact R22 consumer/type/helper inputs and prior scoped UI evidence are retained through the R24 audit. Normal R24 run 46793990336 has a terminal FINAL_INCOMPLETE / NOT_CERTIFIED review with 68/306 observations, a first-selection-warmup visibility failure and no measured selection. Documentation consolidation is published; campaign acceptance remains NOT_GRANTED."
+    "sourceScope": "Current qualification uses source-scoped composition. R25 types/unit/helper retain their actual executed scopes; C59 supplies fresh E2E types and one focal native UI pass with four reviewed PNGs. Exact native/generated sources retain R23/R24 evidence. Older journeys and screenshots remain historical or explicitly composed, not a new full UI matrix. The C59 normal run failed before READY with zero samples and no p95. C05 remains NOT_VERIFIABLE, humans0/5 and global acceptance NOT_GRANTED. The containing publication consolidates these records without changing the executed source.",
+    "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091"
   },
   "localCommits": [
     {
@@ -157,17 +158,17 @@
     "concurrentMerge": "Historical initial C18 reconciliation only: C17 map/query decode and C18 action-grid/endpoint-scrolling changes were independently reviewed, and CSS/journey bytes then matched C18. Later C19/C23/R5-R10 changes have their own source-bound compilation, runtime and visual receipts; current CSS is not claimed identical to C18.",
     "mobileOverflow": "R1 six width/theme journeys completed; 209 PNG hashes verified, 56 screenshots inspected. Subsequent C19 source-panel polish is a distinct product delta.",
     "mobileFlow": "R1 390 light/dark completed flow narrative; both container names retained and unchanged strict visibility assertions passed.",
-    "latestSourceBoundCriteria": "r24-source-reuse-audit.json supplies the incremental current composition over the unchanged seven-gate/twelve-journey baseline and its original limits. r24-final-qualification.json is the parent-owned consolidation target. Historical audits remain unchanged.",
+    "latestSourceBoundCriteria": "r25c-source-composition-review.json maps the unchanged seven-residue/twelve-journey definitions to exact native/boundary scopes and the R25/C59 executed App evidence. Earlier audits and their limits remain historical.",
     "historicalImpact": "r5-historical-impact-contract-review.json distinguishes the actual Own materializer plus SQLite admission from native Memory writers/preparation with a controlled delivery receipt; source-byte and identity limits remain explicit.",
     "publicTypes": "R7 passes the byte-identical independent structural conformance proof that failed in R6. R8 passes all three full type programs, including Client and Server; generation is a separate 74-output proof.",
-    "currentBudgets": "Normal R24 run 46793990336 is FINAL_INCOMPLETE / NOT_CERTIFIED with 68/306 observed samples and 238 not attempted. Repeat0 p95 receipt bounds are 6873.2 ms for 34 first maps and 741.3 ms for 34 cached scopes; local selection has 0 samples. These partial upper bounds do not certify the campaign or prove actual paint failure. R22 failure and R8 declared-profile Paint history retain their original scopes.",
-    "currentNative": "R23 complete native quality: 4594 passed, 17 skipped, 3 todo and zero failed; native typecheck and 13 guards passed. The entire native packages tree is exact in R24, whose generated bundle has its own build/read proof.",
-    "currentIntegrationGates": "R23 producer passed for 24 outputs; R24 boundary passed 6/6 with 203 assertions. The three complete R22 type wrappers and one synthetic helper case are retained by exact input identity. Their scope excludes current benchmark, C05 and human acceptance."
+    "currentBudgets": "NOT_CERTIFIED: C59 normal run46808206719 stopped before READY with zero attempted or observed samples and no p95. Terminal root and independent reviews preserve the explicit ENOBUFS cause and standalone cleanup evidence. R24 partial measurements remain historical.",
+    "currentNative": "R23 native4594PASS/17SKIP/3TODO, native types and13guards retain the exact native packages tree through C59.",
+    "currentIntegrationGates": "Producer24 and boundaryR24 six cases/203assertions retain exact bytes. R25 type subprograms/unit17/helper1 compose with current C59 E2E1PASS and focalUI1PASS/four reviewed PNGs; no broad UI or global acceptance."
   },
   "pending": [
-    "RES-05 remains pending after independent terminal review of R24 run 46793990336, snapshot e48e713dc14d37a2117e22294d578e6f0358db68:FINAL_INCOMPLETE / NOT_CERTIFIED,68/306 observations,0 failed measured samples and 238 not attempted. The first selection warmup failed the unchanged inspector visibility assertion; no selection sample or successful repeat was completed. Preserve the fixed 3 x 34 x 3 protocol and budgets when qualifying a separately corrected source.",
-    "C05 remains NOT_VERIFIABLE on the missing, unenumerated project projection. Bind the actual candidate, native object IDs, ReadManifest, access, stimuli and environment through the existing UX-FIND kit; collect the original five-person/two-task sessions. Humans remain 0/5 and no extra external approval gate is introduced.",
-    "RES-07: record destination/PR-chain reconciliation from r24-integration-preflight.json and any later authorized actual merge separately. The identified dev source is already ancestral; no destination merge or deployment is recorded or granted here."
+    "RES-05: correct the preparatory Git stdout capture and qualify a separate source under the unchanged normal profile. C59 ended before READY with zero samples; no budget is certified.",
+    "C05 remains NOT_VERIFIABLE and humans0/5. Bind the actual native candidate/projection through the existing UX-FIND kit and collect the original five-person/two-task sessions; no new external approval gate or automated substitute.",
+    "RES-07: retain explicit source ancestry and record any separately authorized destination/PR-chain reconciliation. No destination merge or deployment is recorded or granted here."
   ],
   "publicationBlocker": {
     "origin": "Automatic approval review of exec_command git push",
@@ -352,49 +353,77 @@
       "statusAtDraft": "NORMAL_BENCHMARK_IN_PROGRESS",
       "documentationState": "CONSOLIDATION_DRAFT_UNPUBLISHED",
       "scope": "R24 source and boundary gate are published/executed. Parent-owned consolidation and terminal benchmark targets must be populated from actual evidence; no terminal performance verdict is asserted."
+    },
+    {
+      "round": "R25",
+      "record": "r25-ui-terminal-independent-review.json",
+      "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+      "scope": "Published five-file App candidate; types/unit/helper scoped PASS and focal scenario failure preserved."
+    },
+    {
+      "round": "R25.1",
+      "record": "r25b-ui-terminal-independent-review.json",
+      "source": "41471ff51bc83dc5fad95c7dbb2a0d2e1b8d2bab",
+      "scope": "Published focal window adjustment; bar-growth assertion failure remains terminal history."
+    },
+    {
+      "round": "R25.2",
+      "record": "r25c-ui-terminal-independent-review.json",
+      "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "scope": "Published focal assertion correction; one current UI PASS and E2E types PASS, normal qualification pending."
     }
   ],
-  "criteriaAudit": "r24-source-reuse-audit.json",
-  "currentPublishedHead": "21dbef930d32b47d55321a6aa214c7702801953d",
-  "currentPublishedHeadKind": "R24 is the published product source. Its normal benchmark terminal review is FINAL_INCOMPLETE / NOT_CERTIFIED. This evidence-only descendant consolidates the continuation and work-package records without changing the product or measured snapshot.",
+  "criteriaAudit": "r25c-source-composition-review.json",
+  "currentPublishedHead": "c59cb563c05ee71973576d755157bf38edf0e771",
+  "currentPublishedHeadKind": "Qualified source C59; the containing documentary commit preserves each original executed snapshot.",
   "currentHostedEvidence": {
-    "record": "r24-final-qualification.json",
-    "recordState": "PUBLISHED_SOURCE_BOUND_RECORD",
-    "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+    "record": "r25c-source-composition-review.json",
+    "recordState": "CONSOLIDATED_SOURCE_BOUND_CURRENT_RECORD",
+    "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+    "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
     "native": "r23-native-quality-review.json",
     "nativeExecutedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
     "producer": "r23-generated-review.json",
     "producerExecutedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
     "boundary": "r24-boundary-review.json",
-    "types": "r22-types-review.json",
-    "typesExecutedSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
-    "typesReuse": "Exact 18 consumer/config scopes and 14 public declaration inputs; native R23 types are a separately executed gate.",
-    "measurement": "r22-measurement-review.json",
-    "measurementExecutedSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
-    "measurementScope": "One synthetic production-browser instrumentation regression, retained by exact helper/UI/fixture inputs; not normal performance.",
-    "wholeCheckout": "r24-performance-review.json",
-    "wholeCheckoutStatus": "FINAL_INCOMPLETE_NOT_CERTIFIED",
-    "wholeCheckoutRunId": 46793990336,
-    "wholeCheckoutSnapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
-    "wholeCheckoutRecordState": "TERMINAL_PUBLICATION_TARGET_NOT_YET_REVIEWED",
-    "visual": "r20-ui-review.json",
-    "visualExecutedSource": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
-    "reuseProof": "r24-source-reuse-audit.json",
+    "boundaryExecutedSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+    "types": "r25c-types-review.json",
+    "typesExecutedSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+    "typesReuse": "R25 non-E2E program scopes plus current C59 E2E program; original three-wrapper execution remains historical.",
+    "historicalFullTypes": "r25-types-review.json",
+    "appUnit": "r25-appUnit-review.json",
+    "measurement": "r25-ui-terminal-independent-review.json",
+    "measurementExecutedSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+    "measurementScope": "One synthetic production-UI helper PASS; no normal performance or native-store result.",
+    "wholeCheckout": "r25c-performance-terminal-independent-review.json",
+    "wholeCheckoutStatus": "FINAL_BLOCKED_PREPARATION_ENOBUFS_NOT_CERTIFIED",
+    "wholeCheckoutRunId": 46808206719,
+    "wholeCheckoutSnapshot": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+    "wholeCheckoutBinding": "r25c-performance-binding.json",
+    "wholeCheckoutRecordState": "TERMINAL_REVIEWED",
+    "visual": "r25c-ui-root-review.json",
+    "visualIndependent": "r25c-ui-terminal-independent-review.json",
+    "visualExecutedSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+    "visualScope": "One derived-native desktop inspector reading case, four reviewed PNGs; no full UI matrix.",
+    "historicalGenesis": "r20-ui-review.json",
+    "reuseProof": "r25c-source-composition-review.json",
     "integrationPreflight": "r24-integration-preflight.json",
+    "integrationPreflightScope": "Historical destination observation only; current source ancestry is retained in the composition proof.",
     "historicalBudgets": "r8-budgets-review.json",
     "historicalBudgetScope": "Original declared 137-source Paint profile only; no current whole-checkout certification.",
     "currentCandidate": {
-      "round": "R24",
-      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
-      "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+      "round": "R25.2",
+      "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "tree": "6d00ea4e2f1c7de4ad62f19e223797c106800453",
+      "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
       "sourcePublished": true,
-      "state": "PUBLISHED_SOURCE_WITH_SCOPED_GATES_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
+      "state": "PUBLISHED_SOURCE_SCOPED_GATES_PASS_NORMAL_BLOCKED_PREPARATION",
       "productChanges": [
-        "R23 builds the review dependency graph on first required blast, at most once per invocation.",
-        "R23 uses native SHA-256 only as the private fresh-byte cache discriminator; the public canonical digest is unchanged.",
-        "R24 promotes the exact 24-file R23 artifact; only generated surface.js differs from the prior committed output."
+        "R25 adds measured sticky inspector geometry and finite internal reading space in desktop fallback.",
+        "R25 preserves relation grouping while avoiding repeated accumulated-link copies; the scope memo retains model/scope invalidation.",
+        "R25.1/R25.2 adjust only the focal inspector scenario/assertion and documentary evidence; product bytes remain B84."
       ],
-      "qualificationRule": "Each gate remains bound to its executed source or the exact unchanged scope documented by the R24 audit. The normal R24 terminal review is FINAL_INCOMPLETE / NOT_CERTIFIED with 68/306 observations, a first-selection-warmup visibility failure, and no measured selection. This documentary consolidation is published and does not grant campaign acceptance.",
+      "qualificationRule": "Current qualification uses source-scoped composition. R25 types/unit/helper retain their actual executed scopes; C59 supplies fresh E2E types and one focal native UI pass with four reviewed PNGs. Exact native/generated sources retain R23/R24 evidence. Older journeys and screenshots remain historical or explicitly composed, not a new full UI matrix. The C59 normal run failed before READY with zero samples and no p95. C05 remains NOT_VERIFIABLE, humans0/5 and global acceptance NOT_GRANTED. The containing publication consolidates these records without changing the executed source.",
       "protocolChanged": false,
       "budgetsChanged": false,
       "campaignAcceptanceGranted": false
@@ -460,9 +489,24 @@
       "round": "R24",
       "source": "21dbef930d32b47d55321a6aa214c7702801953d",
       "purpose": "Promote exact R23 generated bytes; committed boundary build/read passed. Exact prior consumer/type/helper scope is retained; normal benchmark is IN_PROGRESS at this documentation draft."
+    },
+    {
+      "round": "R25",
+      "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+      "purpose": "Published five-file App candidate; types/unit/helper scoped PASS and focal scenario failure preserved."
+    },
+    {
+      "round": "R25.1",
+      "source": "41471ff51bc83dc5fad95c7dbb2a0d2e1b8d2bab",
+      "purpose": "Published focal window adjustment; bar-growth assertion failure remains terminal history."
+    },
+    {
+      "round": "R25.2",
+      "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "purpose": "Published focal assertion correction; one current UI PASS and E2E types PASS, normal qualification pending."
     }
   ],
-  "updatedAt": "2026-12-02T02:46:52.677345+00:00",
+  "updatedAt": "2026-12-02T04:42:49.781038+00:00",
   "humanFinding": {
     "gate": "AT2-UX-FIND",
     "status": "PENDING",
@@ -688,598 +732,206 @@
     ]
   },
   "latestTechnicalCheckpoint": {
-    "round": "R24",
-    "recordedAt": "2026-12-02T02:46:52.677345+00:00",
+    "round": "R25.2",
+    "recordedAt": "2026-12-02T04:22:04.722102+00:00",
     "reviewer": "/root/atlas_genesis_route",
-    "status": "SOURCE_BOUND_EVIDENCE_RECORDED_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
-    "source": "21dbef930d32b47d55321a6aa214c7702801953d",
-    "sourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+    "status": "SOURCE_BOUND_R25_2_SCOPED_TERMINAL_COMPOSITION",
+    "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+    "sourceTree": "6d00ea4e2f1c7de4ad62f19e223797c106800453",
+    "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
     "campaignAcceptance": "IN_PROGRESS",
     "campaignAcceptanceGranted": false,
-    "finalQualification": "r24-final-qualification.json",
-    "finalQualificationState": "PUBLISHED_SOURCE_BOUND_RECORD",
-    "sourceReuseAudit": "r24-source-reuse-audit.json",
-    "sourceReuseAuditSha256": "da8bc5f71b44e8d40244c8864121528474e8d99bb13e35a831113236e5bef59d",
-    "auditTimingLimit": "The immutable R24 source-reuse audit remains a frozen observation of benchmark run 46793990336 while it was IN_PROGRESS. This current consolidated record incorporates the separately reviewed terminal R24 result, FINAL_INCOMPLETE / NOT_CERTIFIED, without rewriting that audit, its AtDraft/AtAudit cutoffs or historical source claims.",
+    "globalAcceptance": "NOT_GRANTED",
+    "finalQualification": "r25c-final-qualification.json",
+    "finalQualificationState": "CONSOLIDATED_TERMINAL_SCOPED_RECORD",
+    "sourceReuseAudit": "r25c-source-composition-review.json",
+    "sourceReuseAuditSha256": "fc8e4b84cce18fe3123b3eb78bd3807ca57208da06a0795af153d12de9071f0d",
+    "auditTimingLimit": "The immutable composition proof was prepared while the normal run was in progress. This terminal record supplies the later failure and documentary publication state without rewriting that cutoff.",
     "executedEvidence": {
-      "native-r21": {
-        "record": "r21-native-quality-review.json",
-        "recordSha256": "3ec8e276f4ac274f744c3ef72927fb621b728f956ad9d569e338388833ed89da",
-        "source": "07e703e7126dd068eef618360f0d9e2280cf28ee",
-        "snapshot": "2e1b57e20b88e35d92ab289cca8a215f21428f4f",
-        "runId": 46781689424,
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46781689424",
-        "status": "PASS_NATIVE_QUALITY_REUSED_BY_EXACT_SCOPE",
-        "nativeTests": {
-          "passed": 4593,
-          "skipped": 17,
-          "todo": 3,
-          "failed": 0,
-          "total": 4613
-        },
-        "nativeFiles": {
-          "passed": 596,
-          "skipped": 2,
-          "failed": 0,
-          "total": 598
-        },
-        "nativeTypecheck": "PASS",
-        "nativeGuards": {
-          "passed": 13,
-          "failed": 0
-        },
-        "omni": {
-          "spawns": 21,
-          "delegated": 0
-        },
-        "reuse": "modules/atlas/packages tree 42b5f882007d7fb05d7c02b3c69e12c8ae03ef1c is exact, as are 18 additional selected native/config/wrapper/process/lock scopes. R22 changes only the generated surface and documentation relative to R21.",
-        "limits": [
-          "Aggregate native dot-reporter PASS plus immutable case inventory; no per-case trace receipt claimed.",
-          "Skipped/todo cases are not passes. Generated freshness has its own R22 gate.",
-          "No normal benchmark, production corpus or global upstream-dev qualification."
-        ],
-        "newCacheCoverage": {
-          "addedCount": 5,
-          "indexReadCases": 8,
-          "previousIndexReadCases": 3,
-          "existingVerificationCasesStrengthened": 2,
-          "nativePassedDeltaFromR5": 5,
-          "r5Passed": 4588,
-          "r21Passed": 4593,
-          "individualCaseVerdictsPrinted": false,
-          "executionBasis": "Source case inventory plus the complete unfiltered native-suite PASS. Reporter=dot supplies aggregate verdicts, not per-case trace records."
-        }
-      },
-      "producer-r21": {
-        "record": "r21-generated-review.json",
-        "recordSha256": "e8bec1b6cd22ebae082296be4e876ae90ac5f3586e9101ff567d2112e4327ccb",
-        "source": "07e703e7126dd068eef618360f0d9e2280cf28ee",
-        "snapshot": "229d36a2f6908c884521c9b410fa357dbbd06965",
-        "runId": 46781699368,
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46781699368",
-        "status": "PASS_PRODUCER_ARTIFACT_PROMOTED_VERBATIM",
-        "outputs": 24,
-        "reuse": "All 24 committed R22 outputs independently matched both producer provenance and extracted bytes. Deterministic first/second/artifact vectors and installed Memory case retain their producer-run provenance.",
-        "limits": [
-          "Does not replace the subsequent committed-byte build/read gate or benchmark."
-        ]
-      },
-      "boundary-r22": {
-        "record": "r22-boundary-review.json",
-        "recordSha256": "93943b284207d5cee53d24a1da9ebdfbde0eb273c2b7d078378923c835ff1fe9",
-        "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
-        "snapshot": "256e7e513aa1b2c789a7f4f87fe711126b5eaf67",
-        "runId": 46783369994,
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46783369994",
-        "status": "PASS",
-        "qualification": "GENERATED_BUILD_AND_BUNDLED_READ_CONTRACT_ONLY",
-        "counts": {
-          "passed": 6,
-          "failed": 0,
-          "assertions": 203,
-          "tests": 6,
-          "files": 2
-        },
-        "outputs": 24,
-        "limits": [
-          "This result qualifies the 24 committed generated outputs and these five actual bundled read-contract cases for the named Linux source.",
-          "Artifact-producer provenance and physical promotion are separate receipts; this run supplies the subsequent committed-byte reproduction gate.",
-          "This lane does not establish normal benchmark collection, p95 budgets, bitmap usefulness or whole-corpus memory headroom.",
-          "C05 and human UX acceptance remain separate."
-        ],
-        "coverage": [
-          "Tracked file enumeration and stable repeat read identity.",
-          "Independent knowledge, policy and native memory invalidation at fixed HEAD.",
-          "Knowledge/Own bytes and same-size/mtime valid SCIP replacement alter identity and edges without mutating previous reads.",
-          "Operation identity preserves semantic inputs and disregards presentation/order/observation time.",
-          "Missing and unreadable sources remain distinct gaps and never become complete coverage."
-        ]
-      },
-      "types-r22": {
-        "record": "r22-types-review.json",
-        "recordSha256": "f44956c0c1c9e101e3008c184989661ec5e0faea64a667b0e85a36e37cdeeec4",
-        "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
-        "snapshot": "3c7785b4b63396c43b1835d62d7836419b22435b",
-        "runId": 46783378877,
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46783378877",
-        "status": "PASS",
-        "counts": {
-          "passed": 3,
-          "failed": 0,
-          "assertions": 1,
-          "tests": 3,
-          "files": 1
-        },
-        "limits": [
-          "These are three complete typechecking wrappers, not three runtime product scenarios.",
-          "The Omni verdict is explicitly not applicable: no declaring test ran; no Omni runtime spawn proof is inferred from this lane.",
-          "This does not certify generated-byte freshness by itself, visual behavior, benchmark measurements, C05 or human UX acceptance."
-        ]
-      },
-      "helper-r22": {
-        "record": "r22-measurement-review.json",
-        "recordSha256": "048987c47bd31ab32ad9c3c4535b117adfaf597f249199cda1ef70f7fb62b00a",
-        "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
-        "snapshot": "bbc3fca3566b930efa488750f1d192f343131215",
-        "runId": 46783388474,
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46783388474",
-        "status": "PASS_INSTRUMENTATION_REGRESSION_ONLY",
-        "cases": {
-          "passed": 1,
-          "failed": 0,
-          "retried": 0,
-          "flaky": 0,
-          "skipped": 0
-        },
-        "limits": [
-          "One nominal synthetic case and two observations; no cachedScope, native performance, p95 or budget acceptance.",
-          "Raw receipts are intact; external visual review remains separate from their PENDING bitmap.review fields."
-        ],
-        "coverage": "Real production-browser CDP PNG capture, exact workspace/manifest/scope/selection, stable clocks and trusted click in two synthetic observations, reviewed independently and by root."
-      },
-      "genesis-r20": {
-        "record": "r20-ui-review.json",
-        "recordSha256": "5c71db01a94f1f15ede7e136ff112a693e01850aafac1583bbe591ae254dfe69",
-        "source": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
-        "snapshot": "7b0d61618a7aeaecfbebc7ffd4c8c427948558e8",
-        "runId": 46776179043,
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46776179043",
-        "status": "PASS_FOCUSED_GENESIS_UI_RUNTIME_AND_VISUAL",
-        "cases": {
-          "passed": 2,
-          "failed": 0,
-          "skipped": 0,
-          "retried": 0,
-          "flaky": 0
-        },
-        "reuse": "Entire Atlas UI subtree and all 95 existing Orchestra E2E files are unchanged R20 to R22; 16 named consumer/fixture/Core/config scopes are also exact. Shared App file-read dependency tail is exact; changed listing/tree functions retain their dev qualification.",
-        "limits": [
-          "Synthetic production-UI fixture, not a configured Mac Genesis carrier or native store.",
-          "No fresh complete R22 UI matrix or all-surface accessibility audit is inferred."
-        ],
-        "coverage": [
-          "Default V2 with catalog and project fact; navigation to Operations/Discovery; body-only search; Genesis identity/provenance/source reading; original project fact retained",
-          "Generation replaced under same document key; loading removes old body/review; HTTP503 unavailable; retry recovers updated generation"
-        ]
-      },
-      "performance-r22": {
-        "record": "r22-performance-review.json",
-        "recordSha256": "d492970524ab392020758dbae35c3a1b94ca4c67f9aa751afd887365a6e9bcd7",
-        "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
-        "snapshot": "6e69eb3f5c502902a525f4ccdd2de2fff73961d9",
-        "runId": 46784224253,
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46784224253",
-        "runConclusion": "failure",
-        "status": "INCOMPLETE",
-        "qualification": "NOT_CERTIFIED",
-        "formalSummary": {
-          "passed": 0,
-          "failed": 1,
-          "didNotRun": 2,
-          "flaky": 0
-        },
-        "plannedSamples": 306,
-        "attemptedSamples": 1,
-        "observedSamples": 0,
-        "failedSamples": 1,
-        "notAttemptedSamples": 305,
-        "completedSampleRepeats": 0,
-        "nativeCleanupConfirmedRepeatIndices": [
-          0
-        ],
-        "failure": "The first map attempt never found the manifest-bearing workspace before its unchanged 10000 ms readiness assertion expired.",
-        "traceFinding": "The real Atlas page remained loading; snapshot and review requests had no observed browser response at trace closure. Final native request records later contain 200 but no per-request timestamps.",
-        "rootCauseOfResponseDelay": "UNKNOWN",
-        "nativeExit": {
-          "code": 0,
-          "signal": null,
-          "stdioCutoff": false
-        },
-        "cleanup": {
-          "originalStorePreserved": true,
-          "trackedSourcesPreserved": true,
-          "onlyGeneratedIndexRemoved": true
-        },
-        "sourceStoreHashesVerified": true,
-        "artifactId": 15559009402,
-        "artifactSha256": "3ea62da12d95468c623d1902b5b6ce979a6104f05a6d9f549a15bfe9f5748e25",
-        "clockAndMeasurementBitmapReview": "No before/after clock observations or useful-bitmap measurement PNGs exist; the retained failure screenshot is not a timing sample.",
-        "limits": [
-          "Only repeat 0 reached native readiness and cleanup; the 3-repeat runtime requirement is not satisfied.",
-          "No observed timing sample and no measurement PNG exists; all three performance targets remain NOT_CERTIFIED.",
-          "The browser was loading with snapshot/review requests pending at capture closure; their underlying delay has not been localized to a function or cache.",
-          "This run does not establish the unknown R20 first-sample error or R20 SIGTERM cause.",
-          "R21 native quality and R22 boundary/types PASS remain distinct gates and do not certify browser performance.",
-          "C05 remains NOT_VERIFIABLE because the native knowledge projection is missing; zero captured facts are not a verified zero-fact corpus."
-        ]
-      },
-      "baseline-r22": {
-        "record": "r22-source-reuse-audit.json",
-        "recordSha256": "7b7ba8a6e9132a323f229042108d162dec19985e316b6db75c2fa1ba876b9681",
-        "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
-        "status": "HISTORICAL_SOURCE_SCOPED_BASELINE",
-        "scope": "Published prior seven-residue/seven-gate/twelve-journey audit; original definitions and scientific limits retained."
-      },
       "native-r23": {
-        "record": "r23-native-quality-review.json",
-        "recordSha256": "6407067d9cb7bf8d7d71394878b7060a04717f66a66af24c4d8e47875811420b",
-        "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+        "executedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
         "snapshot": "b503fc118b107697e5f391986fac1782d8cdb1ee",
         "runId": 46787827795,
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46787827795",
-        "status": "PASS_NATIVE_QUALITY_REUSED_BY_EXACT_R23_R24_NATIVE_TREE",
-        "qualification": "PASS_NATIVE_QUALITY_ONLY",
-        "nativeTests": {
-          "passed": 4594,
-          "skipped": 17,
-          "todo": 3,
-          "failed": 0,
-          "total": 4614
-        },
-        "nativeFiles": {
-          "passed": 596,
-          "skipped": 2,
-          "failed": 0,
-          "total": 598
-        },
-        "nativeTypecheck": "PASS",
-        "nativeGuards": {
-          "passed": 13,
-          "failed": 0
-        },
-        "omni": {
-          "spawns": 21,
-          "delegated": 0
-        },
-        "reuse": "The complete native packages tree is identical in R23 and R24; generated bytes have their separate R24 gate.",
-        "nativePackagesTree": "6df2c6e3e9c86bae910df29ebf7387d7a9185be6",
-        "newRankingCoverage": {
-          "case": "ranks live questions by indexed dependents and reads the graph again for the next interview",
-          "coverage": [
-            "No live questions yields an empty result even with an existing valid SCIP index.",
-            "Two real stored advisory facts preserve indexed dependent ranking: util.ts rank3 before app.ts rank0.",
-            "interviewOf returns the same ranked batch.",
-            "After removing the SCIP index, the next interview retains question IDs with both ranks0 and deferred0, proving per-call re-read."
-          ],
-          "limit": "Ranking and per-interview freshness; not latency, memory or graph-build-count measurement.",
-          "individualNamedVerdictPrinted": false
-        },
-        "limits": [
-          "Qualifies standalone Atlas native typecheck, 13 guards, the complete native suite and declared Omni control on this immutable Linux source/snapshot.",
-          "17 skipped tests, 3 todo tests and 2 skipped files remain explicit; they are not passes.",
-          "Generated artifact production, promotion and committed boundary build/read require their own receipts; this result does not replace them.",
-          "This is not the combined App/Core/E2E type wrapper, visual qualification, normal benchmark or performance certification.",
-          "No causal attribution of the R22 browser delay to a specific component is established by this suite.",
-          "C05, human 0/5, merge and overall campaign acceptance remain separate.",
-          "The retained full log may contain expected nested stderr diagnostics; aggregate PASS is not a claim of empty stderr."
-        ]
+        "passed": 4594,
+        "skipped": 17,
+        "todo": 3,
+        "failed": 0,
+        "typecheck": "PASS",
+        "guardsPassed": 13,
+        "record": "r23-native-quality-review.json",
+        "reuse": "The complete native packages tree is exact from R23 through R24/B84/C59; no new native execution is claimed."
       },
       "producer-r23": {
-        "record": "r23-generated-review.json",
-        "recordSha256": "94cbc1f49584d2e135f20dbff552018243bae023ff379af31db2db80bb305bb9",
-        "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+        "executedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
         "snapshot": "e295dd2d9cbf9b37c058d54c1b8fbe7dd3aa6192",
         "runId": 46787838274,
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46787838274",
-        "status": "PASS_PRODUCER_ARTIFACT_PROMOTED_VERBATIM_IN_R24",
         "outputs": 24,
-        "qualified": true,
-        "cleanupJoined": true,
-        "installedMemory": {
-          "passed": 1,
-          "failed": 0,
-          "assertions": 68,
-          "retryScans": [
-            2,
-            2
-          ],
-          "refusal": "scanner-blocked"
-        },
-        "reuse": "The deterministic first, second and artifact vectors match. All 24 committed R24 outputs equal the original extracted artifact bytes; 374 source inputs and two locks remain bound to the R23 producer.",
-        "limits": [
-          "Producer and installed Memory qualification do not replace native quality, the committed-boundary gate or normal performance."
-        ]
+        "publicDeclarationsExact": 14,
+        "record": "r23-generated-review.json",
+        "status": "PASS_PROMOTED_BYTES_RETAINED_EXACT"
       },
       "boundary-r24": {
-        "record": "r24-boundary-review.json",
-        "recordSha256": "2422633baf60c6a151992a35d17a55c6ef2d4895e0d41fa2139e08869cd9cd0b",
-        "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+        "executedSource": "21dbef930d32b47d55321a6aa214c7702801953d",
         "snapshot": "dafe0209d646be431c500281fe510c55208647d7",
         "runId": 46789404634,
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46789404634",
-        "status": "PASS",
-        "qualification": "GENERATED_BUILD_AND_BUNDLED_READ_CONTRACT_ONLY",
-        "counts": {
-          "passed": 6,
-          "failed": 0,
-          "assertions": 203,
-          "tests": 6,
-          "files": 2
-        },
+        "passed": 6,
+        "failed": 0,
+        "assertions": 203,
         "outputs": 24,
-        "coverage": [
-          "Tracked file enumeration and stable repeat read identity.",
-          "Independent knowledge, policy and native memory invalidation at fixed HEAD.",
-          "Knowledge/Own bytes and same-size/mtime valid SCIP replacement alter identity and edges without mutating previous reads.",
-          "Operation identity preserves semantic inputs and disregards presentation/order/observation time.",
-          "Missing and unreadable sources remain distinct gaps and never become complete coverage."
-        ],
-        "limits": [
-          "This result qualifies the 24 committed generated outputs and these five actual bundled read-contract cases for the named Linux source.",
-          "Artifact production/provenance and physical promotion have separate R23/R24 receipts; this run supplies the subsequent committed-byte reproduction gate.",
-          "The controlled same-size/mtime SCIP case proves fresh byte identity and retained-read immutability; it is not extractor accuracy or whole-corpus performance evidence.",
-          "This lane does not establish normal benchmark collection, p95 budgets, bitmap usefulness or whole-corpus memory headroom.",
-          "C05, human UX acceptance, destination merge and global campaign acceptance remain separate."
-        ]
+        "record": "r24-boundary-review.json",
+        "reuse": "The generated directory, native source and existing boundary controls remain exact in C59."
       },
-      "genesis-r20-via-r22": {
-        "record": "r20-ui-review.json",
-        "recordSha256": "5c71db01a94f1f15ede7e136ff112a693e01850aafac1583bbe591ae254dfe69",
-        "source": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
-        "snapshot": "7b0d61618a7aeaecfbebc7ffd4c8c427948558e8",
-        "runId": 46776179043,
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46776179043",
-        "status": "PASS_FOCUSED_GENESIS_UI_RUNTIME_AND_VISUAL",
-        "cases": {
-          "passed": 2,
+      "types-composition-r25-r25.2": {
+        "status": "PASS_BY_SCOPED_PROGRAM_COMPOSITION",
+        "historicalR25": {
+          "executedSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+          "runId": 46802249780,
+          "snapshot": "6ae0dfe770a580f7b959e5e918db2d2b7efbc9c6",
+          "passed": 3,
           "failed": 0,
-          "skipped": 0,
-          "retried": 0,
-          "flaky": 0
+          "record": "r25-types-review.json"
         },
-        "reuse": "The R22 audit preserves the original R20 Genesis scope; the R24 audit additionally verifies the exact App/UI inputs from R22 to R24.",
-        "limits": [
-          "Synthetic production-UI fixture, not a configured Mac Genesis carrier or native store.",
-          "No fresh complete R22 UI matrix or all-surface accessibility audit is inferred."
-        ],
-        "coverage": [
-          "Default V2 with catalog and project fact; navigation to Operations/Discovery; body-only search; Genesis identity/provenance/source reading; original project fact retained",
-          "Generation replaced under same document key; loading removes old body/review; HTTP503 unavailable; retry recovers updated generation"
-        ]
+        "currentE2E": {
+          "executedSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+          "snapshot": "2dce869159c490a0040b159e32bcbb79cabefd9c",
+          "runId": 46806788690,
+          "passed": 1,
+          "failed": 0,
+          "filteredOut": 2,
+          "record": "r25c-types-review.json",
+          "cleanup": "success",
+          "omni": "NOT_APPLICABLE_NO_SPAWN_OR_DELEGATION"
+        },
+        "scope": "Unchanged non-E2E inputs/subprograms retain R25 execution. App/Lean and combined wrappers also invoke E2E via the package typecheck script; the changed E2E portion is supplied by the current C59 pass. This is not a fresh aggregate three-wrapper execution."
       },
-      "guards-r24": {
-        "record": "r24-integrated-guards-review.json",
-        "recordSha256": "7b3886e71ec4a525615bc5c379a5902fb1e7a7f40c092dae50463999d81712c4",
-        "source": "21dbef930d32b47d55321a6aa214c7702801953d",
-        "status": "PASS_STATIC_GUARDS",
-        "rules": 78,
-        "changedPaths": 506,
-        "gateFindings": 0,
-        "warnings": 19,
-        "errors": 0,
-        "scope": "Integrated static guard receipt; does not imply a product test or performance qualification."
+      "app-unit-r25": {
+        "executedSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+        "snapshot": "a0e44af8fb938a4ddb74235cc208c7b6d24c4ad9",
+        "runId": 46802258629,
+        "passed": 17,
+        "failed": 0,
+        "assertions": 58,
+        "record": "r25-appUnit-review.json",
+        "scope": "13 exploration and four model cases; exact product/test/config bytes from B84 to C59."
       },
-      "performance-r22-history": {
-        "record": "r22-performance-review.json",
-        "recordSha256": "d492970524ab392020758dbae35c3a1b94ca4c67f9aa751afd887365a6e9bcd7",
-        "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
-        "snapshot": "6e69eb3f5c502902a525f4ccdd2de2fff73961d9",
-        "runId": 46784224253,
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46784224253",
-        "runConclusion": "failure",
-        "status": "INCOMPLETE",
-        "qualification": "NOT_CERTIFIED",
-        "formalSummary": {
-          "passed": 0,
-          "failed": 1,
-          "didNotRun": 2,
-          "flaky": 0
-        },
-        "plannedSamples": 306,
-        "attemptedSamples": 1,
-        "observedSamples": 0,
-        "failedSamples": 1,
-        "notAttemptedSamples": 305,
-        "completedSampleRepeats": 0,
-        "nativeCleanupConfirmedRepeatIndices": [
-          0
-        ],
-        "failure": "The first map attempt never found the manifest-bearing workspace before its unchanged 10000 ms readiness assertion expired.",
-        "traceFinding": "The real Atlas page remained loading; snapshot and review requests had no observed browser response at trace closure. Final native request records later contain 200 but no per-request timestamps.",
-        "rootCauseOfResponseDelay": "UNKNOWN",
-        "nativeExit": {
-          "code": 0,
-          "signal": null,
-          "stdioCutoff": false
-        },
-        "cleanup": {
-          "originalStorePreserved": true,
-          "trackedSourcesPreserved": true,
-          "onlyGeneratedIndexRemoved": true
-        },
-        "sourceStoreHashesVerified": true,
-        "artifactId": 15559009402,
-        "artifactSha256": "3ea62da12d95468c623d1902b5b6ce979a6104f05a6d9f549a15bfe9f5748e25",
-        "clockAndMeasurementBitmapReview": "No before/after clock observations or useful-bitmap measurement PNGs exist; the retained failure screenshot is not a timing sample.",
-        "limits": [
-          "Only repeat 0 reached native readiness and cleanup; the 3-repeat runtime requirement is not satisfied.",
-          "No observed timing sample and no measurement PNG exists; all three performance targets remain NOT_CERTIFIED.",
-          "The browser was loading with snapshot/review requests pending at capture closure; their underlying delay has not been localized to a function or cache.",
-          "This run does not establish the unknown R20 first-sample error or R20 SIGTERM cause.",
-          "R21 native quality and R22 boundary/types PASS remain distinct gates and do not certify browser performance.",
-          "C05 remains NOT_VERIFIABLE because the native knowledge projection is missing; zero captured facts are not a verified zero-fact corpus."
-        ]
+      "helper-r25": {
+        "executedSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+        "snapshot": "a0b08f6019522885f5acfc2fd31749c1ad0fac69",
+        "runId": 46802266411,
+        "passed": 1,
+        "failed": 0,
+        "retries": 0,
+        "record": "r25-ui-terminal-independent-review.json",
+        "qualification": "SYNTHETIC_INSTRUMENTATION_ONLY_NOT_PERFORMANCE",
+        "reuse": "Exact helper/fixture/product/config bytes B84 to C59. The containing R25 UI lane remains one PASS and one FAIL."
       },
-      "performance-r24-pending": {
-        "source": "21dbef930d32b47d55321a6aa214c7702801953d",
-        "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
-        "runId": 46793990336,
-        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46793990336",
-        "status": "FINAL_INCOMPLETE",
-        "qualification": "NOT_CERTIFIED",
-        "plannedSamples": 306,
-        "terminalReviewCompleted": true,
-        "record": "r24-performance-review.json",
-        "recordState": "TERMINAL_REVIEWED_PUBLISHED_SOURCE_BOUND",
-        "protocolChanged": false,
-        "budgetsChanged": false,
-        "limit": "R24 is FINAL_INCOMPLETE / NOT_CERTIFIED: 68 observed of 306 planned, no failed measured samples and 238 not attempted. The first selection warmup failed inspector visibility; two repeats did not run. Partial repeat 0 p95 values are retained without discards, not campaign certification or proof of actual paint exceeding a target. Native cleanup/source-store preservation is confirmed only for repeat 0. C05 remains NOT_VERIFIABLE and humans 0/5.",
-        "statusAtDraft": "IN_PROGRESS",
-        "runConclusion": "failure",
-        "attemptedSamples": 68,
-        "observedSamples": 68,
-        "failedSamples": 0,
-        "notAttemptedSamples": 238,
-        "formalSummary": {
-          "passed": 0,
-          "failed": 1,
-          "didNotRun": 2,
-          "flaky": 0
+      "focal-ui-r25.2": {
+        "executedSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+        "snapshot": "a28d0b3a357b00ecd777509bc9887c6952ac9766",
+        "runId": 46806797591,
+        "passed": 1,
+        "failed": 0,
+        "retries": 0,
+        "flaky": 0,
+        "sourceInputs": 137,
+        "sourceTupleMatches": 137,
+        "reviewedPngs": 4,
+        "outcome": {
+          "completed": true,
+          "primaryFailed": false,
+          "cleanupJoined": true
         },
-        "completedSampleRepeats": 0,
-        "attemptedRepeatIndices": [
-          0
-        ],
-        "firstWarmupFailure": {
-          "stage": "first local-selection warmup, before any measured selection sample",
-          "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
-          "assertion": "inspector.toBeInViewport({ratio:0.5})",
-          "expectedMinimumRatio": 0.5,
-          "observedInspectorRatio": 0.3390847146511078,
-          "selectedCardRatio": 0.9952256679534912,
-          "timeoutMs": 10000,
-          "cssCauseEstablishedByThisReceipt": false
-        },
-        "partialP95": {
-          "basis": "repeatEachIndex 0 only; nearest-rank rank 33 of 34; not an aggregate campaign certification",
-          "repeatEachIndex": 0,
-          "indexedFirstUsefulMap": {
-            "observed": 34,
-            "budgetP95ms": 2000,
-            "usefulBitmapReceiptP95ms": 6873.20000000007
-          },
-          "cachedScope": {
-            "observed": 34,
-            "budgetP95ms": 500,
-            "usefulBitmapReceiptP95ms": 741.3000000000466
-          },
-          "localSelection": {
-            "observed": 0,
-            "budgetP95ms": 100,
-            "usefulBitmapReceiptP95ms": null
-          },
-          "qualification": "NOT_CERTIFIED"
-        },
-        "nativeCleanupConfirmedRepeatIndices": [
-          0
-        ],
-        "cleanup": {
-          "originalStorePreserved": true,
-          "trackedSourcesPreserved": true,
-          "onlyGeneratedIndexRemoved": true
-        },
-        "sourceStoreHashesVerified": true,
-        "clockAndBitmapIntegrity": "68 VERIFIED; ZERO DIVERGENCES",
-        "bitmapUsefulness": "68 MAP OBSERVATIONS REVIEWED USEFUL THROUGH 3 EXACT SHA256 GROUPS; NO MEASURED SELECTION"
+        "record": "r25c-ui-root-review.json",
+        "independentReview": "r25c-ui-terminal-independent-review.json",
+        "qualification": "PASS_FOCAL_PRODUCTION_UI_READING",
+        "limit": "Derived native source corpus, not a production store or whole checkout. Before-pin body is 60 CSS px and clips its paragraph; the 1024 frame partly clips the Fatos message at that scroll offset. The nominal pass covers close/reselect/close, without a separate final screenshot. No investigation-bar growth or full UI matrix is claimed."
       }
     },
-    "scopeRule": "Keep each gate on its executed source or its explicitly proven unchanged scope. Native suite PASS, generated build, complete types, synthetic helper images and historical UI composition do not certify the normal native-browser benchmark.",
+    "wholeCheckout": {
+      "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "snapshot": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+      "snapshotTree": "2c76bdd64597de159517727b713534fcb6596ad0",
+      "runId": 46808206719,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46808206719",
+      "status": "FINAL_BLOCKED_PREPARATION_ENOBUFS",
+      "qualification": "NOT_CERTIFIED",
+      "runStatusAtBinding": "queued",
+      "runConclusion": "failure",
+      "plannedSamples": 306,
+      "observedSamples": 0,
+      "attemptedSamples": 0,
+      "failedSamples": 0,
+      "notAttemptedSamples": 306,
+      "completedSampleRepeats": 0,
+      "formalSummary": {
+        "passed": 0,
+        "failed": 1,
+        "didNotRun": 2,
+        "flaky": 0,
+        "retries": 0
+      },
+      "p95": null,
+      "terminalReviewCompleted": true,
+      "record": "r25c-performance-terminal-independent-review.json",
+      "recordState": "TERMINAL_REVIEWED",
+      "binding": "r25c-performance-binding.json",
+      "protocol": "performance-protocol.json",
+      "protocolChanged": false,
+      "budgetsChanged": false,
+      "limit": "The native snapshot completed, but git ls-files -z exceeded the preparatory pipe capture capacity before READY. No Atlas page, browser-clock sample or measurement bitmap was collected. The standalone native receipt proves cleanup; the final benchmark receipt only embeds receiptPath because setup rejected. No performance target or human acceptance is certified.",
+      "workflowCleanup": "success",
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "rootReview": "r25c-performance-root-review.json",
+      "rawEvidence": "r25c-performance-evidence-index.json"
+    },
+    "scopeRule": "Current qualification uses source-scoped composition. R25 types/unit/helper retain their actual executed scopes; C59 supplies fresh E2E types and one focal native UI pass with four reviewed PNGs. Exact native/generated sources retain R23/R24 evidence. Older journeys and screenshots remain historical or explicitly composed, not a new full UI matrix. The C59 normal run failed before READY with zero samples and no p95. C05 remains NOT_VERIFIABLE, humans0/5 and global acceptance NOT_GRANTED. The containing publication consolidates these records without changing the executed source.",
     "frozenContract": {
       "revision": "AT2-R1",
       "source": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
       "files": 5,
-      "allExact": true
+      "allExact": true,
+      "verifiedAt": "c59cb563c05ee71973576d755157bf38edf0e771"
     },
     "acceptedBase": {
       "source": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
       "files": 2,
-      "allExact": true
+      "allExact": true,
+      "verifiedAt": "c59cb563c05ee71973576d755157bf38edf0e771"
     },
     "residues": [
       {
         "id": "RES-01",
-        "name": "Tipos e integração do candidato",
-        "status": "CLOSED_TECHNICAL_R24_BY_SCOPED_COMPOSITION",
-        "evidence": [
-          "native-r23",
-          "producer-r23",
-          "boundary-r24",
-          "types-r22"
-        ],
-        "decision": "Current native delta passed at R23, its packages tree is exact in R24, all 24 promoted outputs match the producer, and current bundle gate passed. Consumer type inputs and public declarations remain exact R22.",
-        "remaining": "Technical source/binding qualification only; no runtime performance or campaign acceptance.",
-        "priorDisposition": "CLOSED_TECHNICAL_R22",
-        "priorDefinition": "baseline-r22#/residues/0"
+        "status": "SCOPED_TECHNICAL_COMPOSITION",
+        "limit": "Native R23, producer R23 and boundary R24 retain exact source/artifact scopes. R25 type subprograms compose with the current C59 E2E type PASS; this is not a new aggregate three-case run.",
+        "proof": "r25c-source-composition-review.json#/residues/0"
       },
       {
         "id": "RES-02",
-        "name": "Jornadas de navegador e aceite visual",
-        "status": "RETAINED_TECHNICAL_ACCEPTANCE_BY_SCOPED_COMPOSITION",
-        "evidence": [
-          "baseline-r22",
-          "genesis-r20-via-r22",
-          "helper-r22",
-          "native-r23",
-          "boundary-r24"
-        ],
-        "decision": "Retain previously reviewed browser/visual scope; entire app-shell, fixture, helper and consumer trees are unchanged from R22. Changed native/runtime read paths receive their own native and bundled gates.",
-        "remaining": "No fresh full R24 browser matrix or complete native-browser journey is claimed.",
-        "priorDisposition": "RETAINED_TECHNICAL_ACCEPTANCE_BY_SCOPED_COMPOSITION",
-        "priorDefinition": "baseline-r22#/residues/1"
+        "status": "HISTORICAL_JOURNEYS_PLUS_CURRENT_FOCAL_UI_AND_R25_HELPER",
+        "limit": "R25 helper1PASS and C59 focal inspector1PASS/four reviewed PNGs qualify their own cases. R25/R25.1 failures remain. Older R10/R22 screenshots are not exact-source evidence for the five changed App files; no new full UI matrix.",
+        "proof": "r25c-source-composition-review.json#/residues/1"
       },
       {
         "id": "RES-03",
-        "name": "Migração e caminho legado",
-        "status": "RETAINED_REPRESENTATIVE_MIGRATION_ACCEPTANCE_BY_COMPOSITION",
-        "evidence": [
-          "baseline-r22",
-          "genesis-r20-via-r22",
-          "native-r23",
-          "producer-r23",
-          "boundary-r24"
-        ],
-        "decision": "R23 changes read scheduling and a private cache discriminator; public canonical IDs, declarations and persisted formats remain unchanged. Prior representative legacy migration/Genesis route evidence retains its executed sources.",
-        "remaining": "Not a new all-stores migration, legacy-renderer run or live Mac carrier qualification.",
-        "priorDisposition": "RETAINED_REPRESENTATIVE_MIGRATION_ACCEPTANCE_BY_COMPOSITION",
-        "priorDefinition": "baseline-r22#/residues/2"
+        "status": "REPRESENTATIVE_MIGRATION_HISTORY_RETAINED",
+        "limit": "Persisted/public native contracts and the previous representative Genesis/legacy evidence remain in their executed scopes. Shared workspace code changed; no new complete migration UI run or all-stores qualification is inferred.",
+        "proof": "r25c-source-composition-review.json#/residues/2"
       },
       {
         "id": "RES-04",
-        "name": "Acessibilidade e comportamento compartilhado",
-        "status": "RETAINED_TECHNICAL_ACCEPTANCE_IN_REVIEWED_SCOPE",
-        "evidence": [
-          "baseline-r22",
-          "genesis-r20-via-r22",
-          "types-r22"
-        ],
-        "decision": "Retain accepted focused keyboard/focus/Escape/names/contrast/reduced-motion/layout observations because App UI and CSS are exact.",
-        "remaining": "No fresh general accessibility audit or human findability acceptance is inferred.",
-        "priorDisposition": "RETAINED_TECHNICAL_ACCEPTANCE_IN_REVIEWED_SCOPE",
-        "priorDefinition": "baseline-r22#/residues/3"
+        "status": "FOCAL_INSPECTOR_READING_PASS_WITH_PRIOR_ACCESSIBILITY_SCOPES",
+        "limit": "C59 focal case covers viewport, useful control placement, scrolling and close/reselection under reduced motion; it is not a fresh general accessibility or human-findability audit. Historical scope remains limited.",
+        "proof": "r25c-source-composition-review.json#/residues/3"
       },
       {
         "id": "RES-05",
-        "name": "Desempenho contratado",
-        "status": "PENDING_NORMAL_R24_FINAL_INCOMPLETE_NOT_CERTIFIED",
-        "evidence": [
-          "performance-r22-history",
-          "performance-r24-pending",
-          "helper-r22"
-        ],
-        "decision": "R22 failure remains terminal and historical. R24 now has a terminal FINAL_INCOMPLETE review:68 observations were preserved before the first selection warmup failed inspector visibility; two repeats did not run. Fixed sampling, budgets and method are unchanged.",
-        "remaining": "RES-05 remains pending: R24 did not complete the existing three-repeat/306-sample protocol. The 68 observed map bitmaps and clocks are reviewed, with repeat 0 native cleanup/source-store preservation confirmed. Local selection and two repeats are absent; partial over-target receipt bounds do not certify performance or establish actual paint failure.",
-        "priorDisposition": "PENDING_NORMAL_BENCHMARK",
-        "priorDefinition": "baseline-r22#/residues/4",
+        "status": "NORMAL_C59_BLOCKED_PREPARATION_ENOBUFS_NOT_CERTIFIED",
+        "limit": "The native snapshot completed, but git ls-files -z exceeded the preparatory pipe capture capacity before READY. No Atlas page, browser-clock sample or measurement bitmap was collected. The standalone native receipt proves cleanup; the final benchmark receipt only embeds receiptPath because setup rejected. No performance target or human acceptance is certified.",
+        "proof": "r25c-source-composition-review.json#/residues/4",
         "previousLatest": {
           "id": "RES-05",
           "name": "Desempenho contratado",
@@ -1294,20 +946,9 @@
       },
       {
         "id": "RES-06",
-        "name": "Recibos e vínculo de aceite",
-        "status": "CLOSED_DOCUMENTATION_R24_SOURCE_BOUND_CONSOLIDATION",
-        "evidence": [
-          "baseline-r22",
-          "native-r23",
-          "producer-r23",
-          "boundary-r24",
-          "types-r22",
-          "helper-r22"
-        ],
-        "decision": "This evidence-only publication consolidates continuation, six work-package files, campaign, RESUME and terminal R24 receipts on their exact product and execution sources. The PR records the same incomplete performance outcome.",
-        "remaining": "None for consolidation of this R24 record. Subsequent product corrections require source-bound evidence updates; performance, C05, human acceptance and final destination integration retain their separate open dispositions.",
-        "priorDisposition": "PENDING_CURRENT_RECEIPT_CONSOLIDATION",
-        "priorDefinition": "baseline-r22#/residues/5",
+        "status": "CURRENT_RECEIPTS_CONSOLIDATED_IN_THIS_PUBLICATION",
+        "limit": "The seven active qualification/work-package documents and campaign now contain the C59 scoped passes and terminal normal failure. This closes documentary consolidation only, not performance, C05, human acceptance or destination merge.",
+        "proof": "r25c-source-composition-review.json#/residues/5",
         "previousLatest": {
           "id": "RES-06",
           "name": "Recibos e vínculo de aceite",
@@ -1331,20 +972,9 @@
       },
       {
         "id": "RES-07",
-        "name": "Integração final",
-        "status": "INTEGRATED_CANDIDATE_HAS_EXECUTED_GATES_DESTINATION_MERGE_PENDING",
-        "evidence": [
-          "baseline-r22",
-          "guards-r24",
-          "native-r23",
-          "boundary-r24",
-          "types-r22",
-          "performance-r24-pending"
-        ],
-        "decision": "The identified dev commit remains an ancestor of R24, which descends through R21 integration and R22/R23. Current native/bundle/static gates compose with unchanged consumer qualifications.",
-        "remaining": "Normal R24 performance is terminal but FINAL_INCOMPLETE / NOT_CERTIFIED. Actual destination/PR-chain reconciliation remains pending; a candidate-source merge commit is not a recorded merge into dev, and no deploy is claimed.",
-        "priorDisposition": "INTEGRATED_CANDIDATE_HAS_EXECUTED_GATES_MERGE_PENDING",
-        "priorDefinition": "baseline-r22#/residues/6",
+        "status": "SOURCE_INTEGRATION_ONLY_DESTINATION_MERGE_PENDING",
+        "limit": "The source retains the integrated dev ancestry. Scoped gates do not establish an actual merge into the destination or deployment; neither is performed or asserted here.",
+        "proof": "r25c-source-composition-review.json#/residues/6",
         "previousLatest": {
           "id": "RES-07",
           "name": "Integração final",
@@ -1363,6 +993,73 @@
         }
       }
     ],
+    "journeyMapping": {
+      "count": 12,
+      "disposition": "HISTORICAL_AND_SOURCE_SCOPED_COMPOSITION_ONLY",
+      "items": [
+        {
+          "number": 1,
+          "name": "Encontrar uma unidade e aprofundar",
+          "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/0"
+        },
+        {
+          "number": 2,
+          "name": "Entender ownership",
+          "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/1"
+        },
+        {
+          "number": 3,
+          "name": "Investigar impacto de um objeto",
+          "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/2"
+        },
+        {
+          "number": 4,
+          "name": "Comparar uma mudança",
+          "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/3"
+        },
+        {
+          "number": 5,
+          "name": "Consultar uma regra",
+          "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/4"
+        },
+        {
+          "number": 6,
+          "name": "Verificar uma afirmação",
+          "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/5"
+        },
+        {
+          "number": 7,
+          "name": "Revisar e ratificar",
+          "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/6"
+        },
+        {
+          "number": 8,
+          "name": "Partir de uma tela",
+          "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/7"
+        },
+        {
+          "number": 9,
+          "name": "Seguir um fluxo",
+          "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/8"
+        },
+        {
+          "number": 10,
+          "name": "Comparar código e proposta",
+          "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/9"
+        },
+        {
+          "number": 11,
+          "name": "Entregar e retomar contexto",
+          "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/10"
+        },
+        {
+          "number": 12,
+          "name": "Retomar investigação salva",
+          "historicalPointer": "docs/specs/atlas-2/execution/evidence/r24-source-reuse-audit.json#/journeyMapping/11"
+        }
+      ],
+      "limit": "No complete current browser journey is inferred from old screenshots, unit/types, unchanged native trees or the helper. Existing individual limits remain; changed shared workspace/explorer inputs prevent whole-App byte-identity claims against R10/R22."
+    },
     "humanAndC05": {
       "gate": "AT2-UX-FIND",
       "recordedParticipants": 0,
@@ -1400,7 +1097,7 @@
       "normalBenchmarkDoesNotCloseThis": true
     },
     "integration": {
-      "candidate": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "candidate": "c59cb563c05ee71973576d755157bf38edf0e771",
       "devBaseIntegrated": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
       "r21MergeParents": [
         "ace4a20179d7fc0142ecd71318e28548eb83c4af",
@@ -1410,20 +1107,22 @@
       "deployRecorded": false,
       "status": "DESTINATION_MERGE_PENDING",
       "preflight": "r24-integration-preflight.json",
-      "preflightPublicationState": "PARENT_CONSOLIDATION_TARGET"
+      "preflightPublicationState": "HISTORICAL_R24_RECORD",
+      "scopeLimit": "Current source ancestry is proved; no new destination merge/deploy or fresh PR preflight is inferred."
     },
     "currentCandidate": {
-      "round": "R24",
-      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
-      "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+      "round": "R25.2",
+      "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "tree": "6d00ea4e2f1c7de4ad62f19e223797c106800453",
+      "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
       "sourcePublished": true,
-      "state": "PUBLISHED_SOURCE_WITH_SCOPED_GATES_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
+      "state": "PUBLISHED_SOURCE_SCOPED_GATES_PASS_NORMAL_BLOCKED_PREPARATION",
       "productChanges": [
-        "R23 builds the review dependency graph on first required blast, at most once per invocation.",
-        "R23 uses native SHA-256 only as the private fresh-byte cache discriminator; the public canonical digest is unchanged.",
-        "R24 promotes the exact 24-file R23 artifact; only generated surface.js differs from the prior committed output."
+        "R25 adds measured sticky inspector geometry and finite internal reading space in desktop fallback.",
+        "R25 preserves relation grouping while avoiding repeated accumulated-link copies; the scope memo retains model/scope invalidation.",
+        "R25.1/R25.2 adjust only the focal inspector scenario/assertion and documentary evidence; product bytes remain B84."
       ],
-      "qualificationRule": "Each gate remains bound to its executed source or the exact unchanged scope documented by the R24 audit. The normal R24 terminal review is FINAL_INCOMPLETE / NOT_CERTIFIED with 68/306 observations, a first-selection-warmup visibility failure, and no measured selection. This documentary consolidation is published and does not grant campaign acceptance.",
+      "qualificationRule": "Current qualification uses source-scoped composition. R25 types/unit/helper retain their actual executed scopes; C59 supplies fresh E2E types and one focal native UI pass with four reviewed PNGs. Exact native/generated sources retain R23/R24 evidence. Older journeys and screenshots remain historical or explicitly composed, not a new full UI matrix. The C59 normal run failed before READY with zero samples and no p95. C05 remains NOT_VERIFIABLE, humans0/5 and global acceptance NOT_GRANTED. The containing publication consolidates these records without changing the executed source.",
       "protocolChanged": false,
       "budgetsChanged": false,
       "campaignAcceptanceGranted": false
@@ -1434,26 +1133,893 @@
       "limit": "R8 measurements and failures in other rounds retain their original sources, corpus and method. They do not provide a current R24 whole-checkout p95 or campaign acceptance."
     },
     "draftConsolidation": {
-      "status": "PUBLISHED_SOURCE_BOUND_RECORD",
+      "status": "CONSOLIDATED_IN_THIS_PUBLICATION",
       "published": true,
       "acceptedAsCurrentRecord": true,
-      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
-      "preparedAt": "2026-12-02T02:31:16.986752+00:00",
+      "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+      "preparedAt": "2026-12-02T04:22:04.722102+00:00",
       "owner": "/root",
-      "requiredNextStep": "Qualify the minimal correction for the observed R24 inspector visibility failure and investigate the remaining loading cost, preserving the fixed performance protocol and historical evidence.",
-      "limit": "This published documentary consolidation preserves each technical receipt and its scope. It does not grant campaign acceptance, certify incomplete performance or record merge/deployment."
+      "requiredNextStep": "Qualify the separately recorded correction of the native preparation transport failure; retain all unresolved acceptance gates.",
+      "limit": "Only documentary consolidation is complete; campaign acceptance and destination merge remain ungranted."
     }
   },
-  "ciPlanScope": "The existing native/boundary qualification plan and normalized requests remain unchanged. Native and producer R23 plus boundary R24 have executed receipts; only the already-running normal benchmark and parent evidence consolidation are pending here. This draft requests no new test lane or gate.",
+  "ciPlanScope": "C59 has completed scoped App gates and a terminal normal failure in preparatory Git stdout capture before READY. Its zero-sample result is preserved. Qualify the necessary transport correction under the same corpus, clocks, targets, repeats, retries and deadlines; external and destination-integration requirements remain unresolved.",
   "campaignAcceptanceGranted": false,
   "draftConsolidation": {
-    "status": "PUBLISHED_SOURCE_BOUND_RECORD",
+    "status": "CONSOLIDATED_IN_THIS_PUBLICATION",
     "published": true,
     "acceptedAsCurrentRecord": true,
-    "source": "21dbef930d32b47d55321a6aa214c7702801953d",
-    "preparedAt": "2026-12-02T02:31:16.986752+00:00",
+    "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+    "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+    "preparedAt": "2026-12-02T04:22:04.722102+00:00",
     "owner": "/root",
-    "requiredNextStep": "Qualify the minimal correction for the observed R24 inspector visibility failure and investigate the remaining loading cost, preserving the fixed performance protocol and historical evidence.",
-    "limit": "This published documentary consolidation preserves each technical receipt and its scope. It does not grant campaign acceptance, certify incomplete performance or record merge/deployment."
-  }
+    "requiredNextStep": "Qualify the separately recorded correction of the native preparation transport failure; retain all unresolved acceptance gates.",
+    "limit": "Only documentary consolidation is complete; campaign acceptance and destination merge remain ungranted."
+  },
+  "historicalCurrentQualifications": [
+    {
+      "round": "R24",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "preservedAt": "2026-12-02T04:22:04.722102+00:00",
+      "record": {
+        "recordedAt": "2026-12-02T02:46:52.677345+00:00",
+        "status": "R24_SOURCE_BOUND_EVIDENCE_RETAINED_NORMAL_BENCHMARK_FINAL_INCOMPLETE_DOCUMENTS_CONSOLIDATED",
+        "source": {
+          "branch": "atlas-foundation",
+          "commit": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+          "concurrentSourceReconciled": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+          "targetBranch": "atlas-foundation",
+          "pr": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
+          "publishedByThisContinuation": true,
+          "sourceScope": "Published R24 contains the R23 lazy review graph/private native SHA256 correction and exact 24-output promotion. R23 native quality passed 4594 tests, native types and 13 guards; R24 committed boundary build/read passed 6 cases with 203 assertions. Exact R22 consumer/type/helper inputs and prior scoped UI evidence are retained through the R24 audit. Normal R24 run 46793990336 has a terminal FINAL_INCOMPLETE / NOT_CERTIFIED review with 68/306 observations, a first-selection-warmup visibility failure and no measured selection. Documentation consolidation is published; campaign acceptance remains NOT_GRANTED."
+        },
+        "independentReview": {
+          "nativeDecision": "Native full quality passed with reviewed-fact changed refusal, optional legacy payload and captured-fact semantics; schema and five Appbrowser decision cases also passed. See r1-qualification.json.",
+          "migration": "PASS in hosted R1: one actual UI additive fact write, native draft/emit, old UI read and return preserve key/hash/claim and generation/CAS without duplicate writes. See R1 run 46584007061.",
+          "performance": "Measured and independently verified in R1: 100 samples on 133 real Atlas UI sources; p95 within all three fixed budgets. Scope is the declared source-tree corpus, not the separate whole-checkout experiment.",
+          "concurrentMerge": "Historical initial C18 reconciliation only: C17 map/query decode and C18 action-grid/endpoint-scrolling changes were independently reviewed, and CSS/journey bytes then matched C18. Later C19/C23/R5-R10 changes have their own source-bound compilation, runtime and visual receipts; current CSS is not claimed identical to C18.",
+          "mobileOverflow": "R1 six width/theme journeys completed; 209 PNG hashes verified, 56 screenshots inspected. Subsequent C19 source-panel polish is a distinct product delta.",
+          "mobileFlow": "R1 390 light/dark completed flow narrative; both container names retained and unchanged strict visibility assertions passed.",
+          "latestSourceBoundCriteria": "r24-source-reuse-audit.json supplies the incremental current composition over the unchanged seven-gate/twelve-journey baseline and its original limits. r24-final-qualification.json is the parent-owned consolidation target. Historical audits remain unchanged.",
+          "historicalImpact": "r5-historical-impact-contract-review.json distinguishes the actual Own materializer plus SQLite admission from native Memory writers/preparation with a controlled delivery receipt; source-byte and identity limits remain explicit.",
+          "publicTypes": "R7 passes the byte-identical independent structural conformance proof that failed in R6. R8 passes all three full type programs, including Client and Server; generation is a separate 74-output proof.",
+          "currentBudgets": "Normal R24 run 46793990336 is FINAL_INCOMPLETE / NOT_CERTIFIED with 68/306 observed samples and 238 not attempted. Repeat0 p95 receipt bounds are 6873.2 ms for 34 first maps and 741.3 ms for 34 cached scopes; local selection has 0 samples. These partial upper bounds do not certify the campaign or prove actual paint failure. R22 failure and R8 declared-profile Paint history retain their original scopes.",
+          "currentNative": "R23 complete native quality: 4594 passed, 17 skipped, 3 todo and zero failed; native typecheck and 13 guards passed. The entire native packages tree is exact in R24, whose generated bundle has its own build/read proof.",
+          "currentIntegrationGates": "R23 producer passed for 24 outputs; R24 boundary passed 6/6 with 203 assertions. The three complete R22 type wrappers and one synthetic helper case are retained by exact input identity. Their scope excludes current benchmark, C05 and human acceptance."
+        },
+        "pending": [
+          "RES-05 remains pending after independent terminal review of R24 run 46793990336, snapshot e48e713dc14d37a2117e22294d578e6f0358db68:FINAL_INCOMPLETE / NOT_CERTIFIED,68/306 observations,0 failed measured samples and 238 not attempted. The first selection warmup failed the unchanged inspector visibility assertion; no selection sample or successful repeat was completed. Preserve the fixed 3 x 34 x 3 protocol and budgets when qualifying a separately corrected source.",
+          "C05 remains NOT_VERIFIABLE on the missing, unenumerated project projection. Bind the actual candidate, native object IDs, ReadManifest, access, stimuli and environment through the existing UX-FIND kit; collect the original five-person/two-task sessions. Humans remain 0/5 and no extra external approval gate is introduced.",
+          "RES-07: record destination/PR-chain reconciliation from r24-integration-preflight.json and any later authorized actual merge separately. The identified dev source is already ancestral; no destination merge or deployment is recorded or granted here."
+        ],
+        "ciPlan": "r21-native-qualification-plan.json",
+        "criteriaAudit": "r24-source-reuse-audit.json",
+        "currentPublishedHead": "21dbef930d32b47d55321a6aa214c7702801953d",
+        "currentPublishedHeadKind": "R24 is the published product source. Its normal benchmark terminal review is FINAL_INCOMPLETE / NOT_CERTIFIED. This evidence-only descendant consolidates the continuation and work-package records without changing the product or measured snapshot.",
+        "currentHostedEvidence": {
+          "record": "r24-final-qualification.json",
+          "recordState": "PUBLISHED_SOURCE_BOUND_RECORD",
+          "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "native": "r23-native-quality-review.json",
+          "nativeExecutedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+          "producer": "r23-generated-review.json",
+          "producerExecutedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+          "boundary": "r24-boundary-review.json",
+          "types": "r22-types-review.json",
+          "typesExecutedSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+          "typesReuse": "Exact 18 consumer/config scopes and 14 public declaration inputs; native R23 types are a separately executed gate.",
+          "measurement": "r22-measurement-review.json",
+          "measurementExecutedSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+          "measurementScope": "One synthetic production-browser instrumentation regression, retained by exact helper/UI/fixture inputs; not normal performance.",
+          "wholeCheckout": "r24-performance-review.json",
+          "wholeCheckoutStatus": "FINAL_INCOMPLETE_NOT_CERTIFIED",
+          "wholeCheckoutRunId": 46793990336,
+          "wholeCheckoutSnapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+          "wholeCheckoutRecordState": "TERMINAL_PUBLICATION_TARGET_NOT_YET_REVIEWED",
+          "visual": "r20-ui-review.json",
+          "visualExecutedSource": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+          "reuseProof": "r24-source-reuse-audit.json",
+          "integrationPreflight": "r24-integration-preflight.json",
+          "historicalBudgets": "r8-budgets-review.json",
+          "historicalBudgetScope": "Original declared 137-source Paint profile only; no current whole-checkout certification.",
+          "currentCandidate": {
+            "round": "R24",
+            "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+            "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+            "sourcePublished": true,
+            "state": "PUBLISHED_SOURCE_WITH_SCOPED_GATES_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
+            "productChanges": [
+              "R23 builds the review dependency graph on first required blast, at most once per invocation.",
+              "R23 uses native SHA-256 only as the private fresh-byte cache discriminator; the public canonical digest is unchanged.",
+              "R24 promotes the exact 24-file R23 artifact; only generated surface.js differs from the prior committed output."
+            ],
+            "qualificationRule": "Each gate remains bound to its executed source or the exact unchanged scope documented by the R24 audit. The normal R24 terminal review is FINAL_INCOMPLETE / NOT_CERTIFIED with 68/306 observations, a first-selection-warmup visibility failure, and no measured selection. This documentary consolidation is published and does not grant campaign acceptance.",
+            "protocolChanged": false,
+            "budgetsChanged": false,
+            "campaignAcceptanceGranted": false
+          }
+        },
+        "updatedAt": "2026-12-02T02:46:52.677345+00:00",
+        "ciPlanScope": "The existing native/boundary qualification plan and normalized requests remain unchanged. Native and producer R23 plus boundary R24 have executed receipts; only the already-running normal benchmark and parent evidence consolidation are pending here. This draft requests no new test lane or gate.",
+        "campaignAcceptanceGranted": false,
+        "draftConsolidation": {
+          "status": "PUBLISHED_SOURCE_BOUND_RECORD",
+          "published": true,
+          "acceptedAsCurrentRecord": true,
+          "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "preparedAt": "2026-12-02T02:31:16.986752+00:00",
+          "owner": "/root",
+          "requiredNextStep": "Qualify the minimal correction for the observed R24 inspector visibility failure and investigate the remaining loading cost, preserving the fixed performance protocol and historical evidence.",
+          "limit": "This published documentary consolidation preserves each technical receipt and its scope. It does not grant campaign acceptance, certify incomplete performance or record merge/deployment."
+        }
+      }
+    }
+  ],
+  "historicalTechnicalCheckpoints": [
+    {
+      "round": "R24",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "preservedAt": "2026-12-02T04:22:04.722102+00:00",
+      "record": {
+        "round": "R24",
+        "recordedAt": "2026-12-02T02:46:52.677345+00:00",
+        "reviewer": "/root/atlas_genesis_route",
+        "status": "SOURCE_BOUND_EVIDENCE_RECORDED_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
+        "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+        "sourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+        "campaignAcceptance": "IN_PROGRESS",
+        "campaignAcceptanceGranted": false,
+        "finalQualification": "r24-final-qualification.json",
+        "finalQualificationState": "PUBLISHED_SOURCE_BOUND_RECORD",
+        "sourceReuseAudit": "r24-source-reuse-audit.json",
+        "sourceReuseAuditSha256": "da8bc5f71b44e8d40244c8864121528474e8d99bb13e35a831113236e5bef59d",
+        "auditTimingLimit": "The immutable R24 source-reuse audit remains a frozen observation of benchmark run 46793990336 while it was IN_PROGRESS. This current consolidated record incorporates the separately reviewed terminal R24 result, FINAL_INCOMPLETE / NOT_CERTIFIED, without rewriting that audit, its AtDraft/AtAudit cutoffs or historical source claims.",
+        "executedEvidence": {
+          "native-r21": {
+            "record": "r21-native-quality-review.json",
+            "recordSha256": "3ec8e276f4ac274f744c3ef72927fb621b728f956ad9d569e338388833ed89da",
+            "source": "07e703e7126dd068eef618360f0d9e2280cf28ee",
+            "snapshot": "2e1b57e20b88e35d92ab289cca8a215f21428f4f",
+            "runId": 46781689424,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46781689424",
+            "status": "PASS_NATIVE_QUALITY_REUSED_BY_EXACT_SCOPE",
+            "nativeTests": {
+              "passed": 4593,
+              "skipped": 17,
+              "todo": 3,
+              "failed": 0,
+              "total": 4613
+            },
+            "nativeFiles": {
+              "passed": 596,
+              "skipped": 2,
+              "failed": 0,
+              "total": 598
+            },
+            "nativeTypecheck": "PASS",
+            "nativeGuards": {
+              "passed": 13,
+              "failed": 0
+            },
+            "omni": {
+              "spawns": 21,
+              "delegated": 0
+            },
+            "reuse": "modules/atlas/packages tree 42b5f882007d7fb05d7c02b3c69e12c8ae03ef1c is exact, as are 18 additional selected native/config/wrapper/process/lock scopes. R22 changes only the generated surface and documentation relative to R21.",
+            "limits": [
+              "Aggregate native dot-reporter PASS plus immutable case inventory; no per-case trace receipt claimed.",
+              "Skipped/todo cases are not passes. Generated freshness has its own R22 gate.",
+              "No normal benchmark, production corpus or global upstream-dev qualification."
+            ],
+            "newCacheCoverage": {
+              "addedCount": 5,
+              "indexReadCases": 8,
+              "previousIndexReadCases": 3,
+              "existingVerificationCasesStrengthened": 2,
+              "nativePassedDeltaFromR5": 5,
+              "r5Passed": 4588,
+              "r21Passed": 4593,
+              "individualCaseVerdictsPrinted": false,
+              "executionBasis": "Source case inventory plus the complete unfiltered native-suite PASS. Reporter=dot supplies aggregate verdicts, not per-case trace records."
+            }
+          },
+          "producer-r21": {
+            "record": "r21-generated-review.json",
+            "recordSha256": "e8bec1b6cd22ebae082296be4e876ae90ac5f3586e9101ff567d2112e4327ccb",
+            "source": "07e703e7126dd068eef618360f0d9e2280cf28ee",
+            "snapshot": "229d36a2f6908c884521c9b410fa357dbbd06965",
+            "runId": 46781699368,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46781699368",
+            "status": "PASS_PRODUCER_ARTIFACT_PROMOTED_VERBATIM",
+            "outputs": 24,
+            "reuse": "All 24 committed R22 outputs independently matched both producer provenance and extracted bytes. Deterministic first/second/artifact vectors and installed Memory case retain their producer-run provenance.",
+            "limits": [
+              "Does not replace the subsequent committed-byte build/read gate or benchmark."
+            ]
+          },
+          "boundary-r22": {
+            "record": "r22-boundary-review.json",
+            "recordSha256": "93943b284207d5cee53d24a1da9ebdfbde0eb273c2b7d078378923c835ff1fe9",
+            "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+            "snapshot": "256e7e513aa1b2c789a7f4f87fe711126b5eaf67",
+            "runId": 46783369994,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46783369994",
+            "status": "PASS",
+            "qualification": "GENERATED_BUILD_AND_BUNDLED_READ_CONTRACT_ONLY",
+            "counts": {
+              "passed": 6,
+              "failed": 0,
+              "assertions": 203,
+              "tests": 6,
+              "files": 2
+            },
+            "outputs": 24,
+            "limits": [
+              "This result qualifies the 24 committed generated outputs and these five actual bundled read-contract cases for the named Linux source.",
+              "Artifact-producer provenance and physical promotion are separate receipts; this run supplies the subsequent committed-byte reproduction gate.",
+              "This lane does not establish normal benchmark collection, p95 budgets, bitmap usefulness or whole-corpus memory headroom.",
+              "C05 and human UX acceptance remain separate."
+            ],
+            "coverage": [
+              "Tracked file enumeration and stable repeat read identity.",
+              "Independent knowledge, policy and native memory invalidation at fixed HEAD.",
+              "Knowledge/Own bytes and same-size/mtime valid SCIP replacement alter identity and edges without mutating previous reads.",
+              "Operation identity preserves semantic inputs and disregards presentation/order/observation time.",
+              "Missing and unreadable sources remain distinct gaps and never become complete coverage."
+            ]
+          },
+          "types-r22": {
+            "record": "r22-types-review.json",
+            "recordSha256": "f44956c0c1c9e101e3008c184989661ec5e0faea64a667b0e85a36e37cdeeec4",
+            "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+            "snapshot": "3c7785b4b63396c43b1835d62d7836419b22435b",
+            "runId": 46783378877,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46783378877",
+            "status": "PASS",
+            "counts": {
+              "passed": 3,
+              "failed": 0,
+              "assertions": 1,
+              "tests": 3,
+              "files": 1
+            },
+            "limits": [
+              "These are three complete typechecking wrappers, not three runtime product scenarios.",
+              "The Omni verdict is explicitly not applicable: no declaring test ran; no Omni runtime spawn proof is inferred from this lane.",
+              "This does not certify generated-byte freshness by itself, visual behavior, benchmark measurements, C05 or human UX acceptance."
+            ]
+          },
+          "helper-r22": {
+            "record": "r22-measurement-review.json",
+            "recordSha256": "048987c47bd31ab32ad9c3c4535b117adfaf597f249199cda1ef70f7fb62b00a",
+            "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+            "snapshot": "bbc3fca3566b930efa488750f1d192f343131215",
+            "runId": 46783388474,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46783388474",
+            "status": "PASS_INSTRUMENTATION_REGRESSION_ONLY",
+            "cases": {
+              "passed": 1,
+              "failed": 0,
+              "retried": 0,
+              "flaky": 0,
+              "skipped": 0
+            },
+            "limits": [
+              "One nominal synthetic case and two observations; no cachedScope, native performance, p95 or budget acceptance.",
+              "Raw receipts are intact; external visual review remains separate from their PENDING bitmap.review fields."
+            ],
+            "coverage": "Real production-browser CDP PNG capture, exact workspace/manifest/scope/selection, stable clocks and trusted click in two synthetic observations, reviewed independently and by root."
+          },
+          "genesis-r20": {
+            "record": "r20-ui-review.json",
+            "recordSha256": "5c71db01a94f1f15ede7e136ff112a693e01850aafac1583bbe591ae254dfe69",
+            "source": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+            "snapshot": "7b0d61618a7aeaecfbebc7ffd4c8c427948558e8",
+            "runId": 46776179043,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46776179043",
+            "status": "PASS_FOCUSED_GENESIS_UI_RUNTIME_AND_VISUAL",
+            "cases": {
+              "passed": 2,
+              "failed": 0,
+              "skipped": 0,
+              "retried": 0,
+              "flaky": 0
+            },
+            "reuse": "Entire Atlas UI subtree and all 95 existing Orchestra E2E files are unchanged R20 to R22; 16 named consumer/fixture/Core/config scopes are also exact. Shared App file-read dependency tail is exact; changed listing/tree functions retain their dev qualification.",
+            "limits": [
+              "Synthetic production-UI fixture, not a configured Mac Genesis carrier or native store.",
+              "No fresh complete R22 UI matrix or all-surface accessibility audit is inferred."
+            ],
+            "coverage": [
+              "Default V2 with catalog and project fact; navigation to Operations/Discovery; body-only search; Genesis identity/provenance/source reading; original project fact retained",
+              "Generation replaced under same document key; loading removes old body/review; HTTP503 unavailable; retry recovers updated generation"
+            ]
+          },
+          "performance-r22": {
+            "record": "r22-performance-review.json",
+            "recordSha256": "d492970524ab392020758dbae35c3a1b94ca4c67f9aa751afd887365a6e9bcd7",
+            "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+            "snapshot": "6e69eb3f5c502902a525f4ccdd2de2fff73961d9",
+            "runId": 46784224253,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46784224253",
+            "runConclusion": "failure",
+            "status": "INCOMPLETE",
+            "qualification": "NOT_CERTIFIED",
+            "formalSummary": {
+              "passed": 0,
+              "failed": 1,
+              "didNotRun": 2,
+              "flaky": 0
+            },
+            "plannedSamples": 306,
+            "attemptedSamples": 1,
+            "observedSamples": 0,
+            "failedSamples": 1,
+            "notAttemptedSamples": 305,
+            "completedSampleRepeats": 0,
+            "nativeCleanupConfirmedRepeatIndices": [
+              0
+            ],
+            "failure": "The first map attempt never found the manifest-bearing workspace before its unchanged 10000 ms readiness assertion expired.",
+            "traceFinding": "The real Atlas page remained loading; snapshot and review requests had no observed browser response at trace closure. Final native request records later contain 200 but no per-request timestamps.",
+            "rootCauseOfResponseDelay": "UNKNOWN",
+            "nativeExit": {
+              "code": 0,
+              "signal": null,
+              "stdioCutoff": false
+            },
+            "cleanup": {
+              "originalStorePreserved": true,
+              "trackedSourcesPreserved": true,
+              "onlyGeneratedIndexRemoved": true
+            },
+            "sourceStoreHashesVerified": true,
+            "artifactId": 15559009402,
+            "artifactSha256": "3ea62da12d95468c623d1902b5b6ce979a6104f05a6d9f549a15bfe9f5748e25",
+            "clockAndMeasurementBitmapReview": "No before/after clock observations or useful-bitmap measurement PNGs exist; the retained failure screenshot is not a timing sample.",
+            "limits": [
+              "Only repeat 0 reached native readiness and cleanup; the 3-repeat runtime requirement is not satisfied.",
+              "No observed timing sample and no measurement PNG exists; all three performance targets remain NOT_CERTIFIED.",
+              "The browser was loading with snapshot/review requests pending at capture closure; their underlying delay has not been localized to a function or cache.",
+              "This run does not establish the unknown R20 first-sample error or R20 SIGTERM cause.",
+              "R21 native quality and R22 boundary/types PASS remain distinct gates and do not certify browser performance.",
+              "C05 remains NOT_VERIFIABLE because the native knowledge projection is missing; zero captured facts are not a verified zero-fact corpus."
+            ]
+          },
+          "baseline-r22": {
+            "record": "r22-source-reuse-audit.json",
+            "recordSha256": "7b7ba8a6e9132a323f229042108d162dec19985e316b6db75c2fa1ba876b9681",
+            "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+            "status": "HISTORICAL_SOURCE_SCOPED_BASELINE",
+            "scope": "Published prior seven-residue/seven-gate/twelve-journey audit; original definitions and scientific limits retained."
+          },
+          "native-r23": {
+            "record": "r23-native-quality-review.json",
+            "recordSha256": "6407067d9cb7bf8d7d71394878b7060a04717f66a66af24c4d8e47875811420b",
+            "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+            "snapshot": "b503fc118b107697e5f391986fac1782d8cdb1ee",
+            "runId": 46787827795,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46787827795",
+            "status": "PASS_NATIVE_QUALITY_REUSED_BY_EXACT_R23_R24_NATIVE_TREE",
+            "qualification": "PASS_NATIVE_QUALITY_ONLY",
+            "nativeTests": {
+              "passed": 4594,
+              "skipped": 17,
+              "todo": 3,
+              "failed": 0,
+              "total": 4614
+            },
+            "nativeFiles": {
+              "passed": 596,
+              "skipped": 2,
+              "failed": 0,
+              "total": 598
+            },
+            "nativeTypecheck": "PASS",
+            "nativeGuards": {
+              "passed": 13,
+              "failed": 0
+            },
+            "omni": {
+              "spawns": 21,
+              "delegated": 0
+            },
+            "reuse": "The complete native packages tree is identical in R23 and R24; generated bytes have their separate R24 gate.",
+            "nativePackagesTree": "6df2c6e3e9c86bae910df29ebf7387d7a9185be6",
+            "newRankingCoverage": {
+              "case": "ranks live questions by indexed dependents and reads the graph again for the next interview",
+              "coverage": [
+                "No live questions yields an empty result even with an existing valid SCIP index.",
+                "Two real stored advisory facts preserve indexed dependent ranking: util.ts rank3 before app.ts rank0.",
+                "interviewOf returns the same ranked batch.",
+                "After removing the SCIP index, the next interview retains question IDs with both ranks0 and deferred0, proving per-call re-read."
+              ],
+              "limit": "Ranking and per-interview freshness; not latency, memory or graph-build-count measurement.",
+              "individualNamedVerdictPrinted": false
+            },
+            "limits": [
+              "Qualifies standalone Atlas native typecheck, 13 guards, the complete native suite and declared Omni control on this immutable Linux source/snapshot.",
+              "17 skipped tests, 3 todo tests and 2 skipped files remain explicit; they are not passes.",
+              "Generated artifact production, promotion and committed boundary build/read require their own receipts; this result does not replace them.",
+              "This is not the combined App/Core/E2E type wrapper, visual qualification, normal benchmark or performance certification.",
+              "No causal attribution of the R22 browser delay to a specific component is established by this suite.",
+              "C05, human 0/5, merge and overall campaign acceptance remain separate.",
+              "The retained full log may contain expected nested stderr diagnostics; aggregate PASS is not a claim of empty stderr."
+            ]
+          },
+          "producer-r23": {
+            "record": "r23-generated-review.json",
+            "recordSha256": "94cbc1f49584d2e135f20dbff552018243bae023ff379af31db2db80bb305bb9",
+            "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+            "snapshot": "e295dd2d9cbf9b37c058d54c1b8fbe7dd3aa6192",
+            "runId": 46787838274,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46787838274",
+            "status": "PASS_PRODUCER_ARTIFACT_PROMOTED_VERBATIM_IN_R24",
+            "outputs": 24,
+            "qualified": true,
+            "cleanupJoined": true,
+            "installedMemory": {
+              "passed": 1,
+              "failed": 0,
+              "assertions": 68,
+              "retryScans": [
+                2,
+                2
+              ],
+              "refusal": "scanner-blocked"
+            },
+            "reuse": "The deterministic first, second and artifact vectors match. All 24 committed R24 outputs equal the original extracted artifact bytes; 374 source inputs and two locks remain bound to the R23 producer.",
+            "limits": [
+              "Producer and installed Memory qualification do not replace native quality, the committed-boundary gate or normal performance."
+            ]
+          },
+          "boundary-r24": {
+            "record": "r24-boundary-review.json",
+            "recordSha256": "2422633baf60c6a151992a35d17a55c6ef2d4895e0d41fa2139e08869cd9cd0b",
+            "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+            "snapshot": "dafe0209d646be431c500281fe510c55208647d7",
+            "runId": 46789404634,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46789404634",
+            "status": "PASS",
+            "qualification": "GENERATED_BUILD_AND_BUNDLED_READ_CONTRACT_ONLY",
+            "counts": {
+              "passed": 6,
+              "failed": 0,
+              "assertions": 203,
+              "tests": 6,
+              "files": 2
+            },
+            "outputs": 24,
+            "coverage": [
+              "Tracked file enumeration and stable repeat read identity.",
+              "Independent knowledge, policy and native memory invalidation at fixed HEAD.",
+              "Knowledge/Own bytes and same-size/mtime valid SCIP replacement alter identity and edges without mutating previous reads.",
+              "Operation identity preserves semantic inputs and disregards presentation/order/observation time.",
+              "Missing and unreadable sources remain distinct gaps and never become complete coverage."
+            ],
+            "limits": [
+              "This result qualifies the 24 committed generated outputs and these five actual bundled read-contract cases for the named Linux source.",
+              "Artifact production/provenance and physical promotion have separate R23/R24 receipts; this run supplies the subsequent committed-byte reproduction gate.",
+              "The controlled same-size/mtime SCIP case proves fresh byte identity and retained-read immutability; it is not extractor accuracy or whole-corpus performance evidence.",
+              "This lane does not establish normal benchmark collection, p95 budgets, bitmap usefulness or whole-corpus memory headroom.",
+              "C05, human UX acceptance, destination merge and global campaign acceptance remain separate."
+            ]
+          },
+          "genesis-r20-via-r22": {
+            "record": "r20-ui-review.json",
+            "recordSha256": "5c71db01a94f1f15ede7e136ff112a693e01850aafac1583bbe591ae254dfe69",
+            "source": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+            "snapshot": "7b0d61618a7aeaecfbebc7ffd4c8c427948558e8",
+            "runId": 46776179043,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46776179043",
+            "status": "PASS_FOCUSED_GENESIS_UI_RUNTIME_AND_VISUAL",
+            "cases": {
+              "passed": 2,
+              "failed": 0,
+              "skipped": 0,
+              "retried": 0,
+              "flaky": 0
+            },
+            "reuse": "The R22 audit preserves the original R20 Genesis scope; the R24 audit additionally verifies the exact App/UI inputs from R22 to R24.",
+            "limits": [
+              "Synthetic production-UI fixture, not a configured Mac Genesis carrier or native store.",
+              "No fresh complete R22 UI matrix or all-surface accessibility audit is inferred."
+            ],
+            "coverage": [
+              "Default V2 with catalog and project fact; navigation to Operations/Discovery; body-only search; Genesis identity/provenance/source reading; original project fact retained",
+              "Generation replaced under same document key; loading removes old body/review; HTTP503 unavailable; retry recovers updated generation"
+            ]
+          },
+          "guards-r24": {
+            "record": "r24-integrated-guards-review.json",
+            "recordSha256": "7b3886e71ec4a525615bc5c379a5902fb1e7a7f40c092dae50463999d81712c4",
+            "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+            "status": "PASS_STATIC_GUARDS",
+            "rules": 78,
+            "changedPaths": 506,
+            "gateFindings": 0,
+            "warnings": 19,
+            "errors": 0,
+            "scope": "Integrated static guard receipt; does not imply a product test or performance qualification."
+          },
+          "performance-r22-history": {
+            "record": "r22-performance-review.json",
+            "recordSha256": "d492970524ab392020758dbae35c3a1b94ca4c67f9aa751afd887365a6e9bcd7",
+            "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+            "snapshot": "6e69eb3f5c502902a525f4ccdd2de2fff73961d9",
+            "runId": 46784224253,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46784224253",
+            "runConclusion": "failure",
+            "status": "INCOMPLETE",
+            "qualification": "NOT_CERTIFIED",
+            "formalSummary": {
+              "passed": 0,
+              "failed": 1,
+              "didNotRun": 2,
+              "flaky": 0
+            },
+            "plannedSamples": 306,
+            "attemptedSamples": 1,
+            "observedSamples": 0,
+            "failedSamples": 1,
+            "notAttemptedSamples": 305,
+            "completedSampleRepeats": 0,
+            "nativeCleanupConfirmedRepeatIndices": [
+              0
+            ],
+            "failure": "The first map attempt never found the manifest-bearing workspace before its unchanged 10000 ms readiness assertion expired.",
+            "traceFinding": "The real Atlas page remained loading; snapshot and review requests had no observed browser response at trace closure. Final native request records later contain 200 but no per-request timestamps.",
+            "rootCauseOfResponseDelay": "UNKNOWN",
+            "nativeExit": {
+              "code": 0,
+              "signal": null,
+              "stdioCutoff": false
+            },
+            "cleanup": {
+              "originalStorePreserved": true,
+              "trackedSourcesPreserved": true,
+              "onlyGeneratedIndexRemoved": true
+            },
+            "sourceStoreHashesVerified": true,
+            "artifactId": 15559009402,
+            "artifactSha256": "3ea62da12d95468c623d1902b5b6ce979a6104f05a6d9f549a15bfe9f5748e25",
+            "clockAndMeasurementBitmapReview": "No before/after clock observations or useful-bitmap measurement PNGs exist; the retained failure screenshot is not a timing sample.",
+            "limits": [
+              "Only repeat 0 reached native readiness and cleanup; the 3-repeat runtime requirement is not satisfied.",
+              "No observed timing sample and no measurement PNG exists; all three performance targets remain NOT_CERTIFIED.",
+              "The browser was loading with snapshot/review requests pending at capture closure; their underlying delay has not been localized to a function or cache.",
+              "This run does not establish the unknown R20 first-sample error or R20 SIGTERM cause.",
+              "R21 native quality and R22 boundary/types PASS remain distinct gates and do not certify browser performance.",
+              "C05 remains NOT_VERIFIABLE because the native knowledge projection is missing; zero captured facts are not a verified zero-fact corpus."
+            ]
+          },
+          "performance-r24-pending": {
+            "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+            "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+            "runId": 46793990336,
+            "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46793990336",
+            "status": "FINAL_INCOMPLETE",
+            "qualification": "NOT_CERTIFIED",
+            "plannedSamples": 306,
+            "terminalReviewCompleted": true,
+            "record": "r24-performance-review.json",
+            "recordState": "TERMINAL_REVIEWED_PUBLISHED_SOURCE_BOUND",
+            "protocolChanged": false,
+            "budgetsChanged": false,
+            "limit": "R24 is FINAL_INCOMPLETE / NOT_CERTIFIED: 68 observed of 306 planned, no failed measured samples and 238 not attempted. The first selection warmup failed inspector visibility; two repeats did not run. Partial repeat 0 p95 values are retained without discards, not campaign certification or proof of actual paint exceeding a target. Native cleanup/source-store preservation is confirmed only for repeat 0. C05 remains NOT_VERIFIABLE and humans 0/5.",
+            "statusAtDraft": "IN_PROGRESS",
+            "runConclusion": "failure",
+            "attemptedSamples": 68,
+            "observedSamples": 68,
+            "failedSamples": 0,
+            "notAttemptedSamples": 238,
+            "formalSummary": {
+              "passed": 0,
+              "failed": 1,
+              "didNotRun": 2,
+              "flaky": 0
+            },
+            "completedSampleRepeats": 0,
+            "attemptedRepeatIndices": [
+              0
+            ],
+            "firstWarmupFailure": {
+              "stage": "first local-selection warmup, before any measured selection sample",
+              "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+              "assertion": "inspector.toBeInViewport({ratio:0.5})",
+              "expectedMinimumRatio": 0.5,
+              "observedInspectorRatio": 0.3390847146511078,
+              "selectedCardRatio": 0.9952256679534912,
+              "timeoutMs": 10000,
+              "cssCauseEstablishedByThisReceipt": false
+            },
+            "partialP95": {
+              "basis": "repeatEachIndex 0 only; nearest-rank rank 33 of 34; not an aggregate campaign certification",
+              "repeatEachIndex": 0,
+              "indexedFirstUsefulMap": {
+                "observed": 34,
+                "budgetP95ms": 2000,
+                "usefulBitmapReceiptP95ms": 6873.20000000007
+              },
+              "cachedScope": {
+                "observed": 34,
+                "budgetP95ms": 500,
+                "usefulBitmapReceiptP95ms": 741.3000000000466
+              },
+              "localSelection": {
+                "observed": 0,
+                "budgetP95ms": 100,
+                "usefulBitmapReceiptP95ms": null
+              },
+              "qualification": "NOT_CERTIFIED"
+            },
+            "nativeCleanupConfirmedRepeatIndices": [
+              0
+            ],
+            "cleanup": {
+              "originalStorePreserved": true,
+              "trackedSourcesPreserved": true,
+              "onlyGeneratedIndexRemoved": true
+            },
+            "sourceStoreHashesVerified": true,
+            "clockAndBitmapIntegrity": "68 VERIFIED; ZERO DIVERGENCES",
+            "bitmapUsefulness": "68 MAP OBSERVATIONS REVIEWED USEFUL THROUGH 3 EXACT SHA256 GROUPS; NO MEASURED SELECTION"
+          }
+        },
+        "scopeRule": "Keep each gate on its executed source or its explicitly proven unchanged scope. Native suite PASS, generated build, complete types, synthetic helper images and historical UI composition do not certify the normal native-browser benchmark.",
+        "frozenContract": {
+          "revision": "AT2-R1",
+          "source": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+          "files": 5,
+          "allExact": true
+        },
+        "acceptedBase": {
+          "source": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+          "files": 2,
+          "allExact": true
+        },
+        "residues": [
+          {
+            "id": "RES-01",
+            "name": "Tipos e integração do candidato",
+            "status": "CLOSED_TECHNICAL_R24_BY_SCOPED_COMPOSITION",
+            "evidence": [
+              "native-r23",
+              "producer-r23",
+              "boundary-r24",
+              "types-r22"
+            ],
+            "decision": "Current native delta passed at R23, its packages tree is exact in R24, all 24 promoted outputs match the producer, and current bundle gate passed. Consumer type inputs and public declarations remain exact R22.",
+            "remaining": "Technical source/binding qualification only; no runtime performance or campaign acceptance.",
+            "priorDisposition": "CLOSED_TECHNICAL_R22",
+            "priorDefinition": "baseline-r22#/residues/0"
+          },
+          {
+            "id": "RES-02",
+            "name": "Jornadas de navegador e aceite visual",
+            "status": "RETAINED_TECHNICAL_ACCEPTANCE_BY_SCOPED_COMPOSITION",
+            "evidence": [
+              "baseline-r22",
+              "genesis-r20-via-r22",
+              "helper-r22",
+              "native-r23",
+              "boundary-r24"
+            ],
+            "decision": "Retain previously reviewed browser/visual scope; entire app-shell, fixture, helper and consumer trees are unchanged from R22. Changed native/runtime read paths receive their own native and bundled gates.",
+            "remaining": "No fresh full R24 browser matrix or complete native-browser journey is claimed.",
+            "priorDisposition": "RETAINED_TECHNICAL_ACCEPTANCE_BY_SCOPED_COMPOSITION",
+            "priorDefinition": "baseline-r22#/residues/1"
+          },
+          {
+            "id": "RES-03",
+            "name": "Migração e caminho legado",
+            "status": "RETAINED_REPRESENTATIVE_MIGRATION_ACCEPTANCE_BY_COMPOSITION",
+            "evidence": [
+              "baseline-r22",
+              "genesis-r20-via-r22",
+              "native-r23",
+              "producer-r23",
+              "boundary-r24"
+            ],
+            "decision": "R23 changes read scheduling and a private cache discriminator; public canonical IDs, declarations and persisted formats remain unchanged. Prior representative legacy migration/Genesis route evidence retains its executed sources.",
+            "remaining": "Not a new all-stores migration, legacy-renderer run or live Mac carrier qualification.",
+            "priorDisposition": "RETAINED_REPRESENTATIVE_MIGRATION_ACCEPTANCE_BY_COMPOSITION",
+            "priorDefinition": "baseline-r22#/residues/2"
+          },
+          {
+            "id": "RES-04",
+            "name": "Acessibilidade e comportamento compartilhado",
+            "status": "RETAINED_TECHNICAL_ACCEPTANCE_IN_REVIEWED_SCOPE",
+            "evidence": [
+              "baseline-r22",
+              "genesis-r20-via-r22",
+              "types-r22"
+            ],
+            "decision": "Retain accepted focused keyboard/focus/Escape/names/contrast/reduced-motion/layout observations because App UI and CSS are exact.",
+            "remaining": "No fresh general accessibility audit or human findability acceptance is inferred.",
+            "priorDisposition": "RETAINED_TECHNICAL_ACCEPTANCE_IN_REVIEWED_SCOPE",
+            "priorDefinition": "baseline-r22#/residues/3"
+          },
+          {
+            "id": "RES-05",
+            "name": "Desempenho contratado",
+            "status": "PENDING_NORMAL_R24_FINAL_INCOMPLETE_NOT_CERTIFIED",
+            "evidence": [
+              "performance-r22-history",
+              "performance-r24-pending",
+              "helper-r22"
+            ],
+            "decision": "R22 failure remains terminal and historical. R24 now has a terminal FINAL_INCOMPLETE review:68 observations were preserved before the first selection warmup failed inspector visibility; two repeats did not run. Fixed sampling, budgets and method are unchanged.",
+            "remaining": "RES-05 remains pending: R24 did not complete the existing three-repeat/306-sample protocol. The 68 observed map bitmaps and clocks are reviewed, with repeat 0 native cleanup/source-store preservation confirmed. Local selection and two repeats are absent; partial over-target receipt bounds do not certify performance or establish actual paint failure.",
+            "priorDisposition": "PENDING_NORMAL_BENCHMARK",
+            "priorDefinition": "baseline-r22#/residues/4",
+            "previousLatest": {
+              "id": "RES-05",
+              "name": "Desempenho contratado",
+              "status": "PENDING_NORMAL_BENCHMARK",
+              "evidence": [
+                "performance-r22-pending",
+                "helper-r22"
+              ],
+              "decision": "The identified normal benchmark must finish and receive source/receipt/bitmap review under the unchanged protocol. R8 metrics remain historical; native correctness and helper PASS do not provide current p95.",
+              "remaining": "Three complete repeat receipts, fixed sampling and budgets, identities, actual PNG usefulness, native preparation/store/source preservation and cleanup, plus documented limitations. Incomplete or over-target upper bounds cannot certify the current profile."
+            }
+          },
+          {
+            "id": "RES-06",
+            "name": "Recibos e vínculo de aceite",
+            "status": "CLOSED_DOCUMENTATION_R24_SOURCE_BOUND_CONSOLIDATION",
+            "evidence": [
+              "baseline-r22",
+              "native-r23",
+              "producer-r23",
+              "boundary-r24",
+              "types-r22",
+              "helper-r22"
+            ],
+            "decision": "This evidence-only publication consolidates continuation, six work-package files, campaign, RESUME and terminal R24 receipts on their exact product and execution sources. The PR records the same incomplete performance outcome.",
+            "remaining": "None for consolidation of this R24 record. Subsequent product corrections require source-bound evidence updates; performance, C05, human acceptance and final destination integration retain their separate open dispositions.",
+            "priorDisposition": "PENDING_CURRENT_RECEIPT_CONSOLIDATION",
+            "priorDefinition": "baseline-r22#/residues/5",
+            "previousLatest": {
+              "id": "RES-06",
+              "name": "Recibos e vínculo de aceite",
+              "status": "PENDING_CURRENT_RECEIPT_CONSOLIDATION",
+              "evidence": [
+                "historical-r10",
+                "audit-r20",
+                "genesis-r20",
+                "native-r21",
+                "producer-r21",
+                "boundary-r22",
+                "types-r22",
+                "helper-r22",
+                "dev-own",
+                "guards-r22",
+                "performance-r22-pending"
+              ],
+              "decision": "This audit supplies the current minimal mapping. Parent can consolidate source-bound records, WPs, campaign status, inventory decisions and PR now, while retaining explicit performance/merge/external states.",
+              "remaining": "The active continuation record in R22 still identifies R12/915147ec. Publish current links without editing historical source claims or frozen AT2-R1/BASE. Append the terminal benchmark review when available."
+            }
+          },
+          {
+            "id": "RES-07",
+            "name": "Integração final",
+            "status": "INTEGRATED_CANDIDATE_HAS_EXECUTED_GATES_DESTINATION_MERGE_PENDING",
+            "evidence": [
+              "baseline-r22",
+              "guards-r24",
+              "native-r23",
+              "boundary-r24",
+              "types-r22",
+              "performance-r24-pending"
+            ],
+            "decision": "The identified dev commit remains an ancestor of R24, which descends through R21 integration and R22/R23. Current native/bundle/static gates compose with unchanged consumer qualifications.",
+            "remaining": "Normal R24 performance is terminal but FINAL_INCOMPLETE / NOT_CERTIFIED. Actual destination/PR-chain reconciliation remains pending; a candidate-source merge commit is not a recorded merge into dev, and no deploy is claimed.",
+            "priorDisposition": "INTEGRATED_CANDIDATE_HAS_EXECUTED_GATES_MERGE_PENDING",
+            "priorDefinition": "baseline-r22#/residues/6",
+            "previousLatest": {
+              "id": "RES-07",
+              "name": "Integração final",
+              "status": "INTEGRATED_CANDIDATE_HAS_EXECUTED_GATES_MERGE_PENDING",
+              "evidence": [
+                "dev-own",
+                "guards-r22",
+                "native-r21",
+                "boundary-r22",
+                "types-r22",
+                "helper-r22",
+                "performance-r22-pending"
+              ],
+              "decision": "R21 has both R20 and identified dev 03b2 parents; R22 descends from it. Independent delta review and current integrated guards/types are complete. Dev source-scoped qualifications are retained.",
+              "remaining": "Review the applicable current native benchmark; reconcile destination/PR1783/1784 state at merge time and record the actual merge after required gates. A source-branch merge commit is not proof of merging the candidate into dev; no deploy is inferred."
+            }
+          }
+        ],
+        "humanAndC05": {
+          "gate": "AT2-UX-FIND",
+          "recordedParticipants": 0,
+          "plannedParticipants": 5,
+          "tasksPerParticipant": 2,
+          "minimumSuccessesPerTask": 4,
+          "maximumSecondsInclusive": 240,
+          "automationSubstitution": false,
+          "kitAlreadyComplete": true,
+          "additionalExternalApprovalGate": false,
+          "C06TechnicalAdaptation": "ALREADY_APPROVED_NOT_REOPENED",
+          "originalObjectsUnchanged": true,
+          "templateOnlySemanticAddition": "corpus.sourceDiscovery",
+          "C05": {
+            "caseId": "C05",
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+            "purpose": "Encaminhar operações Atlas pelo cliente gerado e Location.",
+            "caseType": "candidato ao caso sem fato; confirmar sobre projeção enumerada",
+            "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+          },
+          "C05State": "NOT_VERIFIABLE",
+          "C05Reason": "R18 three repeats and R22 attempted repeat 0 find the C05 file present/indexed but the native project projection missing and not enumerated; factCount remains null. Genesis is a separate channel and cannot substitute for this requirement.",
+          "missingPreparation": [
+            "C05 zero facts on a readable enumerated projection, not an unavailable source",
+            "Actual evaluation candidate, canonical object IDs, ReadManifest, access and source/purpose bindings",
+            "Ownership stimulus and screen-to-implementation association from the actual evaluation candidate; live environment and task executability"
+          ],
+          "sessions": [],
+          "lastReviewedNativePreparation": "R22 repeat 0; r22-performance-review.json#/findability",
+          "currentR22TechnicalGatesDoNotCloseThis": true,
+          "previousLatest": {
+            "C05Reason": "All three R18 repeats found the file present/indexed but project projection missing/unreadable/not enumerated; factCount is null. Genesis documents are a separate channel and cannot substitute for an enumerated zero-fact project source.",
+            "lastReviewedNativePreparation": "R18; no new zero-fact project-projection observation is claimed by this audit"
+          },
+          "normalBenchmarkDoesNotCloseThis": true
+        },
+        "integration": {
+          "candidate": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "devBaseIntegrated": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+          "r21MergeParents": [
+            "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+            "03b2c8e3ee52d21ba9867ed759a3928492c494c7"
+          ],
+          "mergeIntoDestinationRecorded": false,
+          "deployRecorded": false,
+          "status": "DESTINATION_MERGE_PENDING",
+          "preflight": "r24-integration-preflight.json",
+          "preflightPublicationState": "PARENT_CONSOLIDATION_TARGET"
+        },
+        "currentCandidate": {
+          "round": "R24",
+          "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+          "sourcePublished": true,
+          "state": "PUBLISHED_SOURCE_WITH_SCOPED_GATES_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
+          "productChanges": [
+            "R23 builds the review dependency graph on first required blast, at most once per invocation.",
+            "R23 uses native SHA-256 only as the private fresh-byte cache discriminator; the public canonical digest is unchanged.",
+            "R24 promotes the exact 24-file R23 artifact; only generated surface.js differs from the prior committed output."
+          ],
+          "qualificationRule": "Each gate remains bound to its executed source or the exact unchanged scope documented by the R24 audit. The normal R24 terminal review is FINAL_INCOMPLETE / NOT_CERTIFIED with 68/306 observations, a first-selection-warmup visibility failure, and no measured selection. This documentary consolidation is published and does not grant campaign acceptance.",
+          "protocolChanged": false,
+          "budgetsChanged": false,
+          "campaignAcceptanceGranted": false
+        },
+        "historicalPerformance": {
+          "record": "r8-budgets-review.json",
+          "status": "HISTORICAL_DECLARED_137_SOURCE_PAINT_PROFILE_ONLY",
+          "limit": "R8 measurements and failures in other rounds retain their original sources, corpus and method. They do not provide a current R24 whole-checkout p95 or campaign acceptance."
+        },
+        "draftConsolidation": {
+          "status": "PUBLISHED_SOURCE_BOUND_RECORD",
+          "published": true,
+          "acceptedAsCurrentRecord": true,
+          "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "preparedAt": "2026-12-02T02:31:16.986752+00:00",
+          "owner": "/root",
+          "requiredNextStep": "Qualify the minimal correction for the observed R24 inspector visibility failure and investigate the remaining loading cost, preserving the fixed performance protocol and historical evidence.",
+          "limit": "This published documentary consolidation preserves each technical receipt and its scope. It does not grant campaign acceptance, certify incomplete performance or record merge/deployment."
+        }
+      }
+    }
+  ],
+  "globalAcceptance": "NOT_GRANTED"
 }
