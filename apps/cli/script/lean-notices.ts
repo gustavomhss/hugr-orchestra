@@ -3,14 +3,14 @@ import { createHash } from "node:crypto"
 
 export const leanPin = {
   name: "hugr-lean",
-  version: "0.4.0",
+  version: "0.4.1",
   repository: "https://github.com/gustavomhss/HuGR-Lean",
-  commit: "0660c2b5dc9249816330603160aadfaeb33e5fc7",
-  tree: "af1e9f1bd9781588fde339737e6c006886c64a4f",
-  artifact: "hugr-lean-0.4.0-0660c2b5dc92.tgz",
-  producer: "https://github.com/gustavomhss/HuGR-Lean/actions/runs/38402476737",
-  sha256: "5ff983c58aa056d82059d5edd5b428478dda50a7683a201b7d844949aa1712a3",
-  integrity: "sha512-mN7VGI6MBXiswd5ye0zJZML5loxhdrL3/HJbzvvXT8Cv6kMTyYsR7YorNYk6REdwEE4E4BfiwnuzZljOCDlkew==",
+  commit: "7d889730bed555e94a7189eb2a2d0de39bcc1e95",
+  tree: "6f15d9eb142c90ed45921234d55925c8520e1e2a",
+  artifact: "hugr-lean-0.4.1-7d889730bed5.tgz",
+  producer: "https://github.com/gustavomhss/HuGR-Lean/actions/runs/46981660812",
+  sha256: "c950d03e77a8619061abf5285935c34fc70b22198066db51140b0a54fb174f1a",
+  integrity: "sha512-NHgyhcTjaoYUlcXIFS7V9GMmJmDOk+CTpJpsraFGKDQv8smHTS9MkH7XgtSrXHSEK25JKXPP8VPEGhIFLmUa7Q==",
   modifications: "npm registry tarball bytes unchanged; immutable filename. All shipped license/provenance materials copied byte-for-byte.",
 }
 export const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
