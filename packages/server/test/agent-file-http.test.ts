@@ -3,10 +3,12 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { NodeHttpServer, NodeServices } from "@effect/platform-node"
 import { AgentV2 } from "@orchestra/core/agent"
+import { ConfigTrust } from "@orchestra/core/config/trust"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { FSUtil } from "@orchestra/core/fs-util"
+import { Global } from "@orchestra/core/global"
 import { Location } from "@orchestra/core/location"
 import { LocationServiceMap } from "@orchestra/core/location-service-map"
 import { AppProcess } from "@orchestra/core/process"
@@ -29,17 +31,29 @@ import { authorizationLayer } from "../src/middleware/authorization"
 import { schemaErrorLayer } from "../src/middleware/schema-error"
 
 // Real agent handler, registry, config plugin and filesystem. No model execution is needed for configuration.
-const services = AppNodeBuilder.build(
-  LayerNode.group([
-    Database.node,
-    LocationServiceMap.node,
-    AppProcess.node,
-    FSUtil.node,
-    ProjectV2.node,
-    SessionV2.node,
-    SessionExecution.node,
-  ]),
-  [[SessionExecution.node, SessionExecution.noopLayer]],
+const services = Layer.unwrap(
+  Effect.gen(function* () {
+    const config = yield* Effect.acquireRelease(
+      Effect.promise(() => tmpdir()),
+      (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
+    )
+    return AppNodeBuilder.build(
+      LayerNode.group([
+        Database.node,
+        LocationServiceMap.node,
+        AppProcess.node,
+        FSUtil.node,
+        Global.node,
+        ProjectV2.node,
+        SessionV2.node,
+        SessionExecution.node,
+      ]),
+      [
+        [Global.node, Global.layerWith({ config: config.path })],
+        [SessionExecution.node, SessionExecution.noopLayer],
+      ],
+    )
+  }),
 )
 const routes = HttpApiBuilder.layer(
   HttpApi.make("server")
@@ -74,8 +88,13 @@ it.live("native lifecycle edits are rejected before disk changes while supported
       (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
     )
     const directory = yield* Effect.promise(() => fs.realpath(tmp.path))
+    // Configurable mode/removal edits require project trust, just as they do in the app.
+    yield* ConfigTrust.approve(directory)
     const locations = yield* LocationServiceMap.Service
-    const context = yield* locations.contextEffect(Location.Ref.make({ directory: AbsolutePath.make(directory) }))
+    // Match the middleware's exact cache key; an omitted workspaceID acquires a different registry.
+    const context = yield* locations.contextEffect(
+      Location.Ref.make({ directory: AbsolutePath.make(directory), workspaceID: undefined }),
+    )
     const agents = Context.get(context, AgentV2.Service)
     // An arbitrary future native ID proves this is server ownership metadata, not an allowlist in the handler.
     yield* agents.transform((draft) =>
@@ -84,6 +103,14 @@ it.live("native lifecycle edits are rejected before disk changes while supported
         agent.mode = "subagent"
       }),
     )
+    const listed = yield* HttpClientRequest.get("/api/agent").pipe(
+      HttpClientRequest.setUrlParam("location[directory]", directory),
+      HttpClient.execute,
+    )
+    expect(listed.status).toBe(200)
+    expect(yield* listed.json).toMatchObject({
+      data: expect.arrayContaining([expect.objectContaining({ id: "future-seat", native: true, mode: "subagent" })]),
+    })
     const accepted = yield* write(directory, "future-seat", { description: "Project-specific remit" })
     expect(accepted.status).toBe(200)
     const filepath = path.join(directory, ".orchestra", "agent", "future-seat.md")

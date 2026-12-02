@@ -12,6 +12,18 @@ export function MaestroRecordBrowser<T extends { key: string }>(props: {
   const id = createUniqueId()
   const [state, setState] = createStore({ key: "" })
   const byKey = createMemo(() => new Map(props.records.map((record) => [record.key, record])))
+  let list: HTMLElement | undefined
+  const keys = createMemo(() => {
+    const keys = props.records.map((record) => record.key)
+    const focused = list && document.activeElement
+    // Capture before the keyed DOM moves; moving an existing row can blur its focused button.
+    if (focused && focused instanceof HTMLElement && list?.contains(focused))
+      queueMicrotask(() => {
+        if (document.activeElement === document.body && focused.isConnected && list?.contains(focused))
+          focused.focus({ preventScroll: true })
+      })
+    return keys
+  })
   // Pin the initial item as well as explicit selections; new work must not replace a reader in use.
   createEffect(() => {
     if (byKey().has(state.key)) return
@@ -25,10 +37,10 @@ export function MaestroRecordBrowser<T extends { key: string }>(props: {
   }
   return (
     <div class="maestro-record-browser">
-      <nav class="maestro-record-list" aria-label={props.label}>
+      <nav class="maestro-record-list" aria-label={props.label} ref={list}>
         <h3>{props.label}</h3>
         <ul>
-          <For each={props.records.map((record) => record.key)}>
+          <For each={keys()}>
             {(key) => {
               const record = () => byKey().get(key)!
               return (

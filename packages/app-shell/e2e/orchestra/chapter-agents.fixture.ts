@@ -212,6 +212,11 @@ export async function saveChanges(page: Page) {
 
 export async function openAgents(page: Page, ready = true) {
   await page.goto("/", { waitUntil: "domcontentloaded" })
+  // The shell starts with navigation hidden below 1024px. Open the real responsive entry before choosing a chapter.
+  const width = await page.evaluate(() => innerWidth)
+  if (width < 768) await page.getByRole("button", { name: "Navigation", exact: true }).click()
+  if (width >= 768 && width < 1024)
+    await page.locator('[data-slot="titlebar-v2"]').getByRole("button", { name: "Expand sidebar", exact: true }).click()
   await page
     .locator('[data-component="orchestra-sidebar"]')
     .getByRole("button", { name: "Agents", exact: true })

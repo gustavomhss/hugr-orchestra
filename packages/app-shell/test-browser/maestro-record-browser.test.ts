@@ -58,7 +58,7 @@ const review = { key: "server\0session\0agent\0review", title: "Review the chang
 const plan = { key: "server\0session\0agent\0plan", title: "Prepare the plan" }
 const latest = { key: "server\0session\0agent\0new", title: "New task" }
 
-test("new and reordered work keeps the initial reader, row focus and open provenance", () => {
+test("new and reordered work keeps the initial reader, row focus and open provenance", async () => {
   const view = fixture([review, plan])
   try {
     const reader = view.host.querySelector("article")
@@ -68,6 +68,7 @@ test("new and reordered work keeps the initial reader, row focus and open proven
     details.open = true
     button.focus()
     view.rows([latest, plan, { ...review, title: "Review completed" }])
+    await Promise.resolve()
     expect(view.host.querySelector("article")).toBe(reader)
     expect(view.host.querySelector("h2")?.textContent).toBe("Review completed")
     expect(details.open).toBe(true)
@@ -76,6 +77,24 @@ test("new and reordered work keeps the initial reader, row focus and open proven
     expect(view.host.querySelectorAll('nav [aria-pressed="true"]')).toHaveLength(1)
   } finally {
     view.dispose()
+  }
+})
+
+test("reordering work never takes focus from another control", async () => {
+  const view = fixture([review, plan])
+  const input = document.body.appendChild(document.createElement("input"))
+  try {
+    view.button(review.title).focus()
+    view.rows([plan, review])
+    input.focus()
+    await Promise.resolve()
+    expect(document.activeElement).toBe(input)
+    view.rows([latest, review, plan])
+    await Promise.resolve()
+    expect(document.activeElement).toBe(input)
+  } finally {
+    view.dispose()
+    input.remove()
   }
 })
 
