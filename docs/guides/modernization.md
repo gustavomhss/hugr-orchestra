@@ -34,6 +34,11 @@ defines every field, test identifier and bound. In particular:
 - Artifact paths are confined, bounded and checked for symlinks and changes during reads. Unsafe
   or unsupported access is refused. The tool never executes a producer command.
 
+Acquisition requires the native reader's safe no-follow file opens. Windows currently reports
+`manifest-nofollow-unavailable` for an existing manifest, so this assessment must run on a supported
+host with the same pinned commits and retained evidence. Linux acquisition is qualified by this
+integration; Windows qualification checks the explicit refusal. Other capabilities remain separate.
+
 Keep manifest/report artifacts outside the target source commit: a manifest embedding its own
 commit SHA cannot belong to that same commit. Dirty source is not the target being assessed.
 If source changes, commit it and regenerate the evidence for that target before claiming completion.

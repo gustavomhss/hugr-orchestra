@@ -5,6 +5,9 @@ The path and every path inside the JSON are relative to the current Git worktree
 regular files; absolute paths, drive/stream paths, backslashes, `.git`, empty segments, `.` and `..`
 are rejected. Symlinks and changed-during-read files are refused. Unsupported safe no-follow reads
 return an explicit gap; the tool does not substitute weaker access.
+Windows currently returns `manifest-nofollow-unavailable` for an existing manifest. Acquire and
+assess the same pinned source/evidence packet on a supported host; the integration qualifies Linux
+acquisition and the explicit Windows refusal.
 
 The strict root object has exactly these fields:
 

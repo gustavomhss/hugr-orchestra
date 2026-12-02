@@ -53,6 +53,8 @@ hashes cannot be reported as success.
 
 Acceptance: the report distinguishes `consistent`, `incomplete`, and `contradictory`; it declares execution provenance
 unverified where the input supplies only files. Existing behavioral-evaluation permission policy remains unchanged.
+The native safe-file reader currently refuses capture on Windows. Qualification covers Linux acquisition and the
+explicit Windows refusal; this campaign does not replace its no-follow policy with weaker filesystem reads.
 An actual source-system pilot requires its source, baseline environment, data, and authorized execution; fixture tests
 of the assessor do not qualify that pilot.
 
