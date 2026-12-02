@@ -4,9 +4,7 @@ import { basename, join } from "node:path"
 import { expect, test, type Locator, type Response } from "@playwright/test"
 import { Schema } from "effect"
 import { AtlasSnapshotResult } from "@orchestra/schema/atlas-screen"
-import type { ServerConnection } from "../../src/context/server"
 import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
-import { ScopedKey, ServerScope } from "../../src/utils/server-scope"
 import { prepareAtlasPage, startAtlasNative } from "../performance/atlas/atlas-native.fixture"
 
 const REGISTRY = "packages/app-shell/src/orchestra/chapter-route.tsx"
@@ -89,11 +87,12 @@ test("Atlas 2 follows the native Ownership implementation from its screen @produ
     const binding = native.ready
     receipt.native = { ready: binding, receipt: "atlas-native-receipt.json", cleanup: "PENDING" }
     await prepareAtlasPage(page, binding)
-    // The shared fixture seeds the canonical-local layout. The ordinary production bundle can instead
-    // treat this ephemeral origin as a separate server; LayoutProvider then reads Persist.serverGlobal.
-    // Seed that additional key with the same real checkout selection, using the production scope contract.
-    const layoutScope = ServerScope.fromServerKey(binding.origin as ServerConnection.Key)
-    const layoutStorageKey = `orchestra.global.dat:${ScopedKey.from(layoutScope, "layout")}`
+    // Persist.serverGlobal uses origin + NUL + "layout" for this separate native HTTP server.
+    // Seed that key alongside the fixture's canonical-local key without importing app context into E2E.
+    const nativeOrigin = new URL(binding.origin)
+    expect(nativeOrigin.protocol).toBe("http:")
+    expect(nativeOrigin.origin).toBe(binding.origin)
+    const layoutStorageKey = `orchestra.global.dat:${binding.origin}\u0000layout`
     await page.addInitScript(({ key, directory, origin }) => {
       localStorage.setItem(key, JSON.stringify({ home: { selection: { server: origin, directory } } }))
     }, { key: layoutStorageKey, directory: binding.directory, origin: binding.origin })
