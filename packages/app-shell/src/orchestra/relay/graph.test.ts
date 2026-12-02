@@ -93,7 +93,10 @@ describe("documents and flows", () => {
 
   test("a step named __proto__ keeps its connection when the document is written", () => {
     const flow = workflow()
-    const named = { ...flow, nodes: flow.nodes.map((item) => (item.id === "a" ? { ...item, name: "__proto__" } : item)) }
+    const named = {
+      ...flow,
+      nodes: flow.nodes.map((item) => (item.id === "a" ? { ...item, name: "__proto__" } : item)),
+    }
     const fields = documentFields(named)
     expect(Object.keys(fields.connections)).toEqual(["START", "__proto__", "G"])
     expect(fields.connections.START.main[0][0].node).toBe("__proto__")
@@ -437,7 +440,10 @@ describe("step configuration", () => {
   })
 
   test("new check IDs are <node>_check_<n> with n free anywhere in the workflow", () => {
-    const flow = linear({ a: `[{"id":"a_check_1","cmd":"true"},{"id":"a_check_3","cmd":"true"}]`, c: check("b_check_1") })
+    const flow = linear({
+      a: `[{"id":"a_check_1","cmd":"true"},{"id":"a_check_3","cmd":"true"}]`,
+      c: check("b_check_1"),
+    })
     expect(checkID(flow, "a")).toBe("a_check_2")
     expect(checkID(flow, "b")).toBe("b_check_2")
     expect(checkID(flow, "d")).toBe("d_check_1")
@@ -545,7 +551,7 @@ describe("edits", () => {
     expect([at("start")?.x, at("start")?.y]).toEqual([96, 132])
     expect([at("a")?.x, at("g")?.x, at("a")?.y]).toEqual([240, 376, 132])
     // The unphased step after the phase starts the second column of the first row.
-    expect([at("b")?.x, at("b")?.y]).toEqual([200 + 272 + 96 + 40, 132])
+    expect([at("b")?.x, at("b")?.y]).toEqual([200 + 272 + 32 + 40, 132])
   })
 
   test("steps outside the sequence go to a row of their own below the tidied ones", () => {

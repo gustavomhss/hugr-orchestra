@@ -19,6 +19,7 @@ import {
   portY,
   type Rect,
   snapCanvas,
+  stubLine,
   toCanvas,
   toDocument,
   toWorld,
@@ -637,6 +638,7 @@ export function Canvas(props: {
             <div
               class="wf-stub"
               style={{
+                "--wf-stub-line": `${stubLine(outs(stub().item.node).length)}px`,
                 left: `${stub().item.x + NODE + 6}px`,
                 top: `${portY(stub().item, stub().port, outs(stub().item.node).length) - 14}px`,
               }}

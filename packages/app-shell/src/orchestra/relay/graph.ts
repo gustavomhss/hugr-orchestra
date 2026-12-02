@@ -174,7 +174,15 @@ export function listedSteps(flow: Flow) {
 // The Provide context nodes right before step `id`, in order: what the agent receives with it.
 export function contextOf(flow: Flow, id: string) {
   const order = chain(flow)
-  const before = order.slice(0, Math.max(0, order.findIndex((node) => node.id === id))).reverse()
+  const before = order
+    .slice(
+      0,
+      Math.max(
+        0,
+        order.findIndex((node) => node.id === id),
+      ),
+    )
+    .reverse()
   const stop = before.findIndex((node) => node.type !== INJECT)
   return before.slice(0, stop < 0 ? before.length : stop).reverse()
 }
@@ -260,7 +268,9 @@ function workflowIssues(flow: Flow, skills: string[] | undefined): Issue[] {
   const contexts = flow.nodes
     .filter(
       (node) =>
-        node.type === INJECT && !String(node.parameters.text ?? "").trim() && !String(node.parameters.file ?? "").trim(),
+        node.type === INJECT &&
+        !String(node.parameters.text ?? "").trim() &&
+        !String(node.parameters.file ?? "").trim(),
     )
     .map((node): Issue => ({ code: "inject-empty", node: node.id }))
   // Context goes to the step after it; with none, the run hands it to nothing.
@@ -349,8 +359,9 @@ export function emptiedPhases(before: Flow, after: Flow) {
 export function checkID(flow: Flow, nodeID: string, name = "check") {
   const taken = new Set(flow.nodes.flatMap((node) => readChecklist(node).controls.map((control) => control.id)))
   return (
-    Array.from({ length: taken.size + 1 }, (_, index) => `${nodeID}_${name}_${index + 1}`).find((id) => !taken.has(id)) ??
-    `${nodeID}_${name}_${taken.size + 1}`
+    Array.from({ length: taken.size + 1 }, (_, index) => `${nodeID}_${name}_${index + 1}`).find(
+      (id) => !taken.has(id),
+    ) ?? `${nodeID}_${name}_${taken.size + 1}`
   )
 }
 
@@ -675,7 +686,7 @@ export function layoutWorkflow(flow: Flow): Flow {
   )
   const positions = new Map<string, [number, number]>()
   segments.forEach((segment, index) => {
-    const left = index % 2 === 0 ? 200 : 200 + column + 96
+    const left = index % 2 === 0 ? 200 : 200 + column + 32
     const top = 60 + Math.floor(index / 2) * 240
     segment.ids.forEach((id, member) => positions.set(id, [left + 40 + member * 136, top + 72]))
   })

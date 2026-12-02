@@ -250,6 +250,7 @@ const CALLS = ["read", "edit", "write", "command", "tool"] as const
 // Walks this draft with a sample call. Nothing is blocked, installed or executed.
 type HookTestResult = { path: string[]; result: string; label: string }
 type HookTestStep = { id: string; branch: "yes" | "no" | "pass" | undefined }
+type HookTestMessage = { node: string; name: string; text: string }
 
 export function TestDialog(props: {
   flow: Flow
@@ -270,7 +271,7 @@ export function TestDialog(props: {
     path: SAMPLE.path,
     command: SAMPLE.command,
     invalid: false,
-    result: undefined as (HookTestResult & { steps: HookTestStep[] }) | undefined,
+    result: undefined as (HookTestResult & { steps: HookTestStep[]; messages: HookTestMessage[] }) | undefined,
   })
   const invalidate = () => {
     setSample({ invalid: false, result: undefined })
@@ -319,6 +320,10 @@ export function TestDialog(props: {
       invalid: false,
       result: {
         ...result,
+        messages: walked.actions.flatMap((node) => {
+          const text = String(node.parameters.message ?? "")
+          return text.trim() ? [{ node: node.id, name: node.name, text }] : []
+        }),
         steps: walked.path.map((id): HookTestStep => {
           const node = nodeOf(props.flow, id)
           return {
@@ -454,6 +459,14 @@ export function TestDialog(props: {
                     )}
                   </For>
                 </ol>
+                <For each={result().messages}>
+                  {(message) => (
+                    <div class="hk-test-message" data-slot="hook-test-message" data-node={message.node}>
+                      <h3>{message.name}</h3>
+                      <p>{message.text}</p>
+                    </div>
+                  )}
+                </For>
               </section>
             )}
           </Show>

@@ -20,6 +20,7 @@ import {
   rounded,
   snap,
   snapCanvas,
+  stubLine,
   toCanvas,
   toDocument,
   toWorld,
@@ -148,14 +149,23 @@ describe("view", () => {
     expect(tight.x + 4100 * tight.k).toBeLessThanOrEqual(1000)
   })
 
-  test("a six-node template opens as a complete overview on desktop", () => {
+  test("a wide six-node document opens at a readable scale instead of forcing an overview", () => {
     const nodes = [16, 240, 464, 688, 912, 1136].map((x) => toCanvas({ x, y: 240 }))
     const content = bounds(nodes)
     const viewport = { w: 1100, h: 750 }
     const inset = viewInset(false, false)
     const view = initialView(content, nodes[0], viewport, inset)
+    expect(view.k).toBe(0.85)
+    expect(view.k).toBeGreaterThan(fitView(content, viewport, inset).k)
+  })
+
+  test("a compact document keeps the complete overview when it fits at a readable scale", () => {
+    const content = { x: 0, y: 0, w: 1000, h: 280 }
+    const viewport = { w: 1000, h: 750 }
+    const inset = viewInset(false, false)
+    const view = initialView(content, { x: 64, y: 96 }, viewport, inset)
     expect(view).toEqual(fitView(content, viewport, inset))
-    expect(view.k).toBeGreaterThan(0.6)
+    expect(view.k).toBeGreaterThanOrEqual(0.85)
   })
 
   test("an extensive graph opens at its entry without shrinking every tile to overview size", () => {
@@ -168,6 +178,10 @@ describe("view", () => {
     expect(view.k).toBeGreaterThan(fitView(content, viewport, inset).k)
     expect(view.x + entry.x * view.k).toBeGreaterThanOrEqual(inset.left)
     expect(view.y + (entry.y + NODE) * view.k).toBeLessThanOrEqual(viewport.h - inset.bottom)
+    // The entry and its external label share the vertical centre of the unobscured area.
+    expect(view.y + (entry.y + (NODE + 88) / 2) * view.k).toBeCloseTo(
+      inset.top + (viewport.h - inset.top - inset.bottom) / 2,
+    )
   })
 
   test("the entry remains fully visible when the viewport is too short for the normal initial scale", () => {
@@ -197,7 +211,7 @@ describe("view", () => {
 
   test("content bounds cover labels below and headers above", () => {
     expect(bounds([])).toEqual({ x: 0, y: 0, w: 400, h: 300 })
-    expect(bounds([{ x: 100, y: 100 }])).toEqual({ x: 36, y: 4, w: 64 + NODE + 64, h: 96 + NODE + 88 })
+    expect(bounds([{ x: 100, y: 100 }])).toEqual({ x: 36, y: 4, w: 64 + NODE + 88, h: 96 + NODE + 88 })
   })
 
   test("Fit includes phase boxes, external labels and the final add-step stub", () => {
@@ -209,7 +223,11 @@ describe("view", () => {
     const group = groupRect(nodes)!
     expect(contains(content, group)).toBe(true)
     expect(contains(content, { x: group.x + group.w, y: group.y + group.h })).toBe(true)
-    expect(contains(content, { x: nodes[1].x + NODE + 54, y: nodes[1].y + NODE / 2 })).toBe(true)
+    for (const outputs of [1, 2]) {
+      expect(
+        contains(content, { x: nodes[1].x + NODE + 6 + stubLine(outputs) + 28, y: portY(nodes[1], 0, outputs) }),
+      ).toBe(true)
+    }
     expect(contains(content, { x: nodes[1].x + NODE / 2 + LABEL_WIDTH / 2, y: nodes[1].y + 169 })).toBe(true)
   })
 

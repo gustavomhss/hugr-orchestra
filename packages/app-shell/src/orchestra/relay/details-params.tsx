@@ -35,6 +35,9 @@ import { Ic, useRelayCopy } from "./ui"
 
 export function Params(props: Props) {
   const copy = useRelayCopy()
+  const instructions = createUniqueId()
+  const emptyInstructions = () =>
+    props.node.type === "relay.execute" && !String(props.node.parameters.instructions ?? "").trim()
   const update = (parameters: Record<string, unknown>) =>
     props.onChange(updateNode(props.flow, props.node.id, { parameters: { ...props.node.parameters, ...parameters } }))
   const checklist = () => readChecklist(props.node)
@@ -189,17 +192,17 @@ export function Params(props: Props) {
         </Show>
         <Show when={props.node.type !== "relay.gate"}>
           <label class="mx-field">
-            <span>{copy.t("orchestra.workflows.details.instructions")}</span>
+            <span id={`${instructions}-label`}>{copy.t("orchestra.workflows.details.instructions")}</span>
             <textarea
               class="wf-instructions"
+              aria-labelledby={`${instructions}-label`}
+              aria-describedby={emptyInstructions() ? `${instructions}-hint` : undefined}
               placeholder={copy.t("orchestra.workflows.details.instructionsHint")}
               value={String(props.node.parameters.instructions ?? "")}
               onInput={(event) => update({ instructions: event.currentTarget.value })}
             />
-            <Show
-              when={props.node.type === "relay.execute" && !String(props.node.parameters.instructions ?? "").trim()}
-            >
-              <span class="mx-hint" role="status">
+            <Show when={emptyInstructions()}>
+              <span id={`${instructions}-hint`} class="mx-hint" role="status">
                 {copy.t("orchestra.workflows.details.instructionsEmpty")}
               </span>
             </Show>

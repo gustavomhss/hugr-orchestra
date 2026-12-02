@@ -3,6 +3,7 @@ import type { FlowEdge } from "./graph"
 import { Ic } from "./ui"
 
 export const edgeKey = (edge: FlowEdge) => `${edge.from}>${edge.to}:${edge.port}`
+const MARKER_TONES = ["normal", "blue", "good"]
 
 export type Wire = {
   edge: FlowEdge
@@ -28,21 +29,30 @@ export function Wires(props: {
   onPress: (edge: FlowEdge) => void
   onHover: (edge: FlowEdge | undefined) => void
 }) {
+  const tone = (wire: Wire) => {
+    if (edgeKey(wire.edge) === props.selected) return "blue"
+    if (wire.ok) return "good"
+    return wire.on ? "blue" : "normal"
+  }
   return (
     <svg class="wf-wires" width="1" height="1" aria-hidden="true">
       <defs>
-        <marker
-          id={props.marker}
-          viewBox="0 0 8 8"
-          refX="7.2"
-          refY="4"
-          markerWidth="8"
-          markerHeight="8"
-          markerUnits="userSpaceOnUse"
-          orient="auto"
-        >
-          <path d="M0 0.8 7.4 4 0 7.2z" class="wf-arrow" />
-        </marker>
+        <Index each={MARKER_TONES}>
+          {(color) => (
+            <marker
+              id={`${props.marker}-${color()}`}
+              viewBox="0 0 8 8"
+              refX="7.2"
+              refY="4"
+              markerWidth="8"
+              markerHeight="8"
+              markerUnits="userSpaceOnUse"
+              orient="auto"
+            >
+              <path d="M0 0.8 7.4 4 0 7.2z" class={`wf-arrow ${color()}`} />
+            </marker>
+          )}
+        </Index>
       </defs>
       <Index each={props.wires}>
         {(wire) => (
@@ -56,11 +66,12 @@ export function Wires(props: {
                 sel: edgeKey(wire().edge) === props.selected,
               }}
               d={wire().d}
-              marker-end={`url(#${props.marker})`}
+              marker-end={`url(#${props.marker}-${tone(wire())})`}
             />
             <Show when={wire().back}>
               <path
-                class="wf-arrow"
+                class={`wf-arrow ${tone(wire())}`}
+                classList={{ dim: wire().dim }}
                 d={`M${wire().mx + 4} ${wire().my - 4} L${wire().mx - 3} ${wire().my} L${wire().mx + 4} ${wire().my + 4}z`}
               />
             </Show>

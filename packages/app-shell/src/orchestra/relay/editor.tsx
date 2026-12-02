@@ -392,24 +392,11 @@ function Frame(props: EditorProps & { id: string; initial: RelayDocument }) {
     })
   let api: CanvasApi | undefined
   let canvasKeys: ((event: KeyboardEvent) => void) | undefined
-  // Notices sit above the canvas. The canvas fits itself once, when it is first measured; a notice that comes or goes
-  // resizes it afterwards, so it is fitted again once the browser has laid the new size out.
+  // Loading and error notices can change the canvas height. Its ResizeObserver tracks the size without resetting
+  // the readable opening view or a zoom/pan the user has already chosen.
   const noticed = () =>
     !!exporting.error() ||
     (kind === "hook" && (!props.source.installs.isSuccess || (!!installed() && !decisions.isSuccess)))
-  let frame: number | undefined
-  createEffect(
-    on(
-      noticed,
-      () => {
-        if (props.route.tab !== "editor") return
-        if (frame !== undefined) cancelAnimationFrame(frame)
-        frame = requestAnimationFrame(() => (frame = requestAnimationFrame(() => api?.fit())))
-      },
-      { defer: true },
-    ),
-  )
-  onCleanup(() => frame !== undefined && cancelAnimationFrame(frame))
   const menu = (): MenuItem[] => [
     {
       label: copy.t("orchestra.workflows.menu.fit"),

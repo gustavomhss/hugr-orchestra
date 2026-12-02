@@ -3459,6 +3459,12 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 [data-orchestra-palette="github"] .wf-arrow {
   fill: var(--cv-wire);
 }
+[data-orchestra-palette="github"] .wf-arrow.blue {
+  fill: var(--mx-blue);
+}
+[data-orchestra-palette="github"] .wf-arrow.good {
+  fill: var(--mx-good);
+}
 [data-orchestra-palette="github"] .wf-wire-temp {
   fill: none;
   stroke: var(--mx-blue);
@@ -3880,6 +3886,13 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 }
 [data-orchestra-palette="github"] .hk-test-path .wf-ic {
   color: var(--mx-dim);
+}
+[data-orchestra-palette="github"] .hk-test-message {
+  border: 1px solid var(--mx-line);
+  background: var(--mx-soft);
+}
+[data-orchestra-palette="github"] .hk-test-message p {
+  color: var(--mx-strong);
 }
 /* components/settings-v2/view/settings-view.css */
 html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-layout] .orchestra-settings {

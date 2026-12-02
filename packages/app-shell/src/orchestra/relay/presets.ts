@@ -1,5 +1,11 @@
-import { documentProfile, type RelayDocument, type RelayDocumentFields, type RelayNodeType } from "./client"
-import { CONDITION, documentFields, type Flow, START, TRIGGER } from "./graph"
+import {
+  documentKind,
+  documentProfile,
+  type RelayDocument,
+  type RelayDocumentFields,
+  type RelayNodeType,
+} from "./client"
+import { CONDITION, documentFields, type Flow, flowFromDocument, layoutWorkflow, START, TRIGGER } from "./graph"
 
 // Starting points for new documents. Workflow templates are the shipped Relay profiles the server seeded into the
 // profile; "blank" is a start node only. Hook presets are small graphs built from the node types this server lists,
@@ -60,12 +66,25 @@ export function freeName(taken: Iterable<string>, name: string, next: (n: number
 // A copy keeps the source's Relay metadata: the retained sprint fields, and the profile mark that run admission
 // reads, so a copy of a profile that cannot run yet cannot run either. A copy of a profile that can run is the
 // user's own workflow, so it drops the mark and never lists as a template. It also drops the profile's sample
-// content (see `withoutSample`); a copy of the user's own workflow keeps everything.
+// content (see `withoutSample`) and starts with a compact layout; a copy of the user's own workflow keeps everything.
 export function copyDocument(source: RelayDocument, name: string): RelayDocumentFields {
+  const profile = documentProfile(source)
+  const positions =
+    profile !== undefined && documentKind(source) === "workflow"
+      ? new Map(
+          layoutWorkflow(flowFromDocument(source, "workflow")).nodes.map((node) => [
+            node.id,
+            [node.x, node.y] as const,
+          ]),
+        )
+      : undefined
   return {
     name,
     description: source.description,
-    nodes: documentProfile(source) === undefined ? source.nodes : source.nodes.map(withoutSample),
+    nodes:
+      profile === undefined
+        ? source.nodes
+        : source.nodes.map((node) => ({ ...withoutSample(node), position: positions?.get(node.id) ?? node.position })),
     connections: source.connections,
     nodeGroups: source.nodeGroups,
     tags: [],
@@ -204,16 +223,16 @@ const PRESETS: Preset[] = [
         id: "delete",
         text: "preset.deleteMatches",
         type: CONDITION,
-        x: 320,
-        y: 360,
+        x: 520,
+        y: 280,
         parameters: { field: "command", pattern: "rm -rf *" },
       },
       {
         id: "ask",
         text: "type.approve",
         type: "relay.hookApprove",
-        x: 540,
-        y: 100,
+        x: 720,
+        y: 200,
         parameters: {},
         message: "preset.askMessage",
       },

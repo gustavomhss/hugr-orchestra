@@ -501,6 +501,16 @@ export async function setupRelay(
     sessions: [],
     pageMessages: () => ({ items: [] }),
   })
+  // The editor's V2 skill list is a location-scoped array, including when the project has no skills.
+  await page.route(/\/api\/skill(?:\?|$)/, (route) => {
+    if (route.request().method() !== "GET") return route.fallback()
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: { "access-control-allow-origin": "*" },
+      body: JSON.stringify({ location: { directory, project: { id: "orchestra", directory } }, data: [] }),
+    })
+  })
   await mockRelay(page, state)
   return state
 }

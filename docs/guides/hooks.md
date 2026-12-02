@@ -34,7 +34,7 @@ To create a hook directly in the editor:
 1. Open **Hooks** and choose **New hook**.
 2. Pick **Protect generated files**. It refuses edits, overwrites and shell commands under `src/generated/**` and tells the agent how to regenerate.
 3. In **Canvas**, open the path condition and change it to a folder you want to protect. Open **Block** and edit the message the agent will read.
-4. Choose **Test**. Enter a sample call to see the simulated result and the path through the conditions. Editing the sample or graph clears that result. This test does not run commands, request approval or record live activity.
+4. Choose **Test**. Enter a sample call to see the simulated result, the path through the conditions and the configured messages of the actions reached. Editing the sample or graph clears that result. This test does not run commands, request approval or record live activity.
 5. Choose **Publish and install**.
 6. Ask an agent to edit a file in that folder. The attempt is refused, and **Activity** shows a row for it.
 
@@ -47,6 +47,8 @@ The editor first opens in **Canvas**, showing the real event, conditions, action
 - **Then**: the actions, in order. Block and Require repair end the rule, so they always come last.
 
 Both views edit the same graph. A hook with other branches does not read as one rule; the list then says so and sends you to the canvas. Hooks remember their view independently from Workflows. **Editor** and **Activity** remain separate: publishing creates a version, while the installation switch determines whether the hook handles real events.
+
+The canvas opens at a readable scale. For a large graph, it starts at the event; choose **Fit** to see the whole hook. Loading activity or installation details keeps your chosen zoom and position.
 
 ## Templates
 

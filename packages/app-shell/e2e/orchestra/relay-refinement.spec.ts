@@ -83,6 +83,9 @@ for (const scheme of ["dark", "light"] as const) {
         "Review gate",
       ])
       await insideViewport(page, tile(page, "relay-start"))
+      await expect
+        .poll(async () => (await tile(page, "relay-start").boundingBox())?.width ?? 0)
+        .toBeGreaterThanOrEqual(80)
       await noPageOverflow(page)
       await capture(page, info, `${scheme}-${width}-workflow`)
 
@@ -117,6 +120,8 @@ for (const scheme of ["dark", "light"] as const) {
       )
       await expect(canvas(page).locator(".wf-port-label")).toHaveText(["Yes", "No", "Yes", "No"])
       await insideViewport(page, tile(page, "t"))
+      await expect.poll(async () => (await tile(page, "t").boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(80)
+      await expect(editor(page).getByRole("switch", { name: "Installed in this project", exact: true })).toBeVisible()
       await noPageOverflow(page)
       await capture(page, info, `${scheme}-${width}-hooks`)
 
@@ -162,6 +167,7 @@ test("relay refinement: a template's missing context leads to its field, then ph
   const publish = editor(page).getByRole("button", { name: "Publish", exact: true })
   await expect(publish).toBeDisabled()
   await expect(publish).toHaveAccessibleDescription("Fix the issues before publishing")
+  await capture(page, info, "workflow-created-from-approved-template")
   await editor(page).getByRole("button", { name: "1 issue", exact: true }).click()
   await page.getByRole("menuitem", { name: "Inject context needs text or a file to hand over.", exact: true }).click()
   await expect(details(page)).toHaveAccessibleName("Inject context")
@@ -210,9 +216,13 @@ test("relay refinement: a template's missing context leads to its field, then ph
   await expect(add).toBeVisible()
   await add.getByRole("option", { name: /Agent step/ }).click()
   await expect(details(page)).toHaveAccessibleName("Agent step")
-  await details(page)
-    .getByRole("textbox", { name: "Instructions", exact: true })
-    .fill("Summarize the recovery behavior and evidence.")
+  const stepInstructions = details(page).getByRole("textbox", { name: "Instructions", exact: true })
+  await expect(stepInstructions).toHaveAccessibleDescription(
+    "No instructions yet. The agent only has the phase instructions to go on.",
+  )
+  await stepInstructions.fill("Summarize the recovery behavior and evidence.")
+  await expect(stepInstructions).toHaveAccessibleName("Instructions")
+  await expect(stepInstructions).toHaveAccessibleDescription("")
   await expect(saved(page)).toBeVisible()
   await details(page).getByRole("button", { name: "Done", exact: true }).click()
   await expect(canvas(page).locator(".wf-node")).toHaveCount(7)
@@ -266,11 +276,17 @@ test("relay refinement: a new hook invalidates an edited sample and only install
   const probe = page.getByRole("dialog", { name: "Test hook", exact: true })
   const result = probe.locator('[data-slot="hook-test-result"]')
   const path = probe.locator('[data-slot="hook-test-path"] [data-node]')
+  const messages = probe.locator('[data-slot="hook-test-message"]')
   const writesBefore = state.writes.length
   await probe.getByRole("textbox", { name: "Command", exact: true }).fill("rm -rf build/")
   await probe.getByRole("button", { name: "Run test", exact: true }).click()
   await expect(result).toBeVisible()
   await expect(result).toContainText("Ask")
+  await expect(
+    probe
+      .locator('[data-slot="hook-test-message"][data-node="ask"]')
+      .getByText("This command changes shared state. Approve to continue.", { exact: true }),
+  ).toBeVisible()
   expect(await path.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-node")))).toEqual([
     "event",
     "push",
@@ -282,8 +298,10 @@ test("relay refinement: a new hook invalidates an edited sample and only install
   await probe.getByRole("textbox", { name: "Command", exact: true }).fill("git status")
   await expect(result).toHaveCount(0)
   await expect(path).toHaveCount(0)
+  await expect(messages).toHaveCount(0)
   await probe.getByRole("button", { name: "Run test", exact: true }).click()
   await expect(result).toContainText("No action reached")
+  await expect(messages).toHaveCount(0)
   expect(await path.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-node")))).toEqual([
     "event",
     "push",
@@ -297,12 +315,15 @@ test("relay refinement: a new hook invalidates an edited sample and only install
 
   // A closed simulation is still tied to its draft; editing the rule must clear the canvas's old result too.
   await canvas(page).getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await capture(page, info, "hook-simulated-path")
   await tile(page, "push").dblclick()
   await expect(details(page)).toHaveAccessibleName("Push command")
+  const matches = details(page).getByRole("textbox", { name: "Matches", exact: true })
+  await expect(matches).toHaveAccessibleDescription(/^The whole command must match:/)
   const changed = page.waitForRequest(
     (request) => request.method() === "PATCH" && new URL(request.url()).pathname === `/api/relay/document/${id}`,
   )
-  await details(page).getByRole("textbox", { name: "Matches", exact: true }).fill("git push origin *")
+  await matches.fill("git push origin *")
   await expect(canvas(page).locator(".wf-banner")).toHaveCount(0)
   await expect(canvas(page).locator(".wf-node.dim")).toHaveCount(0)
   expect(

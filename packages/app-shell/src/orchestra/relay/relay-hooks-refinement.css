@@ -605,6 +605,24 @@
   block-size: 12px;
   color: var(--mx-dim);
 }
+.hk-test-message {
+  margin-block-start: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+.hk-test-message h3 {
+  margin: 0 0 6px;
+}
+.hk-test-message p {
+  margin: 0;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 
 @container hook-library (max-width: 900px) {
   .wf-lhead.hk {
@@ -624,6 +642,20 @@
   }
 }
 @container hook-library (max-width: 560px) {
+  .mx-inner {
+    inline-size: calc(100% - 40px);
+    padding-block: 28px 40px;
+  }
+  .mx-heading {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .mx-heading > div {
+    inline-size: 100%;
+  }
+  .hk-actions .mx-btn {
+    min-block-size: 40px;
+  }
   .wf-tpl-grid.hk-templates {
     grid-template-columns: minmax(0, 1fr);
   }

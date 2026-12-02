@@ -408,6 +408,22 @@ html[data-color-scheme="light"] body[data-new-layout] {
   }
 }
 @container workflow-library (max-width: 520px) {
+  .mx-inner {
+    inline-size: calc(100% - 40px);
+    padding-block: 28px 40px;
+  }
+  .mx-heading {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .mx-heading > div {
+    inline-size: 100%;
+  }
+  .wf-library-actions .mx-btn {
+    flex: 1;
+    min-block-size: 40px;
+    justify-content: center;
+  }
   .wf-lhead.wf-lib {
     display: none;
   }
@@ -2268,6 +2284,9 @@ html[data-color-scheme="light"] .wf-editor {
 }
 .wf-context .mx-field {
   margin: 0;
+}
+.wf-context + .mx-field {
+  margin-block-start: 18px;
 }
 /* Workflow Studio: outline, editor and inspector side by side. The editor column keeps its own scroll. */
 /* Columns follow the editor's own width, not the window's: the sidebar and a split view take from it. */

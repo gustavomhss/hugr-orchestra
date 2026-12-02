@@ -38,6 +38,9 @@ export function portY(node: Point, port: number, outputs: number) {
   return node.y + NODE / 2
 }
 
+// Conditional outputs keep their label clear of the add button, including an unconnected No branch.
+export const stubLine = (outputs: number) => (outputs === 2 ? 44 : 20)
+
 // A phase box: a 44px header, breathing room above the tiles, and a two-line name plus subtitle below.
 export function groupRect(members: Point[]): Rect | undefined {
   if (!members.length) return
@@ -110,7 +113,7 @@ export function rounded(points: [number, number][], radius: number) {
 // Includes the outer phase padding, return-wire corridors, external labels and the final add-step stub.
 export function bounds(nodes: Point[]): Rect {
   if (!nodes.length) return { x: 0, y: 0, w: 400, h: 300 }
-  const xs = nodes.flatMap((node) => [node.x - 64, node.x + NODE + 64])
+  const xs = nodes.flatMap((node) => [node.x - 64, node.x + NODE + 88])
   const ys = nodes.flatMap((node) => [node.y - 96, node.y + NODE + 88])
   return {
     x: Math.min(...xs),
@@ -149,7 +152,7 @@ export function fitView(
   }
 }
 
-// Compact flows open as an overview on desktop. Extensive graphs and narrow screens start at their entry with
+// Flows that fit legibly open as an overview. Extensive graphs and narrow screens start at their entry with
 // readable tiles; Fit remains an explicit overview. Height also constrains the entry so a short viewport cannot cut it off.
 export function initialView(
   content: Rect,
@@ -158,14 +161,14 @@ export function initialView(
   inset: { left: number; top: number; right: number; bottom: number },
 ): View {
   const fitted = fitView(content, viewport, inset)
-  if (!entry || fitted.k >= (viewport.w >= 900 ? 0.55 : 0.75)) return fitted
+  if (!entry || fitted.k >= 0.85) return fitted
   const w = Math.max(1, viewport.w - inset.left - inset.right)
   const h = Math.max(1, viewport.h - inset.top - inset.bottom)
   const k = clampZoom(Math.min(0.85, w / (NODE + 128), h / (NODE + 88)))
   return {
     k,
     x: inset.left + Math.max(0, Math.min(64 * k, (w - NODE * k) / 2)) - entry.x * k,
-    y: inset.top + Math.max(0, Math.min(80 * k, (h - (NODE + 88) * k) / 2)) - entry.y * k,
+    y: inset.top + Math.max(0, (h - (NODE + 88) * k) / 2) - entry.y * k,
   }
 }
 

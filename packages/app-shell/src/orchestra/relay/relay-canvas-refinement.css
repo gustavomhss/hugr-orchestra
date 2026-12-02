@@ -100,6 +100,15 @@
 .wf-arrow {
   fill: var(--cv-wire);
 }
+.wf-arrow.blue {
+  fill: var(--mx-blue);
+}
+.wf-arrow.good {
+  fill: var(--mx-good);
+}
+.wf-arrow.dim {
+  opacity: 0.35;
+}
 .wf-wire-temp {
   fill: none;
   stroke: var(--mx-blue);
@@ -539,7 +548,7 @@
 }
 .wf-stub i {
   display: block;
-  inline-size: 20px;
+  inline-size: var(--wf-stub-line);
   block-size: calc(var(--wf-wire-width) / var(--wf-view-zoom));
   background: var(--cv-wire);
 }
