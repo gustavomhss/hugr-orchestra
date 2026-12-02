@@ -51,7 +51,7 @@ export function nodeCard(page: Page, id: string) {
     .locator(`article[data-node-id=${JSON.stringify(id)}]`)
 }
 
-export async function readyView(page: Page, expected: AtlasExpectedView) {
+async function assertView(page: Page, expected: AtlasExpectedView) {
   const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
   const explorer = workspace.locator('[data-atlas-v2="explorer"]')
   await expect(workspace).toHaveAttribute("data-manifest-id", expected.manifestId)
@@ -64,6 +64,10 @@ export async function readyView(page: Page, expected: AtlasExpectedView) {
     await expect(inspector).toBeInViewport({ ratio: 0.5 })
     await expect(nodeCard(page, expected.selection).locator(".atv-node-select")).toHaveAttribute("aria-pressed", "true")
   } else await expect(inspector).toHaveCount(0)
+}
+
+export async function readyView(page: Page, expected: AtlasExpectedView) {
+  await assertView(page, expected)
   await page.evaluate(() => document.fonts.ready.then(() => undefined))
 }
 
@@ -88,8 +92,8 @@ export async function armClick(action: Locator) {
 }
 
 export async function captureUsefulBitmap(page: Page, cdp: CDPSession, testInfo: TestInfo, sample: AtlasSample) {
-  await readyView(page, sample.expected)
-  const before = await inspectView(page)
+  await assertView(page, sample.expected)
+  const before = await inspectView(page, true)
   sample.before = before
   validateView(before, sample.expected)
   const input =
@@ -131,45 +135,48 @@ export async function captureUsefulBitmap(page: Page, cdp: CDPSession, testInfo:
   }
 }
 
-async function inspectView(page: Page) {
-  return page.evaluate(() => {
-    const workspace = document.querySelector('.atw-workspace[data-atlas-experience="2"]')
-    const explorer = workspace?.querySelector('[data-atlas-v2="explorer"]')
-    const inspector = explorer?.querySelector('[data-atlas-v2="inspector"]')
-    const cards = [...(explorer?.querySelectorAll(".atv-lane-inside article[data-node-id]") ?? [])].map((card) => {
-      const rect = card.getBoundingClientRect()
+async function inspectView(page: Page, waitForFonts = false) {
+  return page.evaluate((waitForFonts) => {
+    const inspect = () => {
+      const workspace = document.querySelector('.atw-workspace[data-atlas-experience="2"]')
+      const explorer = workspace?.querySelector('[data-atlas-v2="explorer"]')
+      const inspector = explorer?.querySelector('[data-atlas-v2="inspector"]')
+      const cards = [...(explorer?.querySelectorAll(".atv-lane-inside article[data-node-id]") ?? [])].map((card) => {
+        const rect = card.getBoundingClientRect()
+        return {
+          id: card.getAttribute("data-node-id"),
+          text: card.textContent,
+          x: rect.x,
+          y: rect.y,
+          width: rect.width,
+          height: rect.height,
+          pressed: card.querySelector(".atv-node-select")?.getAttribute("aria-pressed") === "true",
+        }
+      })
+      const navigation = performance.getEntriesByType("navigation")[0]
       return {
-        id: card.getAttribute("data-node-id"),
-        text: card.textContent,
-        x: rect.x,
-        y: rect.y,
-        width: rect.width,
-        height: rect.height,
-        pressed: card.querySelector(".atv-node-select")?.getAttribute("aria-pressed") === "true",
+        timeOrigin: performance.timeOrigin,
+        now: performance.now(),
+        url: location.href,
+        manifestId: workspace?.getAttribute("data-manifest-id") ?? null,
+        scope: explorer?.querySelector("h1")?.getAttribute("title") ?? null,
+        selection: inspector?.getAttribute("data-selected-id") ?? null,
+        inspectorText: inspector?.textContent ?? null,
+        presentation: explorer?.querySelector("[data-presentation]")?.getAttribute("data-presentation") ?? null,
+        devicePixelRatio,
+        viewport: { width: innerWidth, height: innerHeight },
+        browserLocale: {
+          language: navigator.language,
+          languages: [...navigator.languages],
+          intl: Intl.DateTimeFormat().resolvedOptions().locale,
+        },
+        fonts: document.fonts.status,
+        cards,
+        navigation: navigation instanceof PerformanceNavigationTiming ? navigation.toJSON() : null,
       }
-    })
-    const navigation = performance.getEntriesByType("navigation")[0]
-    return {
-      timeOrigin: performance.timeOrigin,
-      now: performance.now(),
-      url: location.href,
-      manifestId: workspace?.getAttribute("data-manifest-id") ?? null,
-      scope: explorer?.querySelector("h1")?.getAttribute("title") ?? null,
-      selection: inspector?.getAttribute("data-selected-id") ?? null,
-      inspectorText: inspector?.textContent ?? null,
-      presentation: explorer?.querySelector("[data-presentation]")?.getAttribute("data-presentation") ?? null,
-      devicePixelRatio,
-      viewport: { width: innerWidth, height: innerHeight },
-      browserLocale: {
-        language: navigator.language,
-        languages: [...navigator.languages],
-        intl: Intl.DateTimeFormat().resolvedOptions().locale,
-      },
-      fonts: document.fonts.status,
-      cards,
-      navigation: navigation instanceof PerformanceNavigationTiming ? navigation.toJSON() : null,
     }
-  })
+    return waitForFonts ? document.fonts.ready.then(inspect) : inspect()
+  }, waitForFonts)
 }
 
 function validateView(view: Awaited<ReturnType<typeof inspectView>>, expected: AtlasExpectedView) {
