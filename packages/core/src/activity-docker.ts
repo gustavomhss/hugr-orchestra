@@ -73,8 +73,8 @@ export function make(): Monitor {
 
     // Respond to POST waiters now, but own the same flight until sizing has settled.
     yield* Deferred.succeed(done, current)
-    // Docker calculates filesystem sizes before replying, even when the inventory was quick.
-    const sized = yield* service.run(sizesCommand, { ...limits, timeout: 90_000 }).pipe(
+    // Docker Desktop may need to wake its VM before calculating filesystem sizes.
+    const sized = yield* service.run(sizesCommand, { ...limits, timeout: 150_000 }).pipe(
       Effect.match({ onSuccess: (result) => classifyResult(result, true), onFailure: classifyError }),
     )
     const sizes = new Map(
