@@ -110,10 +110,17 @@ describe("DatabaseMigration backup and newer-schema guard", () => {
     const backup = path.join(tmp.path, name!)
     const bytes = await fs.readFile(backup)
     const manifest = await fs.readFile(`${file}.migration-backups.json`, "utf8")
+    await Effect.runPromise(DatabaseMigration.verifyBackup(file, name!))
+    await expect(Effect.runPromise(DatabaseMigration.verifyBackup(file, backup))).rejects.toThrow(
+      "not a protected migration backup",
+    )
     bytes[bytes.length - 1] = bytes[bytes.length - 1]! ^ 0xff
     await fs.writeFile(backup, bytes)
 
     await run(file, (db) => DatabaseMigration.apply(db, applied))
+    await expect(Effect.runPromise(DatabaseMigration.verifyBackup(file, name!))).rejects.toThrow(
+      "Migration backup bytes changed",
+    )
     await expect(run(file, (db) => DatabaseMigration.apply(db, [...applied, addNote("003_c")]))).rejects.toThrow(
       "Migration backup bytes changed",
     )

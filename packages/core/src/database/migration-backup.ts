@@ -71,22 +71,37 @@ const info = (file: string) =>
     throw error
   })
 
+const readManifest = Effect.fn("MigrationBackup.readManifest")(function* (file: string) {
+  const manifestFile = `${file}.migration-backups.json`
+  const stored = yield* io(() => info(manifestFile))
+  if (!stored) return
+  if (!stored.isFile() || stored.isSymbolicLink())
+    return yield* Effect.fail(new Error("Invalid migration backup manifest file"))
+  const state = yield* Schema.decodeUnknownEffect(Schema.fromJsonString(Manifest))(
+    yield* io(() => readFile(manifestFile, "utf8")),
+  )
+  yield* Effect.try({ try: () => validateState(file, state), catch: (cause) => cause })
+  return state
+})
+
+/** Verify the selected protected copy before a manual restore. This does not open or change the live database. */
+export const verifyBackup = Effect.fn("MigrationBackup.verifyBackup")(function* (file: string, name: string) {
+  if (file === ":memory:") return yield* Effect.fail(new Error("An in-memory database has no migration backups"))
+  const state = yield* readManifest(file)
+  if (!state) return yield* Effect.fail(new Error("Migration backup manifest was not found"))
+  const session = new Session(file, state, {})
+  const copy = session.protected().find((candidate) => candidate.name === name)
+  if (!copy) return yield* Effect.fail(new Error("The requested filename is not a protected migration backup"))
+  yield* session.verify(copy)
+})
+
 /** All callers hold SQLite IMMEDIATE. The sidecar is a process-crash journal, not a power-loss receipt. */
 export function load(file: string, needed: boolean, options: Options = {}) {
   return Effect.gen(function* () {
-    const manifestFile = `${file}.migration-backups.json`
     const work = `${file}.migration-work`
-    const stored = yield* io(() => info(manifestFile))
+    const state = yield* readManifest(file)
     const directory = yield* io(() => info(work))
-    if (!needed && !stored && !directory) return
-    if (stored && (!stored.isFile() || stored.isSymbolicLink()))
-      return yield* Effect.fail(new Error("Invalid migration backup manifest file"))
-    const state = stored
-      ? yield* Schema.decodeUnknownEffect(Schema.fromJsonString(Manifest))(
-          yield* io(() => readFile(manifestFile, "utf8")),
-        )
-      : undefined
-    if (state) yield* Effect.try({ try: () => validateState(file, state), catch: (cause) => cause })
+    if (!needed && !state && !directory) return
     if (directory && (!directory.isDirectory() || directory.isSymbolicLink()))
       return yield* Effect.fail(new Error("Invalid migration backup control namespace"))
     if (!directory) yield* io(() => mkdir(work, { mode: 0o700 }))

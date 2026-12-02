@@ -3,7 +3,7 @@
 export function needsOmni(argv: readonly string[]) {
   if (argv.some((arg) => arg === "--version" || arg === "-v" || arg === "--help" || arg === "-h")) return false
   const words = argv.filter((arg) => !arg.startsWith("-"))
-  return !(words[0] === "help" || (words[0] === "db" && words[1] === "path"))
+  return !(words[0] === "help" || (words[0] === "db" && (words[1] === "path" || words[1] === "verify-backup")))
 }
 
 // Only the canonical argv emitted by Desktop's owned launcher can skip the command parser.

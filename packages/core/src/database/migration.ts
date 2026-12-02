@@ -6,6 +6,7 @@ import type { EffectDrizzleSqlite } from "@orchestra/effect-drizzle-sqlite"
 import { migrations } from "./migration.gen"
 import schema from "./schema.gen"
 import { MigrationBackup } from "./migration-backup"
+export { verifyBackup } from "./migration-backup"
 
 type Database = EffectDrizzleSqlite.EffectSQLiteDatabase
 type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0]

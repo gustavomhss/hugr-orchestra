@@ -32,7 +32,8 @@ If the database has migrations this build does not know, Orchestra refuses to op
 ## Restore a backup
 
 1. Quit Orchestra (desktop app and any `orchestra` CLI or server).
-2. Move the current database aside together with its `-wal` and `-shm` files, if present.
-3. Copy the chosen `<database>.backup-…` file to the database path.
-4. Keep the backup itself and its safety sidecar/private directory intact.
-5. Start the version of Orchestra that matches the backup, or a newer one. A newer one migrates it again and takes a fresh backup first.
+2. Run `orchestra db verify-backup "orchestra.db.backup-<attempt-uuid>"` with the chosen backup's filename. If verification fails, leave the database in place and choose a verified copy.
+3. Move the current database aside together with its `-wal` and `-shm` files, if present.
+4. Copy the verified backup file to the database path.
+5. Keep the backup itself and its safety sidecar/private directory intact.
+6. Start the version of Orchestra that matches the backup, or a newer one. A newer one migrates it again and takes a fresh backup first.
