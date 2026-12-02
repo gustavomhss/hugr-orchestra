@@ -1,0 +1,130 @@
+{
+  "schema": "sol-native-c2-round-source-r14",
+  "revision": "qualified-credential-renewal-consumer-r2",
+  "entrypoint": "native_c2_round_r14.py",
+  "testCount": 69,
+  "operationPlatform": "Actions Linux",
+  "nativeOperationPerformedByQualification": false,
+  "externalDependencies": {
+    "handoffSourceManifestSHA256": "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be",
+    "coldSourceManifestSHA256": "c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523",
+    "nativeAdmissionSourceManifestSHA256": "0cbd66843db8835dc0216b0e8d2a3e6755aaf82be680f365c7ad2e0f42c6f889",
+    "indexObservationSourceManifestSHA256": "d1892b9f9310d32bb2bb816335a98f97d6c32fa0972792975b14272db66a6d8c",
+    "c2SourceManifestSHA256": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
+    "credentialRefreshSourceManifestSHA256": "76313c1d55c58cc23c90c970b11c203d93e48e60bd6d7c59ce52ee88c4fa8afd"
+  },
+  "preservedHistoricalPins": {
+    "originalState": "808f40a7993ee827f467626861e45ce38fef82c397265820c5efd68b76bf3f92",
+    "originalCard": "6a469778c160615ffaae6187a4f904577fc0e50ee0c6e060957fba6812c22f15",
+    "originalIntent": "d3cffe03e03c30a171fdfbdcd2c3ee740c334ac47eadcf02c279f44b2a13ff80",
+    "taskIntent": "ac88d63e1219a99227e19a72a947f2bd55e2f2995f21c9d7463080abc112cd26",
+    "originalFixFirst": "60ff5e60bec97d12e2100299eaad9e92fdfadb04ef078508d058a4d49b02a823",
+    "failedC2SourceManifestSHA256": "3ecd860446de2d6d5d924573e751855bc5c18e961be9dec82aa0d95a5188486b",
+    "originalRoundSourceManifestSHA256": "0f6adb404160ee7711023a01d08213da19e61ae97890a8ec87328dfd5983c06c"
+  },
+  "credentialPolicy": {
+    "currentSource": "actual immutable COLD proof plus explicit separately qualified same-ID renewal receipt and exact current nine sealed rows",
+    "minimumRemainingValiditySeconds": 3600,
+    "unboundRotationRejected": true,
+    "originalColdReceiptPreserved": true,
+    "receiptPath": "/home/runner/work/_temp/sol-native-recovery/operator/credential-refresh-r14/refresh-readback.json",
+    "renewalQualificationRequired": true,
+    "renewalBeforeFreshPlanRequired": true,
+    "consumerPerformsRenewal": false
+  },
+  "files": [
+    {
+      "path": "artifact-contract.json",
+      "bytes": 861,
+      "sha256": "c1e6601ac5d3f2588be56c2b0de3fe8c4b18c05b7089290cd7fd18fe8545f8ee"
+    },
+    {
+      "path": "credential_renewal_evidence_r14.py",
+      "bytes": 6782,
+      "sha256": "0069ea06d8189871ca29888135615a618a5cad3419c9404d3e4de49db724c2ce"
+    },
+    {
+      "path": "historical-c6-manifest-v11.json",
+      "bytes": 361,
+      "sha256": "249e909847a7ec63415f978dce38634b1168c6daaaa04c9614355a0585858eea"
+    },
+    {
+      "path": "historical-c6-wrapper-v11.sh",
+      "bytes": 4309,
+      "sha256": "6fb4fad5517561274d748c4db14390048e7d13ce5288a141dfbf9da92d9798f1"
+    },
+    {
+      "path": "historical-round-r14-source-manifest.json",
+      "bytes": 3884,
+      "sha256": "0f6adb404160ee7711023a01d08213da19e61ae97890a8ec87328dfd5983c06c"
+    },
+    {
+      "path": "native_c2_round_r14.py",
+      "bytes": 13377,
+      "sha256": "c3295d107164dcd64c4b6cac88177893e7d525ee8fd9dd17fbb36d1312cf6755"
+    },
+    {
+      "path": "qualified_handoff_loader_r13.py",
+      "bytes": 11061,
+      "sha256": "71dbf96f1794bbfd294b8faa24c30b9baf00250e5dc5976dbae32fee3814d9af"
+    },
+    {
+      "path": "qualified_qualification_r13.py",
+      "bytes": 11390,
+      "sha256": "549f74a8e4ff2b83cce4ae7d144c4967594b96442a1176319fc6717161e0ae3c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 23627,
+      "sha256": "e1034c7163646c37ac5a71e901f28192e848f1051545482dc07d0aac53507d7a"
+    },
+    {
+      "path": "round_contract_r14.py",
+      "bytes": 30753,
+      "sha256": "f734fdbd14b44f12083011be6764405b8224408b0d4515f4be1b58fe3502fc4b"
+    },
+    {
+      "path": "round_guard_r14.py",
+      "bytes": 13078,
+      "sha256": "d32ebb5951b9c1694706598cfe9364bf5b7a7002e4ddb87b3c32a13335d2dc97"
+    },
+    {
+      "path": "round_prepare_r14.py",
+      "bytes": 16292,
+      "sha256": "95d6a441769f6735d4abb8b23265d20f70012d9c7a9238c5cce9a96705637c59"
+    },
+    {
+      "path": "round_runtime_r14.py",
+      "bytes": 16198,
+      "sha256": "256b7b6e0b3c55d2f5a84ed2177b64745c5d7f411d825a3410a1a018c331963a"
+    },
+    {
+      "path": "run_c6_r14.sh",
+      "bytes": 4347,
+      "sha256": "252edcc13295899f9857640b9abb1b7e8d6def6a157b169ff7a369a7e1548bbb"
+    },
+    {
+      "path": "synthetic_round_fixture.py",
+      "bytes": 15636,
+      "sha256": "e7aebdade14ef7e5732ba1018431fc5aa164f1a28c8a150a1b2561ad1b7c7a07"
+    },
+    {
+      "path": "test_credential_renewal_r14.py",
+      "bytes": 15351,
+      "sha256": "748d786b6f5577a088d70a6bc08a7e4b2e979f1e0438c4174acd8dfa76ab95cf"
+    },
+    {
+      "path": "test_native_c2_round_r14.py",
+      "bytes": 23165,
+      "sha256": "9a8eb1a5c2593f93039a1cbbbde6667b646316aa55654341a0943898da26245a"
+    }
+  ],
+  "historicalRoundQualification": {
+    "sourceCommit": "e5d3adbe90d9209040f6a7c3274c2ff125271d54",
+    "runID": 46979426980,
+    "jobID": 143816000839,
+    "attempt": 1,
+    "testsRun": 53,
+    "sourceManifestSHA256": "0f6adb404160ee7711023a01d08213da19e61ae97890a8ec87328dfd5983c06c"
+  }
+}
