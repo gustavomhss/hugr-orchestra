@@ -31,7 +31,7 @@ jobs:
           from pathlib import Path
           root = Path('script/sol-v11-post-hold')
           raw = (root / 'manifest.json').read_bytes()
-          assert hashlib.sha256(raw).hexdigest() == 'f1d73c45d650867841ff9dd00c89dbbefa3f71725d876d3813ce82c6434f0b73', 'Frozen source manifest differs'
+          assert hashlib.sha256(raw).hexdigest() == 'c2444b12922a425638cd49619f44b06eb56cb4287f3294a855716f85442644b3', 'Frozen source manifest differs'
           manifest = json.loads(raw)
           assert manifest['schema'] == 'sol-v11-post-dispatch-source-package' and manifest['syntheticTestMethods'] == 22, 'Wrong source package/test roster'
           observed = []

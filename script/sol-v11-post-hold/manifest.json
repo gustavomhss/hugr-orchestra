@@ -5,6 +5,16 @@
   "nativeOperationsPerformed": false,
   "syntheticTestMethods": 22,
   "dependencyPlanManifestSHA256": "a01a188427629cff3599b773d08123b5a412f18cb31de0c8f1cea469b0ee5c71",
+  "revision": 2,
+  "priorFailedQualification": {
+    "sourceManifestSHA256": "f1d73c45d650867841ff9dd00c89dbbefa3f71725d876d3813ce82c6434f0b73",
+    "runID": 46915247358,
+    "jobID": 143581334023,
+    "attempt": 1,
+    "sourceCommit": "1571cb90134c608be7093b9d37f88cd662250d16",
+    "conclusion": "failure",
+    "reason": "Two composition fixtures omitted synthetic historical map copies; production guard unchanged"
+  },
   "files": [
     {
       "file": "README.md",
@@ -198,8 +208,8 @@
     },
     {
       "file": "test_v11_post_hold.py",
-      "bytes": 18179,
-      "sha256": "eec4d57f4f6aa867138fd74a3b2c2ef143dc7ae999e799889490d92980e1c1d7"
+      "bytes": 18934,
+      "sha256": "6e4a378c3c14062db639cd3809667cb59405e6533938f7c2871fdb35e320ab76"
     },
     {
       "file": "v11_plan_support.py",

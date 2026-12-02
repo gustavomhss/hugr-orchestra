@@ -1,0 +1,84 @@
+name: SOL V11 execution operator qualification
+
+on:
+  push:
+    branches: [sol-v11-operators]
+    paths:
+      - .github/workflows/sol-v11-execution.yml
+      - script/sol-v11-execution/**
+
+permissions:
+  contents: read
+
+jobs:
+  execution-guards:
+    name: Verify V11 owner and first dispatch sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify frozen source roster
+        id: roster
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sol-v11-execution-guards"
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path('script/sol-v11-execution')
+          raw = (root / 'source-manifest.json').read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == '4a61d810583b2879a52926f14d2ba957866afc63ff75d09febfbb747156ff187', 'Frozen source manifest differs'
+          manifest = json.loads(raw)
+          assert manifest['expectedTestMethods'] == 20 and len(manifest['files']) == 7
+          observed = []
+          for entry in manifest['files']:
+              path = root / entry['path']
+              assert path.is_file() and not path.is_symlink(), 'Source must be a regular file'
+              body = path.read_bytes()
+              digest = hashlib.sha256(body).hexdigest()
+              assert len(body) == entry['bytes'] and digest == entry['sha256'], 'Source member differs'
+              observed.append({'path': entry['path'], 'bytes': len(body), 'sha256': digest})
+          out = Path(os.environ['RUNNER_TEMP']) / 'sol-v11-execution-guards'
+          (out / 'source-roster.json').write_text(json.dumps({'schema': 'sol-v11-execution-source-roster', 'manifestSHA256': hashlib.sha256(raw).hexdigest(), 'commit': os.environ['GITHUB_SHA'], 'runID': int(os.environ['GITHUB_RUN_ID']), 'attempt': int(os.environ['GITHUB_RUN_ATTEMPT']), 'files': observed, 'nativeInputsCreated': False, 'nativeQualificationClaimed': False}, indent=2) + '\n')
+          PY
+      - name: Run twenty execution guards on Linux
+        id: guards
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' 2>&1 | tee "$RUNNER_TEMP/sol-v11-execution-guards/guards.log"
+          import json, os, sys, unittest
+          from pathlib import Path
+          suite = unittest.defaultTestLoader.discover('script/sol-v11-execution', pattern='test_*.py')
+          assert suite.countTestCases() == 20, 'Actual discovered test count differs'
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          outcome = {'schema': 'sol-v11-execution-test-results', 'testsRun': result.testsRun, 'failures': len(result.failures), 'errors': len(result.errors), 'skipped': len(result.skipped), 'expectedFailures': len(result.expectedFailures), 'unexpectedSuccesses': len(result.unexpectedSuccesses), 'successful': result.wasSuccessful(), 'sourceCommit': os.environ['GITHUB_SHA'], 'runID': int(os.environ['GITHUB_RUN_ID']), 'attempt': int(os.environ['GITHUB_RUN_ATTEMPT'])}
+          (Path(os.environ['RUNNER_TEMP']) / 'sol-v11-execution-guards/test-results.json').write_text(json.dumps(outcome, indent=2) + '\n')
+          sys.exit(0 if result.wasSuccessful() and result.testsRun == 20 and not result.skipped and not result.expectedFailures else 1)
+          PY
+      - name: Record actual outcomes
+        if: always()
+        env:
+          ROSTER_OUTCOME: ${{ steps.roster.outcome }}
+          GUARDS_OUTCOME: ${{ steps.guards.outcome }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out = Path(os.environ['RUNNER_TEMP']) / 'sol-v11-execution-guards'
+          out.mkdir(parents=True, exist_ok=True)
+          record = {'schema': 'sol-v11-execution-guard-outcomes', 'sourceCommit': os.environ['GITHUB_SHA'], 'runID': int(os.environ['GITHUB_RUN_ID']), 'attempt': int(os.environ['GITHUB_RUN_ATTEMPT']), 'branch': os.environ['GITHUB_REF_NAME'], 'sourceRoster': os.environ['ROSTER_OUTCOME'], 'guards': os.environ['GUARDS_OUTCOME'], 'nativeInputsCreated': False, 'nativePermissionsChanged': False, 'nativeQualificationClaimed': False}
+          (out / 'outcomes.json').write_text(json.dumps(record, indent=2) + '\n')
+          PY
+      - name: Preserve source roster and actual guard logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-v11-execution-guards-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sol-v11-execution-guards
+          if-no-files-found: error
+          retention-days: 14

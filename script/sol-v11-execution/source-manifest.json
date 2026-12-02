@@ -1,0 +1,61 @@
+{
+  "schema": "sol-v11-execution-source-package",
+  "sourcePreparationOnly": true,
+  "independentReview": {
+    "reviewer": "/root/v11_independent_review",
+    "kind": "static source, contract, test and documentation review",
+    "outcome": "REVIEWED_NO_BLOCKER",
+    "nativeApproval": false,
+    "testsExecuted": false
+  },
+  "executionQualification": "NOT_RUN_REQUIRES_ACTUAL_GITHUB_ACTIONS_LINUX",
+  "expectedTestMethods": 20,
+  "dependencies": {
+    "planSourceManifestSHA256": "a01a188427629cff3599b773d08123b5a412f18cb31de0c8f1cea469b0ee5c71",
+    "permissionSourceManifestSHA256": "39bfaeceb9526195f8db77e2d38238e6549447d8c74bf08dc13fe3c1813f487e",
+    "qualifiedOwnerSourceSHA256": "788ada2ccf4f26dc009c1bcaa2439dc7ce9bea1bba4872a0fc4365a0b89a8be5"
+  },
+  "nativeAtomicCAS": false,
+  "singleOperatorRequired": true,
+  "automaticRetryPermitted": false,
+  "realNativeEventFixturesIncluded": false,
+  "privateInputsIncluded": false,
+  "actualCredentialsIncluded": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 12365,
+      "sha256": "4f18fb99d37f03548ff0f137812e0d412ec315f28dea39480ab6d34551398a09"
+    },
+    {
+      "path": "execution_remote_v11.py",
+      "bytes": 19945,
+      "sha256": "e34bfbcd09ea92bb564f102baa5bbd195e3f9afd8d185fbd4e128fe71954a19f"
+    },
+    {
+      "path": "execution_support_v11.py",
+      "bytes": 13696,
+      "sha256": "8a99e86f0681700352b4204a1796a23899ac3a4f0729cfcd5a85ad7b312d6a4f"
+    },
+    {
+      "path": "first_task_v11.py",
+      "bytes": 9863,
+      "sha256": "5f999cee14db3d45fd67d68867068a5a1f6e67e5635b0198687e55332c349753"
+    },
+    {
+      "path": "owner_reply_v11.py",
+      "bytes": 18146,
+      "sha256": "27eab9b2db9d37edcd481ad288443baf414f0d4b28044f2cf47ecac67e055c87"
+    },
+    {
+      "path": "qualified/delegated_owner_reply_v10.py",
+      "bytes": 28833,
+      "sha256": "788ada2ccf4f26dc009c1bcaa2439dc7ce9bea1bba4872a0fc4365a0b89a8be5"
+    },
+    {
+      "path": "test_execution_v11.py",
+      "bytes": 26795,
+      "sha256": "88031f07221af0131f0a1b39affce2a56f14d4dba7766bae4fa7c23f3de9102d"
+    }
+  ]
+}

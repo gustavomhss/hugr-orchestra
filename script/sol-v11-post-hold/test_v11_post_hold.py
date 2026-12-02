@@ -17,6 +17,7 @@ import held_candidate_v11 as held_reader
 import native_v11_common as common
 import task_continuation_v11 as continuation
 import native_post_v11_common as post_common
+import v11_plan_support as plan_support
 
 HERE = Path(__file__).resolve().parent
 
@@ -78,16 +79,24 @@ class DispatchBindingTests(unittest.TestCase):
         return types.SimpleNamespace(dispatch_observation=str(path), dispatch_observation_sha256=support.sha(raw),
                                      expected_head=expected_head)
 
+    def synthetic_historical_maps(self, state):
+        # The composition tests do not publish private historical map contents.
+        # Exercise the unchanged guard_payload with two byte-pinned synthetic copies.
+        maps = {'transport-map.json': b'{"synthetic":"original V10 transport"}\n',
+                'historical-transport-map-v9.json': b'{"synthetic":"retained V9 transport"}\n'}
+        state['v11HistoricalMaps'] = {name: base64.b64encode(raw).decode() for name, raw in maps.items()}
+        return patch.object(plan_support, 'HISTORICAL_MAPS', {name: support.sha(raw) for name, raw in maps.items()})
+
     def test_conflicting_expected_heads_refused_before_transport(self):
         state = state_fixture(); args = self.dispatch_args(state, 7501)
-        with patch.object(post_common.native, 'remote') as transport:
-            with self.assertRaises(SystemExit):
+        with self.synthetic_historical_maps(state), patch.object(post_common.native, 'remote') as transport:
+            with self.assertRaisesRegex(SystemExit, 'Conflicting'):
                 post_common.remote(args, 'pass', {'state': state, 'expectedSequence': 7500}, label='code-review-admission')
             transport.assert_not_called()
 
     def test_matching_heads_keep_exact_admission_boundary(self):
         state = state_fixture(); args = self.dispatch_args(state, 7500)
-        with patch.object(post_common.native, 'remote', return_value={'synthetic': True}) as transport:
+        with self.synthetic_historical_maps(state), patch.object(post_common.native, 'remote', return_value={'synthetic': True}) as transport:
             post_common.remote(args, 'pass', {'state': state, 'expectedSequence': 7500}, label='code-review-admission')
             self.assertEqual(transport.call_args.args[2]['expectedSequence'], 7500)
             self.assertTrue(transport.call_args.args[2]['v11PostIdleRequired'])
