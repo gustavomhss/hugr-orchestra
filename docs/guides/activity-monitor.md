@@ -176,15 +176,18 @@ In Trees on Windows, **Stop members…** on a row with a live member reading sho
 ## Docker
 
 Open **Docker** in the Monitor to view the selected server's container inventory.
-The tab starts unread. Select **Refresh** to view the cached snapshot or
-**Read containers** to request a new reading. The tab shows when the manual reading is in progress. Filtering searches container names
-and IDs. Ages advance locally while the tab is open.
+The tab loads the cached inventory when it opens. Use **Refresh cache** to
+reload it or **Read containers** to ask Docker for a fresh inventory. The tab
+shows the state of that request, including when the inventory is ready and
+sizes are still being read. Filtering searches container names and full IDs.
+Ages advance locally while the tab is open.
 
-Expand **Reading** to see the size text reported by Docker. Logical bytes stay
-unread, owner stays empty, Unique shows **não colapsei**, and the use check stays
-unproved. The latest attempt has its own status, age and gaps. A partial, failed
-or unavailable attempt preserves the last complete container list and its age.
-A complete reading with zero containers shows an explicit empty state.
+The table shows the size reported by Docker. Expand **Details** for the command,
+coverage, and technical fields. Logical bytes and owner stay unread, Unique
+shows **não colapsei**, and the use check stays unproved. The latest attempt has
+its own status, age and gaps. A partial, failed or unavailable attempt preserves
+the last complete container list and its age. A complete reading with zero
+containers shows an explicit empty state.
 
 ## Docker API
 
