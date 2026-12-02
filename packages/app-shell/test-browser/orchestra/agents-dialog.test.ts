@@ -48,9 +48,6 @@ const load = (specifier: string) => import(`${Bun.resolveSync(specifier, import.
 const { AgentDialog }: typeof import("@/orchestra/chapters/agents-dialog") = await load(
   "@/orchestra/chapters/agents-dialog",
 )
-const { AgentToolPermissions }: typeof import("@/orchestra/chapters/agents-view") = await load(
-  "@/orchestra/chapters/agents-view",
-)
 const { LanguageProvider }: typeof import("@/context/language") = await load("@/context/language")
 const { PlatformProvider }: typeof import("@/context/platform") = await load("@/context/platform")
 const { SubagentModelPicker }: typeof import("@/components/subagent-model-picker") = await load(
@@ -279,39 +276,6 @@ test("an overridden permission is visible and selecting Deny writes it after the
   select.dispatchEvent(new Event("change", { bubbles: true }))
   await submit(form.root)
   expect(Object.entries(form.writes[0].input.permission ?? {})).toEqual([["*", "allow"], ["bash", "deny"]])
-})
-
-test("late MCP catalog rows read retained file permissions without editing the draft", async () => {
-  const root = document.createElement("div")
-  document.body.append(root)
-  const [catalog, setCatalog] = createStore({ servers: [] as string[] })
-  const changes: string[] = []
-  const dispose = render(
-    () => createComponent(PlatformProvider, {
-      value: { platform: "web", openExternal() {}, restart: async () => {}, notify: async () => {} },
-      get children() {
-        return createComponent(LanguageProvider, {
-          locale: "en",
-          get children() {
-            return createComponent(AgentToolPermissions, {
-              rules: [],
-              file: { "docs_*": "deny" },
-              draft: {},
-              get servers() { return catalog.servers },
-              onChange: (tool) => changes.push(tool),
-            })
-          },
-        })
-      },
-    }),
-    root,
-  )
-  cleanups.push(() => { dispose(); root.remove() })
-  expect(root.querySelector('select[name="perm-docs_*"]')).toBeNull()
-  setCatalog("servers", ["docs"])
-  await new Promise((resolve) => setTimeout(resolve, 0))
-  expect(root.querySelector<HTMLSelectElement>('select[name="perm-docs_*"]')?.value).toBe("deny")
-  expect(changes).toEqual([])
 })
 
 test("Maestro keeps its fixed name and mode and cannot be removed", async () => {

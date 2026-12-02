@@ -105,7 +105,12 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(context).toContainText("context-dirty: src/approval.ts")
     await expect(context).not.toContainText("On hold")
     await expect
-      .poll(() => dialog.locator(".orchestra-governance-scroll").evaluate((element) => element.scrollTop))
+      .poll(() =>
+        dialog
+          .getByRole("tabpanel", { name: "Plans & context", exact: true })
+          .getByRole("region", { name: "Context record", exact: true })
+          .evaluate((element) => element.scrollTop),
+      )
       .toBe(0)
     await page.screenshot({ path: test.info().outputPath(`governance-${scheme}-context.png`) })
 

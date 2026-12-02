@@ -42,11 +42,18 @@ User guide: `docs/guides/agent-screen.md`. Avatars: `agent-avatars-maintenance`.
   `<server>_*`, sanitized the way core names MCP tools (`McpCatalog.toolName`). Client code cannot import core, so keep
   the two in step. `agentFileInput` keeps any file rule the draft does not list. Untouched rules keep their order;
   changed actions go last and `ConfigAgentFile` preserves that submitted order. `permissionChoice` marks a scalar
-  overwritten by a later rule as custom, labelled overridden, until the user explicitly chooses an action.
+  potentially overwritten by a later intersecting rule as custom, labelled overridden, until the user explicitly
+  chooses an action. `agents-permission-pattern.ts` follows core Wildcard semantics (`*`, `?`, `literal:`, slash
+  normalization and the optional bare prefix for a trailing ` *`). It intersects the pattern languages rather than
+  matching one pattern as a literal string. Case folding comes from the server file path, never the browser OS; pass
+  the same path when seeding a draft, displaying late MCP rows and comparing the save payload.
   Late MCP catalog rows fall back to the file choice without reseeding or dirtying the draft.
 - Creation reads the destination before writing. An active existing definition is a duplicate; a disabled definition
   requires the Restore confirmation and uses `restoreInput` with the preserved revision. New writes send revision
   `""` as an absence precondition. Never replace a disabled definition with the create form's defaults.
+  `ConfigAgentFile.write` holds `Flock.exclusive` for the physical project across discovery, revision check and rename.
+  Keep acquisition interruptible and finish in-flight file operations before releasing the lock. A process-local
+  mutex or expiring heartbeat lease does not protect concurrent server instances or a paused owner.
 - The modal owns its dirty dismissal confirmation, including its `onLeaveGuard` callback for route/owner navigation.
   Keep editing cancels the pending continuation; successful Save or explicit Discard closes the modal before proceeding.
   Both editor surfaces warn on beforeunload while dirty or saving.
@@ -72,7 +79,8 @@ User guide: `docs/guides/agent-screen.md`. Avatars: `agent-avatars-maintenance`.
   disclosures continue pointing down.
 - An absent project prompt override is "Inherited instructions", not necessarily a bundled prompt.
 - Native screenshots use stable IDs and official portraits with source-verified role summaries; display labels are illustrative.
-- Linux CI: `agents-roster.test.ts`, global-sync `utils.test.ts`, `chapter-agents.spec.ts`, `agents-design.spec.ts`,
+- Linux CI: `agents-roster.test.ts`, `agents-permission-pattern.test.ts`, global-sync `utils.test.ts`,
+  `chapter-agents.spec.ts`, `agents-design.spec.ts`,
   `agents-adversarial.spec.ts`, `visual-adversarial.spec.ts`, browser `agents-dialog.test.ts`, core `agent-file.test.ts`,
   server `agent-file-http.test.ts`, coordination `v2-seats.test.ts`. Never run tests locally.
 - After changing the protocol, run `bun run generate` in `packages/client`.

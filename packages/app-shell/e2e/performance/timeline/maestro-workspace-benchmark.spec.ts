@@ -60,7 +60,7 @@ benchmark("opens Maestro, reads each view, and returns to the preserved Chat dra
   })
   const views = [
     { name: "Plans & context", heading: "Keep approval tied to the reviewed change" },
-    { name: "Reviews", heading: "Review receipt" },
+    { name: "Reviews", heading: "Specialist review" },
     { name: "Decision history", heading: "Approval presentation" },
     { name: "Work", heading: "Review approval binding" },
   ]

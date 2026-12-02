@@ -7,6 +7,7 @@ import { Effect, Schema } from "effect"
 import type { AgentFile } from "@orchestra/schema/agent-file"
 import { AgentV2 } from "../agent"
 import { FSUtil } from "../fs-util"
+import { Flock } from "../util/flock"
 import { ConfigMarkdown } from "./markdown"
 
 type Fields = Omit<AgentFile.Input, "revision">
@@ -48,26 +49,36 @@ export const write = Effect.fn("ConfigAgentFile.write")(function* (
   input: AgentFile.Input,
 ) {
   const fs = yield* FSUtil.Service
-  const filepath = yield* locate(fs, directory, name)
-  // Every session runs on Maestro, so its file may neither disable it nor take it out of primary mode.
-  if (name === AgentV2.defaultID && (input.disable || (input.mode ?? "primary") !== "primary"))
-    return yield* new RejectedError({
-      path: filepath,
-      reason: "protected",
-      message: "Maestro runs every session, so it cannot be disabled or set to a mode other than primary.",
-    })
-  const existing = yield* content(fs, filepath)
-  if (input.revision !== undefined && input.revision !== revision(existing))
-    return yield* new ConflictError({ path: filepath, message: "The agent file changed since it was read." })
-  const next = render(existing, input)
-  if (next === undefined)
-    return yield* new RejectedError({
-      path: filepath,
-      reason: "unparseable",
-      message: "The agent file's front matter cannot be parsed. Fix it by hand.",
-    })
-  yield* replace(fs, filepath, next)
-  return info(filepath, next)
+  const root = yield* fs.realPath(directory)
+  // One stable OS lock per physical project also serializes case collisions and agent/ versus agents/
+  // ownership. The revision comparison and the rename must share this lock across server instances.
+  const key = `agent-file:${process.platform === "win32" ? root.toLowerCase() : root}`
+  return yield* Effect.gen(function* () {
+    yield* Flock.exclusive(key)
+    // A canceled HTTP request must finish any pending filesystem operation before releasing exclusion.
+    return yield* Effect.gen(function* () {
+      const filepath = yield* locate(fs, root, name)
+      // Every session runs on Maestro, so its file may neither disable it nor take it out of primary mode.
+      if (name === AgentV2.defaultID && (input.disable || (input.mode ?? "primary") !== "primary"))
+        return yield* new RejectedError({
+          path: filepath,
+          reason: "protected",
+          message: "Maestro runs every session, so it cannot be disabled or set to a mode other than primary.",
+        })
+      const existing = yield* content(fs, filepath)
+      if (input.revision !== undefined && input.revision !== revision(existing))
+        return yield* new ConflictError({ path: filepath, message: "The agent file changed since it was read." })
+      const next = render(existing, input)
+      if (next === undefined)
+        return yield* new RejectedError({
+          path: filepath,
+          reason: "unparseable",
+          message: "The agent file's front matter cannot be parsed. Fix it by hand.",
+        })
+      yield* replace(fs, filepath, next)
+      return info(filepath, next)
+    }).pipe(Effect.uninterruptible)
+  }).pipe(Effect.scoped)
 })
 
 /** The editor's view of a file, or undefined when its front matter cannot be parsed. */

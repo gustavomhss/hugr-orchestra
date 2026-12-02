@@ -346,6 +346,7 @@ export function AgentScreen(props: {
                     <AgentToolPermissions
                       rules={props.agent.permission}
                       file={state.file?.permission}
+                      filePath={state.file?.path}
                       draft={draft.permission}
                       servers={props.mcpServers}
                       onChange={(tool, choice) => setDraft("permission", tool, choice)}

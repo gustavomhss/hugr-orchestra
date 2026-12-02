@@ -17,7 +17,6 @@ import {
 
 test.use({ viewport: { width: 1400, height: 900 }, serviceWorkers: "block" })
 test.describe.configure({ retries: 0 })
-test.setTimeout(120_000)
 
 test("sidebar navigation protects an unsaved agent draft", async ({ page }, info) => {
   const mock = await setup(page, {
@@ -242,6 +241,8 @@ test("switching project cannot replace a dirty agent profile without explicit di
   expect(mock.writes).toHaveLength(0)
 })
 
+// Native select insertion runs in Chromium: Happy DOM 20.12.0 resolves multiple selected
+// options by their count instead of the selected option's DOM position.
 test("a late MCP catalog shows the stored permission without creating a dirty draft", async ({ page }) => {
   const mock = await setup(page, {
     files: {

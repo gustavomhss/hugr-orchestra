@@ -43,7 +43,9 @@ instructions**, **Tool permissions** and removal where supported.
   shows the server's resolved permission rules as read-only instead. The last matching rule wins; session and workflow
   restrictions can narrow access further. A scalar rule replaced by a later matching rule is marked **overridden**.
   Selecting a new action places that rule after existing rules when saved; untouched rules keep their order.
-  MCP servers that appear after configuration loads still show their saved permission.
+  Rules containing `?` and overlapping MCP families are included in this check. For example, `docs_*` and
+  `*_search` both apply to `docs_search`; choosing Deny for the docs server places its family rule last without
+  removing the other rule. MCP servers that appear after configuration loads still show their saved permission.
 - Native agents have a managed mode and cannot be removed here. Configurable agents retain their mode and removal
   controls. Older servers that do not report lifecycle ownership keep those controls read-only.
 
@@ -60,7 +62,9 @@ the draft so it can be recovered.
 ## Create, remove and restore
 
 **Create agent** checks the destination before writing. An existing active definition cannot be overwritten by a stale
-directory list. A new definition is created only while the destination is still absent.
+directory list. A new definition is created only while the destination is still absent. Simultaneous creations,
+edits or restores are serialized before checking the revision, including when two server instances open the same
+physical project through different paths. A stale contender receives a conflict and keeps its draft.
 
 Removing a configurable agent preserves its definition and disables it. Use **Restore** in the removal notice, or
 open **Create agent** with the same name later. The latter shows **Restore <name>?** before any write. Confirming

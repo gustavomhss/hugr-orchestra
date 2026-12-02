@@ -209,6 +209,7 @@ export function AgentPortrait(props: { agent: Agent; avatar?: string; class: str
 export function AgentToolPermissions(props: {
   rules: Agent["permission"]
   file: AgentFileInfo["permission"]
+  filePath?: string
   draft: Record<string, PermissionChoice>
   servers: readonly string[]
   onChange: (tool: string, choice: PermissionChoice) => void
@@ -222,7 +223,7 @@ export function AgentToolPermissions(props: {
     })),
   ]
   // The MCP catalog may arrive after the file. Read its untouched value without inventing an Inherit draft.
-  const choice = (tool: string) => props.draft[tool] ?? permissionChoice(props.file, tool)
+  const choice = (tool: string) => props.draft[tool] ?? permissionChoice(props.file, tool, props.filePath)
   const customLabel = (tool: string) => {
     const value = props.file?.[tool]
     return typeof value === "string"
@@ -230,7 +231,7 @@ export function AgentToolPermissions(props: {
       : language.t("orchestra.agents.choice.custom")
   }
   const inheritLabel = (tool: string) => {
-    const action = inheritedAction(props.rules, tool, props.file?.[tool])
+    const action = inheritedAction(props.rules, tool, props.file?.[tool], props.filePath)
     if (!action) return language.t("orchestra.agents.choice.inherit")
     return language.t("orchestra.agents.choice.inheritValue", { action })
   }
@@ -253,7 +254,7 @@ export function AgentToolPermissions(props: {
               <option value="inherit" selected={choice(row.tool) === "inherit"}>
                 {inheritLabel(row.tool)}
               </option>
-              <Show when={permissionChoice(props.file, row.tool) === "custom"}>
+              <Show when={permissionChoice(props.file, row.tool, props.filePath) === "custom"}>
                 <option value="custom" selected={choice(row.tool) === "custom"}>
                   {customLabel(row.tool)}
                 </option>

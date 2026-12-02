@@ -165,6 +165,57 @@ describe("Agent editor", () => {
     expect(permissionChoice(undefined, "docs_*")).toBe("inherit")
   })
 
+  test("question-mark overrides are explicit and a new Deny follows the preserved custom rule", () => {
+    const overridden = { ...file, permission: { bash: "deny" as const, "b?sh": "allow" as const } }
+    const draft = agentDraft(plan, overridden)
+    expect(draft.permission.bash).toBe("custom")
+    expect(agentFileInput(draft, overridden, plan).permission).toEqual(overridden.permission)
+    draft.permission.bash = "deny"
+    expect(Object.entries(agentFileInput(draft, overridden, plan).permission ?? {})).toEqual([
+      ["b?sh", "allow"],
+      ["bash", "deny"],
+    ])
+    expect(permissionChoice({ bash: "deny", "b?sh": "deny" }, "bash")).toBe("deny")
+    expect(permissionChoice({ bash: "deny", "b??sh": "allow" }, "bash")).toBe("deny")
+  })
+
+  test("overlapping MCP families are custom until an explicit action follows them; disjoint rules stay intact", () => {
+    const overridden = {
+      ...file,
+      permission: { "docs_*": "deny" as const, "*_search": "allow" as const, "other_*": { "*": "ask" as const } },
+    }
+    const draft = agentDraft(plan, overridden, ["docs"])
+    expect(draft.permission["docs_*"]).toBe("custom")
+    expect(agentFileInput(draft, overridden, plan).permission).toEqual(overridden.permission)
+    draft.permission["docs_*"] = "deny"
+    expect(Object.entries(agentFileInput(draft, overridden, plan).permission ?? {})).toEqual([
+      ["*_search", "allow"],
+      ["other_*", { "*": "ask" }],
+      ["docs_*", "deny"],
+    ])
+    expect(permissionChoice({ "docs_*": "deny", "other_*": "allow" }, "docs_*")).toBe("deny")
+    expect(permissionChoice({ "docs_*": "deny", "*_search": "deny" }, "docs_*")).toBe("deny")
+  })
+
+  test("Windows server folding is consistent while drafting, displaying and writing a permission change", () => {
+    const windows = {
+      ...file,
+      path: "C:\\repo\\.orchestra\\agent\\plan.md",
+      permission: { bash: "deny" as const, "B?SH": "allow" as const },
+    }
+    const draft = agentDraft(plan, windows)
+    expect(draft.permission.bash).toBe("custom")
+    expect(permissionChoice(windows.permission, "bash", windows.path)).toBe("custom")
+    draft.permission.bash = "deny"
+    expect(Object.entries(agentFileInput(draft, windows, plan).permission ?? {})).toEqual([
+      ["B?SH", "allow"],
+      ["bash", "deny"],
+    ])
+    expect(
+      inheritedAction([{ permission: "B?SH", pattern: "*", action: "allow" }], "bash", undefined, windows.path),
+    ).toBe("allow")
+  })
+
   test("gives each configured MCP server one rule over all its tools, named as core names them", () => {
     expect(mcpPermission("hugr-composer")).toBe("hugr-composer_*")
     expect(mcpPermission("my server.v2")).toBe("my_server_v2_*")

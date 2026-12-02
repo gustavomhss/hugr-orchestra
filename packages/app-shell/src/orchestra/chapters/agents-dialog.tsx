@@ -208,7 +208,8 @@ export function AgentDialog(props: {
       : language.t("orchestra.agents.choice.custom")
   }
   const inheritLabel = (tool: (typeof PERMISSION_TOOLS)[number]) => {
-    const action = props.agent && inheritedAction(props.agent.permission, tool, state.file?.permission?.[tool])
+    const action =
+      props.agent && inheritedAction(props.agent.permission, tool, state.file?.permission?.[tool], state.file?.path)
     if (!action) return language.t("orchestra.agents.choice.inherit")
     return language.t("orchestra.agents.choice.inheritValue", { action })
   }
@@ -544,7 +545,7 @@ export function AgentDialog(props: {
                             <option value="inherit" selected={draft.permission[tool] === "inherit"}>
                               {inheritLabel(tool)}
                             </option>
-                            <Show when={permissionChoice(state.file?.permission, tool) === "custom"}>
+                            <Show when={permissionChoice(state.file?.permission, tool, state.file?.path) === "custom"}>
                               <option value="custom" selected={draft.permission[tool] === "custom"}>
                                 {customLabel(tool)}
                               </option>
