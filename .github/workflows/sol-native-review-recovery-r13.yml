@@ -1,0 +1,77 @@
+name: SOL native review recovery r13
+on:
+  push:
+    branches: [sol-v11-operators]
+    paths:
+      - .github/workflows/sol-native-review-recovery-r13.yml
+      - script/sol-native-review-recovery-r13/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-operator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify exact operator source package
+        id: sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p r13-native-evidence
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path("script/sol-native-review-recovery-r13")
+          raw = (root / "source-manifest.json").read_bytes()
+          expected = "a0bb18a05e7b6b2dc9c0e2b8cb276764099a71b875c5c302444b72b9a8f92f53"
+          assert hashlib.sha256(raw).hexdigest() == expected
+          manifest = json.loads(raw)
+          assert manifest["schema"] == "sol-native-review-recovery-source-r13"
+          assert manifest["syntheticTestMethods"] == 30
+          assert len(manifest["files"]) == 5
+          for item in manifest["files"]:
+              data = (root / item["file"]).read_bytes()
+              assert len(data) == item["bytes"] and hashlib.sha256(data).hexdigest() == item["sha256"]
+          value = {"schema": "sol-native-review-recovery-actual-source-roster-r13",
+                   "sourceCommit": os.environ["GITHUB_SHA"], "runID": os.environ["GITHUB_RUN_ID"],
+                   "attempt": os.environ["GITHUB_RUN_ATTEMPT"], "manifestSHA256": expected,
+                   "files": manifest["files"], "privatePayloadsIncluded": False}
+          Path("r13-native-evidence/actual-source-roster.json").write_text(json.dumps(value, indent=2) + "\n")
+          PY
+      - name: Run 30 synthetic native recovery guards on Linux
+        id: guards
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s script/sol-native-review-recovery-r13 -p 'test_native_recovery_r13.py' -v 2>&1 | tee r13-native-evidence/guards.log
+      - name: Record actual outcomes
+        if: always()
+        shell: bash
+        env:
+          SOURCE_OUTCOME: ${{ steps.sources.outcome }}
+          GUARD_OUTCOME: ${{ steps.guards.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p r13-native-evidence
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          value = {"schema": "sol-native-review-recovery-actual-outcomes-r13",
+                   "sourceCommit": os.environ["GITHUB_SHA"], "runID": os.environ["GITHUB_RUN_ID"],
+                   "attempt": os.environ["GITHUB_RUN_ATTEMPT"], "sourceOutcome": os.environ["SOURCE_OUTCOME"],
+                   "guardOutcome": os.environ["GUARD_OUTCOME"], "nativeOperationPerformed": False}
+          Path("r13-native-evidence/outcomes.json").write_text(json.dumps(value, indent=2) + "\n")
+          PY
+      - name: Upload qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-native-review-recovery-r13-${{ github.run_id }}-${{ github.run_attempt }}
+          path: r13-native-evidence/
+          if-no-files-found: error
