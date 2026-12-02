@@ -23,7 +23,7 @@
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
   "criteriaAudit": "evidence/criteria-audit-r12.json",
-  "currentPublishedCandidate": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+  "currentPublishedCandidate": "07e703e7126dd068eef618360f0d9e2280cf28ee",
   "remainingWork": [
     {
       "kind": "experiment",
@@ -281,10 +281,10 @@
       "next": "R21 corrects the demonstrated workspace selector defect and repeated snapshot work; budgets, corpus, sample count and deadlines remain unchanged."
     }
   ],
-  "candidateKind": "R20 published source, with R21 content-identified read reuse, measurement binding correction and reviewed dev integration being prepared in this commit.",
-  "currentSourceTree": "564e2c256e675eb52c571cea36278e57b7133e9e",
-  "technicalProfileStatus": "R20_NATIVE_INDEX_SUCCEEDED_NORMAL_BENCHMARK_INTERRUPTED_WITHOUT_OBSERVED_SAMPLE",
-  "currentQualification": "evidence/r20-performance-review.json",
+  "candidateKind": "R21 integrated content-identified read cache and measurement correction; R22 promotes the exact CI-generated surface.js bytes and carries completed provenance.",
+  "currentSourceTree": "efd6bc844bd46e34037a05b9e897d6036907d410",
+  "technicalProfileStatus": "R21_NATIVE_QUALITY_AND_PRODUCER_PASS_FINAL_BENCHMARK_PENDING",
+  "currentQualification": "evidence/r22-promoted-candidate.json",
   "completedWork": [
     {
       "item": "PLAN §6/§19 four-layer historical impact",
@@ -370,11 +370,32 @@
       "passed": 2,
       "failed": 0,
       "limit": "Synthetic production UI proof; does not establish native Genesis corpus consumption or C05."
+    },
+    {
+      "item": "R21 deterministic producer and artifact identity",
+      "status": "PASS_COMPLETE_24_FILE_ARTIFACT",
+      "evidence": "evidence/r21-generated-review.json",
+      "runId": 46781699368,
+      "passed": 1,
+      "failed": 0,
+      "outputsVerified": 24,
+      "limit": "Producer/installed Memory proof, not yet final cache or performance qualification."
+    },
+    {
+      "item": "R21 native read cache quality",
+      "status": "PASS",
+      "evidence": "evidence/r21-native-quality-root-review.json",
+      "runId": 46781689424,
+      "passed": 4593,
+      "skipped": 17,
+      "todo": 3,
+      "nativeTypecheck": "PASS",
+      "nativeGuardsPassed": 13
     }
   ],
   "technicalProfileScope": "R20 full type harness passed 3 cases; Genesis UI passed 2 cases with independent 1440/390 viewport review. Normal performance reached an 8724-document native index and snapshot readiness, then recorded one attempted/unobserved sample before SIGTERM 143 and runner shutdown. No artifacts or final cleanup receipt were recovered. Cause remains unknown. R18 diagnostic success and historical declared-corpus metrics retain their original source scope. C05 remains NOT_VERIFIABLE and human sessions remain 0/5.",
-  "updatedAt": "2026-12-02T00:35:36.367838+00:00",
-  "currentCandidateStatus": "R20_TYPES_UI_PASS_NORMAL_PERFORMANCE_INCOMPLETE_R21_PREPARED",
+  "updatedAt": "2026-12-02T00:56:34.381857+00:00",
+  "currentCandidateStatus": "R21_NATIVE_QUALITY_PRODUCER_PASS_R22_PROMOTED_PENDING_FINAL_GATES",
   "latestDiagnostic": "evidence/r18-node-heap-candidate.json",
   "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b",
   "sourceReuseAudit": "evidence/r20-source-reuse-audit.json",

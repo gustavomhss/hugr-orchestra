@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "source": "07e703e7126dd068eef618360f0d9e2280cf28ee",
+  "tree": "efd6bc844bd46e34037a05b9e897d6036907d410",
+  "observedAt": "2026-12-02T00:49:25.964564+00:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "file": "r21-ci-own-guard.log",
+      "bytes": 136642,
+      "sha256": "33148d80dc19be8ffb9e393be5993172dbe133a6817afcff3bb4e8c65fdd3b0e",
+      "runId": 46781641094,
+      "jobId": 143121059164,
+      "result": "success",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46781641094/job/143121059164"
+    },
+    {
+      "file": "r21-ci-guards.log",
+      "bytes": 144511,
+      "sha256": "a601735a4efd28fa2ead242537903ef112dbf6e439023bf0411e28c2098ca7f8",
+      "runId": 46781640953,
+      "jobId": 143121057005,
+      "result": "success",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46781640953/job/143121057005"
+    }
+  ],
+  "ownGuard": {
+    "result": "No Own-anchored path changed; nothing to guard.",
+    "anchoredPathsAffected": 0,
+    "scope": "Workflow trigger and actual no-work decision verified; not a new ownership materialization proof."
+  },
+  "prGuard": {
+    "rules": 78,
+    "paths": 512,
+    "gates": 0,
+    "warnings": 18,
+    "errors": 0,
+    "scope": "Pull-request comparison as run by the configured workflow."
+  },
+  "localIntegratedGuard": {
+    "rules": 78,
+    "paths": 466,
+    "gates": 0,
+    "warnings": 18,
+    "errors": 0,
+    "base": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+    "scope": "Static local check against current origin/dev; a different comparison scope from the PR check."
+  },
+  "warnings": "Seven intentional lossless evidence archives and existing dependency/timeout notices; no suppressions, threshold changes or approval labels."
+}

@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-native-cache-qualification-independent-plan",
+  "reviewer": "/root/atlas_r18_review",
+  "observedAt": "2026-12-02T00:43:40.139020+00:00",
+  "status": "PASS_STATIC_PLAN_ONLY",
+  "baseSource": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+  "futureCandidatePublished": false,
+  "history": {
+    "R5": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+    "R12": "915147eca83465d7168913b249b9e9298235fc9b",
+    "R20": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+    "verifiedControlBlobs": [
+      {
+        "path": "packages/core/test/atlas-quality.test.ts",
+        "blobs": {
+          "R5": "68daf08142c3490394fca68f9ad769e0500597e3",
+          "R12": "68daf08142c3490394fca68f9ad769e0500597e3",
+          "R20": "68daf08142c3490394fca68f9ad769e0500597e3"
+        },
+        "byteIdenticalAcrossHistoricalSources": true
+      },
+      {
+        "path": "packages/core/test/atlas-generated-artifact.test.ts",
+        "blobs": {
+          "R5": "80599d42291dbf19f81adc7e448d71a29d95b919",
+          "R12": "80599d42291dbf19f81adc7e448d71a29d95b919",
+          "R20": "80599d42291dbf19f81adc7e448d71a29d95b919"
+        },
+        "byteIdenticalAcrossHistoricalSources": true
+      },
+      {
+        "path": "packages/core/test/fixture/atlas-generated-request.ts",
+        "blobs": {
+          "R5": "72eba778df7fe2da9262f13e7428022333783dba",
+          "R12": "72eba778df7fe2da9262f13e7428022333783dba",
+          "R20": "72eba778df7fe2da9262f13e7428022333783dba"
+        },
+        "byteIdenticalAcrossHistoricalSources": true
+      },
+      {
+        "path": "modules/atlas/boundary/script/build.ts",
+        "blobs": {
+          "R5": "0511ae618cea7440676a242533b33a953e7b89cd",
+          "R12": "0511ae618cea7440676a242533b33a953e7b89cd",
+          "R20": "0511ae618cea7440676a242533b33a953e7b89cd"
+        },
+        "byteIdenticalAcrossHistoricalSources": true
+      },
+      {
+        "path": "modules/atlas/boundary/test/build.test.ts",
+        "blobs": {
+          "R5": "51ab63706024a31121b821de10fe3f09db4b1832",
+          "R12": "51ab63706024a31121b821de10fe3f09db4b1832",
+          "R20": "51ab63706024a31121b821de10fe3f09db4b1832"
+        },
+        "byteIdenticalAcrossHistoricalSources": true
+      },
+      {
+        "path": ".github/workflows/test-ci.yml",
+        "blobs": {
+          "R5": "34f571b51869b039d0504605960549032bc84877",
+          "R12": "34f571b51869b039d0504605960549032bc84877",
+          "R20": "34f571b51869b039d0504605960549032bc84877"
+        },
+        "byteIdenticalAcrossHistoricalSources": true
+      }
+    ],
+    "interpretation": "R12 reused byte-identical earlier native scopes; this review does not claim a new R12 native-quality execution. Any new adapter source change requires new source-bound qualification."
+  },
+  "producerInventoryReview": {
+    "path": "/workspace/scratch/2d1e0de37a31/r21-boundary-producer-inventory-review.json",
+    "bytes": 3598,
+    "sha256": "b0304eda2fce033312d0347fc3160236db44661bc5d06dc7620f6afb0f1e4040"
+  },
+  "inspectedSourceHashesAtR20": [
+    {
+      "path": "script/test-ci-request.ts",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a"
+    },
+    {
+      "path": "modules/atlas/boundary/README.md",
+      "sha256": "39d6f5d28c159ea0c065905df571b72975684e771a94303c03ed3fb5fcc21d59"
+    },
+    {
+      "path": "modules/atlas/boundary/package.json",
+      "sha256": "f890fe3018771af7390f6c1c804bd77cd1b284a6757656628593c5c2679847d1"
+    },
+    {
+      "path": "modules/atlas/vitest.config.ts",
+      "sha256": "e06dcc93aefffa16fde2f33efaa808b85a28103b68daf804283d6597a178d6e3"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-manifest.test.ts",
+      "sha256": "8e250bed9cddb9cd33e7c0330649bba2affccf791099c9a8091bc2ce3c489c97"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-verify-read.test.ts",
+      "sha256": "8f4863a394a296bdc2fb108047ba55bfd94e1c73386bbfa9c9e15983f2496be9"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/surface-read-index.test.ts",
+      "sha256": "1e3b55c5dc58b407bf04078ef110f9bb0bcf7dd45c4da1dcdaabb47f3f2a4ac1"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/scip-multi-dump.test.ts",
+      "sha256": "8721a8d18b34404fcfc33bc0f1c906427b2db2b1432a22958c646f6561b4d6e5"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/scip-raw-cache.test.ts",
+      "sha256": "1778bac57c170bf49992bd15cef136c40e78d895f77613fc34a3ea7829b5c765"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/scip-corrupt-guard.test.ts",
+      "sha256": "cacf436db460c8cbf769e3ec2473a3be755bb183823a6e4ddceeb0616f1d91b8"
+    },
+    {
+      "path": "modules/atlas/packages/kernel/test/encoder.test.ts",
+      "sha256": "1b5ad9a021621b5482602875cea9d6c4c9bb9c18efb6a5a026bb7b71829457ca"
+    },
+    {
+      "path": "modules/atlas/packages/kernel/test/identity-goldens.test.ts",
+      "sha256": "e4e7d94d7d45f4a46949505f5280b7faef08aa26e8000623cb79da38e50e814f"
+    },
+    {
+      "path": "modules/atlas/boundary/test/read-manifest.test.ts",
+      "sha256": "7821fe78b3e8f460192892b9264ab16f653231a0f7590898aaab0a964ab8f736"
+    },
+    {
+      "path": "packages/core/test/atlas-query.test.ts",
+      "sha256": "c59b13df3f2eba9bce4829894bd22d2b1d7b3899259d717c890baee51f0d10f4"
+    }
+  ],
+  "requests": [
+    {
+      "name": "native-quality",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-quality.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      },
+      "historicalSnapshot": "051e6bcd66dc9ad05d32cfa25f6a3aa11593ff2a",
+      "historicalRunID": 46602264328,
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-native-requests/native-quality.ci-run.json",
+      "file": {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-native-requests/native-quality.ci-run.json",
+        "bytes": 210,
+        "sha256": "cd2da78a7851344457f4357f62415212883ee1920075e9eab3cb54a8682876fa"
+      }
+    },
+    {
+      "name": "boundary-generated",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-generated-artifact.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      },
+      "historicalSnapshot": "50efb5f10721079154714e6403b17237fa09fd7c",
+      "historicalRunID": 46602268928,
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-native-requests/boundary-generated.ci-run.json",
+      "file": {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-native-requests/boundary-generated.ci-run.json",
+        "bytes": 221,
+        "sha256": "93369ad5e851edcda0c9b7ebec21774f0f43ff9774cab53088b9faa9353147f7"
+      }
+    },
+    {
+      "name": "boundary-build-and-read-manifest",
+      "request": {
+        "package": "atlas-boundary",
+        "directory": "modules/atlas/boundary",
+        "packageSelector": "atlas-boundary",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/build.test.ts",
+          "./test/read-manifest.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      },
+      "historicalSnapshot": null,
+      "historicalRunID": null,
+      "note": "Static composition of two existing named test files, using the existing normalized atlas-boundary request. No run has executed this combined vector.",
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-native-requests/boundary-build-and-read-manifest.ci-run.json",
+      "file": {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-native-requests/boundary-build-and-read-manifest.ci-run.json",
+        "bytes": 258,
+        "sha256": "34894533aa1f92a4f4027240705a7e67ec840ba920e1eead411f96f813a2d5c6"
+      }
+    },
+    {
+      "name": "app-types-full",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts"
+        ],
+        "env": {}
+      },
+      "historicalSnapshot": "e6339dc1a643ce3bf60586583bd712458ec5f6bb",
+      "historicalRunID": 46776168281,
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-native-requests/app-types-full.ci-run.json",
+      "file": {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-native-requests/app-types-full.ci-run.json",
+        "bytes": 187,
+        "sha256": "2a14ff70718c9c3e2f66343ccd2b9cba4304c3480c253c66396ca84014f8acd6"
+      }
+    }
+  ],
+  "requestRules": [
+    "Publish immutable source first, then create a direct-child snapshot changing only .ci-run.json; verify source tree, snapshot parent and exact request before dispatch.",
+    "Use the Linux ci-run-linux-* prefix: both exact Core wrappers require Linux, hosted CI identity and their full exact argument vector.",
+    "Do not append -t, extra files, environment settings or alternate timeout to either closed Core wrapper; selected() would become false and the wrapper could skip.",
+    "The combined boundary build/read-manifest request is a generic named-file Bun selection, not the closed generator wrapper.",
+    "No local validator, product, tests, typechecks or generation were executed in this review."
+  ],
+  "nativeQuality": {
+    "wrapper": "packages/core/test/atlas-quality.test.ts",
+    "requestName": "native-quality",
+    "stages": [
+      "Assert hosted Linux identity and HEAD==GITHUB_SHA.",
+      "Complete immutable snapshot ancestry when checkout is shallow.",
+      "npm ci --no-audit --no-fund in modules/atlas.",
+      "npm run typecheck in modules/atlas.",
+      "Resolve the source-bound EARS baseline.",
+      "Run 13 native guards sequentially and retain all failed stages.",
+      "npm run test -- --reporter=dot in modules/atlas.",
+      "Require no failing guard/Vitest stage, no truncated command output and elapsed budget under 900000 ms."
+    ],
+    "guards": [
+      "godfile-guard",
+      "layer-guard",
+      "reference-model-guard",
+      "spec-conformance-guard",
+      "id-integrity",
+      "command-doc-guard",
+      "wiring-guard",
+      "adr-citation-guard",
+      "req-clause-guard",
+      "ears-coamend-guard",
+      "doc-transcript-guard",
+      "service-gate-guard",
+      "own-snapshot-guard"
+    ],
+    "suiteSelection": "The existing wrapper runs the standalone Atlas Vitest suite. It has no approved narrow-test filter. Current Vitest globs include packages/*/test/**/*.test.ts and therefore the listed existing and newly added adapter cache tests.",
+    "reviewReceipt": "Record terminal success, the named outer wrapper PASS and 0 FAIL, actual nested Vitest file/test counts, all native guard outcomes and full log. Outer 1 PASS is not a count of native tests.",
+    "artifactExpected": false
+  },
+  "producer": {
+    "wrapper": "packages/core/test/atlas-generated-artifact.test.ts",
+    "requestName": "boundary-generated",
+    "inventoryCountAfterReviewedCorrection": 24,
+    "inventory": [
+      "src/generated/boundary.d.ts",
+      "src/generated/boundary.js",
+      "src/generated/context.d.ts",
+      "src/generated/context.js",
+      "src/generated/genesis-knowledge.d.ts",
+      "src/generated/genesis-knowledge.js",
+      "src/generated/materialize.d.ts",
+      "src/generated/materialize.js",
+      "src/generated/mine.d.ts",
+      "src/generated/mine.js",
+      "src/generated/native-header.d.ts",
+      "src/generated/native-header.js",
+      "src/generated/native-memory.d.ts",
+      "src/generated/native-memory.js",
+      "src/generated/record-log.d.ts",
+      "src/generated/record-log.js",
+      "src/generated/record.d.ts",
+      "src/generated/record.js",
+      "src/generated/surface-host.d.ts",
+      "src/generated/surface-impact.d.ts",
+      "src/generated/surface-read.d.ts",
+      "src/generated/surface-workspace.d.ts",
+      "src/generated/surface.d.ts",
+      "src/generated/surface.js"
+    ],
+    "allowedBootstrapDifference": "before may differ from first after a deliberate adapter source change. Record the expected generated delta; do not misapply the historical R5 before==first observation as a new acceptance requirement.",
+    "requiredEqualities": [
+      "first == second",
+      "check:generated output hashes == second",
+      "artifactFiles == second",
+      "final source hashes == initial source hashes",
+      "final lock hashes == initial lock hashes"
+    ],
+    "otherGates": [
+      "official generator twice",
+      "official --check",
+      "installed native Memory behavior",
+      "all owned cleanup joined",
+      "qualified true at final provenance stage",
+      "budgets and output completeness unchanged"
+    ],
+    "artifact": {
+      "workflowStep": "Upload Atlas boundary qualification evidence",
+      "nameTemplate": "atlas-generated-<run_id>-<run_attempt>-<snapshot_sha>",
+      "runnerDirectory": "test-ci-evidence/atlas-generated/",
+      "archiveContents": [
+        "provenance.json",
+        "src/generated/<the 24 inventoried files>"
+      ],
+      "retentionDays": 7,
+      "listEndpointTemplate": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/<run_id>/artifacts",
+      "downloadEndpointTemplate": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/<artifact_id>/zip",
+      "expectedAfterFailure": "Upload uses always(), but a provider shutdown can still skip it; an artifact is not guaranteed by the condition alone."
+    },
+    "promotionProcedure": [
+      "Require terminal successful producer job, full named test PASS, and provenance qualified=true, stage=qualified, cleanupJoined=true with the exact source snapshot and request.",
+      "Download the Actions artifact, verify archive digest against GitHub metadata, then extract only safe unique regular paths.",
+      "Recompute all 24 artifact file SHA256/lengths and compare with artifactFiles/second/first; verify source files, generator files and the two locks against the immutable candidate.",
+      "Verify before against the old committed generated bytes. Differences before→first are permitted only as recorded output of this producer.",
+      "Copy the 24 generated files byte-for-byte into modules/atlas/boundary/src/generated; never patch minified output by hand.",
+      "Publish a new source containing those exact generated bytes. Verify producer-input source and lock hashes remain identical; record the precise candidate→promoted-source delta.",
+      "On the promoted source run the combined boundary build/read-manifest request. The build test proves the committed 24 files, including genesis-knowledge, reproduce the generator.",
+      "If any producer input changed after the build, regenerate from that new input source; do not transfer a stale artifact merely because a filename is unchanged."
+    ]
+  },
+  "minimumGates": [
+    {
+      "order": 1,
+      "name": "native-quality",
+      "sourcePhase": "Reviewed adapter cache source plus meaningful new cache regression cases.",
+      "purpose": "Native typecheck, all existing invariant guards and actual standalone native tests."
+    },
+    {
+      "order": 2,
+      "name": "boundary-generated",
+      "sourcePhase": "Same immutable candidate as native quality; may run in a separate job in parallel.",
+      "purpose": "Produce the complete deterministic 24-file boundary artifact with provenance, then promote exact bytes."
+    },
+    {
+      "order": 3,
+      "name": "boundary-build-and-read-manifest",
+      "sourcePhase": "After exact artifact promotion.",
+      "purpose": "Prove committed generated freshness and actual bundled read invalidation/identity behavior."
+    },
+    {
+      "order": 4,
+      "name": "app-types-full",
+      "sourcePhase": "Final source after generated promotion and measurement helper correction.",
+      "purpose": "Preserve the existing 3-wrapper type gate, including all app E2E files; native quality does not typecheck the measurement helper."
+    },
+    {
+      "order": 5,
+      "name": "repository guard gate",
+      "sourcePhase": "Final reviewed source.",
+      "purpose": "The existing repository requirement remains: check:guards --base origin/dev. Earlier R20 output does not qualify changed files."
+    },
+    {
+      "order": 6,
+      "name": "normal performance qualification",
+      "sourcePhase": "After correctness/generation/types gates pass.",
+      "purpose": "Exactly the unchanged protocol: 3 repeats x 34 samples per each of 3 operations = 306, PNG/clock/manifest audit, nearest-rank p95 2000/100/500 ms, all failures retained and native cleanup completed.",
+      "scope": "Preparation success and source tests do not certify performance. A separate new diagnostic is not inherently required if the final ordinary benchmark supplies all three complete native and cleanup receipts; use a diagnostic only to resolve a concrete remaining runtime uncertainty."
+    }
+  ],
+  "existingCacheRiskCoverage": [
+    {
+      "test": "modules/atlas/packages/adapter-io/test/surface-read-manifest.test.ts",
+      "existingCoverage": [
+        "A new openSurface instance per snapshot; repeated reads keep identity when inputs are unchanged.",
+        "Replacing a valid SCIP at equal size and restored mtime changes manifest, edges and indexed paths despite the legacy raw memo being primed.",
+        "Projection, staged Git index and published Own bytes affect the appropriate identity; native fact addresses remain unchanged.",
+        "Missing and corrupt indexes remain distinct; NFC/NFD ambiguous dependency paths fail closed.",
+        "Prior returned reads remain immutable after later source changes."
+      ],
+      "limits": "It does not by itself prove a new cache's bounded retention, cache-hit derivation reuse, roots/dump enumeration invalidation or eviction."
+    },
+    {
+      "test": "modules/atlas/packages/adapter-io/test/surface-verify-read.test.ts",
+      "existingCoverage": [
+        "A same-size/mtime replacement preserves the old general reader memo but changes verifyRead from proven to abstain.",
+        "The artifact digest must equal the original canonical id({bytes: hexadecimal}) for the newly captured bytes.",
+        "A query for the new path becomes proven under the same captured manifest.",
+        "Corrupt current bytes refuse index-identity-unavailable instead of using an older valid index.",
+        "Previously returned objects remain unchanged."
+      ],
+      "limits": "Add a public snapshot-then-verifyRead sequence if the new implementation separates compact snapshot data from full verification documents."
+    },
+    {
+      "test": "modules/atlas/packages/adapter-io/test/surface-read-index.test.ts",
+      "existingCoverage": [
+        "Real SCIP produces the exact sorted dependents and counts.",
+        "Missing and corrupt index states preserve different scip/source semantics."
+      ],
+      "limits": "Does not warm a new cache and then test deletion, invalid file type, repair or eviction."
+    },
+    {
+      "test": "modules/atlas/packages/adapter-io/test/scip-multi-dump.test.ts",
+      "existingCoverage": [
+        "Legacy dump plus index.d merge, roots rebasing, per-document indexer and local-symbol behavior.",
+        "Root traversal/Windows-shaped root refusal, corrupt dump isolation, malformed roots degradation."
+      ],
+      "limits": "These existing cases exercise the general reader. A new catalog memo still needs warmed-cache roots/list/rename/add/remove transitions at its actual public read path."
+    },
+    {
+      "test": "modules/atlas/packages/adapter-io/test/scip-raw-cache.test.ts",
+      "existingCoverage": [
+        "The existing stat-keyed raw reader detects a changed-size rewrite for readScip and readScipIndexerName."
+      ],
+      "limits": "This is not sufficient evidence for exact-byte read-manifest caching: the test intentionally changes size, whereas the stronger equal-size/mtime attacks live in surface-read-manifest and surface-verify-read."
+    },
+    {
+      "test": "modules/atlas/packages/adapter-io/test/scip-corrupt-guard.test.ts",
+      "existingCoverage": [
+        "Present corrupt protobuf fails closed to an empty projection through readScipOrEmpty.",
+        "Valid bytes retain the full fixed oracle; unwrapped raw read throws on corrupt bytes."
+      ],
+      "limits": "It is a general-reader control, not proof of compact-cache invalidation after a prior good catalog hit."
+    },
+    {
+      "test": "modules/atlas/packages/kernel/test/encoder.test.ts + identity-goldens.test.ts",
+      "existingCoverage": [
+        "The published encoder seam defaults to BLAKE3 and retains canonical preimages and pinned identities."
+      ],
+      "limits": "Do not alter goldens or the public digest algorithm to make a cache optimization pass."
+    },
+    {
+      "test": "modules/atlas/boundary/test/read-manifest.test.ts",
+      "existingCoverage": [
+        "Imports the generated surface bundle actually used by the host.",
+        "Knowledge, policy and native memory independently invalidate read identity at fixed HEAD.",
+        "A valid same-size/mtime index replacement changes the dependency edge and manifest.",
+        "Retained previous reads remain byte-stable after knowledge, Own and index changes.",
+        "Missing/unreadable sources preserve gaps and never become complete coverage."
+      ],
+      "limits": "Run after artifact promotion. It does not exercise the compact-cache verification path specifically."
+    },
+    {
+      "test": "modules/atlas/boundary/test/build.test.ts",
+      "existingCoverage": [
+        "Inventories all package export targets plus four surface declaration fragments: 24 outputs.",
+        "Deletes outputs in an isolated fixture, runs the official generator, and compares all resulting bytes to committed bytes.",
+        "Runs --check, then proves every output's whitespace drift and every absence is rejected with its exact path."
+      ],
+      "limits": "Run after promotion; with stale committed generated files it is expected to reject the candidate."
+    },
+    {
+      "test": "packages/core/test/atlas-query.test.ts",
+      "existingCoverage": [
+        "Synthetic Core service-port tests preserve manifest-bound verification results and reject changed expected manifests."
+      ],
+      "limits": "Do not count this as filesystem, actual SCIP decode, cache invalidation or native oracle execution; the file explicitly uses synthetic ports."
+    }
+  ],
+  "newCacheSpecificCoverageRequiredByChange": [
+    "Exact canonical artifact digest equality on both a cold miss and a warm hit; no public hash/preimage change.",
+    "Fresh byte capture and same-size/mtime replacement after warming the new cache; never return a prior good index for missing, unreadable, non-regular or corrupt current input.",
+    "Recovery from corrupt/missing/malformed roots states to valid input after a cache was warmed.",
+    "Change only roots mapping, dump addition/removal/rename or directory-enumeration failure while dump bytes are unchanged; reflect current states, identities and rebased edges.",
+    "Alternate repository roots with identical dump bytes; no cross-root contamination, and bounded retention/eviction preserves correctness.",
+    "Warm snapshot then verifyRead: the verifier still receives actual documents captured with its manifest and yields the correct verdict, including after an equal-size/mtime replacement.",
+    "A caller cannot mutate a shared cached collection to poison later snapshots; prior snapshots remain stable when a new generation replaces the cache."
+  ],
+  "testDesignLimits": [
+    "Use existing real protobuf/temp-file/public surface fixtures and actual implementation; do not introduce a duplicate cache implementation in the tests.",
+    "Do not replace the exact-byte guard with stat-only invalidation.",
+    "Bounded retention and elimination of large raw buffers/protobuf/hex references also need static review; do not certify heap headroom from a tiny-fixture passing test.",
+    "Do not add unstable wall-clock thresholds to functional unit tests or move benchmark work into artificial fixture warmups."
+  ],
+  "nonClaims": [
+    "This plan and inventory review are static only. No candidate has been generated, promoted, tested or benchmarked by this reviewer.",
+    "R20 performance remains INCOMPLETE/NOT_CERTIFIED with unknown first-sample and SIGTERM causes, zero artifacts and unconfirmed native cleanup.",
+    "The ambiguous measurement selector is independently confirmed and does not establish why the runner received SIGTERM.",
+    "The planned cache may reduce repeated decode/hash work but its first miss still needs source-bound measurement; no p95 or OOM conclusion is inferred.",
+    "C05 and human UX acceptance remain separate."
+  ],
+  "actions": {
+    "repositoryEditedByReviewer": false,
+    "localProductExecuted": false,
+    "localTestsExecuted": false,
+    "runsDispatched": 0,
+    "published": false
+  }
+}

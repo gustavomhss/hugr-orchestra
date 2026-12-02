@@ -163,7 +163,8 @@ fornecem um p95. [Revisão terminal](evidence/r20-performance-review.json),
 [progresso completo extraído](evidence/r20-performance-progress.json) e
 [log integral comprimido sem perdas](evidence/r20-performance-job.log.gz).
 
-**R21 em preparação** corrige dois defeitos independentes dessa causa desconhecida:
+**R21**, fonte `07e703e7126dd068eef618360f0d9e2280cf28ee`, corrige dois defeitos
+independentes dessa causa desconhecida:
 o helper buscava o marcador v2 tanto no frame externo como no workspace que
 publica o manifesto; agora ambos os pontos de leitura usam esse workspace.
 Um caso de produção exercita o helper real antes e depois de uma seleção,
@@ -176,10 +177,29 @@ O primeiro miss continua sujeito ao custo de decode e derivação.
 A base `dev` foi conferida em `03b2c8e3ee52d21ba9867ed759a3928492c494c7`.
 A composição com R20 não tem conflitos textuais e passou por revisão estática
 independente. Os 52 caminhos de integração foram aplicados ao candidato, sem
-colisão com as correções Atlas. Ainda faltam geração/promoção da fronteira,
-gates próprios do cache, tipos integrados e o benchmark normal contratado.
+colisão com as correções Atlas. Os guards automáticos da PR passaram: 78 regras,
+512 caminhos, zero gates/erros e 18 avisos. O guard Own registrou zero caminhos
+ancorados atingidos. A checagem estática contra o `dev` atual passou em 466
+caminhos; são comparações com bases distintas. Os avisos preservam arquivos de
+evidência sem perdas e dependências/prazos já documentados.
+Ainda faltam gates próprios do cache, tipos integrados e o benchmark contratado.
 Isso não é merge de PR nem qualificação da árvore integrada.
 [Revisão de integração](evidence/r20-integration-review.json).
+
+**R22 em preparação** promove o artefato do
+[produtor R21, run 46781699368](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46781699368):
+**1 PASS / 0 FAIL / 68 assertions**, geração dupla determinística e limpeza
+concluída. Autor, root e revisão independente conferiram os 24 outputs; root
+também recalculou os hashes das 374 fontes, dois locks e 24 gerados anteriores.
+Somente `surface.js` muda, de 635.840 para 637.182 bytes; os outros 23 arquivos
+são idênticos. Não houve geração local. O [gate nativo R21](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46781689424)
+passou: **4.593 testes / 596 arquivos aprovados**, preservando 17 skips, três
+todos e dois arquivos pulados; typecheck nativo e os 13 guards aprovados.
+O controle Omni registrou 21 spawns, zero delegated. Build/read-manifest do
+pacote promovido, tipos completos e a regressão do helper serão executados
+nessa fonte antes do benchmark normal.
+[Plano R22](evidence/r22-promoted-candidate.json) e
+[recibo completo do produtor](evidence/r21-generated-provenance.json).
 
 A [auditoria de reutilização](evidence/r20-source-reuse-audit.json) preserva
 16 de 18 escopos de árvore R12 e identifica os deltas Core/App. No corpus
