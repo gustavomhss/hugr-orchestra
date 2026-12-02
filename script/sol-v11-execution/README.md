@@ -2,7 +2,7 @@
 
 This package prepares one delegated owner reply after the real V11 presentation, observes the native decision/grant/arm/Task chain, and provides a first-dispatch continuation only when the current V11 grant remains unused. It creates no native approval, authorization, reservation, worker result, review or qualification record itself.
 
-Source preparation used file reads, edits, hashes and AST parsing only. The twenty synthetic tests have not been run locally or on the Mac. The root operator must qualify these exact sources in actual GitHub Actions Linux before invoking their operational modes. The root remains the only live operator. The frozen permission and plan packages are unchanged.
+Source preparation used file reads, edits, hashes and AST parsing only. The twenty synthetic tests have not been run locally or on the Mac. Revision 1 actually ran in Actions Linux run `46917086209`, job `143587963987`, commit `a99161876158606db81357660d0e2d964686bc3f`: nineteen passed and one rejection-fixture test failed. The first expected exception rolled back the fixture setup because its shared SQLite connection had uncommitted writes; the second subcase then saw an empty database. Revision 2 commits each synthetic state before observing it and after restoring it, and checks that the complete event fixture remains present. All operational sources and the qualified owner source remain byte-exact. The original failed qualification and revision 1 are preserved. These exact revision 2 bytes still require a new real Actions Linux qualification before operation. The root remains the only live operator. The frozen permission and plan packages are unchanged.
 
 ## Scope and dependencies
 

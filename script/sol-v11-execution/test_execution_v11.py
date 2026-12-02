@@ -211,9 +211,15 @@ class AuthorityTests(unittest.TestCase):
             row = self.f.rows[index]
             changed = copy.deepcopy(row['data']); mutate(changed)
             self.f.db.execute('UPDATE event SET data=? WHERE id=?', (json.dumps(changed), row['id']))
-            with self.assertRaises(ValueError):
-                self.f.namespace()['dispatch_observe']()
+            # A failed read-only guard may roll back its read transaction. Commit
+            # the synthetic native state first, as a separate writer would do.
+            self.f.db.commit()
+            with self.subTest(event=row['id']):
+                with self.assertRaises(ValueError):
+                    self.f.namespace()['dispatch_observe']()
+            self.assertEqual(self.f.db.execute('SELECT count(*) FROM event').fetchone()[0], len(self.f.rows))
             self.f.db.execute('UPDATE event SET data=? WHERE id=?', (json.dumps(row['data']), row['id']))
+            self.f.db.commit()
 
     def test_missing_success_never_emits_first_dispatch_receipt(self):
         self.f.dispatched()

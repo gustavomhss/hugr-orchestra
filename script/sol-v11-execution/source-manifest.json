@@ -24,8 +24,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 12365,
-      "sha256": "4f18fb99d37f03548ff0f137812e0d412ec315f28dea39480ab6d34551398a09"
+      "bytes": 12977,
+      "sha256": "876e4a7fc18034f450730a0e4c66388a96b501f96dbaca28d68214641ec57433"
     },
     {
       "path": "execution_remote_v11.py",
@@ -54,8 +54,23 @@
     },
     {
       "path": "test_execution_v11.py",
-      "bytes": 26795,
-      "sha256": "88031f07221af0131f0a1b39affce2a56f14d4dba7766bae4fa7c23f3de9102d"
+      "bytes": 27184,
+      "sha256": "aa89b063f85054eb32c8710f01bed3e237d27d54758123751456540bf6e63643"
     }
-  ]
+  ],
+  "revision": 2,
+  "priorFailedQualification": {
+    "sourceManifestSHA256": "4a61d810583b2879a52926f14d2ba957866afc63ff75d09febfbb747156ff187",
+    "sourceCommit": "a99161876158606db81357660d0e2d964686bc3f",
+    "runID": 46917086209,
+    "jobID": 143587963987,
+    "attempt": 1,
+    "testsPassed": 19,
+    "testsFailed": 1,
+    "conclusion": "failure",
+    "artifactID": 15625860833,
+    "artifactBytes": 2475,
+    "artifactSHA256": "e15507fc3a97a00663a642d2a781ffe0c7081368f88804108fd607840a147dd6",
+    "reason": "Uncommitted synthetic SQLite fixture was rolled back by the first expected rejection; production guards unchanged"
+  }
 }

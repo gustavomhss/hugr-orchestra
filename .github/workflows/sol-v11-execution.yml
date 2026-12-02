@@ -31,7 +31,7 @@ jobs:
           from pathlib import Path
           root = Path('script/sol-v11-execution')
           raw = (root / 'source-manifest.json').read_bytes()
-          assert hashlib.sha256(raw).hexdigest() == '4a61d810583b2879a52926f14d2ba957866afc63ff75d09febfbb747156ff187', 'Frozen source manifest differs'
+          assert hashlib.sha256(raw).hexdigest() == '9e830fa73d45435d9e5ae9d3b1df985af0cbe0a7ba3daceb7b1c2cfc2756bb5c', 'Frozen source manifest differs'
           manifest = json.loads(raw)
           assert manifest['expectedTestMethods'] == 20 and len(manifest['files']) == 7
           observed = []
