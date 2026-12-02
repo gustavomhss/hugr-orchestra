@@ -290,7 +290,9 @@ for (const labels of cases) {
       const rows = () => [...app.host.querySelectorAll<HTMLTableRowElement>("tbody tr")]
       const column = [...app.host.querySelectorAll("thead th")].map(text).indexOf("Footprint")
       const footprint = (index: number) => text(rows()[index]!.querySelectorAll("td")[column]!)
-      expect(footprint(0)).toBe("512 B")
+      expect(footprint(0)).toContain("512 B")
+      expect(footprint(0)).toContain(labels.locale === "en" ? "Previous reading" : "Leitura anterior")
+      expect(footprint(0)).not.toContain("omni.darwin.phys-footprint")
       app.host.querySelector<HTMLInputElement>(".activity-technical input")!.click()
       expect(footprint(0)).toContain("omni.darwin.phys-footprint")
       expect(footprint(0)).toContain("2 s")

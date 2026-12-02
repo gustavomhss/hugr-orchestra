@@ -496,7 +496,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
                           {(footprint) => (
                             <>
                               <span>{bytes(footprint().bytes)}</span>
-                              <Show when={failedInspection(row)}>
+                              <Show when={failedInspection(row) || row.state !== "alive" || footprint().sampledAt !== row.sampledAt}>
                                 <span class="mx-note">{language.t("orchestra.monitor.previousReading")}</span>
                               </Show>
                               <Show when={state.technical}>
