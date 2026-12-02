@@ -4,7 +4,9 @@ import { basename, join } from "node:path"
 import { expect, test, type Locator, type Response } from "@playwright/test"
 import { Schema } from "effect"
 import { AtlasSnapshotResult } from "@orchestra/schema/atlas-screen"
+import type { ServerConnection } from "../../src/context/server"
 import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
+import { ScopedKey, ServerScope } from "../../src/utils/server-scope"
 import { prepareAtlasPage, startAtlasNative } from "../performance/atlas/atlas-native.fixture"
 
 const REGISTRY = "packages/app-shell/src/orchestra/chapter-route.tsx"
@@ -16,8 +18,10 @@ const CHAIN = [
   `${ATLAS}/v2/ownership-document.tsx`,
 ] as const
 const SCREEN = "orchestra:chapter:atlas"
+const UI_TIMEOUT_MS = 30_000
 
 test.describe.configure({ retries: 0 })
+test.use({ actionTimeout: UI_TIMEOUT_MS, navigationTimeout: UI_TIMEOUT_MS })
 
 // C06/T2 facilitator preparation on the real checkout. These screenshots reveal the answer;
 // they are not the blinded stimulus, human sessions, UX-FIND acceptance or performance samples.
@@ -85,6 +89,19 @@ test("Atlas 2 follows the native Ownership implementation from its screen @produ
     const binding = native.ready
     receipt.native = { ready: binding, receipt: "atlas-native-receipt.json", cleanup: "PENDING" }
     await prepareAtlasPage(page, binding)
+    // The shared fixture seeds the canonical-local layout. The ordinary production bundle can instead
+    // treat this ephemeral origin as a separate server; LayoutProvider then reads Persist.serverGlobal.
+    // Seed that additional key with the same real checkout selection, using the production scope contract.
+    const layoutScope = ServerScope.fromServerKey(binding.origin as ServerConnection.Key)
+    const layoutStorageKey = `orchestra.global.dat:${ScopedKey.from(layoutScope, "layout")}`
+    await page.addInitScript(({ key, directory, origin }) => {
+      localStorage.setItem(key, JSON.stringify({ home: { selection: { server: origin, directory } } }))
+    }, { key: layoutStorageKey, directory: binding.directory, origin: binding.origin })
+    const projectInitialization = {
+      server: binding.origin, directory: binding.directory, layoutStorageKey, atlasChapterObserved: false,
+    }
+    receipt.projectInitialization = projectInitialization
+    checkpoint()
 
     const matches = (response: Response, pathname: string, path?: string) => {
       const url = new URL(response.url())
@@ -120,14 +137,22 @@ test("Atlas 2 follows the native Ownership implementation from its screen @produ
       scope.getByRole("button").filter({ has: page.locator("code").filter({ hasText: new RegExp(`^${escapeRegex(path)}$`) }) })
 
     // Observe the actual application requests before navigation; no route interception or synthetic data.
-    const snapshotResponse = page.waitForResponse((response) => matches(response, "/api/atlas/snapshot"))
-    const registryResponse = page.waitForResponse((response) => matches(response, "/api/fs/read", REGISTRY))
+    const openAtlas = async () => {
+      await page.goto(new URL(atlasHref("explore", "", {
+        experience: "2", scope: binding.scopeA, target: binding.scopeA, surface: "screens",
+      }), binding.origin).href, { waitUntil: "commit" })
+      // A missing project shows the shell's chooser and never mounts Atlas or requests its snapshot.
+      // Assert this observable boundary before a missing response can consume the native fixture lifetime.
+      await expect(page.locator('[data-component="orchestra-atlas"]')).toBeVisible()
+      projectInitialization.atlasChapterObserved = true
+      checkpoint()
+    }
+    const snapshotResponse = page.waitForResponse((response) => matches(response, "/api/atlas/snapshot"), { timeout: UI_TIMEOUT_MS })
+    const registryResponse = page.waitForResponse((response) => matches(response, "/api/fs/read", REGISTRY), { timeout: UI_TIMEOUT_MS })
     const [snapshotHTTP, registryHTTP] = await Promise.all([
       snapshotResponse,
       registryResponse,
-      page.goto(new URL(atlasHref("explore", "", {
-        experience: "2", scope: binding.scopeA, target: binding.scopeA, surface: "screens",
-      }), binding.origin).href, { waitUntil: "commit" }),
+      openAtlas(),
     ])
     expect(snapshotHTTP.status()).toBe(200)
     expect(new URL(snapshotHTTP.url()).searchParams.get("location[directory]")).toBe(binding.directory)
@@ -197,7 +222,7 @@ test("Atlas 2 follows the native Ownership implementation from its screen @produ
         await sourcePanel.locator(".atw-source-identity summary").click()
         await expect(sourcePanel.locator(".atw-source-identity dd code")).toHaveText(binding.manifestId)
         const [response] = await Promise.all([
-          page.waitForResponse((result) => matches(result, "/api/fs/read", path)),
+          page.waitForResponse((result) => matches(result, "/api/fs/read", path), { timeout: UI_TIMEOUT_MS }),
           sourcePanel.getByRole("button", { name: "Ler arquivo atual", exact: true }).click(),
         ])
         const text = await saveSource(response, path)
