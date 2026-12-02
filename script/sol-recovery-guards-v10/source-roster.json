@@ -1,0 +1,115 @@
+{
+  "schema": "sol-recovery-guards-source-roster-v10",
+  "version": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "guardBranch": "sol-recovery-guards",
+  "nativeHostBranch": "sol-tutubom-v10",
+  "origins": {
+    "preparedHostFiles": [
+      {
+        "path": ".github/workflows/sol-native-resume.yml",
+        "bytes": 58355,
+        "sha256": "9261c4a5da1d73df357b27ac66b1cc913526cc6ca8043ced93caf05f8fcfa0f3"
+      },
+      {
+        "path": "script/sol-native-rehost-v10.py",
+        "bytes": 28937,
+        "sha256": "2935e9a7fb2c4cbfa6c446c133a08c0ef2b57b69e4a553074d5f3a34cf566823"
+      },
+      {
+        "path": "script/test-sol-native-host-control.py",
+        "bytes": 16188,
+        "sha256": "4cb849aa61ab5cf4d6894b38401075f9245dab3f884e1a020b0dd74db4a63ba5"
+      },
+      {
+        "path": "script/test-sol-native-rehost-v10.py",
+        "bytes": 12184,
+        "sha256": "abeff15a441d5591459aa01e55e875e8c46bef89128aea1c1cf623173313bc3f"
+      }
+    ],
+    "coldRevisionManifestSHA256": "064a0975eafcd5c70a9387f88a23e88a282a5cc5ff0b7a08049e63c847005363",
+    "coldPackageManifestSHA256": "592b789eb5036f9db22d8366482d0a100d8fa8627606697228654ef95dc1e0f8",
+    "mapExtensionManifestSHA256": "dc1cb111ff0b53d82a35eb2cf75546de93b17d9c6fcd07450638d2664c210b01"
+  },
+  "contents": "Only code, declared synthetic fixtures and historical identity/file-hash rosters. No campaign databases, encrypted transports, operator receipt files, tool-output files or scratch execution observations.",
+  "files": [
+    {
+      "path": ".github/workflows/sol-native-resume.yml",
+      "bytes": 58355,
+      "sha256": "9261c4a5da1d73df357b27ac66b1cc913526cc6ca8043ced93caf05f8fcfa0f3",
+      "role": "unchanged-prepared-host-source"
+    },
+    {
+      "path": ".github/workflows/sol-recovery-guards.yml",
+      "bytes": 4747,
+      "sha256": "44077055aa8b5cc0389f48265ebd14085a3a9b6d214eb2d15a657627f6805c9d",
+      "role": "dedicated-source-guard-workflow"
+    },
+    {
+      "path": "script/sol-native-rehost-v10.py",
+      "bytes": 28937,
+      "sha256": "2935e9a7fb2c4cbfa6c446c133a08c0ef2b57b69e4a553074d5f3a34cf566823",
+      "role": "unchanged-prepared-host-source"
+    },
+    {
+      "path": "script/sol-recovery-guards-v10/cold/cold-stage-remote-v10.py",
+      "bytes": 10089,
+      "sha256": "360d9f5b362ce090f2da060db6de53aede4c2ca63d4abc0ecce9f14326cc1c3e",
+      "role": "cold-source-or-declared-fixture"
+    },
+    {
+      "path": "script/sol-recovery-guards-v10/cold/cold_stage_common_v10.py",
+      "bytes": 5921,
+      "sha256": "b4137af1daf3d49c2433c15152e62c25773980dcaa54f9965132c7c91631d1d6",
+      "role": "cold-source-or-declared-fixture"
+    },
+    {
+      "path": "script/sol-recovery-guards-v10/cold/test-cold-staging-v10.py",
+      "bytes": 11234,
+      "sha256": "cd42ee13252f0eb88df51acc2b82914fcb6eb968addd40e5671899f291971d5b",
+      "role": "cold-source-or-declared-fixture"
+    },
+    {
+      "path": "script/sol-recovery-guards-v10/map/declared-map-fixture-v10.json",
+      "bytes": 7575,
+      "sha256": "211dc89475fb89f22de7ac30d868547eea985817660b07282bcb98205a8eb03a",
+      "role": "map-source-or-declared-fixture"
+    },
+    {
+      "path": "script/sol-recovery-guards-v10/map/guard_runtime_map_v10.py",
+      "bytes": 13094,
+      "sha256": "dde00c78a05001807614e0684d5ddf4359dc9d11bc591302dfc770aec02418dc",
+      "role": "map-source-or-declared-fixture"
+    },
+    {
+      "path": "script/sol-recovery-guards-v10/map/historical-transport-map-v9.json",
+      "bytes": 4457,
+      "sha256": "0add8aa8a402d7ab11e139e9f835ba19790bc66df3bb7c482144a63ab0760b5d",
+      "role": "historical-hash-roster"
+    },
+    {
+      "path": "script/sol-recovery-guards-v10/map/runtime_delta_v10.py",
+      "bytes": 201968,
+      "sha256": "28dee740d413800e30cb7d0c4a59252e47195a906c2c596528b9f660c34752f5",
+      "role": "map-source-or-declared-fixture"
+    },
+    {
+      "path": "script/sol-recovery-guards-v10/write-source-roster.py",
+      "bytes": 5143,
+      "sha256": "b904cb8423117321c96b72ec504b12591c554d37d309b71c789d31ba2cd60dd6",
+      "role": "source-roster-preflight"
+    },
+    {
+      "path": "script/test-sol-native-host-control.py",
+      "bytes": 16188,
+      "sha256": "4cb849aa61ab5cf4d6894b38401075f9245dab3f884e1a020b0dd74db4a63ba5",
+      "role": "unchanged-prepared-host-source"
+    },
+    {
+      "path": "script/test-sol-native-rehost-v10.py",
+      "bytes": 12184,
+      "sha256": "abeff15a441d5591459aa01e55e875e8c46bef89128aea1c1cf623173313bc3f",
+      "role": "unchanged-prepared-host-source"
+    }
+  ]
+}

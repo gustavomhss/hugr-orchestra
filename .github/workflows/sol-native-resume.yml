@@ -1,10 +1,10 @@
 name: SOL native workflow recovery host
-# Continue the original Session from terminal 6754 with the qualified tool-continuation and Grok judge runtime.
+# Restore the actual failed-candidate boundary 6956 on the unchanged qualified runtime/model; no native replay.
 
 # This host restores a real private checkpoint. It never submits a prompt or approves a plan.
 on:
   push:
-    branches: [sol-tutubom-v9]
+    branches: [sol-tutubom-v10]
     paths: [.github/workflows/sol-native-resume.yml]
 
 permissions:
@@ -25,7 +25,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify real failure bindings and refusal cases
-        run: python3 script/test-sol-native-host-control.py -v
+        run: |
+          python3 script/test-sol-native-host-control.py -v
+          python3 script/test-sol-native-rehost-v10.py -v
 
   campaign:
     needs: host-control
@@ -59,6 +61,18 @@ jobs:
           sudo apt-get -o Acquire::Retries=3 install -y -qq age bubblewrap socat openssh-server
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           test "$(git rev-parse HEAD)" = "$SOL_RUNTIME_SHA"
+          # Only operator source is read from this workflow commit; the runtime stays at 541ca.
+          git fetch --no-tags origin "$GITHUB_SHA"
+          git show "$GITHUB_SHA:script/sol-native-rehost-v10.py" > "$root/operator/sol-native-rehost-v10.py"
+          test "$(sha256sum "$root/operator/sol-native-rehost-v10.py" | cut -d ' ' -f1)" = "2935e9a7fb2c4cbfa6c446c133a08c0ef2b57b69e4a553074d5f3a34cf566823"
+          chmod 400 "$root/operator/sol-native-rehost-v10.py"
+          python3 - <<'SOURCE'
+          import json, os, pathlib
+          p = pathlib.Path(os.environ["RUNNER_TEMP"]) / "sol-native-recovery/operator/execution-source.json"
+          with p.open("x") as f:
+              json.dump({"runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]), "workflowSource": os.environ["GITHUB_SHA"], "branch": os.environ["GITHUB_REF_NAME"]}, f)
+              f.write("\n")
+          SOURCE
           cat > "$root/operator/host-control.py" <<'PYTHON'
           import base64
           import hashlib
@@ -67,6 +81,7 @@ jobs:
           from pathlib import Path
           import re
           import sqlite3
+          import subprocess
           import sys
           import time
           import urllib.request
@@ -77,12 +92,18 @@ jobs:
           CARD = "a61ec8b58049064be766ab3152c5c4abb346e20d46caa06d02825ba5932f58ac"
           RUNTIME = "541ca9da4779a96a11eb6e0df36ec3c9aaf14127"
           CASE = "3c199f8ba92a808da542b387ef869dacf73cf9a2"
-          # Exact paired DB bytes from owner-periodic checkpoint 94d9b25d63934e6cbcfa356d4bf97862 (host 46740435178), idle at 6754.
-          # No native records are recreated.
-          CHECKPOINT = "e8b6d873222470457206fbf7fa4eb326e09d8879f0f4f4e6135817340ef88d9e"
-          RESTORED_SEQUENCE = 6754
-          CHECKPOINT_BYTES = 235119997
+          # Actual future transport IDs/digests are required by the offline renderer.
+          # This source template is not a receipt and must not be dispatched unrendered.
+          CHECKPOINT = "21bff6f60931ef83d1219159ae0a47586bdf79a29b10dcd19e208e74aeb67941"
+          RESTORED_SEQUENCE = 6956
+          CHECKPOINT_BYTES = 242692330
           CREDENTIAL_COUNT = 9
+          REHOST_BINDING_SHA256 = "08534f643d343a7c118e44cf33b5b847734189dad5d332fc22513975b96f9fe5"
+          REHOST_HELPER_SHA256 = "2935e9a7fb2c4cbfa6c446c133a08c0ef2b57b69e4a553074d5f3a34cf566823"
+          CHECKPOINT_ID = "f9a51fa5f3924859a8f03a9303348396"
+          CHECKPOINT_SOURCE_KIND = "owner-periodic"
+          CHECKPOINT_ARTIFACT_ID = None
+          CHECKPOINT_ARTIFACT_DIGEST = None
           
           
           def require(condition, message):
@@ -137,6 +158,28 @@ jobs:
 
           def restore(root):
               operator = root / "operator"
+              binding_bytes = regular(operator / "rehost-binding-v10.json").read_bytes()
+              require(hashlib.sha256(binding_bytes).hexdigest() == REHOST_BINDING_SHA256,
+                      "The exact operator transport binding is required.")
+              rehost = json.loads(binding_bytes)
+              paired = rehost["pairedCheckpoint"]
+              require(rehost.get("schema") == "sol-rehost-binding-v10"
+                      and rehost.get("parentSessionID") == SESSION and rehost.get("projectID") == PROJECT
+                      and rehost.get("runtime") == {"commit": RUNTIME, "tree": "5151455c82e888bcfdfd019fb46870326bf9de59"}
+                      and paired.get("checkpointID") == CHECKPOINT_ID
+                      and paired.get("sourceKind") == CHECKPOINT_SOURCE_KIND
+                      and paired.get("artifactID") == CHECKPOINT_ARTIFACT_ID
+                      and paired.get("artifactDigest") == CHECKPOINT_ARTIFACT_DIGEST
+                      and paired.get("zipSHA256") == CHECKPOINT and paired.get("zipBytes") == CHECKPOINT_BYTES
+                      and paired.get("credentialCount") == CREDENTIAL_COUNT,
+                      "The current paired checkpoint/source identity differs.")
+              private = json.loads(regular(operator / "current-private-state-restored-v10.json").read_text())
+              require(private.get("schema") == "sol-private-current-state-restoration-v10"
+                      and private.get("bindingSHA256") == REHOST_BINDING_SHA256
+                      and private.get("cohortManifestSHA256") == rehost["cohort"]["manifestSHA256"]
+                      and private.get("nativeDatabasesPrecreated") is False
+                      and private.get("runtimeStarted") is False and private.get("nativeInputsCreated") is False,
+                      "The paired database must follow the exact cold cohort restoration.")
               checkpoint = regular(root / "checkpoint.zip")
               require(checkpoint.stat().st_size == CHECKPOINT_BYTES, "Checkpoint length does not match the recovered source.")
               digest = hashlib.sha256()
@@ -163,16 +206,23 @@ jobs:
                       "The supplied job is not an active job of this Actions run.")
           
               config = json.loads(regular(operator / "orchestra.json").read_text())
-              def no_secrets(value):
+              def no_secrets(value, path=()):
                   if isinstance(value, dict):
                       for key, item in value.items():
+                          if path == ("relay", "judge") and key == "credentialID":
+                              require(item == rehost["configuration"]["judge"]["credentialID"]
+                                      and item == "cred_2342217a90011cSCOUs58E33uJ",
+                                      "The preserved nonsecret judge credential reference differs.")
+                              continue
                           require(not re.search(r"api.?key|access.?token|refresh.?token|password|authorization|credential|secret", key, re.I),
-                                  "The public runtime configuration contains an authentication field.")
-                          no_secrets(item)
+                                  "The public runtime configuration contains an authentication value.")
+                          no_secrets(item, path + (key,))
                   if isinstance(value, list):
                       for item in value:
-                          no_secrets(item)
+                          no_secrets(item, path)
               no_secrets(config)
+              require(hashlib.sha256(regular(operator / "orchestra.json").read_bytes()).hexdigest()
+                      == rehost["configuration"]["sha256"], "The current effective config was not preserved.")
               require(config.get("model") == "xai/grok-4.7", "The default review model is not the agreed xAI model.")
               review_model = config["providers"]["xai"]["models"]["grok-4.7"]
               api = review_model["api"]
@@ -218,9 +268,30 @@ jobs:
               configuration.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
               with configuration.open("xb") as output:
                   output.write(regular(operator / "orchestra.json").read_bytes())
+              helper = regular(operator / "sol-native-rehost-v10.py")
+              require(hashlib.sha256(helper.read_bytes()).hexdigest() == REHOST_HELPER_SHA256,
+                      "The reviewed cold bootstrap helper differs.")
+              actual = json.loads(regular(operator / "execution-source.json").read_text())
+              checked = subprocess.run(
+                  [sys.executable, str(helper), "--phase", "verify",
+                   "--run", os.environ["GITHUB_RUN_ID"], "--job", job_id,
+                   "--attempt", os.environ["GITHUB_RUN_ATTEMPT"],
+                   "--workflow-source", actual["workflowSource"], "--branch", actual["branch"],
+                   "--binding-sha256", REHOST_BINDING_SHA256],
+                  stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60,
+              )
+              require(checked.returncode == 0, "Current cohort, raw index/refs/overlay, or native prefixes differ.")
+              observed = json.loads(checked.stdout)
+              require(observed.get("schema") == "sol-current-state-restoration-v10"
+                      and observed.get("nativeInputsPending") == 0
+                      and observed.get("nativeInputsCreated") is False
+                      and observed.get("candidate", {}).get("diagnosticStatus") == "FAIL",
+                      "Restoration must preserve the failed candidate without creating authority.")
+              with (operator / "current-state-restoration-bootstrap-v10.json").open("xb") as receipt:
+                  receipt.write(checked.stdout + b"\n")
               with open(os.environ["GITHUB_OUTPUT"], "a") as output:
                   output.write(f"recipient={recipient}\n")
-              (root / "restore-verified").write_text("paired native recovery verified; no provider was started\n")
+              (root / "restore-verified").write_text("paired current-state recovery verified; no provider was started\n")
           
           
           def event(db, event_id, expected):

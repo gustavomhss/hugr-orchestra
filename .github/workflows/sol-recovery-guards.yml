@@ -1,0 +1,126 @@
+name: SOL recovery guard sources
+
+on:
+  push:
+    branches: [sol-recovery-guards]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sol-recovery-guards-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  guards:
+    name: Verify recovery controller and declared fixtures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Prepare diagnostic directory
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sol-recovery-guards"
+
+      - name: Check out the exact guard source commit
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          path: guard-source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify and record the source hash roster
+        id: roster
+        working-directory: guard-source
+        run: |
+          set -euo pipefail
+          python3 script/sol-recovery-guards-v10/write-source-roster.py \
+            --repository-root "$PWD" \
+            --output-directory "$RUNNER_TEMP/sol-recovery-guards" \
+            2>&1 | tee "$RUNNER_TEMP/sol-recovery-guards/00-source-roster.log"
+
+      - name: Run the unchanged mandatory host controller suite
+        id: controller
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        working-directory: guard-source
+        run: |
+          set -euo pipefail
+          python3 script/test-sol-native-host-control.py -v \
+            2>&1 | tee "$RUNNER_TEMP/sol-recovery-guards/01-host-controller.log"
+
+      - name: Run the rehost suite
+        id: rehost
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        working-directory: guard-source
+        run: |
+          set -euo pipefail
+          python3 script/test-sol-native-rehost-v10.py -v \
+            2>&1 | tee "$RUNNER_TEMP/sol-recovery-guards/02-rehost.log"
+
+      - name: Run the cold staging fixtures
+        id: cold
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        working-directory: guard-source
+        run: |
+          set -euo pipefail
+          python3 script/sol-recovery-guards-v10/cold/test-cold-staging-v10.py -v \
+            2>&1 | tee "$RUNNER_TEMP/sol-recovery-guards/03-cold-fixtures.log"
+
+      - name: Run the map and raw prefix guards
+        id: mapping
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        working-directory: guard-source
+        run: |
+          set -euo pipefail
+          python3 script/sol-recovery-guards-v10/map/guard_runtime_map_v10.py \
+            2>&1 | tee "$RUNNER_TEMP/sol-recovery-guards/04-map-guards.log"
+
+      - name: Record actual suite outcomes
+        if: ${{ always() }}
+        env:
+          SOURCE_OUTCOME: ${{ steps.roster.outcome }}
+          CONTROLLER_OUTCOME: ${{ steps.controller.outcome }}
+          REHOST_OUTCOME: ${{ steps.rehost.outcome }}
+          COLD_OUTCOME: ${{ steps.cold.outcome }}
+          MAP_OUTCOME: ${{ steps.mapping.outcome }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib
+          target = pathlib.Path(os.environ["RUNNER_TEMP"]) / "sol-recovery-guards"
+          target.mkdir(parents=True, exist_ok=True)
+          result = {
+              "schema": "sol-recovery-guard-suite-outcomes-v10",
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "commit": os.environ["GITHUB_SHA"],
+              "runID": int(os.environ["GITHUB_RUN_ID"]),
+              "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "jobKey": os.environ["GITHUB_JOB"],
+              "sourceRoster": os.environ["SOURCE_OUTCOME"],
+              "suites": [
+                  {"name": "host-controller", "outcome": os.environ["CONTROLLER_OUTCOME"]},
+                  {"name": "rehost", "outcome": os.environ["REHOST_OUTCOME"]},
+                  {"name": "cold-fixtures", "outcome": os.environ["COLD_OUTCOME"]},
+                  {"name": "map-guards", "outcome": os.environ["MAP_OUTCOME"]},
+              ],
+              "nativeAuthorityClaimed": False,
+              "productQualificationClaimed": False,
+          }
+          (target / "suite-outcomes.json").write_text(json.dumps(result, indent=2) + "\n")
+          PY
+
+      - name: Preserve guard logs and source hashes
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-recovery-guards-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sol-recovery-guards
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6

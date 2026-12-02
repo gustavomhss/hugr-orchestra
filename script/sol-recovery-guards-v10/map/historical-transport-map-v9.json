@@ -1,0 +1,138 @@
+{
+  "schema": "sol-transport-recovery-v9",
+  "sessionID": "ses_ddcdd167effe1eV28PIu3oGtEJ",
+  "projectID": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+  "caseDirectory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+  "hostRoot": "/home/runner/work/_temp/sol-native-recovery",
+  "runtimeRevision": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "runtimeTree": "5151455c82e888bcfdfd019fb46870326bf9de59",
+  "caseHead": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+  "caseTree": "e31ac27d009ee9112a62ebce499f7f0b12225614",
+  "originHost": {
+    "runID": 46611238518,
+    "jobID": 142518728759,
+    "attempt": 1
+  },
+  "previousExecutionHost": {
+    "runID": 46740435178,
+    "jobID": 142975929940,
+    "attempt": 1
+  },
+  "executionHost": {
+    "runID": 46773168140,
+    "jobID": 143091863607,
+    "attempt": 1
+  },
+  "executionSource": {
+    "workflow": ".github/workflows/sol-native-resume.yml",
+    "branch": "sol-tutubom-v9",
+    "commit": "93ac8676f91a43296dde2e6984b745360b72f9e7"
+  },
+  "eventPrefixes": [
+    {
+      "sessionID": "ses_ddcdd167effe1eV28PIu3oGtEJ",
+      "head": 6754,
+      "count": 6755,
+      "sha256": "36d9ac2f069ddd60d3a9d7908f9ed0447267431065f25ae9e28a2e5f23dcf1b6",
+      "encoding": "canonical-json-array-raw-event-data-lf"
+    },
+    {
+      "sessionID": "ses_maestro_dispatch_f66b49765674129ba3f2e23d368b3a0b6717c9b735f11ef6d95972420d465a5f",
+      "head": 38,
+      "count": 39,
+      "sha256": "962a6d041f74d5687946996c42c2f37aa846bba3dea93c85ca7786ad05c9d29b",
+      "encoding": "canonical-json-array-raw-event-data-lf"
+    }
+  ],
+  "failedAttemptPreserved": true,
+  "oldArmReset": false,
+  "failedArm": {
+    "token": "arm-e83a7339a5cc27d800e9ea1ab1349f47",
+    "state": "awaiting-human",
+    "position": "candidate.prepare",
+    "counter": 3,
+    "retryBudget": 0,
+    "files": [
+      {
+        "file": "agent_id",
+        "bytes": 85,
+        "sha256": "883313f57bf21823ff425511c50cc0a395184693a0ec91db8528901df5b2b55f"
+      },
+      {
+        "file": "base_candidate.prepare",
+        "bytes": 40,
+        "sha256": "ab0065bb9db62cbf404f9472d0730c6d1c3428f1cf839d98b1f7f284fa4ae8b0"
+      },
+      {
+        "file": "counter",
+        "bytes": 2,
+        "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+      },
+      {
+        "file": "entered_at",
+        "bytes": 10,
+        "sha256": "1075fea0b98a2c07eb881cfeaa26096be5fcbbf27f62b646dcfb00c3cd066cdc"
+      },
+      {
+        "file": "ledger.jsonl",
+        "bytes": 18795,
+        "sha256": "97cbecf0ead2d074273809dc18da9c1a457cefcff97098b3203b73fa607d27f3"
+      },
+      {
+        "file": "macro_candidate",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "meta.json",
+        "bytes": 1674,
+        "sha256": "fdba62df34cd9a84b025e71f581d22a30d8607d5f8f0b04b848df74e8c639853"
+      },
+      {
+        "file": "position",
+        "bytes": 17,
+        "sha256": "f48a49df4a778229d0780c2d2c0b4c3b01791b00b6d8df114a28a70f538116dd"
+      },
+      {
+        "file": "preflight",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "relay.log",
+        "bytes": 252,
+        "sha256": "83e1c560c846c337becb0585eecaa4bfb4da2904b90bfc23e3619ccb3fb23b2a"
+      },
+      {
+        "file": "repeat_candidate.prepare",
+        "bytes": 1,
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      {
+        "file": "round_candidate.prepare",
+        "bytes": 64,
+        "sha256": "e0f8ffde2f5d252fc807bd059c3cf5a34d20b62841a5e43a796fbac14565ecc6"
+      },
+      {
+        "file": "sprint.json",
+        "bytes": 25388,
+        "sha256": "a4638baede7d8abd5e4831edd96478ac6f85d2982f97e4936b7476dcf9d3c634"
+      },
+      {
+        "file": "state",
+        "bytes": 14,
+        "sha256": "2417e6348bca33e28447db3df47f7691c425ea9a6746d79a9991657238e5361f"
+      },
+      {
+        "file": "workflow_89381b58490528a3a1d2a93580079dc6c4daddcd44f76d41fd48231a954d8ade.json",
+        "bytes": 1681,
+        "sha256": "3d24a2b175752c0ccd704f8546f51d2f4ae82d96ff372fd8dddd7118201227a5"
+      },
+      {
+        "file": "workflow_9072205ef788397815674fbeaaf291cbf239e133cd49fa170e4567ffeaf1ed1e.json",
+        "bytes": 13910,
+        "sha256": "eca0e7b2bf012fbc986c394779859a5a4d51e1969f6988c8d082abd734d27c18"
+      }
+    ]
+  }
+}

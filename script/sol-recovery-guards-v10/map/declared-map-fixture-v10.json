@@ -1,0 +1,179 @@
+{
+  "schema": "sol-v10-map-guard-declared-fixture",
+  "nativeEvidence": false,
+  "notice": "DECLARED TEST FIXTURE ONLY. Future run/job/source/checkpoint/provenance values are synthetic. Never use this as bootstrap, custody or native qualification evidence.",
+  "mapping": {
+    "schema": "sol-native-rehost-transport-v10",
+    "createdAt": "2000-01-01T00:00:00+00:00",
+    "sourceHost": {
+      "attempt": 1,
+      "jobID": 143091863607,
+      "runID": 46773168140
+    },
+    "executionHost": {
+      "runID": 900000000001,
+      "jobID": 900000000002,
+      "attempt": 1,
+      "workflowSource": "1111111111111111111111111111111111111111",
+      "branch": "sol-tutubom-v10"
+    },
+    "hostRoot": "/home/runner/work/_temp/sol-native-recovery",
+    "caseDirectory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+    "parentSessionID": "ses_ddcdd167effe1eV28PIu3oGtEJ",
+    "projectID": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+    "runtime": {
+      "commit": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+      "tree": "5151455c82e888bcfdfd019fb46870326bf9de59"
+    },
+    "runtimeRevision": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+    "case": {
+      "head": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+      "tree": "e31ac27d009ee9112a62ebce499f7f0b12225614"
+    },
+    "boundary": {
+      "sessions": [
+        {
+          "encoding": "canonical-json-array-id-seq-type-raw-data-lf",
+          "eventCount": 6957,
+          "head": 6956,
+          "headEventID": "evt_234a6e84f0014Bs8jSjwKDYESx",
+          "headRawDataSHA256": "610c3b680bac9b0ef4c1b2410cf1c30f88ff161dcbda3a8aa6fd93ba47470b77",
+          "id": "ses_ddcdd167effe1eV28PIu3oGtEJ",
+          "rawEventsSHA256": "941a6ed7e126bfd9f05164edcf580c0ffb6f90458e4f88d7c540ed5c2b29d4cb",
+          "sealHash": "1fc2395b2454b9029f490e07c7161a3bc992e403033658c0283bc0e0f515cda5"
+        },
+        {
+          "encoding": "canonical-json-array-id-seq-type-raw-data-lf",
+          "eventCount": 39,
+          "head": 38,
+          "headEventID": "evt_2339a9c19001J0D6xo2INx7W1o",
+          "headRawDataSHA256": "ed0c7934b407d230c279655a4a79e11fc09ed96a6a809cf67958360decec46a8",
+          "id": "ses_maestro_dispatch_f66b49765674129ba3f2e23d368b3a0b6717c9b735f11ef6d95972420d465a5f",
+          "rawEventsSHA256": "962a6d041f74d5687946996c42c2f37aa846bba3dea93c85ca7786ad05c9d29b",
+          "sealHash": "271de50e141312bb60c11d804eaa66409318c538e2f0bb4f322548cd93b12f31"
+        },
+        {
+          "encoding": "canonical-json-array-id-seq-type-raw-data-lf",
+          "eventCount": 126,
+          "head": 125,
+          "headEventID": "evt_234a6b9b4001ZHqQihNuCmYqjX",
+          "headRawDataSHA256": "3ff02079f0a0c7b1fa9f942576c4ae2e3ffcd1d2cf29f214609b9ba12e4440c7",
+          "id": "ses_maestro_dispatch_ea8350e12bc52d92e82e1292aedc3efb308571a7a00189059c321149e5046744",
+          "rawEventsSHA256": "1f40d25f1d3e4af368a712f519984a438448128bb83eead5c56b656fa7434411",
+          "sealHash": "27884e329376c018d7c02692dd2c1c9d917bc0538c78f96d59f72a1180ef929b"
+        }
+      ]
+    },
+    "currentCase": {
+      "head": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+      "tree": "e31ac27d009ee9112a62ebce499f7f0b12225614",
+      "indexSHA256": "4ff0b5491ec3b75364ab7a2448d6b6ee2a49d5eb21ab9adca55e385f19c0c90c",
+      "statusSHA256": "25fae7d28a36e5586df8ed850af6f2de30e141935b31c16f4f6e7bbc9149a243",
+      "refsSHA256": "d7449c15a1a0656f252ce2f57627279023e4ae608defef42b23236b522af6b66",
+      "overlays": [
+        {
+          "path": "packages/tui/src/util/error.ts",
+          "mode": 420,
+          "bytes": 6559,
+          "sha256": "cec8069e04362dc03fa51bedf0aa8ca01b803f9b30fa3ebbc2bfb7db0ba6a07c",
+          "blob": "03153c4bd6d741688e54c41c6b271cf4d575ef5f"
+        },
+        {
+          "path": "packages/tui/test/util/error.test.ts",
+          "mode": 420,
+          "bytes": 1995,
+          "sha256": "fb2ca976ab3d85590ed1307ddc24744c85e759b6939cae8b3322f7ea279e509d",
+          "blob": "d5acaeaed47de9a5500bd62c9887c506f7180ba8"
+        }
+      ]
+    },
+    "candidate": {
+      "commit": "23df6a9351df48396fb96b0ae2c57d8a04105ae7",
+      "tree": "1597b52eefbd131ac840770edea43dd7d4ca7371",
+      "path": "/home/runner/work/_temp/sol-candidate-diagnostic.rvy_myfl",
+      "diagnosticStatus": "FAIL",
+      "attestationSHA256": "be75c4b810966d7ff16f25d94d292cb6cdb99381d5fb9ac757399c18d01ac296",
+      "diagnosticLogSHA256": "8213954c4b3d001fadae5f76e06a242988310d6eb09e61cd1860be67b56c37e5"
+    },
+    "configuration": {
+      "sha256": "a06c7f0f010baf6609b475724ae1e9e2840e0d02e2309a8cef7dcb53293a3ede",
+      "paths": [
+        "/home/runner/work/_temp/sol-native-recovery/operator/orchestra.json",
+        "/home/runner/work/_temp/sol-native-recovery/config/orchestra/orchestra.json"
+      ],
+      "judge": {
+        "backend": "orchestra",
+        "providerID": "xai",
+        "model": "grok-4.7",
+        "credentialID": "cred_2342217a90011cSCOUs58E33uJ",
+        "maxTokens": 32768,
+        "votes": 1,
+        "variant": null
+      }
+    },
+    "cohort": {
+      "manifestSHA256": "9c52a321c0835e1dfec1a71f321b7bb7ba468a524c98ce94a10b60f2b9677690",
+      "cipherSHA256": "b7307a7f4a0402c4ef13c726f13ffd8ea9735b58a987ed02a08d08bcdc38ed89",
+      "cipherBytes": 809245265,
+      "sourceHost": {
+        "attempt": 1,
+        "jobID": 143091863607,
+        "runID": 46773168140
+      }
+    },
+    "pairedCheckpoint": {
+      "sourceKind": "owner-periodic",
+      "checkpointID": "22222222222222222222222222222222",
+      "zipSHA256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "zipBytes": 20,
+      "credentialCount": 9,
+      "artifactID": null,
+      "artifactDigest": null,
+      "ciphertextSHA256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "ciphertextBytes": 30,
+      "sourceReadbackSHA256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "ownerCustodyReadbackSHA256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "privateCustodySHA256": "3dbc93c0fe93d724083a7042d32ea99e65a751a632e0c8146582fa0ad7f04bc5",
+      "pairedFiles": [
+        {
+          "fixture": true
+        }
+      ],
+      "qualifiedRestoreSourceSHA256": "6666666666666666666666666666666666666666666666666666666666666666"
+    },
+    "arms": [
+      {
+        "token": "arm-af0518570b1bd29c3575c7bd948fd2a9",
+        "state": null,
+        "stateFileAbsent": true,
+        "position": "acceptance.verify",
+        "ledger": {
+          "entries": 6,
+          "finalEvent": "workflow-disposition",
+          "headHMAC": "4a83168d7401dd345552fb9e918ab2ddfad60c190824101f80d97c21f5227e4a",
+          "headSequence": 5,
+          "verified": true
+        }
+      },
+      {
+        "token": "arm-e83a7339a5cc27d800e9ea1ab1349f47",
+        "state": "awaiting-human",
+        "stateFileAbsent": false,
+        "position": "candidate.prepare",
+        "ledger": {
+          "entries": 6,
+          "finalEvent": "workflow-disposition",
+          "headHMAC": "68cfbe56d923b58bc0ffb54b66a7c4194030ab5d0e1c66f2c62445d8aea2be1e",
+          "headSequence": 5,
+          "verified": true
+        }
+      }
+    ],
+    "bindingSHA256": "7777777777777777777777777777777777777777777777777777777777777777",
+    "bootstrapControllerReadbackSHA256": "8888888888888888888888888888888888888888888888888888888888888888",
+    "helperSHA256": "9999999999999999999999999999999999999999999999999999999999999999",
+    "nativeInputsCreated": false,
+    "nativeVerdictCreated": false,
+    "qualificationComplete": false
+  }
+}
