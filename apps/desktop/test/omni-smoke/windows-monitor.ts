@@ -28,7 +28,7 @@ const archivePin = "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332a
 const executable = path.join(toolkit, "engines", "gitleaks", "8.30.1-win32-x64", "gitleaks.exe")
 const roots: ReturnType<typeof identity>[] = []
 const children: ReturnType<typeof identity>[] = []
-const dialogs: { title: string; decision: string; image?: string; imageDiagnostic?: string }[] = []
+const dialogs: { title: string; decision: string; image?: string; imageDiagnostic?: string; detail: string }[] = []
 const stopProvider = await fakeLLM(["selected", "kept"].map((target) => ({
   name: "process_control",
   args: { action: "start", argv: [BUN, "-e", "setInterval(() => {}, 1000)", "windows-monitor-" + target], mode: "pipe" },
@@ -197,11 +197,12 @@ try {
     await click("Extensions", selector(extension))
   await click("Monitor", selector('#orchestra-advanced-navigation button[aria-label="Monitor"]'))
 
-  async function dialog(title: string, label: string, detail: string, control: string) {
+  async function dialog(title: string, label: string, expected: { text: string[]; memberPid?: number; cimBirth?: string }, control: string) {
     await click(title, control)
     const file = path.join(output, (title.startsWith("Stop") ? "stop-" : "empty-") + (label === "Cancel" ? "cancel" : "confirm") + ".png")
     const child = Bun.spawn(["powershell.exe", "-NoLogo", "-NoProfile", "-File", path.join(import.meta.dir, "windows-monitor-dialog.ps1"),
-      String(server.pid), title, label, detail, file], { stdout: "pipe", stderr: "pipe", timeout: 25_000 })
+      String(server.pid), title, label, Buffer.from(JSON.stringify(expected)).toString("base64"), file],
+      { stdout: "pipe", stderr: "pipe", timeout: 30_000 })
     const [code, out, err] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()])
     if (code !== 0) {
       const panelState = "(() => { const node = " + control + "; return { button: node?.innerText," +
@@ -211,17 +212,24 @@ try {
       if (screenshot) await writeFile(path.join(output, "renderer-at-dialog-failure.png"), Buffer.from(screenshot.data, "base64"))
     }
     assert.equal(code, 0, title + " native dialog failed: " + err)
-    assert.equal(out.trim(), "invoked")
+    const witness = JSON.parse(out.trim()) as { invoked: boolean; title: string; decision: string; owner: number; detail: string }
+    assert.ok(witness.invoked && witness.title === title && witness.decision === label && witness.owner === server.pid)
     const image = await lstat(file).then(() => path.basename(file), () => undefined)
-    dialogs.push({ title, decision: label, image, imageDiagnostic: err.trim() || undefined })
+    dialogs.push({ title, decision: label, image, imageDiagnostic: err.trim() || undefined, detail: witness.detail })
   }
 
   stage = "native Stop cancellation and confirmation"
   await click("read members of the chosen Omni tree", button("Read members", memberRow))
   const stop = button("Stop members…", memberRow)
-  await dialog("Stop activity members", "Cancel", selected.supervisorID!, stop)
+  const stopStatement = {
+    memberPid: selected.pid,
+    cimBirth: children[0]!.startTime,
+    text: ["Stop the listed processes in this activity tree?", JSON.stringify(selected.owner) + " — " + JSON.stringify(selected.executable),
+      "Target: " + JSON.stringify(selected.recordID), 'Generation: "1"', "Omni tree: " + JSON.stringify(selected.supervisorID), "Processes (1):"],
+  }
+  await dialog("Stop activity members", "Cancel", stopStatement, stop)
   bothRemain()
-  await dialog("Stop activity members", "Stop members", selected.supervisorID!, stop)
+  await dialog("Stop activity members", "Stop members", stopStatement, stop)
   await waitFor("only the chosen workload exits", async () => {
     const current = table()
     assert.ok(current.some((row) => matches(row, children[1]!)), "unmatched Omni workload exited")
@@ -229,7 +237,7 @@ try {
   })
   const receipt = await waitFor("native Stop receipt reaches the Trees panel", () => evaluate<string>(
     "[...document.querySelectorAll(" + JSON.stringify(panel + ' [role="status"]') + ")]" +
-    ".map(node => node.textContent.trim()).find(text => /^Exit (confirmed|remains unconfirmed)/.test(text))"))
+    ".map(node => node.textContent.trim()).find(text => text === 'Exit confirmed for all selected members.')"))
   evidence.stop = { selected: { pid: selected.pid, state: "exited" }, kept: { pid: kept.pid, state: "alive" }, receipt }
 
   stage = "verified pinned installer archive arrives in Quarantine"
@@ -253,17 +261,23 @@ try {
 
   stage = "native Empty cancellation and confirmation"
   const empty = button("Empty quarantine…")
-  await dialog("Empty quarantine", "Cancel", archiveName, empty)
+  const emptyStatement = { text: ["Permanently empty quarantine for every listed activity?",
+    JSON.stringify(archiveName) + ' — "Pinned artifact installer"', "Original path: " + JSON.stringify(source),
+    "ID: " + JSON.stringify(archiveEntries[0]), 'Generation: "1"'] }
+  await dialog("Empty quarantine", "Cancel", emptyStatement, empty)
   await text("No emptying receipt was returned")
   await text(archiveName)
   assert.equal(await sha(archive), archivePin)
   assert.equal(await sha(executable), toolHash)
-  await dialog("Empty quarantine", "Empty quarantine", archiveName, empty)
+  await dialog("Empty quarantine", "Empty quarantine", emptyStatement, empty)
   await text("Emptying verified for 1 entries.")
   await text("No registered quarantine entries.")
   await assert.rejects(lstat(archive), { code: "ENOENT" })
   assert.equal(await sha(executable), toolHash)
-  evidence.quarantine = { archive: archiveName, verifiedSha256: archivePin, removed: true, installedExeSha256: toolHash }
+  const emptyReceipt = await evaluate<string>("[...document.querySelectorAll(" + JSON.stringify(panel + ' [role="status"]') + ")]" +
+    ".map(node => node.textContent.trim()).find(text => /^Emptying verified/.test(text))")
+  assert.ok(emptyReceipt)
+  evidence.quarantine = { archive: archiveName, verifiedSha256: archivePin, removed: true, installedExeSha256: toolHash, receipt: emptyReceipt }
   await writeFile(server.quit, JSON.stringify({ token: server.token, actionID: randomUUID() }), { flag: "wx" })
   evidence.status = "pass"
 } catch (error) {
