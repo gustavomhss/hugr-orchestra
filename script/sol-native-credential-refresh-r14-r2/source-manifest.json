@@ -1,0 +1,69 @@
+{
+  "schema": "sol-native-credential-refresh-source-r14-r2",
+  "entrypoint": "credential_refresh_r14.py",
+  "testCount": 26,
+  "sourceMemberCount": 9,
+  "qualificationWorkflow": ".github/workflows/sol-native-credential-refresh-r14-r2.yml",
+  "qualificationFormat": "r13-handoff-results",
+  "publicSourcePath": "script/sol-native-credential-refresh-r14-r2",
+  "qualificationScope": "Synthetic source, SQLite, delta and pure receipt qualification; no native credential or provider execution",
+  "expectedParentHead": 7596,
+  "priorObserverSHA256": "913da408ebf506890ed55ff76dec50dffee44a8f4c4727ca9e26d9909bd55317",
+  "credentialID": "cred_2342217a90011cSCOUs58E33uJ",
+  "handoffManifestSHA256": "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be",
+  "coldManifestSHA256": "c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523",
+  "minimumValiditySeconds": 3600,
+  "files": [
+    {
+      "path": "credential_refresh_r14.py",
+      "bytes": 21325,
+      "sha256": "b3ac47c61aa717a58da0d2d0d1b6b8181fb97a609b5c52cc67ce182227177d8c"
+    },
+    {
+      "path": "native_refresh_r14.ts",
+      "bytes": 6523,
+      "sha256": "01be74ec35bda818e94a81c2924f0b25dce0d5a08ef30dea5f819e87b9ae16bc"
+    },
+    {
+      "path": "native-source-derivation.json",
+      "bytes": 4809,
+      "sha256": "fc56030c07fab61f5f372f89ffc8cef037500e64ab5cb59fe80d41da5ef072e0"
+    },
+    {
+      "path": "qualified/credential-native-v10.ts",
+      "bytes": 6295,
+      "sha256": "2076457e7f6b2db73e98c93db32116777a5204d70ef3accd3447f773579390ad"
+    },
+    {
+      "path": "qualified/qualified_credential_r12.py",
+      "bytes": 29097,
+      "sha256": "89f9afc7a02c6bffd8941c8d86d07f84f6f9732a75a56376f8495fdbb5197b55"
+    },
+    {
+      "path": "README.md",
+      "bytes": 12657,
+      "sha256": "a268ebc22bcd81feb5bb1b47c9d9e994b5ae26d1fa681fb8c6e66962436a6b52"
+    },
+    {
+      "path": "refresh_receipt_r14.py",
+      "bytes": 12484,
+      "sha256": "7e3fb8df62a00a18969469a88891dbded1dad4c5bb92f5d140ae71269d70f2b5"
+    },
+    {
+      "path": "test_credential_refresh_r14.py",
+      "bytes": 22297,
+      "sha256": "f5ec8fffc53dd545a1f4cb86f9a41a56a505072bf3131a9319697b706f0954f3"
+    },
+    {
+      "path": "full_boundary_r14.py",
+      "bytes": 8033,
+      "sha256": "5cc4a748ca4dd75706b35606620c6078f3d6d51eb05b89fb103442f21a3c8766"
+    }
+  ],
+  "sourcePreparationRevision": "r2",
+  "observedBoundarySHA256": "7ce481db98db3b29f4225ec302f98a109d4ec3f4e37095b728a135e4c0b6780e",
+  "observedBoundaryBytes": 17953,
+  "restoredSessionCount": 13,
+  "preservedPriorSourceManifestSHA256": "76313c1d55c58cc23c90c970b11c203d93e48e60bd6d7c59ce52ee88c4fa8afd",
+  "priorActualInspectOutcome": "refused-preflight-before-output-directory-and-native-api"
+}
