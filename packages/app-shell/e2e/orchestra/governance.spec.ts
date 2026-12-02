@@ -1,5 +1,5 @@
 import { base64Encode } from "@orchestra/core/util/encode"
-import { expect, test } from "@playwright/test"
+import { expect, test, type Locator } from "@playwright/test"
 import { expectSessionTitle } from "../utils/waits"
 import {
   build,
@@ -19,6 +19,13 @@ import { expandAdvanced } from "./compact-navigation.fixture"
 
 test.use({ viewport: { width: 1400, height: 900 }, serviceWorkers: "block" })
 test.setTimeout(120_000)
+
+async function openView(dialog: Locator, name: string) {
+  const tab = dialog.getByRole("tab", { name, exact: true })
+  await tab.click()
+  await expect(tab).toHaveAttribute("aria-selected", "true")
+  await expect(dialog.getByRole("tabpanel", { name, exact: true })).toBeVisible()
+}
 
 for (const scheme of ["dark", "light"] as const) {
   test(`${scheme}: shows the session's real Maestro records read-only and returns with Escape`, async ({ page }) => {
@@ -45,6 +52,7 @@ for (const scheme of ["dark", "light"] as const) {
     const dialog = page.getByRole("dialog", { name: "Maestro governance" })
     await expect(dialog).toBeVisible()
 
+    await dialog.getByText("Session details", { exact: true }).click()
     const identity = dialog.locator(".orchestra-governance-facts").filter({ hasText: sessionID })
     await expect(identity).toContainText(sessionID)
     await expect(identity).toContainText(projectID)
@@ -60,7 +68,10 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(summary).toContainText("Presentation recorded; no later decision result is loaded.")
     await expect(summary).toContainText("Still current: unknown.")
     await expect(dialog.getByRole("button", { name: /approve|decline|grant|authorize/i })).toHaveCount(0)
+    await dialog.getByText("Session details", { exact: true }).click()
+    await page.screenshot({ path: test.info().outputPath(`governance-${scheme}.png`) })
 
+    await openView(dialog, "Plan & context")
     const grounding = dialog.getByRole("region", { name: "Grounding · Atlas / Own" })
     await expect(grounding).toContainText("Not reported by this server")
     await expect(grounding.locator('[data-kind="catalog"]')).toContainText("cat-7")
@@ -68,34 +79,52 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(context).toHaveAttribute("data-state", "hold")
     await expect(context).toContainText("On hold")
     await expect(context).toContainText("context-dirty: src/approval.ts")
-
-    const evidence = dialog.getByRole("region", { name: "Validation and review" })
-    await expect(evidence.locator('[data-kind="validation"]')).toContainText("VALID")
-    await expect(evidence.locator('[data-kind="validation"]')).toContainText("evt_maestro_validation_1")
-    await expect(evidence.locator('[data-kind="lucy"]')).toContainText("APPROVE")
     await expect(dialog.getByRole("region", { name: "Admission, plan, and work card" })).toContainText(
       "Work-card identity, contents, and attempt binding are not returned",
     )
-    await page.screenshot({ path: test.info().outputPath(`governance-${scheme}.png`) })
-    // The body scrolls under a fixed header, so the last section is reachable inside the 80dvh bound.
+    const catalog = grounding.locator('[data-kind="catalog"]')
+    await catalog.getByText("Record details", { exact: true }).click()
+    await catalog.getByText("Retained server output", { exact: true }).click()
+    await expect(catalog.locator("pre")).toBeVisible()
+    await expect(catalog.locator("pre")).toContainText('"unit":"own:approval"')
+    await expect(catalog.locator("pre")).toContainText('"tokenEstimate":120')
+    await context.scrollIntoViewIfNeeded()
+    await expect
+      .poll(() => dialog.locator(".orchestra-governance-scroll").evaluate((element) => element.scrollTop))
+      .toBeGreaterThan(0)
+    await page.screenshot({ path: test.info().outputPath(`governance-${scheme}-context.png`) })
+
+    await openView(dialog, "Reviews")
+    const evidence = dialog.getByRole("region", { name: "Validation and review" })
+    await expect(dialog.getByRole("heading", { name: "Validation and review", exact: true })).toBeInViewport()
+    await expect
+      .poll(() => dialog.locator(".orchestra-governance-scroll").evaluate((element) => element.scrollTop))
+      .toBe(0)
+    await evidence.locator('[data-kind="validation"]').getByText("Record details", { exact: true }).click()
+    await evidence.locator('[data-kind="lucy"]').getByText("Record details", { exact: true }).click()
+    await expect(evidence.locator('[data-kind="validation"]')).toContainText("VALID")
+    await expect(evidence.locator('[data-kind="validation"]')).toContainText("evt_maestro_validation_1")
+    await expect(evidence.locator('[data-kind="lucy"]')).toContainText("APPROVE")
+    // The selected view scrolls under its fixed header and navigation.
     await evidence.scrollIntoViewIfNeeded()
     await expect(dialog.getByRole("heading", { name: "Maestro governance" })).toBeInViewport()
     await expect(evidence.locator('[data-kind="lucy"]')).toBeInViewport()
-    await page.screenshot({ path: test.info().outputPath(`governance-${scheme}-scrolled.png`) })
-
-    const catalog = grounding.locator('[data-kind="catalog"]')
-    await catalog.getByText("Retained server output", { exact: true }).click()
-    await expect(catalog.locator("pre")).toContainText('"unit":"own:approval"')
-    await expect(catalog.locator("pre")).toContainText('"tokenEstimate":120')
+    await page.screenshot({ path: test.info().outputPath(`governance-${scheme}-reviews.png`) })
 
     await page.keyboard.press("Escape")
     await expect(dialog).toHaveCount(0)
     await expect(entry).toBeFocused()
     await expect(page).toHaveURL(new RegExp(`/session/${sessionID}$`))
     // Model eligibility is a read-only query despite its POST transport; prompts/actions remain forbidden.
-    expect(requests.slice(before).filter((request) => request.method !== "GET" &&
-      !(request.method === "POST" && new URL(request.url).pathname === "/api/model/execution"),
-    )).toEqual([])
+    expect(
+      requests
+        .slice(before)
+        .filter(
+          (request) =>
+            request.method !== "GET" &&
+            !(request.method === "POST" && new URL(request.url).pathname === "/api/model/execution"),
+        ),
+    ).toEqual([])
     // Positive control: the request observer sees the bootstrap reads.
     expect(requests.some((request) => new URL(request.url).pathname === "/api/agent")).toBe(true)
     // A dev-server dependency reload remounts the page mid-test; the records above must come from one load.
@@ -156,13 +185,18 @@ test("Show in chat moves to the record's turn through the existing message hash"
     .click()
   const dialog = page.getByRole("dialog", { name: "Maestro governance" })
   await expect(dialog).toContainText("Offered by this server")
+  await openView(dialog, "Plan & context")
   await expect(dialog.getByRole("region", { name: "Grounding · Atlas / Own" })).toContainText(
     "Not reported by this server",
   )
+  await openView(dialog, "Reviews")
+  await dialog.locator('[data-kind="validation"]').getByText("Record details", { exact: true }).click()
   await expect(dialog.locator('[data-kind="validation"]')).toContainText("evt_current_validation")
   await expect(dialog.locator('[data-kind="validation"]')).toHaveAttribute("data-state", "recorded")
-  await expect(dialog.locator('[data-kind="presentation"]')).toContainText("Time not reported")
   await expect(dialog).not.toContainText("evt_proposed")
+  await openView(dialog, "Approval history")
+  await expect(dialog.locator('[data-kind="presentation"]')).toContainText("Time not reported")
+  await openView(dialog, "Reviews")
   await dialog.getByRole("button", { name: "Show in chat Validation record", exact: true }).click()
   await expect(dialog).toHaveCount(0)
   await expect(page).toHaveURL(new RegExp(`/session/${sessionID}#message-msg_user_1$`))
@@ -196,6 +230,7 @@ test("a server without Maestro is unavailable, and a pending question is not an 
   await expect(dialog.locator(".orchestra-governance-summary")).toContainText(
     "No approval result found in this session's messages. Durable approval state is unknown.",
   )
+  await openView(dialog, "Plan & context")
   await expect(dialog.getByRole("region", { name: "Grounding · Atlas / Own" })).toContainText(
     "Not reported by this server",
   )
@@ -231,6 +266,7 @@ for (const locale of ["en", "ar"] as const) {
     await page.keyboard.press("Enter")
     const dialog = page.getByRole("dialog", { name: "Maestro governance" })
     await expect(dialog).toBeVisible()
+    await dialog.getByText("Session details", { exact: true }).click()
     await expect(dialog.getByTitle(sessionID, { exact: true })).toHaveCSS("direction", "ltr")
     await expect(dialog.getByText("مراجعة approval / خطة-42", { exact: true })).toHaveCSS("unicode-bidi", "isolate")
     // Untranslated copy keeps its own punctuation while the dialog keeps RTL alignment.
@@ -281,6 +317,7 @@ test("route disposal closes governance when the session leaves for Home", async 
     .getByRole("button", { name: "Maestro", exact: true })
     .click()
   const dialog = page.getByRole("dialog", { name: "Maestro governance" })
+  await openView(dialog, "Approval history")
   await expect(dialog.locator('[data-kind="presentation"]')).toContainText("apr_1")
 
   // Host/browser navigation can happen with a modal open. Exercise the real SPA router, not a reload.
@@ -325,6 +362,7 @@ test("cross-server remount closes old governance even when the session ID is reu
     .getByRole("button", { name: "Maestro", exact: true })
   await entry.click()
   const dialog = page.getByRole("dialog", { name: "Maestro governance" })
+  await openView(dialog, "Approval history")
   await expect(dialog.locator('[data-kind="presentation"]')).toContainText("apr_1")
   const previous = await dialog.getAttribute("id")
   expect(previous).toBeTruthy()
@@ -346,6 +384,7 @@ test("cross-server remount closes old governance even when the session ID is reu
     .toBe(true)
   expect(documents).toHaveLength(1)
   await entry.click()
+  await openView(dialog, "Approval history")
   await expect(dialog.locator('[data-kind="presentation"]')).toContainText("apr_1")
   await expect(dialog).not.toHaveAttribute("id", previous!)
   await page.keyboard.press("Escape")

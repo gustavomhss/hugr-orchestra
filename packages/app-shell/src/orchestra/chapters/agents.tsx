@@ -21,7 +21,9 @@ import { AgentDialog } from "./agents-dialog"
 import { agentModels, agentRoster, agentUnavailable, errorStatus, restoreInput } from "./agents-roster"
 import { modelUnavailable } from "@/components/subagent-model-rules"
 import { AgentsRoster } from "./agents-view"
-import { agentSkills, AgentScreen } from "./agents-detail"
+import { AgentScreen } from "./agents-detail"
+import { agentSkills } from "./agents-capabilities"
+import { AgentIcon } from "./agents-icon"
 import { AtlasAPIError, createAtlasAPI, isAtlasEmpty } from "./atlas/atlas-api"
 import { atlasHref } from "./atlas/atlas-route"
 import "./agents.css"
@@ -239,6 +241,7 @@ export default function Agents(props: ChapterPageProps) {
           disabled={!query.isSuccess}
           onClick={() => setState("editing", {})}
         >
+          <AgentIcon name="plus" />
           {language.t("orchestra.agents.create")}
         </button>
       </header>
@@ -334,6 +337,8 @@ export default function Agents(props: ChapterPageProps) {
                   detail={detail(agent())?.data}
                   mcpServers={Object.keys(sync()[0].mcp)}
                   detailFailed={detail(agent())?.isError}
+                  onRetryDetail={() => void detail(agent())?.refetch()}
+                  onRetryMemory={() => void atlas.refetch()}
                   memory={memory(agent())}
                   memoryHref={atlasHref("memory", agentKey(agent()))}
                   load={load}

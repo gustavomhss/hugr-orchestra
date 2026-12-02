@@ -209,23 +209,37 @@ for (const scheme of ["dark", "light"] as const) {
     const governance = page.getByRole("dialog", { name: "Maestro governance" })
     await entry.focus()
     await page.keyboard.press("Enter")
-    await expect(governance.locator('[data-kind="presentation"]')).toContainText("apr_1")
+    await expect(governance.locator(".orchestra-governance-summary")).toHaveAttribute("data-state", "awaiting")
+    await governance.getByText("Session details", { exact: true }).click()
+    await governance.getByText("Historical records", { exact: true }).click()
     await expect.poll(() => governance.evaluate((element) => element.contains(document.activeElement))).toBe(true)
     expect(await auditAccessibility(page, [dialog])).toEqual([])
     await expectTabOrder(page, [dialog], { trap: true })
-    const results = await measureContrast(page, governanceText)
+    const results = await measureContrast(page, governanceOverviewText)
     await governance.getByRole("button", { name: "Close", exact: true }).focus()
     results.push(
       ...(await measureContrast(page, [
         ring("close button focus ring", `${dialog} [data-slot="dialog-close-button"]`),
       ])),
     )
+    await governance.getByRole("tab", { name: "Plan & context", exact: true }).click()
+    const catalog = governance.locator('[data-kind="catalog"]')
+    await catalog.getByText("Record details", { exact: true }).click()
+    expect(await auditAccessibility(page, [dialog])).toEqual([])
+    results.push(...(await measureContrast(page, governanceRecordText)))
+    await governance.getByRole("tab", { name: "Reviews", exact: true }).click()
     await governance.getByRole("button", { name: "Show in chat Validation record", exact: true }).focus()
     results.push(
       ...(await measureContrast(page, [
-        ring("record action focus ring", `${dialog} .orchestra-governance-side [data-component="button-v2"]`),
+        ring(
+          "record action focus ring",
+          `${dialog} [data-kind="validation"] .orchestra-governance-side [data-component="button-v2"]`,
+        ),
       ])),
     )
+    await governance.getByRole("tab", { name: "Approval history", exact: true }).click()
+    await expect(governance.locator('[data-kind="presentation"]')).toContainText("apr_1")
+    await expectTabOrder(page, [dialog], { trap: true })
     await page.keyboard.press("Escape")
     await expect(governance).toHaveCount(0)
     await expect(entry).toBeFocused()
@@ -253,6 +267,7 @@ test("Arabic RTL: governance focus trap and return", async ({ page }) => {
   const governance = page.getByRole("dialog", { name: "Maestro governance" })
   await entry.focus()
   await page.keyboard.press("Enter")
+  await governance.getByRole("tab", { name: "Approval history", exact: true }).click()
   await expect(governance.locator('[data-kind="presentation"]')).toContainText("apr_1")
   await expectTabOrder(page, [dialog], { trap: true })
   await page.keyboard.press("Escape")
@@ -616,18 +631,22 @@ const expandedText: ContrastTarget[] = [
   { name: "task stats", selector: `${cockpit} [data-slot="task-stats"]` },
 ]
 
-const governanceText: ContrastTarget[] = [
+const governanceOverviewText: ContrastTarget[] = [
   { name: "dialog title", selector: `${dialog} [data-slot="dialog-title"]` },
   { name: "dialog description", selector: `${dialog} [data-slot="dialog-description"]` },
   { name: "fact term", selector: `${dialog} .orchestra-governance-facts dt` },
   { name: "fact value", selector: `${dialog} .orchestra-governance-facts dd` },
-  { name: "notice", selector: `${dialog} .orchestra-governance-notice` },
-  { name: "section heading", selector: `${dialog} .orchestra-governance-section h3` },
+  { name: "notice", selector: `${dialog} .orchestra-governance-reader` },
   { name: "approval summary", selector: `${dialog} .orchestra-governance-summary` },
   { name: "note", selector: `${dialog} .orchestra-governance-note` },
+  { name: "view tabs", selector: `${dialog} [role="tab"]` },
+]
+
+const governanceRecordText: ContrastTarget[] = [
+  { name: "section heading", selector: `${dialog} .orchestra-governance-section h3` },
   { name: "record kind", selector: `${dialog} .orchestra-governance-kind` },
   { name: "record state", selector: `${dialog} .orchestra-governance-state` },
-  { name: "record id", selector: `${dialog} .orchestra-governance-id` },
+  { name: "record id", selector: `${dialog} .orchestra-governance-details .orchestra-governance-facts code` },
   { name: "record reason", selector: `${dialog} .orchestra-governance-reason` },
   { name: "record time", selector: `${dialog} .orchestra-governance-time` },
   { name: "record action", selector: `${dialog} .orchestra-governance-side [data-component="button-v2"]` },

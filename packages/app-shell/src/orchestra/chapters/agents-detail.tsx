@@ -2,13 +2,10 @@ import { createMemo, For, Match, onMount, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { Agent } from "@/v2-wire"
 import type { AgentFileInfo, AgentFileInput } from "@/v2-types"
-import type { AgentsDetailOutput } from "@orchestra/client"
 import { useLanguage } from "@/context/language"
 import { agentKey } from "@/context/agent-identity"
-import { AVATAR_LIBRARY, avatarFromFile } from "../avatars"
-import type { AtlasSnapshot } from "./atlas/atlas-types"
+import { avatarFromFile } from "../avatars"
 import {
-  AGENT_MODES,
   agentDraft,
   agentFileInput,
   agentFileTarget,
@@ -20,55 +17,22 @@ import {
   removeInput,
   type ModelGroup,
 } from "./agents-roster"
-import { AgentPortrait, AgentToolPermissions } from "./agents-view"
+import { AgentPortrait } from "./agents-view"
+import { AgentIcon } from "./agents-icon"
+import { AgentOverview } from "./agents-overview"
+import { tabKeydown } from "../tab-keys"
+import {
+  agentSkills,
+  AgentToolsPanel,
+  AgentToolkit,
+  AgentSkillsPanel,
+  AgentMemoryPanel,
+  type AgentDetail,
+  type AgentMemoryState,
+} from "./agents-capabilities"
 
 const TABS = ["overview", "prompt", "tools", "toolkit", "skills", "memory"] as const
 type Tab = (typeof TABS)[number]
-
-export type AgentDetail = AgentsDetailOutput["data"]
-export type AgentMemory = AtlasSnapshot["memory"][string]
-/** The agent's Atlas records: undefined while the snapshot loads, a reason when there is no store to read. */
-export type AgentMemoryState = { records: AgentMemory } | { missing: "empty" | "unsupported" | "error" } | undefined
-
-/**
- * The seat's skill roots, each holding the nodes below it, then the catalog skills the seat does not already carry.
- * Only the roots and catalog skills are listed to the agent; a child opens through its parent.
- */
-export function agentSkills(agent: Agent, detail: AgentDetail | undefined): AgentSkill[] {
-  const tree = agent.skills ?? []
-  const below = Map.groupBy(
-    tree.filter((skill) => skill.parent !== undefined),
-    (skill) => skill.parent ?? "",
-  )
-  const node = (skill: (typeof tree)[number]): AgentSkill => ({
-    name: skill.name,
-    description: skill.description,
-    when: skill.when,
-    location: undefined,
-    children: (below.get(skill.name) ?? []).map(node),
-  })
-  const names = new Set(tree.map((skill) => skill.name))
-  return [
-    ...tree.filter((skill) => skill.parent === undefined).map(node),
-    ...(detail?.skills ?? [])
-      .filter((skill) => !names.has(skill.name))
-      .map((skill) => ({
-        name: skill.name,
-        description: skill.description ?? undefined,
-        when: undefined,
-        location: skill.location,
-        children: [],
-      })),
-  ]
-}
-
-type AgentSkill = {
-  name: string
-  description: string | undefined
-  when: string | undefined
-  location: string | undefined
-  children: AgentSkill[]
-}
 
 // The page for one agent (`/orchestra/agents/<id>`): who it is, what it is told, what it can use and what it remembers.
 export function AgentScreen(props: {
@@ -83,6 +47,8 @@ export function AgentScreen(props: {
   modelName?: string
   detail?: AgentDetail
   detailFailed?: boolean
+  onRetryDetail?: () => void
+  onRetryMemory?: () => void
   /** Configured MCP servers in this project; each gets one permission row. */
   mcpServers: readonly string[]
   memory: AgentMemoryState
@@ -120,11 +86,9 @@ export function AgentScreen(props: {
     if (!memory || !("records" in memory)) return
     return [...memory.records].sort((a, b) => b.seq - a.seq)
   })
-  const memoryCount = (kind: string) => memory()?.filter((record) => record.kind === kind).length ?? 0
   const count = (tab: Tab) => {
     if (tab === "tools") return props.detail?.tools.length
-    if (tab === "toolkit")
-      return props.detail?.engines.length
+    if (tab === "toolkit") return props.detail?.engines.length
     if (tab === "skills") return props.detail || props.agent.skills?.length ? skills().length : undefined
     if (tab === "memory") return memory()?.length
   }
@@ -138,9 +102,10 @@ export function AgentScreen(props: {
         setDraft(agentDraft(props.agent, file, props.mcpServers))
         setState({ phase: "edit", file, baseline: JSON.stringify(agentDraft(props.agent, file, props.mcpServers)) })
       })
-      .catch((error: unknown) =>
-        setState({ phase: "edit", loadError: agentUnavailable(error) ? "unsupported" : "failed" }),
-      )
+      .catch((error: unknown) => {
+        console.error("Could not load agent configuration", error)
+        setState({ phase: "edit", loadError: agentUnavailable(error) ? "unsupported" : "failed" })
+      })
   }
   onMount(load)
 
@@ -172,7 +137,10 @@ export function AgentScreen(props: {
         setState({ saving: false, saved: true })
         load()
       })
-      .catch((error: unknown) => setState({ saving: false, error: saveFailure(error) }))
+      .catch((error: unknown) => {
+        console.error("Could not save agent configuration", error)
+        setState({ saving: false, error: saveFailure(error) })
+      })
   }
   const remove = () => {
     if (state.saving || maestro) return
@@ -182,7 +150,10 @@ export function AgentScreen(props: {
     props
       .save(agentFileTarget(draft, props.agent), removeInput(state.file))
       .then(() => props.onRemoved(removed))
-      .catch((error: unknown) => setState({ saving: false, error: saveFailure(error) }))
+      .catch((error: unknown) => {
+        console.error("Could not save agent configuration", error)
+        setState({ saving: false, error: saveFailure(error) })
+      })
   }
   const discard = () => {
     setDraft(JSON.parse(state.baseline))
@@ -197,10 +168,6 @@ export function AgentScreen(props: {
       setDraft("avatar", avatar)
     })
   }
-  const knownModel = () => props.models.flatMap((group) => group.models).find((model) => model.value === draft.model)
-  const modelsReady = () => !props.modelsStatus || props.modelsStatus === "success"
-  const modelIssue = () =>
-    modelsReady() && draft.model && (knownModel()?.unavailable ?? (!knownModel() ? "unavailable" : undefined))
   const customized = () => state.file?.system !== undefined && draft.system !== ""
   const words = () => draft.system.trim().split(/\s+/).filter(Boolean).length
   const steps = () =>
@@ -209,28 +176,22 @@ export function AgentScreen(props: {
       : props.agent.steps === 1
         ? language.t("orchestra.agents.stepsOne")
         : language.t("orchestra.agents.stepsCount", { count: props.agent.steps })
-  const date = (at: string | null) => {
-    if (!at) return
-    const value = new Date(at)
-    return Number.isNaN(value.getTime())
-      ? undefined
-      : value.toLocaleDateString(language.intl(), { dateStyle: "medium" })
-  }
-  const select = (tab: Tab, focus = false) => {
-    setState("tab", tab)
-    if (focus) document.getElementById(`agent-tab-${tab}`)?.focus()
-  }
 
   return (
     <div class="agent-screen">
-      <button type="button" class="mx-link agent-back" onClick={props.onBack}>
+      <button type="button" class="mx-link agent-back" onClick={props.onBack} disabled={state.saving}>
         <svg class="agents-ic" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M10 3 5 8l5 5" />
         </svg>
         {language.t("orchestra.agents.back")}
       </button>
       <header class="agent-hero">
-        <AgentPortrait agent={props.agent} avatar={draft.avatar || undefined} class="agent-hero-avatar" working={props.working} />
+        <AgentPortrait
+          agent={props.agent}
+          avatar={draft.avatar || undefined}
+          class="agent-hero-avatar"
+          working={props.working}
+        />
         <div class="agent-hero-text">
           <h1 id="agents-title">
             <bdi>{props.agent.name}</bdi>
@@ -242,7 +203,13 @@ export function AgentScreen(props: {
                 <span class={status().ok ? "mx-badge good" : "mx-badge bad"} title={status().title}>
                   {status().modelIssue
                     ? language.t("orchestra.agents.modelIssue")
-                    : language.t(status().ok ? "orchestra.agents.available" : "orchestra.agents.providerMissing")}
+                    : language.t(
+                        status().ok
+                          ? props.working
+                            ? "orchestra.agents.filter.working"
+                            : "orchestra.agents.available"
+                          : "orchestra.agents.providerMissing",
+                      )}
                 </span>
               )}
             </Show>
@@ -276,12 +243,7 @@ export function AgentScreen(props: {
         class="agent-tabs"
         role="tablist"
         aria-label={language.t("orchestra.agents.sections")}
-        onKeyDown={(event) => {
-          const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0
-          if (!step) return
-          event.preventDefault()
-          select(TABS[(TABS.indexOf(state.tab) + step + TABS.length) % TABS.length], true)
-        }}
+        onKeyDown={tabKeydown}
       >
         <For each={TABS}>
           {(tab) => (
@@ -292,8 +254,9 @@ export function AgentScreen(props: {
               aria-selected={state.tab === tab}
               aria-controls="agent-panel"
               tabIndex={state.tab === tab ? 0 : -1}
-              onClick={() => select(tab)}
+              onClick={() => setState("tab", tab)}
             >
+              <AgentIcon name={tab} />
               {language.t(`orchestra.agents.tab.${tab}`)}
               <Show when={count(tab) !== undefined}>
                 <span class="agent-tab-count">{count(tab)}</span>
@@ -320,6 +283,7 @@ export function AgentScreen(props: {
         role="tabpanel"
         aria-labelledby={`agent-tab-${state.tab}`}
         autocomplete="off"
+        aria-busy={state.saving}
         onSubmit={(event) => {
           event.preventDefault()
           submit()
@@ -329,174 +293,21 @@ export function AgentScreen(props: {
           when={state.phase !== "loading"}
           fallback={<p class="mx-note">{language.t("orchestra.agents.loadingFile")}</p>}
         >
-          <fieldset class="agents-fieldset" disabled={readOnly() || state.saving}>
+          <fieldset
+            class="agents-fieldset"
+            disabled={state.saving || (readOnly() && (state.tab === "overview" || state.tab === "prompt"))}
+          >
             <Switch>
               <Match when={state.tab === "overview"}>
-                <section class="agent-group">
-                  <label class="mx-field">
-                    <span>{language.t("orchestra.agents.field.description")}</span>
-                    <textarea
-                      name="description"
-                      required
-                      rows={2}
-                      value={draft.description}
-                      dir="auto"
-                      onInput={(event) => setDraft("description", event.currentTarget.value)}
-                    />
-                  </label>
-                  <div class="mx-fields agent-fields-3">
-                    <label class="mx-field">
-                      <span id="agents-field-mode">{language.t("orchestra.agents.mode")}</span>
-                      <select
-                        name="mode"
-                        aria-labelledby="agents-field-mode"
-                        disabled={maestro}
-                        aria-describedby={maestro ? "agents-maestro-note" : undefined}
-                        onChange={(event) => setDraft("mode", AGENT_MODES[event.currentTarget.selectedIndex])}
-                      >
-                        <For each={AGENT_MODES}>
-                          {(mode) => (
-                            <option value={mode} selected={draft.mode === mode}>
-                              {language.t(`orchestra.agents.mode.${mode}`)}
-                            </option>
-                          )}
-                        </For>
-                      </select>
-                    </label>
-                    <label class="mx-field">
-                      <span id="agents-field-model">{language.t("orchestra.agents.model")}</span>
-                      <select
-                        name="model"
-                        aria-labelledby="agents-field-model"
-                        aria-describedby={modelIssue() ? "agents-model-issue" : undefined}
-                        onChange={(event) => setDraft("model", event.currentTarget.value)}
-                      >
-                        <option value="" selected={draft.model === ""}>
-                          {language.t("orchestra.agents.choice.inherit")}
-                        </option>
-                        <Show when={draft.model && !knownModel()}>
-                          <option value={draft.model} selected disabled>
-                            {modelsReady()
-                              ? language.t("orchestra.agents.model.unavailable", { model: draft.model })
-                              : draft.model}
-                          </option>
-                        </Show>
-                        <For each={props.models}>
-                          {(group) => (
-                            <optgroup label={group.name}>
-                              <For each={group.models}>
-                                {(model) => (
-                                  <option
-                                    value={model.value}
-                                    selected={draft.model === model.value}
-                                    disabled={!modelsReady() || !!model.unavailable}
-                                  >
-                                    {model.unavailable
-                                      ? language.t(`orchestra.agents.model.${model.unavailable}`, {
-                                          model: model.label,
-                                        })
-                                      : model.label}
-                                  </option>
-                                )}
-                              </For>
-                            </optgroup>
-                          )}
-                        </For>
-                      </select>
-                    </label>
-                    <label class="mx-field">
-                      <span>{language.t("orchestra.agents.steps")}</span>
-                      <input
-                        name="steps"
-                        type="number"
-                        min="1"
-                        placeholder={language.t("orchestra.agents.field.stepsPlaceholder")}
-                        value={draft.steps}
-                        onInput={(event) => setDraft("steps", event.currentTarget.value)}
-                      />
-                    </label>
-                  </div>
-                  <Show when={maestro}>
-                    <p id="agents-maestro-note" class="mx-note">
-                      {language.t("orchestra.agents.maestroLocked")}
-                    </p>
-                  </Show>
-                  <Show when={!modelsReady() || props.models.every((group) => group.models.length === 0)}>
-                    <p class="mx-note" role={props.modelsStatus === "error" ? "alert" : "status"}>
-                      {language.t(
-                        props.modelsStatus === "pending"
-                          ? "orchestra.agents.models.loading"
-                          : props.modelsStatus === "error"
-                            ? "orchestra.agents.models.error"
-                            : "orchestra.agents.models.empty",
-                      )}{" "}
-                      <Show when={props.modelsStatus === "error" && props.onRetryModels}>
-                        <button type="button" class="mx-link" onClick={() => props.onRetryModels?.()}>
-                          {language.t("orchestra.agents.retry")}
-                        </button>
-                      </Show>
-                    </p>
-                  </Show>
-                  <Show when={modelIssue()}>
-                    {(issue) => (
-                      <p id="agents-model-issue" class="mx-note" role="status">
-                        {language.t(`orchestra.agents.model.${issue()}`, { model: draft.model })}
-                      </p>
-                    )}
-                  </Show>
-                </section>
-                <section class="agent-group" aria-labelledby="agent-avatar-title">
-                  <div class="agent-group-head">
-                    <h2 id="agent-avatar-title" class="mx-section">
-                      {language.t("orchestra.agents.field.avatar")}
-                    </h2>
-                    <div class="agent-group-actions">
-                      <label class="mx-btn agents-avatar-upload">
-                        {language.t("orchestra.agents.avatar.upload")}
-                        <input
-                          type="file"
-                          accept="image/png,image/jpeg,image/webp"
-                          onChange={(event) => {
-                            upload(event.currentTarget.files?.[0])
-                            event.currentTarget.value = ""
-                          }}
-                        />
-                      </label>
-                      <button
-                        type="button"
-                        class="mx-btn"
-                        disabled={draft.avatar === ""}
-                        onClick={() => setDraft("avatar", "")}
-                      >
-                        {language.t("orchestra.agents.avatar.none")}
-                      </button>
-                    </div>
-                  </div>
-                  <div
-                    class="agents-avatars"
-                    role="radiogroup"
-                    aria-label={language.t("orchestra.agents.avatar.library")}
-                  >
-                    <For each={AVATAR_LIBRARY}>
-                      {(item, index) => (
-                        <label class="agents-avatar-pick">
-                          <input
-                            type="radio"
-                            name="avatar"
-                            value={item.value}
-                            checked={draft.avatar === item.value}
-                            onChange={() => setDraft("avatar", item.value)}
-                          />
-                          <img
-                            src={item.url}
-                            alt={language.t("orchestra.agents.avatar.option", { index: index() + 1 })}
-                            loading="lazy"
-                          />
-                        </label>
-                      )}
-                    </For>
-                  </div>
-                </section>
+                <AgentOverview
+                  agent={props.agent}
+                  draft={draft}
+                  setDraft={setDraft}
+                  models={props.models}
+                  modelsStatus={props.modelsStatus}
+                  onRetryModels={props.onRetryModels}
+                  onUpload={upload}
+                />
                 <Show when={!maestro && !readOnly()}>
                   <section class="agent-group agent-danger" aria-labelledby="agent-remove-title">
                     <div class="agent-group-head">
@@ -589,206 +400,39 @@ export function AgentScreen(props: {
               </Match>
 
               <Match when={state.tab === "tools"}>
-                <section class="agent-group">
-                  <div>
-                    <h2 class="mx-section">{language.t("orchestra.agents.tools.title")}</h2>
-                    <p class="mx-note">{language.t("orchestra.agents.tools.note")}</p>
-                  </div>
-                  <Switch>
-                    <Match when={props.detail}>
-                      {(detail) => (
-                        <Show
-                          when={detail().tools.length}
-                          fallback={<p class="mx-empty">{language.t("orchestra.agents.tools.empty")}</p>}
-                        >
-                          <ul class="agent-list">
-                            <For each={detail().tools}>
-                              {(tool) => (
-                                <li>
-                                  <code>{tool.name}</code>
-                                  <span title={tool.description}>{tool.description.split("\n")[0]}</span>
-                                </li>
-                              )}
-                            </For>
-                          </ul>
-                        </Show>
-                      )}
-                    </Match>
-                    <Match when={props.detailFailed}>
-                      <p class="mx-empty">{language.t("orchestra.agents.detail.error")}</p>
-                    </Match>
-                    <Match when={true}>
-                      <p class="mx-note">{language.t("orchestra.agents.detail.loading")}</p>
-                    </Match>
-                  </Switch>
-                </section>
-                <section class="agent-group">
-                  <h2 class="mx-section">{language.t("orchestra.agents.toolPermissions")}</h2>
-                  <p class="mx-note">{language.t("orchestra.agents.toolPermissionsNote")}</p>
-                  <AgentToolPermissions
-                    rules={props.agent.permission}
-                    file={state.file?.permission}
-                    draft={draft.permission}
-                    servers={props.mcpServers}
-                    onChange={(tool, choice) => setDraft("permission", tool, choice)}
-                  />
-                </section>
+                <AgentToolsPanel
+                  disabled={readOnly() || state.saving}
+                  detail={props.detail}
+                  detailFailed={props.detailFailed}
+                  onRetry={props.onRetryDetail}
+                  rules={props.agent.permission}
+                  file={state.file?.permission}
+                  draft={draft.permission}
+                  servers={props.mcpServers}
+                  onChange={(tool, choice) => setDraft("permission", tool, choice)}
+                />
               </Match>
 
               <Match when={state.tab === "toolkit"}>
-                <section class="agent-group">
-                  <div>
-                    <h2 class="mx-section">{language.t("orchestra.agents.toolkit.engines")}</h2>
-                    <p class="mx-note">{language.t("orchestra.agents.toolkit.enginesNote")}</p>
-                  </div>
-                  <Switch>
-                    <Match when={props.detail}>
-                      {(detail) => (
-                        <Show
-                          when={detail().engines.length}
-                          fallback={<p class="mx-empty">{language.t("orchestra.agents.toolkit.noEngines")}</p>}
-                        >
-                          <ul class="agent-list agent-engines">
-                            <For each={detail().engines}>
-                              {(engine) => (
-                                <li>
-                                  <code title={engine.upstream}>{engine.id}</code>
-                                  <span>{engine.input}</span>
-                                  <span class="agent-list-tag">
-                                    {language.t(`orchestra.agents.toolkit.role.${engine.role}`)}
-                                  </span>
-                                  <span class="agent-engine-state" data-status={engine.status}>
-                                    <code>{engine.version}</code>
-                                    {language.t(`orchestra.agents.toolkit.status.${engine.status}`)}
-                                  </span>
-                                </li>
-                              )}
-                            </For>
-                          </ul>
-                        </Show>
-                      )}
-                    </Match>
-                    <Match when={props.detailFailed}>
-                      <p class="mx-empty">{language.t("orchestra.agents.detail.error")}</p>
-                    </Match>
-                    <Match when={true}>
-                      <p class="mx-note">{language.t("orchestra.agents.detail.loading")}</p>
-                    </Match>
-                  </Switch>
-                </section>
+                <AgentToolkit detail={props.detail} detailFailed={props.detailFailed} onRetry={props.onRetryDetail} />
               </Match>
 
               <Match when={state.tab === "skills"}>
-                <section class="agent-group">
-                  <div>
-                    <h2 class="mx-section">{language.t("orchestra.agents.skills.title")}</h2>
-                    <p class="mx-note">{language.t("orchestra.agents.skills.note")}</p>
-                  </div>
-                  <Show
-                    when={skills().length}
-                    fallback={
-                      <p class={props.detail || props.detailFailed ? "mx-empty" : "mx-note"}>
-                        {language.t(
-                          props.detail
-                            ? "orchestra.agents.skills.empty"
-                            : props.detailFailed
-                              ? "orchestra.agents.detail.error"
-                              : "orchestra.agents.detail.loading",
-                        )}
-                      </p>
-                    }
-                  >
-                    <ul class="agent-list agent-tree">
-                      <For each={skills()}>{(skill) => <SkillNode skill={skill} root />}</For>
-                    </ul>
-                  </Show>
-                </section>
+                <AgentSkillsPanel
+                  agent={props.agent}
+                  detail={props.detail}
+                  detailFailed={props.detailFailed}
+                  onRetry={props.onRetryDetail}
+                />
               </Match>
 
               <Match when={state.tab === "memory"}>
-                <section class="agent-group">
-                  <div class="agent-group-head">
-                    <div>
-                      <h2 class="mx-section">{language.t("orchestra.agents.memory.title")}</h2>
-                      <p class="mx-note">{language.t("orchestra.agents.memory.note")}</p>
-                    </div>
-                    <a
-                      class="mx-btn"
-                      href={props.memoryHref}
-                      onClick={(event) => {
-                        event.preventDefault()
-                        props.onOpenAtlas()
-                      }}
-                    >
-                      {language.t("orchestra.agents.memory.open")}
-                    </a>
-                  </div>
-                  <Switch>
-                    <Match when={memory()}>
-                      {(records) => (
-                        <>
-                          <dl class="agent-stats agent-stats-wide">
-                            <For
-                              each={
-                                [
-                                  ["project", "rules"],
-                                  ["task", "tasks"],
-                                  ["pr", "prs"],
-                                ] as const
-                              }
-                            >
-                              {([kind, label]) => (
-                                <div>
-                                  <dt>{language.t(`orchestra.agents.memory.${label}`)}</dt>
-                                  <dd>{memoryCount(kind)}</dd>
-                                </div>
-                              )}
-                            </For>
-                          </dl>
-                          <Show
-                            when={records().length}
-                            fallback={<p class="mx-empty">{language.t("orchestra.agents.memory.none")}</p>}
-                          >
-                            <ul class="agent-list agent-memory">
-                              <For each={records()}>
-                                {(record) => (
-                                  <li>
-                                    <span class="agent-list-tag">
-                                      {language.t(
-                                        record.kind === "project"
-                                          ? "orchestra.agents.memory.kind.rule"
-                                          : record.kind === "task"
-                                            ? "orchestra.agents.memory.kind.task"
-                                            : record.kind === "pr"
-                                              ? "orchestra.agents.memory.kind.pr"
-                                              : "orchestra.agents.memory.kind.other",
-                                      )}
-                                    </span>
-                                    <span dir="auto">{record.text}</span>
-                                    <span class="agent-memory-meta">
-                                      <Show when={record.scope}>{(scope) => <code>{scope()}</code>}</Show>
-                                      <Show when={date(record.at)}>
-                                        {(value) => <time datetime={record.at ?? undefined}>{value()}</time>}
-                                      </Show>
-                                    </span>
-                                  </li>
-                                )}
-                              </For>
-                            </ul>
-                          </Show>
-                        </>
-                      )}
-                    </Match>
-                    <Match when={props.memory && "missing" in props.memory ? props.memory.missing : undefined}>
-                      {(missing) => (
-                        <p class="mx-empty">{language.t(`orchestra.agents.memory.missing.${missing()}`)}</p>
-                      )}
-                    </Match>
-                    <Match when={true}>
-                      <p class="mx-note">{language.t("orchestra.agents.memory.loading")}</p>
-                    </Match>
-                  </Switch>
-                </section>
+                <AgentMemoryPanel
+                  memory={props.memory}
+                  memoryHref={props.memoryHref}
+                  onOpenAtlas={props.onOpenAtlas}
+                  onRetry={props.onRetryMemory}
+                />
               </Match>
             </Switch>
           </fieldset>
@@ -800,7 +444,7 @@ export function AgentScreen(props: {
               {language.t("orchestra.agents.discard")}
             </button>
             <button type="submit" class="mx-btn primary" disabled={state.saving}>
-              {language.t("orchestra.agents.save")}
+              {language.t(state.saving ? "orchestra.agents.saving" : "orchestra.agents.save")}
             </button>
           </div>
         </Show>
@@ -811,38 +455,5 @@ export function AgentScreen(props: {
         </Show>
       </form>
     </div>
-  )
-}
-
-// A root or branch opens to the nodes below it, as the agent opens them one level at a time; a leaf says when it is opened.
-function SkillNode(props: { skill: AgentSkill; root?: boolean }) {
-  const language = useLanguage()
-  const row = () => (
-    <>
-      <code>{props.skill.name}</code>
-      <span>
-        {props.skill.description ?? ""}
-        <Show when={props.skill.when}>
-          {(when) => <small>{language.t("orchestra.agents.skills.when", { when: when() })}</small>}
-        </Show>
-      </span>
-      <span class={props.root ? "agent-list-tag" : "agent-tab-count"}>
-        {props.root
-          ? language.t(props.skill.location ? "orchestra.agents.skills.catalog" : "orchestra.agents.skills.seat")
-          : props.skill.children.length || ""}
-      </span>
-    </>
-  )
-  return (
-    <li>
-      <Show when={props.skill.children.length} fallback={row()}>
-        <details>
-          <summary>{row()}</summary>
-          <ul class="agent-list">
-            <For each={props.skill.children}>{(child) => <SkillNode skill={child} />}</For>
-          </ul>
-        </details>
-      </Show>
-    </li>
   )
 }

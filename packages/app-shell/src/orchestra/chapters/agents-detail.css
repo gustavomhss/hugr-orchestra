@@ -1,0 +1,504 @@
+/* Agent screen: a hero with the picture, tabs, then one panel per tab. */
+.agent-screen {
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+.agent-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-block-end: 18px;
+}
+.agent-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  min-inline-size: 0;
+  padding: 26px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--agent-surface);
+}
+.agent-hero-avatar {
+  display: block;
+  inline-size: 84px;
+  block-size: 84px;
+  flex: none;
+  object-fit: contain;
+}
+.agent-hero-avatar.mx-mark {
+  display: grid;
+}
+/* Activity is shown as readable text; portraits remain still at every motion preference. */
+.agent-hero-text {
+  display: flex;
+  min-inline-size: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+.agent-hero-text h1 {
+  margin: 0;
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-3xl) var(--mx-emphasis);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.agent-hero-desc {
+  margin: 0;
+  max-inline-size: 64ch;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+}
+.agent-tabs {
+  display: flex;
+  gap: 4px;
+  margin-block: 22px;
+  padding: 5px;
+  overflow-x: auto;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--agent-surface);
+  scrollbar-width: thin;
+}
+.agent-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  min-block-size: 38px;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: var(--orchestra-radius-md);
+  background: transparent;
+  color: var(--mx-dim);
+  font: 500 var(--orchestra-font-size-sm) var(--mx-sans);
+  cursor: pointer;
+}
+.agent-tabs button:hover {
+  color: var(--mx-strong);
+}
+.agent-tabs button[aria-selected="true"] {
+  border-color: var(--mx-line);
+  background: var(--agent-accent);
+  color: var(--mx-blue);
+}
+.agent-tabs button:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+.agent-tab-count {
+  padding: 0 6px;
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--agent-soft);
+  color: var(--mx-dim);
+  font: 500 var(--orchestra-font-size-2xs) / 17px var(--mx-sans);
+  font-variant-numeric: tabular-nums;
+}
+.agent-panel {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  margin: 0;
+}
+.agent-panel .agents-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.agent-group {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--agent-surface);
+}
+.agent-group .mx-section {
+  margin: 0;
+}
+.agent-group .mx-note {
+  margin: 0;
+}
+.agent-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.agent-group-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.agent-fields-3 {
+  grid-template-columns: minmax(110px, 1fr) minmax(0, 2fr) minmax(110px, 1fr);
+}
+.agent-screen .mx-field,
+.agent-screen .mx-fields {
+  min-inline-size: 0;
+}
+.agent-screen .mx-field input,
+.agent-screen .mx-field select,
+.agent-screen .mx-field textarea {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+.agent-danger {
+  border-color: color-mix(in srgb, var(--mx-bad) 30%, var(--mx-line));
+}
+.agent-remove {
+  color: var(--mx-bad);
+}
+textarea.agent-prompt {
+  inline-size: 100%;
+  min-block-size: 360px;
+  padding: 12px 14px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--agent-surface);
+  color: var(--mx-strong);
+  outline: 0;
+  font: var(--orchestra-font-size-xs) / 1.65 var(--mx-mono);
+  resize: vertical;
+}
+textarea.agent-prompt:focus {
+  border-color: var(--mx-blue);
+}
+.agent-prompt-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-xs) var(--mx-sans);
+  font-variant-numeric: tabular-nums;
+}
+.agent-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.agent-list li {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 14px;
+  padding: 14px 0;
+  border-block-start: 1px solid var(--mx-line);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+}
+.agent-list li:first-child {
+  border-block-start: 0;
+}
+.agent-list code {
+  min-inline-size: 0;
+  overflow: hidden;
+  color: var(--mx-strong);
+  font: var(--orchestra-font-size-xs) var(--mx-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Long tool descriptions stay three lines; the full text is in the title. */
+.agent-list li > span:not(.agent-list-tag, .agent-tab-count) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.agent-list-tag {
+  justify-self: start;
+  padding: 1px 6px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--agent-soft);
+  color: var(--mx-dim);
+  font: 500 var(--orchestra-font-size-2xs) / 15px var(--mx-sans);
+  white-space: nowrap;
+}
+/* Fixed tail columns line the role tags and states up across rows; each row is its own grid. */
+.agent-engines li {
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr) 76px 150px;
+}
+.agent-list.agent-engines li > .agent-engine-state {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+  white-space: nowrap;
+}
+.agent-engine-state code {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-2xs);
+}
+.agent-engine-state::after {
+  inline-size: 6px;
+  block-size: 6px;
+  align-self: center;
+  border-radius: 50%;
+  background: var(--mx-line);
+  content: "";
+}
+.agent-engine-state[data-status="ready"]::after {
+  background: var(--mx-good);
+}
+.agent-engine-state[data-status="failed"]::after {
+  background: var(--mx-bad);
+}
+/* A node with children is a disclosure: its summary keeps the list row's columns and the branch indents below it. */
+.agent-tree li:has(> details) {
+  display: block;
+}
+.agent-tree summary {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.agent-tree summary::-webkit-details-marker {
+  display: none;
+}
+.agent-tree summary code::before {
+  content: "▸ ";
+  color: var(--mx-dim);
+}
+.agent-tree details[open] > summary code::before {
+  content: "▾ ";
+}
+.agent-tree summary:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 2px;
+}
+.agent-tree details > .agent-list {
+  margin-block-start: 8px;
+  padding-inline-start: 16px;
+  border-inline-start: 1px solid var(--mx-line);
+}
+.agent-tree small {
+  display: block;
+  margin-block-start: 2px;
+  font-size: var(--orchestra-font-size-2xs);
+}
+.agent-tree .agent-tab-count:empty {
+  visibility: hidden;
+}
+.agent-memory li {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.agent-memory-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+  white-space: nowrap;
+}
+.agent-memory-meta code {
+  font-size: var(--orchestra-font-size-2xs);
+  color: var(--mx-dim);
+}
+.agent-stats-wide {
+  margin: 0;
+}
+/* Unsaved edits keep the save bar on screen, pinned to the bottom of the scroller. */
+.agent-savebar {
+  position: sticky;
+  inset-block-end: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-block-start: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-pop-shadow);
+}
+.agent-savebar > :first-child {
+  margin-inline-end: auto;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+}
+.agent-saved {
+  margin: 10px 0 0;
+}
+@container (max-width: 560px) {
+  .agent-hero {
+    grid-template-columns: 60px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    padding: 18px;
+  }
+  .agent-hero-avatar {
+    inline-size: 60px;
+    block-size: 60px;
+  }
+  .agent-hero > .mx-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .agent-hero-text h1 {
+    font-size: var(--orchestra-font-size-2xl);
+  }
+  .agent-group {
+    padding: 18px;
+  }
+  .agent-savebar {
+    flex-wrap: wrap;
+  }
+  .agent-savebar > :first-child {
+    flex-basis: 100%;
+  }
+  .agent-fields-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agent-list li,
+  .agent-tree summary,
+  .agent-engines li,
+  .agent-memory li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .agent-group .mx-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.agent-hero .mx-meta {
+  gap: 8px 12px;
+}
+.agent-hero .mx-badge:not(.good, .bad) {
+  border: 0;
+  padding-inline: 0;
+  background: transparent;
+  color: var(--mx-dim);
+}
+.agent-hero .mx-badge.good {
+  background: var(--agent-soft);
+}
+.agent-group-head > .agents-ic {
+  color: var(--mx-dim);
+}
+.agent-group .mx-section {
+  font: 600 var(--orchestra-font-size-md) var(--mx-sans);
+  letter-spacing: -0.01em;
+}
+.agent-group .mx-note {
+  font-size: var(--orchestra-font-size-xs);
+  line-height: 1.6;
+}
+.agent-group-head .mx-note {
+  margin-block-start: 6px;
+}
+.agent-screen .mx-field > span:first-child {
+  font-size: var(--orchestra-font-size-xs);
+  font-weight: 500;
+}
+.agent-screen .mx-field :is(input, select, textarea) {
+  border-radius: var(--orchestra-radius-md);
+  background: var(--agent-canvas);
+}
+.agent-screen .mx-field input,
+.agent-screen .mx-field select {
+  min-block-size: 40px;
+}
+.agent-screen .mx-field textarea {
+  line-height: 1.6;
+}
+.agent-group .mx-table {
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  overflow: hidden;
+}
+.agent-group .mx-row {
+  padding: 12px 14px;
+  gap: 16px;
+}
+.agent-group .mx-row strong {
+  font-size: var(--orchestra-font-size-xs);
+  font-weight: 500;
+}
+.agent-group .mx-row select {
+  flex: 0 1 190px;
+  background: var(--agent-canvas);
+}
+.agent-group .agents-capability-search {
+  flex: none;
+  inline-size: 100%;
+  max-inline-size: 380px;
+}
+.agent-danger {
+  background: var(--agent-canvas);
+}
+.agent-danger .mx-section,
+.agent-danger .agent-remove {
+  color: var(--mx-bad);
+}
+.agent-stats-wide {
+  padding: 16px;
+  border-radius: var(--orchestra-radius-md);
+  background: var(--agent-soft);
+}
+.agent-list.agent-memory li > span:not(.agent-list-tag) {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow-wrap: anywhere;
+}
+.agent-memory-meta {
+  white-space: normal;
+}
+.agent-list.agent-tree li {
+  align-items: start;
+}
+.agent-list li > span {
+  overflow-wrap: anywhere;
+}
+.agent-savebar {
+  margin-block-start: 18px;
+}
+.agent-saved {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--agent-soft);
+}
+@container (max-width: 760px) {
+  .agent-engines li {
+    grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr);
+  }
+  .agent-engines .agent-list-tag {
+    grid-column: 1;
+  }
+  .agent-list.agent-engines li > .agent-engine-state {
+    justify-content: flex-start;
+  }
+}
+@container (max-width: 560px) {
+  .agent-engines li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agent-screen .agent-group .mx-row select {
+    flex: none;
+    inline-size: 100%;
+  }
+}

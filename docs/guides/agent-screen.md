@@ -1,15 +1,21 @@
 # The agent screen
 
-**Agents** lists every agent in the open project as a card: its picture, name, whether it leads or works as a
-specialist, a dot for whether its provider is connected, its description, how many tools, skills and Atlas memories it
-has, and its model. Only Maestro's card has **Open Chat**, because every other agent works through Maestro.
+**Agents** is the directory of agents in the open project. Maestro leads the list, followed by the specialists.
+Each card shows the agent's picture, role, description, model, and a written availability state. Tools, skills and
+Atlas memory counts stay unknown until their sources answer. Only Maestro's card has **Open Chat**, because every
+other agent works through Maestro.
+
+Use **All agents**, **Working**, or **Needs attention** to focus the directory, and search by name, role description,
+stable ID, or model name. The filters use the loaded sessions and provider catalog; an unavailable provider or model
+appears under **Needs attention**. **Clear filters** returns to the complete directory. Large teams remain paginated.
 
 Click a card to open that agent's screen. **Agents** at the top takes you back to the list.
 
 ## Tabs
 
-- **Overview**: description, mode, model, step limit and avatar. A project agent you made can be removed here; Maestro
-  cannot be removed or taken out of the lead mode.
+- **Overview**: identity and execution settings, followed by avatar controls. Expand the avatar library when you
+  want to choose a bundled picture. A project agent you made can be removed in its own section; Maestro cannot be
+  removed or taken out of the lead mode.
 - **System prompt**: what the agent is told before every task. Edit it in place. An empty prompt, or **Reset to
   built-in**, brings back the prompt the agent ships with.
 - **Tools**: the tools the model sees in this project after permissions, and the permission rules you can change.

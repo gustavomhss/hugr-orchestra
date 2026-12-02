@@ -130,7 +130,7 @@ export async function setupGovernance(
   page: Page,
   input: {
     scheme?: "dark" | "light"
-    locale?: "en" | "ar"
+    locale?: "en" | "ar" | "br"
     title?: string
     agents: (typeof build)[]
     config?: unknown
