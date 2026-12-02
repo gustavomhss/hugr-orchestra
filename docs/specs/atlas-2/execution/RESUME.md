@@ -1,3 +1,44 @@
+# Atlas 2.0 — continuação da sessão peixe34
+
+## Checkpoint atual — R28
+
+O contexto da sessão **peixe34** foi recuperado e o trabalho foi retomado no draft [PR 1784](https://github.com/gustavomhss/hugr-orchestra/pull/1784). A fonte de produto medida é **985cbc25c338fe754b4cf0c8fe891b91c5132237**. Este commit acrescenta documentação e evidências; seus novos arquivos alteram o corpus do checkout, portanto a medição anterior não é automaticamente transferida para ele.
+
+**Campanha IN_PROGRESS / NOT_GRANTED; performance NOT_CERTIFIED; C05 NOT_VERIFIABLE; UX-FIND: 0/5 humanos. Sem merge em dev ou deploy.**
+
+### Trabalho concluído
+
+- Correções do cache HTTP publicadas em **985**: APIs públicas do Effect, narrowing de tipos e comparação que preserva a ordem das chaves. Toda chamada continua fazendo uma leitura nativa fresca.
+- [HTTP](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46906741978): **11 PASS / 357 assertions**. [Tipos combinados](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46906751349), [guards](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46906738085) e [Atlas guard](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46906738424): **SUCCESS**.
+- [Normal R28](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46907535052): **306/306 observações**, três repetições, zero falhas, ausências, retries ou gaps. Os 14 grupos RGBA foram revisados em tamanho integral, cobrindo as 306 observações.
+- [Captura diagnóstica](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46907049039): **108/108**, com 12 grupos RGBA revisados, mantida na fonte **35b** e no seu escopo R27 equivalente.
+- Integração isolada **5dc**: revisão de fonte e quatro gates focados PASS; as 74 saídas do Client coincidem, sem alteração gerada. Não foi promovida para atlas-foundation.
+- [Cache nativo](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46926471479): **3 leituras frescas / 1 serialização / 1 admissão / 2 hits / 0 fallbacks**, três respostas canônicas idênticas de **21.215.578 bytes** e cleanup completo. Esse resultado pertence à factory diagnóstica em **86e/d11**, sem atribuição de latência ao normal **985**. [Types corrigido](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46927996446) passou em **8909/3e8**; não relabela o ensaio nativo.
+
+### Resultado do normal R28
+
+| Operação | Meta p95 | Recibo de bitmap p95 | Observação DOM p95 |
+|---|---:|---:|---:|
+| Primeiro mapa útil | 2.000 ms | 4.205,2 ms | 4.015,9 ms |
+| Escopo em cache | 500 ms | 494,9 ms | 257,4 ms |
+| Seleção local | 100 ms | 536,8 ms | 326,7 ms |
+
+O p95 agrupado do escopo fica abaixo de 500 ms, mas as repetições são **513,6 / 505,9 / 442,6 ms** e **5/102** recibos excedem 500 ms. Primeiro mapa e seleção permanecem acima dos limites de recibo. Esses relógios incluem automação e não isolam paint, apresentação física ou INP. A fonte **985** tem 17.628 arquivos; o snapshot medido **e8ff** tem 17.629, incluindo o request de CI.
+
+### Experimento suplementar e limite de preservação
+
+A sonda **7464** passou a qualificação **instrumental em fixture sintética**, com 31 PNGs e 24 grupos RGBA revisados, sob as hipóteses de relógio registradas. O [ensaio nativo completo](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46920971834) terminou como **cancelled**, após **falha em Run tests e upload pulado**. Na consulta de **2026-12-02 às 17:15 UTC**, não havia artefatos e o log retornava HTTP 404. O cleanup da branch temporária passou; o cleanup interno nativo não é verificável. O check registra uma anotação, cujo conteúdo não foi acessível pelo conector. Causa, autor do cancelamento, fase interna, contagens executadas e p95 são desconhecidos. **306 é somente a quantidade planejada.**
+
+O workspace original desta continuação ficou indisponível antes da publicação e revisão integral do rascunho de 47 arquivos. Uma reconexão posterior não continha os diretórios originais. Este checkpoint remoto preserva os resultados verificados, as respostas oficiais disponíveis e os blobs já transferidos. **A consolidação completa dos registros de campanha/work packages e o pacote de suporte ainda estão pendentes.** Nenhum produto, teste do repositório, typecheck, build ou gerador foi executado localmente; houve processamento offline de evidências.
+
+[Registro verificável](evidence/r28-recovery-checkpoint.json) · [Runs oficiais](evidence/r28-recovery-runs.json) · [Originais preservados e restauração](evidence/r28-preserved-evidence-index.json)
+
+## Registro anterior preservado integralmente
+
+O texto abaixo é o histórico anterior a esta continuação. Suas seções chamadas “atual” pertencem àquele registro; o checkpoint acima informa os resultados novos e os limites de publicação.
+
+---
+
 # Atlas 2.0 — retomada da sessão pudim2
 
 ## Checkpoint atual — R28: cache da resposta HTTP em qualificação

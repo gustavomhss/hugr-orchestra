@@ -1,0 +1,707 @@
+{
+  "observedAt": "2026-12-02 17:15:34 UTC",
+  "run": {
+    "id": 46920971834,
+    "name": "test-ci",
+    "node_id": "WFR_kwLOU78kOs8AAAAK7LU2Og",
+    "head_branch": "ci-run-linux-atlasframefull-mx6b7opd",
+    "head_sha": "1efe68b976e6ebcceb2f2a31b6a0ab968d2b400a",
+    "path": ".github/workflows/test-ci.yml",
+    "display_title": "ci(atlas): collect supplemental pixel availability on the whole Linux…",
+    "run_number": 9353,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "workflow_id": 375813162,
+    "check_suite_id": 126892376139,
+    "check_suite_node_id": "CS_kwDOU78kOs8AAAAdi2AASw",
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46920971834",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46920971834",
+    "pull_requests": [],
+    "created_at": "2026-12-02T15:57:42Z",
+    "updated_at": "2026-12-02T16:52:53Z",
+    "actor": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-02T15:57:42Z",
+    "triggering_actor": {
+      "login": "gustavomhss",
+      "id": 228147811,
+      "node_id": "U_kgDODZlCYw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/gustavomhss",
+      "html_url": "https://github.com/gustavomhss",
+      "followers_url": "https://api.github.com/users/gustavomhss/followers",
+      "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+      "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+      "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+      "repos_url": "https://api.github.com/users/gustavomhss/repos",
+      "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46920971834/jobs",
+    "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46920971834/logs",
+    "check_suite_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-suites/126892376139",
+    "artifacts_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46920971834/artifacts",
+    "cancel_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46920971834/cancel",
+    "rerun_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/46920971834/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/workflows/375813162",
+    "head_commit": {
+      "id": "1efe68b976e6ebcceb2f2a31b6a0ab968d2b400a",
+      "tree_id": "2108aed4f2ba20b9de4bad920bdc06f07d1f3430",
+      "message": "ci(atlas): collect supplemental pixel availability on the whole Linux checkout",
+      "timestamp": "2026-12-02T15:57:38Z",
+      "author": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com"
+      },
+      "committer": {
+        "name": "gustavomhss",
+        "email": "gmhelmold@gmail.com"
+      }
+    },
+    "repository": {
+      "id": 1405035578,
+      "node_id": "R_kgDOU78kOg",
+      "name": "hugr-orchestra",
+      "full_name": "gustavomhss/hugr-orchestra",
+      "private": false,
+      "owner": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra",
+      "description": "HuGR Orchestra (canonical)",
+      "fork": false,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra",
+      "forks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/forks",
+      "keys_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/teams",
+      "hooks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/hooks",
+      "issue_events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/events",
+      "assignees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/tags",
+      "blobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/languages",
+      "stargazers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/stargazers",
+      "contributors_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contributors",
+      "subscribers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscribers",
+      "subscription_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscription",
+      "commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/merges",
+      "archive_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/downloads",
+      "issues_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/labels{/name}",
+      "releases_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/deployments"
+    },
+    "head_repository": {
+      "id": 1405035578,
+      "node_id": "R_kgDOU78kOg",
+      "name": "hugr-orchestra",
+      "full_name": "gustavomhss/hugr-orchestra",
+      "private": false,
+      "owner": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra",
+      "description": "HuGR Orchestra (canonical)",
+      "fork": false,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra",
+      "forks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/forks",
+      "keys_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/teams",
+      "hooks_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/hooks",
+      "issue_events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/events",
+      "assignees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/tags",
+      "blobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/languages",
+      "stargazers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/stargazers",
+      "contributors_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contributors",
+      "subscribers_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscribers",
+      "subscription_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/subscription",
+      "commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/merges",
+      "archive_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/downloads",
+      "issues_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/labels{/name}",
+      "releases_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/deployments"
+    }
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 143601989125,
+        "name": "test (ubuntu-24.04)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_id": 46920971834,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Assert Linux ARM64",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 3
+          },
+          {
+            "name": "Assert macOS arm64",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4
+          },
+          {
+            "name": "Setup request validator Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Read request",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Setup Java for the ORT evaluator fixture",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7
+          },
+          {
+            "name": "Fetch source history for Script fixtures",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8
+          },
+          {
+            "name": "Setup Bun",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "ripgrep",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Setup Playwright Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Install Chromium",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Linux sandbox dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Setup Python",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 14
+          },
+          {
+            "name": "Install Python test dependencies",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 15
+          },
+          {
+            "name": "Configure git identity",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Export requested environment",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "omni binaries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Rust toolchain (rust-toolchain.toml)",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 19
+          },
+          {
+            "name": "Omni control nonce",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 21
+          },
+          {
+            "name": "Upload Client generation qualification evidence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 22
+          },
+          {
+            "name": "Upload Atlas boundary qualification evidence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 23
+          },
+          {
+            "name": "Upload configuration schema qualification evidence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 24
+          },
+          {
+            "name": "Upload Lean dashboard previews (extension)",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 25
+          },
+          {
+            "name": "Upload Playwright evidence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 26
+          },
+          {
+            "name": "Post Setup Playwright Node",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 49
+          },
+          {
+            "name": "Post Setup Bun",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 50
+          },
+          {
+            "name": "Post Setup request validator Node",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 51
+          },
+          {
+            "name": "Post Checkout repository",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 52
+          },
+          {
+            "name": "Complete job",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 53
+          }
+        ]
+      },
+      {
+        "id": 143633658376,
+        "name": "cleanup",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46920971834,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Delete the snapshot branch",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          }
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "artifacts": []
+  },
+  "logQuery": {
+    "error": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:63f4a70d-c01e-0062-3d80-82e225000000\nTime:2026-12-02T17:15:35.6748438Z</Message></Error>",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "error_str": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:63f4a70d-c01e-0062-3d80-82e225000000\nTime:2026-12-02T17:15:35.6748438Z</Message></Error>"
+    }
+  },
+  "checkRuns": {
+    "total_count": 2,
+    "check_runs": [
+      {
+        "id": 143633658376,
+        "name": "cleanup",
+        "node_id": "CR_kwDOU78kOs8AAAAhcTuyCA",
+        "head_sha": "1efe68b976e6ebcceb2f2a31b6a0ab968d2b400a",
+        "external_id": "dab19976-5f12-5fdf-a126-bcedacdf29c1",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/143633658376",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46920971834/job/143633658376",
+        "details_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46920971834/job/143633658376",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-02T16:52:48Z",
+        "completed_at": "2026-12-02T16:52:53Z",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 0,
+          "annotations_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/143633658376/annotations"
+        },
+        "check_suite": {
+          "id": 126892376139
+        },
+        "app": {
+          "id": 15368,
+          "client_id": "Iv1.05c79e9ad1f6bdfa",
+          "slug": "github-actions",
+          "node_id": "MDM6QXBwMTUzNjg=",
+          "owner": {
+            "login": "github",
+            "id": 9919,
+            "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/github",
+            "html_url": "https://github.com/github",
+            "followers_url": "https://api.github.com/users/github/followers",
+            "following_url": "https://api.github.com/users/github/following{/other_user}",
+            "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+            "organizations_url": "https://api.github.com/users/github/orgs",
+            "repos_url": "https://api.github.com/users/github/repos",
+            "events_url": "https://api.github.com/users/github/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/github/received_events",
+            "type": "Organization",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "name": "GitHub Actions",
+          "description": "Automate your workflow from idea to production",
+          "external_url": "https://help.github.com/en/actions",
+          "html_url": "https://github.com/apps/github-actions",
+          "created_at": "2018-07-30T09:30:17Z",
+          "updated_at": "2026-06-18T16:17:48Z",
+          "permissions": {
+            "actions": "write",
+            "administration": "read",
+            "artifact_metadata": "write",
+            "attestations": "write",
+            "checks": "write",
+            "code_quality": "write",
+            "contents": "write",
+            "copilot_requests": "write",
+            "deployments": "write",
+            "discussions": "write",
+            "drives": "write",
+            "issues": "write",
+            "merge_queues": "write",
+            "metadata": "read",
+            "models": "read",
+            "packages": "write",
+            "pages": "write",
+            "pull_requests": "write",
+            "repository_hooks": "write",
+            "repository_projects": "write",
+            "security_events": "write",
+            "statuses": "write",
+            "vulnerability_alerts": "read"
+          },
+          "events": [
+            "branch_protection_rule",
+            "check_run",
+            "check_suite",
+            "create",
+            "delete",
+            "deployment",
+            "deployment_status",
+            "discussion",
+            "discussion_comment",
+            "fork",
+            "gollum",
+            "issues",
+            "issue_comment",
+            "label",
+            "merge_group",
+            "milestone",
+            "page_build",
+            "public",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "push",
+            "registry_package",
+            "release",
+            "repository",
+            "repository_dispatch",
+            "status",
+            "watch",
+            "workflow_dispatch",
+            "workflow_run"
+          ]
+        },
+        "pull_requests": []
+      },
+      {
+        "id": 143601989125,
+        "name": "test (ubuntu-24.04)",
+        "node_id": "CR_kwDOU78kOs8AAAAhb1h2BQ",
+        "head_sha": "1efe68b976e6ebcceb2f2a31b6a0ab968d2b400a",
+        "external_id": "efe20564-cc39-520e-bc8b-bc7050838838",
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/143601989125",
+        "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46920971834/job/143601989125",
+        "details_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46920971834/job/143601989125",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-02T15:57:45Z",
+        "completed_at": "2026-12-02T16:52:46Z",
+        "output": {
+          "title": null,
+          "summary": null,
+          "text": null,
+          "annotations_count": 1,
+          "annotations_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/143601989125/annotations"
+        },
+        "check_suite": {
+          "id": 126892376139
+        },
+        "app": {
+          "id": 15368,
+          "client_id": "Iv1.05c79e9ad1f6bdfa",
+          "slug": "github-actions",
+          "node_id": "MDM6QXBwMTUzNjg=",
+          "owner": {
+            "login": "github",
+            "id": 9919,
+            "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/github",
+            "html_url": "https://github.com/github",
+            "followers_url": "https://api.github.com/users/github/followers",
+            "following_url": "https://api.github.com/users/github/following{/other_user}",
+            "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+            "organizations_url": "https://api.github.com/users/github/orgs",
+            "repos_url": "https://api.github.com/users/github/repos",
+            "events_url": "https://api.github.com/users/github/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/github/received_events",
+            "type": "Organization",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "name": "GitHub Actions",
+          "description": "Automate your workflow from idea to production",
+          "external_url": "https://help.github.com/en/actions",
+          "html_url": "https://github.com/apps/github-actions",
+          "created_at": "2018-07-30T09:30:17Z",
+          "updated_at": "2026-06-18T16:17:48Z",
+          "permissions": {
+            "actions": "write",
+            "administration": "read",
+            "artifact_metadata": "write",
+            "attestations": "write",
+            "checks": "write",
+            "code_quality": "write",
+            "contents": "write",
+            "copilot_requests": "write",
+            "deployments": "write",
+            "discussions": "write",
+            "drives": "write",
+            "issues": "write",
+            "merge_queues": "write",
+            "metadata": "read",
+            "models": "read",
+            "packages": "write",
+            "pages": "write",
+            "pull_requests": "write",
+            "repository_hooks": "write",
+            "repository_projects": "write",
+            "security_events": "write",
+            "statuses": "write",
+            "vulnerability_alerts": "read"
+          },
+          "events": [
+            "branch_protection_rule",
+            "check_run",
+            "check_suite",
+            "create",
+            "delete",
+            "deployment",
+            "deployment_status",
+            "discussion",
+            "discussion_comment",
+            "fork",
+            "gollum",
+            "issues",
+            "issue_comment",
+            "label",
+            "merge_group",
+            "milestone",
+            "page_build",
+            "public",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "push",
+            "registry_package",
+            "release",
+            "repository",
+            "repository_dispatch",
+            "status",
+            "watch",
+            "workflow_dispatch",
+            "workflow_run"
+          ]
+        },
+        "pull_requests": []
+      }
+    ]
+  },
+  "annotationAccess": {
+    "count": 1,
+    "contentsRead": false,
+    "officialUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/check-runs/143601989125/annotations",
+    "accessLimitation": "Connector rejected this endpoint with HTTP 400 INVALID_ARGUMENT (path not allowed). This does not establish absence of a documented cause.",
+    "cancellationActor": "UNKNOWN"
+  }
+}

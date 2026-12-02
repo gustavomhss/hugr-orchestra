@@ -1,0 +1,1206 @@
+﻿2026-12-02T16:32:47.5330746Z Current runner version: '2.338.2'
+2026-12-02T16:32:47.5381223Z ##[group]Runner Image Provisioner
+2026-12-02T16:32:47.5382239Z Hosted Compute Agent
+2026-12-02T16:32:47.5382870Z Version: 20261111.635
+2026-12-02T16:32:47.5383531Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T16:32:47.5384361Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T16:32:47.5385090Z Worker ID: {cad46021-4aee-4669-9e59-5982554b410d}
+2026-12-02T16:32:47.5385878Z Region: centralus
+2026-12-02T16:32:47.5386466Z Cloud: Azure
+2026-12-02T16:32:47.5387019Z ##[endgroup]
+2026-12-02T16:32:47.5388586Z ##[group]Operating System
+2026-12-02T16:32:47.5389581Z Ubuntu
+2026-12-02T16:32:47.5390203Z 24.04.5
+2026-12-02T16:32:47.5390736Z LTS
+2026-12-02T16:32:47.5391283Z ##[endgroup]
+2026-12-02T16:32:47.5391887Z ##[group]Runner Image
+2026-12-02T16:32:47.5392525Z Image: ubuntu-24.04
+2026-12-02T16:32:47.5393129Z Version: 20261122.23.1
+2026-12-02T16:32:47.5394465Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-02T16:32:47.5396028Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-02T16:32:47.5397043Z ##[endgroup]
+2026-12-02T16:32:47.5398160Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T16:32:47.5400632Z Contents: read
+2026-12-02T16:32:47.5401328Z Metadata: read
+2026-12-02T16:32:47.5401921Z ##[endgroup]
+2026-12-02T16:32:47.5404033Z Secret source: Actions
+2026-12-02T16:32:47.5405113Z Cache mode: write
+2026-12-02T16:32:47.5406117Z Prepare workflow directory
+2026-12-02T16:32:47.5812355Z Prepare all required actions
+2026-12-02T16:32:47.5880855Z Getting action download info
+2026-12-02T16:32:48.0026459Z Download action repository 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-12-02T16:32:48.1480633Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-02T16:32:48.2412044Z Download action repository 'actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880' (SHA:d1374f8ac74474200d16ef8ecee22c7ae7a51880)
+2026-12-02T16:32:48.9435634Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-02T16:32:49.0194466Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-02T16:32:49.3340634Z Complete job name: test (ubuntu-24.04)
+2026-12-02T16:32:49.4606494Z ##[group]Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-12-02T16:32:49.4608833Z with:
+2026-12-02T16:32:49.4610090Z   repository: gustavomhss/hugr-orchestra
+2026-12-02T16:32:49.4618363Z   token: ***
+2026-12-02T16:32:49.4619382Z   ssh-strict: true
+2026-12-02T16:32:49.4620211Z   ssh-user: git
+2026-12-02T16:32:49.4621031Z   persist-credentials: true
+2026-12-02T16:32:49.4621942Z   clean: true
+2026-12-02T16:32:49.4622791Z   sparse-checkout-cone-mode: true
+2026-12-02T16:32:49.4623821Z   fetch-depth: 1
+2026-12-02T16:32:49.4624626Z   fetch-tags: false
+2026-12-02T16:32:49.4625455Z   show-progress: true
+2026-12-02T16:32:49.4626364Z   lfs: false
+2026-12-02T16:32:49.4627135Z   submodules: false
+2026-12-02T16:32:49.4627962Z   set-safe-directory: true
+2026-12-02T16:32:49.4629888Z ##[endgroup]
+2026-12-02T16:32:49.7950517Z Syncing repository: gustavomhss/hugr-orchestra
+2026-12-02T16:32:49.7954523Z ##[group]Getting Git version info
+2026-12-02T16:32:49.7956984Z Working directory is '/home/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-02T16:32:49.7960623Z [command]/usr/bin/git version
+2026-12-02T16:32:49.8044724Z git version 2.56.1
+2026-12-02T16:32:49.8077728Z ##[endgroup]
+2026-12-02T16:32:49.8099645Z Temporarily overriding HOME='/home/runner/work/_temp/35940bb7-66a0-41f7-96e6-f2ad138b141f' before making global git config changes
+2026-12-02T16:32:49.8104433Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T16:32:49.8109207Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-02T16:32:49.8171696Z Deleting the contents of '/home/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-02T16:32:49.8179361Z ##[group]Initializing the repository
+2026-12-02T16:32:49.8184847Z [command]/usr/bin/git init /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-02T16:32:49.8342972Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T16:32:49.8345385Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T16:32:49.8347319Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T16:32:49.8348823Z hint: call:
+2026-12-02T16:32:49.8350046Z hint:
+2026-12-02T16:32:49.8351128Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T16:32:49.8352383Z hint:
+2026-12-02T16:32:49.8354218Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T16:32:49.8357595Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T16:32:49.8360428Z hint:
+2026-12-02T16:32:49.8361905Z hint: 	git branch -m <name>
+2026-12-02T16:32:49.8363607Z hint:
+2026-12-02T16:32:49.8365864Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T16:32:49.8379908Z Initialized empty Git repository in /home/runner/work/hugr-orchestra/hugr-orchestra/.git/
+2026-12-02T16:32:49.8385965Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/hugr-orchestra
+2026-12-02T16:32:49.8463483Z ##[endgroup]
+2026-12-02T16:32:49.8466251Z ##[group]Disabling automatic garbage collection
+2026-12-02T16:32:49.8469145Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T16:32:49.8503564Z ##[endgroup]
+2026-12-02T16:32:49.8506438Z ##[group]Setting up auth
+2026-12-02T16:32:49.8511642Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T16:32:49.8559196Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T16:32:49.9028498Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T16:32:49.9077206Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T16:32:49.9323752Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T16:32:49.9372532Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T16:32:49.9625290Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T16:32:49.9677209Z ##[endgroup]
+2026-12-02T16:32:49.9680276Z ##[group]Fetching the repository
+2026-12-02T16:32:49.9693831Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d11d9fda8bb032ad656fc4dadba6ef88b3d251f0:refs/remotes/origin/ci-run-linux-atlascachenative-86e71eb
+2026-12-02T16:32:54.2171662Z From https://github.com/gustavomhss/hugr-orchestra
+2026-12-02T16:32:54.2173599Z  * [new ref]           d11d9fda8bb032ad656fc4dadba6ef88b3d251f0 -> origin/ci-run-linux-atlascachenative-86e71eb
+2026-12-02T16:32:54.2177697Z ##[endgroup]
+2026-12-02T16:32:54.2178427Z ##[group]Determining the checkout info
+2026-12-02T16:32:54.2180755Z ##[endgroup]
+2026-12-02T16:32:54.2186513Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T16:32:54.2262497Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T16:32:54.2304585Z ##[group]Checking out the ref
+2026-12-02T16:32:54.2308834Z [command]/usr/bin/git checkout --progress --force -B ci-run-linux-atlascachenative-86e71eb refs/remotes/origin/ci-run-linux-atlascachenative-86e71eb
+2026-12-02T16:32:55.2547021Z Updating files:  66% (11750/17631)
+2026-12-02T16:32:55.2666977Z Updating files:  67% (11813/17631)
+2026-12-02T16:32:55.2804266Z Updating files:  68% (11990/17631)
+2026-12-02T16:32:55.2914327Z Updating files:  69% (12166/17631)
+2026-12-02T16:32:55.3035036Z Updating files:  70% (12342/17631)
+2026-12-02T16:32:55.3119904Z Updating files:  71% (12519/17631)
+2026-12-02T16:32:55.3236129Z Updating files:  72% (12695/17631)
+2026-12-02T16:32:55.3345243Z Updating files:  73% (12871/17631)
+2026-12-02T16:32:55.3469719Z Updating files:  74% (13047/17631)
+2026-12-02T16:32:55.3574373Z Updating files:  75% (13224/17631)
+2026-12-02T16:32:55.3718161Z Updating files:  76% (13400/17631)
+2026-12-02T16:32:55.3829574Z Updating files:  77% (13576/17631)
+2026-12-02T16:32:55.3944944Z Updating files:  78% (13753/17631)
+2026-12-02T16:32:55.4074504Z Updating files:  79% (13929/17631)
+2026-12-02T16:32:55.4216297Z Updating files:  80% (14105/17631)
+2026-12-02T16:32:55.4350857Z Updating files:  81% (14282/17631)
+2026-12-02T16:32:55.4460614Z Updating files:  82% (14458/17631)
+2026-12-02T16:32:55.4548579Z Updating files:  83% (14634/17631)
+2026-12-02T16:32:55.4647402Z Updating files:  84% (14811/17631)
+2026-12-02T16:32:55.4750884Z Updating files:  85% (14987/17631)
+2026-12-02T16:32:55.4854798Z Updating files:  86% (15163/17631)
+2026-12-02T16:32:55.4982886Z Updating files:  87% (15339/17631)
+2026-12-02T16:32:55.5142030Z Updating files:  88% (15516/17631)
+2026-12-02T16:32:55.5216954Z Updating files:  89% (15692/17631)
+2026-12-02T16:32:55.5299501Z Updating files:  90% (15868/17631)
+2026-12-02T16:32:55.5396783Z Updating files:  91% (16045/17631)
+2026-12-02T16:32:55.5474102Z Updating files:  92% (16221/17631)
+2026-12-02T16:32:55.5553470Z Updating files:  93% (16397/17631)
+2026-12-02T16:32:55.5636463Z Updating files:  94% (16574/17631)
+2026-12-02T16:32:55.5730633Z Updating files:  95% (16750/17631)
+2026-12-02T16:32:55.5887473Z Updating files:  96% (16926/17631)
+2026-12-02T16:32:55.5992878Z Updating files:  97% (17103/17631)
+2026-12-02T16:32:55.6098178Z Updating files:  98% (17279/17631)
+2026-12-02T16:32:55.6379289Z Updating files:  99% (17455/17631)
+2026-12-02T16:32:55.6379937Z Updating files: 100% (17631/17631)
+2026-12-02T16:32:55.6380409Z Updating files: 100% (17631/17631), done.
+2026-12-02T16:32:55.6574769Z Switched to a new branch 'ci-run-linux-atlascachenative-86e71eb'
+2026-12-02T16:32:55.6582289Z branch 'ci-run-linux-atlascachenative-86e71eb' set up to track 'origin/ci-run-linux-atlascachenative-86e71eb'.
+2026-12-02T16:32:55.6622818Z ##[endgroup]
+2026-12-02T16:32:55.6680874Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T16:32:55.6717466Z d11d9fda8bb032ad656fc4dadba6ef88b3d251f0
+2026-12-02T16:32:55.7033288Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-02T16:32:55.7033702Z with:
+2026-12-02T16:32:55.7033903Z   node-version: 24.15
+2026-12-02T16:32:55.7034139Z   always-auth: false
+2026-12-02T16:32:55.7034354Z   check-latest: false
+2026-12-02T16:32:55.7036756Z   token: ***
+2026-12-02T16:32:55.7036989Z ##[endgroup]
+2026-12-02T16:32:55.8597459Z Attempting to download 24.15...
+2026-12-02T16:32:55.8770238Z (node:2420) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T16:32:55.8771466Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T16:32:56.7938198Z Acquiring 24.15.0 - x64 from https://github.com/actions/node-versions/releases/download/24.15.0-24511264946/node-24.15.0-linux-x64.tar.gz
+2026-12-02T16:32:57.3190603Z Extracting ...
+2026-12-02T16:32:57.3317588Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/d50eeea3-a502-4ec9-a584-78171c6f3960 -f /home/runner/work/_temp/7fa8649f-13ba-4cec-a019-f8ba5e5b456b
+2026-12-02T16:32:58.5077655Z Adding to the cache ...
+2026-12-02T16:33:00.2047015Z ##[group]Environment details
+2026-12-02T16:33:00.4585419Z node: v24.15.0
+2026-12-02T16:33:00.4585919Z npm: 11.12.1
+2026-12-02T16:33:00.4586687Z yarn: 1.22.22
+2026-12-02T16:33:00.4587386Z ##[endgroup]
+2026-12-02T16:33:00.4815972Z ##[group]Run node --input-type=module <<'NODE'
+2026-12-02T16:33:00.4816437Z [36;1mnode --input-type=module <<'NODE'[0m
+2026-12-02T16:33:00.4816995Z [36;1mimport { appendFileSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'[0m
+2026-12-02T16:33:00.4817541Z [36;1mimport path from 'node:path'[0m
+2026-12-02T16:33:00.4817976Z [36;1mimport { omniControlScope, validateRequest } from './script/test-ci-request.ts'[0m
+2026-12-02T16:33:00.4818514Z [36;1mimport { locateTestPackage } from './script/test-ci-location.ts'[0m
+2026-12-02T16:33:00.4819494Z [36;1mimport { isAtlasGeneratedRequest } from './packages/core/test/fixture/atlas-generated-request.ts'[0m
+2026-12-02T16:33:00.4820246Z [36;1mimport { isClientGeneratedRequest } from './packages/core/test/fixture/client-generated-request.ts'[0m
+2026-12-02T16:33:00.4820920Z [36;1mconst request = validateRequest(JSON.parse(readFileSync('.ci-run.json', 'utf8')),[0m
+2026-12-02T16:33:00.4821524Z [36;1m  (file) => (statSync(file, { throwIfNoEntry: false })?.isFile() ?? false) &&[0m
+2026-12-02T16:33:00.4822016Z [36;1m    realpathSync(file).startsWith(realpathSync('.') + path.sep),[0m
+2026-12-02T16:33:00.4822433Z [36;1m  (selector) => locateTestPackage('.', selector))[0m
+2026-12-02T16:33:00.4822827Z [36;1mwriteFileSync('.ci-run.json', JSON.stringify(request))[0m
+2026-12-02T16:33:00.4823228Z [36;1mmkdirSync('test-ci-evidence', { recursive: true })[0m
+2026-12-02T16:33:00.4823684Z [36;1mwriteFileSync('test-ci-evidence/request.json', JSON.stringify({ request,[0m
+2026-12-02T16:33:00.4824249Z [36;1m  platform: process.platform, arch: process.arch, sha: process.env.GITHUB_SHA }))[0m
+2026-12-02T16:33:00.4824879Z [36;1mconst coreFixture = (name) => request.directory === 'packages/core' && request.runner === 'bun' &&[0m
+2026-12-02T16:33:00.4825469Z [36;1m  request.args.includes(`./test/review-toolkit/lucy-c03-${name}.test.ts`)[0m
+2026-12-02T16:33:00.4826118Z [36;1mconst publicCompliance = request.directory === 'modules/maestro/coordination' && request.runner === 'bun' &&[0m
+2026-12-02T16:33:00.4826719Z [36;1m  request.args.includes('./test/lucy-c03-public.test.ts')[0m
+2026-12-02T16:33:00.4827115Z [36;1mappendFileSync(process.env.GITHUB_OUTPUT,[0m
+2026-12-02T16:33:00.4828722Z [36;1m  `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nc03_native=${publicCompliance || coreFixture('native') || coreFixture('kyverno') || coreFixture('axe-runtime')}\nc03_ort=${coreFixture('ort')}\nc03_ort_runtime=${coreFixture('ort-runtime')}\n`)[0m
+2026-12-02T16:33:00.4830543Z [36;1mNODE[0m
+2026-12-02T16:33:00.4881659Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:33:00.4882056Z ##[endgroup]
+2026-12-02T16:33:00.6385536Z Prepare all required actions
+2026-12-02T16:33:00.6386216Z Getting action download info
+2026-12-02T16:33:00.8358321Z Download action repository 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+2026-12-02T16:33:01.3031597Z Download action repository 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-02T16:33:01.4288623Z ##[group]Run ./.github/actions/setup-bun
+2026-12-02T16:33:01.4289095Z with:
+2026-12-02T16:33:01.4289298Z   node-version: 24
+2026-12-02T16:33:01.4289528Z   allow-lockfile-update: false
+2026-12-02T16:33:01.4289781Z ##[endgroup]
+2026-12-02T16:33:01.4353409Z ##[start-action display=Setup Node;id=__self.__actions_setup-node]
+2026-12-02T16:33:01.4418808Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-02T16:33:01.4419341Z with:
+2026-12-02T16:33:01.4419537Z   node-version: 24
+2026-12-02T16:33:01.4419808Z   always-auth: false
+2026-12-02T16:33:01.4420029Z   check-latest: false
+2026-12-02T16:33:01.4422531Z   token: ***
+2026-12-02T16:33:01.4422730Z ##[endgroup]
+2026-12-02T16:33:01.5907247Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-02T16:33:01.5908140Z (node:2472) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T16:33:01.5909177Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T16:33:01.5910283Z ##[group]Environment details
+2026-12-02T16:33:02.0423018Z node: v24.22.3
+2026-12-02T16:33:02.0423541Z npm: 11.19.1
+2026-12-02T16:33:02.0423900Z yarn: 1.22.22
+2026-12-02T16:33:02.0424592Z ##[endgroup]
+2026-12-02T16:33:02.0571350Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=621]
+2026-12-02T16:33:02.0575585Z ##[start-action display=Get baseline download URL;id=__self.bun-url]
+2026-12-02T16:33:02.0595138Z ##[group]Run if [ "$RUNNER_ARCH" = "X64" ]; then
+2026-12-02T16:33:02.0595536Z [36;1mif [ "$RUNNER_ARCH" = "X64" ]; then[0m
+2026-12-02T16:33:02.0595961Z [36;1m  V=$(node -p "require('./package.json').packageManager.split('@')[1]")[0m
+2026-12-02T16:33:02.0596368Z [36;1m  case "$RUNNER_OS" in[0m
+2026-12-02T16:33:02.0596624Z [36;1m    macOS)   OS=darwin ;;[0m
+2026-12-02T16:33:02.0596883Z [36;1m    Linux)   OS=linux ;;[0m
+2026-12-02T16:33:02.0597140Z [36;1m    Windows) OS=windows ;;[0m
+2026-12-02T16:33:02.0597386Z [36;1m  esac[0m
+2026-12-02T16:33:02.0597897Z [36;1m  echo "url=https://github.com/oven-sh/bun/releases/download/bun-v${V}/bun-${OS}-x64-baseline.zip" >> "$GITHUB_OUTPUT"[0m
+2026-12-02T16:33:02.0598538Z [36;1melif [ "$RUNNER_OS-$RUNNER_ARCH" = "Windows-ARM64" ]; then[0m
+2026-12-02T16:33:02.0599351Z [36;1m  V=$(node -p "require('./package.json').packageManager.split('@')[1]")[0m
+2026-12-02T16:33:02.0600036Z [36;1m  echo "url=https://github.com/oven-sh/bun/releases/download/bun-v${V}/bun-windows-aarch64.zip" >> "$GITHUB_OUTPUT"[0m
+2026-12-02T16:33:02.0600581Z [36;1mfi[0m
+2026-12-02T16:33:02.0649323Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:33:02.0649701Z ##[endgroup]
+2026-12-02T16:33:02.1044073Z ##[end-action id=__self.bun-url;outcome=success;conclusion=success;duration_ms=46]
+2026-12-02T16:33:02.1046348Z ##[start-action display=Setup Bun;id=__self.__oven-sh_setup-bun]
+2026-12-02T16:33:02.1092666Z ##[group]Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+2026-12-02T16:33:02.1093049Z with:
+2026-12-02T16:33:02.1093510Z   bun-download-url: https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-baseline.zip
+2026-12-02T16:33:02.1094046Z   no-cache: false
+2026-12-02T16:33:02.1096419Z   token: ***
+2026-12-02T16:33:02.1096619Z ##[endgroup]
+2026-12-02T16:33:02.2835865Z Obtained version 1.3.14 from package.json
+2026-12-02T16:33:02.2846946Z Downloading a new version of Bun: https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-baseline.zip
+2026-12-02T16:33:02.8262695Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/e3d2ff34-f683-4591-9a9a-5d31c569bc20.zip
+2026-12-02T16:33:03.4945612Z [command]/home/runner/.bun/bin/bun --revision
+2026-12-02T16:33:03.5012495Z 1.3.14+0d9b296af
+2026-12-02T16:33:03.5150776Z ##[end-action id=__self.__oven-sh_setup-bun;outcome=success;conclusion=success;duration_ms=1410]
+2026-12-02T16:33:03.5153037Z ##[start-action display=Get cache directory;id=__self.cache]
+2026-12-02T16:33:03.5170398Z ##[group]Run echo "dir=$(bun pm cache)" >> "$GITHUB_OUTPUT"
+2026-12-02T16:33:03.5170808Z [36;1mecho "dir=$(bun pm cache)" >> "$GITHUB_OUTPUT"[0m
+2026-12-02T16:33:03.5213040Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:33:03.5213383Z ##[endgroup]
+2026-12-02T16:33:03.5328373Z ##[end-action id=__self.cache;outcome=success;conclusion=success;duration_ms=17]
+2026-12-02T16:33:03.5330982Z ##[start-action display=Validate dependency manifests against lockfile;id=__self.__run]
+2026-12-02T16:33:03.5351960Z ##[group]Run bun --no-install ./packages/script/src/ci-install-lock.ts
+2026-12-02T16:33:03.5352705Z [36;1mbun --no-install ./packages/script/src/ci-install-lock.ts[0m
+2026-12-02T16:33:03.5402011Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:33:03.5402365Z ##[endgroup]
+2026-12-02T16:33:03.5919989Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=58]
+2026-12-02T16:33:03.5922291Z ##[start-action display=Compute install identity;id=__self.inputs]
+2026-12-02T16:33:03.5939545Z ##[group]Run set -euo pipefail
+2026-12-02T16:33:03.5939861Z [36;1mset -euo pipefail[0m
+2026-12-02T16:33:03.5940193Z [36;1mgit ls-files -z > "$RUNNER_TEMP/orchestra-install-files"[0m
+2026-12-02T16:33:03.5940680Z [36;1mINSTALL_BUN_VERSION=$(bun --version) node --input-type=module <<'NODE'[0m
+2026-12-02T16:33:03.5941160Z [36;1mimport { appendFileSync, readFileSync } from 'node:fs'[0m
+2026-12-02T16:33:03.5941655Z [36;1mimport { installationKey } from './packages/script/src/ci-install-inputs.ts'[0m
+2026-12-02T16:33:03.5942368Z [36;1mconst files = readFileSync(process.env.RUNNER_TEMP + '/orchestra-install-files', 'utf8').split('\0').filter(Boolean)[0m
+2026-12-02T16:33:03.5943297Z [36;1mconst key = installationKey(process.cwd(), files, `bun=${process.env.INSTALL_BUN_VERSION};node=${process.version};abi=${process.versions.modules}`)[0m
+2026-12-02T16:33:03.5944020Z [36;1mappendFileSync(process.env.GITHUB_OUTPUT, `hash=${key}\n`)[0m
+2026-12-02T16:33:03.5944376Z [36;1mNODE[0m
+2026-12-02T16:33:03.5986240Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:33:03.5986589Z ##[endgroup]
+2026-12-02T16:33:03.7502557Z ##[end-action id=__self.inputs;outcome=success;conclusion=success;duration_ms=157]
+2026-12-02T16:33:03.7505872Z ##[start-action display=Compute dependency cache keys;id=__self.keys]
+2026-12-02T16:33:03.7561667Z ##[group]Run echo "bun=Linux-X64-bun-v4-c0a91b1cd238b6751ab2d757e028eb15f79f88048380a54c9cb77e5ea3763fec" >> "$GITHUB_OUTPUT"
+2026-12-02T16:33:03.7562830Z [36;1mecho "bun=Linux-X64-bun-v4-c0a91b1cd238b6751ab2d757e028eb15f79f88048380a54c9cb77e5ea3763fec" >> "$GITHUB_OUTPUT"[0m
+2026-12-02T16:33:03.7563940Z [36;1mecho "modules=Linux-X64-modules-v5-c0a91b1cd238b6751ab2d757e028eb15f79f88048380a54c9cb77e5ea3763fec" >> "$GITHUB_OUTPUT"[0m
+2026-12-02T16:33:03.7626155Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:33:03.7626790Z ##[endgroup]
+2026-12-02T16:33:03.7731544Z ##[end-action id=__self.keys;outcome=success;conclusion=success;duration_ms=22]
+2026-12-02T16:33:03.7733667Z ##[start-action display=Restore node_modules;id=__self.modules-cache]
+2026-12-02T16:33:03.7771230Z ##[group]Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+2026-12-02T16:33:03.7771608Z with:
+2026-12-02T16:33:03.7772359Z   path: node_modules
+packages/*/node_modules
+packages/*/*/node_modules
+apps/*/node_modules
+modules/*/node_modules
+modules/*/*/node_modules
+tooling/*/node_modules
+native/*/*/node_modules
+native/*/*/*/node_modules
+
+2026-12-02T16:33:03.7773529Z   key: Linux-X64-modules-v5-c0a91b1cd238b6751ab2d757e028eb15f79f88048380a54c9cb77e5ea3763fec
+2026-12-02T16:33:03.7774040Z   enableCrossOsArchive: false
+2026-12-02T16:33:03.7774306Z   fail-on-cache-miss: false
+2026-12-02T16:33:03.7774584Z   lookup-only: false
+2026-12-02T16:33:03.7774801Z ##[endgroup]
+2026-12-02T16:33:03.8861032Z (node:2548) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T16:33:03.8862010Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T16:33:04.0745692Z Cache not found for input keys: Linux-X64-modules-v5-c0a91b1cd238b6751ab2d757e028eb15f79f88048380a54c9cb77e5ea3763fec
+2026-12-02T16:33:04.0812528Z ##[end-action id=__self.modules-cache;outcome=success;conclusion=success;duration_ms=307]
+2026-12-02T16:33:04.0814829Z ##[start-action display=Restore Bun dependencies;id=__self.bun-cache]
+2026-12-02T16:33:04.0863238Z ##[group]Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+2026-12-02T16:33:04.0863642Z with:
+2026-12-02T16:33:04.0863863Z   path: /home/runner/.bun/install/cache
+2026-12-02T16:33:04.0864502Z   key: Linux-X64-bun-v4-c0a91b1cd238b6751ab2d757e028eb15f79f88048380a54c9cb77e5ea3763fec
+2026-12-02T16:33:04.0864974Z   restore-keys: Linux-X64-bun-v4-
+
+2026-12-02T16:33:04.0865247Z   enableCrossOsArchive: false
+2026-12-02T16:33:04.0865496Z   fail-on-cache-miss: false
+2026-12-02T16:33:04.0865730Z   lookup-only: false
+2026-12-02T16:33:04.0865942Z ##[endgroup]
+2026-12-02T16:33:04.2019368Z (node:2561) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T16:33:04.2020297Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T16:33:04.3507362Z Cache hit for restore-key: Linux-X64-bun-v4-9539949042c56e9a2c247cb4b864db32d273f75ca5107a4f03e94bc5af7b60bc
+2026-12-02T16:33:04.3625571Z (node:2561) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T16:33:05.5390277Z Received 92274688 of 558121454 (16.5%), 88.0 MBs/sec
+2026-12-02T16:33:06.5380521Z Received 268435456 of 558121454 (48.1%), 128.0 MBs/sec
+2026-12-02T16:33:07.5405588Z Received 469762048 of 558121454 (84.2%), 149.2 MBs/sec
+2026-12-02T16:33:08.0373129Z Received 558121454 of 558121454 (100.0%), 152.1 MBs/sec
+2026-12-02T16:33:08.0376364Z Cache Size: ~532 MB (558121454 B)
+2026-12-02T16:33:08.0495225Z [command]/usr/bin/tar -xf /home/runner/work/_temp/12e503d2-b92c-457f-8714-2d71917ba09a/cache.tzst -P -C /home/runner/work/hugr-orchestra/hugr-orchestra --use-compress-program unzstd
+2026-12-02T16:33:14.7960699Z Cache restored successfully
+2026-12-02T16:33:14.8397116Z Cache restored from key: Linux-X64-bun-v4-9539949042c56e9a2c247cb4b864db32d273f75ca5107a4f03e94bc5af7b60bc
+2026-12-02T16:33:14.8522120Z ##[end-action id=__self.bun-cache;outcome=success;conclusion=success;duration_ms=10770]
+2026-12-02T16:33:14.8524644Z ##[start-action display=Validate the lockfile on an installed-tree hit;id=__self.__run_2]
+2026-12-02T16:33:14.8531550Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-02T16:33:14.8533655Z ##[start-action display=Install setuptools for distutils compatibility;id=__self.__run_3]
+2026-12-02T16:33:14.8550592Z ##[group]Run python3 -m pip install setuptools || pip install setuptools || true
+2026-12-02T16:33:14.8551152Z [36;1mpython3 -m pip install setuptools || pip install setuptools || true[0m
+2026-12-02T16:33:14.8593185Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:33:14.8593536Z ##[endgroup]
+2026-12-02T16:33:15.3118037Z Defaulting to user installation because normal site-packages is not writeable
+2026-12-02T16:33:15.6682080Z Requirement already satisfied: setuptools in /usr/lib/python3/dist-packages (68.1.2)
+2026-12-02T16:33:15.9679675Z ##[end-action id=__self.__run_3;outcome=success;conclusion=success;duration_ms=1114]
+2026-12-02T16:33:15.9688524Z ##[start-action display=Install dependencies;id=__self.__run_4]
+2026-12-02T16:33:15.9710478Z ##[group]Run set -euo pipefail
+2026-12-02T16:33:15.9710810Z [36;1mset -euo pipefail[0m
+2026-12-02T16:33:15.9711078Z [36;1mfrozen=(--frozen-lockfile)[0m
+2026-12-02T16:33:15.9711426Z [36;1mif [ "$ALLOW_LOCKFILE_UPDATE" = true ]; then frozen=(); fi[0m
+2026-12-02T16:33:15.9711822Z [36;1m# Workaround for patched peer variants[0m
+2026-12-02T16:33:15.9712170Z [36;1m# e.g. ./patches/ for standard-openapi[0m
+2026-12-02T16:33:15.9712547Z [36;1m# https://github.com/oven-sh/bun/issues/28147[0m
+2026-12-02T16:33:15.9712897Z [36;1mif [ "$RUNNER_OS" = "Windows" ]; then[0m
+2026-12-02T16:33:15.9713303Z [36;1m  # Bun can leave a patched package directory half-renamed on Windows.[0m
+2026-12-02T16:33:15.9713888Z [36;1m  # The hoisted layout nests several copies of a patched package (e.g. @ai-sdk/openai-compatible),[0m
+2026-12-02T16:33:15.9714555Z [36;1m  # and Bun applies the patch once per copy; concurrent renames into the same cache entry race[0m
+2026-12-02T16:33:15.9715404Z [36;1m  # with ENOTEMPTY. Every attempt starts from an empty cache because the loser may leave it partial.[0m
+2026-12-02T16:33:15.9715913Z [36;1m  cache_dir="$PWD/.bun-install-cache"[0m
+2026-12-02T16:33:15.9716229Z [36;1m  trap 'rm -rf "$cache_dir"' EXIT[0m
+2026-12-02T16:33:15.9716516Z [36;1m  for attempt in 1 2 3 4 5; do[0m
+2026-12-02T16:33:15.9716791Z [36;1m    rm -rf "$cache_dir"[0m
+2026-12-02T16:33:15.9717050Z [36;1m    rm -rf node_modules[0m
+2026-12-02T16:33:15.9717469Z [36;1m    if bun install "${frozen[@]}" --no-cache --cache-dir "$cache_dir" --linker hoisted ; then[0m
+2026-12-02T16:33:15.9717899Z [36;1m      exit 0[0m
+2026-12-02T16:33:15.9718119Z [36;1m    fi[0m
+2026-12-02T16:33:15.9718523Z [36;1m    echo "::warning::bun install attempt $attempt failed on Windows; retrying from an empty cache"[0m
+2026-12-02T16:33:15.9719218Z [36;1m  done[0m
+2026-12-02T16:33:15.9719422Z [36;1m  exit 1[0m
+2026-12-02T16:33:15.9719638Z [36;1melse[0m
+2026-12-02T16:33:15.9719854Z [36;1m  bun install "${frozen[@]}" [0m
+2026-12-02T16:33:15.9720115Z [36;1mfi[0m
+2026-12-02T16:33:15.9762359Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:33:15.9762708Z env:
+2026-12-02T16:33:15.9762919Z   ALLOW_LOCKFILE_UPDATE: false
+2026-12-02T16:33:15.9763168Z ##[endgroup]
+2026-12-02T16:33:15.9860876Z bun install v1.3.14 (0d9b296a)
+2026-12-02T16:33:16.0256625Z Resolving dependencies
+2026-12-02T16:33:16.7899105Z Resolved, downloaded and extracted [52]
+2026-12-02T16:33:16.7900298Z warn: GET https://registry.npmjs.org/hugr-omni-linux-arm64-musl - 404
+2026-12-02T16:33:16.7900939Z 
+2026-12-02T16:33:16.7901931Z warn: GET https://registry.npmjs.org/hugr-omni-linux-x64-gnu - 404
+2026-12-02T16:33:16.7902475Z 
+2026-12-02T16:33:16.7902955Z warn: GET https://registry.npmjs.org/hugr-omni-linux-arm64-gnu - 404
+2026-12-02T16:33:16.7903437Z 
+2026-12-02T16:33:16.7904048Z warn: GET https://registry.npmjs.org/hugr-omni-darwin-x64 - 404
+2026-12-02T16:33:16.7904586Z 
+2026-12-02T16:33:16.7905285Z warn: GET https://registry.npmjs.org/hugr-omni-linux-x64-musl - 404
+2026-12-02T16:33:16.7905785Z 
+2026-12-02T16:33:16.7906268Z warn: GET https://registry.npmjs.org/hugr-omni-win32-arm64-msvc - 404
+2026-12-02T16:33:16.7906897Z 
+2026-12-02T16:33:16.7907372Z warn: GET https://registry.npmjs.org/hugr-omni-win32-x64-msvc - 404
+2026-12-02T16:33:16.7907862Z 
+2026-12-02T16:33:16.7908344Z warn: GET https://registry.npmjs.org/hugr-omni-darwin-arm64 - 404
+2026-12-02T16:33:37.9062807Z 
+2026-12-02T16:33:37.9063570Z $ bun run --cwd packages/core fix-node-pty
+2026-12-02T16:33:37.9123859Z $ bun run script/fix-node-pty.ts
+2026-12-02T16:33:37.9313558Z $ husky
+2026-12-02T16:33:37.9712317Z 
+2026-12-02T16:33:37.9713164Z + @actions/artifact@5.0.1
+2026-12-02T16:33:37.9713709Z + @tsconfig/bun@1.0.9
+2026-12-02T16:33:37.9714159Z + @types/mime-types@3.0.1
+2026-12-02T16:33:37.9714751Z + @typescript/native-preview@7.0.0-dev.20251207.1
+2026-12-02T16:33:37.9715671Z + glob@13.0.5
+2026-12-02T16:33:37.9716030Z + husky@9.1.7
+2026-12-02T16:33:37.9716375Z + oxlint@1.60.0
+2026-12-02T16:33:37.9716749Z + oxlint-tsgolint@0.21.0
+2026-12-02T16:33:37.9717144Z + prettier@3.6.2
+2026-12-02T16:33:37.9717573Z + semver@7.8.1 (v7.8.6 available)
+2026-12-02T16:33:37.9718005Z + turbo@2.10.2
+2026-12-02T16:33:37.9718461Z + @ai-sdk/openai-compatible@2.0.41
+2026-12-02T16:33:37.9719150Z + heap-snapshot-toolkit@1.1.3
+2026-12-02T16:33:37.9719678Z + typescript@5.8.2 (v7.0.2 available)
+2026-12-02T16:33:37.9719971Z 
+2026-12-02T16:33:37.9720209Z 2927 packages installed [21.99s]
+2026-12-02T16:33:38.0129951Z ##[end-action id=__self.__run_4;outcome=success;conclusion=success;duration_ms=22044]
+2026-12-02T16:33:38.0132269Z ##[start-action display=Require unchanged dependency manifests and locks;id=__self.__run_5]
+2026-12-02T16:33:38.0160654Z ##[group]Run git diff --exit-code -- ':(glob)**/package.json' package.json ':(glob)**/bun.lock' bun.lock ':(glob)**/bun.lockb' bun.lockb
+2026-12-02T16:33:38.0162190Z [36;1mgit diff --exit-code -- ':(glob)**/package.json' package.json ':(glob)**/bun.lock' bun.lock ':(glob)**/bun.lockb' bun.lockb[0m
+2026-12-02T16:33:38.0208450Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:33:38.0208817Z ##[endgroup]
+2026-12-02T16:33:38.0463515Z ##[end-action id=__self.__run_5;outcome=success;conclusion=success;duration_ms=33]
+2026-12-02T16:33:38.0465609Z ##[start-action display=Save Bun dependencies;id=__self.__actions_cache]
+2026-12-02T16:33:38.0476490Z ##[end-action id=__self.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-02T16:33:38.0542230Z ##[start-action display=Save node_modules;id=__self.__actions_cache_2]
+2026-12-02T16:33:38.0555714Z ##[end-action id=__self.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-02T16:33:38.0655403Z Prepare all required actions
+2026-12-02T16:33:38.0656029Z Getting action download info
+2026-12-02T16:33:38.2501143Z ##[group]Run ./.github/actions/ripgrep
+2026-12-02T16:33:38.2501451Z with:
+2026-12-02T16:33:38.2501647Z   save: false
+2026-12-02T16:33:38.2501867Z ##[endgroup]
+2026-12-02T16:33:38.2507347Z ##[start-action display=Select ripgrep release;id=__self_2.release]
+2026-12-02T16:33:38.2523395Z ##[group]Run version=16.0.0
+2026-12-02T16:33:38.2523684Z [36;1mversion=16.0.0[0m
+2026-12-02T16:33:38.2523946Z [36;1mcase "$RUNNER_OS-$RUNNER_ARCH" in[0m
+2026-12-02T16:33:38.2524571Z [36;1m  Linux-X64) platform=x86_64-unknown-linux-musl; ext=tar.gz; sha=54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0 ;;[0m
+2026-12-02T16:33:38.2525540Z [36;1m  Linux-ARM64) platform=aarch64-unknown-linux-gnu; ext=tar.gz; sha=0b0bddcfaf42be1f3c56bf929d70defd1a2d96f2577aecbd7029a3734ddb4740 ;;[0m
+2026-12-02T16:33:38.2526516Z [36;1m  macOS-ARM64) platform=aarch64-apple-darwin; ext=tar.gz; sha=5a145656d5067144001bfce6648767fd3254599aa736f1ffdb7fb907760b8ca1 ;;[0m
+2026-12-02T16:33:38.2527400Z [36;1m  macOS-X64) platform=x86_64-apple-darwin; ext=tar.gz; sha=aa9183b0e0bfac03c5818895ad18b75001c402d230063898abfe5a58cd413caa ;;[0m
+2026-12-02T16:33:38.2528290Z [36;1m  Windows-X64) platform=x86_64-pc-windows-msvc; ext=zip; sha=f418ae83e63046a94a7b5f3a44bf3a169f66e689164856ecee02547131c73931 ;;[0m
+2026-12-02T16:33:38.2529339Z [36;1m  Windows-ARM64) platform=aarch64-pc-windows-msvc; ext=zip; sha=3302ede09745d33ca2b287bf3c6434c54cb35c3b408a7d3a265939961add5a1a ;;[0m
+2026-12-02T16:33:38.2530062Z [36;1m  *) echo "::error::no pinned ripgrep for $RUNNER_OS-$RUNNER_ARCH"; exit 1 ;;[0m
+2026-12-02T16:33:38.2530447Z [36;1mesac[0m
+2026-12-02T16:33:38.2530651Z [36;1m{[0m
+2026-12-02T16:33:38.2530857Z [36;1m  echo "version=$version"[0m
+2026-12-02T16:33:38.2531167Z [36;1m  echo "root=ripgrep-$version-$platform"[0m
+2026-12-02T16:33:38.2531484Z [36;1m  echo "ext=$ext"[0m
+2026-12-02T16:33:38.2531738Z [36;1m  echo "sha=$sha"[0m
+2026-12-02T16:33:38.2532036Z [36;1m  echo "archives=$RUNNER_TEMP/ripgrep-archives"[0m
+2026-12-02T16:33:38.2532401Z [36;1m  echo "bin=$RUNNER_TEMP/ripgrep-$version"[0m
+2026-12-02T16:33:38.2532712Z [36;1m} >> "$GITHUB_OUTPUT"[0m
+2026-12-02T16:33:38.2574651Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:33:38.2575002Z ##[endgroup]
+2026-12-02T16:33:38.2645279Z ##[end-action id=__self_2.release;outcome=success;conclusion=success;duration_ms=13]
+2026-12-02T16:33:38.2647094Z ##[start-action display=Restore ripgrep archive;id=__self_2.restore]
+2026-12-02T16:33:38.2678464Z ##[group]Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+2026-12-02T16:33:38.2678845Z with:
+2026-12-02T16:33:38.2679297Z   path: /home/runner/work/_temp/ripgrep-archives
+2026-12-02T16:33:38.2679937Z   key: ripgrep-archive-ripgrep-16.0.0-x86_64-unknown-linux-musl-54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0
+2026-12-02T16:33:38.2680570Z   enableCrossOsArchive: false
+2026-12-02T16:33:38.2680838Z   fail-on-cache-miss: false
+2026-12-02T16:33:38.2681087Z   lookup-only: false
+2026-12-02T16:33:38.2681308Z ##[endgroup]
+2026-12-02T16:33:38.3837553Z (node:2977) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T16:33:38.3839825Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T16:33:38.5594330Z Cache hit for: ripgrep-archive-ripgrep-16.0.0-x86_64-unknown-linux-musl-54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0
+2026-12-02T16:33:38.5720458Z (node:2977) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T16:33:39.0406917Z Received 2225174 of 2225174 (100.0%), 6.7 MBs/sec
+2026-12-02T16:33:39.0407592Z Cache Size: ~2 MB (2225174 B)
+2026-12-02T16:33:39.0439090Z [command]/usr/bin/tar -xf /home/runner/work/_temp/098a1687-8db3-485f-aa17-c2e44993f646/cache.tzst -P -C /home/runner/work/hugr-orchestra/hugr-orchestra --use-compress-program unzstd
+2026-12-02T16:33:39.0530752Z Cache restored successfully
+2026-12-02T16:33:39.0609660Z Cache restored from key: ripgrep-archive-ripgrep-16.0.0-x86_64-unknown-linux-musl-54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0
+2026-12-02T16:33:39.0690188Z ##[end-action id=__self_2.restore;outcome=success;conclusion=success;duration_ms=804]
+2026-12-02T16:33:39.0693799Z ##[start-action display=Download ripgrep archive (cache miss);id=__self_2.__run]
+2026-12-02T16:33:39.0698099Z ##[end-action id=__self_2.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-02T16:33:39.0701137Z ##[start-action display=Verify and extract ripgrep;id=__self_2.__run_2]
+2026-12-02T16:33:39.0718108Z ##[group]Run set -euo pipefail
+2026-12-02T16:33:39.0718433Z [36;1mset -euo pipefail[0m
+2026-12-02T16:33:39.0718713Z [36;1marchive="$ARCHIVES/$ROOT.$EXT"[0m
+2026-12-02T16:33:39.0719583Z [36;1m# Hashed from stdin: given a Windows path, sha256sum escapes its output with a leading backslash.[0m
+2026-12-02T16:33:39.0720232Z [36;1mactual=$( (sha256sum 2>/dev/null || shasum -a 256) < "$archive" | cut -d' ' -f1)[0m
+2026-12-02T16:33:39.0720675Z [36;1mif [ "$actual" != "$SHA" ]; then[0m
+2026-12-02T16:33:39.0721104Z [36;1m  echo "::error::ripgrep archive sha256 $actual does not match the pinned $SHA"[0m
+2026-12-02T16:33:39.0721515Z [36;1m  exit 1[0m
+2026-12-02T16:33:39.0721718Z [36;1mfi[0m
+2026-12-02T16:33:39.0721931Z [36;1mwork=$(mktemp -d)[0m
+2026-12-02T16:33:39.0722180Z [36;1mcp "$archive" "$work/"[0m
+2026-12-02T16:33:39.0722514Z [36;1mif [ "$EXT" = zip ] && command -v unzip >/dev/null; then[0m
+2026-12-02T16:33:39.0722882Z [36;1m  (cd "$work" && unzip -q "$ROOT.$EXT")[0m
+2026-12-02T16:33:39.0723188Z [36;1melif [ "$EXT" = zip ]; then[0m
+2026-12-02T16:33:39.0723513Z [36;1m  (cd "$work" && 7z x -y "$ROOT.$EXT" >/dev/null)[0m
+2026-12-02T16:33:39.0723829Z [36;1melse[0m
+2026-12-02T16:33:39.0724078Z [36;1m  (cd "$work" && tar -xzf "$ROOT.$EXT")[0m
+2026-12-02T16:33:39.0724369Z [36;1mfi[0m
+2026-12-02T16:33:39.0724574Z [36;1mrm -rf "$BIN"[0m
+2026-12-02T16:33:39.0724823Z [36;1mmkdir -p "$BIN"[0m
+2026-12-02T16:33:39.0725081Z [36;1mcp "$work/$ROOT/rg"* "$BIN/"[0m
+2026-12-02T16:33:39.0725352Z [36;1mrm -rf "$work"[0m
+2026-12-02T16:33:39.0767613Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:33:39.0767978Z env:
+2026-12-02T16:33:39.0768229Z   ROOT: ripgrep-16.0.0-x86_64-unknown-linux-musl
+2026-12-02T16:33:39.0768543Z   EXT: tar.gz
+2026-12-02T16:33:39.0768866Z   SHA: 54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0
+2026-12-02T16:33:39.0769517Z   ARCHIVES: /home/runner/work/_temp/ripgrep-archives
+2026-12-02T16:33:39.0769861Z   BIN: /home/runner/work/_temp/ripgrep-16.0.0
+2026-12-02T16:33:39.0770168Z ##[endgroup]
+2026-12-02T16:33:39.1459600Z ##[end-action id=__self_2.__run_2;outcome=success;conclusion=success;duration_ms=75]
+2026-12-02T16:33:39.1463652Z ##[start-action display=Save ripgrep archive;id=__self_2.__actions_cache]
+2026-12-02T16:33:39.1471237Z ##[end-action id=__self_2.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-02T16:33:39.1475997Z ##[start-action display=Put ripgrep on PATH;id=__self_2.__run_3]
+2026-12-02T16:33:39.1502878Z ##[group]Run set -euo pipefail
+2026-12-02T16:33:39.1503384Z [36;1mset -euo pipefail[0m
+2026-12-02T16:33:39.1503913Z [36;1m[ "$RUNNER_OS" = Windows ] || chmod +x "$BIN/rg"[0m
+2026-12-02T16:33:39.1504573Z [36;1mreported=$("$BIN/rg" --version | head -1)[0m
+2026-12-02T16:33:39.1505147Z [36;1mcase "$reported" in[0m
+2026-12-02T16:33:39.1520233Z [36;1m  "ripgrep $VERSION"*) echo "$reported" ;;[0m
+2026-12-02T16:33:39.1521039Z [36;1m  *) echo "::error::expected ripgrep $VERSION, got: $reported"; exit 1 ;;[0m
+2026-12-02T16:33:39.1521736Z [36;1mesac[0m
+2026-12-02T16:33:39.1522126Z [36;1mecho "$BIN" >> "$GITHUB_PATH"[0m
+2026-12-02T16:33:39.1523058Z [36;1mecho "ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD=1" >> "$GITHUB_ENV"[0m
+2026-12-02T16:33:39.1579234Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:33:39.1579875Z env:
+2026-12-02T16:33:39.1580228Z   VERSION: 16.0.0
+2026-12-02T16:33:39.1580682Z   BIN: /home/runner/work/_temp/ripgrep-16.0.0
+2026-12-02T16:33:39.1581228Z ##[endgroup]
+2026-12-02T16:33:39.1677784Z ripgrep 16.0.0 (rev 669cb4c755)
+2026-12-02T16:33:39.1691867Z ##[end-action id=__self_2.__run_3;outcome=success;conclusion=success;duration_ms=21]
+2026-12-02T16:33:39.1755629Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-02T16:33:39.1756061Z with:
+2026-12-02T16:33:39.1756279Z   node-version: 24.15
+2026-12-02T16:33:39.1756515Z   always-auth: false
+2026-12-02T16:33:39.1756752Z   check-latest: false
+2026-12-02T16:33:39.1759339Z   token: ***
+2026-12-02T16:33:39.1759585Z env:
+2026-12-02T16:33:39.1759817Z   ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: 1
+2026-12-02T16:33:39.1760104Z ##[endgroup]
+2026-12-02T16:33:39.3251383Z Found in cache @ /opt/hostedtoolcache/node/24.15.0/x64
+2026-12-02T16:33:39.3256339Z (node:3014) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T16:33:39.3257182Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T16:33:39.3258548Z ##[group]Environment details
+2026-12-02T16:33:39.5351431Z node: v24.15.0
+2026-12-02T16:33:39.5351728Z npm: 11.12.1
+2026-12-02T16:33:39.5351964Z yarn: 1.22.22
+2026-12-02T16:33:39.5352666Z ##[endgroup]
+2026-12-02T16:33:39.5487921Z ##[group]Run bunx playwright install --with-deps chromium
+2026-12-02T16:33:39.5488389Z [36;1mbunx playwright install --with-deps chromium[0m
+2026-12-02T16:33:39.5531484Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:33:39.5531851Z env:
+2026-12-02T16:33:39.5532077Z   ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: 1
+2026-12-02T16:33:39.5532357Z ##[endgroup]
+2026-12-02T16:33:39.8183693Z Installing dependencies...
+2026-12-02T16:33:39.8273991Z Switching to root user to install dependencies...
+2026-12-02T16:33:39.9050350Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-02T16:33:39.9367481Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-02T16:33:39.9388820Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-02T16:33:39.9470673Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-02T16:33:39.9494588Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-02T16:33:40.0763687Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1509 kB]
+2026-12-02T16:33:40.0911633Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [322 kB]
+2026-12-02T16:33:40.0928572Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1727 kB]
+2026-12-02T16:33:40.1042768Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [347 kB]
+2026-12-02T16:33:40.1044624Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2010 kB]
+2026-12-02T16:33:40.1153433Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [455 kB]
+2026-12-02T16:33:40.1183187Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [59.6 kB]
+2026-12-02T16:33:40.1194124Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.1 kB]
+2026-12-02T16:33:40.1215079Z Get:14 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-02T16:33:40.1412331Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-02T16:33:40.1960271Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1255 kB]
+2026-12-02T16:33:40.2457446Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [249 kB]
+2026-12-02T16:33:40.2475953Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1255 kB]
+2026-12-02T16:33:40.2534657Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [256 kB]
+2026-12-02T16:33:40.2553673Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1874 kB]
+2026-12-02T16:33:40.2662867Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [429 kB]
+2026-12-02T16:33:40.2960774Z Get:22 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [882 kB]
+2026-12-02T16:33:40.5275360Z Get:23 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [804 kB]
+2026-12-02T16:33:45.2076586Z Fetched 13.9 MB in 1s (10.2 MB/s)
+2026-12-02T16:33:46.7228779Z Reading package lists...
+2026-12-02T16:33:46.7565289Z Reading package lists...
+2026-12-02T16:33:47.0755177Z Building dependency tree...
+2026-12-02T16:33:47.0763317Z Reading state information...
+2026-12-02T16:33:47.2854904Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-02T16:33:47.2855831Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-02T16:33:47.2856671Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-02T16:33:47.2857445Z libatk1.0-0t64 set to manually installed.
+2026-12-02T16:33:47.2858242Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-02T16:33:47.2859123Z libatspi2.0-0t64 set to manually installed.
+2026-12-02T16:33:47.2860443Z libcairo2 is already the newest version (1.18.0-3build1).
+2026-12-02T16:33:47.2861190Z libcairo2 set to manually installed.
+2026-12-02T16:33:47.2861994Z libcups2t64 is already the newest version (2.4.7-1.2ubuntu7.14).
+2026-12-02T16:33:47.2862694Z libcups2t64 set to manually installed.
+2026-12-02T16:33:47.2863487Z libdbus-1-3 is already the newest version (1.14.10-4ubuntu4.1).
+2026-12-02T16:33:47.2864226Z libdbus-1-3 set to manually installed.
+2026-12-02T16:33:47.2865125Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+2026-12-02T16:33:47.2865814Z libdrm2 set to manually installed.
+2026-12-02T16:33:47.2866610Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+2026-12-02T16:33:47.2867310Z libgbm1 set to manually installed.
+2026-12-02T16:33:47.2868175Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+2026-12-02T16:33:47.2869061Z libglib2.0-0t64 set to manually installed.
+2026-12-02T16:33:47.2869886Z libnspr4 is already the newest version (2:4.35-1.1build1).
+2026-12-02T16:33:47.2870636Z libnspr4 set to manually installed.
+2026-12-02T16:33:47.2871379Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+2026-12-02T16:33:47.2871986Z libnss3 set to manually installed.
+2026-12-02T16:33:47.2872758Z libpango-1.0-0 is already the newest version (1.52.1+ds-1build1).
+2026-12-02T16:33:47.2873413Z libpango-1.0-0 set to manually installed.
+2026-12-02T16:33:47.2874196Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+2026-12-02T16:33:47.2874808Z libx11-6 set to manually installed.
+2026-12-02T16:33:47.2875508Z libxcb1 is already the newest version (1.15-1ubuntu2).
+2026-12-02T16:33:47.2876106Z libxcb1 set to manually installed.
+2026-12-02T16:33:47.2876855Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+2026-12-02T16:33:47.2877828Z libxcomposite1 set to manually installed.
+2026-12-02T16:33:47.2878590Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+2026-12-02T16:33:47.2879600Z libxdamage1 set to manually installed.
+2026-12-02T16:33:47.2880110Z libxext6 is already the newest version (2:1.3.4-1build2).
+2026-12-02T16:33:47.2880555Z libxext6 set to manually installed.
+2026-12-02T16:33:47.2881273Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+2026-12-02T16:33:47.2881764Z libxfixes3 set to manually installed.
+2026-12-02T16:33:47.2882252Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+2026-12-02T16:33:47.2882721Z libxkbcommon0 set to manually installed.
+2026-12-02T16:33:47.2883162Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+2026-12-02T16:33:47.2883605Z libxrandr2 set to manually installed.
+2026-12-02T16:33:47.2884193Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+2026-12-02T16:33:47.2885255Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+2026-12-02T16:33:47.2886443Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+2026-12-02T16:33:47.2887350Z libfontconfig1 set to manually installed.
+2026-12-02T16:33:47.2887911Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+2026-12-02T16:33:47.2888412Z libfreetype6 set to manually installed.
+2026-12-02T16:33:47.2889057Z fonts-liberation is already the newest version (1:2.1.5-3).
+2026-12-02T16:33:47.2889673Z fonts-liberation set to manually installed.
+2026-12-02T16:33:47.2890231Z The following additional packages will be installed:
+2026-12-02T16:33:47.2890983Z   libasound2-data xfonts-encodings xfonts-utils
+2026-12-02T16:33:47.2891601Z Suggested packages:
+2026-12-02T16:33:47.2892072Z   alsa-utils libasound2-plugins
+2026-12-02T16:33:47.2892592Z Recommended packages:
+2026-12-02T16:33:47.2893360Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+2026-12-02T16:33:47.3146337Z The following NEW packages will be installed:
+2026-12-02T16:33:47.3147635Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-02T16:33:47.3158339Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-02T16:33:47.3159190Z   xfonts-utils
+2026-12-02T16:33:47.3165272Z The following packages will be upgraded:
+2026-12-02T16:33:47.3172541Z   libasound2-data libasound2t64
+2026-12-02T16:33:47.3391967Z 2 upgraded, 9 newly installed, 0 to remove and 66 not upgraded.
+2026-12-02T16:33:47.3392806Z Need to get 21.5 MB of archives.
+2026-12-02T16:33:47.3393624Z After this operation, 79.6 MB of additional disk space will be used.
+2026-12-02T16:33:47.3394540Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-02T16:33:47.3592881Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+2026-12-02T16:33:47.4049874Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+2026-12-02T16:33:47.4572763Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+2026-12-02T16:33:47.4592160Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+2026-12-02T16:33:47.4842195Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+2026-12-02T16:33:47.5539440Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.5 [400 kB]
+2026-12-02T16:33:47.5574941Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.5 [21.6 kB]
+2026-12-02T16:33:47.5585404Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+2026-12-02T16:33:47.5631949Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+2026-12-02T16:33:47.5646189Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+2026-12-02T16:33:47.5677724Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+2026-12-02T16:33:47.8612230Z Fetched 21.5 MB in 0s (88.4 MB/s)
+2026-12-02T16:33:47.8873833Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-02T16:33:47.9202869Z (Reading database ... 
+2026-12-02T16:33:47.9203213Z (Reading database ... 5%
+2026-12-02T16:33:47.9203512Z (Reading database ... 10%
+2026-12-02T16:33:47.9203788Z (Reading database ... 15%
+2026-12-02T16:33:47.9204052Z (Reading database ... 20%
+2026-12-02T16:33:47.9204303Z (Reading database ... 25%
+2026-12-02T16:33:47.9204949Z (Reading database ... 30%
+2026-12-02T16:33:47.9205405Z (Reading database ... 35%
+2026-12-02T16:33:47.9205860Z (Reading database ... 40%
+2026-12-02T16:33:47.9206374Z (Reading database ... 45%
+2026-12-02T16:33:47.9206865Z (Reading database ... 50%
+2026-12-02T16:33:47.9259435Z (Reading database ... 55%
+2026-12-02T16:33:48.0239378Z (Reading database ... 60%
+2026-12-02T16:33:48.1168165Z (Reading database ... 65%
+2026-12-02T16:33:48.2146485Z (Reading database ... 70%
+2026-12-02T16:33:48.4142611Z (Reading database ... 75%
+2026-12-02T16:33:48.5700570Z (Reading database ... 80%
+2026-12-02T16:33:48.6666706Z (Reading database ... 85%
+2026-12-02T16:33:48.7753690Z (Reading database ... 90%
+2026-12-02T16:33:48.8909573Z (Reading database ... 95%
+2026-12-02T16:33:48.8910132Z (Reading database ... 100%
+2026-12-02T16:33:48.8910875Z (Reading database ... 217196 files and directories currently installed.)
+2026-12-02T16:33:48.8954862Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+2026-12-02T16:33:48.9311399Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-02T16:33:49.1642613Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-02T16:33:49.1781749Z Preparing to unpack .../01-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+2026-12-02T16:33:49.1788548Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-02T16:33:49.2656903Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-02T16:33:49.2796789Z Preparing to unpack .../02-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+2026-12-02T16:33:49.2804181Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-02T16:33:49.3042407Z Selecting previously unselected package fonts-unifont.
+2026-12-02T16:33:49.3183534Z Preparing to unpack .../03-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+2026-12-02T16:33:49.3190742Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+2026-12-02T16:33:49.4274491Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-02T16:33:49.4415448Z Preparing to unpack .../04-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+2026-12-02T16:33:49.4528079Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-02T16:33:49.9457036Z Preparing to unpack .../05-libasound2t64_1.2.11-1ubuntu0.5_amd64.deb ...
+2026-12-02T16:33:49.9493601Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.5) over (1.2.11-1ubuntu0.3) ...
+2026-12-02T16:33:49.9948840Z Preparing to unpack .../06-libasound2-data_1.2.11-1ubuntu0.5_all.deb ...
+2026-12-02T16:33:49.9967679Z Unpacking libasound2-data (1.2.11-1ubuntu0.5) over (1.2.11-1ubuntu0.3) ...
+2026-12-02T16:33:50.0419588Z Selecting previously unselected package xfonts-encodings.
+2026-12-02T16:33:50.0563634Z Preparing to unpack .../07-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+2026-12-02T16:33:50.0570987Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-02T16:33:50.0892246Z Selecting previously unselected package xfonts-utils.
+2026-12-02T16:33:50.1035617Z Preparing to unpack .../08-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+2026-12-02T16:33:50.1043642Z Unpacking xfonts-utils (1:7.7+6build3) ...
+2026-12-02T16:33:50.1451415Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-02T16:33:50.1595791Z Preparing to unpack .../09-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+2026-12-02T16:33:50.1603213Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-02T16:33:50.1987118Z Selecting previously unselected package xfonts-scalable.
+2026-12-02T16:33:50.2130167Z Preparing to unpack .../10-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+2026-12-02T16:33:50.2137269Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-02T16:33:50.2615558Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-02T16:33:50.2733806Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-02T16:33:50.2750090Z Setting up libasound2-data (1.2.11-1ubuntu0.5) ...
+2026-12-02T16:33:50.2766441Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.5) ...
+2026-12-02T16:33:50.2783003Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-02T16:33:50.2799739Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-02T16:33:50.2817423Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-02T16:33:50.2881128Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-02T16:33:50.2909506Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+2026-12-02T16:33:50.2926675Z Setting up xfonts-utils (1:7.7+6build3) ...
+2026-12-02T16:33:50.2967558Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-02T16:33:50.3270333Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-02T16:33:50.3553646Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-02T16:33:50.3882573Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-02T16:33:50.4225546Z Not building database; man-db/auto-update is not 'true'.
+2026-12-02T16:33:50.4240325Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+2026-12-02T16:33:51.3433370Z 
+2026-12-02T16:33:51.3434010Z Running kernel seems to be up-to-date.
+2026-12-02T16:33:51.3434419Z 
+2026-12-02T16:33:51.3434687Z No services need to be restarted.
+2026-12-02T16:33:51.3435013Z 
+2026-12-02T16:33:51.3435270Z No containers need to be restarted.
+2026-12-02T16:33:51.3435598Z 
+2026-12-02T16:33:51.3435923Z No user sessions are running outdated binaries.
+2026-12-02T16:33:51.3436314Z 
+2026-12-02T16:33:51.3436851Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-02T16:33:52.5271476Z Downloading Chrome for Testing 147.0.7727.15 (playwright chromium v1217) from https://cdn.playwright.dev/builds/cft/147.0.7727.15/linux64/chrome-linux64.zip
+2026-12-02T16:33:53.4253633Z |                                                                                |   0% of 170.4 MiB
+2026-12-02T16:33:53.7677168Z |■■■■■■■■                                                                        |  10% of 170.4 MiB
+2026-12-02T16:33:53.8686000Z |■■■■■■■■■■■■■■■■                                                                |  20% of 170.4 MiB
+2026-12-02T16:33:53.9880935Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 170.4 MiB
+2026-12-02T16:33:54.0985863Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 170.4 MiB
+2026-12-02T16:33:54.1958559Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 170.4 MiB
+2026-12-02T16:33:54.2769050Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 170.4 MiB
+2026-12-02T16:33:54.3781879Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 170.4 MiB
+2026-12-02T16:33:54.4607998Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 170.4 MiB
+2026-12-02T16:33:54.5325805Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 170.4 MiB
+2026-12-02T16:33:54.6097747Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 170.4 MiB
+2026-12-02T16:33:57.0602458Z Chrome for Testing 147.0.7727.15 (playwright chromium v1217) downloaded to /home/runner/.cache/ms-playwright/chromium-1217
+2026-12-02T16:33:57.0606677Z Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+2026-12-02T16:33:57.9626243Z |                                                                                |   0% of 2.3 MiB
+2026-12-02T16:33:58.0120257Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+2026-12-02T16:33:58.0340049Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+2026-12-02T16:33:58.0481055Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+2026-12-02T16:33:58.0567643Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-02T16:33:58.0644219Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-02T16:33:58.0702010Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-02T16:33:58.0760870Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-02T16:33:58.0805415Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-02T16:33:58.0845683Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-02T16:33:58.0877945Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-02T16:33:58.1414593Z FFmpeg (playwright ffmpeg v1011) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+2026-12-02T16:33:58.1417205Z Downloading Chrome Headless Shell 147.0.7727.15 (playwright chromium-headless-shell v1217) from https://cdn.playwright.dev/builds/cft/147.0.7727.15/linux64/chrome-headless-shell-linux64.zip
+2026-12-02T16:33:59.0690652Z |                                                                                |   0% of 112 MiB
+2026-12-02T16:33:59.3801301Z |■■■■■■■■                                                                        |  10% of 112 MiB
+2026-12-02T16:33:59.4336666Z |■■■■■■■■■■■■■■■■                                                                |  20% of 112 MiB
+2026-12-02T16:33:59.4855554Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 112 MiB
+2026-12-02T16:33:59.5402042Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 112 MiB
+2026-12-02T16:33:59.5767054Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 112 MiB
+2026-12-02T16:33:59.6220178Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 112 MiB
+2026-12-02T16:33:59.6576043Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 112 MiB
+2026-12-02T16:33:59.6948800Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 112 MiB
+2026-12-02T16:33:59.7326516Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 112 MiB
+2026-12-02T16:33:59.7719724Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 112 MiB
+2026-12-02T16:34:01.5509173Z Chrome Headless Shell 147.0.7727.15 (playwright chromium-headless-shell v1217) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1217
+2026-12-02T16:34:01.5660932Z ##[group]Run # Hosted ubuntu-24.04 sometimes cannot resolve azure.archive.ubuntu.com. apt reads that
+2026-12-02T16:34:01.5661803Z [36;1m# Hosted ubuntu-24.04 sometimes cannot resolve azure.archive.ubuntu.com. apt reads that[0m
+2026-12-02T16:34:01.5662465Z [36;1m# name from apt-mirrors.txt. Fall back to archive.ubuntu.com only after the fetch fails.[0m
+2026-12-02T16:34:01.5662930Z [36;1minstall_sandbox() {[0m
+2026-12-02T16:34:01.5663203Z [36;1m  sudo apt-get update -qq[0m
+2026-12-02T16:34:01.5663548Z [36;1m  sudo apt-get install -y -qq bubblewrap socat[0m
+2026-12-02T16:34:01.5663863Z [36;1m}[0m
+2026-12-02T16:34:01.5664083Z [36;1mif ! install_sandbox; then[0m
+2026-12-02T16:34:01.5664664Z [36;1m  for file in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list; do[0m
+2026-12-02T16:34:01.5665264Z [36;1m    [ -f "$file" ] || continue[0m
+2026-12-02T16:34:01.5665700Z [36;1m    sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' "$file"[0m
+2026-12-02T16:34:01.5666090Z [36;1m  done[0m
+2026-12-02T16:34:01.5666305Z [36;1m  install_sandbox[0m
+2026-12-02T16:34:01.5666543Z [36;1mfi[0m
+2026-12-02T16:34:01.5666937Z [36;1m# Ubuntu 24.04 blocks unprivileged user namespaces through AppArmor; bubblewrap needs them.[0m
+2026-12-02T16:34:01.5667510Z [36;1msudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0[0m
+2026-12-02T16:34:01.5668001Z [36;1mif command -v bwrap >/dev/null && command -v socat >/dev/null; then[0m
+2026-12-02T16:34:01.5668418Z [36;1m  echo "sandbox tools already installed"[0m
+2026-12-02T16:34:01.5668723Z [36;1m  exit 0[0m
+2026-12-02T16:34:01.5669169Z [36;1mfi[0m
+2026-12-02T16:34:01.5669774Z [36;1m# The image points apt at azure.archive.ubuntu.com through apt-mirrors.txt. That name, and[0m
+2026-12-02T16:34:01.5670508Z [36;1m# archive.ubuntu.com, stop resolving. A public resolver is the fallback, not a skipped install.[0m
+2026-12-02T16:34:01.5671047Z [36;1mif [ -f /etc/apt/apt-mirrors.txt ]; then[0m
+2026-12-02T16:34:01.5671551Z [36;1m  sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' /etc/apt/apt-mirrors.txt[0m
+2026-12-02T16:34:01.5672001Z [36;1mfi[0m
+2026-12-02T16:34:01.5672602Z [36;1msudo find /etc/apt -type f \( -name '*.sources' -o -name '*.list' -o -name 'sources.list' \) -exec sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g' {} +[0m
+2026-12-02T16:34:01.5673273Z [36;1mfor attempt in 1 2 3; do[0m
+2026-12-02T16:34:01.5673692Z [36;1m  sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap socat && exit 0[0m
+2026-12-02T16:34:01.5674235Z [36;1m  echo "nameserver 1.1.1.1" | sudo tee -a /etc/resolv.conf >/dev/null[0m
+2026-12-02T16:34:01.5674634Z [36;1m  [ "$attempt" = 3 ] && exit 1[0m
+2026-12-02T16:34:01.5675125Z [36;1m  sleep 5[0m
+2026-12-02T16:34:01.5675349Z [36;1mdone[0m
+2026-12-02T16:34:01.5717904Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:34:01.5718265Z env:
+2026-12-02T16:34:01.5718509Z   ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: 1
+2026-12-02T16:34:01.5718791Z ##[endgroup]
+2026-12-02T16:34:06.1341659Z Selecting previously unselected package bubblewrap.
+2026-12-02T16:34:06.1394260Z (Reading database ... 
+2026-12-02T16:34:06.1394779Z (Reading database ... 5%
+2026-12-02T16:34:06.1395268Z (Reading database ... 10%
+2026-12-02T16:34:06.1395739Z (Reading database ... 15%
+2026-12-02T16:34:06.1396209Z (Reading database ... 20%
+2026-12-02T16:34:06.1396660Z (Reading database ... 25%
+2026-12-02T16:34:06.1397104Z (Reading database ... 30%
+2026-12-02T16:34:06.1397559Z (Reading database ... 35%
+2026-12-02T16:34:06.1397998Z (Reading database ... 40%
+2026-12-02T16:34:06.1398467Z (Reading database ... 45%
+2026-12-02T16:34:06.1399167Z (Reading database ... 50%
+2026-12-02T16:34:06.1408752Z (Reading database ... 55%
+2026-12-02T16:34:06.1436995Z (Reading database ... 60%
+2026-12-02T16:34:06.1461913Z (Reading database ... 65%
+2026-12-02T16:34:06.1493720Z (Reading database ... 70%
+2026-12-02T16:34:06.1512339Z (Reading database ... 75%
+2026-12-02T16:34:06.1659448Z (Reading database ... 80%
+2026-12-02T16:34:06.1815453Z (Reading database ... 85%
+2026-12-02T16:34:06.1902356Z (Reading database ... 90%
+2026-12-02T16:34:06.2166327Z (Reading database ... 95%
+2026-12-02T16:34:06.2166854Z (Reading database ... 100%
+2026-12-02T16:34:06.2167592Z (Reading database ... 217463 files and directories currently installed.)
+2026-12-02T16:34:06.2211205Z Preparing to unpack .../bubblewrap_0.9.0-1ubuntu0.3_amd64.deb ...
+2026-12-02T16:34:06.2219539Z Unpacking bubblewrap (0.9.0-1ubuntu0.3) ...
+2026-12-02T16:34:06.2505960Z Selecting previously unselected package socat.
+2026-12-02T16:34:06.2647194Z Preparing to unpack .../socat_1.8.0.0-4ubuntu0.1_amd64.deb ...
+2026-12-02T16:34:06.2655014Z Unpacking socat (1.8.0.0-4ubuntu0.1) ...
+2026-12-02T16:34:06.3211782Z Setting up bubblewrap (0.9.0-1ubuntu0.3) ...
+2026-12-02T16:34:06.3253017Z Setting up socat (1.8.0.0-4ubuntu0.1) ...
+2026-12-02T16:34:06.3272074Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-02T16:34:06.3287422Z Not building database; man-db/auto-update is not 'true'.
+2026-12-02T16:34:06.9082502Z 
+2026-12-02T16:34:06.9083244Z Running kernel seems to be up-to-date.
+2026-12-02T16:34:06.9083659Z 
+2026-12-02T16:34:06.9083986Z No services need to be restarted.
+2026-12-02T16:34:06.9084394Z 
+2026-12-02T16:34:06.9084767Z No containers need to be restarted.
+2026-12-02T16:34:06.9085213Z 
+2026-12-02T16:34:06.9085641Z No user sessions are running outdated binaries.
+2026-12-02T16:34:06.9086152Z 
+2026-12-02T16:34:06.9086788Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-02T16:34:08.0543790Z kernel.apparmor_restrict_unprivileged_userns = 0
+2026-12-02T16:34:08.0555102Z sandbox tools already installed
+2026-12-02T16:34:08.0600276Z ##[group]Run git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+2026-12-02T16:34:08.0600991Z [36;1mgit config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"[0m
+2026-12-02T16:34:08.0601538Z [36;1mgit config --global user.name "github-actions[bot]"[0m
+2026-12-02T16:34:08.0644566Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:34:08.0644924Z env:
+2026-12-02T16:34:08.0645152Z   ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: 1
+2026-12-02T16:34:08.0645445Z ##[endgroup]
+2026-12-02T16:34:08.0770080Z ##[group]Run jq -r '(.env // {}) | to_entries[] | "\(.key)=\(.value)"' .ci-run.json | tr -d '\r' | while IFS= read -r line; do
+2026-12-02T16:34:08.0770856Z [36;1mjq -r '(.env // {}) | to_entries[] | "\(.key)=\(.value)"' .ci-run.json | tr -d '\r' | while IFS= read -r line; do[0m
+2026-12-02T16:34:08.0771345Z [36;1m  key=${line%%=*}[0m
+2026-12-02T16:34:08.0771603Z [36;1m  value=${line#*=}[0m
+2026-12-02T16:34:08.0771854Z [36;1m  case "$key" in[0m
+2026-12-02T16:34:08.0772399Z [36;1m    ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER) pattern='^(1|strict)$' ;;[0m
+2026-12-02T16:34:08.0772833Z [36;1m    ORCHESTRA_CHANNEL) pattern='^prod$' ;;[0m
+2026-12-02T16:34:08.0773280Z [36;1m    *) echo "::error::.ci-run.json env key $key is not allow-listed"; exit 2 ;;[0m
+2026-12-02T16:34:08.0773688Z [36;1m  esac[0m
+2026-12-02T16:34:08.0774078Z [36;1m  # Omni permits only its two on states; channel checks permit only the production value.[0m
+2026-12-02T16:34:08.0774632Z [36;1m  if ! printf '%s' "$value" | grep -Eq "$pattern"; then[0m
+2026-12-02T16:34:08.0775067Z [36;1m    echo "::error::.ci-run.json env value for $key is not allowed"[0m
+2026-12-02T16:34:08.0775435Z [36;1m    exit 2[0m
+2026-12-02T16:34:08.0775654Z [36;1m  fi[0m
+2026-12-02T16:34:08.0775887Z [36;1m  echo "$key=$value" >> "$GITHUB_ENV"[0m
+2026-12-02T16:34:08.0776179Z [36;1mdone[0m
+2026-12-02T16:34:08.0815230Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:34:08.0815603Z env:
+2026-12-02T16:34:08.0815824Z   ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: 1
+2026-12-02T16:34:08.0816114Z ##[endgroup]
+2026-12-02T16:34:08.1002802Z Prepare all required actions
+2026-12-02T16:34:08.1003452Z Getting action download info
+2026-12-02T16:34:08.3210202Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-02T16:34:08.7005080Z ##[group]Run ./.github/actions/omni-binaries
+2026-12-02T16:34:08.7005383Z with:
+2026-12-02T16:34:08.7005581Z   save: false
+2026-12-02T16:34:08.7005783Z env:
+2026-12-02T16:34:08.7005999Z   ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: 1
+2026-12-02T16:34:08.7006289Z   ORCHESTRA_CHANNEL: prod
+2026-12-02T16:34:08.7006526Z ##[endgroup]
+2026-12-02T16:34:08.7012507Z ##[start-action display=Download same-run omni binaries;id=__self_3.__actions_download-artifact]
+2026-12-02T16:34:08.7016066Z ##[end-action id=__self_3.__actions_download-artifact;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-02T16:34:08.7018262Z ##[start-action display=Restore omni binaries;id=__self_3.restore]
+2026-12-02T16:34:08.9153850Z ##[group]Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+2026-12-02T16:34:08.9154252Z with:
+2026-12-02T16:34:08.9154667Z   path: native/omni/target/release/*hugr_omni_node.*
+native/omni/target/release/hugr-omni-supervisor*
+
+2026-12-02T16:34:08.9155378Z   key: omni-bin-v2-Linux-X64-dd7435d7423c4edafd0ffc064b0597aa92b063b38ab4c9f940c094728e850147
+2026-12-02T16:34:08.9155879Z   enableCrossOsArchive: false
+2026-12-02T16:34:08.9156138Z   fail-on-cache-miss: false
+2026-12-02T16:34:08.9156391Z   lookup-only: false
+2026-12-02T16:34:08.9156607Z env:
+2026-12-02T16:34:08.9156824Z   ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: 1
+2026-12-02T16:34:08.9157106Z   ORCHESTRA_CHANNEL: prod
+2026-12-02T16:34:08.9157338Z ##[endgroup]
+2026-12-02T16:34:09.0238257Z (node:4134) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T16:34:09.0240475Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T16:34:09.1627721Z Cache hit for: omni-bin-v2-Linux-X64-dd7435d7423c4edafd0ffc064b0597aa92b063b38ab4c9f940c094728e850147
+2026-12-02T16:34:09.1736454Z (node:4134) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T16:34:09.6902415Z Received 1424252 of 1424252 (100.0%), 3.9 MBs/sec
+2026-12-02T16:34:09.6903075Z Cache Size: ~1 MB (1424252 B)
+2026-12-02T16:34:09.6932902Z [command]/usr/bin/tar -xf /home/runner/work/_temp/b2c8270a-4fbc-4254-bea5-cb5d814d63a8/cache.tzst -P -C /home/runner/work/hugr-orchestra/hugr-orchestra --use-compress-program unzstd
+2026-12-02T16:34:09.7071053Z Cache restored successfully
+2026-12-02T16:34:09.7147721Z Cache restored from key: omni-bin-v2-Linux-X64-dd7435d7423c4edafd0ffc064b0597aa92b063b38ab4c9f940c094728e850147
+2026-12-02T16:34:09.7226527Z ##[end-action id=__self_3.restore;outcome=success;conclusion=success;duration_ms=1020]
+2026-12-02T16:34:09.7229600Z ##[start-action display=Build omni binaries (cache miss);id=__self_3.__run]
+2026-12-02T16:34:09.7235439Z ##[end-action id=__self_3.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-02T16:34:09.7237329Z ##[start-action display=Save omni binaries;id=__self_3.__actions_cache]
+2026-12-02T16:34:09.7242302Z ##[end-action id=__self_3.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-02T16:34:09.7244039Z ##[start-action display=Export omni paths;id=__self_3.__run_2]
+2026-12-02T16:34:09.7260998Z ##[group]Run dir="$GITHUB_WORKSPACE/native/omni/target/release"
+2026-12-02T16:34:09.7261460Z [36;1mdir="$GITHUB_WORKSPACE/native/omni/target/release"[0m
+2026-12-02T16:34:09.7261853Z [36;1mcase "$RUNNER_OS" in[0m
+2026-12-02T16:34:09.7262246Z [36;1m  Linux) addon=libhugr_omni_node.so; supervisor=hugr-omni-supervisor ;;[0m
+2026-12-02T16:34:09.7262805Z [36;1m  macOS) addon=libhugr_omni_node.dylib; supervisor=hugr-omni-supervisor ;;[0m
+2026-12-02T16:34:09.7263530Z [36;1m  Windows) addon=hugr_omni_node.dll; supervisor=hugr-omni-supervisor.exe ;;[0m
+2026-12-02T16:34:09.7264061Z [36;1m  *) echo "::error::unsupported omni runner: $RUNNER_OS"; exit 1 ;;[0m
+2026-12-02T16:34:09.7264440Z [36;1mesac[0m
+2026-12-02T16:34:09.7264719Z [36;1mfor file in "$dir/$addon" "$dir/$supervisor"; do[0m
+2026-12-02T16:34:09.7265259Z [36;1m  if [ ! -f "$file" ] || [ ! -s "$file" ]; then echo "::error::omni binary missing or empty: $file"; exit 1; fi[0m
+2026-12-02T16:34:09.7265728Z [36;1mdone[0m
+2026-12-02T16:34:09.7266089Z [36;1m# upload/download-artifact transfers file bytes, not Unix execute bits.[0m
+2026-12-02T16:34:09.7266523Z [36;1mif [ "$RUNNER_OS" != Windows ]; then[0m
+2026-12-02T16:34:09.7266837Z [36;1m  chmod +x "$dir/$supervisor"[0m
+2026-12-02T16:34:09.7267278Z [36;1m  [ -x "$dir/$supervisor" ] || { echo "::error::omni supervisor is not executable"; exit 1; }[0m
+2026-12-02T16:34:09.7267720Z [36;1mfi[0m
+2026-12-02T16:34:09.7268006Z [36;1mecho "HUGR_OMNI_ADDON=$dir/$addon" >> "$GITHUB_ENV"[0m
+2026-12-02T16:34:09.7268440Z [36;1mecho "HUGR_OMNI_SUPERVISOR=$dir/$supervisor" >> "$GITHUB_ENV"[0m
+2026-12-02T16:34:09.7310553Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:34:09.7310912Z env:
+2026-12-02T16:34:09.7311142Z   ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: 1
+2026-12-02T16:34:09.7311443Z   ORCHESTRA_CHANNEL: prod
+2026-12-02T16:34:09.7311685Z ##[endgroup]
+2026-12-02T16:34:09.7395994Z ##[end-action id=__self_3.__run_2;outcome=success;conclusion=success;duration_ms=15]
+2026-12-02T16:34:09.7446438Z ##[group]Run nonce=$(node -e "process.stdout.write(require('node:crypto').randomBytes(16).toString('hex'))")
+2026-12-02T16:34:09.7447827Z [36;1mnonce=$(node -e "process.stdout.write(require('node:crypto').randomBytes(16).toString('hex'))")[0m
+2026-12-02T16:34:09.7449132Z [36;1mecho "ORCHESTRA_OMNI_CONTROL_NONCE=$nonce" >> "$GITHUB_ENV"[0m
+2026-12-02T16:34:09.7449899Z [36;1mecho "omni control nonce: $nonce"[0m
+2026-12-02T16:34:09.7493721Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:34:09.7494094Z env:
+2026-12-02T16:34:09.7494332Z   ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: 1
+2026-12-02T16:34:09.7494637Z   ORCHESTRA_CHANNEL: prod
+2026-12-02T16:34:09.7495157Z   HUGR_OMNI_ADDON: /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/libhugr_omni_node.so
+2026-12-02T16:34:09.7495967Z   HUGR_OMNI_SUPERVISOR: /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/hugr-omni-supervisor
+2026-12-02T16:34:09.7496561Z ##[endgroup]
+2026-12-02T16:34:09.7855607Z omni control nonce: 00430855542b7763a796ad880dc39b16
+2026-12-02T16:34:09.7888378Z ##[group]Run if [ "$RUNNER" = playwright ]; then
+2026-12-02T16:34:09.7888844Z [36;1mif [ "$RUNNER" = playwright ]; then[0m
+2026-12-02T16:34:09.7889467Z [36;1m  node --input-type=module <<'NODE'[0m
+2026-12-02T16:34:09.7889947Z [36;1mimport { readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'[0m
+2026-12-02T16:34:09.7890633Z [36;1mimport path from 'node:path'[0m
+2026-12-02T16:34:09.7890984Z [36;1mimport { spawnSync } from 'node:child_process'[0m
+2026-12-02T16:34:09.7891640Z [36;1mimport { benchmarkEnvironment, playwrightArgs, validateRequest, validateSelection } from './script/test-ci-request.ts'[0m
+2026-12-02T16:34:09.7892375Z [36;1mimport { locateTestPackage } from './script/test-ci-location.ts'[0m
+2026-12-02T16:34:09.7892953Z [36;1mconst request = validateRequest(JSON.parse(readFileSync('.ci-run.json', 'utf8')),[0m
+2026-12-02T16:34:09.7893551Z [36;1m  (file) => (statSync(file, { throwIfNoEntry: false })?.isFile() ?? false) &&[0m
+2026-12-02T16:34:09.7894118Z [36;1m    realpathSync(file).startsWith(realpathSync('.') + path.sep),[0m
+2026-12-02T16:34:09.7894589Z [36;1m  (selector) => locateTestPackage('.', selector))[0m
+2026-12-02T16:34:09.7894990Z [36;1mconst cwd = path.resolve(request.directory)[0m
+2026-12-02T16:34:09.7895534Z [36;1mconst benchmark = benchmarkEnvironment(request.benchmarkRenderer, process.env.GITHUB_SHA)[0m
+2026-12-02T16:34:09.7896224Z [36;1mwriteFileSync('test-ci-evidence/benchmark-runtime.json', JSON.stringify(benchmark))[0m
+2026-12-02T16:34:09.7896740Z [36;1mconst env = { ...process.env, ...benchmark }[0m
+2026-12-02T16:34:09.7897260Z [36;1mconst args = ['run', 'test:e2e:local', ...playwrightArgs(request), '--trace', 'retain-on-failure'][0m
+2026-12-02T16:34:09.7897967Z [36;1mconst listed = spawnSync('bun', [...args, '--list', '--reporter=json'], { cwd, env, encoding: 'utf8' })[0m
+2026-12-02T16:34:09.7898741Z [36;1mif (listed.error || listed.status !== 0) throw new Error(`playwright selection failed: ${listed.error ?? listed.stderr}`)[0m
+2026-12-02T16:34:09.7899869Z [36;1mwriteFileSync('test-ci-evidence/playwright-selection.json', listed.stdout)[0m
+2026-12-02T16:34:09.7900365Z [36;1mconst report = JSON.parse(listed.stdout)[0m
+2026-12-02T16:34:09.7900953Z [36;1mconst hasTests = (suite) => suite.specs?.some((spec) => spec.tests?.length > 0) || (suite.suites ?? []).some(hasTests)[0m
+2026-12-02T16:34:09.7901666Z [36;1mvalidateSelection(request.args.map((file) => path.resolve(cwd, file)),[0m
+2026-12-02T16:34:09.7902308Z [36;1m  report.suites.filter(hasTests).map((suite) => path.resolve(report.config.rootDir, suite.file)))[0m
+2026-12-02T16:34:09.7903006Z [36;1m// The flaky reporter lists tests that passed only on a retry in the log and the job summary.[0m
+2026-12-02T16:34:09.7903582Z [36;1mconst flaky = path.resolve(cwd, 'e2e/utils/flaky-reporter.ts')[0m
+2026-12-02T16:34:09.7904217Z [36;1mconst reporters = statSync(flaky, { throwIfNoEntry: false }) ? `html,line,json,${flaky}` : 'html,line,json'[0m
+2026-12-02T16:34:09.7904909Z [36;1mconst run = spawnSync('bun', [...args, `--reporter=${reporters}`], { cwd, stdio: 'inherit',[0m
+2026-12-02T16:34:09.7905541Z [36;1m  env: { ...env, PLAYWRIGHT_HTML_OUTPUT_DIR: path.resolve(cwd, 'e2e/playwright-report'),[0m
+2026-12-02T16:34:09.7906215Z [36;1m    PLAYWRIGHT_JSON_OUTPUT_NAME: path.resolve('test-ci-evidence/playwright-runtime.json') } })[0m
+2026-12-02T16:34:09.7906954Z [36;1mif (run.error || run.status === null) throw new Error(`playwright execution failed: ${run.error ?? run.signal}`)[0m
+2026-12-02T16:34:09.7907506Z [36;1mprocess.exit(run.status)[0m
+2026-12-02T16:34:09.7907776Z [36;1mNODE[0m
+2026-12-02T16:34:09.7907994Z [36;1m  exit $?[0m
+2026-12-02T16:34:09.7908319Z [36;1mfi[0m
+2026-12-02T16:34:09.7908538Z [36;1margs=()[0m
+2026-12-02T16:34:09.7909205Z [36;1mwhile IFS= read -r arg; do args+=("$arg"); done < <(jq -r '.args[]' .ci-run.json | tr -d '\r')[0m
+2026-12-02T16:34:09.7909743Z [36;1mcd "$DIRECTORY"[0m
+2026-12-02T16:34:09.7910193Z [36;1mcase "$RUNNER" in[0m
+2026-12-02T16:34:09.7910575Z [36;1m  pytest) python -m pytest -p no:cacheprovider "${args[@]}" ;;[0m
+2026-12-02T16:34:09.7910959Z [36;1m  bun)[0m
+2026-12-02T16:34:09.7911337Z [36;1m    # solid-sonner's compiled dist/index.js imports `use` from solid-js/web, a[0m
+2026-12-02T16:34:09.7912042Z [36;1m    # browser-only export that fails under bun's default (`node`) conditions.[0m
+2026-12-02T16:34:09.7912621Z [36;1m    # The `solid` condition routes solid-sonner to its untranspiled dist/index.jsx[0m
+2026-12-02T16:34:09.7913203Z [36;1m    # source, which does not make that import. test-ci bypasses the package's own[0m
+2026-12-02T16:34:09.7913786Z [36;1m    # `test:unit` script (which already passes `--conditions=solid`), so reproduce it.[0m
+2026-12-02T16:34:09.7914382Z [36;1m    # test-browser/ files follow `test:browser` instead: solid-js has no `solid`[0m
+2026-12-02T16:34:09.7914962Z [36;1m    # export, so under `solid` it falls through to `node` and loads its server build,[0m
+2026-12-02T16:34:09.7915559Z [36;1m    # where memos never recompute and onMount never runs. They also preload happydom.[0m
+2026-12-02T16:34:09.7916068Z [36;1m    if [ "$DIRECTORY" = "packages/app-shell" ]; then[0m
+2026-12-02T16:34:09.7916402Z [36;1m      unit=()[0m
+2026-12-02T16:34:09.7916658Z [36;1m      browser=()[0m
+2026-12-02T16:34:09.7916902Z [36;1m      common=()[0m
+2026-12-02T16:34:09.7917284Z [36;1m      # Only generated --timeout, -t and --test-name-pattern consume the next[0m
+2026-12-02T16:34:09.7917839Z [36;1m      # entry, including an empty name pattern. Other dash-prefixed tokens are[0m
+2026-12-02T16:34:09.7918335Z [36;1m      # one common token each; this is not a Bun CLI parser.[0m
+2026-12-02T16:34:09.7918763Z [36;1m      for ((index=0; index<${#args[@]}; index=index+1)); do[0m
+2026-12-02T16:34:09.7919502Z [36;1m        arg="${args[$index]}"[0m
+2026-12-02T16:34:09.7919928Z [36;1m        case "$arg" in[0m
+2026-12-02T16:34:09.7920245Z [36;1m          --timeout|-t|--test-name-pattern)[0m
+2026-12-02T16:34:09.7920567Z [36;1m            index=$((index+1))[0m
+2026-12-02T16:34:09.7920883Z [36;1m            if [ "$index" -ge "${#args[@]}" ]; then[0m
+2026-12-02T16:34:09.7921261Z [36;1m              echo "::error::$arg needs a following value"[0m
+2026-12-02T16:34:09.7921611Z [36;1m              exit 2[0m
+2026-12-02T16:34:09.7921862Z [36;1m            fi[0m
+2026-12-02T16:34:09.7922153Z [36;1m            common+=("$arg" "${args[$index]}")[0m
+2026-12-02T16:34:09.7922458Z [36;1m            ;;[0m
+2026-12-02T16:34:09.7922688Z [36;1m          -*)[0m
+2026-12-02T16:34:09.7922937Z [36;1m            common+=("$arg")[0m
+2026-12-02T16:34:09.7923204Z [36;1m            ;;[0m
+2026-12-02T16:34:09.7923548Z [36;1m          test-browser|./test-browser) browser+=("./test-browser") ;;[0m
+2026-12-02T16:34:09.7924020Z [36;1m          test-browser/*|./test-browser/*) browser+=("$arg") ;;[0m
+2026-12-02T16:34:09.7924386Z [36;1m          *) unit+=("$arg") ;;[0m
+2026-12-02T16:34:09.7924670Z [36;1m        esac[0m
+2026-12-02T16:34:09.7924893Z [36;1m      done[0m
+2026-12-02T16:34:09.7925120Z [36;1m      status=0[0m
+2026-12-02T16:34:09.7925421Z [36;1m      if [ ${#unit[@]} -gt 0 ] || [ ${#browser[@]} -eq 0 ]; then[0m
+2026-12-02T16:34:09.7925966Z [36;1m        GITHUB_ACTIONS=false bun test --conditions=solid "${unit[@]}" "${common[@]}" || status=$?[0m
+2026-12-02T16:34:09.7926435Z [36;1m      fi[0m
+2026-12-02T16:34:09.7926685Z [36;1m      if [ ${#browser[@]} -gt 0 ]; then[0m
+2026-12-02T16:34:09.7927493Z [36;1m        GITHUB_ACTIONS=false bun test --isolate --conditions=browser --preload ../../script/test-omni-control.ts --preload ./happydom.ts "${browser[@]}" "${common[@]}" || status=$?[0m
+2026-12-02T16:34:09.7928251Z [36;1m      fi[0m
+2026-12-02T16:34:09.7928478Z [36;1m      exit $status[0m
+2026-12-02T16:34:09.7928721Z [36;1m    fi[0m
+2026-12-02T16:34:09.7929245Z [36;1m    GITHUB_ACTIONS=false bun test "${args[@]}"[0m
+2026-12-02T16:34:09.7929632Z [36;1m    ;;[0m
+2026-12-02T16:34:09.7930016Z [36;1m  node)[0m
+2026-12-02T16:34:09.7930264Z [36;1m    for file in "${args[@]}"; do[0m
+2026-12-02T16:34:09.7930567Z [36;1m      case "$file" in[0m
+2026-12-02T16:34:09.7930840Z [36;1m        *.node-smoke.mjs) ;;[0m
+2026-12-02T16:34:09.7931313Z [36;1m        *) echo "::error::the node runner runs only *.node-smoke.mjs files, not $file"; exit 2 ;;[0m
+2026-12-02T16:34:09.7931890Z [36;1m      esac[0m
+2026-12-02T16:34:09.7932116Z [36;1m    done[0m
+2026-12-02T16:34:09.7932418Z [36;1m    node --experimental-strip-types --test "${args[@]}"[0m
+2026-12-02T16:34:09.7932772Z [36;1m    ;;[0m
+2026-12-02T16:34:09.7932977Z [36;1mesac[0m
+2026-12-02T16:34:09.7975142Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T16:34:09.7975503Z env:
+2026-12-02T16:34:09.7975739Z   ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: 1
+2026-12-02T16:34:09.7976040Z   ORCHESTRA_CHANNEL: prod
+2026-12-02T16:34:09.7976564Z   HUGR_OMNI_ADDON: /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/libhugr_omni_node.so
+2026-12-02T16:34:09.7977369Z   HUGR_OMNI_SUPERVISOR: /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/hugr-omni-supervisor
+2026-12-02T16:34:09.7978004Z   ORCHESTRA_OMNI_CONTROL_NONCE: 00430855542b7763a796ad880dc39b16
+2026-12-02T16:34:09.7978415Z   ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: false
+2026-12-02T16:34:09.7978750Z   ORCHESTRA_OMNI_CONTROL: suite
+2026-12-02T16:34:09.7979279Z   ORCHESTRA_TEST_C03_NATIVE: false
+2026-12-02T16:34:09.7979571Z   ORCHESTRA_TEST_C03_ORT: false
+2026-12-02T16:34:09.7979840Z   ORCHESTRA_TEST_C03_ORT_RUNTIME: false
+2026-12-02T16:34:09.7980125Z   PACKAGE: app
+2026-12-02T16:34:09.7980358Z   DIRECTORY: packages/app-shell
+2026-12-02T16:34:09.7980616Z   RUNNER: playwright
+2026-12-02T16:34:09.7980852Z ##[endgroup]
+2026-12-02T16:34:10.9665821Z $ playwright test --config "e2e/playwright.production.config.ts" --workers "1" --retries "0" --repeat-each "1" "(^|[\\\\/])e2e[\\\\/]orchestra[\\\\/]atlas-cache-native\\.spec\\.ts\$" --trace retain-on-failure "--reporter=html,line,json,/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/utils/flaky-reporter.ts"
+2026-12-02T16:34:11.9416084Z [1A[2K[WebServer] [0m[2m[35m$[0m [2m[1mvite build[0m
+2026-12-02T16:34:11.9416659Z 
+2026-12-02T16:34:43.8550275Z [1A[2K[WebServer] [33m[plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help[39m
+2026-12-02T16:34:43.8552808Z 
+2026-12-02T16:34:43.8889816Z 
+2026-12-02T16:34:43.8903201Z [1A[2K[WebServer] [33m[plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help[39m
+2026-12-02T16:34:43.9157135Z [1A[2K[WebServer] [33m[plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help[39m
+2026-12-02T16:34:43.9159182Z 
+2026-12-02T16:34:43.9512854Z [1A[2K[WebServer] [33m[plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help[39m
+2026-12-02T16:34:43.9514687Z 
+2026-12-02T16:34:43.9602691Z 
+2026-12-02T16:34:43.9605646Z [1A[2K[WebServer] [33m[plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help[39m
+2026-12-02T16:34:46.3981068Z [1A[2K[WebServer] [33m[plugin vite:reporter] 
+2026-12-02T16:34:46.3985284Z [WebServer] (!) /home/runner/work/hugr-orchestra/hugr-orchestra/packages/ui/src/theme/themes/oc-2.json is dynamically imported by /home/runner/work/hugr-orchestra/hugr-orchestra/packages/ui/src/theme/context.tsx but also statically imported by /home/runner/work/hugr-orchestra/hugr-orchestra/packages/ui/src/theme/context.tsx, /home/runner/work/hugr-orchestra/hugr-orchestra/packages/ui/src/theme/default-themes.ts, dynamic import will not move module into another chunk.
+2026-12-02T16:34:46.3988763Z [WebServer] [39m
+2026-12-02T16:34:46.3989200Z 
+2026-12-02T16:34:48.3635169Z [1A[2K[WebServer] [33mThe emitted file "assets/wasm-CG6Dc4jp.js.map" overwrites a previously emitted file of the same name.[39m
+2026-12-02T16:34:48.3635771Z 
+2026-12-02T16:34:52.3196379Z [1A[2K[WebServer] [33m
+2026-12-02T16:34:52.3196765Z 
+2026-12-02T16:34:52.3197354Z [WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-12-02T16:34:52.3198470Z [WebServer] - Using dynamic import() to code-split the application
+2026-12-02T16:34:52.3200298Z [WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+2026-12-02T16:34:52.3201812Z [WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+2026-12-02T16:34:52.7322483Z [1A[2K[WebServer] [0m[2m[35m$[0m [2m[1mvite preview --host "0.0.0.0" --port "3000" --strictPort[0m
+2026-12-02T16:34:52.7323226Z 
+2026-12-02T16:34:53.9021086Z 
+2026-12-02T16:34:53.9021705Z Running 1 test using 1 worker
+2026-12-02T16:34:53.9021986Z 
+2026-12-02T16:34:54.4666189Z [1A[2K[1/1] [chromium] › e2e/orchestra/atlas-cache-native.spec.ts:8:1 › observes real native Atlas cache admission without performance certification @production-channel
+2026-12-02T16:34:54.6888468Z [1A[2K[chromium] › e2e/orchestra/atlas-cache-native.spec.ts:8:1 › observes real native Atlas cache admission without performance certification @production-channel
+2026-12-02T16:34:54.6890546Z ATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"preparation-start","at":"2026-12-02T16:34:54.686Z","elapsedMs":0.24306199999998057,"rssBytes":115798016,"heapUsedBytes":1743939,"availableMemoryBytes":15027539968}
+2026-12-02T16:34:54.6891479Z 
+2026-12-02T16:35:11.0964377Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"preparation-complete","at":"2026-12-02T16:35:11.095Z","elapsedMs":16409.130560999998,"rssBytes":1541316608,"heapUsedBytes":745272317,"availableMemoryBytes":13534072832}
+2026-12-02T16:35:11.0979851Z 
+2026-12-02T16:35:11.0982443Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"indexing-start","at":"2026-12-02T16:35:11.095Z","elapsedMs":16409.247069,"rssBytes":1541316608,"heapUsedBytes":745272317,"availableMemoryBytes":13534072832,"tool":"scip-typescript","version":"0.4.0"}
+2026-12-02T16:35:11.0984160Z 
+2026-12-02T16:35:27.3506194Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"index-package-resolution-start","at":"2026-12-02T16:35:27.349Z","elapsedMs":32663.385374,"rssBytes":1235275776,"heapUsedBytes":896926034,"availableMemoryBytes":13715648512}
+2026-12-02T16:35:27.3507940Z 
+2026-12-02T16:35:28.7416465Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"index-package-resolution-complete","at":"2026-12-02T16:35:28.740Z","elapsedMs":34054.293247,"rssBytes":1103630336,"heapUsedBytes":116018294,"availableMemoryBytes":13845868544,"operationElapsedMs":1390.9992330000023,"outcome":"success","resolved":true}
+2026-12-02T16:35:28.7418822Z 
+2026-12-02T16:35:28.7421349Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"index-process-start","at":"2026-12-02T16:35:28.740Z","elapsedMs":34054.589089,"rssBytes":1103630336,"heapUsedBytes":116018294,"availableMemoryBytes":13845868544}
+2026-12-02T16:35:28.7422792Z 
+2026-12-02T16:42:37.5982645Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"index-process-complete","at":"2026-12-02T16:42:37.597Z","elapsedMs":462910.868231,"rssBytes":401170432,"heapUsedBytes":73001486,"availableMemoryBytes":15046180864,"operationElapsedMs":428856.123312,"outcome":"success","exitCode":0,"stdoutBytes":1385,"stderrBytes":1960,"stdoutTruncated":false,"stderrTruncated":false}
+2026-12-02T16:42:37.5984065Z 
+2026-12-02T16:43:17.1348069Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"indexing-complete","at":"2026-12-02T16:43:17.133Z","elapsedMs":502447.49036399997,"rssBytes":8287526912,"heapUsedBytes":3532710960,"availableMemoryBytes":6940262400,"state":"ok","exitCode":0,"documents":8743}
+2026-12-02T16:43:17.1350133Z 
+2026-12-02T16:43:17.1438858Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"store-audit-start","at":"2026-12-02T16:43:17.142Z","elapsedMs":502456.413868,"rssBytes":8287657984,"heapUsedBytes":3532710960,"availableMemoryBytes":6940299264}
+2026-12-02T16:43:17.1441153Z 
+2026-12-02T16:43:18.0518290Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"store-audit-complete","at":"2026-12-02T16:43:18.050Z","elapsedMs":503364.46046599996,"rssBytes":8296370176,"heapUsedBytes":3532710960,"availableMemoryBytes":7047442432}
+2026-12-02T16:43:18.0519671Z 
+2026-12-02T16:43:18.0520984Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"http-start","at":"2026-12-02T16:43:18.050Z","elapsedMs":503364.598123,"rssBytes":8296370176,"heapUsedBytes":3532710960,"availableMemoryBytes":7047442432}
+2026-12-02T16:43:18.0521907Z 
+2026-12-02T16:43:18.3208233Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"http-ready","at":"2026-12-02T16:43:18.317Z","elapsedMs":503631.364755,"rssBytes":8311074816,"heapUsedBytes":3976133950,"availableMemoryBytes":7009107968}
+2026-12-02T16:43:18.3210016Z 
+2026-12-02T16:43:18.3226282Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"snapshot-start","at":"2026-12-02T16:43:18.317Z","elapsedMs":503631.496912,"rssBytes":8311074816,"heapUsedBytes":3976133950,"availableMemoryBytes":7009107968}
+2026-12-02T16:43:18.3227926Z 
+2026-12-02T16:44:02.7806395Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"snapshot-complete","at":"2026-12-02T16:44:02.610Z","elapsedMs":547924.6180980001,"rssBytes":14566998016,"heapUsedBytes":8084715363,"availableMemoryBytes":1119973376,"manifestId":"01d4d952e3ec41f02d00e3882f9f4d61400f42cdbad284ba6219ab3268ffd45d"}
+2026-12-02T16:44:02.7839076Z 
+2026-12-02T16:44:02.7846612Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"corpus-audit-start","at":"2026-12-02T16:44:02.613Z","elapsedMs":547927.332518,"rssBytes":14567522304,"heapUsedBytes":8084715363,"availableMemoryBytes":1119973376}
+2026-12-02T16:44:02.7853865Z 
+2026-12-02T16:44:02.7904833Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"corpus-audit-complete","at":"2026-12-02T16:44:02.672Z","elapsedMs":547986.2878970001,"rssBytes":14568816640,"heapUsedBytes":8084715363,"availableMemoryBytes":1119797248,"qualification":"TECHNICAL_CORPUS_PREPARATION_ONLY","receiptState":"ready","preparationReceiptSha256":"730ce516f1e2ff42066943a680b0c638c98dd2479e084b72dc49e9984e5b1d1d","templateSha256":"7c0354ace54654a95e4a2335be99229143005c7fe18ac4148176852b2dff2dce","manifestId":"01d4d952e3ec41f02d00e3882f9f4d61400f42cdbad284ba6219ab3268ffd45d","codeRevision":"d11d9fda8bb032ad656fc4dadba6ef88b3d251f0","projectionReadable":false,"projectionEnumerated":false,"consistency":"mixed","objects":[{"caseId":"C01","path":"packages/server/src/handlers/atlas.ts","objectId":"packages/server/src/handlers/atlas.ts","present":true,"indexed":true,"factCount":null,"zeroFactState":"NOT_VERIFIABLE"},{"caseId":"C02","path":"modules/atlas/packages/adapter-io/src/surface/index.ts","objectId":"modules/atlas/packages/adapter-io/src/surface/index.ts","present":true,"indexed":true,"factCount":null,"zeroFactState":"NOT_VERIFIABLE"},{"caseId":"C03","path":"modules/atlas/packages/index/src/index.ts","objectId":"modules/atlas/packages/index/src/index.ts","present":true,"indexed":true,"factCount":null,"zeroFactState":"NOT_VERIFIABLE"},{"caseId":"C04","path":"packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx","objectId":"packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx","present":true,"indexed":true,"factCount":null,"zeroFactState":"NOT_VERIFIABLE"},{"caseId":"C05","path":"packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts","objectId":"packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts","present":true,"indexed":true,"factCount":null,"zeroFactState":"NOT_VERIFIABLE"},{"caseId":"C06","path":"packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx","objectId":"packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx","present":true,"indexed":true,"factCount":null,"zeroFactState":"NOT_VERIFIABLE"}]}
+2026-12-02T16:44:02.7936017Z 
+2026-12-02T16:44:02.7942492Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"cache-probe-start","at":"2026-12-02T16:44:02.789Z","elapsedMs":548103.2953870001,"rssBytes":14540906496,"heapUsedBytes":8099559974,"availableMemoryBytes":1128083456}
+2026-12-02T16:44:02.7949483Z 
+2026-12-02T16:44:37.5041307Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"cache-probe-complete","at":"2026-12-02T16:44:37.501Z","elapsedMs":582815.1844690001,"rssBytes":13516447744,"heapUsedBytes":9888966194,"availableMemoryBytes":2245910528,"state":"completed","qualification":"DIAGNOSTIC_ONLY_NOT_CERTIFIED"}
+2026-12-02T16:44:37.5055881Z 
+2026-12-02T16:44:37.5067266Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"ready","at":"2026-12-02T16:44:37.501Z","elapsedMs":582815.305104,"rssBytes":13516447744,"heapUsedBytes":9888966194,"availableMemoryBytes":2245910528,"manifestId":"01d4d952e3ec41f02d00e3882f9f4d61400f42cdbad284ba6219ab3268ffd45d"}
+2026-12-02T16:44:37.5076080Z 
+2026-12-02T16:44:37.8148277Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"cleanup-start","at":"2026-12-02T16:44:37.811Z","elapsedMs":583125.237805,"rssBytes":13519622144,"heapUsedBytes":9888966194,"availableMemoryBytes":2234540032}
+2026-12-02T16:44:37.8156942Z 
+2026-12-02T16:44:38.4933905Z [1A[2KATLAS_PERFORMANCE_NATIVE_PROGRESS {"schemaVersion":1,"phase":"cleanup-complete","at":"2026-12-02T16:44:38.491Z","elapsedMs":583805.378123,"rssBytes":13283299328,"heapUsedBytes":9888966194,"availableMemoryBytes":2296770560,"state":"completed"}
+2026-12-02T16:44:38.4942518Z 
+2026-12-02T16:44:39.9458471Z [1A[2KATLAS_PERFORMANCE_NATIVE_EXIT {"schemaVersion":1,"kind":"atlas-native-process-exit","revision":"d11d9fda8bb032ad656fc4dadba6ef88b3d251f0","repeatEachIndex":0,"at":"2026-12-02T16:44:39.942Z","elapsedMs":585464.213567,"deadlineMs":1500000,"deadlineSignal":"SIGKILL","code":0,"signal":null,"lastProgressLine":"ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-02T16:44:38.491Z\",\"elapsedMs\":583805.378123,\"rssBytes\":13283299328,\"heapUsedBytes\":9888966194,\"availableMemoryBytes\":2296770560,\"state\":\"completed\"}","stdioCutoff":false,"qualification":"NOT_CERTIFIED","limitation":"A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."}
+2026-12-02T16:44:39.9467739Z 
+2026-12-02T16:44:41.2173972Z [1A[2K  Slow test file: [chromium] › e2e/orchestra/atlas-cache-native.spec.ts (9.8m)
+2026-12-02T16:44:41.2194564Z   Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+2026-12-02T16:44:41.2206150Z   1 passed (10.5m)
+2026-12-02T16:44:41.7504139Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-02T16:44:41.7511782Z with:
+2026-12-02T16:44:41.7515632Z   name: playwright-ubuntu-24.04-1
+2026-12-02T16:44:41.7516101Z   if-no-files-found: error
+2026-12-02T16:44:41.7519830Z   retention-days: 7
+2026-12-02T16:44:41.7525651Z   path: test-ci-evidence
+packages/app-shell/e2e/test-results
+packages/app-shell/e2e/playwright-report
+
+2026-12-02T16:44:41.7531929Z   compression-level: 6
+2026-12-02T16:44:41.7537479Z   overwrite: false
+2026-12-02T16:44:41.7543858Z   include-hidden-files: false
+2026-12-02T16:44:41.7556054Z env:
+2026-12-02T16:44:41.7565799Z   ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: 1
+2026-12-02T16:44:41.7573241Z   ORCHESTRA_CHANNEL: prod
+2026-12-02T16:44:41.7584475Z   HUGR_OMNI_ADDON: /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/libhugr_omni_node.so
+2026-12-02T16:44:41.7603376Z   HUGR_OMNI_SUPERVISOR: /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/hugr-omni-supervisor
+2026-12-02T16:44:41.7613280Z   ORCHESTRA_OMNI_CONTROL_NONCE: 00430855542b7763a796ad880dc39b16
+2026-12-02T16:44:41.7620881Z ##[endgroup]
+2026-12-02T16:44:41.9940186Z (node:4748) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T16:44:41.9946315Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T16:44:42.0328034Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-02T16:44:42.0365212Z The least common ancestor is /home/runner/work/hugr-orchestra/hugr-orchestra. This will be the root directory of the artifact
+2026-12-02T16:44:42.0377777Z With the provided path, there will be 29 files uploaded
+2026-12-02T16:44:42.0389775Z Artifact name is valid!
+2026-12-02T16:44:42.0396641Z Root directory input is valid!
+2026-12-02T16:44:42.3585490Z Beginning upload of artifact content to blob storage
+2026-12-02T16:44:42.6155150Z (node:4748) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T16:44:43.2012954Z Uploaded bytes 8388608
+2026-12-02T16:44:43.3211957Z Uploaded bytes 12316726
+2026-12-02T16:44:43.3715755Z Finished uploading artifact content to blob storage!
+2026-12-02T16:44:43.3717134Z SHA256 digest of uploaded artifact zip is b07bc3d2b05849e7e00157254f6d528b846c6b2462e500356124a0274bd9e6c4
+2026-12-02T16:44:43.3718354Z Finalizing artifact upload
+2026-12-02T16:44:43.7519436Z Artifact playwright-ubuntu-24.04-1.zip successfully finalized. Artifact ID 15632186294
+2026-12-02T16:44:43.7521393Z Artifact playwright-ubuntu-24.04-1 has been successfully uploaded! Final size is 12316726 bytes. Artifact ID is 15632186294
+2026-12-02T16:44:43.7527501Z Artifact download URL: https://github.com/gustavomhss/hugr-orchestra/actions/runs/46926471479/artifacts/15632186294
+2026-12-02T16:44:43.8341765Z Post job cleanup.
+2026-12-02T16:44:43.9869711Z (node:4760) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T16:44:43.9871292Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T16:44:44.0284341Z Post job cleanup.
+2026-12-02T16:44:44.0303079Z ##[start-action display=Setup Bun;id=__d32599b5-3921-4253-ad99-7a26e2e52db2.__oven-sh_setup-bun]
+2026-12-02T16:44:44.0368548Z Post job cleanup.
+2026-12-02T16:44:44.2240644Z ##[end-action id=__d32599b5-3921-4253-ad99-7a26e2e52db2.__oven-sh_setup-bun;outcome=success;conclusion=success;duration_ms=193]
+2026-12-02T16:44:44.2244488Z ##[start-action display=Setup Node;id=__d32599b5-3921-4253-ad99-7a26e2e52db2.__actions_setup-node]
+2026-12-02T16:44:44.2314506Z Post job cleanup.
+2026-12-02T16:44:44.3937780Z (node:4776) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T16:44:44.3957686Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T16:44:44.4077601Z ##[end-action id=__d32599b5-3921-4253-ad99-7a26e2e52db2.__actions_setup-node;outcome=success;conclusion=success;duration_ms=182]
+2026-12-02T16:44:44.4832463Z Post job cleanup.
+2026-12-02T16:44:44.6181472Z (node:4784) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T16:44:44.6182519Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T16:44:44.6410748Z Post job cleanup.
+2026-12-02T16:44:44.7416102Z [command]/usr/bin/git version
+2026-12-02T16:44:44.7472392Z git version 2.56.1
+2026-12-02T16:44:44.7509962Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/10e1db6b-a8c1-4620-9907-1e6ab120723b/.gitconfig'
+2026-12-02T16:44:44.7521896Z Temporarily overriding HOME='/home/runner/work/_temp/10e1db6b-a8c1-4620-9907-1e6ab120723b' before making global git config changes
+2026-12-02T16:44:44.7523910Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T16:44:44.7528791Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-02T16:44:44.7584147Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T16:44:44.7631513Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T16:44:44.8129400Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T16:44:44.8164190Z http.https://github.com/.extraheader
+2026-12-02T16:44:44.8182022Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T16:44:44.8236109Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T16:44:44.8561197Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T16:44:44.8616742Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T16:44:44.9149070Z Cleaning up orphan processes
+2026-12-02T16:44:45.0090348Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830, actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
