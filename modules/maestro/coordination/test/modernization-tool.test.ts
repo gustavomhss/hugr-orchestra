@@ -36,7 +36,14 @@ const layer = (directory: string) => AppNodeBuilder.build(LayerNode.group([
 const run = <A, E>(body: (directory: string) => Effect.Effect<A, E, Layer.Success<ReturnType<typeof layer>> | Scope.Scope>) =>
   Effect.runPromise(Effect.scoped(Effect.gen(function* () {
     const directory = yield* worktree
-    return yield* body(directory).pipe(Effect.provide(layer(directory)))
+    return yield* Effect.gen(function* () {
+      const agents = yield* AgentV2.Service
+      yield* agents.transform((draft) => {
+        draft.update(AgentV2.defaultID, () => {})
+        draft.update(AgentV2.ID.make("general"), () => {})
+      })
+      return yield* body(directory)
+    }).pipe(Effect.provide(layer(directory)))
   })))
 const call = (sessionID: SessionSchema.ID, agent = AgentV2.defaultID) => Effect.gen(function* () {
   const registry = yield* ToolRegistry.Service

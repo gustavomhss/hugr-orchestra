@@ -1,7 +1,6 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
 import { LLMEvent } from "@orchestra/llm"
-import { Location } from "@orchestra/core/location"
 import { SessionV2 } from "@orchestra/core/session"
 import { SessionDiagnostics } from "@orchestra/core/session/diagnostics"
 import { Prompt } from "@orchestra/core/session/prompt"
@@ -18,10 +17,10 @@ const run = (cost?: number) => Effect.gen(function* () {
   const sessions = yield* SessionV2.Service
   yield* sessions.prompt({ sessionID, prompt: Prompt.make({ text: "Count a settled turn" }), resume: false })
   yield* sessions.resume(sessionID)
-  const location = yield* Location.Service
+  const session = yield* sessions.get(sessionID)
   return { assistant: (yield* sessions.messages({ sessionID })).find((message) => message.type === "assistant"),
     diagnostics: yield* SessionDiagnostics.collect({ sessionID,
-      scope: { projectID: location.project.id, directory: location.directory, workspaceID: location.workspaceID } }) }
+      scope: { projectID: session.projectID, ...session.location } }) }
 })
 
 describe("settled cost provenance", () => {

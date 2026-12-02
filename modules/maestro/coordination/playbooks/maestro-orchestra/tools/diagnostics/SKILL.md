@@ -2,6 +2,7 @@
 name: maestro-orchestra-tools-diagnostics
 description: Read native session diagnostics and explain token, cost, duration, failure and coverage facts. Optional OTLP tracing is an owner-configured export.
 internal: true
+covers: []
 when: The owner asks where session time or tokens went, which tools failed, or how to inspect or export execution measurements.
 not-when: You need an earlier message or exact tool output; use context recall.
 ---
