@@ -95,6 +95,12 @@ that workflow.
 Reviews of plans and returned work go to the code review seat, `lucy`. See [Code review](review.md) for its card,
 verdicts and tiers.
 
+You can ask Maestro to draft a reusable workflow or an event hook. The planning seat, `archie`, saves an unpublished
+proposal in the current project and returns its ID. Review a workflow in Workflows or a hook in Hooks; you publish
+and install through the existing controls. Hook drafts can express a narrow trigger, conditions and actions such as
+a reminder or approval request. Drafting does not run a check or activate a rule. See [Hooks](hooks.md) for examples
+and the draft, publish and install lifecycle.
+
 You can also ask Maestro for an independent audit, diligence or artifact report over committed files. The report
 identifies its captured source and original time limit, lists supported findings and unexamined work, and carries
 no approval verdict. In the campaign build, Maestro can read a newly completed report's retained evidence from the
@@ -102,6 +108,19 @@ same parent Session with `maestro_read_review_evidence`. Exact retries verify th
 report. Missing or corrupt evidence is reported without rerunning the review; older reports explicitly distinguish
 unavailable evidence. The [engagement guide](review.md#independent-engagement-reports) explains scope, limits and
 the remaining unsupported work. This does not update an already installed app.
+
+## Evidence and skill measurements
+
+For a migration, ask Maestro to load its modernization playbook. It can assess a pinned evidence packet, connecting
+source rules to assertions, test results and output comparisons while keeping execution provenance explicit. A
+consistent packet does not by itself prove behavioral equivalence. See [Modernization](modernization.md).
+
+For a skill change, Maestro can compare fresh native child Sessions with deterministic response assertions, positive
+and negative trigger cases, and recorded cost/token/duration measurements. Training and holdout cases stay separate;
+missing or inconsistent evidence remains visible. See [Skill evaluation](skill-evaluation.md).
+
+Session diagnostics report bounded operational accounting without echoing transcript content. The existing OTLP
+exporter can optionally send traces to a compatible endpoint; see [Observability](observability.md).
 
 ## Asking Maestro about Orchestra
 

@@ -25,6 +25,7 @@ const SECRET = /token|key|secret|passw|auth|credential/i
 
 /** Where the page's MCP writes land by default (`McpProjectConfig.files`); env, headers and OAuth go there too. */
 export const MCP_CONFIG_FILE = "orchestra.json"
+export const MICROSOFT_LEARN_PRESET = { name: "microsoft-learn", endpoint: "https://learn.microsoft.com/api/mcp" } as const
 
 // Mock badges: Connected (good), Error (bad), Disabled (neutral). The remaining live states keep
 // their own labels so a server that needs attention never reads as healthy.

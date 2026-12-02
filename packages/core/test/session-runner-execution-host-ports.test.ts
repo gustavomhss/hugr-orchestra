@@ -586,7 +586,7 @@ describe("SessionRunner execution host ports", () => {
 
       const assistant = (yield* sessions.messages({ sessionID })).find((message) => message.type === "assistant")
       // (1000 * 3 + 500 * 15 + 2000 * 0.3) / 1e6
-      expect(assistant).toMatchObject({ type: "assistant", cost: expect.closeTo(0.0111, 8) })
+      expect(assistant).toMatchObject({ type: "assistant", cost: expect.closeTo(0.0111, 8), costSource: "catalog", usageKnown: true })
     }),
   )
 })

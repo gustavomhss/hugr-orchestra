@@ -8,6 +8,7 @@ import { createMcpEditState, type McpEditSnapshot } from "./mcp-edit-state"
 import {
   type McpCard,
   MCP_CONFIG_FILE,
+  MICROSOFT_LEARN_PRESET,
   mcpConfig,
   mcpDraft,
   mcpNameValid,
@@ -246,6 +247,14 @@ function McpEditor(props: McpEditProps) {
       onSubmit={(close) => void submit(close)}
       onClose={() => props.onClose()}
     >
+      <Show when={!card && !props.names.includes(MICROSOFT_LEARN_PRESET.name) &&
+        !draft.name && !draft.endpoint && !draft.environment && !draft.headers}>
+        <button type="button" class="mx-btn" disabled={draft.busy}
+          onClick={() => setDraft({ name: MICROSOFT_LEARN_PRESET.name, endpoint: MICROSOFT_LEARN_PRESET.endpoint, error: "" })}>
+          {language.t("orchestra.mcp.presetMicrosoftLearn")}
+        </button>
+        <p class="mx-note orchestra-mcp-dialog-note">{language.t("orchestra.mcp.presetMicrosoftLearnHint")}</p>
+      </Show>
       <label class="mx-field">
         <span>{language.t("orchestra.mcp.name")}</span>
         <input

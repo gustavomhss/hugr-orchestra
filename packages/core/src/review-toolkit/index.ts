@@ -1,4 +1,5 @@
 export { ReviewAnalyze } from "./analyze"
+export { ReviewBoundedFile } from "./bounded-file"
 export { ReviewActionlintAnalyze } from "./actionlint-analyze"
 export { ReviewOxlintAnalyze } from "./oxlint-analyze"
 export { ReviewOxlintInput } from "./packs/oxlint-input"

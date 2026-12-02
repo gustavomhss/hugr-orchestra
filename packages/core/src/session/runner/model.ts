@@ -35,7 +35,7 @@ export const pricing = (model: Model): ReadonlyArray<ModelV2.Cost> => prices.get
  * USD for one settled step under a price list (rates per million tokens). The tier whose context size the prompt
  * exceeds, the largest such, replaces the base rate; reasoning tokens bill at the output rate, as the earlier runtime billed them.
  */
-export const cost = (
+export const estimate = (
   list: ReadonlyArray<ModelV2.Cost>,
   tokens: {
     readonly input: number
@@ -44,20 +44,27 @@ export const cost = (
     readonly cache: { readonly read: number; readonly write: number }
   },
 ) => {
+  if (![tokens.input, tokens.output, tokens.reasoning, tokens.cache.read, tokens.cache.write]
+    .every((value) => Number.isSafeInteger(value) && value >= 0)) return undefined
   const prompt = tokens.input + tokens.cache.read + tokens.cache.write
+  if (!Number.isSafeInteger(prompt)) return undefined
   const tier = list
     .filter((item) => item.tier !== undefined && prompt > item.tier.size)
     .toSorted((a, b) => (b.tier?.size ?? 0) - (a.tier?.size ?? 0))[0]
   const rate = tier ?? list.find((item) => item.tier === undefined)
-  if (!rate) return 0
+  if (!rate || ![rate.input, rate.output, rate.cache.read, rate.cache.write]
+    .every((value) => Number.isFinite(value) && value >= 0)) return undefined
   const total =
     (tokens.input * rate.input +
       (tokens.output + tokens.reasoning) * rate.output +
       tokens.cache.read * rate.cache.read +
       tokens.cache.write * rate.cache.write) /
     1_000_000
-  return Number.isFinite(total) ? Math.max(0, total) : 0
+  return Number.isFinite(total) ? total : undefined
 }
+
+/** Numeric compatibility view. New accounting uses estimate so an unavailable rate is not a measured zero. */
+export const cost = (list: ReadonlyArray<ModelV2.Cost>, tokens: Parameters<typeof estimate>[1]) => estimate(list, tokens) ?? 0
 
 /** Captures catalog identity before transport/deployment lowering, including for embedded resolvers. */
 export const withReference = (model: Model, ref: ModelV2.Ref): Model => {

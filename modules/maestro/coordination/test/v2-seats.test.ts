@@ -49,8 +49,10 @@ test("each seat keeps exactly its own Maestro and Atlas Memory tools", () => {
   expect(effect("archie", "maestro_arsenal_catalog")).toBe("allow")
   expect(effect("archie", "maestro_arsenal_execute", "not-an-authoring-operation")).toBe("deny")
   expect(effect("backend", "maestro_arsenal_catalog")).toBe("deny")
-  expect(effect("archie", "archie_draft_workflow")).toBe("allow")
-  for (const id of ["maestro", "lucy", "backend"]) expect(effect(id, "archie_draft_workflow")).toBe("deny")
+  for (const tool of ["archie_draft_workflow", "archie_draft_hook"]) {
+    expect(effect("archie", tool)).toBe("allow")
+    for (const id of ["maestro", "lucy", "backend"]) expect(effect(id, tool)).toBe("deny")
+  }
   for (const id of ["backend", "jimmy", "archie"]) expect(effect(id, "atlas_memory_emit")).toBe("allow")
   for (const id of ["patty", "lucy", "rosie"]) expect(effect(id, "atlas_memory_recall")).toBe("deny")
   expect(effect("backend", "skill", "maestro-run-governed")).toBe("deny")
@@ -94,11 +96,13 @@ test("a seat loads any node below its own roots and no other seat's nodes", () =
 test("a seat's entry skills stay with that seat", () => {
   expect(effect("backend", "skill", "backend-api")).toBe("allow")
   expect(effect("archie", "skill", "archie-plan")).toBe("allow")
+  expect(effect("archie", "skill", "archie-hook")).toBe("allow")
   expect(effect("archie", "skill", "backend-api")).toBe("deny")
   expect(effect("backend", "skill", "archie-plan")).toBe("deny")
   for (const id of ["maestro", "general", "custom"]) {
     expect(effect(id, "skill", "backend-api")).toBe("deny")
     expect(effect(id, "skill", "archie-plan")).toBe("deny")
+    expect(effect(id, "skill", "archie-hook")).toBe("deny")
   }
 })
 

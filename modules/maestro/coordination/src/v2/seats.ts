@@ -199,6 +199,8 @@ export const owners: readonly { readonly tools: readonly string[]; readonly agen
       "maestro_record_plan_revision",
       "maestro_catalog_context",
       "maestro_workflows",
+      "maestro_assess_modernization",
+      "maestro_evaluate_skills",
       "maestro_record_context",
       "maestro_request_review",
       "maestro_read_review_evidence",
@@ -213,7 +215,7 @@ export const owners: readonly { readonly tools: readonly string[]; readonly agen
     tools: ["maestro_arsenal_catalog", "maestro_arsenal_describe", "maestro_arsenal_execute"],
     agents: [AgentV2.defaultID, "archie"],
   },
-  { tools: ["archie_draft_workflow"], agents: ["archie"] },
+  { tools: ["archie_draft_workflow", "archie_draft_hook"], agents: ["archie"] },
   { tools: ["maestro_record_review"], agents: ["lucy"] },
   {
     tools: Object.values(MaestroResearchTools.names).filter((tool) => !ReviewSeatTools.CODE.some((code) => code === tool)),
