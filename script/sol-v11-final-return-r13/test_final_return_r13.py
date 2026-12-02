@@ -271,7 +271,7 @@ class ReturnR13Tests(unittest.TestCase):
             with self.subTest(name=name):
                 value = copy.deepcopy(original); value[name]["id"] = "synthetic-divergent-native-record"
                 self.f.add("held-r13", value)
-                with self.assertRaisesRegex(self.V.InvalidReturn, "H3 native fact changed: " + name):
+                with self.assertRaisesRegex(self.V.InvalidReturn, "H3 native fact changed before completion: " + name):
                     self.handoff()
         self.f.add("held-r13", original)
 

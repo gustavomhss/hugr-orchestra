@@ -32,7 +32,7 @@ jobs:
           out = Path("r13-final-return-evidence")
           raw = (root / "source-manifest.json").read_bytes()
           manifest_sha = hashlib.sha256(raw).hexdigest()
-          assert manifest_sha == "4db20d52490285a12e565dab35c8b8369d5d347feacc1f90a66ea6569cf7eb1f"
+          assert manifest_sha == "448fb0b3860a8b7884554e1e9d1f6a696bdb1f9cdcac7327a1bdfa88cf9b50e6"
           manifest = json.loads(raw)
           assert manifest["schema"] == "sol-v11-final-return-r13-source-package"
           assert manifest["entrypoint"] == "validate_final_return_r13.py"

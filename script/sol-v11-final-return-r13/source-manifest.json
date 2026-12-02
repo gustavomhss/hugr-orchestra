@@ -85,8 +85,8 @@
     },
     {
       "path": "test_final_return_r13.py",
-      "bytes": 24008,
-      "sha256": "4eccbd0f28fe966e734eb5114a66a92bbf653c1bc044a8fa453a79bce414c677"
+      "bytes": 24026,
+      "sha256": "9493b7c9a67827943b0526bc486bb2209400a0391205de890d7f44839649edf8"
     },
     {
       "path": "validate_final_return_r13.py",
@@ -111,5 +111,27 @@
   "nativeOperationsPerformed": false,
   "nativeVerdictCreated": false,
   "independentAuditCreated": false,
-  "zipCreated": false
+  "zipCreated": false,
+  "revision": 2,
+  "previousQualification": {
+    "sourceManifestSHA256": "4db20d52490285a12e565dab35c8b8369d5d347feacc1f90a66ea6569cf7eb1f",
+    "sourceCommit": "64de946106ddb94a2a1adebb3190329608b37ad6",
+    "runID": 46954409928,
+    "jobID": 143724510205,
+    "attempt": 1,
+    "conclusion": "failure",
+    "testsRun": 34,
+    "failedMethods": 1,
+    "failedSubtests": 2,
+    "otherMethodsPassed": 33,
+    "unittestSummary": "Ran 34 tests; FAILED (failures=2)",
+    "reason": "The test expected an abbreviated refusal message; both native-record mismatch guards correctly refused.",
+    "artifact": {
+      "id": 15645373753,
+      "bytes": 7586,
+      "sha256": "3925eb84dc61b45ed9153acf35d00da4138b5b7bcd0c8437cee5e2bf2fa8e27e"
+    },
+    "preserved": true
+  },
+  "change": "Only the test expectation now matches the full existing H3 refusal message; operational source bytes are unchanged."
 }
