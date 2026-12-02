@@ -37,7 +37,7 @@ export interface AtlasNativeReady {
 
 // A Bun child hosts the actual Core and Server packages. No Core runtime enters Playwright's Node transform.
 // Only the previously absent index output belongs to this fixture; the existing native store is never installed.
-async function serveAtlas(directory: string, receiptPath: string, diagnostics = false) {
+async function serveAtlas(directory: string, receiptPath: string, diagnostics = false, cacheProbe = false) {
   const started = performance.now()
   const progress = (phase: string, detail: Record<string, unknown> = {}) => {
     const memory = process.memoryUsage()
@@ -411,6 +411,15 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
         zeroFactState: entry.zeroFactState,
       })),
     })
+    if (cacheProbe) {
+      // This opt-in diagnostic runs after the unchanged real native setup and before announcing readiness.
+      // Its private factory and canonical reference are not installed in the product HTTP handler.
+      const { runAtlasCacheNativeProbe } = await import("./atlas-cache-native.probe")
+      progress("cache-probe-start")
+      receipt.cacheProbe = await runAtlasCacheNativeProbe(directory, dirname(receiptPath), ready, abort.signal)
+      save()
+      progress("cache-probe-complete", { state: "completed", qualification: "DIAGNOSTIC_ONLY_NOT_CERTIFIED" })
+    }
     progress("ready", { manifestId: ready.manifestId })
     process.stdout.write(`ATLAS_PERFORMANCE_NATIVE_READY ${JSON.stringify(ready)}\n`)
     await shutdown.promise
@@ -500,9 +509,9 @@ function storeBytes(directory: string, excludeOutput = false): { path: string; k
 if (import.meta.main) {
   const [directory, receiptPath, mode] = process.argv.slice(2)
   assert.ok(directory && receiptPath, "Expected checkout and native receipt paths")
-  assert.ok(mode === undefined || mode === "--diagnostics", "Unsupported native fixture argument")
+  assert.ok(mode === undefined || mode === "--diagnostics" || mode === "--cache-probe", "Unsupported native fixture argument")
   try {
-    await serveAtlas(directory, receiptPath, mode === "--diagnostics")
+    await serveAtlas(directory, receiptPath, mode === "--diagnostics", mode === "--cache-probe")
   } catch (error) {
     if (!existsSync(receiptPath))
       writeFileSync(
