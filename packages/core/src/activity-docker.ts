@@ -114,7 +114,7 @@ export function make(): Monitor {
                     current = {
                       ...current,
                       ...update(Date.now()),
-                      inventory: { ...current.inventory, sizeState: "unavailable" },
+                      inventory: { ...current.inventory, sizeState: "unavailable" as const },
                     }
                   }
                   flight = undefined
