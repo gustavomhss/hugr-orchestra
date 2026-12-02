@@ -392,14 +392,15 @@ test("the skill tree tab lists a seat's roots and opens a root to the nodes belo
   await openAgent(page, "research")
   await tab(page, "Capabilities").click()
   await tab(page, "Skill tree").click()
-  const tree = screen(page).locator(".agent-tree")
-  await expect(tree.locator(":scope > li")).toHaveCount(1)
+  const tree = screen(page).locator(".agent-skill-browser")
+  await expect(tree.locator('.agent-skill-entry[data-top-level="true"]')).toHaveCount(1)
   const leaf = tree.getByText("research-survey-licenses", { exact: true })
   await expect(leaf).toBeHidden()
   await tree.getByText("research-survey", { exact: true }).click()
   await expect(leaf).toBeVisible()
   await expect(tree).toContainText("Check license terms")
-  await expect(tree).toContainText("Opens when: the dependency ships under a license")
+  await leaf.click()
+  await expect(tree.locator(".agent-skill-condition")).toHaveText("Opens when: the dependency ships under a license")
 })
 
 test("Discard and confirmed Back drop the draft; remove keeps the definition and disables it", async ({ page }) => {

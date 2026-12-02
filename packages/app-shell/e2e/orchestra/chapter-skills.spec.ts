@@ -46,8 +46,16 @@ test(`catalog, filter, exact reader, safe text and keyboard in both directions`,
   const first = cards.first().getByRole("button", { name: "Read & edit" })
   await first.focus()
   await page.keyboard.press("Enter")
-  await expect(dialog.locator("h2")).toHaveText(`Edit ${catalog[0].name}`)
+  await expect(dialog.locator("h2")).toHaveText(`Read ${catalog[0].name}`)
   await expect(dialog.locator(".mx-dialog-head p")).toHaveText(`Stored at ${catalog[0].location}`)
+  await expect(instructions).toHaveValue(catalog[0].content)
+  await expect(instructions).not.toBeEditable()
+  await expect(dialog.getByRole("button", { name: "Source", exact: true })).toHaveAttribute("aria-pressed", "true")
+  await expect(dialog.getByRole("button", { name: "Preview", exact: true })).toBeDisabled()
+  await expect(dialog.locator("form, script, img, b")).toHaveCount(0)
+  expect(await page.evaluate(() => "__skillInjected" in window)).toBe(false)
+  await dialog.getByRole("button", { name: "Edit", exact: true }).click()
+  await expect(dialog.locator("h2")).toHaveText(`Edit ${catalog[0].name}`)
   await expect(instructions).toHaveValue(catalog[0].content)
   await expect(dialog.getByRole("textbox", { name: "Name" })).toHaveValue(catalog[0].name)
   await expect(dialog.getByRole("textbox", { name: "Description" })).toHaveValue(catalog[0].description)
@@ -61,6 +69,9 @@ test(`catalog, filter, exact reader, safe text and keyboard in both directions`,
   await read.focus()
   await page.keyboard.press("Enter")
   await expect(dialog.locator("h2")).toHaveText(`Read ${catalog[1].name}`)
+  await expect(dialog.getByRole("heading", { name: "Notes", exact: true })).toBeVisible()
+  await expect(dialog.getByRole("button", { name: "Edit", exact: true })).toHaveCount(0)
+  await dialog.getByRole("button", { name: "Source", exact: true }).click()
   await expect(instructions).toHaveValue(catalog[1].content)
   await expect(instructions).not.toBeEditable()
   await expect(dialog.locator(".mx-dialog-head p")).toHaveText(
@@ -74,20 +85,21 @@ test(`catalog, filter, exact reader, safe text and keyboard in both directions`,
   // Closing a dialog queues its close event; opening the next dialog before that event runs must not let it
   // close the new one (keyboard users hit this when they press Escape and then Enter quickly).
   await cards.first().getByRole("button", { name: "Read & edit" }).click()
-  await expect(dialog.locator("h2")).toHaveText(`Edit ${catalog[0].name}`)
+  await expect(dialog.locator("h2")).toHaveText(`Read ${catalog[0].name}`)
   await page.evaluate(async () => {
     const previous = document.querySelector("dialog")
     const next = Array.from(document.querySelectorAll<HTMLButtonElement>(".skills-card .mx-btn")).find(
-      (button) => button.textContent === "Read",
+      (button) => button.textContent?.trim() === "Read",
     )
     if (!previous?.open || !next) throw new Error("expected an open dialog and a Read button")
     const closed = new Promise((resolve) => previous.addEventListener("close", resolve, { once: true }))
     previous.close()
     next.click()
-    await Promise.race([closed, new Promise((resolve) => setTimeout(resolve, 1000))])
+    await closed
   })
   await expect(dialog).toHaveCount(1)
   await expect(dialog.locator("h2")).toHaveText(`Read ${catalog[1].name}`)
+  await dialog.getByRole("button", { name: "Source", exact: true }).click()
   await expect(instructions).toHaveValue(catalog[1].content)
   await dialog.getByRole("button", { name: "Cancel" }).click()
   await expect(dialog).toHaveCount(0)
@@ -139,9 +151,12 @@ test(`create, edit, remove, read-only skills and reload notice`, async ({ page }
   await cards.last().getByRole("button", { name: "Read", exact: true }).click()
   await expect(dialog.locator("h2")).toHaveText(`Read ${builtin.name}`)
   await expect(dialog.locator(".mx-dialog-head p")).toHaveText("Built into the server. Read-only.")
+  await dialog.getByRole("button", { name: "Source", exact: true }).click()
   await expect(dialog.getByRole("textbox", { name: "Instructions" })).toHaveValue(builtin.content)
   await expect(dialog.getByRole("textbox", { name: "Instructions" })).not.toBeEditable()
-  await expect(dialog.getByRole("textbox", { name: "Name" })).not.toBeEditable()
+  await expect(dialog.getByRole("textbox", { name: "Name" })).toHaveCount(0)
+  await expect(dialog.getByRole("button", { name: "Edit", exact: true })).toHaveCount(0)
+  await expect(dialog.locator("form")).toHaveCount(0)
   await expect(dialog.getByRole("button", { name: "Save" })).toHaveCount(0)
   await expect(dialog.getByRole("button", { name: "Remove skill" })).toHaveCount(0)
   await dialog.getByRole("button", { name: "Close dialog" }).click()
@@ -152,7 +167,12 @@ test(`create, edit, remove, read-only skills and reload notice`, async ({ page }
   await expect(dialog.locator(".mx-dialog-head p")).toHaveText(
     `Stored at ${governed.location}. Governed by Atlas, so it is read-only.`,
   )
-  await expect(dialog.getByRole("textbox", { name: "Description" })).not.toBeEditable()
+  await expect(dialog.getByRole("textbox", { name: "Description" })).toHaveCount(0)
+  await expect(dialog.getByRole("button", { name: "Edit", exact: true })).toHaveCount(0)
+  await dialog.getByRole("button", { name: "Source", exact: true }).click()
+  await expect(dialog.getByRole("textbox", { name: "Instructions" })).toHaveValue(governed.content)
+  await expect(dialog.getByRole("textbox", { name: "Instructions" })).not.toBeEditable()
+  await expect(dialog.locator("form")).toHaveCount(0)
   await expect(dialog.getByRole("button", { name: "Save" })).toHaveCount(0)
   await expect(dialog.getByRole("button", { name: "Remove skill" })).toHaveCount(0)
   await page.keyboard.press("Escape")
@@ -197,6 +217,7 @@ test(`create, edit, remove, read-only skills and reload notice`, async ({ page }
   await expect(cards.nth(2).locator(".mx-meta .mx-badge")).toHaveText(["Project"])
 
   await cards.first().getByRole("button", { name: "Read & edit" }).click()
+  await dialog.getByRole("button", { name: "Edit", exact: true }).click()
   await dialog.getByRole("textbox", { name: "Name" }).fill("boundary-check")
   await dialog.getByRole("textbox", { name: "Description" }).fill("Inspect every public interface")
   await dialog.getByRole("button", { name: "Save" }).click()
@@ -217,6 +238,7 @@ test(`create, edit, remove, read-only skills and reload notice`, async ({ page }
   expectDirectory(writes[2].url)
 
   await cards.nth(2).getByRole("button", { name: "Read & edit" }).click()
+  await dialog.getByRole("button", { name: "Edit", exact: true }).click()
   await dialog.getByRole("button", { name: "Remove skill" }).click()
   await expect(dialog.locator("h2")).toHaveText("Remove this skill?")
   await expect(dialog.locator(".mx-dialog-head p")).toHaveText(`Deletes ${created}.`)
@@ -368,6 +390,7 @@ for (const method of ["PUT", "DELETE"] as const) {
     await openSkills(page)
     await page.getByRole("button", { name: "Read & edit", exact: true }).click()
     const dialog = page.getByRole("dialog")
+    await dialog.getByRole("button", { name: "Edit", exact: true }).click()
     if (method === "PUT") {
       await dialog.getByLabel("Name", { exact: true }).fill("Saved A")
       await dialog.getByRole("button", { name: "Save", exact: true }).click()
@@ -397,6 +420,7 @@ test(`a drag-select released on the backdrop keeps the skill dialog and its draf
   await openSkills(page)
   await page.getByRole("button", { name: "Read & edit", exact: true }).click()
   const dialog = page.getByRole("dialog")
+  await dialog.getByRole("button", { name: "Edit", exact: true }).click()
   const instructions = dialog.getByLabel("Instructions", { exact: true })
   await instructions.fill("Draft that must survive the drag")
   const box = await instructions.boundingBox()
@@ -429,6 +453,7 @@ test(`audit: submitting skill draft freezes, failure retains it for retry`, asyn
   await openSkills(page)
   await page.getByRole("button", { name: "Read & edit", exact: true }).click()
   const dialog = page.getByRole("dialog")
+  await dialog.getByRole("button", { name: "Edit", exact: true }).click()
   await dialog.getByLabel("Instructions", { exact: true }).fill("Retry this exact draft")
   await dialog.getByRole("button", { name: "Save", exact: true }).click()
   await started.promise

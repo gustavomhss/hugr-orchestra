@@ -78,12 +78,21 @@ untouched.
 
 - **Tools**: the project's advertised tool catalog for this agent. Session permissions, workflow scope and execution
   engine can further restrict which tools a particular turn receives. An empty catalog is not a connection diagnosis.
+  Search names or the complete description, then open a tool to read its full instructions. The count follows the
+  current search. Tool identifiers are preserved; the catalog does not infer a vendor from opaque names.
 - **Toolkit**: pinned command-line engines supplied by the agent's toolkit, with each engine's role, input, version and
-  local installation state. An available manifest entry is not the same as an installed engine.
-- **Skill tree**: packaged roots that expand into their child nodes, followed by available catalog skills. **Opens
-  when** explains a child node's loading condition. The tab's count is its top-level rows, not every nested node.
+  local installation state. An available manifest entry is not the same as an installed engine. Filter by the
+  engine’s stated role, and inspect its license and upstream reference on each engine card.
+- **Skill tree**: packaged roots and catalog entries are presented in separate groups. Expand a branch to follow
+  its real parent/child relationships, or search names, descriptions and loading conditions. Matches retain their
+  ancestors so a result stays in context; clearing search restores the normal expansion choices. Open an entry to
+  read its complete description and, when supplied, its source path. **Opens when** explains a child node’s loading
+  condition. The tab’s count is its top-level entries, not every nested node.
   If the project catalog fails, packaged skills remain visible alongside the error and **Retry** action.
 - **Memory**: the agent's records in the project's Atlas, newest first, with a link to Atlas. The snapshot is requested
   only when this view is opened. Loading, unavailable sources and empty memory remain distinct.
+
+Switching between capability tabs keeps the searches and disclosures already opened within that view. Unvisited
+panels are not mounted, and Memory still requests its snapshot only when selected.
 
 See [Agent avatars](agent-avatars.md) for pictures and [The agents](agents.md) for native roles.
