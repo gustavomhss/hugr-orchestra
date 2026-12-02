@@ -201,7 +201,11 @@ def run_oracle(context, error_file, record_file, expected_error_sha, output, *, 
     need(bun and bwrap, "Verified provisioned Bun and bubblewrap are required")
     bun, bwrap = str(Path(bun).resolve(strict=True)), str(Path(bwrap).resolve(strict=True))
     argv = [bwrap, "--unshare-all", "--unshare-user", "--disable-userns", "--die-with-parent",
-            "--new-session", "--cap-drop", "ALL", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
+            "--new-session", "--cap-drop", "ALL", "--ro-bind", "/", "/",
+            "--ro-bind", str(oracle), str(oracle),
+            "--ro-bind", str(copies / "error.ts"), str(copies / "error.ts"),
+            "--ro-bind", str(copies / "record.ts"), str(copies / "record.ts"),
+            "--dev", "/dev", "--proc", "/proc",
             "--perms", "1777", "--tmpfs", "/dev/shm", "--clearenv", "--setenv", "PATH", "/usr/bin:/bin",
             "--setenv", "TMPDIR", "/dev/shm", "--setenv", "BUN_RUNTIME_TRANSPILER_CACHE_PATH", "0",
             "--chdir", "/dev/shm", "--", bun, "--no-env-file", str(oracle),

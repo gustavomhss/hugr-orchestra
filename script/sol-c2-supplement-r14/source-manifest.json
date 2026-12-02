@@ -23,13 +23,13 @@
   "files": [
     {
       "path": "before-c-publication-contract.json",
-      "bytes": 5092,
-      "sha256": "8e7488b798ece60e681bd4a1fe8f270cefa42fa5801ef7182b5fb9bc2ef426db"
+      "bytes": 5134,
+      "sha256": "a4be5ff44e9638974c453374271691b2c8faf869ec4c76d5ddc65c3fb7b52227"
     },
     {
       "path": "c2_supplement_r14.py",
-      "bytes": 21929,
-      "sha256": "c06362b3d7325055e5a9420b7a249acf30cf043f787b2552ad7a1f5e8b5031c2"
+      "bytes": 22148,
+      "sha256": "33df33457cf226747a439923c6ae0670b0e02a8fc6d8cd6b048fbd066c1e95c7"
     },
     {
       "path": "candidate_gate_r14.py",
@@ -68,8 +68,8 @@
     },
     {
       "path": "oracle.ts",
-      "bytes": 4110,
-      "sha256": "318ce6ac7ed8fbfbed459d6876638a4d09c8e3b281ebadc780a1b902d805f0da"
+      "bytes": 5345,
+      "sha256": "068eb5f9da57f8714aaf7416f79a82ad29b961cc0d7aeb7529319a122417a21e"
     },
     {
       "path": "qualification_r14.py",
@@ -78,8 +78,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9790,
-      "sha256": "dae454ae3b9ba62d51e87b34832d29da1307ace8e78efa64807a4f19d45f3005"
+      "bytes": 10975,
+      "sha256": "d6d790ffe411ee08d2bccf988637cd669359282c8f598886864b9e0b60217365"
     },
     {
       "path": "retained/execution-intent.txt",
@@ -103,13 +103,14 @@
     },
     {
       "path": "source-provenance.json",
-      "bytes": 3823,
-      "sha256": "b18b53d61b386eda41454617f6f23fc2f8935933c31900432b7cbfe0962d7c44"
+      "bytes": 5084,
+      "sha256": "3769a04f8dc1c91a2f55eefe26395a9826fbfdfda34cb68cd695716e56238405"
     },
     {
       "path": "test_c2_supplement_r14.py",
       "bytes": 19019,
       "sha256": "e2ccc96b7db39ddcff6d3e340319b15447a3759f725c37ba87d19e8f2298aeb3"
     }
-  ]
+  ],
+  "sourcePreparationRevision": "r2"
 }

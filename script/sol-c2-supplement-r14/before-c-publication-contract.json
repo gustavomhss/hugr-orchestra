@@ -74,7 +74,7 @@
     "armLabelUnchanged": true,
     "permissionsUnchanged": true
   },
-  "integrationStatusAtSourceFreeze": "This package supplies a tested required predicate. The old Tail publisher is unchanged and does not call it automatically. The new reviewed and qualified operator integration must call this predicate at the publication boundary; until integrated, C remains blocked under the new constraint.",
+  "integrationStatusAtSourceFreeze": "This package supplies a required predicate subject to actual successful Linux qualification. The old Tail publisher is unchanged and does not call it automatically. The new reviewed and qualified operator integration must call this predicate at the publication boundary; until integrated, C remains blocked under the new constraint.",
   "claims": {
     "historicalBNRerun": false,
     "currentCandidatePASSClaimed": false,

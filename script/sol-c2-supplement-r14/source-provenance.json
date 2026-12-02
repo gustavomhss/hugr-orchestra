@@ -81,5 +81,32 @@
     "downloadURL": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-baseline.zip",
     "primaryPattern": ".github/actions/setup-bun/action.yml at 3c199f8ba92a808da542b387ef869dacf73cf9a2"
   },
-  "independentPrimaryAcquisitionReadbackSHA256": "a237b681a6c233c87bf21aa24817a44e6e95ab535f5369d89d2c7370b822eb88"
+  "independentPrimaryAcquisitionReadbackSHA256": "a237b681a6c233c87bf21aa24817a44e6e95ab535f5369d89d2c7370b822eb88",
+  "readonlyCheckRevisionR2": {
+    "sourceRevision": "r2",
+    "preservedFailedSourceManifestSHA256": "3ecd860446de2d6d5d924573e751855bc5c18e961be9dec82aa0d95a5188486b",
+    "failedSourceCommit": "8f5f263277bb1ce0556aee5e6c995f2d00cce530",
+    "failedRun": 46978277148,
+    "failedJob": 143811847514,
+    "failedAttempt": 1,
+    "failedArtifact": {
+      "id": 15656594721,
+      "bytes": 19065,
+      "sha256": "83582cb5a2cd8e5612f161e2fec4e383752a8555f689e9a7e82398cc5ea32278"
+    },
+    "failureAcquisitionSHA256": "002b6512817aa6a606517f5c8e1d7da14953155aaa7f6834f27d9a4d0ec69a7b",
+    "observedFailure": "All three executable fixtures stopped at the EROFS-only readonly assertion; exact errno was not recorded.",
+    "change": "Explicit readonly bind mount for each oracle/input file, exact kernel mountinfo ro proof, then denied open EROFS or EACCES with actual errno recorded.",
+    "unchanged": [
+      "original and copied file modes0400",
+      "root readonly",
+      "cap-drop ALL",
+      "network and user namespace isolation",
+      "source/input metadata preservation",
+      "all semantic cases",
+      "original intent/frozen N/diagnostic/product paths"
+    ],
+    "testsExecutedByPreparation": false,
+    "nativeOperationPerformed": false
+  }
 }

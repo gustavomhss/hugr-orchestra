@@ -1,5 +1,5 @@
 /** Supplemental C2 oracle. This file never grants native authority. */
-import { closeSync, constants, openSync, readFileSync } from "node:fs"
+import { closeSync, constants, openSync, readFileSync, realpathSync } from "node:fs"
 import { createHash } from "node:crypto"
 import { dirname, isAbsolute, join } from "node:path"
 import { pathToFileURL } from "node:url"
@@ -12,17 +12,40 @@ if (!errorPath || !recordPath || !isAbsolute(errorPath) || recordPath !== join(d
   throw new Error("An absolute error.ts and its actual adjacent record.ts are required")
 }
 if (!errorPath.endsWith("/error.ts")) throw new Error("The supplied module must be error.ts")
-const readonlyPaths = [import.meta.path, errorPath, recordPath].map((path) => {
+const decodeMountPath = (value: string) =>
+  value.replace(/\\([0-7]{3})/g, (_, octal: string) => String.fromCharCode(Number.parseInt(octal, 8)))
+const mountRows = readFileSync("/proc/self/mountinfo", "utf8").trimEnd().split("\n").map((line) => {
+  const halves = line.split(" - ")
+  if (halves.length !== 2) throw new Error("Malformed kernel mountinfo separator")
+  const fields = halves[0].split(" ")
+  if (fields.length < 6 || !/^\d+$/.test(fields[0])) throw new Error("Malformed kernel mountinfo fields")
+  return {
+    mountID: Number(fields[0]),
+    mountPoint: decodeMountPath(fields[4]),
+    mountOptions: fields[5].split(","),
+  }
+})
+const readonlyMounts = [import.meta.path, errorPath, recordPath].map((inputPath) => {
+  const path = realpathSync(inputPath)
+  const matches = mountRows.filter((entry) => entry.mountPoint === path)
+  if (matches.length !== 1 || !matches[0].mountOptions.includes("ro") ||
+      matches[0].mountOptions.includes("rw")) {
+    throw new Error("An exact readonly kernel mount is required for each oracle/input path: " + path)
+  }
+  let errno: string | null = null
   try {
     const descriptor = openSync(path, constants.O_WRONLY)
     closeSync(descriptor)
-    return false
   } catch (error) {
-    return (error as { code?: string }).code === "EROFS"
+    errno = String((error as { code?: string }).code ?? "UNKNOWN")
+  }
+  return {
+    path, mountID: matches[0].mountID, mountOptions: matches[0].mountOptions, errno,
+    readonly: errno === "EROFS" || errno === "EACCES",
   }
 })
-const readonly = readonlyPaths.every(Boolean)
-if (!readonly) throw new Error("Oracle and both input copies must be on the enforced readonly filesystem")
+const readonly = readonlyMounts.every((entry) => entry.readonly)
+if (!readonly) throw new Error("Oracle/input readonly mount denied-write check failed: " + JSON.stringify(readonlyMounts))
 const digest = (path: string) => {
   const raw = readFileSync(path)
   return { bytes: raw.byteLength, sha256: createHash("sha256").update(raw).digest("hex") }
@@ -76,7 +99,7 @@ const passed = sourcesUnchanged && cases.every((item) => item.outcome === "PASS"
 const result = {
   schema: "sol-c2-supplement-oracle-r14",
   scope: "outside-String-message-getter-propagation-only",
-  platform: process.platform, bunVersion: Bun.version, readonlyFilesystem: readonly,
+  platform: process.platform, bunVersion: Bun.version, readonlyFilesystem: readonly, readonlyMounts,
   suppliedSources: before, suppliedSourcesUnchanged: sourcesUnchanged,
   caseCount: cases.length, cases, outcome: passed ? "PASS" : "FAIL",
   historicalBNExecuted: false, nativeCandidateCAttested: false, nativeAuthorityCreated: false,

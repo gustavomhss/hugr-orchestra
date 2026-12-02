@@ -45,7 +45,7 @@ jobs:
       - name: Run real supplemental oracle and mutation qualification
         run: |
           set -euo pipefail
-          python3 script/sol-c2-supplement-r14/c2_supplement_r14.py --source-manifest-sha256 3ecd860446de2d6d5d924573e751855bc5c18e961be9dec82aa0d95a5188486b qualify --out "$RUNNER_TEMP/sol-c2-supplement-r14-results"
+          python3 script/sol-c2-supplement-r14/c2_supplement_r14.py --source-manifest-sha256 ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b qualify --out "$RUNNER_TEMP/sol-c2-supplement-r14-results"
       - name: Retain actual source, unittest, semantic outcomes and raw logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
