@@ -77,7 +77,7 @@ it.live(
     expect(calls[0]?.command).toEqual(
       ChildProcess.make("docker", ["container", "ls", "--all", "--no-trunc", "--size", "--format", "json"]),
     )
-    expect(calls[0]?.options).toEqual({ timeout: 5_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 })
+    expect(calls[0]?.options).toEqual({ timeout: 12_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 })
     expect(read).toMatchObject({
       instanceID: now.instanceID,
       snapshotRevision: "1",
@@ -379,5 +379,29 @@ it.live(
     expect(read.attempt?.gaps.toSorted()).toEqual(["stdout-truncated", "timeout"])
     expect(read.inventory).toBeUndefined()
   }),
-  15_000,
+  25_000,
+)
+
+
+it.live(
+  "a slow manual Docker result can complete after the previous deadline",
+  Effect.gen(function* () {
+    const processService = yield* AppProcess.Service
+    expectSpawn(import.meta.path)
+    const monitor = ActivityDocker.make()
+    expect(monitor.snapshot().snapshotRevision).toBe("0")
+    const reading = yield* withRun(monitor.read(), (_, options) =>
+      processService.run(
+        ChildProcess.make(process.execPath, [
+          "-e",
+          'await Bun.sleep(5500); console.log(JSON.stringify({ ID: "slow-docker", Names: "fixture" }))',
+        ]),
+        options,
+      ),
+    )
+    expect(reading.attempt?.state).toBe("complete")
+    expect(reading.inventory?.containers.map((row) => row.containerID)).toEqual(["slow-docker"])
+    expect(monitor.snapshot().snapshotRevision).toBe("1")
+  }),
+  25_000,
 )

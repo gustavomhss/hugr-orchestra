@@ -15,7 +15,8 @@ export interface Monitor {
 }
 
 const command = ChildProcess.make("docker", ["container", "ls", "--all", "--no-trunc", "--size", "--format", "json"])
-const limits = { timeout: 5_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 }
+// Size collection can continue after the engine begins accepting requests.
+const limits = { timeout: 12_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 }
 
 type Incomplete = {
   state: "partial" | "failed" | "unavailable"

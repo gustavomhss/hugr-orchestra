@@ -177,7 +177,7 @@ In Trees on Windows, **Stop members…** on a row with a live member reading sho
 
 Open **Docker** in the Monitor to view the selected server's container inventory.
 The tab starts unread. Select **Refresh** to view the cached snapshot or
-**Read containers** to request a new reading. Filtering searches container names
+**Read containers** to request a new reading. The tab shows when the manual reading is in progress. Filtering searches container names
 and IDs. Ages advance locally while the tab is open.
 
 Expand **Reading** to see the size text reported by Docker. Logical bytes stay
@@ -195,7 +195,7 @@ requests use the same revision until an explicit read commits a new attempt.
 Send an authenticated `POST /api/activity/docker/read` with an empty body to
 request a bounded inventory of containers. Concurrent POSTs share an attempt.
 The server uses Omni to run `docker container ls --all --no-trunc --size --format json`
-with a five-second deadline and separate limits of 256 KiB for stdout and 16 KiB
+with a 12-second deadline and separate limits of 256 KiB for stdout and 16 KiB
 for stderr. A complete empty response includes `inventory.containers: []`.
 Coverage is limited to containers.
 
