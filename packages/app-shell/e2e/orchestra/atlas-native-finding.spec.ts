@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import { readFileSync, writeFileSync } from "node:fs"
 import { basename, join } from "node:path"
-import { expect, test, type Locator, type Response } from "@playwright/test"
+import { expect, test, type CDPSession, type Locator, type Response } from "@playwright/test"
 import { Schema } from "effect"
 import { AtlasSnapshotResult } from "@orchestra/schema/atlas-screen"
 import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
@@ -48,6 +48,7 @@ test("Atlas 2 follows the native Ownership implementation from its screen @produ
   const pageErrors: string[] = []
   const failures: unknown[] = []
   let native: Awaited<ReturnType<typeof startAtlasNative>> | undefined
+  let snapshotCapture: ReturnType<typeof observeNativeSnapshot> | undefined
   const receipt: Record<string, unknown> = {
     schemaVersion: 1,
     kind: "atlas-native-t2-preparation",
@@ -135,6 +136,12 @@ test("Atlas 2 follows the native Ownership implementation from its screen @produ
     const exactCode = (scope: Locator, path: string) =>
       scope.getByRole("button").filter({ has: page.locator("code").filter({ hasText: new RegExp(`^${escapeRegex(path)}$`) }) })
 
+    // The large native snapshot was evicted from Playwright's inspector payload buffer.
+    // A dedicated bounded observer captures the same browser GET without changing the app's traffic.
+    expect(page.context().browser()?.browserType().name()).toBe("chromium")
+    snapshotCapture = observeNativeSnapshot(await page.context().newCDPSession(page), binding.origin)
+    receipt.snapshotCapture = snapshotCapture.observation
+    await snapshotCapture.enable()
     // Observe the actual application requests before navigation; no route interception or synthetic data.
     const openAtlas = async () => {
       await page.goto(new URL(atlasHref("explore", "", {
@@ -155,7 +162,8 @@ test("Atlas 2 follows the native Ownership implementation from its screen @produ
     ])
     expect(snapshotHTTP.status()).toBe(200)
     expect(new URL(snapshotHTTP.url()).searchParams.get("location[directory]")).toBe(binding.directory)
-    const snapshotBytes = await snapshotHTTP.body()
+    const snapshotBytes = await snapshotCapture.read(snapshotHTTP)
+    await snapshotCapture.close()
     const snapshotPath = testInfo.outputPath("atlas-t2-native-snapshot.json")
     writeFileSync(snapshotPath, snapshotBytes)
     await testInfo.attach("atlas-t2-native-snapshot", { path: snapshotPath, contentType: "application/json" })
@@ -305,6 +313,7 @@ test("Atlas 2 follows the native Ownership implementation from its screen @produ
     failures.push(error)
   } finally {
     page.off("pageerror", pageerror)
+    try { await snapshotCapture?.close() } catch (error) { failures.push(error) }
     receipt.state = "cleanup-pending"
     receipt.errors = failures.map(describeError)
     try { checkpoint() } catch (error) { failures.push(error) }
@@ -326,6 +335,80 @@ test("Atlas 2 follows the native Ownership implementation from its screen @produ
   }
   if (failures.length) throw new AggregateError(failures, "Native T2 preparation did not complete")
 })
+
+function observeNativeSnapshot(session: CDPSession, origin: string) {
+  const requests: {
+    requestId: string; url: string; method: string; redirected: boolean;
+    responseUrl?: string; status?: number; fromDiskCache?: boolean; fromServiceWorker?: boolean;
+    encodedDataLength?: number; terminal?: "finished" | "failed"; failure?: string;
+    bodyBytes?: number; bodySha256?: string;
+  }[] = []
+  const observation = {
+    transport: "dedicated-cdp-session-original-browser-response",
+    limits: { maxResourceBufferSize: 64 * 1024 * 1024, maxTotalBufferSize: 128 * 1024 * 1024 },
+    detached: false,
+    requests,
+  }
+  const request = (event: { requestId: string; request: { url: string; method: string }; redirectResponse?: unknown }) => {
+    const url = new URL(event.request.url)
+    if (url.origin !== origin || url.pathname !== "/api/atlas/snapshot") return
+    requests.push({
+      requestId: event.requestId, url: event.request.url, method: event.request.method,
+      redirected: event.redirectResponse !== undefined,
+    })
+  }
+  const response = (event: {
+    requestId: string;
+    response: { url: string; status: number; fromDiskCache?: boolean; fromServiceWorker?: boolean };
+  }) => {
+    const current = requests.find((item) => item.requestId === event.requestId)
+    if (current) Object.assign(current, {
+      responseUrl: event.response.url, status: event.response.status,
+      fromDiskCache: event.response.fromDiskCache ?? false,
+      fromServiceWorker: event.response.fromServiceWorker ?? false,
+    })
+  }
+  const finished = (event: { requestId: string; encodedDataLength: number }) => {
+    const current = requests.find((item) => item.requestId === event.requestId)
+    if (current) Object.assign(current, { terminal: "finished", encodedDataLength: event.encodedDataLength })
+  }
+  const failed = (event: { requestId: string; errorText: string }) => {
+    const current = requests.find((item) => item.requestId === event.requestId)
+    if (current) Object.assign(current, { terminal: "failed", failure: event.errorText })
+  }
+  session.on("Network.requestWillBeSent", request)
+  session.on("Network.responseReceived", response)
+  session.on("Network.loadingFinished", finished)
+  session.on("Network.loadingFailed", failed)
+  return {
+    observation,
+    enable: () => session.send("Network.enable", observation.limits),
+    async read(http: Response) {
+      // Wait for this observer's bounded completion signal before retrieving the original body.
+      await expect.poll(() => requests.map((item) => item.terminal), { timeout: UI_TIMEOUT_MS }).toEqual(["finished"])
+      expect(requests).toHaveLength(1)
+      const current = requests[0]!
+      expect(current).toMatchObject({
+        url: http.url(), responseUrl: http.url(), method: "GET", status: http.status(),
+        redirected: false, fromDiskCache: false, fromServiceWorker: false,
+      })
+      const body = await session.send("Network.getResponseBody", { requestId: current.requestId })
+      const bytes = Buffer.from(body.body, body.base64Encoded ? "base64" : "utf8")
+      expect(bytes.length).toBeLessThanOrEqual(observation.limits.maxResourceBufferSize)
+      Object.assign(current, { bodyBytes: bytes.length, bodySha256: digest(bytes) })
+      return bytes
+    },
+    async close() {
+      if (observation.detached) return
+      session.off("Network.requestWillBeSent", request)
+      session.off("Network.responseReceived", response)
+      session.off("Network.loadingFinished", finished)
+      session.off("Network.loadingFailed", failed)
+      await session.detach()
+      observation.detached = true
+    },
+  }
+}
 
 function digest(bytes: Uint8Array) {
   return createHash("sha256").update(bytes).digest("hex")
