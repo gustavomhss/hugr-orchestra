@@ -11,6 +11,7 @@ import {
   isMaestro,
   inheritedAction,
   mcpPermission,
+  permissionChoice,
   PERMISSION_TOOLS,
   type PermissionChoice,
 } from "./agents-roster"
@@ -220,6 +221,14 @@ export function AgentToolPermissions(props: {
       label: language.t("orchestra.agents.tool.mcp", { server }),
     })),
   ]
+  // The MCP catalog may arrive after the file. Read its untouched value without inventing an Inherit draft.
+  const choice = (tool: string) => props.draft[tool] ?? permissionChoice(props.file, tool)
+  const customLabel = (tool: string) => {
+    const value = props.file?.[tool]
+    return typeof value === "string"
+      ? language.t("orchestra.agents.choice.overridden", { action: language.t(`orchestra.agents.action.${value}`) })
+      : language.t("orchestra.agents.choice.custom")
+  }
   const inheritLabel = (tool: string) => {
     const action = inheritedAction(props.rules, tool, props.file?.[tool])
     if (!action) return language.t("orchestra.agents.choice.inherit")
@@ -241,17 +250,17 @@ export function AgentToolPermissions(props: {
               aria-labelledby={`agents-tool-${row.tool}`}
               onChange={(event) => props.onChange(row.tool, event.currentTarget.value as PermissionChoice)}
             >
-              <option value="inherit" selected={props.draft[row.tool] === "inherit"}>
+              <option value="inherit" selected={choice(row.tool) === "inherit"}>
                 {inheritLabel(row.tool)}
               </option>
-              <Show when={typeof props.file?.[row.tool] === "object"}>
-                <option value="custom" selected={props.draft[row.tool] === "custom"}>
-                  {language.t("orchestra.agents.choice.custom")}
+              <Show when={permissionChoice(props.file, row.tool) === "custom"}>
+                <option value="custom" selected={choice(row.tool) === "custom"}>
+                  {customLabel(row.tool)}
                 </option>
               </Show>
               <For each={["allow", "ask", "deny"] as const}>
                 {(action) => (
-                  <option value={action} selected={props.draft[row.tool] === action}>
+                  <option value={action} selected={choice(row.tool) === action}>
                     {language.t(`orchestra.agents.action.${action}`)}
                   </option>
                 )}

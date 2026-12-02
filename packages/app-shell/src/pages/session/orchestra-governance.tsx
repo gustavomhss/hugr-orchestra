@@ -35,13 +35,20 @@ export function OrchestraGovernanceWorkspace(props: {
   current: () => boolean
   dispose: () => void
   onShowMessage: (turnID: string) => void
+  loadError: unknown
+  retrying: boolean
+  onRetry: () => void
 }) {
   const sync = useSync()()
   const language = useLanguage()
   const serverSDK = useServerSDK()
   const navigate = useNavigate()
   const id = createUniqueId()
-  const [state, setState] = createStore({ view: "work" as GovernanceView, loadError: false })
+  const [state, setState] = createStore({
+    view: "work" as GovernanceView,
+    visited: { work: true, plan: false, reviews: false, history: false },
+    loadError: false,
+  })
   createEffect(() => {
     if (!props.current()) props.dispose()
   })
@@ -69,6 +76,7 @@ export function OrchestraGovernanceWorkspace(props: {
         message: sync.data.message,
         part: sync.data.part,
         status: sync.data.session_status,
+        statusReady: sync.data.load.session_status === "ready",
         permission: sync.data.permission,
         question: sync.data.question,
         agents: sync.data.agent,
@@ -212,7 +220,10 @@ export function OrchestraGovernanceWorkspace(props: {
                   aria-selected={state.view === view.id}
                   aria-controls={`${id}-${view.id}-panel`}
                   tabIndex={state.view === view.id ? 0 : -1}
-                  onClick={() => setState("view", view.id)}
+                  onClick={() => {
+                    setState("visited", view.id, true)
+                    setState("view", view.id)
+                  }}
                 >
                   <span class="maestro-tab-full">{language.t(view.label)}</span>
                   <span class="maestro-tab-compact">{language.t(view.compact)}</span>
@@ -221,6 +232,18 @@ export function OrchestraGovernanceWorkspace(props: {
             </For>
           </div>
           <div class="orchestra-governance-body">
+            <Show when={props.loadError}>
+              <div class="orchestra-governance-notice" data-tone="warning" role="alert">
+                <Icon name="warning" />
+                <div>
+                  <strong>{language.t("orchestra.chat.loadFailed.title")}</strong>
+                  <p>{language.t("orchestra.chat.loadFailed.description")}</p>
+                </div>
+                <button type="button" class="mx-btn" disabled={props.retrying} onClick={props.onRetry}>
+                  {language.t("orchestra.chat.loadFailed.retry")}
+                </button>
+              </div>
+            </Show>
             <Show when={waiting()}>
               <div class="orchestra-governance-notice" data-tone="warning" role="status">
                 <Icon name="warning" />
@@ -260,17 +283,19 @@ export function OrchestraGovernanceWorkspace(props: {
                   tabIndex={0}
                   hidden={state.view !== view.id}
                 >
-                  <Show when={state.view === view.id}>
+                  <Show when={state.visited[view.id]}>
                     <Show
                       when={loaded()}
                       fallback={
-                        <div class="mx-empty orchestra-governance-empty" role="status" aria-busy="true">
-                          <p>{language.t("orchestra.governance.loading")}</p>
-                        </div>
+                        <Show when={!props.loadError}>
+                          <div class="mx-empty orchestra-governance-empty" role="status" aria-busy="true">
+                            <p>{language.t("orchestra.governance.loading")}</p>
+                          </div>
+                        </Show>
                       }
                     >
                       <Switch>
-                        <Match when={state.view === "work"}>
+                        <Match when={view.id === "work"}>
                           <MaestroWork
                             tasks={tasks()}
                             records={records().work}
@@ -281,17 +306,17 @@ export function OrchestraGovernanceWorkspace(props: {
                             onChat={props.dispose}
                           />
                         </Match>
-                        <Match when={state.view === "plan"}>
+                        <Match when={view.id === "plan"}>
                           <GovernanceRecords records={plan()} empty={empty()} onShow={props.onShowMessage} />
                         </Match>
-                        <Match when={state.view === "reviews"}>
+                        <Match when={view.id === "reviews"}>
                           <GovernanceRecords
                             records={records().governance.evidence}
                             empty={empty()}
                             onShow={props.onShowMessage}
                           />
                         </Match>
-                        <Match when={state.view === "history"}>
+                        <Match when={view.id === "history"}>
                           <p class="maestro-history-note">{language.t("orchestra.governance.currentness")}</p>
                           <GovernanceRecords
                             records={records().governance.trail}

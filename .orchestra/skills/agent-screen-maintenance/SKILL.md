@@ -38,7 +38,16 @@ User guide: `docs/guides/agent-screen.md`. Avatars: `agent-avatars-maintenance`.
 - Tool permissions: `AgentToolPermissions` (`agents-view.tsx`) lists `PERMISSION_TOOLS`, then one row per configured MCP server. `agents.tsx` reads
   the servers from the sync child created with `mcp: true`; `mcpPermission` in `agents-roster.ts` names the rule
   `<server>_*`, sanitized the way core names MCP tools (`McpCatalog.toolName`). Client code cannot import core, so keep
-  the two in step. `agentFileInput` keeps any file rule the draft does not list.
+  the two in step. `agentFileInput` keeps any file rule the draft does not list. Untouched rules keep their order;
+  changed actions go last and `ConfigAgentFile` preserves that submitted order. `permissionChoice` marks a scalar
+  overwritten by a later rule as custom, labelled overridden, until the user explicitly chooses an action.
+  Late MCP catalog rows fall back to the file choice without reseeding or dirtying the draft.
+- Creation reads the destination before writing. An active existing definition is a duplicate; a disabled definition
+  requires the Restore confirmation and uses `restoreInput` with the preserved revision. New writes send revision
+  `""` as an absence precondition. Never replace a disabled definition with the create form's defaults.
+- The modal owns its dirty dismissal confirmation, including its `onLeaveGuard` callback for route/owner navigation.
+  Keep editing cancels the pending continuation; successful Save or explicit Discard closes the modal before proceeding.
+  Both editor surfaces warn on beforeunload while dirty or saving.
 
 - Loading: the list paints from `agents.list`; only the displayed profile requests `agents.detail`. The Atlas snapshot
   (`["agent-atlas", directory]`) is enabled only after Memory is requested, not while the directory opens.

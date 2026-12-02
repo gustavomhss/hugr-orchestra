@@ -92,8 +92,8 @@
   border-block-end-color: var(--mx-blue);
   color: var(--mx-strong);
 }
-.agent-tabs button:focus-visible,
-.agent-capability-tabs button:focus-visible {
+.agent-screen .agent-tabs button:focus-visible,
+.agent-screen .agent-capability-tabs button:focus-visible {
   outline-offset: -3px;
 }
 .agent-capability-tabs {
@@ -396,6 +396,9 @@ textarea.agent-prompt:focus-visible {
 .agent-tree summary code::before {
   content: "▸ ";
   color: var(--mx-dim);
+}
+.agent-tree summary:dir(rtl) code::before {
+  content: "◂ ";
 }
 .agent-tree details[open] > summary code::before {
   content: "▾ ";

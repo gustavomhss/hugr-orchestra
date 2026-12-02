@@ -149,15 +149,15 @@ export function agentDraft(
     steps: steps === undefined ? "" : String(steps),
     system: file?.system ?? agent?.prompt ?? "",
     permission: Object.fromEntries(
-      [...PERMISSION_TOOLS, ...servers.map(mcpPermission)].map((tool) => [tool, choiceOf(file?.permission?.[tool])]),
+      [...PERMISSION_TOOLS, ...servers.map(mcpPermission)].map((tool) => [tool, permissionChoice(file?.permission, tool)]),
     ),
   }
 }
 
 /**
  * Builds the file payload. A value the file does not set and the user left at the resolved value stays out,
- * so saving never freezes a built-in default into the file. Rules keep the file's order (later entries win):
- * a changed tool is replaced in place, a new one goes last, and pattern maps or tools the draft does not list stay.
+ * so saving never freezes a built-in default into the file. Untouched rules keep their order; explicit changes
+ * go last so a later wildcard cannot silently undo the selected action. Pattern maps and unlisted tools stay.
  */
 export function agentFileInput(
   draft: AgentDraft,
@@ -174,12 +174,14 @@ export function agentFileInput(
   const permission = Object.fromEntries([
     ...Object.entries(current).flatMap(([tool, value]): [string, AgentFilePermission][] => {
       const choice = draft.permission[tool]
-      if (choice === undefined) return [[tool, value]]
-      if (choice === "inherit") return []
-      return [[tool, choice === "custom" ? value : choice]]
+      if (choice === undefined || choice === "custom") return [[tool, value]]
+      if (choice === "inherit" || choice !== permissionChoice(current, tool)) return []
+      return [[tool, choice]]
     }),
     ...Object.entries(draft.permission).flatMap(([tool, choice]): [string, AgentFilePermission][] =>
-      Object.hasOwn(current, tool) || choice === "inherit" || choice === "custom" ? [] : [[tool, choice]],
+      choice === "inherit" || choice === "custom" || choice === permissionChoice(current, tool)
+        ? []
+        : [[tool, choice]],
     ),
   ])
   return {
@@ -197,7 +199,7 @@ export function agentFileInput(
     ...(keep("steps", steps) ? { steps: Number(steps) } : {}),
     ...(keep("system", system) ? { system } : {}),
     permission: editablePermissions(agent) ? permission : current,
-    ...(file ? { revision: file.revision } : {}),
+    revision: file?.revision ?? "",
   }
 }
 
@@ -244,10 +246,19 @@ export function inheritedAction(rules: Agent["permission"], tool: string, overri
   return remaining.findLast((rule) => rule.pattern === "*" && wildcard(rule.permission, tool))?.action
 }
 
-function choiceOf(value: AgentFilePermission | undefined): PermissionChoice {
+/** A scalar overridden by a later rule must not appear as an effective action in the editor. */
+export function permissionChoice(permission: AgentFileInfo["permission"], tool: string): PermissionChoice {
+  const value = permission?.[tool]
   if (value === undefined) return "inherit"
-  if (typeof value === "string") return value
-  return "custom"
+  if (typeof value !== "string") return "custom"
+  const entries = Object.entries(permission ?? {})
+  const later = entries.slice(entries.findIndex(([key]) => key === tool) + 1)
+  // MCP rows name a tool family, so a later rule for a member can also narrow or replace that family's policy.
+  return later.some(
+    ([key, action]) => (wildcard(key, tool) || wildcard(tool, key)) && action !== value,
+  )
+    ? "custom"
+    : value
 }
 
 function wildcard(pattern: string, value: string) {

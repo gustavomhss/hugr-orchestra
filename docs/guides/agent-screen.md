@@ -40,15 +40,30 @@ instructions**, **Tool permissions** and removal where supported.
 - **Tool permissions** lets configurable agents and Maestro edit project rules. Each configured MCP server has one
   rule covering its tools. A native specialist's role policy is applied after project configuration, so the screen
   shows the server's resolved permission rules as read-only instead. The last matching rule wins; session and workflow
-  restrictions can narrow access further.
+  restrictions can narrow access further. A scalar rule replaced by a later matching rule is marked **overridden**.
+  Selecting a new action places that rule after existing rules when saved; untouched rules keep their order.
+  MCP servers that appear after configuration loads still show their saved permission.
 - Native agents have a managed mode and cannot be removed here. Configurable agents retain their mode and removal
   controls. Older servers that do not report lifecycle ownership keep those controls read-only.
 
 Edits share one draft and a save bar with **Discard** and **Save**, including when you switch tabs. Opening another
-agent, going back or opening a conversation asks you to keep the draft or discard it before leaving. Saving writes
+agent, going back or opening a conversation asks you to keep the draft or discard it before leaving. The create modal
+also protects unsaved values when closed with Cancel, Escape or the backdrop. A pending write keeps the modal open;
+a failed save leaves the draft available. Closing or reloading the window warns about unsaved edits. Saving writes
 `.orchestra/agent/<id>.md`. Existing sessions retain their model and permission choices; a project save does not
 rewrite those choices. Load failures keep the editor read-only and expose retry when supported. A save conflict keeps
 the draft so it can be recovered.
+
+## Create, remove and restore
+
+**Create agent** checks the destination before writing. An existing active definition cannot be overwritten by a stale
+directory list. A new definition is created only while the destination is still absent.
+
+Removing a configurable agent preserves its definition and disables it. Use **Restore** in the removal notice, or
+open **Create agent** with the same name later. The latter shows **Restore <name>?** before any write. Confirming
+restores the saved model, instructions, permissions and other profile settings; the newly entered form values are
+discarded. **Use another name** returns to the new-agent form. A file revision conflict leaves the saved definition
+untouched.
 
 ## Capabilities
 

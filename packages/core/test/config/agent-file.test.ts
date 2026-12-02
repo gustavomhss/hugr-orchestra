@@ -122,6 +122,17 @@ describe("ConfigAgentFile", () => {
     expect(ConfigMarkdown.parse(render(shorthand, { mode: "all" })).data).toEqual({ permission: "allow", mode: "all" })
   })
 
+  test("honors the submitted permission order when a changed action must follow a wildcard", () => {
+    const existing = "---\npermission:\n  bash: allow\n  '*': allow\n---\n"
+    const next = render(existing, { permission: { "*": "allow", bash: "deny" } })
+    expect(Object.entries(ConfigMarkdown.parse(next).data.permission)).toEqual([
+      ["*", "allow"],
+      ["bash", "deny"],
+    ])
+    const unchanged = render(next, { permission: { "*": "allow", bash: "deny" } })
+    expect(unchanged).toBe(next)
+  })
+
   test("clears a model variant only when the model changes and refuses unparseable front matter", () => {
     const existing = "---\nmodel: a/one\nvariant: high\n---\n"
     expect(ConfigMarkdown.parse(render(existing, { model: "a/one" })).data).toEqual({ model: "a/one", variant: "high" })

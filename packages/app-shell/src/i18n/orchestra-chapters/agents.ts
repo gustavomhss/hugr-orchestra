@@ -91,10 +91,12 @@ export const AGENTS_COPY = {
   "orchestra.agents.mode.all": "all",
   "orchestra.agents.toolPermissions": "Tool permissions",
   "orchestra.agents.toolPermissionsNote":
-    "Inherit follows this project. An explicit Deny always blocks the tool. A native seat's built-in limits still apply.",
+    "Inherit follows this project. Changed actions are saved after existing rules. An overridden choice is not the effective policy; session and workflow restrictions still apply.",
   "orchestra.agents.choice.inherit": "Inherit",
   "orchestra.agents.choice.inheritValue": "Inherit ({{action}})",
   "orchestra.agents.choice.custom": "Custom patterns",
+  "orchestra.agents.choice.overridden": "{{action}} (overridden)",
+  "orchestra.agents.skills.partial": "Some skills are shown. The project skill catalog could not be loaded.",
   "orchestra.agents.maestroLocked":
     "Maestro is the main conversation agent. Its identity and mode are managed by Orchestra.",
   "orchestra.agents.remove": "Remove agent",
@@ -104,6 +106,10 @@ export const AGENTS_COPY = {
     "Adds disable: true to {{path}} and keeps the rest of the definition. Restore {{name}} from the notice that follows, or later by creating an agent with the same name.",
   "orchestra.agents.removed": "Removed {{name}}.",
   "orchestra.agents.restore": "Restore",
+  "orchestra.agents.restoreTitle": "Restore {{name}}?",
+  "orchestra.agents.restoreNote":
+    "Restore the saved model, instructions and permissions from {{path}}. The values entered in this new-agent form will be discarded.",
+  "orchestra.agents.restoreAnotherName": "Use another name",
   "orchestra.agents.restoreFailed": "The agent could not be restored. Try again.",
   "orchestra.agents.confirm": "Confirm",
   "orchestra.agents.cancel": "Cancel",
@@ -301,10 +307,12 @@ export const AGENTS_COPY_BR: Record<keyof typeof AGENTS_COPY, string> = {
   "orchestra.agents.mode.all": "todos",
   "orchestra.agents.toolPermissions": "Permissões de ferramentas",
   "orchestra.agents.toolPermissionsNote":
-    "Herdar segue este projeto. Um Negar explícito sempre bloqueia a ferramenta. Os limites próprios de um assento nativo continuam valendo.",
+    "Herdar segue este projeto. As ações alteradas são salvas após as regras existentes. Uma escolha substituída não é a permissão efetiva; as restrições de sessão e workflow continuam valendo.",
   "orchestra.agents.choice.inherit": "Herdar",
   "orchestra.agents.choice.inheritValue": "Herdar ({{action}})",
   "orchestra.agents.choice.custom": "Padrões personalizados",
+  "orchestra.agents.choice.overridden": "{{action}} (regra substituída)",
+  "orchestra.agents.skills.partial": "Algumas skills estão visíveis. Não foi possível carregar o catálogo de skills do projeto.",
   "orchestra.agents.maestroLocked":
     "O Maestro conduz a conversa principal. Sua identidade e seu modo são gerenciados pelo Orchestra.",
   "orchestra.agents.remove": "Remover agente",
@@ -314,6 +322,10 @@ export const AGENTS_COPY_BR: Record<keyof typeof AGENTS_COPY, string> = {
     "Adiciona disable: true a {{path}} e mantém o restante da definição. Restaure {{name}} pelo aviso que aparece em seguida, ou depois criando um agente com o mesmo nome.",
   "orchestra.agents.removed": "{{name}} removido.",
   "orchestra.agents.restore": "Restaurar",
+  "orchestra.agents.restoreTitle": "Restaurar {{name}}?",
+  "orchestra.agents.restoreNote":
+    "Restaure o modelo, as instruções e as permissões salvas em {{path}}. Os valores inseridos neste formulário de novo agente serão descartados.",
+  "orchestra.agents.restoreAnotherName": "Usar outro nome",
   "orchestra.agents.restoreFailed": "Não foi possível restaurar o agente. Tente de novo.",
   "orchestra.agents.confirm": "Confirmar",
   "orchestra.agents.cancel": "Cancelar",

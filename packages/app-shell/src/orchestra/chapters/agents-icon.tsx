@@ -19,7 +19,12 @@ const paths = {
 /** Small line icons share one optical weight across the agent directory and editor. */
 export function AgentIcon(props: { name: keyof typeof paths; class?: string }) {
   return (
-    <svg class={`agents-ic ${props.class ?? ""}`} viewBox="0 0 16 16" aria-hidden="true">
+    <svg
+      class={`agents-ic ${props.class ?? ""}`}
+      data-directional={props.name === "arrow" || props.name === "back" || props.name === "chevron" || undefined}
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+    >
       <path d={paths[props.name]} />
     </svg>
   )

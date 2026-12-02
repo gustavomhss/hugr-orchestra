@@ -18,6 +18,7 @@ import {
   isMaestro,
   mcpPermission,
   PERMISSION_TOOLS,
+  permissionChoice,
   removeInput,
   restoreInput,
 } from "./agents-roster"
@@ -110,7 +111,7 @@ describe("Agent editor", () => {
     expect(agentDraft(undefined, undefined)).toMatchObject({ name: "", mode: "subagent", model: "", steps: "" })
   })
 
-  test("writes explicit choices in the file's rule order and keeps patterns and unlisted tools", () => {
+  test("places changed actions last and keeps untouched patterns and unlisted tools in order", () => {
     const ordered = {
       ...file,
       permission: {
@@ -125,19 +126,43 @@ describe("Agent editor", () => {
     draft.permission.read = "ask"
     expect(Object.entries(agentFileInput(draft, ordered, plan).permission ?? {})).toEqual([
       ["*", "ask"],
-      ["edit", "allow"],
       ["bash", { "git *": "allow" }],
       ["question", "allow"],
       ["read", "ask"],
+      ["edit", "allow"],
     ])
     draft.permission.edit = "inherit"
     draft.permission.bash = "deny"
     expect(Object.entries(agentFileInput(draft, ordered, plan).permission ?? {})).toEqual([
       ["*", "ask"],
-      ["bash", "deny"],
       ["question", "allow"],
       ["read", "ask"],
+      ["bash", "deny"],
     ])
+  })
+
+  test("a trailing wildcard cannot silently undo an explicit Deny selection", () => {
+    const overridden = { ...file, permission: { bash: "deny" as const, "*": "allow" as const } }
+    const draft = agentDraft(plan, overridden)
+    expect(draft.permission.bash).toBe("custom")
+    expect(Object.entries(agentFileInput(draft, overridden, plan).permission ?? {})).toEqual([
+      ["bash", "deny"],
+      ["*", "allow"],
+    ])
+    draft.permission.bash = "deny"
+    expect(Object.entries(agentFileInput(draft, overridden, plan).permission ?? {})).toEqual([
+      ["*", "allow"],
+      ["bash", "deny"],
+    ])
+  })
+
+  test("permission choices expose overridden scalars and retain late MCP file choices", () => {
+    expect(permissionChoice({ bash: "deny", "*": "allow" }, "bash")).toBe("custom")
+    expect(permissionChoice({ bash: "deny", "*": "deny" }, "bash")).toBe("deny")
+    expect(permissionChoice({ "docs_*": "deny" }, "docs_*")).toBe("deny")
+    expect(permissionChoice({ "docs_*": "deny", docs_search: "allow" }, "docs_*")).toBe("custom")
+    expect(permissionChoice({ "docs_*": { "*": "ask" } }, "docs_*")).toBe("custom")
+    expect(permissionChoice(undefined, "docs_*")).toBe("inherit")
   })
 
   test("gives each configured MCP server one rule over all its tools, named as core names them", () => {
@@ -178,6 +203,7 @@ describe("Agent editor", () => {
       description: "New",
       steps: 4,
       permission: {},
+      revision: "",
     })
   })
 

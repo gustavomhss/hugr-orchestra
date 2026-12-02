@@ -4,6 +4,8 @@ import path from "node:path"
 import { NodeHttpServer, NodeServices } from "@effect/platform-node"
 import { AgentV2 } from "@orchestra/core/agent"
 import { ConfigTrust } from "@orchestra/core/config/trust"
+import { ConfigAgentFile } from "@orchestra/core/config/agent-file"
+import { PermissionV2 } from "@orchestra/core/permission"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
@@ -140,5 +142,51 @@ it.live("native lifecycle edits are rejected before disk changes while supported
     const removed = yield* write(directory, "general", { disable: true })
     expect(removed.status).toBe(200)
     expect(yield* agents.get(AgentV2.ID.make("general"))).toBeUndefined()
+  }),
+)
+
+it.live("create-only writes refuse existing definitions and ordered edits reach the runtime policy", () =>
+  Effect.gen(function* () {
+    const tmp = yield* Effect.acquireRelease(
+      Effect.promise(() => tmpdir()),
+      (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
+    )
+    const directory = yield* Effect.promise(() => fs.realpath(tmp.path))
+    yield* ConfigTrust.approve(directory)
+    const locations = yield* LocationServiceMap.Service
+    const context = yield* locations.contextEffect(
+      Location.Ref.make({ directory: AbsolutePath.make(directory), workspaceID: undefined }),
+    )
+    const agents = Context.get(context, AgentV2.Service)
+    const initial = {
+      description: "Retained review definition",
+      mode: "primary",
+      model: "example/reasoner",
+      steps: 7,
+      system: "Preserve these instructions.",
+      permission: { bash: "allow", "*": "allow" },
+    }
+    expect((yield* write(directory, "reviewer", { ...initial, revision: "" })).status).toBe(200)
+    const before = yield* ConfigAgentFile.read(directory, "reviewer")
+    expect((yield* write(directory, "reviewer", { description: "Accidental replacement", revision: "" })).status).toBe(409)
+    expect(yield* ConfigAgentFile.read(directory, "reviewer")).toEqual(before)
+
+    const permission = { "*": "allow", bash: "deny" }
+    expect((yield* write(directory, "reviewer", { ...initial, permission, revision: before.revision })).status).toBe(200)
+    const resolved = yield* agents.get(AgentV2.ID.make("reviewer"))
+    expect(resolved).toBeDefined()
+    expect(PermissionV2.evaluate("bash", "git status", resolved!.permissions).effect).toBe("deny")
+
+    const configured = yield* ConfigAgentFile.read(directory, "reviewer")
+    expect((yield* write(directory, "reviewer", { ...initial, permission, disable: true, revision: configured.revision })).status).toBe(200)
+    const disabled = yield* ConfigAgentFile.read(directory, "reviewer")
+    expect(disabled.disable).toBe(true)
+    expect((yield* write(directory, "reviewer", { ...initial, permission, revision: disabled.revision })).status).toBe(200)
+    expect(yield* ConfigAgentFile.read(directory, "reviewer")).toMatchObject({
+      ...initial,
+      permission,
+      exists: true,
+    })
+    expect((yield* ConfigAgentFile.read(directory, "reviewer")).disable).toBeUndefined()
   }),
 )

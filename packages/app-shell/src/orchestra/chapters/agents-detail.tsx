@@ -73,6 +73,7 @@ export function AgentScreen(props: {
 }) {
   const language = useLanguage()
   const maestro = isMaestro(props.agent)
+  const view = { element: undefined as HTMLDivElement | undefined }
   const [state, setState] = createStore({
     tab: "overview" as Tab,
     capability: "tools" as Capability,
@@ -117,7 +118,16 @@ export function AgentScreen(props: {
         setState({ phase: "edit", loadError: agentUnavailable(error) ? "unsupported" : "failed" })
       })
   }
-  onMount(load)
+  onMount(() => {
+    load()
+    const beforeUnload = (event: BeforeUnloadEvent) => {
+      if (!dirty() && !state.saving) return
+      event.preventDefault()
+      event.returnValue = ""
+    }
+    window.addEventListener("beforeunload", beforeUnload)
+    onCleanup(() => window.removeEventListener("beforeunload", beforeUnload))
+  })
 
   const saveFailure = (error: unknown) => {
     if (agentUnavailable(error)) return language.t("orchestra.agents.error.unsupported")
@@ -184,10 +194,13 @@ export function AgentScreen(props: {
   createEffect(() => {
     if (state.tab === "capabilities" && state.capability === "memory") props.onMemoryRequested()
   })
-  const selectCapability = (capability: Capability) => setState({ tab: "capabilities", capability })
+  const selectCapability = (capability: Capability) => {
+    setState({ tab: "capabilities", capability })
+    queueMicrotask(() => view.element?.querySelector<HTMLButtonElement>(`#agent-capability-${capability}`)?.focus())
+  }
 
   return (
-    <div class="agent-screen">
+    <div ref={(element) => (view.element = element)} class="agent-screen">
       <div class="agent-compact-navigation">
         <button type="button" class="mx-link agent-back" onClick={props.onBack} disabled={state.saving}>
           <AgentIcon name="back" />
@@ -212,7 +225,7 @@ export function AgentScreen(props: {
               )}
             </span>
           </div>
-          <h2>
+          <h2 tabIndex={-1}>
             <bdi>{maestro ? language.t("orchestra.nav.maestro") : props.agent.name}</bdi>
           </h2>
           <Show when={props.working !== undefined}>
@@ -286,7 +299,10 @@ export function AgentScreen(props: {
               file={state.file}
               fileReady={state.phase !== "loading" && !readOnly()}
               fileLoading={state.phase === "loading"}
-              onConfigure={() => setState("tab", "configuration")}
+              onConfigure={() => {
+                setState("tab", "configuration")
+                queueMicrotask(() => view.element?.querySelector<HTMLButtonElement>("#agent-tab-configuration")?.focus())
+              }}
               onCapability={selectCapability}
             />
           </Match>

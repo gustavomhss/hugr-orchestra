@@ -230,33 +230,26 @@ export function AgentSkillsPanel(props: {
         <h2 class="mx-section">{language.t("orchestra.agents.skills.title")}</h2>
         <p class="mx-note">{language.t("orchestra.agents.skills.note")}</p>
       </div>
-      <Show
-        when={skills().length}
-        fallback={
-          <div
-            class={props.detail || props.detailFailed ? "mx-empty" : "mx-note"}
-            role={props.detailFailed ? "alert" : "status"}
-          >
-            <p>
-              {language.t(
-                props.detail
-                  ? "orchestra.agents.skills.empty"
-                  : props.detailFailed
-                    ? "orchestra.agents.detail.error"
-                    : "orchestra.agents.detail.loading",
-              )}
-            </p>
-            <Show when={props.detailFailed && props.onRetry}>
-              <button type="button" class="mx-btn" onClick={props.onRetry}>
-                {language.t("orchestra.agents.retry")}
-              </button>
-            </Show>
-          </div>
-        }
-      >
+      <Show when={props.detailFailed}>
+        <div class="mx-empty" role="alert">
+          <p>{language.t(skills().length ? "orchestra.agents.skills.partial" : "orchestra.agents.detail.error")}</p>
+          <Show when={props.onRetry}>
+            <button type="button" class="mx-btn" onClick={props.onRetry}>
+              {language.t("orchestra.agents.retry")}
+            </button>
+          </Show>
+        </div>
+      </Show>
+      <Show when={!props.detail && !props.detailFailed}>
+        <p class="mx-note" role="status">{language.t("orchestra.agents.detail.loading")}</p>
+      </Show>
+      <Show when={skills().length}>
         <ul class="agent-list agent-tree">
           <For each={skills()}>{(skill) => <SkillNode skill={skill} root />}</For>
         </ul>
+      </Show>
+      <Show when={props.detail && !props.detailFailed && !skills().length}>
+        <p class="mx-empty">{language.t("orchestra.agents.skills.empty")}</p>
       </Show>
     </section>
   )

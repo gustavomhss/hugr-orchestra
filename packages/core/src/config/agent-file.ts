@@ -259,15 +259,21 @@ function rules(data: Record<string, unknown>) {
   return new Map<string, unknown>([...Object.entries(legacyTools(data.tools)), ...own])
 }
 
-// Listed tools take the editor's value in place, new ones go last, and values the editor cannot show are kept.
+// The editor sends rules in evaluation order. Keep uneditable values before their next surviving original key;
+// preserving the old positions of edited keys would let a trailing wildcard undo an explicit Deny.
 function mergePermission(data: Record<string, unknown>, input: Record<string, AgentFile.Permission>) {
-  const current = rules(data)
+  const current = [...rules(data)]
+  const preserved = current.flatMap(([tool, value], index) =>
+    !Object.hasOwn(input, tool) && !representable(value)
+      ? [{ entry: [tool, value] as [string, unknown], before: current.slice(index + 1).find(([key]) => Object.hasOwn(input, key))?.[0] }]
+      : [],
+  )
   const merged = Object.fromEntries([
-    ...[...current].flatMap(([tool, value]): [string, unknown][] => {
-      if (Object.hasOwn(input, tool)) return [[tool, input[tool]]]
-      return representable(value) ? [] : [[tool, value]]
-    }),
-    ...Object.entries(input).filter(([tool]) => !current.has(tool)),
+    ...Object.entries(input).flatMap(([tool, value]): [string, unknown][] => [
+      ...preserved.filter((item) => item.before === tool).map((item) => item.entry),
+      [tool, value],
+    ]),
+    ...preserved.filter((item) => item.before === undefined).map((item) => item.entry),
   ])
   const keys = Object.keys(merged)
   if (!keys.length) return

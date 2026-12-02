@@ -2004,6 +2004,16 @@ export default function Page() {
 
   const sessionErrorFallback = (error: unknown, reset: () => void) => {
     createEffect(on(sessionKey, reset, { defer: true }))
+    // Retry from either surface also recovers the other boundary while its panel is hidden.
+    createEffect(
+      on(
+        () => sessionSync.state,
+        (state) => {
+          if (state === "ready") reset()
+        },
+        { defer: true },
+      ),
+    )
     const serverKey = params.serverKey ? requireServerKey(params.serverKey) : undefined
     return (
       <SessionErrorFallback
@@ -2329,6 +2339,9 @@ export default function Page() {
                 <Suspense fallback={<SessionLoading />}>
                   <OrchestraGovernanceWorkspace
                     sessionID={sessionID}
+                    loadError={sessionSync.error}
+                    retrying={sessionSync.loading}
+                    onRetry={() => void timeline.refetch()}
                     current={current}
                     dispose={() => {
                       if (current()) focusInput()
