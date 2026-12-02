@@ -429,10 +429,12 @@ jobs:
               await waitFor("real cache reading rendered with its completeness", () => evaluate<boolean>(`(() => {
                 if (document.querySelector('[role="tab"][aria-selected="true"]')?.textContent.trim() !== "Cache") return;
                 const panel = document.querySelector('#activity-panel');
-                const cell = panel?.querySelector('.activity-table tbody tr td:nth-child(3)');
+                const table = panel?.querySelector('.activity-table');
+                const logicalIndex = [...table?.querySelectorAll('thead th') ?? []].findIndex((heading) => heading.textContent.trim() === "Logical");
+                const cell = table?.querySelectorAll('tbody tr:first-child td')[logicalIndex];
                 const logical = ${JSON.stringify(reading.state === "complete" ? `${reading.observedBytes} B` : "No complete reading")};
                 if (cell?.textContent.trim() !== logical) return;
-                const details = panel?.textContent ?? "";
+                const details = panel?.querySelector('.activity-disk-details > summary')?.textContent ?? "";
                 return details.includes(${JSON.stringify(`Observed bytes ${reading.observedBytes} B`)}) &&
                   details.includes(${JSON.stringify(`Gaps ${reading.issueCount}.`)}) ? true : undefined;
               })()`), 15_000).catch(async (error) => {
