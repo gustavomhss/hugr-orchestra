@@ -98,7 +98,9 @@ export type ActivityDockerOutput =
   | {
       readonly instanceID: string
       readonly readAt: number
-      readonly source: "docker container ls --all --no-trunc --size --format json"
+      readonly source:
+        | "docker container ls --all --no-trunc --format json"
+        | "docker container ls --all --no-trunc --size --format json"
       readonly coverage: "containers"
       readonly snapshotRevision: string
       readonly inventory: {
@@ -112,6 +114,7 @@ export type ActivityDockerOutput =
           readonly unique: "não colapsei"
           readonly useProof: "unproved"
         }>
+        readonly sizeState?: "pending" | "complete" | "unavailable"
       }
       readonly attempt: {
         readonly startedAt: number
@@ -123,7 +126,9 @@ export type ActivityDockerOutput =
   | {
       readonly instanceID: string
       readonly readAt: number
-      readonly source: "docker container ls --all --no-trunc --size --format json"
+      readonly source:
+        | "docker container ls --all --no-trunc --format json"
+        | "docker container ls --all --no-trunc --size --format json"
       readonly coverage: "containers"
       readonly snapshotRevision: string
       readonly inventory?: {
@@ -137,6 +142,7 @@ export type ActivityDockerOutput =
           readonly unique: "não colapsei"
           readonly useProof: "unproved"
         }>
+        readonly sizeState?: "pending" | "complete" | "unavailable"
       }
       readonly attempt: {
         readonly startedAt: number
@@ -161,7 +167,9 @@ export type ActivityDockerOutput =
   | {
       readonly instanceID: string
       readonly readAt: number
-      readonly source: "docker container ls --all --no-trunc --size --format json"
+      readonly source:
+        | "docker container ls --all --no-trunc --format json"
+        | "docker container ls --all --no-trunc --size --format json"
       readonly coverage: "containers"
       readonly snapshotRevision: "0"
       readonly inventory?: never
@@ -172,7 +180,9 @@ export type ActivityReadDockerOutput =
   | {
       readonly instanceID: string
       readonly readAt: number
-      readonly source: "docker container ls --all --no-trunc --size --format json"
+      readonly source:
+        | "docker container ls --all --no-trunc --format json"
+        | "docker container ls --all --no-trunc --size --format json"
       readonly coverage: "containers"
       readonly snapshotRevision: string
       readonly inventory: {
@@ -186,6 +196,7 @@ export type ActivityReadDockerOutput =
           readonly unique: "não colapsei"
           readonly useProof: "unproved"
         }>
+        readonly sizeState?: "pending" | "complete" | "unavailable"
       }
       readonly attempt: {
         readonly startedAt: number
@@ -197,7 +208,9 @@ export type ActivityReadDockerOutput =
   | {
       readonly instanceID: string
       readonly readAt: number
-      readonly source: "docker container ls --all --no-trunc --size --format json"
+      readonly source:
+        | "docker container ls --all --no-trunc --format json"
+        | "docker container ls --all --no-trunc --size --format json"
       readonly coverage: "containers"
       readonly snapshotRevision: string
       readonly inventory?: {
@@ -211,6 +224,7 @@ export type ActivityReadDockerOutput =
           readonly unique: "não colapsei"
           readonly useProof: "unproved"
         }>
+        readonly sizeState?: "pending" | "complete" | "unavailable"
       }
       readonly attempt: {
         readonly startedAt: number
@@ -235,7 +249,9 @@ export type ActivityReadDockerOutput =
   | {
       readonly instanceID: string
       readonly readAt: number
-      readonly source: "docker container ls --all --no-trunc --size --format json"
+      readonly source:
+        | "docker container ls --all --no-trunc --format json"
+        | "docker container ls --all --no-trunc --size --format json"
       readonly coverage: "containers"
       readonly snapshotRevision: "0"
       readonly inventory?: never
@@ -314,26 +330,3 @@ export type ActivityDiskOutput = {
 }
 
 export type ActivityReadDiskInput = { readonly rootID: { readonly rootID: "cache" | "logs" | "temporary" }["rootID"] }
-
-export type ActivityReadDiskOutput = {
-  readonly instanceID: string
-  readonly readAt: number
-  readonly source: "node.fs.lstat"
-  readonly roots: ReadonlyArray<{
-    readonly id: "cache" | "logs" | "temporary"
-    readonly path: string
-    readonly attempt?: {
-      readonly startedAt: number
-      readonly sampledAt: number
-      readonly state: "complete" | "partial"
-      readonly observedBytes: number
-      readonly entries: number
-      readonly issueCount: number
-      readonly issues: ReadonlyArray<{
-        readonly path: string
-        readonly reason: "unavailable" | "symlink" | "unsupported" | "changed" | "limit" | "overflow"
-      }>
-    }
-    readonly logical?: { readonly bytes: number; readonly sampledAt: number }
-  }>
-}
