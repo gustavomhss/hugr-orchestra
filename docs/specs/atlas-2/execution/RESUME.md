@@ -11,6 +11,8 @@ O trace e o PNG original mostram o manifesto esperado e o mapa correto após
 o timeout. Snapshot, revisão, chunk da tela e VCS receberam HTTP 200; o snapshot
 transferiu 21.181.669 bytes em 7.363,805 ms. Isso demonstra renderização tardia;
 não atribui os segundos a uma função nativa específica.
+[Revisão terminal R26](evidence/r26-terminal-independent-review.json) ·
+[Originais e hashes preservados](evidence/r27-preserved-evidence-index.json).
 
 Este candidato aplica NATIVE-1: a segunda observação Git conserva a leitura
 fresca do HEAD e dos bytes do índice, mas deixa de reconstruir paths, árvore e
@@ -28,8 +30,14 @@ passaram. Esta promoção incorpora somente o `surface.js` produzido no Actions:
 declarações públicas intactas. A revisão independente reconstruiu o arquivo
 anterior byte a byte ao remover apenas o witness novo e restaurar a chamada
 anterior. [Proveniência original](evidence/r27-generated-provenance.json).
-**A qualidade nativa ainda está em execução; boundary instalado e benchmark
-continuam pendentes.**
+Os cinco gates de fonte e instalação passaram. A qualidade nativa concluiu
+**4.597 PASS, 17 SKIP, 3 TODO, zero falhas**, com tipos e 13 guards; o consumidor
+instalado concluiu **6 PASS / 203 assertions**, incluindo reprodução pelo gerador
+oficial. Todos os cleanups dos cinco runs passaram.
+[Recibo dos gates e vínculos imutáveis](evidence/r27-source-qualification.json).
+O [benchmark R27](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46852824691)
+está em execução sobre o instalado `8fce133ce7ffd9c2bf1fd5e28cc977d02c8e8436`,
+snapshot `553eb4cab1756b7a0d5fdb186f676a71465f22bc`.
 O benchmark mantém corpus integral, 306 observações, relógios, metas, viewport,
 retries e prazos. Nenhum ganho de desempenho foi antecipado.
 
