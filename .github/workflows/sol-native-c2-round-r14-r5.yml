@@ -1,0 +1,138 @@
+name: SOL Native Plan Reconciliation r14r5 Qualification
+on:
+  push:
+    branches: [sol-v11-operators]
+    paths:
+      - script/sol-native-c2-round-r14-r5/**
+      - .github/workflows/sol-native-c2-round-r14-r5.yml
+permissions:
+  contents: read
+concurrency:
+  group: sol-native-c2-round-r14-r5-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      R14_REFRESH_SOURCE: ${{ github.workspace }}/script/sol-native-credential-refresh-r14-r2
+      R14_HANDOFF_SOURCE: ${{ github.workspace }}/script/sol-v11-handoff-r13-r2
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify R14 source and immutable qualified dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p r14-native-c2-round-r5-evidence
+          python3 - <<'PY' | tee r14-native-c2-round-r5-evidence/source-roster.log
+          import ast, hashlib, json, os
+          from pathlib import Path
+          root = Path("script/sol-native-c2-round-r14-r5")
+          out = Path("r14-native-c2-round-r5-evidence")
+          raw = (root / "source-manifest.json").read_bytes()
+          manifest_sha = hashlib.sha256(raw).hexdigest()
+          assert manifest_sha == "d6d5056d9e12031e196ad1894e0ebfb8d7a727afc3122e4372a535061e4b967b"
+          manifest = json.loads(raw)
+          assert manifest["schema"] == "sol-native-c2-round-reconciliation-source-r14-r5"
+          assert manifest["entrypoint"] == "native_c2_round_r14.py"
+          assert manifest["testCount"] == 22
+          names = set()
+          for item in manifest["files"]:
+              name = item["path"]
+              assert name and not name.startswith("/") and all(part not in ("", ".", "..") for part in name.split("/"))
+              assert name not in names
+              names.add(name)
+              path = root / name
+              assert path.resolve() == path.absolute()
+              content = path.read_bytes()
+              assert len(content) == item["bytes"]
+              assert hashlib.sha256(content).hexdigest() == item["sha256"]
+              if name.endswith(".py"):
+                  ast.parse(content, filename=name)
+          tests = []
+          for test_path in sorted(root.glob("test_plan_reconciliation_r14.py")):
+              tree = ast.parse(test_path.read_bytes())
+              tests.extend(node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"))
+          assert len(tests) == manifest["testCount"] == 22
+          result = {"schema": "sol-r13-source-roster", "sourceManifestSHA256": manifest_sha,
+                    "files": manifest["files"], "status": "PASS", "sourceMembers": len(names),
+                    "testDefinitions": len(tests), "privatePayloadsIncluded": False,
+                    "nativeOperationsPerformed": False}
+          metadata = {"schema": "sol-github-qualification-context-r13",
+                      "runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+                      "headSHA": os.environ["GITHUB_SHA"], "jobKey": os.environ["GITHUB_JOB"],
+                      "workflow": ".github/workflows/sol-native-c2-round-r14-r5.yml",
+                      "workflowName": os.environ["GITHUB_WORKFLOW"], "repository": os.environ["GITHUB_REPOSITORY"],
+                      "sourceManifestSHA256": manifest_sha}
+          (out / "source-manifest.json").write_bytes(raw)
+          (out / "source-roster.json").write_text(json.dumps(result, indent=2) + "\n")
+          (out / "run-metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
+          print(json.dumps({"status": "PASS", "sourceMembers": len(names), "testDefinitions": len(tests),
+                            "sourceManifestSHA256": manifest_sha}))
+          PY
+      - name: Run 22 exact reconciliation and C6 environment tests on Linux
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' 2>&1 | tee r14-native-c2-round-r5-evidence/tests.log
+          import collections, json, sys, time, unittest
+          from pathlib import Path
+          root = Path("script/sol-native-c2-round-r14-r5").resolve()
+          out = Path("r14-native-c2-round-r5-evidence")
+          manifest = json.loads((root / "source-manifest.json").read_bytes())
+          expected = manifest["testCount"]
+          sys.path.insert(0, str(root))
+          suite = unittest.defaultTestLoader.discover(str(root), pattern="test_plan_reconciliation_r14.py")
+          discovered = suite.countTestCases()
+          if discovered != expected:
+              raise SystemExit("Actual discovered test count differs from the frozen source contract")
+          class EvidenceResult(unittest.TextTestResult):
+              def __init__(self, *args, **kwargs):
+                  super().__init__(*args, **kwargs)
+                  self.started = {}
+                  self.outcomes = []
+              def startTest(self, test):
+                  self.started[test.id()] = time.monotonic()
+                  super().startTest(test)
+              def record(self, test, status):
+                  self.outcomes.append({"id": test.id(), "status": status,
+                                        "durationSeconds": time.monotonic() - self.started[test.id()]})
+              def addSuccess(self, test):
+                  super().addSuccess(test); self.record(test, "PASS")
+              def addFailure(self, test, err):
+                  super().addFailure(test, err); self.record(test, "FAIL")
+              def addError(self, test, err):
+                  super().addError(test, err); self.record(test, "ERROR")
+              def addSkip(self, test, reason):
+                  super().addSkip(test, reason); self.record(test, "SKIP")
+              def addExpectedFailure(self, test, err):
+                  super().addExpectedFailure(test, err); self.record(test, "EXPECTED_FAILURE")
+              def addUnexpectedSuccess(self, test):
+                  super().addUnexpectedSuccess(test); self.record(test, "UNEXPECTED_SUCCESS")
+          result = unittest.TextTestRunner(verbosity=2, stream=sys.stdout, resultclass=EvidenceResult).run(suite)
+          report = {"schema": "sol-r13-unittest-results", "expectedTests": expected,
+                    "discoveredTests": discovered, "testsRun": result.testsRun, "successful": result.wasSuccessful(),
+                    "failures": [{"id": test.id(), "traceback": detail} for test, detail in result.failures],
+                    "errors": [{"id": test.id(), "traceback": detail} for test, detail in result.errors],
+                    "skipped": [{"id": test.id(), "reason": detail} for test, detail in result.skipped],
+                    "expectedFailures": [{"id": test.id(), "traceback": detail} for test, detail in result.expectedFailures],
+                    "unexpectedSuccesses": [test.id() for test in result.unexpectedSuccesses]}
+          outcomes = {"schema": "sol-r13-unittest-outcomes", "tests": result.outcomes,
+                      "counts": dict(collections.Counter(item["status"] for item in result.outcomes))}
+          (out / "test-results.json").write_text(json.dumps(report, indent=2) + "\n")
+          (out / "test-outcomes.json").write_text(json.dumps(outcomes, indent=2) + "\n")
+          good = result.wasSuccessful() and result.testsRun == expected
+          good = good and not any(report[key] for key in ("failures", "errors", "skipped", "expectedFailures", "unexpectedSuccesses"))
+          raise SystemExit(0 if good else 1)
+          PY
+      - name: Retain actual R14 source qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-native-c2-round-r14-r5-qualification
+          path: r14-native-c2-round-r5-evidence/
+          retention-days: 30
+          if-no-files-found: error
