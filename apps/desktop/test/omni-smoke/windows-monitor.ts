@@ -28,7 +28,7 @@ const archivePin = "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332a
 const executable = path.join(toolkit, "engines", "gitleaks", "8.30.1-win32-x64", "gitleaks.exe")
 const roots: ReturnType<typeof identity>[] = []
 const children: ReturnType<typeof identity>[] = []
-const dialogs: { title: string; decision: string; image: string }[] = []
+const dialogs: { title: string; decision: string; image?: string; imageDiagnostic?: string }[] = []
 const stopProvider = await fakeLLM(["selected", "kept"].map((target) => ({
   name: "process_control",
   args: { action: "start", argv: [BUN, "-e", "setInterval(() => {}, 1000)", "windows-monitor-" + target], mode: "pipe" },
@@ -146,7 +146,8 @@ try {
     assert.ok(children.every((child) => current.some((row) => matches(row, child))), "cancelling Stop changed the owned workloads")
   }
   bothRemain()
-  evidence.workloads = children
+  evidence.workloads = records.map((row, index) => ({ identity: children[index], recordID: row.recordID,
+    supervisorID: row.supervisorID, owner: row.owner, executable: row.executable }))
 
   stage = "packaged renderer and Monitor navigation"
   const port = await waitFor("loopback renderer debugger", async () => {
@@ -176,8 +177,12 @@ try {
     return "[...( " + container + " )?.querySelectorAll('button') ?? []].find(node => node.textContent.trim() === " + JSON.stringify(label) + ")"
   }
   async function click(label: string, expression: string) {
-    await waitFor(label, () => evaluate<boolean>("(() => { const node = " + expression +
-      "; if (!node || node.disabled || !node.getClientRects().length) return; node.scrollIntoView({block:'nearest'}); node.click(); return true })()"))
+    const point = await waitFor(label, () => evaluate<{ x: number; y: number }>("(() => { const node = " + expression +
+      "; if (!node || node.disabled || !node.getClientRects().length) return; node.scrollIntoView({block:'center', inline:'nearest'});" +
+      " const rect = node.getBoundingClientRect(); const x = rect.left + rect.width / 2; const y = rect.top + rect.height / 2;" +
+      " return node.contains(document.elementFromPoint(x, y)) ? {x, y} : undefined })()"))
+    await page.send("Input.dispatchMouseEvent", { type: "mousePressed", ...point, button: "left", buttons: 1, clickCount: 1 })
+    await page.send("Input.dispatchMouseEvent", { type: "mouseReleased", ...point, button: "left", buttons: 0, clickCount: 1 })
   }
   async function text(needle: string) {
     await waitFor(needle, () => evaluate<boolean>(selector(panel) + "?.innerText.includes(" + JSON.stringify(needle) + ") || undefined"))
@@ -198,9 +203,17 @@ try {
     const child = Bun.spawn(["powershell.exe", "-NoLogo", "-NoProfile", "-File", path.join(import.meta.dir, "windows-monitor-dialog.ps1"),
       String(server.pid), title, label, detail, file], { stdout: "pipe", stderr: "pipe", timeout: 25_000 })
     const [code, out, err] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()])
+    if (code !== 0) {
+      const panelState = "(() => { const node = " + control + "; return { button: node?.innerText," +
+        " disabled: node?.disabled, panel: " + selector(panel) + "?.innerText.slice(0, 1800) } })()"
+      evidence.dialogFailure = { title, decision: label, renderer: await evaluate(panelState).catch(() => undefined) }
+      const screenshot = await page.send<{ data: string }>("Page.captureScreenshot", { format: "png" }).catch(() => undefined)
+      if (screenshot) await writeFile(path.join(output, "renderer-at-dialog-failure.png"), Buffer.from(screenshot.data, "base64"))
+    }
     assert.equal(code, 0, title + " native dialog failed: " + err)
     assert.equal(out.trim(), "invoked")
-    dialogs.push({ title, decision: label, image: path.basename(file) })
+    const image = await lstat(file).then(() => path.basename(file), () => undefined)
+    dialogs.push({ title, decision: label, image, imageDiagnostic: err.trim() || undefined })
   }
 
   stage = "native Stop cancellation and confirmation"
