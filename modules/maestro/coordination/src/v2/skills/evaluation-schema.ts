@@ -75,7 +75,7 @@ export function problems(suite: Suite) {
       }
       if (assertion.kind === "json-equals") {
         try {
-          JSON.parse(assertion.expectedJSON)
+          parseJSON(assertion.expectedJSON)
         } catch {
           issues.push(`Assertion ${item.id}/${assertion.id} has invalid expectedJSON`)
         }
@@ -83,4 +83,16 @@ export function problems(suite: Suite) {
     }
   }
   return issues
+}
+
+/** JavaScript cannot compare overflowed or rounded integral JSON numbers as exact values. */
+export function parseJSON(text: string): unknown {
+  return JSON.parse(text, (_, value: unknown) => {
+    if (
+      typeof value === "number" &&
+      (!Number.isFinite(value) || (Number.isInteger(value) && !Number.isSafeInteger(value)))
+    )
+      throw new Error("JSON number exceeds exact comparison bounds")
+    return value
+  })
 }

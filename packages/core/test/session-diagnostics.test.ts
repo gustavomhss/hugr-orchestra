@@ -31,9 +31,9 @@ const secret = "private prompt and tool payload sentinel"
 const assertions: PermissionV2.AssertInput[] = []
 let denied: SessionSchema.ID | undefined
 const permission = Layer.succeed(PermissionV2.Service, PermissionV2.Service.of({
-  evaluate: () => Effect.die("unused"), authorize: () => Effect.die("unused"), askExplicit: () => Effect.die("unused"),
+  evaluate: () => Effect.succeed("allow" as const), authorize: () => Effect.die("unused"), askExplicit: () => Effect.die("unused"),
   assert: (input) => Effect.sync(() => assertions.push(input)).pipe(Effect.andThen(
-    input.sessionID === denied ? Effect.fail(new PermissionV2.CorrectedError({ feedback: "Keep this child private." })) : Effect.void)),
+    input.resources.includes(denied ?? "") ? Effect.fail(new PermissionV2.CorrectedError({ feedback: "Keep this child private." })) : Effect.void)),
   ask: () => Effect.die("unused"), reply: () => Effect.die("unused"), cancelSession: () => Effect.void,
   get: () => Effect.die("unused"), forSession: () => Effect.die("unused"), list: () => Effect.die("unused"),
 }))
@@ -146,8 +146,8 @@ describe("native session diagnostics", () => {
     const settled = yield* settleTool(registry, call())
     const output = Schema.decodeUnknownSync(SessionDiagnosticsTool.Output)(settled.output?.structured)
     expect(output.sessions.map((item) => item.sessionID)).toEqual([root, child, grandchild])
-    expect(assertions.map((item) => item.sessionID)).toEqual([root, child, grandchild])
-    expect(assertions.every((item) => item.action === SessionDiagnosticsTool.name && item.resources[0] === item.sessionID)).toBe(true)
+    expect(assertions.map((item) => item.resources[0])).toEqual([root, child, grandchild])
+    expect(assertions.every((item) => item.action === SessionDiagnosticsTool.name && item.sessionID === root)).toBe(true)
     expect(assertions[1].source).toEqual({ type: "tool", messageID: toolIdentity.assistantMessageID, callID: "diagnostics-call" })
     expect(yield* SessionDiagnostics.collect({ sessionID: foreign, scope })).toBeUndefined()
     expect(yield* SessionDiagnostics.collect({ sessionID: root, scope: { ...scope, projectID: Project.ID.make("foreign") } })).toBeUndefined()
@@ -160,7 +160,7 @@ describe("native session diagnostics", () => {
     const registry = yield* ToolRegistry.Service
     expect(yield* executeTool(registry, call())).toEqual({ type: "error",
       value: "The owner declined this call and said: Keep this child private." })
-    expect(assertions.map((item) => item.sessionID)).toEqual([root, child])
+    expect(assertions.map((item) => item.resources[0])).toEqual([root, child])
     assertions.length = 0
     const settled = yield* settleTool(registry, call(false))
     const output = Schema.decodeUnknownSync(SessionDiagnosticsTool.Output)(settled.output?.structured)

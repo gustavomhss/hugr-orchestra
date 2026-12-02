@@ -18,6 +18,8 @@ The default includes the current session and authorized descendants in the same 
 
 One call reads up to 32 sessions, the latest 256 assistant turns per session and 512 tools within those turns. Each session lists its eight largest model/tool groups with omitted-group counts. Truncation and unknown measurements stay explicit; zero is a known measured zero only when the accompanying coverage supports it. A running session can change while the report is read.
 
+New turns label cost unavailable when usage or an applicable catalog rate is missing; an explicit provider zero or a valid free catalog rate stays known. Historical rows retain their recorded provenance. Older versions could record a catalog zero without verifying a price; diagnostics do not reconstruct or reprice those old turns.
+
 ## Export traces to an OTLP receiver
 
 Tracing is opt-in. Set `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` to a complete OTLP/HTTP traces URL before starting the server. If it is absent, tracing falls back to `OTEL_EXPORTER_OTLP_ENDPOINT` with `/v1/traces` appended. With neither endpoint configured, Orchestra starts no trace exporter.

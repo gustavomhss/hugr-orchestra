@@ -11,6 +11,7 @@ import { SessionSchema } from "../session/schema"
 import { ToolPermissionFailure } from "./permission-failure"
 import { ToolRegistry } from "./registry"
 import { Tool } from "./tool"
+import { ToolTargetPermission } from "./target-permission"
 import { Tools } from "./tools"
 
 export const name = "session_diagnostics"
@@ -39,9 +40,7 @@ const layer = Layer.effectDiscard(Effect.gen(function* () {
       output: Output,
       toModelOutput: ({ output }) => [{ type: "text", text: JSON.stringify(output) }],
       execute: (input, context) => Effect.gen(function* () {
-        const source = { type: "tool" as const, messageID: context.assistantMessageID, callID: context.toolCallID }
-        const assert = (sessionID: SessionSchema.ID) => permission.assert({ sessionID, agent: context.agent,
-          action: name, resources: [sessionID], save: [sessionID], source })
+        const assert = (targetSessionID: SessionSchema.ID) => ToolTargetPermission.assert(permission, context, { action: name, targetSessionID })
         yield* assert(context.sessionID)
         if (!(yield* SessionDiagnostics.locate(context.sessionID, scope)))
           return yield* Effect.fail(new ToolFailure({ message: "The current session is unavailable in this location." }))

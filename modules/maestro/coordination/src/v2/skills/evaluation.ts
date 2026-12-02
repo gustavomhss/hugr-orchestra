@@ -19,6 +19,7 @@ export function observe(messages: Messages, skill: string, assertions: readonly 
   const prompt = prompts[0]
   if (prompts.length !== 1) issues.push("requires-one-fresh-prompt")
   if (prompt?.files?.length || prompt?.agents?.length) issues.push("attachments-not-qualified")
+  if (prompt?.promptContext?.reminders.length) issues.push("host-reminders-not-qualified")
   if (messages.some((message) => message.type !== "user" && message.type !== "assistant"))
     issues.push("extra-context-or-compacted-history")
   const assistants = messages.filter((message) => message.type === "assistant")
@@ -28,6 +29,7 @@ export function observe(messages: Messages, skill: string, assertions: readonly 
   if (models.length !== 1 || agents.length !== 1) issues.push("mixed-or-missing-executor")
   const reply = prompt && TaskTool.completedReply(messages, prompt.id)
   if (!reply) issues.push("no-completed-final-response")
+  if (reply && reply.finish !== "stop") issues.push("final-response-truncated-or-nonterminal")
   const text =
     reply?.content
       .filter((part) => part.type === "text")
@@ -38,6 +40,7 @@ export function observe(messages: Messages, skill: string, assertions: readonly 
   for (const message of assistants)
     for (const part of message.content) {
       if (part.type !== "tool") continue
+      if (part.name === TaskTool.name) issues.push("delegated-execution-not-qualified")
       if (part.state.status === "pending" || part.state.status === "running") issues.push("unfinished-tool")
       if (part.name !== "skill") continue
       if (part.state.status === "pending") continue
@@ -80,12 +83,12 @@ export function check(text: string, assertion: SkillEvaluationSchema.Assertion) 
   if (assertion.kind === "equals") return text === assertion.value
   if (assertion.kind !== "json-equals") return false
   try {
-    let value: unknown = JSON.parse(text)
+    let value = SkillEvaluationSchema.parseJSON(text)
     for (const segment of assertion.path) {
       if (value === null || typeof value !== "object" || !Object.hasOwn(value, segment)) return false
       value = (value as Record<string, unknown>)[segment]
     }
-    return canonical(value) === canonical(JSON.parse(assertion.expectedJSON))
+    return canonical(value) === canonical(SkillEvaluationSchema.parseJSON(assertion.expectedJSON))
   } catch {
     return false
   }
@@ -95,7 +98,7 @@ function canonical(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`
   if (value && typeof value === "object")
     return `{${Object.entries(value)
-      .sort(([a], [b]) => a.localeCompare(b))
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
       .map(([key, item]) => `${JSON.stringify(key)}:${canonical(item)}`)
       .join(",")}}`
   return JSON.stringify(value)

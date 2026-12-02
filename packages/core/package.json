@@ -517,6 +517,7 @@
     "./tool/text": "./src/tool/text.ts",
     "./tool/todowrite": "./src/tool/todowrite.ts",
     "./tool/session-diagnostics": "./src/tool/session-diagnostics.ts",
+    "./tool/target-permission": "./src/tool/target-permission.ts",
     "./tool/tool": "./src/tool/tool.ts",
     "./tool/permission-failure": "./src/tool/permission-failure.ts",
     "./tool/tools": "./src/tool/tools.ts",

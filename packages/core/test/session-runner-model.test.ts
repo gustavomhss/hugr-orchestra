@@ -209,8 +209,12 @@ describe("SessionRunnerModel", () => {
 
       expect(SessionRunnerModel.cost(list, tokens)).toBeCloseTo((1000 * 3 + 500 * 15 + 2000 * 0.3) / 1e6, 10)
       expect(SessionRunnerModel.cost([], tokens)).toBe(0)
+      expect(SessionRunnerModel.estimate([], tokens)).toBeUndefined()
+      expect(SessionRunnerModel.estimate([list[1]!], tokens)).toBeUndefined()
+      expect(SessionRunnerModel.estimate([{ input: 0, output: 0, cache: { read: 0, write: 0 } }], tokens)).toBe(0)
       const long = { ...tokens, input: 250_000 }
       expect(SessionRunnerModel.cost(list, long)).toBeCloseTo((250_000 * 6 + 500 * 22.5 + 2000 * 0.6) / 1e6, 10)
+      expect(SessionRunnerModel.estimate([list[1]!], long)).toBeCloseTo(SessionRunnerModel.cost(list, long), 10)
     }),
   )
 

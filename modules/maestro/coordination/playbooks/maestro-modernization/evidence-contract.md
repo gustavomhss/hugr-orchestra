@@ -55,13 +55,19 @@ incomplete. Any failed clean-suite test is contradictory. Duplicate parsed ident
 
 - JUnit identity is `<classname>::<name>`. An absent classname produces `::<name>`. Failure/error
   elements mean failed; a skipped element or a recognized not-run/disabled/suppressed status means
-  skipped. Unknown status/result attributes or a declared test count that conflicts with individual
-  results are incomplete. Nested suites are supported to depth 16.
+  skipped. Unknown status/result attributes are incomplete. Supplied suite and root totals that
+  conflict with individual results are contradictory; malformed counter syntax is incomplete.
+  Nested suites are supported to depth 16.
 - TRX identity is `<testId>::<testName>` when `testName` is present, otherwise `<testId>`.
   Per-run `executionId` is excluded so a canary can identify the same test. Ambiguous repeated IDs
   must be disambiguated by the runner's real test name; the assessor does not invent identities.
   `Passed` passes; `Failed`, `Error`, `Timeout`, `Aborted` fail; `NotExecuted`, `Inconclusive`,
   `Pending` are skipped. Other outcomes are incomplete.
+
+Supplied TRX totals, per-outcome counters and run summaries are checked against the individual
+results. A run-level error, timeout, abort or unexplained failure cannot disappear behind passing
+test rows. Summary conflicts remain findings alongside the actual failed/skipped individuals;
+summary fields never turn those individuals into passing evidence.
 
 The canary references a clean passing `assertionID`. Its source must match the captured target,
 its mutated bytes must differ, and its separate report must show that exact named assertion failed.

@@ -68,6 +68,7 @@ export function assess(manifest: ModernizationSchema.Manifest, captured: Capture
     if (!bytes) continue
     const report = ModernizationTestReport.read(bytes, suite.format)
     if ("reason" in report) { add("incomplete", suite.id, report.reason); continue }
+    for (const issue of report.issues ?? []) add(reportSeverity(issue), suite.id, issue)
     tests.set(suite.id, report.tests)
     if (report.tests.some((test) => test.status === "failed")) add("contradictory", suite.id, "tests-failed")
     if (report.tests.some((test) => test.status === "skipped")) add("incomplete", suite.id, "tests-skipped")
@@ -144,6 +145,7 @@ export function assess(manifest: ModernizationSchema.Manifest, captured: Capture
     if (!bytes) continue
     const report = ModernizationTestReport.read(bytes, canary.format)
     if ("reason" in report) { add("incomplete", canary.id, report.reason); continue }
+    for (const issue of report.issues ?? []) add(reportSeverity(issue), canary.id, issue)
     const test = report.tests.find((item) => item.id === assertion.testID)
     if (test?.status === "failed") detected.add(canary.id)
     if (!test || test.status === "skipped") add("incomplete", canary.id, "canary-test-not-executed")
@@ -169,4 +171,8 @@ export function assess(manifest: ModernizationSchema.Manifest, captured: Capture
 
 function equal(left: Uint8Array, right: Uint8Array) {
   return left.length === right.length && left.every((byte, index) => byte === right[index])
+}
+
+function reportSeverity(issue: string): Finding["severity"] {
+  return issue === "test-summary-mismatch" || issue === "run-summary-failed" ? "contradictory" : "incomplete"
 }

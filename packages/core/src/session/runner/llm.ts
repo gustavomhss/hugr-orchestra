@@ -512,8 +512,11 @@ const layer = Layer.effect(
           }
           const stepSettlement = publisher.stepSettlement()
           if (stepSettlement && !publisher.hasProviderError()) {
-            const cost = stepSettlement.cost ?? (model ? SessionRunnerModel.cost(SessionRunnerModel.pricing(model), stepSettlement.tokens) : 0)
-            const costSource = host ? "unavailable" : stepSettlement.cost === undefined ? "catalog" : "provider"
+            const estimate = model && stepSettlement.usageKnown
+              ? SessionRunnerModel.estimate(SessionRunnerModel.pricing(model), stepSettlement.tokens) : undefined
+            const cost = stepSettlement.cost ?? estimate ?? 0
+            const costSource = host ? "unavailable" : stepSettlement.cost !== undefined ? "provider"
+              : estimate !== undefined ? "catalog" : "unavailable"
             yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
               "orchestra.usage.known": stepSettlement.usageKnown,
               ...(stepSettlement.usageKnown ? {

@@ -3,11 +3,12 @@ import fs from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
 import { eq } from "drizzle-orm"
-import { Deferred, Effect, Fiber, Layer, Option, Schema, type Scope } from "effect"
+import { DateTime, Deferred, Effect, Fiber, Layer, Option, Schema, type Scope } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
+import { EventV2 } from "@orchestra/core/event"
 import { Global } from "@orchestra/core/global"
 import { Location } from "@orchestra/core/location"
 import { PermissionV2 } from "@orchestra/core/permission"
@@ -16,6 +17,8 @@ import { ProjectTable } from "@orchestra/core/project/sql"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { SessionMessage, SessionSchema, SessionStore } from "@orchestra/core/session"
 import { SessionExecution } from "@orchestra/core/session/execution"
+import { SessionEvent } from "@orchestra/core/session/event"
+import { SessionProjector } from "@orchestra/core/session/projector"
 import { SessionRunCoordinator } from "@orchestra/core/session/run-coordinator"
 import { SessionInputTable, SessionMessageTable, SessionTable } from "@orchestra/core/session/sql"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
@@ -64,6 +67,8 @@ const host = AppNodeBuilder.build(
     SessionStore.node,
     PermissionV2.node,
     MaestroSeats.node,
+    EventV2.node,
+    SessionProjector.node,
   ]),
   [
     [Database.node, Database.layerFromPath(":memory:")],
@@ -190,6 +195,71 @@ const queued = Effect.gen(function* () {
     .run()
     .pipe(Effect.orDie)
 })
+
+test("a staged revert is not accepted as a fresh evaluation Session", () =>
+  run(
+    Effect.gen(function* () {
+      const database = yield* Database.Service
+      yield* database.db
+        .update(SessionTable)
+        .set({ revert: { messageID: SessionMessage.ID.make("msg_skill_prompt") } })
+        .where(eq(SessionTable.id, childID))
+        .run()
+        .pipe(Effect.orDie)
+      expect((yield* call()).result).toEqual({
+        type: "error",
+        value: "Skill evaluation: reverted execution is not a fresh evaluation Session",
+      })
+    }),
+  ))
+
+test("a committed revert stays disqualified after its projected history looks fresh again", () =>
+  run(
+    Effect.gen(function* () {
+      const events = yield* EventV2.Service
+      const store = yield* SessionStore.Service
+      const before = yield* store.entries(childID)
+      yield* events.publish(SessionEvent.RevertEvent.Committed, {
+        sessionID: childID,
+        messageID: SessionMessage.ID.make("msg_skill_prompt"),
+        timestamp: DateTime.makeUnsafe(2000),
+      })
+      expect(yield* store.entries(childID)).toEqual([])
+      for (const [index, entry] of before.entries())
+        yield* write(childID, index + 5, {
+          ...encode(entry.message),
+          id: `msg_after_revert_${index}`,
+        })
+      expect((yield* store.entries(childID)).filter((entry) => entry.message.type === "user")).toHaveLength(1)
+      expect((yield* call()).result).toEqual({
+        type: "error",
+        value: "Skill evaluation: reverted execution is not a fresh evaluation Session",
+      })
+    }),
+  ))
+
+test("a complete one-prompt history with imported negative sequences is disqualified", () =>
+  run(
+    Effect.gen(function* () {
+      const database = yield* Database.Service
+      yield* database.db
+        .update(SessionMessageTable)
+        .set({ seq: -2 })
+        .where(eq(SessionMessageTable.id, SessionMessage.ID.make("msg_skill_prompt")))
+        .run()
+        .pipe(Effect.orDie)
+      yield* database.db
+        .update(SessionMessageTable)
+        .set({ seq: -1 })
+        .where(eq(SessionMessageTable.id, SessionMessage.ID.make("msg_skill_final")))
+        .run()
+        .pipe(Effect.orDie)
+      expect((yield* call()).result).toEqual({
+        type: "error",
+        value: "Skill evaluation: imported or forked history is not a fresh evaluation Session",
+      })
+    }),
+  ))
 
 test("native inspection returns bounded evidence and accounting without transcript text or execution", () =>
   run(

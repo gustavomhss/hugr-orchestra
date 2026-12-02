@@ -19,6 +19,8 @@ Interpret coverage before numbers. A response covers up to 32 sessions, the most
 
 Report the strongest supported observation, its scope and missing coverage. Diagnosis, quality judgments and A/B conclusions need additional evidence.
 
+Historical provenance is read as recorded. Older versions could label an unpriced turn as a catalog zero; this tool cannot reconstruct the missing historical rate. New turns mark missing or inapplicable prices unavailable while preserving an explicit provider zero or a valid free rate.
+
 ## Optional external tracing
 
 The existing OTLP exporter accepts `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` as a complete traces URL and `OTEL_EXPORTER_OTLP_TRACES_HEADERS` for authentication. The shared endpoint remains the fallback. Setting only the traces endpoint does not activate log or metric exporters. Export stays off when neither endpoint is set.

@@ -109,6 +109,19 @@ report. Missing or corrupt evidence is reported without rerunning the review; ol
 unavailable evidence. The [engagement guide](review.md#independent-engagement-reports) explains scope, limits and
 the remaining unsupported work. This does not update an already installed app.
 
+## Evidence and skill measurements
+
+For a migration, ask Maestro to load its modernization playbook. It can assess a pinned evidence packet, connecting
+source rules to assertions, test results and output comparisons while keeping execution provenance explicit. A
+consistent packet does not by itself prove behavioral equivalence. See [Modernization](modernization.md).
+
+For a skill change, Maestro can compare fresh native child Sessions with deterministic response assertions, positive
+and negative trigger cases, and recorded cost/token/duration measurements. Training and holdout cases stay separate;
+missing or inconsistent evidence remains visible. See [Skill evaluation](skill-evaluation.md).
+
+Session diagnostics report bounded operational accounting without echoing transcript content. The existing OTLP
+exporter can optionally send traces to a compatible endpoint; see [Observability](observability.md).
+
 ## Asking Maestro about Orchestra
 
 Maestro carries a guide to every part of Orchestra: the apps, the agents and their skills, engines and Claude mode,

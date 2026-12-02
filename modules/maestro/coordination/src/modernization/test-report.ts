@@ -5,7 +5,7 @@ import { isUtf8 } from "node:buffer"
 import { ModernizationSchema } from "./schema"
 
 export type Test = { readonly id: string; readonly status: "passed" | "failed" | "skipped" }
-export type Result = { readonly tests: readonly Test[] } | { readonly reason: string }
+export type Result = { readonly tests: readonly Test[]; readonly issues?: readonly string[] } | { readonly reason: string }
 
 /** Read individual outcomes. A summary count, a named test, or an empty suite is never execution evidence. */
 export function read(bytes: Uint8Array, format: "junit" | "trx"): Result {
@@ -38,12 +38,15 @@ function xml(text: string): unknown {
 function junit(document: Record<string, unknown>): Result {
   const root = object(document.testsuites)
   if (!root && !document.testsuite) return { reason: "invalid-junit-root" }
-  return suites(root?.testsuite ?? document.testsuite, 0)
+  const result = suites(root?.testsuite ?? document.testsuite, 0)
+  if ("reason" in result || !root) return result
+  return report(result.tests, [...(result.issues ?? []), ...junitSummary(root, result.tests)])
 }
 
 function suites(value: unknown, depth: number): Result {
   if (depth > 16) return { reason: "report-depth" }
   const tests: Test[] = []
+  const issues: string[] = []
   for (const entry of list(value)) {
     const suite = object(entry)
     if (!suite) return { reason: "invalid-suite" }
@@ -61,12 +64,29 @@ function suites(value: unknown, depth: number): Result {
       const nested = suites(suite.testsuite, depth + 1)
       if ("reason" in nested) return nested
       tests.push(...nested.tests)
+      issues.push(...(nested.issues ?? []))
     }
     if (tests.length > ModernizationSchema.limits.tests) return { reason: "test-limit" }
-    if (suite["@tests"] !== undefined && (!/^\d+$/.test(String(suite["@tests"])) || Number(suite["@tests"]) !== tests.length - start))
-      return { reason: "test-summary-mismatch" }
+    issues.push(...junitSummary(suite, tests.slice(start)))
   }
-  return { tests }
+  return report(tests, issues)
+}
+
+function junitSummary(summary: Record<string, unknown>, tests: readonly Test[]) {
+  const issues = countIssue(summary["@tests"], tests.length)
+  const failed = tests.filter((test) => test.status === "failed").length
+  // Some dialects omit errors or failures. A supplied count still cannot exceed all failed individuals.
+  for (const key of ["@failures", "@errors", "@skipped", "@disabled"]) {
+    if (summary[key] === undefined) continue
+    const value = count(summary[key])
+    if (value === undefined) issues.push("test-summary-invalid")
+    else if (value > (["@skipped", "@disabled"].includes(key) ? tests.filter((test) => test.status === "skipped").length : failed))
+      issues.push("test-summary-mismatch")
+  }
+  const failures = count(summary["@failures"])
+  const errors = count(summary["@errors"])
+  if (failures !== undefined && errors !== undefined && failures + errors !== failed) issues.push("test-summary-mismatch")
+  return issues
 }
 
 function junitStatus(test: Record<string, unknown>): Test["status"] | undefined {
@@ -84,6 +104,7 @@ function trx(document: Record<string, unknown>): Result {
   const results = object(run?.Results)
   if (!run || !results) return { reason: "invalid-trx-root" }
   const tests: Test[] = []
+  const outcomes = new Map<string, number>()
   for (const entry of list(results.UnitTestResult)) {
     const test = object(entry)
     if (!test || typeof test["@testId"] !== "string" || !test["@testId"].trim()) return { reason: "unnamed-test" }
@@ -94,9 +115,47 @@ function trx(document: Record<string, unknown>): Result {
     const name = typeof test["@testName"] === "string" && test["@testName"].trim() ? `::${test["@testName"]}` : ""
     tests.push({ id: `${test["@testId"]}${name}`,
       status: outcome === "Passed" ? "passed" : ["NotExecuted", "Inconclusive", "Pending"].includes(String(outcome)) ? "skipped" : "failed" })
+    outcomes.set(String(outcome), (outcomes.get(String(outcome)) ?? 0) + 1)
     if (tests.length > ModernizationSchema.limits.tests) return { reason: "test-limit" }
   }
-  return { tests }
+  if (run.ResultSummary === undefined) return { tests }
+  const summary = object(run.ResultSummary)
+  if (!summary) return report(tests, ["test-summary-invalid"])
+  const issues: string[] = []
+  const outcome = summary["@outcome"]
+  if (["Error", "Timeout", "Aborted"].includes(String(outcome)) ||
+    (outcome === "Failed" && !tests.some((test) => test.status === "failed"))) issues.push("run-summary-failed")
+  else if (["NotExecuted", "Inconclusive", "Pending"].includes(String(outcome))) issues.push("run-summary-incomplete")
+  else if (outcome !== undefined && outcome !== "Completed" && outcome !== "Passed" && outcome !== "Failed") issues.push("unknown-run-outcome")
+  if (outcome === "Passed" && tests.some((test) => test.status === "failed")) issues.push("test-summary-mismatch")
+  if (summary.Counters !== undefined) {
+    const counters = object(summary.Counters)
+    if (!counters) issues.push("test-summary-invalid")
+    if (counters) {
+      issues.push(...countIssue(counters["@total"], tests.length))
+      issues.push(...countIssue(counters["@executed"], tests.length - (outcomes.get("NotExecuted") ?? 0) - (outcomes.get("Pending") ?? 0)))
+      for (const [key, outcome] of [["passed", "Passed"], ["failed", "Failed"], ["error", "Error"], ["timeout", "Timeout"],
+        ["aborted", "Aborted"], ["notExecuted", "NotExecuted"], ["inconclusive", "Inconclusive"], ["pending", "Pending"]])
+        issues.push(...countIssue(counters[`@${key}`], outcomes.get(outcome) ?? 0))
+      for (const key of ["passedButRunAborted", "notRunnable", "disconnected", "warning", "completed", "inProgress"])
+        issues.push(...countIssue(counters[`@${key}`], 0))
+    }
+  }
+  return report(tests, issues)
+}
+
+function report(tests: readonly Test[], issues: readonly string[]): Result {
+  return { tests, ...(issues.length ? { issues: [...new Set(issues)] } : {}) }
+}
+
+function count(value: unknown) {
+  return typeof value === "string" && /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) ? Number(value) : undefined
+}
+
+function countIssue(value: unknown, expected: number) {
+  if (value === undefined) return []
+  const parsed = count(value)
+  return parsed === undefined ? ["test-summary-invalid"] : parsed === expected ? [] : ["test-summary-mismatch"]
 }
 
 function object(value: unknown): Record<string, unknown> | undefined {

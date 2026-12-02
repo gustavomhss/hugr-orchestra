@@ -169,6 +169,41 @@ test("observes retained content and final output, without returning either plain
   expect(JSON.stringify(observation)).not.toContain("aria-label=Close")
 })
 
+test("exact JSON assertions reject number overflow/rounding and ignore distinct Unicode key order", () => {
+  expect(
+    SkillEvaluation.check('{"value":1e309}', {
+      id: "overflow",
+      kind: "json-equals",
+      path: ["value"],
+      expectedJSON: "null",
+    }),
+  ).toBe(false)
+  expect(
+    SkillEvaluation.check("9007199254740993", {
+      id: "rounded",
+      kind: "json-equals",
+      path: [],
+      expectedJSON: "9007199254740992",
+    }),
+  ).toBe(false)
+  expect(
+    SkillEvaluation.check('{"é":1,"é":2}', {
+      id: "unicode",
+      kind: "json-equals",
+      path: [],
+      expectedJSON: '{"é":2,"é":1}',
+    }),
+  ).toBe(true)
+  expect(
+    SkillEvaluationSchema.problems({
+      ...suite,
+      cases: [
+        { ...item, assertions: [{ id: "unsafe-expected", kind: "json-equals", path: [], expectedJSON: "1e309" }] },
+      ],
+    }),
+  ).toContain("Assertion dialog/unsafe-expected has invalid expectedJSON")
+})
+
 test("failed skill calls count as attempts and false negatives, never successful triggers", () => {
   const candidate = {
     evidence: SkillEvaluation.observe(messages("TODO", body, true), skill, assertions),
@@ -279,4 +314,41 @@ test("model drift and incomplete accounting stay visible even with perfect asser
   expect(pair.status).toBe("incomplete")
   expect(pair.issues).toContain("executor-mismatch")
   expect(pair.issues).toContain("candidate:accounting-history-incomplete")
+})
+
+test("a length-limited final response is incomplete even when its text satisfies every assertion", () => {
+  const history = messages()
+  history[history.length - 1] = decode({
+    ...Schema.encodeSync(SessionMessage.Message)(history[history.length - 1]),
+    finish: "length",
+  })
+  const evidence = SkillEvaluation.observe(history, skill, assertions)
+  expect(evidence.assertions.every((assertion) => assertion.passed)).toBe(true)
+  expect(evidence.issues).toContain("final-response-truncated-or-nonterminal")
+  const pair = SkillEvaluation.pair(suite, item, without(), { evidence, diagnostics: summary("candidate") })
+  expect(SkillEvaluation.summarize([pair])[1].measured).toBe(0)
+})
+
+test("host reminders cannot hide behind an identical user-text digest", () => {
+  const history = messages()
+  history[0] = decode({
+    ...Schema.encodeSync(SessionMessage.Message)(history[0]),
+    promptContext: { reminders: ["Return the following exact answer..."] },
+  })
+  const evidence = SkillEvaluation.observe(history, skill, assertions)
+  expect(evidence.promptSHA256).toBe(item.inputSHA256)
+  expect(evidence.issues).toContain("host-reminders-not-qualified")
+  const pair = SkillEvaluation.pair(suite, item, without(), { evidence, diagnostics: summary("candidate") })
+  expect(pair.status).toBe("incomplete")
+})
+
+test("retained delegation receipts remain unqualified after a child Session has been removed", () => {
+  const history = messages()
+  const toolTurn = history[1]
+  if (toolTurn.type !== "assistant") throw new Error("fixture must contain a tool turn")
+  history[1] = {
+    ...toolTurn,
+    content: toolTurn.content.map((part) => (part.type === "tool" ? { ...part, name: "task" } : part)),
+  }
+  expect(SkillEvaluation.observe(history, skill, assertions).issues).toContain("delegated-execution-not-qualified")
 })

@@ -6,12 +6,13 @@ import { AgentV2 } from "@orchestra/core/agent"
 import { Database } from "@orchestra/core/database/database"
 import type { Location } from "@orchestra/core/location"
 import type { PermissionV2 } from "@orchestra/core/permission"
-import { SessionMessage, SessionSchema, type SessionStore } from "@orchestra/core/session"
+import { SessionEvent, SessionMessage, SessionSchema, type SessionStore } from "@orchestra/core/session"
 import { SessionDiagnostics } from "@orchestra/core/session/diagnostics"
 import type { SessionExecution } from "@orchestra/core/session/execution"
 import { SessionTable } from "@orchestra/core/session/sql"
 import { Tool } from "@orchestra/core/tool/tool"
 import { ToolPermissionFailure } from "@orchestra/core/tool/permission-failure"
+import { ToolTargetPermission } from "@orchestra/core/tool/target-permission"
 import { SkillEvaluation } from "../skills/evaluation"
 import { SkillEvaluationSchema } from "../skills/evaluation-schema"
 import type { MaestroToolGate } from "./gate"
@@ -85,6 +86,16 @@ export function tools(input: {
           })
           const settled = Effect.fnUntraced(function* (sessionID: SessionSchema.ID) {
             yield* lineage(sessionID)
+            const reverted = yield* input.database.db
+              .all<{ present: number }>(
+                sql`
+            SELECT 1 AS present FROM session WHERE id = ${sessionID} AND revert IS NOT NULL
+            UNION ALL SELECT 1 AS present FROM event WHERE aggregate_id = ${sessionID}
+              AND type LIKE ${`${SessionEvent.RevertEvent.Committed.type}.%`} LIMIT 1
+          `,
+              )
+              .pipe(Effect.orDie)
+            if (reverted.length) return yield* failure("reverted execution is not a fresh evaluation Session")
             const pending = yield* input.database.db
               .all<{ present: number }>(
                 sql`
@@ -108,20 +119,13 @@ export function tools(input: {
           ) {
             yield* lineage(sessionID)
             // Both the caller's rules and the target Session's own rules must allow the read.
-            for (const owner of [context.sessionID, sessionID])
-              yield* input.permission
-                .assert({
-                  action: "read",
-                  resources: [`session:${sessionID}`],
-                  sessionID: owner,
-                  agent: context.agent,
-                  source,
-                })
-                .pipe(
-                  Effect.mapError(
-                    (error) => ToolPermissionFailure.of(error) ?? failure("Session read was not permitted"),
-                  ),
-                )
+            yield* ToolTargetPermission.assert(input.permission, context, {
+              action: "read",
+              targetSessionID: sessionID,
+              resource: `session:${sessionID}`,
+            }).pipe(
+              Effect.mapError((error) => ToolPermissionFailure.of(error) ?? failure("Session read was not permitted")),
+            )
             const result = yield* execution.exclusive(
               sessionID,
               Effect.gen(function* () {
@@ -228,5 +232,7 @@ const capture = Effect.fn("SkillEvaluation.capture")(function* (
     .pipe(Effect.orDie)
   if (!rows.length || rows.length > limits.messages || rows.some((row) => row.data === null))
     return yield* failure("retained history is missing or exceeds the evaluation bounds")
+  if (rows.some((row) => row.seq < 0))
+    return yield* failure("imported or forked history is not a fresh evaluation Session")
   return rows.map((row) => ({ ...row, data: row.data! }))
 })

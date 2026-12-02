@@ -133,7 +133,7 @@ const layer = Layer.effectDiscard(
         ...MaestroWorkflowTools.tools({ services, gate, publication }),
         ...MaestroWorkflowDraftTools.tools({ services, gate, relay, publication }),
         ...MaestroHookDraftTools.tools({ services, gate, relay, location, permission }),
-        ...MaestroModernizationTools.tools({ services, gate, permission }),
+        ...MaestroModernizationTools.tools({ services, gate, permission, location }),
         ...MaestroSkillEvaluationTools.tools({ gate, permission, store, database, location,
           execution: yield* MaestroReviewTools.Execution }),
         ...MaestroAtlasMemoryTools.tools({ agents, seats, permission, git, location }),
