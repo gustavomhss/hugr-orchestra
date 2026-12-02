@@ -73,6 +73,8 @@ html[data-color-scheme="light"] .wf-scope {
   --kind-step: #376ea5;
   --kind-gate: #3d7e5e;
   --kind-warm: #846f45;
+  --wf-tile-shadow: 0 1px 2px rgba(28, 46, 65, 0.08);
+  --wf-drag-shadow: 0 6px 16px rgba(28, 46, 65, 0.12);
   --wf-drawer-shadow: -18px 0 40px rgba(28, 46, 65, 0.12);
   --wf-wait-shadow: inset 0 1px 0 #fff, 0 10px 26px rgba(60, 50, 30, 0.08);
   --wf-warm-rule: rgba(160, 130, 80, 0.2);
@@ -454,6 +456,14 @@ html[data-color-scheme="light"] .wf-scope {
   justify-content: flex-end;
   gap: 6px;
 }
+.wf-lib .wf-actions > .mx-btn {
+  flex: none;
+}
+.wf-library-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .wf-badges {
   display: flex;
   flex-wrap: wrap;
@@ -553,16 +563,79 @@ html[data-color-scheme="light"] .wf-scope {
 /* The library: the Updated column needs only a short time, and a narrow window gives the name that room back. */
 .wf-lhead.wf-lib,
 .wf-lib .wf-lrow {
-  grid-template-columns: 32px minmax(0, 1fr) 210px 120px 74px;
+  grid-template-columns: 36px minmax(0, 1fr) 210px 100px minmax(110px, auto);
+  column-gap: 16px;
 }
-@media (max-width: 1100px) {
+@container relay (max-width: 1000px) {
   .wf-lhead.wf-lib,
   .wf-lib .wf-lrow {
-    grid-template-columns: 32px minmax(0, 1fr) minmax(0, 150px) 52px;
+    grid-template-columns: 36px minmax(0, 1fr) minmax(0, 150px) minmax(110px, auto);
   }
   .wf-lhead.wf-lib > :nth-child(4),
   .wf-lib .wf-lrow > :nth-child(4) {
     display: none;
+  }
+}
+@container relay (max-width: 680px) {
+  .wf-scope .wf-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .wf-scope .wf-toolbar .mx-search {
+    inline-size: 100%;
+    max-inline-size: none;
+    flex: none;
+  }
+  .wf-toolbar .wf-range {
+    align-self: flex-start;
+    max-inline-size: 100%;
+    flex-wrap: wrap;
+  }
+  .wf-lhead.wf-lib {
+    display: none;
+  }
+  .wf-scope .wf-lib .wf-lrow {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon identity identity"
+      ". badges badges"
+      ". updated actions";
+    align-items: start;
+    gap: 12px 14px;
+    padding: 18px 16px;
+  }
+  .wf-lib .wf-lrow > .mx-mark {
+    grid-area: icon;
+  }
+  .wf-lib .wf-lrow > .mx-grow {
+    grid-area: identity;
+  }
+  .wf-lib .wf-lrow > .wf-badges {
+    grid-area: badges;
+  }
+  .wf-lib .wf-lrow > :nth-child(4) {
+    display: block;
+    grid-area: updated;
+    align-self: center;
+  }
+  .wf-lib .wf-lrow > .wf-actions {
+    grid-area: actions;
+  }
+  .wf-template-shelf > summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding-block: 18px;
+  }
+  .wf-template-shelf > summary > .mx-meta {
+    grid-column: 1;
+    grid-row: 2;
+    line-height: 1.6;
+  }
+  .wf-template-shelf > summary > .wf-ic:last-child {
+    grid-column: 2;
+    grid-row: 1 / 3;
   }
 }
 .wf-scope .wf-xlink {

@@ -144,7 +144,7 @@ export function WorkflowLibrary(props: Props) {
       title={copy.t("orchestra.workflows.title")}
       description={copy.t("orchestra.relay.design.workflowDescription")}
       action={
-        <div style={{ display: "flex", gap: "8px" }}>
+        <div class="wf-library-actions">
           <button type="button" class="mx-btn" disabled={!loaded() || props.shared} onClick={() => setImporting(true)}>
             <Ic name="download" />
             {copy.t("orchestra.workflows.import")}

@@ -394,9 +394,9 @@
   display: flex;
   position: relative;
   flex-direction: column;
-  gap: 16px;
-  margin-block-end: 20px;
-  padding: 22px;
+  gap: 12px;
+  margin-block-end: 16px;
+  padding: 20px;
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-xl);
   background: var(--mx-raised);
@@ -405,10 +405,10 @@
 .wf-rule-part + .wf-rule-part::before {
   content: "";
   position: absolute;
-  inset-block-start: -21px;
-  inset-inline-start: 40px;
+  inset-block-start: -17px;
+  inset-inline-start: 38px;
   inline-size: 2px;
-  block-size: 20px;
+  block-size: 16px;
   background: var(--mx-line);
 }
 .wf-scope .wf-rule-label {
@@ -445,6 +445,20 @@
   border: 0;
   border-radius: 0;
   background: transparent;
+}
+.wf-rule-box > .mx-field:last-child {
+  margin-block-end: 0;
+}
+.wf-scope .wf-rule-part.hk-rule-unconditional {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 24px;
+}
+.hk-rule-unconditional > .wf-rule-more {
+  align-self: center;
+  justify-self: start;
+  white-space: nowrap;
 }
 .wf-rule-case {
   display: flex;
@@ -521,21 +535,11 @@
 .wf-rule-more:hover {
   background: var(--mx-soft);
 }
-.wf-rule-hint,
-.hk-rule-unconditional {
+.wf-rule-hint {
   margin: 0;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-md);
   line-height: 1.6;
-}
-.hk-rule-unconditional {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 2px;
-}
-.hk-rule-unconditional .wf-ic {
-  color: var(--mx-good);
 }
 .wf-scope .wf-rule .wf-step {
   background: var(--mx-modal);
@@ -617,6 +621,12 @@
   .wf-scope .wf-rule-part {
     padding: 16px;
     border-radius: var(--orchestra-radius-lg);
+  }
+  .wf-rule-part + .wf-rule-part::before {
+    inset-inline-start: 34px;
+  }
+  .wf-scope .wf-rule-part.hk-rule-unconditional {
+    grid-template-columns: minmax(0, 1fr);
   }
   .wf-rule-cond {
     grid-template-columns: minmax(0, 1fr) auto;

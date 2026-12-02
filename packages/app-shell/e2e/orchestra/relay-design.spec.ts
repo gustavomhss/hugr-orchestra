@@ -24,6 +24,16 @@ async function capture(page: Page, name: string) {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
 }
 
+async function expectCardBesideDetails(page: Page, id: string) {
+  await expect(tile(page, id)).toBeInViewport({ ratio: 1 })
+  await expect
+    .poll(async () => {
+      const [card, panel] = await Promise.all([tile(page, id).boundingBox(), details(page).boundingBox()])
+      return card && panel ? panel.x - (card.x + card.width) : -Infinity
+    })
+    .toBeGreaterThanOrEqual(0)
+}
+
 for (const scheme of ["dark", "light"] as const) {
   for (const width of [1280, 390]) {
     test(`relay design: ${scheme} at ${width}px keeps legacy graphs readable and opens details without editing`, async ({
@@ -38,6 +48,25 @@ for (const scheme of ["dark", "light"] as const) {
       const library = page.locator('[data-mx-page="orchestra-workflows"]')
       const row = library.getByRole("listitem").filter({ has: page.getByText("Relay · wp-execute", { exact: true }) })
       await expect(row).toBeVisible()
+      const more = row.getByRole("button", { name: "More actions for Relay · wp-execute", exact: true })
+      await expect.poll(async () => (await more.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(32)
+      if (width === 390) {
+        const search = library.getByRole("textbox", { name: "Search workflows", exact: true })
+        await expect.poll(async () => (await search.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(250)
+        await expect
+          .poll(async () => (await row.locator(".mx-grow").boundingBox())?.width ?? 0)
+          .toBeGreaterThanOrEqual(200)
+        // The mobile card gives identity its own row; publication badges must start below its text region.
+        await expect
+          .poll(() =>
+            row.evaluate((element) => {
+              const identity = element.querySelector(".mx-grow")!.getBoundingClientRect()
+              const badges = element.querySelector(".wf-badges")!.getBoundingClientRect()
+              return badges.top - identity.bottom
+            }),
+          )
+          .toBeGreaterThanOrEqual(0)
+      }
       await expect(library.locator("details.wf-template-shelf")).not.toHaveAttribute("open")
       await capture(page, `${scheme}-${width}-workflows`)
 
@@ -93,7 +122,13 @@ for (const scheme of ["dark", "light"] as const) {
           }),
         )
         .toBe(true)
+      if (width === 1280) await expectCardBesideDetails(page, "bind.bind_scope")
       await capture(page, `${scheme}-${width}-step-details`)
+      if (width === 1280) {
+        await details(page).getByRole("button", { name: "Next: Bind gate", exact: true }).click()
+        await expect(details(page).getByRole("textbox", { name: "Name", exact: true })).toHaveValue("Bind gate")
+        await expectCardBesideDetails(page, "bind.gate")
+      }
       await details(page).getByRole("button", { name: "Done", exact: true }).click()
       await expect(details(page)).toHaveCount(0)
 

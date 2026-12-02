@@ -183,6 +183,17 @@ export function centerOn(view: View, point: Point, viewport: { w: number; h: num
   }
 }
 
+// The editing panel is fixed to the window's reading end, 600px wide with a 14px outer margin. Centre the card in
+// the uncovered canvas only when it fits with 24px on either side; a narrow window keeps its normal modal view.
+export function detailsView(view: View, point: Point, canvas: Rect, windowWidth: number, rtl: boolean): View {
+  const edge = rtl ? 600 + 14 : windowWidth - 600 - 14
+  const left = rtl ? Math.max(canvas.x, edge) : canvas.x
+  const right = rtl ? canvas.x + canvas.w : Math.min(canvas.x + canvas.w, edge)
+  const width = right - left
+  if (width < CARD_WIDTH * view.k + 48) return view
+  return centerOn(view, point, { x: left - canvas.x, w: width, h: canvas.h })
+}
+
 export const toWorld = (view: View, sx: number, sy: number): Point => ({
   x: (sx - view.x) / view.k,
   y: (sy - view.y) / view.k,

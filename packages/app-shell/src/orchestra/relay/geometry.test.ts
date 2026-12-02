@@ -6,6 +6,7 @@ import {
   CARD_WIDTH,
   centerOn,
   contains,
+  detailsView,
   documentPoint,
   DRAWER,
   edgePath,
@@ -187,6 +188,30 @@ describe("view", () => {
     const view = centerOn({ k: 0.5, x: 0, y: 0 }, { x: 100, y: 200 }, { w: 800, h: 600 })
     expect(view.x + (100 + CARD_WIDTH / 2) * 0.5).toBe(400)
     expect(view.y + (200 + CARD_HEIGHT / 2) * 0.5).toBe(300)
+  })
+
+  test("opening details keeps the card beside the panel in either reading direction", () => {
+    const view = { k: 0.85, x: 0, y: 0 }
+    const point = { x: 720, y: 240 }
+    const canvas = { x: 255, y: 173, w: 1005, h: 607 }
+    const shown = detailsView(view, point, canvas, 1280, false)
+    const left = canvas.x + shown.x + point.x * shown.k
+    expect(left).toBeGreaterThanOrEqual(canvas.x + 24)
+    expect(left + CARD_WIDTH * shown.k).toBeLessThanOrEqual(1280 - 600 - 14 - 24)
+    expect(shown.k).toBe(view.k)
+
+    const mirrored = { ...canvas, x: 20 }
+    const rtl = detailsView(view, point, mirrored, 1280, true)
+    const rtlLeft = mirrored.x + rtl.x + point.x * rtl.k
+    expect(rtlLeft).toBeGreaterThanOrEqual(600 + 14 + 24)
+    expect(rtlLeft + CARD_WIDTH * rtl.k).toBeLessThanOrEqual(mirrored.x + mirrored.w - 24)
+  })
+
+  test("opening details leaves the view unchanged when the uncovered canvas cannot fit the card", () => {
+    const view = { k: 0.85, x: 42, y: 128 }
+    const point = { x: 720, y: 240 }
+    expect(detailsView(view, point, { x: 9, y: 213, w: 372, h: 578 }, 390, false)).toBe(view)
+    expect(detailsView(view, point, { x: 255, y: 173, w: 749, h: 607 }, 1024, false)).toBe(view)
   })
 
   test("content bounds cover cards, stubs and phase headers", () => {

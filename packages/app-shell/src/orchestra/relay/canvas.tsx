@@ -8,6 +8,7 @@ import {
   CARD_WIDTH,
   centerOn,
   contains,
+  detailsView,
   documentPoint,
   DRAWER,
   edgePath,
@@ -52,6 +53,8 @@ export type CanvasApi = {
   fit: (animate?: boolean) => void
   // `drawer` says whether the add panel will still be open; the node is centred in what is left of the canvas.
   center: (id: string, drawer?: boolean) => void
+  // Keeps the step beside the editing panel when the remaining canvas can show it in full.
+  prepareDetails: (id: string) => void
   zoomBy: (factor: number) => void
   zoomTo: (k: number) => void
   // Puts a phase header into rename mode.
@@ -210,11 +213,27 @@ export function Canvas(props: {
     const reserve = drawer ? DRAWER : 0
     setView(centerOn(view(), item, { x: rtl() ? reserve : 0, w: size().w - reserve, h: size().h }))
   }
+  const prepareDetails = (id: string) => {
+    const item = at(id)
+    if (!item) return
+    const rect = host.getBoundingClientRect()
+    const next = detailsView(
+      view(),
+      item,
+      { x: rect.left, y: rect.top, w: rect.width, h: rect.height },
+      document.documentElement.clientWidth,
+      rtl(),
+    )
+    if (next === view()) return
+    setAnimate(true)
+    setView(next)
+  }
   // Focus that moves on purpose (an arrow key) has already placed the view; it must not nudge it again.
   let quiet = false
   props.api?.({
     fit,
     center,
+    prepareDetails,
     zoomBy,
     zoomTo: (k) => zoomBy(k / view().k),
     rename: (phase) => setUI("renaming", phase),

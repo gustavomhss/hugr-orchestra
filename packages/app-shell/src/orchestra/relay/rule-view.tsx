@@ -345,7 +345,11 @@ export function RuleView(props: Props) {
                 </Show>
               </section>
               <Show when={trigger()}>
-                <section class="wf-rule-part" data-rule-part="if">
+                <section
+                  class="wf-rule-part"
+                  classList={{ "hk-rule-unconditional": !current().cases.length }}
+                  data-rule-part="if"
+                >
                   <h3 class="wf-rule-label">
                     <span class="hk-rule-number" aria-hidden="true">
                       02
@@ -353,16 +357,12 @@ export function RuleView(props: Props) {
                     <span>
                       {copy.t("orchestra.hooks.rule.if")}
                       <small>
-                        {copy.t(current().cases.length ? "orchestra.hooks.rule.ifAny" : "orchestra.hooks.rule.always")}
+                        {copy.t(
+                          current().cases.length ? "orchestra.hooks.rule.ifAny" : "orchestra.hooks.rule.conditionEmpty",
+                        )}
                       </small>
                     </span>
                   </h3>
-                  <Show when={!current().cases.length}>
-                    <p class="hk-rule-unconditional">
-                      <Ic name="check" />
-                      {copy.t("orchestra.hooks.rule.conditionEmpty")}
-                    </p>
-                  </Show>
                   <For each={current().cases}>
                     {(conditions, row) => (
                       <>

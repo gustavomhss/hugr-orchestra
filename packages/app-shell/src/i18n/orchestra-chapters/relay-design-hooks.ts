@@ -24,7 +24,7 @@ export const RELAY_DESIGN_HOOKS_COPY = {
 export const RELAY_DESIGN_HOOKS_COPY_BR: Record<keyof typeof RELAY_DESIGN_HOOKS_COPY, string> = {
   "orchestra.hooks.library.description":
     "Regras que acompanham a atividade dos agentes. Publique um hook e instale neste projeto.",
-  "orchestra.hooks.library.search": "Pesquisar hooks",
+  "orchestra.hooks.library.search": "Buscar hooks",
   "orchestra.hooks.library.results": "Mostrando {{shown}} de {{total}}",
   "orchestra.hooks.filter.label": "Filtrar hooks",
   "orchestra.hooks.filter.all": "Todos os hooks",
@@ -35,7 +35,7 @@ export const RELAY_DESIGN_HOOKS_COPY_BR: Record<keyof typeof RELAY_DESIGN_HOOKS_
   "orchestra.hooks.filter.emptyTitle": "Nenhum hook encontrado",
   "orchestra.hooks.filter.emptyBody": "Tente outro nome ou mostre todos os hooks.",
   "orchestra.hooks.filter.clear": "Limpar filtros",
-  "orchestra.hooks.head.state": "Estado no projeto",
+  "orchestra.hooks.head.state": "Status no projeto",
   "orchestra.hooks.head.activity": "Última atividade",
   "orchestra.hooks.rule.whenHint": "Escolha o evento que este hook observa.",
   "orchestra.hooks.rule.thenHint": "As ações são executadas na ordem mostrada.",

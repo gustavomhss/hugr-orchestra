@@ -245,9 +245,8 @@ export function CanvasTab(props: Props) {
     setAnchor(undefined)
     props.edit(added.flow)
     props.select([added.id])
-    props.go(relayPath.node(props.kind, props.document.id, added.id), true)
     // A dropped node is already where the user put it; an inserted one may be off screen.
-    if (!at) queueMicrotask(() => api?.center(added.id, false))
+    open(added.id, { replace: true, center: !at })
   }
   const remove = (ids: string[]) => {
     if (props.readOnly) return
@@ -278,7 +277,16 @@ export function CanvasTab(props: Props) {
     if (action === "remove") return props.edit(removeEdge(props.flow, edge))
     startAdd({ id: edge.from, port: edge.port })
   }
-  const open = (id: string) => props.go(relayPath.node(props.kind, props.document.id, id, props.route.view))
+  const open = (id: string, options?: { replace?: boolean; center?: boolean }) => {
+    props.go(relayPath.node(props.kind, props.document.id, id, props.route.view), options?.replace)
+    // An inserted node must reach the canvas first. Only the existing canvas is measured, and no reserved area
+    // persists after this one pan, so closing the panel restores the usual fit and keyboard navigation behaviour.
+    queueMicrotask(() => {
+      if (props.route.node !== id || view.mode !== "canvas") return
+      if (options?.center) api?.center(id, false)
+      if (workflow()) api?.prepareDetails(id)
+    })
+  }
   const menu = (ids: string[], node: FlowNode): NodeMenuItem[] => {
     const block = workflow() ? groupBlock(props.flow, ids) : undefined
     return [
@@ -609,7 +617,7 @@ export function CanvasTab(props: Props) {
               save={save()}
               onChange={props.edit}
               onDescribe={props.describe}
-              onNav={(id) => props.go(relayPath.node("workflow", props.document.id, id, props.route.view), true)}
+              onNav={(id) => open(id, { replace: true })}
               onClose={() => {
                 setFocusPhase(undefined)
                 props.close(base())
