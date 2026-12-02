@@ -42,18 +42,19 @@ export function ActivityDocker(props: { query: string }) {
   )
 
   return (
-    <div aria-busy={state().cache.busy || state().read.busy}>
+    <div>
       <div class="activity-section-heading activity-docker-heading">
         <p class="mx-note">
           {language.t("orchestra.monitor.dockerSource")} <code>{snapshot()?.source ?? unread()}</code>
         </p>
         <div class="activity-docker-actions">
-          <button type="button" class="mx-btn" disabled={state().cache.busy} onClick={() => void reading().refresh()}>
+          <button type="button" class="mx-btn" aria-busy={state().cache.busy} disabled={state().cache.busy} onClick={() => void reading().refresh()}>
             {language.t("orchestra.monitor.refresh")}
           </button>
           <button
             type="button"
             class="mx-btn primary"
+            aria-busy={state().read.busy}
             disabled={state().read.busy || state().awaitingCache}
             onClick={() => void reading().read()}
           >
@@ -62,9 +63,11 @@ export function ActivityDocker(props: { query: string }) {
         </div>
       </div>
 
-      <Show when={state().read.busy}>
-        <p class="mx-note" role="status">{language.t("orchestra.monitor.dockerReading")}</p>
-      </Show>
+      <div aria-live="polite">
+        <Show when={state().read.busy}>
+          <p class="mx-note">{language.t("orchestra.monitor.dockerReading")}</p>
+        </Show>
+      </div>
 
       <Show when={state().cache.failed || state().read.failed}>
         <p class="activity-error" role="alert">

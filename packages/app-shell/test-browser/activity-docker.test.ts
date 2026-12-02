@@ -72,7 +72,9 @@ test("A01–A13/A83–A88/A152–A160/A216/A218/A345–A348 only manual POST rea
     app.button(manual).click()
     const read = await app.call(0, "POST", readPath)
     expect(app.button(manual).disabled).toBe(true)
-    expect(text(app.panel())).toContain("Reading Docker containers…")
+    const progress = app.panel().querySelector('[aria-live="polite"]')!
+    expect(text(progress)).toBe("Reading Docker containers…")
+    expect(progress.closest('[aria-busy="true"]')).toBeNull()
     expect(app.calls).toHaveLength(1)
     read.respond(complete("1", [alpha, beta, gamma]))
     await until("manual reading rows", () => rows(app.panel()).length === 3)
