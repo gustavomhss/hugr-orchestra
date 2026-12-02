@@ -1,10 +1,10 @@
 name: SOL native workflow recovery host
-# Restore the actual failed-candidate boundary 6956 on the unchanged qualified runtime/model; no native replay.
+# Restore the approved V10 boundary 7447 on the unchanged qualified runtime/model; no native replay.
 
 # This host restores a real private checkpoint. It never submits a prompt or approves a plan.
 on:
   push:
-    branches: [sol-tutubom-v10]
+    branches: [sol-v10-transport]
     paths: [.github/workflows/sol-native-resume.yml]
 
 permissions:
@@ -17,17 +17,69 @@ concurrency:
 
 jobs:
   host-control:
-    name: Verify the bound native host controller
+    name: Verify approved V10 transport recovery sources
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
-      - name: Verify real failure bindings and refusal cases
+      - name: Verify the exact source roster
+        id: roster
         run: |
-          python3 script/test-sol-native-host-control.py -v
-          python3 script/test-sol-native-rehost-v10.py -v
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sol-r11-source-guards"
+          python3 script/sol-transport-r11/verify-source-roster.py
+      - name: Run unchanged host controller guards
+        id: controller
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/test-sol-native-host-control.py -v 2>&1 | tee "$RUNNER_TEMP/sol-r11-source-guards/controller.log"
+      - name: Run approved-state restoration guards
+        id: restoration
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/test-sol-native-transport-recovery-r11.py -v 2>&1 | tee "$RUNNER_TEMP/sol-r11-source-guards/restoration.log"
+      - name: Run custody transport guards
+        id: custody
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/sol-transport-r11/custody/test_custody_r11.py -v 2>&1 | tee "$RUNNER_TEMP/sol-r11-source-guards/custody.log"
+      - name: Verify unchanged native credential code and rehydration guards
+        id: credential
+        if: ${{ !cancelled() && steps.roster.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/sol-transport-r11/credential/validate-rehydration-source-on-actions-r11.py --manifest-sha256 8f984c3f179875988eb67f6850270344ed55c11ab06fdefb9cec17ac30b77b61 --output-directory "$RUNNER_TEMP/sol-r11-source-guards/credential" 2>&1 | tee "$RUNNER_TEMP/sol-r11-source-guards/credential.log"
+      - name: Record actual guard outcomes
+        if: always()
+        env:
+          ROSTER_OUTCOME: ${{ steps.roster.outcome }}
+          CONTROLLER_OUTCOME: ${{ steps.controller.outcome }}
+          RESTORATION_OUTCOME: ${{ steps.restoration.outcome }}
+          CUSTODY_OUTCOME: ${{ steps.custody.outcome }}
+          CREDENTIAL_OUTCOME: ${{ steps.credential.outcome }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "sol-r11-source-guards"
+          out.mkdir(parents=True, exist_ok=True)
+          value = {"schema": "sol-r11-source-guard-outcomes", "runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]), "commit": os.environ["GITHUB_SHA"], "branch": os.environ["GITHUB_REF_NAME"], "sourceRoster": os.environ["ROSTER_OUTCOME"], "suites": {name: os.environ[name.upper()+"_OUTCOME"] for name in ("controller", "restoration", "custody", "credential")}, "nativeInputsCreated": False, "nativeQualificationClaimed": False}
+          (out / "suite-outcomes.json").write_text(json.dumps(value, indent=2) + "\n")
+          PY
+      - name: Preserve source hashes and guard logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-r11-source-guards-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sol-r11-source-guards
+          if-no-files-found: error
+          retention-days: 14
 
   campaign:
     needs: host-control
@@ -63,9 +115,12 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SOL_RUNTIME_SHA"
           # Only operator source is read from this workflow commit; the runtime stays at 541ca.
           git fetch --no-tags origin "$GITHUB_SHA"
-          git show "$GITHUB_SHA:script/sol-native-rehost-v10.py" > "$root/operator/sol-native-rehost-v10.py"
-          test "$(sha256sum "$root/operator/sol-native-rehost-v10.py" | cut -d ' ' -f1)" = "2935e9a7fb2c4cbfa6c446c133a08c0ef2b57b69e4a553074d5f3a34cf566823"
-          chmod 400 "$root/operator/sol-native-rehost-v10.py"
+          git show "$GITHUB_SHA:script/sol-native-transport-recovery-r11.py" > "$root/operator/sol-native-transport-recovery-r11.py"
+          test "$(sha256sum "$root/operator/sol-native-transport-recovery-r11.py" | cut -d ' ' -f1)" = "2ef0da4e956a0529c453fedc9d50562758b0237f91d8bccd008c45939aa2b14f"
+          chmod 400 "$root/operator/sol-native-transport-recovery-r11.py"
+          git show "$GITHUB_SHA:script/sol-native-rehost-v10-qualified.py" > "$root/operator/sol-native-rehost-v10-qualified.py"
+          test "$(sha256sum "$root/operator/sol-native-rehost-v10-qualified.py" | cut -d ' ' -f1)" = "2935e9a7fb2c4cbfa6c446c133a08c0ef2b57b69e4a553074d5f3a34cf566823"
+          chmod 400 "$root/operator/sol-native-rehost-v10-qualified.py"
           python3 - <<'SOURCE'
           import json, os, pathlib
           p = pathlib.Path(os.environ["RUNNER_TEMP"]) / "sol-native-recovery/operator/execution-source.json"
@@ -94,16 +149,16 @@ jobs:
           CASE = "3c199f8ba92a808da542b387ef869dacf73cf9a2"
           # Actual future transport IDs/digests are required by the offline renderer.
           # This source template is not a receipt and must not be dispatched unrendered.
-          CHECKPOINT = "21bff6f60931ef83d1219159ae0a47586bdf79a29b10dcd19e208e74aeb67941"
-          RESTORED_SEQUENCE = 6956
-          CHECKPOINT_BYTES = 242692330
+          CHECKPOINT = "706e77f6c91abd31ecdb4037821f590ccdc582e73dffcb533708c0baaa72b776"
+          RESTORED_SEQUENCE = 7447
+          CHECKPOINT_BYTES = 249738455
           CREDENTIAL_COUNT = 9
-          REHOST_BINDING_SHA256 = "08534f643d343a7c118e44cf33b5b847734189dad5d332fc22513975b96f9fe5"
-          REHOST_HELPER_SHA256 = "2935e9a7fb2c4cbfa6c446c133a08c0ef2b57b69e4a553074d5f3a34cf566823"
-          CHECKPOINT_ID = "f9a51fa5f3924859a8f03a9303348396"
-          CHECKPOINT_SOURCE_KIND = "owner-periodic"
-          CHECKPOINT_ARTIFACT_ID = None
-          CHECKPOINT_ARTIFACT_DIGEST = None
+          REHOST_BINDING_SHA256 = "fd29f4a2befd194a398821366110e6bf5743215fffc27846a6826da3d3dcdf09"
+          REHOST_HELPER_SHA256 = "2ef0da4e956a0529c453fedc9d50562758b0237f91d8bccd008c45939aa2b14f"
+          CHECKPOINT_ID = "8a91c4c0c4984ef091f68817d5600e35"
+          CHECKPOINT_SOURCE_KIND = "final-artifact"
+          CHECKPOINT_ARTIFACT_ID = 15589455373
+          CHECKPOINT_ARTIFACT_DIGEST = 'f45a7879e8695ee8254f49ca7ac8bada0c8da2f665919a07b09360ddd136879f'
           
           
           def require(condition, message):
@@ -158,12 +213,12 @@ jobs:
 
           def restore(root):
               operator = root / "operator"
-              binding_bytes = regular(operator / "rehost-binding-v10.json").read_bytes()
+              binding_bytes = regular(operator / "rehost-binding-r11.json").read_bytes()
               require(hashlib.sha256(binding_bytes).hexdigest() == REHOST_BINDING_SHA256,
                       "The exact operator transport binding is required.")
               rehost = json.loads(binding_bytes)
               paired = rehost["pairedCheckpoint"]
-              require(rehost.get("schema") == "sol-rehost-binding-v10"
+              require(rehost.get("schema") == "sol-transport-recovery-binding-r11"
                       and rehost.get("parentSessionID") == SESSION and rehost.get("projectID") == PROJECT
                       and rehost.get("runtime") == {"commit": RUNTIME, "tree": "5151455c82e888bcfdfd019fb46870326bf9de59"}
                       and paired.get("checkpointID") == CHECKPOINT_ID
@@ -173,8 +228,8 @@ jobs:
                       and paired.get("zipSHA256") == CHECKPOINT and paired.get("zipBytes") == CHECKPOINT_BYTES
                       and paired.get("credentialCount") == CREDENTIAL_COUNT,
                       "The current paired checkpoint/source identity differs.")
-              private = json.loads(regular(operator / "current-private-state-restored-v10.json").read_text())
-              require(private.get("schema") == "sol-private-current-state-restoration-v10"
+              private = json.loads(regular(operator / "current-private-state-restored-r11.json").read_text())
+              require(private.get("schema") == "sol-private-current-state-restoration-r11"
                       and private.get("bindingSHA256") == REHOST_BINDING_SHA256
                       and private.get("cohortManifestSHA256") == rehost["cohort"]["manifestSHA256"]
                       and private.get("nativeDatabasesPrecreated") is False
@@ -268,7 +323,7 @@ jobs:
               configuration.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
               with configuration.open("xb") as output:
                   output.write(regular(operator / "orchestra.json").read_bytes())
-              helper = regular(operator / "sol-native-rehost-v10.py")
+              helper = regular(operator / "sol-native-transport-recovery-r11.py")
               require(hashlib.sha256(helper.read_bytes()).hexdigest() == REHOST_HELPER_SHA256,
                       "The reviewed cold bootstrap helper differs.")
               actual = json.loads(regular(operator / "execution-source.json").read_text())
@@ -282,12 +337,12 @@ jobs:
               )
               require(checked.returncode == 0, "Current cohort, raw index/refs/overlay, or native prefixes differ.")
               observed = json.loads(checked.stdout)
-              require(observed.get("schema") == "sol-current-state-restoration-v10"
+              require(observed.get("schema") == "sol-current-state-restoration-r11"
                       and observed.get("nativeInputsPending") == 0
                       and observed.get("nativeInputsCreated") is False
                       and observed.get("candidate", {}).get("diagnosticStatus") == "FAIL",
                       "Restoration must preserve the failed candidate without creating authority.")
-              with (operator / "current-state-restoration-bootstrap-v10.json").open("xb") as receipt:
+              with (operator / "current-state-restoration-bootstrap-r11.json").open("xb") as receipt:
                   receipt.write(checked.stdout + b"\n")
               with open(os.environ["GITHUB_OUTPUT"], "a") as output:
                   output.write(f"recipient={recipient}\n")

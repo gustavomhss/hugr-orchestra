@@ -1,0 +1,34 @@
+{
+  "branch": "sol-v10-transport",
+  "files": [
+    {
+      "bytes": 7150,
+      "path": "OPERATIONS.md",
+      "sha256": "56a46e7fff3d37a9cc826d262e0a6faa74f575f57e921fca8ad8121e1bcda5c1"
+    },
+    {
+      "bytes": 15048,
+      "path": "custody_common_r11.py",
+      "sha256": "7841b28ef43b7dc85d51fe46e633df7589e4acb3ee8cede35048defd82dcf8d8"
+    },
+    {
+      "bytes": 2853,
+      "path": "custody_ssh_r11.py",
+      "sha256": "29e30904151abf812179a159f8eb9fa499601fde6e21fd529cfea9a003ffe7d5"
+    },
+    {
+      "bytes": 9302,
+      "path": "custody_watch_r11.py",
+      "sha256": "5629438f542b46a670fc20d1b42f6c361fb767dfca212e76c343372514401431"
+    },
+    {
+      "bytes": 7674,
+      "path": "test_custody_r11.py",
+      "sha256": "b215eaf986ff025e8fd27129e35c414ee4018fd72aa96f3256345d68946e3ef8"
+    }
+  ],
+  "qualifiedWatcherSHA256": "319f3cfadb9c57b9e1926b287f5cdc2ef3a29fab81f00fcc94b9767dbbed2afd",
+  "schema": "sol-custody-source-package-r11",
+  "sourceOnly": true,
+  "testsExecuted": false
+}
