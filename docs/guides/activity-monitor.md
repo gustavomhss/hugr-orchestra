@@ -3,7 +3,7 @@
 In the Orchestra window, open **Extensions → Monitor**. The page belongs to the selected server and opens in **Trees**, even when no project is selected. Each other tab loads when you select it. The tabs and filter stay visible as you scroll. Every tab keeps its own filter while the page is open. The arrow keys, Home, and End move between tabs.
 
 **Worktrees** reads that server’s registered Git project directories. Only entries
-recorded with the `git_worktree` strategy appear. It lists paths and project IDs;
+recorded with the `git_worktree` strategy appear. It lists registered checkouts with an on-demand disk reading beside each row. Expand **Registration and use check** for the full path, project ID, and use proof;
 the count is the number of registrations, not a scan of the machine. Worktrees
 created outside this registry are not included. A registration can outlive its
 directory.
@@ -12,12 +12,12 @@ Use **Filter** to search a full path or project ID. Opening the tab, **Refresh**
 and the ten-second visible-tab refresh read registry metadata and cached readings
 only. Select a row's **Read disk usage** button to start its bounded metadata walk.
 Each row can be read independently; occupied server capacity produces an explicit
-error and can be retried.
+error beside that row and can be retried. A partial read shows the observed bytes and entry count immediately.
 
 **Logical** shows only the last complete logical-path byte reading, with source
 `node.fs.lstat`. **Age** compares server timestamps and then advances with the
-client's monotonic clock. Before a complete reading, value and age are **unread**;
-a successfully measured empty directory can show zero. Expand the attempt details
+client's monotonic clock. A first partial read shows **No complete reading** beside its observed bytes and entry count.
+A successfully measured empty directory can show zero. Expand the attempt details
 for observed bytes, entry count, separate attempt age and unread scopes. A partial
 retry retains the earlier complete value and its original timestamp. The limits
 and gap semantics are the same as Cache, Temporary and Logs below.

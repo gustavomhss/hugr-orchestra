@@ -214,9 +214,66 @@
   overflow-wrap: anywhere;
 }
 
+[data-mx-page="activity"] .activity-worktrees-table {
+  table-layout: fixed;
+}
+
+[data-mx-page="activity"] .activity-worktrees-table :is(th, td) {
+  padding: 10px 12px;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+[data-mx-page="activity"] .activity-worktrees-table tbody th {
+  border-block-start: 1px solid var(--mx-line);
+  color: var(--mx-strong);
+}
+
+[data-mx-page="activity"] .activity-worktrees-table th:nth-child(2) {
+  inline-size: 28%;
+}
+
+[data-mx-page="activity"] .activity-worktrees-table th:nth-child(3) {
+  inline-size: clamp(104px, 24%, 168px);
+}
+
+[data-mx-page="activity"] .activity-worktree-name,
+[data-mx-page="activity"] .activity-worktree-path,
+[data-mx-page="activity"] .activity-worktree-meta {
+  display: block;
+}
+
+[data-mx-page="activity"] .activity-worktree-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-mx-page="activity"] :is(.activity-worktree-path, .activity-worktree-meta, .activity-worktree-evidence) {
+  color: var(--mx-dim);
+  font-weight: 400;
+}
+
+[data-mx-page="activity"] .activity-worktree-evidence {
+  margin-block-start: 6px;
+}
+
+[data-mx-page="activity"] .activity-worktree-evidence dt {
+  margin-block-start: 8px;
+}
+
+[data-mx-page="activity"] .activity-worktree-evidence dd {
+  margin-inline-start: 0;
+}
+
+[data-mx-page="activity"] .activity-worktrees-table .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+
 [data-mx-page="activity"] .activity-worktree-attempt {
   margin-block-start: 8px;
-  min-inline-size: 24ch;
   max-inline-size: 48ch;
   white-space: normal;
 }
