@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "round": "R27",
+  "session": "Summarize Diagnostic Findings",
+  "base": "82135595c8695df22dc422cc26e79ab479f4e9de",
+  "changes": [
+    "Replace the final full Git catalog read with a fresh revision/trackedDigest witness; preserve the initial full read and consistency comparison.",
+    "Exercise index, HEAD and unavailable-Git changes between the initial read and final witness using real Git commands.",
+    "Move the Bun-only Git transport tests into the existing Playwright-ignored unit subtree and preserve explicit E2E type coverage."
+  ],
+  "r26Terminal": {
+    "runId": 46814607912,
+    "snapshot": "df2a6af558473f57ddf01acf6965ffdd3832cbc3",
+    "conclusion": "failure",
+    "observations": 0,
+    "expectedObservations": 306,
+    "cleanup": "success",
+    "artifactId": 15573703135,
+    "archiveSHA256": "4e70132cef2fca1a21d8c2ce102b1915e20c7ea73c674832048d6501f68bebdb",
+    "verifiedFiles": 42,
+    "finding": "The expected workspace and manifest appear in the DOM 285.776 ms after the readiness assertion expired; the final PNG shows the correct map. HTTP snapshot/review/assets succeeded with delayed responses. No exact native function cost is inferred."
+  },
+  "qualification": {
+    "status": "PENDING_ACTIONS",
+    "gates": ["native quality", "official generated producer", "Bun transport", "E2E type program", "installed boundary after artifact promotion", "unchanged whole-checkout benchmark"],
+    "localProductExecution": false,
+    "performanceGainClaimed": false
+  },
+  "preserved": {
+    "publicIdentityAlgorithm": true,
+    "freshFinalGitObservation": true,
+    "originalBenchmarkProtocol": true,
+    "fullCheckoutCorpusPolicy": true,
+    "expectedObservations": 306,
+    "budgetsMs": { "indexedFirstUsefulMap": 2000, "cachedScope": 500, "localSelection": 100 },
+    "C05": "NOT_VERIFIABLE",
+    "humanParticipants": 0,
+    "globalAcceptance": "NOT_GRANTED",
+    "mergeDeploy": "NOT_PERFORMED"
+  }
+}

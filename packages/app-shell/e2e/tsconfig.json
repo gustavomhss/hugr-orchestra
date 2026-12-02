@@ -61,6 +61,7 @@
     "./performance/timeline/session-tab-switch-probe.ts",
     "./performance/timeline/session-timeline-stress.fixture.ts",
     "./performance/unit/persistent-event-stream.test.ts",
+    "./performance/unit/atlas-native-git.test.ts",
     "./performance/timeline/session-timeline-benchmark.fixture.ts",
     "./performance/timeline/session-timeline-profile.ts",
     "./performance/timeline/session-timeline-stream-probe.ts",

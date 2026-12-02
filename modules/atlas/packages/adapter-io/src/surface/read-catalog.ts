@@ -12,6 +12,10 @@ export interface CatalogCodeRead {
   readonly matchesHead: boolean
 }
 
+export interface CatalogCodeWitness {
+  readonly source: Pick<CatalogCodeRead["source"], "revision" | "trackedDigest">
+}
+
 /** Enumerate the Git index even when no knowledge store, facts or code index exists. */
 export function readCatalogCode(repoPath: string): CatalogCodeRead {
   const stage = gitRead(repoPath, ["ls-files", "--stage", "-z"])
@@ -33,6 +37,13 @@ export function readCatalogCode(repoPath: string): CatalogCodeRead {
     files,
     matchesHead: revision !== null && gitRead(repoPath, ["diff-index", "--cached", "--name-only", "-z", revision, "--"]) === "",
   }
+}
+
+/** Recapture the final Git observation without rebuilding unused catalog derivations. */
+export function readCatalogCodeWitness(repoPath: string): CatalogCodeWitness {
+  const stage = gitRead(repoPath, ["ls-files", "--stage", "-z"])
+  const revision = gitRead(repoPath, ["rev-parse", "--verify", "HEAD"])?.trim() ?? null
+  return { source: { revision, trackedDigest: stage === undefined ? null : readDigest(stage) } }
 }
 
 export function structuralCatalog(

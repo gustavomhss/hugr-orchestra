@@ -1,5 +1,5 @@
 import type { AtlasSnapshot } from "./types.js"
-import type { CatalogCodeRead } from "./read-catalog.js"
+import type { CatalogCodeRead, CatalogCodeWitness } from "./read-catalog.js"
 import type { CatalogIndexRead } from "./read-catalog-index.js"
 import type { StoreFiles } from "./read-store.js"
 import type { readMemoryState, readOrientationState, readTerritoryState } from "./read-own-memory.js"
@@ -13,7 +13,7 @@ export function snapshotReadManifest(input: {
   readonly repoPath: string
   readonly options: AtlasSurfaceOptions
   readonly code: CatalogCodeRead
-  readonly finalCode: CatalogCodeRead
+  readonly finalCode: CatalogCodeWitness
   readonly index: CatalogIndexRead
   readonly store: StoreFiles
   readonly sources: AtlasReadSources

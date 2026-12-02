@@ -1,10 +1,10 @@
 // AT2-G01: exercise the real read boundary at fixed HEAD. These controlled repositories are test corpus,
 // not evidence that a production store or a host-verified Own snapshot exists.
-import { copyFileSync, mkdirSync, readFileSync, statSync, utimesSync, writeFileSync } from "node:fs"
+import { copyFileSync, mkdirSync, readFileSync, renameSync, statSync, utimesSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { deserializeSCIP, serializeSCIP } from "@c4312/scip"
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 import { nodeHashOfPath } from "@atlas/index"
 import { runGit } from "../src/run-git.js"
 import { readScip } from "../src/scip.js"
@@ -14,8 +14,17 @@ import type { AtlasReadOperation } from "../src/surface/types-read.js"
 import { makeFixRepo, TRACKED_PATHS } from "./harness/fix-repo.js"
 import { makeFixScip } from "./harness/fix-scip.js"
 
+// Observe the existing Git seam while preserving real commands and outputs, as in git-history-memo.test.ts.
+vi.mock("../src/run-git.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../src/run-git.js")>()
+  return { ...actual, runGit: vi.fn(actual.runGit) }
+})
+
 const cleanups: (() => void)[] = []
-afterEach(() => cleanups.splice(0).forEach((cleanup) => cleanup()))
+afterEach(() => {
+  cleanups.splice(0).forEach((cleanup) => cleanup())
+  vi.clearAllMocks()
+})
 const options = { projectId: "project-atlas-read", accessContextId: "local-project-read" }
 const operation: AtlasReadOperation = {
   kind: "dependency-path",
@@ -71,6 +80,72 @@ describe("surface ReadManifest — fixed HEAD and native identity", () => {
     expect(staged.readManifest.code?.trackedDigest).not.toBe(first.readManifest.code?.trackedDigest)
     expect(staged.readManifest.code?.workingTreeConsumed).toBe(false)
     expect(staged.readManifest.consistency.limitations).toContain("git-index-not-bound-to-head")
+  })
+
+  it.each(["index", "HEAD", "unavailable"] as const)("detects changed Git state during one snapshot read (%s)", async (change) => {
+    const path = repo()
+    const first = snapshot(path)
+    expect(first.readManifest.consistency.limitations).not.toContain("git-state-changed-during-read")
+    expect(first.readManifest.consistency.limitations).not.toContain("git-index-not-bound-to-head")
+    const actual = await vi.importActual<typeof import("../src/run-git.js")>("../src/run-git.js")
+    const spy = vi.mocked(runGit)
+    const observed = { mutations: 0 }
+    spy.mockImplementation((directory, args, options) => {
+      const output = actual.runGit(directory, args, options)
+      // trackedStore runs after the initial code/domain reads and before the final Git witness.
+      // Mutate actual Git state only after that real read succeeds; do not replace any read output.
+      if (directory !== path || observed.mutations !== 0 || args.length !== 4 ||
+          args[0] !== "ls-files" || args[1] !== "-z" || args[2] !== "--" || args[3] !== ".atlas") return output
+      observed.mutations++
+      if (change === "index") {
+        writeFileSync(join(path, "src/util.ts"), "export const changedDuringRead = true\n")
+        actual.runGit(path, ["add", "--", "src/util.ts"])
+      }
+      if (change === "HEAD") actual.runGit(path, ["commit", "--allow-empty", "-q", "-m", "advance during snapshot read"])
+      if (change === "unavailable") renameSync(join(path, ".git"), join(path, ".git-unavailable"))
+      return output
+    })
+    try {
+      const during = snapshot(path)
+      expect(observed.mutations).toBe(1)
+      expect(during.readManifest.consistency.limitations.filter((reason) => reason === "git-state-changed-during-read")).toHaveLength(1)
+      expect(during.readManifest.code).toEqual(first.readManifest.code)
+      expect(during.head).toBe(first.head)
+      expect(during.catalog.nodes).toEqual(first.catalog.nodes)
+      expect(during.catalog.edges).toEqual(first.catalog.edges)
+      const { manifestId, ...identity } = during.readManifest
+      expect(manifestId).not.toBe(first.readManifest.manifestId)
+      // Only the newly observed instability changes this controlled read's public identity.
+      expect(identifyReadManifest({
+        ...identity,
+        consistency: {
+          ...identity.consistency,
+          limitations: identity.consistency.limitations.filter((reason) => reason !== "git-state-changed-during-read"),
+        },
+      })).toEqual(first.readManifest)
+      const after = snapshot(path)
+      expect(after.readManifest.consistency.limitations).not.toContain("git-state-changed-during-read")
+      if (change === "index") {
+        expect(after.readManifest.code?.revision).toBe(first.readManifest.code?.revision)
+        expect(after.readManifest.code?.tree).toBe(first.readManifest.code?.tree)
+        expect(after.readManifest.code?.trackedDigest).not.toBe(first.readManifest.code?.trackedDigest)
+        expect(after.readManifest.consistency.limitations).toContain("git-index-not-bound-to-head")
+      }
+      if (change === "HEAD") {
+        expect(after.readManifest.code?.revision).not.toBe(first.readManifest.code?.revision)
+        expect(after.readManifest.code?.tree).toBe(first.readManifest.code?.tree)
+        expect(after.readManifest.code?.trackedDigest).toBe(first.readManifest.code?.trackedDigest)
+        expect(after.readManifest.consistency.limitations).not.toContain("git-index-not-bound-to-head")
+      }
+      if (change === "unavailable") {
+        expect(after.readManifest.code).toEqual({
+          revision: null, tree: null, trackedDigest: null, mode: "git-index", enumeration: "unavailable", workingTreeConsumed: false,
+        })
+        expect(after.readManifest.consistency.limitations).toContain("git-index-not-bound-to-head")
+      }
+    } finally {
+      spy.mockImplementation(actual.runGit)
+    }
   })
 
   it("changes identity for consumed projection bytes without readdressing a native fact", () => {

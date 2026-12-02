@@ -1,6 +1,36 @@
 # Atlas 2.0 — retomada da sessão pudim2
 
-## Checkpoint atual — R26: captura completa do Git na preparação
+## Checkpoint atual — R27: retomada de Summarize Diagnostic Findings
+
+R26 terminou em **FAILURE / NOT_CERTIFIED**, não está mais em execução.
+O [run 46814607912](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46814607912)
+concluiu a indexação de 8.739 documentos, o snapshot e o handshake READY.
+A primeira abertura excedeu a assertion de prontidão de 10 s: houve uma tentativa,
+**0/306 observações**, nenhum p95 e dois repeats não executados. O cleanup passou.
+O trace e o PNG original mostram o manifesto esperado e o mapa correto após
+o timeout. Snapshot, revisão, chunk da tela e VCS receberam HTTP 200; o snapshot
+transferiu 21.181.669 bytes em 7.363,805 ms. Isso demonstra renderização tardia;
+não atribui os segundos a uma função nativa específica.
+
+Este candidato aplica NATIVE-1: a segunda observação Git conserva a leitura
+fresca do HEAD e dos bytes do índice, mas deixa de reconstruir paths, árvore e
+comparação com HEAD que não têm consumidor nessa passagem. Três regressões
+com Git real cobrem mudanças de índice, HEAD e indisponibilidade durante a leitura.
+O teste Bun de transporte passa para `performance/unit`, mantendo seleção e
+inclusão no programa de tipos. Essa mudança de descoberta é independente da
+falha observada em R26.
+
+**Qualificação R27 pendente no Actions/Linux.** Os gerados instalados ainda são
+os anteriores até a promoção de um artefato produzido e verificado no Actions.
+O benchmark mantém corpus integral, 306 observações, relógios, metas, viewport,
+retries e prazos. Nenhum ganho de desempenho foi antecipado.
+
+C05 permanece **NOT_VERIFIABLE**: os 190 documentos Genesis e as 596 entradas
+do Atlas legado têm origens distintas e não comprovam a projeção do Orchestra.
+UX-FIND permanece **0/5 humanos**. Campanha **IN_PROGRESS / NOT_GRANTED**;
+sem merge/deploy ou reinício do app do dono.
+
+## Checkpoint anterior — R26: captura completa do Git na preparação
 
 O benchmark C59 terminou antes de medir: a listagem Git excedeu o limite de
 stdout do preparador por 96 bytes. O snapshot e a indexação concluíram; o

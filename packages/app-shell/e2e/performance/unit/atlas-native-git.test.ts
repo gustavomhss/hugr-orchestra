@@ -3,7 +3,7 @@ import { createHash } from "node:crypto"
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { git } from "./atlas-native.runtime"
+import { git } from "../atlas/atlas-native.runtime"
 
 // This runtime and its whole-checkout profile explicitly require Linux.
 const nativeTest = test.skipIf(process.platform !== "linux")
