@@ -556,17 +556,16 @@ test("Back while the file loads leaves the page and a late answer does not bring
   expect(mock.writes).toEqual([])
 })
 
-// Production builds hide the WIP tooltip (`showWip`), and this suite runs one, so the tooltip never opens.
-test.fixme("Escape closes the dialog while a navigation tooltip still shows behind it", async ({ page }) => {
+test("Escape closes the dialog while a navigation tooltip still shows behind it", async ({ page }) => {
   const mock = await setup(page)
   await openAgents(page)
-  // The WIP row's tooltip is a Kobalte layer that also listens for Escape on the document.
+  // The icon-only navigation toggle ships in production and owns the same Kobalte Escape layer.
   await page.locator(".orchestra-agents .agents-heading").hover()
   await page
     .locator('[data-component="orchestra-sidebar"]')
-    .getByRole("button", { name: "Agents", exact: true })
+    .getByRole("button", { name: "Collapse sidebar", exact: true })
     .hover()
-  await expect(page.getByRole("tooltip")).toHaveText("Work in progress, revisit before production")
+  await expect(page.getByRole("tooltip")).toHaveText("Collapse sidebar")
   const opener = page.getByRole("button", { name: "Create agent", exact: true })
   await opener.focus()
   await page.keyboard.press("Enter")
