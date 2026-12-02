@@ -13,9 +13,11 @@ import { emergency } from "./inventory"
 
 assert.equal(process.platform, "win32")
 assert.equal(process.env.CI, "true")
-assert.ok(process.env.GITHUB_RUN_ID && /^[0-9a-f]{40}$/.test(process.env.WINDOWS_MONITOR_BASE ?? ""))
+assert.ok(process.env.GITHUB_RUN_ID && /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA ?? ""))
 assert.ok(process.env.RUNNER_TEMP)
 const build = provenance()
+assert.equal(build.sourceSHA, process.env.GITHUB_SHA)
+assert.ok(/^[0-9a-f]{40}$/.test(process.env.WINDOWS_MONITOR_BASE ?? ""))
 const scratch = isolated("windows-monitor", {})
 const config = path.join(scratch.home, "config")
 // The fresh Electron profile includes a UUID and a hash-qualified CLI install directory.
