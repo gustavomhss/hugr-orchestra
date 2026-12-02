@@ -166,9 +166,6 @@
   color: var(--mx-strong);
   text-align: start;
   cursor: pointer;
-  transition:
-    background var(--orchestra-duration-fast),
-    border-color var(--orchestra-duration-fast);
 }
 .maestro-record-list button:hover {
   background: var(--mx-soft);
