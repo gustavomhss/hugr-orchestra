@@ -1,6 +1,39 @@
 # Atlas 2.0 — retomada da sessão pudim2
 
-## Checkpoint atual — R22 verificado; R23 preparado
+## Checkpoint atual — R23 publicado; R24 promove o artefato oficial
+
+A fonte nativa R23 é `4ec611bc265ddf7318682a467f450a4eef7c05c7`, árvore
+`6cf174c584d3ace209f1c7ac667c9345de2d90be`. A revisão independente confirmou
+a derivação do grafo somente quando blast é consultado e o fingerprint privado
+SHA-256 nativo, preservando o digest público do kernel e a captura dos bytes atuais.
+[Diagnóstico delimitado](evidence/r22-read-path-diagnosis.json) e
+[revisão R23](evidence/r23-read-path-review.json).
+
+O [produtor R23](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46787838274)
+passou com 1 caso/68 assertions, sete spawns Omni, geração dupla idêntica e cleanup.
+Foram conferidos 374 inputs, dois locks, 24 arquivos anteriores e 24 saídas reais.
+R24 promove esses bytes: apenas `surface.js` mudou; as 14 declarações públicas e
+os outros 23 arquivos permanecem idênticos. Nenhum gerador foi executado localmente.
+[Provenance](evidence/r23-generated-provenance.json) e
+[revisão independente de bytes pelo root](evidence/r23-generated-root-review.json).
+
+O [gate nativo R23](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46787827795)
+passou: **4.594 PASS / 0 FAIL / 17 SKIP / 3 TODO**, 596 arquivos aprovados,
+tipos nativos e 13 guards PASS; wrapper 1 PASS/80 assertions e 21 spawns Omni.
+O único novo caso cobre ranking e nova leitura do grafo; não mede latência.
+[Recibo da revisão](evidence/r23-native-quality-root-review.json).
+A promoção exige sua própria prova de boundary instalado; o benchmark normal
+só será iniciado após esse PASS.
+Os inputs de tipos dos consumidores e de instrumentação permanecem iguais a R22,
+conforme a [prova de escopos e declarações](evidence/r24-prepromotion-reuse-proof.json).
+Isso não antecipa qualificação da fonte nativa alterada nem desempenho.
+[Plano R24 e pedidos exatos](evidence/r24-promoted-candidate.json).
+
+A campanha permanece **IN_PROGRESS / NOT_GRANTED**, C05 **NOT_VERIFIABLE**,
+humanos **0/5**, sem merge/deploy. Os blocos abaixo preservam os resultados e os
+estados observados nos checkpoints anteriores.
+
+## Checkpoint anterior — R22 verificado; R23 preparado
 
 A fonte instalada R22 é `3c831c77f1c52e7d12a291abb4804c78a9a6e444`,
 árvore `38c75487894a0e73c469f1ca06915cc4b5331231`. A campanha continua

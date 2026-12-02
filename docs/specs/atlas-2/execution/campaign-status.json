@@ -23,13 +23,13 @@
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
   "criteriaAudit": "evidence/r22-source-reuse-audit.json",
-  "currentPublishedCandidate": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+  "currentPublishedCandidate": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
   "remainingWork": [
     {
       "kind": "qualification",
-      "item": "R23 native read-path candidate and deterministic generated promotion",
-      "status": "PREPARED_NOT_QUALIFIED",
-      "evidence": "evidence/r23-read-path-candidate.json"
+      "item": "R24 installed boundary and normal benchmark",
+      "status": "PENDING",
+      "evidence": "evidence/r24-promoted-candidate.json"
     },
     {
       "kind": "experiment",
@@ -56,10 +56,10 @@
       "limit": "dev 03b2c8e3 is integrated into the candidate; no merge/deploy has been authorized or performed."
     }
   ],
-  "candidateKind": "R22 installed source is qualified as recorded; R23 prepares lazy review derivation and a native private content fingerprint. Pending native CI and generated promotion.",
-  "currentSourceTree": "38c75487894a0e73c469f1ca06915cc4b5331231",
-  "technicalProfileStatus": "R22_TYPES_BOUNDARY_INSTRUMENTATION_PASS_WHOLE_CHECKOUT_NOT_CERTIFIED",
-  "currentQualification": "evidence/r22-final-qualification.json",
+  "candidateKind": "R24 promotes the exact 24 official R23 generated outputs; only surface.js differs. Native quality is PASS; installed boundary and normal performance remain to execute.",
+  "currentSourceTree": "6cf174c584d3ace209f1c7ac667c9345de2d90be",
+  "technicalProfileStatus": "R23_NATIVE_QUALITY_AND_PRODUCER_PASS_PROMOTED_BOUNDARY_PENDING",
+  "currentQualification": "evidence/r24-promoted-candidate.json",
   "completedWork": [
     {
       "item": "PLAN §6/§19 four-layer historical impact",
@@ -172,11 +172,28 @@
       "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
       "evidence": "evidence/r22-final-qualification.json",
       "status": "QUALIFICATION_RECORDED_WITH_PERFORMANCE_FAILURE_AND_LIMITS"
+    },
+    {
+      "round": "R23",
+      "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+      "kind": "official-generated-artifact",
+      "runId": 46787838274,
+      "status": "PASS",
+      "evidence": "evidence/r23-generated-root-review.json"
+    },
+    {
+      "round": "R23",
+      "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+      "kind": "native-quality",
+      "runId": 46787827795,
+      "status": "PASS",
+      "nativePassed": 4594,
+      "evidence": "evidence/r23-native-quality-root-review.json"
     }
   ],
   "technicalProfileScope": "R21 native 4593 PASS / 0 FAIL / 17 SKIP / 3 TODO applies to identical R22 native scopes. R22 boundary 6 PASS, types 3 PASS, measurement 1 PASS with two reviewed synthetic PNGs. Normal benchmark collected 0 observed samples; repeat 0 native exit 0 and all cleanup controls passed. Internal request latency cause is not localized. Historical R8 metrics stay historical.",
-  "updatedAt": "2026-12-02T01:25:13.358675+00:00",
-  "currentCandidateStatus": "R22_GATES_PASS_NORMAL_BENCHMARK_INCOMPLETE_R23_PREPARED",
+  "updatedAt": "2026-12-02T01:40:21.878341+00:00",
+  "currentCandidateStatus": "R23_NATIVE_QUALITY_PRODUCER_PASS_R24_PROMOTED_PENDING_BOUNDARY_AND_BENCHMARK",
   "latestDiagnostic": "evidence/r18-node-heap-candidate.json",
   "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b",
   "sourceReuseAudit": "evidence/r22-source-reuse-audit.json",
@@ -454,5 +471,5 @@
       }
     }
   ],
-  "nextCandidate": "evidence/r23-read-path-candidate.json"
+  "nextCandidate": "evidence/r24-promoted-candidate.json"
 }

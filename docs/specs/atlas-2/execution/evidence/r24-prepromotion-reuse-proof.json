@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-prepromotion-reuse-proof",
+  "previousExecutedSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+  "nativeSourceParent": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+  "scope": "Immutable consumer types/UI/helper/config inputs plus unchanged generated public declarations; R23 native changed source requires its own quality lane. R24 boundary and benchmark remain pending.",
+  "identicalScopes": [
+    {
+      "path": "packages/app-shell",
+      "r22GitObject": "f7e0967b070e33a3e570c3aceb2e3d00ccf1c439",
+      "r23GitObject": "f7e0967b070e33a3e570c3aceb2e3d00ccf1c439",
+      "equal": true
+    },
+    {
+      "path": "packages/core",
+      "r22GitObject": "ab0c5b146b205d517208d12733f97fdd1209429f",
+      "r23GitObject": "ab0c5b146b205d517208d12733f97fdd1209429f",
+      "equal": true
+    },
+    {
+      "path": "packages/protocol",
+      "r22GitObject": "7dc23547373c7efe23eda3300812c8d2b2d5eac8",
+      "r23GitObject": "7dc23547373c7efe23eda3300812c8d2b2d5eac8",
+      "equal": true
+    },
+    {
+      "path": "packages/schema",
+      "r22GitObject": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+      "r23GitObject": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+      "equal": true
+    },
+    {
+      "path": "packages/client",
+      "r22GitObject": "c8b810abea6fc283c26c6815691da1292faa2578",
+      "r23GitObject": "c8b810abea6fc283c26c6815691da1292faa2578",
+      "equal": true
+    },
+    {
+      "path": "packages/server",
+      "r22GitObject": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0",
+      "r23GitObject": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0",
+      "equal": true
+    },
+    {
+      "path": "packages/session-ui",
+      "r22GitObject": "f06b93bcc1ecfb903ecac739669e90bad878d43c",
+      "r23GitObject": "f06b93bcc1ecfb903ecac739669e90bad878d43c",
+      "equal": true
+    },
+    {
+      "path": "packages/ui",
+      "r22GitObject": "f2448a610dada0ef543f20b43abf4b1955167421",
+      "r23GitObject": "f2448a610dada0ef543f20b43abf4b1955167421",
+      "equal": true
+    },
+    {
+      "path": "apps/web",
+      "r22GitObject": "56623717d63cc1b68452c928661262111ab2ddb5",
+      "r23GitObject": "56623717d63cc1b68452c928661262111ab2ddb5",
+      "equal": true
+    },
+    {
+      "path": "bun.lock",
+      "r22GitObject": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+      "r23GitObject": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+      "equal": true
+    },
+    {
+      "path": "package.json",
+      "r22GitObject": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96",
+      "r23GitObject": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96",
+      "equal": true
+    },
+    {
+      "path": "tsconfig.json",
+      "r22GitObject": "65fa6c7f31c11e2a1ff643ea263f97815c6bac5d",
+      "r23GitObject": "65fa6c7f31c11e2a1ff643ea263f97815c6bac5d",
+      "equal": true
+    },
+    {
+      "path": "modules/atlas/boundary/package.json",
+      "r22GitObject": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+      "r23GitObject": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+      "equal": true
+    },
+    {
+      "path": "modules/atlas/boundary/tsconfig.json",
+      "r22GitObject": "e3339ad80a399852ea9ee082ac957cf53067b639",
+      "r23GitObject": "e3339ad80a399852ea9ee082ac957cf53067b639",
+      "equal": true
+    },
+    {
+      "path": "modules/atlas/boundary/test",
+      "r22GitObject": "e10c7ae26ad53cd4f9950a44014c260ed7245154",
+      "r23GitObject": "e10c7ae26ad53cd4f9950a44014c260ed7245154",
+      "equal": true
+    },
+    {
+      "path": "modules/atlas/boundary/script",
+      "r22GitObject": "04087e89aa30f2b93e9470b99c78b66cabec832c",
+      "r23GitObject": "04087e89aa30f2b93e9470b99c78b66cabec832c",
+      "equal": true
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "r22GitObject": "34f571b51869b039d0504605960549032bc84877",
+      "r23GitObject": "34f571b51869b039d0504605960549032bc84877",
+      "equal": true
+    },
+    {
+      "path": "script/test-ci.ts",
+      "r22GitObject": "54ecfbb5b5f1581f21844d9c3c427b6cf82bf4d8",
+      "r23GitObject": "54ecfbb5b5f1581f21844d9c3c427b6cf82bf4d8",
+      "equal": true
+    }
+  ],
+  "unchangedPublicDeclarations": [
+    {
+      "path": "src/generated/boundary.d.ts",
+      "sha256": "01441722ea7a0dcbb90f5f404f8566d8abb933597d20330bcbe7d98a85691db7",
+      "bytes": 4454
+    },
+    {
+      "path": "src/generated/context.d.ts",
+      "sha256": "c3e29df2f450d9765a8226d6bb07d04c4ff9ce2a8a340b99d00ceaae6f342033",
+      "bytes": 2463
+    },
+    {
+      "path": "src/generated/genesis-knowledge.d.ts",
+      "sha256": "7c8b2ece16f29294dc2721cb3ba69aa8ac0375406a08a8b80d1bec75a0af4b12",
+      "bytes": 993
+    },
+    {
+      "path": "src/generated/materialize.d.ts",
+      "sha256": "83805bf94ef9a3d51f2a70f2ba1934f0266edc0c43ec2718a1f830e61353dca0",
+      "bytes": 14665
+    },
+    {
+      "path": "src/generated/mine.d.ts",
+      "sha256": "cba581e8fdac262c36211b6bd8b89abc4bd2c1e6a51fc1a9fe11c950957976c0",
+      "bytes": 968
+    },
+    {
+      "path": "src/generated/native-header.d.ts",
+      "sha256": "398c4a17cd5bc8a321f774b766e5ec0582b86d97e1966f886741f662fe4e30e7",
+      "bytes": 9534
+    },
+    {
+      "path": "src/generated/native-memory.d.ts",
+      "sha256": "895011c762657de54e5fed178bc25cd6ca222476691b02d7acb5bbcd35981579",
+      "bytes": 24219
+    },
+    {
+      "path": "src/generated/record-log.d.ts",
+      "sha256": "7574d436eccbac6541bf1a54faef865588730eb9a863d41fd8454ff22391cd30",
+      "bytes": 7449
+    },
+    {
+      "path": "src/generated/record.d.ts",
+      "sha256": "2a821156647f4d2c16ab0ac8ab631d6ea0ead4dae9f5041fed907346eeabdeae",
+      "bytes": 10023
+    },
+    {
+      "path": "src/generated/surface-host.d.ts",
+      "sha256": "558e26ed93b2a0df10c3a4c64c983cc219ec9efec777837c22fa48968bc0e9cd",
+      "bytes": 13625
+    },
+    {
+      "path": "src/generated/surface-impact.d.ts",
+      "sha256": "de4d7fd1081c30ba860f8c8cba1eeb296981bc92661c035f942a2e0345b2e3c5",
+      "bytes": 8126
+    },
+    {
+      "path": "src/generated/surface-read.d.ts",
+      "sha256": "d8d4cec25f5e96f6efadb2f7550c0742c58958818f91b969215e3b1ce9a4f9bd",
+      "bytes": 7440
+    },
+    {
+      "path": "src/generated/surface-workspace.d.ts",
+      "sha256": "55b7e9b3047ace6433737644588d16b5a6c93e4d717ff5eb6d60f25e09b00ba9",
+      "bytes": 22420
+    },
+    {
+      "path": "src/generated/surface.d.ts",
+      "sha256": "c013303cb6fe9a3eee9c29d6f2c740a078fb63ec8fecfbf14a31392ccbab6ff5",
+      "bytes": 2448
+    }
+  ],
+  "consumerFullTypes": "R22 3/3 PASS retained only for exact consumer/public-declaration inputs",
+  "helper": "R22 1 PASS retained for identical app-shell/helper and synthetic fixture; not normal performance",
+  "publicRuntimeChanged": "Only the reviewed surface.js will change at promotion; installed boundary and native benchmark need own runs."
+}
