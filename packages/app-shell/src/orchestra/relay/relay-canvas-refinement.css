@@ -17,6 +17,7 @@
   --wf-wire-hit-width: 20px;
   --wf-group-header-height: 44px;
   --wf-group-divider: color-mix(in srgb, var(--cv-group-line) 60%, transparent);
+  --wf-phase-tools-top: 48px;
   --wf-tool-size: 28px;
   --wf-toolbar-offset: -40px;
   --wf-validation-size: 21px;
@@ -201,17 +202,20 @@
 }
 /* Phase instructions stay visible. Secondary rename/remove controls reveal on hover and keyboard focus. */
 .wf-group-tools {
+  position: absolute;
+  inset-block-start: var(--wf-phase-tools-top);
+  inset-inline-end: 12px;
   display: flex;
-  flex: none;
+  flex-direction: column;
   gap: 2px;
-  max-inline-size: 0;
-  overflow: hidden;
   opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--orchestra-duration-fast) var(--orchestra-ease-out);
 }
 .wf-group:hover .wf-group-tools,
 .wf-group-tools:focus-within {
-  max-inline-size: 58px;
   opacity: 1;
+  pointer-events: auto;
 }
 @container (max-width: 280px) {
   .wf-group-head small {
@@ -772,8 +776,8 @@
 
 @media (hover: none) {
   .wf-group-tools {
-    max-inline-size: 58px;
     opacity: 1;
+    pointer-events: auto;
   }
 }
 

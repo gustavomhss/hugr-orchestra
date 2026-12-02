@@ -2,7 +2,7 @@ import { skipToken, useQuery } from "@tanstack/solid-query"
 import { createEffect, createMemo, createSignal, For, Match, on, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import { MxPage } from "../chapters/kit"
-import { HOOK_ACTIONS } from "./catalog"
+import { hookEntries } from "./catalog"
 import { decisionTime, documentDiagnostics, RelayError, type RelayDocument, type RelayInstall } from "./client"
 import { DeleteDialog } from "./dialogs"
 import { profileDrafts } from "./drafts"
@@ -556,7 +556,8 @@ export function HookLibrary(props: Props) {
                     <span class="mx-mark wf-mark-glyph">
                       <NodeGlyph
                         name={
-                          HOOK_ACTIONS.find((entry) => entry.type === item.nodes.at(-1)?.type)?.glyph ?? "condition"
+                          hookEntries(undefined).find((entry) => entry.type === item.nodes.at(-1)?.type)?.glyph ??
+                          "condition"
                         }
                       />
                     </span>

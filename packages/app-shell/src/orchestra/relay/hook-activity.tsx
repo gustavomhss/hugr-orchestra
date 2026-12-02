@@ -46,7 +46,7 @@ export function ActivityRows(props: {
   )
   createEffect(() => {
     if (filter.hook && !hooks().includes(filter.hook)) setFilter({ hook: "", outcome: "" })
-    if (filter.outcome && !outcomes().includes(filter.outcome)) setFilter("outcome", "")
+    if (filter.outcome && !outcomes().some((outcome) => outcome === filter.outcome)) setFilter("outcome", "")
   })
   const title = (decision: RelayDecision) => {
     const event = operation(decision.trigger)

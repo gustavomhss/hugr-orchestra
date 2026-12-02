@@ -65,7 +65,7 @@ for (const scheme of ["dark", "light"] as const) {
       const hookPositions = positions(state, "ask-shell")
 
       await page.goto("/orchestra/workflows")
-      await expect(page.getByRole("button", { name: "New workflow", exact: true })).toBeVisible()
+      await expect(page.getByRole("button", { name: "New workflow", exact: true })).toBeEnabled()
       await noPageOverflow(page)
       await capture(page, info, `${scheme}-${width}-workflow-library`)
       await page.goto("/orchestra/workflows/relay-tdd_feature")
@@ -104,6 +104,9 @@ for (const scheme of ["dark", "light"] as const) {
 
       await page.goto("/orchestra/hooks")
       await expect(page.getByRole("button", { name: "New hook", exact: true })).toBeVisible()
+      await expect(
+        page.locator('[data-document="ask-shell"]').getByText("Ask before risky commands", { exact: true }),
+      ).toBeVisible()
       await noPageOverflow(page)
       await capture(page, info, `${scheme}-${width}-hook-library`)
       await page.goto("/orchestra/hooks/ask-shell")
