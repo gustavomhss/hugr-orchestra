@@ -55,7 +55,7 @@ export function ActivityDocker(props: { query: string }) {
             type="button"
             class="mx-btn primary"
             aria-busy={state().read.busy}
-            disabled={state().read.busy || state().awaitingCache}
+            disabled={state().read.busy || state().awaitingCache || inventory()?.sizeState === "pending"}
             onClick={() => void reading().read()}
           >
             {language.t("orchestra.monitor.dockerRead")}
@@ -66,6 +66,12 @@ export function ActivityDocker(props: { query: string }) {
       <div aria-live="polite">
         <Show when={state().read.busy}>
           <p class="mx-note">{language.t("orchestra.monitor.dockerReading")}</p>
+        </Show>
+        <Show when={inventory()?.sizeState === "pending"}>
+          <p class="mx-note" role="status">{language.t("orchestra.monitor.dockerSizePending")}</p>
+        </Show>
+        <Show when={inventory()?.sizeState === "unavailable"}>
+          <p class="mx-note" role="status">{language.t("orchestra.monitor.dockerSizeUnavailable")}</p>
         </Show>
       </div>
 

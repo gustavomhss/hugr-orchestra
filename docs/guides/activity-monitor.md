@@ -189,15 +189,23 @@ A complete reading with zero containers shows an explicit empty state.
 ## Docker API
 
 Use authenticated `GET /api/activity/docker` to read the server's cache. Before
-the first attempt, revision `"0"` has no inventory or attempt. Repeated GET
-requests use the same revision until an explicit read commits a new attempt.
+the first attempt, revision `"0"` has no inventory or attempt. GET reads the
+latest published revision.
 
 Send an authenticated `POST /api/activity/docker/read` with an empty body to
-request a bounded inventory of containers. Concurrent POSTs share an attempt.
-The server uses Omni to run `docker container ls --all --no-trunc --size --format json`
-with a 12-second deadline and separate limits of 256 KiB for stdout and 16 KiB
-for stderr. A complete empty response includes `inventory.containers: []`.
-Coverage is limited to containers.
+request a bounded inventory of containers. The server uses Omni to run
+`docker container ls --all --no-trunc --format json` and returns the full IDs
+and names when that command completes. A complete empty response includes
+`inventory.containers: []`. For a nonempty inventory, the same manual request
+starts a second Omni command with `--size` in the background. Both commands
+have a 12-second deadline and separate limits of 256 KiB for stdout and 16 KiB
+for stderr. Concurrent POSTs share the flight through both commands.
+
+While the size command runs, `inventory.sizeState` is `pending`. When it
+settles, the server publishes a new cache revision with `complete` or
+`unavailable`. Sizes attach by full container ID and preserve the original
+inventory sample time. The Docker tab polls the cache while sizes are pending
+and keeps the inventory visible if sizes are unavailable.
 
 Partial, failed and unavailable attempts return their status and gaps in the
 snapshot and retain the last complete inventory and its original sample time.
