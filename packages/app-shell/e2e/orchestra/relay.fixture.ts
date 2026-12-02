@@ -1,6 +1,9 @@
 import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { expect, type Page, type Route } from "@playwright/test"
+import { AuthoringGraph } from "@orchestra/relay/authoring/graph"
+import { AuthoringLint } from "@orchestra/relay/authoring/lint"
+import { Effect, Struct } from "effect"
 import { mockOrchestraServer } from "../utils/mock-server"
 
 // The Relay routes as the server answers them after WP14 (server.relay.{document,publish,hook}), for the Workflows and
@@ -272,6 +275,14 @@ export function adopt(state: RelayState, id: string) {
   const meta = state.documents.find((document) => document.id === id)!.meta as { relay: Json }
   delete meta.relay.profile
 }
+
+// Fit updates the view before its animated plane settles; pointer gestures need the final displayed coordinates.
+export async function fitRelayCanvas(page: Page) {
+  const canvas = page.locator('[data-component="relay-canvas"]')
+  await canvas.getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await expect.poll(() => canvas.locator(".wf-world").evaluate((element) => element.getAnimations().length)).toBe(0)
+}
+
 // Observe the actual client continuation, including a discarded write, rather than transport completion.
 export async function authoringSettlement(page: Page, kind: "save" | "navigation", owner: string) {
   const settled = Promise.withResolvers<void>()
@@ -281,15 +292,21 @@ export async function authoringSettlement(page: Page, kind: "save" | "navigation
     state.completed = true
     settled.resolve()
   })
-  await page.addInitScript(({ kind, owner }) => {
-    const name = kind === "save" ? "relay-draft-save-settled" : "relay-navigation-action-settled"
-    const observe = (event: Event) => {
-      if (!(event instanceof CustomEvent) || event.detail[kind === "save" ? "documentID" : "pathname"] !== owner) return
-      window.removeEventListener(name, observe)
-      void (window as unknown as { relayAuthoringSettled(detail: unknown): Promise<void> }).relayAuthoringSettled(event.detail)
-    }
-    window.addEventListener(name, observe)
-  }, { kind, owner })
+  await page.addInitScript(
+    ({ kind, owner }) => {
+      const name = kind === "save" ? "relay-draft-save-settled" : "relay-navigation-action-settled"
+      const observe = (event: Event) => {
+        if (!(event instanceof CustomEvent) || event.detail[kind === "save" ? "documentID" : "pathname"] !== owner)
+          return
+        window.removeEventListener(name, observe)
+        void (window as unknown as { relayAuthoringSettled(detail: unknown): Promise<void> }).relayAuthoringSettled(
+          event.detail,
+        )
+      }
+      window.addEventListener(name, observe)
+    },
+    { kind, owner },
+  )
   return { completed: () => state.completed, promise: settled.promise }
 }
 
@@ -339,9 +356,29 @@ export async function mockRelay(page: Page, state: RelayState) {
     const call = { method, id, action, extra, body }
     if (group === "run") return id ? missing() : json([])
     if (group === "node-types") return json(nodeTypes)
+    if (group === "preview" && !id && method === "POST") return answerPreview(json, body)
     if (group === "document") return answerDocument(state, json, call)
     if (group === "hook") return answerHook(state, json, call)
     return missing()
+  })
+}
+
+// Use the server's compiler and lint for draft previews, including genuine refusals while editing.
+// This fixture's skill catalog is empty and no API judge is configured.
+async function answerPreview(json: Answer, fields: Json | undefined) {
+  const compiled = await Effect.runPromise(
+    AuthoringGraph.compile(fields, () =>
+      Effect.fail(new AuthoringGraph.Refusal({ status: 404, code: "skill-unavailable", message: "Skill unavailable" })),
+    ).pipe(Effect.result),
+  )
+  const sprint = compiled._tag === "Success" ? compiled.success.sprint : null
+  return json({
+    sprint,
+    refusal: compiled._tag === "Failure" ? { code: compiled.failure.code, message: compiled.failure.message } : null,
+    skillBindings:
+      compiled._tag === "Success" ? compiled.success.bindings.map((binding) => Struct.omit(binding, ["content"])) : [],
+    findings: sprint ? AuthoringLint.lint(sprint) : [],
+    judge: "stub",
   })
 }
 
@@ -456,10 +493,13 @@ function answerHook(state: RelayState, json: Answer, call: Call) {
   return json(state.installs[index])
 }
 
-export async function setupRelay(page: Page, input: { scheme?: "dark" | "light"; state?: RelayState } = {}) {
+export async function setupRelay(
+  page: Page,
+  input: { scheme?: "dark" | "light"; state?: RelayState; view?: "canvas" | "defaults" } = {},
+) {
   const state = input.state ?? relayState()
   await page.addInitScript(
-    ({ server, directory, scheme }) => {
+    ({ server, directory, scheme, view }) => {
       const general = { shouldDisplayTabsToast: false }
       const projects = {
         local: [{ worktree: directory, expanded: true }],
@@ -474,10 +514,14 @@ export async function setupRelay(page: Page, input: { scheme?: "dark" | "light";
       localStorage.setItem("orchestra.global.dat:server", JSON.stringify({ list: [server], projects }))
       localStorage.setItem("orchestra.global.dat:layout", layout)
       localStorage.setItem(`orchestra.global.dat:${server}\0layout`, layout)
-      // These specs drive the canvas; the editor opens in the list until a view is chosen.
-      localStorage.setItem("orchestra.global.dat:relay.view", JSON.stringify({ mode: "canvas" }))
+      // Existing specs explicitly drive Canvas. Defaults leave preferences alone, including across reloads.
+      if (view === "canvas") {
+        for (const kind of ["workflow", "hook"]) {
+          localStorage.setItem(`orchestra.global.dat:relay.view.${kind}`, JSON.stringify({ mode: "canvas" }))
+        }
+      }
     },
-    { server, directory, scheme: input.scheme ?? "dark" },
+    { server, directory, scheme: input.scheme ?? "dark", view: input.view ?? "canvas" },
   )
   const time = { created: 1, updated: 1 }
   await mockOrchestraServer(page, {
@@ -487,6 +531,16 @@ export async function setupRelay(page: Page, input: { scheme?: "dark" | "light";
     project: { id: "orchestra", name: "orchestra-canonical", worktree: directory, vcs: "git", sandboxes: [], time },
     sessions: [],
     pageMessages: () => ({ items: [] }),
+  })
+  // The editor's V2 skill list is a location-scoped array, including when the project has no skills.
+  await page.route(/\/api\/skill(?:\?|$)/, (route) => {
+    if (route.request().method() !== "GET") return route.fallback()
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: { "access-control-allow-origin": "*" },
+      body: JSON.stringify({ location: { directory, project: { id: "orchestra", directory } }, data: [] }),
+    })
   })
   await mockRelay(page, state)
   return state

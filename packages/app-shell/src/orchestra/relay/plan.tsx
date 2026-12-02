@@ -275,7 +275,7 @@ export function PlanView(props: Props) {
             .trim()
             .split("\n")[0]
         const checks = () => readChecklist(node()).controls.length
-        const context = () => contextOf(props.flow, node().id).length
+        const context = () => contextOf(props.flow, node().id)
         const skill = () => String(node().parameters.skill ?? "")
         const at = () => order().findIndex((item) => item.id === node().id)
         const number = () => (numbered ? at() + 1 : undefined)
@@ -300,27 +300,19 @@ export function PlanView(props: Props) {
                 </span>
                 <span class="wf-step-text">
                   <strong>{node().name}</strong>
-                  <small>
-                    {[
-                      key() ? copy.t(`orchestra.workflows.type.${key()}`) : node().type,
-                      checks()
-                        ? copy.count(
-                            checks(),
-                            "orchestra.workflows.count.check.one",
-                            "orchestra.workflows.count.check.other",
-                          )
-                        : undefined,
-                      context()
-                        ? copy.count(
-                            context(),
-                            "orchestra.workflows.count.context.one",
-                            "orchestra.workflows.count.context.other",
-                          )
-                        : undefined,
-                      skill() || undefined,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
+                  <small class="wf-step-meta">
+                    <span>{key() ? copy.t(`orchestra.workflows.type.${key()}`) : node().type}</span>
+                    <Show when={checks()}>
+                      <span class="wf-step-checks">
+                        <Ic name="list" />
+                        {copy.count(
+                          checks(),
+                          "orchestra.workflows.count.check.one",
+                          "orchestra.workflows.count.check.other",
+                        )}
+                      </span>
+                    </Show>
+                    <Show when={skill()}>{(name) => <span class="wf-step-skill">{name()}</span>}</Show>
                   </small>
                   <Show when={!opened()}>
                     <em classList={{ empty: !instructions() }}>
@@ -384,6 +376,53 @@ export function PlanView(props: Props) {
                 </div>
               </Show>
             </div>
+            <Show when={!opened() && context().length}>
+              <div class="wf-plan-contexts" data-slot="step-context">
+                <For each={context().map((item) => item.id)}>
+                  {(id) => (
+                    <Show when={nodeOf(props.flow, id)}>
+                      {(item) => {
+                        const file = () => String(item().parameters.file ?? "")
+                        const value = () => String(file() || item().parameters.text || "").trim()
+                        return (
+                          <button
+                            type="button"
+                            class="wf-plan-context"
+                            classList={{ empty: !value(), issue: flagged().has(id) }}
+                            data-context={id}
+                            onClick={() => props.onOpen(node().id)}
+                          >
+                            <span class="wf-plan-context-glyph">
+                              <NodeGlyph name="inject" />
+                            </span>
+                            <span class="wf-plan-context-copy">
+                              <span class="wf-plan-context-label">
+                                <span>{copy.t("orchestra.workflows.details.context")}</span>
+                                <span aria-hidden="true">·</span>
+                                <span>
+                                  {copy.t(
+                                    file()
+                                      ? "orchestra.workflows.details.contextFileOption"
+                                      : "orchestra.workflows.details.contextText",
+                                  )}
+                                </span>
+                              </span>
+                              <span class="wf-plan-context-value" classList={{ file: !!file() }}>
+                                {value() || copy.t("orchestra.workflows.details.attachEmpty")}
+                              </span>
+                            </span>
+                            <Show when={flagged().has(id)}>
+                              <Ic name="warn" class="wf-ic wf-step-warn" />
+                            </Show>
+                            <Ic name="edit" />
+                          </button>
+                        )
+                      }}
+                    </Show>
+                  )}
+                </For>
+              </div>
+            </Show>
             <Show when={opened()}>
               <div class="wf-step-body">{details(node)}</div>
             </Show>
@@ -423,6 +462,7 @@ export function PlanView(props: Props) {
       class="wf-plan"
       classList={{ "wf-studio": !!studio }}
       data-component="relay-plan"
+      data-studio={!!studio}
       onDragOver={(event) => !props.readOnly && event.dataTransfer?.types.includes("Files") && event.preventDefault()}
       onDrop={dropFile}
     >
@@ -430,178 +470,186 @@ export function PlanView(props: Props) {
         <div class="wf-plan-banner">{props.banner}</div>
       </Show>
       <div class="wf-studio-grid">
-      <Outline
-        flow={props.flow}
-        open={props.open}
-        issues={props.issues}
-        readOnly={props.readOnly}
-        onOpen={props.onOpen}
-        edit={change}
-      />
-      <div class="wf-plan-list">
-        <Show when={start()}>
-          {(node) => (
-            // The goal and the settings every step shares, above the steps and not one of them.
-            <article
-              class="wf-step wf-goal"
-              classList={{ open: props.open === node().id, issue: flagged().has(node().id) }}
-              data-step={node().id}
-            >
-              <div class="wf-step-head">
-                <button
-                  type="button"
-                  class="wf-step-main"
-                  aria-expanded={props.open === node().id}
-                  onClick={() => props.onOpen(props.open === node().id ? undefined : node().id)}
-                >
-                  <span class="wf-step-text">
-                    <strong>{copy.t("orchestra.workflows.plan.goalTitle")}</strong>
-                    <small>
-                      {[
-                        copy.t("orchestra.workflows.details.budget"),
-                        copy.t("orchestra.workflows.details.budgetValue", { count: retryBudget(props.flow) }),
-                      ].join(" · ")}
-                    </small>
-                    <Show when={props.open !== node().id}>
-                      <em classList={{ empty: !goal() }}>{goal() || copy.t("orchestra.workflows.plan.noGoal")}</em>
-                    </Show>
-                  </span>
-                  <Show when={flagged().has(node().id)}>
-                    <span class="wf-step-warn">
-                      <Ic name="warn" />
-                    </span>
-                  </Show>
-                  <Ic name="chevron" class="wf-ic wf-step-chev" />
-                </button>
-              </div>
-              <Show when={props.open === node().id}>
-                <div class="wf-step-body">{details(node)}</div>
-              </Show>
-            </article>
-          )}
-        </Show>
-        <Show when={!order().length && !props.readOnly}>
-          <div class="wf-plan-empty">
-            <strong>{copy.t("orchestra.workflows.canvas.emptyTitle")}</strong>
-            <span>{copy.t("orchestra.workflows.canvas.emptyBody")}</span>
-          </div>
-        </Show>
-        {inserter(start()?.id, undefined, !order().length)}
-        <For each={segments().map((item) => item.key)}>
-          {(key) => {
-            const ids = () => segments().find((item) => item.key === key)?.ids ?? []
-            return (
-              <Show
-                when={phaseOf(props.flow, ids()[0] ?? "")}
-                fallback={
-                  <For each={ids()}>
-                    {(id) => (
-                      <>
-                        {card(id, true)}
-                        {inserter(id, undefined, id === end())}
-                      </>
-                    )}
-                  </For>
-                }
-              >
-                {(phase) => (
-                  <section class="wf-plan-phase" data-phase={phase().id}>
-                    <header class="wf-plan-phase-head">
-                      <span class="wf-plan-phase-kicker">
-                        <Ic name="group" />
-                        {copy.t("orchestra.workflows.plan.phaseKicker")}
-                      </span>
-                      <Show when={!props.readOnly} fallback={<b>{phase().name}</b>}>
-                        <PhaseNameField flow={props.flow} phase={phase()} onChange={props.edit} />
-                      </Show>
-                      <span class="mx-meta">
-                        {copy.count(
-                          ids().length,
-                          "orchestra.workflows.count.step.one",
-                          "orchestra.workflows.count.step.other",
-                        )}
-                      </span>
-                      <button
-                        type="button"
-                        class="mx-btn"
-                        aria-expanded={state.protocol === phase().id}
-                        onClick={() => setState("protocol", state.protocol === phase().id ? undefined : phase().id)}
-                      >
-                        {copy.t("orchestra.workflows.canvas.protocol")}
-                        <Show when={!phase().description}>
-                          <small>{copy.t("orchestra.workflows.details.protocolEmpty")}</small>
-                        </Show>
-                      </button>
-                      <Show when={!props.readOnly}>
-                        <button
-                          type="button"
-                          class="mx-btn icon"
-                          aria-label={copy.t("orchestra.workflows.canvas.removePhase", { name: phase().name })}
-                          title={copy.t("orchestra.workflows.canvas.removePhase", { name: phase().name })}
-                          onClick={() => change(ungroup(props.flow, phase().id))}
-                        >
-                          <Ic name="close" />
-                        </button>
-                      </Show>
-                    </header>
-                    <Show when={state.protocol !== phase().id}>
-                      <button
-                        type="button"
-                        class="wf-plan-phase-brief"
-                        classList={{ empty: !phase().description.trim() }}
-                        onClick={() => setState("protocol", phase().id)}
-                      >
-                        {phase().description.trim().split("\n")[0] ||
-                          copy.t("orchestra.workflows.plan.phaseBriefEmpty")}
-                      </button>
-                    </Show>
-                    <Show when={state.protocol === phase().id}>
-                      <label class="mx-field wf-plan-protocol">
-                        <span>{copy.t("orchestra.workflows.details.protocolLabel", { phase: phase().name })}</span>
-                        <textarea
-                          value={phase().description}
-                          readOnly={props.readOnly}
-                          onInput={(event) =>
-                            props.edit(updatePhase(props.flow, phase().id, { description: event.currentTarget.value }))
-                          }
-                        />
-                        <span class="mx-hint">{copy.t("orchestra.workflows.plan.protocolHint")}</span>
-                      </label>
-                    </Show>
-                    <For each={ids()}>
-                      {(id, index) => (
-                        <>
-                          {card(id, true)}
-                          {inserter(id, index() === ids().length - 1 ? phase().id : undefined, id === end())}
-                        </>
-                      )}
-                    </For>
-                  </section>
-                )}
-              </Show>
-            )
-          }}
-        </For>
-        <Show when={outside().length}>
-          <section class="wf-plan-loose">
-            <header>
-              <strong>{copy.t("orchestra.workflows.plan.looseTitle")}</strong>
-              <span>{copy.t("orchestra.workflows.plan.looseHint")}</span>
-            </header>
-            <For each={outside().map((node) => node.id)}>{(id) => card(id, false)}</For>
-          </section>
-        </Show>
-      </div>
-      <Show when={studio}>
-        <Inspector
+        <Outline
           flow={props.flow}
           open={props.open}
           issues={props.issues}
           readOnly={props.readOnly}
           onOpen={props.onOpen}
-          edit={props.edit}
+          edit={change}
         />
-      </Show>
+        <div class="wf-plan-list">
+          <Show when={start()}>
+            {(node) => (
+              // The goal and the settings every step shares, above the steps and not one of them.
+              <article
+                class="wf-step wf-goal"
+                classList={{ open: props.open === node().id, issue: flagged().has(node().id) }}
+                data-step={node().id}
+              >
+                <div class="wf-step-head">
+                  <button
+                    type="button"
+                    class="wf-step-main"
+                    aria-expanded={props.open === node().id}
+                    onClick={() => props.onOpen(props.open === node().id ? undefined : node().id)}
+                  >
+                    <span class="wf-pick-tile k-start">
+                      <NodeGlyph name="start" />
+                    </span>
+                    <span class="wf-step-text">
+                      <strong>{copy.t("orchestra.workflows.plan.goalTitle")}</strong>
+                      <Show when={props.open !== node().id}>
+                        <em classList={{ empty: !goal() }}>{goal() || copy.t("orchestra.workflows.plan.noGoal")}</em>
+                      </Show>
+                    </span>
+                    <span class="wf-plan-budget">
+                      <span>{copy.t("orchestra.workflows.details.budget")}</span>
+                      <strong>
+                        {copy.t("orchestra.workflows.details.budgetValue", { count: retryBudget(props.flow) })}
+                      </strong>
+                    </span>
+                    <Show when={flagged().has(node().id)}>
+                      <span class="wf-step-warn">
+                        <Ic name="warn" />
+                      </span>
+                    </Show>
+                    <Ic name="chevron" class="wf-ic wf-step-chev" />
+                  </button>
+                </div>
+                <Show when={props.open === node().id}>
+                  <div class="wf-step-body">{details(node)}</div>
+                </Show>
+              </article>
+            )}
+          </Show>
+          <Show when={!order().length && !props.readOnly}>
+            <div class="wf-plan-empty">
+              <strong>{copy.t("orchestra.workflows.canvas.emptyTitle")}</strong>
+              <span>{copy.t("orchestra.workflows.canvas.emptyBody")}</span>
+            </div>
+          </Show>
+          {inserter(start()?.id, undefined, !order().length)}
+          <For each={segments().map((item) => item.key)}>
+            {(key) => {
+              const ids = () => segments().find((item) => item.key === key)?.ids ?? []
+              return (
+                <Show
+                  when={phaseOf(props.flow, ids()[0] ?? "")}
+                  fallback={
+                    <For each={ids()}>
+                      {(id) => (
+                        <>
+                          {card(id, true)}
+                          {inserter(id, undefined, id === end())}
+                        </>
+                      )}
+                    </For>
+                  }
+                >
+                  {(phase) => (
+                    <section class="wf-plan-phase" data-phase={phase().id}>
+                      <header class="wf-plan-phase-head">
+                        <span class="wf-plan-phase-kicker">
+                          <Ic name="group" />
+                          {copy.t("orchestra.workflows.plan.phaseKicker")}
+                        </span>
+                        <Show when={!props.readOnly} fallback={<b>{phase().name}</b>}>
+                          <PhaseNameField flow={props.flow} phase={phase()} onChange={props.edit} />
+                        </Show>
+                        <span class="mx-meta">
+                          {copy.count(
+                            ids().length,
+                            "orchestra.workflows.count.step.one",
+                            "orchestra.workflows.count.step.other",
+                          )}
+                        </span>
+                        <button
+                          type="button"
+                          class="mx-btn wf-plan-phase-settings"
+                          aria-expanded={state.protocol === phase().id}
+                          onClick={() => setState("protocol", state.protocol === phase().id ? undefined : phase().id)}
+                        >
+                          <Ic name="edit" />
+                          {copy.t("orchestra.workflows.canvas.protocol")}
+                          <Show when={!phase().description}>
+                            <small>{copy.t("orchestra.workflows.details.protocolEmpty")}</small>
+                          </Show>
+                        </button>
+                        <Show when={!props.readOnly}>
+                          <button
+                            type="button"
+                            class="mx-btn icon"
+                            aria-label={copy.t("orchestra.workflows.canvas.removePhase", { name: phase().name })}
+                            title={copy.t("orchestra.workflows.canvas.removePhase", { name: phase().name })}
+                            onClick={() => change(ungroup(props.flow, phase().id))}
+                          >
+                            <Ic name="close" />
+                          </button>
+                        </Show>
+                      </header>
+                      <Show when={state.protocol !== phase().id && !!phase().description.trim()}>
+                        <button
+                          type="button"
+                          class="wf-plan-phase-brief"
+                          classList={{ empty: !phase().description.trim() }}
+                          onClick={() => setState("protocol", phase().id)}
+                        >
+                          {phase().description.trim().split("\n")[0] ||
+                            copy.t("orchestra.workflows.plan.phaseBriefEmpty")}
+                        </button>
+                      </Show>
+                      <Show when={state.protocol === phase().id}>
+                        <label class="mx-field wf-plan-protocol">
+                          <span>{copy.t("orchestra.workflows.details.protocolLabel", { phase: phase().name })}</span>
+                          <textarea
+                            value={phase().description}
+                            readOnly={props.readOnly}
+                            onInput={(event) =>
+                              props.edit(updatePhase(props.flow, phase().id, { description: event.currentTarget.value }))
+                            }
+                          />
+                          <span class="mx-hint">{copy.t("orchestra.workflows.plan.protocolHint")}</span>
+                        </label>
+                      </Show>
+                      <For each={ids()}>
+                        {(id, index) => (
+                          <>
+                            {card(id, true)}
+                            {inserter(
+                              id,
+                              index() === ids().length - 1 ? phase().id : undefined,
+                              index() === ids().length - 1,
+                            )}
+                          </>
+                        )}
+                      </For>
+                    </section>
+                  )}
+                </Show>
+              )
+            }}
+          </For>
+          <Show when={outside().length}>
+            <section class="wf-plan-loose">
+              <header>
+                <strong>{copy.t("orchestra.workflows.plan.looseTitle")}</strong>
+                <span>{copy.t("orchestra.workflows.plan.looseHint")}</span>
+              </header>
+              <For each={outside().map((node) => node.id)}>{(id) => card(id, false)}</For>
+            </section>
+          </Show>
+        </div>
+        <Show when={studio}>
+          <Inspector
+            flow={props.flow}
+            open={props.open}
+            issues={props.issues}
+            readOnly={props.readOnly}
+            onOpen={props.onOpen}
+            edit={props.edit}
+          />
+        </Show>
       </div>
       {/* The Studio header already shows the save state. */}
       <Show when={!studio}>

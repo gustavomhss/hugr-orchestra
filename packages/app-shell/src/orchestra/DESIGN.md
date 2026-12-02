@@ -319,6 +319,29 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
    around the modal; its body scrolls and footer remains available. This overrides DialogV2's generic frame.
    A 12px bottom fade finishes the body. No global glass/shadow token or blur architecture is changed; palette
    output is regenerated from the source stylesheet, never edited by hand.
+- **Relay editors.** Workflows and Hooks use the same neutral canvas and keep independent Canvas/List
+  preferences. The owner approved a local matte-metal treatment for their nodes on 2026-12-02: a quiet tonal
+  face, a short inset edge and a 3px lower thickness over contact and ambient shadows. This is a local content
+  treatment; global chrome and float glass remain unchanged. The dark face uses `--cv-node-top` #414247,
+  `--cv-node-mid` #34363a and `--cv-node-bottom` #292b2f over `--cv-field` #1c1d20. Light uses #fff,
+  #ededf0 and #d9dbe0 over #eeeeef. No green material cast or luminous edge.
+  Tiles are 104px, with xl radius (16px), 44px solid glyphs and labels outside. Glyph roles are blue for
+  Context/triggers (#8eb5e8 dark, #275a98 light), violet for agent work (#ada0df / #7151a4) and amber for
+  checkpoints/decisions (#d4b079 / #895b1b). Wires are neutral 3px curves (3.5px selected), with a small
+  midpoint direction arrow and a 20px invisible hit area. Input ports are 12×18px and output ports 14px.
+  Phase frames have a thin neutral border, a faint fill and a 44px header; no ordinal badge, header band,
+  divider or floating shadow. Context placed above its receiver keeps its real connection and uses bottom/top
+  ports; its label sits above the tile, with 132px frame headroom instead of the usual 88px.
+  The dotted field has a 22px world grid. Document coordinates retain their original meaning through a
+  reversible ×1.75 horizontal / ×2 vertical projection. Opening a saved graph never rearranges or saves it.
+  New template copies arrange neighbouring work steps 168 document units apart and Context 116 units above
+  the receiving step when they share a phase. Context from another phase keeps its own segment. Workflows remain a linear sequence; Hooks retain their actual branches.
+  Only the glyph shifts 1px on hover/press over the base 180ms transition. A 2.4s status pulse is reserved
+  for an observed running step. Idle nodes, historical outcomes and wires do not imply execution; reduced
+  motion disables all Relay canvas transitions and animations, including pseudo-elements.
+  List uses the existing content material, visible context on its receiving step, compact goal/retry settings,
+  quiet phase divisions and When/If/Then rule sections. Existing responsive Outline/Inspector panels,
+  keyboard actions, validation, simulation and persistence contracts remain in force.
 - **Focus.** A visible ring in `--orchestra-accent` on every interactive element (`hit-areas.spec.ts` pins it).
 - **Clipping.** Anything cut off gets a fade mask, never a hard edge.
 

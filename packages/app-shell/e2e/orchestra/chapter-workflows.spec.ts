@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { adopt, directory, relayState, setupRelay } from "./relay.fixture"
+import { adopt, directory, fitRelayCanvas, relayState, setupRelay } from "./relay.fixture"
 import { expandAdvanced } from "./compact-navigation.fixture"
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block", locale: "en-US" })
@@ -231,7 +231,9 @@ test("outside git the library refuses new workflows and says why, even on the Ne
   await expect(view.locator(".wf-tpl-grid .wf-tpl").first()).toBeDisabled()
 })
 
-test("a template that can run is copied as the user's own workflow; one that cannot is listed as unavailable", async ({ page }) => {
+test("a template that can run is copied as the user's own workflow; one that cannot is listed as unavailable", async ({
+  page,
+}) => {
   const state = await setupRelay(page)
   await page.goto("/orchestra/workflows/new")
   const dialog = page.getByRole("dialog", { name: "New workflow" })
@@ -297,6 +299,7 @@ test("canvas: inspect a step, walk to its neighbour and close only the top layer
   await expect(editor(page).getByRole("button", { name: "Run", exact: true })).toHaveCount(0)
   await expect(editor(page).getByRole("button", { name: "Use in chat", exact: true })).toBeVisible()
 
+  await fitRelayCanvas(page)
   await canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile').dblclick()
   await expect(page).toHaveURL(/\/relay-wp-execute\/node\/green\.implement$/)
   const details = page.locator('[data-component="relay-node-details"]')
@@ -324,6 +327,7 @@ test("edit: a step added from the panel autosaves the loaded version with whole-
   const state = await setupRelay(page)
   await page.goto("/orchestra/workflows/relay-wp-execute")
   await expect(canvas(page).locator(".wf-node")).toHaveCount(14)
+  await fitRelayCanvas(page)
   await canvas(page).locator('.wf-node[data-id="green.gate"] .wf-tile').click()
   await canvas(page).focus()
   await page.keyboard.press("n")
@@ -414,7 +418,15 @@ test("workflow authoring: typed names, failed autosave retry and creation focus"
   const path = "**/api/relay/document/relay-wp-execute*"
   await page.route(path, async (route) => {
     if (route.request().method() !== "PATCH") return route.fallback()
-    await route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ _tag: "RelayUnavailableError", code: "unavailable", message: "Storage unavailable; retry." }) })
+    await route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: JSON.stringify({
+        _tag: "RelayUnavailableError",
+        code: "unavailable",
+        message: "Storage unavailable; retry.",
+      }),
+    })
   })
   const instructions = details.getByRole("textbox", { name: "Instructions", exact: true })
   await instructions.fill("Keep these unsaved instructions.")
@@ -423,11 +435,18 @@ test("workflow authoring: typed names, failed autosave retry and creation focus"
   await page.unroute(path)
   await details.getByRole("button", { name: "Try again", exact: true }).click()
   await expect(details.locator('[data-save="saved"]')).toBeVisible()
-  const saved = state.writes.filter((write) => write.method === "PATCH").at(-1)?.body as { nodes: { id: string; name: string; parameters: { instructions: string } }[] }
-  expect(saved.nodes.find((node) => node.id === "green.implement")).toMatchObject({ name: "Review changes", parameters: { instructions: "Keep these unsaved instructions." } })
+  const saved = state.writes.filter((write) => write.method === "PATCH").at(-1)?.body as {
+    nodes: { id: string; name: string; parameters: { instructions: string } }[]
+  }
+  expect(saved.nodes.find((node) => node.id === "green.implement")).toMatchObject({
+    name: "Review changes",
+    parameters: { instructions: "Keep these unsaved instructions." },
+  })
 })
 
-test("workflow authoring: leaving during autosave serializes later edits against the returned version", async ({ page }) => {
+test("workflow authoring: leaving during autosave serializes later edits against the returned version", async ({
+  page,
+}) => {
   const state = await setupRelay(page)
   await openWorkflows(page)
   await page.goto("/orchestra/workflows/relay-wp-execute/node/green.implement")
@@ -456,5 +475,7 @@ test("workflow authoring: leaving during autosave serializes later edits against
   await expect.poll(() => state.writes.filter((write) => write.method === "PATCH").length).toBe(2)
   expect(requests).toHaveLength(2)
   expect(requests[1].versionId).not.toBe(requests[0].versionId)
-  expect(requests[1].nodes.find((node) => node.id === "green.implement")?.parameters.instructions).toBe("Last edit before leaving")
+  expect(requests[1].nodes.find((node) => node.id === "green.implement")?.parameters.instructions).toBe(
+    "Last edit before leaving",
+  )
 })

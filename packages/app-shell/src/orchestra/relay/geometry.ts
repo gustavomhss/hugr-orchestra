@@ -1,10 +1,14 @@
-// Canvas geometry in world units (CSS pixels at 100%). Node tiles are 56px squares; ports sit on the
-// vertical centre, or at 18/38 when a node has two outputs.
+// Canvas geometry in world units (CSS pixels at 100%). Document coordinates retain the original 56px
+// layout; the reversible projection makes room for 104px tiles and their labels without editing a graph on open.
 
-export const NODE = 56
-export const MIN_ZOOM = 0.3
+export const DOCUMENT_NODE = 56
+export const NODE = 104
+export const LABEL_WIDTH = 160
+export const MIN_ZOOM = 0.1
 export const MAX_ZOOM = 2
 export const GRID = 8
+const SCALE_X = 1.75
+const SCALE_Y = 2
 // The width of the add drawer, which covers that much of the canvas.
 export const DRAWER = 340
 
@@ -14,19 +18,42 @@ export type View = { k: number; x: number; y: number }
 
 export const snap = (value: number) => Math.round(value / GRID) * GRID
 
+export const toCanvas = (point: Point): Point => ({ x: point.x * SCALE_X, y: point.y * SCALE_Y })
+export const toDocument = (point: Point): Point => ({ x: point.x / SCALE_X, y: point.y / SCALE_Y })
+
+// The document's 8px grid remains the authority while dragging, even though the axes are projected differently.
+export function snapCanvas(point: Point): Point {
+  const document = toDocument(point)
+  return toCanvas({ x: snap(document.x), y: snap(document.y) })
+}
+
+// A dragged catalog item lands with its visible tile centred under the pointer, then snaps in document space.
+export function dropPosition(point: Point): Point {
+  const document = toDocument({ x: point.x - NODE / 2, y: point.y - NODE / 2 })
+  return { x: snap(document.x), y: snap(document.y) }
+}
+
 export function portY(node: Point, port: number, outputs: number) {
-  if (outputs === 2) return node.y + (port ? 38 : 18)
+  if (outputs === 2) return node.y + (port ? (NODE * 2) / 3 : NODE / 3)
   return node.y + NODE / 2
 }
 
-// A phase box: room for the 44px header above the tiles and the two label lines below them.
-export function groupRect(members: Point[]): Rect | undefined {
+// Conditional outputs keep their label clear of the add button, including an unconnected No branch.
+export const stubLine = (outputs: number) => (outputs === 2 ? 44 : 20)
+
+// A phase box: a 44px header, breathing room above the tiles, and a two-line name plus subtitle below.
+export function groupRect(members: Point[], headroom = 88): Rect | undefined {
   if (!members.length) return
   const xs = members.map((node) => node.x)
   const ys = members.map((node) => node.y)
-  const x = Math.min(...xs) - 40
-  const y = Math.min(...ys) - 72
-  return { x, y, w: Math.max(...xs) - Math.min(...xs) + NODE + 80, h: Math.max(...ys) - Math.min(...ys) + NODE + 118 }
+  const x = Math.min(...xs) - 44
+  const y = Math.min(...ys) - headroom
+  return {
+    x,
+    y,
+    w: Math.max(...xs) - Math.min(...xs) + NODE + 88,
+    h: Math.max(...ys) - Math.min(...ys) + NODE + headroom + 84,
+  }
 }
 
 // Forward wires are a horizontal S-curve. A wire that has to go back (the next phase row) leaves to the right,
@@ -38,7 +65,45 @@ export function edgePath(input: {
   outputs: number
   fromGroup?: Rect
   toGroup?: Rect
+  vertical?: boolean
+  fromBottom?: boolean
 }) {
+  // An attached Context keeps its real edge and enters its receiving step from above.
+  if (input.vertical) {
+    const sx = input.from.x + NODE / 2
+    const sy = input.from.y + NODE
+    const tx = input.to.x + NODE / 2
+    const ty = input.to.y
+    const c = Math.max(36, (ty - sy) / 2)
+    return {
+      d: `M${sx} ${sy} C${sx} ${sy + c} ${tx} ${ty - c} ${tx} ${ty}`,
+      mx: (sx + tx) / 2,
+      my: (sy + ty) / 2,
+      angle: (Math.atan2(ty - sy - c, tx - sx) * 180) / Math.PI,
+      back: false,
+    }
+  }
+  // A Context outside the receiving phase keeps its bottom socket, but enters from the left. The corridor
+  // stays outside the header instead of drawing the real connection through the phase name and controls.
+  if (input.fromBottom) {
+    const sx = input.from.x + NODE / 2
+    const sy = input.from.y + NODE
+    const tx = input.to.x
+    const ty = input.to.y + NODE / 2
+    const left = Math.min(tx - 22, input.toGroup ? input.toGroup.x - 12 : tx - 22)
+    const turn =
+      input.toGroup && sy < input.toGroup.y
+        ? Math.max(sy, Math.min(sy + 28, input.toGroup.y - 16))
+        : sy + 28
+    const points: [number, number][] = [
+      [sx, sy],
+      [sx, turn],
+      [left, turn],
+      [left, ty],
+      [tx, ty],
+    ]
+    return { d: rounded(points, 16), mx: left, my: (turn + ty) / 2, angle: 90, back: false }
+  }
   const sx = input.from.x + NODE
   const sy = portY(input.from, input.port, input.outputs)
   const tx = input.to.x
@@ -49,6 +114,7 @@ export function edgePath(input: {
       d: `M${sx} ${sy} C${sx + c} ${sy} ${tx - c} ${ty} ${tx} ${ty}`,
       mx: (sx + tx) / 2,
       my: (sy + ty) / 2,
+      angle: (Math.atan2(ty - sy, tx - sx - c) * 180) / Math.PI,
       back: false,
     }
   }
@@ -68,7 +134,7 @@ export function edgePath(input: {
     [left, ty],
     [tx, ty],
   ]
-  return { d: rounded(points, 10), mx: (right + left) / 2, my: midY, back: true }
+  return { d: rounded(points, 16), mx: (right + left) / 2, my: midY, angle: 180, back: true }
 }
 
 export function rounded(points: [number, number][], radius: number) {
@@ -88,11 +154,17 @@ export function rounded(points: [number, number][], radius: number) {
   return `M${first[0]} ${first[1]}${corners.join("")} L${last[0]} ${last[1]}`
 }
 
-// Room around the nodes for labels below and phase headers above.
-export function bounds(nodes: Point[]): Rect {
+// Includes the outer phase padding, return-wire corridors, external labels and the final add-step stub.
+export function bounds(nodes: Point[], groups: Rect[] = []): Rect {
   if (!nodes.length) return { x: 0, y: 0, w: 400, h: 300 }
-  const xs = nodes.flatMap((node) => [node.x - 30, node.x + NODE + 40])
-  const ys = nodes.flatMap((node) => [node.y - 80, node.y + NODE + 50])
+  const xs = [
+    ...nodes.flatMap((node) => [node.x - 64, node.x + NODE + 88]),
+    ...groups.flatMap((group) => [group.x - 8, group.x + group.w + 8]),
+  ]
+  const ys = [
+    ...nodes.flatMap((node) => [node.y - 96, node.y + NODE + 88]),
+    ...groups.flatMap((group) => [group.y - 8, group.y + group.h + 8]),
+  ]
   return {
     x: Math.min(...xs),
     y: Math.min(...ys),
@@ -111,7 +183,7 @@ export function viewInset(drawer: boolean, rtl: boolean) {
 }
 
 // One mouse-wheel notch reports a deltaY of about 100 and a trackpad pinch single digits; either zooms by at most 10%
-// per event, so a wheel has usable steps between 30% and 200%.
+// per event, so a wheel has usable steps between 10% and 200%.
 export const wheelFactor = (deltaY: number) => Math.min(1.1, Math.max(0.9, Math.exp(-deltaY * 0.01)))
 
 // Fits the content inside the area the overlays leave free, never above 100%.
@@ -127,6 +199,27 @@ export function fitView(
     k,
     x: inset.left + (w - content.w * k) / 2 - content.x * k,
     y: inset.top + (h - content.h * k) / 2 - content.y * k,
+  }
+}
+
+// Flows that fit legibly open as an overview. Extensive graphs and narrow screens start at their entry with
+// readable tiles; Fit remains an explicit overview. Height constrains the entry when there is enough room at 10%;
+// the minimum zoom still applies when the overlays leave less space than one tile.
+export function initialView(
+  content: Rect,
+  entry: Point | undefined,
+  viewport: { w: number; h: number },
+  inset: { left: number; top: number; right: number; bottom: number },
+): View {
+  const fitted = fitView(content, viewport, inset)
+  if (!entry || fitted.k >= 0.85) return fitted
+  const w = Math.max(1, viewport.w - inset.left - inset.right)
+  const h = Math.max(1, viewport.h - inset.top - inset.bottom)
+  const k = clampZoom(Math.min(0.85, w / (NODE + 128), h / (NODE + 88)))
+  return {
+    k,
+    x: inset.left + Math.max(0, Math.min(64 * k, (w - NODE * k) / 2)) - entry.x * k,
+    y: inset.top + Math.max(0, (h - (NODE + 88) * k) / 2) - entry.y * k,
   }
 }
 
@@ -218,7 +311,7 @@ export function neighbour<T extends Point & { id: string }>(
     .flatMap((node) => {
       const along = (horizontal ? node.x - origin.x : node.y - origin.y) * sign
       const across = Math.abs(horizontal ? node.y - origin.y : node.x - origin.x)
-      return node.id !== from && along > NODE / 2 ? [{ id: node.id, score: along + across * 2 }] : []
+      return node.id !== from && along > DOCUMENT_NODE / 2 ? [{ id: node.id, score: along + across * 2 }] : []
     })
     .sort((a, b) => a.score - b.score)[0]?.id
 }

@@ -73,7 +73,9 @@ export function WorkflowLibrary(props: Props) {
   const owned = createMemo(() => props.source.list().filter((document) => documentProfile(document) === undefined))
   const searched = createMemo(() => {
     const text = view.query.trim().toLowerCase()
-    return owned().filter((document) => !text || `${document.name} ${document.description}`.toLowerCase().includes(text))
+    return owned().filter(
+      (document) => !text || `${document.name} ${document.description}`.toLowerCase().includes(text),
+    )
   })
   const shown = createMemo(() => searched().filter(STATES[view.filter]))
   // A refetch that failed keeps the list that was loaded, so the page does not turn into an error.
@@ -81,7 +83,9 @@ export function WorkflowLibrary(props: Props) {
   const emptyCopy = () => {
     if (view.query.trim() || view.filter === "all") return copy.t("orchestra.workflows.noMatches")
     return copy.t(
-      view.filter === "published" ? "orchestra.workflows.filter.emptyPublished" : "orchestra.workflows.filter.emptyDraft",
+      view.filter === "published"
+        ? "orchestra.workflows.filter.emptyPublished"
+        : "orchestra.workflows.filter.emptyDraft",
     )
   }
   const duplicate = (document: RelayDocument) =>
@@ -140,7 +144,7 @@ export function WorkflowLibrary(props: Props) {
       title={copy.t("orchestra.workflows.title")}
       description={copy.t("orchestra.workflows.description")}
       action={
-        <div style={{ display: "flex", gap: "8px" }}>
+        <div class="wf-library-actions">
           <button type="button" class="mx-btn" disabled={!loaded() || props.shared} onClick={() => setImporting(true)}>
             <Ic name="download" />
             {copy.t("orchestra.workflows.import")}
@@ -592,10 +596,12 @@ export function AllRuns(props: {
               // An external run (Relay for LangGraph) has no document: its receipt opens from the executions list.
               const external = run.documentID.startsWith("external:")
               const name = () =>
-                external ? run.label : props.source.list().find((item) => item.id === run.documentID)?.name ?? ""
+                external ? run.label : (props.source.list().find((item) => item.id === run.documentID)?.name ?? "")
               const open = () =>
                 props.go(
-                  external ? relayPath.runs("workflow", run.runID) : relayPath.history("workflow", run.documentID, run.runID),
+                  external
+                    ? relayPath.runs("workflow", run.runID)
+                    : relayPath.history("workflow", run.documentID, run.runID),
                 )
               return (
                 <div
@@ -611,8 +617,8 @@ export function AllRuns(props: {
                   </span>
                   <div class="mx-grow">
                     <strong>
-                      {/* An external run ID is the thread the user chose, so it shows whole. */}
-                      #{external ? run.runID : runHandle(run.runID)} · {name()}
+                      {/* An external run ID is the thread the user chose, so it shows whole. */}#
+                      {external ? run.runID : runHandle(run.runID)} · {name()}
                       <Show when={external}>
                         {" "}
                         <span class="mx-badge">{copy.t("orchestra.workflows.receipt.external")}</span>
@@ -663,7 +669,14 @@ function ExternalReceipt(props: { run: RelayRun | undefined; source: RelaySource
   const copy = useRelayCopy()
   const flow = (run: RelayRun): Flow => ({
     kind: "workflow",
-    nodes: run.steps.map((step) => ({ id: step.wp, name: step.wp, type: "relay.external", x: 0, y: 0, parameters: {} })),
+    nodes: run.steps.map((step) => ({
+      id: step.wp,
+      name: step.wp,
+      type: "relay.external",
+      x: 0,
+      y: 0,
+      parameters: {},
+    })),
     edges: run.steps.slice(1).map((step, index) => ({ from: run.steps[index].wp, to: step.wp, port: 0 })),
     phases: [],
   })

@@ -1,0 +1,919 @@
+/* Relay canvas: the same coordinate plane in both writing directions. Geometry supplies the tile and label sizes. */
+.wf-canvas {
+  --wf-glyph-size: 44px;
+  --wf-trigger-radius: 40px;
+  --wf-label-gap: 14px;
+  --wf-name-line-height: 20px;
+  --wf-sub-line-height: 18px;
+  --wf-port-size: 14px;
+  --wf-input-width: 12px;
+  --wf-input-height: 18px;
+  --wf-port-border: 2px;
+  --wf-port-halo: 0 0 0 2px var(--cv-field), inset 0 1px 0 var(--cv-node-shine);
+  --wf-port-label-offset: 14px;
+  --wf-port-label-rise: 24px;
+  --wf-wire-width: 3px;
+  --wf-wire-active-width: 3.5px;
+  --wf-wire-hit-width: 20px;
+  --wf-group-header-height: 44px;
+  --wf-phase-tools-top: 48px;
+  --wf-tool-size: 28px;
+  --wf-toolbar-offset: -40px;
+  --wf-validation-size: 21px;
+  --wf-validation-inset: 7px;
+  --wf-dot-radius: 1px;
+  --wf-dot-edge: 1.3px;
+  --wf-grid-size: 22px;
+  --wf-control-size: 32px;
+  --wf-add-size: 40px;
+  --wf-pulse-duration: 2.4s;
+  --wf-bevel-inset: 3px;
+  --wf-glyph-hover-y: -1px;
+  --wf-glyph-press-y: 1px;
+  --wf-glyph-shadow: 0 1px 1px var(--cv-node-contact);
+  --wf-glyph-hover-shadow: 0 2px 1px var(--cv-node-contact);
+  --wf-tile-shadow:
+    inset 0 1px 0 var(--cv-node-shine), inset 0 -2px 1px var(--cv-node-inset),
+    0 3px 0 -1px var(--cv-node-base), 0 4px 4px -1px var(--cv-node-contact),
+    0 12px 18px -8px var(--cv-node-shadow);
+  --wf-hover-shadow:
+    inset 0 1px 0 var(--cv-node-shine), inset 0 -2px 1px var(--cv-node-inset),
+    0 3px 0 -1px var(--cv-node-base), 0 5px 6px -2px var(--cv-node-contact),
+    0 16px 22px -9px var(--cv-node-shadow);
+  --wf-selected-shadow: var(--wf-hover-shadow);
+  --wf-drag-shadow:
+    inset 0 1px 0 var(--cv-node-shine), inset 0 -2px 1px var(--cv-node-inset),
+    0 3px 0 -1px var(--cv-node-base), 0 8px 8px -3px var(--cv-node-contact),
+    0 20px 28px -10px var(--cv-node-shadow);
+  position: relative;
+  min-block-size: 0;
+  flex: 1;
+  overflow: hidden;
+  background-color: var(--cv-field);
+  background-image: radial-gradient(circle, var(--cv-dot) var(--wf-dot-radius), transparent var(--wf-dot-edge));
+  background-size: var(--wf-grid-size) var(--wf-grid-size);
+  cursor: default;
+  outline: 0;
+  touch-action: none;
+  user-select: none;
+  container: relay-canvas / inline-size;
+}
+.wf-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 10%, var(--cv-node-shine), transparent 72%);
+  opacity: 0.3;
+  pointer-events: none;
+}
+.wf-canvas.panning {
+  cursor: grabbing;
+}
+.wf-canvas:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--mx-blue);
+}
+/* The canvas plane is a coordinate space, not text: its origin is the top-left corner and x grows to the right in
+   every language, so positions, wires and the transform mean the same thing in a right-to-left UI. */
+.wf-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  direction: ltr;
+  transform-origin: 0 0;
+}
+.wf-world.animate {
+  transition: transform var(--orchestra-duration-base) var(--orchestra-ease-out);
+}
+.wf-wires {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.wf-wire {
+  fill: none;
+  stroke: var(--cv-wire);
+  stroke-width: var(--wf-wire-width);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition: stroke var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.wf-wire.on {
+  stroke: var(--mx-blue);
+  stroke-width: var(--wf-wire-active-width);
+}
+.wf-wire.ok {
+  stroke: var(--mx-good);
+}
+.wf-wire.dim {
+  opacity: 0.35;
+}
+.wf-wire.sel {
+  stroke: var(--mx-blue);
+  stroke-width: var(--wf-wire-active-width);
+}
+.wf-wire-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: var(--wf-wire-hit-width);
+  vector-effect: non-scaling-stroke;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.wf-arrow {
+  fill: var(--cv-wire);
+}
+.wf-arrow.blue {
+  fill: var(--mx-blue);
+}
+.wf-arrow.good {
+  fill: var(--mx-good);
+}
+.wf-arrow.dim {
+  opacity: 0.35;
+}
+.wf-wire-temp {
+  fill: none;
+  stroke: var(--mx-blue);
+  stroke-width: var(--wf-wire-width);
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.wf-port-label {
+  position: absolute;
+  z-index: 1;
+  left: calc(100% + var(--wf-port-label-offset));
+  top: calc(50% - var(--wf-port-label-rise));
+  padding-inline: 4px;
+  border-radius: var(--orchestra-radius-xs);
+  background: var(--cv-field);
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-xs) / var(--wf-sub-line-height) var(--mx-sans);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.wf-port-label.p0 {
+  top: calc(var(--wf-node-size) / 3 - var(--wf-port-label-rise));
+}
+.wf-port-label.p1 {
+  top: calc(var(--wf-node-size) * 2 / 3 - var(--wf-port-label-rise));
+}
+.wf-group {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--cv-group-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--cv-group-body);
+  container-type: inline-size;
+}
+.wf-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  block-size: var(--wf-group-header-height);
+  padding: 0 12px;
+  border-radius: var(--orchestra-radius-lg) var(--orchestra-radius-lg) 0 0;
+  background: transparent;
+  color: var(--cv-label);
+  font-size: var(--orchestra-font-size-sm);
+  cursor: grab;
+}
+.wf-group-head b {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--mx-emphasis);
+  font-weight: 500;
+  unicode-bidi: plaintext;
+  white-space: nowrap;
+}
+.wf-phase-count {
+  flex: none;
+  max-inline-size: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-xs) var(--mx-sans);
+  white-space: nowrap;
+}
+.wf-phase-protocol {
+  display: grid;
+  flex: none;
+  margin-inline-start: auto;
+  inline-size: var(--wf-tool-size);
+  block-size: var(--wf-tool-size);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--orchestra-radius-sm);
+  background: transparent;
+  color: var(--mx-dim);
+  cursor: pointer;
+}
+.wf-phase-protocol:hover {
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+}
+.wf-phase-protocol:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -1px;
+}
+.wf-phase-protocol .wf-ic {
+  inline-size: 13px;
+  block-size: 13px;
+}
+.wf-group-name {
+  min-inline-size: 0;
+  inline-size: 120px;
+  flex-shrink: 1;
+  padding: 2px 6px;
+  border: 1px solid var(--mx-blue);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-modal);
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-xs) var(--mx-emphasis);
+  outline: 0;
+}
+/* Phase instructions stay visible. Secondary rename/remove controls reveal on hover and keyboard focus. */
+.wf-group-tools {
+  position: absolute;
+  inset-block-start: var(--wf-phase-tools-top);
+  inset-inline-end: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.wf-group:hover .wf-group-tools,
+.wf-group:focus-within .wf-group-tools {
+  opacity: 1;
+  pointer-events: auto;
+}
+.wf-group-tools button {
+  display: grid;
+  inline-size: var(--wf-tool-size);
+  block-size: var(--wf-tool-size);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--orchestra-radius-sm);
+  background: transparent;
+  color: var(--mx-dim);
+  cursor: pointer;
+}
+.wf-group-tools button:hover {
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+}
+.wf-group-tools button:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -1px;
+}
+.wf-group-tools .wf-ic {
+  inline-size: 12px;
+  block-size: 12px;
+}
+.wf-node {
+  position: absolute;
+  z-index: 2;
+  inline-size: var(--wf-node-size);
+  block-size: var(--wf-node-size);
+}
+.wf-node:is(:hover, :focus-within, .sel) {
+  z-index: 3;
+}
+.wf-tile {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--cv-node-line);
+  border-radius: var(--orchestra-radius-xl);
+  background: linear-gradient(145deg, var(--cv-node-top), var(--cv-node-mid) 52%, var(--cv-node-bottom));
+  box-shadow: var(--wf-tile-shadow);
+  cursor: grab;
+  transition:
+    border-color var(--orchestra-duration-base) var(--orchestra-ease-out),
+    box-shadow var(--orchestra-duration-base) var(--orchestra-ease-out);
+}
+.wf-tile::before {
+  content: "";
+  position: absolute;
+  inset: var(--wf-bevel-inset);
+  border-block-start: 1px solid color-mix(in srgb, var(--cv-node-shine) 50%, transparent);
+  border-block-end: 1px solid color-mix(in srgb, var(--cv-node-inset) 50%, transparent);
+  border-radius: calc(var(--orchestra-radius-xl) - var(--wf-bevel-inset));
+  pointer-events: none;
+}
+.wf-node:hover .wf-tile {
+  border-color: var(--cv-node-hover);
+  box-shadow: var(--wf-hover-shadow);
+}
+.wf-node.issue .wf-tile {
+  border-color: var(--mx-warm);
+}
+.wf-tile:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 3px;
+}
+.wf-node.sel .wf-tile {
+  border-color: var(--cv-node-hover);
+  box-shadow: var(--wf-selected-shadow);
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 3px;
+}
+.wf-node.dragging .wf-tile {
+  cursor: grabbing;
+  box-shadow: var(--wf-drag-shadow);
+}
+.wf-node.round .wf-tile {
+  border-radius: var(--wf-trigger-radius) var(--orchestra-radius-xl) var(--orchestra-radius-xl) var(--wf-trigger-radius);
+}
+.wf-node.round .wf-tile::before {
+  border-top-left-radius: calc(var(--wf-trigger-radius) - var(--wf-bevel-inset));
+  border-bottom-left-radius: calc(var(--wf-trigger-radius) - var(--wf-bevel-inset));
+}
+/* Simulation dims unvisited tiles and ports while keeping their labels readable. */
+.wf-node.dim .wf-tile,
+.wf-node.dim .wf-port {
+  opacity: 0.4;
+}
+.wf-pick-tile svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Only the glyph responds to hover and press. The tile, ports and paths share fixed geometry. */
+.wf-node-glyph {
+  display: block;
+  inline-size: var(--wf-glyph-size);
+  block-size: var(--wf-glyph-size);
+  fill: currentColor;
+  stroke: none;
+  filter: drop-shadow(var(--wf-glyph-shadow));
+  pointer-events: none;
+  transition:
+    transform var(--orchestra-duration-base) var(--orchestra-ease-out),
+    filter var(--orchestra-duration-base) var(--orchestra-ease-out);
+}
+@media (hover: hover) {
+  .wf-node:not(.dragging):hover .wf-node-glyph {
+    transform: translateY(var(--wf-glyph-hover-y));
+    filter: drop-shadow(var(--wf-glyph-hover-shadow));
+  }
+}
+.wf-tile:focus-visible .wf-node-glyph {
+  transform: translateY(var(--wf-glyph-hover-y));
+}
+.wf-node:not(.dragging) .wf-tile:active .wf-node-glyph {
+  transform: translateY(var(--wf-glyph-press-y));
+  filter: drop-shadow(var(--wf-glyph-shadow));
+}
+.wf-node.dragging .wf-node-glyph {
+  transform: none;
+}
+.k-start,
+.k-inject,
+.k-allow,
+.k-remind,
+.k-record {
+  color: var(--cv-icon-blue);
+}
+.k-execute,
+.k-review,
+.k-condition {
+  color: var(--cv-icon-violet);
+}
+.k-gate,
+.k-verify,
+.k-human,
+.k-ask,
+.k-repair {
+  color: var(--cv-icon-amber);
+}
+.k-block {
+  color: var(--mx-bad);
+}
+.wf-label {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--wf-node-size) + var(--wf-label-gap));
+  inline-size: var(--wf-label-width);
+  transform: translateX(-50%);
+  color: var(--cv-label);
+  font-size: var(--orchestra-font-size-lg);
+  line-height: var(--wf-name-line-height);
+  text-align: center;
+  /* The canvas plane reads left to right; a name in another script still sets its own direction. */
+  unicode-bidi: plaintext;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+.wf-node-name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.wf-label small {
+  display: block;
+  margin-block-start: 3px;
+  overflow: hidden;
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-sm) / var(--wf-sub-line-height) var(--mx-sans);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wf-label small.good {
+  color: var(--mx-good);
+}
+.wf-label small.bad {
+  color: var(--mx-bad);
+}
+.wf-label small.warm {
+  color: var(--mx-warm);
+}
+.wf-node.sel .wf-label {
+  color: var(--mx-strong);
+}
+.wf-node[data-output-side="bottom"] .wf-label {
+  top: auto;
+  bottom: calc(100% + var(--wf-label-gap));
+}
+.wf-port {
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: var(--wf-port-size);
+  block-size: var(--wf-port-size);
+  border: var(--wf-port-border) solid var(--cv-node-line);
+  border-radius: var(--orchestra-radius-full);
+  background: var(--cv-node-bottom);
+  box-shadow: var(--wf-port-halo);
+  transform: translateY(-50%);
+  transition:
+    border-color var(--orchestra-duration-fast) var(--orchestra-ease-out),
+    background-color var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+.wf-port.in {
+  left: calc(var(--wf-input-width) / -2);
+  top: 50%;
+  inline-size: var(--wf-input-width);
+  block-size: var(--wf-input-height);
+  border-radius: var(--orchestra-radius-xs);
+}
+.wf-port.out {
+  right: calc(var(--wf-port-size) / -2);
+  top: 50%;
+  cursor: crosshair;
+}
+.wf-port.out::before {
+  /* Keep a comfortable target without letting the two outputs' hit areas overlap. */
+  content: "";
+  position: absolute;
+  inset: -8px -5px -8px -10px;
+}
+.wf-port.out:hover {
+  background: var(--mx-blue);
+  border-color: var(--mx-blue);
+}
+.wf-port.out.p0 {
+  top: calc(var(--wf-node-size) / 3);
+}
+.wf-port.out.p1 {
+  top: calc(var(--wf-node-size) * 2 / 3);
+}
+/* Context remains an ordinary node in the stored graph. Its real edge can use the vertical sockets when the
+   canvas places it above the receiving step; the default sockets remain left and right. */
+.wf-node[data-input-side="top"] .wf-port.in {
+  left: 50%;
+  top: 0;
+  inline-size: var(--wf-input-height);
+  block-size: var(--wf-input-width);
+  transform: translate(-50%, -50%);
+}
+.wf-node[data-output-side="bottom"] .wf-port.out {
+  left: 50%;
+  right: auto;
+  top: 100%;
+  transform: translate(-50%, -50%);
+}
+.wf-validation-badge {
+  position: absolute;
+  right: var(--wf-validation-inset);
+  bottom: var(--wf-validation-inset);
+  display: grid;
+  inline-size: var(--wf-validation-size);
+  block-size: var(--wf-validation-size);
+  place-items: center;
+  border-radius: var(--orchestra-radius-xs);
+  border: 1px solid color-mix(in srgb, var(--mx-warm) 32%, transparent);
+  background: var(--cv-node-bottom);
+  color: var(--mx-warm);
+  pointer-events: none;
+}
+.wf-validation-badge .wf-ic {
+  inline-size: 13px;
+  block-size: 13px;
+}
+.wf-state-badge {
+  position: absolute;
+  right: -7px;
+  top: -7px;
+  display: grid;
+  inline-size: 17px;
+  block-size: 17px;
+  place-items: center;
+  border: 1px solid var(--cv-node);
+  border-radius: var(--orchestra-radius-full);
+  background: var(--mx-dim);
+}
+.wf-state-badge svg {
+  inline-size: 10px;
+  block-size: 10px;
+  fill: none;
+  stroke: var(--cv-node-bottom);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wf-state-badge.good {
+  background: var(--mx-good);
+}
+.wf-state-badge.bad {
+  background: var(--mx-bad);
+}
+.wf-state-badge.warm {
+  background: var(--mx-warm);
+}
+.wf-state-badge.run {
+  background: var(--mx-blue);
+  animation: wf-node-running var(--wf-pulse-duration) ease-in-out infinite;
+}
+/* The running node badge carries motion; the canvas banner keeps its status dot still. */
+.wf-canvas .wf-dot.run {
+  animation: none;
+}
+@keyframes wf-node-running {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+.wf-node-tools {
+  position: absolute;
+  left: 50%;
+  top: var(--wf-toolbar-offset);
+  display: flex;
+  transform: translateX(-50%);
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-pop-shadow);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--orchestra-duration-fast) var(--orchestra-ease-out);
+}
+/* The toolbar floats a few pixels above the tile. This bridge makes that gap part of the toolbar, so the pointer can
+   travel from the tile to the buttons without the toolbar going away. */
+.wf-node-tools::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  block-size: 6px;
+}
+.wf-node:hover .wf-node-tools,
+.wf-node:focus-within .wf-node-tools,
+.wf-node.solo .wf-node-tools {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+.wf-node.dragging .wf-node-tools {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+/* A vertical Context link needs the label above the tile and the tools beside it, clear of the real wire. */
+.wf-node[data-output-side="bottom"] .wf-node-tools {
+  left: calc(100% + var(--wf-label-gap));
+  top: 50%;
+  flex-direction: column;
+  transform: translateY(-50%);
+}
+.wf-node[data-output-side="bottom"] .wf-node-tools::before {
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--wf-label-gap));
+  inset-inline-end: auto;
+  inline-size: var(--wf-label-gap);
+  block-size: auto;
+}
+.wf-node-tools button {
+  display: grid;
+  inline-size: var(--wf-tool-size);
+  block-size: var(--wf-tool-size);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--orchestra-radius-sm);
+  background: transparent;
+  color: var(--mx-dim);
+  cursor: pointer;
+}
+.wf-node-tools button:hover {
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+}
+.wf-node-tools button:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -1px;
+}
+.wf-node-tools .wf-ic {
+  inline-size: 13px;
+  block-size: 13px;
+}
+.wf-stub {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+}
+.wf-stub i {
+  display: block;
+  inline-size: var(--wf-stub-line);
+  block-size: calc(var(--wf-wire-width) / var(--wf-view-zoom));
+  background: var(--cv-wire);
+}
+.wf-stub button,
+.wf-edge-tools button {
+  display: grid;
+  inline-size: var(--wf-tool-size);
+  block-size: var(--wf-tool-size);
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--cv-node-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--cv-node-mid);
+  box-shadow: var(--wf-tile-shadow);
+  color: var(--mx-dim);
+  cursor: pointer;
+}
+.wf-stub button:hover,
+.wf-edge-tools button:hover {
+  border-color: var(--mx-blue);
+  color: var(--mx-strong);
+}
+.wf-stub button:focus-visible,
+.wf-edge-tools button:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: 1px;
+}
+.wf-stub .wf-ic,
+.wf-edge-tools .wf-ic {
+  inline-size: 12px;
+  block-size: 12px;
+}
+.wf-edge-tools {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  gap: 3px;
+  transform: translate(-50%, -50%);
+}
+.wf-rubber {
+  position: absolute;
+  border: 1px solid var(--mx-blue);
+  background: color-mix(in srgb, var(--mx-blue) 8%, transparent);
+  pointer-events: none;
+}
+.wf-ctx {
+  position: absolute;
+  z-index: 8;
+  display: flex;
+  min-inline-size: 168px;
+  flex-direction: column;
+  padding: 4px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-pop-shadow);
+}
+.wf-ctx button {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--orchestra-radius-sm);
+  background: transparent;
+  color: var(--mx-strong);
+  font: inherit;
+  font-size: var(--orchestra-font-size-sm);
+  text-align: start;
+  cursor: pointer;
+}
+.wf-ctx button:hover:not(:disabled),
+.wf-ctx button:focus-visible {
+  background: var(--mx-soft);
+  outline: 0;
+}
+.wf-ctx button.danger {
+  color: var(--mx-bad);
+}
+.wf-ctx button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Canvas overlays: status banner, controls, minimap, add button. */
+.wf-banner {
+  position: absolute;
+  z-index: 5;
+  inset-inline-start: 14px;
+  inset-block-start: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-inline-size: calc(100% - 90px);
+  padding: 7px 8px 7px 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-pop-shadow);
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-sm);
+}
+.wf-banner.warm {
+  border-color: var(--wf-warm-line);
+}
+.wf-banner > span:not(.wf-dot) {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wf-banner small {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+}
+.wf-controls {
+  position: absolute;
+  z-index: 5;
+  inset-inline-start: 14px;
+  inset-block-end: 14px;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--cv-node-line);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--cv-node-mid);
+  box-shadow: var(--wf-tile-shadow);
+}
+.wf-controls .mx-btn {
+  block-size: var(--wf-control-size);
+  min-block-size: var(--wf-control-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.wf-controls .mx-btn.icon {
+  inline-size: var(--wf-control-size);
+  min-inline-size: var(--wf-control-size);
+}
+.wf-controls .mx-btn:hover {
+  background: var(--mx-soft);
+}
+.wf-rail .mx-btn.icon {
+  inline-size: var(--wf-add-size);
+  block-size: var(--wf-add-size);
+  border-color: var(--cv-node-line);
+  background: var(--cv-node-mid);
+  box-shadow: var(--wf-tile-shadow);
+}
+.wf-rail .mx-btn:hover {
+  border-color: var(--mx-blue);
+  background: var(--cv-node-top);
+}
+.wf-zoom {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 46px;
+  justify-content: center;
+  color: var(--cv-label);
+  font: var(--orchestra-font-size-xs) var(--mx-sans);
+  font-variant-numeric: tabular-nums;
+}
+.wf-rail {
+  position: absolute;
+  z-index: 5;
+  inset-inline-end: 14px;
+  inset-block-start: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wf-minimap {
+  position: absolute;
+  z-index: 5;
+  inset-inline-end: 14px;
+  inset-block-end: 14px;
+  inline-size: 168px;
+  block-size: 108px;
+  overflow: hidden;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-pop-shadow);
+  cursor: pointer;
+}
+.wf-minimap svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.wf-minimap .mm-node {
+  fill: var(--mx-dim);
+  opacity: 0.7;
+}
+.wf-minimap .mm-node.sel {
+  fill: var(--mx-blue);
+  opacity: 1;
+}
+.wf-minimap .mm-node.bad {
+  fill: var(--mx-bad);
+  opacity: 1;
+}
+.wf-minimap .mm-node.warm {
+  fill: var(--mx-warm);
+  opacity: 1;
+}
+.wf-minimap .mm-group {
+  fill: var(--mx-soft);
+  stroke: var(--mx-line);
+}
+.wf-minimap .mm-view {
+  fill: color-mix(in srgb, var(--mx-blue) 8%, transparent);
+  stroke: var(--mx-blue);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.wf-empty-canvas {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  /* The one node sits in the middle of the canvas; the card goes below it and its label, never over it. */
+  top: calc(50% + 110px);
+  inline-size: min(320px, calc(100% - 32px));
+  transform: translateX(-50%);
+  text-align: center;
+  background: var(--mx-modal);
+  box-shadow: var(--mx-pop-shadow);
+  border-style: solid;
+}
+
+@container relay-canvas (max-width: 600px) {
+  .wf-minimap {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .wf-group-tools {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (pointer: coarse) {
+  .wf-canvas {
+    --wf-control-size: 44px;
+    --wf-add-size: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-canvas *,
+  .wf-canvas *::before,
+  .wf-canvas *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wf-canvas .wf-node-glyph {
+    transform: none !important;
+  }
+}

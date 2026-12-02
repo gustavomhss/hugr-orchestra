@@ -174,7 +174,15 @@ export function listedSteps(flow: Flow) {
 // The Provide context nodes right before step `id`, in order: what the agent receives with it.
 export function contextOf(flow: Flow, id: string) {
   const order = chain(flow)
-  const before = order.slice(0, Math.max(0, order.findIndex((node) => node.id === id))).reverse()
+  const before = order
+    .slice(
+      0,
+      Math.max(
+        0,
+        order.findIndex((node) => node.id === id),
+      ),
+    )
+    .reverse()
   const stop = before.findIndex((node) => node.type !== INJECT)
   return before.slice(0, stop < 0 ? before.length : stop).reverse()
 }
@@ -260,7 +268,9 @@ function workflowIssues(flow: Flow, skills: string[] | undefined): Issue[] {
   const contexts = flow.nodes
     .filter(
       (node) =>
-        node.type === INJECT && !String(node.parameters.text ?? "").trim() && !String(node.parameters.file ?? "").trim(),
+        node.type === INJECT &&
+        !String(node.parameters.text ?? "").trim() &&
+        !String(node.parameters.file ?? "").trim(),
     )
     .map((node): Issue => ({ code: "inject-empty", node: node.id }))
   // Context goes to the step after it; with none, the run hands it to nothing.
@@ -349,8 +359,9 @@ export function emptiedPhases(before: Flow, after: Flow) {
 export function checkID(flow: Flow, nodeID: string, name = "check") {
   const taken = new Set(flow.nodes.flatMap((node) => readChecklist(node).controls.map((control) => control.id)))
   return (
-    Array.from({ length: taken.size + 1 }, (_, index) => `${nodeID}_${name}_${index + 1}`).find((id) => !taken.has(id)) ??
-    `${nodeID}_${name}_${taken.size + 1}`
+    Array.from({ length: taken.size + 1 }, (_, index) => `${nodeID}_${name}_${index + 1}`).find(
+      (id) => !taken.has(id),
+    ) ?? `${nodeID}_${name}_${taken.size + 1}`
   )
 }
 
@@ -655,10 +666,20 @@ export function wildcard(pattern: string, value: string) {
 
 /* ---------- layout ---------- */
 
-// Phases go two per row and snake, as on the approved canvas: 136px between steps, 240px between rows.
-// Steps outside any phase form their own unboxed segment in sequence order.
+// Phases occupy two columns with generous space between steps. Attached Context stays above its receiver;
+// the persisted linear sequence and phase membership remain unchanged.
 export function layoutWorkflow(flow: Flow): Flow {
-  const order = steps(flow)
+  const sequence = steps(flow)
+  const contexts = new Map(
+    sequence.map((node) => [
+      node.id,
+      node.type === INJECT
+        ? []
+        : contextOf(flow, node.id).filter((context) => phaseOf(flow, context.id)?.id === phaseOf(flow, node.id)?.id),
+    ]),
+  )
+  const attached = new Set([...contexts.values()].flatMap((nodes) => nodes.map((node) => node.id)))
+  const order = sequence.filter((node) => !attached.has(node.id))
   const segments = order.reduce<{ key: string; ids: string[] }[]>((acc, node) => {
     const key = phaseOf(flow, node.id)?.id ?? `~${node.id}`
     const last = acc.at(-1)
@@ -668,22 +689,39 @@ export function layoutWorkflow(flow: Flow): Flow {
       return [...acc.slice(0, -1), { key: last.key, ids: [...last.ids, node.id] }]
     return [...acc, { key, ids: [node.id] }]
   }, [])
-  const width = (count: number) => 136 * Math.max(1, count)
+  const span = (id: string) => Math.max(1, contexts.get(id)?.length ?? 0)
+  const width = (ids: string[]) => ids.reduce((total, id) => total + span(id) * 168, 0)
   const column = Math.max(
-    272,
-    ...segments.filter((_, index) => index % 2 === 0).map((segment) => width(segment.ids.length)),
+    336,
+    ...segments.filter((_, index) => index % 2 === 0).map((segment) => width(segment.ids)),
   )
+  const rows = Array.from({ length: Math.ceil(segments.length / 2) }, (_, index) =>
+    Math.max(
+      0,
+      ...segments.slice(index * 2, index * 2 + 2).flatMap((segment) =>
+        segment.ids.map((id) => ((contexts.get(id)?.length ?? 0) > 0 ? 1 : 0)),
+      ),
+    ),
+  )
+  const top = (row: number) => 132 + rows.slice(0, row).reduce((height, count) => height + 240 + count * 116, 0)
   const positions = new Map<string, [number, number]>()
   segments.forEach((segment, index) => {
-    const left = index % 2 === 0 ? 200 : 200 + column + 96
-    const top = 60 + Math.floor(index / 2) * 240
-    segment.ids.forEach((id, member) => positions.set(id, [left + 40 + member * 136, top + 72]))
+    const row = Math.floor(index / 2)
+    const left = index % 2 === 0 ? 240 : 240 + column - 24
+    const y = top(row) + rows[row] * 116
+    segment.ids.forEach((id, member) => {
+      const offset = segment.ids.slice(0, member).reduce((total, previous) => total + span(previous) * 168, 0)
+      const x = left + offset + (span(id) - 1) * 168
+      positions.set(id, [x, y])
+      const attached = contexts.get(id) ?? []
+      attached.forEach((context, index) => positions.set(context.id, [left + offset + index * 168, y - 116]))
+    })
   })
   const start = flow.nodes.find((node) => node.type === START)
-  if (start) positions.set(start.id, [96, 132])
-  // Steps outside the sequence keep to a row of their own below the last phase row, so none ends up under a tidied one.
+  if (start) positions.set(start.id, [96, 132 + (rows[0] ?? 0) * 116])
+  // Disconnected steps retain a row of their own and remain available to repair or remove.
   const loose = flow.nodes.filter((node) => node.type !== START && !positions.has(node.id))
-  const below = 60 + Math.ceil(segments.length / 2) * 240 + 72
-  loose.forEach((node, index) => positions.set(node.id, [240 + index * 136, below]))
+  const below = top(rows.length)
+  loose.forEach((node, index) => positions.set(node.id, [240 + index * 168, below]))
   return moveNodes(flow, positions)
 }

@@ -1,4 +1,4 @@
-import { createSignal, For, type JSX, Show } from "solid-js"
+import { createSignal, createUniqueId, For, type JSX, Show } from "solid-js"
 import { decisionTime, type RelayDecision, type RelayNodeType } from "./client"
 import { Empty, NodeDetails, NodeNameField, Rows, Switchable } from "./details"
 import {
@@ -98,6 +98,8 @@ export function HookDetails(props: Props) {
       kind={kind()}
       previous={props.flow.nodes[index() - 1]}
       next={props.flow.nodes[index() + 1]}
+      position={{ index: index() + 1, total: props.flow.nodes.length }}
+      runs={!!props.decision}
       input={
         <Show when={!props.decisionStatus && props.installed !== false} fallback={<DecisionStatus {...props} />}>
           <Input {...props} />
@@ -121,6 +123,16 @@ export function HookDetails(props: Props) {
         </Show>
       }
       save={props.save}
+      summary={
+        <Show when={!props.decision}>
+          <div class="wf-col-head">
+            <h3>{copy.t("orchestra.hooks.tab.activity")}</h3>
+          </div>
+          <Show when={!props.decisionStatus && props.installed !== false} fallback={<DecisionStatus {...props} />}>
+            <p class="mx-hint">{copy.t("orchestra.hooks.details.notFired")}</p>
+          </Show>
+        </Show>
+      }
       readOnly={props.readOnly}
       actions={
         <button type="button" class="mx-btn" onClick={props.onTest}>
@@ -257,6 +269,7 @@ const PATTERN_HINTS = {
 
 export function HookParams(props: Props) {
   const copy = useRelayCopy()
+  const matches = createUniqueId()
   const update = (parameters: Record<string, unknown>) =>
     props.onChange(updateNode(props.flow, props.node.id, { parameters: { ...props.node.parameters, ...parameters } }))
   // Allow and Record keep their note with the hook; Ask shows its message on the approval card, and the agent reads it
@@ -363,8 +376,11 @@ export function HookParams(props: Props) {
             </select>
           </label>
           <label class="mx-field" classList={{ invalid: !String(props.node.parameters.pattern ?? "") }}>
-            <span>{copy.t("orchestra.hooks.details.matches")}</span>
+            <span id={`${matches}-label`}>{copy.t("orchestra.hooks.details.matches")}</span>
             <input
+              id={matches}
+              aria-labelledby={`${matches}-label`}
+              aria-describedby={`${matches}-hint`}
               value={String(props.node.parameters.pattern ?? "")}
               placeholder={copy.t(`orchestra.hooks.details.placeholder.${field()}`)}
               list={suggestions().length ? "wf-hook-suggestions" : undefined}
@@ -373,7 +389,9 @@ export function HookParams(props: Props) {
             <datalist id="wf-hook-suggestions">
               <For each={suggestions()}>{(item) => <option value={item} />}</For>
             </datalist>
-            <span class="mx-hint">{copy.t(PATTERN_HINTS[field()])}</span>
+            <span id={`${matches}-hint`} class="mx-hint">
+              {copy.t(PATTERN_HINTS[field()])}
+            </span>
           </label>
         </div>
         <p class="mx-note" style={{ "margin-top": "0" }}>
