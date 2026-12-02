@@ -95,7 +95,6 @@ it.live(
     expect(calls[1]?.command).toEqual(
       ChildProcess.make("docker", ["container", "ls", "--all", "--no-trunc", "--size", "--format", "json"]),
     )
-    expect(calls[1]?.options).toEqual({ timeout: 90_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 })
     expect(read).toMatchObject({
       instanceID: now.instanceID,
       snapshotRevision: "1",
@@ -126,6 +125,7 @@ it.live(
     expect(refreshed.inventory?.sampledAt).toBe(read.inventory?.sampledAt)
     expect(refreshed.inventory?.containers.map((row) => row.containerID)).toEqual([firstID, secondID])
     expect(calls).toHaveLength(2)
+    expect(calls[1]?.options).toEqual({ timeout: 150_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 })
   }),
 )
 

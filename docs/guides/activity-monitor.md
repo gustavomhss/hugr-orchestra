@@ -201,8 +201,9 @@ request a bounded inventory of containers. The server uses Omni to run
 and names when that command completes. A complete empty response includes
 `inventory.containers: []`. For a nonempty inventory, the same manual request
 starts a second Omni command with `--size` in the background. The inventory
-command has a 12-second deadline. The background size calculation has a
-90-second deadline. Both commands limit stdout to 256 KiB and stderr to
+command has a 12-second deadline. The background size calculation allows up
+to 150 seconds, including time for Docker Desktop to wake its virtual machine.
+Both commands limit stdout to 256 KiB and stderr to
 16 KiB. Concurrent POSTs share the same reading through both commands.
 
 While the size command runs, `inventory.sizeState` is `pending`. When it
