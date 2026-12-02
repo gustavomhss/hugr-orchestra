@@ -12,7 +12,7 @@ on:
         required: false
         type: string
       signed_desktop_run:
-        description: Optional successful release-desktop run with a notarized Intel package of this commit
+        description: Optional release-desktop run whose Intel job produced a notarized package of this commit
         required: false
         type: string
       expect_bundled_cli:
@@ -114,18 +114,23 @@ jobs:
           set -euo pipefail
           [[ "$SIGNED_RUN" =~ ^[0-9]+$ && -z "$REUSED_RUN" ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SIGNED_RUN" |
-            jq -e --arg sha "$SOURCE_SHA" '.head_sha == $sha and .conclusion == "success" and (.path | startswith(".github/workflows/release-desktop.yml"))' >/dev/null
+            jq -e --arg sha "$SOURCE_SHA" '.head_sha == $sha and .status == "completed" and .path == ".github/workflows/release-desktop.yml"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SIGNED_RUN/jobs?per_page=100" |
+            jq -e '.jobs | any(.name == "build (mac-x64)" and .conclusion == "success" and (.steps | any(.name == "Verify the macOS signature, Gatekeeper assessment and notarization" and .conclusion == "success")))' >/dev/null
           cd "$RUNNER_TEMP/activity-monitor"
           shopt -s nullglob
           disks=(signed/*.dmg)
-          archives=(signed/*.zip)
-          [[ "${#disks[@]}" = 1 && "${#archives[@]}" = 1 ]]
+          [[ "${#disks[@]}" = 1 ]]
           xcrun stapler validate "${disks[0]}"
-          ditto -x -k "${archives[0]}" .
+          volume="$RUNNER_TEMP/orchestra-signed-volume"
+          mkdir -p "$volume"
+          hdiutil attach -readonly -nobrowse -mountpoint "$volume" "${disks[0]}"
+          trap 'hdiutil detach "$volume"' EXIT
           app="$PWD/HuGR Orchestra.app"
+          ditto "$volume/HuGR Orchestra.app" "$app"
           codesign --verify --deep --strict "$app"
           spctl --assess --type execute "$app"
-          jq -n --arg sha "$SOURCE_SHA" --arg run "$SIGNED_RUN" --arg app "$app" +            '{sourceSHA:$sha,signedRun:$run,executable:($app + "/Contents/MacOS/HuGR Orchestra"),resources:($app + "/Contents/Resources")}' > build.json
+          jq -n --arg sha "$SOURCE_SHA" --arg run "$SIGNED_RUN" --arg app "$app" '{sourceSHA:$sha,signedRun:$run,executable:($app + "/Contents/MacOS/HuGR Orchestra"),resources:($app + "/Contents/Resources")}' > build.json
       - name: Measure startup and read the declared cache in packaged Desktop
         timeout-minutes: 6
         env:
