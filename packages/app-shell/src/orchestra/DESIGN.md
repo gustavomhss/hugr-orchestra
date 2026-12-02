@@ -274,6 +274,14 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
   capabilities follow in compact groups on the same 20px column gap and content gutters. Light mode uses the
   shared text and card-shadow tokens. Only an explicitly opened profile is marked as the current route;
   the default desktop preview uses a separate visual selection without claiming navigation state.
+- **Capability catalogs.** Tools and Toolkit use compact, bounded cards inside the existing profile surface,
+  with shared lg radius, content fills and card shadows; there is no extra glass layer. A tool’s exact identifier
+  and short purpose lead, and an explicit disclosure reveals the full description. Toolkit separates identity,
+  observed installation state and metadata, with filtering by the role returned by the server. Skill trees use
+  separate packaged/catalog groups and visible parent/child indentation; descriptions and loading conditions open
+  on demand. Search retains matching ancestors. Content wraps in compact windows, focus stays inside the surface,
+  and no origin, installed state or runtime readiness is inferred from an opaque tool name. The Skills library
+  uses the same card rhythm and source filters, with a reading view before editing and exact source available.
 - **Dialogs.** Float glass over the scrim, radius xl, title 2xl. The head is flat, the foot a
   `--mx-soft` wash, and the frame sits on `--mx-shadow` with no glint. The head's close icon is a 28px rounded
   square (radius sm, `--mx-dim`, `--mx-soft` on hover), so its focus ring is not a tight box around the glyph.

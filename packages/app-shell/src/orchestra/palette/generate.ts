@@ -23,6 +23,8 @@ export const PALETTE_SOURCES = [
   "orchestra/chapters/kpis.css",
   "orchestra/chapters/agents.css",
   "orchestra/chapters/agents-detail.css",
+  "orchestra/chapters/agents-tools.css",
+  "orchestra/chapters/agents-skill-tree.css",
   "orchestra/chapters/agents-dialog.css",
   "orchestra/chapters/cicd.css",
   "orchestra/chapters/dock.css",

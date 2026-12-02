@@ -77,6 +77,7 @@ export function AgentScreen(props: {
   const [state, setState] = createStore({
     tab: "overview" as Tab,
     capability: "tools" as Capability,
+    visited: { tools: false, toolkit: false, skills: false },
     phase: "loading" as "loading" | "edit" | "confirm",
     file: undefined as AgentFileInfo | undefined,
     loadError: "" as "" | "unsupported" | "failed",
@@ -192,7 +193,9 @@ export function AgentScreen(props: {
   createEffect(() => props.onDraftState(dirty(), state.saving))
   onCleanup(() => props.onDraftState(false, false))
   createEffect(() => {
-    if (state.tab === "capabilities" && state.capability === "memory") props.onMemoryRequested()
+    if (state.tab !== "capabilities") return
+    if (state.capability === "memory") return props.onMemoryRequested()
+    setState("visited", state.capability, true)
   })
   const selectCapability = (capability: Capability) => {
     setState({ tab: "capabilities", capability })
@@ -421,34 +424,38 @@ export function AgentScreen(props: {
               </For>
             </div>
             <div id="agent-capability-panel" role="tabpanel" aria-labelledby={`agent-capability-${state.capability}`}>
-              <Switch>
-                <Match when={state.capability === "tools"}>
+              <Show when={state.visited.tools}>
+                <div hidden={state.capability !== "tools"} inert={state.capability !== "tools"}>
                   <AgentToolsPanel
                     detail={props.detail}
                     detailFailed={props.detailFailed}
                     onRetry={props.onRetryDetail}
                   />
-                </Match>
-                <Match when={state.capability === "toolkit"}>
+                </div>
+              </Show>
+              <Show when={state.visited.toolkit}>
+                <div hidden={state.capability !== "toolkit"} inert={state.capability !== "toolkit"}>
                   <AgentToolkit detail={props.detail} detailFailed={props.detailFailed} onRetry={props.onRetryDetail} />
-                </Match>
-                <Match when={state.capability === "skills"}>
+                </div>
+              </Show>
+              <Show when={state.visited.skills}>
+                <div hidden={state.capability !== "skills"} inert={state.capability !== "skills"}>
                   <AgentSkillsPanel
                     agent={props.agent}
                     detail={props.detail}
                     detailFailed={props.detailFailed}
                     onRetry={props.onRetryDetail}
                   />
-                </Match>
-                <Match when={state.capability === "memory"}>
-                  <AgentMemoryPanel
-                    memory={props.memory}
-                    memoryHref={props.memoryHref}
-                    onOpenAtlas={props.onOpenAtlas}
-                    onRetry={props.onRetryMemory}
-                  />
-                </Match>
-              </Switch>
+                </div>
+              </Show>
+              <Show when={state.capability === "memory"}>
+                <AgentMemoryPanel
+                  memory={props.memory}
+                  memoryHref={props.memoryHref}
+                  onOpenAtlas={props.onOpenAtlas}
+                  onRetry={props.onRetryMemory}
+                />
+              </Show>
             </div>
           </Match>
         </Switch>
