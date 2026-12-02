@@ -96,7 +96,27 @@ export function governedMessages() {
             ],
           }),
         ),
-        done("prt_a_2", "maestro_record_plan_revision", { planRevisionID: "evt_maestro_plan_1" }, "PROPOSED"),
+        done(
+          "prt_a_2",
+          "maestro_record_plan_revision",
+          {
+            schema: "maestro-plan-result-v1",
+            planRevisionID: "evt_maestro_plan_1",
+            revisionHash: "revision-1",
+            plan: {
+              goal: "Keep approval tied to the reviewed change",
+              acceptance: [
+                "An older reply cannot authorize a different plan.",
+                "The source decision remains inspectable.",
+              ],
+              scope: ["Approval binding and its regression coverage"],
+              constraints: ["Preserve conversation history and ordinary drafts"],
+              assumptions: [],
+              risks: ["A stale decision could be mistaken for current authorization."],
+            },
+          },
+          "PROPOSED",
+        ),
         tool("prt_a_3", "maestro_record_context", {
           status: "error",
           input: { planRevisionID: "evt_maestro_plan_1" },
@@ -126,11 +146,67 @@ export function governedMessages() {
   ]
 }
 
+/** Native task envelopes: a completed background handoff does not prove a completed child. */
+export function workMessages() {
+  const items = governedMessages()
+  const work = [
+    {
+      id: "prt_work_running",
+      title: "Review approval binding",
+      child: "ses_work_running",
+      background: true,
+      output: "Review started in the agent conversation. The approval binding is being inspected.",
+    },
+    {
+      id: "prt_work_done",
+      title: "Map the decision sources",
+      child: "ses_work_done",
+      background: false,
+      output:
+        "## Decision sources\n\nThe decision is recorded against the exact plan revision.\n\n- The review receipt identifies the reviewed change.\n- The presentation and stakeholder reply retain their source messages.\n\nThe current authorization must still be checked against the active revision.\n\n```ts\nconst revision = decision.planRevisionID\n```",
+    },
+    {
+      id: "prt_work_unknown",
+      title: "Check permission boundaries",
+      child: "ses_work_unknown",
+      background: true,
+      output: "Task started in the agent conversation.",
+    },
+  ]
+  const tools = work.map((item, index) => ({
+    id: item.id,
+    sessionID,
+    messageID: "msg_maestro_1",
+    type: "tool",
+    callID: `call_${item.id}`,
+    tool: "task",
+    state: {
+      status: "completed",
+      input: { description: item.title, subagent_type: "backend", prompt: item.title },
+      title: "task",
+      output: item.output,
+      metadata: {
+        sessionID: item.child,
+        sessionId: item.child,
+        parentSessionId: sessionID,
+        agent: "backend",
+        agentId: "backend",
+        title: item.title,
+        text: item.output,
+        ...(item.background ? { background: true } : {}),
+      },
+      time: { start: created + 5_000 + index * 1_000, end: created + 5_500 + index * 1_000 },
+    },
+  }))
+  return items.map((item, index) => (index === 1 ? { ...item, parts: [...item.parts, ...tools] } : item))
+}
+
 export async function setupGovernance(
   page: Page,
   input: {
     scheme?: "dark" | "light"
-    locale?: "en" | "ar"
+    locale?: "en" | "ar" | "br"
+    selected?: boolean
     title?: string
     agents: (typeof build)[]
     config?: unknown
@@ -138,11 +214,12 @@ export async function setupGovernance(
     currentMessages?: unknown[]
     questions?: unknown[]
     otherServer?: string
+    sessionStatus?: Record<string, unknown>
   },
 ) {
   const requests: { url: string; method: string }[] = []
   await page.addInitScript(
-    ({ server, scheme, locale, otherServer }) => {
+    ({ server, directory, scheme, locale, otherServer, selected }) => {
       localStorage.setItem("orchestra.settings.dat:defaultServerUrl", server)
       localStorage.setItem(
         "settings.v3",
@@ -154,8 +231,20 @@ export async function setupGovernance(
       localStorage.setItem("orchestra-color-scheme", scheme)
       localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale }))
       if (otherServer) localStorage.setItem("orchestra.global.dat:server", JSON.stringify({ list: [otherServer] }))
+      if (selected) {
+        const selection = JSON.stringify({ home: { selection: { server, directory } } })
+        localStorage.setItem("orchestra.global.dat:layout", selection)
+        localStorage.setItem(`orchestra.global.dat:${server}\0layout`, selection)
+      }
     },
-    { server, scheme: input.scheme ?? "dark", locale: input.locale ?? "en", otherServer: input.otherServer },
+    {
+      server,
+      directory,
+      scheme: input.scheme ?? "dark",
+      locale: input.locale ?? "en",
+      otherServer: input.otherServer,
+      selected: input.selected ?? false,
+    },
   )
   await mockOrchestraServer(page, {
     directory,
@@ -194,6 +283,7 @@ export async function setupGovernance(
     ],
     pageMessages: () => ({ items: input.messages }),
     questions: input.questions,
+    sessionStatus: input.sessionStatus,
   })
   // Registered after the shared mock so these answers take precedence for the server origin.
   await page.route("**/*", async (route) => {

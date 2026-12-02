@@ -13,8 +13,8 @@ Related: `agent-screen-maintenance` (agent page, `agents-detail.tsx`), `agent-av
 |---|---|---|
 | Agents chapter page | `agents.tsx` | Owns the agents query (`staleTime: Infinity`) and per-agent detail query; saves and restores go through `sdk().orchestra.agents.getFile/updateFile`, then refetch. Route `/orchestra/agents/<id>`. |
 | Agents pure model | `agents-roster.ts` | All rules without UI: name validation (regex plus Windows reserved names), `agentDraft`, `agentFileInput`, `removeInput`, `restoreInput`, `isMaestro`, `errorStatus`, `errorKind`. Also imported by `components/settings-v2/view/capabilities-section.tsx` and `schedule-server.ts`. |
-| Agent editor dialog | `agents-dialog.tsx` | Native `<dialog>`, phases loading/edit/confirm. Maestro is locked (mode disabled, no Remove). |
-| Agents screens | `agents-view.tsx`, `agents-detail.tsx`, `agents.css` | Roster, portrait, permissions, stats, detail. Owned by `agent-screen-maintenance` and `agent-avatars-maintenance`; do not duplicate. |
+| Agent editor dialog | `agents-dialog.tsx` | Native `<dialog>`, phases loading/edit/confirm. Native/unknown lifecycle is locked (mode disabled, no Remove); only Maestro and confirmed configurable agents edit permissions. |
+| Agents screens | `agents-view.tsx`, `agents-detail.tsx`, `agents-profile.tsx`, `agents.css` | Directory, portrait, permissions and read-first profile. Owned by `agent-screen-maintenance` and `agent-avatars-maintenance`; do not duplicate. |
 | Schedule page | `schedule.tsx`, `schedule.css` | `SchedulePage` picks the server source first and falls back to the device source via `onUnsupported`. Editor dialog is native `<dialog>`. |
 | Schedule slot math | `schedule-model.ts` | Pure: `plan`, `recordRun`, `skipRun`, `following`, `previous`, `slotIDs`, `readTasks`. |
 | Device source | `schedule-device.ts` | Old servers: tasks live in the persisted profile store and run from the open page (`TICK` 15s, `TIMEOUT` 60s). Every run is a `maestro` session. |
@@ -32,7 +32,7 @@ Related: `agent-screen-maintenance` (agent page, `agents-detail.tsx`), `agent-av
 
 ## Invariants
 
-- Maestro cannot be hidden, demoted or removed from the editor; `agentFileInput` never sends a disabled or demoted Maestro file even if config says so.
+- Native/unknown ownership never enables mode/removal controls; the server rejects conflicting native writes. Native specialist role permissions are read-only. Maestro cannot be hidden, demoted or removed from the editor; `agentFileInput` never sends a disabled or demoted Maestro file even if config says so.
 - Agent write errors map by kind (`agent_file_case`, `outside`, `unparseable`, `protected`); the dialog stays open on failure and cannot be dismissed while saving. `removed` is captured before the write because the refetch can rewrite the agent.
 - A scheduled slot is served by one tab: claim first, re-plan after the claim, settle `done` or `failed`. Only the scheduler marks a slot failed; a failed Run now releases it.
 - Run IDs are deterministic per task and slot (`slotIDs`), so retries and second tabs adopt the first attempt's session and prompt. An unprompted session is removed, except a forced run that kept its IDs.

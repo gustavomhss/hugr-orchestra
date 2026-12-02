@@ -42,6 +42,7 @@ export const Plugin = define({
 
     yield* ctx.agent.transform((draft) => {
       draft.update(AgentV2.defaultID, (item) => {
+        item.native = true
         item.description =
           "High-agency development orchestrator. Uses governed approval only when explicitly requested."
         item.system ??= AgentPrompt.maestro

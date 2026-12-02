@@ -11,6 +11,18 @@ code run in a throwaway copy of the tree, which is deleted when the review ends.
 The committed PR, captured-CODE and independent engagement workflows described below are for the campaign build, pending lead
 acceptance with the campaign bundle. This guide does not mean your installed app has already been updated.
 
+## What the focused lenses inspect
+
+When routed to the relevant concern, `lucy` follows failure paths for swallowed errors and misleading fallback success,
+checks domain invariants through construction, runtime decoding and mutation, and asks whether tests would catch a
+concrete regression at the changed boundary. A deliberate degraded mode, a preferred type style or a coverage number
+alone is not a finding.
+
+For interface changes, the experience lenses examine visible hierarchy and responsive states, action and recovery
+flows, keyboard/focus semantics, and whether labels or status messages match the real effect. Findings identify the
+affected state or action and the supporting source or rendering evidence. These instructions do not add a browser or
+screen-reader check: unobserved visual and assistive-technology behavior remains a question or a coverage limit.
+
 ## Reading the reviewed code
 
 During a review, `lucy` can search the captured source with `code_search`, consult a compatible prepared index with

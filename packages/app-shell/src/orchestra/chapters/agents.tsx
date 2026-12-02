@@ -1,7 +1,7 @@
-import { createEffect, createMemo, createSignal, on, onCleanup, Show } from "solid-js"
+import { createEffect, createMemo, onCleanup, Show } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
 import { useLocation, useNavigate } from "@solidjs/router"
-import { useQueries, useQuery, useQueryClient } from "@tanstack/solid-query"
+import { useQuery, useQueryClient } from "@tanstack/solid-query"
 import type { Agent } from "@/v2-wire"
 import type { AgentFileInput } from "@/v2-types"
 import { getFilename } from "@orchestra/core/util/path"
@@ -18,10 +18,12 @@ import { directoryKey, normalizeAgentList } from "@/context/global-sync/utils"
 import { agentKey } from "@/context/agent-identity"
 import type { ChapterPageProps } from "../chapter-route"
 import { AgentDialog } from "./agents-dialog"
-import { agentModels, agentRoster, agentUnavailable, errorStatus, restoreInput } from "./agents-roster"
+import { agentModels, agentRoster, agentUnavailable, errorStatus, isMaestro, restoreInput } from "./agents-roster"
 import { modelUnavailable } from "@/components/subagent-model-rules"
 import { AgentsRoster } from "./agents-view"
-import { agentSkills, AgentScreen } from "./agents-detail"
+import { AgentScreen } from "./agents-detail"
+import { modelSupportsExecution } from "@/hooks/model-execution"
+import { AgentIcon } from "./agents-icon"
 import { AtlasAPIError, createAtlasAPI, isAtlasEmpty } from "./atlas/atlas-api"
 import { atlasHref } from "./atlas/atlas-route"
 import "./agents.css"
@@ -51,12 +53,15 @@ export default function Agents(props: ChapterPageProps) {
   })
   const [state, setState] = createStore({
     editing: undefined as { agent?: Agent } | undefined,
-    pending: undefined as { directory: string; path: string } | undefined,
     opening: false,
     failed: false,
     // The agent just removed, until the person restores it or removes another.
     removed: undefined as { id: string; name: string } | undefined,
     restoring: false,
+    memoryRequested: false,
+    dirty: false,
+    saving: false,
+    leave: undefined as { type: "route"; route: string } | { type: "chat" } | undefined,
     restoreFailed: false,
   })
   createEffect(() => {
@@ -64,55 +69,48 @@ export default function Agents(props: ChapterPageProps) {
   })
   const roster = createMemo(() => agentRoster(query.isSuccess ? query.data : []))
   const connected = createMemo(() => new Set(providers.isSuccess ? providers.data.connected : []))
-  const models = createMemo(() =>
-    agentModels(
-      [...(providers.isSuccess ? providers.data.all.values() : [])].filter((provider) => connected().has(provider.id)),
-    ),
-  )
   const location = useLocation()
   const navigate = useNavigate()
   const serverSDK = useServerSDK()
   const queryClient = useQueryClient()
+  // Observe the server owner's active-session query without initiating another read.
+  const activity = useQuery(() => ({
+    queryKey: [serverSDK().scope, "activeSessions"] as const,
+    enabled: false,
+  }))
   // `/orchestra/agents/<id>` opens that agent's page; the bare chapter shows the roster.
   const selectedID = createMemo(() =>
     decodeURIComponent(location.pathname.match(/^\/orchestra\/agents\/([^/]+)/)?.[1] ?? ""),
   )
   // A refetch after a save replaces the agent objects; the page stays mounted because it is keyed by the id.
   const selected = () => (query.isSuccess ? query.data.find((agent) => agentKey(agent) === selectedID()) : undefined)
-  const details = useQueries(() => ({
-    queries: (query.isSuccess ? query.data : []).map((agent) => ({
-      queryKey: ["agent-detail", props.directory, agentKey(agent)],
-      queryFn: ({ signal }: { signal: AbortSignal }) =>
+  const displayed = () =>
+    selectedID() ? selected() : (roster().find((item) => item.chat)?.agent ?? roster()[0]?.agent)
+  const models = (agent?: Agent) =>
+    agentModels(
+      [...(providers.isSuccess ? providers.data.all.values() : [])].filter((provider) => connected().has(provider.id)),
+      agent?.engine,
+    )
+  const displayedID = () => {
+    const agent = displayed()
+    return agent && agentKey(agent)
+  }
+  const detail = useQuery(() => {
+    const id = displayedID() ?? ""
+    return {
+      queryKey: ["agent-detail", props.directory, id],
+      enabled: !!id,
+      queryFn: ({ signal }) =>
         sdk()
-          .orchestra.agents.detail({ agentID: agentKey(agent), location: { directory: props.directory } }, { signal })
+          .orchestra.agents.detail({ agentID: id, location: { directory: props.directory } }, { signal })
           .then((result) => result.data),
       retry: false,
       staleTime: 60_000,
-    })),
-  }))
-  const detail = (agent: Agent) => {
-    const index = (query.data ?? []).indexOf(agent)
-    return index < 0 ? undefined : details[index]
-  }
-  // The server has no counts-only Atlas read (only the full snapshot), and the counts are secondary: the roster paints
-  // from the agent list first, and the snapshot is read in the frame after that paint.
-  const [painted, setPainted] = createSignal(false)
-  createEffect(
-    on(
-      () => query.isSuccess,
-      (ready) => {
-        if (!ready) return
-        let timer: ReturnType<typeof setTimeout> | undefined
-        const frame = requestAnimationFrame(() => (timer = setTimeout(() => setPainted(true))))
-        onCleanup(() => {
-          cancelAnimationFrame(frame)
-          clearTimeout(timer)
-        })
-      },
-    ),
-  )
+    }
+  })
+  // Atlas can be large; open it only when someone asks for this agent's memory.
   const atlas = useQuery(() => ({
-    enabled: painted(),
+    enabled: state.memoryRequested,
     queryKey: ["agent-atlas", props.directory],
     queryFn: ({ signal }) => createAtlasAPI(sdk(), serverSDK().orchestra).snapshot(signal),
     retry: false,
@@ -127,24 +125,9 @@ export default function Agents(props: ChapterPageProps) {
     if (isAtlasEmpty(atlas.data)) return { missing: "empty" } as const
     return { records: atlas.data.memory[agentKey(agent)] ?? [] }
   }
-  const stats = (agent: Agent) => {
-    const found = detail(agent)?.data
-    const records = memory(agent)
-    return {
-      tools: found?.tools.length,
-      skills: found || agent.skills?.length ? agentSkills(agent, found).length : undefined,
-      memories: !records
-        ? undefined
-        : "records" in records
-          ? records.records?.length
-          : records.missing === "empty"
-            ? 0
-            : undefined,
-    }
-  }
   createEffect(() => {
     const agent = selected()
-    setCrumbTrail(agent ? [agent.name] : [])
+    setCrumbTrail(agent ? [isMaestro(agent) ? language.t("orchestra.nav.maestro") : agent.name] : [])
   })
   onCleanup(() => setCrumbTrail([]))
   const modelName = (agent: Agent) =>
@@ -189,7 +172,10 @@ export default function Agents(props: ChapterPageProps) {
         return save(removed.id, restoreInput(file))
       })
       .then(() => setState("removed", undefined))
-      .catch(() => setState("restoreFailed", true))
+      .catch((error: unknown) => {
+        console.error("Could not restore agent configuration", error)
+        setState("restoreFailed", true)
+      })
       .finally(() => setState("restoring", false))
   }
   const availability = (agent: Agent) => {
@@ -205,7 +191,20 @@ export default function Agents(props: ChapterPageProps) {
           modelIssue: true,
         }
     }
-    if (provider ? connected().has(provider) : connected().size > 0) return { ok: true, title: undefined }
+    if (
+      agent.model &&
+      provider &&
+      connected().has(provider) &&
+      !modelSupportsExecution(
+        provider,
+        providers.data.all.get(provider),
+        providers.data.all.get(provider)?.models[agent.model.modelID],
+        agent.engine,
+      )
+    )
+      return { ok: false, title: language.t("orchestra.agents.model.executionMismatch"), modelIssue: true }
+    // This is a configuration check, not a claim that an agent or session can execute.
+    if (!provider || connected().has(provider)) return { ok: true, title: undefined }
     return {
       ok: false,
       title: provider
@@ -213,144 +212,201 @@ export default function Agents(props: ChapterPageProps) {
         : language.t("orchestra.agents.noProviderTitle"),
     }
   }
-  // An agent is working while any of its Sessions in this directory is not idle.
-  const working = (agent: Agent) =>
-    sync()[0].session.some((session) => session.agent === agentKey(agent) && sync()[0].session_working(session.id))
+  // The V2 owner receives the active-session seed and live status events. The passive directory child owns
+  // the catalog and MCP configuration, but its session projection need not be bootstrapped on this page.
+  const workingAgents = createMemo(() => {
+    if (!activity.isSuccess) return
+    const sessions = serverSync().session
+    const active = Object.keys(sessions.data.session_status).filter((id) => sessions.data.session_working(id))
+    // The seed resolves each active session separately; an unresolved ID cannot yet be assigned to a project.
+    if (active.some((id) => !sessions.get(id))) return
+    const directory = directoryKey(props.directory)
+    return new Set(
+      active.flatMap((id) => {
+        const session = sessions.get(id)
+        return session?.agent && directoryKey(session.directory) === directory && session.time.archived === undefined
+          ? [session.agent]
+          : []
+      }),
+    )
+  })
+  const working = (agent: Agent) => workingAgents()?.has(agentKey(agent)) ?? false
 
-  const openChat = () => {
+  const startChat = () => {
     setState({ opening: true, failed: false })
     void tabs
-      // Every desktop session runs on Maestro (#31), so the draft carries no agent choice.
+      // The main conversation opens on Maestro; direct seats use their own entry points.
       .newDraft({ server: ServerConnection.key(props.server), directory: props.directory })
-      .catch(() => setState({ opening: false, failed: true }))
+      .catch((error: unknown) => {
+        console.error("Could not open an agent conversation", error)
+        setState({ opening: false, failed: true })
+      })
   }
 
-  const rosterView = () => (
-    <>
-      <header class="mx-heading">
-        <div>
-          <div class="mx-eyebrow">{language.t("orchestra.agents.title")}</div>
-          <h1 id="agents-title">{language.t("orchestra.agents.headline")}</h1>
-          <p>{language.t("orchestra.agents.headlineMuted")}</p>
-        </div>
-        <button
-          type="button"
-          class="mx-btn primary"
-          disabled={!query.isSuccess}
-          onClick={() => setState("editing", {})}
-        >
-          {language.t("orchestra.agents.create")}
-        </button>
-      </header>
-      <Show when={state.removed}>
-        {(removed) => (
-          <p class="mx-note agents-removed" role="status">
-            {language.t("orchestra.agents.removed", { name: removed().name })}{" "}
-            <button type="button" class="mx-link" disabled={state.restoring} onClick={() => restore(removed())}>
-              {language.t("orchestra.agents.restore")}
-            </button>
-          </p>
-        )}
-      </Show>
-      <Show when={state.restoreFailed}>
-        <p class="mx-error" role="alert">
-          {language.t("orchestra.agents.restoreFailed")}
-        </p>
-      </Show>
-      <Show when={state.pending?.directory === props.directory ? state.pending : undefined}>
-        {(pending) => (
-          <p class="mx-note agents-pending" role="status">
-            {language.t("orchestra.agents.reloadPending", { path: pending().path })}
-          </p>
-        )}
-      </Show>
-      <Show
-        when={!query.isPending}
-        fallback={
-          <p class="mx-empty" role="status">
-            {language.t("orchestra.agents.loading")}
-          </p>
-        }
-      >
-        <Show
-          when={!query.isError}
-          fallback={
-            <div class="mx-empty">
-              <p role="alert">
-                {language.t(agentUnavailable(query.error) ? "orchestra.agents.unavailable" : "orchestra.agents.error")}
-              </p>
-              <button type="button" class="mx-btn" disabled={query.isFetching} onClick={() => void query.refetch()}>
-                {language.t("orchestra.agents.refresh")}
+  const openChat = () => {
+    if (state.saving) return
+    if (state.dirty) return setState("leave", { type: "chat" })
+    startChat()
+  }
+  const open = (route: string) => {
+    if (route === location.pathname) return
+    if (state.saving) return
+    if (state.dirty) return setState("leave", { type: "route", route })
+    navigate(route)
+  }
+
+  return (
+    <section class="mx-page orchestra-agents" aria-labelledby="agents-title">
+      <div class="agents-inner">
+        <header class="agents-heading">
+          <div>
+            <h1 id="agents-title">{language.t("orchestra.agents.title")}</h1>
+            <span class="agents-scope">
+              <bdi>{getFilename(props.directory) || props.directory}</bdi>
+            </span>
+          </div>
+          <button type="button" class="mx-btn" disabled={!query.isSuccess} onClick={() => setState("editing", {})}>
+            <AgentIcon name="plus" />
+            {language.t("orchestra.agents.create")}
+          </button>
+        </header>
+        <Show when={state.removed}>
+          {(removed) => (
+            <p class="mx-note agents-removed" role="status">
+              {language.t("orchestra.agents.removed", { name: removed().name })}{" "}
+              <button type="button" class="mx-link" disabled={state.restoring} onClick={() => restore(removed())}>
+                {language.t("orchestra.agents.restore")}
               </button>
-            </div>
+            </p>
+          )}
+        </Show>
+        <Show when={state.restoreFailed}>
+          <p class="mx-error" role="alert">
+            {language.t("orchestra.agents.restoreFailed")}
+          </p>
+        </Show>
+        <Show
+          when={!query.isPending}
+          fallback={
+            <p class="mx-empty" role="status">
+              {language.t("orchestra.agents.loading")}
+            </p>
           }
         >
           <Show
-            when={roster().length > 0}
+            when={!query.isError}
             fallback={
               <div class="mx-empty">
-                <p role="status">{language.t("orchestra.agents.empty")}</p>
+                <p role="alert">
+                  {language.t(
+                    agentUnavailable(query.error) ? "orchestra.agents.unavailable" : "orchestra.agents.error",
+                  )}
+                </p>
                 <button type="button" class="mx-btn" disabled={query.isFetching} onClick={() => void query.refetch()}>
                   {language.t("orchestra.agents.refresh")}
                 </button>
               </div>
             }
           >
-            <AgentsRoster
-              agents={query.data ?? []}
-              scope={getFilename(props.directory) || props.directory}
-              availability={availability}
-              modelName={modelName}
-              stats={stats}
-              working={working}
-              onOpen={(agent) => navigate(`/orchestra/agents/${encodeURIComponent(agentKey(agent))}`)}
-              onChat={openChat}
-              opening={state.opening}
-              chatReady={tabs.ready()}
-            />
-          </Show>
-        </Show>
-      </Show>
-    </>
-  )
-
-  return (
-    <section class="mx-page orchestra-agents" aria-labelledby="agents-title">
-      <div class="agents-inner">
-        <Show when={selected() && selectedID()} keyed fallback={rosterView()}>
-          {(_) => (
-            <Show when={selected()}>
-              {(agent) => (
-                <AgentScreen
-                  agent={agent()}
+            <Show
+              when={roster().length > 0}
+              fallback={
+                <div class="mx-empty">
+                  <p role="status">{language.t("orchestra.agents.empty")}</p>
+                  <button type="button" class="mx-btn" disabled={query.isFetching} onClick={() => void query.refetch()}>
+                    {language.t("orchestra.agents.refresh")}
+                  </button>
+                </div>
+              }
+            >
+              <div class="agents-workspace" data-detail={!!selectedID() || undefined}>
+                <AgentsRoster
                   agents={query.data ?? []}
-                  directory={props.directory}
-                  models={models()}
-                  modelsStatus={providers.status}
-                  onRetryModels={() => void providers.refetch()}
-                  status={availability(agent())}
-                  working={working(agent())}
-                  modelName={modelName(agent())}
-                  detail={detail(agent())?.data}
-                  mcpServers={Object.keys(sync()[0].mcp)}
-                  detailFailed={detail(agent())?.isError}
-                  memory={memory(agent())}
-                  memoryHref={atlasHref("memory", agentKey(agent()))}
-                  load={load}
-                  save={save}
-                  onRemoved={(removed) => {
-                    setState({ removed, restoreFailed: false })
-                    navigate("/orchestra/agents")
-                  }}
-                  onBack={() => navigate("/orchestra/agents")}
-                  onOpenAtlas={() => navigate(atlasHref("memory", agentKey(agent())))}
-                  onChat={openChat}
-                  opening={state.opening}
-                  chatReady={tabs.ready()}
+                  selected={displayedID()}
+                  availability={availability}
+                  modelName={modelName}
+                  working={workingAgents() ? working : undefined}
+                  onOpen={(agent) => open(`/orchestra/agents/${encodeURIComponent(agentKey(agent))}`)}
                 />
-              )}
+                <div class="agents-detail-pane">
+                  <Show when={state.leave}>
+                    {(action) => (
+                      <div class="agent-leave" role="alert">
+                        <p>{language.t("orchestra.agents.leaveNote")}</p>
+                        <div>
+                          <button type="button" class="mx-btn" onClick={() => setState("leave", undefined)}>
+                            {language.t("orchestra.agents.keepEditing")}
+                          </button>
+                          <button
+                            type="button"
+                            class="mx-btn"
+                            onClick={() => {
+                              const target = action()
+                              setState({ leave: undefined, dirty: false })
+                              if (target.type === "chat") startChat()
+                              else navigate(target.route)
+                            }}
+                          >
+                            {language.t("orchestra.agents.discardAndOpen")}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </Show>
+                  <Show
+                    when={displayedID() && `${displayedID()}:${selectedID() ? "detail" : "directory"}`}
+                    keyed
+                    fallback={
+                      <div class="agents-empty">
+                        <h2>{language.t("orchestra.agents.notFound")}</h2>
+                        <button type="button" class="mx-btn" onClick={() => open("/orchestra/agents")}>
+                          {language.t("orchestra.agents.back")}
+                        </button>
+                      </div>
+                    }
+                  >
+                    {(_) => (
+                      <Show when={displayed()}>
+                        {(agent) => (
+                          <AgentScreen
+                            agent={agent()}
+                            agents={query.data ?? []}
+                            directory={props.directory}
+                            models={models(agent())}
+                            modelsStatus={providers.status}
+                            onRetryModels={() => void providers.refetch()}
+                            status={availability(agent())}
+                            working={workingAgents() ? working(agent()) : undefined}
+                            modelName={modelName(agent())}
+                            detail={detail.data}
+                            mcpServers={Object.keys(sync()[0].mcp)}
+                            detailFailed={detail.isError}
+                            onRetryDetail={() => void detail.refetch()}
+                            onRetryMemory={() => void atlas.refetch()}
+                            onMemoryRequested={() => setState("memoryRequested", true)}
+                            memory={memory(agent())}
+                            memoryHref={atlasHref("memory", agentKey(agent()))}
+                            load={load}
+                            save={save}
+                            onDraftState={(dirty, saving) => setState({ dirty, saving })}
+                            onRemoved={(removed) => {
+                              setState({ removed, restoreFailed: false, dirty: false })
+                              navigate("/orchestra/agents")
+                            }}
+                            onBack={() => open("/orchestra/agents")}
+                            onOpenAtlas={() => open(atlasHref("memory", agentKey(agent())))}
+                            onChat={openChat}
+                            opening={state.opening}
+                            chatReady={tabs.ready()}
+                          />
+                        )}
+                      </Show>
+                    )}
+                  </Show>
+                </div>
+              </div>
             </Show>
-          )}
+          </Show>
         </Show>
         <Show when={state.failed}>
           <p class="mx-error agents-draft-error" role="alert">
@@ -364,14 +420,13 @@ export default function Agents(props: ChapterPageProps) {
             agent={editing.agent}
             agents={query.data ?? []}
             directory={props.directory}
-            models={models()}
+            models={models(editing.agent)}
             modelsStatus={providers.status}
             onRetryModels={() => void providers.refetch()}
             load={load}
             save={save}
             onRemoved={(removed) => setState({ removed, restoreFailed: false })}
             onClose={() => {
-              // A save that finishes late must not close a dialog opened after this one.
               if (state.editing === editing) setState("editing", undefined)
             }}
           />

@@ -28,6 +28,8 @@ dispatch the research seat.
 | `question` | Ask the owner something that blocks the run; it keeps the run waiting. |
 | `team_message` | Reach `live`, the meeting copilot, and read its notes. |
 | `maestro_workflows` | Resolve a published workflow before governed work. |
+| `maestro_assess_modernization` | Assess pinned modernization evidence for consistency, gaps and contradictions. Load `maestro-modernization`; a consistent packet does not attest test execution or behavioral equivalence. |
+| `maestro_evaluate_skills` | Inspect native child Session evidence or compare paired skill runs, response assertions, triggers and accounting. Load `maestro-skill-evaluation`; measurements do not grant publication or release authority. |
 | `maestro_prepare_review_checks` | Prepare pinned `shfmt` and/or `cargo-machete` checks and their read sandbox, only on an explicit owner request and after one-time permission. Follow `maestro-run-governed` and wait for the result. Linux x64 only; repeat explicitly after a host restart. |
 | `maestro_request_review` | Request a governed or committed PR review, or an independent audit, diligence or artifact report. The team guide explains independent reports and their evidence. |
 | `maestro_read_review_evidence` | Read the retained receipt and exact byte pages of an independent report owned by this parent Session. Use the report ID, then the returned artifact IDs and cursors. |
@@ -35,6 +37,7 @@ dispatch the research seat.
 | `maestro_arsenal_catalog`, `maestro_arsenal_describe`, `maestro_arsenal_execute` | Repository and conflict maps, plan checks and wave scheduling for large work. |
 | `atlas_context` | The project's ownership and history before you route or review a change in an area you do not know. |
 | `context_recall`, `context_compact` | Recover a masked result or an exact earlier message; compact after a milestone. |
+| `session_diagnostics` | Inspect recorded usage, cost sources, durations and tool failures for this session and authorized descendants in the same location. Read the diagnostics leaf before interpreting partial or unknown accounting. |
 | `skill` | Load a playbook or a project skill. |
 | `read`, `glob`, `grep`, `bash`, `edit`, `write`, `apply_patch`, `process_get`, `process_wait`, `process_cancel` | Verify, probe and land in a card's worktree. Building is a seat's job. |
 | `webfetch`, `websearch` | Read a public page or find one. A question that needs evidence goes to the research seat. |

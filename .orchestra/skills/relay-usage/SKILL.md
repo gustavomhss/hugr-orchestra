@@ -56,7 +56,9 @@ For anyone using or guiding someone through the Workflows page. The user guides 
 ## Hooks
 
 - Hooks are a different feature from workflows: a hook watches one agent event and blocks, asks, reminds or records. It does not plan or gate a run. Workflows are what Maestro runs.
+- The upstream seat (`archie`) drafts a requested rule through `archie_draft_hook` (`modules/maestro/coordination/src/v2/tools/hook-draft.ts`) using its shipped `archie-hook` skill. It compiles with native AuthoringHook, binds the Session's project/directory/workspace to the current Location and saves a fresh inactive document with no published version. The native gate refuses other seats, foreign Sessions and the global project; runtime project permission is checked before parsing or writing, with owner correction preserved. It never publishes, installs, runs Verify commands or updates an existing hook. Compiler errors and acquisition holds are failed drafts.
+- Return the draft ID and guide the owner through Hooks inspection, Test with matching/non-matching events, then the existing publication/install controls. A dry-run establishes routing behavior, not check execution or security completeness.
 - A hook goes draft, published, installed. The list row has **Publish and install**. The editor publishes first, then the install switch turns on. Publishing again does not change an installed copy until it is updated.
 - The four templates are Protect generated files, Ask before risky commands, Check at session stop and Remind on every edit. Check at session stop only records and starts with `bun typecheck`; tell users to change it. Gating a finish needs a workflow.
-- Scope is the whole project. Hooks cannot be imported. Activity does not store shell command or prompt text.
+- Installation scope is the whole project; conditions can narrow path/tool/command/event matches. A folder without its own git project cannot create or install new hooks. Hooks cannot be imported. Activity does not store shell command or prompt text.
 - Copy: `packages/app-shell/src/i18n/orchestra-chapters/hooks.ts`. Templates: `orchestra/relay/presets.ts`.

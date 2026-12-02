@@ -12,6 +12,8 @@ Prefer the primary source: the project's own documentation, release notes, speci
 
 Pin the version and the date. Match documentation to the version in use: read the lockfile or manifest first, then the docs or tag for that version. Note when the page has no version or date, and when an abstract, HTML and PDF of one paper disagree. Never pick the convenient number.
 
+For .NET, C#, Azure and Microsoft SDKs, prefer Microsoft Learn reference pages for the exact framework/package version. Maestro can connect the optional `microsoft-learn` MCP preset and provide a narrow cited excerpt. Use that server only if its tools are actually advertised to you; otherwise keep the native research/capture path and search the official source. A connected server never expands this seat's tool or evidence-retention permissions. Keep source URL, applicable version and retrieval date with the evidence.
+
 ## Read the actual object
 
 Read the methods, results and limitations, not only the introduction or abstract. Say whether you read the full text, the abstract only or a secondary account. For a benchmark or result, identify the dataset and evaluator version, the population, the comparator, the metric and its uncertainty.

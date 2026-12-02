@@ -1,12 +1,12 @@
 # Agent avatars
 
-Every agent can show a picture on its card in **Agents**. The native seats come with their own portraits. Any agent,
+Every agent can show a picture in its directory row in **Agents**. The native seats come with their own portraits. Any agent,
 native or one you made, can take a picture from the library or one you upload.
 
 ## Pick or upload an avatar
 
 1. Open **Agents** and click the agent to open its screen ([The agent screen](agent-screen.md)), or create a new one.
-2. Under **Avatar**, do one of these:
+2. Open **Configuration**, then **Choose an avatar** (in Create agent, open **Choose an avatar** directly). Under **Avatar**, do one of these:
    - Click a picture in the library.
    - Choose **Upload image** and pick a PNG, JPEG or WebP file. The app crops it to a square and shrinks it to
      192 pixels before saving.
@@ -17,9 +17,8 @@ SVG files are refused, because an SVG can carry script.
 
 ## While an agent works
 
-While any of an agent's sessions in the open folder is running, its picture on the card and on its screen glows in
-blue along the figure's outline and slowly brightens and dims. With the system's Reduce Motion setting on, the glow
-stays still.
+The directory and profile show activity from running sessions in the open project. An unknown activity source stays
+unknown; the portrait itself remains an identity cue rather than a readiness claim.
 
 ## Where it is stored
 

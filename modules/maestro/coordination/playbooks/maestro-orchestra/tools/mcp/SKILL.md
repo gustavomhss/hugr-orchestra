@@ -26,6 +26,14 @@ Servers live under `mcp` in `orchestra.json` or `orchestra.jsonc`, in the projec
 
 `timeout.startup` bounds connecting and initializing, `timeout.request` bounds each request after that; both are milliseconds, defaulting to 30,000 (packages/core/src/mcp.ts). A top-level `mcp` timeout is the default for all servers. A tool listing is paged and a failed refresh keeps the previous tool set. `disabled: true` gives status `disabled`.
 
+## Microsoft Learn preset
+
+On the project's MCP page, **Add MCP server → Microsoft Learn** fills the name `microsoft-learn` and URL `https://learn.microsoft.com/api/mcp`. Nothing is written until **Save**; the normal project configuration and active-session restart confirmation apply. The preset does not grant tool permissions or change any seat's allowlist.
+
+Microsoft's remote server searches official documentation, fetches pages and finds code samples; it requires no API key. Use the tools actually advertised in this session. For .NET, C#, Azure or Microsoft SDK questions, first identify the repository's target framework, package and SDK versions, then ask for the matching reference. Record the source URL and version and distinguish documentation from tested behavior. If the research/backend seat cannot call this server, pass it a narrow cited excerpt through the existing task flow or use the approved primary-source research path. Do not bypass the seat's catalog.
+
+Reference: https://learn.microsoft.com/en-us/training/support/mcp
+
 ## Statuses
 
 | Status | Meaning |

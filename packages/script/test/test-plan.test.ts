@@ -328,9 +328,21 @@ describe("test shard planner", () => {
     const bins = plannedBins(timings, directory, "windows")
     expect(bins.length).toBeGreaterThan(8)
     expect(fitsWindowsTarget(timings, bins.slice(1))).toBe(true)
-    // Do not add spare lanes: the next smaller complement cannot meet the existing target.
-    const smaller = balance(weights.filter((entry) => entry.name !== "test/v2-reservation-currency.test.ts"), bins.length - 2)
-    expect(fitsWindowsTarget(timings, smaller)).toBe(false)
+    const remaining = weights.filter((entry) => entry.name !== "test/v2-reservation-currency.test.ts")
+    const minimum = Math.min(remaining.length, shardCount(
+      remaining.reduce((seconds, entry) => seconds + entry.weight, 0) * timings.overhead.windows,
+      timings.target.windows,
+      timings.margin,
+    ))
+    const count = bins.length - 1
+    expect(count).toBeGreaterThanOrEqual(minimum)
+    // One fewer lane must violate the aggregate floor or the per-bin target. A heavy singleton's
+    // per-bin exemption does not remove its contribution to the aggregate scheduling floor.
+    if (count > minimum) {
+      expect(fitsWindowsTarget(timings, balance(remaining, count - 1))).toBe(false)
+      return
+    }
+    expect(count - 1).toBeLessThan(minimum)
   })
 
   test("Windows Maestro lanes keep the package command, exact paths and unchanged execution budgets", () => {

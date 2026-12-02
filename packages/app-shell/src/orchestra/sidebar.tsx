@@ -1,6 +1,4 @@
 import { DropdownMenu } from "@kobalte/core/dropdown-menu"
-import { useDialog } from "@orchestra/ui/context/dialog"
-import { Dialog, DialogHeader, DialogTitleGroup } from "@orchestra/ui/v2/dialog-v2"
 import { Icon } from "@orchestra/ui/v2/icon"
 import { ProjectAvatar } from "@orchestra/ui/v2/project-avatar-v2"
 import { useNavigate } from "@solidjs/router"
@@ -45,7 +43,8 @@ const icons = {
   chat: '<path d="M2.6 3.6h10.8v6.9H6.9l-3.1 2.3v-2.3H2.6z"/>',
   inbox: '<path d="m2 9 2-6h8l2 6v4H2V9Z"/><path d="M2 9h3l1.2 2h3.6L11 9h3"/>',
   // Projects board: three columns of cards.
-  board: '<rect x="2" y="2.6" width="3.2" height="10.8" rx="1"/><rect x="6.4" y="2.6" width="3.2" height="7.4" rx="1"/><rect x="10.8" y="2.6" width="3.2" height="4.6" rx="1"/>',
+  board:
+    '<rect x="2" y="2.6" width="3.2" height="10.8" rx="1"/><rect x="6.4" y="2.6" width="3.2" height="7.4" rx="1"/><rect x="10.8" y="2.6" width="3.2" height="4.6" rx="1"/>',
   agents:
     '<circle cx="5.4" cy="4.6" r="2.1"/><circle cx="11.4" cy="5" r="1.7"/><path d="M1.6 13.2c.3-2.2 1.9-3.4 3.8-3.4s3.5 1.2 3.8 3.4M9.9 9.9c2.2-.3 3.9 1 4.3 3.3"/>',
   // Official design icon (design/icons/maestro.svg) drawn on a 20-unit grid.
@@ -95,7 +94,6 @@ export function OrchestraSidebar(props: {
   const language = useLanguage()
   const command = useCommand()
   const navigate = useNavigate()
-  const dialog = useDialog()
   const pickDirectory = useDirectoryPicker()
   const platform = usePlatform()
   const home = createHomeController()
@@ -288,7 +286,7 @@ export function OrchestraSidebar(props: {
     home.project.openProjectNewSession(conn, project.worktree)
   }
 
-  function chooseProject(conn: ServerConnection.Any, draft = false) {
+  function chooseProject(conn: ServerConnection.Any, destination: "project" | "chat" = "project") {
     if (global.servers.health[ServerConnection.key(conn)]?.healthy === false) return
     const current = ++requests.profile
     const route = layout.route()
@@ -310,7 +308,7 @@ export function OrchestraSidebar(props: {
             .projects.list()
             .find((item) => item.worktree === directories[0])
           if (requests.disposed || requests.profile !== current || layout.route() !== route) return
-          if (project) selectProject(conn, project, draft)
+          if (project) selectProject(conn, project, destination === "chat")
         })
       },
     })
@@ -349,7 +347,7 @@ export function OrchestraSidebar(props: {
 
   function openChat() {
     const route = layout.route()
-    if (route.type === "session" || route.type === "draft") return
+    if (route.type === "draft" || route.type === "session") return
     const conn = profile().conn ?? home.server.focused()
     if (!conn) {
       showToast({
@@ -369,26 +367,7 @@ export function OrchestraSidebar(props: {
       selectProject(conn, project, true)
       return
     }
-    chooseProject(conn, true)
-  }
-
-  function openMaestro() {
-    // Governance belongs to the open session; the session page registers its command.
-    if (
-      layout.route().type === "session" &&
-      command.options.some((option) => option.id === "maestro.governance" && !option.disabled)
-    )
-      return command.trigger("maestro.governance")
-    void dialog.show(() => (
-      <Dialog fit class="orchestra-pending-dialog">
-        <DialogHeader>
-          <DialogTitleGroup
-            title={language.t("orchestra.governance.title")}
-            description={language.t("orchestra.governance.noSession")}
-          />
-        </DialogHeader>
-      </Dialog>
-    ))
+    chooseProject(conn, "chat")
   }
 
   function afterProfileClose(action: () => void) {
@@ -408,9 +387,7 @@ export function OrchestraSidebar(props: {
       <OrchestraNavigationTooltip
         enabled={props.compact || showWip(item.id)}
         value={
-          !props.compact && showWip(item.id)
-            ? language.t("orchestra.shell.wip.description")
-            : language.t(item.label)
+          !props.compact && showWip(item.id) ? language.t("orchestra.shell.wip.description") : language.t(item.label)
         }
       >
         {(Trigger) => (
@@ -430,7 +407,7 @@ export function OrchestraSidebar(props: {
               props.onNavigate?.()
               if (item.id === "home") return navigate("/")
               if (item.id === "chat") return openChat()
-              if (item.id === "maestro") return openMaestro()
+              if (item.id === "maestro") return command.trigger("maestro.entry")
               if (item.id === "search") return command.show()
               if (chapterPages[item.id]) return openChapter(item.id)
             }}
@@ -543,9 +520,7 @@ export function OrchestraSidebar(props: {
                 />
                 <span class="orchestra-profile-text">
                   <strong id="orchestra-profile-name">
-                    <bdi>
-                      {profileName() ?? language.t("orchestra.profile.empty")}
-                    </bdi>
+                    <bdi>{profileName() ?? language.t("orchestra.profile.empty")}</bdi>
                   </strong>
                   <small dir={profile().project ? "ltr" : "auto"} title={profile().project?.worktree}>
                     {profile().project ? meta() : serverName(profile().conn)}
@@ -574,52 +549,54 @@ export function OrchestraSidebar(props: {
                   {(key) => {
                     const group = groups().find((item) => item.key === key)!
                     return (
-                    <DropdownMenu.Group>
-                      <DropdownMenu.GroupLabel class="orchestra-profile-group">
-                        <bdi>{serverName(group.conn)}</bdi>
-                      </DropdownMenu.GroupLabel>
-                      {/* Enrichment replaces project objects on refresh; keep keyboard targets keyed by worktree. */}
-                      <For each={group.projects().map((project) => project.worktree)}>
-                        {(worktree) => {
-                          const project = createMemo(
-                            () => group.projects().find((project) => project.worktree === worktree)!,
-                          )
-                          return (
-                            <DropdownMenu.RadioItem
-                              class="orchestra-profile-item"
-                              value={`${group.key}\n${worktree}`}
-                              disabled={
-                                !layout.ready() || !tabs.ready() || global.servers.health[group.key]?.healthy === false
-                              }
-                              onSelect={() => {
-                                // Only what moves focus or opens tabs waits for the menu to unmount. The profile
-                                // applies now: a chapter opened while the menu closes would otherwise mount
-                                // against the previous profile and mount again when the selection lands.
-                                layout.home.setSelection({ server: group.key, directory: worktree })
-                                afterProfileClose(() => selectProject(group.conn, project()))
-                              }}
-                            >
-                              <DropdownMenu.ItemLabel class="orchestra-profile-item-name">
-                                <bdi>{displayName(project())}</bdi>
-                              </DropdownMenu.ItemLabel>
-                              <DropdownMenu.ItemIndicator>
-                                <Icon name="check" />
-                              </DropdownMenu.ItemIndicator>
-                            </DropdownMenu.RadioItem>
-                          )
-                        }}
-                      </For>
-                      <DropdownMenu.Item
-                        class="orchestra-profile-item orchestra-profile-add"
-                        disabled={
-                          !layout.ready() || !tabs.ready() || global.servers.health[group.key]?.healthy === false
-                        }
-                        onSelect={() => afterProfileClose(() => chooseProject(group.conn))}
-                      >
-                        <Icon name="plus" />
-                        <DropdownMenu.ItemLabel>{language.t("home.project.add")}</DropdownMenu.ItemLabel>
-                      </DropdownMenu.Item>
-                    </DropdownMenu.Group>
+                      <DropdownMenu.Group>
+                        <DropdownMenu.GroupLabel class="orchestra-profile-group">
+                          <bdi>{serverName(group.conn)}</bdi>
+                        </DropdownMenu.GroupLabel>
+                        {/* Enrichment replaces project objects on refresh; keep keyboard targets keyed by worktree. */}
+                        <For each={group.projects().map((project) => project.worktree)}>
+                          {(worktree) => {
+                            const project = createMemo(
+                              () => group.projects().find((project) => project.worktree === worktree)!,
+                            )
+                            return (
+                              <DropdownMenu.RadioItem
+                                class="orchestra-profile-item"
+                                value={`${group.key}\n${worktree}`}
+                                disabled={
+                                  !layout.ready() ||
+                                  !tabs.ready() ||
+                                  global.servers.health[group.key]?.healthy === false
+                                }
+                                onSelect={() => {
+                                  // Only what moves focus or opens tabs waits for the menu to unmount. The profile
+                                  // applies now: a chapter opened while the menu closes would otherwise mount
+                                  // against the previous profile and mount again when the selection lands.
+                                  layout.home.setSelection({ server: group.key, directory: worktree })
+                                  afterProfileClose(() => selectProject(group.conn, project()))
+                                }}
+                              >
+                                <DropdownMenu.ItemLabel class="orchestra-profile-item-name">
+                                  <bdi>{displayName(project())}</bdi>
+                                </DropdownMenu.ItemLabel>
+                                <DropdownMenu.ItemIndicator>
+                                  <Icon name="check" />
+                                </DropdownMenu.ItemIndicator>
+                              </DropdownMenu.RadioItem>
+                            )
+                          }}
+                        </For>
+                        <DropdownMenu.Item
+                          class="orchestra-profile-item orchestra-profile-add"
+                          disabled={
+                            !layout.ready() || !tabs.ready() || global.servers.health[group.key]?.healthy === false
+                          }
+                          onSelect={() => afterProfileClose(() => chooseProject(group.conn))}
+                        >
+                          <Icon name="plus" />
+                          <DropdownMenu.ItemLabel>{language.t("home.project.add")}</DropdownMenu.ItemLabel>
+                        </DropdownMenu.Item>
+                      </DropdownMenu.Group>
                     )
                   }}
                 </For>

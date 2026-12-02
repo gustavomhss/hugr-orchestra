@@ -31,6 +31,14 @@ Draw boundaries around decisions most likely to change. Describe layers, ownersh
 
 For a non-obvious architecture decision, author an ADR proposal: title, status `proposed`, context, proposed decision, consequences, alternatives/reasons and sources. Do not edit an accepted ADR or label a new one accepted; propose a successor with a supersession link for the owner to decide.
 
+### Interface behavior and visual direction
+
+For a user-facing surface, name the primary job, next action and information hierarchy before choosing appearance. Inspect the project's existing components, tokens and nearby screens; reuse their interaction contracts. Propose typography, spacing, density, emphasis and imagery only where they support that job or an explicit owner direction. A reference is evidence of a design choice, not proof the resulting interface is usable.
+
+Specify the important states: first use, populated, loading, empty, error/recovery, disabled and long or overflowing content. Identify narrow and wide viewports, keyboard order, visible focus, accessible names and reduced-motion behavior where relevant. Do not add a state inventory unrelated to the change.
+
+Attach concrete acceptance to each consequential choice: viewport and state, action/input, expected visible result, and the rendering or interaction evidence the host should obtain. Distinguish inspected source, proposed mockup and observed rendering. Missing browser or assistive-technology evidence remains unverified; a polished mockup does not prove responsive behavior, accessibility or backend integration.
+
 ## 3. Specify and cover behavior
 
 For substantial specs, build a bounded register of normative clauses/behavioral obligations, IDs, source anchors and unwanted behaviors. Distinguish observable behavioral constraints from definitions/naming rules; exclusions/exemptions need reasons and an owner, not silent removal from coverage.

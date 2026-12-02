@@ -13,6 +13,7 @@ import { LiveLookTool } from "./live-look"
 import { MeetingRecallTool } from "./meeting-recall"
 import { QuestionTool } from "./question"
 import { ReadTool } from "./read"
+import { SessionDiagnosticsTool } from "./session-diagnostics"
 import { SkillTool } from "./skill"
 import { TaskTool } from "./task"
 import { TeamMessageTool } from "./team-message"
@@ -51,6 +52,7 @@ export const node = makeLocationNode({
     MeetingRecallTool.node,
     QuestionTool.node,
     ReadTool.node,
+    SessionDiagnosticsTool.node,
     SkillTool.node,
     TaskTool.node,
     TeamMessageTool.node,

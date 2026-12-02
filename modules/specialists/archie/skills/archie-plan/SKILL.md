@@ -13,6 +13,7 @@ Read the bounded assignment, supplied baseline/scope and evidence before authori
 | Need | Read | Output |
 | --- | --- | --- |
 | Define value, behavior, architecture or revise a spec/plan | [Product, design and specification](product-design-spec/SKILL.md) | Complete versioned proposal with field sources and acceptance |
+| Modernize legacy behavior, upgrade or rewrite a bounded slice | [Modernization pilot](modernization/SKILL.md) | Cited business rules, bounded pilot, same-input equivalence and independent retained-evidence assessment |
 | Cover a substantial demand or split responsibilities | [Decomposition and coverage](decomposition/SKILL.md) | Acceptance map, cohesive read/write slices, dependencies/conflicts, per-card `area` and `order`, and `partitionPlan` when useful |
 | A producer/consumer seam would force coordinated changes | [Load-bearing contracts](load-bearing-contracts/SKILL.md) | Minimal exact interface sketch, behavior/errors, source identity and seam evidence |
 | Prepare bounded executor context or reduce context pressure | [Brief authoring](briefs/SKILL.md) | Proposed briefs with anchors, criteria deltas, host-supplied checks and compact returns |

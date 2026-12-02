@@ -126,6 +126,7 @@ function seatProfile(seat: Seat): NativeProfile {
     ...(seat.id === "archie" ? {
       atlas_context: "allow" as const,
       archie_draft_workflow: "allow" as const,
+      archie_draft_hook: "allow" as const,
       maestro_arsenal_catalog: "allow" as const,
       ...Object.fromEntries(["maestro_arsenal_describe", "maestro_arsenal_execute"].map((name) => [name, Object.freeze({
         "*": "deny" as const,

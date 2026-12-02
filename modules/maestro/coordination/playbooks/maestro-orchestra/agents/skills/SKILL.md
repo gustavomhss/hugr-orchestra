@@ -63,6 +63,13 @@ Seat trees (`Seats.skillSource`, embedded at build time) and Maestro playbooks s
 prompt or a shipped seat skill, never only in a repository skill. A maintenance or ownership skill is never added to a
 seat's `skills`.
 
+## Evaluating a change
+
+Maestro can inspect and compare bounded, fresh child Sessions with `maestro_evaluate_skills`. Load
+`maestro-skill-evaluation` for paired collection, exact delivered-content hashes, response assertions, training/holdout
+cases, trigger failures and native accounting. It reads retained evidence and keeps unknowns explicit; it does not
+start an alternate runner, publish a skill, or certify broader behavior.
+
 ## Adding one
 
 To give the owner a skill: create `.orchestra/skills/<name>/SKILL.md` in the project (or the global folder), with a

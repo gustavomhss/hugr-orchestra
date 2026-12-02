@@ -10,6 +10,7 @@ import { EventV2 } from "@orchestra/core/event"
 import type { SessionStore } from "@orchestra/core/session"
 import { Tool } from "@orchestra/core/tool/tool"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
+import { MaestroToolResult } from "@orchestra/schema/maestro-tool-result"
 import type { SessionMessage } from "@orchestra/schema/session-message"
 import {
   evaluateReply,
@@ -25,6 +26,7 @@ import { GovernanceEvidenceV2 } from "../governance/evidence"
 import { GovernanceRecordsV2 } from "../governance/records"
 import { MaestroChainTools } from "./chain"
 import { MaestroToolGate } from "./gate"
+import { MaestroToolOutput } from "./output"
 import { MaestroReviewRecords } from "./review-records"
 
 export const names = {
@@ -73,7 +75,7 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
       description:
         "Present exact task intent for direct user approval. Requires native Maestro, same-Session/project durable plan and VALID validation, current clean context, and cold-review (`lucy`) APPROVE. Runtime computes the task hash; an optional supplied hash must match. End the turn after presenting: the owner's reply counts only as the very first user message after it. To present again, use a new methodVersion.",
       input: PresentationInput,
-      output: Schema.String,
+      ...MaestroToolOutput.projection(MaestroToolResult.Presentation),
       execute: (params, context) =>
         Effect.gen(function* () {
           yield* input.gate(context, AgentV2.defaultID, "Approval presentation requires Maestro")
@@ -164,7 +166,14 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
               .join("\n"),
             contextState: "CURRENT",
           })
-          return renderPresentation(presentation)
+          return {
+            record: {
+              schema: "maestro-presentation-result-v1" as const,
+              presentationID: presentation.id,
+              planRevisionID: presentation.planRevisionID,
+            },
+            text: renderPresentation(presentation),
+          }
         }),
     }),
     [names.record]: Tool.make({
@@ -209,13 +218,16 @@ export function tools(input: { readonly services: MaestroChainTools.Services; re
       description:
         "Grant execution authority from one direct user approval and an independent cold-review (`lucy`) receipt.",
       input: Schema.Struct({ validationRecordID: Schema.String, approvalMessageID: Schema.String }),
-      output: Schema.String,
+      ...MaestroToolOutput.projection(MaestroToolResult.Authorization),
       execute: (params, context) =>
         input
           .gate(context, AgentV2.defaultID, "Authorization requires Maestro")
           .pipe(
             Effect.andThen(grantAuthorization(services, { ...params, sessionID: context.sessionID })),
-            Effect.map((receipt) => receipt.id),
+            Effect.map((receipt) => ({
+              record: { schema: "maestro-authorization-result-v1" as const, authorizationID: receipt.id },
+              text: receipt.id,
+            })),
           ),
     }),
   }

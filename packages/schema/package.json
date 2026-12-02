@@ -66,6 +66,7 @@
     "./lsp-event": "./src/lsp-event.ts",
     "./maestro-context": "./src/maestro-context.ts",
     "./maestro-event": "./src/maestro-event.ts",
+    "./maestro-tool-result": "./src/maestro-tool-result.ts",
     "./mcp": "./src/mcp.ts",
     "./mcp-event": "./src/mcp-event.ts",
     "./model": "./src/model.ts",

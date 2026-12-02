@@ -195,11 +195,8 @@ function Fixture() {
         <section class="orchestra-agents">
           <AgentsRoster
             agents={agents}
-            scope="fixture"
             availability={() => ({ ok: true })}
-            stats={() => ({})}
             onOpen={(agent) => setState("opened", agent.id)}
-            onChat={() => {}}
           />
         </section>
       </Show>

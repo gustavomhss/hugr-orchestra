@@ -18,6 +18,7 @@ Code that calls something that can fail: I/O, the network, a database, a child p
 3. **Read the retries.** Is there a bound? Is the retried operation safe to repeat, or does it repeat a side effect? Does it retry errors that will never succeed? Do two layers both retry, multiplying the attempts?
 4. **Read the timeouts.** Does each external call have one? Does a timeout leave the operation running behind it? Is a timeout treated as proof the effect did not happen?
 5. **Read partial progress.** A sequence of writes that fails halfway: does it leave visible half-state, and does anything undo or resume it? A changed default, flag or migration step: can it be turned back without data loss?
+6. **Distinguish fallback from concealed failure.** Follow the exact failed operation into its fallback and the caller's next decision. Does an empty list, cached answer, default or success status hide unavailable data, lost writes or reduced capability? Check that recovery preserves the cause and required context without exposing secrets. A broad handler is a candidate only when a reachable unrelated failure is incorrectly absorbed.
 
 ## Classes
 
@@ -30,3 +31,4 @@ Code that calls something that can fail: I/O, the network, a database, a child p
 
 - The trigger is the specific failure: which call fails, how, and at which step. "If anything fails" is not a trigger.
 - A retry or timeout policy that a written rule or the intent fixes is not yours to redesign; report only where the code breaks it.
+- An intentional degraded mode is not a defect merely because it continues. Cite the violated outcome, lost signal or unsafe follow-up; logging volume and preferred exception style alone are not findings.

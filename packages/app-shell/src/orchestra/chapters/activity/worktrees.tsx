@@ -6,7 +6,7 @@ import { useServerSDK } from "@/context/server-sdk"
 import { ActivityAttestationSection } from "./attestation"
 import { WorktreeReading } from "./worktree-reading"
 
-const columns = ["path", "project", "owner", "logical", "unique", "proof", "state", "age", "reading"] as const
+const columns = ["worktree", "logical", "reading"] as const
 
 export function ActivityWorktrees(props: { query: string }) {
   const language = useLanguage()
@@ -127,10 +127,9 @@ export function ActivityWorktrees(props: { query: string }) {
           {language.t("orchestra.monitor.loadFailed")}
         </p>
       </Show>
-      <Show when={Object.values(state().reads).some((status) => status.failed)}>
-        <p class="activity-error" role="alert">
-          {language.t("orchestra.monitor.diskFailed")}
-        </p>
+      <Show when={Object.entries(state().reads).some(([recordID, read]) =>
+        read.failed && !shown().some((row) => row.recordID === recordID))}>
+        <p class="activity-error" role="alert">{language.t("orchestra.monitor.worktreeHiddenReadFailed")}</p>
       </Show>
       <Show
         when={state().snapshot !== undefined}
@@ -154,7 +153,7 @@ export function ActivityWorktrees(props: { query: string }) {
           }
         >
           <div class="activity-table-scroll">
-            <table class="activity-table">
+            <table class="activity-table activity-worktrees-table">
               <thead>
                 <tr>
                   <For each={columns}>
@@ -166,78 +165,88 @@ export function ActivityWorktrees(props: { query: string }) {
                 <For each={shown()}>
                   {(row) => (
                     <tr aria-busy={state().reads[row.recordID]?.busy}>
-                      <td class="activity-path" title={row.directory}>
-                        <code>{row.directory}</code>
-                      </td>
-                      <td title={row.projectID}>{row.projectID}</td>
-                      <td>{row.owner}</td>
-                      <td>
-                        {row.logical
-                          ? language.t("orchestra.monitor.bytes", { count: row.logical.bytes })
-                          : language.t("orchestra.monitor.unread")}
-                        <div class="mx-note">
-                          <Show when={row.logical}>
-                            <code>{state().snapshot?.source}</code>
-                          </Show>
-                        </div>
-                      </td>
-                      <td>{language.t("orchestra.monitor.notCollapsed")}</td>
-                      <td>
-                        <Show when={proof().reports[row.recordID]?.proof} fallback={language.t("orchestra.monitor.unproved")}>
-                          {(report) => (
-                            <>
-                              <p>{language.t(`orchestra.monitor.useProof.${report().state}`)}</p>
-                              <Show when={Number.isFinite(new Date(report().sampledAt).getTime())}>
-                                <p>
-                                  {language.t("orchestra.monitor.useProofObservedAt")}: {" "}
-                                  <time dateTime={new Date(report().sampledAt).toISOString()}>
-                                    {new Date(report().sampledAt).toLocaleString(language.intl())}
-                                  </time>
-                                </p>
+                      <th scope="row" aria-label={row.directory}>
+                        <span class="activity-worktree-name" title={row.directory}>
+                          {row.directory.split(/[\\/]/).at(-1) || row.directory}
+                        </span>
+                        <code class="activity-worktree-path" title={row.directory}>{row.directory}</code>
+                        <details class="activity-worktree-evidence">
+                          <summary>{language.t("orchestra.monitor.worktreeDetails")}</summary>
+                          <dl>
+                            <dt>{language.t("orchestra.monitor.path")}</dt>
+                            <dd><code>{row.directory}</code></dd>
+                            <dt>{language.t("orchestra.monitor.project")}</dt>
+                            <dd><code>{row.projectID}</code></dd>
+                            <Show when={row.owner}>
+                              <dt>{language.t("orchestra.monitor.owner")}</dt>
+                              <dd>{row.owner}</dd>
+                            </Show>
+                            <dt>{language.t("orchestra.monitor.unique")}</dt>
+                            <dd>{language.t("orchestra.monitor.notCollapsed")}</dd>
+                            <dt>{language.t("orchestra.monitor.proof")}</dt>
+                            <dd>
+                              <Show when={proof().reports[row.recordID]?.proof} fallback={language.t("orchestra.monitor.unproved")}>
+                                {(report) => (
+                                  <>
+                                    <p>{language.t(`orchestra.monitor.useProof.${report().state}`)}</p>
+                                    <Show when={Number.isFinite(new Date(report().sampledAt).getTime())}>
+                                      <p>
+                                        {language.t("orchestra.monitor.useProofObservedAt")}: {" "}
+                                        <time dateTime={new Date(report().sampledAt).toISOString()}>
+                                          {new Date(report().sampledAt).toLocaleString(language.intl())}
+                                        </time>
+                                      </p>
+                                    </Show>
+                                    <ul>
+                                      <For each={report().checks}>
+                                        {(check) => (
+                                          <li>
+                                            {language.t(`orchestra.monitor.useMethod.${check.method}`)}: {language.t(`orchestra.monitor.useOutcome.${check.outcome}`)}
+                                          </li>
+                                        )}
+                                      </For>
+                                    </ul>
+                                  </>
+                                )}
                               </Show>
-                              <ul>
-                                <For each={report().checks}>
-                                  {(check) => (
-                                    <li>
-                                      {language.t(`orchestra.monitor.useMethod.${check.method}`)}: {language.t(`orchestra.monitor.useOutcome.${check.outcome}`)}
-                                    </li>
-                                  )}
-                                </For>
-                              </ul>
+                              <button type="button" class="mx-btn" disabled={proof().reports[row.recordID]?.busy} onClick={() => void proof().read(row.recordID)}>
+                                {language.t("orchestra.monitor.readUseProof")}
+                              </button>
+                              <Show when={proof().reports[row.recordID]?.failed}>
+                                <p class="activity-error" role="alert">{language.t("orchestra.monitor.useProofFailed")}</p>
+                              </Show>
+                            </dd>
+                          </dl>
+                        </details>
+                      </th>
+                      <td>
+                        <Show when={row.logical}>
+                          {(logical) => (
+                            <>
+                              <strong>{language.t("orchestra.monitor.bytes", { count: logical().bytes })}</strong>
+                              <span class="activity-worktree-meta">
+                                {language.t("orchestra.monitor.footprintAge", { age: age(row.recordID, "logical") })}
+                              </span>
                             </>
                           )}
                         </Show>
-                        <button type="button" class="mx-btn" disabled={proof().reports[row.recordID]?.busy} onClick={() => void proof().read(row.recordID)}>
-                          {language.t("orchestra.monitor.readUseProof")}
-                        </button>
-                        <Show when={proof().reports[row.recordID]?.failed}>
-                          <p class="activity-error" role="alert">{language.t("orchestra.monitor.useProofFailed")}</p>
+                        <Show when={row.attempt?.state === "partial" && row.attempt}>
+                          {(attempt) => (
+                            <>
+                              <Show when={!row.logical}>
+                                <span>{language.t("orchestra.monitor.diskNoComplete")}</span>
+                              </Show>
+                              <span class="activity-worktree-meta">
+                                {language.t("orchestra.monitor.walkPartialObserved", {
+                                  bytes: attempt().observedBytes,
+                                  entries: attempt().entries,
+                                })}
+                              </span>
+                            </>
+                          )}
                         </Show>
-                      </td>
-                      <td>
-                        {row.attempt
-                          ? language.t(
-                              row.attempt.state === "complete"
-                                ? "orchestra.monitor.walkComplete"
-                                : "orchestra.monitor.walkPartial",
-                            )
-                          : language.t("orchestra.monitor.unread")}
-                      </td>
-                      <td>{age(row.recordID, "logical")}</td>
-                      <td>
-                        <button
-                          type="button"
-                          class="mx-btn"
-                          disabled={state().reads[row.recordID]?.busy}
-                          aria-label={language.t("orchestra.monitor.worktreeRead", { path: row.directory })}
-                          onClick={() => void controller().read(row.recordID)}
-                        >
-                          {language.t("orchestra.monitor.measureDisk")}
-                        </button>
-                        <Show when={state().reads[row.recordID]?.failed}>
-                          <p class="activity-error" role="alert">
-                            {language.t("orchestra.monitor.diskFailed")}
-                          </p>
+                        <Show when={!row.attempt && !row.logical}>
+                          <span class="activity-worktree-meta">{language.t("orchestra.monitor.diskNotMeasured")}</span>
                         </Show>
                         <Show when={row.attempt}>
                           {(attempt) => (
@@ -271,6 +280,22 @@ export function ActivityWorktrees(props: { query: string }) {
                               </Show>
                             </details>
                           )}
+                        </Show>
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          class="mx-btn primary"
+                          disabled={state().reads[row.recordID]?.busy}
+                          aria-label={language.t("orchestra.monitor.worktreeRead", { path: row.directory })}
+                          onClick={() => void controller().read(row.recordID)}
+                        >
+                          {language.t("orchestra.monitor.measureDisk")}
+                        </button>
+                        <Show when={state().reads[row.recordID]?.failed}>
+                          <p class="activity-error" role="alert">
+                            {language.t("orchestra.monitor.diskFailed")}
+                          </p>
                         </Show>
                       </td>
                     </tr>

@@ -7,6 +7,7 @@ import { EventV2 } from "@orchestra/core/event"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
 import { Tool } from "@orchestra/core/tool/tool"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
+import { MaestroToolResult } from "@orchestra/schema/maestro-tool-result"
 import type { ProjectID } from "@orchestra/schema/project-id"
 import { UpstreamAttribution } from "@orchestra/schema/upstream-attribution"
 import { MaestroAtlasSourceV2 } from "../atlas-source"
@@ -17,6 +18,7 @@ import type { WorkflowRelayV2 } from "../workflow/relay"
 import { MaestroAdmissionTools } from "./admission"
 import { MaestroChainTools } from "./chain"
 import { MaestroToolGate } from "./gate"
+import { MaestroToolOutput } from "./output"
 
 export const names = {
   catalog: "maestro_catalog_context",
@@ -86,39 +88,47 @@ export function tools(input: {
       description:
         "Read verified project-bound Atlas territory names and static Own availability. Maestro only. No scope inference or runtime retrieval. Tier is criticality: T0 (must be right) and T1 (load-bearing) are ratified and binding; T2 is the unratified default and only advisory.",
       input: Schema.Struct({}),
-      output: Schema.String,
+      ...MaestroToolOutput.projection(MaestroToolResult.Catalog),
       execute: (_params, context) =>
         Effect.gen(function* () {
           yield* input.gate(context, AgentV2.defaultID, "Atlas context catalog requires Maestro")
           const session = yield* MaestroChainTools.placement(services, context.sessionID)
           const source = yield* MaestroChainTools.fromAtlas(MaestroAtlasSourceV2.read(services.atlas, session))
-          return JSON.stringify({
-            projectID: source.context.projectId,
-            catalogVersion: source.context.catalogVersion,
-            snapshot: source.context.snapshot,
-            territories: source.context.territories.map((territory) => ({
-              name: territory.name,
-              owner: territory.owner,
-              tier: territory.tier,
-            })),
-            units: source.context.units.map((unit) => ({
-              unit: unit.unit,
-              skillName: unit.skillName,
-              tokenEstimate: unit.tokenEstimate,
-              drillUnits: unit.receipt.drillUnits,
-              manifest: unit.pointers,
-              pullReachable: unit.pullReachable,
-              advisoryDropped: unit.advisoryDropped,
-              truncated: unit.truncated,
-            })),
-          })
+          return {
+            record: {
+              schema: "maestro-catalog-result-v1" as const,
+              catalogVersion: source.context.catalogVersion,
+              snapshot: source.context.snapshot,
+              projectID: source.context.projectId,
+            },
+            text: JSON.stringify({
+              projectID: source.context.projectId,
+              catalogVersion: source.context.catalogVersion,
+              snapshot: source.context.snapshot,
+              territories: source.context.territories.map((territory) => ({
+                name: territory.name,
+                owner: territory.owner,
+                tier: territory.tier,
+              })),
+              units: source.context.units.map((unit) => ({
+                unit: unit.unit,
+                skillName: unit.skillName,
+                tokenEstimate: unit.tokenEstimate,
+                drillUnits: unit.receipt.drillUnits,
+                manifest: unit.pointers,
+                pullReachable: unit.pullReachable,
+                advisoryDropped: unit.advisoryDropped,
+                truncated: unit.truncated,
+              })),
+            }),
+          }
         }),
     }),
     [names.plan]: Tool.make({
       description:
         "Persist one immutable grounded PlanRevision using exact catalog territory names in scope and verified Own unit IDs in units. Maestro only. With upstream, call it in the Session that dispatched the archie Task: that calling Session is recorded as the dispatch parent.",
       input: PlanInput,
-      output: Schema.String,
+      ...MaestroToolOutput.projection(MaestroToolResult.Plan),
       execute: (params, context) =>
         Effect.gen(function* () {
           yield* input.gate(context, AgentV2.defaultID, "Plan revision requires Maestro")
@@ -225,24 +235,47 @@ export function tools(input: {
                   id: EventV2.ID.make(next.id),
                 })).data
           const bindings = { planRevisionID: record.id, revisionHash: record.revisionHash }
-          return `${record.status}: ${record.id}\n\nBindings: ${JSON.stringify(bindings)}`
+          return {
+            record: {
+              schema: "maestro-plan-result-v1" as const,
+              ...bindings,
+              plan: {
+                goal: record.goal.value,
+                acceptance: record.acceptance.map((field) => field.value),
+                scope: record.scope.map((field) => field.value),
+                constraints: record.constraints.map((field) => field.value),
+                assumptions: record.assumptions.map((field) => field.value),
+                risks: record.risks.map((field) => field.value),
+              },
+            },
+            text: `${record.status}: ${record.id}\n\nBindings: ${JSON.stringify(bindings)}`,
+          }
         }),
     }),
     [names.context]: Tool.make({
       description:
         "Load exact verified static Own skills and record GROUNDED context bound to one current PlanRevision and clean Git worktree. Maestro only.",
       input: Schema.Struct({ planRevisionID: Schema.String }),
-      output: Schema.String,
+      ...MaestroToolOutput.projection(MaestroToolResult.Context),
       execute: (params, context) =>
         Effect.gen(function* () {
           yield* input.gate(context, AgentV2.defaultID, "Context recording requires Maestro")
           const record = yield* recordContext(services, params.planRevisionID, context.sessionID)
           const bindings = { contextRecordID: record.id, contextHash: record.contextHash, mode: record.mode }
-          return [
-            `${record.mode}: ${record.id}`,
-            `Bindings: ${JSON.stringify(bindings)}`,
-            ...record.skills.map((skill) => `<skill_content name="${skill.name}">\n${skill.content}\n</skill_content>`),
-          ].join("\n\n")
+          return {
+            record: {
+              schema: "maestro-context-result-v1" as const,
+              ...bindings,
+              skillCount: record.skills.length,
+            },
+            text: [
+              `${record.mode}: ${record.id}`,
+              `Bindings: ${JSON.stringify(bindings)}`,
+              ...record.skills.map(
+                (skill) => `<skill_content name="${skill.name}">\n${skill.content}\n</skill_content>`,
+              ),
+            ].join("\n\n"),
+          }
         }),
     }),
   }

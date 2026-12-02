@@ -1,11 +1,42 @@
-/* Monitor additions to the shared kit. One type size, one grid, kit tokens only. */
+[data-mx-page="activity"] .mx-inner {
+  inline-size: min(1120px, calc(100% - clamp(24px, 6vw, 72px)));
+  padding: 24px 0 36px;
+}
+
+[data-mx-page="activity"] .mx-heading {
+  margin-block-end: 12px;
+}
+
+[data-mx-page="activity"] .activity-navigation {
+  position: sticky;
+  z-index: 2;
+  inset-block-start: 0;
+  margin-block-end: 16px;
+  padding: 8px 12px 10px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+}
+
+[data-mx-page="activity"] .activity-navigation .mx-toolbar {
+  margin: 0;
+}
+
+[data-mx-page="activity"] #activity-panel {
+  scroll-margin-block-start: 120px;
+}
+
+[data-mx-page="activity"] #activity-panel:focus-visible {
+  outline: 1px solid var(--mx-blue);
+  outline-offset: 3px;
+}
 
 [data-mx-page="activity"] .activity-tabs {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 4px;
-  margin-block-end: 14px;
+  margin-block-end: 8px;
   padding-block-end: 8px;
   border-block-end: 1px solid var(--mx-line);
 }
@@ -45,7 +76,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-block-end: 12px;
 }
 
@@ -53,7 +85,13 @@
   margin: 0;
 }
 
-[data-mx-page="activity"] .activity-technical {
+[data-mx-page="activity"] .activity-view-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+[data-mx-page="activity"] :is(.activity-technical, .activity-history) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -90,6 +128,37 @@
   padding: 12px 15px;
   white-space: nowrap;
   text-align: start;
+}
+
+[data-mx-page="activity"] .activity-tree-table th,
+[data-mx-page="activity"] .activity-tree-table td {
+  padding: 8px 12px;
+  vertical-align: top;
+}
+
+[data-mx-page="activity"] .activity-tree-table td:nth-child(3) {
+  max-inline-size: 25ch;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+[data-mx-page="activity"] .activity-process {
+  max-inline-size: 28ch;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+[data-mx-page="activity"] .activity-process small {
+  margin-inline-start: 8px;
+  font-size: inherit;
+  font-weight: normal;
+  color: var(--mx-dim);
+  white-space: nowrap;
+}
+
+[data-mx-page="activity"] .activity-tree-table details :is(.mx-note, .activity-error) {
+  margin-block: 8px 0;
 }
 
 [data-mx-page="activity"] .activity-table th {
@@ -145,9 +214,66 @@
   overflow-wrap: anywhere;
 }
 
+[data-mx-page="activity"] .activity-worktrees-table {
+  table-layout: fixed;
+}
+
+[data-mx-page="activity"] .activity-worktrees-table :is(th, td) {
+  padding: 10px 12px;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+[data-mx-page="activity"] .activity-worktrees-table tbody th {
+  border-block-start: 1px solid var(--mx-line);
+  color: var(--mx-strong);
+}
+
+[data-mx-page="activity"] .activity-worktrees-table th:nth-child(2) {
+  inline-size: 28%;
+}
+
+[data-mx-page="activity"] .activity-worktrees-table th:nth-child(3) {
+  inline-size: clamp(104px, 24%, 168px);
+}
+
+[data-mx-page="activity"] .activity-worktree-name,
+[data-mx-page="activity"] .activity-worktree-path,
+[data-mx-page="activity"] .activity-worktree-meta {
+  display: block;
+}
+
+[data-mx-page="activity"] .activity-worktree-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-mx-page="activity"] :is(.activity-worktree-path, .activity-worktree-meta, .activity-worktree-evidence) {
+  color: var(--mx-dim);
+  font-weight: 400;
+}
+
+[data-mx-page="activity"] .activity-worktree-evidence {
+  margin-block-start: 6px;
+}
+
+[data-mx-page="activity"] .activity-worktree-evidence dt {
+  margin-block-start: 8px;
+}
+
+[data-mx-page="activity"] .activity-worktree-evidence dd {
+  margin-inline-start: 0;
+}
+
+[data-mx-page="activity"] .activity-worktrees-table .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+
 [data-mx-page="activity"] .activity-worktree-attempt {
   margin-block-start: 8px;
-  min-inline-size: 24ch;
   max-inline-size: 48ch;
   white-space: normal;
 }
@@ -199,5 +325,13 @@
   white-space: normal;
   min-inline-size: 16ch;
   max-inline-size: 40ch;
+  overflow-wrap: anywhere;
+}
+
+[data-mx-page="activity"] .activity-section-heading > .activity-coverage {
+  margin: 0;
+}
+
+[data-mx-page="activity"] .activity-disk-details {
   overflow-wrap: anywhere;
 }

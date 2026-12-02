@@ -18,6 +18,7 @@ export function normalizeAgentList(input: AgentListData | Agent[]): Agent[] {
   return (input as AgentListData).map((agent) => ({
     id: agent.id,
     name: agent.name ?? agent.id,
+    native: agent.native,
     description: agent.description,
     mode: agent.mode,
     hidden: agent.hidden,
@@ -39,6 +40,7 @@ export function normalizeAgentList(input: AgentListData | Agent[]): Agent[] {
       : {}),
     steps: agent.steps,
     skills: agent.skills,
+    toolkit: agent.toolkit,
   }))
 }
 
@@ -123,15 +125,20 @@ export function normalizeProviderList(
 
 type ExecutionModel = ModelsExecutionOutput["data"]["models"][number]["model"]
 
-export function normalizeCatalogModel(model: ModelListData[number] | ExecutionModel, providerID: string): Model & { costAvailable: boolean } {
+export function normalizeCatalogModel(
+  model: ModelListData[number] | ExecutionModel,
+  providerID: string,
+): Model & { costAvailable: boolean } {
   const cost = model.cost.find((item) => item.tier === undefined) ?? model.cost[0]
   return {
     id: model.id,
     providerID: model.providerID,
     api: {
-      id: "modelID" in model ? model.modelID : model.api?.id ?? model.id,
+      id: "modelID" in model ? model.modelID : (model.api?.id ?? model.id),
       url: "",
-      npm: ("modelID" in model ? model.package : model.api?.type === "aisdk" ? model.api.package : undefined) ?? providerID,
+      npm:
+        ("modelID" in model ? model.package : model.api?.type === "aisdk" ? model.api.package : undefined) ??
+        providerID,
     },
     name: model.name,
     family: model.family,
@@ -169,11 +176,12 @@ export function normalizeCatalogModel(model: ModelListData[number] | ExecutionMo
     limit: model.limit,
     status: model.status,
     options: catalogOptions(model),
-    headers: "headers" in model ? model.headers ?? {} : {},
+    headers: "headers" in model ? (model.headers ?? {}) : {},
     release_date: new Date(model.time.released).toISOString().slice(0, 10),
-    variants: "modelID" in model
-      ? Object.fromEntries(model.variants.map((variant) => [variant.id, variant.settings ?? {}]))
-      : Object.fromEntries(model.variants.map((variant) => [variant.id, {}])),
+    variants:
+      "modelID" in model
+        ? Object.fromEntries(model.variants.map((variant) => [variant.id, variant.settings ?? {}]))
+        : Object.fromEntries(model.variants.map((variant) => [variant.id, {}])),
   }
 }
 

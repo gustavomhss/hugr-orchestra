@@ -1,0 +1,129 @@
+[data-component="dialog-v2"] [data-slot="dialog-container"].maestro-entry-container {
+  inline-size: min(560px, calc(100dvw - 32px));
+  block-size: auto;
+  max-block-size: calc(100dvh - 32px);
+  border: 1px solid var(--orchestra-shell-border);
+  border-radius: var(--orchestra-radius-xl);
+  background: var(--orchestra-shell-background);
+}
+[data-component="dialog-v2"] .maestro-entry[data-slot="dialog-content"] {
+  min-block-size: 0;
+  overflow: hidden;
+  background: var(--orchestra-shell-background);
+  color: var(--orchestra-text);
+  font-family: var(--orchestra-font-family-sans);
+}
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].maestro-entry-container
+  .maestro-entry[data-slot="dialog-content"]
+  [data-slot="dialog-header"] {
+  align-items: center;
+  gap: 14px;
+  padding: 22px 26px;
+  border-block-end: 1px solid var(--orchestra-shell-border);
+}
+.maestro-entry-portrait {
+  inline-size: 46px;
+  block-size: 46px;
+  object-fit: contain;
+  flex: none;
+}
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].maestro-entry-container
+  .maestro-entry[data-slot="dialog-content"]
+  [data-slot="dialog-title"] {
+  color: var(--orchestra-text);
+  font-size: var(--orchestra-font-size-2xl);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].maestro-entry-container
+  .maestro-entry[data-slot="dialog-content"]
+  [data-slot="dialog-description"] {
+  color: var(--orchestra-muted);
+  font-size: var(--orchestra-font-size-sm);
+  margin: 0;
+}
+[data-component="dialog-v2"]
+  [data-slot="dialog-container"].maestro-entry-container
+  .maestro-entry-body[data-slot="dialog-body"] {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  inline-size: 100%;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 26px;
+}
+.maestro-entry-intro h2 {
+  margin: 0;
+  color: var(--orchestra-text);
+  font-size: var(--orchestra-font-size-xl);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+.maestro-entry-intro p {
+  margin: 8px 0 0;
+  max-inline-size: 48ch;
+  color: var(--orchestra-body);
+  font-size: var(--orchestra-font-size-md);
+  line-height: 1.7;
+}
+.maestro-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.maestro-entry-actions [data-component="button-v2"] {
+  min-block-size: 40px;
+  gap: 8px;
+  border-radius: var(--orchestra-radius-md);
+  font-size: var(--orchestra-font-size-md);
+}
+.maestro-entry-actions [data-component="button-v2"]:focus-visible,
+.maestro-entry-footer [data-component="button-v2"]:focus-visible {
+  outline: 2px solid var(--orchestra-accent);
+  outline-offset: 3px;
+}
+.maestro-entry-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-block-start: 18px;
+  border-block-start: 1px solid var(--orchestra-shell-border);
+  color: var(--orchestra-muted);
+  font-size: var(--orchestra-font-size-sm);
+}
+.maestro-entry-footer [data-component="button-v2"] {
+  color: var(--orchestra-accent);
+  gap: 6px;
+}
+@media (max-width: 600px), (max-height: 560px) {
+  [data-component="dialog-v2"]
+    [data-slot="dialog-container"].maestro-entry-container
+    .maestro-entry[data-slot="dialog-content"]
+    [data-slot="dialog-header"] {
+    padding: 16px 20px;
+  }
+  [data-component="dialog-v2"]
+    [data-slot="dialog-container"].maestro-entry-container
+    .maestro-entry-body[data-slot="dialog-body"] {
+    gap: 18px;
+    padding: 20px;
+  }
+}
+@media (max-width: 300px) {
+  .maestro-entry-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .maestro-entry-actions [data-component="button-v2"] {
+    white-space: normal;
+    block-size: auto;
+  }
+}

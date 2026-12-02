@@ -335,6 +335,7 @@
             "src/pty/",
             "src/pty.ts",
             "src/tcp-proxy.ts",
+            "src/tcp-proxy-startup.ts",
             "src/process-provenance.ts",
             "src/omni.ts",
             "src/omni-*",

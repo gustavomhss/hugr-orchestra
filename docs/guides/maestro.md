@@ -8,13 +8,13 @@ research itself: those go to the planning and research teammates.
 
 Each teammate has a role. You can rename any of them with the setting `agent.<id>.name`; Maestro's name is fixed.
 
-| Teammate id | Does |
-|---|---|
-| `backend` | Builds backend changes |
-| `archie` | Product, architecture, specs, plans and briefs |
-| `jimmy` | Discovery and research, at the depth Maestro asks for |
-| `lucy` | Cold review of finished work before it ships; records governed reviews |
-| `live` | Live meeting copilot you talk to directly |
+| Teammate id | Does                                                                   |
+| ----------- | ---------------------------------------------------------------------- |
+| `backend`   | Builds backend changes                                                 |
+| `archie`    | Product, architecture, specs, plans and briefs                         |
+| `jimmy`     | Discovery and research, at the depth Maestro asks for                  |
+| `lucy`      | Cold review of finished work before it ships; records governed reviews |
+| `live`      | Live meeting copilot you talk to directly                              |
 
 The other seats (frontend, security, docs, process audit) are not available yet.
 
@@ -60,6 +60,30 @@ Orchestra also keeps Maestro conducting rather than doing the work itself, in Cl
   teammate that owns the area. This needs snapshots on (the default) in a git project.
 - Maestro never merges a pull request itself; it queues the card and Orchestra merges it.
 
+## Reading Maestro's work
+
+Open **Maestro** in the sidebar while a conversation is open to inspect its recorded governance. The panel has four
+views:
+
+- **Overview** shows the conversation, the latest recorded approval result, and shortcuts to the other views.
+- **Plan & context** brings admission, plan revisions, and Atlas / Own records together.
+- **Reviews** shows validation and review receipts, including structured findings when the server returned them.
+- **Approval history** follows the presentations, decisions, and authorizations recorded in the loaded messages.
+
+Expand **Record details** to inspect identifiers, references, source messages, and retained server output. **Show in
+chat** returns to the originating turn; a held record offers **Inspect the reason**. Session identifiers and paths
+are available under **Session details**, instead of occupying the main reading area.
+
+These are historical records. The panel does not establish that an old approval or context is still current, and it
+does not approve or change work. Approvals still come from your own reply to a presentation in Chat. If older
+messages are available, **Load earlier messages** brings their records into the panel. A failed load keeps the
+existing records and offers another attempt.
+
+Outside a conversation, the Maestro entry explains what you can inspect and offers **Open Chat** and **Explore your
+agents**. Opening the panel sends no instruction to a model.
+
+See [Maestro governance](maestro-governance.md) for keyboard navigation and how to read the recorded evidence.
+
 ## The board
 
 Maestro is the only agent that writes the Projects board. Cards move in two ways:
@@ -95,6 +119,12 @@ that workflow.
 Reviews of plans and returned work go to the code review seat, `lucy`. See [Code review](review.md) for its card,
 verdicts and tiers.
 
+You can ask Maestro to draft a reusable workflow or an event hook. The planning seat, `archie`, saves an unpublished
+proposal in the current project and returns its ID. Review a workflow in Workflows or a hook in Hooks; you publish
+and install through the existing controls. Hook drafts can express a narrow trigger, conditions and actions such as
+a reminder or approval request. Drafting does not run a check or activate a rule. See [Hooks](hooks.md) for examples
+and the draft, publish and install lifecycle.
+
 You can also ask Maestro for an independent audit, diligence or artifact report over committed files. The report
 identifies its captured source and original time limit, lists supported findings and unexamined work, and carries
 no approval verdict. In the campaign build, Maestro can read a newly completed report's retained evidence from the
@@ -102,6 +132,19 @@ same parent Session with `maestro_read_review_evidence`. Exact retries verify th
 report. Missing or corrupt evidence is reported without rerunning the review; older reports explicitly distinguish
 unavailable evidence. The [engagement guide](review.md#independent-engagement-reports) explains scope, limits and
 the remaining unsupported work. This does not update an already installed app.
+
+## Evidence and skill measurements
+
+For a migration, ask Maestro to load its modernization playbook. It can assess a pinned evidence packet, connecting
+source rules to assertions, test results and output comparisons while keeping execution provenance explicit. A
+consistent packet does not by itself prove behavioral equivalence. See [Modernization](modernization.md).
+
+For a skill change, Maestro can compare fresh native child Sessions with deterministic response assertions, positive
+and negative trigger cases, and recorded cost/token/duration measurements. Training and holdout cases stay separate;
+missing or inconsistent evidence remains visible. See [Skill evaluation](skill-evaluation.md).
+
+Session diagnostics report bounded operational accounting without echoing transcript content. The existing OTLP
+exporter can optionally send traces to a compatible endpoint; see [Observability](observability.md).
 
 ## Asking Maestro about Orchestra
 

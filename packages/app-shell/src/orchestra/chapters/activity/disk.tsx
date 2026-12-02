@@ -5,7 +5,7 @@ import { useLanguage } from "@/context/language"
 import { type ServerSDK, useServerSDK } from "@/context/server-sdk"
 import { sampleAnchor } from "./reading"
 
-const columns = ["path", "owner", "logical", "unique", "proof", "state", "age"] as const
+const columns = ["path", "logical", "state", "age"] as const
 
 export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query: string; measureFor?: ServerSDK }) {
   const language = useLanguage()
@@ -88,7 +88,11 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
   return (
     <div aria-busy={state.busy}>
       <div class="activity-section-heading">
-        <p class="mx-note">{language.t("orchestra.monitor.diskSource")}</p>
+        <details class="activity-coverage">
+          <summary>{language.t("orchestra.monitor.diskCoverage")}</summary>
+          <p>{language.t("orchestra.monitor.diskSource")}</p>
+          <p>{language.t("orchestra.monitor.diskLimit")}</p>
+        </details>
         <button type="button" class="mx-btn" disabled={state.busy} onClick={() => void read()?.()}>
           {language.t("orchestra.monitor.measureDisk")}
         </button>
@@ -98,7 +102,6 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
           {language.t("orchestra.monitor.diskFailed")}
         </p>
       </Show>
-      <p class="mx-note">{language.t("orchestra.monitor.diskLimit")}</p>
       <Show when={root()} fallback={
         <Show when={!state.failed}>
           <p role="status">{language.t(state.snapshot ? "orchestra.monitor.diskRootMissing" : "orchestra.monitor.diskLoading")}</p>
@@ -106,9 +109,6 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
       }>
         {(row) => (
           <>
-            <p class="mx-note" role="status">
-              {language.t("orchestra.monitor.diskCount", { count: 1 })}
-            </p>
             <Show
               when={matches()}
               fallback={
@@ -131,16 +131,13 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
                       <td class="activity-path">
                         <code>{row().path}</code>
                       </td>
-                      <td></td>
                       <td>
                         {row().logical
                           ? language.t("orchestra.monitor.bytes", { count: row().logical!.bytes })
-                          : language.t("orchestra.monitor.unread")}
+                          : row().attempt ? language.t("orchestra.monitor.diskNoComplete") : "—"}
                       </td>
-                      <td>{language.t("orchestra.monitor.notCollapsed")}</td>
-                      <td>{language.t("orchestra.monitor.unproved")}</td>
                       <td>
-                        <Show when={row().attempt} keyed fallback={language.t("orchestra.monitor.unread")}>
+                        <Show when={row().attempt} keyed fallback={language.t("orchestra.monitor.diskNotMeasured")}>
                           {(attempt) => attempt.state === "complete"
                             ? language.t("orchestra.monitor.walkComplete")
                             : language.t("orchestra.monitor.walkPartialObserved", {
@@ -149,15 +146,15 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
                             })}
                         </Show>
                       </td>
-                      <td>{age(state.logicalAnchor)}</td>
+                      <td>{row().logical ? age(state.logicalAnchor) : "—"}</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <Show when={row().attempt}>
                 {(attempt) => (
-                  <div class="mx-note">
-                    <p>
+                  <details class="activity-coverage activity-disk-details">
+                    <summary>
                       {attempt().state === "complete"
                         ? language.t("orchestra.monitor.walkDetails", {
                           bytes: attempt().observedBytes,
@@ -169,7 +166,7 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
                           age: age(state.attemptAnchor),
                           issues: attempt().issueCount,
                         })}
-                    </p>
+                    </summary>
                     <Show when={attempt().issueCount > 0}>
                       <p>{language.t("orchestra.monitor.gapsLimit")}</p>
                       <ul>
@@ -182,7 +179,7 @@ export function ActivityDisk(props: { rootID: ActivityMonitor.DiskRootID; query:
                         </For>
                       </ul>
                     </Show>
-                  </div>
+                  </details>
                 )}
               </Show>
             </Show>
