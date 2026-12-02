@@ -15,6 +15,7 @@ import { SessionID } from "@orchestra/schema/session-id"
 import { Effect, Stream } from "effect"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
 import { Api } from "../api"
+import { makeAtlasSnapshotResponse } from "../atlas-snapshot-response"
 import { response } from "../location"
 
 // The Atlas screen over the requested Location's store, through the same surface the legacy instance routes open
@@ -42,6 +43,10 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
           )
         }).pipe(Effect.mapError(unavailable)),
       )
+    const snapshot = makeAtlasSnapshotResponse(() => at((atlas) => atlas.snapshot()), (location) => ({
+      root: Atlas.storeRoot(location.project.directory, location.directory),
+      accessContextId: `project:${location.project.id}:local-project-read`,
+    }))
     const workspaceAt = <A>(call: (workspace: ReturnType<typeof AtlasWorkspace.open>) => Effect.Effect<A, AtlasWorkspace.Unavailable>) =>
       response(Effect.gen(function* () {
         const location = yield* Location.Service
@@ -118,7 +123,7 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
       .handle("atlas.workspaceRead", (ctx) => workspaceAt((workspace) => workspace.read(ctx.params.id)))
       .handle("atlas.workspaceSave", (ctx) => workspaceAt((workspace) => workspace.save(ctx.payload)))
       .handle("atlas.workspaceLabel", (ctx) => workspaceAt((workspace) => workspace.label(ctx.params.id, ctx.payload)))
-      .handle("atlas.snapshot", () => at((atlas) => atlas.snapshot()))
+      .handle("atlas.snapshot", snapshot)
       .handle("atlas.genesisKnowledge", () =>
         response(
           Effect.gen(function* () {

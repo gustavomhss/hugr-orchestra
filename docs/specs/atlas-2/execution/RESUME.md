@@ -1,50 +1,80 @@
 # Atlas 2.0 — retomada da sessão pudim2
 
-## Checkpoint atual — R27: retomada de Summarize Diagnostic Findings
+## Checkpoint atual — R28: cache da resposta HTTP em qualificação
 
-R26 terminou em **FAILURE / NOT_CERTIFIED**, não está mais em execução.
-O [run 46814607912](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46814607912)
-concluiu a indexação de 8.739 documentos, o snapshot e o handshake READY.
-A primeira abertura excedeu a assertion de prontidão de 10 s: houve uma tentativa,
-**0/306 observações**, nenhum p95 e dois repeats não executados. O cleanup passou.
-O trace e o PNG original mostram o manifesto esperado e o mapa correto após
-o timeout. Snapshot, revisão, chunk da tela e VCS receberam HTTP 200; o snapshot
-transferiu 21.181.669 bytes em 7.363,805 ms. Isso demonstra renderização tardia;
-não atribui os segundos a uma função nativa específica.
-[Revisão terminal R26](evidence/r26-terminal-independent-review.json) ·
-[Originais e hashes preservados](evidence/r27-preserved-evidence-index.json).
+A sessão **Summarize Diagnostic Findings** foi retomada e o R27 normal terminou
+com **306/306 observações**, três repeats completos, nenhuma falha, descarte ou
+retry. O [run 46852824691](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46852824691)
+passou como execução, mas permanece **NOT_CERTIFIED** nos três orçamentos:
 
-Este candidato aplica NATIVE-1: a segunda observação Git conserva a leitura
-fresca do HEAD e dos bytes do índice, mas deixa de reconstruir paths, árvore e
-comparação com HEAD que não têm consumidor nessa passagem. Três regressões
-com Git real cobrem mudanças de índice, HEAD e indisponibilidade durante a leitura.
-O teste Bun de transporte passa para `performance/unit`, mantendo seleção e
-inclusão no programa de tipos. Essa mudança de descoberta é independente da
-falha observada em R26.
+| Operação | Meta | p95 de recebimento do bitmap |
+|---|---:|---:|
+| Primeiro mapa indexado | 2.000 ms | 4.798,1 ms |
+| Navegação de scope em cache | 500 ms | 504,5 ms |
+| Seleção local | 100 ms | 539,0 ms |
 
-O [produtor R27](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850981878),
-[transporte](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850988930)
-e [tipos E2E](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46850997032)
-passaram. Esta promoção incorpora somente o `surface.js` produzido no Actions:
-374 fontes, dois locks e 24 saídas conferidos; geração dupla idêntica e 14
-declarações públicas intactas. A revisão independente reconstruiu o arquivo
-anterior byte a byte ao remover apenas o witness novo e restaurar a chamada
-anterior. [Proveniência original](evidence/r27-generated-provenance.json).
-Os cinco gates de fonte e instalação passaram. A qualidade nativa concluiu
-**4.597 PASS, 17 SKIP, 3 TODO, zero falhas**, com tipos e 13 guards; o consumidor
-instalado concluiu **6 PASS / 203 assertions**, incluindo reprodução pelo gerador
-oficial. Todos os cleanups dos cinco runs passaram.
-[Recibo dos gates e vínculos imutáveis](evidence/r27-source-qualification.json).
-O [benchmark R27](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46852824691)
-está em execução sobre o instalado `8fce133ce7ffd9c2bf1fd5e28cc977d02c8e8436`,
-snapshot `553eb4cab1756b7a0d5fdb186f676a71465f22bc`.
-O benchmark mantém corpus integral, 306 observações, relógios, metas, viewport,
-retries e prazos. Nenhum ganho de desempenho foi antecipado.
+São 102 observações por operação; p95 por nearest-rank, posição 97.
+Os 306 PNGs estão presentes, com 22 grupos de bytes distintos revisados.
+A revisão confirmou o mapa e a seleção esperados; todos os cleanups passaram.
+O delta pós-DOM até recebimento da captura foi de pelo menos 146,3 ms nas
+seleções observadas. Esse resultado limita esta medição instrumentada; não é
+um limite teórico de paint.
+[Revisão terminal independente](evidence/r27-terminal-independent-review.json) ·
+[Originais completos, compactação sem perdas e hashes](evidence/r27-terminal-evidence-index.json).
+
+O [diagnóstico de CPU 46854466868](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46854466868)
+também concluiu e manteve uma finalidade separada do benchmark. Das 6.039
+pilhas quentes, 3.980 são atribuídas exclusivamente ao encoding canônico de
+sucesso HTTP; 3.783 dessas passam pela validação/transformação SchemaAST.
+A superfície nativa responde por 1.998 pilhas. Os tempos do profiler incluem
+seu próprio custo e não são usados como tempos HTTP ou amostras de performance.
+[Contagens e atribuição](evidence/r27-profile-function-findings.json) ·
+[Verificação dos perfis originais](evidence/r27-profile-verification.json).
+
+R28 implementa uma entrada privada por instância de AtlasHandler. Toda chamada
+continua lendo o snapshot nativo antes de considerar reutilização. A admissão
+exige contexto, identidades e igualdade estrutural completa; o encoder canônico
+valida a mesma captura independente que será retida. Erros e entradas
+inelegíveis invalidam o cache e seguem pelo builder HTTP existente.
+O texto tem limite de 64 MiB, com limites adicionais de peso lógico, membros e
+profundidade para o input. Não há novo contrato público, alteração do nativo
+ou novo gerado. [Plano, limites e requests](evidence/r28-response-cache-plan.json).
+
+Os dez casos HTTP e os tipos completos de Schema/Core/Client/Server/app/session-ui/ui
+estão preparados para Actions. O benchmark normal de 306 observações será
+executado somente após esses gates e os guardrails. **Nenhum ganho de R28 foi
+antecipado.** As variantes de captura seguem em branch diagnóstica separada,
+com o caminho normal preservado.
 
 C05 permanece **NOT_VERIFIABLE**: os 190 documentos Genesis e as 596 entradas
 do Atlas legado têm origens distintas e não comprovam a projeção do Orchestra.
 UX-FIND permanece **0/5 humanos**. Campanha **IN_PROGRESS / NOT_GRANTED**;
 sem merge/deploy ou reinício do app do dono.
+
+## Checkpoint anterior — R27: witness nativo qualificado
+
+A fonte nativa `5cf698c077f8d3209052c8a1d76b39c5af2c80e1` conserva a leitura
+fresca final de HEAD e bytes do índice sem reconstruir paths, árvore e diff
+sem consumidor. Três regressões com Git real cobrem índice, HEAD e falha Git.
+O produtor conferiu 374 fontes, dois locks e 24 saídas, geração dupla idêntica
+e 14 declarações públicas intactas. O instalado
+`8fce133ce7ffd9c2bf1fd5e28cc977d02c8e8436` incorpora somente o surface.js
+produzido no Actions. [Proveniência](evidence/r27-generated-provenance.json).
+
+Os cinco gates de fonte e instalação passaram: qualidade nativa com
+4.597 PASS, 17 SKIP, 3 TODO e zero falhas; tipos e 13 guards; transporte;
+tipos E2E; produtor; e consumidor instalado com 6 PASS / 203 assertions.
+Todos os cleanups passaram.
+[Vínculos imutáveis e logs](evidence/r27-source-qualification.json).
+O benchmark normal usou snapshot `553eb4cab1756b7a0d5fdb186f676a71465f22bc`,
+filho direto do instalado, com somente .ci-run.json de diferença.
+Seu resultado terminal está consolidado no checkpoint atual.
+
+R26 terminou em FAILURE / NOT_CERTIFIED, com uma tentativa, 0/306 observações
+e nenhum p95. O mapa correto apareceu 285,776 ms depois da assertion de 10 s.
+Os quatro recursos envolvidos receberam HTTP 200; o cleanup passou.
+[Revisão terminal R26](evidence/r26-terminal-independent-review.json) ·
+[ZIP original preservado](evidence/r27-preserved-evidence-index.json).
 
 ## Checkpoint anterior — R26: captura completa do Git na preparação
 

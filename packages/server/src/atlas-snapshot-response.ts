@@ -1,0 +1,171 @@
+import { Buffer } from "node:buffer"
+import { isDeepStrictEqual, types } from "node:util"
+import { AtlasGroup } from "@orchestra/protocol/groups/atlas"
+import { Location } from "@orchestra/schema/location"
+import { Effect, Exit, Option, Schema, SchemaIssue } from "effect"
+import { HttpServerResponse } from "effect/unstable/http"
+import { HttpApiError, HttpApiSchema } from "effect/unstable/httpapi"
+
+const endpoint = AtlasGroup.endpoints["atlas.snapshot"]
+if (endpoint.success.size !== 1) throw new Error("Atlas snapshot requires one success schema")
+// `success` erases the endpoint's generic type. This is its sole declared success codec, already transformed
+// by HttpApiEndpoint; retaining it avoids a second contract definition or different JSON conversion.
+const success = [...endpoint.success][0] as (typeof endpoint)["~Success"]
+const encoding = HttpApiSchema.getResponseEncoding(success.ast)
+if (encoding._tag !== "Json" || HttpApiSchema.isNoContent(success.ast)) {
+  throw new Error("Atlas snapshot requires a JSON response body")
+}
+const responseOptions = { status: HttpApiSchema.getStatusSuccess(success.ast), contentType: encoding.contentType }
+const encode = Schema.encodeUnknownEffect(success)
+const MAX_RESPONSE_BYTES = 64 * 1024 * 1024
+// Bound the retained input too: the wire codec can omit arbitrarily large extra properties. These are logical
+// traversal budgets (UTF-16 units and fixed weights), not a promise about the engine's exact heap allocation.
+const MAX_INPUT_WEIGHT = 128 * 1024 * 1024
+const MAX_INPUT_MEMBERS = 2_000_000
+const MAX_INPUT_DEPTH = 128
+
+export type AtlasSnapshotResponseInput = (typeof endpoint)["~Success"]["Type"]
+type SnapshotContext = { readonly root: string; readonly accessContextId: string }
+type InputBudget = { weight: number; members: number }
+type Entry = {
+  readonly input: AtlasSnapshotResponseInput
+  readonly context: SnapshotContext
+  readonly text: string
+}
+
+export const encodeAtlasSnapshotResponse = (input: AtlasSnapshotResponseInput) =>
+  HttpApiError.HttpApiSchemaError.wrap("Body", encode(input).pipe(
+    Effect.flatMap((value) => Effect.try({
+      try: () => JSON.stringify(value),
+      catch: (cause) => new Schema.SchemaError(new SchemaIssue.InvalidValue(Option.some(value), { message: String(cause) })),
+    })),
+  ))
+
+/** One private response per handler instance. Every call observes the native store before considering reuse. */
+export function makeAtlasSnapshotResponse<E, R>(
+  read: () => Effect.Effect<AtlasSnapshotResponseInput, E, R>,
+  context: (location: Location.Info) => SnapshotContext,
+  serialize = encodeAtlasSnapshotResponse,
+) {
+  let entry: Entry | undefined
+  let generation = 0
+  return () => Effect.gen(function* () {
+    const input = yield* read()
+    if (!eligibleInput(input)) {
+      entry = undefined
+      generation++
+      return input
+    }
+    const current = context(input.location)
+    const binding = { root: current.root, accessContextId: current.accessContextId }
+    if (!eligibleIdentity(input, binding)) {
+      entry = undefined
+      generation++
+      return input
+    }
+    if (entry && isDeepStrictEqual(binding, entry.context) && isDeepStrictEqual(input, entry.input)) {
+      // A new response encodes the retained immutable string into a new body; consumers never receive cache bytes.
+      return HttpServerResponse.text(entry.text, responseOptions)
+    }
+    entry = undefined
+    const candidate = ++generation
+    // Encode the same independent capture that could be admitted. Cloning after an Effectful encoder would allow
+    // an external mutation during a yield to associate newly changed input with previously validated bytes.
+    const captured = yield* Effect.try(() => freeze({
+      location: new Location.Info(structuredClone({ ...input.location })),
+      data: structuredClone(input.data),
+    })).pipe(Effect.option)
+    if (Option.isNone(captured)) return input
+    const text = yield* serialize(captured.value).pipe(Effect.option)
+    if (Option.isNone(text) || Buffer.byteLength(text.value, "utf8") > MAX_RESPONSE_BYTES) return input
+    if (candidate === generation) entry = { input: captured.value, context: binding, text: text.value }
+    return HttpServerResponse.text(text.value, responseOptions)
+  }).pipe(
+    // Read failures and interruption cannot leave an earlier successful response eligible for a later request.
+    Effect.onExit((exit) => Exit.isFailure(exit) ? Effect.sync(() => { entry = undefined; generation++ }) : Effect.void),
+  )
+}
+
+function eligibleInput(input: AtlasSnapshotResponseInput): boolean {
+  if (typeof input !== "object" || input === null || types.isProxy(input) || Object.getPrototypeOf(input) !== Object.prototype) return false
+  const keys = Reflect.ownKeys(input)
+  if (keys.length !== 2 || !keys.every((key) => {
+    const property = Object.getOwnPropertyDescriptor(input, key)
+    return (key === "location" || key === "data") && property?.enumerable && "value" in property
+  })) return false
+  const budget = { weight: MAX_INPUT_WEIGHT - 128, members: MAX_INPUT_MEMBERS - 2 }
+  if (!plainData(input.location, budget, Location.Info.prototype) || !plainData(input.data, budget)) return false
+  return input.data?.state === "ok"
+    && typeof input.location?.directory === "string"
+    && typeof input.location?.project?.id === "string"
+    && typeof input.location?.project?.directory === "string"
+}
+
+function eligibleIdentity(input: AtlasSnapshotResponseInput, context: SnapshotContext): boolean {
+  if (input.data.state !== "ok" || typeof context.root !== "string" || !context.root
+    || typeof context.accessContextId !== "string" || !context.accessContextId) return false
+  const manifest = input.data.readManifest
+  const operation = input.data.readOperation
+  const catalog = input.data.catalog
+  if (!manifest || !operation || !catalog || !manifest.manifestId || !operation.operationDigest || !operation.cacheKey) return false
+  if (!operation.operation) return false
+  const policy = operation.operation.policy
+  if (typeof policy !== "object" || policy === null || Array.isArray(policy)) return false
+  return manifest.projectId === input.location.project.id
+    && manifest.policy?.accessContextId === context.accessContextId
+    && operation.manifestId === manifest.manifestId
+    && catalog.manifestId === manifest.manifestId
+    && catalog.coverage?.universe?.accessContextId === context.accessContextId
+    && operation.operation.kind === "snapshot"
+    && operation.operation.scope === "."
+    && operation.operation.granularity === "file"
+    && operation.operation.direction === "none"
+    && operation.operation.maxDepth === null
+    && operation.operation.quantifier === null
+    && operation.operation.predicates === null
+    && isDeepStrictEqual(operation.operation.relations, ["contains", "depends-on"])
+    && policy.readMode === "inspection"
+    && policy.accessContextId === context.accessContextId
+    && isDeepStrictEqual(policy.sources, manifest.consistency?.sources)
+}
+
+/** Only own data properties with ordinary prototypes can participate in a validation-equivalence proof. */
+function plainData(value: unknown, budget: InputBudget, prototype: object = Object.prototype, parents = new WeakSet<object>(), depth = 0): boolean {
+  if (depth > MAX_INPUT_DEPTH) return false
+  if (value === null || value === undefined || typeof value === "boolean") return consume(budget, 8)
+  if (typeof value === "string") return consume(budget, 16 + value.length * 2)
+  if (typeof value === "number") return Number.isFinite(value) && consume(budget, 8)
+  if (typeof value !== "object" || types.isProxy(value) || parents.has(value)) return false
+  const array = Array.isArray(value)
+  if (Object.getPrototypeOf(value) !== (array ? Array.prototype : prototype)) return false
+  if (!consume(budget, 64) || array && value.length > budget.members) return false
+  const keys = Reflect.ownKeys(value)
+  budget.members -= keys.length
+  if (budget.members < 0) return false
+  if (array && keys.length !== value.length + 1) return false
+  parents.add(value)
+  const valid = keys.every((key) => {
+    if (array && key === "length") return true
+    const property = Object.getOwnPropertyDescriptor(value, key)
+    return typeof key === "string"
+      && consume(budget, 16 + key.length * 2)
+      && (!array || /^(0|[1-9][0-9]*)$/.test(key) && Number(key) < value.length)
+      && property?.enumerable === true
+      && "value" in property
+      && plainData(property.value, budget, Object.prototype, parents, depth + 1)
+  })
+  parents.delete(value)
+  return valid
+}
+
+function consume(budget: InputBudget, weight: number): boolean {
+  budget.weight -= weight
+  return budget.weight >= 0
+}
+
+// Only the independent capture is frozen; no object owned by Location or the native reader is modified.
+function freeze<T>(value: T): T {
+  if (typeof value !== "object" || value === null) return value
+  Object.values(value).forEach(freeze)
+  return Object.freeze(value)
+}
