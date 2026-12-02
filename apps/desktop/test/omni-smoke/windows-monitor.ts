@@ -39,6 +39,13 @@ const evidence: Record<string, unknown> = {
 let cdp: Awaited<ReturnType<typeof connect>> | undefined
 let app: ReturnType<typeof spawn> | undefined
 let stage = "fixture setup"
+let primary: unknown
+let launchLog = ""
+const launchEnv: Record<string, string> = { ...scratch.env, TMP: temporary, TEMP: temporary, TMPDIR: temporary,
+  ORCHESTRA_TEST_ONBOARDING: "1", ORCHESTRA_CONFIG_DIR: config, ORCHESTRA_DESKTOP_OMNI_SMOKE: report,
+  BACKEND_TOOLKIT_ROOT: toolkit, ELECTRON_ENABLE_LOGGING: "1" }
+// Match the existing packaged launcher's default native-spawner configuration.
+delete launchEnv.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER
 try {
   await Promise.all([config, output, temporary].map((directory) => mkdir(directory, { recursive: true })))
   const commit = spawnSync("git", ["-c", "user.name=Monitor Fixture", "-c", "user.email=monitor@example.invalid",
@@ -58,22 +65,27 @@ try {
   let debugPort: string | undefined
   stage = "packaged Desktop startup"
   app = spawn(build.executable, ["--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0", "--lang=en-US"], {
-    cwd: scratch.project, windowsHide: false, stdio: ["ignore", "ignore", "pipe"],
-    env: { ...scratch.env, TMP: temporary, TEMP: temporary, TMPDIR: temporary, ORCHESTRA_TEST_ONBOARDING: "1",
-      ORCHESTRA_CONFIG_DIR: config, ORCHESTRA_DESKTOP_OMNI_SMOKE: report, BACKEND_TOOLKIT_ROOT: toolkit },
+    cwd: scratch.project, windowsHide: false, stdio: ["ignore", "pipe", "pipe"], env: launchEnv,
   })
   const launched = app
-  launched.stderr?.on("data", (chunk: Buffer) => {
-    debugPort ??= /DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//.exec(chunk.toString())?.[1]
-  })
+  const captureLaunch = (chunk: Buffer) => {
+    launchLog = (launchLog + chunk.toString()).slice(-20_000)
+    debugPort ??= /DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//.exec(launchLog)?.[1]
+  }
+  launched.stderr?.on("data", captureLaunch)
+  launched.stdout?.on("data", captureLaunch)
   let launchError: Error | undefined
   launched.once("error", (error) => { launchError = error })
+  if (launched.pid) {
+    const root = await WindowsInventory.capture(launched.pid)
+    if (root) roots.push(root)
+  }
   const server = await waitFor("packaged owned sidecar report", async () => {
     if (launchError || launched.exitCode !== null) throw launchError ?? new Error("Packaged Desktop exited before the sidecar report")
     return readFile(report, "utf8").then((data) => JSON.parse(data) as Report, () => undefined)
   }, 120_000)
   const rows = table()
-  roots.push(identity(server.pid, rows), identity(server.utilityPID, rows))
+  roots.push(identity(server.utilityPID, rows))
   assert.equal(server.pid, launched.pid)
   assert.notEqual(server.utilityPID, server.pid)
   assert.equal(server.packaged, true)
@@ -236,22 +248,32 @@ try {
   await writeFile(server.quit, JSON.stringify({ token: server.token, actionID: randomUUID() }), { flag: "wx" })
   evidence.status = "pass"
 } catch (error) {
+  primary = error
   evidence.status = "fail"
   evidence.stage = stage
   evidence.error = String(error)
+  const files = await readdir(temporary, { recursive: true }).catch(() => [])
+  const transcripts = files.filter((file) => /(?:^|[\\/])(?:main|server)\.log$/i.test(file)).slice(0, 8)
+  const outputLogs = await Promise.all(transcripts.map((file) => readFile(path.join(temporary, file), "utf8").catch(() => "")))
+  evidence.startup = [...outputLogs, launchLog].flatMap((log) => log.split(/\r?\n/))
+    .filter((line) => !/password|secret|token|authorization|basic\s|cookie|credential|api.key/i.test(line)).slice(-45)
+  console.error("Windows Monitor stage " + stage + ": " + String(error), evidence.startup)
   throw error
 } finally {
   cdp?.close()
   stopProvider.stop()
   archiveProvider.stop()
   try {
-    if (app) await emergency(app, roots, children, [])
-    else await WindowsInventory.stop()
+    if (app && roots.length) await emergency(app, roots, children, [])
+    else {
+      app?.kill()
+      await WindowsInventory.stop()
+    }
     await rm(scratch.home, { recursive: true, force: true })
   } catch (error) {
     evidence.status = "fail"
     evidence.cleanup = String(error)
-    throw error
+    if (!primary) throw error
   } finally {
     await writeFile(path.join(output, "proof.json"), JSON.stringify(evidence, null, 2))
   }
