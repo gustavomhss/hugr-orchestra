@@ -1,0 +1,258 @@
+import assert from "node:assert/strict"
+import { spawn, spawnSync } from "node:child_process"
+import { createHash, randomUUID } from "node:crypto"
+import { lstat, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises"
+import path from "node:path"
+import { BUN, fakeLLM, identity, isolated, matches, provider, table, writeConfig } from "@orchestra/omni-campaign/lib"
+import { WindowsInventory } from "@orchestra/omni-campaign/windows-inventory"
+import type { ActivityMonitor } from "@orchestra/schema/activity-monitor"
+import { connect, packagedRenderer, waitFor } from "../activity-packaged-ui.hosted"
+import { logs, provenance } from "./build"
+import type { Report } from "./fixtures"
+import { emergency } from "./inventory"
+
+assert.equal(process.platform, "win32")
+assert.equal(process.env.CI, "true")
+assert.ok(process.env.GITHUB_RUN_ID && /^[0-9a-f]{40}$/.test(process.env.WINDOWS_MONITOR_BASE ?? ""))
+const build = provenance()
+const scratch = isolated("windows-monitor", {})
+const config = path.join(scratch.home, "config")
+const temporary = path.join(scratch.home, "tmp")
+const toolkit = path.join(scratch.home, "toolkit")
+const report = path.join(scratch.home, "monitor.json")
+const output = path.join(logs, "activity-monitor-windows")
+const archiveName = "gitleaks_8.30.1_windows_x64.zip"
+const archivePin = "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
+const executable = path.join(toolkit, "engines", "gitleaks", "8.30.1-win32-x64", "gitleaks.exe")
+const roots: ReturnType<typeof identity>[] = []
+const children: ReturnType<typeof identity>[] = []
+const dialogs: { title: string; decision: string; image: string }[] = []
+const stopProvider = await fakeLLM(["selected", "kept"].map((target) => ({
+  name: "process_control",
+  args: { action: "start", argv: [BUN, "-e", "setInterval(() => {}, 1000)", "windows-monitor-" + target], mode: "pipe" },
+})))
+const archiveProvider = await fakeLLM([{ name: "atlas_memory_recall", args: { kind: "task", taskId: "windows-monitor-fixture" } }])
+const evidence: Record<string, unknown> = {
+  sourceSHA: build.sourceSHA, sourceTree: build.sourceTree, productBase: process.env.WINDOWS_MONITOR_BASE,
+  run: process.env.GITHUB_RUN_ID, dialogs, status: "running",
+}
+let cdp: Awaited<ReturnType<typeof connect>> | undefined
+let app: ReturnType<typeof spawn> | undefined
+let stage = "fixture setup"
+try {
+  await Promise.all([config, output, temporary].map((directory) => mkdir(directory, { recursive: true })))
+  const commit = spawnSync("git", ["-c", "user.name=Monitor Fixture", "-c", "user.email=monitor@example.invalid",
+    "commit", "--allow-empty", "-qm", "Monitor fixture"], { cwd: scratch.project, env: scratch.env })
+  assert.equal(commit.status, 0, "isolated repository did not get a HEAD")
+  writeConfig(config, {
+    trusted_projects: [scratch.project],
+    provider: { ...provider(stopProvider.url), archive: { ...provider(archiveProvider.url).test, id: "archive" } },
+    model: "test/test-model", default_agent: "campaign",
+    agent: {
+      campaign: { mode: "primary", permission: { "*": "allow" } },
+      backend: { model: "archive/test-model", permission: { "*": "allow" } },
+    },
+    permission: { "*": "allow" }, plugin: [], formatter: false, share: "disabled",
+  })
+  await WindowsInventory.prepare()
+  let debugPort: string | undefined
+  stage = "packaged Desktop startup"
+  app = spawn(build.executable, ["--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0", "--lang=en-US"], {
+    cwd: scratch.project, windowsHide: false, stdio: ["ignore", "ignore", "pipe"],
+    env: { ...scratch.env, TMP: temporary, TEMP: temporary, TMPDIR: temporary, ORCHESTRA_TEST_ONBOARDING: "1",
+      ORCHESTRA_CONFIG_DIR: config, ORCHESTRA_DESKTOP_OMNI_SMOKE: report, BACKEND_TOOLKIT_ROOT: toolkit },
+  })
+  const launched = app
+  launched.stderr?.on("data", (chunk: Buffer) => {
+    debugPort ??= /DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//.exec(chunk.toString())?.[1]
+  })
+  let launchError: Error | undefined
+  launched.once("error", (error) => { launchError = error })
+  const server = await waitFor("packaged owned sidecar report", async () => {
+    if (launchError || launched.exitCode !== null) throw launchError ?? new Error("Packaged Desktop exited before the sidecar report")
+    return readFile(report, "utf8").then((data) => JSON.parse(data) as Report, () => undefined)
+  }, 120_000)
+  const rows = table()
+  roots.push(identity(server.pid, rows), identity(server.utilityPID, rows))
+  assert.equal(server.pid, launched.pid)
+  assert.notEqual(server.utilityPID, server.pid)
+  assert.equal(server.packaged, true)
+  assert.equal(server.db, ":memory:")
+  assert.equal(path.resolve(server.resources), path.resolve(build.resources))
+  assert.ok(path.resolve(server.userData).startsWith(path.resolve(temporary) + path.sep), "Electron profile escaped fixture root")
+  const ownURL = new URL(server.url)
+  assert.equal(ownURL.hostname, "127.0.0.1")
+
+  async function api<T>(route: string, body?: unknown): Promise<T> {
+    const url = new URL(route, ownURL)
+    url.searchParams.set("location[directory]", scratch.project)
+    const response = await fetch(url, {
+      method: body === undefined ? "GET" : "POST",
+      headers: { authorization: "Basic " + Buffer.from(server.username + ":" + server.password).toString("base64"),
+        "content-type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body), signal: AbortSignal.timeout(15_000), redirect: "error",
+    })
+    assert.ok(response.ok, route + " returned HTTP " + response.status)
+    return await response.json() as T
+  }
+
+  async function toolSession(agent: string, providerID: string, tool: string, count: number) {
+    const session = (await api<{ data: { id: string } }>("/api/session", {
+      agent, model: { providerID, id: "test-model" }, location: { directory: scratch.project },
+    })).data.id
+    await api("/api/session/" + session + "/prompt", { prompt: { text: "Run the disposable Monitor fixture." }, resume: true })
+    await waitFor(tool + " fixture calls", async () => {
+      const messages = await api<{ data: { content?: { type: string; name?: string; state?: { status?: string } }[] }[] }>(
+        "/api/session/" + session + "/message?order=asc&limit=100",
+      )
+      const calls = messages.data.flatMap((message) => message.content ?? []).filter((part) => part.type === "tool" && part.name === tool)
+      assert.ok(calls.length <= count && !calls.some((part) => part.state?.status === "error"), tool + " fixture call failed")
+      return calls.length === count && calls.every((part) => part.state?.status === "completed") ? true : undefined
+    }, 100_000).catch((error) => {
+      const offered = providerID === "test" ? stopProvider.offered : archiveProvider.offered
+      throw new Error(String(error) + " (offered the requested tool: " + offered.some((list) => list.includes(tool)) + ")")
+    })
+    return session
+  }
+
+  stage = "two real sidecar Omni workloads"
+  const sessionID = await toolSession("campaign", "test", "process_control", 2)
+  const snapshot = await api<ActivityMonitor.Snapshot>("/api/activity")
+  const records = snapshot.records.filter((row) => row.sessionID === sessionID && row.tool === "process_control")
+  assert.equal(records.length, 2)
+  assert.ok(records.every((row) => row.supervisorID && row.state === "alive"))
+  assert.equal(new Set(records.map((row) => row.supervisorID)).size, 2)
+  const inventory = table()
+  children.push(...records.map((row) => identity(row.pid, inventory)))
+  const selected = records[0]!
+  const kept = records[1]!
+  function bothRemain() {
+    const current = table()
+    assert.ok(children.every((child) => current.some((row) => matches(row, child))), "cancelling Stop changed the owned workloads")
+  }
+  bothRemain()
+
+  stage = "packaged renderer and Monitor navigation"
+  const port = await waitFor("loopback renderer debugger", async () => {
+    if (debugPort) return debugPort
+    const file = await readFile(path.join(server.userData, "DevToolsActivePort"), "utf8").catch(() => "")
+    return /^(\d+)\r?\n/.exec(file)?.[1]
+  }, 60_000)
+  const endpoint = new URL("http://127.0.0.1:" + port)
+  const target = await waitFor("normal packaged renderer", async () => {
+    const response = await fetch(new URL("/json/list", endpoint), { signal: AbortSignal.timeout(2_000), redirect: "error" }).catch(() => undefined)
+    if (!response?.ok) return undefined
+    const targets = await response.json() as { url: string; type: string; webSocketDebuggerUrl?: string }[]
+    return targets.find((page) => page.type === "page" && packagedRenderer(page.url) && !page.url.includes("?splash") && page.webSocketDebuggerUrl)
+  }, 90_000)
+  const socket = new URL(target.webSocketDebuggerUrl!)
+  assert.equal(socket.origin, "ws://127.0.0.1:" + port)
+  const page = cdp = await connect(socket)
+  async function evaluate<T>(expression: string) {
+    const reply = await page.send<{ result: { value?: T }; exceptionDetails?: { text: string } }>("Runtime.evaluate", { expression, returnByValue: true })
+    assert.ok(!reply.exceptionDetails, reply.exceptionDetails?.text)
+    return reply.result.value
+  }
+  const selector = (value: string) => "document.querySelector(" + JSON.stringify(value) + ")"
+  const panel = '#activity-panel[role="tabpanel"]'
+  const memberRow = "[...document.querySelectorAll(" + JSON.stringify(panel + " tbody tr") + ")].find(row => row.querySelector('summary small')?.textContent.trim() === " + JSON.stringify("PID " + selected.pid) + ")"
+  function button(label: string, container = selector(panel)) {
+    return "[...( " + container + " )?.querySelectorAll('button') ?? []].find(node => node.textContent.trim() === " + JSON.stringify(label) + ")"
+  }
+  async function click(label: string, expression: string) {
+    await waitFor(label, () => evaluate<boolean>("(() => { const node = " + expression +
+      "; if (!node || node.disabled || !node.getClientRects().length) return; node.scrollIntoView({block:'nearest'}); node.click(); return true })()"))
+  }
+  async function text(needle: string) {
+    await waitFor(needle, () => evaluate<boolean>(selector(panel) + "?.innerText.includes(" + JSON.stringify(needle) + ") || undefined"))
+  }
+  const extension = 'nav#orchestra-navigation button[aria-controls="orchestra-advanced-navigation"]'
+  await waitFor("normal Extensions sidebar", () => evaluate<boolean>("Boolean(" + selector(extension) + ") || undefined"), 120_000)
+  if (!await evaluate<number>(selector(extension) + ".getClientRects().length"))
+    await click("reveal sidebar", selector('button[aria-controls="orchestra-navigation"][aria-expanded="false"]'))
+  if (await evaluate<string>(selector(extension) + '.getAttribute("aria-expanded")') === "false")
+    await click("Extensions", selector(extension))
+  await click("Monitor", selector('#orchestra-advanced-navigation button[aria-label="Monitor"]'))
+
+  async function dialog(title: string, label: string, detail: string, control: string) {
+    await click(title, control)
+    const file = path.join(output, (title.startsWith("Stop") ? "stop-" : "empty-") + (label === "Cancel" ? "cancel" : "confirm") + ".png")
+    const child = Bun.spawn(["powershell.exe", "-NoLogo", "-NoProfile", "-File", path.join(import.meta.dir, "windows-monitor-dialog.ps1"),
+      String(server.pid), title, label, detail, file], { stdout: "pipe", stderr: "pipe", timeout: 25_000 })
+    const [code, out, err] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()])
+    assert.equal(code, 0, title + " native dialog failed: " + err)
+    assert.equal(out.trim(), "invoked")
+    dialogs.push({ title, decision: label, image: path.basename(file) })
+  }
+
+  stage = "native Stop cancellation and confirmation"
+  await click("read members of the chosen Omni tree", button("Read members", memberRow))
+  const stop = button("Stop members…", memberRow)
+  await dialog("Stop activity members", "Cancel", selected.supervisorID!, stop)
+  bothRemain()
+  await dialog("Stop activity members", "Stop members", selected.supervisorID!, stop)
+  await waitFor("only the chosen workload exits", async () => {
+    const current = table()
+    assert.ok(current.some((row) => matches(row, children[1]!)), "unmatched Omni workload exited")
+    return current.some((row) => matches(row, children[0]!)) ? undefined : true
+  })
+  const receipt = await waitFor("native Stop receipt reaches the Trees panel", () => evaluate<string>(
+    "[...document.querySelectorAll(" + JSON.stringify(panel + ' [role="status"]') + ")]" +
+    ".map(node => node.textContent.trim()).find(text => /^Exit (confirmed|remains unconfirmed)/.test(text))"))
+  evidence.stop = { selected: { pid: selected.pid, state: "exited" }, kept: { pid: kept.pid, state: "alive" }, receipt }
+
+  stage = "verified pinned installer archive arrives in Quarantine"
+  await toolSession("backend", "archive", "atlas_memory_recall", 1)
+  await click("Quarantine tab", selector("#activity-tab-7"))
+  await text(archiveName)
+  const source = await evaluate<string>("[...document.querySelectorAll(" + JSON.stringify(panel + " tbody tr") +
+    ")].find(row => row.cells[0]?.textContent === " + JSON.stringify(archiveName) + ")?.querySelector('code')?.textContent")
+  assert.ok(source && path.resolve(source).startsWith(path.resolve(toolkit) + path.sep))
+  const parent = path.dirname(path.dirname(source))
+  const custody = (await readdir(parent)).filter((entry) => entry.startsWith(".quarantine-"))
+  assert.equal(custody.length, 1)
+  const custodyPath = path.join(parent, custody[0]!)
+  const archiveEntries = await readdir(custodyPath)
+  assert.equal(archiveEntries.length, 1)
+  const archive = path.join(custodyPath, archiveEntries[0]!)
+  const sha = async (filename: string) => createHash("sha256").update(await readFile(filename)).digest("hex")
+  assert.equal(await sha(archive), archivePin)
+  await assert.rejects(lstat(source), { code: "ENOENT" })
+  const toolHash = await sha(executable)
+
+  stage = "native Empty cancellation and confirmation"
+  const empty = button("Empty quarantine…")
+  await dialog("Empty quarantine", "Cancel", archiveName, empty)
+  await text("No emptying receipt was returned")
+  await text(archiveName)
+  assert.equal(await sha(archive), archivePin)
+  assert.equal(await sha(executable), toolHash)
+  await dialog("Empty quarantine", "Empty quarantine", archiveName, empty)
+  await text("Emptying verified for 1 entries.")
+  await text("No registered quarantine entries.")
+  await assert.rejects(lstat(archive), { code: "ENOENT" })
+  assert.equal(await sha(executable), toolHash)
+  evidence.quarantine = { archive: archiveName, verifiedSha256: archivePin, removed: true, installedExeSha256: toolHash }
+  await writeFile(server.quit, JSON.stringify({ token: server.token, actionID: randomUUID() }), { flag: "wx" })
+  evidence.status = "pass"
+} catch (error) {
+  evidence.status = "fail"
+  evidence.stage = stage
+  evidence.error = String(error)
+  throw error
+} finally {
+  cdp?.close()
+  stopProvider.stop()
+  archiveProvider.stop()
+  try {
+    if (app) await emergency(app, roots, children, [])
+    else await WindowsInventory.stop()
+    await rm(scratch.home, { recursive: true, force: true })
+  } catch (error) {
+    evidence.status = "fail"
+    evidence.cleanup = String(error)
+    throw error
+  } finally {
+    await writeFile(path.join(output, "proof.json"), JSON.stringify(evidence, null, 2))
+  }
+}

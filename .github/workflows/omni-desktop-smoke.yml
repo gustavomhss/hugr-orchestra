@@ -14,6 +14,10 @@ on:
         description: Record protected Stop, Move, Restore and attestation in the packaged Linux Activity Monitor
         type: boolean
         default: false
+      windows_activity_monitor:
+        description: Exercise Stop and archive Empty in the packaged Windows Activity Monitor
+        type: boolean
+        default: false
       lucy_skills_only:
         description: Run the packaged Lucy skills proof instead of the omni lifecycle smokes
         type: boolean
@@ -125,7 +129,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022, macos-15]
+        os: ${{ fromJSON(inputs.windows_activity_monitor && '["windows-2022"]' || '["ubuntu-24.04","windows-2022","macos-15"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     defaults:
@@ -185,7 +189,7 @@ jobs:
           ORCHESTRA_CI_PACKAGED_SKILLS_SHA256="$digest" bun test/omni-smoke/lucy-skills.ts
 
       - name: Actual packaged Desktop V2/V10, mutants then restored
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only && !inputs.windows_activity_monitor }}
         working-directory: apps/desktop
         run: |
           # App must discover its own Resources/omni. Environment cannot rescue packaging.
@@ -196,7 +200,7 @@ jobs:
       # (pointed at it as main points the server, and its installed copy) searches with it and never downloads one,
       # each with its mutant (test/omni-smoke/ripgrep.ts).
       - name: Packaged ripgrep, used by the packaged CLI and never downloaded, mutants then restored
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only && !inputs.windows_activity_monitor }}
         working-directory: apps/desktop
         run: bun test/omni-smoke/ripgrep.ts
 
@@ -204,6 +208,16 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only && runner.os != 'Windows' }}
         working-directory: apps/desktop
         run: bun test/omni-smoke/distributables.ts
+
+      - name: Prove packaged Windows Activity Monitor Stop and Empty
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
+        working-directory: apps/desktop
+        env:
+          WINDOWS_MONITOR_BASE: 1129908b52eb5e2e7cbab6596f00ea774d51408d
+        run: |
+          test "$(git rev-parse HEAD^)" = "$WINDOWS_MONITOR_BASE"
+          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
+          bun test/omni-smoke/windows-monitor.ts
 
       - name: Preserve actual proof, red cells and source/artifact pins
         if: always()
