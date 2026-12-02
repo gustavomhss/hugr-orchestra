@@ -243,9 +243,9 @@ jobs:
             await Bun.write(join(profile, "orchestra.settings"), JSON.stringify({ firstLaunchOnboardingComplete: true, oldLayoutEligible: false }))
             const seed = Bun.spawn([process.execPath, "-e", `
               import { Effect } from "effect"
-              import { Database } from "./packages/core/src/database/database"
+              import { Database } from "./src/database/database"
               await Effect.runPromise(Effect.service(Database.Service).pipe(Effect.provide(Database.layerFromPath(Database.path()))))
-            `], { cwd: process.env.GITHUB_WORKSPACE, env: { ...process.env, ...profileEnv, TMPDIR: desktopTemp }, stdout: "inherit", stderr: "inherit" })
+            `], { cwd: join(process.env.GITHUB_WORKSPACE!, "packages/core"), env: { ...process.env, ...profileEnv, TMPDIR: desktopTemp }, stdout: "inherit", stderr: "inherit" })
             assert.equal(await seed.exited, 0, "The exact source must migrate the persisted fixture")
             const manifestPath = database + ".migration-backups.json"
             const manifest = await Bun.file(manifestPath).json()
