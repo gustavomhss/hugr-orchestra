@@ -110,11 +110,14 @@ export function make(): Monitor {
             restore(refresh(done)).pipe(
               Effect.onExit((exit) =>
                 Effect.sync(() => {
-                  if (current.inventory?.sizeState === "pending") {
+                  const inventory = current.inventory
+                  const attempt = current.attempt
+                  if (inventory?.sizeState === "pending" && attempt?.state === "complete") {
                     current = {
                       ...current,
                       ...update(Date.now()),
-                      inventory: { ...current.inventory, sizeState: "unavailable" },
+                      attempt,
+                      inventory: { ...inventory, sizeState: "unavailable" },
                     }
                   }
                   flight = undefined
