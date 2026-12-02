@@ -96,7 +96,7 @@ try {
   roots.push(identity(server.utilityPID, rows))
   assert.equal(server.pid, launched.pid)
   const desktopIdentity = roots.find((root) => root.pid === server.pid)
-  assert.ok(desktopIdentity, "packaged Desktop process identity was not captured")
+  if (!desktopIdentity) throw new Error("packaged Desktop process identity was not captured")
   assert.notEqual(server.utilityPID, server.pid)
   assert.equal(server.packaged, true)
   assert.equal(server.db, ":memory:")
@@ -149,6 +149,13 @@ try {
   children.push(...records.map((row) => identity(row.pid, inventory)))
   const selected = records[0]!
   const kept = records[1]!
+  if (!selected.owner || !selected.executable || !selected.recordID || !selected.supervisorID) {
+    throw new Error("selected Omni member lacks its native confirmation identity")
+  }
+  const stopOwner = selected.owner
+  const stopExecutable = selected.executable
+  const stopRecordID = selected.recordID
+  const stopSupervisorID = selected.supervisorID
   function bothRemain() {
     const current = table()
     return children.map((child) => {
@@ -209,7 +216,7 @@ try {
     await click("Extensions", selector(extension))
   await click("Monitor", selector('#orchestra-advanced-navigation button[aria-label="Monitor"]'))
 
-  async function dialog(title: string, label: string, expected: { text: string[]; compactText?: string[]; memberPid?: number; cimBirth?: string }, control: string) {
+  async function dialog(title: string, label: string, expected: { text: string[]; compactText?: string[]; generation?: string; memberPid?: number; cimBirth?: string }, control: string) {
     const startedAt = Date.now()
     await click(title, control)
     const file = path.join(output, (title.startsWith("Stop") ? "stop-" : "empty-") + (label === "Cancel" ? "cancel" : "confirm") + ".png")
@@ -238,8 +245,9 @@ try {
   const stopStatement = {
     memberPid: selected.pid,
     cimBirth: children[0]!.startTime,
-    text: ["Stop the listed processes in this activity tree?", selected.owner, selected.executable,
-      "Target:", selected.recordID, "Generation: 1", "Omni tree:", selected.supervisorID, "Processes (1):"],
+    text: ["Stop the listed processes in this activity tree?", stopOwner, stopExecutable,
+      "Target:", stopRecordID, "Omni tree:", stopSupervisorID, "Processes (1):"],
+    generation: "1",
   }
   await dialog("Stop activity members", "Cancel", stopStatement, stop)
   const stopCancellationSnapshot = bothRemain()
@@ -283,7 +291,7 @@ try {
   stage = "native Empty cancellation and confirmation"
   const empty = button("Empty quarantine…")
   const emptyStatement = { text: ["Permanently empty quarantine for every listed activity?", archiveName,
-    "Pinned artifact installer", "Original path:", "ID:", archiveEntries[0], "Generation: 1"], compactText: [source] }
+    "Pinned artifact installer", "Original path:", "ID:", archiveEntries[0]!], compactText: [source], generation: "1" }
   await dialog("Empty quarantine", "Cancel", emptyStatement, empty)
   await text("No emptying receipt was returned")
   await text(archiveName)

@@ -13,7 +13,6 @@ Add-Type -AssemblyName System.Runtime.WindowsRuntime
 Add-Type -TypeDefinition @'
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Text;
 using FILETIME = System.Runtime.InteropServices.ComTypes.FILETIME;
@@ -31,7 +30,7 @@ public static class MonitorWindows {
     [DllImport("user32")] public static extern bool SetForegroundWindow(IntPtr handle);
     [DllImport("user32")] private static extern bool GetWindowRect(IntPtr handle, out Rect bounds);
     [DllImport("user32")] private static extern bool IsChild(IntPtr parent, IntPtr child);
-    [DllImport("user32")] private static extern IntPtr WindowFromPoint(Point point);
+    [DllImport("user32")] private static extern IntPtr WindowFromPoint(WinPoint point);
     [DllImport("user32", SetLastError = true)] private static extern bool SetCursorPos(int x, int y);
     [DllImport("user32", CharSet = CharSet.Unicode)] private static extern int GetWindowText(IntPtr handle, StringBuilder text, int size);
     [DllImport("user32", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr handle, StringBuilder name, int size);
@@ -43,6 +42,8 @@ public static class MonitorWindows {
     private struct InputUnion { [FieldOffset(0)] public MouseInput mouse; }
     [StructLayout(LayoutKind.Sequential)]
     private struct Input { public uint type; public InputUnion value; }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WinPoint { public int x, y; }
     [DllImport("user32", SetLastError = true)] private static extern uint SendInput(uint count, Input[] inputs, int size);
     [DllImport("kernel32")] private static extern IntPtr OpenProcess(uint access, bool inherit, uint process);
     [DllImport("kernel32")] private static extern bool GetProcessTimes(IntPtr process, out FILETIME created, out FILETIME exit, out FILETIME kernel, out FILETIME user);
@@ -98,15 +99,17 @@ public static class MonitorWindows {
         if (!GetWindowRect(handle, out result)) throw new InvalidOperationException("Native dialog bounds unavailable");
         return result;
     }
-    public static bool Click(IntPtr button, IntPtr modal, uint process, string label) {
+    public static bool Click(IntPtr button, IntPtr modal, uint process, string ownerBirth, string label) {
         if (Process(button) != process || GetAncestor(button, 2) != modal || GetForegroundWindow() != modal ||
             !IsWindowVisible(button) || !IsWindowEnabled(button) || Class(button) != "Button" || Text(button) != label) return false;
+        if (Birth(process).ToString() != ownerBirth) return false;
         Rect bounds = Bounds(button);
         int x = bounds.Left + (bounds.Right - bounds.Left) / 2;
         int y = bounds.Top + (bounds.Bottom - bounds.Top) / 2;
         if (!SetCursorPos(x, y)) return false;
-        IntPtr hit = WindowFromPoint(new Point(x, y));
+        IntPtr hit = WindowFromPoint(new WinPoint { x = x, y = y });
         if ((hit != button && !IsChild(button, hit)) || Process(hit) != process || GetAncestor(hit, 2) != modal) return false;
+        if (Birth(process).ToString() != ownerBirth || GetForegroundWindow() != modal || Text(button) != label) return false;
         var inputs = new[] {
             new Input { type = 0, value = new InputUnion { mouse = new MouseInput { flags = 0x0002 } } },
             new Input { type = 0, value = new InputUnion { mouse = new MouseInput { flags = 0x0004 } } },
@@ -131,6 +134,8 @@ $null = [Windows.Storage.StorageFile, Windows.Storage, ContentType=WindowsRuntim
 $null = [Windows.Storage.FileAccessMode, Windows.Storage, ContentType=WindowsRuntime]
 $null = [Windows.Storage.Streams.IRandomAccessStream, Windows.Storage.Streams, ContentType=WindowsRuntime]
 $null = [Windows.Graphics.Imaging.BitmapDecoder, Windows.Graphics.Imaging, ContentType=WindowsRuntime]
+$null = [Windows.Graphics.Imaging.BitmapPixelFormat, Windows.Graphics.Imaging, ContentType=WindowsRuntime]
+$null = [Windows.Graphics.Imaging.BitmapAlphaMode, Windows.Graphics.Imaging, ContentType=WindowsRuntime]
 $null = [Windows.Graphics.Imaging.SoftwareBitmap, Windows.Graphics.Imaging, ContentType=WindowsRuntime]
 $null = [Windows.Media.Ocr.OcrEngine, Windows.Media.Ocr, ContentType=WindowsRuntime]
 $null = [Windows.Media.Ocr.OcrResult, Windows.Media.Ocr, ContentType=WindowsRuntime]
@@ -153,7 +158,8 @@ function Read-WindowsOcr([string]$Path) {
   $stream = Wait-WinRT ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
   try {
     $decoder = Wait-WinRT ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
-    $bitmap = Wait-WinRT ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
+    $bitmap = Wait-WinRT ($decoder.GetSoftwareBitmapAsync([Windows.Graphics.Imaging.BitmapPixelFormat]::Bgra8,
+      [Windows.Graphics.Imaging.BitmapAlphaMode]::Ignore)) ([Windows.Graphics.Imaging.SoftwareBitmap])
     try {
       $result = Wait-WinRT ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])
       return ($result.Lines | ForEach-Object { $_.Text }) -join "`n"
@@ -225,6 +231,12 @@ do {
     }
     $normalizedDetail = Normalize-Ocr $detail
     $missing = @($required | Where-Object { !$_ -or $normalizedDetail.IndexOf($_, [StringComparison]::OrdinalIgnoreCase) -lt 0 })
+    if ($statement.generation) {
+      $generationPattern = '(?<![A-Za-z0-9])Generation:\s*"?' + [regex]::Escape([string]$statement.generation) + '"?(?![0-9])'
+      if (![regex]::IsMatch($normalizedDetail, $generationPattern, [Text.RegularExpressions.RegexOptions]::IgnoreCase)) {
+        $missing += "Generation: " + $statement.generation
+      }
+    }
     $compactDetail = $normalizedDetail -replace '\s+', ''
     $compactRequired = @($statement.compactText | ForEach-Object { (Normalize-Ocr $_) -replace '\s+', '' })
     $missing += @($compactRequired | Where-Object { !$_ -or $compactDetail.IndexOf($_, [StringComparison]::OrdinalIgnoreCase) -lt 0 })
@@ -234,7 +246,7 @@ do {
     }
     if ([MonitorWindows]::GetForegroundWindow() -ne $handle) { [void][MonitorWindows]::SetForegroundWindow($handle) }
     if ([MonitorWindows]::Title($handle) -cne $Title -or [MonitorWindows]::Process($handle) -ne $OwnerPid -or
-        [MonitorWindows]::OwnerProcess($handle) -ne $OwnerPid -or ![MonitorWindows]::Click($target, $handle, $OwnerPid, $Button)) {
+        [MonitorWindows]::OwnerProcess($handle) -ne $OwnerPid -or ![MonitorWindows]::Click($target, $handle, $OwnerPid, $OwnerBirth, $Button)) {
       throw "The exact foreground owned button did not receive a hit-tested native input click"
     }
     $closed = $false
