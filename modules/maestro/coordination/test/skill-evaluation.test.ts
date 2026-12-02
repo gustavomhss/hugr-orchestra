@@ -1,7 +1,6 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import { SessionMessage, SessionSchema } from "@orchestra/core/session"
-import { SessionDiagnostics } from "@orchestra/core/session/diagnostics"
+import { SessionMessage, SessionSchema, type SessionDiagnostics } from "@orchestra/core/session"
 import { SkillEvaluation } from "../src/v2/skills/evaluation"
 import { SkillEvaluationSchema } from "../src/v2/skills/evaluation-schema"
 

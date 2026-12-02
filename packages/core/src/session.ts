@@ -3,9 +3,8 @@ export * from "./session/schema"
 
 import { Cause, DateTime, Effect, Layer, Option, Schema, Context, Semaphore, Stream } from "effect"
 import { ListAnchor } from "@orchestra/schema/session"
-import { and, asc, desc, eq, gt, lt } from "drizzle-orm"
+import { and, asc, desc, eq } from "drizzle-orm"
 import { ProjectV2 } from "./project"
-import { WorkspaceV2 } from "./workspace"
 import { ModelV2 } from "./model"
 import { Location } from "./location"
 import { SessionMessage } from "./session/message"
@@ -15,7 +14,7 @@ import { Database } from "./database/database"
 import { SessionProjector } from "./session/projector"
 import { SessionMessageTable, SessionTable } from "./session/sql"
 import { SessionSchema } from "./session/schema"
-import { AbsolutePath, PositiveInt, RelativePath } from "./schema"
+import { AbsolutePath, RelativePath } from "./schema"
 import { AgentV2 } from "./agent"
 import path from "path"
 import { existsSync } from "fs"
@@ -29,6 +28,7 @@ import { LocationServiceMap } from "./location-service-map"
 import { MessageDecodeError } from "./session/error"
 import { SessionEvent } from "./session/event"
 import { SessionInput } from "./session/input"
+import { ListInput } from "./session/list-input"
 import { Snapshot } from "./snapshot"
 import { File } from "./file"
 import { SessionRevert } from "./session/revert"
@@ -52,7 +52,7 @@ export type RevertState = Revert.State
 //   - by subpath
 // - by workspace (home is special)
 
-export { ListAnchor }
+export { ListAnchor, ListInput }
 // Public through the session entry so product modules need no deep import (R7).
 export { SessionStore, SessionInput }
 export { SessionRecoveryControl } from "./session/recovery-control"
@@ -65,32 +65,8 @@ export { MeetingConsolidation } from "./session/meeting-consolidation"
 export { SessionTodo } from "./session/todo"
 export { SessionCompaction } from "./session/compaction"
 export { SessionHistory } from "./session/history"
+export { SessionDiagnostics } from "./session/diagnostics"
 export { SessionEvent, SessionMessage, SessionSubagentModels }
-
-const ListInputBase = {
-  workspaceID: WorkspaceV2.ID.pipe(Schema.optional),
-  search: Schema.String.pipe(Schema.optional),
-  limit: PositiveInt.pipe(Schema.optional),
-  order: Schema.Literals(["asc", "desc"]).pipe(Schema.optional),
-  anchor: ListAnchor.pipe(Schema.optional),
-  includeArchived: Schema.Boolean.pipe(Schema.optional),
-}
-
-const ListDirectoryInput = Schema.Struct({
-  ...ListInputBase,
-  directory: AbsolutePath,
-})
-
-const ListProjectInput = Schema.Struct({
-  ...ListInputBase,
-  project: ProjectV2.ID,
-  subpath: RelativePath.pipe(Schema.optional),
-})
-
-const ListAllInput = Schema.Struct(ListInputBase)
-
-export const ListInput = Schema.Union([ListDirectoryInput, ListProjectInput, ListAllInput])
-export type ListInput = typeof ListInput.Type
 
 type CreateInput = {
   id?: SessionSchema.ID

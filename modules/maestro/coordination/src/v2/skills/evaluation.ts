@@ -2,8 +2,7 @@ export * as SkillEvaluation from "./evaluation"
 
 import { createHash } from "node:crypto"
 import { DateTime } from "effect"
-import type { SessionDiagnostics } from "@orchestra/core/session/diagnostics"
-import { SessionMessage } from "@orchestra/core/session"
+import { SessionMessage, type SessionDiagnostics } from "@orchestra/core/session"
 import { TaskTool } from "@orchestra/core/tool/task"
 import { SkillEvaluationSchema } from "./evaluation-schema"
 
