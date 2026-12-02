@@ -1,7 +1,5 @@
 import { createEffect, createMemo, createSignal, on, onCleanup, onMount, Show } from "solid-js"
-import { createStore } from "solid-js/store"
 import { modalActive } from "@/utils/modal-active"
-import { Persist, persisted } from "@/utils/persist"
 import { showToast } from "@/utils/toast"
 import { type PanelEntry, AddPanel } from "./add-panel"
 import { canvasBanner } from "./canvas-banner"
@@ -26,6 +24,7 @@ import {
   type FlowEdge,
   type FlowNode,
   type Issue,
+  INJECT,
   isEntry,
   issueNode,
   nodeOf,
@@ -54,6 +53,8 @@ const ARROWS = new Map<string, Direction>([
 
 type Props = EditorProps & {
   kind: RelayKind
+  view: "list" | "canvas"
+  onView: (view: "list" | "canvas") => void
   document: RelayDocument
   flow: Flow
   frozen?: Flow
@@ -93,9 +94,6 @@ export function CanvasTab(props: Props) {
   const [anchor, setAnchor] = createSignal<{ id: string; port: number }>()
   const [focusPhase, setFocusPhase] = createSignal<string>()
   const [confirming, setConfirming] = createSignal<{ ids: string[]; count: number }>()
-  // The list is where a document is written; the canvas shows the same graph drawn, for wiring a hook by hand. The
-  // editor reopens in the view last chosen.
-  const [view, setView] = persisted(Persist.global("relay.view"), createStore({ mode: "list" as "list" | "canvas" }))
   let api: CanvasApi | undefined
   const workflow = () => props.kind === "workflow"
   const types = () => (props.source.nodeTypes.isSuccess ? props.source.nodeTypes.data[props.kind] : undefined)
@@ -139,6 +137,8 @@ export function CanvasTab(props: Props) {
       return copy.t(
         node.parameters.timing === "after" ? "orchestra.hooks.canvas.after" : "orchestra.hooks.canvas.before",
       )
+    if (node.type === INJECT)
+      return String(node.parameters.file ?? "").trim() || copy.t("orchestra.workflows.details.contextText")
     if (node.type === CONDITION) return String(node.parameters.pattern || copy.t("orchestra.hooks.canvas.noPattern"))
     if (node.type === "relay.hookVerify")
       return String(node.parameters.check || copy.t("orchestra.hooks.canvas.noCommand"))
@@ -359,7 +359,7 @@ export function CanvasTab(props: Props) {
     })
   }
   props.keys((event) => {
-    if (view.mode === "list") return
+    if (props.view === "list") return
     const target = event.target instanceof HTMLElement ? event.target : undefined
     if (target && target !== document.body && !target.closest(".wf-canvas")) return
     // A focused button (a node's tools, a "+" stub) keeps Enter and the arrows for itself.
@@ -386,7 +386,7 @@ export function CanvasTab(props: Props) {
   // Copy and paste act on steps only while focus is on the canvas itself, never in a field or behind a dialog.
   const canvasFocus = (event: Event) => {
     const target = event.target instanceof HTMLElement ? event.target : undefined
-    if (view.mode === "list" || !workflow() || props.readOnly || props.route.node || modalActive()) return false
+    if (props.view === "list" || !workflow() || props.readOnly || props.route.node || modalActive()) return false
     if (target?.closest("input,textarea,select,[contenteditable],.wf-drawer")) return false
     return target === document.body || !!target?.closest(".wf-canvas")
   }
@@ -620,23 +620,9 @@ export function CanvasTab(props: Props) {
   )
 
   const editing = () => props.readOnly || props.save.state === "conflict"
-  const toggle = (
-    <div class="wf-viewbar" role="group" aria-label={copy.t("orchestra.workflows.view.label")}>
-      <button type="button" aria-pressed={view.mode === "list"} onClick={() => setView("mode", "list")}>
-        <Ic name="list" />
-        {copy.t("orchestra.workflows.view.list")}
-      </button>
-      <button type="button" aria-pressed={view.mode === "canvas"} onClick={() => setView("mode", "canvas")}>
-        <Ic name="workflows" />
-        {copy.t("orchestra.workflows.view.canvas")}
-      </button>
-    </div>
-  )
-
   return (
     <div class="wf-mode">
-      {toggle}
-      <Show when={view.mode === "list"} fallback={canvas()}>
+      <Show when={props.view === "list"} fallback={canvas()}>
         <Show
           when={workflow()}
           fallback={
@@ -652,7 +638,7 @@ export function CanvasTab(props: Props) {
               save={save()}
               edit={props.edit}
               onAdded={() => props.close(base())}
-              onCanvas={() => setView("mode", "canvas")}
+              onCanvas={() => props.onView("canvas")}
               onTest={props.onTest}
             />
           }

@@ -4,7 +4,19 @@ import { workflowKey } from "./catalog"
 import { Empty, NodeDetails, Rows, Switchable } from "./details"
 import { Params } from "./details-params"
 import { badgeTone, runHandle, span, STEP_TONE } from "./format"
-import { chain, checkCount, type Flow, type FlowNode, HUMAN, listedSteps, nodeOf, phaseOf, retryBudget, START, steps } from "./graph"
+import {
+  chain,
+  checkCount,
+  type Flow,
+  type FlowNode,
+  HUMAN,
+  listedSteps,
+  nodeOf,
+  phaseOf,
+  retryBudget,
+  START,
+  steps,
+} from "./graph"
 import { phaseNames } from "./parts"
 import { Ic, useRelayCopy } from "./ui"
 import type { SkillSource } from "../chapters/skills-data"
@@ -72,6 +84,7 @@ export function WorkflowDetails(props: Props) {
       kind={kindLabel()}
       previous={order()[index() - 1]}
       next={next()}
+      position={index() < 0 ? undefined : { index: index() + 1, total: order().length }}
       runs={false}
       input={<Input {...props} />}
       params={<Params {...props} />}

@@ -3,6 +3,7 @@ import { showToast } from "@/utils/toast"
 import { type RelayDocument, type RelayKind, writeFailure } from "./client"
 import { useDraftScope } from "./drafts"
 import { HeadBadge, RunButton } from "./parts"
+import { checkCount, type Flow } from "./graph"
 import { tabKeydown } from "../tab-keys"
 import { relayPath } from "./route"
 import { Ic, Menu, type MenuItem, useRelayCopy } from "./ui"
@@ -15,16 +16,12 @@ export type SaveState = {
   reason?: "offline" | "missing"
 }
 
-// Editor header: back and crumb on the left, Editor / Activity in the middle (hooks only), autosave and Publish on
-// the right, then Test and Install for hooks or Use in chat for a published workflow.
+// The document identity and its lifecycle stay together; editing actions occupy the other side of the header.
 export function EditorHead(props: {
   kind: RelayKind
   document: RelayDocument
   name: string
   readOnly?: boolean
-  tab: "editor" | "runs"
-  // Hooks only: the decisions behind the Activity tab.
-  runCount: number | undefined
   // An install exists, so the toggle works even after an unpublish.
   installExists?: boolean
   installKnown?: boolean
@@ -84,221 +81,271 @@ export function EditorHead(props: {
   })
   return (
     <>
-    <header class="wf-head">
-      <div class="wf-head-left">
-        <a
-          class="mx-btn icon"
-          href={library()}
-          aria-label={copy.t("orchestra.workflows.editor.back", { name: libraryName() })}
-          title={copy.t("orchestra.workflows.editor.back", { name: libraryName() })}
-          onClick={(event) => {
-            event.preventDefault()
-            props.go(library())
-          }}
-        >
-          <Ic name="back" />
-        </a>
-        <nav class="wf-crumb" aria-label={copy.t("orchestra.workflows.editor.crumb")}>
+      <header class="wf-head">
+        <div class="wf-head-left">
           <a
+            class="mx-btn icon"
             href={library()}
+            aria-label={copy.t("orchestra.workflows.editor.back", { name: libraryName() })}
+            title={copy.t("orchestra.workflows.editor.back", { name: libraryName() })}
             onClick={(event) => {
               event.preventDefault()
               props.go(library())
             }}
           >
-            {libraryName()}
+            <Ic name="back" />
           </a>
-          <span class="sep" aria-hidden="true">
-            /
-          </span>
-          <input
-            ref={nameInput}
-            class="wf-name"
-            value={props.name}
-            readOnly={props.readOnly}
-            size={Math.max(8, props.name.length)}
-            aria-label={copy.t(workflow() ? "orchestra.workflows.editor.name" : "orchestra.hooks.editor.name")}
-            onInput={(event) => (event.currentTarget.size = Math.max(8, event.currentTarget.value.length))}
-            onChange={(event) => {
-              const value = event.currentTarget.value.trim()
-              if (value && value !== props.name) return props.onRename(value)
-              event.currentTarget.value = props.name
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") event.currentTarget.blur()
-              if (event.key !== "Escape") return
-              event.preventDefault()
-              event.stopPropagation()
-              event.currentTarget.value = props.name
-              event.currentTarget.blur()
-            }}
-          />
-        </nav>
-        <span class="wf-badges">
-          <Show when={!props.readOnly}><HeadBadge document={props.document} /></Show>
-        </span>
-      </div>
-      {/* Workflow executions are hidden while the server has no run routes; the empty cell keeps the header centred. */}
-      <Show when={!workflow()} fallback={<span />}>
-        <div class="wf-range" role="tablist" aria-label={copy.t("orchestra.workflows.editor.view")} onKeyDown={tabKeydown}>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={props.tab === "editor"}
-            tabindex={props.tab === "editor" ? 0 : -1}
-            onClick={() => props.go(relayPath.editor(props.kind, props.document.id))}
+          <div class="wf-heading-copy">
+            <input
+              ref={nameInput}
+              class="wf-name"
+              value={props.name}
+              readOnly={props.readOnly}
+              size={Math.max(8, props.name.length)}
+              title={props.name}
+              aria-label={copy.t(workflow() ? "orchestra.workflows.editor.name" : "orchestra.hooks.editor.name")}
+              onInput={(event) => (event.currentTarget.size = Math.max(8, event.currentTarget.value.length))}
+              onChange={(event) => {
+                const value = event.currentTarget.value.trim()
+                if (value && value !== props.name) return props.onRename(value)
+                event.currentTarget.value = props.name
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") event.currentTarget.blur()
+                if (event.key !== "Escape") return
+                event.preventDefault()
+                event.stopPropagation()
+                event.currentTarget.value = props.name
+                event.currentTarget.blur()
+              }}
+            />
+            <div class="wf-heading-meta">
+              <Show when={!props.readOnly}>
+                <HeadBadge document={props.document} />
+              </Show>
+              <Show when={!workflow()}>
+                <span class="wf-install">
+                  <Show
+                    when={props.installKnown !== false}
+                    fallback={<span>{copy.t("orchestra.workflows.hookState.unknown")}</span>}
+                  >
+                    <button
+                      type="button"
+                      class="mx-toggle"
+                      role="switch"
+                      aria-checked={!!props.installed}
+                      aria-label={copy.t("orchestra.hooks.editor.installLabel")}
+                      title={published() || props.installExists ? undefined : copy.t("orchestra.hooks.publishFirst")}
+                      disabled={(!published() && !props.installExists) || props.installBusy}
+                      onClick={() => props.onInstall(!props.installed)}
+                    />
+                    {copy.t(
+                      props.installed
+                        ? "orchestra.hooks.installed"
+                        : props.installExists
+                          ? "orchestra.hooks.editor.paused"
+                          : "orchestra.hooks.notInstalled",
+                    )}
+                  </Show>
+                </span>
+              </Show>
+            </div>
+          </div>
+        </div>
+        <div class="wf-head-right">
+          <Show
+            when={!props.readOnly}
+            fallback={<span class="wf-save">{copy.t("orchestra.workflows.history.readOnly")}</span>}
           >
-            {copy.t("orchestra.workflows.editor.editor")}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={props.tab === "runs"}
-            tabindex={props.tab === "runs" ? 0 : -1}
-            onClick={() => props.go(relayPath.history(props.kind, props.document.id))}
-          >
-            {copy.t("orchestra.hooks.tab.activity")}
-            <Show when={props.runCount !== undefined}>
-              <span class="wf-count">{props.runCount}</span>
+            <Show when={!unsaved()}>
+              <SaveStatus save={props.save} onRetry={props.onRetry} onReload={props.onReload} />
             </Show>
+          </Show>
+          <Show when={props.issues.length}>
+            <button
+              type="button"
+              class="wf-issues"
+              aria-haspopup="menu"
+              onClick={(event) => setIssuesAnchor(event.currentTarget)}
+            >
+              <Ic name="warn" />
+              {copy.count(
+                props.issues.length,
+                "orchestra.workflows.count.issue.one",
+                "orchestra.workflows.count.issue.other",
+              )}
+            </button>
+          </Show>
+          <Show when={!workflow()}>
+            <button type="button" class="mx-btn" onClick={props.onTest}>
+              <Ic name="test" />
+              {copy.t("orchestra.hooks.test")}
+            </button>
+          </Show>
+          <Show when={publishReason()}>
+            {(reason) => (
+              <span class="wf-publish-reason" id="wf-publish-reason" title={reason()}>
+                {reason()}
+              </span>
+            )}
+          </Show>
+          <button
+            type="button"
+            class={props.canPublish ? "mx-btn primary" : "mx-btn"}
+            aria-describedby={publishReason() ? "wf-publish-reason" : undefined}
+            title={publishReason()}
+            disabled={!props.canPublish}
+            onPointerDown={publishWithRename}
+            onClick={props.onPublish}
+          >
+            <Ic name="upload" />
+            {copy.t("orchestra.workflows.editor.publish")}
+          </button>
+          <Show when={workflow()}>
+            <Show when={published() && props.onRun}>
+              <RunButton
+                document={props.document}
+                class={props.canPublish || props.onUseInChat ? "mx-btn" : "mx-btn primary"}
+                onRun={() => props.onRun?.()}
+              />
+            </Show>
+            <Show when={published() && props.onUseInChat}>
+              <button
+                type="button"
+                class={props.canPublish ? "mx-btn" : "mx-btn primary"}
+                title={copy.t("orchestra.workflows.editor.useInChatTitle")}
+                onClick={props.onUseInChat}
+              >
+                {copy.t("orchestra.workflows.editor.useInChat")}
+              </button>
+            </Show>
+          </Show>
+          <button
+            type="button"
+            class="mx-btn icon"
+            aria-haspopup="menu"
+            aria-label={copy.t("orchestra.workflows.editor.more")}
+            onClick={(event) => setMenu(event.currentTarget)}
+          >
+            <Ic name="more" />
+          </button>
+        </div>
+        <Show when={menu()}>
+          {(anchor) => (
+            <Menu
+              anchor={anchor()}
+              label={copy.t("orchestra.workflows.editor.more")}
+              items={props.menu}
+              onClose={() => setMenu(undefined)}
+            />
+          )}
+        </Show>
+        <Show when={issuesAnchor()}>
+          {(anchor) => (
+            <Menu
+              anchor={anchor()}
+              class="wf-pop issues"
+              label={copy.count(
+                props.issues.length,
+                "orchestra.workflows.count.issue.one",
+                "orchestra.workflows.count.issue.other",
+              )}
+              items={props.issues.map((issue) => ({
+                label: issue.text,
+                icon: "warn" as const,
+                run: () => props.onIssue(issue.node),
+              }))}
+              onClose={() => setIssuesAnchor(undefined)}
+            />
+          )}
+        </Show>
+      </header>
+      <Show when={unsaved()}>
+        <div class="wf-save-row">
+          <SaveStatus save={props.save} onRetry={props.onRetry} onReload={props.onReload} />
+        </div>
+      </Show>
+    </>
+  )
+}
+
+export function EditorToolbar(props: {
+  kind: RelayKind
+  id: string
+  flow: Flow
+  tab: "editor" | "runs"
+  count?: number
+  view: "list" | "canvas"
+  onView: (view: "list" | "canvas") => void
+  go: (path: string) => void
+}) {
+  const copy = useRelayCopy()
+  return (
+    <div class="wf-editor-toolbar">
+      <Show
+        when={props.kind === "workflow"}
+        fallback={<EditorTabs id={props.id} tab={props.tab} count={props.count} go={props.go} />}
+      >
+        <div class="wf-flow-summary">
+          <span>
+            {copy.count(
+              props.flow.phases.length,
+              "orchestra.workflows.count.phase.one",
+              "orchestra.workflows.count.phase.other",
+            )}
+          </span>
+          <span class="wf-summary-dot" aria-hidden="true" />
+          <span>
+            {copy.count(
+              checkCount(props.flow),
+              "orchestra.workflows.count.check.one",
+              "orchestra.workflows.count.check.other",
+            )}
+          </span>
+        </div>
+      </Show>
+      <Show when={props.tab === "editor"}>
+        <div class="wf-viewbar" role="group" aria-label={copy.t("orchestra.workflows.view.label")}>
+          <button type="button" aria-pressed={props.view === "list"} onClick={() => props.onView("list")}>
+            <Ic name="list" />
+            {copy.t("orchestra.workflows.view.list")}
+          </button>
+          <button type="button" aria-pressed={props.view === "canvas"} onClick={() => props.onView("canvas")}>
+            <Ic name="workflows" />
+            {copy.t("orchestra.workflows.view.canvas")}
           </button>
         </div>
       </Show>
-      <div class="wf-head-right">
-        <Show when={!props.readOnly} fallback={<span class="wf-save">{copy.t("orchestra.workflows.history.readOnly")}</span>}>
-          <Show when={!unsaved()}>
-            <SaveStatus save={props.save} onRetry={props.onRetry} onReload={props.onReload} />
-          </Show>
+    </div>
+  )
+}
+
+function EditorTabs(props: { id: string; tab: "editor" | "runs"; count?: number; go: (path: string) => void }) {
+  const copy = useRelayCopy()
+  return (
+    <div class="wf-range" role="tablist" aria-label={copy.t("orchestra.workflows.editor.view")} onKeyDown={tabKeydown}>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={props.tab === "editor"}
+        tabindex={props.tab === "editor" ? 0 : -1}
+        onClick={() => props.go(relayPath.editor("hook", props.id))}
+      >
+        {copy.t("orchestra.workflows.editor.editor")}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={props.tab === "runs"}
+        tabindex={props.tab === "runs" ? 0 : -1}
+        onClick={() => props.go(relayPath.history("hook", props.id))}
+      >
+        {copy.t("orchestra.hooks.tab.activity")}
+        <Show when={props.count !== undefined}>
+          <span class="wf-count">{props.count}</span>
         </Show>
-        <Show when={props.issues.length}>
-          <button
-            type="button"
-            class="wf-issues"
-            aria-haspopup="menu"
-            onClick={(event) => setIssuesAnchor(event.currentTarget)}
-          >
-            <Ic name="warn" />
-            {copy.count(
-              props.issues.length,
-              "orchestra.workflows.count.issue.one",
-              "orchestra.workflows.count.issue.other",
-            )}
-          </button>
-        </Show>
-        <Show when={!workflow()}>
-          <button type="button" class="mx-btn" onClick={props.onTest}>
-            <Ic name="test" />
-            {copy.t("orchestra.hooks.test")}
-          </button>
-        </Show>
-        <Show when={publishReason()}>
-          {(reason) => (
-            <span class="wf-publish-reason" id="wf-publish-reason" title={reason()}>
-              {reason()}
-            </span>
-          )}
-        </Show>
-        <button
-          type="button"
-          class={props.canPublish ? "mx-btn primary" : "mx-btn"}
-          aria-describedby={publishReason() ? "wf-publish-reason" : undefined}
-          disabled={!props.canPublish}
-          onPointerDown={publishWithRename}
-          onClick={props.onPublish}
-        >
-          <Ic name="upload" />
-          {copy.t("orchestra.workflows.editor.publish")}
-        </button>
-        <Show
-          when={workflow()}
-          fallback={
-            <span class="wf-install">
-              <Show when={props.installKnown !== false} fallback={<span>{copy.t("orchestra.workflows.hookState.unknown")}</span>}>
-              <button
-                type="button"
-                class="mx-toggle"
-                role="switch"
-                aria-checked={!!props.installed}
-                aria-label={copy.t("orchestra.hooks.editor.installLabel")}
-                title={published() || props.installExists ? undefined : copy.t("orchestra.hooks.publishFirst")}
-                disabled={(!published() && !props.installExists) || props.installBusy}
-                onClick={() => props.onInstall(!props.installed)}
-              />
-              {copy.t(
-                props.installed
-                  ? "orchestra.hooks.installed"
-                  : props.installExists
-                    ? "orchestra.hooks.editor.paused"
-                    : "orchestra.hooks.notInstalled",
-              )}
-              </Show>
-            </span>
-          }
-        >
-          <Show when={published() && props.onRun}>
-            <RunButton
-              document={props.document}
-              class={props.canPublish ? "mx-btn" : "mx-btn primary"}
-              onRun={() => props.onRun?.()}
-            />
-          </Show>
-          <Show when={published() && props.onUseInChat}>
-            <button
-              type="button"
-              class={props.canPublish ? "mx-btn" : "mx-btn primary"}
-              title={copy.t("orchestra.workflows.editor.useInChatTitle")}
-              onClick={props.onUseInChat}
-            >
-              {copy.t("orchestra.workflows.editor.useInChat")}
-            </button>
-          </Show>
-        </Show>
-        <button
-          type="button"
-          class="mx-btn icon"
-          aria-haspopup="menu"
-          aria-label={copy.t("orchestra.workflows.editor.more")}
-          onClick={(event) => setMenu(event.currentTarget)}
-        >
-          <Ic name="more" />
-        </button>
-      </div>
-      <Show when={menu()}>
-        {(anchor) => (
-          <Menu
-            anchor={anchor()}
-            label={copy.t("orchestra.workflows.editor.more")}
-            items={props.menu}
-            onClose={() => setMenu(undefined)}
-          />
-        )}
-      </Show>
-      <Show when={issuesAnchor()}>
-        {(anchor) => (
-          <Menu
-            anchor={anchor()}
-            class="wf-pop issues"
-            label={copy.count(
-              props.issues.length,
-              "orchestra.workflows.count.issue.one",
-              "orchestra.workflows.count.issue.other",
-            )}
-            items={props.issues.map((issue) => ({
-              label: issue.text,
-              icon: "warn" as const,
-              run: () => props.onIssue(issue.node),
-            }))}
-            onClose={() => setIssuesAnchor(undefined)}
-          />
-        )}
-      </Show>
-    </header>
-    <Show when={unsaved()}>
-      <div class="wf-save-row">
-        <SaveStatus save={props.save} onRetry={props.onRetry} onReload={props.onReload} />
-      </div>
-    </Show>
-    </>
+      </button>
+    </div>
   )
 }
 
@@ -330,9 +377,12 @@ export function SaveStatus(props: {
       .catch((error: unknown) => {
         showToast({
           title: copy.t("orchestra.workflows.menu.duplicateFailed"),
-          description: writeFailure(error) === "offline"
-            ? copy.t("orchestra.workflows.editor.offline")
-            : error instanceof Error ? error.message : String(error),
+          description:
+            writeFailure(error) === "offline"
+              ? copy.t("orchestra.workflows.editor.offline")
+              : error instanceof Error
+                ? error.message
+                : String(error),
         })
       })
     if (created) scope.go(relayPath.editor(scope.draft.state.flow.kind, created.id))

@@ -1,0 +1,464 @@
+/* Hooks keep the approved Orchestra materials: raised content, quiet borders and one primary action.
+   These sections replace Hook library and Hook rule in relay.css; activity and simulation are scoped here. */
+
+[data-mx-page="orchestra-hooks"] {
+  container: hook-library / inline-size;
+}
+.hk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.hk-scope {
+  max-inline-size: 76ch;
+  margin: 0 0 20px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.65;
+}
+.hk-library-table,
+.hk-activity-table {
+  box-shadow: var(--mx-card-shadow);
+}
+.wf-lhead.hk,
+.wf-lrow.hk {
+  grid-template-columns: 36px minmax(0, 1fr) 138px minmax(210px, 258px) 32px;
+  gap: 14px;
+}
+.wf-lhead.hk {
+  padding-inline: 18px;
+  letter-spacing: 0.08em;
+}
+.wf-lrow.hk {
+  min-block-size: 100px;
+  padding: 18px;
+}
+.wf-lrow.hk:focus-visible {
+  outline-offset: -3px;
+}
+.wf-lrow.hk > .mx-mark {
+  align-self: start;
+  margin-block-start: 2px;
+}
+.wf-lrow.hk .mx-grow > strong {
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.4;
+}
+.wf-lrow.hk .mx-grow > small {
+  max-inline-size: 66ch;
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.55;
+}
+.wf-lrow.hk .wf-badges {
+  align-self: start;
+  padding-block-start: 2px;
+}
+.wf-state.hk-state {
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+  white-space: normal;
+}
+.hk-state .mx-toggle {
+  flex: none;
+  margin-block-start: 3px;
+}
+.hk-state > span {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.hk-state small {
+  display: block;
+  margin: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.hk-state small.hk-stale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: var(--mx-warm);
+}
+.hk-state .mx-btn {
+  min-block-size: 30px;
+  padding-inline: 8px;
+}
+.hk-template-heading {
+  margin-block-start: 36px;
+}
+.wf-tpl-grid.hk-templates {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.hk-templates .wf-tpl {
+  min-block-size: 170px;
+  padding: 20px;
+}
+.hk-templates .mx-card-top {
+  align-items: flex-start;
+  gap: 12px;
+}
+.hk-templates .mx-card-top h3 {
+  margin-block-start: 4px;
+  font-size: var(--orchestra-font-size-lg);
+  line-height: 1.45;
+}
+.hk-templates .mx-mark {
+  flex: none;
+}
+.hk-templates .mx-mark svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+.hk-templates .wf-tpl > p {
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.65;
+}
+.hk-empty {
+  padding-block: 38px;
+}
+.hk-empty .mx-mark {
+  color: var(--mx-dim);
+}
+.hk-empty > p {
+  max-inline-size: 58ch;
+  margin-inline: auto;
+}
+
+.hk-query-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+}
+.hk-query-status > .wf-ic {
+  flex: none;
+  margin-block-start: 2px;
+}
+.hk-query-status > span {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.hk-query-status > .mx-btn {
+  flex: none;
+}
+.hk-query-status.mx-error {
+  border-color: color-mix(in srgb, var(--mx-bad) 26%, transparent);
+  color: var(--mx-bad);
+}
+.hk-damaged {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--mx-bad) 38%, transparent);
+  border-radius: var(--orchestra-radius-lg);
+  background: color-mix(in srgb, var(--mx-bad) 6%, var(--mx-raised));
+  box-shadow: var(--mx-card-shadow);
+  color: var(--mx-bad);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+}
+.hk-damaged-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--orchestra-font-size-md);
+}
+.hk-damaged-head .wf-ic {
+  flex: none;
+}
+.hk-damaged p,
+.hk-damaged small {
+  margin: 0;
+}
+.hk-damaged small {
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+  overflow-wrap: anywhere;
+}
+.hk-damaged-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 6px;
+}
+.hk-order {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hk-order li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-raised);
+}
+.hk-order li:focus-within {
+  border-color: var(--mx-rim);
+}
+.hk-order-n {
+  min-inline-size: 20px;
+  color: var(--mx-dim);
+  font: 500 var(--orchestra-font-size-sm) var(--mx-sans);
+}
+.hk-order-name {
+  flex: 1;
+  min-inline-size: 0;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-md);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.hk-order .hk-up {
+  transform: rotate(-90deg);
+}
+.hk-order .hk-down {
+  transform: rotate(90deg);
+}
+.hk-dialog-error {
+  margin: 16px 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* Activity is a ledger of action decisions, not a run counter. */
+.hk-activity {
+  container: hook-activity / inline-size;
+}
+.hk-activity-page .mx-inner {
+  padding-block-start: 28px;
+}
+.hk-activity-filters {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  margin-block-end: 18px;
+}
+.hk-activity-hook {
+  min-inline-size: 180px;
+  margin: 0;
+}
+.hk-activity-filters .wf-range {
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+}
+.hk-activity-filters > .mx-link {
+  min-block-size: 32px;
+}
+.hk-activity-head,
+.hk-activity-row {
+  grid-template-columns: 32px minmax(0, 1fr) 132px 180px 32px;
+  gap: 14px;
+}
+.hk-activity-row {
+  padding: 16px 18px;
+}
+.hk-activity-subject {
+  overflow-wrap: anywhere;
+}
+.hk-activity-subject bdi {
+  font: 500 var(--orchestra-font-size-sm) var(--mx-mono);
+}
+.hk-activity-row .mx-grow small {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.hk-activity-time {
+  white-space: normal;
+}
+.hk-session-link {
+  display: block;
+  margin-block-start: 4px;
+}
+.hk-activity-row .wf-actions {
+  align-self: start;
+}
+
+/* Local sample results never imply publication, installation or a real decision. */
+.hk-test {
+  display: grid;
+  gap: 14px;
+}
+.hk-test > .mx-field,
+.hk-test > .mx-note {
+  margin: 0;
+}
+.hk-test-input {
+  font-family: var(--mx-mono);
+}
+.hk-test-event {
+  margin: 0 0 2px;
+}
+.hk-test-result {
+  margin-block-start: 6px;
+  padding: 18px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-raised);
+  box-shadow: var(--mx-card-shadow);
+}
+.hk-test-result-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.hk-test-result-head > .mx-mark {
+  flex: none;
+  color: var(--mx-dim);
+}
+.hk-test-result-head strong {
+  display: block;
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-md) var(--mx-emphasis);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.hk-test-result-head p {
+  margin: 4px 0 0;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+}
+.hk-test-result h3 {
+  margin: 18px 0 10px;
+  color: var(--mx-dim);
+  font: 500 var(--orchestra-font-size-xs) var(--mx-sans);
+}
+.hk-test-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hk-test-path li {
+  display: flex;
+  min-inline-size: 0;
+  align-items: center;
+  gap: 7px;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+}
+.hk-test-node {
+  overflow-wrap: anywhere;
+}
+.hk-test-branch {
+  padding: 1px 6px;
+  border-radius: var(--orchestra-radius-xs);
+  background: var(--mx-soft);
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+}
+.hk-test-path .wf-ic {
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+  color: var(--mx-dim);
+}
+.hk-test-message {
+  margin-block-start: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--mx-line);
+  border-radius: var(--orchestra-radius-md);
+  background: var(--mx-soft);
+}
+.hk-test-message h3 {
+  margin: 0 0 6px;
+}
+.hk-test-message p {
+  margin: 0;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@container hook-library (max-width: 900px) {
+  .wf-lhead.hk {
+    display: none;
+  }
+  .wf-lrow.hk {
+    grid-template-columns: 36px minmax(0, 1fr) 32px;
+    gap: 10px 12px;
+  }
+  .wf-lrow.hk > .wf-badges,
+  .wf-lrow.hk > .hk-state {
+    grid-column: 2 / -1;
+  }
+  .wf-lrow.hk > .wf-actions {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+@container hook-library (max-width: 560px) {
+  .mx-inner {
+    inline-size: calc(100% - 40px);
+    padding-block: 28px 40px;
+  }
+  .mx-heading {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .mx-heading > div {
+    inline-size: 100%;
+  }
+  .hk-actions .mx-btn {
+    min-block-size: 40px;
+  }
+  .wf-tpl-grid.hk-templates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hk-templates .wf-tpl {
+    min-block-size: 0;
+  }
+  .hk-query-status {
+    flex-wrap: wrap;
+  }
+  .hk-query-status > .mx-btn {
+    margin-inline-start: auto;
+  }
+}
+@container hook-activity (max-width: 760px) {
+  .hk-activity-head {
+    display: none;
+  }
+  .hk-activity-row {
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    gap: 10px 12px;
+  }
+  .hk-activity-row > div:nth-child(3),
+  .hk-activity-row > .hk-activity-time {
+    grid-column: 2 / -1;
+  }
+  .hk-activity-row > .wf-actions {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .hk-activity-filters .wf-range {
+    inline-size: 100%;
+  }
+}
