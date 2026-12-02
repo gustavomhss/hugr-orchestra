@@ -242,8 +242,11 @@ for (const scheme of ["dark", "light"] as const) {
     await catalog.getByText("Record details", { exact: true }).click()
     expect(await auditAccessibility(page, [dialog])).toEqual([])
     results.push(...(await measureContrast(page, governanceRecordText)))
-    await governance.getByRole("tab", { name: "Reviews", exact: true }).click()
-    await governance.getByRole("button", { name: "Show in chat Validation record", exact: true }).focus()
+    await governance.getByRole("tab", { name: "Reviews", exact: true }).press("Enter")
+    // Reach the action from its preceding disclosure with an actual Tab, which activates :focus-visible.
+    await governance.locator('[data-kind="validation"]').getByText("Record details", { exact: true }).focus()
+    await page.keyboard.press("Tab")
+    await expect(governance.getByRole("button", { name: "Show in chat Validation record", exact: true })).toBeFocused()
     results.push(
       ...(await measureContrast(page, [
         ring(
