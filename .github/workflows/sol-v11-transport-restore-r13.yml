@@ -1,4 +1,5 @@
 name: SOL V11 transport restoration r13 qualification
+# Publish the unchanged source suite through the owner Git transport.
 on:
   push:
     branches: [sol-v11-operators]
