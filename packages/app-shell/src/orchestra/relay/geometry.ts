@@ -1,10 +1,14 @@
-// Canvas geometry in world units (CSS pixels at 100%). Node tiles are 56px squares; ports sit on the
-// vertical centre, or at 18/38 when a node has two outputs.
+// Canvas geometry in world units (CSS pixels at 100%). Document coordinates retain the original 56px
+// layout; the reversible projection makes room for 96px tiles and their labels without editing a graph on open.
 
-export const NODE = 56
-export const MIN_ZOOM = 0.3
+export const DOCUMENT_NODE = 56
+export const NODE = 96
+export const LABEL_WIDTH = 160
+export const MIN_ZOOM = 0.1
 export const MAX_ZOOM = 2
 export const GRID = 8
+const SCALE_X = 1.25
+const SCALE_Y = 2
 // The width of the add drawer, which covers that much of the canvas.
 export const DRAWER = 340
 
@@ -14,19 +18,34 @@ export type View = { k: number; x: number; y: number }
 
 export const snap = (value: number) => Math.round(value / GRID) * GRID
 
+export const toCanvas = (point: Point): Point => ({ x: point.x * SCALE_X, y: point.y * SCALE_Y })
+export const toDocument = (point: Point): Point => ({ x: point.x / SCALE_X, y: point.y / SCALE_Y })
+
+// The document's 8px grid remains the authority while dragging, even though the axes are projected differently.
+export function snapCanvas(point: Point): Point {
+  const document = toDocument(point)
+  return toCanvas({ x: snap(document.x), y: snap(document.y) })
+}
+
+// A dragged catalog item lands with its visible tile centred under the pointer, then snaps in document space.
+export function dropPosition(point: Point): Point {
+  const document = toDocument({ x: point.x - NODE / 2, y: point.y - NODE / 2 })
+  return { x: snap(document.x), y: snap(document.y) }
+}
+
 export function portY(node: Point, port: number, outputs: number) {
-  if (outputs === 2) return node.y + (port ? 38 : 18)
+  if (outputs === 2) return node.y + (port ? (NODE * 2) / 3 : NODE / 3)
   return node.y + NODE / 2
 }
 
-// A phase box: room for the 44px header above the tiles and the two label lines below them.
+// A phase box: a 44px header, breathing room above the tiles, and a two-line name plus subtitle below.
 export function groupRect(members: Point[]): Rect | undefined {
   if (!members.length) return
   const xs = members.map((node) => node.x)
   const ys = members.map((node) => node.y)
-  const x = Math.min(...xs) - 40
-  const y = Math.min(...ys) - 72
-  return { x, y, w: Math.max(...xs) - Math.min(...xs) + NODE + 80, h: Math.max(...ys) - Math.min(...ys) + NODE + 118 }
+  const x = Math.min(...xs) - 44
+  const y = Math.min(...ys) - 88
+  return { x, y, w: Math.max(...xs) - Math.min(...xs) + NODE + 88, h: Math.max(...ys) - Math.min(...ys) + NODE + 172 }
 }
 
 // Forward wires are a horizontal S-curve. A wire that has to go back (the next phase row) leaves to the right,
@@ -68,7 +87,7 @@ export function edgePath(input: {
     [left, ty],
     [tx, ty],
   ]
-  return { d: rounded(points, 10), mx: (right + left) / 2, my: midY, back: true }
+  return { d: rounded(points, 16), mx: (right + left) / 2, my: midY, back: true }
 }
 
 export function rounded(points: [number, number][], radius: number) {
@@ -88,11 +107,11 @@ export function rounded(points: [number, number][], radius: number) {
   return `M${first[0]} ${first[1]}${corners.join("")} L${last[0]} ${last[1]}`
 }
 
-// Room around the nodes for labels below and phase headers above.
+// Includes the outer phase padding, return-wire corridors, external labels and the final add-step stub.
 export function bounds(nodes: Point[]): Rect {
   if (!nodes.length) return { x: 0, y: 0, w: 400, h: 300 }
-  const xs = nodes.flatMap((node) => [node.x - 30, node.x + NODE + 40])
-  const ys = nodes.flatMap((node) => [node.y - 80, node.y + NODE + 50])
+  const xs = nodes.flatMap((node) => [node.x - 64, node.x + NODE + 64])
+  const ys = nodes.flatMap((node) => [node.y - 96, node.y + NODE + 88])
   return {
     x: Math.min(...xs),
     y: Math.min(...ys),
@@ -111,7 +130,7 @@ export function viewInset(drawer: boolean, rtl: boolean) {
 }
 
 // One mouse-wheel notch reports a deltaY of about 100 and a trackpad pinch single digits; either zooms by at most 10%
-// per event, so a wheel has usable steps between 30% and 200%.
+// per event, so a wheel has usable steps between 10% and 200%.
 export const wheelFactor = (deltaY: number) => Math.min(1.1, Math.max(0.9, Math.exp(-deltaY * 0.01)))
 
 // Fits the content inside the area the overlays leave free, never above 100%.
@@ -127,6 +146,26 @@ export function fitView(
     k,
     x: inset.left + (w - content.w * k) / 2 - content.x * k,
     y: inset.top + (h - content.h * k) / 2 - content.y * k,
+  }
+}
+
+// Compact flows open as an overview on desktop. Extensive graphs and narrow screens start at their entry with
+// readable tiles; Fit remains an explicit overview. Height also constrains the entry so a short viewport cannot cut it off.
+export function initialView(
+  content: Rect,
+  entry: Point | undefined,
+  viewport: { w: number; h: number },
+  inset: { left: number; top: number; right: number; bottom: number },
+): View {
+  const fitted = fitView(content, viewport, inset)
+  if (!entry || fitted.k >= (viewport.w >= 900 ? 0.55 : 0.75)) return fitted
+  const w = Math.max(1, viewport.w - inset.left - inset.right)
+  const h = Math.max(1, viewport.h - inset.top - inset.bottom)
+  const k = clampZoom(Math.min(0.85, w / (NODE + 128), h / (NODE + 88)))
+  return {
+    k,
+    x: inset.left + Math.max(0, Math.min(64 * k, (w - NODE * k) / 2)) - entry.x * k,
+    y: inset.top + Math.max(0, Math.min(80 * k, (h - (NODE + 88) * k) / 2)) - entry.y * k,
   }
 }
 
@@ -218,7 +257,7 @@ export function neighbour<T extends Point & { id: string }>(
     .flatMap((node) => {
       const along = (horizontal ? node.x - origin.x : node.y - origin.y) * sign
       const across = Math.abs(horizontal ? node.y - origin.y : node.x - origin.x)
-      return node.id !== from && along > NODE / 2 ? [{ id: node.id, score: along + across * 2 }] : []
+      return node.id !== from && along > DOCUMENT_NODE / 2 ? [{ id: node.id, score: along + across * 2 }] : []
     })
     .sort((a, b) => a.score - b.score)[0]?.id
 }

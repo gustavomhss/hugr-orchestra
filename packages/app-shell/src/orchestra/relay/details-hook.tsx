@@ -98,6 +98,8 @@ export function HookDetails(props: Props) {
       kind={kind()}
       previous={props.flow.nodes[index() - 1]}
       next={props.flow.nodes[index() + 1]}
+      position={{ index: index() + 1, total: props.flow.nodes.length }}
+      runs={!!props.decision}
       input={
         <Show when={!props.decisionStatus && props.installed !== false} fallback={<DecisionStatus {...props} />}>
           <Input {...props} />
@@ -121,6 +123,16 @@ export function HookDetails(props: Props) {
         </Show>
       }
       save={props.save}
+      summary={
+        <Show when={!props.decision}>
+          <div class="wf-col-head">
+            <h3>{copy.t("orchestra.hooks.tab.activity")}</h3>
+          </div>
+          <Show when={!props.decisionStatus && props.installed !== false} fallback={<DecisionStatus {...props} />}>
+            <p class="mx-hint">{copy.t("orchestra.hooks.details.notFired")}</p>
+          </Show>
+        </Show>
+      }
       readOnly={props.readOnly}
       actions={
         <button type="button" class="mx-btn" onClick={props.onTest}>

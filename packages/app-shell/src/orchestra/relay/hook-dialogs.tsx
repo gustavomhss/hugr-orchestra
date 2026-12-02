@@ -2,7 +2,7 @@ import { getFilename } from "@orchestra/core/util/path"
 import { For, Show } from "solid-js"
 import { showToast } from "@/utils/toast"
 import { RelayError, type RelayInstall } from "./client"
-import { createAction } from "./dialogs"
+import { createAction, failure } from "./dialogs"
 import { installNotice, refreshInstalls } from "./hook-install"
 import type { RelaySource } from "./source"
 import { Ic, RelayDialog, useRelayCopy } from "./ui"
@@ -111,49 +111,76 @@ export function OrderDialog(props: { source: RelaySource; name: (document: strin
       onClose={props.onClose}
       onSubmit={props.onClose}
       foot={
-        <button type="submit" class="mx-btn primary">
+        <button type="submit" class="mx-btn primary" disabled={action.busy()}>
           {copy.t("orchestra.hooks.order.done")}
         </button>
       }
     >
-      <ol ref={rows} class="hk-order">
-        <For each={list()}>
-          {(item, index) => {
-            const name = () => props.name(item.document)
-            return (
-              <li data-install={item.installID}>
-                <span class="hk-order-n">{index() + 1}</span>
-                <span class="hk-order-name">{name()}</span>
-                <Show when={item.unpublished || !item.enabled}>
-                  <span class="mx-badge">
-                    {copy.t(item.unpublished ? "orchestra.hooks.row.unpublished" : "orchestra.hooks.row.paused")}
+      <Show
+        when={props.source.installs.isSuccess}
+        fallback={
+          <div
+            class="hk-query-status"
+            classList={{ "mx-error": props.source.installs.isError }}
+            role={props.source.installs.isError ? "alert" : "status"}
+          >
+            <span>
+              {copy.t(
+                props.source.installs.isError
+                  ? "orchestra.workflows.hookState.installs.error"
+                  : "orchestra.workflows.hookState.installs.loading",
+                { reason: props.source.installs.isError ? failure(props.source.installs.error) : "" },
+              )}
+            </span>
+            <Show when={props.source.installs.isError}>
+              <button type="button" class="mx-btn" onClick={() => void props.source.installs.refetch()}>
+                {copy.t("orchestra.workflows.retry")}
+              </button>
+            </Show>
+          </div>
+        }
+      >
+        <ol ref={rows} class="hk-order" aria-label={copy.t("orchestra.hooks.order.title")}>
+          <For each={list()}>
+            {(item, index) => {
+              const name = () => props.name(item.document)
+              return (
+                <li data-install={item.installID}>
+                  <span class="hk-order-n">{index() + 1}</span>
+                  <span class="hk-order-name" title={name()}>
+                    {name()}
                   </span>
-                </Show>
-                <button
-                  type="button"
-                  class="mx-btn icon"
-                  aria-label={copy.t("orchestra.hooks.order.up", { name: name() })}
-                  data-move="up"
-                  disabled={action.busy() || index() === 0}
-                  onClick={() => void move(index(), -1)}
-                >
-                  <Ic name="chevron" class="wf-ic hk-up" />
-                </button>
-                <button
-                  type="button"
-                  class="mx-btn icon"
-                  aria-label={copy.t("orchestra.hooks.order.down", { name: name() })}
-                  data-move="down"
-                  disabled={action.busy() || index() === list().length - 1}
-                  onClick={() => void move(index(), 1)}
-                >
-                  <Ic name="chevron" class="wf-ic hk-down" />
-                </button>
-              </li>
-            )
-          }}
-        </For>
-      </ol>
+                  <Show when={item.unpublished || !item.enabled}>
+                    <span class="mx-badge">
+                      {copy.t(item.unpublished ? "orchestra.hooks.row.unpublished" : "orchestra.hooks.row.paused")}
+                    </span>
+                  </Show>
+                  <button
+                    type="button"
+                    class="mx-btn icon"
+                    aria-label={copy.t("orchestra.hooks.order.up", { name: name() })}
+                    data-move="up"
+                    disabled={action.busy() || index() === 0}
+                    onClick={() => void move(index(), -1)}
+                  >
+                    <Ic name="chevron" class="wf-ic hk-up" />
+                  </button>
+                  <button
+                    type="button"
+                    class="mx-btn icon"
+                    aria-label={copy.t("orchestra.hooks.order.down", { name: name() })}
+                    data-move="down"
+                    disabled={action.busy() || index() === list().length - 1}
+                    onClick={() => void move(index(), 1)}
+                  >
+                    <Ic name="chevron" class="wf-ic hk-down" />
+                  </button>
+                </li>
+              )
+            }}
+          </For>
+        </ol>
+      </Show>
       <Failure message={action.error()} />
     </RelayDialog>
   )
@@ -176,7 +203,7 @@ function DangerFoot(props: { busy: boolean; submit: string; onCancel: () => void
 function Failure(props: { message: string | undefined }) {
   return (
     <Show when={props.message}>
-      <p class="mx-error" role="alert" style={{ margin: "14px 0 0" }}>
+      <p class="mx-error hk-dialog-error" role="alert">
         {props.message}
       </p>
     </Show>

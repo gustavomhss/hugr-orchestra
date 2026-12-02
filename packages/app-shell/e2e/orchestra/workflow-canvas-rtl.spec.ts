@@ -20,11 +20,15 @@ test.afterEach(({ page }) => expect(errors.get(page)).toEqual([]))
 async function openArabic(page: Page) {
   await setupRelay(page)
   // Registered after the fixture's own init script, so the stored language is Arabic when the app starts.
-  await page.addInitScript(() => localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale: "ar" })))
+  await page.addInitScript(() =>
+    localStorage.setItem("orchestra.global.dat:language", JSON.stringify({ locale: "ar" })),
+  )
   await page.goto("/orchestra/workflows/relay-wp-execute", { waitUntil: "domcontentloaded" })
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl", { timeout: 60_000 })
   await expect(canvas(page)).toBeVisible({ timeout: 60_000 })
   await expect(canvas(page).locator(".wf-node")).toHaveCount(14)
+  // This suite exercises an overview of the whole graph; opening the editor prioritizes a readable entry.
+  await canvas(page).getByRole("button", { name: "Fit view (1)" }).click()
 }
 
 // What the canvas draws, and which of it lies outside the canvas's own box: a step is its tile, a wire its path and a
@@ -34,7 +38,9 @@ function drawn(page: Page) {
     const area = host.getBoundingClientRect()
     const outside = (element: Element) => {
       const box = element.getBoundingClientRect()
-      return box.left < area.left - 1 || box.right > area.right + 1 || box.top < area.top - 1 || box.bottom > area.bottom + 1
+      return (
+        box.left < area.left - 1 || box.right > area.right + 1 || box.top < area.top - 1 || box.bottom > area.bottom + 1
+      )
     }
     const steps = Array.from(host.querySelectorAll<HTMLElement>(".wf-node"))
     const wires = Array.from(host.querySelectorAll(".wf-wire"))
@@ -52,7 +58,9 @@ function drawn(page: Page) {
   })
 }
 
-test("rtl canvas: steps, wires and the + stub are inside the canvas after load and after Fit view", async ({ page }) => {
+test("rtl canvas: steps, wires and the + stub are inside the canvas after Fit view and after zooming back out", async ({
+  page,
+}) => {
   await openArabic(page)
   await expect.poll(async () => (await drawn(page)).outside).toEqual([])
   const loaded = await drawn(page)

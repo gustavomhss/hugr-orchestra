@@ -19,6 +19,8 @@ import { chapterOf, parseRelayRoute, type RelayRoute } from "./route"
 import { createRelaySource, relayKey } from "./source"
 import { useRelayCopy } from "./ui"
 import "./relay.css"
+import "./relay-canvas-refinement.css"
+import "./relay-hooks-refinement.css"
 
 // The Workflows and Hooks chapters: one library, one editor, every view and layer on its own URL.
 export function RelayChapter(props: ChapterPageProps & { kind: RelayKind }) {
@@ -142,39 +144,38 @@ export function RelayChapter(props: ChapterPageProps & { kind: RelayKind }) {
         </Match>
         <Match when={route().page === "library"}>
           {props.kind === "workflow" ? (
-              <WorkflowLibrary
-                source={source}
-                directory={props.directory}
-                route={library()!}
-                profile={profile()}
-                shared={shared()}
-                view={libraryView}
-                go={go}
-                close={close}
-              />
-            ) : (
-              <HookLibrary
-                source={source}
-                route={library()!}
-                profile={profile()}
-                shared={shared()}
-                go={go}
-                close={close}
-              />
-            )
-          }
-        </Match>
-        <Match when={route().page === "editor"}>
-            <Editor
+            <WorkflowLibrary
               source={source}
               directory={props.directory}
-              route={editor()!}
+              route={library()!}
               profile={profile()}
+              shared={shared()}
+              view={libraryView}
               go={go}
               close={close}
-              crumbs={setCrumbTrail}
-              openSession={(sessionID) => navigate(sessionHref(ServerConnection.key(props.server), sessionID))}
             />
+          ) : (
+            <HookLibrary
+              source={source}
+              route={library()!}
+              profile={profile()}
+              shared={shared()}
+              go={go}
+              close={close}
+            />
+          )}
+        </Match>
+        <Match when={route().page === "editor"}>
+          <Editor
+            source={source}
+            directory={props.directory}
+            route={editor()!}
+            profile={profile()}
+            go={go}
+            close={close}
+            crumbs={setCrumbTrail}
+            openSession={(sessionID) => navigate(sessionHref(ServerConnection.key(props.server), sessionID))}
+          />
         </Match>
       </Switch>
     </div>

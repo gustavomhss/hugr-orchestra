@@ -23,7 +23,11 @@ export function PhaseHead(props: {
     <div class="wf-group-head" data-grip={props.id}>
       <Show
         when={props.editing && props.editable}
-        fallback={<b onDblClick={() => props.editable && props.onEdit()}>{props.name}</b>}
+        fallback={
+          <b dir="auto" title={props.name} onDblClick={() => props.editable && props.onEdit()}>
+            {props.name}
+          </b>
+        }
       >
         <input
           class="wf-group-name"
@@ -47,6 +51,18 @@ export function PhaseHead(props: {
           onBlur={(event) => props.onCommit(event.currentTarget.value)}
         />
       </Show>
+      <Show when={props.protocol}>
+        <button
+          type="button"
+          class="wf-phase-protocol"
+          data-protocol={props.id}
+          aria-label={`${props.name} · ${props.protocol}`}
+          title={props.protocol}
+          onClick={props.onProtocol}
+        >
+          <Ic name="edit" />
+        </button>
+      </Show>
       <small>{props.steps}</small>
       <Show when={props.editable}>
         <span class="wf-group-tools">
@@ -57,11 +73,6 @@ export function PhaseHead(props: {
             <Ic name="close" />
           </button>
         </span>
-      </Show>
-      <Show when={props.protocol}>
-        <button type="button" class="mx-link" data-protocol={props.id} onClick={props.onProtocol}>
-          {props.protocol}
-        </button>
       </Show>
     </div>
   )

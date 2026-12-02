@@ -43,7 +43,7 @@ export function Params(props: Props) {
   // What is wrong with this step, so the dialog says it too; empty and unreadable checks explain themselves below.
   const problems = () =>
     issues(props.flow).flatMap((issue) =>
-      issueNode(issue) === props.node.id && issue.code !== "check-empty" && issue.code !== "checklist-invalid"
+      issueNode(issue) === props.node.id && !["check-empty", "checklist-invalid", "inject-empty"].includes(issue.code)
         ? [issueText(copy, props.flow, issue)]
         : [],
     )
@@ -191,7 +191,7 @@ export function Params(props: Props) {
           <label class="mx-field">
             <span>{copy.t("orchestra.workflows.details.instructions")}</span>
             <textarea
-              style={{ "min-height": "230px" }}
+              class="wf-instructions"
               placeholder={copy.t("orchestra.workflows.details.instructionsHint")}
               value={String(props.node.parameters.instructions ?? "")}
               onInput={(event) => update({ instructions: event.currentTarget.value })}
@@ -242,9 +242,7 @@ export function Params(props: Props) {
                   {copy.t("orchestra.workflows.details.skillMissingHint", { skill: skill() })}
                 </span>
               </Show>
-              <Show when={chosen()?.description}>
-                {(description) => <span class="mx-hint">{description()}</span>}
-              </Show>
+              <Show when={chosen()?.description}>{(description) => <span class="mx-hint">{description()}</span>}</Show>
               <Show when={skill() && !skillGone()}>
                 <span class="mx-hint">{copy.t("orchestra.workflows.details.skillLive")}</span>
               </Show>
@@ -451,10 +449,12 @@ function ContextFields(props: {
   onRemove?: () => void
 }) {
   const copy = useRelayCopy()
+  const error = createUniqueId()
   const picker = useProjectFile(() => props.directory)
   const update = (parameters: Record<string, unknown>) =>
     props.onChange(updateNode(props.flow, props.node.id, { parameters: { ...props.node.parameters, ...parameters } }))
   const file = () => String(props.node.parameters.file ?? "")
+  const empty = () => !file().trim() && !String(props.node.parameters.text ?? "").trim()
   // File is the source once a path is set; an empty path stays in file mode only while it was just chosen.
   const [chosen, setChosen] = createSignal(false)
   const fileMode = () => !!file() || chosen()
@@ -492,29 +492,37 @@ function ContextFields(props: {
       <Show
         when={fileMode()}
         fallback={
-          <label class="mx-field">
+          <label class="mx-field" classList={{ invalid: empty() }}>
             <span class="sr-only">{copy.t("orchestra.workflows.details.contextText")}</span>
             <textarea
               style={{ "min-height": "96px" }}
               placeholder={copy.t("orchestra.workflows.details.contextHint")}
               value={String(props.node.parameters.text ?? "")}
               readOnly={props.readOnly}
+              aria-invalid={empty()}
+              aria-describedby={empty() ? error : undefined}
               onInput={(event) => update({ text: event.currentTarget.value })}
             />
           </label>
         }
       >
-        <label class="mx-field">
+        <label class="mx-field" classList={{ invalid: empty() }}>
           <span class="sr-only">{copy.t("orchestra.workflows.details.contextFile")}</span>
           <div class="wf-file-row">
             <input
               placeholder={copy.t("orchestra.workflows.details.contextFilePlaceholder")}
               value={file()}
               readOnly={props.readOnly}
+              aria-invalid={empty()}
+              aria-describedby={empty() ? error : undefined}
               onInput={(event) => update({ file: event.currentTarget.value, text: "" })}
             />
             <Show when={picker.can() && !props.readOnly}>
-              <button type="button" class="mx-btn" onClick={() => picker.pick((path) => update({ file: path, text: "" }))}>
+              <button
+                type="button"
+                class="mx-btn"
+                onClick={() => picker.pick((path) => update({ file: path, text: "" }))}
+              >
                 <Ic name="open" />
                 {copy.t("orchestra.workflows.details.chooseFile")}
               </button>
@@ -522,6 +530,11 @@ function ContextFields(props: {
           </div>
           <span class="mx-hint">{copy.t("orchestra.workflows.details.contextFileHint")}</span>
         </label>
+      </Show>
+      <Show when={empty()}>
+        <p id={error} class="wf-field-error" role="status">
+          {copy.t("orchestra.workflows.issue.inject-empty", { name: props.node.name })}
+        </p>
       </Show>
     </div>
   )
@@ -634,6 +647,7 @@ function StartParams(props: Props) {
                   <Show when={expanded()}>
                     <PhaseNameField flow={props.flow} phase={phase()} onChange={props.onChange} />
                     <textarea
+                      data-focus-phase={props.focusPhase === phase().id ? "" : undefined}
                       aria-label={copy.t("orchestra.workflows.details.protocolLabel", { phase: phase().name })}
                       value={phase().description}
                       onInput={(event) =>

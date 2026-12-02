@@ -99,6 +99,7 @@ export const HOOKS_COPY = {
   "orchestra.hooks.activity.emptyAll": "Installed hooks record each event they handle here.",
   "orchestra.hooks.activity.emptyInstalled": "This hook records each event it handles here.",
   "orchestra.hooks.activity.emptyOff": "Install the published hook to record the events it handles.",
+  "orchestra.hooks.activity.emptyPaused": "Enable this hook to record the events it handles.",
   "orchestra.hooks.activity.loading": "Reading activity…",
   "orchestra.hooks.activity.unreadable": "Could not read the activity of {{names}}. The other hooks are shown.",
   "orchestra.hooks.activity.note": "Each row is one action a hook took in {{profile}}.",
@@ -274,6 +275,10 @@ export const HOOKS_COPY = {
   "orchestra.hooks.testDialog.description":
     "Walks this draft with a sample call, matching patterns the way installed hooks do. Run gates count as passed and Ask as approved. Nothing is blocked, installed or executed.",
   "orchestra.hooks.testDialog.run": "Run test",
+  "orchestra.hooks.testDialog.path": "Sample path",
+  "orchestra.hooks.port.yes": "Yes",
+  "orchestra.hooks.port.no": "No",
+  "orchestra.hooks.port.pass": "Pass",
   "orchestra.hooks.testDialog.noTrigger": "Add a trigger first.",
   "orchestra.hooks.testDialog.noAction": "No action reached",
   "orchestra.hooks.testDialog.invalid": "Invalid pattern. Check the conditions' patterns and test again.",
@@ -418,6 +423,7 @@ export const HOOKS_COPY_BR: Record<keyof typeof HOOKS_COPY, string> = {
   "orchestra.hooks.activity.emptyAll": "Os hooks instalados registram aqui cada evento que tratam.",
   "orchestra.hooks.activity.emptyInstalled": "Este hook registra aqui cada evento que trata.",
   "orchestra.hooks.activity.emptyOff": "Instale o hook publicado para registrar os eventos que ele trata.",
+  "orchestra.hooks.activity.emptyPaused": "Ative este hook para registrar os eventos que ele trata.",
   "orchestra.hooks.activity.loading": "Lendo a atividade…",
   "orchestra.hooks.activity.unreadable":
     "Não foi possível ler a atividade de {{names}}. Os outros hooks são mostrados.",
@@ -596,6 +602,10 @@ export const HOOKS_COPY_BR: Record<keyof typeof HOOKS_COPY, string> = {
   "orchestra.hooks.testDialog.description":
     "Percorre este rascunho com uma chamada de exemplo, comparando padrões como os hooks instalados fazem. Gates de execução contam como aprovados e Perguntar como aprovado. Nada é bloqueado, instalado ou executado.",
   "orchestra.hooks.testDialog.run": "Rodar teste",
+  "orchestra.hooks.testDialog.path": "Percurso da amostra",
+  "orchestra.hooks.port.yes": "Sim",
+  "orchestra.hooks.port.no": "Não",
+  "orchestra.hooks.port.pass": "Passou",
   "orchestra.hooks.testDialog.noTrigger": "Adicione um gatilho primeiro.",
   "orchestra.hooks.testDialog.noAction": "Nenhuma ação alcançada",
   "orchestra.hooks.testDialog.invalid": "Padrão inválido. Confira os padrões das condições e teste de novo.",

@@ -1,0 +1,408 @@
+import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test"
+import { setupRelay, type RelayState } from "./relay.fixture"
+
+test.use({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, serviceWorkers: "block", locale: "en-US" })
+
+const editor = (page: Page) => page.locator('[data-component="relay-editor"]')
+const canvas = (page: Page) => page.locator('[data-component="relay-canvas"]')
+const details = (page: Page) => page.locator('[data-component="relay-node-details"]')
+const tile = (page: Page, id: string) => canvas(page).locator(`.wf-node[data-id="${id}"] .wf-tile`)
+const saved = (page: Page) => editor(page).locator('.wf-head [data-save="saved"]')
+const errors = new WeakMap<Page, string[]>()
+
+test.beforeEach(({ page }) => {
+  const failures: string[] = []
+  errors.set(page, failures)
+  page.on("pageerror", (error) => failures.push(error.stack ?? error.message))
+})
+
+test.afterEach(({ page }) => expect(errors.get(page)).toEqual([]))
+
+async function capture(page: Page, info: TestInfo, name: string) {
+  await page.evaluate(() => document.fonts.ready)
+  const path = info.outputPath(`${name}.png`)
+  await page.screenshot({ path, animations: "disabled" })
+  // Attach immediately: a later assertion must not hide an earlier reviewable state.
+  await info.attach(name, { path, contentType: "image/png" })
+}
+
+async function insideViewport(page: Page, target: Locator) {
+  const viewport = page.viewportSize()!
+  await expect(target).toBeVisible()
+  await expect
+    .poll(async () => {
+      const box = await target.boundingBox()
+      if (!box) return Infinity
+      return Math.max(0, -box.x, -box.y, box.x + box.width - viewport.width, box.y + box.height - viewport.height)
+    })
+    .toBeLessThanOrEqual(0.5)
+}
+
+async function noPageOverflow(page: Page) {
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth))
+    .toBeLessThanOrEqual(1)
+}
+
+type StoredNode = { id: string; position: number[]; parameters: Record<string, unknown> }
+type SavedDocument = { nodes: StoredNode[]; nodeGroups: { id: string; description: string }[] }
+
+function positions(state: RelayState, id: string) {
+  const document = state.documents.find((item) => item.id === id)!
+  return Object.fromEntries((document.nodes as StoredNode[]).map((node) => [node.id, [...node.position]]))
+}
+
+for (const scheme of ["dark", "light"] as const) {
+  for (const width of [1280, 390]) {
+    test(`relay refinement: ${scheme} ${width} canvases and keyboard inspectors remain usable`, async ({
+      page,
+    }, info) => {
+      await page.setViewportSize({ width, height: 900 })
+      const state = await setupRelay(page, { scheme, view: "defaults" })
+      // A hook without recorded decisions needs only its editable parameters.
+      state.installs = state.installs.filter((item) => item.document !== "ask-shell")
+      const workflowPositions = positions(state, "relay-tdd_feature")
+      const hookPositions = positions(state, "ask-shell")
+
+      await page.goto("/orchestra/workflows")
+      await expect(page.getByRole("button", { name: "New workflow", exact: true })).toBeVisible()
+      await noPageOverflow(page)
+      await capture(page, info, `${scheme}-${width}-workflow-library`)
+      await page.goto("/orchestra/workflows/relay-tdd_feature")
+      await expect(canvas(page).locator(".wf-node")).toHaveCount(6)
+      await expect(editor(page).getByRole("button", { name: "Canvas", exact: true })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      )
+      await expect(canvas(page).locator(".wf-label")).toContainText([
+        "Workflow start",
+        "Inject context",
+        "Write code (TDD)",
+        "Implement gate",
+        "Self review",
+        "Review gate",
+      ])
+      await insideViewport(page, tile(page, "relay-start"))
+      await noPageOverflow(page)
+      await capture(page, info, `${scheme}-${width}-workflow`)
+
+      await tile(page, "relay-start").click()
+      await canvas(page).press("Enter")
+      await expect(details(page)).toHaveAccessibleName("Workflow start")
+      await details(page).getByRole("button", { name: "Next: Inject context", exact: true }).click()
+      await expect(details(page)).toHaveAccessibleName("Inject context")
+      await expect(details(page).getByRole("textbox", { name: "Text", exact: true })).toBeVisible()
+      await insideViewport(page, details(page))
+      await insideViewport(page, details(page).getByRole("button", { name: "Done", exact: true }))
+      await noPageOverflow(page)
+      await capture(page, info, `${scheme}-${width}-workflow-details`)
+      await details(page).getByRole("button", { name: "Previous: Workflow start", exact: true }).click()
+      await expect(details(page)).toHaveAccessibleName("Workflow start")
+      await details(page).getByRole("button", { name: "Done", exact: true }).click()
+      await expect(details(page)).toHaveCount(0)
+      await expect(canvas(page)).toBeFocused()
+
+      await page.goto("/orchestra/hooks")
+      await expect(page.getByRole("button", { name: "New hook", exact: true })).toBeVisible()
+      await noPageOverflow(page)
+      await capture(page, info, `${scheme}-${width}-hook-library`)
+      await page.goto("/orchestra/hooks/ask-shell")
+      await expect(canvas(page).locator(".wf-node")).toHaveCount(5)
+      await expect(editor(page).getByRole("button", { name: "Canvas", exact: true })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      )
+      await expect(canvas(page).locator(".wf-port-label")).toHaveText(["Yes", "No", "Yes", "No"])
+      await insideViewport(page, tile(page, "t"))
+      await noPageOverflow(page)
+      await capture(page, info, `${scheme}-${width}-hooks`)
+
+      await tile(page, "t").click()
+      await canvas(page).press("Enter")
+      await expect(details(page)).toHaveAccessibleName("Before shell command")
+      await details(page).getByRole("button", { name: "Next: Push command", exact: true }).click()
+      await expect(details(page)).toHaveAccessibleName("Push command")
+      await expect(details(page).getByRole("region", { name: "Parameters", exact: true })).toBeVisible()
+      await expect(details(page).getByRole("region", { name: "Input", exact: true })).toHaveCount(0)
+      await expect(details(page).getByRole("region", { name: "Output", exact: true })).toHaveCount(0)
+      await insideViewport(page, details(page))
+      await insideViewport(page, details(page).getByRole("button", { name: "Done", exact: true }))
+      await noPageOverflow(page)
+      await capture(page, info, `${scheme}-${width}-hook-details`)
+      await details(page).getByRole("button", { name: "Previous: Before shell command", exact: true }).click()
+      await expect(details(page)).toHaveAccessibleName("Before shell command")
+      await page.keyboard.press("Escape")
+      await expect(details(page)).toHaveCount(0)
+      await expect(canvas(page)).toBeFocused()
+
+      // Inspecting and navigating never turns a visual projection into an authoring change.
+      expect(state.writes).toEqual([])
+      expect(positions(state, "relay-tdd_feature")).toEqual(workflowPositions)
+      expect(positions(state, "ask-shell")).toEqual(hookPositions)
+    })
+  }
+}
+
+test("relay refinement: a template's missing context leads to its field, then phases and a new step can be published", async ({
+  page,
+}, info) => {
+  const state = await setupRelay(page, { view: "defaults" })
+  await page.goto("/orchestra/workflows/new")
+  const create = page.getByRole("dialog", { name: "New workflow", exact: true })
+  await expect(create.getByRole("radio", { name: /Start from scratch/ })).toHaveAttribute("aria-checked", "true")
+  await create.getByRole("radio", { name: /Test-driven feature/ }).click()
+  await create.getByRole("textbox", { name: "Name", exact: true }).fill("TDD refinement")
+  await create.getByRole("button", { name: "Create and open", exact: true }).click()
+  await expect(page).toHaveURL(/\/orchestra\/workflows\/doc-\d+$/)
+  await expect(canvas(page).locator(".wf-node")).toHaveCount(6)
+  const id = page.url().split("/").at(-1)!
+  const publish = editor(page).getByRole("button", { name: "Publish", exact: true })
+  await expect(publish).toBeDisabled()
+  await expect(publish).toHaveAccessibleDescription("Fix the issues before publishing")
+  await editor(page).getByRole("button", { name: "1 issue", exact: true }).click()
+  await page.getByRole("menuitem", { name: "Inject context needs text or a file to hand over.", exact: true }).click()
+  await expect(details(page)).toHaveAccessibleName("Inject context")
+  const context = details(page).getByRole("textbox", { name: "Text", exact: true })
+  await expect(context).toHaveAttribute("aria-invalid", "true")
+  await expect(context).toHaveAccessibleDescription("Inject context needs text or a file to hand over.")
+  await expect(context).toBeFocused()
+  await capture(page, info, "workflow-context-required")
+
+  const contextSaved = page.waitForRequest(
+    (request) => request.method() === "PATCH" && new URL(request.url()).pathname === `/api/relay/document/${id}`,
+  )
+  await context.fill("Implement session recovery and prove it with a failing test first.")
+  await expect(context).toHaveAttribute("aria-invalid", "false")
+  const contextBody = (await contextSaved).postDataJSON() as SavedDocument
+  expect(contextBody.nodes.find((node) => node.id === "implement.inject_context")?.parameters.text).toBe(
+    "Implement session recovery and prove it with a failing test first.",
+  )
+  await expect(saved(page)).toBeVisible()
+  await details(page).getByRole("button", { name: "Done", exact: true }).click()
+  await expect(publish).toBeEnabled()
+  await expect(editor(page).locator(".wf-issues")).toHaveCount(0)
+
+  await canvas(page).getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await canvas(page).locator('[data-protocol="implement"]').click()
+  await expect(details(page)).toHaveAccessibleName("Workflow start")
+  const instructions = details(page).getByRole("textbox", { name: "Implement (TDD) instructions", exact: true })
+  await expect(instructions).toBeVisible()
+  await expect(instructions).toBeFocused()
+  const phaseSaved = page.waitForRequest(
+    (request) => request.method() === "PATCH" && new URL(request.url()).pathname === `/api/relay/document/${id}`,
+  )
+  await instructions.fill("Write the regression before implementation; keep every change scoped to recovery.")
+  const phaseBody = (await phaseSaved).postDataJSON() as SavedDocument
+  expect(phaseBody.nodeGroups.find((phase) => phase.id === "implement")?.description).toBe(
+    "Write the regression before implementation; keep every change scoped to recovery.",
+  )
+  await expect(saved(page)).toBeVisible()
+  await capture(page, info, "workflow-phase-instructions")
+  await details(page).getByRole("button", { name: "Done", exact: true }).click()
+
+  await canvas(page).getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await tile(page, "review.checklist").click()
+  await canvas(page).press("n")
+  const add = page.locator('[data-component="relay-add-panel"]')
+  await expect(add).toBeVisible()
+  await add.getByRole("option", { name: /Agent step/ }).click()
+  await expect(details(page)).toHaveAccessibleName("Agent step")
+  await details(page)
+    .getByRole("textbox", { name: "Instructions", exact: true })
+    .fill("Summarize the recovery behavior and evidence.")
+  await expect(saved(page)).toBeVisible()
+  await details(page).getByRole("button", { name: "Done", exact: true }).click()
+  await expect(canvas(page).locator(".wf-node")).toHaveCount(7)
+  await expect(publish).toBeEnabled()
+  await publish.click()
+  const confirmation = page.getByRole("dialog", { name: "Publish TDD refinement", exact: true })
+  await expect(confirmation).toBeVisible()
+  await confirmation.getByRole("button", { name: "Publish", exact: true }).click()
+  await expect(confirmation).toHaveCount(0)
+  await expect(editor(page).getByText("Published", { exact: true })).toBeVisible()
+  const published = state.documents.find((document) => document.id === id)!
+  expect((published.nodes as StoredNode[]).find((node) => node.id === "execute")?.parameters.instructions).toBe(
+    "Summarize the recovery behavior and evidence.",
+  )
+  expect(state.writes.filter((write) => write.path === `/api/relay/document/${id}/publish`)).toHaveLength(1)
+  expect(state.writes.some((write) => write.path.startsWith("/api/relay/run"))).toBe(false)
+})
+
+test("relay refinement: a new hook invalidates an edited sample and only installs after publishing", async ({
+  page,
+}, info) => {
+  const state = await setupRelay(page, { view: "defaults" })
+  await page.goto("/orchestra/hooks")
+  await page.getByRole("button", { name: "New hook", exact: true }).click()
+  const create = page.getByRole("dialog", { name: "New hook", exact: true })
+  await expect(create.getByRole("radio", { name: /Blank hook/ })).toHaveAttribute("aria-checked", "true")
+  await create.getByRole("radio", { name: /Ask before risky commands/ }).click()
+  await create.getByRole("textbox", { name: "Name", exact: true }).fill("Shell approval refinement")
+  await create.getByRole("button", { name: "Create and open", exact: true }).click()
+  await expect(page).toHaveURL(/\/orchestra\/hooks\/doc-\d+$/)
+  await expect(canvas(page).locator(".wf-node")).toHaveCount(4)
+  const id = page.url().split("/").at(-1)!
+  await capture(page, info, "hook-created-from-approved-template")
+  const install = editor(page).getByRole("switch", { name: "Installed in this project", exact: true })
+  await expect(install).toBeDisabled()
+  await expect(install).toHaveAttribute("aria-checked", "false")
+
+  const editorTab = editor(page).getByRole("tab", { name: "Editor", exact: true })
+  const activityTab = editor(page).getByRole("tab", { name: /^Activity/ })
+  await editorTab.focus()
+  await editorTab.press("ArrowRight")
+  await expect(activityTab).toHaveAttribute("aria-selected", "true")
+  await expect(activityTab).toBeFocused()
+  await expect(canvas(page)).toHaveCount(0)
+  await activityTab.press("ArrowLeft")
+  await expect(editorTab).toHaveAttribute("aria-selected", "true")
+  await expect(editorTab).toBeFocused()
+  await expect(canvas(page).locator(".wf-node")).toHaveCount(4)
+
+  await editor(page).getByRole("button", { name: "Test", exact: true }).click()
+  const probe = page.getByRole("dialog", { name: "Test hook", exact: true })
+  const result = probe.locator('[data-slot="hook-test-result"]')
+  const path = probe.locator('[data-slot="hook-test-path"] [data-node]')
+  const writesBefore = state.writes.length
+  await probe.getByRole("textbox", { name: "Command", exact: true }).fill("rm -rf build/")
+  await probe.getByRole("button", { name: "Run test", exact: true }).click()
+  await expect(result).toBeVisible()
+  await expect(result).toContainText("Ask")
+  expect(await path.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-node")))).toEqual([
+    "event",
+    "push",
+    "delete",
+    "ask",
+  ])
+  await capture(page, info, "hook-test-ask")
+
+  await probe.getByRole("textbox", { name: "Command", exact: true }).fill("git status")
+  await expect(result).toHaveCount(0)
+  await expect(path).toHaveCount(0)
+  await probe.getByRole("button", { name: "Run test", exact: true }).click()
+  await expect(result).toContainText("No action reached")
+  expect(await path.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-node")))).toEqual([
+    "event",
+    "push",
+    "delete",
+  ])
+  expect(state.writes).toHaveLength(writesBefore)
+  await capture(page, info, "hook-test-no-action")
+  await probe.getByRole("button", { name: "Done", exact: true }).click()
+  await expect(probe).toHaveCount(0)
+  await expect(canvas(page).locator(".wf-banner")).toContainText("Draft test")
+
+  // A closed simulation is still tied to its draft; editing the rule must clear the canvas's old result too.
+  await canvas(page).getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await tile(page, "push").dblclick()
+  await expect(details(page)).toHaveAccessibleName("Push command")
+  const changed = page.waitForRequest(
+    (request) => request.method() === "PATCH" && new URL(request.url()).pathname === `/api/relay/document/${id}`,
+  )
+  await details(page).getByRole("textbox", { name: "Matches", exact: true }).fill("git push origin *")
+  await expect(canvas(page).locator(".wf-banner")).toHaveCount(0)
+  await expect(canvas(page).locator(".wf-node.dim")).toHaveCount(0)
+  expect(
+    ((await changed).postDataJSON() as SavedDocument).nodes.find((node) => node.id === "push")?.parameters.pattern,
+  ).toBe("git push origin *")
+  await expect(saved(page)).toBeVisible()
+  await details(page).getByRole("button", { name: "Done", exact: true }).click()
+
+  await editor(page).getByRole("button", { name: "Publish", exact: true }).click()
+  const confirmation = page.getByRole("dialog", { name: "Publish Shell approval refinement", exact: true })
+  await confirmation.getByRole("button", { name: "Publish", exact: true }).click()
+  await expect(confirmation).toHaveCount(0)
+  await expect(install).toBeEnabled()
+  const installed = page.waitForRequest(
+    (request) => request.method() === "POST" && new URL(request.url()).pathname === "/api/relay/hook",
+  )
+  await install.click()
+  expect((await installed).postDataJSON()).toEqual({ document: id })
+  await expect(install).toHaveAttribute("aria-checked", "true")
+  expect(state.installs.find((item) => item.document === id)).toMatchObject({ enabled: true })
+})
+
+test("relay refinement: independent view choices survive reload and a dragged node alone changes stored coordinates", async ({
+  page,
+}) => {
+  const state = await setupRelay(page, { view: "defaults" })
+  const before = positions(state, "protect-generated")
+  await page.goto("/orchestra/workflows/relay-tdd_feature")
+  await expect(canvas(page).locator(".wf-node")).toHaveCount(6)
+  await editor(page).getByRole("button", { name: "List", exact: true }).click()
+  await expect(page.locator('[data-component="relay-plan"]')).toBeVisible()
+  await page.goto("/orchestra/hooks/protect-generated")
+  await expect(canvas(page).locator(".wf-node")).toHaveCount(4)
+  await editor(page).getByRole("button", { name: "List", exact: true }).click()
+  await expect(page.locator('[data-component="relay-rule"]')).toBeVisible()
+
+  await page.goto("/orchestra/workflows/relay-tdd_feature")
+  await expect(editor(page).getByRole("button", { name: "List", exact: true })).toHaveAttribute("aria-pressed", "true")
+  await page.reload()
+  await expect(page.locator('[data-component="relay-plan"]')).toBeVisible()
+  await editor(page).getByRole("button", { name: "Canvas", exact: true }).click()
+  await page.goto("/orchestra/hooks/protect-generated")
+  await expect(editor(page).getByRole("button", { name: "List", exact: true })).toHaveAttribute("aria-pressed", "true")
+  await page.reload()
+  await expect(page.locator('[data-component="relay-rule"]')).toBeVisible()
+  await editor(page).getByRole("button", { name: "Canvas", exact: true }).click()
+  await expect(canvas(page).locator(".wf-node")).toHaveCount(4)
+  await canvas(page).getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  expect(state.writes).toEqual([])
+  expect(positions(state, "protect-generated")).toEqual(before)
+
+  const target = (await tile(page, "c").boundingBox())!
+  const trigger = (await tile(page, "t").boundingBox())!
+  const block = (await tile(page, "b").boundingBox())!
+  const allow = (await tile(page, "a").boundingBox())!
+  // Derive displayed units from the actual graph, so this checks inverse drag at any zoom or projection.
+  const unit = {
+    x: Math.abs((target.x - trigger.x) / (before.c[0] - before.t[0])),
+    y: Math.abs((allow.y - block.y) / (before.a[1] - before.b[1])),
+  }
+  const delta = { x: 83, y: 37 }
+  const moved = page.waitForRequest(
+    (request) =>
+      request.method() === "PATCH" && new URL(request.url()).pathname === "/api/relay/document/protect-generated",
+  )
+  await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(target.x + target.width / 2 + delta.x, target.y + target.height / 2 + delta.y, { steps: 10 })
+  await page.mouse.up()
+  const body = (await moved).postDataJSON() as SavedDocument
+  await expect(saved(page)).toBeVisible()
+  const after = Object.fromEntries(body.nodes.map((node) => [node.id, node.position]))
+  expect(after.c).not.toEqual(before.c)
+  expect(after.c.every(Number.isInteger)).toBe(true)
+  expect(Object.fromEntries(Object.entries(after).filter(([id]) => id !== "c"))).toEqual(
+    Object.fromEntries(Object.entries(before).filter(([id]) => id !== "c")),
+  )
+  const rendered = (await tile(page, "c").boundingBox())!
+  // Whole-number positions snap to the existing 8-unit grid: tolerate half a cell, plus subpixel rounding.
+  expect(Math.abs(rendered.x - target.x - delta.x)).toBeLessThanOrEqual(unit.x * 4 + 0.5)
+  expect(Math.abs(rendered.y - target.y - delta.y)).toBeLessThanOrEqual(unit.y * 4 + 0.5)
+
+  await canvas(page).getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  const placed = (await tile(page, "c").boundingBox())!
+  const placedOrigin = (await tile(page, "t").boundingBox())!
+  const writes = state.writes.length
+  await page.reload()
+  await expect(canvas(page).locator(".wf-node")).toHaveCount(4)
+  await expect(editor(page).getByRole("button", { name: "Canvas", exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  )
+  await canvas(page).getByRole("button", { name: "Fit view (1)", exact: true }).click()
+  await expect
+    .poll(async () => {
+      const restored = (await tile(page, "c").boundingBox())!
+      const origin = (await tile(page, "t").boundingBox())!
+      return Math.max(
+        Math.abs(restored.x - origin.x - (placed.x - placedOrigin.x)),
+        Math.abs(restored.y - origin.y - (placed.y - placedOrigin.y)),
+      )
+    })
+    .toBeLessThanOrEqual(0.5)
+  expect(positions(state, "protect-generated")).toEqual(after)
+  expect(state.writes).toHaveLength(writes)
+})

@@ -281,15 +281,21 @@ export async function authoringSettlement(page: Page, kind: "save" | "navigation
     state.completed = true
     settled.resolve()
   })
-  await page.addInitScript(({ kind, owner }) => {
-    const name = kind === "save" ? "relay-draft-save-settled" : "relay-navigation-action-settled"
-    const observe = (event: Event) => {
-      if (!(event instanceof CustomEvent) || event.detail[kind === "save" ? "documentID" : "pathname"] !== owner) return
-      window.removeEventListener(name, observe)
-      void (window as unknown as { relayAuthoringSettled(detail: unknown): Promise<void> }).relayAuthoringSettled(event.detail)
-    }
-    window.addEventListener(name, observe)
-  }, { kind, owner })
+  await page.addInitScript(
+    ({ kind, owner }) => {
+      const name = kind === "save" ? "relay-draft-save-settled" : "relay-navigation-action-settled"
+      const observe = (event: Event) => {
+        if (!(event instanceof CustomEvent) || event.detail[kind === "save" ? "documentID" : "pathname"] !== owner)
+          return
+        window.removeEventListener(name, observe)
+        void (window as unknown as { relayAuthoringSettled(detail: unknown): Promise<void> }).relayAuthoringSettled(
+          event.detail,
+        )
+      }
+      window.addEventListener(name, observe)
+    },
+    { kind, owner },
+  )
   return { completed: () => state.completed, promise: settled.promise }
 }
 
@@ -456,10 +462,13 @@ function answerHook(state: RelayState, json: Answer, call: Call) {
   return json(state.installs[index])
 }
 
-export async function setupRelay(page: Page, input: { scheme?: "dark" | "light"; state?: RelayState } = {}) {
+export async function setupRelay(
+  page: Page,
+  input: { scheme?: "dark" | "light"; state?: RelayState; view?: "canvas" | "defaults" } = {},
+) {
   const state = input.state ?? relayState()
   await page.addInitScript(
-    ({ server, directory, scheme }) => {
+    ({ server, directory, scheme, view }) => {
       const general = { shouldDisplayTabsToast: false }
       const projects = {
         local: [{ worktree: directory, expanded: true }],
@@ -474,10 +483,14 @@ export async function setupRelay(page: Page, input: { scheme?: "dark" | "light";
       localStorage.setItem("orchestra.global.dat:server", JSON.stringify({ list: [server], projects }))
       localStorage.setItem("orchestra.global.dat:layout", layout)
       localStorage.setItem(`orchestra.global.dat:${server}\0layout`, layout)
-      // These specs drive the canvas; the editor opens in the list until a view is chosen.
-      localStorage.setItem("orchestra.global.dat:relay.view", JSON.stringify({ mode: "canvas" }))
+      // Existing specs explicitly drive Canvas. Defaults leave preferences alone, including across reloads.
+      if (view === "canvas") {
+        for (const kind of ["workflow", "hook"]) {
+          localStorage.setItem(`orchestra.global.dat:relay.view.${kind}`, JSON.stringify({ mode: "canvas" }))
+        }
+      }
     },
-    { server, directory, scheme: input.scheme ?? "dark" },
+    { server, directory, scheme: input.scheme ?? "dark", view: input.view ?? "canvas" },
   )
   const time = { created: 1, updated: 1 }
   await mockOrchestraServer(page, {

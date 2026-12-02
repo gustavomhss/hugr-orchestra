@@ -6,16 +6,21 @@ import {
   centerOn,
   contains,
   DRAWER,
+  dropPosition,
   edgePath,
   fitView,
   groupRect,
+  initialView,
   intersects,
+  LABEL_WIDTH,
   NODE,
   nudge,
   type Point,
   portY,
   type Rect,
-  snap,
+  snapCanvas,
+  toCanvas,
+  toDocument,
   toWorld,
   type View,
   viewInset,
@@ -154,7 +159,7 @@ export function Canvas(props: {
   }>({})
   let pressed: FlowEdge | undefined
   const selected = () => new Set(props.selected)
-  const position = (node: FlowNode): Point => moving()?.get(node.id) ?? { x: node.x, y: node.y }
+  const position = (node: FlowNode): Point => moving()?.get(node.id) ?? toCanvas(node)
   const nodes = createMemo(() => props.flow.nodes.map((node) => ({ node, ...position(node) })))
   const byID = createMemo(() => new Map(nodes().map((item) => [item.node.id, item])))
   const at = (id: string) => byID().get(id)
@@ -181,7 +186,7 @@ export function Canvas(props: {
       })
       const on = selected().has(edge.from) || selected().has(edge.to)
       const ok = !!props.path && props.path.includes(edge.from) && props.path.includes(edge.to)
-      return [{ edge, ...path, on, ok, dim: !!props.path && !ok, from }]
+      return [{ edge, ...path, on, ok, dim: !!props.path && !ok }]
     }),
   )
   const content = createMemo(() => bounds(nodes()))
@@ -229,7 +234,10 @@ export function Canvas(props: {
     const observer = new ResizeObserver(() => {
       const first = !size().w
       setSize({ w: host.clientWidth, h: host.clientHeight })
-      if (first) fit()
+      if (first) {
+        const entry = nodes().find((item) => isEntry(item.node)) ?? nodes()[0]
+        setView(initialView(content(), entry, size(), inset()))
+      }
     })
     observer.observe(host)
     onCleanup(() => observer.disconnect())
@@ -313,7 +321,7 @@ export function Canvas(props: {
         new Map(
           current.ids.flatMap((id) => {
             const start = current.start.get(id)
-            return start ? [[id, { x: snap(start.x + dx / k), y: snap(start.y + dy / k) }]] : []
+            return start ? [[id, snapCanvas({ x: start.x + dx / k, y: start.y + dy / k })]] : []
           }),
         ),
       )
@@ -367,7 +375,15 @@ export function Canvas(props: {
   // A step dragged into another phase's box joins that phase when it sits next to it in the sequence; otherwise it
   // just moves, and the user is told why it did not join.
   const dropped = (ids: string[], positions: Map<string, Point>, point: Point) => {
-    const moved = moveNodes(props.flow, new Map([...positions].map(([id, to]) => [id, [to.x, to.y]])))
+    const moved = moveNodes(
+      props.flow,
+      new Map<string, [number, number]>(
+        [...positions].map(([id, to]) => {
+          const point = toDocument(to)
+          return [id, [point.x, point.y]]
+        }),
+      ),
+    )
     const node = ids.length === 1 ? props.flow.nodes.find((item) => item.id === ids[0]) : undefined
     const target =
       node && !isEntry(node)
@@ -383,7 +399,11 @@ export function Canvas(props: {
 
   const wheel = (event: WheelEvent) => {
     if (event.defaultPrevented || modalActive()) return
-    if (event.target instanceof Element && event.target.closest(".wf-drawer,[role=dialog],dialog,input,textarea,select")) return
+    if (
+      event.target instanceof Element &&
+      event.target.closest(".wf-drawer,[role=dialog],dialog,input,textarea,select")
+    )
+      return
     event.preventDefault()
     setAnimate(false)
     if (event.ctrlKey || event.metaKey) {
@@ -475,6 +495,9 @@ export function Canvas(props: {
       data-component="relay-canvas"
       data-readonly={props.readOnly}
       style={{
+        "--wf-node-size": `${NODE}px`,
+        "--wf-label-width": `${LABEL_WIDTH}px`,
+        "--wf-view-zoom": `${view().k}`,
         "background-size": `${20 * view().k}px ${20 * view().k}px`,
         "background-position": `${view().x}px ${view().y}px`,
       }}
@@ -527,8 +550,7 @@ export function Canvas(props: {
         const key = event.dataTransfer?.getData("text/relay-kind")
         if (!key || !props.onDrop) return
         event.preventDefault()
-        const point = world(event)
-        props.onDrop(key, { x: snap(point.x - NODE / 2), y: snap(point.y - NODE / 2) })
+        props.onDrop(key, dropPosition(world(event)))
       }}
     >
       <div
@@ -573,7 +595,6 @@ export function Canvas(props: {
           marker={marker}
           wires={wires()}
           selected={ui.edge}
-          outputs={outs}
           temp={temp()}
           onPress={(edge) => (pressed = edge)}
           onHover={tools}
@@ -616,8 +637,8 @@ export function Canvas(props: {
             <div
               class="wf-stub"
               style={{
-                left: `${stub().item.x + NODE + 4}px`,
-                top: `${portY(stub().item, stub().port, outs(stub().item.node).length) - 11}px`,
+                left: `${stub().item.x + NODE + 6}px`,
+                top: `${portY(stub().item, stub().port, outs(stub().item.node).length) - 14}px`,
               }}
             >
               <i />
@@ -700,7 +721,13 @@ export function Canvas(props: {
             id: item.node.id,
             x: item.x,
             y: item.y,
-            tone: selected().has(item.node.id) ? "sel" : badge === "bad" ? "bad" : badge === "warm" ? "warm" : "",
+            tone: selected().has(item.node.id)
+              ? "sel"
+              : badge === "bad"
+                ? "bad"
+                : badge === "warm" || props.issues.has(item.node.id)
+                  ? "warm"
+                  : "",
           }
         })}
         view={view()}

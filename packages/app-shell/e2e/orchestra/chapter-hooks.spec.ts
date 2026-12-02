@@ -228,6 +228,8 @@ test("hook canvas: Yes and No ports, Pass and Fail on a Run gate, and a test wal
     "Draft test · src/generated/types.gen.ts → Block change",
   )
   await expect(canvas(page).locator('.wf-node[data-id="a"]')).toHaveClass(/dim/)
+  await dialog.getByRole("button", { name: "Done", exact: true }).click()
+  await expect(dialog).toHaveCount(0)
   await page.keyboard.press("Escape")
   await expect(canvas(page).locator(".wf-node.dim")).toHaveCount(0)
 

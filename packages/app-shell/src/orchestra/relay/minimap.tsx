@@ -34,7 +34,9 @@ export function Minimap(props: {
           {(group) => <rect class="mm-group" x={group.x} y={group.y} width={group.w} height={group.h} rx="6" />}
         </For>
         <For each={props.nodes}>
-          {(node) => <rect class={`mm-node ${node.tone}`} x={node.x} y={node.y} width={NODE} height={NODE} rx="8" />}
+          {(node) => (
+            <rect class={`mm-node ${node.tone}`} x={node.x} y={node.y} width={NODE} height={NODE} rx={NODE / 6} />
+          )}
         </For>
         <rect
           class="mm-view"

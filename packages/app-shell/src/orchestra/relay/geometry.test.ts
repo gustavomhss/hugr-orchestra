@@ -4,10 +4,13 @@ import {
   centerOn,
   contains,
   DRAWER,
+  dropPosition,
   edgePath,
   fitView,
   groupRect,
+  initialView,
   intersects,
+  LABEL_WIDTH,
   minimapPoint,
   neighbour,
   NODE,
@@ -16,17 +19,56 @@ import {
   portY,
   rounded,
   snap,
+  snapCanvas,
+  toCanvas,
+  toDocument,
   toWorld,
   viewInset,
   wheelFactor,
   zoomAt,
 } from "./geometry"
 
+describe("document projection", () => {
+  test("legacy workflow spacing leaves distinct labels and a forward wire between the larger tiles", () => {
+    const first = toCanvas({ x: 240, y: 132 })
+    const next = toCanvas({ x: 376, y: 132 })
+    expect(next.x - first.x).toBeGreaterThan(LABEL_WIDTH)
+    expect(edgePath({ from: first, to: next, port: 0, outputs: 1 }).back).toBe(false)
+    expect(toDocument(first)).toEqual({ x: 240, y: 132 })
+    expect(toDocument(next)).toEqual({ x: 376, y: 132 })
+  })
+
+  test("legacy hook branches leave room for the tile and its external name and subtitle", () => {
+    const upper = toCanvas({ x: 420, y: 200 })
+    const lower = toCanvas({ x: 420, y: 290 })
+    expect(lower.y - upper.y).toBeGreaterThan(NODE + 12 + 40 + 3 + 18)
+    expect(toDocument(toCanvas({ x: -144, y: -80 }))).toEqual({ x: -144, y: -80 })
+  })
+
+  test("dragging snaps in document space and round-trips to the same visible position", () => {
+    const start = toCanvas({ x: 240, y: 240 })
+    const moved = snapCanvas({ x: start.x + 93, y: start.y + 43 })
+    expect(toDocument(moved)).toEqual({ x: 312, y: 264 })
+    expect(toCanvas(toDocument(moved))).toEqual(moved)
+  })
+
+  test("catalog drop centres the tile under the pointer after zoom, pan and document-grid snapping", () => {
+    const view = { k: 0.85, x: -127, y: 63 }
+    const pointer = { x: 431, y: 339 }
+    const placed = toCanvas(dropPosition(toWorld(view, pointer.x, pointer.y)))
+    expect(Math.abs(view.x + (placed.x + NODE / 2) * view.k - pointer.x)).toBeLessThan(8)
+    expect(Math.abs(view.y + (placed.y + NODE / 2) * view.k - pointer.y)).toBeLessThan(8)
+    const document = toDocument(placed)
+    expect(document.x % 8).toBe(0)
+    expect(document.y % 8).toBe(0)
+  })
+})
+
 describe("ports and groups", () => {
-  test("ports sit on the vertical centre, or at 18 and 38 for two outputs", () => {
-    expect(portY({ x: 0, y: 100 }, 0, 1)).toBe(128)
-    expect(portY({ x: 0, y: 100 }, 0, 2)).toBe(118)
-    expect(portY({ x: 0, y: 100 }, 1, 2)).toBe(138)
+  test("ports sit on the vertical centre, or at one third and two thirds for two outputs", () => {
+    expect(portY({ x: 0, y: 100 }, 0, 1)).toBe(148)
+    expect(portY({ x: 0, y: 100 }, 0, 2)).toBe(132)
+    expect(portY({ x: 0, y: 100 }, 1, 2)).toBe(164)
   })
 
   test("a phase box leaves room for its header above and the labels below", () => {
@@ -36,7 +78,7 @@ describe("ports and groups", () => {
         { x: 240, y: 132 },
         { x: 376, y: 132 },
       ]),
-    ).toEqual({ x: 200, y: 60, w: 136 + NODE + 80, h: NODE + 118 })
+    ).toEqual({ x: 196, y: 44, w: 136 + NODE + 88, h: NODE + 172 })
   })
 
   test("snaps to the 8px grid", () => {
@@ -48,28 +90,28 @@ describe("wires", () => {
   test("a forward wire is one S-curve from the output port to the input port", () => {
     const path = edgePath({ from: { x: 0, y: 0 }, to: { x: 200, y: 40 }, port: 0, outputs: 1 })
     expect(path.back).toBe(false)
-    expect(path.d).toBe(`M${NODE} 28 C128 28 128 68 200 68`)
-    expect([path.mx, path.my]).toEqual([(NODE + 200) / 2, 48])
+    expect(path.d).toBe(`M${NODE} 48 C148 48 148 88 200 88`)
+    expect([path.mx, path.my]).toEqual([(NODE + 200) / 2, 68])
   })
 
   test("a wire into the next row runs through the gap between the two phase boxes", () => {
-    const fromGroup = { x: 800, y: 60, w: 400, h: 174 }
-    const toGroup = { x: 200, y: 300, w: 400, h: 174 }
+    const fromGroup = groupRect([{ x: 1100, y: 132 }])!
+    const toGroup = groupRect([{ x: 240, y: 612 }])!
     const path = edgePath({
       from: { x: 1100, y: 132 },
-      to: { x: 240, y: 372 },
+      to: { x: 240, y: 612 },
       port: 0,
       outputs: 1,
       fromGroup,
       toGroup,
     })
     expect(path.back).toBe(true)
-    expect(path.my).toBe((60 + 174 + 300) / 2)
-    expect(path.d.startsWith(`M${1100 + NODE} 160 L`)).toBe(true)
-    expect(path.d.endsWith("L240 400")).toBe(true)
+    expect(path.my).toBe((fromGroup.y + fromGroup.h + toGroup.y) / 2)
+    expect(path.d.startsWith(`M${1100 + NODE} 180 L`)).toBe(true)
+    expect(path.d.endsWith("L240 660")).toBe(true)
     // The return route leaves right of the source box and enters left of the target box.
-    expect(path.d).toContain(`${800 + 400 + 12}`)
-    expect(path.d).toContain(`${200 - 12}`)
+    expect(path.d).toContain(`${fromGroup.x + fromGroup.w + 12}`)
+    expect(path.d).toContain(`${toGroup.x - 12}`)
   })
 
   test("rounded corners never exceed half of either adjacent segment", () => {
@@ -101,16 +143,50 @@ describe("view", () => {
       { w: 1000, h: 800 },
       { left: 0, top: 0, right: 0, bottom: 0 },
     )
-    expect(tight.k).toBe(0.3)
+    expect(tight.k).toBe(0.25)
+    expect(tight.x + 100 * tight.k).toBeGreaterThanOrEqual(0)
+    expect(tight.x + 4100 * tight.k).toBeLessThanOrEqual(1000)
   })
 
-  test("zoom keeps the point under the cursor fixed and clamps between 30% and 200%", () => {
+  test("a six-node template opens as a complete overview on desktop", () => {
+    const nodes = [16, 240, 464, 688, 912, 1136].map((x) => toCanvas({ x, y: 240 }))
+    const content = bounds(nodes)
+    const viewport = { w: 1100, h: 750 }
+    const inset = viewInset(false, false)
+    const view = initialView(content, nodes[0], viewport, inset)
+    expect(view).toEqual(fitView(content, viewport, inset))
+    expect(view.k).toBeGreaterThan(0.6)
+  })
+
+  test("an extensive graph opens at its entry without shrinking every tile to overview size", () => {
+    const entry = { x: 300, y: 480 }
+    const content = { x: 236, y: 384, w: 4000, h: 1800 }
+    const viewport = { w: 1100, h: 750 }
+    const inset = viewInset(false, false)
+    const view = initialView(content, entry, viewport, inset)
+    expect(view.k).toBe(0.85)
+    expect(view.k).toBeGreaterThan(fitView(content, viewport, inset).k)
+    expect(view.x + entry.x * view.k).toBeGreaterThanOrEqual(inset.left)
+    expect(view.y + (entry.y + NODE) * view.k).toBeLessThanOrEqual(viewport.h - inset.bottom)
+  })
+
+  test("the entry remains fully visible when the viewport is too short for the normal initial scale", () => {
+    const entry = { x: 300, y: 480 }
+    const viewport = { w: 1280, h: 200 }
+    const inset = viewInset(false, false)
+    const view = initialView({ x: 236, y: 384, w: 4000, h: 1800 }, entry, viewport, inset)
+    expect(view.k).toBeLessThan(0.85)
+    expect(view.y + entry.y * view.k).toBeGreaterThanOrEqual(inset.top)
+    expect(view.y + (entry.y + NODE) * view.k).toBeLessThanOrEqual(viewport.h - inset.bottom)
+  })
+
+  test("zoom keeps the point under the cursor fixed and clamps between 10% and 200%", () => {
     const view = { k: 1, x: 10, y: 20 }
     const zoomed = zoomAt(view, 2, 110, 120)
     expect(zoomed.k).toBe(2)
     expect(toWorld(zoomed, 110, 120)).toEqual(toWorld(view, 110, 120))
     expect(zoomAt(view, 100, 0, 0).k).toBe(2)
-    expect(zoomAt(view, 0.01, 0, 0).k).toBe(0.3)
+    expect(zoomAt(view, 0.01, 0, 0).k).toBe(0.1)
   })
 
   test("centring puts the node's middle in the middle of the viewport", () => {
@@ -121,7 +197,20 @@ describe("view", () => {
 
   test("content bounds cover labels below and headers above", () => {
     expect(bounds([])).toEqual({ x: 0, y: 0, w: 400, h: 300 })
-    expect(bounds([{ x: 100, y: 100 }])).toEqual({ x: 70, y: 20, w: 30 + NODE + 40, h: 80 + NODE + 50 })
+    expect(bounds([{ x: 100, y: 100 }])).toEqual({ x: 36, y: 4, w: 64 + NODE + 64, h: 96 + NODE + 88 })
+  })
+
+  test("Fit includes phase boxes, external labels and the final add-step stub", () => {
+    const nodes = [
+      { x: 300, y: 480 },
+      { x: 580, y: 480 },
+    ]
+    const content = bounds(nodes)
+    const group = groupRect(nodes)!
+    expect(contains(content, group)).toBe(true)
+    expect(contains(content, { x: group.x + group.w, y: group.y + group.h })).toBe(true)
+    expect(contains(content, { x: nodes[1].x + NODE + 54, y: nodes[1].y + NODE / 2 })).toBe(true)
+    expect(contains(content, { x: nodes[1].x + NODE / 2 + LABEL_WIDTH / 2, y: nodes[1].y + 169 })).toBe(true)
   })
 
   test("a minimap click maps back to the world point under it", () => {
@@ -133,7 +222,7 @@ describe("view", () => {
 
   test("box selection includes nodes that touch the box", () => {
     expect(intersects({ x: 0, y: 0 }, { x: 50, y: 50, w: 10, h: 10 })).toBe(true)
-    expect(intersects({ x: 0, y: 0 }, { x: 56, y: 0, w: 10, h: 10 })).toBe(false)
+    expect(intersects({ x: 0, y: 0 }, { x: NODE, y: 0, w: 10, h: 10 })).toBe(false)
   })
 
   test("the add drawer's room is reserved on the side where the drawer is", () => {

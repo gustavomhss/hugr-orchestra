@@ -1,5 +1,5 @@
 import { For, Show } from "solid-js"
-import { BOLT, nodeGlyph, nodeTone } from "./catalog"
+import { nodeGlyph, nodeTone } from "./catalog"
 import { type FlowNode, isEntry } from "./graph"
 import { Ic, NodeGlyph } from "./ui"
 
@@ -16,8 +16,6 @@ const BADGE = {
   bad: '<path d="m3.5 3.5 5 5m0-5-5 5"/>',
   run: "",
 }
-// A step with an issue wears a mark as well as the red border, so colour is not the only signal.
-const ISSUE = '<path d="M6 3v3.6M6 8.9v.1"/>'
 
 // One node tile with its ports, state badge, label and tools. Pointer gestures (select, drag, connect) are the
 // canvas's, read from the node's `data-id` and its ports' `data-port`.
@@ -60,17 +58,13 @@ export function CanvasNode(props: {
       data-id={props.node.id}
       style={{ left: `${props.x}px`, top: `${props.y}px` }}
     >
-      <Show when={round()}>
-        <span class="wf-bolt">
-          <svg viewBox="0 0 14 18" aria-hidden="true" innerHTML={BOLT} />
-        </span>
-      </Show>
       <div
         class={`wf-tile k-${nodeTone(props.node)}`}
         role="button"
         tabindex="0"
         aria-label={props.issue ? props.issueLabel : props.node.name}
         aria-pressed={props.selected}
+        title={props.issue ? props.issueLabel : props.node.name}
         // Keyboard focus selects the node, so Enter opens it and Space adds it to the selection or takes it out. A
         // mouse press keeps focus on the canvas.
         onMouseDown={(event) => event.preventDefault()}
@@ -90,11 +84,18 @@ export function CanvasNode(props: {
       </Show>
       <For each={props.outputs}>
         {(label, port) => (
-          <span
-            class={`wf-port out${props.outputs.length === 2 ? ` p${port()}` : ""}`}
-            data-port={port()}
-            title={label || props.connect}
-          />
+          <>
+            <span
+              class={`wf-port out${props.outputs.length === 2 ? ` p${port()}` : ""}`}
+              data-port={port()}
+              title={label || props.connect}
+            />
+            <Show when={label}>
+              <span class={`wf-port-label${props.outputs.length === 2 ? ` p${port()}` : ""}`} dir="auto">
+                {label}
+              </span>
+            </Show>
+          </>
         )}
       </For>
       <Show when={props.overlay?.badge}>
@@ -105,13 +106,17 @@ export function CanvasNode(props: {
         )}
       </Show>
       <Show when={props.issue && !props.overlay?.badge}>
-        <span class="wf-state-badge bad" aria-hidden="true">
-          <svg viewBox="0 0 12 12" innerHTML={ISSUE} />
+        <span class="wf-validation-badge" aria-hidden="true">
+          <Ic name="warn" />
         </span>
       </Show>
       <div class="wf-label">
-        {props.node.name}
-        <small class={props.overlay?.subTone ?? ""}>{props.sub}</small>
+        <span class="wf-node-name" dir="auto" title={props.node.name}>
+          {props.node.name}
+        </span>
+        <small class={props.overlay?.subTone ?? ""} dir="auto" title={props.sub}>
+          {props.sub}
+        </small>
       </div>
       <div class="wf-node-tools">
         <button type="button" aria-label={props.openLabel} title={props.openLabel} onClick={() => props.onOpen()}>

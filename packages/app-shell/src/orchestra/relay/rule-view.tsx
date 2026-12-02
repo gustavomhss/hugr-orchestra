@@ -42,7 +42,7 @@ type Props = {
 // the canvas draws, laid out in rows, so both views always show the same hook.
 export function RuleView(props: Props) {
   const copy = useRelayCopy()
-  const [state, setState] = createStore({ picker: false, open: undefined as string | undefined })
+  const [state, setState] = createStore({ picker: false, open: undefined as string | null | undefined })
   const rule = createMemo(() => readRule(props.flow))
   const trigger = () => nodeOf(props.flow, rule()?.trigger)
   const operation = () => trigger()?.parameters.operation
@@ -143,6 +143,8 @@ export function RuleView(props: Props) {
       <div class="wf-rule-cond" classList={{ issue: issuesOf(node.id).length > 0 }} data-node={node.id}>
         <select
           aria-label={copy.t("orchestra.hooks.details.field")}
+          aria-invalid={issuesOf(node.id).length > 0}
+          aria-describedby={issuesOf(node.id).length ? "wf-rule-issues-" + node.id : undefined}
           value={field()}
           disabled={props.readOnly}
           onChange={(event) => update({ field: event.currentTarget.value })}
@@ -152,6 +154,10 @@ export function RuleView(props: Props) {
         <span class="wf-rule-word">{copy.t("orchestra.hooks.rule.matches")}</span>
         <input
           aria-label={copy.t("orchestra.hooks.details.matches")}
+          aria-invalid={issuesOf(node.id).length > 0}
+          aria-describedby={issuesOf(node.id).length ? "wf-rule-issues-" + node.id : undefined}
+          spellcheck={false}
+          autocomplete="off"
           value={String(node.parameters.pattern ?? "")}
           placeholder={copy.t(`orchestra.hooks.details.placeholder.${field()}`)}
           list={suggestions().length ? `wf-rule-${node.id}` : undefined}
@@ -172,39 +178,45 @@ export function RuleView(props: Props) {
             <Ic name="close" />
           </button>
         </Show>
-        <For each={issuesOf(node.id)}>
-          {(issue) => (
-            <span class="wf-rule-issue">
-              <Ic name="warn" />
-              {issue}
-            </span>
-          )}
-        </For>
+        <Show when={issuesOf(node.id).length}>
+          <div class="wf-rule-issues" id={"wf-rule-issues-" + node.id} role="alert">
+            <For each={issuesOf(node.id)}>
+              {(issue) => (
+                <span class="wf-rule-issue">
+                  <Ic name="warn" />
+                  {issue}
+                </span>
+              )}
+            </For>
+          </div>
+        </Show>
       </div>
     )
   }
 
   const params = (node: FlowNode) => (
-    <HookParams
-      inline
-      flow={props.flow}
-      node={node}
-      outputs={props.outputs}
-      types={props.types}
-      decision={undefined}
-      issues={issuesOf(node.id)}
-      save={props.save}
-      readOnly={props.readOnly}
-      onChange={props.edit}
-      onNav={() => undefined}
-      onClose={() => undefined}
-      onTest={props.onTest}
-      onAddCondition={() => undefined}
-    />
+    <fieldset class="wf-rule-fields" disabled={props.readOnly}>
+      <HookParams
+        inline
+        flow={props.flow}
+        node={node}
+        outputs={props.outputs}
+        types={props.types}
+        decision={undefined}
+        issues={issuesOf(node.id)}
+        save={props.save}
+        readOnly={props.readOnly}
+        onChange={props.edit}
+        onNav={() => undefined}
+        onClose={() => undefined}
+        onTest={props.onTest}
+        onAddCondition={() => undefined}
+      />
+    </fieldset>
   )
 
   const actionCard = (node: FlowNode, index: number, count: number) => {
-    const opened = () => state.open === node.id
+    const opened = () => state.open === node.id || (state.open === undefined && count === 1)
     const key = hookKey(node.type)
     const message = () => String(node.parameters.check || node.parameters.message || "").split("\n")[0]
     return (
@@ -214,14 +226,16 @@ export function RuleView(props: Props) {
             type="button"
             class="wf-step-main"
             aria-expanded={opened()}
-            onClick={() => setState("open", opened() ? undefined : node.id)}
+            onClick={() => setState("open", opened() ? null : node.id)}
           >
-            <span class="wf-step-n">{index + 1}</span>
+            <Show when={count > 1}>
+              <span class="wf-step-n">{index + 1}</span>
+            </Show>
             <span class={`wf-pick-tile k-${nodeTone(node)}`}>
               <NodeGlyph name={nodeGlyph(node)} />
             </span>
             <span class="wf-step-text">
-              <strong>{key ? copy.t(`orchestra.hooks.type.${key}`) : node.name}</strong>
+              <strong>{node.name || (key ? copy.t(`orchestra.hooks.type.${key}`) : node.type)}</strong>
               <Show when={!opened()}>
                 <em classList={{ empty: !message() }}>{message() || copy.t(`orchestra.hooks.typeDesc.${key}`)}</em>
               </Show>
@@ -295,165 +309,169 @@ export function RuleView(props: Props) {
         >
           {(current) => (
             <>
-              <section class="wf-rule-part">
+              <section class="wf-rule-part" data-slot="hook-rule-when">
                 <h3 class="wf-rule-label">{copy.t("orchestra.hooks.rule.when")}</h3>
-                <Show
-                  when={trigger()}
-                  fallback={
-                    <div class="wf-plan-picker">
-                      <div class="wf-plan-picker-head">
-                        <span>{copy.t("orchestra.hooks.rule.pickEvent")}</span>
-                      </div>
-                      <div class="wf-plan-kinds">
-                        <For each={hookOperations(props.types)}>
-                          {(item) => (
-                            <button
-                              type="button"
-                              class="wf-pick"
-                              disabled={props.readOnly}
-                              onClick={() => setTrigger(item.operation, item.timing)}
-                            >
-                              <span class="wf-pick-tile k-start">
-                                <NodeGlyph name={operationGlyph(item.operation)} />
-                              </span>
-                              <span>
-                                <strong>{triggerName(copy, item.operation, item.timing, props.types)}</strong>
-                                <small>
-                                  {copy.t(
-                                    item.timing === "after"
-                                      ? "orchestra.hooks.typeDesc.after"
-                                      : "orchestra.hooks.typeDesc.before",
-                                  )}
-                                </small>
-                              </span>
-                            </button>
-                          )}
-                        </For>
-                      </div>
-                    </div>
-                  }
-                >
-                  {(node) => <div class="wf-rule-box">{params(node())}</div>}
-                </Show>
-              </section>
-              <Show when={trigger()}>
-                <section class="wf-rule-part">
-                  <h3 class="wf-rule-label">
-                    {copy.t("orchestra.hooks.rule.if")}
-                    <small>
-                      {copy.t(current().cases.length ? "orchestra.hooks.rule.ifAny" : "orchestra.hooks.rule.always")}
-                    </small>
-                  </h3>
-                  <For each={current().cases}>
-                    {(conditions, row) => (
-                      <>
-                        <Show when={row() > 0}>
-                          <div class="wf-rule-or">{copy.t("orchestra.hooks.rule.or")}</div>
-                        </Show>
-                        <div class="wf-rule-case">
-                          <For each={conditions}>
-                            {(id, column) => (
-                              <Show when={nodeOf(props.flow, id)}>
-                                {(node) => (
-                                  <>
-                                    <Show when={column() > 0}>
-                                      <div class="wf-rule-and">{copy.t("orchestra.hooks.rule.and")}</div>
-                                    </Show>
-                                    {conditionRow(node())}
-                                  </>
-                                )}
-                              </Show>
-                            )}
-                          </For>
-                          <Show when={!props.readOnly}>
-                            <button
-                              type="button"
-                              class="wf-rule-more"
-                              onClick={() =>
-                                condition((rule, id) => ({
-                                  ...rule,
-                                  cases: rule.cases.map((item, index) => (index === row() ? [...item, id] : item)),
-                                }))
-                              }
-                            >
-                              <Ic name="plus" />
-                              {copy.t("orchestra.hooks.rule.addAnd")}
-                            </button>
-                          </Show>
-                        </div>
-                      </>
-                    )}
-                  </For>
-                  <Show when={!props.readOnly}>
-                    <button
-                      type="button"
-                      class="wf-rule-more"
-                      onClick={() => condition((rule, id) => ({ ...rule, cases: [...rule.cases, [id]] }))}
-                    >
-                      <Ic name="plus" />
-                      {copy.t(
-                        current().cases.length ? "orchestra.hooks.rule.addCase" : "orchestra.hooks.rule.addCondition",
-                      )}
-                    </button>
-                  </Show>
-                </section>
-                <section class="wf-rule-part">
-                  <h3 class="wf-rule-label">{copy.t("orchestra.hooks.rule.then")}</h3>
-                  <Show when={!current().actions.length}>
-                    <p class="wf-rule-hint">{copy.t("orchestra.hooks.rule.noActions")}</p>
-                  </Show>
-                  <For each={current().actions}>
-                    {(id, index) => (
-                      <Show when={nodeOf(props.flow, id)}>
-                        {(node) => actionCard(node(), index(), current().actions.length)}
-                      </Show>
-                    )}
-                  </For>
-                  <Show when={!props.readOnly}>
-                    <Show
-                      when={state.picker}
-                      fallback={
-                        <div class="wf-plan-gap last">
-                          <button type="button" class="wf-plan-plus" onClick={() => setState("picker", true)}>
-                            <Ic name="plus" />
-                            <span>{copy.t("orchestra.hooks.rule.addAction")}</span>
-                          </button>
-                        </div>
-                      }
-                    >
-                      <div class="wf-plan-picker" role="group" aria-label={copy.t("orchestra.hooks.rule.pickAction")}>
+                <div class="wf-rule-content">
+                  <Show
+                    when={trigger()}
+                    fallback={
+                      <div class="wf-plan-picker">
                         <div class="wf-plan-picker-head">
-                          <span>{copy.t("orchestra.hooks.rule.pickAction")}</span>
-                          <button type="button" class="mx-btn" onClick={() => setState("picker", false)}>
-                            {copy.t("orchestra.workflows.plan.cancel")}
-                          </button>
+                          <span>{copy.t("orchestra.hooks.rule.pickEvent")}</span>
                         </div>
                         <div class="wf-plan-kinds">
-                          <For each={offered()}>
-                            {(entry, index) => (
+                          <For each={hookOperations(props.types)}>
+                            {(item) => (
                               <button
                                 type="button"
                                 class="wf-pick"
-                                ref={(element) => index() === 0 && queueMicrotask(() => element.focus())}
-                                onClick={() => action(entry.key, entry.type)}
-                                onKeyDown={(event) =>
-                                  event.key === "Escape" && (event.stopPropagation(), setState("picker", false))
-                                }
+                                disabled={props.readOnly}
+                                onClick={() => setTrigger(item.operation, item.timing)}
                               >
-                                <span class={`wf-pick-tile k-${entry.tone}`}>
-                                  <NodeGlyph name={entry.glyph} />
+                                <span class="wf-pick-tile k-start">
+                                  <NodeGlyph name={operationGlyph(item.operation)} />
                                 </span>
                                 <span>
-                                  <strong>{copy.t(`orchestra.hooks.type.${entry.key}`)}</strong>
-                                  <small>{copy.t(`orchestra.hooks.typeDesc.${entry.key}`)}</small>
+                                  <strong>{triggerName(copy, item.operation, item.timing, props.types)}</strong>
+                                  <small>
+                                    {copy.t(
+                                      item.timing === "after"
+                                        ? "orchestra.hooks.typeDesc.after"
+                                        : "orchestra.hooks.typeDesc.before",
+                                    )}
+                                  </small>
                                 </span>
                               </button>
                             )}
                           </For>
                         </div>
                       </div>
-                    </Show>
+                    }
+                  >
+                    {(node) => <div class="wf-rule-box">{params(node())}</div>}
                   </Show>
+                </div>
+              </section>
+              <Show when={trigger()}>
+                <section class="wf-rule-part" data-slot="hook-rule-if">
+                  <h3 class="wf-rule-label">{copy.t("orchestra.hooks.rule.if")}</h3>
+                  <div class="wf-rule-content wf-rule-conditions" data-empty={!current().cases.length}>
+                    <p class="wf-rule-hint">
+                      {copy.t(current().cases.length ? "orchestra.hooks.rule.ifAny" : "orchestra.hooks.rule.always")}
+                    </p>
+                    <For each={current().cases}>
+                      {(conditions, row) => (
+                        <>
+                          <Show when={row() > 0}>
+                            <div class="wf-rule-or">{copy.t("orchestra.hooks.rule.or")}</div>
+                          </Show>
+                          <div class="wf-rule-case">
+                            <For each={conditions}>
+                              {(id, column) => (
+                                <Show when={nodeOf(props.flow, id)}>
+                                  {(node) => (
+                                    <>
+                                      <Show when={column() > 0}>
+                                        <div class="wf-rule-and">{copy.t("orchestra.hooks.rule.and")}</div>
+                                      </Show>
+                                      {conditionRow(node())}
+                                    </>
+                                  )}
+                                </Show>
+                              )}
+                            </For>
+                            <Show when={!props.readOnly}>
+                              <button
+                                type="button"
+                                class="wf-rule-more"
+                                onClick={() =>
+                                  condition((rule, id) => ({
+                                    ...rule,
+                                    cases: rule.cases.map((item, index) => (index === row() ? [...item, id] : item)),
+                                  }))
+                                }
+                              >
+                                <Ic name="plus" />
+                                {copy.t("orchestra.hooks.rule.addAnd")}
+                              </button>
+                            </Show>
+                          </div>
+                        </>
+                      )}
+                    </For>
+                    <Show when={!props.readOnly}>
+                      <button
+                        type="button"
+                        class="wf-rule-more"
+                        onClick={() => condition((rule, id) => ({ ...rule, cases: [...rule.cases, [id]] }))}
+                      >
+                        <Ic name="plus" />
+                        {copy.t(
+                          current().cases.length ? "orchestra.hooks.rule.addCase" : "orchestra.hooks.rule.addCondition",
+                        )}
+                      </button>
+                    </Show>
+                  </div>
+                </section>
+                <section class="wf-rule-part" data-slot="hook-rule-then">
+                  <h3 class="wf-rule-label">{copy.t("orchestra.hooks.rule.then")}</h3>
+                  <div class="wf-rule-content wf-rule-actions">
+                    <Show when={!current().actions.length}>
+                      <p class="wf-rule-hint">{copy.t("orchestra.hooks.rule.noActions")}</p>
+                    </Show>
+                    <For each={current().actions}>
+                      {(id, index) => (
+                        <Show when={nodeOf(props.flow, id)}>
+                          {(node) => actionCard(node(), index(), current().actions.length)}
+                        </Show>
+                      )}
+                    </For>
+                    <Show when={!props.readOnly}>
+                      <Show
+                        when={state.picker}
+                        fallback={
+                          <div class="wf-plan-gap last">
+                            <button type="button" class="wf-plan-plus" onClick={() => setState("picker", true)}>
+                              <Ic name="plus" />
+                              <span>{copy.t("orchestra.hooks.rule.addAction")}</span>
+                            </button>
+                          </div>
+                        }
+                      >
+                        <div class="wf-plan-picker" role="group" aria-label={copy.t("orchestra.hooks.rule.pickAction")}>
+                          <div class="wf-plan-picker-head">
+                            <span>{copy.t("orchestra.hooks.rule.pickAction")}</span>
+                            <button type="button" class="mx-btn" onClick={() => setState("picker", false)}>
+                              {copy.t("orchestra.workflows.plan.cancel")}
+                            </button>
+                          </div>
+                          <div class="wf-plan-kinds">
+                            <For each={offered()}>
+                              {(entry, index) => (
+                                <button
+                                  type="button"
+                                  class="wf-pick"
+                                  ref={(element) => index() === 0 && queueMicrotask(() => element.focus())}
+                                  onClick={() => action(entry.key, entry.type)}
+                                  onKeyDown={(event) =>
+                                    event.key === "Escape" && (event.stopPropagation(), setState("picker", false))
+                                  }
+                                >
+                                  <span class={`wf-pick-tile k-${entry.tone}`}>
+                                    <NodeGlyph name={entry.glyph} />
+                                  </span>
+                                  <span>
+                                    <strong>{copy.t(`orchestra.hooks.type.${entry.key}`)}</strong>
+                                    <small>{copy.t(`orchestra.hooks.typeDesc.${entry.key}`)}</small>
+                                  </span>
+                                </button>
+                              )}
+                            </For>
+                          </div>
+                        </div>
+                      </Show>
+                    </Show>
+                  </div>
                 </section>
               </Show>
             </>
