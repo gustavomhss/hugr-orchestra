@@ -62,6 +62,10 @@ export function ActivityDocker(props: { query: string }) {
         </div>
       </div>
 
+      <Show when={state().read.busy}>
+        <p class="mx-note" role="status">{language.t("orchestra.monitor.dockerReading")}</p>
+      </Show>
+
       <Show when={state().cache.failed || state().read.failed}>
         <p class="activity-error" role="alert">
           {language.t("orchestra.monitor.dockerRequestFailed")}
@@ -102,7 +106,7 @@ export function ActivityDocker(props: { query: string }) {
                     : "orchestra.monitor.filterMiss",
               )}
             </strong>
-            <Show when={!inventory() && !snapshot()?.attempt}>
+            <Show when={!inventory() && !snapshot()?.attempt && !state().read.busy}>
               <p>{language.t("orchestra.monitor.dockerReadHint")}</p>
             </Show>
             <p>{language.t("orchestra.monitor.dockerAge", { age: inventoryAge() })}</p>

@@ -108,7 +108,7 @@ it.live("Docker POST uses the fixed process request and publishes a sample the g
             "--format",
             "json",
           ]),
-          options: { timeout: 5_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 },
+          options: { timeout: 12_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 },
         },
       ])
     })
