@@ -670,12 +670,14 @@ export function wildcard(pattern: string, value: string) {
 // the persisted linear sequence and phase membership remain unchanged.
 export function layoutWorkflow(flow: Flow): Flow {
   const sequence = steps(flow)
-  const contexts = new Map(sequence.map((node) => [
-    node.id,
-    node.type === INJECT
-      ? []
-      : contextOf(flow, node.id).filter((context) => phaseOf(flow, context.id)?.id === phaseOf(flow, node.id)?.id),
-  ]))
+  const contexts = new Map(
+    sequence.map((node) => [
+      node.id,
+      node.type === INJECT
+        ? []
+        : contextOf(flow, node.id).filter((context) => phaseOf(flow, context.id)?.id === phaseOf(flow, node.id)?.id),
+    ]),
+  )
   const attached = new Set([...contexts.values()].flatMap((nodes) => nodes.map((node) => node.id)))
   const order = sequence.filter((node) => !attached.has(node.id))
   const segments = order.reduce<{ key: string; ids: string[] }[]>((acc, node) => {
@@ -694,9 +696,12 @@ export function layoutWorkflow(flow: Flow): Flow {
     ...segments.filter((_, index) => index % 2 === 0).map((segment) => width(segment.ids)),
   )
   const rows = Array.from({ length: Math.ceil(segments.length / 2) }, (_, index) =>
-    Math.max(0, ...segments.slice(index * 2, index * 2 + 2).flatMap((segment) =>
-      segment.ids.map((id) => ((contexts.get(id)?.length ?? 0) > 0 ? 1 : 0)),
-    )),
+    Math.max(
+      0,
+      ...segments.slice(index * 2, index * 2 + 2).flatMap((segment) =>
+        segment.ids.map((id) => ((contexts.get(id)?.length ?? 0) > 0 ? 1 : 0)),
+      ),
+    ),
   )
   const top = (row: number) => 132 + rows.slice(0, row).reduce((height, count) => height + 240 + count * 116, 0)
   const positions = new Map<string, [number, number]>()

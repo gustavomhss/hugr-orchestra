@@ -252,6 +252,7 @@ test("relay refinement: a template's missing context leads to its field, then ph
   await expect(editor(page).locator(".wf-issues")).toHaveCount(0)
 
   await fitRelayCanvas(page)
+  await capture(page, info, "workflow-approved-material-overview")
   await canvas(page).locator('[data-protocol="implement"]').click()
   await expect(details(page)).toHaveAccessibleName("Workflow start")
   const instructions = details(page).getByRole("textbox", { name: "Implement (TDD) instructions", exact: true })
@@ -306,6 +307,7 @@ test("relay refinement: a new hook invalidates an edited sample and only install
 }, info) => {
   const state = await setupRelay(page, { view: "defaults" })
   const id = await createAskHook(page, "Shell approval refinement")
+  await fitRelayCanvas(page)
   await capture(page, info, "hook-created-from-approved-template")
   const install = editor(page).getByRole("switch", { name: "Installed in this project", exact: true })
   await expect(install).toBeDisabled()

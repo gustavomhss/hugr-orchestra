@@ -48,7 +48,12 @@ export function groupRect(members: Point[], headroom = 88): Rect | undefined {
   const ys = members.map((node) => node.y)
   const x = Math.min(...xs) - 44
   const y = Math.min(...ys) - headroom
-  return { x, y, w: Math.max(...xs) - Math.min(...xs) + NODE + 88, h: Math.max(...ys) - Math.min(...ys) + NODE + headroom + 84 }
+  return {
+    x,
+    y,
+    w: Math.max(...xs) - Math.min(...xs) + NODE + 88,
+    h: Math.max(...ys) - Math.min(...ys) + NODE + headroom + 84,
+  }
 }
 
 // Forward wires are a horizontal S-curve. A wire that has to go back (the next phase row) leaves to the right,
@@ -152,8 +157,14 @@ export function rounded(points: [number, number][], radius: number) {
 // Includes the outer phase padding, return-wire corridors, external labels and the final add-step stub.
 export function bounds(nodes: Point[], groups: Rect[] = []): Rect {
   if (!nodes.length) return { x: 0, y: 0, w: 400, h: 300 }
-  const xs = [...nodes.flatMap((node) => [node.x - 64, node.x + NODE + 88]), ...groups.flatMap((group) => [group.x - 8, group.x + group.w + 8])]
-  const ys = [...nodes.flatMap((node) => [node.y - 96, node.y + NODE + 88]), ...groups.flatMap((group) => [group.y - 8, group.y + group.h + 8])]
+  const xs = [
+    ...nodes.flatMap((node) => [node.x - 64, node.x + NODE + 88]),
+    ...groups.flatMap((group) => [group.x - 8, group.x + group.w + 8]),
+  ]
+  const ys = [
+    ...nodes.flatMap((node) => [node.y - 96, node.y + NODE + 88]),
+    ...groups.flatMap((group) => [group.y - 8, group.y + group.h + 8]),
+  ]
   return {
     x: Math.min(...xs),
     y: Math.min(...ys),

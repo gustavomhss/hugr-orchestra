@@ -24,6 +24,7 @@ import {
   type FlowEdge,
   type FlowNode,
   type Issue,
+  INJECT,
   isEntry,
   issueNode,
   nodeOf,
@@ -136,6 +137,8 @@ export function CanvasTab(props: Props) {
       return copy.t(
         node.parameters.timing === "after" ? "orchestra.hooks.canvas.after" : "orchestra.hooks.canvas.before",
       )
+    if (node.type === INJECT)
+      return String(node.parameters.file ?? "").trim() || copy.t("orchestra.workflows.details.contextText")
     if (node.type === CONDITION) return String(node.parameters.pattern || copy.t("orchestra.hooks.canvas.noPattern"))
     if (node.type === "relay.hookVerify")
       return String(node.parameters.check || copy.t("orchestra.hooks.canvas.noCommand"))
