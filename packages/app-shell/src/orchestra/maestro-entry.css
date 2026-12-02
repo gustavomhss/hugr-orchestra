@@ -64,12 +64,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.maestro-entry-identity p {
-  margin: 4px 0 0;
-  color: var(--mx-dim);
-  font-size: var(--orchestra-font-size-sm);
-  line-height: 1.5;
-}
 .maestro-entry-heading-actions {
   gap: 10px;
   flex-wrap: wrap;
@@ -278,9 +272,6 @@
   .maestro-entry-heading {
     gap: 16px;
   }
-  .maestro-entry-heading-actions {
-    inline-size: 100%;
-  }
   .maestro-entry-portrait {
     inline-size: 48px;
     block-size: 48px;
@@ -323,14 +314,29 @@
 }
 @media (max-height: 560px) {
   .maestro-entry-inner {
-    overflow-y: auto;
+    padding-block: 16px 12px;
+    gap: 16px;
   }
-  .maestro-entry-workspace {
-    flex: none;
-    overflow: visible;
+  .maestro-entry-intro {
+    padding: 16px 18px 12px;
+  }
+  .maestro-entry-intro p {
+    font-size: var(--orchestra-font-size-sm);
+    line-height: 1.5;
+  }
+  .maestro-entry-searchbar {
+    padding: 0 18px 12px;
   }
   .maestro-entry-conversations {
-    min-block-size: 100px;
-    max-block-size: 260px;
+    min-block-size: 0;
+  }
+  .maestro-conversation {
+    min-block-size: 76px;
+    padding-block: 12px;
+    column-gap: 12px;
+    row-gap: 4px;
+  }
+  .maestro-entry-footer {
+    padding: 10px 18px;
   }
 }

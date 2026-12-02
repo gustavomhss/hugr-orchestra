@@ -248,6 +248,8 @@ test("the session-free Maestro entry fits a short viewport and opens the agent d
   const workspace = page.getByRole("region", { name: "Maestro", exact: true })
   const search = workspace.getByRole("searchbox", { name: "Search conversations…", exact: true })
   await expect(search).toBeEditable()
+  await expect(workspace.getByRole("button", { name: new RegExp(`^${title}`) })).toBeVisible()
+  await page.screenshot({ path: test.info().outputPath("maestro-entry-desktop.png") })
   await page.setViewportSize({ width: 560, height: 480 })
   await expect(workspace).toContainText("Open a conversation to inspect its work, plans and recorded decisions.")
   await expect.poll(() => workspace.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)

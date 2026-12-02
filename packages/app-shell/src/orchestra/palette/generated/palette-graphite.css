@@ -340,9 +340,6 @@ html[data-orchestra-palette="graphite"][data-color-scheme] body[data-new-layout]
   border-inline-start: 1px solid var(--mx-line);
   color: var(--mx-dim);
 }
-[data-orchestra-palette="graphite"] .maestro-entry-identity p {
-  color: var(--mx-dim);
-}
 [data-orchestra-palette="graphite"] .maestro-entry-workspace {
   border: 1px solid var(--mx-line);
   background: var(--mx-modal);

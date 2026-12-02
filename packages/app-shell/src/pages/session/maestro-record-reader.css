@@ -322,3 +322,59 @@
   background: color-mix(in srgb, var(--orchestra-warm) 9%, transparent);
   font-size: var(--orchestra-font-size-xs);
 }
+
+@container maestro-workspace (max-width: 760px) {
+  /* Back and the agent conversation share a toolbar above the compact work reader. */
+  .orchestra-governance-scroll:has(.maestro-work-record) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .orchestra-governance-scroll:has(.maestro-work-record) > .maestro-record-back {
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: start;
+    max-inline-size: 96px;
+    margin: 0;
+    z-index: 1;
+  }
+  .maestro-work-record {
+    display: grid;
+    grid-area: 1 / 1;
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-rows: minmax(36px, auto);
+    gap: 8px;
+    align-items: start;
+  }
+  .maestro-work-record .orchestra-governance-record-main,
+  .maestro-work-record .maestro-record-heading,
+  .maestro-work-record .maestro-record-title-row {
+    display: contents;
+  }
+  .maestro-work-record .orchestra-governance-kind {
+    grid-area: 2 / 1 / auto / -1;
+  }
+  .maestro-work-record .maestro-record-action {
+    grid-area: 1 / 2;
+    justify-self: end;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    text-align: start;
+  }
+  .maestro-work-record .maestro-record-meta {
+    grid-area: 3 / 1 / auto / -1;
+    gap: 6px 8px;
+  }
+  .maestro-work-record .orchestra-governance-record-main > :not(header) {
+    grid-column: 1 / -1;
+  }
+  .maestro-work-result,
+  .maestro-review-result,
+  .maestro-work-pending {
+    padding-block-start: 12px;
+  }
+  .maestro-work-result > h3,
+  .maestro-review-result > h3 {
+    margin-block-end: 8px;
+  }
+}

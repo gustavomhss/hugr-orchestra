@@ -2306,10 +2306,14 @@ export default function Page() {
           const sessionID = params.id!
           const owner = sessionOwnership.capture()
           const current = () => owner.current() && maestroOpen()
+          const origin = typeof document === "undefined" ? undefined : document.activeElement
           let workspace!: HTMLDivElement
           onMount(() => {
             const frame = requestAnimationFrame(() => {
-              if (current() && !dialog.active) workspace.focus({ preventScroll: true })
+              if (!current() || dialog.active) return
+              // Opening the lazy workspace must not override focus the user has moved in the meantime.
+              if (document.activeElement !== origin && document.activeElement !== document.body) return
+              workspace.focus({ preventScroll: true })
             })
             onCleanup(() => cancelAnimationFrame(frame))
           })

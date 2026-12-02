@@ -34,7 +34,6 @@ export default function MaestroEntry(props: {
                   {props.scope}
                 </span>
               </div>
-              <p>{language.t("orchestra.governance.entry.eyebrow")}</p>
             </div>
           </div>
           <div class="maestro-entry-heading-actions">

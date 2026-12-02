@@ -245,6 +245,7 @@ for (const scheme of ["dark", "light"] as const) {
     await details.press("Enter")
     await expect(details).toHaveAttribute("aria-expanded", "true")
     await expect(governance.locator(".maestro-session-popover")).toBeVisible()
+    await expect(governance.locator(".maestro-session-popover")).toHaveCSS("opacity", "1")
     expect(await auditAccessibility(page, [maestroWorkspace])).toEqual([])
     const results = await measureContrast(page, governanceWorkText)
     await details.press("Enter")
