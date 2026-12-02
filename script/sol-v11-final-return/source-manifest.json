@@ -1,0 +1,49 @@
+{
+  "schema": "sol-v11-final-return-source-package",
+  "revision": 1,
+  "sourcePreparationOnly": true,
+  "independentReview": {
+    "reviewer": "/root/v11_independent_review",
+    "kind": "static source, contract, synthetic fixture and documentation review",
+    "outcome": "REVIEWED_NO_BLOCKER",
+    "nativeApproval": false,
+    "testsExecuted": false
+  },
+  "executionQualification": "NOT_RUN_REQUIRES_ACTUAL_GITHUB_ACTIONS_LINUX",
+  "expectedTestMethods": 20,
+  "dependencies": {
+    "executionSourceManifestSHA256": "9e830fa73d45435d9e5ae9d3b1df985af0cbe0a7ba3daceb7b1c2cfc2756bb5c",
+    "postHoldSourceManifestSHA256": "c2444b12922a425638cd49619f44b06eb56cb4287f3294a855716f85442644b3",
+    "originalContractSHA256": "b49280c75703cbf61596cdbd299712ccd0716f5956491a7a7eb60bf087b4ab0b",
+    "externalUnchangedPackerSHA256": "ee5710ed864b39ed4c33d42836a612f0643b736dc4b3e8024794a8bb38a21e51"
+  },
+  "offlineOnly": true,
+  "nativeAuthorityCreated": false,
+  "independentAuditCreated": false,
+  "packerIncluded": false,
+  "privateInputsIncluded": false,
+  "realNativeEventFixturesIncluded": false,
+  "actualCredentialsIncluded": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 22196,
+      "sha256": "679555a54ac5fc14d4974e0ad728a0b6e4bb8402e641b56e67bc6b35f1a138a3"
+    },
+    {
+      "path": "original-contract.json",
+      "bytes": 4326,
+      "sha256": "b49280c75703cbf61596cdbd299712ccd0716f5956491a7a7eb60bf087b4ab0b"
+    },
+    {
+      "path": "test_final_return_v11.py",
+      "bytes": 38938,
+      "sha256": "c36b17acb4088368c5afe6a0f1c3c8d20e1f3efa93d65d306eb9d7f8c363282d"
+    },
+    {
+      "path": "validate_final_return_v11.py",
+      "bytes": 59476,
+      "sha256": "88ba00a2224510a1562009690f9c58564c665ddfbbf698defae71b4722e9bd03"
+    }
+  ]
+}
