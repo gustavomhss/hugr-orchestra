@@ -29,6 +29,7 @@ export const chapterPages: Partial<Record<string, ChapterPage>> = {
   actions: lazy(() => import("./chapters/actions")),
   env: lazy(() => import("./chapters/env")),
   agents: lazy(() => import("./chapters/agents")),
+  maestro: lazy(() => import("./chapters/maestro")),
   workspaces: lazy(() => import("./chapters/workspaces")),
   dock: lazy(() => import("./chapters/dock")),
   plugins: lazy(() => import("./chapters/plugins")),
@@ -47,7 +48,16 @@ export const chapterPages: Partial<Record<string, ChapterPage>> = {
 
 // These chapters span the whole server, so they render without a project (with an empty directory).
 // Monitor is the machine ledger. A project is not a gate and not a second book.
-const serverWideChapters = ["settings", "providers", "shortcuts", "board", "flight-engineer", "inbox", "activity"]
+const serverWideChapters = [
+  "settings",
+  "providers",
+  "shortcuts",
+  "board",
+  "flight-engineer",
+  "inbox",
+  "activity",
+  "maestro",
+]
 
 const ChapterEmpty = lazy(() => import("./chapter-empty"))
 

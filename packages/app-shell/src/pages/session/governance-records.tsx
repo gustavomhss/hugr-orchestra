@@ -1,5 +1,4 @@
 import { Icon } from "@orchestra/ui/icon"
-import { ButtonV2 } from "@orchestra/ui/v2/button-v2"
 import { createMemo, createUniqueId, For, Show } from "solid-js"
 import { useLanguage } from "@/context/language"
 import type { GovernanceKind, GovernanceRecord } from "./orchestra-governance-data"
@@ -19,6 +18,19 @@ const kinds = {
   decision: "orchestra.governance.kind.decision",
   authorization: "orchestra.governance.kind.authorization",
 } as const satisfies Record<GovernanceKind, string>
+
+const marks = {
+  admission: "prompt",
+  catalog: "archive",
+  plan: "brain",
+  context: "brain",
+  validation: "check-small",
+  review: "shield",
+  lucy: "shield",
+  presentation: "prompt",
+  decision: "check-small",
+  authorization: "check-small",
+} as const
 
 const states = {
   recorded: "orchestra.governance.state.recorded",
@@ -72,8 +84,10 @@ export function GovernanceRecords(props: {
     <Show
       when={props.records.length > 0}
       fallback={
-        <div class="orchestra-governance-empty">
-          <Icon name="archive" size="large" />
+        <div class="mx-empty orchestra-governance-empty">
+          <span class="mx-mark">
+            <Icon name="archive" size="small" />
+          </span>
           <strong>{language.t("orchestra.governance.empty.title")}</strong>
           <p>{props.empty}</p>
         </div>
@@ -82,10 +96,19 @@ export function GovernanceRecords(props: {
       <MaestroRecordBrowser
         records={props.records}
         label={language.t("orchestra.governance.records")}
+        backLabel={language.t("orchestra.governance.records.back")}
         title={(record) => record.plan?.goal ?? language.t(kinds[record.kind])}
+        state={(record) => record.state}
+        leading={(record) => (
+          <span class="maestro-work-mark">
+            <Icon name={marks[record.kind]} size="small" />
+          </span>
+        )}
         meta={(record) => (
           <>
-            <span>{language.t(stateLabel(record))}</span>
+            <span class="maestro-row-state" data-state={record.state}>
+              {language.t(stateLabel(record))}
+            </span>
             <RecordTime time={record.time} />
           </>
         )}
@@ -105,29 +128,8 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
   }
   return (
     <article class="orchestra-governance-record" data-kind={props.record.kind} data-state={props.record.state}>
-      <div class="orchestra-governance-side">
-        <RecordTime time={props.record.time} />
-        <Show when={props.record.turnID}>
-          {(turn) => (
-            <ButtonV2
-              id={`${id}-show`}
-              size="small"
-              variant="ghost"
-              aria-labelledby={`${id}-show ${id}-kind`}
-              onClick={() => props.onShow(turn())}
-            >
-              <bdi>
-                {language.t(
-                  props.record.state === "hold" ? "orchestra.governance.inspect" : "orchestra.governance.showInChat",
-                )}
-              </bdi>
-              <Icon name="arrow-right" size="small" />
-            </ButtonV2>
-          )}
-        </Show>
-      </div>
       <div class="orchestra-governance-record-main">
-        <div class="orchestra-governance-record-head">
+        <header class="maestro-record-heading">
           <Show when={props.record.plan}>
             <span class="orchestra-governance-eyebrow">{language.t(kinds[props.record.kind])}</span>
           </Show>
@@ -139,15 +141,46 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
           >
             {props.record.plan?.goal ?? language.t(kinds[props.record.kind])}
           </h2>
-          <span class="orchestra-governance-state">{language.t(stateLabel(props.record))}</span>
-          <Show when={outcome()}>
-            {(label) => (
-              <span class="orchestra-governance-verdict" data-outcome={props.record.outcome}>
-                {label()}
+          <div class="maestro-record-meta">
+            <Show when={props.record.state !== "recorded" || !outcome()}>
+              <span class="mx-badge orchestra-governance-state" classList={{ bad: props.record.state === "failed" }}>
+                {language.t(stateLabel(props.record))}
               </span>
-            )}
-          </Show>
-        </div>
+            </Show>
+            <Show when={outcome()}>
+              {(label) => (
+                <span
+                  class="mx-badge orchestra-governance-verdict"
+                  classList={{ bad: props.record.outcome === "REJECT" }}
+                  data-outcome={props.record.outcome}
+                >
+                  {label()}
+                </span>
+              )}
+            </Show>
+            <RecordTime time={props.record.time} />
+            <Show when={props.record.turnID}>
+              {(turn) => (
+                <button
+                  type="button"
+                  id={`${id}-show`}
+                  class="mx-link maestro-record-source"
+                  aria-labelledby={`${id}-show ${id}-kind`}
+                  onClick={() => props.onShow(turn())}
+                >
+                  <bdi>
+                    {language.t(
+                      props.record.state === "hold"
+                        ? "orchestra.governance.inspect"
+                        : "orchestra.governance.showInChat",
+                    )}
+                  </bdi>
+                  <Icon name="arrow-right" size="small" />
+                </button>
+              )}
+            </Show>
+          </div>
+        </header>
         <Show when={props.record.plan}>
           {(plan) => (
             <div class="maestro-plan">
@@ -229,6 +262,15 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
                           <Show when={finding.severity}>
                             {(severity) => <span class="orchestra-governance-severity">{severity()}</span>}
                           </Show>
+                          <Show when={finding.message ?? finding.rule}>
+                            {(message) => (
+                              <p class="maestro-finding-message" dir="auto">
+                                {message()}
+                              </p>
+                            )}
+                          </Show>
+                        </div>
+                        <div class="maestro-finding-location">
                           <code dir="ltr">
                             {finding.path}:{finding.line}
                             {finding.endLine ? `–${finding.endLine}` : ""}
@@ -241,7 +283,6 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
                             )}
                           </Show>
                         </div>
-                        <Show when={finding.message ?? finding.rule}>{(message) => <p dir="auto">{message()}</p>}</Show>
                         <Show when={finding.suggestedTest}>
                           {(suggestion) => (
                             <p class="orchestra-governance-note" dir="auto">
@@ -258,7 +299,6 @@ function GovernanceRecordRow(props: { record: GovernanceRecord; onShow: (turnID:
           )}
         </Show>
         <details class="orchestra-governance-details">
-          {/* Keep native disclosure controls in Kobalte's explicit focusable selector. */}
           <summary tabIndex={0}>
             {language.t("orchestra.governance.record.details")}
             <Icon name="chevron-down" size="small" />

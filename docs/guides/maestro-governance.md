@@ -1,6 +1,8 @@
 # Maestro
 
-Open **Maestro** in the sidebar while a conversation is open in **Chat**. Its title stays visible while you inspect work and recorded decisions. Without an open conversation, **Choose conversation** searches existing conversations. **Start a conversation** opens an ordinary draft; if a draft is already open, **Return to draft** preserves it and returns focus to the composer. **Configure agents** opens agent settings.
+Open **Maestro** in the sidebar while a conversation is open in **Chat**. Its workspace occupies the conversation area and keeps the application navigation available. The conversation title stays visible while you inspect work and recorded decisions. **Back to chat** returns to the same conversation and preserves its ordinary draft.
+
+Without an open conversation, Maestro opens a conversation directory. Search reads real conversations from the selected project, or from the selected server when no project is selected. Selecting a conversation opens its Maestro workspace. **Start a conversation** opens an ordinary draft; when arriving from an existing draft, **Return to draft** preserves it and returns focus to the composer. **Configure agents** opens the Agents directory.
 
 ## Find the work or record
 
@@ -11,7 +13,7 @@ Open **Maestro** in the sidebar while a conversation is open in **Chat**. Its ti
 | **Reviews**          | Validation and review records. Structured findings show their location, reported severity, status, and suggested check when available.                                                                                                                           |
 | **Decision history** | Presentations, stakeholder decisions, and authorizations, with the most recent records first. These are historical observations.                                                                                                                                 |
 
-Select an item in the list to read it. On narrow screens the list becomes a **Recorded events** or **Work in this conversation** selector, leaving space for the selected result. Arrow keys, Home, and End switch the focused view tab; Tab moves through the selected view. The conversation header, views, and close control remain available while the reader scrolls.
+Select an item in the list to read it. On narrow screens, selecting an item opens its reader; **Back to list** returns to the same list and selection. Arrow keys, Home, and End switch the focused view tab; Tab moves through the selected view. The conversation header and view tabs remain available while the reader scrolls.
 
 ## Understand the state
 
@@ -27,4 +29,4 @@ A historical approval does not establish current authorization. Approval remains
 
 If earlier messages are not loaded, use **Load earlier messages**. A failed read reports an error and lets you try again. An empty view only describes the loaded messages; it does not prove that no older or durable record exists.
 
-Closing Maestro returns focus to its opener. Opening a source turn preserves the conversation and ordinary draft. Changing the owning conversation or server closes the old workspace so its records cannot be mistaken for the new one.
+Returning to Chat restores the conversation without remounting its composer. Opening a source turn preserves the conversation and ordinary draft. Changing the owning conversation or server disposes the old workspace so its records cannot be mistaken for the new one.

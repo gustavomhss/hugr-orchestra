@@ -4,6 +4,11 @@
 selected profile share one workspace. On a narrow window, open a row to read the profile and use **Agents** to return
 to the same search. Each row is a link to `/orchestra/agents/<id>`; display names can change without changing that link.
 
+The compact profile keeps one navigation bar with the project scope. Role and lifecycle ownership appear beside the
+agent's identity, leaving the summary focused on model, execution engine, turn limit and instructions. Capabilities
+remain direct destinations below that summary. A compact directory does not mark the desktop's default preview as
+the currently open profile.
+
 Maestro appears first and its profile offers **Open Chat** for the main conversation. Other agents can be specialists,
 agents with direct access, or agents that support both direct and delegated work. A direct agent such as the meeting
 copilot has its own entry point. Direct access does not mean that an agent coordinates the team.

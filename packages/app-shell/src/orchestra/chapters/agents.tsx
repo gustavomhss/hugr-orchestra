@@ -256,7 +256,7 @@ export default function Agents(props: ChapterPageProps) {
   }
 
   return (
-    <section class="mx-page orchestra-agents" aria-labelledby="agents-title">
+    <section class="mx-page orchestra-agents" aria-labelledby="agents-title" data-detail={!!selectedID() || undefined}>
       <div class="agents-inner">
         <header class="agents-heading">
           <div>
@@ -322,7 +322,8 @@ export default function Agents(props: ChapterPageProps) {
               <div class="agents-workspace" data-detail={!!selectedID() || undefined}>
                 <AgentsRoster
                   agents={query.data ?? []}
-                  selected={displayedID()}
+                  selected={selectedID()}
+                  preview={!selectedID() ? displayedID() : undefined}
                   availability={availability}
                   modelName={modelName}
                   working={workingAgents() ? working : undefined}

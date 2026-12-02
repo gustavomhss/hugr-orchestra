@@ -2,6 +2,13 @@
   container: agent-profile / inline-size;
   min-inline-size: 0;
 }
+.agent-compact-navigation,
+.agent-origin {
+  display: none;
+}
+.agent-identity-meta {
+  display: contents;
+}
 .agent-back {
   display: none;
   align-items: center;
@@ -536,5 +543,158 @@ textarea.agent-prompt:focus-visible {
   .agent-screen .mx-row select {
     flex: none;
     inline-size: 100%;
+  }
+}
+
+/* The compact profile is one reading surface; wide profiles retain the approved composition above. */
+@container agents-shell (max-width: 840px) {
+  .agent-compact-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-block-size: 44px;
+    margin-block-end: 20px;
+    border-block-end: 1px solid var(--mx-line);
+  }
+  .agent-screen .agent-back {
+    min-block-size: 44px;
+    margin: 0;
+    font-size: var(--orchestra-font-size-sm);
+  }
+  .agent-project {
+    overflow: hidden;
+    min-inline-size: 0;
+    color: var(--mx-dim);
+    font-size: var(--orchestra-font-size-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .agent-hero {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 14px;
+    padding-block-end: 20px;
+  }
+  .agent-hero-avatar {
+    inline-size: 56px;
+    block-size: 56px;
+  }
+  .agent-hero-text {
+    gap: 4px;
+  }
+  .agent-hero-text h2 {
+    order: -1;
+    font-size: var(--orchestra-font-size-2xl);
+    line-height: 1.3;
+  }
+  .agent-identity-meta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .agent-identity-meta .agent-role,
+  .agent-origin {
+    color: var(--mx-dim);
+    font: 400 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
+  }
+  .agent-origin {
+    display: inline;
+    padding-inline-start: 10px;
+    border-inline-start: 1px solid var(--mx-line);
+  }
+  .agent-activity {
+    margin-block-start: 0;
+    font-size: var(--orchestra-font-size-xs);
+    line-height: 1.5;
+  }
+  .agent-hero > .mx-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .agent-tabs {
+    gap: 20px;
+    margin-block-end: 20px;
+  }
+  .agent-tabs button {
+    min-block-size: 40px;
+    padding-block: 8px;
+  }
+  .agent-profile {
+    gap: 20px;
+  }
+  .agent-profile-description {
+    font-size: var(--orchestra-font-size-md);
+    line-height: 24px;
+  }
+  .agent-profile .agent-group {
+    gap: 14px;
+  }
+  .agent-profile .agent-group + .agent-group {
+    padding-block-start: 20px;
+  }
+  .agent-profile .agent-group-head .mx-link {
+    min-block-size: 32px;
+    font-size: var(--orchestra-font-size-sm);
+  }
+  .agent-profile .agent-group .mx-section {
+    font-size: var(--orchestra-font-size-md);
+  }
+  .agent-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .agent-facts > div {
+    gap: 4px;
+  }
+  .agent-facts > .agent-fact-mode,
+  .agent-facts > .agent-fact-management {
+    display: none;
+  }
+  .agent-facts dt {
+    font-size: var(--orchestra-font-size-xs);
+  }
+  .agent-facts dd {
+    font-size: var(--orchestra-font-size-md);
+  }
+  .agent-capability-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+  .agent-capability-links button {
+    min-block-size: 64px;
+    padding-block: 12px;
+    gap: 10px;
+  }
+  .agent-capability-links small {
+    font-size: var(--orchestra-font-size-xs);
+    line-height: 1.5;
+  }
+  .agent-capability-links strong {
+    font-size: var(--orchestra-font-size-md);
+  }
+  .agent-screen .mx-field :is(input, select, textarea) {
+    border-radius: var(--orchestra-radius-sm);
+  }
+}
+
+@container agent-profile (max-width: 360px) {
+  .agent-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .agent-facts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 12px;
+    padding-block: 8px;
+    border-block-end: 1px solid var(--mx-line);
+  }
+  .agent-capability-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agent-capability-links button {
+    min-block-size: 56px;
+    padding-block: 10px;
   }
 }

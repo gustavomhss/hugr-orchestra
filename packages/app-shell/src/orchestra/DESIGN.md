@@ -257,6 +257,23 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 - **Sidebar overflow.** The chapter list scrolls under a fade mask (8px top, 32px bottom) with matching block
   padding, so no entry is clipped flat against the chrome. Composer chips (28px) name a mode in one word; the full
   sentence lives in the picker.
+- **Maestro.** A workspace inside the session frame at `?view=maestro`, with the shell navigation available.
+  Its header pairs the 48px official portrait with the conversation title and a single primary Back to chat action.
+  Session details stay in a secondary popover. Work, Plan, Reviews and Decisions share one 10px-radius surface;
+  the wide layout has a 308px record list and a reading pane. Compact layouts show the list or reader with a
+  Back to list action. The task or review message leads; agent identity, recorded state and time stay together.
+  The conversation and draft remain mounted, inert and visually hidden while the workspace is open, preserving
+  scroll geometry. With no active session, the Maestro chapter offers a searchable list of real conversations
+  in the selected scope, plus Start a conversation and Configure agents actions. This entry uses the chapter
+  kit's 1020px column, eyebrow, 4xl title and description, regular `.mx-btn` controls, `.mx-search` and `.mx-card`.
+  Its card footer has no divider or independent fill. Within the session workspace, tabs, list headings and the
+  reader share 20px inner gutters; controls use the kit's 30px height and sm radius. Session details use float glass.
+- **Agents.** Preserve the approved dark desktop directory composition. Below its split-layout breakpoint,
+  a profile replaces the directory with one Back action and the project context. The 56px portrait, 20px name,
+  role and ownership form one identity block. Four configuration facts use two columns where space permits;
+  capabilities follow in compact groups on the same 20px column gap and content gutters. Light mode uses the
+  shared text and card-shadow tokens. Only an explicitly opened profile is marked as the current route;
+  the default desktop preview uses a separate visual selection without claiming navigation state.
 - **Dialogs.** Float glass over the scrim, radius xl, title 2xl. The head is flat, the foot a
   `--mx-soft` wash, and the frame sits on `--mx-shadow` with no glint. The head's close icon is a 28px rounded
   square (radius sm, `--mx-dim`, `--mx-soft` on hover), so its focus ring is not a tight box around the glyph.

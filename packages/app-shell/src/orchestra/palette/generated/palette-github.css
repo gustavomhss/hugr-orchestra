@@ -333,48 +333,74 @@ html[data-orchestra-palette="github"][data-color-scheme] body[data-new-layout] [
   background: transparent;
 }
 /* orchestra/maestro-entry.css */
-[data-orchestra-palette="github"] [data-component="dialog-v2"] [data-slot="dialog-container"].maestro-entry-container {
-  border: 1px solid var(--orchestra-shell-border);
-  background: var(--orchestra-shell-background);
+[data-orchestra-palette="github"] .mx-page.maestro-entry {
+  color: var(--mx-strong);
 }
-[data-orchestra-palette="github"] [data-component="dialog-v2"] .maestro-entry[data-slot="dialog-content"] {
-  background: var(--orchestra-shell-background);
-  color: var(--orchestra-text);
+[data-orchestra-palette="github"] .maestro-entry .mx-btn:not(.primary, :hover) {
+  background: transparent;
 }
-[data-orchestra-palette="github"] [data-component="dialog-v2"]
-  [data-slot="dialog-container"].maestro-entry-container
-  .maestro-entry[data-slot="dialog-content"]
-  [data-slot="dialog-header"] {
-  border-block-end: 1px solid var(--orchestra-shell-border);
-}
-[data-orchestra-palette="github"] [data-component="dialog-v2"]
-  [data-slot="dialog-container"].maestro-entry-container
-  .maestro-entry[data-slot="dialog-content"]
-  [data-slot="dialog-title"] {
-  color: var(--orchestra-text);
-}
-[data-orchestra-palette="github"] [data-component="dialog-v2"]
-  [data-slot="dialog-container"].maestro-entry-container
-  .maestro-entry[data-slot="dialog-content"]
-  [data-slot="dialog-description"] {
-  color: var(--orchestra-muted);
+[data-orchestra-palette="github"] .maestro-entry :is(.mx-btn, .mx-link, .mx-mark) [data-component="icon"] {
+  color: inherit;
 }
 [data-orchestra-palette="github"] .maestro-entry-intro h2 {
-  color: var(--orchestra-text);
+  color: var(--mx-strong);
 }
-[data-orchestra-palette="github"] .maestro-entry-intro p {
-  color: var(--orchestra-body);
+[data-orchestra-palette="github"] .maestro-entry-search {
+  color: var(--mx-dim);
 }
-[data-orchestra-palette="github"] .maestro-entry-actions [data-component="button-v2"]:focus-visible,
-[data-orchestra-palette="github"] .maestro-entry-footer [data-component="button-v2"]:focus-visible {
-  outline: 2px solid var(--orchestra-accent);
+[data-orchestra-palette="github"] .maestro-entry-search input {
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="github"] .maestro-entry-search input::placeholder {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="github"] .maestro-entry-conversations li + li {
+  border-block-start: 1px solid var(--mx-line);
+}
+[data-orchestra-palette="github"] .maestro-conversation {
+  border: 0;
+  background: transparent;
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="github"] .maestro-conversation:hover {
+  background: var(--orchestra-overlay-hover);
+}
+[data-orchestra-palette="github"] .maestro-conversation [data-component="icon"] {
+  color: inherit;
+}
+[data-orchestra-palette="github"] .maestro-conversation:hover > [data-component="icon"] {
+  color: var(--mx-blue);
+}
+[data-orchestra-palette="github"] .maestro-conversation-mark {
+  border: 1px solid var(--mx-line);
+  background: var(--mx-soft);
+}
+[data-orchestra-palette="github"] .maestro-conversation-content strong {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="github"] .maestro-conversation-content > span {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="github"] .maestro-conversation time {
+  color: var(--mx-dim);
 }
 [data-orchestra-palette="github"] .maestro-entry-footer {
-  border-block-start: 1px solid var(--orchestra-shell-border);
-  color: var(--orchestra-muted);
+  color: var(--mx-dim);
 }
-[data-orchestra-palette="github"] .maestro-entry-footer [data-component="button-v2"] {
-  color: var(--orchestra-accent);
+[data-orchestra-palette="github"] .maestro-entry-empty {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+[data-orchestra-palette="github"] .maestro-entry-empty[role="alert"] > .mx-mark {
+  color: var(--mx-bad);
+}
+[data-orchestra-palette="github"] .maestro-entry :is(button, a):focus-visible,
+[data-orchestra-palette="github"] .maestro-entry-search:focus-within {
+  outline: 2px solid var(--mx-blue);
 }
 /* orchestra/tabs.css */
 @media (min-width: 768px) {
@@ -2097,9 +2123,14 @@ html[data-orchestra-palette="github"][data-color-scheme] body[data-new-layout] [
   border-inline-start: 1px solid var(--mx-line);
   color: var(--mx-dim);
 }
-[data-orchestra-palette="github"] .orchestra-agents .mx-btn:not(.primary),
-[data-orchestra-palette="github"] .agents-dialog .mx-btn:not(.primary) {
+[data-orchestra-palette="github"] .orchestra-agents .mx-btn:not(.primary) {
   background: var(--agent-surface);
+}
+[data-orchestra-palette="github"] .agents-dialog .mx-btn:not(.primary, :hover) {
+  background: transparent;
+}
+[data-orchestra-palette="github"] .agents-dialog .mx-btn:not(.primary):hover {
+  background: var(--orchestra-surface-hover);
 }
 [data-orchestra-palette="github"] .agents-ic {
   fill: none;
@@ -2186,9 +2217,46 @@ html[data-orchestra-palette="github"][data-color-scheme] body[data-new-layout] [
 [data-orchestra-palette="github"] .agents-filter-empty {
   color: var(--mx-dim);
 }
+@container agents-shell (width > 840px) {
+  [data-orchestra-palette="github"] .agent-row[data-preview] {
+    border-color: var(--mx-line);
+    background: var(--agent-accent);
+    box-shadow: inset 2px 0 var(--mx-blue);
+  }
+  [data-orchestra-palette="github"] [dir="rtl"] .agent-row[data-preview] {
+    box-shadow: inset -2px 0 var(--mx-blue);
+  }
+}
+html[data-orchestra-palette="github"][data-color-scheme="light"] .orchestra-agents .agents-roster {
+  background: var(--mx-soft);
+}
+html[data-orchestra-palette="github"][data-color-scheme="light"] .orchestra-agents .mx-btn:not(.primary, :hover) {
+  background: transparent;
+}
+html[data-orchestra-palette="github"][data-color-scheme="light"] .orchestra-agents .mx-btn:not(.primary):hover {
+  background: var(--orchestra-surface-hover);
+}
 @container agents-shell (max-width: 840px) {
+  [data-orchestra-palette="github"] .orchestra-agents .mx-btn:not(.primary, :hover) {
+    background: transparent;
+  }
+  [data-orchestra-palette="github"] .orchestra-agents .mx-btn:not(.primary):hover {
+    background: var(--orchestra-surface-hover);
+  }
   [data-orchestra-palette="github"] .agents-roster {
     border-inline-end: 0;
+  }
+  html[data-orchestra-palette="github"][data-color-scheme="light"] .orchestra-agents .agents-roster {
+    background: transparent;
+  }
+}
+@media (max-width: 640px) {
+  [data-orchestra-palette="github"] .orchestra-agents {
+    background: var(--agent-canvas);
+  }
+  [data-orchestra-palette="github"] .agents-workspace {
+    border: 0;
+    box-shadow: none;
   }
 }
 /* orchestra/chapters/agents-detail.css */
@@ -2336,9 +2404,29 @@ html[data-orchestra-palette="github"][data-color-scheme] body[data-new-layout] [
 [data-orchestra-palette="github"] .agent-saved {
   color: var(--mx-dim);
 }
+@container agents-shell (max-width: 840px) {
+  [data-orchestra-palette="github"] .agent-compact-navigation {
+    border-block-end: 1px solid var(--mx-line);
+  }
+  [data-orchestra-palette="github"] .agent-project {
+    color: var(--mx-dim);
+  }
+  [data-orchestra-palette="github"] .agent-identity-meta .agent-role,
+  [data-orchestra-palette="github"] .agent-origin {
+    color: var(--mx-dim);
+  }
+  [data-orchestra-palette="github"] .agent-origin {
+    border-inline-start: 1px solid var(--mx-line);
+  }
+}
+@container agent-profile (max-width: 360px) {
+  [data-orchestra-palette="github"] .agent-facts > div {
+    border-block-end: 1px solid var(--mx-line);
+  }
+}
 /* orchestra/chapters/agents-dialog.css */
 [data-orchestra-palette="github"] .agents-dialog::backdrop {
-  background: var(--mx-backdrop);
+  background: var(--orchestra-scrim);
 }
 [data-orchestra-palette="github"] .agents-fieldset {
   border: 0;
@@ -2352,32 +2440,44 @@ html[data-orchestra-palette="github"][data-color-scheme] body[data-new-layout] [
 [data-orchestra-palette="github"] .agents-avatar-pick:has(input:focus-visible) {
   outline: 2px solid var(--mx-blue);
 }
-[data-orchestra-palette="github"] .agents-dialog {
-  border: 1px solid var(--mx-rim);
-  background: var(--agent-canvas);
+[data-orchestra-palette="github"] .mx-dialog.agents-dialog {
+  border: 1px solid var(--mx-line);
+  background: var(--orchestra-float-background);
   color: var(--mx-strong);
-  box-shadow: var(--mx-shadow);
+  box-shadow: var(--mx-highlight), var(--mx-shadow);
 }
 [data-orchestra-palette="github"] .agents-dialog .mx-dialog-head {
   border-block-end: 1px solid var(--mx-line);
 }
 [data-orchestra-palette="github"] .agents-dialog-kicker {
-  color: var(--mx-blue);
+  color: var(--mx-dim);
 }
 [data-orchestra-palette="github"] .agents-dialog .mx-dialog-head > .mx-link.agents-close {
-  border: 1px solid var(--mx-line);
-  background: var(--agent-surface);
+  border: 0;
+  background: transparent;
+}
+[data-orchestra-palette="github"] .agents-dialog .mx-dialog-head > .mx-link.agents-close:hover {
+  background: var(--mx-soft);
 }
 [data-orchestra-palette="github"] .agents-dialog .mx-field :is(input, select, textarea),
 [data-orchestra-palette="github"] .agents-dialog .mx-row select {
-  background: var(--agent-surface);
+  background: var(--mx-raised);
+}
+[data-orchestra-palette="github"] .agents-dialog .mx-field :is(input, textarea)::placeholder {
+  color: var(--mx-dim);
 }
 [data-orchestra-palette="github"] .agents-dialog .mx-table {
   border: 1px solid var(--mx-line);
 }
 [data-orchestra-palette="github"] .agents-dialog .mx-dialog-foot {
   border-block-start: 1px solid var(--mx-line);
-  background: var(--agent-surface);
+  background: var(--mx-soft);
+}
+[data-orchestra-palette="github"] .orchestra-agents .agents-dialog .mx-btn:not(.primary, :hover) {
+  background: transparent;
+}
+[data-orchestra-palette="github"] .orchestra-agents .agents-dialog .mx-btn:not(.primary):hover {
+  background: var(--orchestra-surface-hover);
 }
 [data-orchestra-palette="github"] .agents-avatar-library {
   border: 1px solid var(--mx-line);
@@ -2400,6 +2500,11 @@ html[data-orchestra-palette="github"][data-color-scheme] body[data-new-layout] [
 [data-orchestra-palette="github"] .agents-avatar-pick:has(input:checked) {
   border-color: var(--mx-blue);
   box-shadow: inset 0 0 0 1px var(--mx-blue);
+}
+@container (max-width: 320px) {
+  [data-orchestra-palette="github"] .agents-dialog .mx-dialog-foot {
+    background: var(--mx-modal);
+  }
 }
 /* orchestra/chapters/cicd.css */
 [data-orchestra-palette="github"] .cicd-ic {
@@ -3144,23 +3249,43 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
   color: var(--orchestra-session-body, var(--text-base));
 }
 /* pages/session/orchestra-governance.css */
-[data-orchestra-palette="github"] [data-component="dialog-v2"] [data-slot="dialog-container"].orchestra-governance-dialog {
-  border: 1px solid var(--mx-line);
-  background: var(--mx-modal);
+[data-orchestra-palette="github"] body[data-new-layout] [data-session-layout="maestro-workspace"] {
+  background: var(--orchestra-session-background, var(--v2-background-bg-base));
+}
+[data-orchestra-palette="github"] .orchestra-governance-workspace {
   color: var(--mx-strong);
 }
-[data-orchestra-palette="github"] [data-component="dialog-v2"] [data-slot="dialog-container"].orchestra-governance-dialog [data-slot="dialog-title"] {
-  color: var(--mx-strong);
-}
-[data-orchestra-palette="github"] [data-component="dialog-v2"]
-  [data-slot="dialog-container"].orchestra-governance-dialog
-  [data-slot="dialog-description"] {
+[data-orchestra-palette="github"] .maestro-workspace-context {
   color: var(--mx-dim);
 }
-[data-orchestra-palette="github"] [data-component="dialog-v2"]
-  [data-slot="dialog-container"].orchestra-governance-dialog
-  [data-slot="dialog-close-button"] {
+[data-orchestra-palette="github"] .maestro-workspace-context > span {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="github"] .maestro-workspace-title h1 {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="github"] .maestro-session-trigger {
+  border: 0;
+  border-inline-start: 1px solid var(--mx-line);
+  background: transparent;
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="github"] .maestro-session-trigger:hover {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="github"] .orchestra-governance-workspace .mx-btn:not(.primary) {
+  background: transparent;
+}
+[data-orchestra-palette="github"] .orchestra-governance-workspace .mx-btn:not(.primary):hover {
+  background: var(--orchestra-surface-hover);
+}
+[data-orchestra-palette="github"] .orchestra-governance-workspace :is(.mx-btn, .mx-link, .maestro-session-trigger) [data-component="icon"] {
+  color: inherit;
+}
+[data-orchestra-palette="github"] .maestro-workspace-panel {
   border: 1px solid var(--mx-line);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-highlight), var(--mx-card-shadow);
 }
 [data-orchestra-palette="github"] .orchestra-governance-tabs {
   border-block-end: 1px solid var(--mx-line);
@@ -3171,20 +3296,15 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
   background: transparent;
   color: var(--mx-dim);
 }
-[data-orchestra-palette="github"] .orchestra-governance-tabs > button:hover {
-  background: var(--mx-soft);
+[data-orchestra-palette="github"] .orchestra-governance-tabs > button:hover,
+[data-orchestra-palette="github"] .orchestra-governance-tabs > button[aria-selected="true"] {
   color: var(--mx-strong);
 }
 [data-orchestra-palette="github"] .orchestra-governance-tabs > button[aria-selected="true"] {
   border-block-end-color: var(--mx-blue);
-  color: var(--mx-strong);
-}
-[data-orchestra-palette="github"] .orchestra-governance-tab-count {
-  color: var(--mx-dim);
 }
 [data-orchestra-palette="github"] .maestro-record-list {
   border-inline-end: 1px solid var(--mx-line);
-  background: color-mix(in srgb, var(--mx-strong) 2%, var(--mx-modal));
 }
 [data-orchestra-palette="github"] .maestro-record-list h3 {
   color: var(--mx-dim);
@@ -3202,14 +3322,75 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
   border-inline-start-color: var(--mx-blue);
   background: color-mix(in srgb, var(--mx-blue) 9%, var(--mx-modal));
 }
+[data-orchestra-palette="github"] .maestro-record-list-title {
+  color: var(--mx-strong);
+}
 [data-orchestra-palette="github"] .maestro-record-list-meta {
   color: var(--mx-dim);
 }
+[data-orchestra-palette="github"] .maestro-row-state[data-state="running"] {
+  color: var(--mx-blue);
+}
+[data-orchestra-palette="github"] .maestro-row-state[data-state="needs-input"],
+[data-orchestra-palette="github"] .maestro-row-state[data-state="hold"] {
+  color: var(--orchestra-warm);
+}
+[data-orchestra-palette="github"] .maestro-row-state[data-state="failed"],
+[data-orchestra-palette="github"] .maestro-row-state[data-state="error"] {
+  color: var(--mx-bad);
+}
+[data-orchestra-palette="github"] .maestro-record-chevron {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="github"] .maestro-record-chevron [data-component="icon"] {
+  color: inherit;
+}
+[data-orchestra-palette="github"] .orchestra-governance-notice {
+  border-block-end: 1px solid var(--mx-line);
+  color: var(--mx-dim);
+  background: var(--mx-soft);
+}
+[data-orchestra-palette="github"] .orchestra-governance-notice strong {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="github"] .orchestra-governance-notice[data-tone="warning"] > [data-component="icon"] {
+  color: var(--orchestra-warm);
+}
+[data-orchestra-palette="github"] .maestro-history-note {
+  border-block-end: 1px solid var(--mx-line);
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="github"] .orchestra-governance-empty {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+[data-orchestra-palette="github"] .maestro-session-popover[data-component="popover-content"] {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="github"] .orchestra-governance-workspace :where(button, summary, a, [role="tabpanel"]):focus-visible {
+  outline: 2px solid var(--mx-blue);
+}
+[data-orchestra-palette="github"] .orchestra-governance-scroll:focus {
+  outline: none;
+}
+@container maestro-workspace (max-width: 760px) {
+  [data-orchestra-palette="github"] .maestro-record-list {
+    border-inline-end: 0;
+  }
+}
+/* pages/session/maestro-record-reader.css */
 [data-orchestra-palette="github"] .orchestra-governance-kind {
   color: var(--mx-strong);
 }
-[data-orchestra-palette="github"] .orchestra-governance-state,
-[data-orchestra-palette="github"] .orchestra-governance-verdict {
+[data-orchestra-palette="github"] .maestro-record-meta {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="github"] .maestro-work-agent {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="github"] .maestro-work-mark {
+  border: 1px solid var(--mx-line);
   background: var(--mx-soft);
   color: var(--mx-dim);
 }
@@ -3219,6 +3400,7 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 [data-orchestra-palette="github"] .orchestra-governance-verdict[data-outcome="FIX_FIRST"],
 [data-orchestra-palette="github"] .orchestra-governance-verdict[data-outcome="INVALID"] {
   color: var(--orchestra-warm);
+  border-color: transparent;
   background: color-mix(in srgb, var(--orchestra-warm) 9%, transparent);
 }
 [data-orchestra-palette="github"] .orchestra-governance-record[data-state="error"] .orchestra-governance-state,
@@ -3232,11 +3414,8 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 [data-orchestra-palette="github"] .orchestra-governance-record[data-state="completed"] .orchestra-governance-state {
   color: var(--mx-good);
 }
-[data-orchestra-palette="github"] .orchestra-governance-side {
-  color: var(--mx-dim);
-}
-[data-orchestra-palette="github"] .orchestra-governance-side [data-component="button-v2"] {
-  color: var(--mx-blue);
+[data-orchestra-palette="github"] .maestro-record-source:hover {
+  text-decoration: underline;
 }
 [data-orchestra-palette="github"] .orchestra-governance-time {
   color: var(--mx-dim);
@@ -3245,28 +3424,27 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
   color: var(--mx-dim);
 }
 [data-orchestra-palette="github"] .orchestra-governance-reason {
+  border-inline-start: 2px solid var(--mx-line);
+  background: var(--mx-soft);
   color: var(--mx-strong);
 }
 [data-orchestra-palette="github"] .orchestra-governance-eyebrow {
   color: var(--mx-dim);
 }
-[data-orchestra-palette="github"] .maestro-plan-section h3,
-[data-orchestra-palette="github"] .maestro-work-result > h3,
-[data-orchestra-palette="github"] .maestro-review-result > h3 {
+[data-orchestra-palette="github"] .maestro-plan-section h3 {
   color: var(--mx-strong);
 }
 [data-orchestra-palette="github"] .maestro-plan-section ul {
   color: var(--mx-dim);
 }
-[data-orchestra-palette="github"] .maestro-work-agent {
-  color: var(--mx-dim);
-}
-[data-orchestra-palette="github"] .maestro-work-agent bdi {
-  color: var(--mx-strong);
-}
 [data-orchestra-palette="github"] .maestro-work-result,
-[data-orchestra-palette="github"] .maestro-review-result {
+[data-orchestra-palette="github"] .maestro-review-result,
+[data-orchestra-palette="github"] .maestro-work-pending {
   border-block-start: 1px solid var(--mx-line);
+}
+[data-orchestra-palette="github"] .maestro-work-result > h3,
+[data-orchestra-palette="github"] .maestro-review-result > h3 {
+  color: var(--mx-dim);
 }
 [data-orchestra-palette="github"] .maestro-response[data-component="markdown"] {
   color: var(--mx-strong);
@@ -3275,24 +3453,20 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 [data-orchestra-palette="github"] .maestro-response[data-component="markdown"] h2 {
   color: var(--mx-strong);
 }
-[data-orchestra-palette="github"] .maestro-response[data-component="markdown"] h3,
-[data-orchestra-palette="github"] .maestro-response[data-component="markdown"] h4,
-[data-orchestra-palette="github"] .maestro-response[data-component="markdown"] h5,
-[data-orchestra-palette="github"] .maestro-response[data-component="markdown"] h6 {
+[data-orchestra-palette="github"] .maestro-response[data-component="markdown"] :is(h3, h4, h5, h6) {
   color: var(--mx-strong);
 }
 [data-orchestra-palette="github"] .maestro-response[data-component="markdown"] a {
   color: var(--mx-blue);
 }
-[data-orchestra-palette="github"] .maestro-response[data-component="markdown"] a:focus-visible {
-  outline: 2px solid var(--mx-blue);
+[data-orchestra-palette="github"] .maestro-response[data-component="markdown"] pre.shiki {
+  border: 1px solid var(--mx-line);
 }
 [data-orchestra-palette="github"] .orchestra-governance-details {
   border-block-start: 1px solid var(--mx-line);
 }
 [data-orchestra-palette="github"] .orchestra-governance-details summary,
-[data-orchestra-palette="github"] .orchestra-governance-output summary,
-[data-orchestra-palette="github"] .orchestra-governance-session summary {
+[data-orchestra-palette="github"] .orchestra-governance-output summary {
   color: var(--mx-dim);
 }
 [data-orchestra-palette="github"] .orchestra-governance-facts dt {
@@ -3312,56 +3486,15 @@ html[data-orchestra-palette="github"][data-color-scheme="light"] body[data-new-l
 [data-orchestra-palette="github"] .orchestra-governance-finding {
   border-block-start: 1px solid var(--mx-line);
 }
+[data-orchestra-palette="github"] .orchestra-governance-finding .maestro-finding-message {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="github"] .maestro-finding-location {
+  color: var(--mx-dim);
+}
 [data-orchestra-palette="github"] .orchestra-governance-severity {
   color: var(--orchestra-warm);
   background: color-mix(in srgb, var(--orchestra-warm) 9%, transparent);
-}
-[data-orchestra-palette="github"] .orchestra-governance-notice {
-  border-block-end: 1px solid var(--mx-line);
-  color: var(--mx-dim);
-  background: var(--mx-soft);
-}
-[data-orchestra-palette="github"] .orchestra-governance-notice strong {
-  color: var(--mx-strong);
-}
-[data-orchestra-palette="github"] .orchestra-governance-notice[data-tone="warning"] > [data-component="icon"] {
-  color: var(--orchestra-warm);
-}
-[data-orchestra-palette="github"] .maestro-history-note {
-  border-block-end: 1px solid var(--mx-line);
-  color: var(--mx-dim);
-}
-[data-orchestra-palette="github"] .orchestra-governance-empty {
-  color: var(--mx-dim);
-}
-[data-orchestra-palette="github"] .orchestra-governance-empty > [data-component="icon"] {
-  color: var(--mx-blue);
-}
-[data-orchestra-palette="github"] .orchestra-governance-empty strong {
-  color: var(--mx-strong);
-}
-[data-orchestra-palette="github"] .orchestra-governance-empty p {
-  color: var(--mx-dim);
-}
-[data-orchestra-palette="github"] .orchestra-governance-session {
-  border-block-start: 1px solid var(--mx-line);
-}
-[data-orchestra-palette="github"] .orchestra-governance-dialog button:focus-visible,
-[data-orchestra-palette="github"] .orchestra-governance-dialog select:focus-visible,
-[data-orchestra-palette="github"] .orchestra-governance-dialog summary:focus-visible,
-[data-orchestra-palette="github"] .orchestra-governance-dialog [role="tabpanel"]:focus-visible {
-  outline: 2px solid var(--mx-blue);
-}
-@container (max-width: 620px) {
-  [data-orchestra-palette="github"] .maestro-record-select {
-    border-block-end: 1px solid var(--mx-line);
-    color: var(--mx-dim);
-  }
-  [data-orchestra-palette="github"] .maestro-record-select select {
-    border: 1px solid var(--mx-line);
-    background: var(--mx-modal);
-    color: var(--mx-strong);
-  }
 }
 /* pages/session/linux-menu.css */
 [data-orchestra-palette="github"] .zen-linux {

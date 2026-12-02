@@ -20,6 +20,7 @@ function fixture(initial: Row[]) {
           return state.records
         },
         label: "Work in this conversation",
+        backLabel: "Back to list",
         title: (record) => record.title,
         meta: () => "Running",
         children: (record: Accessor<Row>) => {
@@ -111,11 +112,36 @@ test("explicit selection owns the reader until its record is removed", () => {
     expect(view.host.querySelector("article")).not.toBe(reader)
     expect(view.host.querySelector("h2")?.textContent).toBe(latest.title)
     expect(view.button(latest.title).getAttribute("aria-pressed")).toBe("true")
-    const select = view.host.querySelector("select")!
-    select.value = review.key
-    select.dispatchEvent(new Event("change", { bubbles: true }))
+    view.button(review.title).click()
     expect(view.host.querySelector("h2")?.textContent).toBe(review.title)
     expect(view.button(review.title).getAttribute("aria-pressed")).toBe("true")
+  } finally {
+    view.dispose()
+  }
+})
+
+test("Back retains the selected reader and disclosures and restores focus to its row", async () => {
+  const view = fixture([review, plan])
+  try {
+    view.button(plan.title).click()
+    const reader = view.host.querySelector("article")!
+    const scroll = reader.parentElement!
+    const details = reader.querySelector("details")!
+    details.open = true
+    scroll.scrollTop = 120
+    const back = Array.from(view.host.querySelectorAll<HTMLButtonElement>("button")).find(
+      (button) => button.textContent?.trim() === "Back to list",
+    )!
+    back.click()
+    await Promise.resolve()
+    expect(document.activeElement).toBe(view.button(plan.title))
+    expect(view.button(plan.title).getAttribute("aria-pressed")).toBe("true")
+    expect(view.host.querySelector("article")).toBe(reader)
+    expect(details.open).toBe(true)
+    view.button(plan.title).click()
+    expect(view.host.querySelector("article")).toBe(reader)
+    expect(scroll.scrollTop).toBe(120)
+    expect(details.open).toBe(true)
   } finally {
     view.dispose()
   }
