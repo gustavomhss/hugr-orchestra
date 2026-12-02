@@ -37,7 +37,7 @@ export interface AtlasNativeReady {
 
 // A Bun child hosts the actual Core and Server packages. No Core runtime enters Playwright's Node transform.
 // Only the previously absent index output belongs to this fixture; the existing native store is never installed.
-async function serveAtlas(directory: string, receiptPath: string, diagnostics = false) {
+async function serveAtlas(directory: string, receiptPath: string, diagnostics = false, readProfile = false) {
   const started = performance.now()
   const progress = (phase: string, detail: Record<string, unknown> = {}) => {
     const memory = process.memoryUsage()
@@ -250,11 +250,18 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
       { disableLogger: true },
     )
     const requests: { method: string; path: string; status: number }[] = []
+    let profileSnapshot: ReturnType<typeof import("./atlas-read-profile").createSnapshotProfiler> | undefined
+    if (readProfile) {
+      const { createSnapshotProfiler } = await import("./atlas-read-profile")
+      profileSnapshot = createSnapshotProfiler(dirname(receiptPath))
+    }
     const server = Bun.serve({
       hostname: "127.0.0.1",
       port: 0,
       async fetch(request, listener) {
-        const response = await web.handler(request)
+        const response = profileSnapshot
+          ? await profileSnapshot(request, (input) => web.handler(input))
+          : await web.handler(request)
         // The actual event route heartbeats every 15s; Bun's default 10s idle timer must not cut that stream.
         if (response.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() === "text/event-stream")
           listener.timeout(request, 0)
@@ -500,9 +507,9 @@ function storeBytes(directory: string, excludeOutput = false): { path: string; k
 if (import.meta.main) {
   const [directory, receiptPath, mode] = process.argv.slice(2)
   assert.ok(directory && receiptPath, "Expected checkout and native receipt paths")
-  assert.ok(mode === undefined || mode === "--diagnostics", "Unsupported native fixture argument")
+  assert.ok(mode === undefined || mode === "--diagnostics" || mode === "--read-profile", "Unsupported native fixture argument")
   try {
-    await serveAtlas(directory, receiptPath, mode === "--diagnostics")
+    await serveAtlas(directory, receiptPath, mode === "--diagnostics", mode === "--read-profile")
   } catch (error) {
     if (!existsSync(receiptPath))
       writeFileSync(
