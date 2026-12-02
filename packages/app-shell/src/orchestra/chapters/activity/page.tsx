@@ -52,10 +52,12 @@ export default function ActivityPage(_props: ChapterPageProps) {
   const filterLabel = () => language.t("orchestra.monitor.filterInTab", { category: state.tab })
   let panel: HTMLDivElement | undefined
   let filter: HTMLInputElement | undefined
+  let tabList: HTMLDivElement | undefined
 
   function selectTab(tab: Tab) {
     setState("tab", tab)
     panel?.closest<HTMLElement>('[data-mx-page="activity"]')?.scrollTo({ top: 0 })
+    tabList?.children[tabs.indexOf(tab)]?.scrollIntoView?.({ block: "nearest", inline: "nearest" })
   }
 
   function readCache() {
@@ -80,6 +82,7 @@ export default function ActivityPage(_props: ChapterPageProps) {
     >
       <div class="activity-navigation">
         <div
+          ref={tabList}
           class="activity-tabs"
           role="tablist"
           aria-label={language.t("orchestra.monitor.tabs")}
@@ -106,7 +109,7 @@ export default function ActivityPage(_props: ChapterPageProps) {
             )}
           </For>
         </div>
-        <div class="mx-toolbar">
+        <div class="activity-filter">
           <input
             ref={filter}
             class="mx-search"
@@ -127,7 +130,9 @@ export default function ActivityPage(_props: ChapterPageProps) {
         </div>
       </div>
       <div ref={panel} id="activity-panel" role="tabpanel" aria-labelledby={`activity-tab-${tabs.indexOf(state.tab)}`} tabindex={0}>
-        <Suspense fallback={<p class="mx-note" role="status">{language.t("orchestra.monitor.openingTab")}</p>}>
+        <Suspense fallback={
+          <div class="activity-panel-status" role="status">{language.t("orchestra.monitor.openingTab")}</div>
+        }>
           <Show when={diskRoot()} keyed>
             {(rootID) => <ActivityDisk rootID={rootID} query={query()} measureFor={measureFor()} />}
           </Show>

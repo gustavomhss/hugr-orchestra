@@ -68,6 +68,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
       : language.t("orchestra.monitor.seconds", { count: Math.floor(value / 1000) })
   }
   const historyCount = createMemo(() => state.snapshot?.records.filter((row) => row.state !== "alive").length ?? 0)
+  const activeCount = createMemo(() => state.snapshot?.records.filter((row) => row.state === "alive").length ?? 0)
   const shown = createMemo(() => {
     const needle = props.query.trim().toLowerCase()
     return (
@@ -306,7 +307,7 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
           </button>
         </Show>
         <button type="button" class="mx-btn" disabled={state.busy} onClick={() => void refresh()}>
-          {language.t("orchestra.monitor.refresh")}
+          {language.t(state.failure ? "orchestra.monitor.retryTrees" : "orchestra.monitor.refresh")}
         </button>
       </div>
       <Show when={platform.platform === "desktop" && platform.os === "linux" && stopScope() && !queryAvailable()}>
@@ -323,25 +324,35 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
       <Show when={state.stopResult?.scope === stopScope() && state.stopResult}>
         {(result) => <p role="status">{language.t(result().uncertain ? "orchestra.monitor.stopUncertain" : "orchestra.monitor.stopConfirmed")}</p>}
       </Show>
-      <div class="activity-cpu">
-        <span>{language.t("orchestra.monitor.cpuLabel")}</span>
-        <Show when={state.snapshot?.cpu} fallback={<strong>{language.t("orchestra.monitor.unread")}</strong>}>
-          {(cpu) => (
-            <>
-              <strong>{language.t("orchestra.monitor.cpuPercent", { value: cpu().percent.toFixed(1) })}</strong>
-              <Show when={state.technical}>
-                <span class="mx-note">{cpu().source}</span>
-                <span class="mx-note">
-                  {language.t("orchestra.monitor.cpuWindow", {
-                    seconds: (cpu().windowMs / 1000).toFixed(1),
-                    age: age(cpu().sampledAt),
-                  })}
-                </span>
-              </Show>
-            </>
-          )}
-        </Show>
-      </div>
+      <section class="activity-tree-overview" aria-label={language.t("orchestra.monitor.treeOverviewTitle")}>
+        <div>
+          <span>{language.t("orchestra.monitor.treeOverviewTitle")}</span>
+          <Show when={state.snapshot} fallback={<strong>{language.t(state.busy
+            ? "orchestra.monitor.loadingTrees"
+            : "orchestra.monitor.unread")}</strong>}>
+            <strong>{language.t("orchestra.monitor.treeCount", { count: activeCount() })}</strong>
+          </Show>
+        </div>
+        <div class="activity-cpu">
+          <span>{language.t("orchestra.monitor.cpuLabel")}</span>
+          <Show when={state.snapshot?.cpu} fallback={<strong>{language.t("orchestra.monitor.unread")}</strong>}>
+            {(cpu) => (
+              <>
+                <strong>{language.t("orchestra.monitor.cpuPercent", { value: cpu().percent.toFixed(1) })}</strong>
+                <Show when={state.technical}>
+                  <span class="mx-note">{cpu().source}</span>
+                  <span class="mx-note">
+                    {language.t("orchestra.monitor.cpuWindow", {
+                      seconds: (cpu().windowMs / 1000).toFixed(1),
+                      age: age(cpu().sampledAt),
+                    })}
+                  </span>
+                </Show>
+              </>
+            )}
+          </Show>
+        </div>
+      </section>
       <details class="activity-coverage">
         <summary>{language.t("orchestra.monitor.coverageTitle")}</summary>
         <p>{language.t("orchestra.monitor.processSource")}</p>
@@ -356,9 +367,11 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
       <Show
         when={state.snapshot}
         fallback={
-          <div class="mx-empty" role="status">
-            <strong>{language.t("orchestra.monitor.processUnread")}</strong>
-          </div>
+          <Show when={!state.busy && !state.failure}>
+            <div class="activity-panel-status" role="status">
+              {language.t("orchestra.monitor.processUnread")}
+            </div>
+          </Show>
         }
       >
         <Show when={state.technical}>
@@ -373,10 +386,19 @@ export function ActivityTrees(props: { query: string; onReadCache?: () => void }
                   ? "orchestra.monitor.filterMiss"
                   : historyCount() > 0 ? "orchestra.monitor.noActiveTrees" : "orchestra.monitor.noObserved")}
               </strong>
-              <Show when={!props.query.trim() && !state.failure && props.onReadCache}>
-                <button type="button" class="mx-btn" onClick={props.onReadCache}>
-                  {language.t("orchestra.monitor.measureCache")}
-                </button>
+              <Show when={!props.query.trim()}>
+                <>
+                  <Show when={historyCount() > 0 && !state.includeHistory}>
+                    <button type="button" class="mx-btn" onClick={() => setState("includeHistory", true)}>
+                      {language.t("orchestra.monitor.showRecentTrees")}
+                    </button>
+                  </Show>
+                  <Show when={!state.failure && props.onReadCache}>
+                    <button type="button" class="mx-btn" onClick={props.onReadCache}>
+                      {language.t("orchestra.monitor.measureCache")}
+                    </button>
+                  </Show>
+                </>
               </Show>
             </div>
           }

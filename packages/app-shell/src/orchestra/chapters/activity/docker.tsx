@@ -3,7 +3,7 @@ import { useLanguage } from "@/context/language"
 import { useServerSDK } from "@/context/server-sdk"
 import { createDockerReading } from "./docker-reading"
 
-const columns = ["dockerContainer", "owner", "logical", "unique", "proof", "age", "reading"] as const
+const columns = ["dockerContainer", "dockerSizeColumn"] as const
 
 export function ActivityDocker(props: { query: string }) {
   const language = useLanguage()
@@ -30,9 +30,16 @@ export function ActivityDocker(props: { query: string }) {
   }
   const inventoryAge = createMemo(() => formatAge(state().inventoryAnchor))
   const attemptAge = createMemo(() => formatAge(state().attemptAnchor))
+  const status = () => {
+    if (state().read.busy) return "orchestra.monitor.dockerReading" as const
+    if (!snapshot() && state().cache.busy) return "orchestra.monitor.dockerCacheLoading" as const
+    if (inventory()?.sizeState === "pending") return "orchestra.monitor.dockerSizePending" as const
+    if (inventory()?.sizeState === "unavailable") return "orchestra.monitor.dockerSizeUnavailable" as const
+  }
 
   createEffect(
     on(reading, (current) => {
+      void current.refresh()
       const timer = setInterval(() => current.tick(), 1000)
       onCleanup(() => {
         clearInterval(timer)
@@ -44,12 +51,12 @@ export function ActivityDocker(props: { query: string }) {
   return (
     <div>
       <div class="activity-section-heading activity-docker-heading">
-        <p class="mx-note">
-          {language.t("orchestra.monitor.dockerSource")} <code>{snapshot()?.source ?? unread()}</code>
-        </p>
+        <Show when={inventory()}>
+          <p class="mx-note">{language.t("orchestra.monitor.dockerAge", { age: inventoryAge() })}</p>
+        </Show>
         <div class="activity-docker-actions">
           <button type="button" class="mx-btn" aria-busy={state().cache.busy} disabled={state().cache.busy} onClick={() => void reading().refresh()}>
-            {language.t("orchestra.monitor.refresh")}
+            {language.t("orchestra.monitor.dockerCacheRefresh")}
           </button>
           <button
             type="button"
@@ -63,15 +70,9 @@ export function ActivityDocker(props: { query: string }) {
         </div>
       </div>
 
-      <div aria-live="polite">
-        <Show when={state().read.busy}>
-          <p class="mx-note">{language.t("orchestra.monitor.dockerReading")}</p>
-        </Show>
-        <Show when={inventory()?.sizeState === "pending"}>
-          <p class="mx-note" role="status">{language.t("orchestra.monitor.dockerSizePending")}</p>
-        </Show>
-        <Show when={inventory()?.sizeState === "unavailable"}>
-          <p class="mx-note" role="status">{language.t("orchestra.monitor.dockerSizeUnavailable")}</p>
+      <div class="activity-docker-status" role="status">
+        <Show when={status()}>
+          {(key) => <p class="mx-note">{language.t(key())}</p>}
         </Show>
       </div>
 
@@ -83,7 +84,7 @@ export function ActivityDocker(props: { query: string }) {
 
       <Show when={snapshot()?.attempt}>
         {(attempt) => (
-          <div>
+          <div class="activity-docker-attempt" data-state={attempt().state}>
             <p class="mx-note">
               <span role="status">
                 {language.t("orchestra.monitor.dockerAttempt", {
@@ -105,25 +106,26 @@ export function ActivityDocker(props: { query: string }) {
       <Show
         when={shown().length > 0}
         fallback={
-          <div class="mx-empty">
-            <strong role="status">
-              {language.t(
-                !inventory()
-                  ? "orchestra.monitor.dockerUnread"
-                  : inventory()?.containers.length === 0
-                    ? "orchestra.monitor.dockerEmpty"
-                    : "orchestra.monitor.filterMiss",
-              )}
-            </strong>
-            <Show when={!inventory() && !snapshot()?.attempt && !state().read.busy}>
-              <p>{language.t("orchestra.monitor.dockerReadHint")}</p>
-            </Show>
-            <p>{language.t("orchestra.monitor.dockerAge", { age: inventoryAge() })}</p>
-          </div>
+          <Show when={inventory() || (snapshot() && !state().read.busy && !state().cache.failed && !state().read.failed)}>
+            <div class="mx-empty">
+              <strong role="status">
+                {language.t(
+                  !inventory()
+                    ? "orchestra.monitor.dockerUnread"
+                    : inventory()?.containers.length === 0
+                      ? "orchestra.monitor.dockerEmpty"
+                      : "orchestra.monitor.filterMiss",
+                )}
+              </strong>
+              <Show when={!inventory() && !snapshot()?.attempt}>
+                <p>{language.t("orchestra.monitor.dockerReadHint")}</p>
+              </Show>
+            </div>
+          </Show>
         }
       >
         <div class="activity-table-scroll">
-          <table class="activity-table">
+          <table class="activity-table activity-docker-table">
             <thead>
               <tr>
                 <For each={columns}>{(column) => <th scope="col">{language.t(`orchestra.monitor.${column}`)}</th>}</For>
@@ -133,29 +135,42 @@ export function ActivityDocker(props: { query: string }) {
               <For each={shown()}>
                 {(row) => (
                   <tr>
-                    <td class="activity-path" title={row.containerID}>
-                      <Show when={row.name}>{(name) => <div>{name()}</div>}</Show>
+                    <th scope="row" class="activity-docker-name" title={row.containerID}>
+                      <Show when={row.name}>{(name) => <span>{name()}</span>}</Show>
                       <code>{row.containerID}</code>
-                    </td>
-                    <td>{row.owner}</td>
-                    <td>{unread()}</td>
-                    <td>{row.unique}</td>
-                    <td>{language.t("orchestra.monitor.unproved")}</td>
-                    <td>{inventoryAge()}</td>
-                    <td>
-                      <details class="activity-docker-size">
-                        <summary>{language.t("orchestra.monitor.reading")}</summary>
-                        <p class="mx-note">
-                          {language.t("orchestra.monitor.dockerSize", { size: row.sizeText ?? unread() })}
-                        </p>
-                      </details>
-                    </td>
+                    </th>
+                    <td class="activity-docker-size">{row.sizeText ?? unread()}</td>
                   </tr>
                 )}
               </For>
             </tbody>
           </table>
         </div>
+      </Show>
+      <Show when={snapshot()}>
+        <details class="activity-docker-details">
+          <summary>{language.t("orchestra.monitor.dockerDetails")}</summary>
+          <dl class="activity-docker-provenance">
+            <dt>{language.t("orchestra.monitor.dockerCommand")}</dt>
+            <dd><code>{snapshot()?.source}</code></dd>
+            <dt>{language.t("orchestra.monitor.dockerCoverage")}</dt>
+            <dd>{snapshot()?.coverage}</dd>
+            <Show when={inventory()?.containers[0]}>
+              {(sample) => (
+                <>
+                  <dt>{language.t("orchestra.monitor.owner")}</dt>
+                  <dd>{sample().owner || unread()}</dd>
+                  <dt>{language.t("orchestra.monitor.logical")}</dt>
+                  <dd>{sample().logical ?? unread()}</dd>
+                  <dt>{language.t("orchestra.monitor.unique")}</dt>
+                  <dd>{sample().unique}</dd>
+                  <dt>{language.t("orchestra.monitor.proof")}</dt>
+                  <dd>{language.t("orchestra.monitor.unproved")}</dd>
+                </>
+              )}
+            </Show>
+          </dl>
+        </details>
       </Show>
     </div>
   )

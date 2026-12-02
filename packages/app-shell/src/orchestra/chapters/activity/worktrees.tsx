@@ -108,11 +108,14 @@ export function ActivityWorktrees(props: { query: string }) {
   return (
     <div aria-busy={state().inventory.busy}>
       <div class="activity-section-heading">
-        <p class="mx-note">
-          {language.t("orchestra.monitor.worktreeSource", {
-            source: state().snapshot?.source ?? language.t("orchestra.monitor.unread"),
-          })}
-        </p>
+        <Show when={state().snapshot?.source}>
+          {(source) => (
+            <details class="activity-coverage">
+              <summary>{language.t("orchestra.monitor.worktreeSourceDetails")}</summary>
+              <p>{language.t("orchestra.monitor.worktreeSource", { source: source() })}</p>
+            </details>
+          )}
+        </Show>
         <button
           type="button"
           class="mx-btn"
@@ -134,9 +137,11 @@ export function ActivityWorktrees(props: { query: string }) {
       <Show
         when={state().snapshot !== undefined}
         fallback={
-          <div class="mx-empty" role="status">
-            <strong>{language.t("orchestra.monitor.registryUnread")}</strong>
-          </div>
+          <Show when={!state().inventory.failed}>
+            <div class="activity-panel-status" role="status">
+              {language.t(state().inventory.busy ? "orchestra.monitor.worktreeLoading" : "orchestra.monitor.registryUnread")}
+            </div>
+          </Show>
         }
       >
         <p class="mx-note" role="status">
