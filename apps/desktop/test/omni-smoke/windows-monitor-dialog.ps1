@@ -246,8 +246,10 @@ do {
     $normalizedDetail = Normalize-Ocr $detail
     $missing = @($required | Where-Object { !$_ -or $normalizedDetail.IndexOf($_, [StringComparison]::OrdinalIgnoreCase) -lt 0 })
     if ($statement.generation) {
-      $generationPattern = '(?<![A-Za-z0-9])Generation:\s*"?' + [regex]::Escape([string]$statement.generation) + '"?(?![0-9])'
-      if (![regex]::IsMatch($normalizedDetail, $generationPattern, [Text.RegularExpressions.RegexOptions]::IgnoreCase)) {
+      $generationPattern = '(?<![A-Za-z0-9])Generation:\s*"?([0-9]+|[Il])"?(?![A-Za-z0-9])'
+      $generationMatch = [regex]::Match($normalizedDetail, $generationPattern, [Text.RegularExpressions.RegexOptions]::IgnoreCase)
+      $observedGeneration = $generationMatch.Groups[1].Value.Replace('I', '1').Replace('i', '1').Replace('l', '1').Replace('L', '1')
+      if (!$generationMatch.Success -or $observedGeneration -cne [string]$statement.generation) {
         $missing += "Generation: " + $statement.generation
       }
     }
