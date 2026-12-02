@@ -64,11 +64,17 @@ test("Atlas full-frame probe retains decoded pixels, trusted input and isolated 
       expect(receipt.timing?.clock.status).toBe("OBSERVED_CONSISTENT_UNDER_STATED_ASSUMPTION")
       expect(receipt.cleanup).toEqual({ observerStopped: true, screencastStopped: true, sessionDetached: true, handlersJoined: true })
       expect(receipt.baselineOrdinals.length).toBeGreaterThan(0)
+      expect(receipt.stopCutoffOrdinal).toBeGreaterThan(0)
+      expect(receipt.stopCutoffOrdinal).toBeLessThanOrEqual(receipt.frames.length)
       expect(receipt.timing!.candidates.length).toBeGreaterThan(0)
       for (const frame of receipt.frames) {
         expect(frame.captureId).toBe(receipt.id)
         expect(frame.persistence).toBe("written")
-        expect(frame.acknowledgement).toBe("sent")
+        expect(frame.acknowledgement).toBe(frame.ordinal < receipt.stopCutoffOrdinal! ? "sent" : "ACK_NOT_REQUIRED_AFTER_STOP")
+        if (frame.ordinal >= receipt.stopCutoffOrdinal!) {
+          expect(frame.receivedPhase).toBe("stopping")
+          expect(receipt.timing!.candidates.some((candidate) => candidate.ordinal === frame.ordinal)).toBe(false)
+        }
         const decodedFrame = await page.evaluate(async (base64) => {
           const bytes = Uint8Array.from(atob(base64), (character) => character.charCodeAt(0))
           const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }))
@@ -91,6 +97,22 @@ test("Atlas full-frame probe retains decoded pixels, trusted input and isolated 
       expect(candidates.some((frame) => baseline.every((before) => before.rgbaSha256 !== frame.rgbaSha256))).toBe(true)
     }
     const current = receipts[3]!
+    const missingCutoff = structuredClone(current)
+    delete missingCutoff.stopCutoffOrdinal
+    expect(qualifyAtlasFrameTiming(missingCutoff).candidates).toEqual([])
+    expect(qualifyAtlasFrameTiming(missingCutoff).errors).toContain("Missing or invalid confirmed-stop cutoff")
+    const prematureSkip = structuredClone(current)
+    prematureSkip.frames[0]!.acknowledgement = "ACK_NOT_REQUIRED_AFTER_STOP"
+    expect(qualifyAtlasFrameTiming(prematureSkip).candidates).toEqual([])
+    expect(qualifyAtlasFrameTiming(prematureSkip).errors).toContain("Invalid ACK lifecycle: frame 0")
+    const afterStop = structuredClone(current)
+    afterStop.stopCutoffOrdinal = current.timing!.candidates[0]!.ordinal
+    for (const frame of afterStop.frames) {
+      if (frame.ordinal < afterStop.stopCutoffOrdinal) continue
+      frame.acknowledgement = "ACK_NOT_REQUIRED_AFTER_STOP"
+      frame.receivedPhase = "stopping"
+    }
+    expect(qualifyAtlasFrameTiming(afterStop).candidates).toEqual([])
     const queued = structuredClone(current)
     queued.browser!.input!.eventTimeStamp -= 20
     queued.normal.input!.eventTimeStamp -= 20

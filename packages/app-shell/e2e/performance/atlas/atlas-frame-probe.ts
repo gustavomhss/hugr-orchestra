@@ -33,7 +33,6 @@ interface ScreencastFrame {
     deviceHeight: number
     scrollOffsetX: number
     scrollOffsetY: number
-    [key: string]: unknown
   }
 }
 
@@ -47,7 +46,7 @@ export interface AtlasCapturedFrame {
   bytes: number
   sha256: string
   pngHeader?: { width: number; height: number }
-  acknowledgement: "pending" | "sent" | "failed"
+  acknowledgement: "pending" | "sent" | "failed" | "ACK_NOT_REQUIRED_AFTER_STOP"
   persistence: "pending" | "written" | "failed"
   error?: string
 }
@@ -68,6 +67,7 @@ export interface AtlasFrameReceipt {
   browserProtocol?: Record<string, unknown>
   browser?: AtlasFrameBrowserEvidence
   baselineOrdinals: number[]
+  stopCutoffOrdinal?: number
   frames: AtlasCapturedFrame[]
   normal: AtlasSample
   errors: string[]
@@ -130,8 +130,10 @@ export async function captureAtlasFrames(
       persistence: "pending",
     }
     receipt.frames.push(frame)
-    // Start the ACK before disk I/O. sessionId identifies this consumer, not a unique frame.
-    track(cdp.send("Page.screencastFrameAck", { sessionId: event.sessionId }).then(
+    // Chromium147 ACKs control active-consumer backpressure. After confirmed stop,
+    // retain late encoder output without sending a command into session teardown.
+    if (receipt.stopCutoffOrdinal !== undefined) frame.acknowledgement = "ACK_NOT_REQUIRED_AFTER_STOP"
+    if (receipt.stopCutoffOrdinal === undefined) track(cdp.send("Page.screencastFrameAck", { sessionId: event.sessionId }).then(
       () => { frame.acknowledgement = "sent" },
       (error: unknown) => { frame.acknowledgement = "failed"; fail(error) },
     ))
@@ -208,6 +210,7 @@ export async function captureAtlasFrames(
     } catch (error) { fail(error) }
     try {
       await cdp.send("Page.stopScreencast")
+      receipt.stopCutoffOrdinal = receipt.frames.length
       receipt.cleanup.screencastStopped = true
     } catch (error) { fail(error) }
     try { await join() } catch (error) { fail(error) }
@@ -283,6 +286,14 @@ export function qualifyAtlasFrameTiming(receipt: AtlasFrameReceipt) {
   if (!receipt.frames.length) errors.push("No screencast PNGs received")
   if (receipt.frames.some((frame, index) => frame.captureId !== receipt.id || frame.ordinal !== index)) errors.push("Foreign capture or inconsistent frame ordinal")
   if (new Set(receipt.frames.map((frame) => frame.sessionId)).size > 1) errors.push("Mixed screencast consumers")
+  if (receipt.stopCutoffOrdinal === undefined || !Number.isInteger(receipt.stopCutoffOrdinal) || receipt.stopCutoffOrdinal < 0 || receipt.stopCutoffOrdinal > receipt.frames.length)
+    errors.push("Missing or invalid confirmed-stop cutoff")
+  for (const frame of receipt.frames) {
+    const late = receipt.stopCutoffOrdinal !== undefined && frame.ordinal >= receipt.stopCutoffOrdinal
+    if (late ? frame.acknowledgement !== "ACK_NOT_REQUIRED_AFTER_STOP" || frame.receivedPhase !== "stopping" : frame.acknowledgement !== "sent")
+      errors.push(`Invalid ACK lifecycle: frame ${frame.ordinal}`)
+    if (frame.persistence !== "written") errors.push(`PNG not retained: frame ${frame.ordinal}`)
+  }
   if (!navigation && (!browser?.input?.isTrusted || browser.input.timeOrigin !== browser.timeOrigin ||
     browser.input.eventTimeStamp < 0 || browser.input.eventTimeStamp > browser.input.handlerObservedAt ||
     browser.input.eventTimeStamp !== receipt.normal.input?.eventTimeStamp)) errors.push("Missing/mismatched trusted input")
@@ -292,6 +303,7 @@ export function qualifyAtlasFrameTiming(receipt: AtlasFrameReceipt) {
   const end = browser?.clocks.find((probe) => probe.label === "after-receipt")?.after ?? NaN
   const candidates = receipt.frames.flatMap((frame) => {
     if (errors.length || !browser || clock.offsetLowerMs === null || clock.offsetUpperMs === null) return []
+    if (receipt.stopCutoffOrdinal === undefined || frame.ordinal >= receipt.stopCutoffOrdinal) return []
     if (receipt.baselineOrdinals.includes(frame.ordinal)) return []
     if (frame.persistence !== "written" || frame.acknowledgement !== "sent" || frame.error) return []
     if (frame.pngHeader?.width !== 1440 || frame.pngHeader.height !== 900) return []
