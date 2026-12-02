@@ -102,7 +102,7 @@ const setup = Effect.gen(function* () {
   )
 })
 const run = <A, E>(body: Effect.Effect<A, E, Layer.Success<ReturnType<typeof host>> | Scope.Scope>, id = projectID) =>
-  Effect.runPromise(Effect.scoped(setup.pipe(Effect.andThen(body), Effect.provide(host(id)))))
+  Effect.runPromise(setup.pipe(Effect.andThen(body), Effect.scoped, Effect.provide(host(id))))
 const graph = (
   type = "relay.hookRemind",
   parameters: Readonly<Record<string, string>> = { message: "Check the generator source." },
@@ -156,6 +156,12 @@ test("drafting creates an editable native hook without publishing, installing or
       const sentinel = path.join(location.directory, "check-ran")
       const authored = graph("relay.hookVerify", { message: "Check generated files", check: `touch '${sentinel}'` })
       const store = yield* AuthoringStore.open(relay.paths.root, projectID)
+      // Body resources must finalize while the host still owns their directory.
+      yield* Effect.addFinalizer(() =>
+        Effect.gen(function* () {
+          expect(yield* exists(relay.paths.root)).toBe(true)
+        }),
+      )
       const original = yield* store.save({ body: { name: "Existing draft" } })
       const result = yield* call({
         ...authored,
