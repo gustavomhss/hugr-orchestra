@@ -1,0 +1,85 @@
+{
+  "schema": "sol-c2-supplement-source-provenance-r14",
+  "scope": "new supplemental oracle and mutation qualification only",
+  "historicalBNRerun": false,
+  "liveCandidateCAttestation": false,
+  "nativeAuthorityCreated": false,
+  "historicalFinding": {
+    "receiptSHA256": "60ff5e60bec97d12e2100299eaad9e92fdfadb04ef078508d058a4d49b02a823",
+    "eventID": "evt_maestro_review_dc299561b7dbdac33d816fced7f03ed81cdfba766aaa8ffcbedb892e1c1e3637",
+    "sequence": 7587,
+    "verdict": "FIX_FIRST",
+    "finding": "C2/P1 tests.weak-oracle",
+    "c4Status": "OPEN/P2 preexisting runtime concern; outside this supplement"
+  },
+  "primarySourceCommit": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+  "runtimeRevision": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "sources": [
+    {
+      "packageFile": "fixtures/baseline/error.ts",
+      "repositoryPath": "packages/tui/src/util/error.ts",
+      "bytes": 6369,
+      "sha256": "d49c3d7425b77e0bc9043a0669f2fbf3bbdf0505992b18c7389f291dd966f606",
+      "gitBlob": "e1efeec56ffc06ecfadfd902911f1a42d6de13fd"
+    },
+    {
+      "packageFile": "fixtures/baseline/record.ts",
+      "repositoryPath": "packages/tui/src/util/record.ts",
+      "bytes": 150,
+      "sha256": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b",
+      "gitBlob": "495927463b2855662ee516ca7c9a63c341d2ad25"
+    },
+    {
+      "packageFile": "retained/original-error.test.ts",
+      "repositoryPath": "packages/tui/test/util/error.test.ts",
+      "bytes": 1619,
+      "sha256": "17dfd359d12c6ee4079a8f4aa1c434e63c2a39360b011fc9946b9a30597d3fb4",
+      "gitBlob": "58d6e3c06a221e6ff4cdde12e36c7f2bdaa92e17"
+    },
+    {
+      "packageFile": "retained/frozen-N-error.test.ts",
+      "source": "unchanged frozen N",
+      "bytes": 1995,
+      "sha256": "fb2ca976ab3d85590ed1307ddc24744c85e759b6939cae8b3322f7ea279e509d",
+      "gitBlob": "d5acaeaed47de9a5500bd62c9887c506f7180ba8"
+    },
+    {
+      "packageFile": "retained/verify-candidate-diagnostic.sh",
+      "repositoryPath": "docs/handoffs/sol-native-review/verify-candidate-diagnostic.sh",
+      "sourceCommit": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+      "bytes": 13693,
+      "sha256": "e59952a97fc550881ef662ac1661057abaf180c1e7297f0cd0bd0b240a2f7e0a"
+    },
+    {
+      "packageFile": "retained/execution-intent.txt",
+      "source": "unchanged original V11 execution intent",
+      "bytes": 23842,
+      "sha256": "d3cffe03e03c30a171fdfbdcd2c3ee740c334ac47eadcf02c279f44b2a13ff80",
+      "taskIntentHash": "ac88d63e1219a99227e19a72a947f2bd55e2f2995f21c9d7463080abc112cd26"
+    }
+  ],
+  "derivations": {
+    "narrow": {
+      "role": "illustrative qualification fixture, never a prepared product patch",
+      "originalAnchor": "  const text = String(error)\n",
+      "replacement": "  let text: string\n  try {\n    text = String(error)\n  } catch {\n    text = \"\"\n  }\n",
+      "replacementCount": 1,
+      "allOtherBytesUnchanged": true
+    },
+    "broad": {
+      "role": "negative mutation control, must return FAIL for both sentinel cases",
+      "operation": "Wrap exactly the complete original errorMessage body in try/catch { return errorFormat(error) }; no other function or helper changes",
+      "allOtherBytesUnchanged": true
+    }
+  },
+  "retainedOriginalTestCount": 4,
+  "retainedFrozenTestCount": 5,
+  "retainedTestsExecutedByThisQualification": false,
+  "bun": {
+    "version": "1.3.14",
+    "setupAction": "oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+    "downloadURL": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-baseline.zip",
+    "primaryPattern": ".github/actions/setup-bun/action.yml at 3c199f8ba92a808da542b387ef869dacf73cf9a2"
+  },
+  "independentPrimaryAcquisitionReadbackSHA256": "a237b681a6c233c87bf21aa24817a44e6e95ab535f5369d89d2c7370b822eb88"
+}

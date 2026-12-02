@@ -1,0 +1,211 @@
+Do not start without admitted B and N on this exact pin, proof of qualified runtime and placement, and authorized bound N bytes. If any binding is absent or incompatible, stop and report HOLD; do not edit, reconstruct N, run tests or invoke evidence routes. The two exact writePaths are packages/tui/src/util/error.ts then packages/tui/test/util/error.test.ts; worker may inspect those original files, verified test input and read-only caller context. Write the verified test bytes verbatim at the test path and only the minimal relevant production fallback correction around errorMessage's generic String(error) and existing errorFormat fallback. Preserve nonempty explicit message priority (including explicit messages in records with custom coercion), successful existing coercion, native Error, opaque/empty-object diagnostics, and all four original tests. No broad catch, mock, serializer redesign, caller, config, CI, dependency or API changes. The appended regression uses a real data-only null-prototype record with own enumerable code E_BAD. Test errorFormat first, then errorMessage without throwing, then errorData.code equal to E_BAD and errorData.message and errorData.formatted equal to the same exact pretty diagnostic. Expected diagnostic bytes:
+{
+  "code": "E_BAD"
+}
+Use actual LF, two spaces, and no trailing newline. The exact test name is formats a serializable null-prototype error record.
+Hand off only the complete unstaged, regular two-file overlay; a one-file N is never a completion or a worker-produced evidence artifact. Keep the original modes, index and HEAD unchanged and do not touch any other paths, Git metadata, runtime configuration or evidence. No worker shell, test run, review, signing, authority action or integration. The separate host Git gate below must pass and advance before any semantic review or judge relies on the overlay. Report scope and any blocker, not a self-awarded pass. After handoff leave all inputs frozen.
+
+Frozen authorized test input for packages/tui/test/util/error.test.ts, Git blob d5acaeaed47de9a5500bd62c9887c506f7180ba8, 1995 bytes including terminal LF:
+```typescript
+import { describe, expect, test } from "bun:test"
+import { errorData, errorFormat, errorMessage } from "../../src/util/error"
+
+describe("util.error", () => {
+  test("formats native Error instances", () => {
+    const err = new Error("boom")
+    expect(errorMessage(err)).toBe("boom")
+    expect(errorFormat(err)).toContain("boom")
+
+    const data = errorData(err)
+    expect(data.type).toBe("Error")
+    expect(data.message).toBe("boom")
+    expect(String(data.formatted)).toContain("boom")
+  })
+
+  test("extracts message from record-like values", () => {
+    const err = { message: "bad input", code: "E_BAD" }
+    expect(errorMessage(err)).toBe("bad input")
+
+    const data = errorData(err)
+    expect(data.message).toBe("bad input")
+    expect(data.code).toBe("E_BAD")
+  })
+
+  test("never returns bare {} for opaque object errors", () => {
+    expect(errorFormat({})).not.toBe("{}")
+    expect(errorFormat({})).toContain("no message")
+
+    class OpaqueError {}
+    const opaque = new OpaqueError()
+    Object.defineProperty(opaque, "secret", { value: "hidden", enumerable: false })
+    expect(errorFormat(opaque)).not.toBe("{}")
+    expect(errorFormat(opaque)).toContain("OpaqueError")
+  })
+
+  test("handles opaque throwables with custom toString", () => {
+    const err = {
+      toString() {
+        return "ResolveMessage: Cannot resolve module"
+      },
+    }
+
+    expect(errorMessage(err)).toBe("ResolveMessage: Cannot resolve module")
+
+    const data = errorData(err)
+    expect(data.message).toBe("ResolveMessage: Cannot resolve module")
+    expect(String(data.formatted)).toContain("ResolveMessage")
+  })
+
+  test("formats a serializable null-prototype error record", () => {
+    const error = Object.setPrototypeOf({ code: "E_BAD" }, null)
+    const formatted = '{\n  "code": "E_BAD"\n}'
+    expect(errorFormat(error)).toBe(formatted)
+    expect(errorMessage(error)).toBe(formatted)
+    expect(errorData(error)).toMatchObject({ code: "E_BAD", message: formatted, formatted })
+  })
+})
+```
+
+C7 correction for this newly reviewed round:
+The previous candidate tree 1597b52eefbd131ac840770edea43dd7d4ca7371 failed the qualified diagnostic because its guard inferred missing coercion from toString/valueOf and bypassed a valid Symbol.toPrimitive hook. Preserve every successful String(error) conversion, including a null-prototype record with Symbol.toPrimitive and no toString/valueOf. A successful conversion must run exactly once and keep its returned diagnostic; do not replace it with formatted JSON before attempting that conversion.
+If the generic String(error) operation in errorMessage throws, handle that failure narrowly at that operation and continue to the existing errorFormat fallback. Preserve nonempty explicit and nested message precedence, native Error behavior, successful custom coercion, opaque/empty-object diagnostics, and all original cases. Do not wrap the whole formatter, errorMessage, or errorData in a broad catch and do not infer coercibility by checking named methods.
+The production write scope remains only packages/tui/src/util/error.ts; the second and only other write remains the exact frozen packages/tui/test/util/error.test.ts blob d5acaeaed47de9a5500bd62c9887c506f7180ba8, 1995 bytes including terminal LF. Do not add or alter tests, the qualified diagnostic, caller code, configuration, dependencies, or APIs. C22 remains deferred. This addendum is part of a new intent for a new reviewed plan and fresh delegated approval; it does not modify or authorize resumption of the failed v9 held Task.
+
+V11 evidence-delivery addendum — proposed new round, not a retry or release of V10
+
+This addendum supplies the existing evidence behind the mandatory B/N, runtime, placement and frozen-test conditions above. It does not waive any condition, create an authority receipt, or declare the future candidate qualified. While this text is only an offline proposal, no execution is authorized by it. A new native V11 plan and CURRENT context, fresh bound C6, VALID, independent Standard APPROVE, presentation, owner decision and authorization must bind this complete new intent before a Task may execute it. Their actual IDs must come from native records; none are invented here. A missing, incompatible, inaccessible or unadmitted binding remains HOLD.
+
+Proposed round identifiers: label SOL native TUI C7 correction v11 541ca9da; work card sol-native-scope-recovery-v11; preparation/validation method sol-recovery-20261202-v11. These are proposed names, not admitted records. The V10 authorization evt_maestro_authorization_55512d65b98297afb0f21fd33c31345a5bf750f14504a167768eec40a4a57e88 was already reserved at sequence 7483 and is not authority for this changed intent.
+
+Keep the V10 arm arm-9c59528e87ffa04cd249a27ec150be3d, child ses_maestro_dispatch_14d96c8159328216204d35704bd7a4622ddecefe3bb16c0cbb80eff8fedc0e78, its settled checkpoints, awaiting-human disposition at candidate.prepare, zero remaining retry budget, ledger and native events unchanged. Do not release, reset, replay or resume that Task. It stopped on missing delivered bindings and the prepare gate, with no candidate overlay; the earlier C7 diagnostic failure belongs only to V9 tree 1597b52eefbd131ac840770edea43dd7d4ca7371. The observed V10 Task-pinned index SHA-256 8172d4007c780cdce979334ff866d826cd723a8d2e3c08d45d6a7c0f9ae47992 is a real historical/native binding, not corruption to repair. Do not restore the bootstrap index. The new V11 admission must use an actual current readback and its own native bindings.
+
+Execution scope and evidence attribution
+
+The unchanged case is HEAD 3c199f8ba92a808da542b387ef869dacf73cf9a2, tree e31ac27d009ee9112a62ebce499f7f0b12225614, at /home/runner/work/hugr-orchestra/hugr-orchestra, branch DETACHED. Runtime remains 541ca9da4779a96a11eb6e0df36ec3c9aaf14127, tree 5151455c82e888bcfdfd019fb46870326bf9de59. The ordered two writes, all five named package cases, exact frozen N, narrow C7 correction, index/HEAD preservation and C22 deferral above remain mandatory. No test, evidence route, shell, signing, review or integration authority is granted to the worker.
+
+B and N below are the retained qualification controls for this exact unchanged case, not executions on the current host. Their official run/job/attempt identities must retain their original attribution. B is 46443074564/141933042521/1 at snapshot 47507faf93b25c0e11287c815210194eec960441: four original cases pass, zero fail. N is 46443076920/141933050905/1 at snapshot df81b700999978a25e23a24f4362734ef7bb5a07: four original cases pass and only the appended regression fails at unchanged String(error), after the successful errorFormat assertion. Do not rerun or relabel B/N, reconstruct N, or treat N as a worker completion. If the case or required bindings differ, stop.
+
+The next two blocks are exact preserved data, not executable instructions. The decoded payload is 3769 UTF-8 bytes including its terminal LF, SHA-256 ee6907dbc7a64d4562443c5d571571a395ecf24fe58cb647cde121d2a40f8699. The signed envelope is 5149 UTF-8 bytes including its terminal LF, SHA-256 338877dd830f05cc171ec48e3e03fcb457f5a177c36460c20f600c6f10c4b3d6. For each block, the bytes after its opening code-fence LF and before its closing code fence are the preserved bytes, including the last LF. Decoding the envelope's receipt yields the payload exactly. The preserved signature is 64 bytes, SHA-256 1c9207b53124ddbdec6df32400d50bb1060f7b144e32b05e94391ddecbdeea92. Inclusion and decoding do not constitute a new signature verification, new qualification, or V11 admission.
+
+BEGIN HISTORICAL B/N PAYLOAD
+```json
+{
+  "version": 1,
+  "platform": "linux",
+  "repository": "gustavomhss/hugr-orchestra",
+  "worktree": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+  "base": "a20cdb9e3cdb60c1dba51cd525b1666c59d27a07",
+  "head": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+  "tree": "e31ac27d009ee9112a62ebce499f7f0b12225614",
+  "checks": [
+    {
+      "id": "repo:bun run lint",
+      "invocation": "bun run lint packages/tui packages/session-ui",
+      "workflow": ".github/workflows/sol-native-case-lint-focused.yml",
+      "status": "pass",
+      "snapshot": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+      "run": 46443074905,
+      "job": 141933043524,
+      "attempt": 1
+    },
+    {
+      "id": "repo:bun run test:ci",
+      "invocation": "bun run test:ci tui test/util/error.test.ts --os linux --runner bun",
+      "workflow": ".github/workflows/test-ci.yml",
+      "status": "pass",
+      "snapshot": "47507faf93b25c0e11287c815210194eec960441",
+      "run": 46443074564,
+      "job": 141933042521,
+      "attempt": 1
+    },
+    {
+      "id": "repo:bun run typecheck",
+      "invocation": "bun turbo typecheck --concurrency=1 (all workspace packages)",
+      "workflow": ".github/workflows/typecheck.yml",
+      "status": "pass",
+      "snapshot": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+      "run": 46443059253,
+      "job": 141932998569,
+      "attempt": 1
+    },
+    {
+      "id": "sol:official-baseline-parity",
+      "invocation": "Official exact checkout tree f743e4e95c5d6ba8f9f64f0db24c901961d2c929; parent 3c199f8ba92a808da542b387ef869dacf73cf9a2; .ci-run.json blob 0d43e66c7b70880f76259b0eabcc99e9eee3b149; packages/tui only ./test/util/error.test.ts; conclusion success; 4 pass 0 fail",
+      "workflow": ".github/workflows/test-ci.yml",
+      "status": "pass",
+      "snapshot": "47507faf93b25c0e11287c815210194eec960441",
+      "run": 46443074564,
+      "job": 141933042521,
+      "attempt": 1
+    },
+    {
+      "id": "sol:official-negative-parity",
+      "invocation": "Official exact checkout tree 497a3cd1e9a469feca6867ff14f429cb34a27a1d; parent 3c199f8ba92a808da542b387ef869dacf73cf9a2; .ci-run.json blob 0d43e66c7b70880f76259b0eabcc99e9eee3b149; packages/tui only ./test/util/error.test.ts; conclusion failure as expected; 4 pass 1 fail",
+      "workflow": ".github/workflows/test-ci.yml",
+      "status": "pass",
+      "snapshot": "df81b700999978a25e23a24f4362734ef7bb5a07",
+      "run": 46443076920,
+      "job": 141933050905,
+      "attempt": 1
+    },
+    {
+      "id": "sol:literal-negative-fixture",
+      "invocation": "Frozen N Git blob d5acaeaed47de9a5500bd62c9887c506f7180ba8; SHA-256 fb2ca976ab3d85590ed1307ddc24744c85e759b6939cae8b3322f7ea279e509d; 1995 bytes, final 0a. Existing errorFormat assertion line 53 succeeds before errorMessage line 54; only TypeError: No default value at unchanged String(error) in packages/tui/src/util/error.ts:136:16.",
+      "workflow": ".github/workflows/test-ci.yml",
+      "status": "pass",
+      "snapshot": "df81b700999978a25e23a24f4362734ef7bb5a07",
+      "run": 46443076920,
+      "job": 141933050905,
+      "attempt": 1
+    }
+  ],
+  "expectedPackageCases": [
+    {
+      "file": "packages/tui/test/util/error.test.ts",
+      "name": "formats native Error instances"
+    },
+    {
+      "file": "packages/tui/test/util/error.test.ts",
+      "name": "extracts message from record-like values"
+    },
+    {
+      "file": "packages/tui/test/util/error.test.ts",
+      "name": "never returns bare {} for opaque object errors"
+    },
+    {
+      "file": "packages/tui/test/util/error.test.ts",
+      "name": "handles opaque throwables with custom toString"
+    },
+    {
+      "file": "packages/tui/test/util/error.test.ts",
+      "name": "formats a serializable null-prototype error record"
+    }
+  ]
+}
+```
+END HISTORICAL B/N PAYLOAD
+
+BEGIN HISTORICAL B/N SIGNED ENVELOPE
+```json
+{"receipt": "ewogICJ2ZXJzaW9uIjogMSwKICAicGxhdGZvcm0iOiAibGludXgiLAogICJyZXBvc2l0b3J5IjogImd1c3Rhdm9taHNzL2h1Z3Itb3JjaGVzdHJhIiwKICAid29ya3RyZWUiOiAiL2hvbWUvcnVubmVyL3dvcmsvaHVnci1vcmNoZXN0cmEvaHVnci1vcmNoZXN0cmEiLAogICJiYXNlIjogImEyMGNkYjllM2NkYjYwYzFkYmE1MWNkNTI1YjE2NjZjNTlkMjdhMDciLAogICJoZWFkIjogIjNjMTk5ZjhiYTkyYTgwOGRhNTQyYjM4N2VmODY5ZGFjZjczY2Y5YTIiLAogICJ0cmVlIjogImUzMWFjMjdkMDA5ZWU5MTEyYTYyZWJjZTQ5OWY3ZjBiMTIyMjU2MTQiLAogICJjaGVja3MiOiBbCiAgICB7CiAgICAgICJpZCI6ICJyZXBvOmJ1biBydW4gbGludCIsCiAgICAgICJpbnZvY2F0aW9uIjogImJ1biBydW4gbGludCBwYWNrYWdlcy90dWkgcGFja2FnZXMvc2Vzc2lvbi11aSIsCiAgICAgICJ3b3JrZmxvdyI6ICIuZ2l0aHViL3dvcmtmbG93cy9zb2wtbmF0aXZlLWNhc2UtbGludC1mb2N1c2VkLnltbCIsCiAgICAgICJzdGF0dXMiOiAicGFzcyIsCiAgICAgICJzbmFwc2hvdCI6ICIzYzE5OWY4YmE5MmE4MDhkYTU0MmIzODdlZjg2OWRhY2Y3M2NmOWEyIiwKICAgICAgInJ1biI6IDQ2NDQzMDc0OTA1LAogICAgICAiam9iIjogMTQxOTMzMDQzNTI0LAogICAgICAiYXR0ZW1wdCI6IDEKICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJyZXBvOmJ1biBydW4gdGVzdDpjaSIsCiAgICAgICJpbnZvY2F0aW9uIjogImJ1biBydW4gdGVzdDpjaSB0dWkgdGVzdC91dGlsL2Vycm9yLnRlc3QudHMgLS1vcyBsaW51eCAtLXJ1bm5lciBidW4iLAogICAgICAid29ya2Zsb3ciOiAiLmdpdGh1Yi93b3JrZmxvd3MvdGVzdC1jaS55bWwiLAogICAgICAic3RhdHVzIjogInBhc3MiLAogICAgICAic25hcHNob3QiOiAiNDc1MDdmYWY5M2IyNWMwZTExMjg3YzgxNTIxMDE5NGVlYzk2MDQ0MSIsCiAgICAgICJydW4iOiA0NjQ0MzA3NDU2NCwKICAgICAgImpvYiI6IDE0MTkzMzA0MjUyMSwKICAgICAgImF0dGVtcHQiOiAxCiAgICB9LAogICAgewogICAgICAiaWQiOiAicmVwbzpidW4gcnVuIHR5cGVjaGVjayIsCiAgICAgICJpbnZvY2F0aW9uIjogImJ1biB0dXJibyB0eXBlY2hlY2sgLS1jb25jdXJyZW5jeT0xIChhbGwgd29ya3NwYWNlIHBhY2thZ2VzKSIsCiAgICAgICJ3b3JrZmxvdyI6ICIuZ2l0aHViL3dvcmtmbG93cy90eXBlY2hlY2sueW1sIiwKICAgICAgInN0YXR1cyI6ICJwYXNzIiwKICAgICAgInNuYXBzaG90IjogIjNjMTk5ZjhiYTkyYTgwOGRhNTQyYjM4N2VmODY5ZGFjZjczY2Y5YTIiLAogICAgICAicnVuIjogNDY0NDMwNTkyNTMsCiAgICAgICJqb2IiOiAxNDE5MzI5OTg1NjksCiAgICAgICJhdHRlbXB0IjogMQogICAgfSwKICAgIHsKICAgICAgImlkIjogInNvbDpvZmZpY2lhbC1iYXNlbGluZS1wYXJpdHkiLAogICAgICAiaW52b2NhdGlvbiI6ICJPZmZpY2lhbCBleGFjdCBjaGVja291dCB0cmVlIGY3NDNlNGU5NWM1ZDZiYThmOWY2NGYwZGIyNGM5MDE5NjFkMmM5Mjk7IHBhcmVudCAzYzE5OWY4YmE5MmE4MDhkYTU0MmIzODdlZjg2OWRhY2Y3M2NmOWEyOyAuY2ktcnVuLmpzb24gYmxvYiAwZDQzZTY2YzdiNzA4ODBmNzYyNTliMGVhYmNjOTllOWVlZTNiMTQ5OyBwYWNrYWdlcy90dWkgb25seSAuL3Rlc3QvdXRpbC9lcnJvci50ZXN0LnRzOyBjb25jbHVzaW9uIHN1Y2Nlc3M7IDQgcGFzcyAwIGZhaWwiLAogICAgICAid29ya2Zsb3ciOiAiLmdpdGh1Yi93b3JrZmxvd3MvdGVzdC1jaS55bWwiLAogICAgICAic3RhdHVzIjogInBhc3MiLAogICAgICAic25hcHNob3QiOiAiNDc1MDdmYWY5M2IyNWMwZTExMjg3YzgxNTIxMDE5NGVlYzk2MDQ0MSIsCiAgICAgICJydW4iOiA0NjQ0MzA3NDU2NCwKICAgICAgImpvYiI6IDE0MTkzMzA0MjUyMSwKICAgICAgImF0dGVtcHQiOiAxCiAgICB9LAogICAgewogICAgICAiaWQiOiAic29sOm9mZmljaWFsLW5lZ2F0aXZlLXBhcml0eSIsCiAgICAgICJpbnZvY2F0aW9uIjogIk9mZmljaWFsIGV4YWN0IGNoZWNrb3V0IHRyZWUgNDk3YTNjZDFlOWE0NjlmZWNhNjg2N2ZmMTRmNDI5Y2IzNGEyN2ExZDsgcGFyZW50IDNjMTk5ZjhiYTkyYTgwOGRhNTQyYjM4N2VmODY5ZGFjZjczY2Y5YTI7IC5jaS1ydW4uanNvbiBibG9iIDBkNDNlNjZjN2I3MDg4MGY3NjI1OWIwZWFiY2M5OWU5ZWVlM2IxNDk7IHBhY2thZ2VzL3R1aSBvbmx5IC4vdGVzdC91dGlsL2Vycm9yLnRlc3QudHM7IGNvbmNsdXNpb24gZmFpbHVyZSBhcyBleHBlY3RlZDsgNCBwYXNzIDEgZmFpbCIsCiAgICAgICJ3b3JrZmxvdyI6ICIuZ2l0aHViL3dvcmtmbG93cy90ZXN0LWNpLnltbCIsCiAgICAgICJzdGF0dXMiOiAicGFzcyIsCiAgICAgICJzbmFwc2hvdCI6ICJkZjgxYjcwMDk5OTk3OGEyNWUyM2EyNGY0MzYyNzM0ZWY3YmI1YTA3IiwKICAgICAgInJ1biI6IDQ2NDQzMDc2OTIwLAogICAgICAiam9iIjogMTQxOTMzMDUwOTA1LAogICAgICAiYXR0ZW1wdCI6IDEKICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJzb2w6bGl0ZXJhbC1uZWdhdGl2ZS1maXh0dXJlIiwKICAgICAgImludm9jYXRpb24iOiAiRnJvemVuIE4gR2l0IGJsb2IgZDVhY2FlYWVkNDdkZTlhNTUwMGJkNjJjOTg4N2M1MDZmNzE4MGJhODsgU0hBLTI1NiBmYjJjYTk3NmFiM2Q4NTU5MGVkMTMwN2RkYzI0NzQ0Yzg1ZTc1OWI2OTM5Y2FlOGIzMzIyZjdlYTI3OWU1MDlkOyAxOTk1IGJ5dGVzLCBmaW5hbCAwYS4gRXhpc3RpbmcgZXJyb3JGb3JtYXQgYXNzZXJ0aW9uIGxpbmUgNTMgc3VjY2VlZHMgYmVmb3JlIGVycm9yTWVzc2FnZSBsaW5lIDU0OyBvbmx5IFR5cGVFcnJvcjogTm8gZGVmYXVsdCB2YWx1ZSBhdCB1bmNoYW5nZWQgU3RyaW5nKGVycm9yKSBpbiBwYWNrYWdlcy90dWkvc3JjL3V0aWwvZXJyb3IudHM6MTM2OjE2LiIsCiAgICAgICJ3b3JrZmxvdyI6ICIuZ2l0aHViL3dvcmtmbG93cy90ZXN0LWNpLnltbCIsCiAgICAgICJzdGF0dXMiOiAicGFzcyIsCiAgICAgICJzbmFwc2hvdCI6ICJkZjgxYjcwMDk5OTk3OGEyNWUyM2EyNGY0MzYyNzM0ZWY3YmI1YTA3IiwKICAgICAgInJ1biI6IDQ2NDQzMDc2OTIwLAogICAgICAiam9iIjogMTQxOTMzMDUwOTA1LAogICAgICAiYXR0ZW1wdCI6IDEKICAgIH0KICBdLAogICJleHBlY3RlZFBhY2thZ2VDYXNlcyI6IFsKICAgIHsKICAgICAgImZpbGUiOiAicGFja2FnZXMvdHVpL3Rlc3QvdXRpbC9lcnJvci50ZXN0LnRzIiwKICAgICAgIm5hbWUiOiAiZm9ybWF0cyBuYXRpdmUgRXJyb3IgaW5zdGFuY2VzIgogICAgfSwKICAgIHsKICAgICAgImZpbGUiOiAicGFja2FnZXMvdHVpL3Rlc3QvdXRpbC9lcnJvci50ZXN0LnRzIiwKICAgICAgIm5hbWUiOiAiZXh0cmFjdHMgbWVzc2FnZSBmcm9tIHJlY29yZC1saWtlIHZhbHVlcyIKICAgIH0sCiAgICB7CiAgICAgICJmaWxlIjogInBhY2thZ2VzL3R1aS90ZXN0L3V0aWwvZXJyb3IudGVzdC50cyIsCiAgICAgICJuYW1lIjogIm5ldmVyIHJldHVybnMgYmFyZSB7fSBmb3Igb3BhcXVlIG9iamVjdCBlcnJvcnMiCiAgICB9LAogICAgewogICAgICAiZmlsZSI6ICJwYWNrYWdlcy90dWkvdGVzdC91dGlsL2Vycm9yLnRlc3QudHMiLAogICAgICAibmFtZSI6ICJoYW5kbGVzIG9wYXF1ZSB0aHJvd2FibGVzIHdpdGggY3VzdG9tIHRvU3RyaW5nIgogICAgfSwKICAgIHsKICAgICAgImZpbGUiOiAicGFja2FnZXMvdHVpL3Rlc3QvdXRpbC9lcnJvci50ZXN0LnRzIiwKICAgICAgIm5hbWUiOiAiZm9ybWF0cyBhIHNlcmlhbGl6YWJsZSBudWxsLXByb3RvdHlwZSBlcnJvciByZWNvcmQiCiAgICB9CiAgXQp9Cg==", "signature": "NN5Fm+57iisyUdb2MUDqwW0J1O8+uU8YoUfGFY6VD3WdJNipo/Wer6UcLj+8mDcw8uRKrUqeCNQtlz0vlWcvCA=="}
+```
+END HISTORICAL B/N SIGNED ENVELOPE
+
+Native historical admission and frozen input
+
+The preserved native record evt_maestro_validation_1073f598c7957260d0bfcde861f923b9188ba883e451468bdf7cd5de81f0ffc0, sequence 7318, type maestro.validation.recorded.3, has outcome VALID. Its checks 01-baseline-linux and 02-negative-linux retain the B/N identities above; check 06-hosted-plan-payload binds exactly ee6907dbc7a64d4562443c5d571571a395ecf24fe58cb647cde121d2a40f8699. Its original raw data SHA-256 is ca372e0959e4ac399bd124bb7e128b1108b14132d2aadf5ff17d7fbccc3f084a. It belongs to plan evt_maestro_plan_revision_a1faf4f63f5fd5d5c1078ee440770361966820e6a504ac92182a2c9828bcc701 and context evt_maestro_context_780a5fd5905c6a6ac869252abac972a62f5849463070aa5b31dd8b75cd928587, context hash f5b5922dddda40d74f2c49a64396252ee504088659d54bbbe3318ffd7ad45ce7.
+
+The historical V10 work card sol-native-scope-recovery-v10 is 51297 bytes, SHA-256 56ae8723dc5ad649c61a19017aff723be8a12f93aecf52d19900983c54718e2b. It explicitly retains the six original case checks and runtime 541 qualification without a case repin. Presentation evt_maestro_approval_presentation_1561eec23051af59921a3452535c6d284de43f011f6b365e8dbacebbfa83a3ce, sequence 7374, links that validation and repeats the same six-check ledger. Presentation raw data SHA-256 is 8423601518cc3e605ff005d8aeeffe78d7cfbf56dc2caf4399e6a17f9e6024ae. The subsequent V10 decision 7395 and grant 7406 are historical authority for V10 only. A new V11 card and its native validation/review must expressly bind this retained evidence and the complete V11 intent; the old VALID, APPROVE, owner reply or grant cannot substitute for them.
+
+The exact frozen test already included above is the admitted N input: Git blob d5acaeaed47de9a5500bd62c9887c506f7180ba8, SHA-256 fb2ca976ab3d85590ed1307ddc24744c85e759b6939cae8b3322f7ea279e509d, 1995 bytes with terminal LF. The signed literal-negative-fixture row binds those same bytes. Copy that verified input verbatim only when the new native V11 authorization and all required bindings are present. Do not regenerate the test from its description.
+
+Runtime qualification and actual transport placement
+
+Runtime 541 qualification is retained in sol-runtime-lifecycle-judge-delta-v9.json, 27676 bytes, SHA-256 213bc267d69358a8e28d609a928b6cb085f416c5923c0487d71c121451e3552e, source commit 67d309991c0a9528f3fecd62d8c5a031270e6086. Its scope is the explicit seven-path lifecycle/Grok-judge delta from runtime 4f82; preserved earlier component evidence keeps its original attribution. It records current-runtime runner qualification 46767229406/143071063236, source 541 to snapshot 90302dfcb51e3bf701b9bff9159c3844737aab80, success: 105 pass / 0 fail; judge qualification 46767073351/143070521178, source 541 to snapshot 65e61bb8959f1df6aa7a07c9518df3bd9d746fd3, success: 28 pass / 0 fail. These are historical runtime checks, not live C or tests run by this proposal. The V10 C6 readback SHA-256 8c1081d497afb53d6374061e4022a575b5042dd8c5200456c60cf132c69abbfc belongs to its own plan/host and cannot replace fresh bound V11 C6.
+
+The actual transport at preparation is Actions run 46870857460, job 143434617692, attempt 2, workflow source 646d10c2def2a1df74e8d4ca8f839abcd464b8e2, branch sol-v10-transport. The restored native history still records source host 46811122274/job 143221740085 / attempt 1. Neither host tuple is rewritten or relabeled.
+
+The current transport map is /home/runner/work/_temp/sol-native-recovery/operator/transport-map-r11.json, 12192 bytes, SHA-256 0a3763214d478393f2ac264257d497019eb4ce80c523a96c687a2674c862ee2c. Its raw bootstrap proof is /home/runner/work/_temp/sol-native-recovery/operator/current-state-restoration-bootstrap-r11.json, 10397 bytes, SHA-256 f677cfeabb97556832f6b6ec645205784843700eb0da187e5f896832b5fd8a1f. These attest restoration and placement before V10 dispatch; they do not describe the later arm state or establish new V11 readiness. The effective configuration is 3234 bytes at SHA-256 a06c7f0f010baf6609b475724ae1e9e2840e0d02e2309a8cef7dcb53293a3ede. The V11 caller must obtain and bind actual current source, placement, idle/pending, files, index and authority readbacks before its new native admission; do not apply a stale bootstrap index pin to the current checkout.
+
+The B/N envelope is already preserved at /home/runner/work/_temp/sol-native-recovery/hosted-review-receipts/3c199f8ba92a808da542b387ef869dacf73cf9a2.json with the exact 5149-byte / SHA-256 338877dd830f05cc171ec48e3e03fcb457f5a177c36460c20f600c6f10c4b3d6 identity above. The old card and frozen input are preserved under /home/runner/work/_temp/sol-native-recovery/operator/native-inputs-v10/. These paths are provenance locators, not a request to widen worker permissions. The complete B/N payload and envelope and the frozen N bytes are inline in this intent so their delivery does not require outside-directory access or a new read permission. The new native V11 validation must bind this exact block and its cited historical records and actual current readiness. If it has not, HOLD.
+

@@ -1,0 +1,115 @@
+{
+  "schema": "sol-c2-supplement-source-r14",
+  "entrypoint": "c2_supplement_r14.py",
+  "testCount": 12,
+  "oracleCaseCount": 2,
+  "fixtureExecutionCount": 3,
+  "qualificationWorkflow": ".github/workflows/sol-c2-supplement-r14.yml",
+  "qualificationFormat": "r13-handoff-results",
+  "qualificationScope": "new supplemental C2 oracle and mutation qualification; historical B/N parity only; no live C claim",
+  "sourceMemberCount": 18,
+  "publicSourcePath": "script/sol-c2-supplement-r14",
+  "runtime": {
+    "platform": "Linux",
+    "bunVersion": "1.3.14",
+    "python": "standard library"
+  },
+  "originalWorkerWritePaths": [
+    "packages/tui/src/util/error.ts",
+    "packages/tui/test/util/error.test.ts"
+  ],
+  "executionIntentSHA256": "d3cffe03e03c30a171fdfbdcd2c3ee740c334ac47eadcf02c279f44b2a13ff80",
+  "taskIntentHash": "ac88d63e1219a99227e19a72a947f2bd55e2f2995f21c9d7463080abc112cd26",
+  "files": [
+    {
+      "path": "before-c-publication-contract.json",
+      "bytes": 5092,
+      "sha256": "8e7488b798ece60e681bd4a1fe8f270cefa42fa5801ef7182b5fb9bc2ef426db"
+    },
+    {
+      "path": "c2_supplement_r14.py",
+      "bytes": 21929,
+      "sha256": "c06362b3d7325055e5a9420b7a249acf30cf043f787b2552ad7a1f5e8b5031c2"
+    },
+    {
+      "path": "candidate_gate_r14.py",
+      "bytes": 21180,
+      "sha256": "f7356c1ba218a386f908f508dffd4128da77fb7ac5ee0bd040229aa06bf0335c"
+    },
+    {
+      "path": "fixtures/baseline/error.ts",
+      "bytes": 6369,
+      "sha256": "d49c3d7425b77e0bc9043a0669f2fbf3bbdf0505992b18c7389f291dd966f606"
+    },
+    {
+      "path": "fixtures/baseline/record.ts",
+      "bytes": 150,
+      "sha256": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b"
+    },
+    {
+      "path": "fixtures/broad/error.ts",
+      "bytes": 6453,
+      "sha256": "62ba33fef1ae6a0d71b253e3e63c7e6090c3827fca1e350940aed318ab4554ba"
+    },
+    {
+      "path": "fixtures/broad/record.ts",
+      "bytes": 150,
+      "sha256": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b"
+    },
+    {
+      "path": "fixtures/narrow/error.ts",
+      "bytes": 6422,
+      "sha256": "767f70327476fae872cf0e9b003565135fcdbcdb035220cb53fb9fb485c99f64"
+    },
+    {
+      "path": "fixtures/narrow/record.ts",
+      "bytes": 150,
+      "sha256": "68d6c4f392f9b69b883ae0d25a09a5048ea552ff4a57d024fbb269e843c1ed7b"
+    },
+    {
+      "path": "oracle.ts",
+      "bytes": 4110,
+      "sha256": "318ce6ac7ed8fbfbed459d6876638a4d09c8e3b281ebadc780a1b902d805f0da"
+    },
+    {
+      "path": "qualification_r14.py",
+      "bytes": 12702,
+      "sha256": "01b967350195f9948d3220604f73b1aab77941710294afbf85298d08265a6bb6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9790,
+      "sha256": "dae454ae3b9ba62d51e87b34832d29da1307ace8e78efa64807a4f19d45f3005"
+    },
+    {
+      "path": "retained/execution-intent.txt",
+      "bytes": 23842,
+      "sha256": "d3cffe03e03c30a171fdfbdcd2c3ee740c334ac47eadcf02c279f44b2a13ff80"
+    },
+    {
+      "path": "retained/frozen-N-error.test.ts",
+      "bytes": 1995,
+      "sha256": "fb2ca976ab3d85590ed1307ddc24744c85e759b6939cae8b3322f7ea279e509d"
+    },
+    {
+      "path": "retained/original-error.test.ts",
+      "bytes": 1619,
+      "sha256": "17dfd359d12c6ee4079a8f4aa1c434e63c2a39360b011fc9946b9a30597d3fb4"
+    },
+    {
+      "path": "retained/verify-candidate-diagnostic.sh",
+      "bytes": 13693,
+      "sha256": "e59952a97fc550881ef662ac1661057abaf180c1e7297f0cd0bd0b240a2f7e0a"
+    },
+    {
+      "path": "source-provenance.json",
+      "bytes": 3823,
+      "sha256": "b18b53d61b386eda41454617f6f23fc2f8935933c31900432b7cbfe0962d7c44"
+    },
+    {
+      "path": "test_c2_supplement_r14.py",
+      "bytes": 19019,
+      "sha256": "e2ccc96b7db39ddcff6d3e340319b15447a3759f725c37ba87d19e8f2298aeb3"
+    }
+  ]
+}

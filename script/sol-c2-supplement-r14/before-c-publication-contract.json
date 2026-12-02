@@ -1,0 +1,85 @@
+{
+  "schema": "sol-c2-before-c-publication-contract-r14",
+  "sourceManifestReference": "The exact actual published and acquired sol-c2-supplement-source-r14 manifest SHA256 is frozen by the new review authority.",
+  "sourceQualification": {
+    "schema": "sol-c2-source-qualification-r14",
+    "builder": "qualification_r14.py",
+    "validator": "qualification_r14.validate(value, expected_manifest_sha, *, decode=json.loads)",
+    "inputs": [
+      "raw source manifest",
+      "actual successful Actions run API response",
+      "actual successful hosted Linux job API response",
+      "actual artifact API response and archive",
+      "downloaded qualification-context.json",
+      "downloaded source-roster.json",
+      "downloaded qualification-results.json",
+      "actual source acquisition readback"
+    ],
+    "existingQualificationAlsoRequired": "Q.check actual source/manifest/roster/context/standard unittest report/log/API remains required by the new round.",
+    "rawArchiveRetained": true,
+    "zipBinding": "Validate actual artifact ZIP bytes against API digest/size, and compare raw source-manifest/context/roster/results member bytes to the exact evidence descriptors.",
+    "acquisitionProjection": "Derived run/job/attempt/commit/manifest/artifact/archive/member hashes, recomputed by the pure validator; the older acquisition readback is retained as a parent reference."
+  },
+  "candidateProbe": {
+    "entrypoint": "c2_supplement_r14.py",
+    "command": "candidate-probe",
+    "arguments": [
+      "--source-manifest-sha256",
+      "--held-file",
+      "--held-sha256",
+      "--attestation-file",
+      "--attestation-sha256",
+      "--diagnostic-file",
+      "--diagnostic-sha256",
+      "--qualification-readback-file",
+      "--qualification-readback-sha256",
+      "--out"
+    ],
+    "preconditions": [
+      "Fresh native plan APPROVE and original-scope owner authorization",
+      "Original six-field Task has returned a real first challenged H3 hold",
+      "The unchanged e599 diagnostic has actually passed for the attestation commit with exactly the held resultTree",
+      "Existing qualified native/attestation/custody guards are satisfied",
+      "A new exclusive output directory under the operator namespace"
+    ],
+    "receipt": "candidate-supplement-readback.json",
+    "receiptSchema": "sol-c2-supplement-candidate-r14",
+    "actualInputPolicy": "Read raw attestation error.ts, record.ts and frozen N; compare raw SHA256 and Git blob to attestation/resultTree. Make exclusive0400 error/record copies in700 operator namespace. Run exact pinned oracle on those bytes in Linux/Bun1.3.14 root readonly sandbox; preserve original metadata and index. Never chmod originals.",
+    "outputNamespace": "/home/runner/work/_temp/sol-native-recovery/operator/c2-supplement-candidate-r14-<new-unique-label>"
+  },
+  "publicationGate": {
+    "call": "candidate_gate_r14.require_before_publication(receipt, original_held_raw, current_held_raw, attestation_raw, source_manifest_sha, qualification_readback_raw, *, decode=json.loads)",
+    "placement": "Inside existing C custody after fresh qualified H3 and attestation refresh, before any C envelope signing/publication",
+    "required": [
+      "actual two-case supplemental PASS",
+      "same actual attestationCommit/resultTree and raw source/helper/frozenN/diagnostic bytes",
+      "same original logical Task/execution session/taskCall/six input fields/authorization/hold/challenge/reply",
+      "original23842B/d3cffe prompt and recomputed ac88 backend intent",
+      "new current work-card/plan/context/VALID/plan APPROVE lineage",
+      "same actually qualified C2 source and acquired qualification descriptor"
+    ],
+    "failureBehavior": "HOLD; retain attempted oracle output and do not publish C, sign C, resume Task, widen worker intent, or rerun blindly",
+    "existingGuardsRemainMandatory": true
+  },
+  "historicalPreservation": {
+    "workerIntentSHA256": "d3cffe03e03c30a171fdfbdcd2c3ee740c334ac47eadcf02c279f44b2a13ff80",
+    "taskIntentHash": "ac88d63e1219a99227e19a72a947f2bd55e2f2995f21c9d7463080abc112cd26",
+    "diagnosticSHA256": "e59952a97fc550881ef662ac1661057abaf180c1e7297f0cd0bd0b240a2f7e0a",
+    "frozenNSHA256": "fb2ca976ab3d85590ed1307ddc24744c85e759b6939cae8b3322f7ea279e509d",
+    "originalFourTestSHA256": "17dfd359d12c6ee4079a8f4aa1c434e63c2a39360b011fc9946b9a30597d3fb4",
+    "workerWritePaths": [
+      "packages/tui/src/util/error.ts",
+      "packages/tui/test/util/error.test.ts"
+    ],
+    "armLabelUnchanged": true,
+    "permissionsUnchanged": true
+  },
+  "integrationStatusAtSourceFreeze": "This package supplies a tested required predicate. The old Tail publisher is unchanged and does not call it automatically. The new reviewed and qualified operator integration must call this predicate at the publication boundary; until integrated, C remains blocked under the new constraint.",
+  "claims": {
+    "historicalBNRerun": false,
+    "currentCandidatePASSClaimed": false,
+    "fixFirstOverridden": false,
+    "c4Resolved": false,
+    "nativeAuthorityCreated": false
+  }
+}

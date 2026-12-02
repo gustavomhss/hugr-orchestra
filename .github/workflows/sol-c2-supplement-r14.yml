@@ -1,0 +1,57 @@
+name: sol-c2-supplement-r14
+on:
+  push:
+    branches: [sol-v11-operators]
+    paths:
+      - "script/sol-c2-supplement-r14/**"
+      - ".github/workflows/sol-c2-supplement-r14.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sol-c2-supplement-r14-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    name: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout exact published source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Provision the existing pinned Bun Linux baseline
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-download-url: https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-baseline.zip
+      - name: Prepare readonly Linux sandbox
+        run: |
+          set -euo pipefail
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          if ! command -v bwrap >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq bubblewrap
+          fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run real supplemental oracle and mutation qualification
+        run: |
+          set -euo pipefail
+          python3 script/sol-c2-supplement-r14/c2_supplement_r14.py --source-manifest-sha256 3ecd860446de2d6d5d924573e751855bc5c18e961be9dec82aa0d95a5188486b qualify --out "$RUNNER_TEMP/sol-c2-supplement-r14-results"
+      - name: Retain actual source, unittest, semantic outcomes and raw logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-c2-supplement-r14-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sol-c2-supplement-r14-results/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
