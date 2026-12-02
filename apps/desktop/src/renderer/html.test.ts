@@ -57,18 +57,28 @@ describe("electron renderer html", () => {
  * after the renderer root is accounted for.
  */
 describe("electron vite publicDir", () => {
-  test("configured publicDir resolves to a directory with oc-theme-preload.js", async () => {
+  test("Desktop Vite preserves the same-origin theme script and injects first-paint styles", async () => {
     const child = Bun.spawn(["node", "--input-type=module", "--eval", `
       import { loadConfigFromFile } from "electron-vite"
       import path from "node:path"
+      import { readFileSync } from "node:fs"
       const loaded = await loadConfigFromFile({ command: "build", mode: "production" }, "electron.vite.config.ts", process.cwd())
       if (!loaded.config.renderer || typeof loaded.config.renderer.root !== "string" || typeof loaded.config.renderer.publicDir !== "string")
         throw new Error("RENDERER_PUBLIC_DIRECTORY_MISSING")
-      console.log(JSON.stringify({ publicDir: path.resolve(process.cwd(), loaded.config.renderer.root, loaded.config.renderer.publicDir) }))
+      const renderer = loaded.config.renderer
+      const theme = renderer.plugins.flat(Infinity).find((plugin) => plugin?.name === "orchestra-desktop:theme-preload")
+      const transformed = theme.transformIndexHtml(readFileSync(path.join(renderer.root, "index.html"), "utf8"))
+      console.log(JSON.stringify({
+        publicDir: path.resolve(process.cwd(), renderer.root, renderer.publicDir),
+        externalTheme: transformed.includes('data-oc-external src="./oc-theme-preload.js"'),
+        inlineTheme: transformed.includes('<script id="oc-theme-preload-script">'),
+        firstPaintStyles: transformed.includes('<style id="oc-orchestra-palettes">'),
+      }))
     `], { cwd: root, env: { PATH: process.env.PATH, ORCHESTRA_CHANNEL: "dev" }, stdout: "pipe", stderr: "pipe" })
     const [output, error, status] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited])
     expect({ status, error }).toEqual({ status: 0, error: "" })
-    const configured = JSON.parse(output) as { publicDir: string }
+    const configured = JSON.parse(output)
+    expect(configured).toMatchObject({ externalTheme: true, inlineTheme: false, firstPaintStyles: true })
     expect(configured.publicDir).toBe(realpathSync(resolve(root, "../../packages/app-shell/public")))
     expect(lstatSync(configured.publicDir).isDirectory()).toBe(true)
     expect(lstatSync(join(configured.publicDir, "oc-theme-preload.js")).isFile()).toBe(true)

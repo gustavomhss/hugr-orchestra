@@ -380,9 +380,12 @@ window.api.onMenuCommand((id) => {
 })
 listenForDeepLinks(window, window.api)
 
-// A plain surface: the comet splash covers loading in the windows that open with the app and leaves once this is gone.
 function LoadingSplash() {
-  return <div class="h-dvh w-screen bg-background-base" data-app-loading />
+  return (
+    <div data-app-loading>
+      <p class="desktop-startup-status" role="status">{t("desktop.startup.waiting")}</p>
+    </div>
+  )
 }
 
 function DesktopRoot(props: { windowState: DesktopWindowState }) {
@@ -529,6 +532,9 @@ function DesktopRoot(props: { windowState: DesktopWindowState }) {
     </PlatformProvider>
   )
 }
+
+// Keep the HTML status in place until its renderer-owned replacement can paint.
+document.getElementById("desktop-startup-status")?.remove()
 
 render(() => {
   const [windowState] = createResource(async () => {

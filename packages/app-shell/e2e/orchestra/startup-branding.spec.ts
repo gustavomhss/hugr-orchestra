@@ -81,6 +81,7 @@ for (const scheme of ["light", "dark"] as const) {
         const loading = page.locator("#root [data-app-loading]")
         await expect(loading).toBeVisible({ timeout: 60_000 })
         await expect(loading.getByRole("status")).toHaveText("Starting Orchestra…")
+        await expect(page.locator("#desktop-startup-status")).toHaveCount(0)
         await expect(page.getByRole("img", { name: "HuGR", exact: true })).toHaveCount(0)
         return
       }

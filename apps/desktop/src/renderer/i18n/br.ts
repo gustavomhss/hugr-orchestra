@@ -1,4 +1,5 @@
 export const dict = {
+  "desktop.startup.waiting": "Iniciando o Orchestra…",
   "desktop.menu.checkForUpdates": "Verificar atualizações...",
   "desktop.menu.installCli": "Instalar CLI...",
   "desktop.menu.reloadWebview": "Recarregar Webview",

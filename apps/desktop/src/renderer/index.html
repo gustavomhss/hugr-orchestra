@@ -6,10 +6,24 @@
     <title>HuGR Orchestra</title>
     <link rel="icon" type="image/svg+xml" href="./orchestra/hugr-symbol-primary.svg" />
     <meta name="theme-color" content="#F8F7F7" />
-    <script id="oc-theme-preload-script" src="./oc-theme-preload.js"></script>
+    <script id="oc-theme-preload-script" data-oc-external src="./oc-theme-preload.js"></script>
+    <style>
+      .desktop-startup-status {
+        box-sizing: border-box;
+        display: grid;
+        place-items: center;
+        min-height: 100dvh;
+        padding: 24px;
+        margin: 0;
+        background: var(--background-base, Canvas);
+        color: var(--text-weak, CanvasText);
+        font: 400 14px system-ui, sans-serif;
+      }
+    </style>
   </head>
   <body class="antialiased overscroll-none text-12-regular overflow-hidden">
     <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="desktop-startup-status" class="desktop-startup-status" role="status">Starting Orchestra…</div>
     <div id="root" class="flex flex-col h-dvh"></div>
     <div id="splash"></div>
     <script src="./boot.tsx" type="module"></script>

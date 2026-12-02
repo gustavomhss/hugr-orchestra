@@ -24,7 +24,7 @@ The local server runs in a folder of its own, `global` inside the app's data fol
 
 ## What happens first
 
-The window paints before the app looks for updates or tidies its saved window data; both now wait until the first window is shown. While the local server starts, the app already loads the Home and session screens, and it does not ask the server whether it is up a second time once the server has answered the app's own startup check.
+The window shows **Starting Orchestra…** while its interface and local server initialize. The window paints before the app looks for updates or tidies its saved window data; both now wait until the first window is shown. While the local server starts, the app already loads the Home and session screens, and it does not ask the server whether it is up a second time once the server has answered the app's own startup check.
 
 ## The app itself fails before a window opens
 
