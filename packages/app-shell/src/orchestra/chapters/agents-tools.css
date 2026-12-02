@@ -21,6 +21,23 @@
 .agent-resource-browser .mx-section {
   font-size: var(--orchestra-font-size-lg);
 }
+.agent-resource-browser .agent-resource-refresh-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--agent-resource-meta-gap);
+  padding: var(--agent-resource-meta-gap) var(--agent-resource-gap);
+  text-align: start;
+}
+.agent-resource-refresh-error strong {
+  flex: 1 1 var(--agent-resource-search-width);
+  color: var(--mx-strong);
+  font: 500 var(--orchestra-font-size-xs) / 1.6 var(--mx-sans);
+}
+.agent-resource-refresh-error .mx-btn {
+  flex-shrink: 0;
+}
 .agent-resource-controls {
   display: grid;
   gap: var(--agent-resource-meta-gap);
