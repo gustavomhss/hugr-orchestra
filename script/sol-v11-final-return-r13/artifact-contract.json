@@ -35,6 +35,7 @@
   ],
   "r13Slots": [
     "recovery",
+    "observationEpoch",
     "heldObservation",
     "tailProvenance",
     "sourceQualifications"
@@ -51,6 +52,7 @@
     "materializer",
     "nativeRecovery",
     "nativeRecoveryAdapter",
+    "observationAdapter",
     "credentials",
     "historicalRestorationR1",
     "restoration",
@@ -98,6 +100,10 @@
     "nativeRecoveryAdapter": [
       "runMetadata",
       "results"
+    ],
+    "observationAdapter": [
+      "runMetadata",
+      "results"
     ]
   },
   "additionalStageReferences": {
@@ -109,7 +115,9 @@
     "native_plan_review": [
       "r13.recovery.observation",
       "r13.recovery.historicalInspectionFailure",
-      "r13.recovery.historicalMapsView"
+      "r13.recovery.historicalMapsView",
+      "r13.observationEpoch.receipt",
+      "r13.observationEpoch.historicalObservationFailure"
     ],
     "native_presentation": [
       "v11.ownerPreparation"
@@ -150,7 +158,44 @@
     "freshC6Claimed": false,
     "historicalNativeRecoveryQualificationRetained": true,
     "originalMapBytesAndModesPreserved": true,
-    "separatelyQualifiedReadonlyViewRequired": true
+    "separatelyQualifiedReadonlyViewRequired": true,
+    "originalNativeAdmissionSourcePreserved": true,
+    "separatelyQualifiedReadonlyObserverRequired": true,
+    "historicalIndexBindingRewritten": false,
+    "canonicalIndexWritten": false,
+    "strictFirst24EntryBytesComparisonRequired": true,
+    "postTaskCurrentIndexUnchangedClaimed": false
   },
-  "nativeEvidenceCreated": false
+  "nativeEvidenceCreated": false,
+  "observationEpochSlots": [
+    "historicalObservationFailure",
+    "comparisonReadback",
+    "strictFacts",
+    "acquisitionReadback",
+    "caseDiagnosis",
+    "priorAdmission",
+    "firstObservation",
+    "originalIndex",
+    "observedIndex",
+    "receipt",
+    "preparation",
+    "observerBootstrap"
+  ],
+  "observationEpoch": {
+    "schema": "sol-native-index-stat-epoch-r13",
+    "originalAdmissionManifestSHA256": "0cbd66843db8835dc0216b0e8d2a3e6755aaf82be680f365c7ad2e0f42c6f889",
+    "originalIndexSHA256": "8172d4007c780cdce979334ff866d826cd723a8d2e3c08d45d6a7c0f9ae47992",
+    "observedPreTaskIndexSHA256": "28fd4707aadd6cfaa12bdd564dd32df01ed198f9d4f5992143911de807a2e2fe",
+    "strictNormalizedContentSHA256": "7bdd562a85c8e80ceb0692208509ac46577061f627c3ec2b802bc05a96252c68",
+    "retainedWrapperFields": [
+      "receipt",
+      "readbackSHA256",
+      "readbackBytes",
+      "readbackPath"
+    ],
+    "liveVerificationRequiredOnNativeObservation": true,
+    "postTaskWrapperMustOmitCurrentIndexVerification": true,
+    "observerPreparationPhase": "observe",
+    "newAdmissionAllowed": false
+  }
 }

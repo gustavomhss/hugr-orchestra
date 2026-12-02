@@ -1,22 +1,27 @@
 {
   "schema": "sol-v11-final-return-r13-source-package",
   "entrypoint": "validate_final_return_r13.py",
-  "testCount": 43,
+  "testCount": 55,
   "files": [
     {
       "path": "README.md",
-      "bytes": 16725,
-      "sha256": "5517b4f148d9a6bfc8d32b31d6cdcddc27b42537395158a33588e36d31f2def8"
+      "bytes": 24008,
+      "sha256": "65d310eb96d85af1ab174c845c4b08308feb750bcb536d4a221affee9383feb8"
     },
     {
       "path": "artifact-contract.json",
-      "bytes": 3463,
-      "sha256": "7fd292c7241a4141e27ee7f1c2d00349cf70b6f5a46015f001146a9170feb2aa"
+      "bytes": 5092,
+      "sha256": "b4e8710fa389a38e62df2f50ba13ca5c9ed8d7b3d21fd5875498c4606f85ffca"
     },
     {
       "path": "qualified/credential_cold_remote_r13.py",
       "bytes": 33204,
       "sha256": "f6798c550c8d6cdc1f5751eba1654d70092f1893cf8c03ace7e2f213ad588af3"
+    },
+    {
+      "path": "qualified/index_stat_epoch_r13.py",
+      "bytes": 22470,
+      "sha256": "7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454"
     },
     {
       "path": "qualified/native_recovery_contract_r13.py",
@@ -60,8 +65,13 @@
     },
     {
       "path": "r13_frozen_support.py",
-      "bytes": 6466,
-      "sha256": "4e03e6b4ee7b46bd5483238eeac9f105604a41768e61f7abf5e681a6f6b25553"
+      "bytes": 6666,
+      "sha256": "29e1eb983895e0996ffc4950e332b9a656ebad9804125bb2bd7c3110fa9bb868"
+    },
+    {
+      "path": "r13_index_epoch_evidence.py",
+      "bytes": 19558,
+      "sha256": "59bece04d39502c99b5e3ac80ab9162226bb1b8e99adadcb3cbc0aab718bd24c"
     },
     {
       "path": "r13_native_adapter_evidence.py",
@@ -80,8 +90,8 @@
     },
     {
       "path": "r13_test_fixtures.py",
-      "bytes": 36764,
-      "sha256": "91b41edf1303068752b5c5d96d1029bce890006e501824b4b4de523e1060b2e3"
+      "bytes": 49736,
+      "sha256": "50c1465859badf3120ca231670b15308209954e2a3d0fd1c88468d5a8bfd203b"
     },
     {
       "path": "r13_transport_evidence.py",
@@ -90,13 +100,13 @@
     },
     {
       "path": "test_final_return_r13.py",
-      "bytes": 31926,
-      "sha256": "a69099f261ce0a4e1edfab44709c289636e86a11863493577d9bba157c687b9a"
+      "bytes": 43180,
+      "sha256": "59bc4440eefc0e41a568f2720dc959eedbc7b8b5bf8942c448aaaf2d5df3f984"
     },
     {
       "path": "validate_final_return_r13.py",
-      "bytes": 14844,
-      "sha256": "24802edba1da2f89430eb049551baf2b5f6228234a6b3eef3b08c9b4ae0b287a"
+      "bytes": 15840,
+      "sha256": "f2841dc458c621f0ec2f545447092505db4e0e1118e9c69329823bd831b4e823"
     }
   ],
   "contract": {
@@ -117,23 +127,23 @@
   "nativeVerdictCreated": false,
   "independentAuditCreated": false,
   "zipCreated": false,
-  "revision": 3,
+  "revision": 5,
   "previousQualification": {
-    "sourceManifestSHA256": "448fb0b3860a8b7884554e1e9d1f6a696bdb1f9cdcac7327a1bdfa88cf9b50e6",
-    "sourceCommit": "f88882cc4e018e0e28ab7ec6bf58665df83ad643",
-    "runID": 46955927745,
-    "jobID": 143730087793,
+    "sourceManifestSHA256": "6a96f5aeef288763607f184a646283c98441a0a060c58499d1a4c236f1fd9d6c",
+    "sourceCommit": "ea38e588a9dcbf70eceae14c70366b39ee69aafd",
+    "runID": 46962435220,
+    "jobID": 143753927265,
     "attempt": 1,
     "conclusion": "success",
-    "testsRun": 34,
+    "testsRun": 43,
     "artifact": {
-      "id": 15646791178,
-      "bytes": 7318,
-      "sha256": "07683a355a0e2e185a0c24e19d9c84eac48decefb81ff0500e5a4a988034a0e5"
+      "id": 15647669437,
+      "bytes": 8527,
+      "sha256": "0725d62253daa7a91e87062e0c5d9dccd9ba81ec45c5540c392b6d2de79bbe77"
     },
     "preserved": true
   },
-  "change": "Require separately qualified native readonly-view adapter, preserve failed pre-POST inspection, bind exact source/view metadata and prepared composition, and keep the same verified view across Handoff without changing the original 24-key/20-stage contract.",
+  "change": "Preserve the original single NativeR2 admission and historical index binding while separately qualifying the readonly observation adapter, exact source-derived bootstrap, strict first24-byte index comparison, failed-observer history and post-Task receipt-only provenance. Preserve prepared/unexecuted R4 and the original 24-key/20-stage contract.",
   "qualificationHistory": [
     {
       "sourceManifestSHA256": "4db20d52490285a12e565dab35c8b8369d5d347feacc1f90a66ea6569cf7eb1f",
@@ -169,6 +179,21 @@
         "sha256": "07683a355a0e2e185a0c24e19d9c84eac48decefb81ff0500e5a4a988034a0e5"
       },
       "preserved": true
+    },
+    {
+      "sourceManifestSHA256": "6a96f5aeef288763607f184a646283c98441a0a060c58499d1a4c236f1fd9d6c",
+      "sourceCommit": "ea38e588a9dcbf70eceae14c70366b39ee69aafd",
+      "runID": 46962435220,
+      "jobID": 143753927265,
+      "attempt": 1,
+      "conclusion": "success",
+      "testsRun": 43,
+      "artifact": {
+        "id": 15647669437,
+        "bytes": 8527,
+        "sha256": "0725d62253daa7a91e87062e0c5d9dccd9ba81ec45c5540c392b6d2de79bbe77"
+      },
+      "preserved": true
     }
   ],
   "nativeRecovery": {
@@ -178,6 +203,58 @@
     "contractSHA256": "1926983315adc13ab57f560c82601070de4b440d935a2a3d2c2d43b0e19983f3",
     "remoteSHA256": "8a449a9897716133670d0704a84b078e50b6f5a381d4e28ddae6aa60d51a8035",
     "originalMapBytesAndModesPreserved": true,
-    "sourceAnchorCount": 1
+    "sourceAnchorCount": 1,
+    "originalAdmissionSourceManifestSHA256": "0cbd66843db8835dc0216b0e8d2a3e6755aaf82be680f365c7ad2e0f42c6f889"
+  },
+  "currentAdapterWorkflows": {
+    "nativeRecoveryAdapter": ".github/workflows/sol-native-review-recovery-r13-r2.yml",
+    "handoff": ".github/workflows/sol-v11-handoff-r13-r2.yml",
+    "tail": ".github/workflows/sol-v11-tail-r13-r2.yml",
+    "finalValidator": ".github/workflows/sol-v11-final-return-r13.yml",
+    "observationAdapter": ".github/workflows/sol-native-review-observer-r13-r3.yml"
+  },
+  "preparedSourceHistory": [
+    {
+      "revision": 4,
+      "sourceManifestSHA256": "7a8eae8dc345cc758a3b97044a6d16bbc57fa92e5cf552a170e30f9af5b165ca",
+      "sourceManifestBytes": 7451,
+      "expectedSyntheticTests": 43,
+      "status": "prepared-unexecuted",
+      "sourceQualificationClaimed": false,
+      "preserved": true
+    }
+  ],
+  "nativeObservation": {
+    "schema": "sol-native-review-observation-adapter-r13-r3",
+    "sourceManifestSuppliedExplicitly": true,
+    "qualifiedObserverSourceManifestSHA256": "d1892b9f9310d32bb2bb816335a98f97d6c32fa0972792975b14272db66a6d8c",
+    "entrypoint": "native_observer_r13.py",
+    "entrySHA256": "d0e786ff02eb737a3f6ef6b50be98588f2b0bf2812cf864f48a695f8e4c0ce00",
+    "indexEpochHelperSHA256": "7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454",
+    "originalBootstrapSHA256": "8f88a3073fce9499814967c2fefc263affd61b6eebb2d9fc6843da5d9551d08a",
+    "observerBootstrapSHA256": "8d10122ea57ef7f12a278370900aaef1777ba0833f43308b03937a1697f23d0f",
+    "observerBootstrapBytes": 6505,
+    "originalAdmissionSourceManifestSHA256": "0cbd66843db8835dc0216b0e8d2a3e6755aaf82be680f365c7ad2e0f42c6f889",
+    "historicalObservationFailureSHA256": "eabce843c220feba8168ad60ccea9d9d3d55c5f7d4e2a44e5682461236183c50",
+    "originalIndexSHA256": "8172d4007c780cdce979334ff866d826cd723a8d2e3c08d45d6a7c0f9ae47992",
+    "observedPreTaskIndexSHA256": "28fd4707aadd6cfaa12bdd564dd32df01ed198f9d4f5992143911de807a2e2fe",
+    "strictNormalizedContentSHA256": "7bdd562a85c8e80ceb0692208509ac46577061f627c3ec2b802bc05a96252c68",
+    "originalBindingRewritten": false,
+    "nativeAdmissionAllowed": false,
+    "canonicalIndexWritesAllowed": false,
+    "postTaskCurrentIndexUnchangedClaimed": false,
+    "actualObserverQualification": {
+      "sourceCommit": "fa4d6651a92ebf59e4fde0f1a82e76e9e4b0b0c3",
+      "runID": 46967599235,
+      "jobID": 143772871564,
+      "attempt": 1,
+      "testsRun": 66,
+      "conclusion": "success",
+      "artifact": {
+        "id": 15653667340,
+        "bytes": 7348,
+        "sha256": "7e175692ec23ad629805182d85cac351ac3d4b4f54784364ef3682f2e3a7b69f"
+      }
+    }
   }
 }

@@ -18,15 +18,18 @@ HERE = Path(__file__).resolve().parent
 ENTRY = "validate_final_return_r13.py"
 MODULES = ("r13_frozen_support.py", "r13_qualification.py",
            "r13_transport_evidence.py", "r13_authority_evidence.py", "r13_tail_evidence.py",
-           "r13_native_adapter_evidence.py")
+           "r13_native_adapter_evidence.py", "r13_index_epoch_evidence.py")
 DYNAMIC_PACKAGES = {
     "nativeRecoveryAdapter": {"schema": "sol-native-review-recovery-source-r13-r2",
                               "entry": "native_recovery_r13.py",
                               "workflow": ".github/workflows/sol-native-review-recovery-r13-r2.yml"},
+    "observationAdapter": {"schema": "sol-native-review-observer-source-r13-r3",
+                           "entry": "native_observer_r13.py",
+                           "workflow": ".github/workflows/sol-native-review-observer-r13-r3.yml"},
     "handoff": {"schema": "sol-v11-handoff-r13-source-package", "entry": "handoff_r13.py",
-                "workflow": ".github/workflows/sol-v11-handoff-r13.yml"},
+                "workflow": ".github/workflows/sol-v11-handoff-r13-r2.yml"},
     "tail": {"schema": "sol-v11-tail-r13-source-package", "entry": "tail_r13.py",
-             "workflow": ".github/workflows/sol-v11-tail-r13.yml"},
+             "workflow": ".github/workflows/sol-v11-tail-r13-r2.yml"},
     "finalValidator": {"schema": "sol-v11-final-return-r13-source-package", "entry": ENTRY,
                        "workflow": ".github/workflows/sol-v11-final-return-r13.yml"},
 }
@@ -76,11 +79,11 @@ def load_package(expected_sha, directory=None):
     return types.SimpleNamespace(support=support, frozen=frozen,
         qualifications=modules["r13_qualification"], transport=modules["r13_transport_evidence"],
         authority=modules["r13_authority_evidence"], tail=modules["r13_tail_evidence"],
-        native_adapter=modules["r13_native_adapter_evidence"],
+        native_adapter=modules["r13_native_adapter_evidence"], index_epoch=modules["r13_index_epoch_evidence"],
         sourceManifestSHA256=expected_sha, sourceManifest=manifest, sourceManifestRaw=raw, sourceBuffers=sources)
 
 
-def dynamic_policy(V, Q, refs, evidence, name, expected_sha, authority, native_adapter):
+def dynamic_policy(V, Q, refs, evidence, name, expected_sha, authority, native_adapter, index_epoch):
     """The owner supplies the real qualified manifest digest; no future ID is inferred."""
     config = DYNAMIC_PACKAGES[name]
     V.need(V.digest(expected_sha) and evidence.hash(refs["manifest"]) == expected_sha,
@@ -97,6 +100,8 @@ def dynamic_policy(V, Q, refs, evidence, name, expected_sha, authority, native_a
         required.update(authority.HANDOFF_DEPENDENCIES)
     elif name == "nativeRecoveryAdapter":
         required.update(native_adapter.required_modules(V, rows))
+    elif name == "observationAdapter":
+        required.update(index_epoch.required_modules(V, rows))
     return {"manifest": expected_sha, "tests": manifest["testCount"], "modules": required,
             "workflow": config["workflow"], "format": "r13-handoff-results",
             "rosterSchema": "sol-r13-source-roster"}, operator_sha
@@ -107,7 +112,7 @@ def core_validator(package, expected, dynamic_hashes):
     S, F, Q, T, A, U = (package.support, package.frozen, package.qualifications,
                          package.transport, package.authority, package.tail)
     V = S.base
-    N = package.native_adapter
+    N, E = package.native_adapter, package.index_epoch
     saved = {}
 
     def transport(index, links, evidence, host, mapping_sha, helper_sha):
@@ -127,7 +132,7 @@ def core_validator(package, expected, dynamic_hashes):
         policies = dict(Q.STATIC_PACKAGES); operators = {}
         for name in DYNAMIC_PACKAGES:
             policies[name], operators[name] = dynamic_policy(
-                V, Q, refs[name], evidence, name, dynamic_hashes[name], A, N)
+                V, Q, refs[name], evidence, name, dynamic_hashes[name], A, N, E)
         V.need(dynamic_hashes["finalValidator"] == package.sourceManifestSHA256
                and operators["finalValidator"] == sha(package.sourceBuffers[ENTRY]),
                "The validated final adapter is not this qualified source")
@@ -145,6 +150,8 @@ def core_validator(package, expected, dynamic_hashes):
                                policies["nativeRecoveryAdapter"]["manifest"])
         recovered["adapter"] = N.check(S, links, evidence, host, expected,
                                        policies["nativeRecoveryAdapter"], operators["nativeRecoveryAdapter"])
+        recovered["observationEpoch"] = E.check(S, links, evidence, host, expected,
+            policies["observationAdapter"], operators["observationAdapter"], policies["nativeRecoveryAdapter"])
         tail = U.check(S, A, links, evidence, observation, completion, host, expected,
                        policies["tail"], operators["tail"], policies["handoff"], operators["handoff"])
         value.update(r13Handoff=current, recoveredPlanReview=recovered, r13Tail=tail)
@@ -185,7 +192,9 @@ def validate(package, root, index_raw, links_id, host, expected, dynamic_hashes,
         "readiness": [links["transport"]["mapping"], links["transport"]["bootstrap"], links["transport"]["coldGate"]],
         "native_plan_review": [links["r13"]["recovery"]["observation"],
                                links["r13"]["recovery"]["historicalInspectionFailure"],
-                               links["r13"]["recovery"]["historicalMapsView"]],
+                               links["r13"]["recovery"]["historicalMapsView"],
+                               links["r13"]["observationEpoch"]["receipt"],
+                               links["r13"]["observationEpoch"]["historicalObservationFailure"]],
         "native_presentation": [links["v11"]["ownerPreparation"]],
         "worker_execution": [links["r13"]["heldObservation"]],
         "relay_evaluations": [links["r13"]["heldObservation"], links["r13"]["tailProvenance"]],
@@ -220,6 +229,7 @@ def main():
     parser.add_argument("--cold-gate-sha256", required=True)
     parser.add_argument("--restoration-helper-sha256", required=True)
     parser.add_argument("--native-recovery-adapter-package-sha256", required=True)
+    parser.add_argument("--observation-adapter-package-sha256", required=True)
     parser.add_argument("--handoff-package-sha256", required=True)
     parser.add_argument("--tail-package-sha256", required=True)
     parser.add_argument("--previous-return-sha256", required=True)
@@ -240,6 +250,7 @@ def main():
                 "restorationReadbackSHA256": args.restoration_readback_sha256,
                 "coldGateSHA256": args.cold_gate_sha256, "restorationHelperSHA256": args.restoration_helper_sha256}
     dynamic = {"nativeRecoveryAdapter": args.native_recovery_adapter_package_sha256,
+               "observationAdapter": args.observation_adapter_package_sha256,
                "handoff": args.handoff_package_sha256, "tail": args.tail_package_sha256,
                "finalValidator": args.source_manifest_sha256}
     result = validate(package, root, raw, args.crosslinks_id, host, expected, dynamic,

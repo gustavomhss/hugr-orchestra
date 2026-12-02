@@ -2,7 +2,9 @@
 import base64
 import contextlib
 import copy
+import hashlib
 import json
+import struct
 from pathlib import Path
 import types
 from unittest import mock
@@ -28,7 +30,7 @@ def event(identity, seq, kind, data, aggregate=None):
 class Fixture:
     def __init__(self, root, package):
         self.root, self.package = root, package
-        self.N = package.native_adapter
+        self.N, self.E = package.native_adapter, package.index_epoch
         self.S, self.V, self.Q, self.T, self.A = (package.support, package.support.base,
             package.qualifications, package.transport, package.authority)
         V, S = self.V, self.S
@@ -74,10 +76,12 @@ class Fixture:
         f.completion = V.projected_completion(f.observation)
         f.links["schema"] = "sol-final-return-crosslinks-r13"
         f.links["r13"] = {"sourceQualifications": {}, "heldObservation": "held-r13", "tailProvenance": "tail-proof"}
+        self.synthetic_indices()
         self.qualifications()
         self.transport()
         self.handoff()
         self.recovery()
+        self.observation_epoch()
         self.tail()
         f.candidate_merge()
         f.atlas()
@@ -165,6 +169,7 @@ class Fixture:
             members = [{"path": path, "bytes": 1, "sha256": digest} for path, digest in policy["modules"].items()]
             policy["manifest"] = self.source_report(name, policy, raw({"files": members}))
         self.operators = {"nativeRecoveryAdapter": self.V.sha(b"SYNTHETIC NATIVE ADAPTER SOURCE"),
+                          "observationAdapter": self.E.OBSERVER_ENTRY_SHA,
                           "handoff": self.V.sha(b"SYNTHETIC HANDOFF SOURCE"), "tail": self.V.sha(b"SYNTHETIC TAIL SOURCE"),
                           "finalValidator": self.V.sha(self.package.sourceBuffers[M.ENTRY])}
         self.dynamic = {}
@@ -174,6 +179,12 @@ class Fixture:
                 modules.update({"native_recovery_contract_r13.py": self.N.CONTRACT_SHA,
                                 "native_recovery_remote_r13.py": self.N.REMOTE_SHA,
                                 self.N.VIEW_HELPER: self.V.sha(b"SYNTHETIC READONLY VIEW HELPER")})
+            elif name == "observationAdapter":
+                modules.update({"native_recovery_r13.py": self.E.ORIGINAL_CLIENT_SHA,
+                    "native_recovery_contract_r13.py": self.E.CONTRACT_SHA,
+                    "native_recovery_remote_r13.py": self.E.REMOTE_SHA,
+                    "historical_readonly_view_r13.py": self.E.VIEW_HELPER_SHA,
+                    "index_stat_epoch_r13.py": self.E.INDEX_HELPER_SHA})
             elif name == "handoff":
                 modules.update(self.A.HANDOFF_DEPENDENCIES)
             elif name == "tail":
@@ -246,7 +257,7 @@ class Fixture:
                  "readbackSHA256": H.MATERIALIZATION_READBACK_SHA, "archive": {"bytes": 7740720, "sha256": H.SUPPLEMENT_SHA}},
              "hostedReview": H.hosted_expected(), "custodyRecipient": H.custody_recipient_expected(),
              "currentCase": {"head": H.CASE_HEAD, "tree": H.CASE_TREE, "branch": "DETACHED",
-                 "indexSHA256": H.INDEX_SHA, "refsSHA256": H.REFS_SHA, "statusSHA256": V.sha(b""), "overlays": []},
+                 "indexSHA256": self.original_index_sha, "refsSHA256": H.REFS_SHA, "statusSHA256": V.sha(b""), "overlays": []},
              "nativeInputsCreated": False, "nativeVerdictCreated": False, "nativeReviewTerminal": False,
              **{key: copy.deepcopy(facts[key]) for key in ("boundary", "currentPolicy", "nativeEvidence")},
              "sourcePins": {"sourceManifestSHA256": self.T.RESTORE_MANIFEST_SHA,
@@ -388,7 +399,7 @@ class Fixture:
             "v11SourceHost": self.A.V11_HOST, "runtimeDeltaSourceHost": self.A.DELTA_HOST, "historicalEvidenceRelabeled": False,
             "requestSHA256": f.hash("recovery-request"), "transportPins": pins,
             "nativeManifestSHA256": self.dynamic["nativeRecoveryAdapter"], "credentialManifestSHA256": self.T.COLD_MANIFEST_SHA,
-            "nativeInputSubmitted": False}
+            "nativeInputSubmitted": False, "operationSHA256": V.sha(b"SYNTHETIC UNCHANGED NATIVE OPERATION")}
         f.add("recovery-preparation", prepared)
         admitted = event("synthetic-recovery-input", 7575, "session.next.prompt.admitted.1",
                          {"prompt": request["prompt"], "delivery": "queue"})
@@ -404,7 +415,10 @@ class Fixture:
             "sourceCheckpointID": c.CHECKPOINT, "sourceDatabaseInventorySHA256": self.inventory_sha,
             "preservedPrefixes": [{"sessionID": row["id"], "sourceHead": row["head"], "rawEventsSHA256": row["rawEventsSHA256"]}
                                   for row in f.values["r13-binding"]["boundary"]["sessions"]],
-            "attempt": {"state": "admitted", "beforeSequence": 7574, "requestSHA256": f.hash("recovery-request"),
+            "attempt": {"schema": "sol-native-review-recovery-r13", "state": "admitted", "beforeSequence": 7574,
+                "nativeInputCreated": True, "httpStatus": 200,
+                "nativeSourceManifestSHA256": self.dynamic["nativeRecoveryAdapter"],
+                "requestSHA256": f.hash("recovery-request"),
                 "promptSHA256": V.sha(request["prompt"]["text"].encode()), "transportPins": pins,
                 "credentialGateSHA256": self.pins["coldGateSHA256"], "executionHost": copy.deepcopy(self.host)},
             "originalCall": {"originalCallOutcomes": [original_failed], "reviewReceipts": [receipt]}}
@@ -462,6 +476,149 @@ class Fixture:
             "historicalInspectionFailure": "recovery-failed-inspection",
             "historicalMapsView": "recovery-readonly-view"}
 
+    def synthetic_indices(self):
+        """Tiny valid v2 indices for strict pure comparison; never product index data."""
+        extension = b"SYNTHETIC TREE EXTENSION"
+        def make(offset):
+            body = b"DIRC" + struct.pack(">II", 2, 2)
+            for name in (b"synthetic/a", b"synthetic/b"):
+                values = [offset + n for n in range(1, 7)] + [0o100644, 1001, 1001, 7]
+                entry = struct.pack(">10I20sH", *values, hashlib.sha1(name).digest(), len(name)) + name + b"\0"
+                entry += b"\0" * ((-len(entry)) % 8)
+                body += entry
+            body += b"TREE" + struct.pack(">I", len(extension)) + extension
+            return body + hashlib.sha1(body).digest()
+        self.original_index, self.observed_index = make(0), make(100)
+        self.index_comparison = self.S.index_epoch.compare_bytes(self.original_index, self.observed_index)
+        self.original_index_sha, self.observed_index_sha = self.V.sha(self.original_index), self.V.sha(self.observed_index)
+        self.observer_bootstrap = b"SYNTHETIC QUALIFIED READONLY OBSERVER BOOTSTRAP\n"
+
+    def observation_epoch(self):
+        f, V, E, I = self.f, self.V, self.E, self.S.index_epoch
+        prefix = "epoch-"
+        refs = {name: prefix + name for name in E.HISTORICAL_PINS}
+        refs.update({name: prefix + name for name in
+                     ("receipt", "preparation", "observerBootstrap", "originalIndex", "observedIndex")})
+        f.links["r13"]["observationEpoch"] = refs
+        original, current, compared = self.original_index_sha, self.observed_index_sha, self.index_comparison
+        count, size = compared["entryCount"], len(self.original_index)
+        normalized, extensions = compared["normalizedContentSHA256"], copy.deepcopy(compared["extensions"])
+        recovered = copy.deepcopy(f.values["recovery-observation"])
+        attempt = copy.deepcopy(recovered["r13Recovery"]["attempt"])
+        admission = dict(attempt, r13NativeRecoveryAdapter=copy.deepcopy(recovered["r13NativeRecoveryAdapter"]),
+                         r13HistoricalReadonlyView=copy.deepcopy(recovered["r13HistoricalReadonlyView"]))
+        f.add(refs["priorAdmission"], admission)
+        f.add(refs["firstObservation"], recovered)
+        f.add(refs["originalIndex"], self.original_index)
+        f.add(refs["observedIndex"], self.observed_index)
+        f.add(refs["observerBootstrap"], self.observer_bootstrap)
+        f.add(refs["acquisitionReadback"], {"schema": "SYNTHETIC INDEX ACQUISITION", "readOnly": True})
+        f.add(refs["caseDiagnosis"], {"schema": "SYNTHETIC UNQUALIFIED CASE DIAGNOSIS", "readOnly": True})
+        diagnostic = {"schema": "sol-native-index-v2-stat-cache-comparison-r13",
+            "originalSHA256": original, "observedSHA256": current, "bytes": size, "indexVersion": 2,
+            "entryCount": count, "onlyStatCacheFieldsChanged": True,
+            "changedFieldCounts": copy.deepcopy(compared["changedFieldCounts"]),
+            "normalizedContentSHA256": V.sha(b"SYNTHETIC OLDER BROADER NORMALIZATION")}
+        f.add(refs["comparisonReadback"], diagnostic)
+        def descriptor(name):
+            value = f.values[refs[name]]
+            data = value if isinstance(value, bytes) else raw(value)
+            return {"path": "SYNTHETIC/" + refs[name], "bytes": len(data), "sha256": f.hash(refs[name])}
+        strict = {"schema": "sol-native-index-strict-epoch-facts-r13", "executionHost": copy.deepcopy(self.host),
+            "originalSHA256": original, "observedSHA256": current, "bytes": size, "indexVersion": 2, "entryCount": count,
+            "allowedChangedEntryByteRange": [0, 24], "strictNormalizedContentSHA256": normalized,
+            "sha1ChecksumsValid": True, "onlyFirst24EntryBytesChanged": True,
+            "pathsObjectIDsModesFlagsStagesUIDGIDSizePaddingAndExtensionsUnchanged": True,
+            "changedEntries": count, "changedFieldCounts": copy.deepcopy(compared["changedFieldCounts"]),
+            "extensions": extensions, "originalAndObservedAcquisition": descriptor("acquisitionReadback"),
+            "fullDiagnosticComparison": descriptor("comparisonReadback"), "caseDiagnosis": descriptor("caseDiagnosis"),
+            "writerIdentified": False, "canonicalIndexWritten": False,
+            "nativeInputSubmitted": False, "qualifiedObservationClaimed": False}
+        f.add(refs["strictFacts"], strict)
+        failed = {"schema": "sol-native-review-recovery-observation-failure-r13",
+            "executionHost": copy.deepcopy(self.host), "phase": "observe",
+            "sourceManifestSHA256": self.dynamic["nativeRecoveryAdapter"], "requestSHA256": f.hash("recovery-request"),
+            "outcome": "FAILED_READ_ONLY_GUARD", "failureCode": "current-captured-clean-case-index-drift",
+            "failingFunction": "restore_helper_r13.verify_case", "failureMessage": "Current captured clean case differs",
+            "underlyingActualDifference": ["indexSHA256"], "originalRestorationEvidenceUnchanged": True,
+            "unqualifiedDiagnosticIsNotAGuardPass": True, "canonicalIndexWrittenOrReset": False,
+            "nativeInputSubmittedByFailedObservation": False, "additionalRecoveryPromptSubmitted": False,
+            "actualPriorAdmission": descriptor("priorAdmission"), "firstQualifiedObservation": descriptor("firstObservation"),
+            "strictIndexEpochFacts": descriptor("strictFacts")}
+        f.add(refs["historicalObservationFailure"], failed)
+        self.epoch_history = {name: f.hash(refs[name]) for name in E.HISTORICAL_PINS}
+        source_case = copy.deepcopy(f.values["r13-binding"]["currentCase"])
+        current_case = dict(source_case, indexSHA256=current)
+        pins = {name: self.pins[name] for name in ("bindingSHA256", "transportMapSHA256", "restorationReadbackSHA256")}
+        provenance = {"diagnosticReadbackSHA256": f.hash(refs["caseDiagnosis"]),
+            "comparisonReadbackSHA256": f.hash(refs["comparisonReadback"]),
+            "strictEpochFactsSHA256": f.hash(refs["strictFacts"]),
+            "historicalObservationFailureSHA256": f.hash(refs["historicalObservationFailure"])}
+        target, canonical = str(I.ROOT / I.EPOCH_RELATIVE), str(I.CASE / ".git/index")
+        def metadata(path, data, mode, inode):
+            return {"path": path, "device": 1, "inode": inode, "bytes": len(data), "mode": mode,
+                    "uid": 1001, "gid": 1001, "nlink": 1, "mtimeNS": 1000000000, "ctimeNS": 1000000000,
+                    "sha256": V.sha(data)}
+        observed_metadata = metadata(canonical, self.observed_index, 0o600, 2001)
+        receipt = {"schema": "sol-native-index-stat-epoch-r13", "createdAt": "SYNTHETIC TIME",
+            "executionHost": copy.deepcopy(self.host), "transportPins": pins,
+            "observationSourceManifestSHA256": self.dynamic["observationAdapter"],
+            "nativeAdmissionSourceManifestSHA256": self.dynamic["nativeRecoveryAdapter"],
+            "restoreHelperSHA256": self.pins["restorationHelperSHA256"], "evidence": provenance,
+            "epochDirectory": target, "canonicalIndexPath": canonical, "sourceCase": source_case,
+            "observedCaseAtStage": current_case,
+            "originalIndexCopy": metadata(target + "/original-index.raw", self.original_index, 0o400, 2002),
+            "observedIndexAtStage": observed_metadata, "strictComparison": copy.deepcopy(compared),
+            "originalAdmission": metadata(str(I.ROOT / I.ADMISSION_RELATIVE), self.S.recovery.encoded(attempt), 0o600, 2003),
+            "canonicalIndexWritten": False, "nativeInputSubmitted": False, "writerIdentified": False}
+        # Preserve canonical ordering so original fixture.add retains exact canonical bytes.
+        receipt = json.loads(I.encoded(receipt))
+        f.add(refs["receipt"], receipt)
+        retained = {"receipt": receipt, "readbackSHA256": f.hash(refs["receipt"]),
+                    "readbackBytes": len(raw(receipt)), "readbackPath": target + "/readback.json"}
+        recovered["r13IndexEpoch"] = dict(copy.deepcopy(retained), verification={
+            "scope": "current-captured-clean-case", "currentCase": current_case,
+            "currentIndex": copy.deepcopy(observed_metadata), "strictComparisonSHA256": V.sha(I.encoded(compared)),
+            "canonicalIndexWritten": False})
+        prepared_source = f.values["recovery-preparation"]
+        adapter = {"schema": "sol-native-review-observation-adapter-r13-r3",
+            "sourceManifestSHA256": self.dynamic["observationAdapter"], "entrypoint": "native_observer_r13.py",
+            "nativeAdmissionSourceManifestSHA256": self.dynamic["nativeRecoveryAdapter"],
+            "nativeClientSHA256": E.ORIGINAL_CLIENT_SHA, "contractSHA256": E.CONTRACT_SHA,
+            "remoteSHA256": E.REMOTE_SHA, "viewHelperSHA256": E.VIEW_HELPER_SHA,
+            "indexEpochHelperSHA256": E.INDEX_HELPER_SHA, "restoreHelperSHA256": self.pins["restorationHelperSHA256"],
+            "nativeOperationSHA256": prepared_source["operationSHA256"], "nativeRequestSHA256": f.hash("recovery-request"),
+            "originalIndexSHA256": original, "observedIndexSHA256": current, "normalizedIndexSHA256": normalized,
+            "evidence": copy.deepcopy(provenance), "admissionAllowed": False, "canonicalIndexWritesAllowed": False}
+        recovered["r13ObservationAdapter"] = adapter
+        f.add("recovery-observation", recovered)
+        prepared = {"schema": "sol-native-review-observer-preparation-r13-r3", "phase": "observe",
+            "executionHost": copy.deepcopy(self.host), "observationSourceManifestSHA256": self.dynamic["observationAdapter"],
+            "nativeAdmissionSourceManifestSHA256": self.dynamic["nativeRecoveryAdapter"],
+            "credentialManifestSHA256": prepared_source["credentialManifestSHA256"],
+            "nativeRequestSHA256": f.hash("recovery-request"), "nativeOperationSHA256": prepared_source["operationSHA256"],
+            "observerBootstrapSHA256": f.hash(refs["observerBootstrap"]), "transportPins": copy.deepcopy(pins),
+            "r13ObservationAdapter": copy.deepcopy(adapter),
+            "r13NativeRecoveryAdapter": copy.deepcopy(recovered["r13NativeRecoveryAdapter"]),
+            "nativeInputSubmitted": False, "canonicalIndexWritten": False}
+        f.add(refs["preparation"], prepared)
+        handoff_adapter = {"sourceManifestSHA256": self.dynamic["observationAdapter"],
+            "entrypoint": "native_observer_r13.py", "testCount": 3, "indexEpochHelperSHA256": E.INDEX_HELPER_SHA,
+            "nativeAdmissionSourceManifestSHA256": self.dynamic["nativeRecoveryAdapter"],
+            "originalIndexSHA256": original, "observedIndexSHA256": current, "normalizedIndexSHA256": normalized}
+        for identity in ("owner", "dispatch", "held-r13"):
+            value = copy.deepcopy(f.values[identity])
+            value["r13Provenance"]["observationAdapter"] = copy.deepcopy(handoff_adapter)
+            if identity != "owner":
+                value["r13IndexEpoch"] = copy.deepcopy(retained)
+            if identity == "dispatch":
+                value["preparationSHA256"] = f.hash("owner")
+            f.add(identity, value)
+            if identity == "owner":
+                f.owner = value
+            elif identity == "dispatch":
+                f.dispatch = value
+
     def tail(self):
         f = self.f
         proof = self.proof("tail", True)
@@ -483,7 +640,16 @@ class Fixture:
             stack.enter_context(mock.patch.object(self.T, "FAILED_R13_PINS", self.failed_pins))
             stack.enter_context(mock.patch.object(self.Q, "STATIC_PACKAGES", self.policies))
             stack.enter_context(mock.patch.object(self.N, "INSPECTION_FAILURE_SHA", self.native_failure_sha))
-            stack.enter_context(mock.patch.multiple(S.restoration, INVENTORY_SHA=self.inventory_sha, FACTS_SHA=self.facts_sha))
+            stack.enter_context(mock.patch.multiple(self.E,
+                NATIVE_ADMISSION_MANIFEST_SHA=self.dynamic["nativeRecoveryAdapter"],
+                ORIGINAL_INDEX_SHA=self.original_index_sha, OBSERVED_INDEX_SHA=self.observed_index_sha,
+                INDEX_BYTES=len(self.original_index), ENTRY_COUNT=self.index_comparison["entryCount"],
+                NORMALIZED_SHA=self.index_comparison["normalizedContentSHA256"],
+                EXTENSIONS=self.index_comparison["extensions"], HISTORICAL_PINS=self.epoch_history,
+                OBSERVER_BOOTSTRAP_SHA=self.V.sha(self.observer_bootstrap),
+                OBSERVER_BOOTSTRAP_BYTES=len(self.observer_bootstrap)))
+            stack.enter_context(mock.patch.multiple(S.restoration, INVENTORY_SHA=self.inventory_sha,
+                                                    FACTS_SHA=self.facts_sha, INDEX_SHA=self.original_index_sha))
             stack.enter_context(mock.patch.object(S.transport, "SOURCE_INVENTORY_SHA256", self.inventory_sha))
             stack.enter_context(mock.patch.multiple(S.recovery, STATE_SHA=f.hash("state"), CARD_SHA=f.card_hash,
                 INTENT_SHA=f.intent_sha, FROZEN_TEST_SHA=self.V.sha(self.frozen_test),

@@ -6,6 +6,7 @@ import types
 
 HERE = Path(__file__).resolve().parent
 PINS = {
+    "index_stat_epoch_r13.py": "7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454",
     "validate_final_return_v11.py": "88ba00a2224510a1562009690f9c58564c665ddfbbf698defae71b4722e9bd03",
     "test_final_return_v11.py": "c36b17acb4088368c5afe6a0f1c3c8d20e1f3efa93d65d306eb9d7f8c363282d",
     "original-contract.json": "b49280c75703cbf61596cdbd299712ccd0716f5956491a7a7eb60bf087b4ab0b",
@@ -51,6 +52,7 @@ def load(directory=None):
     transport = one("transport_contract_r13.py", "r13_offline_transport")
     restoration = one("restore_helper_r13.py", "r13_offline_restoration")
     recovery = one("native_recovery_contract_r13.py", "r13_offline_recovery")
+    index_epoch = one("index_stat_epoch_r13.py", "r13_offline_index_epoch")
     source = sources["credential_cold_remote_r13.py"].decode()
     for statement in ("import qualified_credential_r12 as q\n", "import transport_contract_r13 as t\n"):
         if source.count(statement) != 1:
@@ -59,7 +61,7 @@ def load(directory=None):
     cold = module_from(source, directory / "credential_cold_remote_r13.py", "r13_offline_cold",
                        {"q": credential, "t": transport})
     return types.SimpleNamespace(base=base, credential=credential, transport=transport,
-                                 restoration=restoration, recovery=recovery, cold=cold,
+                                 restoration=restoration, recovery=recovery, cold=cold, index_epoch=index_epoch,
                                  raw=sources, directory=directory)
 
 

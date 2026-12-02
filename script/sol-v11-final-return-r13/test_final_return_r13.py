@@ -1,6 +1,7 @@
 """Actions Linux composition tests. All evidence is public synthetic data."""
 import contextlib
 import copy
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -34,7 +35,8 @@ class ReturnR13Tests(unittest.TestCase):
         refs = self.f.links["r13"]["sourceQualifications"][name]
         if name in M.DYNAMIC_PACKAGES:
             value, _ = M.dynamic_policy(self.V, self.package.qualifications, refs, self.f.evidence(),
-                                        name, self.x.dynamic[name], self.package.authority, self.package.native_adapter)
+                                        name, self.x.dynamic[name], self.package.authority,
+                                        self.package.native_adapter, self.package.index_epoch)
             return value
         return self.x.policies[name]
 
@@ -60,6 +62,13 @@ class ReturnR13Tests(unittest.TestCase):
             return self.package.native_adapter.check(
                 self.package.support, self.f.links, self.f.evidence(), self.x.host, self.x.pins,
                 self.policy("nativeRecoveryAdapter"), self.x.operators["nativeRecoveryAdapter"])
+
+    def index_epoch(self):
+        with self.x.oracles():
+            return self.package.index_epoch.check(
+                self.package.support, self.f.links, self.f.evidence(), self.x.host, self.x.pins,
+                self.policy("observationAdapter"), self.x.operators["observationAdapter"],
+                self.policy("nativeRecoveryAdapter"))
 
     def tail(self):
         with self.x.oracles():
@@ -110,7 +119,8 @@ class ReturnR13Tests(unittest.TestCase):
         with contextlib.ExitStack() as stack:
             for module, names in ((S.credential, ("native", "probe", "idle", "process_boundary")),
                                   (S.cold, ("preflight", "initialize")),
-                                  (S.restoration, ("state", "git", "install", "verify_cohort_files"))):
+                                  (S.restoration, ("state", "git", "install", "verify_cohort_files")),
+                                  (S.index_epoch, ("stage", "verify_epoch", "receipt_readback", "adapt_context", "regular"))):
                 for name in names:
                     stack.enter_context(mock.patch.object(
                         module, name, side_effect=AssertionError("No live operation in offline validation")))
@@ -300,15 +310,20 @@ class ReturnR13Tests(unittest.TestCase):
             self.tail()
 
     def test_dynamic_qualification_requires_actual_workflow_path_and_linux_job(self):
-        prefix = "r13-qualification-handoff"
-        metadata = copy.deepcopy(self.f.values[prefix + "-runMetadata"])
-        self.change(prefix + "-runMetadata", lambda value: value.update(workflow="SOL V11 Handoff r13 Qualification"))
-        with self.assertRaisesRegex(self.V.InvalidReturn, "adapter metadata"):
-            self.qualification("handoff")
-        self.f.add(prefix + "-runMetadata", metadata)
-        self.change(prefix + "-jobs", lambda value: value["jobs"][0].update(labels=["macos-latest"]))
-        with self.assertRaisesRegex(self.V.InvalidReturn, "successful Linux job"):
-            self.qualification("handoff")
+        for package in ("handoff", "tail"):
+            with self.subTest(package=package):
+                prefix = "r13-qualification-" + package
+                metadata = copy.deepcopy(self.f.values[prefix + "-runMetadata"])
+                old_workflow = ".github/workflows/sol-v11-" + package + "-r13.yml"
+                self.change(prefix + "-runMetadata", lambda value: value.update(workflow=old_workflow))
+                with self.assertRaisesRegex(self.V.InvalidReturn, "adapter metadata"):
+                    self.qualification(package)
+                self.f.add(prefix + "-runMetadata", metadata)
+                jobs = copy.deepcopy(self.f.values[prefix + "-jobs"])
+                self.change(prefix + "-jobs", lambda value: value["jobs"][0].update(labels=["macos-latest"]))
+                with self.assertRaisesRegex(self.V.InvalidReturn, "successful Linux job"):
+                    self.qualification(package)
+                self.f.add(prefix + "-jobs", jobs)
 
     def test_dynamic_qualification_rejects_count_drift_and_skips(self):
         identity = "r13-qualification-handoff-results"
@@ -532,6 +547,167 @@ class ReturnR13Tests(unittest.TestCase):
                 with self.assertRaisesRegex(self.V.InvalidReturn, "exact native readonly view"):
                     self.native_adapter()
                 self.f.add(identity, original)
+
+    def test_readonly_observer_has_separate_actual_qualification_and_original_admission(self):
+        result = self.x.validate()
+        qualified = result["sourceQualifications"]["r13ActualPackages"]
+        self.assertNotEqual(qualified["observationAdapter"]["sourceManifestSHA256"],
+                            qualified["nativeRecoveryAdapter"]["sourceManifestSHA256"])
+        epoch = result["currentAuthority"]["recoveredPlanReview"]["observationEpoch"]
+        self.assertEqual(epoch["nativeAdmissionSourceManifestSHA256"], self.x.dynamic["nativeRecoveryAdapter"])
+        self.assertFalse(epoch["newNativeAdmissionCreated"])
+        refs = self.f.links["r13"]["sourceQualifications"]
+        refs["observationAdapter"] = refs["nativeRecoveryAdapter"]
+        with self.assertRaisesRegex(self.V.InvalidReturn, "package digest differs"):
+            self.qualification("observationAdapter")
+
+    def test_observer_cannot_replace_its_qualified_entry_or_original_dependencies(self):
+        ref = self.f.links["r13"]["sourceQualifications"]["observationAdapter"]["manifest"]
+        original, old_sha = self.f.values[ref], self.x.dynamic["observationAdapter"]
+        for name in ("native_observer_r13.py", "native_recovery_r13.py", "index_stat_epoch_r13.py",
+                     "native_recovery_contract_r13.py", "native_recovery_remote_r13.py"):
+            with self.subTest(name=name):
+                manifest = json.loads(original)
+                next(row for row in manifest["files"] if row["path"] == name)["sha256"] = "0" * 64
+                self.f.add(ref, raw(manifest))
+                self.x.dynamic["observationAdapter"] = self.f.hash(ref)
+                with self.assertRaisesRegex(self.V.InvalidReturn, "Readonly observer replaced"):
+                    self.policy("observationAdapter")
+        self.f.add(ref, original)
+        self.x.dynamic["observationAdapter"] = old_sha
+
+    def test_failed_observer_remains_a_refusal_without_second_native_input(self):
+        identity = self.f.links["r13"]["observationEpoch"]["historicalObservationFailure"]
+        original = copy.deepcopy(self.f.values[identity])
+        for key in ("nativeInputSubmittedByFailedObservation", "canonicalIndexWrittenOrReset",
+                    "additionalRecoveryPromptSubmitted"):
+            with self.subTest(key=key):
+                value = copy.deepcopy(original); value[key] = True
+                self.f.add(identity, value)
+                self.x.epoch_history["historicalObservationFailure"] = self.f.hash(identity)
+                with self.assertRaisesRegex(self.V.InvalidReturn, "failed observer was relabeled"):
+                    self.index_epoch()
+        self.f.add(identity, original)
+        self.x.epoch_history["historicalObservationFailure"] = self.f.hash(identity)
+
+    def test_strict_epoch_does_not_substitute_the_older_broader_normalization(self):
+        report = self.index_epoch()
+        refs = self.f.links["r13"]["observationEpoch"]
+        diagnostic = self.f.values[refs["comparisonReadback"]]["normalizedContentSHA256"]
+        self.assertNotEqual(report["strictNormalizedContentSHA256"], diagnostic)
+        self.change(refs["strictFacts"], lambda value: value.update(strictNormalizedContentSHA256=diagnostic))
+        self.x.epoch_history["strictFacts"] = self.f.hash(refs["strictFacts"])
+        failed = self.change(refs["historicalObservationFailure"], lambda value:
+            value["strictIndexEpochFacts"].update(
+                sha256=self.f.hash(refs["strictFacts"]), bytes=len(raw(self.f.values[refs["strictFacts"]]))))
+        self.x.epoch_history["historicalObservationFailure"] = self.f.hash(refs["historicalObservationFailure"])
+        with self.assertRaisesRegex(self.V.InvalidReturn, "Historical strict index facts changed"):
+            self.index_epoch()
+        self.assertFalse(failed["canonicalIndexWrittenOrReset"])
+
+    def test_epoch_preserves_original_raw_index_and_restoration_binding(self):
+        refs = self.f.links["r13"]["observationEpoch"]
+        original = self.f.values[refs["originalIndex"]]
+        self.f.add(refs["originalIndex"], original + b"\0")
+        with self.assertRaisesRegex(self.V.InvalidReturn, "original/current index bytes changed"):
+            self.index_epoch()
+        self.f.add(refs["originalIndex"], original)
+        self.change("r13-binding", lambda value: value["currentCase"].update(indexSHA256=self.x.observed_index_sha))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "historical restoration index binding was rewritten"):
+            self.index_epoch()
+
+    def test_pure_index_comparison_rejects_mode_uid_gid_size_and_object_changes(self):
+        helper = self.package.support.index_epoch
+        for offset in (24, 28, 32, 36, 40):
+            with self.subTest(entryOffset=offset):
+                changed = bytearray(self.x.observed_index)
+                changed[12 + offset] ^= 1
+                changed[-20:] = hashlib.sha1(changed[:-20]).digest()
+                with self.assertRaisesRegex(ValueError, "Index changed beyond"):
+                    helper.compare_bytes(self.x.original_index, bytes(changed))
+        self.assertEqual(helper.compare_bytes(self.x.original_index, self.x.observed_index),
+                         self.x.index_comparison)
+
+    def test_epoch_receipt_requires_integer_metadata_same_owner_and_distinct_copy(self):
+        identity = self.f.links["r13"]["observationEpoch"]["receipt"]
+        original = copy.deepcopy(self.f.values[identity])
+        changes = (
+            lambda value: value["originalIndexCopy"].update(nlink=True),
+            lambda value: value["originalIndexCopy"].update(inode=value["observedIndexAtStage"]["inode"]),
+            lambda value: value["observedIndexAtStage"].update(uid=value["originalIndexCopy"]["uid"] + 1),
+            lambda value: value["originalAdmission"].update(uid=value["originalIndexCopy"]["uid"] + 1),
+        )
+        for mutate in changes:
+            with self.subTest():
+                value = copy.deepcopy(original); mutate(value)
+                self.f.add(identity, value)
+                with self.assertRaisesRegex(self.V.InvalidReturn, "metadata is incomplete|separate physical file"):
+                    self.index_epoch()
+        self.f.add(identity, original)
+
+    def test_epoch_requires_the_exact_original_admitted_marker(self):
+        self.change("recovery-observation", lambda value:
+                    value["r13Recovery"]["attempt"].update(beforeSequence=7575))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "changed the original admitted marker"):
+            self.index_epoch()
+
+    def test_observer_bootstrap_and_preparation_cannot_be_replaced_together(self):
+        refs = self.f.links["r13"]["observationEpoch"]
+        self.f.add(refs["observerBootstrap"], b"SYNTHETIC SUBSTITUTED EXECUTION ADAPTER\n")
+        self.change(refs["preparation"], lambda value:
+                    value.update(observerBootstrapSHA256=self.f.hash(refs["observerBootstrap"])))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "bootstrap differs from the exact separately qualified source"):
+            self.index_epoch()
+
+    def test_later_observation_requires_live_pre_task_epoch_verification(self):
+        original = copy.deepcopy(self.f.values["recovery-observation"])
+        for mutate in (
+            lambda value: value["r13IndexEpoch"].pop("verification"),
+            lambda value: value["r13IndexEpoch"]["verification"]["currentCase"].update(indexSHA256=self.x.original_index_sha),
+            lambda value: value["r13IndexEpoch"]["verification"].update(canonicalIndexWritten=True),
+        ):
+            with self.subTest():
+                value = copy.deepcopy(original); mutate(value)
+                self.f.add("recovery-observation", value)
+                with self.assertRaisesRegex(self.V.InvalidReturn, "actual pre-Task strict index verification"):
+                    self.index_epoch()
+        self.f.add("recovery-observation", original)
+
+    def test_observer_preparation_cannot_claim_stage_as_observe_or_new_admission(self):
+        refs = self.f.links["r13"]["observationEpoch"]
+        original = copy.deepcopy(self.f.values[refs["preparation"]])
+        for mutate in (
+            lambda value: value.update(phase="stage"),
+            lambda value: value.update(nativeInputSubmitted=True),
+            lambda value: value.update(nativeAdmissionSourceManifestSHA256=self.x.dynamic["observationAdapter"]),
+            lambda value: value.update(nativeOperationSHA256="0" * 64),
+        ):
+            with self.subTest():
+                value = copy.deepcopy(original); mutate(value)
+                self.f.add(refs["preparation"], value)
+                with self.assertRaisesRegex(self.V.InvalidReturn, "Readonly observer preparation differs"):
+                    self.index_epoch()
+        self.f.add(refs["preparation"], original)
+
+    def test_post_task_handoff_retains_epoch_without_claiming_unchanged_current_index(self):
+        for identity in ("owner", "dispatch", "held-r13"):
+            with self.subTest(identity=identity):
+                original = copy.deepcopy(self.f.values[identity])
+                self.change(identity, lambda value: value["r13Provenance"]["observationAdapter"].update(testCount=66))
+                with self.assertRaisesRegex(self.V.InvalidReturn, "Handoff lost the separately qualified readonly observation"):
+                    self.index_epoch()
+                self.f.add(identity, original)
+        for identity in ("dispatch", "held-r13"):
+            with self.subTest(identity=identity):
+                original = copy.deepcopy(self.f.values[identity])
+                self.change(identity, lambda value: value["r13IndexEpoch"].update(
+                    verification=copy.deepcopy(self.f.values["recovery-observation"]["r13IndexEpoch"]["verification"])))
+                with self.assertRaisesRegex(self.V.InvalidReturn, "Post-Task Handoff must retain the epoch receipt"):
+                    self.index_epoch()
+                self.f.add(identity, original)
+        self.change("owner", lambda value: value.update(r13IndexEpoch=copy.deepcopy(self.f.values["dispatch"]["r13IndexEpoch"])))
+        with self.assertRaisesRegex(self.V.InvalidReturn, "Data-only owner preparation claims"):
+            self.index_epoch()
 
     def test_no_extra_final_key_or_missing_stage_is_accepted(self):
         for mutate in (lambda value: value.update(preparation={}), lambda value: value["native_stages"].pop()):
