@@ -26,6 +26,8 @@ export const SKILLS_COPY = {
   "orchestra.skills.notListed":
     "Saved to {{location}}. The server lists it after it reloads this project's configuration.",
   "orchestra.skills.reload": "Reload list",
+  "orchestra.skills.reloading": "Reloading…",
+  "orchestra.skills.refreshError": "Could not refresh skills. The previous catalog is still shown.",
   "orchestra.skills.dialog.add": "Add skill",
   "orchestra.skills.dialog.addDetail": "Saved as .orchestra/skills/<name>/SKILL.md in this project's repository.",
   "orchestra.skills.dialog.edit": "Edit {{name}}",
@@ -75,7 +77,8 @@ export const SKILLS_COPY_BR: Record<keyof typeof SKILLS_COPY, string> = {
   "orchestra.skills.reader.preview": "Prévia",
   "orchestra.skills.reader.source": "Código-fonte",
   "orchestra.skills.reader.loading": "Preparando o modo de leitura…",
-  "orchestra.skills.reader.sourceOnly": "Este conteúdo é exibido como código-fonte para impedir o carregamento de HTML e imagens.",
+  "orchestra.skills.reader.sourceOnly":
+    "Este conteúdo é exibido como código-fonte para impedir o carregamento de HTML e imagens.",
   "orchestra.skills.eyebrow": "{{profile}} · Configuração",
   "orchestra.skills.add": "Adicionar skill",
   "orchestra.skills.disabled": "Desativada",
@@ -90,6 +93,8 @@ export const SKILLS_COPY_BR: Record<keyof typeof SKILLS_COPY, string> = {
   "orchestra.skills.notListed":
     "Salvo em {{location}}. O servidor a lista depois que recarregar a configuração deste projeto.",
   "orchestra.skills.reload": "Recarregar lista",
+  "orchestra.skills.reloading": "Recarregando…",
+  "orchestra.skills.refreshError": "Não foi possível atualizar as skills. O catálogo anterior continua sendo exibido.",
   "orchestra.skills.dialog.add": "Adicionar skill",
   "orchestra.skills.dialog.addDetail": "Salva como .orchestra/skills/<name>/SKILL.md no repositório deste projeto.",
   "orchestra.skills.dialog.edit": "Editar {{name}}",

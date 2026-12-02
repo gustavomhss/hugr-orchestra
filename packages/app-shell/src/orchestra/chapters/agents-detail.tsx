@@ -149,7 +149,7 @@ export function AgentScreen(props: {
     return state.error
   }
   const submit = () => {
-    if (state.saving || readOnly() || state.phase !== "edit") return
+    if (state.saving || readOnly() || state.phase !== "edit" || !dirty()) return
     const problem = draftError(draft, props.agents.map(agentKey), false)
     if (problem) return setState("error", language.t(`orchestra.agents.error.${problem}`))
     setState({ saving: true, error: "", saved: false })
@@ -304,7 +304,9 @@ export function AgentScreen(props: {
               fileLoading={state.phase === "loading"}
               onConfigure={() => {
                 setState("tab", "configuration")
-                queueMicrotask(() => view.element?.querySelector<HTMLButtonElement>("#agent-tab-configuration")?.focus())
+                queueMicrotask(() =>
+                  view.element?.querySelector<HTMLButtonElement>("#agent-tab-configuration")?.focus(),
+                )
               }}
               onCapability={selectCapability}
             />
@@ -423,7 +425,21 @@ export function AgentScreen(props: {
                 )}
               </For>
             </div>
-            <div id="agent-capability-panel" role="tabpanel" aria-labelledby={`agent-capability-${state.capability}`}>
+            <div
+              id="agent-capability-panel"
+              role="tabpanel"
+              aria-labelledby={`agent-capability-${state.capability}`}
+              onKeyDown={(event) => {
+                if (
+                  event.key !== "Enter" ||
+                  !(event.target instanceof HTMLInputElement) ||
+                  event.target.type !== "search"
+                )
+                  return
+                // Capability searches share the configuration form; Enter must not save its pending draft.
+                event.preventDefault()
+              }}
+            >
               <Show when={state.visited.tools}>
                 <div hidden={state.capability !== "tools"} inert={state.capability !== "tools"}>
                   <AgentToolsPanel

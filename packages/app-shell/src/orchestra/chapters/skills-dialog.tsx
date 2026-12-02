@@ -168,7 +168,13 @@ export function SkillDialog(props: {
                 >
                   <label class="mx-field">
                     <span>{language.t("orchestra.skills.dialog.name")}</span>
-                    <input name="name" type="text" value={skill?.name ?? ""} required readOnly={!editable || state.busy} />
+                    <input
+                      name="name"
+                      type="text"
+                      value={skill?.name ?? ""}
+                      required
+                      readOnly={!editable || state.busy}
+                    />
                   </label>
                   <label class="mx-field">
                     <span>{language.t("orchestra.skills.dialog.description")}</span>
@@ -191,7 +197,12 @@ export function SkillDialog(props: {
                   </label>
                   <Show when={props.state.type === "edit" && editable && skill}>
                     {(target) => (
-                      <button type="button" class="mx-btn" disabled={state.busy} onClick={() => props.onAskRemove(target())}>
+                      <button
+                        type="button"
+                        class="mx-btn"
+                        disabled={state.busy}
+                        onClick={() => props.onAskRemove(target())}
+                      >
                         {language.t("orchestra.skills.dialog.remove")}
                       </button>
                     )}
@@ -205,7 +216,9 @@ export function SkillDialog(props: {
                 <Show when={editable || props.state.type === "remove"}>
                   <button class="mx-btn primary" type="submit" disabled={state.busy}>
                     {language.t(
-                      props.state.type === "remove" ? "orchestra.skills.remove.confirm" : "orchestra.skills.dialog.save",
+                      props.state.type === "remove"
+                        ? "orchestra.skills.remove.confirm"
+                        : "orchestra.skills.dialog.save",
                     )}
                   </button>
                 </Show>
@@ -242,7 +255,11 @@ export function SkillDialog(props: {
             </Show>
             <Show
               when={state.ready}
-              fallback={<p class="mx-note" role="status">{language.t("orchestra.skills.reader.loading")}</p>}
+              fallback={
+                <p class="mx-note" role="status">
+                  {language.t("orchestra.skills.reader.loading")}
+                </p>
+              }
             >
               <Show when={state.sourceOnly}>
                 <p class="mx-note skills-reader-notice">{language.t("orchestra.skills.reader.sourceOnly")}</p>
@@ -287,6 +304,13 @@ async function inspectSkillSource(content: string) {
   const result = { sourceOnly: false }
   walkTokens(Lexer.lex(content), (token) => {
     if (token.type === "html" || token.type === "image") result.sourceOnly = true
+    // The shared link renderer interpolates these fields into HTML. Marked keeps them literal, so a
+    // quoted title, destination or escaped label can introduce markup without an html/image token.
+    if (
+      token.type === "link" &&
+      (/[<>"]/.test(token.href) || /[<>"]/.test(token.title ?? "") || /[<>]/.test(token.text))
+    )
+      result.sourceOnly = true
   })
   return result.sourceOnly
 }

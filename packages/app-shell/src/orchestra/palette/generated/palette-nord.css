@@ -2399,6 +2399,146 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] [da
     border-block-end: 1px solid var(--mx-line);
   }
 }
+/* orchestra/chapters/agents-tools.css */
+[data-orchestra-palette="nord"] .agent-resource-refresh-error strong {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .agent-resource-count {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-resource-filters button {
+  border: var(--agent-resource-rule) solid transparent;
+  background: transparent;
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-resource-filters button:hover {
+  background: var(--agent-soft);
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .agent-resource-filters button[aria-pressed="true"] {
+  border-color: var(--mx-line);
+  background: var(--agent-soft);
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .agent-resource-browser .agent-resource-grid > li {
+  border: 0;
+}
+[data-orchestra-palette="nord"] .agent-resource-card {
+  border: var(--agent-resource-rule) solid var(--mx-line);
+  background: var(--agent-surface);
+  box-shadow: var(--mx-highlight), var(--mx-card-shadow);
+}
+[data-orchestra-palette="nord"] .agent-resource-card:is(:hover, :focus-within) {
+  border-color: var(--mx-rim);
+  box-shadow: var(--mx-highlight), var(--mx-pop-shadow);
+}
+[data-orchestra-palette="nord"] .agent-resource-mark {
+  background: var(--agent-soft);
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-resource-browser .agent-resource-name,
+[data-orchestra-palette="nord"] .agent-resource-browser .agent-resource-name code {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .agent-resource-preview {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-resource-disclosure {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-resource-label {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-resource-description {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .agent-engine-role {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-engine-input {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .agent-engine-facts dt {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-engine-facts dd {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .agent-engine-upstream a {
+  color: var(--mx-blue);
+  text-decoration: none;
+}
+[data-orchestra-palette="nord"] .agent-engine-upstream a:hover {
+  text-decoration: underline;
+}
+[data-orchestra-palette="nord"] .agent-resource-browser :is(summary, button, a):focus-visible {
+  outline: var(--agent-resource-focus) solid var(--mx-blue);
+}
+/* orchestra/chapters/agents-skill-tree.css */
+[data-orchestra-palette="nord"] .agent-skill-results {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-skill-group-head h3 {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .agent-skill-count {
+  background: var(--mx-soft);
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-skill-entry[data-top-level] > .agent-skill-node {
+  border: var(--agent-skill-rule-width) solid var(--mx-line);
+  background: var(--mx-raised);
+  box-shadow: var(--mx-highlight), var(--mx-card-shadow);
+}
+[data-orchestra-palette="nord"] .agent-skill-entry[data-top-level] > .agent-skill-node:focus-within {
+  border-color: var(--mx-rim);
+}
+[data-orchestra-palette="nord"] .agent-skill-summary {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .agent-skill-summary:hover {
+  background: var(--mx-soft);
+}
+[data-orchestra-palette="nord"] .agent-skill-summary:focus-visible {
+  outline: var(--agent-skill-focus-width) solid var(--orchestra-accent);
+}
+[data-orchestra-palette="nord"] .agent-skill-symbol {
+  background: var(--mx-soft);
+  color: var(--mx-blue);
+}
+[data-orchestra-palette="nord"] .agent-skill-label strong {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .agent-skill-preview {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-skill-chevron {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-skill-entry[data-search-match] > .agent-skill-node > .agent-skill-summary {
+  background: var(--mx-soft);
+}
+[data-orchestra-palette="nord"] .agent-skill-entry[data-search-match] > .agent-skill-node > .agent-skill-summary .agent-skill-label strong {
+  color: var(--mx-blue);
+}
+[data-orchestra-palette="nord"] .agent-skill-description,
+[data-orchestra-palette="nord"] .agent-skill-condition {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-skill-condition {
+  border-inline-start: var(--agent-skill-focus-width) solid var(--mx-line);
+  background: var(--mx-soft);
+}
+[data-orchestra-palette="nord"] .agent-skill-location {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .agent-skill-children {
+  border-inline-start: var(--agent-skill-rule-width) solid var(--mx-line);
+}
+[data-orchestra-palette="nord"] .agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-summary .agent-skill-symbol {
+  background: transparent;
+  color: var(--mx-dim);
+}
 /* orchestra/chapters/agents-dialog.css */
 [data-orchestra-palette="nord"] .agents-dialog::backdrop {
   background: var(--orchestra-scrim);
@@ -2597,9 +2737,37 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] [da
   background: var(--mx-backdrop);
 }
 /* orchestra/chapters/skills.css */
+[data-orchestra-palette="nord"] .skills-source-filter {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .skills-source-filter:hover {
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .skills-source-filter[aria-pressed="true"] {
+  border-color: var(--mx-line);
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .skills-source-filter:focus-visible {
+  outline: 2px solid var(--orchestra-accent);
+}
+[data-orchestra-palette="nord"] .skills-source-count,
+[data-orchestra-palette="nord"] .skills-results,
+[data-orchestra-palette="nord"] .skills-opening {
+  color: var(--mx-dim);
+}
 [data-orchestra-palette="nord"] .orchestra-skills-ic {
   fill: none;
   stroke: currentColor;
+}
+[data-orchestra-palette="nord"] .skills-read-error {
+  border-block-start: 1px solid var(--mx-line);
+}
+[data-orchestra-palette="nord"] .skills-read-error p {
+  color: var(--mx-bad);
 }
 [data-orchestra-palette="nord"] .orchestra-skills-dialog::backdrop {
   background: var(--mx-backdrop);
@@ -2607,6 +2775,32 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] [da
 [data-orchestra-palette="nord"] .orchestra-skills-dialog .mx-field input:read-only,
 [data-orchestra-palette="nord"] .orchestra-skills-dialog .mx-field textarea:read-only {
   color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .skills-reader-toolbar {
+  border-block-end: 1px solid var(--mx-line);
+}
+[data-orchestra-palette="nord"] .skills-reader-label {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .skills-reader-summary {
+  color: var(--mx-dim);
+}
+[data-orchestra-palette="nord"] .skills-reader-content {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .orchestra-skills-dialog .skills-reader-content [data-component="markdown"] {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .orchestra-skills-dialog .skills-reader-content [data-component="markdown"] :is(h1, h2) {
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .skills-reader-source {
+  border: 1px solid var(--mx-line);
+  background: var(--mx-soft);
+  color: var(--mx-strong);
+}
+[data-orchestra-palette="nord"] .skills-reader-source:focus-visible {
+  outline: 2px solid var(--orchestra-accent);
 }
 /* orchestra/chapters/workspaces.css */
 [data-orchestra-palette="nord"] .ws-icon {
