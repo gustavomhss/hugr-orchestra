@@ -22,6 +22,7 @@ tool availability, files, provider sampling settings, or experiment blinding. Re
 
 Freeze concrete assertions before scoring: exact text, required/forbidden strings, or JSON values at an own-property
 path. Assertions apply to the complete final response text, with no automatic code-fence stripping. Name each assertion.
+Overflowed numbers and integers outside JavaScript's exact range cannot be compared as exact JSON values.
 For subjective quality, use the existing independent review path with anonymized outputs and report that judgment
 separately; these deterministic response checks are not that judgment. Program tests and external artifacts need their
 own execution evidence.
@@ -35,6 +36,7 @@ holdout genuinely unseen is the experiment owner's responsibility, not an attest
 Run fresh child Sessions under this Maestro parent with one identical user prompt per pair. Keep both Sessions in the
 same project and Location as the parent. Do not reuse a Session, attach files/agents, inject synthetic instructions,
 compact its history, or delegate further child Sessions: this evaluator qualifies bounded, single-prompt responses.
+Reverted or imported histories, host-rendered reminders and truncated final responses are unqualified as well.
 If a task needs broader execution, use its own governed evidence/review route and state this evaluator's limit.
 
 Let the model decide whether to call the native `skill` tool for trigger tests. Preloading the target as the Session

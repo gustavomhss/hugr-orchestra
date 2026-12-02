@@ -220,10 +220,10 @@ test("Microsoft Learn fills a reviewable draft and saves through the project MCP
   await openChapter(page)
   await page.getByRole("button", { name: "Add MCP server" }).click()
   const dialog = page.getByRole("dialog", { name: "Add MCP server" })
-  await expect(dialog.getByLabel("Name")).toBeEditable()
+  await expect(dialog.getByLabel("Name", { exact: true })).toBeEditable()
   await expect(dialog.getByRole("button", { name: "Microsoft Learn", exact: true })).toBeEnabled()
   await dialog.getByRole("button", { name: "Microsoft Learn", exact: true }).click()
-  await expect(dialog.getByLabel("Name")).toHaveValue("microsoft-learn")
+  await expect(dialog.getByLabel("Name", { exact: true })).toHaveValue("microsoft-learn")
   await expect(dialog.getByLabel("Command or server URL")).toHaveValue("https://learn.microsoft.com/api/mcp")
   expect(state.requests.filter((r) => r.method === "PUT")).toEqual([])
   await dialog.getByRole("button", { name: "Cancel", exact: true }).click()
@@ -243,7 +243,7 @@ test("Microsoft Learn fills a reviewable draft and saves through the project MCP
   expect(writes[0].body).toEqual({ config: { type: "remote", url: "https://learn.microsoft.com/api/mcp" } })
 
   await page.getByRole("button", { name: "Add MCP server" }).click()
-  await expect(dialog.getByLabel("Name")).toBeEditable()
+  await expect(dialog.getByLabel("Name", { exact: true })).toBeEditable()
   await expect(dialog.getByRole("button", { name: "Microsoft Learn", exact: true })).toHaveCount(0)
 })
 

@@ -21,6 +21,8 @@ agent engine or judge arbitrary program behavior.
 The first version qualifies one-prompt, response-focused child Sessions in the calling parent's project and Location.
 It refuses active runs, queued inputs, nested execution, oversized evidence and foreign Sessions. Attachments,
 synthetic context, compacted histories, mixed models and unavailable skill receipts make the comparison incomplete.
+Reverted/imported histories, host reminders and truncated final answers are also unqualified; deleting a delegated
+child does not erase a retained delegation receipt.
 Program tests, file outputs, broad workflows and subjective judging need the existing governed execution/review paths.
 
 ## Assertions and trigger behavior
@@ -28,6 +30,7 @@ Program tests, file outputs, broad workflows and subjective judging need the exi
 The suite supports exact equality, required text, forbidden text, and JSON equality at an own-property path. Each
 assertion has an ID. JSON checks parse the complete final response and compare values without depending on object-key
 order. Avoid trivial checks that reward formatting while missing the task's purpose.
+Nonfinite numbers and integers outside JavaScript's exact range are rejected for JSON comparisons.
 
 A positive case should load the skill; a negative case should not. The result counts true positives, false negatives,
 false positives and true negatives separately from response quality. A failed skill call is an attempted load, not a
