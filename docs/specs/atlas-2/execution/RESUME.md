@@ -1,6 +1,48 @@
 # Atlas 2.0 — retomada da sessão pudim2
 
-## Checkpoint atual — R23 publicado; R24 promove o artefato oficial
+## Checkpoint atual — fonte R24 e qualificação por evidência
+
+**Estado documental: consolidado nesta publicação, com a fonte de produto R24 preservada.**
+
+A fonte de produto é `21dbef930d32b47d55321a6aa214c7702801953d`, árvore `656fc80c860b9cae4d92875688885c2327ef6a60`.
+Esta consolidação documental conserva essa fonte e o snapshot medido; não altera
+código, testes, corpus, protocolo, budgets ou deadlines.
+A campanha permanece **IN_PROGRESS / NOT_GRANTED**.
+[Qualificação consolidada](evidence/r24-final-qualification.json) e
+[composição por fonte](evidence/r24-source-reuse-audit.json).
+
+| Prova | Resultado e alcance |
+|---|---|
+| Nativo R23, árvore idêntica em R24 | 4.594 PASS / 0 FAIL, 17 SKIP, 3 TODO; tipos nativos e 13 guards PASS. |
+| Produtor R23 e promoção R24 | 374 fontes, 2 locks e 24 saídas verificadas; geração dupla idêntica. Só surface.js difere; 14 declarações públicas intactas. |
+| Boundary instalado R24 | 6 PASS / 0 FAIL, 203 assertions; reprodução dos 24 gerados e cinco leituras contratuais, com cleanup PASS. |
+| Tipos e helper R22, inputs idênticos | 3 tipos completos PASS; helper sintético 1 PASS e duas capturas revisadas. Alcances originais preservados. |
+| Benchmark normal R24 | FINAL_INCOMPLETE; qualificação NOT_CERTIFIED. |
+
+R24 terminou FINAL_INCOMPLETE / NOT_CERTIFIED: 1 teste com falha e 2 não executados; 68 observações de 306 previstas, 0 falhas entre as amostras medidas e 238 não tentadas. O primeiro aquecimento de seleção de atlas-api.ts falhou na visibilidade do inspector (0,3390847; mínimo 0,5). Na repetição 0, 34 aberturas tiveram p95 do recibo de bitmap 6.873,2 ms e 34 trocas de escopo 741,3 ms; não houve seleção medida. Os 68 relógios/PNGs foram verificados, os mapas observados são úteis e o cleanup nativo passou para repeat 0. Esses limites superiores parciais não certificam a campanha nem provam violação do paint real.
+
+O [benchmark normal](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46793990336)
+usa o snapshot `e48e713dc14d37a2117e22294d578e6f0358db68`. O protocolo mantém
+3 repeats × 34 amostras × 3 operações = 306 observações, workers 1 e retries 0.
+O tempo até o recibo do bitmap é um limite superior conservador que inclui
+automação, assertions e captura; um valor acima da meta não demonstra sozinho
+que o paint real excedeu essa meta. [Revisão da execução](evidence/r24-performance-review.json).
+
+As correções passaram a construir o grafo de perguntas somente quando blast
+é consultado e a comparar a identidade privada do cache com SHA-256 nativo.
+O digest público do kernel, a captura dos bytes atuais e os limites de retenção
+permanecem iguais. As falhas anteriores e seus limites causais continuam no histórico.
+
+C05 continua **NOT_VERIFIABLE** e o gate humano continua **0/5**. Os stores
+Genesis e legado já foram localizados; isso não certifica uma projeção atual
+compatível nem autoriza fabricar um objeto sem fatos. O kit humano existente
+mantém duas tarefas, pelo menos 4/5 sucessos em cada uma e até 240 segundos sem ajuda.
+O [preflight](evidence/r24-integration-preflight.json) confirma `dev` integrado e
+as PRs abertas; **nenhum merge/deploy foi autorizado ou realizado**.
+
+Os checkpoints abaixo são históricos e conservam as fontes e os estados observados.
+
+## Checkpoint anterior — R23 publicado; R24 promove o artefato oficial
 
 A fonte nativa R23 é `4ec611bc265ddf7318682a467f450a4eef7c05c7`, árvore
 `6cf174c584d3ace209f1c7ac667c9345de2d90be`. A revisão independente confirmou

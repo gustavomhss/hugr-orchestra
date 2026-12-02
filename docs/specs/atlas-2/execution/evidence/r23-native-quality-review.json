@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r23-native-quality-independent-review",
+  "reviewer": "/root/atlas_r18_review",
+  "observedAt": "2026-12-02T02:17:19.244610+00:00",
+  "status": "PASS",
+  "qualification": "PASS_NATIVE_QUALITY_ONLY",
+  "qualified": true,
+  "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+  "sourceTree": "6cf174c584d3ace209f1c7ac667c9345de2d90be",
+  "sourceParents": [
+    "3c831c77f1c52e7d12a291abb4804c78a9a6e444"
+  ],
+  "snapshot": "b503fc118b107697e5f391986fac1782d8cdb1ee",
+  "snapshotTree": "eb1f398b949fd7402c8ff5ad0c9de1cfe47a948f",
+  "snapshotDirectParentVerified": true,
+  "snapshotChangedPaths": [
+    ".ci-run.json"
+  ],
+  "request": {
+    "package": "core",
+    "directory": "packages/core",
+    "packageSelector": "packages/core",
+    "runner": "bun",
+    "env": {},
+    "args": [
+      "./test/atlas-quality.test.ts",
+      "--timeout",
+      "900000"
+    ]
+  },
+  "requestExactUnfilteredAndSameAsR21": true,
+  "runId": 46787827795,
+  "jobId": 143142263893,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46787827795",
+  "runAttempt": 1,
+  "runConclusion": "success",
+  "jobConclusion": "success",
+  "testStepConclusion": "success",
+  "workflowCleanup": {
+    "jobId": 143145658668,
+    "conclusion": "success",
+    "purpose": "Delete snapshot branch; not normal benchmark cleanup evidence"
+  },
+  "sourceBinding": {
+    "path": "/workspace/scratch/2d1e0de37a31/r23-native-quality-binding.json",
+    "bytes": 420160,
+    "sha256": "1f2d23400d6273b8f2f1c0999ef0f708f3550bd5b86dec2a5f3bfe58b7780dd0"
+  },
+  "sourceFiles": {
+    "path": "/workspace/scratch/2d1e0de37a31/r23-native-quality-source.json",
+    "bytes": 2727,
+    "sha256": "9acd9cdccdafd07a995e5d86ec9eb4071f72d8068b0b039e9b5ab1d435990b4a"
+  },
+  "terminalApi": {
+    "path": "/workspace/scratch/2d1e0de37a31/r23-native-quality-api-terminal.json",
+    "bytes": 20289,
+    "sha256": "87557c0c91d203cc425d3d97404abba2bf59cbb198b196d3824e5d8d4ee8a771"
+  },
+  "log": {
+    "path": "/workspace/scratch/2d1e0de37a31/r23-native-quality-job.log",
+    "bytes": 423368,
+    "sha256": "6c1ea4bc7bf2ccbfa903ef5fbf0575e10ccd56df3a3dcb1017ebd6a557c4b02e",
+    "characters": 412087,
+    "apiUtf16CodeUnits": 412087,
+    "storedUtf16CodeUnits": 412087,
+    "capturedCompletelyAsReturned": true,
+    "lines": 3067
+  },
+  "nativeTypecheck": {
+    "status": "PASS",
+    "command": "npm run typecheck",
+    "underlyingCommand": "tsc -b",
+    "directory": "modules/atlas",
+    "start": {
+      "line": 797,
+      "text": "2026-12-02T01:32:31.0225470Z atlas quality stage: typecheck",
+      "body": "atlas quality stage: typecheck"
+    },
+    "nextStage": {
+      "line": 802,
+      "text": "2026-12-02T01:32:42.2767939Z atlas quality stage: baseline",
+      "body": "atlas quality stage: baseline"
+    },
+    "basis": "Required typecheck stage completed before baseline. Unchanged wrapper asserts exit zero and nontruncated command output; terminal named wrapper passed."
+  },
+  "guards": {
+    "passed": 13,
+    "failed": 0,
+    "items": [
+      {
+        "name": "godfile-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 863,
+          "text": "2026-12-02T01:32:42.5480038Z godfile-guard: OK — 1047 source file(s) (968 packages + 79 harness), tracked AND untracked, all within the 600-LOC hard ceiling or an authorized bounded waiver (target 400).",
+          "body": "godfile-guard: OK — 1047 source file(s) (968 packages + 79 harness), tracked AND untracked, all within the 600-LOC hard ceiling or an authorized bounded waiver (target 400)."
+        }
+      },
+      {
+        "name": "layer-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 869,
+          "text": "2026-12-02T01:32:43.6543069Z layer-guard: OK — 15 packages ranked + acyclic, 0 layer inversions (manifest ∪ source imports); surface constants 16/30 (6 governance + 10 read) ≡ bound legs.",
+          "body": "layer-guard: OK — 15 packages ranked + acyclic, 0 layer inversions (manifest ∪ source imports); surface constants 16/30 (6 governance + 10 read) ≡ bound legs."
+        }
+      },
+      {
+        "name": "reference-model-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 875,
+          "text": "2026-12-02T01:32:44.4027203Z reference-model-guard: OK — 38 declared reference model(s) carrying 115 value export(s) with no production caller; 4 of them type-reachable (declarations live, code inert). Ledger ≡ tree, in both directions.",
+          "body": "reference-model-guard: OK — 38 declared reference model(s) carrying 115 value export(s) with no production caller; 4 of them type-reachable (declarations live, code inert). Ledger ≡ tree, in both directions."
+        }
+      },
+      {
+        "name": "spec-conformance-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 884,
+          "text": "2026-12-02T01:32:45.0513734Z spec-conformance-guard: OK — surface pinned (6 tools / 3 governed doors / 10 read-surface doors, disjoint), 1375 files drift-free, whole-file digest pins fresh (tls, mem, authoring).",
+          "body": "spec-conformance-guard: OK — surface pinned (6 tools / 3 governed doors / 10 read-surface doors, disjoint), 1375 files drift-free, whole-file digest pins fresh (tls, mem, authoring)."
+        }
+      },
+      {
+        "name": "id-integrity",
+        "status": "PASS",
+        "evidence": {
+          "line": 890,
+          "text": "2026-12-02T01:32:45.4716166Z id-integrity: OK — 409 corpus files; 2246 ids uniquely defined, 0 duplicates (706 REQ, 1075 SCN, 186 INV, 142 PROP, 137 WP); 3147 strict links resolve (0 ratcheted); 1180 bare-path citations resolved but NOT existence-asserted; 2153 id citations + 142 <a id> anchors resolve (0 dangling); 0/706 REQ and 0/731 non-held-out SCN consumed by a WP.",
+          "body": "id-integrity: OK — 409 corpus files; 2246 ids uniquely defined, 0 duplicates (706 REQ, 1075 SCN, 186 INV, 142 PROP, 137 WP); 3147 strict links resolve (0 ratcheted); 1180 bare-path citations resolved but NOT existence-asserted; 2153 id citations + 142 <a id> anchors resolve (0 dangling); 0/706 REQ and 0/731 non-held-out SCN consumed by a WP."
+        }
+      },
+      {
+        "name": "command-doc-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2351,
+          "text": "2026-12-02T01:32:45.8916482Z command-doc-guard: OK — 45 shipped command(s) (init, query, emit, reconcile, doctor, mine, node, link, promote, hold, release, propose, proposals, decide, interview, answer, own, relations, negations, transitions, transition, test-vacuities, test-vacuity, verify-fact, verify-store, derive-relations, anchors, slots, draft, check, memory-emit, memory-recall, memory-header, memory-awareness, memory-orientation, budget, territories, export, import, territory, own-export, repair, migrate-layout, respawn, decay), 45 reference page(s) under docs/reference/commands, 45 row(s) in the README.md command table, and a transport-parity region agreeing on 6 governance + 10 read + 2 parallel-path advertised tool(s), plus 27 CLI-only command(s). Correspondence holds in all three directions. Existence only — whether a page is worth reading is a human job and is not claimed here.",
+          "body": "command-doc-guard: OK — 45 shipped command(s) (init, query, emit, reconcile, doctor, mine, node, link, promote, hold, release, propose, proposals, decide, interview, answer, own, relations, negations, transitions, transition, test-vacuities, test-vacuity, verify-fact, verify-store, derive-relations, anchors, slots, draft, check, memory-emit, memory-recall, memory-header, memory-awareness, memory-orientation, budget, territories, export, import, territory, own-export, repair, migrate-layout, respawn, decay), 45 reference page(s) under docs/reference/commands, 45 row(s) in the README.md command table, and a transport-parity region agreeing on 6 governance + 10 read + 2 parallel-path advertised tool(s), plus 27 CLI-only command(s). Correspondence holds in all three directions. Existence only — whether a page is worth reading is a human job and is not claimed here."
+        }
+      },
+      {
+        "name": "wiring-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2357,
+          "text": "2026-12-02T01:32:46.5901797Z wiring-guard: OK — 14 package(s); 4 with no runtime importer (cli, contracts, e2e-blackbox, mcp-server), each declared in the README.md ledger. Membership only — WHY a package is unreached is a human job and is not claimed here.",
+          "body": "wiring-guard: OK — 14 package(s); 4 with no runtime importer (cli, contracts, e2e-blackbox, mcp-server), each declared in the README.md ledger. Membership only — WHY a package is unreached is a human job and is not claimed here."
+        }
+      },
+      {
+        "name": "adr-citation-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2363,
+          "text": "2026-12-02T01:32:46.8520895Z adr-citation-guard: OK — 1547 `ADR-<NNNN>` citation(s) across 1391 file(s) (426 docs/**/*.md + 965 packages/**/*.ts), naming 22 distinct ADR(s); all resolve into an index of 22 under docs/adr.",
+          "body": "adr-citation-guard: OK — 1547 `ADR-<NNNN>` citation(s) across 1391 file(s) (426 docs/**/*.md + 965 packages/**/*.ts), naming 22 distinct ADR(s); all resolve into an index of 22 under docs/adr."
+        }
+      },
+      {
+        "name": "req-clause-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2626,
+          "text": "2026-12-02T01:32:47.1128712Z req-clause-guard: OK — every evaluable REQ's normative-clause still occurs in the invariant it cites.",
+          "body": "req-clause-guard: OK — every evaluable REQ's normative-clause still occurs in the invariant it cites."
+        }
+      },
+      {
+        "name": "ears-coamend-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2632,
+          "text": "2026-12-02T01:32:47.3440489Z ears-coamend-guard: OK — 706 REQ blocks; every normative-clause changed since 6cef14ca co-amended its EARS phrase.",
+          "body": "ears-coamend-guard: OK — 706 REQ blocks; every normative-clause changed since 6cef14ca co-amended its EARS phrase."
+        }
+      },
+      {
+        "name": "doc-transcript-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2822,
+          "text": "2026-12-02T01:32:56.0379413Z doc-transcript-guard: OK — every re-runnable transcript matches the built binary line for line.",
+          "body": "doc-transcript-guard: OK — every re-runnable transcript matches the built binary line for line."
+        }
+      },
+      {
+        "name": "service-gate-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2828,
+          "text": "2026-12-02T01:32:56.2079210Z service-gate-guard: OK — 370 source files scanned, no network transport. The only transport is StdioServerTransport (stdio: no network surface, no session, no remote principal).",
+          "body": "service-gate-guard: OK — 370 source files scanned, no network transport. The only transport is StdioServerTransport (stdio: no network surface, no session, no remote principal)."
+        }
+      },
+      {
+        "name": "own-snapshot-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2834,
+          "text": "2026-12-02T01:32:56.4428018Z own-snapshot-guard: OK — 1 Genesis unit(s), 2 static Own file(s), source blobs fresh. Snapshot facts/units/blobs exactly recompose committed skills.",
+          "body": "own-snapshot-guard: OK — 1 Genesis unit(s), 2 static Own file(s), source blobs fresh. Snapshot facts/units/blobs exactly recompose committed skills."
+        }
+      }
+    ]
+  },
+  "counts": {
+    "nativeFiles": {
+      "passed": 596,
+      "skipped": 2,
+      "failed": 0,
+      "total": 598
+    },
+    "nativeTests": {
+      "passed": 4594,
+      "skipped": 17,
+      "todo": 3,
+      "failed": 0,
+      "total": 4614
+    },
+    "outerBun": {
+      "passed": 1,
+      "failed": 0,
+      "assertions": 80,
+      "tests": 1,
+      "files": 1
+    }
+  },
+  "suiteEvidence": {
+    "files": {
+      "line": 3033,
+      "text": "2026-12-02T01:38:18.0840870Z  Test Files  596 passed | 2 skipped (598)",
+      "body": "Test Files  596 passed | 2 skipped (598)"
+    },
+    "tests": {
+      "line": 3034,
+      "text": "2026-12-02T01:38:18.0841852Z       Tests  4594 passed | 17 skipped | 3 todo (4614)",
+      "body": "Tests  4594 passed | 17 skipped | 3 todo (4614)"
+    },
+    "outerPass": {
+      "line": 2923,
+      "text": "2026-12-02T01:38:18.0534512Z (pass) hosted standalone Atlas quality lane [375104.02ms]",
+      "body": "(pass) hosted standalone Atlas quality lane [375104.02ms]"
+    },
+    "nativeDuration": {
+      "line": 3036,
+      "text": "2026-12-02T01:38:18.0843105Z    Duration  320.95s (transform 13.59s, setup 0ms, import 134.67s, tests 665.49s, environment 63ms)",
+      "body": "Duration  320.95s (transform 13.59s, setup 0ms, import 134.67s, tests 665.49s, environment 63ms)"
+    }
+  },
+  "baseline": {
+    "source": "b503fc118b107697e5f391986fac1782d8cdb1ee",
+    "prefix": "modules/atlas",
+    "tree": "02edf5402822f214e816db01531e21b829da0a27",
+    "base": "6cef14ca1e233d41593ecb534d6724080214e941"
+  },
+  "omni": {
+    "status": "PASS",
+    "scope": "declared",
+    "nonce": "38ac214e99210c44f6b28a379296de2d",
+    "nonceMatchesExportedValue": true,
+    "declaringTests": 1,
+    "declaringFile": "test/atlas-quality.test.ts",
+    "spawns": 21,
+    "delegations": 0,
+    "evidence": {
+      "line": 3038,
+      "text": "2026-12-02T01:38:18.0844079Z omni positive control [38ac214e99210c44f6b28a379296de2d]: pass (declared: 1 test(s) in test/atlas-quality.test.ts); 21 omni spawn(s), 0 delegated.",
+      "body": "omni positive control [38ac214e99210c44f6b28a379296de2d]: pass (declared: 1 test(s) in test/atlas-quality.test.ts); 21 omni spawn(s), 0 delegated."
+    },
+    "exportedNonce": {
+      "line": 762,
+      "text": "2026-12-02T01:32:01.9867383Z   ORCHESTRA_OMNI_CONTROL_NONCE: 38ac214e99210c44f6b28a379296de2d",
+      "body": "ORCHESTRA_OMNI_CONTROL_NONCE: 38ac214e99210c44f6b28a379296de2d"
+    }
+  },
+  "nestedCommandOutputCompleteness": {
+    "status": "PASS",
+    "commandCount": 21,
+    "basis": "Each of the 21 nested commands is checked for stdout/stderr/output truncation by the unchanged passing wrapper."
+  },
+  "newRankingCase": {
+    "sourceInventory": {
+      "path": "/workspace/scratch/2d1e0de37a31/r23-native-quality-cases.json",
+      "bytes": 2829,
+      "sha256": "47a627b9423e81b153ccc57e7d73124bc28add574a5940df8d70e3834bbceb0b"
+    },
+    "addedCount": 1,
+    "caseName": "ranks live questions by indexed dependents and reads the graph again for the next interview",
+    "sourceCases": 2,
+    "r21SourceCases": 1,
+    "nativePassedDeltaFromR21": 1,
+    "includedByUnfilteredSuite": true,
+    "skipTodoOnlyMarkers": false,
+    "individualNamedVerdictPrinted": false,
+    "executionBasis": "Immutable source inventory and unchanged configured suite inclusion plus complete unfiltered aggregate PASS; dot reporter does not emit separate named case receipts.",
+    "coverage": [
+      "No live questions yields an empty result even with an existing valid SCIP index.",
+      "Two real stored advisory facts preserve indexed dependent ranking: util.ts rank3 before app.ts rank0.",
+      "interviewOf returns the same ranked batch.",
+      "After removing the SCIP index, the next interview retains question IDs with both ranks0 and deferred0, proving per-call re-read."
+    ],
+    "limit": "Ranking and per-interview freshness; not latency, memory or graph-build-count measurement."
+  },
+  "artifacts": [],
+  "artifactInterpretation": "The native-quality wrapper does not produce the separate generated-boundary artifact.",
+  "blockers": [],
+  "limits": [
+    "Qualifies standalone Atlas native typecheck, 13 guards, the complete native suite and declared Omni control on this immutable Linux source/snapshot.",
+    "17 skipped tests, 3 todo tests and 2 skipped files remain explicit; they are not passes.",
+    "Generated artifact production, promotion and committed boundary build/read require their own receipts; this result does not replace them.",
+    "This is not the combined App/Core/E2E type wrapper, visual qualification, normal benchmark or performance certification.",
+    "No causal attribution of the R22 browser delay to a specific component is established by this suite.",
+    "C05, human 0/5, merge and overall campaign acceptance remain separate.",
+    "The retained full log may contain expected nested stderr diagnostics; aggregate PASS is not a claim of empty stderr."
+  ],
+  "localProductTestsExecuted": false,
+  "localTypechecksExecuted": false,
+  "repositoryMutatedByReviewer": false,
+  "newRunsDispatchedByReviewer": false,
+  "publishedByReviewer": false
+}

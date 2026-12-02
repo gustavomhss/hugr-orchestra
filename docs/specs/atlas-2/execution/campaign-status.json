@@ -22,22 +22,17 @@
   ],
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
-  "criteriaAudit": "evidence/r22-source-reuse-audit.json",
-  "currentPublishedCandidate": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+  "criteriaAudit": "evidence/r24-source-reuse-audit.json",
+  "currentPublishedCandidate": "21dbef930d32b47d55321a6aa214c7702801953d",
   "remainingWork": [
     {
       "kind": "qualification",
-      "item": "R24 installed boundary and normal benchmark",
-      "status": "PENDING",
-      "evidence": "evidence/r24-promoted-candidate.json"
-    },
-    {
-      "kind": "experiment",
       "item": "Normal whole-checkout performance",
-      "status": "INCOMPLETE_NOT_CERTIFIED",
-      "evidence": "evidence/r22-performance-review.json",
-      "observedSamples": 0,
-      "nextAction": "Qualify the minimal native corrections, promote the official generated artifact, then run the unchanged normal protocol."
+      "status": "NOT_CERTIFIED",
+      "evidence": "evidence/r24-performance-review.json",
+      "runId": 46793990336,
+      "summary": "R24 terminou FINAL_INCOMPLETE / NOT_CERTIFIED: 1 teste com falha e 2 não executados; 68 observações de 306 previstas, 0 falhas entre as amostras medidas e 238 não tentadas. O primeiro aquecimento de seleção de atlas-api.ts falhou na visibilidade do inspector (0,3390847; mínimo 0,5). Na repetição 0, 34 aberturas tiveram p95 do recibo de bitmap 6.873,2 ms e 34 trocas de escopo 741,3 ms; não houve seleção medida. Os 68 relógios/PNGs foram verificados, os mapas observados são úteis e o cleanup nativo passou para repeat 0. Esses limites superiores parciais não certificam a campanha nem provam violação do paint real.",
+      "limit": "The useful bitmap receipt is a conservative upper bound including automation, assertions and screenshot receipt. It is not physical paint latency; an over-target bound is not by itself a measured paint violation."
     },
     {
       "kind": "external",
@@ -46,20 +41,21 @@
       "completedSessions": 0,
       "requiredSessions": 5,
       "sourceDiscovery": "evidence/mac-store-source-search.json",
-      "userUploadRequired": false,
-      "limit": "Real Genesis and legacy sources were located. They do not establish a readable, enumerated, compatible current-project zero-fact corpus. Existing UX-FIND kit is retained; no extra approval gate."
+      "userUploadRequiredForRepeatedDiscovery": false,
+      "limit": "Real Genesis and legacy sources were located. They do not establish the readable, enumerated, compatible current-project projection and required zero-fact object. The existing UX-FIND kit and fixed tasks remain in force; agents cannot supply human outcomes."
     },
     {
       "kind": "integration",
-      "item": "Final applicable benchmark, evidence consolidation and final target merge",
-      "status": "PENDING",
-      "limit": "dev 03b2c8e3 is integrated into the candidate; no merge/deploy has been authorized or performed."
+      "item": "Final destination merge",
+      "status": "PENDING_NOT_AUTHORIZED",
+      "evidence": "evidence/r24-integration-preflight.json",
+      "limit": "dev 03b2c8e3 is an ancestor and both PR heads were inspected. Current authorization covers correction publication and Linux qualification, not merge/deploy."
     }
   ],
-  "candidateKind": "R24 promotes the exact 24 official R23 generated outputs; only surface.js differs. Native quality is PASS; installed boundary and normal performance remain to execute.",
-  "currentSourceTree": "6cf174c584d3ace209f1c7ac667c9345de2d90be",
-  "technicalProfileStatus": "R23_NATIVE_QUALITY_AND_PRODUCER_PASS_PROMOTED_BOUNDARY_PENDING",
-  "currentQualification": "evidence/r24-promoted-candidate.json",
+  "candidateKind": "R24 product source: minimal native read corrections, exact official generated artifact and current installed boundary. This evidence-only consolidation does not change product, tests, configuration or the measured snapshot.",
+  "currentSourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+  "technicalProfileStatus": "NATIVE_PRODUCER_BOUNDARY_PASS_NORMAL_FINAL_INCOMPLETE",
+  "currentQualification": "evidence/r24-final-qualification.json",
   "completedWork": [
     {
       "item": "PLAN §6/§19 four-layer historical impact",
@@ -189,15 +185,44 @@
       "status": "PASS",
       "nativePassed": 4594,
       "evidence": "evidence/r23-native-quality-root-review.json"
+    },
+    {
+      "round": "R24",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "kind": "installed-boundary",
+      "runId": 46789404634,
+      "status": "PASS",
+      "passed": 6,
+      "failed": 0,
+      "assertions": 203,
+      "evidence": "evidence/r24-boundary-review.json"
+    },
+    {
+      "round": "R24",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "kind": "normal-benchmark-terminal-review",
+      "runId": 46793990336,
+      "status": "FINAL_INCOMPLETE",
+      "qualification": "NOT_CERTIFIED",
+      "evidence": "evidence/r24-performance-review.json",
+      "limit": "The useful bitmap receipt is a conservative upper bound including automation, assertions and screenshot receipt. It is not physical paint latency; an over-target bound is not by itself a measured paint violation."
+    },
+    {
+      "round": "R24",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "kind": "source-bound-documentation-consolidation",
+      "status": "PUBLISHED",
+      "evidence": "evidence/r24-final-qualification.json",
+      "scope": "Continuation, 22 work-package entries in six files, campaign, RESUME, terminal evidence and PR; does not grant campaign acceptance."
     }
   ],
-  "technicalProfileScope": "R21 native 4593 PASS / 0 FAIL / 17 SKIP / 3 TODO applies to identical R22 native scopes. R22 boundary 6 PASS, types 3 PASS, measurement 1 PASS with two reviewed synthetic PNGs. Normal benchmark collected 0 observed samples; repeat 0 native exit 0 and all cleanup controls passed. Internal request latency cause is not localized. Historical R8 metrics stay historical.",
-  "updatedAt": "2026-12-02T01:40:21.878341+00:00",
-  "currentCandidateStatus": "R23_NATIVE_QUALITY_PRODUCER_PASS_R24_PROMOTED_PENDING_BOUNDARY_AND_BENCHMARK",
+  "technicalProfileScope": "Native R23 4594 PASS / 0 FAIL / 17 SKIP / 3 TODO applies to the identical R24 native tree. R24 boundary 6 PASS / 203 assertions. R22 consumer types 3 PASS and synthetic measurement 1 PASS retain exact input scopes, including 14 unchanged public declarations. R24 terminou FINAL_INCOMPLETE / NOT_CERTIFIED: 1 teste com falha e 2 não executados; 68 observações de 306 previstas, 0 falhas entre as amostras medidas e 238 não tentadas. O primeiro aquecimento de seleção de atlas-api.ts falhou na visibilidade do inspector (0,3390847; mínimo 0,5). Na repetição 0, 34 aberturas tiveram p95 do recibo de bitmap 6.873,2 ms e 34 trocas de escopo 741,3 ms; não houve seleção medida. Os 68 relógios/PNGs foram verificados, os mapas observados são úteis e o cleanup nativo passou para repeat 0. Esses limites superiores parciais não certificam a campanha nem provam violação do paint real.",
+  "updatedAt": "2026-12-02T02:47:52.708931+00:00",
+  "currentCandidateStatus": "NATIVE_PRODUCER_BOUNDARY_PASS_NORMAL_FINAL_INCOMPLETE",
   "latestDiagnostic": "evidence/r18-node-heap-candidate.json",
   "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b",
-  "sourceReuseAudit": "evidence/r22-source-reuse-audit.json",
-  "integrationPreflight": "evidence/r20-integration-review.json",
+  "sourceReuseAudit": "evidence/r24-source-reuse-audit.json",
+  "integrationPreflight": "evidence/r24-integration-preflight.json",
   "historicalCampaignCheckpoints": [
     {
       "preservedAt": "2026-12-02T01:25:13.358675+00:00",
@@ -469,7 +494,63 @@
           }
         ]
       }
+    },
+    {
+      "checkpoint": "R24_PROMOTION_PUBLICATION_BEFORE_BOUNDARY_AND_NORMAL_TERMINAL",
+      "publishedAtSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "previousActiveFields": {
+        "criteriaAudit": "evidence/r22-source-reuse-audit.json",
+        "currentPublishedCandidate": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+        "currentSourceTree": "6cf174c584d3ace209f1c7ac667c9345de2d90be",
+        "currentCandidateStatus": "R23_NATIVE_QUALITY_PRODUCER_PASS_R24_PROMOTED_PENDING_BOUNDARY_AND_BENCHMARK",
+        "currentQualification": "evidence/r24-promoted-candidate.json",
+        "candidateKind": "R24 promotes the exact 24 official R23 generated outputs; only surface.js differs. Native quality is PASS; installed boundary and normal performance remain to execute.",
+        "technicalProfileStatus": "R23_NATIVE_QUALITY_AND_PRODUCER_PASS_PROMOTED_BOUNDARY_PENDING",
+        "technicalProfileScope": "R21 native 4593 PASS / 0 FAIL / 17 SKIP / 3 TODO applies to identical R22 native scopes. R22 boundary 6 PASS, types 3 PASS, measurement 1 PASS with two reviewed synthetic PNGs. Normal benchmark collected 0 observed samples; repeat 0 native exit 0 and all cleanup controls passed. Internal request latency cause is not localized. Historical R8 metrics stay historical.",
+        "sourceReuseAudit": "evidence/r22-source-reuse-audit.json",
+        "integrationPreflight": "evidence/r20-integration-review.json",
+        "nextCandidate": "evidence/r24-promoted-candidate.json",
+        "remainingWork": [
+          {
+            "kind": "qualification",
+            "item": "R24 installed boundary and normal benchmark",
+            "status": "PENDING",
+            "evidence": "evidence/r24-promoted-candidate.json"
+          },
+          {
+            "kind": "experiment",
+            "item": "Normal whole-checkout performance",
+            "status": "INCOMPLETE_NOT_CERTIFIED",
+            "evidence": "evidence/r22-performance-review.json",
+            "observedSamples": 0,
+            "nextAction": "Qualify the minimal native corrections, promote the official generated artifact, then run the unchanged normal protocol."
+          },
+          {
+            "kind": "external",
+            "item": "C05 and AT2-UX-FIND five human sessions",
+            "status": "C05_NOT_VERIFIABLE_ZERO_HUMAN_SESSIONS",
+            "completedSessions": 0,
+            "requiredSessions": 5,
+            "sourceDiscovery": "evidence/mac-store-source-search.json",
+            "userUploadRequired": false,
+            "limit": "Real Genesis and legacy sources were located. They do not establish a readable, enumerated, compatible current-project zero-fact corpus. Existing UX-FIND kit is retained; no extra approval gate."
+          },
+          {
+            "kind": "integration",
+            "item": "Final applicable benchmark, evidence consolidation and final target merge",
+            "status": "PENDING",
+            "limit": "dev 03b2c8e3 is integrated into the candidate; no merge/deploy has been authorized or performed."
+          }
+        ],
+        "updatedAt": "2026-12-02T01:40:21.878341+00:00"
+      }
     }
   ],
-  "nextCandidate": "evidence/r24-promoted-candidate.json"
+  "evidencePublication": {
+    "kind": "DOCUMENTATION_ONLY_DESCENDANT_OF_QUALIFIED_PRODUCT_SOURCE",
+    "productSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+    "state": "PUBLISHED_SOURCE_BOUND_RECORD",
+    "limit": "The execution source remains R24 even when the evidence-only publication has a newer commit."
+  },
+  "documentState": "PUBLISHED_SOURCE_BOUND_RECORD"
 }

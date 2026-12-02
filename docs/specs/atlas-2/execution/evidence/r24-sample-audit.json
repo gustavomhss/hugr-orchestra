@@ -1,0 +1,2147 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-preserved-samples-offline-audit",
+  "createdAt": "2026-12-02T02:34:48.472010+00:00",
+  "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+  "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+  "repeatIndices": [
+    0
+  ],
+  "exactThreeRepeats": false,
+  "plannedSamples": 306,
+  "attemptedSamples": 68,
+  "states": {
+    "observed": 68
+  },
+  "pooledByOperation": {
+    "localSelection": {
+      "planned": 102,
+      "attempted": 0,
+      "observed": 0,
+      "failed": 0,
+      "notAttempted": 102,
+      "budgetP95ms": 100,
+      "usefulBitmapReceiptP95ms": null,
+      "percentile": "nearest-rank",
+      "rankOneBased": null,
+      "minReceiptMs": null,
+      "maxReceiptMs": null,
+      "domReadyObservationP95ms": null,
+      "numericalEvidence": "INCOMPLETE",
+      "qualification": "NOT_CERTIFIED",
+      "bitmapReview": "PENDING",
+      "receiptValuesInOriginalSampleOrder": []
+    },
+    "cachedScope": {
+      "planned": 102,
+      "attempted": 34,
+      "observed": 34,
+      "failed": 0,
+      "notAttempted": 68,
+      "budgetP95ms": 500,
+      "usefulBitmapReceiptP95ms": 741.3000000000466,
+      "percentile": "nearest-rank",
+      "rankOneBased": 33,
+      "minReceiptMs": 549.9000000000233,
+      "maxReceiptMs": 1126.4000000000233,
+      "domReadyObservationP95ms": 435.19999999995343,
+      "numericalEvidence": "INCOMPLETE",
+      "qualification": "NOT_CERTIFIED",
+      "bitmapReview": "PENDING",
+      "receiptValuesInOriginalSampleOrder": [
+        570.4000000000233,
+        552.7999999999302,
+        741.3000000000466,
+        556.1000000000931,
+        715.0999999999767,
+        552.5,
+        638,
+        553.3000000000466,
+        672.5999999999767,
+        579.0999999999767,
+        689,
+        569.5,
+        714,
+        556.5999999999767,
+        567.4000000000233,
+        556.3000000000466,
+        656.5999999999767,
+        549.9000000000233,
+        1126.4000000000233,
+        596.7999999999302,
+        712.2000000000698,
+        584.5,
+        645.0999999999767,
+        555.2000000000698,
+        573.6999999999534,
+        554.5999999999767,
+        723.7000000000698,
+        568.8000000000466,
+        707.1999999999534,
+        577.8000000000466,
+        564,
+        572.5999999999767,
+        627.4000000000233,
+        613.6999999999534
+      ]
+    },
+    "indexedFirstUsefulMap": {
+      "planned": 102,
+      "attempted": 34,
+      "observed": 34,
+      "failed": 0,
+      "notAttempted": 68,
+      "budgetP95ms": 2000,
+      "usefulBitmapReceiptP95ms": 6873.20000000007,
+      "percentile": "nearest-rank",
+      "rankOneBased": 33,
+      "minReceiptMs": 5223.400000000023,
+      "maxReceiptMs": 7008.70000000007,
+      "domReadyObservationP95ms": 6589.600000000093,
+      "numericalEvidence": "INCOMPLETE",
+      "qualification": "NOT_CERTIFIED",
+      "bitmapReview": "PENDING",
+      "receiptValuesInOriginalSampleOrder": [
+        7008.70000000007,
+        5223.400000000023,
+        6873.20000000007,
+        5955.699999999953,
+        6036.70000000007,
+        5984.20000000007,
+        5423.5,
+        5394.29999999993,
+        6163.29999999993,
+        5318.699999999953,
+        5447.20000000007,
+        5926.5,
+        5451.199999999953,
+        5467.199999999953,
+        6037.900000000023,
+        5308.900000000023,
+        5657.79999999993,
+        6095.5,
+        5569.699999999953,
+        5742.5,
+        6036.100000000093,
+        5396.300000000047,
+        5406.79999999993,
+        6115.599999999977,
+        5287.599999999977,
+        5547.70000000007,
+        6025.800000000047,
+        5666.29999999993,
+        5727.800000000047,
+        6008.800000000047,
+        5526.699999999953,
+        5424.399999999907,
+        5976.599999999977,
+        5336.399999999907
+      ]
+    }
+  },
+  "repeats": [
+    {
+      "repeatEachIndex": 0,
+      "receipt": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-receipt.json",
+        "bytes": 1751421,
+        "sha256": "4c2d29ff5909e57de464a6f747dc89b191a1b0ec726a4cc3828886927a09a439"
+      },
+      "state": "blocked-or-partial",
+      "error": "\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"explorer\"]').locator('[data-atlas-v2=\"inspector\"]')\nExpected: in viewport\nReceived: viewport ratio 0.3390847146511078\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeInViewport\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"explorer\"]').locator('[data-atlas-v2=\"inspector\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to <aside class=\"atv-inspector\" data-atlas-v2=\"inspector\" aria-labelledby=\"atlas-inspector-cl-31\" data-selected-id=\"packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts\">…</aside>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0.3390847146511078\"\u001b[22m\n",
+      "observedApplicationErrors": [],
+      "summary": {
+        "localSelection": {
+          "planned": 34,
+          "attempted": 0,
+          "observed": 0,
+          "failed": 0,
+          "notAttempted": 34,
+          "budgetP95ms": 100,
+          "usefulBitmapReceiptP95ms": null,
+          "percentile": "nearest-rank",
+          "rankOneBased": null,
+          "minReceiptMs": null,
+          "maxReceiptMs": null,
+          "domReadyObservationP95ms": null,
+          "numericalEvidence": "INCOMPLETE",
+          "qualification": "NOT_CERTIFIED",
+          "bitmapReview": "PENDING",
+          "receiptValuesInOriginalSampleOrder": []
+        },
+        "cachedScope": {
+          "planned": 34,
+          "attempted": 34,
+          "observed": 34,
+          "failed": 0,
+          "notAttempted": 0,
+          "budgetP95ms": 500,
+          "usefulBitmapReceiptP95ms": 741.3000000000466,
+          "percentile": "nearest-rank",
+          "rankOneBased": 33,
+          "minReceiptMs": 549.9000000000233,
+          "maxReceiptMs": 1126.4000000000233,
+          "domReadyObservationP95ms": 435.19999999995343,
+          "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+          "qualification": "NOT_CERTIFIED",
+          "bitmapReview": "PENDING",
+          "receiptValuesInOriginalSampleOrder": [
+            570.4000000000233,
+            552.7999999999302,
+            741.3000000000466,
+            556.1000000000931,
+            715.0999999999767,
+            552.5,
+            638,
+            553.3000000000466,
+            672.5999999999767,
+            579.0999999999767,
+            689,
+            569.5,
+            714,
+            556.5999999999767,
+            567.4000000000233,
+            556.3000000000466,
+            656.5999999999767,
+            549.9000000000233,
+            1126.4000000000233,
+            596.7999999999302,
+            712.2000000000698,
+            584.5,
+            645.0999999999767,
+            555.2000000000698,
+            573.6999999999534,
+            554.5999999999767,
+            723.7000000000698,
+            568.8000000000466,
+            707.1999999999534,
+            577.8000000000466,
+            564,
+            572.5999999999767,
+            627.4000000000233,
+            613.6999999999534
+          ]
+        },
+        "indexedFirstUsefulMap": {
+          "planned": 34,
+          "attempted": 34,
+          "observed": 34,
+          "failed": 0,
+          "notAttempted": 0,
+          "budgetP95ms": 2000,
+          "usefulBitmapReceiptP95ms": 6873.20000000007,
+          "percentile": "nearest-rank",
+          "rankOneBased": 33,
+          "minReceiptMs": 5223.400000000023,
+          "maxReceiptMs": 7008.70000000007,
+          "domReadyObservationP95ms": 6589.600000000093,
+          "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+          "qualification": "NOT_CERTIFIED",
+          "bitmapReview": "PENDING",
+          "receiptValuesInOriginalSampleOrder": [
+            7008.70000000007,
+            5223.400000000023,
+            6873.20000000007,
+            5955.699999999953,
+            6036.70000000007,
+            5984.20000000007,
+            5423.5,
+            5394.29999999993,
+            6163.29999999993,
+            5318.699999999953,
+            5447.20000000007,
+            5926.5,
+            5451.199999999953,
+            5467.199999999953,
+            6037.900000000023,
+            5308.900000000023,
+            5657.79999999993,
+            6095.5,
+            5569.699999999953,
+            5742.5,
+            6036.100000000093,
+            5396.300000000047,
+            5406.79999999993,
+            6115.599999999977,
+            5287.599999999977,
+            5547.70000000007,
+            6025.800000000047,
+            5666.29999999993,
+            5727.800000000047,
+            6008.800000000047,
+            5526.699999999953,
+            5424.399999999907,
+            5976.599999999977,
+            5336.399999999907
+          ]
+        }
+      },
+      "binding": {
+        "directory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+        "revision": "e48e713dc14d37a2117e22294d578e6f0358db68",
+        "tree": "f1d59e85d7d50c0b6c70bec006f40d55a85ec582"
+      },
+      "ready": {
+        "origin": "http://127.0.0.1:34827",
+        "directory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+        "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+        "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+        "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+        "scopeAChild": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+        "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "scopeBChild": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+        "selections": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+        ],
+        "catalogObjects": 21007,
+        "catalogEdges": 69518,
+        "indexedDocuments": 8737
+      },
+      "cleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "nativeState": "completed",
+      "indexing": {
+        "state": "ok",
+        "ran": true,
+        "tool": "scip-typescript",
+        "exitCode": 0,
+        "documents": 8737,
+        "message": null
+      },
+      "indexArtifact": {
+        "path": ".atlas/index.scip",
+        "sha256": "25731cf00be0287ba83eacd5f7751304ea26c293e8b5856731caebc259c33b9e",
+        "bytes": 424139956
+      },
+      "coverage": {
+        "classification": "partial",
+        "universe": {
+          "scope": ".",
+          "revisions": [
+            "e48e713dc14d37a2117e22294d578e6f0358db68"
+          ],
+          "granularity": "file",
+          "relations": [
+            "contains",
+            "depends-on"
+          ],
+          "enumerated": true,
+          "accessContextId": "project:6d2de99a197af9c167f4291bc31321b4dd341c0c:local-project-read"
+        },
+        "extraction": {
+          "trackedFiles": 17454,
+          "indexedFiles": 8737,
+          "unindexedFiles": 9696,
+          "unsupportedFiles": null,
+          "failedArtifacts": 0,
+          "unresolvedReferences": 8018,
+          "dynamicReferences": 0,
+          "unmappedReferences": 0,
+          "sourceRevisionKnown": false
+        },
+        "traversal": {
+          "direction": "none",
+          "maxDepth": null,
+          "reached": 21007,
+          "completed": true,
+          "reason": null
+        },
+        "presentation": {
+          "returned": 21007,
+          "aggregated": 0,
+          "omitted": 0,
+          "paginated": false
+        },
+        "reasons": [
+          "code-index-source-revision-unavailable",
+          "tracked-files-without-index-coverage",
+          "unresolved-dependency-edges"
+        ]
+      },
+      "readManifest": {
+        "schemaVersion": 1,
+        "canonicalization": "atlas-read-tuples-v1",
+        "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+        "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+        "code": {
+          "revision": "e48e713dc14d37a2117e22294d578e6f0358db68",
+          "tree": "f1d59e85d7d50c0b6c70bec006f40d55a85ec582",
+          "trackedDigest": "3f309e5225447f6f19f9152df7b27500d06733bb44cf3115dc2035bee47e4203",
+          "mode": "git-index",
+          "enumeration": "complete",
+          "workingTreeConsumed": false
+        },
+        "index": {
+          "state": "available",
+          "digest": "614562381a940822622b34dd5f0bdcbdac3faf6a6f01ff0261b360c2fd374b35",
+          "sourceRevision": null,
+          "artifacts": [
+            {
+              "path": ".atlas/index.scip",
+              "state": "available",
+              "digest": "b21798280946436818f10c475abf8a29096368611a8af625ddd5d7e50e38a879",
+              "bytes": 424139956
+            }
+          ],
+          "extractors": [
+            {
+              "artifact": ".atlas/index.scip",
+              "name": "scip-typescript",
+              "version": "0.4.0",
+              "arguments": [],
+              "root": ""
+            }
+          ]
+        },
+        "knowledge": {
+          "projection": {
+            "path": ".atlas/projection.json",
+            "state": "missing",
+            "digest": null,
+            "bytes": null,
+            "generation": null,
+            "sourceRevision": null
+          },
+          "staging": {
+            "path": ".atlas/staging.json",
+            "state": "missing",
+            "digest": null,
+            "bytes": null,
+            "generation": null,
+            "sourceRevision": null
+          },
+          "casDigest": "719f6a802e97c047ffb90564ff783efc75d017552076b95a599afc8bec0b386d",
+          "casArtifacts": [],
+          "readMode": "inspection"
+        },
+        "ownership": {
+          "catalogVersion": null,
+          "catalogProjectId": null,
+          "snapshot": null,
+          "sourceRevision": null,
+          "artifacts": [
+            {
+              "path": "OWN-SNAPSHOT.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null
+            },
+            {
+              "path": "TERRITORY-CATALOG.json",
+              "state": "missing",
+              "digest": null,
+              "bytes": null
+            }
+          ],
+          "verification": "not-performed"
+        },
+        "memory": {
+          "digest": "2c76f8cc5c0db356a551bac232f97bc8129f604d6b0ee0968edba3c8190595d0",
+          "eventIds": [
+            "254c01d909c239ad54e9166b5828c1f2e4ead3a9685ce7251dcdd668a45a6edf",
+            "c68a0beca55048f45b41b33791b6b33ed63b4a1763f5cc963492ddcc8a4d3d2e",
+            "31e75f66133e50a8dd00dbba7ddf35b8b0d8f36cdef14821f25ed1e32c260550",
+            "0e1b988cd68d9e5d7afd6f015cf2549b83f6dae532e23de9fe20ffbd5e46d25a"
+          ],
+          "orientationEventIds": [
+            "77ec53144dfa595ba34a979c01d308af529f24af149be8aaf59b5375a144592a",
+            "f28efdc7ad4057a936a3db82b4609300783dc4bd561805d87c02b94829b0e20e",
+            "141aa5ca30c67fba500a01a452b2ab52f711c1100e1698f2b8a8bf18d1f0bfc2",
+            "04d9f976bbb394a0ad0bad6fae7160726d6a4d22ed83c39b220fc94bd68e2bf6",
+            "009f26b2ebb96ec79ae314150a29f1ee37114efc86058a0a35d970e94a0dc468",
+            "c7de988b69e98d6125f690450ebadd9229dfc06d09fc2f2beb7792de30a677d9",
+            "5ea663fed8a219a0bdb5d212abe0a8d9aead4900e3eefb703393807de6f4e79b",
+            "c9a6744c9d65e39c893648259217509e7889a89b47b970b51f7020abcd9b50e4",
+            "17a39db29b521139ef82fc938ca6ee3c5feb1a9d970de638c3e6122d0028af8e"
+          ],
+          "rejected": 0,
+          "unreadable": false
+        },
+        "policy": {
+          "digest": "7d593751b80e2a026ccb6b8bc39fe5a8a5fb0fa63f46ee46928c6fa70e678d7a",
+          "artifact": {
+            "path": ".atlas/policy.json",
+            "state": "missing",
+            "digest": null,
+            "bytes": null
+          },
+          "accessContextId": "project:6d2de99a197af9c167f4291bc31321b4dd341c0c:local-project-read"
+        },
+        "observationDigest": "589b06fb3e59f405e35648e34f85c8784d5ca0ad9b234fa61b649b7d63e0ad2f",
+        "consistency": {
+          "state": "mixed",
+          "sources": [
+            "code",
+            "index",
+            "knowledge",
+            "ownership",
+            "memory",
+            "policy"
+          ],
+          "limitations": [
+            "independent-domain-reads-not-a-single-revision-proof",
+            "code-index-source-revision-unavailable",
+            "own-snapshot-missing",
+            "missing:.atlas/policy.json",
+            "missing:.atlas/projection.json",
+            "missing:.atlas/staging.json",
+            "missing:OWN-SNAPSHOT.json",
+            "missing:TERRITORY-CATALOG.json"
+          ]
+        }
+      },
+      "C05": {
+        "caseId": "C05",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "objectId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "present": true,
+        "kind": "file",
+        "indexed": true,
+        "observedProjectionRows": 0,
+        "factCount": null,
+        "factKeys": [],
+        "candidates": [],
+        "zeroFactState": "NOT_VERIFIABLE"
+      },
+      "partialReceipt": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-partial-receipt.json",
+        "bytes": 1560066,
+        "sha256": "224dcb7d56adc53fea7afa78b3af6582a73525a67e65e3dbce814d0977199c96"
+      },
+      "nativeReceipt": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-receipt.json",
+        "bytes": 173488,
+        "sha256": "16ad1a51cb6ed518455929d60c393e08db25b13f6569223b452facb4e04ab813"
+      },
+      "checksFailed": []
+    }
+  ],
+  "sampleChecks": [
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 0,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178541793.8,
+      "input": null,
+      "domReadyObservationMs": 6812.70000000007,
+      "usefulBitmapReceiptMs": 7008.70000000007,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-000.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 1,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178549213.6,
+      "input": null,
+      "domReadyObservationMs": 5039.599999999977,
+      "usefulBitmapReceiptMs": 5223.400000000023,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-001.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 2,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178554844.2,
+      "input": null,
+      "domReadyObservationMs": 6589.600000000093,
+      "usefulBitmapReceiptMs": 6873.20000000007,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-002.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 3,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178562227.8,
+      "input": null,
+      "domReadyObservationMs": 5780.699999999953,
+      "usefulBitmapReceiptMs": 5955.699999999953,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-003.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 4,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178568623.3,
+      "input": null,
+      "domReadyObservationMs": 5854.300000000047,
+      "usefulBitmapReceiptMs": 6036.70000000007,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-004.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 5,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178575015.4,
+      "input": null,
+      "domReadyObservationMs": 5810.5,
+      "usefulBitmapReceiptMs": 5984.20000000007,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-005.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 6,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178581370.5,
+      "input": null,
+      "domReadyObservationMs": 5254.699999999953,
+      "usefulBitmapReceiptMs": 5423.5,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-006.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 7,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178587136,
+      "input": null,
+      "domReadyObservationMs": 5224.199999999953,
+      "usefulBitmapReceiptMs": 5394.29999999993,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-007.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 8,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178592863.5,
+      "input": null,
+      "domReadyObservationMs": 5960.400000000023,
+      "usefulBitmapReceiptMs": 6163.29999999993,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-008.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 9,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178599370.9,
+      "input": null,
+      "domReadyObservationMs": 5142.699999999953,
+      "usefulBitmapReceiptMs": 5318.699999999953,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-009.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 10,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178605035.3,
+      "input": null,
+      "domReadyObservationMs": 5274.5,
+      "usefulBitmapReceiptMs": 5447.20000000007,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-010.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 11,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178610837.8,
+      "input": null,
+      "domReadyObservationMs": 5735.300000000047,
+      "usefulBitmapReceiptMs": 5926.5,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-011.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 12,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178617109.5,
+      "input": null,
+      "domReadyObservationMs": 5244.79999999993,
+      "usefulBitmapReceiptMs": 5451.199999999953,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-012.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 13,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178622898.7,
+      "input": null,
+      "domReadyObservationMs": 5296,
+      "usefulBitmapReceiptMs": 5467.199999999953,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-013.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 14,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178628695.3,
+      "input": null,
+      "domReadyObservationMs": 5855.300000000047,
+      "usefulBitmapReceiptMs": 6037.900000000023,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-014.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 15,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178635063.8,
+      "input": null,
+      "domReadyObservationMs": 5114.900000000023,
+      "usefulBitmapReceiptMs": 5308.900000000023,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-015.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 16,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178640700.5,
+      "input": null,
+      "domReadyObservationMs": 5459.699999999953,
+      "usefulBitmapReceiptMs": 5657.79999999993,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-016.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 17,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178646709.1,
+      "input": null,
+      "domReadyObservationMs": 5868.400000000023,
+      "usefulBitmapReceiptMs": 6095.5,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-017.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 18,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178653138.2,
+      "input": null,
+      "domReadyObservationMs": 5372.400000000023,
+      "usefulBitmapReceiptMs": 5569.699999999953,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-018.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 19,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178659054.4,
+      "input": null,
+      "domReadyObservationMs": 5428.899999999907,
+      "usefulBitmapReceiptMs": 5742.5,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-019.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 20,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178665149.4,
+      "input": null,
+      "domReadyObservationMs": 5840,
+      "usefulBitmapReceiptMs": 6036.100000000093,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-020.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 21,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178671533.2,
+      "input": null,
+      "domReadyObservationMs": 5224.900000000023,
+      "usefulBitmapReceiptMs": 5396.300000000047,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-021.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 22,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178677269,
+      "input": null,
+      "domReadyObservationMs": 5235.29999999993,
+      "usefulBitmapReceiptMs": 5406.79999999993,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-022.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 23,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178683017,
+      "input": null,
+      "domReadyObservationMs": 5932.199999999953,
+      "usefulBitmapReceiptMs": 6115.599999999977,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-023.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 24,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178689479.1,
+      "input": null,
+      "domReadyObservationMs": 5036.599999999977,
+      "usefulBitmapReceiptMs": 5287.599999999977,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-024.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 25,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178695107.8,
+      "input": null,
+      "domReadyObservationMs": 5374.20000000007,
+      "usefulBitmapReceiptMs": 5547.70000000007,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-025.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 26,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178701004.8,
+      "input": null,
+      "domReadyObservationMs": 5810.20000000007,
+      "usefulBitmapReceiptMs": 6025.800000000047,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-026.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 27,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178707402.9,
+      "input": null,
+      "domReadyObservationMs": 5491.199999999953,
+      "usefulBitmapReceiptMs": 5666.29999999993,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-027.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 28,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178713416.8,
+      "input": null,
+      "domReadyObservationMs": 5518.20000000007,
+      "usefulBitmapReceiptMs": 5727.800000000047,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-028.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 29,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178719504.3,
+      "input": null,
+      "domReadyObservationMs": 5800.600000000093,
+      "usefulBitmapReceiptMs": 6008.800000000047,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-029.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 30,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178725863.5,
+      "input": null,
+      "domReadyObservationMs": 5322.400000000023,
+      "usefulBitmapReceiptMs": 5526.699999999953,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-030.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 31,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178731729.9,
+      "input": null,
+      "domReadyObservationMs": 5240.099999999977,
+      "usefulBitmapReceiptMs": 5424.399999999907,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-031.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 32,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178737495,
+      "input": null,
+      "domReadyObservationMs": 5709.099999999977,
+      "usefulBitmapReceiptMs": 5976.599999999977,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-032.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "indexedFirstUsefulMap",
+      "index": 33,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178743802,
+      "input": null,
+      "domReadyObservationMs": 5077.699999999953,
+      "usefulBitmapReceiptMs": 5336.399999999907,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-033.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 0,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 7197.70000000007,
+        "handlerObservedAt": 7199.70000000007,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 365.9000000000233,
+      "usefulBitmapReceiptMs": 570.4000000000233,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-000.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 1,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 7848.100000000093,
+        "handlerObservedAt": 7850.100000000093,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 343.29999999993015,
+      "usefulBitmapReceiptMs": 552.7999999999302,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-001.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 2,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 8463.800000000047,
+        "handlerObservedAt": 8465.70000000007,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 356.69999999995343,
+      "usefulBitmapReceiptMs": 741.3000000000466,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-002.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 3,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 9281.5,
+        "handlerObservedAt": 9283.400000000023,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 344.30000000004657,
+      "usefulBitmapReceiptMs": 556.1000000000931,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-003.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 4,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 9897.400000000023,
+        "handlerObservedAt": 9899.300000000047,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 361.5999999999767,
+      "usefulBitmapReceiptMs": 715.0999999999767,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-004.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 5,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 10681.600000000093,
+        "handlerObservedAt": 10683.5,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 340.69999999995343,
+      "usefulBitmapReceiptMs": 552.5,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-005.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 6,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 11297.100000000093,
+        "handlerObservedAt": 11299.100000000093,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 356.5,
+      "usefulBitmapReceiptMs": 638,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-006.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 7,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 11997.400000000023,
+        "handlerObservedAt": 11999.300000000047,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 339.0999999999767,
+      "usefulBitmapReceiptMs": 553.3000000000466,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-007.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 8,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 12613.70000000007,
+        "handlerObservedAt": 12615.600000000093,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 332.5999999999767,
+      "usefulBitmapReceiptMs": 672.5999999999767,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-008.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 9,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 13363.900000000023,
+        "handlerObservedAt": 13365.70000000007,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 345.30000000004657,
+      "usefulBitmapReceiptMs": 579.0999999999767,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-009.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 10,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 14013.70000000007,
+        "handlerObservedAt": 14015.5,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 341.29999999993015,
+      "usefulBitmapReceiptMs": 689,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-010.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 11,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 14780.900000000023,
+        "handlerObservedAt": 14782.70000000007,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 361.20000000006985,
+      "usefulBitmapReceiptMs": 569.5,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-011.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 12,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 15413.400000000023,
+        "handlerObservedAt": 15415.20000000007,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 355.30000000004657,
+      "usefulBitmapReceiptMs": 714,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-012.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 13,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 16198.900000000023,
+        "handlerObservedAt": 16200.800000000047,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 351.0999999999767,
+      "usefulBitmapReceiptMs": 556.5999999999767,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-013.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 14,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 16830.400000000023,
+        "handlerObservedAt": 16832.300000000047,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 347,
+      "usefulBitmapReceiptMs": 567.4000000000233,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-014.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 15,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 17480.800000000047,
+        "handlerObservedAt": 17482.70000000007,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 340.80000000004657,
+      "usefulBitmapReceiptMs": 556.3000000000466,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-015.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 16,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 18096.600000000093,
+        "handlerObservedAt": 18098.5,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 351.0999999999767,
+      "usefulBitmapReceiptMs": 656.5999999999767,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-016.png",
+        "bytes": 313128,
+        "sha256": "6316cd606cd3f5e618bce73e878f42743ce42b1bfb16f4011dcb10673e35422f",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 17,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 18831.20000000007,
+        "handlerObservedAt": 18833.100000000093,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 343.4000000000233,
+      "usefulBitmapReceiptMs": 549.9000000000233,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-017.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 18,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 19486.20000000007,
+        "handlerObservedAt": 19489.70000000007,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 864.2999999999302,
+      "usefulBitmapReceiptMs": 1126.4000000000233,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-018.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 19,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 20681.20000000007,
+        "handlerObservedAt": 20683.100000000093,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 389.29999999993015,
+      "usefulBitmapReceiptMs": 596.7999999999302,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-019.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 20,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 21347.5,
+        "handlerObservedAt": 21349.5,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 425.9000000000233,
+      "usefulBitmapReceiptMs": 712.2000000000698,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-020.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 21,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 22132.100000000093,
+        "handlerObservedAt": 22134,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 365.19999999995343,
+      "usefulBitmapReceiptMs": 584.5,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-021.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 22,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 22780.20000000007,
+        "handlerObservedAt": 22782,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 354.69999999995343,
+      "usefulBitmapReceiptMs": 645.0999999999767,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-022.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 23,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 23497,
+        "handlerObservedAt": 23498.800000000047,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 344.4000000000233,
+      "usefulBitmapReceiptMs": 555.2000000000698,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-023.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 24,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 24113.100000000093,
+        "handlerObservedAt": 24115.100000000093,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 352.89999999990687,
+      "usefulBitmapReceiptMs": 573.6999999999534,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-024.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 25,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 24763.300000000047,
+        "handlerObservedAt": 24765.100000000093,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 339.5999999999767,
+      "usefulBitmapReceiptMs": 554.5999999999767,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-025.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 26,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 25380.5,
+        "handlerObservedAt": 25382.400000000023,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 381.80000000004657,
+      "usefulBitmapReceiptMs": 723.7000000000698,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-026.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 27,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 26180.900000000023,
+        "handlerObservedAt": 26182.600000000093,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 363.30000000004657,
+      "usefulBitmapReceiptMs": 568.8000000000466,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-027.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 28,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 26813.600000000093,
+        "handlerObservedAt": 26815.400000000023,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 350.89999999990687,
+      "usefulBitmapReceiptMs": 707.1999999999534,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-028.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 29,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 27596.900000000023,
+        "handlerObservedAt": 27598.70000000007,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 343,
+      "usefulBitmapReceiptMs": 577.8000000000466,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-029.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 30,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 28246.5,
+        "handlerObservedAt": 28248.300000000047,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 351.80000000004657,
+      "usefulBitmapReceiptMs": 564,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-030.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 31,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 28880.600000000093,
+        "handlerObservedAt": 28882.5,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 354.69999999995343,
+      "usefulBitmapReceiptMs": 572.5999999999767,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-031.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 32,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 29512.400000000023,
+        "handlerObservedAt": 29514.20000000007,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 346.0999999999767,
+      "usefulBitmapReceiptMs": 627.4000000000233,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-032.png",
+        "bytes": 313117,
+        "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    },
+    {
+      "repeatEachIndex": 0,
+      "operation": "cachedScope",
+      "index": 33,
+      "state": "observed",
+      "error": null,
+      "timeOrigin": 1796178749465.9,
+      "input": {
+        "timeOrigin": 1796178749465.9,
+        "eventTimeStamp": 30213.300000000047,
+        "handlerObservedAt": 30215,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 435.19999999995343,
+      "usefulBitmapReceiptMs": 613.6999999999534,
+      "bitmap": {
+        "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-033.png",
+        "bytes": 315196,
+        "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+        "dimensions": [
+          1440,
+          900
+        ]
+      },
+      "checksFailed": []
+    }
+  ],
+  "sampleChecksFailed": 0,
+  "repeatChecksFailed": 0,
+  "uniqueBitmapHashes": 3,
+  "bitmapObservations": 68,
+  "runnerSelection": {
+    "path": "test-ci-evidence/playwright-selection.json",
+    "bytes": 4248,
+    "sha256": "cd02ccaf3b176c98194b8fa2f7fe6eea86b17286d70b59257541bdefb88da520"
+  },
+  "runnerRuntime": {
+    "path": "test-ci-evidence/playwright-runtime.json",
+    "bytes": 97636,
+    "sha256": "ee33d5cce48d18ffedeaf9e1416d84cc5899beadd233f0881a600627c61396da"
+  },
+  "qualification": "NOT_CERTIFIED",
+  "bitmapReview": "PENDING",
+  "limits": [
+    "No raw sample was discarded; failed and incomplete observations remain explicit.",
+    "Pooled percentiles are per operation, never across operations; no new per-repeat acceptance gate.",
+    "A bitmap receipt is a conservative automation/assertion/capture bound, not pure paint or INP.",
+    "An upper bound over budget does not prove actual paint exceeds the budget.",
+    "PNG integrity and DOM identities alone do not establish useful pixels; visual review is separate.",
+    "Fixture exits, deadline absence and trace timings are reviewed from the preserved full log separately."
+  ]
+}
