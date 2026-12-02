@@ -53,13 +53,16 @@ describe("lean_recall", () => {
     withRecall((registry, id) =>
       Effect.gen(function* () {
         expect(yield* executeTool(registry, recall({ id }))).toEqual({ type: "text", value: original })
-        // The model may paste the whole recovery command.
+        // The model may paste the recovery command from a current or historical summary.
         expect(yield* executeTool(registry, recall({ id: ` lean recall ${id} `, lines: "2-3" })))
           .toEqual({ type: "text", value: "second\nthird" })
+        expect(yield* executeTool(registry, recall({ id: ` hugr-lean recall ${id} ` })))
+          .toEqual({ type: "text", value: original })
         expect(yield* executeTool(registry, recall({ id, lines: "3-" }))).toEqual({ type: "text", value: "third\nfourth" })
         expect(yield* executeTool(registry, recall({ id: "0".repeat(32) }))).toEqual({ type: "text", value: LeanRecallTool.UNAVAILABLE })
         expect(yield* executeTool(registry, recall({ id: "not-an-id" }))).toMatchObject({ type: "error" })
-        expect(yield* executeTool(registry, recall({ id: id.toUpperCase() }))).toMatchObject({ type: "error" })
+        expect(yield* executeTool(registry, recall({ id: "A".repeat(32) }))).toMatchObject({ type: "error" })
+        expect(yield* executeTool(registry, recall({ id: `hugr-lean recall ${"A".repeat(32)}` }))).toMatchObject({ type: "error" })
       }),
     ),
   )

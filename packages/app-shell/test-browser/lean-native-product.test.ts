@@ -49,11 +49,11 @@ function proof() {
     const binary = path.join(bin, process.platform === "win32" ? "orchestra.exe" : "orchestra")
 
     // 2. The bundled hugr-lean notices equal the pinned archive's materials, byte for byte.
-    const archive = new Uint8Array(yield* Effect.promise(() => Bun.file(path.join(cli, "../../packages/core/vendor/hugr-lean-0.4.0-0660c2b5dc92.tgz")).arrayBuffer()))
+    const archive = new Uint8Array(yield* Effect.promise(() => Bun.file(path.join(cli, "../../packages/core/vendor/hugr-lean-0.4.1-7d889730bed5.tgz")).arrayBuffer()))
     const digest = createHash("sha256").update(archive).digest("hex")
-    expect(digest).toBe("5ff983c58aa056d82059d5edd5b428478dda50a7683a201b7d844949aa1712a3")
+    expect(digest).toBe("c950d03e77a8619061abf5285935c34fc70b22198066db51140b0a54fb174f1a")
     const manifest = yield* Effect.promise(() => Bun.file(path.join(bin, "licenses/hugr-lean/manifest.json")).json())
-    expect(manifest).toMatchObject({ version: "0.4.0", commit: "0660c2b5dc9249816330603160aadfaeb33e5fc7", sha256: digest })
+    expect(manifest).toMatchObject({ version: "0.4.1", commit: "7d889730bed555e94a7189eb2a2d0de39bcc1e95", sha256: digest })
     const files = yield* Effect.promise(() => new Bun.Archive(archive).files())
     const paths = manifest.materials.map((material: { path: string }) => material.path)
     expect(paths).toContain("LICENSE")
