@@ -2183,6 +2183,12 @@
 .atv-explorer[data-contained="true"] .atv-inspector {
   block-size: 100%;
 }
+.atv-explorer[data-contained="false"] .atv-inspector {
+  position: sticky;
+  inset-block-start: var(--atv-inspector-inset, 16px);
+  align-self: start;
+  max-block-size: var(--atv-inspector-height, calc(100dvh - 160px));
+}
 .atv-explorer .atv-inspector-top {
   flex: none;
   min-block-size: 38px;
@@ -2302,6 +2308,7 @@
     min-block-size: 420px;
   }
   .atv-explorer[data-contained="false"] .atv-inspector {
+    position: static;
     max-block-size: 680px;
   }
 }

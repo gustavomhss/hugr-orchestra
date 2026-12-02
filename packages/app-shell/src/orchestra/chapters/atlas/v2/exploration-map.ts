@@ -24,6 +24,8 @@ export function createExplorerMap(input: {
     paths: [] as EdgePath[],
     viewportHeight: 0,
     contained: false,
+    inspectorInset: undefined as number | undefined,
+    inspectorHeight: undefined as number | undefined,
     insideScroll: { overflow: false, above: 0, below: 0 },
   })
   const elements = new Map<string, HTMLElement>()
@@ -112,8 +114,25 @@ export function createExplorerMap(input: {
     if (root) {
       const parent = root.closest<HTMLElement>(".atw-main, .atlas-main")
       const bounds = root.getBoundingClientRect()
-      const bottom = Math.min(window.innerHeight, parent?.getBoundingClientRect().bottom ?? window.innerHeight)
+      const parentBounds = parent?.getBoundingClientRect()
+      const mapBounds = mapArea?.getBoundingClientRect()
+      const bar = root.closest(".atw-workspace")?.querySelector<HTMLElement>(":scope > .atw-investigation-bar")
+      const style = getComputedStyle(root)
+      const bottom = Math.min(window.innerHeight, parentBounds?.bottom ?? window.innerHeight)
       const height = Math.floor(bottom - bounds.top - (parent?.scrollTop ?? 0))
+      const parentTop = parentBounds?.top ?? 0
+      const stickyTop =
+        Math.max(0, parentTop, bar?.getBoundingClientRect().bottom ?? parentTop) +
+        Number.parseFloat(style.paddingBlockStart)
+      const inspectorInset = stickyTop - parentTop
+      // The grid can still be below the sticky edge. Keep the actions in view
+      // before pinning as well as after the outer reading surface has scrolled.
+      const inspectorHeight = Math.max(
+        0,
+        Math.floor(bottom - Math.max(stickyTop, mapBounds?.top ?? bounds.top) - Number.parseFloat(style.paddingBlockEnd)),
+      )
+      if (view.inspectorInset !== inspectorInset) setView("inspectorInset", inspectorInset)
+      if (view.inspectorHeight !== inspectorHeight) setView("inspectorHeight", inspectorHeight)
       const inside = lanes.get("inside")
       const footer = mapArea?.querySelector<HTMLElement>(".atv-map-footer")
       let minimumHeight = 420
@@ -126,7 +145,6 @@ export function createExplorerMap(input: {
         const controlSpace = controls
           ? controls.getBoundingClientRect().height + Number.parseFloat(getComputedStyle(controls).marginBlockStart)
           : 0
-        const style = getComputedStyle(root)
         const reserve = Number.parseFloat(style.getPropertyValue("--atv-lane-scroll-reserve")) || 0
         const chrome =
           viewport.top -
@@ -139,7 +157,7 @@ export function createExplorerMap(input: {
         const nextFitKey = JSON.stringify([
           key,
           bounds.width,
-          mapArea.getBoundingClientRect().width,
+          mapBounds?.width,
           height,
           input.detailLevel(),
         ])
@@ -298,15 +316,19 @@ export function createExplorerMap(input: {
     const observer = new ResizeObserver(schedule)
     if (root) observer.observe(root)
     const parent = root?.closest<HTMLElement>(".atw-main, .atlas-main")
+    const bar = root?.closest(".atw-workspace")?.querySelector<HTMLElement>(":scope > .atw-investigation-bar")
     if (parent) observer.observe(parent)
+    if (bar) observer.observe(bar)
     if (mapArea) observer.observe(mapArea)
     if (canvas) observer.observe(canvas)
     for (const scroller of lanes.values()) observer.observe(scroller)
     schedule()
     window.addEventListener("resize", schedule)
+    parent?.addEventListener("scroll", schedule, { passive: true })
     void document.fonts.ready.then(schedule)
     onCleanup(() => {
       observer.disconnect()
+      parent?.removeEventListener("scroll", schedule)
       window.removeEventListener("resize", schedule)
     })
   })

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "round": "R25",
+  "status": "PASS",
+  "checkedAt": "2026-12-02T03:22:09.675160+00:00",
+  "command": "bun run script/guards/run.ts --base origin/dev",
+  "base": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+  "rules": 78,
+  "changedPaths": 552,
+  "gateFindings": 0,
+  "warnings": 26,
+  "errors": 0,
+  "logSha256": "81abba88f3f7284143dccd8ff42f983a4fc19a8bf9cc2ae8611f84f329419c2f",
+  "newWarning": {
+    "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+    "rule": "test-timeout-raised",
+    "reason": "New focal native-corpus case uses the same600000ms total native preparation bound as existing corpus specs. No existing limit was raised; UI readiness assertions, driver retries0 and normal benchmark deadlines are unchanged. Runtime still pending."
+  },
+  "retainedWarnings": "14 lossless evidence archives already reviewed in R24 consolidation; 11 prior dependency/timeout warnings unchanged. No suppression or approval label added.",
+  "productExecution": false
+}

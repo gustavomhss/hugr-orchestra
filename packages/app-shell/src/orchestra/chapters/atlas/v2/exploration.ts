@@ -44,7 +44,7 @@ export function projectExplorerRelations(
   visible: readonly AtlasExplorerNode[],
   fallback: AtlasExplorerProps["edges"],
   native?: readonly ExplorerNativeRelation[],
-) {
+): { relations: ExplorerRelation[]; collapsed: number; omitted: number } {
   if (!native)
     return {
       relations: fallback.map((edge) => ({ ...edge, id: explorerRelationId(edge), links: [], nativeAvailable: false })),
@@ -56,7 +56,7 @@ export function projectExplorerRelations(
     if (id === scope) return scope
     return candidates.find((node) => explorerWithin(id, node.id))?.id
   }
-  const grouped = new Map<string, ExplorerRelation>()
+  const grouped = new Map<string, Omit<ExplorerRelation, "links"> & { links: ExplorerNativeRelation[] }>()
   const unique = new Set<string>()
   let collapsed = 0
   let omitted = 0
@@ -79,7 +79,11 @@ export function projectExplorerRelations(
     const edge = { from, to, relation: link.relation }
     const id = explorerRelationId(edge)
     const existing = grouped.get(id)
-    grouped.set(id, { ...edge, id, links: [...(existing?.links ?? []), link], nativeAvailable: true })
+    if (existing) {
+      existing.links.push(link)
+      continue
+    }
+    grouped.set(id, { ...edge, id, links: [link], nativeAvailable: true })
   }
   return {
     relations: [...grouped.values()].sort((a, b) => a.id.localeCompare(b.id)),

@@ -299,7 +299,13 @@ export function AtlasExplorer(props: AtlasExplorerInput) {
       data-detail-level={detailLevel()}
       ref={map.registerRoot}
       data-contained={map.view.contained ? "true" : "false"}
-      style={{ "--atv-viewport-height": `${Math.max(0, map.view.viewportHeight)}px` }}
+      style={{
+        "--atv-viewport-height": `${Math.max(0, map.view.viewportHeight)}px`,
+        "--atv-inspector-inset":
+          map.view.inspectorInset === undefined ? undefined : `${map.view.inspectorInset}px`,
+        "--atv-inspector-height":
+          map.view.inspectorHeight === undefined ? undefined : `${map.view.inspectorHeight}px`,
+      }}
     >
       <header class="atv-page-head">
         <div class="atv-page-heading">

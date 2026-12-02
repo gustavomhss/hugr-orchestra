@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r25-consumer-minimal-change-receipt",
+  "recordedAt": "2026-12-02T03:18:09.838754+00:00",
+  "executor": "/root/atlas_genesis_route/genesis_contract",
+  "authority": "Root explicitly authorized direct edits to only exploration.ts and workspace.tsx; no controller/inspector/spec edits, staging, commits, push or local product/test/types/build.",
+  "status": "PREPARED_FOR_R25_INDEPENDENT_STATIC_REVIEW",
+  "baselineAnalysisSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+  "headAtEditStart": "d1b686ed2ab24633b2165310212c0c8fdbc3f2c0",
+  "headAtReceipt": "d1b686ed2ab24633b2165310212c0c8fdbc3f2c0",
+  "targetPathsWereExactR24BeforeEdit": true,
+  "files": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+      "before": {
+        "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+        "blob": "82dfaf8c1631d8f46615a16ad4867aef5a9998a2",
+        "bytes": 6321,
+        "sha256": "fdec66e3937f3a1a6b950be90d5b6a8d95c3cccdac57ff444d9678c34b159408"
+      },
+      "after": {
+        "blob": "253a41e6b17d6d687243567c3852a5365c5190c7",
+        "bytes": 6490,
+        "sha256": "062e003ff15a02042d2704e7577b93dda98a5434de6f5b63ffbf18b30b19ef5e"
+      }
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "before": {
+        "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+        "blob": "6659f19f2eb3dfd0323ff39164d6488b533c6c6e",
+        "bytes": 25791,
+        "sha256": "1d50ef4f6d78f53188b90f2982318c6c8721df11d927216b1af2160c83fac9ef"
+      },
+      "after": {
+        "blob": "a9dbcbcad3dded9809681d3cb618e0662e1b5916",
+        "bytes": 25833,
+        "sha256": "5a2a0f33662095119433d2534e991ee85bd14e16ad389be47c2c7b25e5bd4de0"
+      }
+    }
+  ],
+  "patch": {
+    "path": "/workspace/scratch/2d1e0de37a31/r25-consumer-minimal.patch",
+    "bytes": 3042,
+    "sha256": "dbe672276761e26c32e6baf8511dc2427ba6ef6e68ad2850a27da17052969df8"
+  },
+  "changes": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+      "description": "Local mutable builder appends each accepted native link exactly once. Explicit return type retains ExplorerRelation.links readonly to callers.",
+      "invariantsReviewed": [
+        "Each invocation owns all builder arrays; input native array and link objects are not mutated.",
+        "No array from a prior returned projection is retained or reused.",
+        "The same relation/from/to/source tuple still controls native deduplication.",
+        "The same projected endpoint IDs, relation type, direction and final ID sort are preserved.",
+        "Accepted native links retain first-occurrence order and exact original object/source references.",
+        "Collapsed and omitted increments, scope membership, contains handling and missing-native versus empty-native behavior are unchanged.",
+        "No exported type, catalog format, global cache, data omission or authority change."
+      ],
+      "staticDecision": "PASS",
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "description": "A primitive scope memo isolates spatial projection from unrelated investigation-context object updates. spatial still observes the workspace model.",
+      "invariantsReviewed": [
+        "Object selection, preparation target, impact and other route consumers keep the full original context.",
+        "Changing actual scope still invokes spatial for the new scope.",
+        "Replacing the workspace model or manifest still invokes spatial even at the same scope or HEAD.",
+        "No cross-model or cross-owner cached value is introduced.",
+        "This change does not claim cached results for real A/B scope switches."
+      ],
+      "staticDecision": "PASS",
+      "runtimeStatus": "NOT_RUN"
+    }
+  ],
+  "verification": {
+    "diffCheck": {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    "staticReview": "PASS_SCOPED_INVARIANTS",
+    "runtime": "NOT_RUN",
+    "unitTests": "NOT_RUN",
+    "browserTests": "NOT_RUN",
+    "typecheck": "NOT_RUN",
+    "build": "NOT_RUN"
+  },
+  "existingRelevantTests": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.test.ts",
+      "blob": "a900437fe3926780b48cdf9db16cb77e5d3c6e31",
+      "sha256": "b1eb446c5fd5aa1344fa5148c7f68ee13bf21eb25f107c65c2c29140c12aae71",
+      "scope": "Existing seven native relation projection cases: original links/order, collapsed internals, cycles/dedup, direct contains, path prefixes, missing versus empty, stable IDs.",
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.test.ts",
+      "blob": "cd52bda68a983d86ff62d70dc4bb344fecbd9f39",
+      "sha256": "de1659ed2c91a981212d37f20588387c976d71e38381c52f1eb8ffb777bfa844",
+      "scope": "Existing catalog identity, code-without-facts, exact consumer-edge and coverage/mismatched-manifest cases.",
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-measurement.spec.ts",
+      "blob": "f3f310e185a8290ebc2bff9d4c6d14a39950970c",
+      "sha256": "b3da77c66c7fd43c7205074075ec32c912d7708ff51f6213433abdf726f9f6cd",
+      "scope": "Existing focused production-browser map-to-selection case: manifest, scope, trusted input, actual bitmap. Not performance certification.",
+      "runtimeStatus": "NOT_RUN"
+    }
+  ],
+  "untouchedController": {
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+    "sameAsR24": true,
+    "sha256": "5e178261f4829a13816a197a0d33874fd3dcb8fb154cf331c9d1cc46b83a6639"
+  },
+  "independentReview": {
+    "requestedReviewer": "/root/atlas_genesis_route",
+    "status": "PENDING",
+    "frozenFiles": true
+  },
+  "performanceQualification": "NOT_RUN_NOT_CERTIFIED",
+  "limits": [
+    "These edits remove statically demonstrated work; no speedup or budget acceptance has been measured.",
+    "R24 HTTP snapshot durations independently exceed the 2000ms first-map target; consumer edits alone do not certify it.",
+    "No changes to backend/bundle, public canonical identity, helper/spec, corpus, protocol, samples, retries, budgets or deadlines.",
+    "The separately authored inspector changes remain outside this receipt."
+  ],
+  "actions": {
+    "repositoryEdits": [
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx"
+    ],
+    "otherRepositoryEdits": false,
+    "staged": false,
+    "committed": false,
+    "pushed": false,
+    "localProductExecuted": false,
+    "localTestsExecuted": false,
+    "localTypecheckExecuted": false,
+    "localBuildExecuted": false,
+    "newCIRunsDispatched": false
+  }
+}

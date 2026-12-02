@@ -39,13 +39,14 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
   const retainedFacts = new Map<string, AtlasFact>()
   const model = createMemo(() => createWorkspaceModel(props.model, language.t))
   const context = createMemo(() => investigationState(props.route))
+  const scope = createMemo(() => context().scope)
   const targetLabel = () =>
     context().preparationTarget === "."
       ? props.model.R.project
       : context().preparationTarget.split("/").filter(Boolean).at(-1) || context().preparationTarget
   const preparationLabel = () =>
     language.t(props.route.query.prepare ? "orchestra.atlas.workspace.preparationReopen" : "orchestra.atlas.v2.prepare")
-  const spatial = createMemo(() => model()?.spatial(context().scope))
+  const spatial = createMemo(() => model()?.spatial(scope()))
   const exploring = () => ["explore", "unit", "how", "architecture"].includes(props.route.view)
   const surface = () =>
     props.route.view === "how"

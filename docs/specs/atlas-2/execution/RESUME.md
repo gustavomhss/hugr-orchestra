@@ -1,6 +1,29 @@
 # Atlas 2.0 — retomada da sessão pudim2
 
-## Checkpoint atual — fonte R24 e qualificação por evidência
+## Checkpoint atual — R25: leitura do painel e trabalho do mapa
+
+R25 corrige a altura e o posicionamento do inspector no desktop, o acúmulo de
+relações e os recálculos espaciais em mudanças de seleção. A fonte é o commit
+que contém este checkpoint, descendente documental de
+`d1b686ed2ab24633b2165310212c0c8fdbc3f2c0`; os arquivos e hashes estão no
+[plano R25](evidence/r25-ui-candidate.json). A qualificação no Actions/Linux
+está **pendente** nesta publicação. Nenhum ganho de tempo foi ainda medido.
+
+O teste focal novo usa o corpus nativo existente e precisa confirmar o fallback
+do desktop, os controles visíveis, a rolagem interna e o redimensionamento.
+Os três programas de tipos, os testes existentes de projeção/modelo e os dois
+specs de UI precedem a próxima execução normal de 306 observações.
+Protocolo, corpus, assertions, metas, repetições, retries e prazos do benchmark
+permanecem exatos. Os gates nativo/produtor/boundary conservam somente seu alcance
+sobre os inputs idênticos.
+
+R24 continua **FINAL_INCOMPLETE / NOT_CERTIFIED**, com 68/306 observações e
+falha no aquecimento de seleção; sua consolidação documental foi publicada.
+C05 permanece **NOT_VERIFIABLE**, humanos **0/5** e campanha
+**IN_PROGRESS / NOT_GRANTED**, sem merge/deploy. O checkpoint consolidado
+R24 abaixo e a campanha registram a última qualificação terminal, não um PASS R25.
+
+## Checkpoint anterior — fonte R24 e qualificação por evidência
 
 **Estado documental: consolidado nesta publicação, com a fonte de produto R24 preservada.**
 
