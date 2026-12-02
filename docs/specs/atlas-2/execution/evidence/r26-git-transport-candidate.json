@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "round": "R26",
+  "preparedAt": "2026-12-02T04:58:07.348404+00:00",
+  "status": "CANDIDATE_PREPARED_CI_PENDING",
+  "parent": "c831172f5210d61185c089f33840b48b457fbe13",
+  "baseQualifiedSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+  "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "problem": {
+    "runId": 46808206719,
+    "snapshot": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+    "failure": "Preparatory git ls-files -z stdout capture ENOBUFS before READY",
+    "attemptedSamples": 0,
+    "expectedListingBytesDerivedFromTree": 1048672,
+    "bytesAbove1MiB": 96,
+    "preservedRecord": "r25c-final-qualification.json"
+  },
+  "change": "Same synchronous Git executable/args/cwd/environment, ignored stdin, piped UTF-8 stderr and nonzero exception. Redirect only stdout to an exclusive mode-0600 file in unique os.tmpdir() directory outside this Actions checkout, close fd after execFileSync, read complete UTF-8 bytes, retain trim(), remove owned directory in finally.",
+  "sourceFiles": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "oldBytes": 21996,
+      "oldSha256": "2094d8c5da6264fdd8707354023f82ce6c147e312ef80b161363ab9d34158e64",
+      "draftBytes": 22540,
+      "draftSha256": "45161ecfe33ede0df1d330604fc509deb8ab708376dea63aaff20d6697dfb253"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native-git.test.ts",
+      "oldBytes": 0,
+      "oldSha256": null,
+      "draftBytes": 2623,
+      "draftSha256": "148ff105651535ac4fa7c8448a95e98979d8d39c7a788bcf195ef4e23f5b3521"
+    },
+    {
+      "path": "packages/app-shell/package.json",
+      "oldBytes": 4441,
+      "oldSha256": "cdf55c785266063d70303f800c765898f6d56f3b102885a2fc9df13e33415cee",
+      "draftBytes": 4490,
+      "draftSha256": "eff53943d2cfbfb8d8b8585e5de6ef13cb730cdbf9851ecb3f69848dc3afd8c7"
+    }
+  ],
+  "measurementInputCompatibility": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "sourceSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "draftSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "unchanged": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "sourceSha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+      "draftSha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+      "unchanged": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "sourceSha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "draftSha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "unchanged": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "sourceSha256": "7a5393cde6e2a144a48d44be8a7079958a07cf4196b2455dd9cebd5005514066",
+      "draftSha256": "7a5393cde6e2a144a48d44be8a7079958a07cf4196b2455dd9cebd5005514066",
+      "unchanged": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/benchmark.ts",
+      "sourceSha256": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500",
+      "draftSha256": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500",
+      "unchanged": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "sourceSha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+      "draftSha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "sourceSha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+      "draftSha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+      "unchanged": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "sourceSha256": "2094d8c5da6264fdd8707354023f82ce6c147e312ef80b161363ab9d34158e64",
+      "draftSha256": "45161ecfe33ede0df1d330604fc509deb8ab708376dea63aaff20d6697dfb253",
+      "unchanged": false
+    },
+    {
+      "path": "script/test-ci-request.ts",
+      "sourceSha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "draftSha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "unchanged": true
+    }
+  ],
+  "unchangedBoundInputs": 8,
+  "totalBoundInputs": 9,
+  "protocolSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+  "requests": {
+    "transport": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "env": {},
+      "args": [
+        "./e2e/performance/unit/persistent-event-stream.test.ts",
+        "./e2e/performance/atlas/atlas-native-git.test.ts"
+      ]
+    },
+    "types": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "-t",
+        "^app e2e types, including the Lean visual capture spec$"
+      ],
+      "env": {}
+    },
+    "performance": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-performance.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    }
+  },
+  "gatesBeforeNormal": [
+    "Transport regression: 2 actual Git cases and 2 existing SSE cases on Actions/Linux.",
+    "Complete App E2E type program on Actions/Linux.",
+    "Root receipt/source review and cleanup confirmation before the unchanged normal request."
+  ],
+  "retainedScopes": "Production App, native and generated code and focal UI inputs are unchanged from the qualified C59/B84 composition. Native R23/producer R23/boundary R24 and R25/C59 scoped evidence retain their original source scopes; no fresh execution is implied.",
+  "normalSampling": {
+    "repeats": 3,
+    "perOperationPerRepeat": 34,
+    "operations": 3,
+    "plannedSamples": 306,
+    "workers": 1,
+    "retries": 0
+  },
+  "notClaimed": [
+    "Performance certification",
+    "C05",
+    "Human sessions",
+    "Destination merge",
+    "Deployment"
+  ],
+  "reviews": [
+    "r26-git-transport-independent-review.json",
+    "r26-git-transport-root-review.json"
+  ],
+  "localProductOrTestExecution": false
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "round": "R26",
+  "status": "PASS_STATIC_GUARDS",
+  "parent": "c831172f5210d61185c089f33840b48b457fbe13",
+  "rules": 78,
+  "changedPaths": 633,
+  "gates": 0,
+  "warnings": 42,
+  "errors": 0,
+  "log": {
+    "bytes": 7553,
+    "sha256": "817a5c9bd9a3678da210bb15d3b5f4d25c6edbf20c396a60ebbc4306111588e0"
+  },
+  "warningsReview": "41 warnings are inherited from the documented consolidation. One new binary warning is the lossless gzip of the independently reviewed original patch. No dependency, timeout, retry or suppression is added.",
+  "staticScope": "Candidate staged sources/docs before adding this result record. Automatic source guards will verify the published commit.",
+  "localProductOrTestExecution": false
+}

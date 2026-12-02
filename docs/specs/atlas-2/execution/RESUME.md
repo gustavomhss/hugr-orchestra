@@ -1,6 +1,33 @@
 # Atlas 2.0 — retomada da sessão pudim2
 
-## Checkpoint atual — R25.2: painel aprovado, preparação normal bloqueada
+## Checkpoint atual — R26: captura completa do Git na preparação
+
+O benchmark C59 terminou antes de medir: a listagem Git excedeu o limite de
+stdout do preparador por 96 bytes. O snapshot e a indexação concluíram; o
+handshake READY não ocorreu. A rodada e seus originais estão consolidados
+em [R25.2](evidence/r25c-final-qualification.json), publicados no commit documental
+`c831172f5210d61185c089f33840b48b457fbe13`.
+
+R26 recebe a saída integral do mesmo comando Git em um arquivo temporário fora
+do checkout, fecha o descritor, lê os bytes e remove o temporário. Mantém
+argumentos, cwd, stderr, falha não zero, UTF-8 e parser. O delta do runtime é
+explícito: **8 de 9 inputs vinculados permanecem exatos**. O protocolo, o helper
+de relógio, o spec normal, o corpus completo, SCIP, budgets, repeats, retries e
+prazos permanecem iguais. A correção não altera App, código nativo ou gerados.
+[Plano e hashes](evidence/r26-git-transport-candidate.json).
+
+O teste novo usa uma listagem Git real acima de 1 MiB e verifica todos os bytes,
+paths e SHA; outro caso verifica uma falha Git real e limpeza. Os dois casos
+entram no comando existente de transporte, junto dos dois testes SSE. Esse gate
+e o programa completo de tipos E2E devem passar no Actions antes de disparar
+o mesmo benchmark normal de **306 observações**. Nenhum desses resultados está
+antecipado nesta publicação. O PASS focal do painel C59 permanece no seu alcance.
+
+Campanha **IN_PROGRESS / NOT_GRANTED**, C05 **NOT_VERIFIABLE**, humanos **0/5**.
+Sem merge/deploy, teste local ou reinício do app do dono. A proposta estática
+NATIVE-1 não foi aplicada.
+
+## Checkpoint anterior — R25.2: painel aprovado, preparação normal bloqueada
 
 A fonte qualificada é `c59cb563c05ee71973576d755157bf38edf0e771`, árvore
 `6d00ea4e2f1c7de4ad62f19e223797c106800453`. O produto continua byte a byte

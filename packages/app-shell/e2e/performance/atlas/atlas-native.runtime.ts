@@ -2,8 +2,11 @@ import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import {
+  closeSync,
   existsSync,
   lstatSync,
+  mkdtempSync,
+  openSync,
   readFileSync,
   readdirSync,
   readlinkSync,
@@ -11,6 +14,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs"
+import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { Effect, Layer, Schema } from "effect"
 import { HttpRouter, HttpServer } from "effect/unstable/http"
@@ -457,8 +461,21 @@ function availableMemory(): number | null {
   }
 }
 
-function git(directory: string, args: string[]) {
-  return execFileSync("git", args, { cwd: directory, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
+export function git(directory: string, args: string[]) {
+  // The complete checkout listing can exceed execFileSync's pipe buffer. Capture all stdout outside the checkout.
+  const capture = mkdtempSync(join(tmpdir(), "atlas-performance-git-"))
+  try {
+    const output = join(capture, "stdout")
+    const descriptor = openSync(output, "wx", 0o600)
+    try {
+      execFileSync("git", args, { cwd: directory, encoding: "utf8", stdio: ["ignore", descriptor, "pipe"] })
+    } finally {
+      closeSync(descriptor)
+    }
+    return readFileSync(output, "utf8").trim()
+  } finally {
+    rmSync(capture, { recursive: true, force: true })
+  }
 }
 function digest(bytes: string | Uint8Array) {
   return createHash("sha256").update(bytes).digest("hex")
