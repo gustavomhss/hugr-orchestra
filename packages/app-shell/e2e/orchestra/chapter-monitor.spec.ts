@@ -117,5 +117,5 @@ test("Monitor keeps its categories and manual readings visible in a compact wind
   await retry
   await monitor.getByRole("searchbox", { name: "Filter Worktrees" }).fill("no matching checkout")
   failure.resolve()
-  await expect(monitor.getByRole("alert").filter({ hasText: "The disk reading failed" })).toBeVisible()
+  await expect(monitor.getByRole("alert").filter({ hasText: "Clear the filter to find the worktree and retry." })).toBeVisible()
 })

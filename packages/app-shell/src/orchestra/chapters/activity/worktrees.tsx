@@ -129,7 +129,7 @@ export function ActivityWorktrees(props: { query: string }) {
       </Show>
       <Show when={Object.entries(state().reads).some(([recordID, read]) =>
         read.failed && !shown().some((row) => row.recordID === recordID))}>
-        <p class="activity-error" role="alert">{language.t("orchestra.monitor.diskFailed")}</p>
+        <p class="activity-error" role="alert">{language.t("orchestra.monitor.worktreeHiddenReadFailed")}</p>
       </Show>
       <Show
         when={state().snapshot !== undefined}
