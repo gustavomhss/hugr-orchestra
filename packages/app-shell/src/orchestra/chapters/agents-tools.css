@@ -6,6 +6,9 @@
   --agent-resource-mark-size: 32px;
   --agent-resource-control-height: 30px;
   --agent-resource-summary-height: 112px;
+  --agent-resource-search-width: 240px;
+  --agent-resource-reading-width: 72ch;
+  --agent-resource-status-width: 12ch;
   --agent-resource-rule: 1px;
   --agent-resource-focus: 2px;
   container: agent-resources / inline-size;
@@ -30,7 +33,7 @@
   gap: var(--agent-resource-meta-gap);
 }
 .agent-resource-browser .agent-resource-search {
-  flex: 1 1 240px;
+  flex: 1 1 var(--agent-resource-search-width);
   block-size: var(--agent-resource-control-height);
   border-radius: var(--orchestra-radius-sm);
 }
@@ -175,7 +178,7 @@
   font: 500 var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
 }
 .agent-resource-description {
-  max-inline-size: 72ch;
+  max-inline-size: var(--agent-resource-reading-width);
   margin: 0;
   color: var(--mx-strong);
   font: var(--orchestra-font-size-md) / 1.65 var(--mx-sans);
@@ -271,7 +274,7 @@
   .agent-engine-status {
     grid-column: 3;
     grid-row: 1;
-    max-inline-size: 12ch;
+    max-inline-size: var(--agent-resource-status-width);
   }
 }
 @container agent-resources (max-width: 340px) {
