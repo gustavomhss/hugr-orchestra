@@ -37,7 +37,7 @@ export interface AtlasNativeReady {
 
 // A Bun child hosts the actual Core and Server packages. No Core runtime enters Playwright's Node transform.
 // Only the previously absent index output belongs to this fixture; the existing native store is never installed.
-async function serveAtlas(directory: string, receiptPath: string, diagnostics = false) {
+async function serveAtlas(directory: string, receiptPath: string, diagnostics = false, readDiagnostics = false) {
   const started = performance.now()
   const progress = (phase: string, detail: Record<string, unknown> = {}) => {
     const memory = process.memoryUsage()
@@ -249,12 +249,16 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
       ),
       { disableLogger: true },
     )
+    const readDiagnosticModule = readDiagnostics ? await import("./atlas-native-read.diagnostics") : undefined
+    const readObserver = readDiagnosticModule?.createAtlasReadDiagnostics((record) =>
+      progress("http-snapshot-observation", record))
+    if (readObserver) receipt.readDiagnostics = readObserver.summary
     const requests: { method: string; path: string; status: number }[] = []
     const server = Bun.serve({
       hostname: "127.0.0.1",
       port: 0,
       async fetch(request, listener) {
-        const response = await web.handler(request)
+        const response = await (readObserver ? readObserver.run(web.handler, request) : web.handler(request))
         // The actual event route heartbeats every 15s; Bun's default 10s idle timer must not cut that stream.
         if (response.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() === "text/event-stream")
           listener.timeout(request, 0)
@@ -272,14 +276,27 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
     url.searchParams.set("location[directory]", directory)
     progress("snapshot-start")
     const response = await fetch(url)
-    assert.equal(response.status, 200, await response.clone().text())
-    const snapshot = Schema.decodeUnknownSync(Schema.Struct({ data: AtlasSnapshotResult }))(await response.json()).data
+    const decodeSnapshot = Schema.decodeUnknownSync(Schema.Struct({ data: AtlasSnapshotResult }))
+    const captured = readDiagnosticModule
+      ? await readDiagnosticModule.captureAtlasReadBody(
+          response, join(dirname(receiptPath), "atlas-read-body-0.json.gz"), decodeSnapshot)
+      : undefined
+    assert.equal(response.status, 200, captured ? undefined : await response.clone().text())
+    const snapshot = (captured ? captured.value : decodeSnapshot(await response.json())).data
     assert.equal(snapshot.state, "ok")
     if (snapshot.state !== "ok" || !snapshot.catalog || !snapshot.readManifest)
       throw new Error("HTTP did not return the native catalog and manifest")
     assert.equal(snapshot.readManifest.projectId, indexed.projectId)
     assert.equal(snapshot.readManifest.code?.revision, process.env.GITHUB_SHA)
     assert.equal(snapshot.readManifest.index?.state, "available")
+    if (captured) {
+      const preparation = {
+        ...captured.receipt, manifestId: snapshot.readManifest.manifestId,
+        projectId: snapshot.readManifest.projectId, revision: snapshot.readManifest.code?.revision,
+      }
+      receipt.readPreparation = preparation
+      progress("http-snapshot-body", preparation)
+    }
     progress("snapshot-complete", { manifestId: snapshot.readManifest.manifestId })
     progress("corpus-audit-start")
     for (const id of [scopeA, scopeB, ...selections])
@@ -500,9 +517,9 @@ function storeBytes(directory: string, excludeOutput = false): { path: string; k
 if (import.meta.main) {
   const [directory, receiptPath, mode] = process.argv.slice(2)
   assert.ok(directory && receiptPath, "Expected checkout and native receipt paths")
-  assert.ok(mode === undefined || mode === "--diagnostics", "Unsupported native fixture argument")
+  assert.ok(mode === undefined || mode === "--diagnostics" || mode === "--read-diagnostics", "Unsupported native fixture argument")
   try {
-    await serveAtlas(directory, receiptPath, mode === "--diagnostics")
+    await serveAtlas(directory, receiptPath, mode === "--diagnostics", mode === "--read-diagnostics")
   } catch (error) {
     if (!existsSync(receiptPath))
       writeFileSync(
@@ -523,3 +540,4 @@ if (import.meta.main) {
     throw error
   }
 }
+

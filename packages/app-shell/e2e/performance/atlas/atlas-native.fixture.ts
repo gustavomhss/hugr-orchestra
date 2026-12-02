@@ -8,7 +8,8 @@ import type { Page, TestInfo } from "@playwright/test"
 import type { AtlasNativeReady } from "./atlas-native.runtime"
 
 /** Boots the real HttpApi in Bun; the browser does not intercept or fulfill any API request. */
-export async function startAtlasNative(testInfo: TestInfo, options: { diagnostics?: boolean } = {}) {
+export async function startAtlasNative(testInfo: TestInfo, options: { diagnostics?: boolean; readDiagnostics?: boolean } = {}) {
+  assert.ok(!(options.diagnostics && options.readDiagnostics), "Choose one native diagnostic profile")
   assert.ok(process.env.CI === "true" && process.env.GITHUB_WORKSPACE, "Actions checkout required")
   const temporary = mkdtempSync(join(tmpdir(), "atlas-performance-"))
   const receiptPath = testInfo.outputPath("atlas-native-receipt.json")
@@ -22,7 +23,7 @@ export async function startAtlasNative(testInfo: TestInfo, options: { diagnostic
   const child = spawn(
     process.versions.bun ? process.execPath : "bun",
     [fileURLToPath(new URL("./atlas-native.runtime.ts", import.meta.url)), process.env.GITHUB_WORKSPACE, receiptPath,
-      ...(options.diagnostics ? ["--diagnostics"] : [])],
+      ...(options.readDiagnostics ? ["--read-diagnostics"] : options.diagnostics ? ["--diagnostics"] : [])],
     {
       cwd: process.env.GITHUB_WORKSPACE,
       stdio: ["pipe", "pipe", "pipe"],
@@ -212,3 +213,4 @@ export async function prepareAtlasPage(page: Page, native: AtlasNativeReady) {
     )
   }, native)
 }
+
