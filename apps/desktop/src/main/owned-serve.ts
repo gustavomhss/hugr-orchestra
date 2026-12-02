@@ -23,6 +23,7 @@ import { DesktopExpectedCLIVersionEnv } from "@orchestra/core/installation/versi
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { clearActivityCustodyEnvironment, type ActivityCustody } from "./activity-custody"
 import { DesktopOmni } from "./omni-process"
+export { sidecarMode } from "./sidecar-mode"
 
 // The desktop-owned V2 server: the bundled CLI as `orchestra serve`, a child of this app and its default server. It is
 // not the shared background daemon.
@@ -934,12 +935,6 @@ export async function startOwnedServe(options: {
 
 function validHumanID(value: unknown): value is string {
   return typeof value === "string" && value.length > 0 && value.length <= 160 && value.trim() === value
-}
-
-/** The server a launch uses, from `ORCHESTRA_SIDECAR`: the desktop-owned child unless "shared" asks for the shared daemon. */
-export function sidecarMode(value: string | undefined) {
-  if (value === "shared") return "shared" as const
-  return "owned" as const
 }
 
 async function healthy(url: string, password: string, signal: AbortSignal, expectedVersion?: string) {
