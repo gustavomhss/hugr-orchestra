@@ -27,6 +27,8 @@ impl Sup {
     pub(super) fn spawn(&mut self, s: Spawn) -> Result<(), Closed> {
         #[cfg(target_os = "linux")]
         let mut s = s;
+        #[cfg(target_os = "macos")]
+        super::mac_pid_trace::mark("sup_spawn_request", s.req, 0);
         let pipes = usize::from(s.stdin == Slot::Pipe) + 1 + usize::from(s.stderr == Slot::Pipe);
         let fds = self.chan.take_fds(if s.pty.is_some() { 0 } else { pipes })?;
         let req = s.req;
@@ -42,6 +44,8 @@ impl Sup {
             Err(Fail::new(FailCode::Io, 0, msg))
         } else {
             Prepared::new(s).and_then(|p| {
+                #[cfg(target_os = "macos")]
+                super::mac_pid_trace::mark("sup_prepared", req, 0);
                 #[cfg(target_os = "linux")]
                 let mut p = p;
                 #[cfg(target_os = "linux")]
@@ -125,6 +129,8 @@ impl Sup {
             pid: pid.cast_unsigned(),
             pty_ends,
         };
+        #[cfg(target_os = "macos")]
+        super::mac_pid_trace::mark("sup_reply_enqueue", req, pid.cast_unsigned());
         self.chan.send(&msg, host_end).map_err(|e| Closed::Proto(e.0))
     }
 }
