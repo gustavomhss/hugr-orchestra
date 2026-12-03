@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto"
-import { expect, test } from "@playwright/test"
+import { expect, test, type Locator } from "@playwright/test"
 import { Schema } from "effect"
 import { AtlasSnapshot } from "@orchestra/schema/atlas-screen"
 import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
+import { ATLAS_ICONS, type AtlasIconName } from "../../src/orchestra/chapters/atlas/kit/icons"
 import { nodeCard, readyView } from "../performance/atlas/atlas-measurement"
 import { SYNTHETIC, syntheticSnapshot } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
@@ -40,6 +41,7 @@ test("Atlas refresh replaces label and relations under the same HEAD and manifes
     ...syntheticSnapshot,
     catalog: {
       ...catalog,
+      coverage: { ...catalog.coverage, classification: "unknown" },
       nodes: catalog.nodes.map((node) => node.id === SYNTHETIC.anchor ? { ...node, label } : node),
       edges: catalog.edges.map((edge) =>
         edge.relation === "depends-on" && edge.from === SYNTHETIC.consumer && edge.to === SYNTHETIC.anchor
@@ -78,6 +80,29 @@ test("Atlas refresh replaces label and relations under the same HEAD and manifes
     const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
     const explorer = workspace.locator('[data-atlas-v2="explorer"]')
     const selected = nodeCard(page, SYNTHETIC.anchor)
+    const coverage = explorer.locator(":scope > .atv-read-strip > details.atv-read-context")
+    const coverageIcon = coverage.locator(".atv-coverage > svg")
+    const fileIcons = selected.locator(".atv-node-icon > svg, .atv-kind > svg")
+    const checkGlyph = async (icon: Locator, name: AtlasIconName) => {
+      await expect(icon).toHaveAttribute("viewBox", "0 0 16 16")
+      await expect(icon).toHaveAttribute("aria-hidden", "true")
+      await expect(icon).toHaveClass("wf-ic")
+      const content = await icon.evaluate((element, markup) => {
+        const original = document.createElementNS("http://www.w3.org/2000/svg", "svg")
+        original.innerHTML = markup
+        return {
+          observed: element.innerHTML,
+          original: original.innerHTML,
+          namespace: [element, ...element.querySelectorAll("*")].map((node) => node.namespaceURI),
+        }
+      }, ATLAS_ICONS[name])
+      expect(content.observed).toBe(content.original)
+      expect(content.namespace.every((namespace) => namespace === "http://www.w3.org/2000/svg")).toBe(true)
+    }
+    const checkFileIcons = async () => {
+      await expect(fileIcons).toHaveCount(2)
+      for (const icon of await fileIcons.all()) await checkGlyph(icon, "code")
+    }
     const inspector = explorer.locator('[data-atlas-v2="inspector"]')
     const relations = inspector.locator(".atv-object-relations")
     const paths = relations.locator("button.atv-relation-row code")
@@ -90,6 +115,11 @@ test("Atlas refresh replaces label and relations under the same HEAD and manifes
       selection: SYNTHETIC.anchor,
     }
     await readyView(page, view)
+    // Repeated glyphs own their children; parsing reuse must not move one icon into another.
+    await checkFileIcons()
+    await expect(coverage).toHaveCount(1)
+    await expect(coverage).toHaveAttribute("data-coverage", "partial")
+    await checkGlyph(coverageIcon, "warning")
     await expect(inspector.getByRole("heading", { name: "atlas-route.ts", exact: true })).toBeVisible()
     await relations.locator("summary").click()
     await expect(paths).toHaveText([SYNTHETIC.consumer, SYNTHETIC.component])
@@ -128,6 +158,10 @@ test("Atlas refresh replaces label and relations under the same HEAD and manifes
       })
       // Response completion is not rendering completion: wait for the real card, inspector and relation contents.
       await readyView(page, view)
+      await checkFileIcons()
+      // The live coverage change switches warning to info, including after an identical refresh.
+      await expect(coverage).toHaveAttribute("data-coverage", "unknown")
+      await checkGlyph(coverageIcon, "info")
       await expect(selected.locator(".atv-node-title > strong")).toHaveText(label)
       await expect(inspector.getByRole("heading", { name: label, exact: true })).toBeVisible()
       await expect(inspector.locator(".atv-inspector-heading > code")).toHaveText(SYNTHETIC.anchor)

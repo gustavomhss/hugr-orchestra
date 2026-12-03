@@ -1,3 +1,4 @@
+import { batch, createSignal } from "solid-js"
 import { createStore, unwrap } from "solid-js/store"
 import { pathKey } from "@/utils/path-key"
 import { createWarm } from "../../warm"
@@ -54,7 +55,12 @@ export function createAtlasController(
 ) {
   const warm = options.warm ?? shared
   const now = options.now ?? Date.now
+  // Snapshots are replaced whole; keep their payload out of the store's recursive input unwrapping.
+  const [snapshot, setSnapshot] = createSignal<AtlasSnapshot>()
   const [state, setState] = createStore<State>({
+    get snapshot() {
+      return snapshot()
+    },
     empty: false,
     unavailable: false,
     loading: false,
@@ -82,14 +88,16 @@ export function createAtlasController(
     const result = describe(error)
     if (result.unavailable) {
       cancel()
-      setState({
-        snapshot: undefined,
-        review: undefined,
-        empty: false,
-        unavailable: true,
-        loading: false,
-        pending: [],
-        error: undefined,
+      batch(() => {
+        setSnapshot(undefined)
+        setState({
+          review: undefined,
+          empty: false,
+          unavailable: true,
+          loading: false,
+          pending: [],
+          error: undefined,
+        })
       })
       return
     }
@@ -129,17 +137,23 @@ export function createAtlasController(
     if (isAtlasEmpty(data)) {
       life.readVersion++
       warm.write(state.key!, { empty: true })
-      return setState({ snapshot: undefined, review: undefined, empty: true, reasoning: {}, own: {}, health: undefined })
+      return batch(() => {
+        setSnapshot(undefined)
+        setState({ review: undefined, empty: true, reasoning: {}, own: {}, health: undefined })
+      })
     }
     const kept = review === undefined || isAtlasEmpty(review) ? undefined : review
     warm.write(state.key!, { snapshot: data, review: kept, empty: false })
     const changed = !same(state.snapshot, data)
     if (changed) life.readVersion++
     // An unchanged read keeps the stored objects, so the model built from the snapshot is not rebuilt.
-    setState({
-      ...(changed ? { snapshot: data, reasoning: {}, own: {}, health: undefined } : {}),
-      ...(same(state.review, kept) ? {} : { review: kept }),
-      empty: false,
+    batch(() => {
+      if (changed) setSnapshot(() => data)
+      setState({
+        ...(changed ? { reasoning: {}, own: {}, health: undefined } : {}),
+        ...(same(state.review, kept) ? {} : { review: kept }),
+        empty: false,
+      })
     })
   }
   // The window-focus read: skipped while the last one is recent.
@@ -227,18 +241,20 @@ export function createAtlasController(
       const key = `${next.server}\0${pathKey(next.directory)}`
       // A directory read before shows its last snapshot while the fresh read runs.
       const held = warm.read(key)
-      setState({
-        key,
-        review: held?.review,
-        snapshot: held?.snapshot,
-        empty: held?.empty ?? false,
-        unavailable: false,
-        loading: false,
-        error: undefined,
-        health: undefined,
-        reasoning: {},
-        own: {},
-        pending: [],
+      batch(() => {
+        setSnapshot(() => held?.snapshot)
+        setState({
+          key,
+          review: held?.review,
+          empty: held?.empty ?? false,
+          unavailable: false,
+          loading: false,
+          error: undefined,
+          health: undefined,
+          reasoning: {},
+          own: {},
+          pending: [],
+        })
       })
       await refresh()
     },
@@ -251,11 +267,13 @@ export function createAtlasController(
 }
 
 // Compare all snapshot content, including the compound read manifest when the backend supplies it. Each object is
-// serialized once: a read adopted into the store is compared next time by its remembered text. The store only
-// ever replaces these objects whole, so the remembered text cannot go stale.
+// serialized only when another reading exists, then reused by later comparisons. The store only ever
+// replaces these objects whole, so the remembered text cannot go stale.
 const serialized = new WeakMap<object, string | undefined>()
 
 function same(stored: unknown, next: unknown) {
+  // With no previous reading there is nothing to compare; serialize only when both readings exist.
+  if (stored === undefined || next === undefined) return stored === next
   return text(unwrap(stored)) === text(next)
 }
 

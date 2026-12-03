@@ -1,3 +1,13 @@
+# Continuidade R35 — candidato funcionalmente qualificado, medição em execução
+
+Em 2026-12-03, a recuperação publicou o checkpoint R34 em `5e7d18488aa77a89840e800289779b3925cc71bb` e avançou o candidato de primeiro mapa até `b96c055f5f416b246773cc05c07f6239d888f9e0`. Server `47131498375` (16/521), UI `47132373967`, tipos `47132383743` e página de produção `47132394330` concluíram com testes/cleanups SUCCESS. As falhas iniciais de include E2E e request/config têm correções explícitas e devem permanecer no histórico.
+
+Medição representativa iniciada em `47133493251`, snapshot `0bcf20c15fb5211da09fd0643662943881ab6c22`, com protocolo/harness/request R33 inalterados. Não antecipar resultado nem promover o workflow verde a performance PASS. Base de produto fixa R34/dev `528d34c`; dev foi observado em `b2437db`, sem incorporar esse avanço à medição. Ver [CURRENT.md](CURRENT.md).
+
+Campanha **IN_PROGRESS / NOT_GRANTED**, performance **NOT_CERTIFIED**, humanos **0/5**, C05 **CLOSED**. Próximo: revisar a coleta, registrar evidências, conferir guards do HEAD efetivo e continuar o gargalo técnico remanescente. Sem merge em dev, deploy ou execução local de produto.
+
+---
+
 # Ponto atual de retomada — R34
 
 **Composição com dev qualificada; desempenho ainda aberto.** Campanha **IN_PROGRESS / NOT_GRANTED**, performance **NOT_CERTIFIED**, humanos **0/5**, busca histórica C05 **CLOSED**. Este bloco atualiza a retomada; todo o conteúdo anterior de RESUME, incluindo o checkpoint e histórico R33, está preservado literalmente após o separador.

@@ -11,6 +11,7 @@
     "../src/orchestra/palette/catalog.ts",
     "../src/orchestra/palette/context.tsx",
     "../src/orchestra/chapters/atlas/atlas-route.ts",
+    "../src/orchestra/chapters/atlas/kit/icons.ts",
     "../src/client-events.ts",
     "../src/client-events/**/*.ts",
     "../src/session-types.ts",

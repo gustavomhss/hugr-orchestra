@@ -3,7 +3,7 @@ import type { AtlasTransport } from "@/orchestra/chapters/atlas/atlas-api"
 import type { AtlasOutput, AtlasSnapshot } from "@/orchestra/chapters/atlas/atlas-types"
 import { solidDom } from "./solid-dom"
 
-const { createRoot, createMemo }: typeof import("solid-js") = await import("solid-js")
+const { createRoot, createMemo, createComputed }: typeof import("solid-js") = await import("solid-js")
 const { unwrap }: typeof import("solid-js/store") = await import("solid-js/store")
 const { createAtlasController, createAtlasWarm }: typeof import(
   "@/orchestra/chapters/atlas/atlas-controller"
@@ -82,6 +82,7 @@ function reading(label: string, destination: string): Reading {
 function mount() {
   return createRoot((dispose) => {
     let next: AtlasOutput<"snapshot"> | Error = { state: "empty" } as AtlasOutput<"snapshot">
+    let held: string[] = []
     // Only the two reads are exercised. Unexpected writes have no stub and fail loudly.
     const transport = {
       snapshot: async () => {
@@ -89,7 +90,7 @@ function mount() {
         return next
       },
       review: async () => ({
-        state: "ok", unreadable: false, held: [], proposals: [], memoryProposals: [],
+        state: "ok", unreadable: false, held, proposals: [], memoryProposals: [],
         interview: { batch: [], deferred: 0 },
       } as AtlasOutput<"review">),
     } as AtlasTransport
@@ -110,13 +111,24 @@ function mount() {
       return current ? createWorkspaceModel(current, (key: string) => key) : undefined
     })
     const selection = createMemo(() => workspace()?.detail("scope/item.ts"))
+    const observations: { label: string | null; held: string[] | null; empty: boolean }[] = []
+    createComputed(() => {
+      observations.push({
+        label: selection()?.node.title ?? null,
+        held: controller.state.review?.held.slice() ?? null,
+        empty: controller.state.empty,
+      })
+    })
     mounted.push(() => {
       controller.dispose()
       dispose()
     })
     return {
-      controller, model, workspace, selection,
-      reply(value: AtlasOutput<"snapshot"> | Error) { next = value },
+      controller, model, workspace, selection, observations,
+      reply(value: AtlasOutput<"snapshot"> | Error, nextHeld: string[] = []) {
+        next = value
+        held = nextHeld
+      },
       select(directory = "/model-handoff") {
         return controller.select({ server: "local", directory, transport })
       },
@@ -197,4 +209,20 @@ test("whole-snapshot handoff preserves identical reads, replaces the same select
   expect(JSON.stringify(first)).toBe(firstBytes)
   expect(JSON.stringify(identical)).toBe(identicalBytes)
   expect(JSON.stringify(next)).toBe(nextBytes)
+})
+
+test("snapshot, paired review and empty state publish atomically to reactive consumers", async () => {
+  const view = mount()
+  view.reply(reading("First reading", "dep/old.ts"), ["first-review"])
+  await view.select()
+  view.reply(reading("Second reading", "dep/new.ts"), ["second-review"])
+  await view.controller.refresh()
+  view.reply({ state: "empty" } as AtlasOutput<"snapshot">)
+  await view.controller.refresh()
+  expect(view.observations).toEqual([
+    { label: null, held: null, empty: false },
+    { label: "First reading", held: ["first-review"], empty: false },
+    { label: "Second reading", held: ["second-review"], empty: false },
+    { label: null, held: null, empty: true },
+  ])
 })
