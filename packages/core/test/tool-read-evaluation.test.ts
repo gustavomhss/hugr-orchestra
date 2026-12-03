@@ -181,6 +181,10 @@ describe("read model evaluation qualification", () => {
       expect(ReadEvaluationSurface.resultText(result.calls[1].result)).not.toContain("B=3")
       const proof = ReadEvaluationIntegrity.comparisons(scenario,result.calls)
       expect(proof.reconstructed[0].text).toContain("B=3\nC=4")
+      const visibleBaseline = result.calls[0].result
+      result.calls[0].result = {type:"text",value:"Earlier source content was removed"}
+      expect(ReadEvaluationIntegrity.comparisons(scenario,result.calls).reconstructed).toEqual([])
+      result.calls[0].result = visibleBaseline
       result.calls[1].result = {type:"text",value:ReadEvaluationSurface.resultText(result.calls[1].result).replace('"removed":"2"','"removed":"9"')}
       expect(ReadEvaluationIntegrity.comparisons(scenario,result.calls).violations.length).toBe(1)
     } finally {
