@@ -85,17 +85,20 @@ export function inspect(file) {
 }
 
 /** Checks the actual shipped bytes, shared by build, pack and clean-install proofs. */
-export function validateBinaries(id, addon, supervisor) {
+export function validateBinaries(id, addon, supervisor, service) {
   const p = PLATFORMS[id];
   assert(p, `unknown platform ${id}`);
-  for (const file of [addon, supervisor]) assert(existsSync(file), `${file} is missing: build it first (npm/README.md)`);
+  for (const file of [addon, supervisor, ...(service ? [service] : [])]) assert(existsSync(file), `${file} is missing: build it first (npm/README.md)`);
   const want = { format: FORMAT[p.os], cpu: p.cpu };
   const lib = inspect(addon);
   assert.deepEqual({ format: lib.format, cpu: lib.cpu }, want, `${addon} is not a ${id} addon`);
   const sup = inspect(supervisor);
   assert.deepEqual({ format: sup.format, cpu: sup.cpu }, want, `${supervisor} is not a ${id} supervisor`);
+  const svc = service ? inspect(service) : undefined;
+  if (svc) assert.deepEqual({ format: svc.format, cpu: svc.cpu }, want, `${service} is not a ${id} service`);
   if (p.os === "linux") {
     assert(sup.static, `${supervisor} is dynamically linked: the Linux supervisor is the static musl build`);
+    if (svc) assert(svc.static, `${service} is dynamically linked: the Linux service is the static musl build`);
     const musl = lib.needed.filter((n) => /^libc\.musl-|^ld-musl-|^libc\.so$/.test(n));
     const glibc = lib.needed.filter((n) => n === "libc.so.6");
     assert.equal(
@@ -104,7 +107,7 @@ export function validateBinaries(id, addon, supervisor) {
       `${addon} is not a ${p.libc} addon: it needs ${JSON.stringify(lib.needed)}${p.libc === "musl" ? " (build it with RUSTFLAGS=\"-C target-feature=-crt-static\")" : ""}`,
     );
   }
-  return { addon: lib, supervisor: sup };
+  return { addon: lib, supervisor: sup, ...(svc && { service: svc }) };
 }
 
 export function validateRuntimeIdentity(identity, runtime, id) {
@@ -137,12 +140,15 @@ assert.deepEqual(
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "tarballs"), { recursive: true });
 
-/** Stages `files` (name in the package -> source) with `json` as its package.json, packs it, and checks the tarball. */
-function pack(json, files, supervisor) {
+/** Stages explicit files with package.json, then checks every shipped file and executable mode. */
+function pack(json, files, executables = []) {
   const dir = join(out, "stage", json.name);
   mkdirSync(dir, { recursive: true });
-  for (const [name, from] of Object.entries(files)) copyFileSync(from, join(dir, name));
-  if (supervisor) chmodSync(join(dir, supervisor), 0o755);
+  for (const [name, from] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, name)), { recursive: true });
+    copyFileSync(from, join(dir, name));
+  }
+  for (const name of executables) chmodSync(join(dir, name), 0o755);
   writeFileSync(join(dir, "package.json"), `${JSON.stringify(json, null, 2)}\n`);
   npm(["pack", "--silent", "--pack-destination", "../../tarballs"], dir);
 
@@ -152,8 +158,8 @@ function pack(json, files, supervisor) {
   const tar = (...args) => execFileSync("tar", args, { cwd: join(out, "tarballs"), encoding: "utf8" });
   const listing = tar("-tvzf", tgz).trim().split("\n").map((l) => l.split(/\s+/));
   assert.deepEqual(listing.map((l) => l.at(-1)).sort(), ["package.json", ...Object.keys(files)].map((n) => `package/${n}`).sort(), `${tgz}: unexpected contents`);
-  if (supervisor && process.platform !== "win32") {
-    assert(listing.find((l) => l.at(-1) === `package/${supervisor}`)[0].startsWith("-rwx"), `${supervisor} lost its execute bit in ${tgz}`);
+  for (const name of process.platform === "win32" ? [] : executables) {
+    assert(listing.find((l) => l.at(-1) === `package/${name}`)[0].startsWith("-rwx"), `${name} lost its execute bit in ${tgz}`);
   }
   assert.equal(JSON.parse(tar("-xzOf", tgz, "package/package.json")).scripts, undefined, `${tgz} has scripts`);
   console.log(`packed ${join(out, "tarballs", tgz)}`);
@@ -162,15 +168,17 @@ function pack(json, files, supervisor) {
 for (const id of ids) {
   const p = PLATFORMS[id];
   const exe = `hugr-omni-supervisor${p.os === "win32" ? ".exe" : ""}`;
+  const serviceExe = `hugr-omni-service${p.os === "win32" ? ".exe" : ""}`;
   const addon = join(target, p.addon, "release", p.lib);
   const supervisor = join(target, p.supervisor, "release", exe);
-  console.log(`binary proof ${id}: ${JSON.stringify(validateBinaries(id, addon, supervisor))}`);
+  const service = join(target, p.supervisor, "release", serviceExe);
+  console.log(`binary proof ${id}: ${JSON.stringify(validateBinaries(id, addon, supervisor, service))}`);
 
   pack(
     {
       name: `hugr-omni-${id}`,
       version: main.version,
-      description: `The native addon and the supervisor of hugr-omni for ${id}. Install hugr-omni, not this package.`,
+      description: `The native addon, supervisor and service of hugr-omni for ${id}. Install hugr-omni, not this package.`,
       license: main.license,
       repository: main.repository,
       homepage: main.homepage,
@@ -179,11 +187,11 @@ for (const id of ids) {
       cpu: [p.cpu],
       ...(p.libc && { libc: [p.libc] }),
       main: "hugr-omni.node",
-      files: ["hugr-omni.node", exe, ...Object.keys(licenses)],
+      files: ["hugr-omni.node", exe, serviceExe, ...Object.keys(licenses)],
       engines: main.engines,
     },
-    { "hugr-omni.node": addon, [exe]: supervisor, ...licenses },
-    exe,
+    { "hugr-omni.node": addon, [exe]: supervisor, [serviceExe]: service, ...licenses },
+    [exe, serviceExe],
   );
 }
 
@@ -193,5 +201,5 @@ pack({ ...main, files: [...main.files, ...Object.keys(licenses)] }, {
   ...Object.fromEntries(main.files.map((f) => [f, join(nodeDir, f)])),
   ...licenses,
   ...(existsSync(readme) && { "README.md": readme }),
-});
+}, Object.values(main.bin ?? {}));
 }

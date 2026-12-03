@@ -76,8 +76,10 @@ const existingGuest = process.env.HUGR_BUILD_EXISTING_MUSL_GUEST === "1" ? verif
 const windows = id.startsWith("win32-");
 const lib = windows ? "hugr_omni_node.dll" : id.startsWith("darwin-") ? "libhugr_omni_node.dylib" : "libhugr_omni_node.so";
 const exe = `hugr-omni-supervisor${windows ? ".exe" : ""}`;
+const serviceExe = `hugr-omni-service${windows ? ".exe" : ""}`;
 const addon = join(target, p.addon, "release", lib);
 const supervisor = join(target, p.supervisor, "release", exe);
+const service = join(target, p.supervisor, "release", serviceExe);
 
 if (p.build !== "alpine") {
   // The toolchain rust-toolchain.toml names, with the targets this platform needs (the musl rows install theirs in Alpine).
@@ -88,7 +90,7 @@ if (p.build !== "alpine") {
 if (p.build === "zig") {
   // glibc Linux: the addon at the glibc 2.17 floor (zig), the supervisor static (musl).
   run("cargo", ["zigbuild", "--release", "-p", "hugr-omni-node", "--target", `${p.addon}.2.17`]);
-  run("cargo", ["build", "--release", "-p", "omni-supervisor", "--target", p.supervisor]);
+  run("cargo", ["build", "--release", "-p", "omni-supervisor", "-p", "omni-service", "--target", p.supervisor]);
   // The highest GLIBC_ version the addon's dynamic symbols need. The positive control is that one is named at all.
   const versions = read("objdump", ["-T", addon]).match(/GLIBC_[0-9.]*/g) ?? [];
   const floor = versions.map((v) => [v, v.slice(6).split(".").map(Number)]).sort(([, a], [, b]) => {
@@ -105,48 +107,49 @@ if (p.build === "zig") {
   assert(target === join(root, "target"), "the alpine build writes ./target: unset CARGO_TARGET_DIR");
   if (existingGuest) {
     checks.existingMuslGuest = existingGuest;
-    run("cargo", ["build", "--locked", "--release", "-p", "omni-supervisor", "--target", p.supervisor]);
+    run("cargo", ["build", "--locked", "--release", "-p", "omni-supervisor", "-p", "omni-service", "--target", p.supervisor]);
     run("cargo", ["build", "--locked", "--release", "-p", "hugr-omni-node", "--target", p.addon],
       { RUSTFLAGS: "-C target-feature=-crt-static" });
   } else run("docker", ["run", "--rm", "-v", `${root}:/w`, "-w", "/w", "rust:1-alpine", "sh", "-euc", `
     apk add --no-cache gcc musl-dev >/dev/null
     rustup toolchain install
-    cargo build --release -p omni-supervisor --target ${p.supervisor}
+    cargo build --release -p omni-supervisor -p omni-service --target ${p.supervisor}
     RUSTFLAGS="-C target-feature=-crt-static" cargo build --release -p hugr-omni-node --target ${p.addon}`]);
   const dynamic = read("readelf", ["-d", addon]);
   console.log(dynamic);
   assert.match(dynamic, /NEEDED.*\[(libc\.musl-[^\]]*|libc\.so)\]/, "the addon does not link musl dynamically");
 } else {
-  run("cargo", ["build", "--release", "-p", "hugr-omni-node", "-p", "omni-supervisor", "--target", p.addon]);
+  run("cargo", ["build", "--release", "-p", "hugr-omni-node", "-p", "omni-supervisor", "-p", "omni-service", "--target", p.addon]);
   if (windows) {
     // H5: a static C runtime, so no Visual C++ Redistributable is needed (verify.mjs checks the installed files the
     // same way). KERNEL32 is the positive control: an import table read as empty would otherwise pass.
     checks.crtImports = {};
-    for (const file of [addon, supervisor]) {
+    for (const file of [addon, supervisor, service]) {
       const dlls = peImports(readFileSync(file));
       console.log(`CRT proof ${file}: ${JSON.stringify(dlls)}`);
       assert(dlls.some((d) => /^kernel32\.dll$/i.test(d)), `${file}: its import table reads ${JSON.stringify(dlls)}, without KERNEL32.dll`);
       const crt = dlls.filter((d) => /^(vcruntime|msvcp)/i.test(d));
       assert.deepEqual(crt, [], `${file} needs the Visual C++ runtime (${crt.join(", ")}): build it with +crt-static (.cargo/config.toml)`);
-      checks.crtImports[file === addon ? "addon" : "supervisor"] = dlls;
+      checks.crtImports[file === addon ? "addon" : file === supervisor ? "supervisor" : "service"] = dlls;
     }
   }
 }
 
-// The artifact: the two files under the names the packages and Orchestra's loader use.
+// The artifact carries the addon, the managed-child supervisor and the independent inventory service.
 const dir = join(out, id);
-const binaries = validateBinaries(id, addon, supervisor);
+const binaries = validateBinaries(id, addon, supervisor, service);
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
 copyFileSync(addon, join(dir, "hugr_omni.node"));
 copyFileSync(supervisor, join(dir, exe));
-if (!windows) chmodSync(join(dir, exe), 0o755);
+copyFileSync(service, join(dir, serviceExe));
+if (!windows) for (const name of [exe, serviceExe]) chmodSync(join(dir, name), 0o755);
 writeFileSync(join(dir, "proof.json"), JSON.stringify({
   id, source, host: { os: process.platform, cpu: process.arch }, binaries, checks,
-  sha256: Object.fromEntries(["hugr_omni.node", exe].map((name) => [name, createHash("sha256").update(readFileSync(join(dir, name))).digest("hex")])),
+  sha256: Object.fromEntries(["hugr_omni.node", exe, serviceExe].map((name) => [name, createHash("sha256").update(readFileSync(join(dir, name))).digest("hex")])),
   deno: p.build === "alpine" ? "N/A: Deno has no musl build" : "required clean-install proof",
 }, null, 2));
-console.log(`built ${id}: ${join(dir, "hugr_omni.node")} ${join(dir, exe)}`);
+console.log(`built ${id}: ${join(dir, "hugr_omni.node")} ${join(dir, exe)} ${join(dir, serviceExe)}`);
 
 function verifyExistingMuslGuest(id) {
   assert.equal(process.platform, "linux", "EXISTING_MUSL_GUEST_LINUX_REQUIRED");

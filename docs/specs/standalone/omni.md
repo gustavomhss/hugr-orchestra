@@ -1,0 +1,132 @@
+# Omni standalone release preparation
+
+Status: standalone service implementation in progress; candidate qualification is **NOT_RUN** until CI receipts below are recorded.
+Baseline: Orchestra `fc8ae331eb481432f70208beb061bcbb63d1776c`, inspected on 2026-12-02.
+
+## Product and entry point
+
+Omni supplies process ownership for programs that run other programs. Its Node binding exposes `run()` for a
+finite command and `spawn()` for streaming output, terminals and long-lived work. A handle owns a supervised
+tree and exposes `stop()`. The approved standalone direction adds a local service activated once with `omni install`,
+which discovers the current user's processes regardless of launcher or agent. No Orchestra service, model account
+or graphical application is required.
+
+Use [the standalone guide](../../guides/omni-standalone.md) and the
+[native service guide](../../../native/omni/docs/guide/service.md) for the entry points and coverage.
+The SDK and its private supervisor keep their existing guarantees. The daemon labels external processes
+`observed`; it does not infer managed ownership, collect stdio, or promise automatic external tree cleanup.
+
+This supersedes the initial SDK-only preparation scope. The service adds daemon discovery, private IPC, Linux
+identity-safe individual signalling, reversible systemd/launchd installation and a CLI. It does not add Python
+bindings, a crates.io promise, a universal exec interceptor, or a security sandbox. macOS service support is
+experimental; Windows service activation is unavailable. Linux CI cannot qualify either platform.
+
+The implementation plan and technical decisions live in
+[ADR-0006](../../../native/omni/docs/adr/0006-standalone-service.md) and the SERVICE card in the native PLAN.
+The next ownership backend must establish actual containment; installing an observer alone cannot fulfill
+the longer-term goal of managed lifecycle for every externally launched process.
+
+## Existing implementation and distribution
+
+| Observation | Evidence | Status |
+| --- | --- | --- |
+| Main npm package is `hugr-omni`, version `0.1.0`, CommonJS with TypeScript declarations; Node `>=22` | [Node manifest][O1] | SOURCE_VERIFIED |
+| Main manifest pins eight native optional packages to the same version | [Node manifest][O1], [packaging guide][O2] | SOURCE_VERIFIED |
+| Source lives in Orchestra `native/omni`; `gustavomhss/hugr-omni` is its existing read-only mirror | [mirror workflow][O3] | SOURCE_VERIFIED |
+| Mirror `main` at `f5c8a8fbace3937e06d35236ba0cd36acf54e859` and the source subtree share tree `45807f26ee19e7b3e61dcc5053fb4b3c3b1af89b` | [mirror commit][O4], [source subtree][O5] | SOURCE_VERIFIED at inspection; recheck for the candidate |
+| `pending.txt` contains comments and no pending contract entries | [pending list][O6] | SOURCE_VERIFIED; does not itself prove a green run |
+| Guarantees include historical green rows and still-planned rows; the three later platform packages have planned qualification | [GUARANTEES][O7] | SOURCE_VERIFIED; historical receipts not newly requalified |
+| README labels the TypeScript distribution pre-release and not yet published | [README][O8] | SOURCE_VERIFIED; live npm availability not independently established |
+| Packaging/build/verify scripts and a release workflow already exist | [packaging guide][O2], [release workflow][O9] | SOURCE_VERIFIED; new artifact build and install NOT_RUN |
+
+### Artifact inventory
+
+All artifacts for a release must use one version. `0.1.0` is the inspected source version, not a reservation or
+an authorization to overwrite any registry version. Check registry ownership and version availability before
+selecting the release version.
+
+| Package | Target |
+| --- | --- |
+| `hugr-omni` | JavaScript SDK, declarations and `omni` CLI; native packages remain separate |
+| `hugr-omni-linux-x64-gnu` | Linux x64, glibc |
+| `hugr-omni-linux-arm64-gnu` | Linux arm64, glibc |
+| `hugr-omni-linux-x64-musl` | Linux x64, musl |
+| `hugr-omni-linux-arm64-musl` | Linux arm64, musl |
+| `hugr-omni-darwin-arm64` | macOS arm64 |
+| `hugr-omni-darwin-x64` | macOS x64 |
+| `hugr-omni-win32-x64-msvc` | Windows x64 |
+| `hugr-omni-win32-arm64-msvc` | Windows arm64 |
+
+Do not publish the main package alone. Its current optional-dependency contract lists all eight packages.
+A Linux-only release would require an explicit, reviewed distribution-contract change; it is not a shortcut
+that this preparation authorizes.
+
+## Concrete reconciliation items
+
+The release skill and mirror reference still contain older `packages/omni` paths, and their historical
+checklists/HANDOFF refer to five platform packages. The current workflow uses `native/omni` and the manifest
+contains eight. Correct these specific statements in the canonical subtree during implementation; preserve
+historical decisions and identify them as history instead of rewriting old evidence.
+
+`GUARANTEES.md` still marks several contract/runtime rows and the musl/Windows-arm64 qualification as planned.
+Recover the referenced CI receipts and match source, artifact, platform and runtime before changing those rows.
+The public API's presence and an empty pending list do not resolve that evidence gap.
+
+The existing release procedure also requires WP-H and the K4 startup-cost criterion. Its reference is a quiet
+Linux release build, with a threshold of at most 1.25 times the standard library or at most 0.3 ms additional
+time to PID. HANDOFF records an older loaded-macOS result around +0.7 ms as open. Resolve it using applicable
+evidence; do not invent a waiver or dispatch a prohibited runner [O10], [O11].
+
+## Finite worklist
+
+| ID | Work and acceptance | State |
+| --- | --- | --- |
+| OMN-01 | Reconcile canonical path, eight-package inventory, release version/registry ownership, WP-H status and named maintainer. Preserve mirror ownership and local licenses. Resolve the specific stale documentation above. | Source map recorded; implementation NOT_RUN |
+| OMN-02 | Build an evidence matrix from existing receipts: exact source SHA, artifact hash/version, OS/CPU/libc, runtime and tested promises. Keep unavailable receipts and planned rows open; retain the K4 question explicitly. | NOT_RUN |
+| OMN-03 | Build and pack the Linux candidate in Linux/Azure CI with the existing scripts. Retain main/native tarballs, executable modes, hashes and file manifests. Keep Cargo, binding, optional packages and plugin versions consistent if a version change is needed. | NOT_RUN |
+| OMN-04 | Install the identified pair in an external Linux consumer with no Orchestra checkout. Exercise a finite command, output, typed spawn failure, timeout, streaming/tree stop and the documented PTY case. Run the existing applicable contract/release checks; retain logs and artifact identity. Execute the new guide's examples against the same source or packed entry. | NOT_RUN |
+| OMN-05 | Complete the current release support matrix using applicable existing receipts or later authorized jobs. Musl, macOS and Windows claims need their own artifacts and evidence. Record Node/Bun/Deno support separately; Deno has no musl build in the existing matrix. No new Windows/macOS jobs are authorized by this plan. | NOT_RUN |
+| OMN-06 | Reconcile README, package descriptions, installation instructions and guarantees with the qualified artifact. Resolve the declared K4/WP-H requirements and prove the mirror matches the canonical candidate source. Freeze the release receipt and exact tarball list. | NOT_RUN |
+| OMN-07 | Present the concrete version, package names, tarballs and CI receipts for the existing owner publication step. After approval, publish platform packages before the main package and use the canonical Orchestra tag route. This step is not executed by preparing or merging this document. | NOT_RUN |
+
+OMN-01 and OMN-02 precede a frozen candidate. OMN-03/OMN-04 qualify the permitted Linux work; OMN-05 closes the
+remaining current-contract evidence; OMN-06 produces the reviewable release candidate. OMN-07 is the separate
+publication action. A candidate is complete at OMN-06; a published release is complete only after OMN-07.
+
+Read instructions scoped to `native/omni` before implementation. The current change adds the service and a
+dedicated Linux workflow. It does not change the package version, publish a tag, or dispatch the multi-OS release workflow.
+
+## Small public demonstration
+
+The service demonstration is:
+
+1. Install the identified candidate package and run `omni install` once.
+2. Start a process normally from an unrelated terminal, without an Omni prefix or SDK import.
+3. Run `omni ps` and see its `observed` status and native identity; inspect `omni doctor` coverage.
+4. Uninstall the observer and confirm the independent process remains running.
+
+The separate SDK demonstration shows a useful managed lifecycle:
+
+1. Install the declared candidate artifacts, or use the explicitly labeled source-build route before registry availability.
+2. Call `run("git", ["status", "--short"])` and inspect success, exit reason and captured output.
+3. Start a small long-lived process with `spawn()`, observe readiness, and call `stop()` in `finally`.
+4. Show one process-tree cleanup case with source and receipts for the platform being demonstrated.
+
+Use the existing contract, rather than promising that every arbitrary descendant is inescapable. On Unix,
+deliberate session escape is a declared limit; supervisor death differs from host death. Omni owns processes
+created through its API/integration. The new service observes accessible same-user processes but does not own
+every process already on a user's computer [O7].
+
+## Sources
+
+[O1]: https://github.com/gustavomhss/hugr-orchestra/blob/fc8ae331eb481432f70208beb061bcbb63d1776c/native/omni/bindings/node/package.json
+[O2]: https://github.com/gustavomhss/hugr-orchestra/blob/fc8ae331eb481432f70208beb061bcbb63d1776c/native/omni/bindings/node/npm/README.md
+[O3]: https://github.com/gustavomhss/hugr-orchestra/blob/fc8ae331eb481432f70208beb061bcbb63d1776c/.github/workflows/omni-mirror.yml
+[O4]: https://github.com/gustavomhss/hugr-omni/commit/f5c8a8fbace3937e06d35236ba0cd36acf54e859
+[O5]: https://github.com/gustavomhss/hugr-orchestra/tree/fc8ae331eb481432f70208beb061bcbb63d1776c/native/omni
+[O6]: https://github.com/gustavomhss/hugr-orchestra/blob/fc8ae331eb481432f70208beb061bcbb63d1776c/native/omni/conformance/pending.txt
+[O7]: https://github.com/gustavomhss/hugr-orchestra/blob/fc8ae331eb481432f70208beb061bcbb63d1776c/native/omni/GUARANTEES.md
+[O8]: https://github.com/gustavomhss/hugr-orchestra/blob/fc8ae331eb481432f70208beb061bcbb63d1776c/native/omni/README.md
+[O9]: https://github.com/gustavomhss/hugr-orchestra/blob/fc8ae331eb481432f70208beb061bcbb63d1776c/native/omni/.github/workflows/release.yml
+[O10]: https://github.com/gustavomhss/hugr-orchestra/blob/fc8ae331eb481432f70208beb061bcbb63d1776c/native/omni/skills/omni-release/SKILL.md
+[O11]: https://github.com/gustavomhss/hugr-orchestra/blob/fc8ae331eb481432f70208beb061bcbb63d1776c/native/omni/HANDOFF.md

@@ -7,6 +7,9 @@ Agents start many processes: test runners, dev servers, language servers, packag
   <img src="../images/readme/omni-light.png" alt="Omni: the app or server, where one module imports the hugr_omni.node addon and output pumps pause at 8 MiB per stream, talks over a socketpair or named pipe to the hugr-omni-supervisor started with --host-pid, which owns up to 4,096 trees such as bun test with vite dev and esbuild, a language server with tsserver, and a zsh PTY running git log. On Unix a stop sends SIGTERM, SIGHUP for a PTY and SIGCONT, then SIGKILL every 10 ms after the grace; on Windows each tree is a Job object, stopped with CTRL_BREAK then TerminateJobObject. The supervisor watches the host with pidfd, kqueue, a process handle or getppid every 250 ms, plus channel EOF.">
 </picture>
 
+For practical examples in your own program, read [Use Omni in your own program](omni-standalone.md).
+Release scope and remaining distribution work are tracked in the [standalone preparation](../specs/standalone/omni.md).
+
 ## How it works
 
 The app loads omni as a native addon (`hugr_omni.node`). On first use the addon starts a separate supervisor process with the app's process id (`--host-pid`) and talks to it over a private channel (length-prefixed frames of at most 1 MiB). Every spawn goes to the supervisor, which owns up to 4,096 process trees.
