@@ -1,12 +1,12 @@
 # WP07 delivery state
 
-Status: **implementation and deterministic read qualification complete; model-usability decision and final merge pending**. The actual-model campaign is blocked by expired provider credentials. This is a reviewable implementation in [draft PR #1849](https://github.com/gustavomhss/hugr-orchestra/pull/1849), not a completed release claim.
+Status: **Read implementation, deterministic qualification and the owner-approved local Terra evaluation are complete. Final hosted integration is tracked in [PR #1849](https://github.com/gustavomhss/hugr-orchestra/pull/1849).**
 
 ## Integrated scope
 
 WP01–WP03 were merged in PRs #1839, #1842 and #1845. PR #1849 contains explicit scoped comparisons, all five format adapters, exact authorized Task handoff, lazy inspection, runtime/user guidance and the finite model evaluation runner. It retains the five-field public contract. Automatic context-dependent omission remains disabled, as required until final-request presence proof exists for an enabled optimization.
 
-The final qualified read runtime is `5c5de69ba3f5950690afb4e805fc6dfae99b6d54`. Merge `e6234e1a4f785c6912a6d4172b3e9c618e690141` incorporated live dev `f3cc2f739bd7e6454b008383dd2d34d73e39903f`, preserving the independent Atlas and agent-focus fixes. That merge changed no Core, LLM or Schema runtime relative to the qualified read source. The overlapping safety fixture retained both the upstream correction and the stronger reconstruction/credential-denial assertions.
+The original deterministically qualified Read runtime was `5c5de69ba3f5950690afb4e805fc6dfae99b6d54`. Merge `e6234e1a4f785c6912a6d4172b3e9c618e690141` incorporated live dev `f3cc2f739bd7e6454b008383dd2d34d73e39903f`, preserving the independent Atlas and agent-focus fixes. That merge changed no Core, LLM or Schema runtime relative to the qualified read source. The overlapping safety fixture retained both the upstream correction and the stronger reconstruction/credential-denial assertions.
 
 ## Qualification
 
@@ -26,13 +26,13 @@ The original full epic was run once and failed: 74 successful jobs, 21 failed, f
 
 The strict boundary checker still reports three pre-existing Lean test imports, reproduced on baseline and candidate with zero added violations. The workflow-authoring coordinate assertions were reproduced on baseline. The authorized fresh CLI retry passed. Cassandra's original and repeated broad shard failed while its isolated baseline case passed; different process histories leave that cause unresolved. Remaining workflow browser failures and cancelled lanes are identified rather than silently treated as passing. No guard exemption or timeout weakening was applied.
 
-## Actual-model stop and ready continuation
+## Model evaluation
 
 Frozen source `759c4ad3c7820683bc45d7ca1df45764f2c47ebd` produced the manifest and exact fixtures in [47159375070](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47159375070). Both common/grep-only prerequisites received HTTP 401, `API key expired`. No read-schema probe and none of the 180 core or ten adapter tasks ran. Model task success, marginal definition tokens and paired cost remain unmeasured.
 
 The [complete permanent evidence](evaluation/evidence.md) preserves both raw attempts, ledgers, manifest, report and verified archive. Its USD 0.088575 is a conservative unmetered reservation, not observed billing. The [implemented and qualified resumption](evaluation/resumption-plan.md) preserves this history, verifies its hashes, admits at most USD 19.911425 of new ledger capacity and keeps aggregate allocation within the originally approved USD 20.
 
-Credential replacement in the repository's `OPENROUTER_API_KEY` Actions secret is required to resume. Then the remaining work is to execute and interpret the frozen comparison, make the measured surface decision, reconcile remaining integration findings and finish the PR. Production deployment is outside the authorized plan. This document does not mark those pending steps complete.
+On 2026-12-03 the owner accepted the local Terra benchmark in place of the pending OpenRouter schedule. The local benchmark exercised the real Read and Grep registry through the existing driver and oracle on product `5f9f75ddcad96177551f5b3188a2047f9e24b512`. All 35 episodes passed, with zero integrity violations and zero OpenRouter calls. C2 is retained within the approved five-field contract. The [comparison and raw archive](model-evaluation.md#terra-local-pilot-2026-12-03) record scope, call counts, observed friction and measurement limits.
 
 ## Codex integration checkpoint
 
@@ -59,4 +59,4 @@ The follow-up review confirmed the corrected Task admission and linked Git bound
 
 The repository's strict boundary checker completed with zero new or stale violations on the corrected product. The existing spawn-import and file-size gates also passed. The source diff contains no public Protocol or Server HttpApi changes.
 
-The review-state browser fix is owned by [PR #1856](https://github.com/gustavomhss/hugr-orchestra/pull/1856). Its [21-case Vite receipt](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47182131446) qualifies that upstream head. Combined qualification still depends on its integration into `dev` and a final epic gate covering the previously cancelled lanes.
+The review-state browser fix is owned by [PR #1856](https://github.com/gustavomhss/hugr-orchestra/pull/1856). Its [21-case Vite receipt](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47182131446) qualifies that upstream head. PR #1849 includes the qualified head `999b76fad023d50a89344a85ec289738d7165af6` as an integration dependency. Combined qualification is tracked on #1849.

@@ -1,6 +1,6 @@
 # Read evolution
 
-Status: **WP01–WP06 implemented and qualified within their declared deterministic scopes; actual-model qualification blocked by an expired provider key; full epic findings recorded**.
+Status: **WP01–WP06 implemented, deterministic Read checks passed and the owner accepted the local Terra evaluation. Final hosted integration is tracked in PR #1849.**
 
 On 2026-12-03 the owner approved the four corrective findings and the full evolution: structural reading, versioned references, incremental rereading, usable continuations, format adapters, shared evidence, and an inspectable UI. The owner added a release condition: the tool must remain easy for models to use.
 
@@ -39,10 +39,10 @@ Runtime guidance also belongs in the shipped tool description or runtime surface
 | Design and implementation breakdown | Prepared; independently reviewed with targeted corrections |
 | Corrective implementation | WP01 implemented and qualified; see wp01-evidence.md |
 | Revision/reference/coverage foundation | WP02 implemented for text and directories; see wp02-evidence.md |
-| Structural selection | Implemented; source and deterministic gate in wp03-evidence.md; T03.5 model comparison pending |
+| Structural selection | Implemented; source and deterministic gate in wp03-evidence.md; T03.5 covered by the local Terra comparison |
 | Deltas, adapters and UI | Implemented in integration PR #1849; increment evidence below |
 | GitHub Actions regression tests | Final combined Core gate: 147 passing tests/13 files, 4,040 assertions and full Core typecheck; prior increment gates retained |
-| Model usability comparison | Blocked before task execution: both common probes returned HTTP 401, expired provider key; run 47159375070 |
+| Model usability comparison | Owner-approved Terra evaluation passed 35/35 with zero integrity violations. See [the measurements](model-evaluation.md#terra-local-pilot-2026-12-03). |
 | UI qualification | Nine decoder tests and seven actual DOM/benchmark tests passed; package/app typechecks passed |
 | Integration | PR #1839 records WP01; #1842 WP02; #1845 WP03; #1849 integrates the remaining approved increments |
 | Production release | NOT_DONE |
@@ -62,8 +62,8 @@ Do not report the campaign complete from a documentation commit or a green subse
 
 WP00 fixtures and WP01 can progress without waiting for advanced formats. Later dependencies are recorded in work-packages.md. Preserve source SHAs, review findings and CI receipts for each implementation increment.
 
-## Next concrete action
+## Final integration
 
-Renew the expired provider credential, launch the qualified bounded resumption, reconcile model outcomes and the remaining epic findings, then complete PR #1849. The failed preflight and all deterministic evidence are retained; no task-usability result has been claimed. The runtime contract is five fields and a 177-word shipped description. Automatic context-dependent reuse remains disabled; explicit baseline comparison, all five adapters and authorized handoff are implemented.
+The [WP07 evidence](wp07-evidence.md) records deterministic CI and the choice to retain C2 after the local Terra benchmark. The original OpenRouter preflight and spending ledger remain archived. The runtime contract is five fields and a 177-word shipped description. Automatic context-dependent reuse remains disabled; explicit baseline comparison, all five adapters and authorized handoff are implemented.
 
 Tests run on GitHub Actions under repository instructions. Use Linux for scoped campaign tests. Static review is not runtime or model qualification.

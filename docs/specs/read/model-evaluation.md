@@ -1,6 +1,6 @@
 # Read evolution: model usability evaluation
 
-Status: **BLOCKED by expired provider credentials before any task episode**. Frozen source `759c4ad3c7820683bc45d7ca1df45764f2c47ebd` passed deterministic qualification at `5c5de69ba3f5950690afb4e805fc6dfae99b6d54`. In [run 47159375070](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47159375070), both common accounting probes returned HTTP 401, `API key expired`. No read-schema probe or task episode reached a model. No task-success, token-ratio or model-efficiency result is claimed.
+Status: **local Terra evaluation accepted for PR #1849**. On 2026-12-03 the owner approved the local comparison in place of the OpenRouter schedule. Frozen source `759c4ad3c7820683bc45d7ca1df45764f2c47ebd` passed deterministic qualification at `5c5de69ba3f5950690afb4e805fc6dfae99b6d54`. In [run 47159375070](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47159375070), both common accounting probes returned HTTP 401, `API key expired`. No read-schema probe or task episode reached a model. That OpenRouter run supplied no task-success, token-ratio or latency measurement.
 
 ## Question
 
@@ -172,14 +172,14 @@ The freeze succeeded and retained exact definitions, fixtures, normalized reques
 
 The ledger retained the configured conservative admission reservations: **USD 0.075520** for GPT-5.5 and **USD 0.013055** for Haiku, a total of **USD 0.088575**. These are upper-bound budget allocations, not measured billing. Provider input tokens, output tokens and actual charge remain unknown. A resumed campaign must preserve that history and use at most **USD 19.911425** of new ledger capacity, keeping the original combined ceiling at USD 20.
 
-The 401 responses occurred before any read definition reached a provider. They say nothing about C0/C1/C2 usability, model task quality, candidate-schema acceptance, marginal read tokens or successful model latency. The public-surface decision remains pending. The repository credential `OPENROUTER_API_KEY` must be renewed directly in GitHub Actions secrets before resuming.
+The 401 responses occurred before any read definition reached a provider. They say nothing about C0/C1/C2 usability, model task quality, candidate-schema acceptance, marginal read tokens or successful model latency. The OpenRouter results were unavailable for the surface decision.
 
 
 ## Qualified resumption
 
 The concrete resumption is implemented at `c8182c5f76b330b02d08d72bebbda6c90736622c` and documented at `c6ebc8029a3c6e5a1bf3f27551fecc9fd75927ca`. [Run 47165363976](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47165363976) passed **13 focused tests, 102 assertions, whole-Core typecheck, dry freezing, all five adapter replays and no-call accounting assertions**. Cleanup passed. No provider key was supplied to this qualification.
 
-Freeze verifies the predecessor archive and ledger hashes, identities and reservations. Both new and restored ledgers enforce the reduced allocation before network admission. The report adds historical liability once and exposes prior/current/aggregate amounts separately. The [resumption record](evaluation/resumption-plan.md) is ready; credential renewal remains required before launching the pending 190 tasks and eight accounting probes. This bookkeeping qualification supplies no model task result.
+Freeze verifies the predecessor archive and ledger hashes, identities and reservations. Both new and restored ledgers enforce the reduced allocation before network admission. The report adds historical liability once and exposes prior/current/aggregate amounts separately. The [resumption record](evaluation/resumption-plan.md) is ready; the original schedule of 190 tasks and eight accounting probes remains archived. This bookkeeping qualification supplies no model task result.
 
 ## Completion record
 
@@ -190,8 +190,8 @@ Freeze verifies the predecessor archive and ledger hashes, identities and reserv
 | Deterministic CI receipt | WP01 passed. WP02 text/directory/reference gate passed: 178 tests and full core typecheck; see wp02-evidence.md. WP03 structural invariants are recorded separately in wp03-evidence.md. Final combined delta/adapter/reference/Task gate passed: [147 tests, 13 files, full Core typecheck](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47141022484). |
 | Pilot raw episodes | [Run 47159375070](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47159375070): zero of 180 core and zero of ten adapter episodes started; two common/grep-only prerequisite probes failed authentication. Raw attempts and reservations are retained. |
 | Extended scenarios and reason | NOT_RUN |
-| Chosen candidate and measured rationale | PENDING |
-| Remaining limitations | The five-field interface and 177-word description remain source measurements, not model-usability evidence. Runtime and UI scopes are qualified; actual-model outcomes and measured provider token ratios are blocked by the expired provider key. The full epic attempt finished with failure; exact focused closures and unresolved independent lanes are recorded in integration-audit.md. Automatic context-dependent omission stays disabled. |
+| Chosen candidate and measured rationale | C2, on the accepted local evidence below |
+| Remaining limitations | The five-field interface and 177-word description remain source measurements, not model-usability evidence. Runtime and UI scopes are qualified. This OpenRouter attempt produced no task outcomes or provider token ratios. The full epic attempt finished with failure; exact focused closures and unresolved independent lanes are recorded in integration-audit.md. Automatic context-dependent omission stays disabled. |
 
 Evaluation is complete when the contract is correct, the finite pilot has run, differences and uncertainty are recorded, and a surface has been chosen. A documentation-only PR does not satisfy this gate.
 
@@ -210,4 +210,4 @@ The local scope was one repetition of the ten common cases per surface plus the 
 
 C2 read the known symbol in R04 in one call. C0 and C1 each used a Read followed by a Grep. On the small file, all surfaces used one ordinary Read. In R08, C2 used a heading and a baseline delta while all three surfaces took two calls. In R09 all three respected revocation, with C2 taking four calls versus three for each control. For A03 Terra first requested CSV rows 1–100 against a three-row file, received the range error and recovered in its second call. Total calls tied C0 and C2 in this repetition.
 
-The local archive contains all 35 scored traces, the bridge, the exact frozen adapter inputs and the per-episode receipt digests. Its SHA-256 is `b15098ca1470163d8865c8849c669f317a9e317075ca30e8ca89e5430fdde517`. This evidence applies to the local Terra configuration. The separate two-profile OpenRouter schedule remains unrun.
+The [retained archive](evaluation/read-terra-evidence.zip) contains all 35 scored traces, the bridge, the exact frozen adapter inputs and the per-episode receipt digests. Its SHA-256 is `b15098ca1470163d8865c8849c669f317a9e317075ca30e8ca89e5430fdde517`. Retain C2. Terra completed all ten common tasks with the same total calls as C0, completed all five adapters, and used a single structural Read for the known-symbol case. The extra revocation call and CSV recovery are observable costs. One repetition on a single model supports the surface decision for this PR. It leaves cross-model variance and provider token overhead unmeasured. The OpenRouter schedule remains unrun, with USD 0.088575 in prior unmetered liability under the original USD 20 ceiling.
