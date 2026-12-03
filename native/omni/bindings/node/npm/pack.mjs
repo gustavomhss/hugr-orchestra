@@ -1,11 +1,12 @@
 // Assembles and packs the nine npm packages of hugr-omni (ADR-0004, W14) from binaries Cargo already built. It builds
 // nothing and publishes nothing. Run it on a POSIX host (the supervisor must keep its execute bit in the tarball).
 //
-//   node bindings/node/npm/pack.mjs <out-dir> [platform ...]
+//   node bindings/node/npm/pack.mjs <out-dir> [platform ... | --main-only]
 //
 // Reads `<CARGO_TARGET_DIR | ./target>/<triple>/release/...` (built with an explicit `--target`), writes the tarballs
 // to `<out-dir>/tarballs` and the staged package directories to `<out-dir>/stage`. With no platform, all eight are
-// required; naming some packs only those (a partial run, for a machine that builds only some of them).
+// required; naming some packs only those. Use --main-only on POSIX to supply identical main-package bytes to
+// native verification jobs, including Windows.
 
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -123,9 +124,11 @@ const npm = (args, cwd) => execFileSync("npm", args, { cwd, encoding: "utf8", sh
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 const [outArg, ...wanted] = process.argv.slice(2);
-assert(outArg, "usage: node pack.mjs <out-dir> [platform ...]");
+assert(outArg, "usage: node pack.mjs <out-dir> [platform ... | --main-only]");
 const out = resolve(outArg);
-const ids = wanted.length > 0 ? wanted : Object.keys(PLATFORMS);
+const mainOnly = wanted.length === 1 && wanted[0] === "--main-only";
+if (mainOnly) assert.notEqual(process.platform, "win32", "the canonical main package must be packed on POSIX");
+const ids = mainOnly ? [] : wanted.length > 0 ? wanted : Object.keys(PLATFORMS);
 for (const id of ids) assert(PLATFORMS[id], `unknown platform ${id} (one of ${Object.keys(PLATFORMS).join(", ")})`);
 
 // The main package: static optionalDependencies, exactly the eight platform packages at its own version, no scripts.
