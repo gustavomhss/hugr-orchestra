@@ -1,4 +1,4 @@
-name: Focused Agents validation
+name: Focused Agents keyboard trace
 
 on:
   workflow_dispatch:
@@ -13,7 +13,15 @@ permissions:
 
 jobs:
   agents:
-    runs-on: ubuntu-24.04
+    name: Agents keyboard trace (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 16
     env:
       APP_SOURCE: ${{ inputs.app_source }}
@@ -43,26 +51,120 @@ jobs:
           path: ${{ env.PLAYWRIGHT_BROWSERS_PATH }}
           key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ steps.version.outputs.version }}-chromium
       - name: Install Chromium dependencies
+        if: runner.os == 'Linux'
         working-directory: packages/app-shell
         run: bunx playwright install-deps chromium
       - name: Install Chromium
         if: steps.playwright.outputs.cache-hit != 'true'
         working-directory: packages/app-shell
         run: bunx playwright install chromium
-      - name: Verify keyboard focus and picker layout
-        working-directory: packages/app-shell
+      - name: Record keyboard, focus, DOM and route events in the compact scenario
         run: |
-          bun run test:e2e:local --retries=0 \
-            e2e/orchestra/visual-adversarial.spec.ts \
-            e2e/orchestra/agent-picker.browser.test.ts \
-            e2e/orchestra/agents-tools-design.spec.ts
-          bun run test:e2e:local --retries=0 --repeat-each=3 e2e/orchestra/visual-adversarial.spec.ts \
-            -g 'keyboard transitions|keyboard focus outlines|missing agent deep link'
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          const file = 'packages/app-shell/e2e/orchestra/visual-adversarial.spec.ts'
+          const original = readFileSync(file, 'utf8')
+          const location = 'test("compact keyboard transitions focus the destination and restore the originating row"'
+          if (original.split(location).length !== 2) throw new Error('Compact keyboard spec was not found exactly once')
+          const instrumentation = `
+          test.beforeEach(async ({ page }, info) => {
+            if (!info.title.startsWith("compact keyboard transitions")) return
+            await page.addInitScript(() => {
+              const entries: unknown[] = []
+              Object.assign(window, { agentKeyboardEvents: entries })
+              const ids = new WeakMap<Element, number>()
+              let nextId = 0
+              const label = (target: EventTarget | null) => {
+                if (!(target instanceof Element)) return null
+                if (!ids.has(target)) ids.set(target, ++nextId)
+                return {
+                  tag: target.tagName, id: target.id, node: ids.get(target), connected: target.isConnected,
+                  href: target.getAttribute("href"), role: target.getAttribute("role"),
+                  class: target.getAttribute("class"), text: target.tagName === "BODY" ? null : target.textContent?.slice(0, 70),
+                }
+              }
+              const record = (event: string, fields: Record<string, unknown> = {}) => {
+                if (entries.length < 240) entries.push({
+                  time: Math.round(performance.now()), event, path: location.pathname,
+                  active: label(document.activeElement), ...fields,
+                })
+              }
+              for (const type of ["focusin", "focusout", "keydown", "keyup", "click"]) {
+                document.addEventListener(type, (event) => record(type, {
+                  target: label(event.target), key: event instanceof KeyboardEvent ? event.key : undefined,
+                  related: event instanceof FocusEvent ? label(event.relatedTarget) : undefined, trusted: event.isTrusted,
+                }), true)
+              }
+              for (const type of ["keydown", "click"]) {
+                window.addEventListener(type, (event) => record(type + ":complete", {
+                  target: label(event.target), prevented: event.defaultPrevented,
+                }))
+              }
+              for (const type of ["focus", "blur", "popstate"]) {
+                window.addEventListener(type, () => record("window:" + type, { hasFocus: document.hasFocus() }))
+              }
+              document.addEventListener("visibilitychange", () => record("visibility:" + document.visibilityState))
+              const focus = HTMLElement.prototype.focus
+              HTMLElement.prototype.focus = function (options) {
+                if (!this.closest(".orchestra-agents")) return focus.call(this, options)
+                record("focus() start", { target: label(this), visible: this.checkVisibility() })
+                focus.call(this, options)
+                record("focus() end", { target: label(this) })
+              }
+              for (const type of ["pushState", "replaceState"] as const) {
+                const original = history[type]
+                history[type] = function (this: History, ...args: Parameters<History[typeof type]>) {
+                  const result = original.apply(this, args)
+                  record("history:" + type)
+                  return result
+                }
+              }
+              const selectors = '.agent-row[href="/orchestra/agents/backend"], .agents-roster, .agent-screen, [data-slot="orchestra-chapter-loading"]'
+              new MutationObserver((records) => {
+                for (const mutation of records) {
+                  if (mutation.type === "attributes") {
+                    record("data-detail", { value: (mutation.target as Element).getAttribute("data-detail") })
+                    continue
+                  }
+                  for (const [type, nodes] of [["removed", mutation.removedNodes], ["inserted", mutation.addedNodes]] as const) {
+                    for (const node of nodes) {
+                      if (!(node instanceof Element)) continue
+                      const relevant = [...node.querySelectorAll(selectors)]
+                      if (node.matches(selectors)) relevant.unshift(node)
+                      for (const element of relevant) record(type, { target: label(element) })
+                    }
+                  }
+                }
+              }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-detail"] })
+            })
+          })
+
+          test.afterEach(async ({ page }, info) => {
+            if (!info.title.startsWith("compact keyboard transitions")) return
+            const timeline = await page.evaluate(() =>
+              (window as Window & { agentKeyboardEvents?: unknown[] }).agentKeyboardEvents ?? [],
+            )
+            const body = JSON.stringify(timeline, null, 2)
+            await info.attach("compact-agent-keyboard-timeline", { body, contentType: "application/json" })
+            if (info.status !== "passed") console.log("COMPACT_AGENT_KEYBOARD_FAILURE " + JSON.stringify(timeline))
+          })
+
+          `
+          writeFileSync(file, original.replace(location, instrumentation + location))
+          NODE
+          git diff --check
+          git diff --name-only
+      - name: Repeat the original compact keyboard scenario
+        working-directory: packages/app-shell
+        timeout-minutes: 10
+        run: |
+          bun run test:e2e:local --workers=1 --retries=0 --trace=on --repeat-each=8 \
+            e2e/orchestra/visual-adversarial.spec.ts -g 'compact keyboard transitions'
       - name: Preserve Playwright evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: agents-focus-${{ inputs.app_source }}
+          name: agents-keyboard-trace-${{ matrix.os }}-${{ inputs.app_source }}
           path: |
             packages/app-shell/e2e/test-results
             packages/app-shell/e2e/playwright-report
