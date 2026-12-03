@@ -64,7 +64,11 @@ impl Prepared {
         }
         Ok(Prepared {
             program: c(s.program, "the program path")?,
-            argv: s.argv.into_iter().map(|a| c(a, "an argument")).collect::<Result<_, _>>()?,
+            argv: s
+                .argv
+                .into_iter()
+                .map(|a| c(a, "an argument"))
+                .collect::<Result<_, _>>()?,
             envp,
             cwd: c(s.cwd, "the working directory")?,
         })

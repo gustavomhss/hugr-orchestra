@@ -1,12 +1,12 @@
 # Linux contracts and full-workload qualification — 2026-12-03
 
-Status: **IN PROGRESS; RUST K4 AND QA PREFLIGHT BLOCK QUALIFICATION**. This round starts from canonical Orchestra
+Status: **IN PROGRESS; FULL QA PASSED, FINAL RELEASE GATE AND K4 REMAIN OPEN**. This round starts from canonical Orchestra
 `38ea5b85143e318f1a8009f2d178190070989a00`, after PR #1840. Version remains `0.1.0`, with the main npm
 package and all eight native optional packages. The previous [release evidence](../release-2026-12-03/README.md)
 retains its own source identities and results.
 
 The implementation is reviewed in [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843).
-All five failed runs are retained below. Passing lanes retain their limited results; the candidate has no global PASS.
+All six failed workflow runs are retained below. Passing lanes retain their limited results; the candidate has no global PASS.
 
 ## Finite acceptance boundary
 
@@ -263,3 +263,38 @@ cache and changes no wire message, public API, signals or containment scans. The
 independent review and the original untraced K4 gate. The [derived trace analysis](runs/fd3daddc/k4-allocation-analysis.json)
 records the evidence and its limits; the [independent source review](reviews/resume-spawn-allocation.json)
 accepts the five files and six private controls for CI without P0/P1 findings. Its measured benefit remains unknown.
+
+## Sixth run: full workloads and negative control pass; release formatting stops K4
+
+Source `7ac868d5776c4549370bf59c36fb153fd05125c6`, tree `3853225b27d7ebf406787c13371eaf4b07bd01bd`,
+Omni tree `06811afbc6dc74bcb5c91c18ee14a455f953bb1c` ran once in
+[run 47130821987](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47130821987). The workflow remains
+**FAIL**, with its successful full-QA and contract lanes retained separately in the [run record](runs/7ac868d5/run.json).
+The [manifest](runs/7ac868d5/retained-files.json) preserves 235 original archive entries, both job logs,
+the five official archive digests and 20 archive-only binary/tarball identities.
+
+The full-QA preparation passed build, formatting, Clippy all-targets, Rust/JavaScript harness controls and
+receipt controls. The [original full receipt](runs/7ac868d5/full-qa/receipt.json) then completed both phases
+with unchanged source/binary identities before and after. The full phase exited zero and its original judge
+returned PASS: 20 invocations, 1,302 Omni tasks, 1,292 stdlib tasks and two 1,000-task soaks. Each language
+completed 651 Omni tasks. Omni had zero failed/skipped tasks, orphans, hangs, output loss, crashes or incomplete
+observations. The historical PowerShell failure is resolved in this execution: Bash, zsh, PowerShell,
+Node REPL and Python REPL all passed in Rust and TypeScript. PowerShell took 5,097 ms and 807 ms respectively.
+
+Full K3 p95 stop overhead beyond grace was 20 ms Rust / 16 ms TypeScript, under the existing 500 ms limit.
+K6 descriptor deltas were zero for both host and supervisor; host RSS grew 240 KiB Rust / 2,616 KiB TypeScript.
+The full phase took 579.220 seconds. These are Linux results for the identified source, not new evidence for
+native macOS/Windows.
+
+The negative phase exited one and its judge returned FAIL for exactly the intended ten injected orphans:
+one in the first QA-A..E task of each language. The two surviving-tree K3 observations come from those same
+injected QA-B/vite-0 orphans. There were no other Omni task failures, hangs, skips, lost bytes or incomplete
+observations; the independent cleanup oracle completed. The wrapper accepted this negative control, which
+took 175.541 seconds. The additional PowerShell diagnostic was correctly not run because full QA succeeded.
+
+The three additional contract/installed-SDK lanes also passed. The separate x64 release lane stopped at
+one rustfmt hunk in `unix/spawn.rs` before K4. Its [original log](runs/7ac868d5/release-job.txt) and
+[independent correction review](reviews/resume-r16-format.json) identify the exact five-line iterator-chain
+layout. Only that requested layout changed; the allocation correction, controls and benchmark remain identical.
+Both Rust and Node K4 are **NOT_RUN on r16**. The next original release gate must supply those measurements
+and the installed x64 glibc proof; passing full QA does not substitute for either.
