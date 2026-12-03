@@ -38,11 +38,18 @@ export default function AtlasExploreView(props: AtlasViewProps) {
   const short = (id: string) => shortUnit(id, language.t("orchestra.atlas.explore.topLevel"))
   const units = createMemo(() => props.model.units().filter((unit) => !group() || unit.group === group()))
   const href = (patch: AtlasQueryPatch) =>
-    atlasHref("explore", "", { view: view(), group: group(), sort: props.route.query.sort, ...patch })
+    atlasHref("explore", "", { corpus: props.route.query.corpus, view: view(), group: group(), sort: props.route.query.sort, ...patch })
   const text = () => (props.route.query.q ?? "").trim().toLowerCase()
   const results = createMemo(() => props.model.live().filter((x) => `${x.claim} ${x.file}`.toLowerCase().includes(text())))
   const facts = (n: number) => language.plural("orchestra.atlas.explore.facts", n, { n: num(n) })
   const hasGenesis = () => !atlas.genesisKnowledge.loading && atlas.genesisKnowledge()?.kind === "knowledge"
+  const repositoryEmpty = () => props.model.stats().facts === 0 && props.model.units().length === 0
+  const useGenesis = () => props.route.query.corpus === "genesis"
+    ? atlas.genesisKnowledge.latest?.kind !== "not-configured"
+    : props.route.query.corpus !== "repository" && repositoryEmpty() && (
+      atlas.genesisKnowledge.latest?.kind === "knowledge" || atlas.genesisKnowledge.loading
+    )
+  const corpusHref = (corpus: string) => atlasHref("explore", "", { corpus, q: props.route.query.q })
   const searchLabel = () => language.t(hasGenesis() ? "orchestra.atlas.genesis.knowledge.search" : "orchestra.atlas.explore.search")
   const search = { timer: undefined as ReturnType<typeof setTimeout> | undefined }
   onCleanup(() => clearTimeout(search.timer))
@@ -52,19 +59,30 @@ export default function AtlasExploreView(props: AtlasViewProps) {
         <div>
           <div class="mx-eyebrow">{language.t("orchestra.atlas.explore.eyebrow")}</div>
           <h1>{language.t("orchestra.atlas.explore.title")}</h1>
-          <p>
+          <Show when={!useGenesis()}><p>
             {language.t("orchestra.atlas.explore.summary", {
               units: language.plural("orchestra.atlas.explore.units", props.model.units().length, { n: num(props.model.units().length) }),
               facts: facts(props.model.stats().facts),
               links: language.t("orchestra.atlas.explore.links", { count: num(props.model.unitGraph().edges.length) }),
             })}
-          </p>
+          </p></Show>
         </div>
-        <div class="heading-actions">
+        <Show when={!useGenesis()}><div class="heading-actions">
           <Btn label={language.t("orchestra.atlas.explore.check")} icon="shield" onClick={() => openAtlasSheet({ kind: "verify", scope: "" })} />
-        </div>
+        </div></Show>
       </div>
+      <Show when={hasGenesis() || useGenesis()}>
+        <div class="at-typechips">
+          <AtlasLink class={useGenesis() ? "at-typechip on" : "at-typechip"} href={corpusHref("genesis")} current={useGenesis()}>
+            {language.t("orchestra.atlas.genesis.knowledge.corpus")}
+          </AtlasLink>
+          <AtlasLink class={!useGenesis() ? "at-typechip on" : "at-typechip"} href={corpusHref("repository")} current={!useGenesis()}>
+            {language.t("orchestra.atlas.genesis.knowledge.repository")}
+          </AtlasLink>
+        </div>
+      </Show>
       <div class="at-explore-bar">
+        <Show when={!useGenesis()}>
         <div class="wf-range">
           <For each={VIEWS}>
             {(item) => (
@@ -90,6 +108,7 @@ export default function AtlasExploreView(props: AtlasViewProps) {
           </For>
         </div>
         <span class="grow" />
+        </Show>
         <label class="at-search">
           <Icon name="search" />
           <input
@@ -100,14 +119,17 @@ export default function AtlasExploreView(props: AtlasViewProps) {
             onInput={(event) => {
               const value = event.currentTarget.value
               clearTimeout(search.timer)
-              search.timer = setTimeout(() => atlas.setQuery({ q: value, fact: undefined }, true), 140)
+              search.timer = setTimeout(() => atlas.setQuery({ q: value, fact: undefined, gdoc: "", gsource: "", gitem: "", gsection: "", gexcerpt: "" }, true), 140)
             }}
           />
           <kbd>/</kbd>
         </label>
       </div>
       <GenesisKnowledgeNotice />
-      <GenesisKnowledgeResults query={text()} />
+      <Show when={useGenesis() || (hasGenesis() && !!text() && props.route.query.corpus !== "repository")}>
+        <GenesisKnowledgeResults query={text()} />
+      </Show>
+      <Show when={!useGenesis()}>
       <Show
         when={text()}
         fallback={
@@ -158,6 +180,7 @@ export default function AtlasExploreView(props: AtlasViewProps) {
             </Seven>
           </Show>
         </section>
+      </Show>
       </Show>
     </div>
   )

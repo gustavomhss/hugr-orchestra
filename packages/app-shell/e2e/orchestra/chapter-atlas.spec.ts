@@ -370,10 +370,65 @@ test("Genesis Home preserves facts and Explore reads the approved body and revie
   await expect(main.getByRole("heading", { name: /Atlas knows/ })).toBeVisible()
   await main.getByRole("link", { name: "1 approved Genesis documents" }).click()
   await main.getByRole("textbox", { name: "Search facts and Genesis documents" }).fill("search phrase")
-  await main.locator("summary").filter({ hasText: /^Approved entry · fixture\.entry$/ }).click()
+  await main.getByRole("link", { name: "Approved entry · fixture.entry" }).click()
+  await main.getByText("Original evidence and approval", { exact: true }).click()
   await expect(main.getByText("The recorded body contains the search phrase.", { exact: true })).toBeVisible()
   await main.getByText("Fixture reviewer", { exact: false }).click()
   await expect(main.getByText("Original fixture approval", { exact: true })).toBeVisible()
+})
+
+test("Genesis replaces the empty graph and navigates from documents and observations to evidence", async ({ page }) => {
+  const genesis = genesisFixture("a", "Automation guide")
+  genesis.documents[0].text = "# Guide\n\n## Admission\nRead `fixture.source` for the recorded observations."
+  genesis.documents.push({
+    ...genesis.documents[0],
+    scope: "s5-isolated-20261129",
+    artifact: "b".repeat(64),
+    key: "fixture.source",
+    title: "Automation source",
+    text: JSON.stringify([{
+      path: "src/example.ts",
+      git_blob_sha: "c".repeat(40),
+      behavior: ['Writes are serialized by the "queue".'],
+      contracts: [],
+      failures_or_limits: [],
+      evidence: [{ start_line: 8, end_line: 9, quote: "return queue.run(write)" }],
+    }]),
+  })
+  await setup(page, { atlas: true, zeroFacts: true, requests: [], genesis: async () => ({ data: genesis }) })
+  await openAtlas(page)
+  const main = page.locator(".atlas-main")
+  await expect(main.getByRole("heading", { name: "2 approved Genesis documents" })).toBeVisible()
+  await page.locator(".atlas-context").getByRole("link", { name: "Explore" }).click()
+  await expect(main.getByText("0 units · 0 facts · 0 dependency links")).toHaveCount(0)
+  await expect(main.getByText("1 structured observation")).toBeVisible()
+  await main.getByRole("link", { name: "S1 · Core and API 1" }).click()
+  await main.getByRole("link", { name: "Automation guide · fixture.entry" }).click()
+  await main.getByRole("link", { name: "Admission" }).click()
+  await expect(main.getByText("Read `fixture.source` for the recorded observations.", { exact: true })).toBeVisible()
+  await main.getByRole("link", { name: /Automation source.*fixture.source/ }).click()
+  await main.getByRole("link", { name: "src/example.ts", exact: true }).click()
+  await main.getByRole("link", { name: 'Writes are serialized by the "queue".', exact: true }).click()
+  const observation = main.getByRole("region", { name: "Selected observation" })
+  await observation.getByText("src/example.ts:8–9", { exact: true }).click()
+  await expect(observation.getByText("return queue.run(write)", { exact: true })).toBeVisible()
+  await page.reload()
+  await expect(observation.getByText("return queue.run(write)", { exact: true })).toBeVisible()
+  await main.getByRole("textbox", { name: "Search facts and Genesis documents" }).fill('"queue"')
+  await main.getByRole("link", { name: /Writes are serialized.*src\/example.ts/ }).click()
+  await expect(observation).toBeVisible()
+  await main.getByRole("link", { name: "Repository facts" }).click()
+  await expect(main.getByRole("button", { name: "Check a claim…" })).toBeVisible()
+  await main.getByRole("button", { name: "List", exact: true }).click()
+  await expect(page).toHaveURL(/corpus=repository.*view=list/)
+  await expect(main.getByRole("button", { name: "Check a claim…" })).toBeVisible()
+})
+
+test("a Genesis deep link without a configured corpus keeps repository navigation", async ({ page }) => {
+  await setup(page, { atlas: true, requests: [] })
+  await openAtlas(page)
+  await page.goto("/orchestra/atlas/explore?corpus=genesis&gdoc=missing", { waitUntil: "domcontentloaded" })
+  await expect(page.locator(".atlas-main").getByRole("button", { name: "Check a claim…" })).toBeVisible()
 })
 
 test("Genesis refresh supersedes an in-flight generation and shows verification failure", async ({ page }) => {
@@ -404,11 +459,11 @@ test("Genesis refresh supersedes an in-flight generation and shows verification 
     await expect(main.getByRole("link", { name: "1 approved Genesis documents" })).toBeVisible()
     delayed.resolve()
     await page.locator(".atlas-context").getByRole("link", { name: "Explore" }).click()
-    await expect(main.locator("summary").filter({ hasText: /^Current entry · fixture\.entry$/ })).toBeVisible()
-    await expect(main.locator("summary").filter({ hasText: /^Superseded entry · fixture\.entry$/ })).toHaveCount(0)
+    await expect(main.getByRole("link", { name: "Current entry · fixture.entry" })).toBeVisible()
+    await expect(main.getByRole("link", { name: "Superseded entry · fixture.entry" })).toHaveCount(0)
     await refresh.click()
     await expect(main.getByRole("alert")).toHaveText("Could not verify the Genesis knowledge index.")
-    await expect(main.locator("summary").filter({ hasText: /^Current entry · fixture\.entry$/ })).toHaveCount(0)
+    await expect(main.getByRole("link", { name: "Current entry · fixture.entry" })).toHaveCount(0)
   } finally {
     delayed.resolve()
   }
@@ -438,6 +493,7 @@ async function setup(page: Page, input: {
   requests: string[]
   failReasoning?: boolean
   empty?: boolean
+  zeroFacts?: boolean
   genesis?: () => Promise<{ data?: unknown; status?: number }>
 }) {
   await page.setViewportSize({ width: 1440, height: 960 })
@@ -486,6 +542,8 @@ async function setup(page: Page, input: {
       }
       const call = path.split("/")[3] ?? ""
       if (input.empty && call === "snapshot") return json(route, { location, data: { state: "empty" } })
+      if (input.zeroFacts && call === "snapshot")
+        return json(route, { location, data: { ...snapshot, facts: [], candidates: [], dependents: {}, dependentCount: {} } })
       // The failing run gives the followed fact stored reasoning, then refuses to read it.
       if (input.failReasoning && call === "snapshot")
         return json(route, {
