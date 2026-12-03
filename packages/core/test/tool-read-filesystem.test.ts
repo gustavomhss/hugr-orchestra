@@ -205,7 +205,7 @@ describe("ReadToolFileSystem", () => {
         open: (input, options) => fs.open(input, options).pipe(
           Effect.map((opened) => ({
             ...opened,
-            readAlloc: (size) => opened.readAlloc(size).pipe(
+            readAlloc: (size: Parameters<typeof opened.readAlloc>[0]) => opened.readAlloc(size).pipe(
               Effect.tap((chunk) => {
                 if (!Option.isNone(chunk) || changed) return Effect.void
                 changed = true
@@ -239,7 +239,7 @@ describe("ReadToolFileSystem", () => {
         open: (input, options) => fs.open(input, options).pipe(
           Effect.map((opened) => ({
             ...opened,
-            readAlloc: (size) => Effect.suspend(() => {
+            readAlloc: (size: Parameters<typeof opened.readAlloc>[0]) => Effect.suspend(() => {
               if (changed) return opened.readAlloc(size)
               changed = true
               return files.writeFileString(file, grown).pipe(Effect.andThen(opened.readAlloc(size)))
@@ -269,7 +269,7 @@ describe("ReadToolFileSystem", () => {
         open: (input, options) => fs.open(input, options).pipe(
           Effect.map((opened) => ({
             ...opened,
-            readAlloc: (size) => Effect.suspend(() => {
+            readAlloc: (size: Parameters<typeof opened.readAlloc>[0]) => Effect.suspend(() => {
               if (changed) return opened.readAlloc(size)
               changed = true
               return files.truncate(file, ReadToolFileSystem.MAX_TRACKED_BYTES + 1)
