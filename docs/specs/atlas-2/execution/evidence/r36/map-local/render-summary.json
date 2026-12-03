@@ -1,0 +1,54 @@
+{
+  "browser": "158.0.8127.108",
+  "snapshotSha256": "88b5ff4ef0ff8bd13ade47e0f2d76fe9098526239c29f7514786f75dcda3df6a",
+  "warmupNavigations": 2,
+  "pairs": 6,
+  "snapshotReportedLengths": [
+    21676202
+  ],
+  "viewSha256": "3208cf4de265544028f944df51a183a91f94a6622947503dde1b8ec86ee5e263",
+  "steps": {
+    "workspaceMs": {
+      "baselineMedian": 691.6500000059605,
+      "candidateMedian": 457.04999999701977,
+      "medianPairedImprovement": 276.6000000089407,
+      "candidateFasterPairs": 5
+    },
+    "spatialMs": {
+      "baselineMedian": 332.19999998807907,
+      "candidateMedian": 130.54999999701977,
+      "medianPairedImprovement": 161.30000001192093,
+      "candidateFasterPairs": 5
+    },
+    "workspaceAndSpatialMs": {
+      "baselineMedian": 1024.4500000029802,
+      "candidateMedian": 581.5999999940395,
+      "medianPairedImprovement": 437.9500000178814,
+      "candidateFasterPairs": 5
+    },
+    "responseEndToUsefulDomMs": {
+      "baselineMedian": 2609.7999999970198,
+      "candidateMedian": 2181.2999999970198,
+      "medianPairedImprovement": 485.70000000298023,
+      "candidateFasterPairs": 5
+    },
+    "navigationToUsefulDomMs": {
+      "baselineMedian": 3869.25,
+      "candidateMedian": 3392.25,
+      "medianPairedImprovement": 288.5,
+      "candidateFasterPairs": 4
+    },
+    "responseEndToFrameOpportunityMs": {
+      "baselineMedian": 2938.0,
+      "candidateMedian": 2552.4000000059605,
+      "medianPairedImprovement": 416.95000000298023,
+      "candidateFasterPairs": 5
+    },
+    "navigationToFrameOpportunityMs": {
+      "baselineMedian": 4250.79999999702,
+      "candidateMedian": 3804.8500000089407,
+      "medianPairedImprovement": 363.34999999403954,
+      "candidateFasterPairs": 4
+    }
+  }
+}
