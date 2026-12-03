@@ -271,8 +271,9 @@ def report_readback(state, observed, bundle, env, manifest_sha):
         'checkpointSourceHost': b.SOURCE_HOST, 'historicalNativeProofHost': b.SOURCE_HOST,
         'sourceStateSHA256': bound['authority']['stateSHA256'], 'r15AuthoritySHA256': sha(bound['authorityRaw']),
         'nativeRoundQualification': bound['qualification'],
-        'currentC6': {'readbackSHA256': sha(raw), 'readbackBytes': len(raw), 'readback': b.parsed(raw),
-                      'bindings': c6['bindings'], 'sourceManifestSHA256': manifest_sha, 'c6Reexecuted': False},
+        'currentC6': {'readbackSHA256': sha(raw), 'readbackBytes': len(raw), 'readback': json.loads(raw),
+                      'bindings': c6['bindings'], 'sourceManifestSHA256': c6['sourceManifestSHA256'],
+                      'c6Reexecuted': False},
         'historyProof': bound['authority']['historyProof'], 'c2Qualification': bound['authority']['c2Qualification'],
         'liveGuard': observed, 'historicalEvidenceRelabeled': False, 'c6Reexecuted': False}
 

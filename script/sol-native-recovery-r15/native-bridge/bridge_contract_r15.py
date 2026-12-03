@@ -7,14 +7,14 @@ from pathlib import PurePosixPath
 import bridge_archived_plan_r15 as archived
 import bridge_common_r15 as b
 
-def native_qualification(value, env):
+def qualified_source(value, env, raw_manifest, manifest_sha, identity, workflow, modules, label):
     b.need(isinstance(value, dict) and set(value) == {'jobID', 'evidence'}
-           and value['jobID'] == b.NATIVE_QUALIFICATION['jobID'], 'Actual qualified R6 job required')
+           and value['jobID'] == identity['jobID'], 'Actual pinned Linux source job required')
     raws = {key: b.unpack(item) for key, item in value['evidence'].items()}
     b.need(set(raws) == {'run', 'jobs', 'roster', 'runMetadata', 'results', 'log'},
            'Complete qualified R6 evidence required')
-    raws['manifest'] = env['nativeManifestRaw']
-    b.need(b.sha(raws['manifest']) == b.NATIVE_MANIFEST, 'Frozen R6 manifest differs')
+    raws['manifest'] = raw_manifest
+    b.need(b.sha(raw_manifest) == manifest_sha, 'Frozen qualified manifest differs')
     class V:
         InvalidReturn = ValueError
         need = staticmethod(b.need)
@@ -34,16 +34,20 @@ def native_qualification(value, env):
         def json(self, ref):
             return json.loads(raws[self.require(ref)])
     refs = {key: key for key in raws}; refs['jobID'] = value['jobID']
-    policy = {'manifest': b.NATIVE_MANIFEST, 'tests': 26, 'format': 'r13-handoff-results',
-              'rosterSchema': 'sol-r13-source-roster',
-              'workflow': '.github/workflows/sol-native-c2-round-r14-r6.yml',
-              'modules': {'native_c2_round_r14.py':
-                          'abf83ffdc8da3d7b3417f22c9355bb19a0fbf0dd44376391ab35173a4d21c6dc'}}
-    result = env['qualifier'].check(V, refs, E(), policy, 'historicalR6ValidationVerifier')
-    b.need(result['sourceManifestSHA256'] == b.NATIVE_MANIFEST
-           and all(result[key] == expected for key, expected in b.NATIVE_QUALIFICATION.items()),
-           'Original real R6 qualification identity differs')
+    policy = {'manifest': manifest_sha, 'tests': identity['testsRun'], 'format': 'r13-handoff-results',
+              'rosterSchema': 'sol-r13-source-roster', 'workflow': workflow, 'modules': modules}
+    result = env['qualifier'].check(V, refs, E(), policy, label)
+    b.need(result['sourceManifestSHA256'] == manifest_sha
+           and all(result[key] == expected for key, expected in identity.items()),
+           'Original real Linux qualification identity differs')
     return result
+
+def native_qualification(value, env):
+    return qualified_source(value, env, env['nativeManifestRaw'], b.NATIVE_MANIFEST, b.NATIVE_QUALIFICATION,
+        '.github/workflows/sol-native-c2-round-r14-r6.yml',
+        {'native_c2_round_r14.py': 'abf83ffdc8da3d7b3417f22c9355bb19a0fbf0dd44376391ab35173a4d21c6dc'},
+        'historicalR6ValidationVerifier')
+
 
 def historical(bundle, env):
     b.need(isinstance(bundle, dict) and set(bundle) ==
@@ -211,10 +215,50 @@ def check_c6(report, plan, observed, modules, env):
            'Fresh C6 source and historical evidence origins differ')
     return result
 
-def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, env):
+PRIOR_C6_MANIFEST = '643c477f3bed2923e826bd5e44e1c44f1eac8ef3ec2e6263d123f07d4c2627ac'
+PRIOR_C6_JOB = {'runID': 47108458625, 'jobID': 144260457076, 'attempt': 1,
+                'sourceCommit': 'dfd54fc3e451b005281ec77c33ba5d2113dff5f3', 'testsRun': 48}
+PRIOR_C6_ASSETS = (
+    '3e961cec62f8f4dfc71ffa19063c0497fa5be7dcd141cfe737b3aafc070cfee7',
+    '863a44728ae757725b49f8eb38568c6025db8a5911968fd9a228ac3cdbd7d058',
+    '8d873a211b6ed27cf764fd1ec7142a7de63526fd7e6a7f95f98729cfc7396a87',
+    'a17018317c421664a35e07a61942b31d5deef40658c66b6d705d0d4bf8674bbe',
+)
+
+
+def c6_source_qualification(plan_raw, observed_raw, c6_raw, qualification_raw, env):
+    b.need(qualification_raw is not None
+           and tuple(b.sha(raw) for raw in (plan_raw, observed_raw, c6_raw, qualification_raw)) == PRIOR_C6_ASSETS,
+           'Only the exact already qualified C6 from this successor is portable across validation source revisions')
+    raw = env['ownFiles']['prior-c6-source-manifest.json']
+    b.need(b.sha(raw) == PRIOR_C6_MANIFEST, 'Exact earlier C6 source manifest required')
+    modules = {row['path']: row['sha256'] for row in json.loads(raw)['files']}
+    return qualified_source(b.parsed(qualification_raw), env, raw, PRIOR_C6_MANIFEST, PRIOR_C6_JOB,
+                            b.WORKFLOW, modules, 'exactSameHostC6')
+
+
+def historical_v11_state(plan, env):
+    raw = b.unpack(plan['sources']['originalState'])
+    b.need(b.sha(raw) == env['contract'].FIXED_ASSETS['originalState'],
+           'Exact archived V11 state is required')
+    value = json.loads(raw)
+    b.need(isinstance(value, dict)
+           and (json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + '\n').encode() == raw,
+           'Exact legacy V11 state encoding is required')
+    return value
+
+
+def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, env, *, prior_c6_qualification=None):
     bound = campaign(campaign_raw, env)
     env['campaign'] = bound
-    plan = validate_preparation(campaign_raw, b.parsed(plan_raw), manifest, env)
+    plan = b.parsed(plan_raw)
+    prior_proof = None
+    if plan['sourceManifestSHA256'] != manifest:
+        b.need(plan['sourceManifestSHA256'] == PRIOR_C6_MANIFEST, 'Unexpected previous C6 issuer')
+        prior_proof = c6_source_qualification(plan_raw, observed_raw, c6_raw, prior_c6_qualification, env)
+    else:
+        b.need(prior_c6_qualification is None, 'Current C6 must not claim the earlier source qualification')
+    plan = validate_preparation(campaign_raw, plan, plan['sourceManifestSHA256'], env)
     b.need(plan['phase'] == 'plan', 'Current R15 plan preparation required')
     observed = b.parsed(observed_raw); report = b.parsed(c6_raw)
     checked_observation(plan, observed, env)
@@ -232,7 +276,7 @@ def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, e
              'VALID and independent Standard review must be produced on this executor. '
              'The earlier R14 card ' + b.WORK_CARD_SHA256 + ' and VALID ' + b.VALIDATION_RECORD_ID +
              ' are archival evidence. Product scope and native permission rules carry forward.\n')
-    old = b.parsed(b.unpack(bound['history']['plan']['sources']['originalState']))
+    old = historical_v11_state(bound['history']['plan'], env)
     state = copy.deepcopy(old)
     state.update(bindings)
     state.update(workCardID=b.CARD, workCardHash=b.sha(card.encode()), methodVersion=b.METHOD,
@@ -256,6 +300,9 @@ def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, e
              'workCard': card, 'routedMemberID': 'backend', 'validatorVersion': b.METHOD,
              'checks': copy.deepcopy(env['nativeModules']['generate_native_finish_v11'].CHECKS)}
     sources = {'planPreparation': b.asset(plan_raw), 'planObservation': b.asset(observed_raw), 'c6': b.asset(c6_raw)}
+    if prior_proof is not None:
+        state['c6SourceQualification'] = prior_proof
+        sources['priorC6Qualification'] = b.asset(prior_c6_qualification)
     result = base_preparation('validation', value, bound, manifest, observed['parentHead'], sources, env)
     result.update(state=state, c2Qualification=plan['c2Qualification'])
     return result
@@ -289,9 +336,11 @@ def validate_preparation(campaign_raw, value, manifest, env):
         b.need(not sources, 'Plan cannot contain fabricated prior R15 phases')
         rebuilt = prepare_plan(campaign_raw, manifest, env)
     elif value['phase'] == 'validation':
-        b.need(set(sources) == {'planPreparation', 'planObservation', 'c6'}, 'Validation source roster differs')
+        keys = {'planPreparation', 'planObservation', 'c6'}
+        b.need(set(sources) in (keys, keys | {'priorC6Qualification'}), 'Validation source roster differs')
         rebuilt = prepare_validation(campaign_raw, *(b.unpack(sources[key]) for key in
-            ('planPreparation', 'planObservation', 'c6')), manifest, env)
+            ('planPreparation', 'planObservation', 'c6')), manifest, env,
+            prior_c6_qualification=b.unpack(sources['priorC6Qualification']) if 'priorC6Qualification' in sources else None)
     else:
         b.need(set(sources) == {'validationPreparation', 'validationObservation'}, 'Review source roster differs')
         rebuilt = prepare_review(campaign_raw, b.unpack(sources['validationPreparation']),

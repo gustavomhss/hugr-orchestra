@@ -196,6 +196,8 @@ def main():
     plan_observation.add_argument('--out', type=Path, required=True)
     validation = commands.add_parser('prepare-validation')
     input_args(validation, 'campaign', 'plan_preparation', 'plan_observation', 'c6')
+    validation.add_argument('--prior-c6-qualification', type=Path)
+    validation.add_argument('--prior-c6-qualification-sha256')
     validation.add_argument('--out', type=Path, required=True)
     review = commands.add_parser('prepare-review')
     input_args(review, 'campaign', 'validation_preparation', 'validation_observation')
@@ -250,8 +252,12 @@ def main():
         elif args.command == 'archived-plan-readback':
             value = p.archived.observation(p.campaign(campaign_raw, env)['archivedPlan'])
         elif args.command == 'prepare-validation':
+            need((args.prior_c6_qualification is None) == (args.prior_c6_qualification_sha256 is None),
+                 'Exact prior C6 qualification requires both path and digest')
             value = p.prepare_validation(campaign_raw, bound(args, 'plan_preparation'),
-                bound(args, 'plan_observation'), bound(args, 'c6'), args.source_manifest_sha256, env)
+                bound(args, 'plan_observation'), bound(args, 'c6'), args.source_manifest_sha256, env,
+                prior_c6_qualification=bound(args, 'prior_c6_qualification')
+                    if args.prior_c6_qualification is not None else None)
         elif args.command == 'prepare-review':
             value = p.prepare_review(campaign_raw, bound(args, 'validation_preparation'),
                 bound(args, 'validation_observation'), args.source_manifest_sha256, env)

@@ -88,6 +88,19 @@ class NativeBridgeTests(unittest.TestCase):
         self.assertNotIn('plan', self.f.attempts)
         self.assertFalse(self.f.plan['executionAuthorityCreated'])
 
+    def test_legacy_state_preserves_insertion_order_and_pinned_raw_bytes(self):
+        raw = b'{\n  "z": 1,\n  "a": 2\n}\n'
+        plan = {'sources': {'originalState': self.b.asset(raw)}}
+        contract = self.env['contract']
+        with mock.patch.dict(contract.FIXED_ASSETS, originalState=self.b.sha(raw)):
+            self.assertEqual(list(self.p.historical_v11_state(plan, self.env)), ['z', 'a'])
+            changed = {'sources': {'originalState': self.b.asset(self.b.encoded({'z': 1, 'a': 2}))}}
+            self.rejected(lambda: self.p.historical_v11_state(changed, self.env))
+
+    def test_prior_c6_qualification_refuses_another_result(self):
+        self.rejected(lambda: self.p.c6_source_qualification(b'plan', b'archive', b'other C6',
+                                                            b'qualification', self.env))
+
     def test_refused_expected_plan_is_not_current_input(self):
         assets = copy.deepcopy(self.f.archive_assets)
         diagnostic = self.b.parsed(self.b.unpack(assets['diagnostic']))

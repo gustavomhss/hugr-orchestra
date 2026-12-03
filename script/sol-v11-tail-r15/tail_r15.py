@@ -19,7 +19,7 @@ ROOT = Path("/home/runner/work/_temp/sol-native-recovery")
 TAIL_MANIFEST = "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
 TAIL_ENTRY = "15a55b5efbcf0be6a803c280c1905096b7ecb76690211ad04fbecb43f2f978c5"
 C2_MANIFEST = "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
-NATIVE_MANIFEST = "643c477f3bed2923e826bd5e44e1c44f1eac8ef3ec2e6263d123f07d4c2627ac"
+NATIVE_MANIFEST = "e934680a9b94cc8b78c48c4cd3fabb27ed66553ed759df7bd60426f3f85d36da"
 SCHEMA = "sol-native-tail-source-r15"
 SOURCE_DIRECTORY = ROOT / "operator/tail-source-r15"
 
@@ -59,7 +59,7 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
          and dependencies["nativeSourceManifestSHA256"] == NATIVE_MANIFEST,
          "complete qualified dependency pins differ")
     nf, nm = base.verified_package(native_bridge_dir, NATIVE_MANIFEST, "sol-native-recovery-bridge-source-r15")
-    need(nm["entrypoint"] == "native_bridge_r15.py" and nm["testCount"] == 48,
+    need(nm["entrypoint"] == "native_bridge_r15.py" and nm["testCount"] == 50,
          "current native/Handoff source identity differs")
     native_entry = load("qualified_native_r15_entry", nf["native_bridge_r15.py"],
                         native_bridge_dir / "native_bridge_r15.py")

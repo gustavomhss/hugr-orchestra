@@ -1,7 +1,7 @@
 {
   "schema": "sol-native-recovery-bridge-source-r15",
   "entrypoint": "native_bridge_r15.py",
-  "testCount": 48,
+  "testCount": 50,
   "testPattern": "test_*_r15.py",
   "workflow": ".github/workflows/sol-native-recovery-r15.yml",
   "sourceDirectory": "script/sol-native-recovery-r15/native-bridge",
@@ -44,8 +44,8 @@
     },
     {
       "path": "bridge_contract_r15.py",
-      "bytes": 25010,
-      "sha256": "e3a7d2801c0f022cc857f52119edce58c8e4be86838d74eeb559e4c7ec8e2dcd"
+      "bytes": 27755,
+      "sha256": "dbe9f87ab7408e2f989ff896a725b13ad39e220c5fa36053ed0d7e4db36f20f3"
     },
     {
       "path": "bridge_guard_r15.py",
@@ -59,13 +59,18 @@
     },
     {
       "path": "handoff_bridge_r15.py",
-      "bytes": 55558,
-      "sha256": "f861e11a0b237ab9f3948a31682e5243551a9e44d9d7b37cba78bc54529032a1"
+      "bytes": 55596,
+      "sha256": "910362c21c8504ffdc13e868f67445b3f141dcd0a24fafb64f0ff30c0c28bf7c"
     },
     {
       "path": "native_bridge_r15.py",
-      "bytes": 16757,
-      "sha256": "45d4f9ee04605290a093fdd29cbdc3bab25c4516c73b1b01460e5e13f623a5b8"
+      "bytes": 17221,
+      "sha256": "7e8fb83e1e31e9cd4093667539cd7a1ca3d155b1fae8f138ac383b834b73ebeb"
+    },
+    {
+      "path": "prior-c6-source-manifest.json",
+      "bytes": 3166,
+      "sha256": "643c477f3bed2923e826bd5e44e1c44f1eac8ef3ec2e6263d123f07d4c2627ac"
     },
     {
       "path": "run_c6_r15.sh",
@@ -84,8 +89,8 @@
     },
     {
       "path": "test_native_bridge_r15.py",
-      "bytes": 26725,
-      "sha256": "d1b9959b4d159f2914eed5c15c5e7618b2987b1405692caffeea3f0861819dbe"
+      "bytes": 27566,
+      "sha256": "4b8ed9e602a82e4d019c0cddf1fab52da8fd63be968e98d61562272438e47b7a"
     }
   ]
 }
