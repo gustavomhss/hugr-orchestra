@@ -73,6 +73,7 @@ pub(crate) fn run(args: &Args) -> ExitCode {
     };
     loop {
         if let Some(code) = sup.step() {
+            crate::win_pid_trace::finish("supervisor");
             return code;
         }
     }
@@ -314,6 +315,7 @@ impl Supervisor {
 
     fn spawn(&mut self, s: Spawn) -> Msg {
         let req = s.req;
+        crate::win_pid_trace::mark("sup_request", req, 0);
         let failed = |code, errno, msg| Msg::SpawnFailed { req, code, errno, msg };
         if self.trees.len() >= self.max_trees {
             spawn::discard(&s, self.channel as RawHandle);
@@ -337,12 +339,14 @@ impl Supervisor {
         let exit_handle = root.process.try_clone();
         let tree = Tree::new(id, root.pid, root.process, root.job, pty, s.grace_ms);
         // Rollback on failure: dropping `tree` closes its Job, which ends the root.
+        crate::win_pid_trace::mark("sup_watch_begin", req, tree.pid);
         let watched = exit_handle.and_then(|h| {
             watch(h, &self.inbox, move |h| Event::Exited {
                 id,
                 code: tree::exit_code(h),
             })
         });
+        crate::win_pid_trace::mark("sup_watch_end", req, tree.pid);
         if let Err(e) = watched {
             members.forget(id);
             return failed(FailCode::Io, 0, format!("exit watch: {e}"));
@@ -354,6 +358,7 @@ impl Supervisor {
             use std::os::windows::io::IntoRawHandle;
             [e.output.into_raw_handle() as u64, e.input.into_raw_handle() as u64]
         });
+        crate::win_pid_trace::mark("sup_reply_ready", req, pid);
         Msg::Spawned { req, id, pid, pty_ends }
     }
 

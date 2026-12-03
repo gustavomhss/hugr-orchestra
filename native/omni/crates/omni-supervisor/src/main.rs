@@ -20,6 +20,9 @@ mod pty_windows;
 mod unix;
 #[cfg(windows)]
 mod windows;
+#[cfg(windows)]
+#[path = "../../../scripts/k4-windows-pid-trace.rs"]
+mod win_pid_trace;
 
 use std::io::Write;
 use std::process::ExitCode;

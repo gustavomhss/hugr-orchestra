@@ -39,6 +39,9 @@ mod process;
 mod pty;
 mod spawn;
 mod types;
+#[cfg(windows)]
+#[path = "../../../scripts/k4-windows-pid-trace.rs"]
+mod win_pid_trace;
 
 pub use api::*;
 pub use error::{Error, ErrorCode};

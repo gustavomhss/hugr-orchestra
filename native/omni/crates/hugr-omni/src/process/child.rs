@@ -286,17 +286,28 @@ pub(crate) fn spawn_pipe(req: &Request, opts: &Options, collection_limit: Option
     if let Mode::Pty(_) = req.mode {
         return Err(Error::pty_needs_spawn_pty());
     }
+    #[cfg(windows)]
+    {
+        crate::win_pid_trace::finish("host");
+        crate::win_pid_trace::mark("host_begin", 0, 0);
+    }
     let spec = spawn::prepare(req)?;
+    #[cfg(windows)]
+    crate::win_pid_trace::mark("host_prepared", 0, 0);
     deadline::refuse_if_cancelled(opts)?;
     let rt = client::runtime()?;
     let grace = spec.grace;
     let spawned = client::spawn(spec)?;
+    #[cfg(windows)]
+    crate::win_pid_trace::mark("host_start_begin", 0, spawned.pid);
     let child = Child::start(rt.handle(), spawned, opts.text, grace, collection_limit)?;
     if opts.backpressure {
         child.inner.pumps.hold(); // before anyone can claim the output
     }
     deadline::arm(rt.handle(), &child.inner, req.timeout, opts.cancel.clone());
     memory::arm(rt.handle(), &child.inner, child.pid, req.max_rss_bytes);
+    #[cfg(windows)]
+    crate::win_pid_trace::mark("host_ready", 0, child.pid);
     Ok(PipeChild { child })
 }
 

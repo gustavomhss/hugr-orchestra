@@ -108,8 +108,14 @@ pub(crate) struct Spec {
 /// against the child's final PATH (NotFound / NotExecutable). Never starts or executes anything.
 pub(crate) fn prepare(req: &Request) -> Result<Spec, Error> {
     validate::check(req, HOST)?;
+    #[cfg(windows)]
+    crate::win_pid_trace::mark("host_env_begin", 0, 0);
     let env = env::build(req);
+    #[cfg(windows)]
+    crate::win_pid_trace::mark("host_cwd_begin", 0, env.len().try_into().unwrap_or(u32::MAX));
     let cwd = validate::cwd(req)?;
+    #[cfg(windows)]
+    crate::win_pid_trace::mark("host_resolve_begin", 0, 0);
     let program = resolve::program(&req.program, &env, &cwd)?;
     if req.verbatim.is_some() {
         validate::verbatim_program(&req.program, &program, HOST)?;

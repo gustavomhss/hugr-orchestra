@@ -74,6 +74,7 @@ pub(super) fn spawn(
     watch: impl FnOnce(&OwnedHandle) -> io::Result<()>,
 ) -> Result<Root, Failure> {
     let stdio = take_stdio(s, channel)?;
+    crate::win_pid_trace::mark("sup_stdio_done", s.req, 0);
     let program = text(&s.program, "program")?;
     let argv = s
         .argv
@@ -92,6 +93,7 @@ pub(super) fn spawn(
     }
     let cwd = text(&s.cwd, "cwd")?;
     let cwd_path = PathBuf::from(OsString::from_wide(&cwd));
+    crate::win_pid_trace::mark("sup_cwd_begin", s.req, 0);
     match std::fs::metadata(&cwd_path) {
         Ok(m) if m.is_dir() => {}
         Ok(_) => {
@@ -107,6 +109,7 @@ pub(super) fn spawn(
             });
         }
     }
+    crate::win_pid_trace::mark("sup_cwd_end", s.req, 0);
     let verbatim = match &s.verbatim {
         Some(tail) => Some(text(tail, "the verbatim command line")?),
         None => None,
@@ -143,9 +146,12 @@ pub(super) fn spawn(
     };
     let mut line = line.map_err(invalid)?;
     line.push(0);
+    crate::win_pid_trace::mark("sup_env_begin", s.req, 0);
     let env = env_block(&s.env)?;
+    crate::win_pid_trace::mark("sup_job_begin", s.req, 0);
     let job = job::create().map_err(|e| os_failure("job", &e))?;
     watch(&job).map_err(|e| os_failure("job completion port", &e))?;
+    crate::win_pid_trace::mark("sup_job_end", s.req, 0);
     // A terminal root: the ConPTY path is laid out step by step in `pty_windows`; `create` below is its step 5.
     let pty = match s.pty {
         Some((cols, rows)) => Some(pty_windows::create(cols, rows).map_err(|e| match e.kind() {
