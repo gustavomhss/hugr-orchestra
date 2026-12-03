@@ -130,10 +130,11 @@ fn repeated_pipe_children_reset_realtime_signals_without_changing_the_supervisor
     let mut held = host.spawn(&Cmd::new("/bin/cat", &[]).stdin());
     let req = host.req();
     host.send(&Msg::Observe { req, id: held.id }, &[]);
+    let root_pid = u32::try_from(held.pid).unwrap();
     match host.recv() {
         Some(Msg::Processes { req: r, id, list }) => {
             assert_eq!((r, id), (req, held.id));
-            assert!(list.iter().any(|process| process.pid == held.pid));
+            assert!(list.iter().any(|process| process.pid == root_pid));
         }
         other => panic!("expected a complete observation, got {other:?}"),
     }

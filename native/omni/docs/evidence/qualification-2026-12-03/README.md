@@ -6,7 +6,7 @@ package and all eight native optional packages. The previous [release evidence](
 retains its own source identities and results.
 
 The implementation is reviewed in [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843).
-All seven failed workflow runs are retained below. Passing lanes retain their limited results; the candidate has no global PASS.
+All eight failed workflow runs are retained below. Passing lanes retain their limited results; the candidate has no global PASS.
 
 ## Finite acceptance boundary
 
@@ -369,3 +369,44 @@ unchanged supervisor dispositions and separate supervisors under different inher
 formatting, runtime controls and K4 remain pending the new original Actions execution. The separate
 [r17 retention review](reviews/resume-r17-retention.json) verifies the preceding original results and their
 byte-preserving archive mappings; it does not qualify this later implementation.
+
+## Eighth run: workloads pass; a PID type mismatch prevents the new signal controls and K4
+
+Source `fccaa83c516526669962e574e12685ad684574e6`, tree `8475ff26250466907465672280c70d5e620231bd`,
+Omni tree `cd04dd243ffd74e6cbf03cad8596b48513b69e94` ran once in
+[run 47140961132](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47140961132). Overall **FAIL**.
+The [run record](runs/fccaa83c/run.json) identifies all five official archives and every job result. The
+[retention manifest](runs/fccaa83c/retained-files.json) preserves 235 original archive entries, both decoded
+job logs and three derived audits; 20 binary/tarball entries remain in the identified Actions archives.
+There is no release-lane archive: that lane stopped before producing any of its expected artifact paths.
+
+The release lane passed formatting and 19 canonical preparation stages, then Clippy's test-target
+compilation found E0308 in the new `unix_spawn_signals` control. `ProcEntry.pid` is `u32`, while the
+existing helper's `Tree.pid` is `i32`; their direct equality did not compile. The
+[original release log](runs/fccaa83c/release-job.txt) and [audit](runs/fccaa83c/analysis/release-audit.json)
+retain this error. The new GNU/musl runtime controls, original Rust/Node K4, mutation controls and installed
+x64 glibc SDK proofs are **NOT_RUN on r18**. This failure does not measure the new signal preparation's latency.
+
+The bounded correction changes only that private test: convert the helper PID once with
+`u32::try_from(held.pid).unwrap()` before matching the reply, then compare the two `u32` identities.
+A negative helper value fails the test; no lossy cast, assertion or error branch is removed. The four
+production files are unchanged. The [independent correction review](reviews/resume-r18-pid.json) checked
+the complete test against the protocol/helper types and records that the earlier static review missed
+this mismatch and did not substitute for compilation. The corrected test hash is
+`17becaa5aac420b42a51619ed629deb55e90b9e2f5fa2a6e8ace1c06123b65bc`; runtime validation remains pending.
+
+The other lanes ran to completion before this correction was submitted. The
+[full-QA audit](runs/fccaa83c/analysis/full-qa-audit.json) confirms 20 invocations, 1,302 Omni tasks,
+1,292 stdlib tasks and two 1,000-task soaks. Omni had zero failed/skipped tasks, orphans, hangs, lost bytes,
+crashes, incomplete observations or final leftovers. The five terminals passed in both languages;
+PowerShell took 7,090 ms Rust / 802 ms TypeScript. K3 p95 overhead beyond grace was 20 ms / 14 ms,
+K6 host/supervisor descriptor deltas were zero, and host RSS grew 228 KiB / 2,712 KiB. Full mode took
+573.633 seconds. The negative phase took 174.098 seconds and failed for exactly the ten intended injected
+orphans, without another Omni defect. All 79 source inputs, 48 outputs and before/after identities matched.
+
+The [contract/SDK audit](runs/fccaa83c/analysis/contract-sdk-audit.json) confirms all three additional lanes:
+38 suites, 491 contract-scenario executions, seven installed consumers, 35 common cases, six Node Worker
+controls and six literal Node guide blocks. It verified 373 source inputs per variant, 138 unique logs,
+staged and installed binaries and runtime identities against the original commit. These passing results
+exercise the new production source but do not qualify the signal controls that failed compilation in the
+separate release gate, or replace its missing K4 and installed x64 glibc proof.

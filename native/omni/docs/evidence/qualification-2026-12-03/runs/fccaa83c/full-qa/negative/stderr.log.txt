@@ -1,0 +1,26 @@
+qa/run: cargo build --release --workspace --bins
+    Finished `release` profile [optimized] target(s) in 0.04s
+qa/run: cargo build --release -p hugr-omni-node
+    Finished `release` profile [optimized] target(s) in 0.03s
+qa/run: oracle control: Ok("counted the 2 descendants a killed std root left ([44084, 44085]) and killed those its evidence allows (left running, link unconfirmable: []); neither counted nor killed the sentinel (44082), a stranger whose parent had exited (44089), nor a decoy with the marker only in argv and under another name (44086) and its unmarked group-mate (44087)")
+qa/run: rust QA-A omni
+qa/run: rust QA-A std
+qa/run: rust QA-B omni
+qa/run: rust QA-B std
+qa/run: rust QA-C omni
+qa/run: rust QA-D omni
+qa/run: rust QA-D std
+qa/run: rust QA-E omni
+qa/run: rust QA-E std
+qa/run: rust K6 omni
+qa/run: ts QA-A omni
+qa/run: ts QA-A std
+qa/run: ts QA-B omni
+qa/run: ts QA-B std
+qa/run: ts QA-C omni
+qa/run: ts QA-D omni
+qa/run: ts QA-D std
+qa/run: ts QA-E omni
+qa/run: ts QA-E std
+qa/run: ts K6 omni
+qa/run: /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/report.md and /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/report.json
