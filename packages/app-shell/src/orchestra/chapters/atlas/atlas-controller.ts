@@ -130,7 +130,7 @@ export function createAtlasController(
     ])
     // A previous owner/refresh may have resolved its snapshot before abort while its review was pending.
     // Never publish that old snapshot after a newer refresh (including a new owner selection) starts.
-    if (life.disposed || order !== life.sequence) return
+    if (life.disposed || state.unavailable || order !== life.sequence) return
     setState("loading", false)
     if (data === undefined || order < life.accepted) return
     life.accepted = order
