@@ -1,0 +1,101 @@
+{
+  "schema": "sol-native-c2-round-source-r14",
+  "revision": "fresh-planning-review-with-qualified-c2-r2",
+  "entrypoint": "native_c2_round_r14.py",
+  "testCount": 53,
+  "operationPlatform": "Actions Linux",
+  "nativeOperationPerformedByQualification": false,
+  "externalDependencies": {
+    "handoffSourceManifestSHA256": "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be",
+    "coldSourceManifestSHA256": "c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523",
+    "nativeAdmissionSourceManifestSHA256": "0cbd66843db8835dc0216b0e8d2a3e6755aaf82be680f365c7ad2e0f42c6f889",
+    "indexObservationSourceManifestSHA256": "d1892b9f9310d32bb2bb816335a98f97d6c32fa0972792975b14272db66a6d8c",
+    "c2SourceManifestSHA256": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
+  },
+  "preservedHistoricalPins": {
+    "originalState": "808f40a7993ee827f467626861e45ce38fef82c397265820c5efd68b76bf3f92",
+    "originalCard": "6a469778c160615ffaae6187a4f904577fc0e50ee0c6e060957fba6812c22f15",
+    "originalIntent": "d3cffe03e03c30a171fdfbdcd2c3ee740c334ac47eadcf02c279f44b2a13ff80",
+    "taskIntent": "ac88d63e1219a99227e19a72a947f2bd55e2f2995f21c9d7463080abc112cd26",
+    "originalFixFirst": "60ff5e60bec97d12e2100299eaad9e92fdfadb04ef078508d058a4d49b02a823",
+    "failedC2SourceManifestSHA256": "3ecd860446de2d6d5d924573e751855bc5c18e961be9dec82aa0d95a5188486b"
+  },
+  "credentialPolicy": {
+    "currentSource": "original immutable COLD receipt and exact current nine sealed rows",
+    "minimumRemainingValiditySeconds": 3600,
+    "unboundRotationRejected": true,
+    "refreshConsumerQualifiedSeparately": true
+  },
+  "files": [
+    {
+      "path": "artifact-contract.json",
+      "bytes": 646,
+      "sha256": "4561a815a44ba78b18a5ff4f82a9e87197d104b79307d02667353088434385b0"
+    },
+    {
+      "path": "historical-c6-manifest-v11.json",
+      "bytes": 361,
+      "sha256": "249e909847a7ec63415f978dce38634b1168c6daaaa04c9614355a0585858eea"
+    },
+    {
+      "path": "historical-c6-wrapper-v11.sh",
+      "bytes": 4309,
+      "sha256": "6fb4fad5517561274d748c4db14390048e7d13ce5288a141dfbf9da92d9798f1"
+    },
+    {
+      "path": "native_c2_round_r14.py",
+      "bytes": 11303,
+      "sha256": "642fffa442abd4ee1c0c37e2b1e85a3ee5f6e2ee90d4451285bc33c2fa74a034"
+    },
+    {
+      "path": "qualified_handoff_loader_r13.py",
+      "bytes": 11061,
+      "sha256": "71dbf96f1794bbfd294b8faa24c30b9baf00250e5dc5976dbae32fee3814d9af"
+    },
+    {
+      "path": "qualified_qualification_r13.py",
+      "bytes": 11390,
+      "sha256": "549f74a8e4ff2b83cce4ae7d144c4967594b96442a1176319fc6717161e0ae3c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14083,
+      "sha256": "a809d8085687da2705c85cd2196319cd15d49e4b5711b516d11d770aeae1379d"
+    },
+    {
+      "path": "round_contract_r14.py",
+      "bytes": 29086,
+      "sha256": "1edf4fc4c8294bf469318d4a3e71f2bec5f4f5c57184b4b2d89264ee2ccafdf6"
+    },
+    {
+      "path": "round_guard_r14.py",
+      "bytes": 11719,
+      "sha256": "84f19cc400ae52d3433b0d09b460a680162f93c8167712d2e0df612e9a75b4d4"
+    },
+    {
+      "path": "round_prepare_r14.py",
+      "bytes": 15814,
+      "sha256": "acd07055fb903ef88c39e1ae7b0ea210e85d2a9838f0cddf59f0ae0514b2f75a"
+    },
+    {
+      "path": "round_runtime_r14.py",
+      "bytes": 16198,
+      "sha256": "256b7b6e0b3c55d2f5a84ed2177b64745c5d7f411d825a3410a1a018c331963a"
+    },
+    {
+      "path": "run_c6_r14.sh",
+      "bytes": 4347,
+      "sha256": "252edcc13295899f9857640b9abb1b7e8d6def6a157b169ff7a369a7e1548bbb"
+    },
+    {
+      "path": "synthetic_round_fixture.py",
+      "bytes": 15636,
+      "sha256": "e7aebdade14ef7e5732ba1018431fc5aa164f1a28c8a150a1b2561ad1b7c7a07"
+    },
+    {
+      "path": "test_native_c2_round_r14.py",
+      "bytes": 23165,
+      "sha256": "9a8eb1a5c2593f93039a1cbbbde6667b646316aa55654341a0943898da26245a"
+    }
+  ]
+}

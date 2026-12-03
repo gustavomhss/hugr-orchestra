@@ -1,0 +1,73 @@
+{
+  "schema": "sol-native-review-observer-source-r13-r3",
+  "entrypoint": "native_observer_r13.py",
+  "testCount": 66,
+  "syntheticTestMethods": 66,
+  "nativeAdmissionSourceManifestSHA256": "0cbd66843db8835dc0216b0e8d2a3e6755aaf82be680f365c7ad2e0f42c6f889",
+  "historicalNativeSourceManifestSHA256": "a0bb18a05e7b6b2dc9c0e2b8cb276764099a71b875c5c302444b72b9a8f92f53",
+  "indexEpoch": {
+    "originalSHA256": "8172d4007c780cdce979334ff866d826cd723a8d2e3c08d45d6a7c0f9ae47992",
+    "observedSHA256": "28fd4707aadd6cfaa12bdd564dd32df01ed198f9d4f5992143911de807a2e2fe",
+    "normalizedSHA256": "7bdd562a85c8e80ceb0692208509ac46577061f627c3ec2b802bc05a96252c68",
+    "scope": "first24BytesPerEntryOnly-excludingSHA1Trailer",
+    "canonicalIndexWritesAllowed": false,
+    "nativeAdmissionAllowed": false
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6431,
+      "sha256": "9b8a056a56af7e00f7861d427cdf5afd75984ba45cc572f91edd0c173e54e70c"
+    },
+    {
+      "path": "historical_readonly_view_r13.py",
+      "bytes": 8424,
+      "sha256": "9a17b0fe51da7b5a3606d8feb9bcae4ffbf0a009f4858c494b5d7f11f2e9ba68"
+    },
+    {
+      "path": "index_stat_epoch_r13.py",
+      "bytes": 22470,
+      "sha256": "7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454"
+    },
+    {
+      "path": "native-admission-source-manifest.json",
+      "bytes": 1804,
+      "sha256": "0cbd66843db8835dc0216b0e8d2a3e6755aaf82be680f365c7ad2e0f42c6f889"
+    },
+    {
+      "path": "native_observer_r13.py",
+      "bytes": 13168,
+      "sha256": "d0e786ff02eb737a3f6ef6b50be98588f2b0bf2812cf864f48a695f8e4c0ce00"
+    },
+    {
+      "path": "native_recovery_contract_r13.py",
+      "bytes": 11342,
+      "sha256": "1926983315adc13ab57f560c82601070de4b440d935a2a3d2c2d43b0e19983f3"
+    },
+    {
+      "path": "native_recovery_r13.py",
+      "bytes": 18756,
+      "sha256": "213cde9732136613df2de3810f0d815a36b971e67748acd4d025e77f11a754d2"
+    },
+    {
+      "path": "native_recovery_remote_r13.py",
+      "bytes": 10828,
+      "sha256": "8a449a9897716133670d0704a84b078e50b6f5a381d4e28ddae6aa60d51a8035"
+    },
+    {
+      "path": "test_historical_readonly_view_r13.py",
+      "bytes": 7143,
+      "sha256": "568e35ced86f0b62efcf5957d3d5f496a5fcb776f9a19ec509ff99fe71d5a312"
+    },
+    {
+      "path": "test_index_epoch_r13.py",
+      "bytes": 16724,
+      "sha256": "74f2aa7f7b6105413e248a8aeadea3f0faedfc6a283fbbd40163ad8d1e897fdf"
+    },
+    {
+      "path": "test_native_recovery_r13.py",
+      "bytes": 17429,
+      "sha256": "d561a4cd7025ba07e464b6d844ba8678e4db9ab2ee3e07dc7eedac3774b55e35"
+    }
+  ]
+}

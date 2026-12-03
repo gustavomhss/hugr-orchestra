@@ -1,0 +1,30 @@
+{
+  "schema": "sol-native-handoff-qualification-artifact-r14",
+  "artifactName": "sol-v11-handoff-r14-r5-qualification",
+  "sourceSchema": "sol-native-handoff-source-r14",
+  "workflow": ".github/workflows/sol-v11-handoff-r14-r5.yml",
+  "publicSourceDirectory": "script/sol-v11-handoff-r14-r5",
+  "expectedTests": 46,
+  "testDiscovery": "test_handoff_r14.py",
+  "requiredMembers": [
+    "source-manifest.json",
+    "source-roster.json",
+    "source-roster.log",
+    "run-metadata.json",
+    "test-results.json",
+    "test-outcomes.json",
+    "tests.log"
+  ],
+  "historicalHandoffManifestSHA256": "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be",
+  "nativeRoundManifestSHA256": "348a3889409d8828c43f2e8bedf3818f7416791adfae9b0edf5a6930baadc972",
+  "nativeRoundTests": 26,
+  "originalPlanManifestSHA256": "0cff74ae4b890bfe81d6316c960fe02c762f339497eb0966e7b92cfab1fc17e1",
+  "originalPlanTests": 75,
+  "historicalTestsExecutedByThisQualification": false,
+  "liveNativeOperationsPerformed": false,
+  "ownerConsentCreated": false,
+  "privatePayloadsIncluded": false,
+  "originalC6ValidationManifestSHA256": "d6d5056d9e12031e196ad1894e0ebfb8d7a727afc3122e4372a535061e4b967b",
+  "originalC6ValidationTests": 22,
+  "historicalFailedHandoffManifestSHA256": "afb12f808adda021b8404cb5e6271148401045cd8338642c6c35494795935eea"
+}
