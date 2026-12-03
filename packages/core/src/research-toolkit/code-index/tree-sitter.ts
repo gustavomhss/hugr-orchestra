@@ -79,6 +79,36 @@ export const extract = Effect.fn("CodeIndexTreeSitter.extract")(function* (path:
   return result
 })
 
+/** Read uses exact declaration spans over its captured text, without changing the persisted index format. */
+export type ReadExtract = {
+  readonly definitions: ReadonlyArray<Definition & { readonly start: number; readonly end: number }>
+  readonly coverage: Extract["coverage"]
+}
+
+export const read = Effect.fn("CodeIndexTreeSitter.read")(function* (path: string, source: string, grammar: Grammar) {
+  if (Buffer.byteLength(source) > MAX_BYTES)
+    return { definitions: [], coverage: { complete: false, reason: "too-large" } } satisfies ReadExtract
+  const loaded = yield* Effect.promise(() => grammars().then(
+    (value) => ({ value }),
+    () => undefined,
+  ))
+  if (!loaded)
+    return { definitions: [], coverage: { complete: false, reason: "parser-unavailable" } } satisfies ReadExtract
+  const entry = loaded.value[grammar]
+  const tree = entry.parser.parse(source)
+  if (!tree)
+    return { definitions: [], coverage: { complete: false, reason: "partial-parse" } } satisfies ReadExtract
+  const ranges = new Map<number, { start: number; end: number }>()
+  const result = {
+    definitions: definitions(entry.tags, tree.rootNode, grammar, ranges).map((definition, index) => ({
+      ...definition, ...ranges.get(index)!,
+    })),
+    coverage: tree.rootNode.hasError ? { complete: false, reason: "partial-parse" } : { complete: true },
+  } satisfies ReadExtract
+  tree.delete()
+  return result
+})
+
 const EXTRA = {
   script: `
 (type_alias_declaration name: (type_identifier) @name) @definition.type
@@ -117,7 +147,7 @@ const CALL_IMPORTS = `
 // locals inside bodies do not flood the outline.
 const SCOPES = new Set(["program", "export_statement", "statement_block", "module"])
 
-function definitions(query: Query, root: Node, grammar: Grammar) {
+function definitions(query: Query, root: Node, grammar: Grammar, ranges?: Map<number, { start: number; end: number }>) {
   const found = new Map<number, { node: Node; name: Node; kind: string }>()
   query.matches(root).forEach((match) => {
     const definition = match.captures.find((capture) => capture.name.startsWith("definition."))
@@ -137,6 +167,7 @@ function definitions(query: Query, root: Node, grammar: Grammar) {
     const container = enclosing(item.node, index)
     const parent = container === undefined ? undefined : result[container]
     const range = span(item.node)
+    if (ranges) ranges.set(result.length, literalSpan(item.node))
     result.push({
       name: item.name.text,
       qualified: parent ? `${parent.qualified}.${item.name.text}` : item.name.text,
@@ -182,6 +213,15 @@ function span(node: Node) {
   const outer = ["export_statement", "decorated_definition"].includes(declarator.parent?.type ?? "") ? declarator.parent! : declarator
   const end = outer.endPosition.column === 0 && outer.endPosition.row > outer.startPosition.row ? outer.endPosition.row : outer.endPosition.row + 1
   return { start: outer.startPosition.row + 1, end }
+}
+
+// A multi-binding declaration selects its own declarator. Include keywords/decorators only when they belong
+// to this whole declaration, so "const a = 1, b = 2" never silently returns b when selecting a.
+function literalSpan(node: Node) {
+  const declaration = node.type === "variable_declarator" && node.parent?.namedChildCount === 1 ? node.parent : node
+  const outer = ["export_statement", "decorated_definition"].includes(declaration.parent?.type ?? "")
+    ? declaration.parent! : declaration
+  return { start: outer.startIndex, end: outer.endIndex }
 }
 
 function exported(node: Node, name: string, parent: Definition | undefined, root: Node, grammar: Grammar) {
