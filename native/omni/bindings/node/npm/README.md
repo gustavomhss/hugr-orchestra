@@ -1,11 +1,12 @@
 # npm packaging (W14, ADR-0004)
 
-Nine packages, one version. `hugr-omni` (index.js, index.d.ts, no native file, no scripts) lists eight
-`optionalDependencies`; each `hugr-omni-<id>` holds `hugr-omni.node` and, next to it, `hugr-omni-supervisor`
-(the static musl build on Linux), and says `os`/`cpu`/`libc` so a package manager installs only its own. Installing
-never compiles or downloads. Nothing here publishes.
+Nine packages, one version. `hugr-omni` carries `index.js`, `index.d.ts`, and the `omni` CLI, with no native file or
+lifecycle scripts. Its eight `optionalDependencies` carry `hugr-omni.node`, `hugr-omni-supervisor`, and
+`hugr-omni-service` (`.exe` on Windows). Both executables are static musl builds on Linux. The platform packages
+declare `os`/`cpu`/`libc`. Installation resolves packaged files without compiling or starting a background service;
+`omni install` explicitly activates the service. The CLI tests remain in the repository. Nothing here publishes.
 
-| id | built with | `.node` from | supervisor from |
+| id | built with | `.node` from | supervisor and service from |
 |---|---|---|---|
 | `win32-x64-msvc` | Windows | `x86_64-pc-windows-msvc` | same |
 | `win32-arm64-msvc` | Windows on Arm | `aarch64-pc-windows-msvc` | same |
@@ -31,10 +32,10 @@ node scripts/build-artifacts.mjs darwin-arm64     # any id of the table; --out <
 `verify.mjs`, below) and Orchestra's `omni-artifacts.yml`, which uploads each platform's files as the artifact
 `omni-<id>` and, with its `pack` input, also packs and proves like `release.yml` (artifact `npm-<id>`). Per id it runs
 the build of the table's column with its check: zig with the glibc 2.17 floor read by `objdump -T`; Alpine with the
-addon's musl `DT_NEEDED` read by `readelf -d`; native, and on Windows no `vcruntime`/`msvcp` in either import table.
+addon's musl `DT_NEEDED` read by `readelf -d`; native, and on Windows no `vcruntime`/`msvcp` in any shipped import table.
 The Cargo outputs stay in `target/<triple>/release` for `pack.mjs`; the script also copies them to
-`<out>/<id>/hugr_omni.node` and `<out>/<id>/hugr-omni-supervisor[.exe]`, the layout Orchestra's packaging reads. A
-GitHub artifact does not keep the execute bit: whoever downloads `omni-<id>` sets it on the supervisor again. The zig
+`<out>/<id>/hugr_omni.node`, `<out>/<id>/hugr-omni-supervisor[.exe]`, and `<out>/<id>/hugr-omni-service[.exe]`. A
+GitHub artifact does not keep the execute bit: whoever downloads `omni-<id>` restores it on both executables. The zig
 rows need `zig` and `cargo-zigbuild` on the PATH, and the Alpine rows need Docker on a host of the target's CPU. The
 commands below are what it runs, for a build by hand.
 
@@ -43,22 +44,22 @@ commands below are what it runs, for a build by hand.
 ```sh
 # macOS (Intel builds both; arm64 cross-compiles, it only runs on an Apple-silicon Mac)
 rustup target add x86_64-apple-darwin aarch64-apple-darwin
-cargo build --release -p hugr-omni-node -p omni-supervisor --target x86_64-apple-darwin
-cargo build --release -p hugr-omni-node -p omni-supervisor --target aarch64-apple-darwin
+cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target x86_64-apple-darwin
+cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target aarch64-apple-darwin
 
 # Windows (x64; on Arm, aarch64-pc-windows-msvc)
-cargo build --release -p hugr-omni-node -p omni-supervisor --target x86_64-pc-windows-msvc
+cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target x86_64-pc-windows-msvc
 
 # Linux musl, inside Alpine on a host of that CPU: the supervisor static (the default), then the addon with -crt-static
 # (only for it: it must never reach the supervisor, so it is not in .cargo/config.toml)
 docker run --rm -v "$PWD":/w -w /w rust:1-alpine sh -euc 'apk add --no-cache gcc musl-dev >/dev/null; rustup toolchain install
-  cargo build --release -p omni-supervisor --target x86_64-unknown-linux-musl
+cargo build --release -p omni-supervisor -p omni-service --target x86_64-unknown-linux-musl
   RUSTFLAGS="-C target-feature=-crt-static" cargo build --release -p hugr-omni-node --target x86_64-unknown-linux-musl'
 
 # Linux, from macOS or Linux with zig and cargo-zigbuild (the `.2.17` is the glibc floor; measured: GLIBC_2.17)
 rustup target add x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu x86_64-unknown-linux-musl aarch64-unknown-linux-musl
 cargo zigbuild --release -p hugr-omni-node --target x86_64-unknown-linux-gnu.2.17
-cargo zigbuild --release -p omni-supervisor --target x86_64-unknown-linux-musl
+cargo zigbuild --release -p omni-supervisor -p omni-service --target x86_64-unknown-linux-musl
 # aarch64: zig 0.16 with cargo-zigbuild 0.19.8 rejects `-Wl,--fix-cortex-a53-843419`, which rustc passes. A linker
 # wrapper drops it (not needed once the tools accept the flag; then use `cargo zigbuild` as above):
 printf '%s\n' '#!/bin/bash' 'a=(); for x in "$@"; do [ "$x" = "-Wl,--fix-cortex-a53-843419" ] || a+=("$x"); done' \
@@ -66,14 +67,14 @@ printf '%s\n' '#!/bin/bash' 'a=(); for x in "$@"; do [ "$x" = "-Wl,--fix-cortex-
 ZIGTARGET=aarch64-linux-gnu.2.17 CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=/tmp/zigcc \
   cargo build --release -p hugr-omni-node --target aarch64-unknown-linux-gnu
 ZIGTARGET=aarch64-linux-musl CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=/tmp/zigcc \
-  cargo build --release -p omni-supervisor --target aarch64-unknown-linux-musl
+  cargo build --release -p omni-supervisor -p omni-service --target aarch64-unknown-linux-musl
 ```
 
 ## Pack and prove
 
 ```sh
-node bindings/node/npm/pack.mjs dist [id ...]    # all eight, or only those named; writes dist/tarballs/*.tgz
-node bindings/node/npm/verify.mjs dist/tarballs node|bun|deno   # K9 on the platform it runs on
+node bindings/node/npm/pack.mjs dist/npm [id ...]    # all eight, or only those named; writes dist/npm/tarballs/*.tgz
+node bindings/node/npm/verify.mjs dist/npm/tarballs node|bun|deno   # K9 on the platform it runs on
 ```
 
 `pack.mjs` reads `target/<triple>/release` (`CARGO_TARGET_DIR` moves it), checks that every binary is the right
@@ -89,6 +90,25 @@ installed, with the supervisor next to the addon and no script anywhere, and run
 `index.d.ts`; Deno with `--allow-ffi --allow-env --allow-read`). Install and quickstart must each finish in 30 s.
 With `node` it also checks the loader's messages for an unsupported platform and for a missing platform package.
 `HUGR_BUN` / `HUGR_DENO` name the launcher (`npx -y bun@1`, `npx -y deno@2`) when the tool is not on the PATH.
+
+## Installed service acceptance (Linux only)
+
+Orchestra's `omni-service.yml` runs two Ubuntu 24.04 jobs: the native fast gate and the installed Linux x64 consumer.
+The consumer job builds the three binaries, rejects wrong CPU/empty mutations, packs npm tarballs, then runs K9
+with `HUGR_SERVICE_PROOF=1`. This additionally calls `scripts/service-ci.mjs` in GitHub Actions.
+
+The service proof runs as the existing unprivileged Actions user on a disposable runner, with a private temporary
+consumer/state directory and the account's real home for service registration. It first requires the Omni unit and
+plist to be absent. From the installed package it checks independent process discovery, identity mismatch rejection, one identified signal, daemon
+restart, idempotent install, and uninstall that preserves an independent process and existing state data. Its
+consumer directory contains spaces and literal `$`/`%` characters. If the harness starts the user manager, it first
+checks that the Actions process is outside that manager's cgroup. It restores the original manager/linger state
+and removes only its temporary consumer and product unit. It never creates accounts or changes existing file
+permissions. The product installer does not enable linger.
+
+Only completed assertions produce `dist/npm/proofs/linux-x64-gnu-service.json`. Build and K9 receipts accompany
+the tarballs; those files are CI artifacts, not published packages. The workflow provides no macOS/Windows service
+qualification. A pending or failed run is not a passing proof.
 
 ## Docker (Linux run of K9; build the Linux packages first, as above, into `target/`)
 
@@ -119,14 +139,14 @@ for rt in node bun deno; do HUGR_BUN="npx -y bun@1" HUGR_DENO="npx -y deno@2" no
 
 # macOS (whatever its CPU is)
 T=$(rustc -vV | sed -n 's/^host: //p'); case "$T" in aarch64*) ID=darwin-arm64;; *) ID=darwin-x64;; esac
-cargo build --release -p hugr-omni-node -p omni-supervisor --target "$T"
+cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target "$T"
 node bindings/node/npm/pack.mjs dist "$ID"
 for rt in node bun deno; do HUGR_BUN="npx -y bun@1" HUGR_DENO="npx -y deno@2" node bindings/node/npm/verify.mjs dist/tarballs $rt; done
 ```
 
 ```bat
 :: Windows
-cargo build --release -p hugr-omni-node -p omni-supervisor --target x86_64-pc-windows-msvc
+cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target x86_64-pc-windows-msvc
 node bindings\node\npm\pack.mjs dist win32-x64-msvc
 node bindings\node\npm\verify.mjs dist\tarballs node
 set "HUGR_BUN=npx -y bun@1" && node bindings\node\npm\verify.mjs dist\tarballs bun

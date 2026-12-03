@@ -3,6 +3,7 @@ name: cache-warm
 # Epic runs are pull_request events: they can restore caches saved on dev but never save
 # there, so before this workflow every epic run installed dependencies and browsers cold.
 # Refreshing the shared caches after each push to dev lets every later epic run hit them.
+# Automatic pushes warm Linux. The full platform matrix remains available by manual dispatch.
 on:
   push:
     branches:
@@ -22,11 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        settings:
-          - name: linux
-            host: ubuntu-24.04
-          - name: windows
-            host: windows-latest
+        settings: ${{ fromJSON(github.event_name == 'push' && '[{"name":"linux","host":"ubuntu-24.04"}]' || '[{"name":"linux","host":"ubuntu-24.04"},{"name":"windows","host":"windows-latest"}]') }}
     runs-on: ${{ matrix.settings.host }}
     timeout-minutes: 60
     env:
@@ -103,7 +100,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: [ubuntu-24.04, windows-latest, macos-14]
+        host: ${{ fromJSON(github.event_name == 'push' && '["ubuntu-24.04"]' || '["ubuntu-24.04","windows-latest","macos-14"]') }}
     runs-on: ${{ matrix.host }}
     timeout-minutes: 30
     steps:

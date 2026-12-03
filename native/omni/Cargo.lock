@@ -302,6 +302,16 @@ name = "omni-proto"
 version = "0.1.0"
 
 [[package]]
+name = "omni-service"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "serde",
+ "serde_json",
+ "sysinfo",
+]
+
+[[package]]
 name = "omni-supervisor"
 version = "0.1.0"
 dependencies = [

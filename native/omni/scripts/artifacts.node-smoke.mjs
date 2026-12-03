@@ -88,22 +88,25 @@ if (process.env.HUGR_PROOF_REAL === "true") test("real shipped binaries pass; em
   const artifacts = process.env.HUGR_PROOF_ARTIFACTS ?? join(root, "dist/omni");
   const addon = join(artifacts, id, "hugr_omni.node");
   const supervisor = join(artifacts, id, `hugr-omni-supervisor${PLATFORMS[id].os === "win32" ? ".exe" : ""}`);
+  const service = join(artifacts, id, `hugr-omni-service${PLATFORMS[id].os === "win32" ? ".exe" : ""}`);
   const tmp = mkdtempSync(join(tmpdir(), "omni-real-mutation-"));
   try {
-    validateBinaries(id, addon, supervisor);
+    validateBinaries(id, addon, supervisor, service);
     const broken = join(tmp, "mutant");
     writeFileSync(broken, Buffer.alloc(0));
     assert.throws(() => validateBinaries(id, broken, supervisor), /empty or truncated binary/);
-    for (const file of [addon, supervisor]) {
+    assert.throws(() => validateBinaries(id, addon, supervisor, broken), /empty or truncated binary/);
+    for (const file of [addon, supervisor, service]) {
       const bytes = readFileSync(file);
       const format = inspect(file).format;
       if (format === "elf") bytes.writeUInt16LE(PLATFORMS[id].cpu === "x64" ? 183 : 62, 18);
       if (format === "macho") bytes.writeUInt32LE(PLATFORMS[id].cpu === "x64" ? 0x0100000c : 0x01000007, 4);
       if (format === "pe") bytes.writeUInt16LE(PLATFORMS[id].cpu === "x64" ? 0xaa64 : 0x8664, bytes.readUInt32LE(0x3c) + 4);
       writeFileSync(broken, bytes);
-      assert.throws(() => validateBinaries(id, file === addon ? broken : addon, file === supervisor ? broken : supervisor), new RegExp(`not a ${id} ${file === addon ? "addon" : "supervisor"}`));
+      const name = file === addon ? "addon" : file === supervisor ? "supervisor" : "service";
+      assert.throws(() => validateBinaries(id, file === addon ? broken : addon, file === supervisor ? broken : supervisor, file === service ? broken : service), new RegExp(`not a ${id} ${name}`));
     }
-    console.log(`mutation proof ${id}: empty artifact, addon CPU and supervisor CPU rejected; original bytes accepted`);
+    console.log(`mutation proof ${id}: empty artifact and addon/supervisor/service CPU mutations rejected; original bytes accepted`);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
