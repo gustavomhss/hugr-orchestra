@@ -1861,5 +1861,80 @@
       }
     }
   ],
-  "globalAcceptance": "NOT_GRANTED"
+  "globalAcceptance": "NOT_GRANTED",
+  "r36TechnicalCloseout": {
+    "status": "R36_TECHNICAL_CLOSEOUT_RECORDED_ACCEPTANCE_PENDING",
+    "recordedAt": "2026-12-03",
+    "source": "3244dda728aba49cdc33338450d74ed4404ea0ac",
+    "tree": "d5572d48ba79ee3f4d961089cdc7fab60f347331",
+    "productEvidence": "r36/qualification/candidate-gates.json",
+    "roundLedger": "r36/README.md",
+    "evidenceBindings": {
+      "criteria": "r22-source-reuse-audit.json#/gateMapping",
+      "journeys": "r22-source-reuse-audit.json#/journeyMapping",
+      "migrationInventory": "r22-source-reuse-audit.json#/migrationInventory",
+      "scope": "Historical results remain bound to their original sources. R36 proves its focal deltas and supplies no fresh full journey, migration, or accessibility matrix."
+    },
+    "performance": {
+      "id": "RES-05",
+      "status": "PENDING_ACCEPTANCE",
+      "qualification": "NOT_CERTIFIED",
+      "engineeringWork": "CLOSED_BY_OWNER_DIRECTION",
+      "protocol": "performance-protocol.json",
+      "runId": 47199861725,
+      "snapshot": "ef550cb82671dbe34aaf9e1b49adaff63a6c865f",
+      "observedSamples": 306,
+      "representativeRecord": "r36/performance/README.md",
+      "originalArtifact": "r36/performance/representative-preservation.json",
+      "targets": {
+        "indexedFirstUsefulMap": {
+          "budgetMs": 2000,
+          "bitmapP95Ms": 3459.1,
+          "status": "PENDING_ACCEPTANCE"
+        },
+        "cachedScope": {
+          "budgetMs": 500,
+          "bitmapP95Ms": 342.7,
+          "status": "WITHIN_BITMAP_TARGET"
+        },
+        "localSelection": {
+          "budgetMs": 100,
+          "bitmapP95Ms": 402.1,
+          "status": "PENDING_ACCEPTANCE",
+          "supplementalEventTimingP95Ms": [
+            84,
+            92
+          ]
+        }
+      },
+      "localEvidence": "https://github.com/gustavomhss/hugr-orchestra/tree/a21b32dd267b1a7c37ef1ef6e4cc32a68d3abe3f/docs/specs/atlas-2/execution/evidence/r36/map-local",
+      "localCandidateIncluded": false
+    },
+    "humanFinding": {
+      "gate": "AT2-UX-FIND",
+      "status": "PENDING_EXTERNAL_SESSIONS",
+      "completedSessions": 0,
+      "requiredSessions": 5,
+      "participantEnvironmentBound": false,
+      "technicalPreparation": "r32-ux-preparation-summary.json",
+      "protocol": "../UX-FIND.md",
+      "historicalC05Search": "CLOSED"
+    },
+    "integration": {
+      "id": "RES-07",
+      "status": "PENDING_MERGE_AUTHORIZATION",
+      "pr": 1836,
+      "incrementalPr": 1858,
+      "branch": "atlas-integration-r32",
+      "draft": true,
+      "preCloseoutHead": "c1aefc71775ef33601a67e3e405e1764eaa44caf",
+      "qualifiedDevBase": "d0ba856b5a3d6c467f1c5dc916cbd5906b746f25",
+      "observedDev": "4a5ffc84410a08639fa39fb1b00f293790d53d3b",
+      "observedDevMergeability": "CLEAN_STATIC_MERGE_TREE",
+      "observedDevCombinedQualification": "NOT_RUN",
+      "mergedIntoDev": false,
+      "deployed": false
+    },
+    "campaignAcceptanceGranted": false
+  }
 }

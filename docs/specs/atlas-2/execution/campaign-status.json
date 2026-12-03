@@ -23,25 +23,16 @@
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
   "criteriaAudit": "evidence/r28-registry-reconciliation.json#/criteriaPreservation",
-  "currentPublishedCandidate": "1f93dc4e51a35ae1762467c1556c4547a5db6cc9",
+  "currentPublishedCandidate": "3244dda728aba49cdc33338450d74ed4404ea0ac",
   "remainingWork": [
     {
       "kind": "performance",
-      "status": "NOT_CERTIFIED",
-      "item": "Representative product latency: local selection, first useful map and the observed cold Ownership read",
-      "condition": "Attribute the remaining costs without counting all synchronous probe work as product, qualify justified fixes, preserve100/500/2000ms and the fixed native population.",
-      "latestFullCollection": "evidence/r32-performance-review.json",
-      "selectedP95EventIntervalMs": [
-        188,
-        196
-      ],
-      "cachedScopeP95EventIntervalMs": [
-        212,
-        220
-      ],
-      "firstMapBitmapP95Ms": 3574.9,
-      "ownColdRead": "Duplicate hash derivation removed; no total latency improvement demonstrated in the one-per-source profiles. Decoder remains a concrete hotspot; avoid strong raw SCIP retention.",
-      "selectionDiagnostic": "Source4f2, run47031238748 in progress: three real performance-config repeats,36clicks/3navigation profiles, no p95 acceptance; prior production-config attempt failed before samples and is preserved."
+      "status": "PENDING_ACCEPTANCE",
+      "qualification": "NOT_CERTIFIED",
+      "engineeringWork": "CLOSED_BY_OWNER_DIRECTION",
+      "item": "First useful map p95 of 2000 ms and primary selection p95 of 100 ms.",
+      "latestFullCollection": "evidence/r36/performance/README.md",
+      "decision": "evidence/continuation-qualification.json#/r36TechnicalCloseout/performance"
     },
     {
       "kind": "ux-find",
@@ -57,21 +48,21 @@
     },
     {
       "kind": "integration",
-      "status": "ISOLATED_CURRENT_DEV_COMPOSITION_QUALIFIED_FINAL_LANDING_PENDING_ACCEPTANCE",
-      "item": "Maintain final qualified composition and land the stack only when the existing acceptance conditions are met",
-      "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
-      "dev": "dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33",
+      "status": "PENDING_MERGE_AUTHORIZATION",
+      "item": "Draft composition ready for review. Landing in dev requires explicit authorization.",
+      "source": "3244dda728aba49cdc33338450d74ed4404ea0ac",
+      "qualifiedDevBase": "d0ba856b5a3d6c467f1c5dc916cbd5906b746f25",
+      "observedDev": "4a5ffc84410a08639fa39fb1b00f293790d53d3b",
       "pullRequest": 1836,
       "draft": true,
-      "condition": "Requalify only material deltas after justified product changes and retain destination guards. Source-scoped green checks do not grant performance or human acceptance.",
       "mergedIntoDev": false,
       "deployed": false
     }
   ],
-  "candidateKind": "R32 qualified Atlas hierarchy correction and official bundles, with source-scoped native preparation, integration and diagnostic evidence. The containing documentary checkout is not a measured snapshot.",
-  "currentSourceTree": "e8f880229c5a51110925298265877707cb518975",
-  "technicalProfileStatus": "R32_SOURCE_SCOPED_CORRECTNESS_QUALIFIED_PERFORMANCE_NOT_CERTIFIED",
-  "currentQualification": "evidence/r32-continuation-review.json",
+  "candidateKind": "R36 source-scoped Linux-qualified composition from draft PR 1836.",
+  "currentSourceTree": "d5572d48ba79ee3f4d961089cdc7fab60f347331",
+  "technicalProfileStatus": "R36_FOCAL_CORRECTNESS_QUALIFIED_PERFORMANCE_NOT_CERTIFIED",
+  "currentQualification": "evidence/continuation-qualification.json#/r36TechnicalCloseout",
   "completedWork": [
     {
       "item": "PLAN §6/§19 four-layer historical impact",
@@ -366,11 +357,11 @@
       "evidence": "evidence/r32-own-optimization-review.json"
     }
   ],
-  "technicalProfileScope": "The entire Atlas module matches the qualified integrated source aa86. Module/type/API/consumer/mutation qualification and cold profile are explicitly pinned. Native 306 population at7a predates the hierarchy fix and is NOT_CERTIFIED. The CPU/trace selection diagnostic is separate and cannot grant p95 acceptance.",
-  "updatedAt": "2026-12-02",
-  "currentCandidateStatus": "R32_CORRECTNESS_AND_PREPARATION_ADVANCED_GLOBAL_ACCEPTANCE_NOT_GRANTED",
-  "latestDiagnostic": "evidence/r32-performance-review.json",
-  "previouslyQualifiedProductSource": "d2a9be8849cc18f24cdfd6bcce18fd615c9348ed",
+  "technicalProfileScope": "R36 focal Linux gates and representative collection are source-bound. The R32 source bindings below are historical.",
+  "updatedAt": "2026-12-03",
+  "currentCandidateStatus": "R36_TECHNICAL_CLOSEOUT_RECORDED_ACCEPTANCE_PENDING",
+  "latestDiagnostic": "evidence/r36/performance/README.md",
+  "previouslyQualifiedProductSource": "b96c055f5f416b246773cc05c07f6239d888f9e0",
   "sourceReuseAudit": "evidence/r32-own-module-equivalence.json",
   "integrationPreflight": "evidence/r32-integrated-optimization-review.json",
   "historicalCampaignCheckpoints": [
@@ -1435,62 +1426,56 @@
     "containingCommitChecks": "Use the current PR checks; this document does not embed a future result of its own containing commit.",
     "priorR31Checkpoint": "evidence/r31-continuation-review.json"
   },
-  "documentState": "CURRENT_R32_SUMMARY_WITH_HISTORICAL_FIELDS_PRESERVED",
-  "productCodeSource": "1f93dc4e51a35ae1762467c1556c4547a5db6cc9",
+  "documentState": "CURRENT_R36_CLOSEOUT_WITH_HISTORICAL_FIELDS_PRESERVED",
+  "productCodeSource": "3244dda728aba49cdc33338450d74ed4404ea0ac",
   "currentQualificationState": "SOURCE_SCOPED_EVIDENCE_ONLY_GLOBAL_ACCEPTANCE_NOT_GRANTED",
-  "integrationPreflightScope": "Current devdadb composition, official lock/Client and initial five gates were qualified on d7/705. The installed hierarchy correction aa86 has separate post-bundle consumer/types/HTTP and destination guard results. No dev merge or deploy is claimed.",
+  "integrationPreflightScope": "The R36 receipt records the qualified composition and the later clean static integration check. The R32 integrationPreflight field is historical.",
   "draftConsolidation": {
-    "status": "R32_CURRENT_SUMMARY_WITH_FINITE_CLOSURE_QUEUE",
+    "status": "R36_TECHNICAL_CLOSEOUT_RECORDED_ACCEPTANCE_PENDING",
     "record": "CURRENT.md",
-    "scope": "The same three fronts retain all prior requirements. Completed technical preparation and integration are separated from remaining performance/human acceptance.",
-    "remaining": "Only the three entries in remainingWork define the closure queue, with their explicit conditions."
+    "scope": "R33–R36 technical closeout. The R36 continuation receipt records current source bindings and the entries in remainingWork record the pending decisions."
   },
   "globalAcceptance": "NOT_GRANTED",
   "campaignAcceptanceGranted": false,
   "currentNormalBenchmark": {
-    "source": "7a0c00f6aa12ce8059bc4876e9130c68b26e9a02",
-    "snapshot": "9253bc4d8dd914ca6509eb1834ff505623846509",
-    "runId": 47023015198,
+    "source": "3244dda728aba49cdc33338450d74ed4404ea0ac",
+    "snapshot": "ef550cb82671dbe34aaf9e1b49adaff63a6c865f",
+    "runId": 47199861725,
     "plannedSamples": 306,
     "observedSamples": 306,
     "repeats": 3,
     "qualification": "NOT_CERTIFIED",
     "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
-    "record": "evidence/r32-performance-review.json",
+    "record": "evidence/r36/performance/README.md",
     "protocol": "evidence/performance-protocol.json",
     "supplement": "evidence/native-event-timing-protocol.json",
     "protocolChanged": false,
     "budgetsChanged": false,
-    "additionalInstrumentation": true,
-    "eventTimingQualifiedSamples": 204,
-    "eventTimingMissing": 0,
-    "eventTimingInconclusive": 0,
     "p95ms": {
       "localSelection": {
         "budget": 100,
-        "bitmapReceipt": 510.9,
-        "domObservation": 275.7,
-        "eventTimingLower": 188,
-        "eventTimingUpper": 196
+        "bitmapReceipt": 402.1,
+        "domObservation": 190.3,
+        "eventTimingLower": 84,
+        "eventTimingUpper": 92
       },
       "cachedScope": {
         "budget": 500,
-        "bitmapReceipt": 462.2,
-        "domObservation": 241.9,
-        "eventTimingLower": 212,
-        "eventTimingUpper": 220
+        "bitmapReceipt": 342.7,
+        "domObservation": 151.6,
+        "eventTimingLower": 116,
+        "eventTimingUpper": 124
       },
       "indexedFirstUsefulMap": {
         "budget": 2000,
-        "bitmapReceipt": 3574.9,
-        "domObservation": 3412.6
+        "bitmapReceipt": 3459.1,
+        "domObservation": 3321.9
       }
     },
     "failedSamples": 0,
     "missingSamples": 0,
     "retries": 0,
-    "integrityGaps": 0,
-    "scope": "The measured source7a predates the hierarchy optimization. Browser durations include the unchanged synchronous semantic probe but exclude screenshot delivery. First map still has receipt/DOM bounds. No causal speedup, physical-display, INP, human or containing-checkout acceptance."
+    "scope": "Current representative Linux collection on the R36 product source. The local map experiment is separate."
   },
   "nativeFrameFollowup": "evidence/r28-frame-timeout-followup.json",
   "currentSummary": "CURRENT.md",
@@ -1662,5 +1647,50 @@
       "countsAreNotLatency": true
     },
     "repairScope": "Only diagnostic entry move/observer; global production/performance configs, allowlists, product runtime and original306protocol unchanged."
+  },
+  "historicalR32NormalBenchmark": {
+    "source": "7a0c00f6aa12ce8059bc4876e9130c68b26e9a02",
+    "snapshot": "9253bc4d8dd914ca6509eb1834ff505623846509",
+    "runId": 47023015198,
+    "plannedSamples": 306,
+    "observedSamples": 306,
+    "repeats": 3,
+    "qualification": "NOT_CERTIFIED",
+    "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+    "record": "evidence/r32-performance-review.json",
+    "protocol": "evidence/performance-protocol.json",
+    "supplement": "evidence/native-event-timing-protocol.json",
+    "protocolChanged": false,
+    "budgetsChanged": false,
+    "additionalInstrumentation": true,
+    "eventTimingQualifiedSamples": 204,
+    "eventTimingMissing": 0,
+    "eventTimingInconclusive": 0,
+    "p95ms": {
+      "localSelection": {
+        "budget": 100,
+        "bitmapReceipt": 510.9,
+        "domObservation": 275.7,
+        "eventTimingLower": 188,
+        "eventTimingUpper": 196
+      },
+      "cachedScope": {
+        "budget": 500,
+        "bitmapReceipt": 462.2,
+        "domObservation": 241.9,
+        "eventTimingLower": 212,
+        "eventTimingUpper": 220
+      },
+      "indexedFirstUsefulMap": {
+        "budget": 2000,
+        "bitmapReceipt": 3574.9,
+        "domObservation": 3412.6
+      }
+    },
+    "failedSamples": 0,
+    "missingSamples": 0,
+    "retries": 0,
+    "integrityGaps": 0,
+    "scope": "The measured source7a predates the hierarchy optimization. Browser durations include the unchanged synchronous semantic probe but exclude screenshot delivery. First map still has receipt/DOM bounds. No causal speedup, physical-display, INP, human or containing-checkout acceptance."
   }
 }

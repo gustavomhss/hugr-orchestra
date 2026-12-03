@@ -1,3 +1,15 @@
+# Atlas 2.0 — encerramento técnico R33–R36
+
+O [estado atual](CURRENT.md) e o [recibo de continuação](evidence/continuation-qualification.json#r36TechnicalCloseout) registram a execução encerrada sobre a fonte R36 qualificada. O [PR #1836](https://github.com/gustavomhss/hugr-orchestra/pull/1836) fica em draft.
+
+- **RES-05:** p95 de **2 s para o primeiro mapa** pendente de aceite. A seleção também ficou acima da meta primária. O responsável encerrou os ajustes de desempenho da campanha.
+- **AT2-UX-FIND:** 0/5 sessões reais. O [protocolo](UX-FIND.md) rege o vínculo do ambiente e a coleta. C05 segue **CLOSED**.
+- **RES-07:** composição disponível para revisão no PR. O merge em dev requer autorização explícita.
+
+O aceite global segue **NOT_GRANTED**.
+
+---
+
 # Ponto atual de retomada — R35
 
 **Candidato funcional qualificado; medição completa revisada; performance ainda aberta.** Campanha **IN_PROGRESS / NOT_GRANTED**, performance **NOT_CERTIFIED**, humanos **0/5** e C05 **CLOSED**. Este bloco substitui a nota intermediária de R35; todo o histórico R34 e anterior permanece literalmente após o separador.
