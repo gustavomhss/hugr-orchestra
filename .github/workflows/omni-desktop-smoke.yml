@@ -300,6 +300,38 @@ jobs:
             }).filter(([key]) => key !== "HUGR_OMNI_ADDON" && key !== "HUGR_OMNI_SUPERVISOR")),
             stdout: "inherit", stderr: "inherit",
           })
+          // Hosted-only diagnostic: observe the exact packaged sidecar without changing its launch.
+          let stopNativeSample = false
+          const nativeSample = (async () => {
+            const diagnostic = join(evidence, "native-sample-diagnostic.txt")
+            const cliPath = join(build.resources, "cli", basename(binary.file))
+            const deadline = performance.now() + 15_000
+            try {
+              while (!stopNativeSample && desktop.exitCode === null && performance.now() < deadline) {
+                const ps = Bun.spawn(["/bin/ps", "-axww", "-o", "pid=", "-o", "command="], { stdout: "pipe", stderr: "pipe" })
+                const [output, error, status] = await Promise.all([new Response(ps.stdout).text(), new Response(ps.stderr).text(), ps.exited])
+                if (status !== 0) throw new Error(`ps exited ${status}: ${error}`)
+                const matches = output.split("\n").flatMap((line) => {
+                  const match = line.match(/^\s*(\d+)\s+(.*)$/)
+                  if (!match || !match[2].startsWith(cliPath + " serve ") || !match[2].split(/\s+/).includes("--activity-approval-stdin")) return []
+                  return [match[1]]
+                })
+                if (matches.length > 1) throw new Error(`Multiple matching packaged sidecars: ${matches.join(", ")}`)
+                if (matches.length === 1) {
+                  const sample = Bun.spawn(["/usr/bin/sample", matches[0], "4", "-file", join(evidence, "native-sample.txt")], {
+                    stdout: "pipe", stderr: "pipe", timeout: 8_000,
+                  })
+                  const [stdout, stderr, code] = await Promise.all([new Response(sample.stdout).text(), new Response(sample.stderr).text(), sample.exited])
+                  await Bun.write(diagnostic, `pid=${matches[0]} exit=${code}\n${stdout}\n${stderr}\n`)
+                  return
+                }
+                await Bun.sleep(100)
+              }
+              await Bun.write(diagnostic, `No matching packaged sidecar before sampler stopped or timed out.\n`)
+            } catch (error) {
+              await Bun.write(diagnostic, `Native sampling unavailable: ${String(error)}\n`)
+            }
+          })()
           async function desktopRss() {
             const sample = Bun.spawn(["/bin/ps", "-axo", "pid=,ppid=,rss="], { stdout: "pipe", stderr: "ignore" })
             const [output, code] = await Promise.all([new Response(sample.stdout).text(), sample.exited])
@@ -668,6 +700,8 @@ jobs:
             throw error
           } finally {
             clearInterval(sampler)
+            stopNativeSample = true
+            await nativeSample
             if (desktop.exitCode === null) {
               desktop.kill()
               const force = setTimeout(() => {
@@ -679,6 +713,15 @@ jobs:
           }
           TS
           bun .activity-mac-proof.ts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: activity-monitor-mac-native-sample
+          path: |
+            ${{ runner.temp }}/activity-monitor/native-sample.txt
+            ${{ runner.temp }}/activity-monitor/native-sample-diagnostic.txt
+          if-no-files-found: warn
+          retention-days: 7
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
