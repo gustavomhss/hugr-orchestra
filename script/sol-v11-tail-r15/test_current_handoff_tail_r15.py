@@ -178,6 +178,29 @@ class CurrentTailIntegrationTests(unittest.TestCase):
             with self.subTest(variant=variant), self.assertRaises(ValueError):
                 self.build("candidate", changed)
 
+    def test_fresh_authority_context_populates_original_native_environment(self):
+        env = self.package["nativeEnv"]
+        old_campaign = env.pop("campaign")
+        self.addCleanup(env.update, campaign=old_campaign)
+        copied = dict(env)
+        authority = self.hf.bound["authority"]
+        b = env["common"]
+        tampered = dict(authority, campaign=dict(authority["campaign"], sha256="0" * 64))
+        with self.assertRaisesRegex(ValueError, "campaign differs"):
+            E.bind_authority_campaign(dict(self.hf.bundle, authority=b.asset(b.encoded(tampered))), env)
+        self.assertNotIn("campaign", env)
+
+        original_context = self.H.context_for_bundle
+        def fresh_context(bundle, initial, manifest):
+            self.assertIs(initial, env)
+            return original_context(bundle, copied, manifest)
+        with patch.object(self.H, "context_for_bundle", side_effect=fresh_context):
+            context = E.authority_context(self.package, self.hf.bundle)
+        self.assertEqual(context["mapping"]["executionHost"], self.hf.host)
+        self.assertEqual(env["campaign"]["raw"], b.unpack(authority["sources"]["campaign"]))
+        self.assertEqual(env["campaign"]["descriptor"], authority["campaign"])
+        self.assertEqual(copied["campaign"]["descriptor"], authority["campaign"])
+
     def test_compact_preparation_reconstructs_exact_candidate_and_runtime_owner(self):
         reference = self.package["ownerReference"]
         owner_link = reference.descriptor(self.hf.owner_raw)

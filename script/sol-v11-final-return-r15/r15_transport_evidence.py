@@ -5,7 +5,7 @@ def check(package, index, links, evidence, host, expected):
     V = package.historical.support.base
     H, env = package.handoff, package.nativeEnv
     refs = links["r15"]; transport = links["transport"]
-    bundle = evidence.json(refs["authorityBundle"])
+    bundle = package.r15_authority_evidence.retained_bundle(package, refs, evidence)
     pin = package.external["nativeBridge"]["manifestSHA256"]
     bound = H.reconstruct(bundle, env, pin)
     campaign, current = bound["campaign"], bound["authority"]

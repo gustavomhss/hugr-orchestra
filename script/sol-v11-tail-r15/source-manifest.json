@@ -1,8 +1,8 @@
 {
   "schema": "sol-native-tail-source-r15",
-  "revision": 5,
+  "revision": 6,
   "entrypoint": "tail_r15.py",
-  "testCount": 37,
+  "testCount": 38,
   "testPattern": "test_*.py",
   "workflow": ".github/workflows/sol-v11-tail-r15.yml",
   "artifactName": "sol-v11-tail-r15-qualification",
@@ -41,13 +41,13 @@
     },
     {
       "path": "tail_r15.py",
-      "bytes": 30753,
-      "sha256": "e5c65fd535f5228f6038d8261246de963bb3fb5c4f3a441a13ada2d0f189d402"
+      "bytes": 31720,
+      "sha256": "f5bdffeaefb705d03d051a6ae064eddfb02a302891fcf4a7466b4063b17b90f5"
     },
     {
       "path": "test_current_handoff_tail_r15.py",
-      "bytes": 29834,
-      "sha256": "e1321aa46e6e4265db75067066bdc1f5a68a75aabfb45bada6a0687f5025fd4a"
+      "bytes": 31161,
+      "sha256": "cf438b10be8ecd0116fa69b055c746b65429581ec0ad7e589c57de8ff06bf268"
     },
     {
       "path": "test_tail_c2_r15.py",

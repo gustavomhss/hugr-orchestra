@@ -57,6 +57,22 @@ class CurrentAuthorityTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "existing native process/binary/gate attribution"):
                     check_runtime(V, dict(runtime, process=other_process), held_runtime, native_binary, gate)
 
+    def test_fresh_native_factory_seeds_the_copied_handoff_from_exact_ledger_evidence(self):
+        package = self.package
+        seed = package.r15_authority_evidence.retained_bundle
+        env = package.nativeEnv
+        pin = package.external["nativeBridge"]["manifestSHA256"]
+        refs, evidence = self.x.refs, self.x.evidence
+        with mock.patch.dict(env):
+            env.pop("campaign", None)
+            fresh = package.handoff.bootstrap_handoff(env, pin)
+            self.assertNotIn("campaign", fresh["env"])
+            bundle = seed(package, refs, evidence)
+            self.assertEqual(fresh["context"](bundle)["restorationProof"], self.x.bound["campaign"]["restoration"])
+            evidence.add(refs["campaign"], self.x.b.encoded({"synthetic": "another campaign"}))
+            with self.assertRaisesRegex(ValueError, "authority export or campaign differs"):
+                seed(package, refs, evidence)
+
     def test_old_executor_cannot_be_used_as_current(self):
         with self.assertRaises(ValueError):
             self.package.r15_authority_evidence.checked_bundle(self.package, self.x.links, self.x.evidence,

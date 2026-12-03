@@ -7,12 +7,32 @@ def unique(V, source, before, after):
     return source.replace(before, after, 1)
 
 
+def retained_bundle(package, refs, evidence):
+    """Initialize the native factory from the exact authority campaign on the evidence ledger."""
+    V, H, env = package.historical.support.base, package.handoff, package.nativeEnv
+    b = env["common"]
+    bundle_id = evidence.require(refs["authorityBundle"])
+    bundle = evidence.json(bundle_id)
+    V.need(evidence.raw[bundle_id] == H.encoded(bundle), "Actual canonical current authority bundle required")
+    authority_raw = b.unpack(bundle["authority"])
+    authority = b.parsed(authority_raw)
+    campaign_raw = b.unpack(authority["sources"]["campaign"])
+    V.need(authority["sourceManifestSHA256"] == package.external["nativeBridge"]["manifestSHA256"]
+           and authority_raw == evidence.raw[evidence.require(refs["authorityExport"])]
+           and campaign_raw == evidence.raw[evidence.require(refs["campaign"])],
+           "Actual authority export or campaign differs from the retained evidence")
+    campaign = env["prepare"].campaign(campaign_raw, env)
+    V.need(campaign["descriptor"] == authority["campaign"],
+           "Validated campaign differs from the authority campaign digest")
+    # The qualified native binder closes over this factory environment.
+    env["campaign"] = campaign
+    return bundle
+
+
 def checked_bundle(package, links, evidence, host, pins):
     V, H, env = package.historical.support.base, package.handoff, package.nativeEnv
     refs = links["r15"]; pin = package.external["nativeBridge"]["manifestSHA256"]
-    bundle_raw = evidence.raw[evidence.require(refs["authorityBundle"])]
-    bundle = evidence.json(refs["authorityBundle"])
-    V.need(bundle_raw == H.encoded(bundle), "Actual canonical current authority bundle required")
+    bundle = retained_bundle(package, refs, evidence)
     bound = H.reconstruct(bundle, env, pin); current = bound["authority"]
     V.need(current["executionHost"] == current["c6ValidationReviewHost"] == host
            and current["checkpointSourceHost"] == current["historicalNativeProofHost"]
@@ -26,11 +46,9 @@ def checked_bundle(package, links, evidence, host, pins):
             "sourceDatabaseInventorySHA256", "nativeBoundaryFactsSHA256", "coldGateSHA256")},
            "Current native authority source or complete transport proof differs")
     values = {
-        "authorityExport": bound["authorityRaw"],
         "preparationState": bound["currentRaws"]["preparation-state.json"],
         "currentReview": bound["currentRaws"]["native-review.json"],
         "c6Readback": env["common"].unpack(bound["c6"]["readback"]),
-        "campaign": bound["campaign"]["raw"],
     }
     for key, raw in values.items():
         V.need(evidence.raw[evidence.require(refs[key])] == raw, "Current raw authority evidence differs: " + key)

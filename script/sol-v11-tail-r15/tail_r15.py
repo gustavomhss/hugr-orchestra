@@ -124,6 +124,28 @@ def bridge(package, authority_bundle, context, *, owner_resolver=None):
 def basic_handoff(package):
     return package["handoffTemplate"]
 
+def bind_authority_campaign(authority_bundle, env):
+    # The native contract closes over this original environment. Handoff may
+    # perform its independent reconstruction using a copy.
+    b = env["common"]
+    authority = b.parsed(b.unpack(authority_bundle["authority"]))
+    need(authority.get("schema") == b.AUTHORITY_SCHEMA
+         and authority.get("sourceManifestSHA256") == env["manifestSHA256"],
+         "exact current native authority is required for campaign initialization")
+    raw = b.unpack(authority["sources"]["campaign"])
+    campaign = env["prepare"].campaign(raw, env)
+    need(campaign["descriptor"] == authority["campaign"], "authority campaign differs from qualified raw evidence")
+    env["campaign"] = campaign
+
+
+def authority_context(package, authority_bundle, *, live=False):
+    env = package["nativeEnv"]
+    bind_authority_campaign(authority_bundle, env)
+    handoff = package["handoffModule"]
+    method = handoff.live_context if live else handoff.context_for_bundle
+    return method(authority_bundle, env, NATIVE_MANIFEST)
+
+
 @contextlib.contextmanager
 def runtime_path(package, authority_bundle, phase):
     """Select the existing Serve binary from current credential/process proof; no restart."""
@@ -355,7 +377,7 @@ def main():
         prepared = json.loads(raw)
         resolve_owner = make_owner_resolver(package, live=True)
         authority = prepared_authority(prepared, reference, resolve_owner)
-        context = package["handoffModule"].live_context(authority, package["nativeEnv"], NATIVE_MANIFEST)
+        context = authority_context(package, authority, live=True)
         handoff, library = bridge(package, authority, context, owner_resolver=resolve_owner)
         with runtime_path(package, authority, packet["phase"]) as process:
             result = library["runtime"].execute(packet, context, None, handoff, library["modules"], files,
@@ -407,7 +429,7 @@ def main():
         name = args.phase + "-packet.private.json"
         encoded = package["c2Package"]["support"].encoded
     else:
-        context = package["handoffModule"].context_for_bundle(authority, package["nativeEnv"], NATIVE_MANIFEST)
+        context = authority_context(package, authority)
         handoff, library = bridge(package, authority, context, owner_resolver=resolve_owner)
         prep, modules, source, runtime = (library[key] for key in ("prep", "modules", "source", "runtime"))
         if prepared is not None:
