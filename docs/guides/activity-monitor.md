@@ -1,9 +1,9 @@
 # Activity monitor
 
-In the Orchestra window, open **Extensions → Monitor**. The page belongs to the selected server and opens in **Trees**, even when no project is selected. Each other tab loads when you select it. Every tab keeps its own filter while the page is open. The arrow keys, Home, and End move between tabs.
+In the Orchestra window, open **Extensions → Monitor**. The page belongs to the selected server and opens in **Trees**, even when no project is selected. Each other tab loads when you select it. The tabs and filter stay visible as you scroll. Every tab keeps its own filter while the page is open. The arrow keys, Home, and End move between tabs.
 
 **Worktrees** reads that server’s registered Git project directories. Only entries
-recorded with the `git_worktree` strategy appear. It lists paths and project IDs;
+recorded with the `git_worktree` strategy appear. It lists registered checkouts with an on-demand disk reading beside each row. Expand **Registration and use check** for the full path, project ID, and use proof;
 the count is the number of registrations, not a scan of the machine. Worktrees
 created outside this registry are not included. A registration can outlive its
 directory.
@@ -12,12 +12,12 @@ Use **Filter** to search a full path or project ID. Opening the tab, **Refresh**
 and the ten-second visible-tab refresh read registry metadata and cached readings
 only. Select a row's **Read disk usage** button to start its bounded metadata walk.
 Each row can be read independently; occupied server capacity produces an explicit
-error and can be retried.
+error beside that row and can be retried. A partial read shows the observed bytes and entry count immediately.
 
 **Logical** shows only the last complete logical-path byte reading, with source
 `node.fs.lstat`. **Age** compares server timestamps and then advances with the
-client's monotonic clock. Before a complete reading, value and age are **unread**;
-a successfully measured empty directory can show zero. Expand the attempt details
+client's monotonic clock. A first partial read shows **No complete reading** beside its observed bytes and entry count.
+A successfully measured empty directory can show zero. Expand the attempt details
 for observed bytes, entry count, separate attempt age and unread scopes. A partial
 retry retains the earlier complete value and its original timestamp. The limits
 and gap semantics are the same as Cache, Temporary and Logs below.
@@ -75,7 +75,7 @@ When the ledger is empty, **Read cache usage** opens Cache and measures the sele
 
 On Linux Desktop, an owned sidecar with the protected custody service and an isolated executable profile can offer **Stop matching isolated trees…** for a nonempty name filter. The action covers the current sidecar's isolated cohort. A native confirmation shows which members will stop and which will keep running. Cancel leaves both groups running. The action requires a current sidecar and a live custody service. If Omni cannot confirm an exit, Trees reports an uncertain outcome.
 
-The compact table shows the process, observed state, recorded owner when known, members and footprint. Select **Technical columns** to see the root PID, tree ID, memory-ceiling evidence and sample age. **What Trees covers** explains the data sources and their limits. Select **Read members** in the row to open its details and request the PIDs and names from the supervisor. This is an explicit OS inventory query; automatic refresh keeps its last result and age. Membership comes from the supervisor. The monitor uses the binding's observation request, whose timeout leaves the supervisor running. An empty sample can be refreshed while its observation handle is available. Root exit alone does not mean the tree is gone. After root exit, a reading with live members reports **alive**. An empty sample leaves the state **unknown** because the observation does not confirm that the supervisor retired the tree.
+The table opens with live observations and shows the root PID beside each process name. Select **Include recent history** to see finished or unconfirmed observations. Select **Technical columns** for the native tree ID, memory-ceiling evidence, source and sample age. **What Trees covers** explains the data sources and their limits. Select **Read members** to open the row and request PIDs and names from the supervisor. The manual read takes priority over a pending refresh. The row reports when a read returns an empty membership or fails to return a new sample. Automatic refresh keeps the last sample and its age. Membership comes from the supervisor. The monitor uses the binding's observation request, whose timeout leaves the supervisor running. An empty sample can be refreshed while its observation handle is available. Root exit alone does not mean the tree is gone. After root exit, a reading with live members reports **alive**. An empty sample leaves the state **unknown** because the observation does not confirm that the supervisor retired the tree.
 
 Expanding a row shows **Hypothesis: insufficient** and **Reachability: unread** while these measurements are unavailable. Expanding alone does not read members; use **Read members** for that explicit request.
 
@@ -87,7 +87,7 @@ When Omni confirms a tree stopped after exceeding its memory ceiling, Trees show
 
 The hypothesis is **insufficient** until there is a baseline for the same set of processes, a rise after the associated tool's recorded completion, and two further readings without a decrease. A complete series can show **compatible with a logical leak**. Missing evidence or a changed set of processes makes the hypothesis insufficient. Per-process CPU and machine memory pressure remain unread.
 
-The **Tree id** column shows the native identity when the installed binding exposes it. A missing identity stays **unread**. Root PID, native tree ID and observation UUID remain separate. The API identifies the server observation lifetime with `instanceID`, so a host restart cannot reuse an old address unnoticed. An older binding without the observation request leaves membership unavailable. Inspection failure displays **unknown** and preserves previous members with their original reading age. Failed HTTP refreshes preserve the previous snapshot. The observer keeps the last 32 finished or unavailable observations and reports how many older records it retired.
+The **Tree id** column shows the native identity when the installed binding exposes it. A missing identity stays **unread**. Root PID, native tree ID and observation UUID remain separate. The API identifies the server observation lifetime with `instanceID`, so a host restart cannot reuse an old address unnoticed. An older binding without the observation request leaves membership unavailable. Inspection failure preserves previous members and labels them as the last recorded members. Failed HTTP refreshes preserve the previous snapshot. The observer keeps the last 32 finished or unavailable observations and reports how many older records it retired.
 
 ### Linux member suspension
 
@@ -176,28 +176,41 @@ In Trees on Windows, **Stop members…** on a row with a live member reading sho
 ## Docker
 
 Open **Docker** in the Monitor to view the selected server's container inventory.
-The tab starts unread. Select **Refresh** to view the cached snapshot or
-**Read containers** to request a new reading. Filtering searches container names
-and IDs. Ages advance locally while the tab is open.
+The tab loads the cached inventory when it opens. Use **Refresh cache** to
+reload it or **Read containers** to ask Docker for a fresh inventory. The tab
+shows the state of that request, including when the inventory is ready and
+sizes are still being read. Filtering searches container names and full IDs.
+Ages advance locally while the tab is open.
 
-Expand **Reading** to see the size text reported by Docker. Logical bytes stay
-unread, owner stays empty, Unique shows **não colapsei**, and the use check stays
-unproved. The latest attempt has its own status, age and gaps. A partial, failed
-or unavailable attempt preserves the last complete container list and its age.
-A complete reading with zero containers shows an explicit empty state.
+The table shows the size reported by Docker. Expand **Details** for the command,
+coverage, and technical fields. Logical bytes and owner stay unread, Unique
+shows **não colapsei**, and the use check stays unproved. The latest attempt has
+its own status, age and gaps. A partial, failed or unavailable attempt preserves
+the last complete container list and its age. A complete reading with zero
+containers shows an explicit empty state.
 
 ## Docker API
 
 Use authenticated `GET /api/activity/docker` to read the server's cache. Before
-the first attempt, revision `"0"` has no inventory or attempt. Repeated GET
-requests use the same revision until an explicit read commits a new attempt.
+the first attempt, revision `"0"` has no inventory or attempt. GET reads the
+latest published revision.
 
 Send an authenticated `POST /api/activity/docker/read` with an empty body to
-request a bounded inventory of containers. Concurrent POSTs share an attempt.
-The server uses Omni to run `docker container ls --all --no-trunc --size --format json`
-with a five-second deadline and separate limits of 256 KiB for stdout and 16 KiB
-for stderr. A complete empty response includes `inventory.containers: []`.
-Coverage is limited to containers.
+request a bounded inventory of containers. The server uses Omni to run
+`docker container ls --all --no-trunc --format json` and returns the full IDs
+and names when that command completes. A complete empty response includes
+`inventory.containers: []`. For a nonempty inventory, the same manual request
+starts a second Omni command with `--size` in the background. The inventory
+command has a 12-second deadline. The background size calculation allows up
+to 150 seconds, including time for Docker Desktop to wake its virtual machine.
+Both commands limit stdout to 256 KiB and stderr to
+16 KiB. Concurrent POSTs share the same reading through both commands.
+
+While the size command runs, `inventory.sizeState` is `pending`. When it
+settles, the server publishes a new cache revision with `complete` or
+`unavailable`. Sizes attach by full container ID and preserve the original
+inventory sample time. The Docker tab polls the cache while sizes are pending
+and keeps the inventory visible if sizes are unavailable.
 
 Partial, failed and unavailable attempts return their status and gaps in the
 snapshot and retain the last complete inventory and its original sample time.

@@ -49,6 +49,9 @@ import { MaestroReviewTools } from "./tools/review"
 import { MaestroReviewCheckTools } from "./tools/review-checks"
 import { MaestroReviewEvidenceTools } from "./tools/review-engagement-evidence"
 import { MaestroWorkflowDraftTools } from "./tools/workflow-draft"
+import { MaestroHookDraftTools } from "./tools/hook-draft"
+import { MaestroModernizationTools } from "./tools/modernization"
+import { MaestroSkillEvaluationTools } from "./tools/skill-evaluate"
 import { MaestroWorkflowTools } from "./tools/workflows"
 import { WorkflowArmV2 } from "./workflow/arm"
 import { WorkflowRelayV2 } from "./workflow/relay"
@@ -129,6 +132,10 @@ const layer = Layer.effectDiscard(
         ...MaestroResultTools.tools({ gate }),
         ...MaestroWorkflowTools.tools({ services, gate, publication }),
         ...MaestroWorkflowDraftTools.tools({ services, gate, relay, publication }),
+        ...MaestroHookDraftTools.tools({ services, gate, relay, location, permission }),
+        ...MaestroModernizationTools.tools({ services, gate, permission, location }),
+        ...MaestroSkillEvaluationTools.tools({ gate, permission, store, database, location,
+          execution: yield* MaestroReviewTools.Execution }),
         ...MaestroAtlasMemoryTools.tools({ agents, seats, permission, git, location }),
         ...MaestroResearchTools.tools({
           db: database.db,

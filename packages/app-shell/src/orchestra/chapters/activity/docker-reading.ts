@@ -66,6 +66,7 @@ export function createDockerReading(input: {
         attemptAnchor,
         now,
         awaitingCache: false,
+        cache: { ...current.cache, failed: false },
       }))
     } catch (error) {
       if (pending.get(operation) !== flight) return
@@ -81,7 +82,7 @@ export function createDockerReading(input: {
   }
 
   function start(operation: Operation) {
-    if (disposed || (operation === "read" && state.awaitingCache)) return Promise.resolve()
+    if (disposed || (operation === "read" && (state.awaitingCache || state.snapshot?.inventory?.sizeState === "pending"))) return Promise.resolve()
     const active = pending.get(operation)
     if (active) return active.promise
     const flight: Flight = {
@@ -100,6 +101,7 @@ export function createDockerReading(input: {
     read: () => start("read"),
     tick() {
       setState("now", Math.max(state.now, performance.now()))
+      if (state.snapshot?.inventory?.sizeState === "pending" && !state.cache.failed) void start("cache")
     },
     dispose() {
       disposed = true

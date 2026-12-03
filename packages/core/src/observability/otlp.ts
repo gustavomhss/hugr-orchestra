@@ -73,8 +73,31 @@ export function metricsLayer(options: {
   )
 }
 
+/** A signal-specific endpoint is a complete URL; the common endpoint is a base URL. */
+export function tracingOptions(options: {
+  readonly endpoint?: string
+  readonly headers?: string
+  readonly tracesEndpoint?: string
+  readonly tracesHeaders?: string
+} = {
+  endpoint,
+  headers: Flag.OTEL_EXPORTER_OTLP_HEADERS,
+  tracesEndpoint: Flag.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT,
+  tracesHeaders: Flag.OTEL_EXPORTER_OTLP_TRACES_HEADERS,
+}) {
+  const url = options.tracesEndpoint ?? (options.endpoint ? `${options.endpoint.replace(/\/+$/, "")}/v1/traces` : undefined)
+  if (!url) return undefined
+  const value = options.tracesHeaders ?? options.headers
+  return { url, headers: value === undefined ? undefined : Object.fromEntries(value.split(",").flatMap((entry) => {
+    const index = entry.indexOf("=")
+    const key = entry.slice(0, index).trim()
+    return index > 0 && key ? [[key, entry.slice(index + 1).trim()] as const] : []
+  })) }
+}
+
 export async function tracingLayer() {
-  if (!endpoint) return Layer.empty
+  const options = tracingOptions()
+  if (!options) return Layer.empty
   const NodeSdk = await import("@effect/opentelemetry/NodeSdk")
   const OTLP = await import("@opentelemetry/exporter-trace-otlp-http")
   const SdkBase = await import("@opentelemetry/sdk-trace-base")
@@ -88,12 +111,7 @@ export async function tracingLayer() {
 
   return NodeSdk.layer(() => ({
     resource: resource(),
-    spanProcessor: new SdkBase.BatchSpanProcessor(
-      new OTLP.OTLPTraceExporter({
-        url: `${endpoint}/v1/traces`,
-        headers,
-      }),
-    ),
+    spanProcessor: new SdkBase.BatchSpanProcessor(new OTLP.OTLPTraceExporter(options)),
   }))
 }
 

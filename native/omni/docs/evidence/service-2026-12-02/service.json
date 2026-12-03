@@ -1,0 +1,41 @@
+{
+  "id": "linux-x64-gnu",
+  "sourceHead": "654b7da4206fd9fbb5e1ef6bd11defec353ec0f3",
+  "execution": "unprivileged Actions user on disposable runner",
+  "runtime": {
+    "os": "linux",
+    "cpu": "x64",
+    "node": "v22.23.5"
+  },
+  "manager": {
+    "initial": "active",
+    "initialLinger": true,
+    "startedForProof": false,
+    "hostOutsideStartedManager": null
+  },
+  "sha256": {
+    "service": "3dfff39ce028d7bda883b3fc790a84fad9aa7a7a90bb8a9de1651a9264f1a5ef",
+    "cli": "135211a27e6c982500cb264062ed7e939a29390edf7609142049ef95fdf66084"
+  },
+  "phases": [
+    {
+      "name": "daemon",
+      "inventory": "external-observed",
+      "identityMismatchRejected": true,
+      "individualSignal": true,
+      "daemonRestart": true,
+      "independentProcessSurvived": true
+    },
+    {
+      "name": "systemd",
+      "install": true,
+      "repeatInstall": true,
+      "uninstall": true,
+      "privateSocket": true,
+      "independentProcessSurvived": true,
+      "existingDataPreserved": true
+    }
+  ],
+  "restoredManager": true,
+  "restoredLinger": true
+}

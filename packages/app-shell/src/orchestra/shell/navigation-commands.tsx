@@ -15,6 +15,7 @@ import { tabKey, useTabs } from "@/context/tabs"
 import { sessionRecoveryLanguage } from "@/i18n/session-recovery"
 import { createHomeController } from "@/pages/home/home-controller"
 import { homeProjectDirectories, profileProject, projectForSession } from "@/pages/layout/helpers"
+import { createMaestroEntryController } from "./maestro-entry-controller"
 
 // The guide the app points new users at; it lives in the repository next to the other user guides.
 const GETTING_STARTED_URL = "https://github.com/gustavomhss/hugr-orchestra/blob/dev/docs/guides/getting-started.md"
@@ -58,6 +59,7 @@ export function ShellNavigationCommands() {
     layout.home.setSelection(target())
     navigate(`/orchestra/${chapter}${view}`)
   }
+  const maestro = createMaestroEntryController({ target, connection, home })
   // The macOS menu sends these ids; the retired legacy layout was their only registrant.
   const showProject = (conn: ServerConnection.Any, worktree: string) => {
     const key = ServerConnection.key(conn)
@@ -120,6 +122,18 @@ export function ShellNavigationCommands() {
   // command inside their server providers; the newest registration wins while it is mounted.
   useSettingsCommand()
   command.register("orchestra.navigation", () => [
+    {
+      id: "maestro.entry",
+      title: language.t("orchestra.governance.title"),
+      hidden: true,
+      onSelect: maestro.open,
+    },
+    {
+      id: "maestro.start",
+      title: language.t("orchestra.governance.entry.chat"),
+      hidden: true,
+      onSelect: maestro.start,
+    },
     {
       id: "project.open",
       title: language.t("command.project.open"),

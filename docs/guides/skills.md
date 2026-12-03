@@ -2,6 +2,24 @@
 
 The Skills chapter lists the skills Orchestra finds in the project's skill folders (`.orchestra/skills/`, `.claude/skills/`, `.agents/skills/`), the global folder and the built-in modules.
 
+## Browsing and reading
+
+Use **Search skills** together with **All sources**, **Project**, **Global** or **Built-in** to narrow the catalog.
+Source counts follow the search; the result summary compares the visible cards with the registered catalog.
+These filters only change this view. They do not enable skills, change permissions or claim that an agent has loaded them.
+
+**Read** and **Read & edit** both open a reading surface first. **Preview** formats ordinary Markdown with the shared
+reader. **Source** keeps the exact original instruction text, including whitespace, available in a read-only field.
+Content containing raw HTML or image tokens opens in Source without rendering that HTML or loading images.
+If the preview cannot be inspected, the source remains readable.
+
+For an editable project skill, choose **Edit** from the reader to open the existing editor. Global, built-in,
+Atlas-governed and other fixed sources have no Edit action. Saving, removal confirmation and conflict responses retain
+the same file identity and modification-time checks. Reading by itself never submits or changes a skill.
+
+A failure opening one skill remains on that card with **Try again**. The catalog, search and other skills remain
+available. If the winning file changed since the catalog was loaded, reload the catalog before trying that entry again.
+
 ## Markdown frontmatter
 
 Skill, agent and command frontmatter is data. Orchestra accepts YAML (including `yaml` and `yml` labels) and JSON, and refuses executable languages such as `javascript` and `js` before parsing. YAML values containing unquoted colons keep the existing compatibility fallback.

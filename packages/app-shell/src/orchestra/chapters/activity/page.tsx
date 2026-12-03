@@ -52,11 +52,18 @@ export default function ActivityPage(_props: ChapterPageProps) {
   const filterLabel = () => language.t("orchestra.monitor.filterInTab", { category: state.tab })
   let panel: HTMLDivElement | undefined
   let filter: HTMLInputElement | undefined
+  let tabList: HTMLDivElement | undefined
+
+  function selectTab(tab: Tab) {
+    setState("tab", tab)
+    panel?.closest<HTMLElement>('[data-mx-page="activity"]')?.scrollTo({ top: 0 })
+    tabList?.children[tabs.indexOf(tab)]?.scrollIntoView?.({ block: "nearest", inline: "nearest" })
+  }
 
   function readCache() {
     setMeasureFor(sdk())
-    setState("tab", "Cache")
-    panel?.focus()
+    selectTab("Cache")
+    panel?.focus({ preventScroll: true })
   }
 
   const diskRoot = (): ActivityMonitor.DiskRootID | undefined =>
@@ -70,58 +77,62 @@ export default function ActivityPage(_props: ChapterPageProps) {
   return (
     <MxPage
       id="activity"
-      eyebrow={language.t("orchestra.nav.monitor")}
       title={language.t("orchestra.monitor.title")}
       description={language.t("orchestra.monitor.description")}
     >
-      <div
-        class="activity-tabs"
-        role="tablist"
-        aria-label={language.t("orchestra.monitor.tabs")}
-        onKeyDown={tabKeydown}
-      >
-        <For each={tabs}>
-          {(name) => (
-            <button
-              id={`activity-tab-${tabs.indexOf(name)}`}
-              type="button"
-              role="tab"
-              class="activity-tab"
-              tabindex={state.tab === name ? 0 : -1}
-              aria-selected={state.tab === name}
-              aria-controls="activity-panel"
-              onClick={() => {
-                if (state.tab === name) return
-                setMeasureFor(undefined)
-                setState("tab", name)
-              }}
-            >
-              {name}
+      <div class="activity-navigation">
+        <div
+          ref={tabList}
+          class="activity-tabs"
+          role="tablist"
+          aria-label={language.t("orchestra.monitor.tabs")}
+          onKeyDown={tabKeydown}
+        >
+          <For each={tabs}>
+            {(name) => (
+              <button
+                id={`activity-tab-${tabs.indexOf(name)}`}
+                type="button"
+                role="tab"
+                class="activity-tab"
+                tabindex={state.tab === name ? 0 : -1}
+                aria-selected={state.tab === name}
+                aria-controls="activity-panel"
+                onClick={() => {
+                  if (state.tab === name) return
+                  setMeasureFor(undefined)
+                  selectTab(name)
+                }}
+              >
+                {name}
+              </button>
+            )}
+          </For>
+        </div>
+        <div class="activity-filter">
+          <input
+            ref={filter}
+            class="mx-search"
+            type="search"
+            value={query()}
+            aria-label={filterLabel()}
+            placeholder={filterLabel()}
+            onInput={(event) => setState("filters", state.tab, event.currentTarget.value)}
+          />
+          <Show when={query()}>
+            <button type="button" class="mx-btn" onClick={() => {
+              setState("filters", state.tab, "")
+              filter?.focus()
+            }}>
+              {language.t("orchestra.monitor.clearFilter")}
             </button>
-          )}
-        </For>
-      </div>
-      <div class="mx-toolbar">
-        <input
-          ref={filter}
-          class="mx-search"
-          type="search"
-          value={query()}
-          aria-label={filterLabel()}
-          placeholder={filterLabel()}
-          onInput={(event) => setState("filters", state.tab, event.currentTarget.value)}
-        />
-        <Show when={query()}>
-          <button type="button" class="mx-btn" onClick={() => {
-            setState("filters", state.tab, "")
-            filter?.focus()
-          }}>
-            {language.t("orchestra.monitor.clearFilter")}
-          </button>
-        </Show>
+          </Show>
+        </div>
       </div>
       <div ref={panel} id="activity-panel" role="tabpanel" aria-labelledby={`activity-tab-${tabs.indexOf(state.tab)}`} tabindex={0}>
-        <Suspense fallback={<p class="mx-note" role="status">{language.t("orchestra.monitor.openingTab")}</p>}>
+        <Suspense fallback={
+          <div class="activity-panel-status" role="status">{language.t("orchestra.monitor.openingTab")}</div>
+        }>
           <Show when={diskRoot()} keyed>
             {(rootID) => <ActivityDisk rootID={rootID} query={query()} measureFor={measureFor()} />}
           </Show>

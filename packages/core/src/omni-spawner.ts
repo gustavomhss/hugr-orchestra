@@ -24,7 +24,7 @@ import type * as Scope from "effect/Scope"
 import type * as ChildProcess from "effect/unstable/process/ChildProcess"
 import { ExitCode, makeHandle, ProcessId, type ChildProcessHandle } from "effect/unstable/process/ChildProcessSpawner"
 import path from "node:path"
-import { describe, kind, millis, stdinConfig, summarize, toError, toPlatformError, transduce } from "./child-process-common"
+import { describe, kind, millis, signalExitCode, stdinConfig, summarize, toError, toPlatformError, transduce } from "./child-process-common"
 import { Omni } from "./omni"
 import { OmniAdoption } from "./omni-adoption"
 import { OmniBackground } from "./omni-background"
@@ -309,9 +309,7 @@ const start = Effect.fnUntraced(function* (
     isRunning: Effect.map(Deferred.isDone(exit), (done) => !done),
     exitCode: Effect.flatMap(Deferred.await(exit), ([code, signal]) => {
       if (code !== null) return Effect.succeed(ExitCode(code))
-      return Effect.fail(
-        toPlatformError("exitCode", new Error(`Process interrupted due to receipt of signal: '${signal}'`), command),
-      )
+      return signalExitCode(signal, command)
     }),
     kill: (options?: ChildProcess.KillOptions) =>
       Effect.sync(output.stopping).pipe(

@@ -56,6 +56,31 @@ Benchmarks do not assert machine-dependent performance budgets. Streaming proces
 
 Committed smoke and regression tests continue to own correctness coverage for pagination, tab paint, context resize, collapse state, and composer spacing.
 
+## Streaming fixture qualification
+
+The shared timeline fixture serves native V2 snapshots and a persistent HTTP SSE connection. Preserve the same part/call IDs across both, and update snapshots from `onDeliver` batches only. Enqueued future events must not appear in HTTP history. The producer cadence models the input workload; wait for rendered outcomes, never for that timer. Teardown owns the connection, producer, sockets and heartbeats; a closed stream must not deliver through `releaseAll()`.
+
+For changes to this fixture or its event contract, qualify both publishing consumers from the repository root:
+
+```sh
+bun run test:ci app \
+  e2e/performance/timeline/session-timeline-benchmark.spec.ts \
+  e2e/performance/timeline/session-research-benchmark.spec.ts \
+  --runner playwright --config e2e/performance/playwright.config.ts \
+  --benchmark-renderer current --os linux
+```
+
+The timeline suite exercises streaming and the review pane; research adds the retained-result tool publication and result interactions. The CI contract pins one worker, zero retries and three repetitions. Keep the default workload for fixture qualification; reducing history, deltas or diff payloads invalidates comparison. If the transport helper changes, also run `e2e/performance/unit/persistent-event-stream.test.ts` through the Bun CI runner.
+
+`script/test-ci-request.ts` and `test-ci.yml` derive these benchmark variables; do not pass them with `--env`:
+
+| Variable | CI value |
+| --- | --- |
+| `RESEARCH_BENCH_RENDERER` | The explicit `--benchmark-renderer` value; use `current` for this qualification. |
+| `RESEARCH_BENCH_REVISION` | The actual snapshot checkout's lowercase 40-hex `GITHUB_SHA`. |
+
+These variables are recorded in `test-ci-evidence/benchmark-runtime.json`. Only a passing run with complete metrics establishes qualification; a setup failure before metric collection does not establish a performance baseline. Compare runtime changes with the same fixture and workload on both revisions, and retain the raw diagnostics.
+
 ## Chrome traces
 
 Set `ORCHESTRA_PERFORMANCE_TRACE_DIR` to emit a standard Chrome DevTools trace for every benchmark page automatically:

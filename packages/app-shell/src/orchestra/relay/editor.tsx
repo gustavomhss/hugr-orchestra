@@ -4,8 +4,10 @@ import { useCommand } from "@/context/command"
 import { useServerSDK } from "@/context/server-sdk"
 import { showToast } from "@/utils/toast"
 import { modalActive } from "@/utils/modal-active"
+import { Persist, persisted } from "@/utils/persist"
 import { skipToken, useQuery } from "@tanstack/solid-query"
 import { createEffect, createMemo, createSignal, Match, on, onCleanup, onMount, Show, Switch } from "solid-js"
+import { createStore } from "solid-js/store"
 import { listedSkills, readSkills, skillSource, sortSkills } from "../chapters/skills-data"
 import type { CanvasApi } from "./canvas"
 import { hookOutputs } from "./catalog"
@@ -13,7 +15,7 @@ import { rememberDocument } from "./cache"
 import { documentDiagnostics, type RelayDocument } from "./client"
 import type { RelayRun } from "./runs"
 import { createAction, failure } from "./dialogs"
-import { EditorHead } from "./editor-head"
+import { EditorHead, EditorToolbar } from "./editor-head"
 import {
   DocumentsError,
   DraftsFull,
@@ -86,10 +88,13 @@ function Frame(props: EditorProps & { id: string; initial: RelayDocument }) {
   const duplication = createAction(useLocation())
   const exporting = createAction()
   const kind = props.route.kind
+  const [view, setView] = persisted(
+    Persist.global(`relay.view.${kind}`),
+    createStore({ mode: "canvas" as "list" | "canvas" }),
+  )
   const server = () => props.source.list().find((item) => item.id === props.id)
   const draft = openDraft(props.source, props.initial, kind)
-  if (!draft)
-    return <DraftsFull source={props.source} kind={kind} go={props.go} />
+  if (!draft) return <DraftsFull source={props.source} kind={kind} go={props.go} />
   const base = () => draft.state.base
   const flow = () => draft.state.flow
   const name = () => draft.state.name
@@ -123,6 +128,9 @@ function Frame(props: EditorProps & { id: string; initial: RelayDocument }) {
   const [selected, setSelected] = createSignal<string[]>([])
   const [dialog, setDialog] = createSignal<EditorDialog>()
   const [test, setTest] = createSignal<TestResult>()
+  createEffect(
+    on([() => flow().nodes, () => flow().edges, () => flow().phases], () => setTest(undefined), { defer: true }),
+  )
   const [install, setInstall] = createSignal(false)
   const outputs = () =>
     kind === "hook" ? hookOutputs(props.source.nodeTypes.isSuccess ? props.source.nodeTypes.data.hook : undefined) : {}
@@ -384,24 +392,11 @@ function Frame(props: EditorProps & { id: string; initial: RelayDocument }) {
     })
   let api: CanvasApi | undefined
   let canvasKeys: ((event: KeyboardEvent) => void) | undefined
-  // Notices sit above the canvas. The canvas fits itself once, when it is first measured; a notice that comes or goes
-  // resizes it afterwards, so it is fitted again once the browser has laid the new size out.
+  // Loading and error notices can change the canvas height. Its ResizeObserver tracks the size without resetting
+  // the readable opening view or a zoom/pan the user has already chosen.
   const noticed = () =>
     !!exporting.error() ||
     (kind === "hook" && (!props.source.installs.isSuccess || (!!installed() && !decisions.isSuccess)))
-  let frame: number | undefined
-  createEffect(
-    on(
-      noticed,
-      () => {
-        if (props.route.tab !== "editor") return
-        if (frame !== undefined) cancelAnimationFrame(frame)
-        frame = requestAnimationFrame(() => (frame = requestAnimationFrame(() => api?.fit())))
-      },
-      { defer: true },
-    ),
-  )
-  onCleanup(() => frame !== undefined && cancelAnimationFrame(frame))
   const menu = (): MenuItem[] => [
     {
       label: copy.t("orchestra.workflows.menu.fit"),
@@ -550,6 +545,17 @@ function Frame(props: EditorProps & { id: string; initial: RelayDocument }) {
   onMount(() => window.addEventListener("keydown", keydown))
   onCleanup(() => window.removeEventListener("keydown", keydown))
 
+  const runCount = () =>
+    kind === "workflow"
+      ? props.source.runsState() === "ready"
+        ? runs().length
+        : undefined
+      : props.source.installs.isSuccess && (!installed() || decisions.isSuccess)
+        ? decisions.isSuccess
+          ? decisions.data.length
+          : 0
+        : undefined
+
   return (
     <DraftScope draft={draft} go={props.go}>
       <div class="wf-editor" data-component="relay-editor" data-kind={kind}>
@@ -558,18 +564,6 @@ function Frame(props: EditorProps & { id: string; initial: RelayDocument }) {
           document={base()}
           name={props.route.view ? (frozenDocument()?.name ?? name()) : name()}
           readOnly={!!props.route.view}
-          tab={props.route.tab}
-          runCount={
-            kind === "workflow"
-              ? props.source.runsState() === "ready"
-                ? runs().length
-                : undefined
-              : props.source.installs.isSuccess && (!installed() || decisions.isSuccess)
-                ? decisions.isSuccess
-                  ? decisions.data.length
-                  : 0
-                : undefined
-          }
           installExists={!!installed()}
           installKnown={props.source.installs.isSuccess}
           save={save}
@@ -594,6 +588,16 @@ function Frame(props: EditorProps & { id: string; initial: RelayDocument }) {
           onInstall={(next) => void setInstalled(next)}
           onReload={() => void reload()}
           onRetry={() => void flush()}
+        />
+        <EditorToolbar
+          kind={kind}
+          id={props.id}
+          flow={props.route.view ? (frozenFlow() ?? flow()) : flow()}
+          tab={props.route.tab}
+          count={runCount()}
+          view={view.mode}
+          onView={(mode) => setView("mode", mode)}
+          go={props.go}
         />
         <div class="wf-body">
           <Show when={noticed()}>
@@ -625,62 +629,64 @@ function Frame(props: EditorProps & { id: string; initial: RelayDocument }) {
                   enabled={kind === "workflow" && !props.route.view}
                   fields={() => ({ name: name(), description: description(), ...documentFields(flow()) })}
                 >
-                <CanvasTab
-                  {...props}
-                  kind={kind}
-                  document={base()}
-                  flow={props.route.view ? frozenFlow()! : flow()}
-                  frozen={frozenFlow()}
-                  description={props.route.view ? (frozenDocument()?.description ?? "") : description()}
-                  readOnly={!!props.route.view || save.state === "conflict"}
-                  outputs={outputs()}
-                  issues={
-                    props.route.view
-                      ? issues(frozenFlow()!, [...(frozenDocument()?.meta.relay?.diagnostics ?? [])])
-                      : found()
-                  }
-                  selected={selected()}
-                  run={overlayRun()}
-                  runs={runs()}
-                  skills={{
-                    names: skills.isSuccess ? skills.data.map((skill) => skill.name) : undefined,
-                    // Agent-only skills still resolve for a step that names one, but the picker offers what the Skills page lists.
-                    choices: skills.isSuccess
-                      ? sortSkills(listedSkills(skills.data), props.directory).map((skill) => ({
-                          name: skill.name,
-                          description: skill.description ?? undefined,
-                          source: skillSource(skill.location, props.directory),
-                        }))
-                      : undefined,
-                    error: skills.isError,
-                    retry: () => void skills.refetch(),
-                  }}
-                  servers={servers.isSuccess ? servers.data : undefined}
-                  decision={decisions.isSuccess ? decisions.data.toSorted((a, b) => b.seq - a.seq)[0] : undefined}
-                  decisionKnown={props.source.installs.isSuccess && (!installed() || decisions.isSuccess)}
-                  decisionStatus={
-                    !props.source.installs.isSuccess
-                      ? { kind: "installs", query: props.source.installs }
-                      : installed() && !decisions.isSuccess
-                        ? { kind: "activity", query: decisions }
-                        : undefined
-                  }
-                  installExists={!!installed()}
-                  installed={installed()?.enabled ? installed() : undefined}
-                  test={test()}
-                  save={save}
-                  edit={edit}
-                  describe={describe}
-                  select={setSelected}
-                  api={(value) => (api = value)}
-                  keys={(handler) => (canvasKeys = handler)}
-                  onKeys={() => setDialog("keys")}
-                  onTest={() => setDialog("test")}
-                  onClearTest={() => setTest(undefined)}
-                  onUpdateInstall={(installID) => void repin(installID)}
-                  onRetry={() => void flush()}
-                  onReload={() => void reload()}
-                />
+                  <CanvasTab
+                    {...props}
+                    kind={kind}
+                    view={view.mode}
+                    onView={(mode) => setView("mode", mode)}
+                    document={base()}
+                    flow={props.route.view ? frozenFlow()! : flow()}
+                    frozen={frozenFlow()}
+                    description={props.route.view ? (frozenDocument()?.description ?? "") : description()}
+                    readOnly={!!props.route.view || save.state === "conflict"}
+                    outputs={outputs()}
+                    issues={
+                      props.route.view
+                        ? issues(frozenFlow()!, [...(frozenDocument()?.meta.relay?.diagnostics ?? [])])
+                        : found()
+                    }
+                    selected={selected()}
+                    run={overlayRun()}
+                    runs={runs()}
+                    skills={{
+                      names: skills.isSuccess ? skills.data.map((skill) => skill.name) : undefined,
+                      // Agent-only skills still resolve for a step that names one, but the picker offers what the Skills page lists.
+                      choices: skills.isSuccess
+                        ? sortSkills(listedSkills(skills.data), props.directory).map((skill) => ({
+                            name: skill.name,
+                            description: skill.description ?? undefined,
+                            source: skillSource(skill.location, props.directory),
+                          }))
+                        : undefined,
+                      error: skills.isError,
+                      retry: () => void skills.refetch(),
+                    }}
+                    servers={servers.isSuccess ? servers.data : undefined}
+                    decision={decisions.isSuccess ? decisions.data.toSorted((a, b) => b.seq - a.seq)[0] : undefined}
+                    decisionKnown={props.source.installs.isSuccess && (!installed() || decisions.isSuccess)}
+                    decisionStatus={
+                      !props.source.installs.isSuccess
+                        ? { kind: "installs", query: props.source.installs }
+                        : installed() && !decisions.isSuccess
+                          ? { kind: "activity", query: decisions }
+                          : undefined
+                    }
+                    installExists={!!installed()}
+                    installed={installed()?.enabled ? installed() : undefined}
+                    test={test()}
+                    save={save}
+                    edit={edit}
+                    describe={describe}
+                    select={setSelected}
+                    api={(value) => (api = value)}
+                    keys={(handler) => (canvasKeys = handler)}
+                    onKeys={() => setDialog("keys")}
+                    onTest={() => setDialog("test")}
+                    onClearTest={() => setTest(undefined)}
+                    onUpdateInstall={(installID) => void repin(installID)}
+                    onRetry={() => void flush()}
+                    onReload={() => void reload()}
+                  />
                 </StudioScope>
               </Match>
               <Match when={kind === "workflow" && props.source.runsState() !== "ready"}>
@@ -714,6 +720,7 @@ function Frame(props: EditorProps & { id: string; initial: RelayDocument }) {
                   decisions={decisions.isSuccess ? decisions.data : []}
                   loading={decisions.isPending && !!installed()}
                   installed={!!installed()}
+                  install={installed()}
                   flow={flow()}
                   profile={props.profile}
                 />
@@ -740,6 +747,7 @@ function Frame(props: EditorProps & { id: string; initial: RelayDocument }) {
           onDialog={(next) => setDialog(next)}
           onEmptied={() => setEmptying(undefined)}
           onTest={(result) => setTest(result)}
+          onInvalidateTest={() => setTest(undefined)}
         />
       </div>
     </DraftScope>

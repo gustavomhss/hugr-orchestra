@@ -13,6 +13,7 @@ export function NodeDetails(props: {
   kind: string
   previous?: FlowNode
   next?: FlowNode
+  position?: { index: number; total: number }
   runs?: boolean
   input: JSX.Element
   params: JSX.Element
@@ -30,115 +31,152 @@ export function NodeDetails(props: {
   const previous = document.activeElement
   return (
     <Dialog open onOpenChange={(open) => !open && props.onClose()}>
-    <Dialog.Portal>
-      <div class="wf-scope">
-      <div class="wf-modal-layer">
-      <Dialog.Overlay class="wf-modal-backdrop" />
-      <Dialog.Content
-        class={props.runs === false ? "mx-dialog wf-ndv single" : "mx-dialog wf-ndv"}
-        aria-labelledby={title}
-        data-component="relay-node-details"
-        onEscapeKeyDown={(event) => {
-          event.preventDefault()
-          event.stopPropagation()
-          props.onClose()
-        }}
-        onOpenAutoFocus={(event) => {
-          event.preventDefault()
-          const dialog = event.currentTarget as HTMLElement
-          ;(dialog.querySelector<HTMLElement>("[data-autofocus]:not(:disabled)") ?? dialog.querySelector<HTMLElement>("button:not(:disabled)"))?.focus({ preventScroll: true })
-        }}
-        onCloseAutoFocus={(event) => {
-          event.preventDefault()
-          if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true })
-        }}
-      >
-        <header class="mx-dialog-head">
-          <div class="wf-ndv-title">
-            <span class={`wf-pick-tile k-${nodeTone(props.node)}`}>
-              <NodeGlyph name={nodeGlyph(props.node)} />
-            </span>
-            <div>
-              <Dialog.Title as="h2" id={title}>{props.node.name || copy.t("orchestra.workflows.details.untitled")}</Dialog.Title>
-              <p>{props.kind}</p>
-            </div>
-          </div>
-          <div class="wf-ndv-nav">
-            <button
-              type="button"
-              class="mx-btn icon"
-              disabled={!props.previous}
-              aria-label={copy.t("orchestra.workflows.details.previous", { name: props.previous?.name ?? "" })}
-              title={
-                props.previous
-                  ? copy.t("orchestra.workflows.details.previous", { name: props.previous.name })
-                  : copy.t("orchestra.workflows.details.first")
-              }
-              onClick={() => props.previous && props.onNav(props.previous.id)}
+      <Dialog.Portal>
+        <div class="wf-scope">
+          <div class="wf-modal-layer">
+            <Dialog.Overlay class="wf-modal-backdrop" />
+            <Dialog.Content
+              class={props.runs === false ? "mx-dialog wf-ndv single" : "mx-dialog wf-ndv"}
+              aria-labelledby={title}
+              data-component="relay-node-details"
+              onEscapeKeyDown={(event) => {
+                event.preventDefault()
+                event.stopPropagation()
+                props.onClose()
+              }}
+              onOpenAutoFocus={(event) => {
+                event.preventDefault()
+                const dialog = event.currentTarget as HTMLElement
+                const target =
+                  dialog.querySelector<HTMLElement>("[data-focus-phase]:not(:disabled)") ??
+                  dialog.querySelector<HTMLElement>('[aria-invalid="true"]:not(:disabled)') ??
+                  dialog.querySelector<HTMLElement>("[data-autofocus]:not(:disabled)") ??
+                  dialog.querySelector<HTMLElement>("button:not(:disabled)")
+                target?.focus()
+              }}
+              onCloseAutoFocus={(event) => {
+                event.preventDefault()
+                if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true })
+              }}
             >
-              <Ic name="back" />
-            </button>
-            <button
-              type="button"
-              class="mx-btn icon"
-              disabled={!props.next}
-              aria-label={copy.t("orchestra.workflows.details.next", { name: props.next?.name ?? "" })}
-              title={
-                props.next
-                  ? copy.t("orchestra.workflows.details.next", { name: props.next.name })
-                  : copy.t("orchestra.workflows.details.last")
-              }
-              onClick={() => props.next && props.onNav(props.next.id)}
-            >
-              <Ic name="next" />
-            </button>
-            {props.actions}
-            <button
-              type="button"
-              class="mx-btn icon"
-              aria-label={copy.t("orchestra.workflows.details.close")}
-              title={copy.t("orchestra.workflows.details.close")}
-              onClick={props.onClose}
-            >
-              <Ic name="close" />
-            </button>
+              <header class="mx-dialog-head">
+                <div class="wf-ndv-title">
+                  <span class={`wf-pick-tile k-${nodeTone(props.node)}`}>
+                    <NodeGlyph name={nodeGlyph(props.node)} />
+                  </span>
+                  <div>
+                    <p>{props.kind}</p>
+                    <Dialog.Title as="h2" id={title}>
+                      {props.node.name || copy.t("orchestra.workflows.details.untitled")}
+                    </Dialog.Title>
+                  </div>
+                </div>
+                <div class="wf-ndv-nav">
+                  <button
+                    type="button"
+                    class="mx-btn icon"
+                    disabled={!props.previous}
+                    aria-label={copy.t("orchestra.workflows.details.previous", { name: props.previous?.name ?? "" })}
+                    title={
+                      props.previous
+                        ? copy.t("orchestra.workflows.details.previous", { name: props.previous.name })
+                        : copy.t("orchestra.workflows.details.first")
+                    }
+                    onClick={() => props.previous && props.onNav(props.previous.id)}
+                  >
+                    <Ic name="back" />
+                  </button>
+                  <Show when={props.position}>
+                    {(position) => (
+                      <span class="wf-ndv-position" aria-hidden="true">
+                        {position().index} / {position().total}
+                      </span>
+                    )}
+                  </Show>
+                  <button
+                    type="button"
+                    class="mx-btn icon"
+                    disabled={!props.next}
+                    aria-label={copy.t("orchestra.workflows.details.next", { name: props.next?.name ?? "" })}
+                    title={
+                      props.next
+                        ? copy.t("orchestra.workflows.details.next", { name: props.next.name })
+                        : copy.t("orchestra.workflows.details.last")
+                    }
+                    onClick={() => props.next && props.onNav(props.next.id)}
+                  >
+                    <Ic name="next" />
+                  </button>
+                  {props.actions}
+                  <button
+                    type="button"
+                    class="mx-btn icon"
+                    aria-label={copy.t("orchestra.workflows.details.close")}
+                    title={copy.t("orchestra.workflows.details.close")}
+                    onClick={props.onClose}
+                  >
+                    <Ic name="close" />
+                  </button>
+                </div>
+              </header>
+              <Show when={props.runs !== false}>
+                <div
+                  class="wf-ndv-switcher wf-range"
+                  role="group"
+                  aria-label={copy.t("orchestra.workflows.details.view")}
+                >
+                  <For each={["params", "input", "output"] as const}>
+                    {(pane) => (
+                      <button type="button" aria-pressed={view.pane === pane} onClick={() => setView("pane", pane)}>
+                        {copy.t(`orchestra.workflows.details.${pane}`)}
+                      </button>
+                    )}
+                  </For>
+                </div>
+              </Show>
+              <div class="wf-ndv-body">
+                <Show when={props.runs !== false}>
+                  <div
+                    class="wf-ndv-col"
+                    data-active={view.pane === "input"}
+                    role="region"
+                    aria-label={copy.t("orchestra.workflows.details.input")}
+                  >
+                    {props.input}
+                  </div>
+                </Show>
+                <div
+                  class="wf-ndv-col mid"
+                  data-active={props.runs === false || view.pane === "params"}
+                  role="region"
+                  aria-label={copy.t("orchestra.workflows.details.params")}
+                >
+                  <fieldset class="wf-params" disabled={props.readOnly}>
+                    {props.params}
+                  </fieldset>
+                  <Show when={props.summary}>{(summary) => <div class="wf-ndv-summary">{summary()}</div>}</Show>
+                </div>
+                <Show when={props.runs !== false}>
+                  <div
+                    class="wf-ndv-col"
+                    data-active={view.pane === "output"}
+                    role="region"
+                    aria-label={copy.t("orchestra.workflows.details.output")}
+                  >
+                    {props.output}
+                  </div>
+                </Show>
+              </div>
+              <footer class="mx-dialog-foot">
+                {props.save}
+                <button type="button" class="mx-btn primary" data-relay-done onClick={props.onClose}>
+                  {copy.t("orchestra.workflows.details.done")}
+                </button>
+              </footer>
+            </Dialog.Content>
           </div>
-        </header>
-        <Show when={props.runs !== false}>
-          <div class="wf-ndv-switcher wf-range" role="group" aria-label={copy.t("orchestra.workflows.details.view")}>
-            <For each={["params", "input", "output"] as const}>{(pane) => (
-              <button type="button" aria-pressed={view.pane === pane} onClick={() => setView("pane", pane)}>
-                {copy.t(`orchestra.workflows.details.${pane}`)}
-              </button>
-            )}</For>
-          </div>
-        </Show>
-        <div class="wf-ndv-body">
-          <Show when={props.runs !== false}>
-            <div class="wf-ndv-col" data-active={view.pane === "input"} role="region" aria-label={copy.t("orchestra.workflows.details.input")}>
-              {props.input}
-            </div>
-          </Show>
-          <div class="wf-ndv-col mid" data-active={props.runs === false || view.pane === "params"} role="region" aria-label={copy.t("orchestra.workflows.details.params")}>
-            <fieldset class="wf-params" disabled={props.readOnly}>{props.params}</fieldset>
-            <Show when={props.summary}>{(summary) => <div class="wf-ndv-summary">{summary()}</div>}</Show>
-          </div>
-          <Show when={props.runs !== false}>
-            <div class="wf-ndv-col" data-active={view.pane === "output"} role="region" aria-label={copy.t("orchestra.workflows.details.output")}>
-              {props.output}
-            </div>
-          </Show>
         </div>
-        <footer class="mx-dialog-foot">
-          {props.save}
-          <button type="button" class="mx-btn" data-relay-done onClick={props.onClose}>
-            {copy.t("orchestra.workflows.details.done")}
-          </button>
-        </footer>
-      </Dialog.Content>
-      </div>
-      </div>
-    </Dialog.Portal>
+      </Dialog.Portal>
     </Dialog>
   )
 }
@@ -211,10 +249,16 @@ export function NodeNameField(props: { flow: Flow; node: FlowNode; onChange: (fl
   const copy = useRelayCopy()
   const id = createUniqueId()
   const [draft, setDraft] = createStore({ name: props.node.name, error: "" as "" | "required" | "taken" | "lines" })
-  createEffect(on(() => [props.node.id, props.node.name], (next, previous) => {
-    if (next[0] === previous?.[0] && next[1] === draft.name.trim()) return
-    setDraft({ name: props.node.name, error: "" })
-  }, { defer: true }))
+  createEffect(
+    on(
+      () => [props.node.id, props.node.name],
+      (next, previous) => {
+        if (next[0] === previous?.[0] && next[1] === draft.name.trim()) return
+        setDraft({ name: props.node.name, error: "" })
+      },
+      { defer: true },
+    ),
+  )
   // A refused paste leaves the typed name as it was, so it never keeps the field from closing.
   const blocked = () => draft.error === "required" || draft.error === "taken"
   return (

@@ -13,7 +13,7 @@ import { Tools } from "./tools"
 export const name = "lean_recall"
 
 export const Input = Schema.Struct({
-  id: Schema.String.annotate({ description: "The 32 hex characters from the summary's last line `[full output: lean recall <id>]`" }),
+  id: Schema.String.annotate({ description: "The 32 lowercase hex characters from the summary's recovery line" }),
   lines: Schema.String.pipe(Schema.optional).annotate({
     description: 'Optional 1-based inclusive line range such as "120-240", "120-" or "120"; omit for the whole output',
   }),
@@ -38,15 +38,15 @@ const layer = Layer.effectDiscard(
         // Whoever can see a Lean summary (shell, read or fetch results) can fetch its original.
         [name]: Tool.withPermission(
           Tool.make({
-            description: "Fetch the complete original output of a tool call that Lean summarized. Pass the id from its last line `[full output: lean recall <id>]`. Optionally pass lines as a 1-based inclusive range like \"120-240\" to fetch only part of it. Originals are kept for 7 days in this project.",
+            description: "Fetch the complete original output of a tool call that Lean summarized. Pass the id from the summary's recovery line. Optionally pass lines as a 1-based inclusive range like \"120-240\" to fetch only part of it. Originals are kept for 7 days in this project.",
             input: Input,
             output: Output,
             toModelOutput: ({ output }) => [{ type: "text", text: output.output }],
             execute: (input) =>
               Effect.gen(function* () {
-                const id = input.id.trim().replace(/^lean recall\s+/, "")
+                const id = input.id.trim().replace(/^(?:hugr-)?lean recall\s+/, "")
                 if (!/^[a-f0-9]{32}$/.test(id))
-                  return yield* new ToolFailure({ message: "id must be the 32 lowercase hex characters from `[full output: lean recall <id>]`" })
+                  return yield* new ToolFailure({ message: "id must be the 32 lowercase hex characters from the summary's recovery line" })
                 const text = yield* Effect.tryPromise({
                   try: () => LeanSummary.store({ projectID: location.project.id, directory: location.directory }, global.data).get(id),
                   catch: (error) => new ToolFailure({ message: `Lean store unavailable: ${String(error)}` }),

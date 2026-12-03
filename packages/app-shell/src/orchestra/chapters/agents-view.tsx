@@ -6,154 +6,158 @@ import { useLanguage } from "@/context/language"
 import { agentKey } from "@/context/agent-identity"
 import {
   agentAvatar,
+  agentRole,
   agentRoster,
+  isMaestro,
   inheritedAction,
   mcpPermission,
+  permissionChoice,
   PERMISSION_TOOLS,
   type PermissionChoice,
 } from "./agents-roster"
 import { avatarUrl } from "../avatars"
-import { MxBadge } from "./kit"
+import { AgentIcon } from "./agents-icon"
 
 const PAGE_SIZE = 24
 
-/** What an agent can use and remembers; a count is undefined until its source answers. */
-export type AgentStats = { tools?: number; skills?: number; memories?: number }
-
 export function AgentsRoster(props: {
   agents: readonly Agent[]
+  selected?: string
+  /** The default profile is previewed only while the wide workspace can show it beside the roster. */
+  preview?: string
   availability: (agent: Agent) => { ok: boolean; title?: string; modelIssue?: boolean } | undefined
-  scope: string
-  /** The catalog's display name for an agent's model, when this profile's catalog has loaded it. */
   modelName?: (agent: Agent) => string | undefined
-  stats: (agent: Agent) => AgentStats
   working?: (agent: Agent) => boolean
   onOpen: (agent: Agent) => void
-  onChat: () => void
-  opening?: boolean
-  chatReady?: boolean
 }) {
   const language = useLanguage()
-  const [state, setState] = createStore({ search: "", page: 0 })
+  const [state, setState] = createStore({ search: "", page: 0, filter: "all" as "all" | "working" | "attention" })
+  const all = createMemo(() => agentRoster(props.agents).sort((a, b) => Number(b.chat) - Number(a.chat)))
+  const ready = (filter: typeof state.filter) =>
+    filter === "working"
+      ? props.working !== undefined
+      : filter !== "attention" || all().every(({ agent }) => props.availability(agent) !== undefined)
   const roster = createMemo(() => {
     const search = state.search.trim().toLocaleLowerCase()
-    return agentRoster(props.agents).filter(
-      ({ agent }) =>
+    return all().filter(({ agent }) => {
+      if (state.filter === "working" && !props.working?.(agent)) return false
+      if (state.filter === "attention" && props.availability(agent)?.ok !== false) return false
+      return (
         !search ||
-        [agentKey(agent), agent.name, agent.description ?? ""].some((value) =>
+        [agentKey(agent), agent.name, agent.description ?? "", props.modelName?.(agent) ?? ""].some((value) =>
           value.toLocaleLowerCase().includes(search),
-        ),
-    )
+        )
+      )
+    })
   })
   const pages = () => Math.max(1, Math.ceil(roster().length / PAGE_SIZE))
   const page = () => Math.min(state.page, pages() - 1)
   const visible = createMemo(() => roster().slice(page() * PAGE_SIZE, (page() + 1) * PAGE_SIZE))
   return (
-    <div class="agents-roster">
-      <div class="mx-toolbar">
-        <input
-          class="mx-search"
-          type="search"
-          aria-label={language.t("orchestra.agents.search")}
-          placeholder={language.t("orchestra.agents.search")}
-          value={state.search}
-          dir="auto"
-          onInput={(event) => setState({ search: event.currentTarget.value, page: 0 })}
-        />
-        <MxBadge>
-          <bdi>{props.scope}</bdi>
-        </MxBadge>
+    <nav class="agents-roster" aria-label={language.t("orchestra.agents.directory")}>
+      <div class="agents-roster-controls">
+        <label class="agents-search">
+          <AgentIcon name="search" />
+          <input
+            type="search"
+            aria-label={language.t("orchestra.agents.search")}
+            placeholder={language.t("orchestra.agents.search")}
+            value={state.search}
+            dir="auto"
+            onInput={(event) => setState({ search: event.currentTarget.value, page: 0 })}
+          />
+        </label>
+        <div class="agents-filters" role="group" aria-label={language.t("orchestra.agents.filters")}>
+          <For each={["all", "working", "attention"] as const}>
+            {(filter) => (
+              <button
+                type="button"
+                aria-pressed={state.filter === filter}
+                disabled={!ready(filter)}
+                onClick={() => setState({ filter, page: 0 })}
+              >
+                {language.t(`orchestra.agents.filter.${filter}`)}
+              </button>
+            )}
+          </For>
+        </div>
+        <Show when={state.search || state.filter !== "all"}>
+          <button
+            type="button"
+            class="mx-link agents-clear"
+            onClick={() => setState({ search: "", filter: "all", page: 0 })}
+          >
+            {language.t("orchestra.agents.clearFilters")}
+          </button>
+        </Show>
+        <p class="sr-only" role="status" aria-live="polite">
+          {language.t("orchestra.agents.page.range", {
+            start: roster().length ? page() * PAGE_SIZE + 1 : 0,
+            end: Math.min((page() + 1) * PAGE_SIZE, roster().length),
+            total: roster().length,
+          })}
+        </p>
       </div>
-      <p class="mx-note" role="status">
-        {language.t("orchestra.agents.page.range", {
-          start: roster().length ? page() * PAGE_SIZE + 1 : 0,
-          end: Math.min((page() + 1) * PAGE_SIZE, roster().length),
-          total: roster().length,
-        })}
-      </p>
-      <Show when={roster().length} fallback={<p class="mx-empty">{language.t("orchestra.agents.noMatches")}</p>}>
-        <ul class="mx-grid agents-grid" aria-label={language.t("orchestra.agents.roster")}>
+      <Show
+        when={roster().length}
+        fallback={
+          <div class="agents-empty">
+            <AgentIcon name="search" />
+            <h3>{language.t("orchestra.agents.noMatches")}</h3>
+            <p>{language.t("orchestra.agents.noMatchesHint")}</p>
+          </div>
+        }
+      >
+        <ul class="agents-grid" aria-label={language.t("orchestra.agents.roster")}>
           <For each={visible()}>
             {(item, index) => {
               const id = `agent-${agentKey(item.agent)}`
-              const status = () => props.availability(item.agent)
-              const stats = () => props.stats(item.agent)
+              const issue = () => props.availability(item.agent)
               return (
                 <li
-                  class="agent mx-card"
+                  class="agent"
                   aria-labelledby={id}
                   aria-setsize={roster().length}
                   aria-posinset={page() * PAGE_SIZE + index() + 1}
                 >
-                  <div class="agent-top">
+                  <a
+                    class="agent-row"
+                    href={`/orchestra/agents/${encodeURIComponent(agentKey(item.agent))}`}
+                    aria-current={props.selected === agentKey(item.agent) ? "page" : undefined}
+                    data-preview={props.preview === agentKey(item.agent) || undefined}
+                    onClick={(event) => {
+                      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                      event.preventDefault()
+                      props.onOpen(item.agent)
+                    }}
+                  >
                     <AgentPortrait agent={item.agent} class="agent-avatar" working={props.working?.(item.agent)} />
-                    <div class="agent-title">
-                      {/* The name is the card's one link: its hit area stretches over the whole card. */}
-                      <button type="button" class="agent-open" id={id} onClick={() => props.onOpen(item.agent)}>
-                        <bdi>{item.agent.name}</bdi>
-                      </button>
-                      <span class="agent-role">
-                        {language.t(
-                          item.agent.mode === "subagent"
-                            ? "orchestra.agents.kind.subagent"
-                            : "orchestra.agents.kind.primary",
-                        )}
+                    <span class="agent-row-body">
+                      <span class="agent-row-title">
+                        <bdi id={id}>
+                          {isMaestro(item.agent) ? language.t("orchestra.nav.maestro") : item.agent.name}
+                        </bdi>
+                        <AgentIcon name="chevron" />
                       </span>
-                    </div>
-                    <Show when={status()}>
-                      {(status) => (
+                      <span class="agent-role">{language.t(`orchestra.agents.kind.${agentRole(item.agent)}`)}</span>
+                      <span class="agent-desc">
+                        {item.agent.description ?? language.t("orchestra.agents.noDescription")}
+                      </span>
+                      <Show when={props.working?.(item.agent) || issue()?.ok === false}>
                         <span
-                          class={status().ok ? "agent-status good" : "agent-status bad"}
-                          title={status().title ?? language.t("orchestra.agents.available")}
-                          role="img"
-                          aria-label={
-                            status().modelIssue
-                              ? status().title
-                              : language.t(
-                                  status().ok ? "orchestra.agents.available" : "orchestra.agents.providerMissing",
-                                )
-                          }
-                        />
-                      )}
-                    </Show>
-                  </div>
-                  <p class="agent-desc" title={item.agent.description}>
-                    {item.agent.description ?? language.t("orchestra.agents.noDescription")}
-                  </p>
-                  <dl class="agent-stats">
-                    <For each={["tools", "skills", "memories"] as const}>
-                      {(kind) => (
-                        <div>
-                          <dt>{language.t(`orchestra.agents.stat.${kind}`)}</dt>
-                          <dd>{stats()[kind] ?? "–"}</dd>
-                        </div>
-                      )}
-                    </For>
-                  </dl>
-                  <div class="agent-foot">
-                    <span
-                      class="agent-model"
-                      title={
-                        item.agent.model ? `${item.agent.model.providerID}/${item.agent.model.modelID}` : undefined
-                      }
-                    >
-                      <bdi>
-                        {props.modelName?.(item.agent) ??
-                          item.agent.model?.modelID ??
-                          language.t("orchestra.agents.defaultModel")}
-                      </bdi>
+                          class="agent-row-state"
+                          data-issue={issue()?.ok === false || undefined}
+                          title={issue()?.title}
+                        >
+                          {language.t(
+                            issue()?.ok === false
+                              ? "orchestra.agents.filter.attention"
+                              : "orchestra.agents.filter.working",
+                          )}
+                        </span>
+                      </Show>
                     </span>
-                    <Show when={item.chat}>
-                      <button
-                        type="button"
-                        class="mx-btn agent-chat"
-                        disabled={props.opening || props.chatReady === false}
-                        onClick={props.onChat}
-                      >
-                        {language.t("orchestra.agents.openChat")}
-                      </button>
-                    </Show>
-                  </div>
+                  </a>
                 </li>
               )
             }}
@@ -162,25 +166,22 @@ export function AgentsRoster(props: {
       </Show>
       <Show when={pages() > 1}>
         <nav class="agents-pages" aria-label={language.t("orchestra.agents.pages")}>
-          <button
-            class="mx-btn"
-            type="button"
-            aria-disabled={page() === 0}
-            onClick={() => page() > 0 && setState("page", page() - 1)}
-          >
+          <button class="mx-btn" type="button" disabled={page() === 0} onClick={() => setState("page", page() - 1)}>
+            <AgentIcon name="back" />
             {language.t("orchestra.agents.page.previous")}
           </button>
           <button
             class="mx-btn"
             type="button"
-            aria-disabled={page() + 1 === pages()}
-            onClick={() => page() + 1 < pages() && setState("page", page() + 1)}
+            disabled={page() + 1 === pages()}
+            onClick={() => setState("page", page() + 1)}
           >
             {language.t("orchestra.agents.page.next")}
+            <AgentIcon name="arrow" />
           </button>
         </nav>
       </Show>
-    </div>
+    </nav>
   )
 }
 
@@ -188,7 +189,9 @@ export function AgentsRoster(props: {
 export function AgentPortrait(props: { agent: Agent; avatar?: string; class: string; working?: boolean }) {
   return (
     <Show
-      when={avatarUrl(props.avatar ?? agentAvatar(props.agent))}
+      when={avatarUrl(
+        props.avatar === undefined ? agentAvatar(props.agent) : props.avatar || `lib:seat-${agentKey(props.agent)}`,
+      )}
       fallback={
         <span class={`mx-mark ${props.class}`}>
           <svg class="agents-ic" viewBox="0 0 16 16" aria-hidden="true">
@@ -206,6 +209,7 @@ export function AgentPortrait(props: { agent: Agent; avatar?: string; class: str
 export function AgentToolPermissions(props: {
   rules: Agent["permission"]
   file: AgentFileInfo["permission"]
+  filePath?: string
   draft: Record<string, PermissionChoice>
   servers: readonly string[]
   onChange: (tool: string, choice: PermissionChoice) => void
@@ -218,8 +222,16 @@ export function AgentToolPermissions(props: {
       label: language.t("orchestra.agents.tool.mcp", { server }),
     })),
   ]
+  // The MCP catalog may arrive after the file. Read its untouched value without inventing an Inherit draft.
+  const choice = (tool: string) => props.draft[tool] ?? permissionChoice(props.file, tool, props.filePath)
+  const customLabel = (tool: string) => {
+    const value = props.file?.[tool]
+    return typeof value === "string"
+      ? language.t("orchestra.agents.choice.overridden", { action: language.t(`orchestra.agents.action.${value}`) })
+      : language.t("orchestra.agents.choice.custom")
+  }
   const inheritLabel = (tool: string) => {
-    const action = inheritedAction(props.rules, tool, props.file?.[tool])
+    const action = inheritedAction(props.rules, tool, props.file?.[tool], props.filePath)
     if (!action) return language.t("orchestra.agents.choice.inherit")
     return language.t("orchestra.agents.choice.inheritValue", { action })
   }
@@ -239,17 +251,17 @@ export function AgentToolPermissions(props: {
               aria-labelledby={`agents-tool-${row.tool}`}
               onChange={(event) => props.onChange(row.tool, event.currentTarget.value as PermissionChoice)}
             >
-              <option value="inherit" selected={props.draft[row.tool] === "inherit"}>
+              <option value="inherit" selected={choice(row.tool) === "inherit"}>
                 {inheritLabel(row.tool)}
               </option>
-              <Show when={typeof props.file?.[row.tool] === "object"}>
-                <option value="custom" selected={props.draft[row.tool] === "custom"}>
-                  {language.t("orchestra.agents.choice.custom")}
+              <Show when={permissionChoice(props.file, row.tool, props.filePath) === "custom"}>
+                <option value="custom" selected={choice(row.tool) === "custom"}>
+                  {customLabel(row.tool)}
                 </option>
               </Show>
               <For each={["allow", "ask", "deny"] as const}>
                 {(action) => (
-                  <option value={action} selected={props.draft[row.tool] === action}>
+                  <option value={action} selected={choice(row.tool) === action}>
                     {language.t(`orchestra.agents.action.${action}`)}
                   </option>
                 )}
@@ -258,6 +270,34 @@ export function AgentToolPermissions(props: {
           </div>
         )}
       </For>
+    </div>
+  )
+}
+
+/** The server's policy in evaluation order; resource patterns remain visible instead of inventing one effective action. */
+export function AgentResolvedPermissions(props: { agent: Agent }) {
+  const language = useLanguage()
+  return (
+    <div class="agent-resolved-permissions">
+      <p class="mx-note">
+        {language.t(props.agent.native ? "orchestra.agents.permissionsManaged" : "orchestra.agents.permissionsUnknown")}
+      </p>
+      <p class="mx-note">{language.t("orchestra.agents.permissionsOrder")}</p>
+      <ul class="agent-list" aria-label={language.t("orchestra.agents.resolvedPermissions")}>
+        <For each={props.agent.permission}>
+          {(rule) => (
+            <li class="agent-list-row">
+              <div class="agent-list-copy">
+                <strong>
+                  <bdi>{rule.permission}</bdi>
+                </strong>
+                <code dir="auto">{rule.pattern}</code>
+              </div>
+              <span class="agent-source">{language.t(`orchestra.agents.action.${rule.action}`)}</span>
+            </li>
+          )}
+        </For>
+      </ul>
     </div>
   )
 }

@@ -4,8 +4,9 @@
 use std::collections::HashSet;
 use std::io;
 use std::os::windows::io::{AsRawHandle, HandleOrNull, OwnedHandle};
+use std::time::{Duration, Instant};
 
-use windows_sys::Win32::Foundation::{FALSE, WAIT_OBJECT_0};
+use windows_sys::Win32::Foundation::{FALSE, WAIT_OBJECT_0, WAIT_TIMEOUT};
 use windows_sys::Win32::System::JobObjects::IsProcessInJob;
 use windows_sys::Win32::System::Threading::{
     OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_SYNCHRONIZE, PROCESS_TERMINATE, TerminateProcess,
@@ -22,6 +23,112 @@ pub(super) struct Member {
 }
 
 use omni_proto::SelectiveStopOutcome;
+
+const MAX_PENDING_HANDLES: usize = 1024;
+const RECEIPT_WINDOW: Duration = Duration::from_millis(100);
+const RECEIPT_INTERVAL: Duration = Duration::from_millis(10);
+
+/// Pinned process identities awaiting their one bounded post-request observation window.
+pub(super) struct Receipt {
+    handles: Vec<Option<OwnedHandle>>,
+    outcomes: Vec<Option<SelectiveStopOutcome>>,
+    deadline: Instant,
+    next_observation: Instant,
+}
+
+impl Receipt {
+    pub(super) fn start(job: &OwnedHandle, selected: &[Member], already_pending: usize) -> io::Result<Receipt> {
+        validate(selected)?;
+        if already_pending.saturating_add(selected.len()) > MAX_PENDING_HANDLES {
+            return Err(io::Error::other("selective stop pending handle limit reached"));
+        }
+        let held = selected
+            .iter()
+            .map(|member| pin(job, member))
+            .collect::<io::Result<Vec<_>>>()?;
+        let requested: Vec<_> = held
+            .iter()
+            .map(|process| {
+                // SAFETY: every handle has PROCESS_TERMINATE and stays open through observation.
+                unsafe { TerminateProcess(process.as_raw_handle(), 1) != 0 }
+            })
+            .collect();
+        let start = Instant::now();
+        Ok(Receipt {
+            handles: held
+                .into_iter()
+                .zip(&requested)
+                .map(|(handle, requested)| (*requested).then_some(handle))
+                .collect(),
+            outcomes: requested
+                .into_iter()
+                .map(|requested| (!requested).then_some(SelectiveStopOutcome::Unknown))
+                .collect(),
+            deadline: start + RECEIPT_WINDOW,
+            next_observation: start,
+        })
+    }
+
+    pub(super) fn advance(&mut self, now: Instant) -> Option<Vec<SelectiveStopOutcome>> {
+        if self.outcomes.iter().all(Option::is_some) {
+            return self.outcomes.iter().copied().collect();
+        }
+        if now < self.next_observation {
+            return None;
+        }
+        let expired = now >= self.deadline;
+        for (handle, outcome) in self.handles.iter_mut().zip(&mut self.outcomes) {
+            if outcome.is_some() {
+                continue;
+            }
+            let Some(process) = handle.as_ref() else {
+                *outcome = Some(SelectiveStopOutcome::Unknown);
+                continue;
+            };
+            // SAFETY: the original validated process handle remains pinned and synchronized.
+            let observed = unsafe { WaitForSingleObject(process.as_raw_handle(), 0) };
+            *outcome = match observed {
+                WAIT_OBJECT_0 => {
+                    *handle = None;
+                    Some(SelectiveStopOutcome::Exited)
+                }
+                WAIT_TIMEOUT if !expired => None,
+                _ => {
+                    *handle = None;
+                    Some(SelectiveStopOutcome::Unknown)
+                }
+            };
+        }
+        if !expired {
+            self.next_observation = (now + RECEIPT_INTERVAL).min(self.deadline);
+        }
+        self.outcomes.iter().copied().collect()
+    }
+
+    pub(super) fn next_due(&self) -> Instant {
+        self.next_observation.min(self.deadline)
+    }
+
+    pub(super) fn held_handles(&self) -> usize {
+        self.handles.iter().flatten().count()
+    }
+}
+
+pub(super) struct PendingReceipt {
+    req: u64,
+    id: u64,
+    receipt: Receipt,
+}
+
+impl PendingReceipt {
+    fn next_due(&self) -> Instant {
+        self.receipt.next_due()
+    }
+
+    fn held_handles(&self) -> usize {
+        self.receipt.held_handles()
+    }
+}
 
 /// Read a complete bounded snapshot; any uninspectable or exiting member refuses the list.
 pub(super) fn list(job: &OwnedHandle) -> io::Result<Vec<Member>> {
@@ -46,7 +153,7 @@ pub(super) fn list(job: &OwnedHandle) -> io::Result<Vec<Member>> {
 
 /// All members are pinned and admitted before the first effect. A failed admission has no effects.
 /// An Unknown outcome must be reconciled by observation, never retried automatically.
-pub(super) fn stop(job: &OwnedHandle, selected: &[Member]) -> io::Result<Vec<SelectiveStopOutcome>> {
+fn validate(selected: &[Member]) -> io::Result<()> {
     if selected.is_empty() || selected.len() > 256 {
         return Err(io::Error::other("invalid selective stop size"));
     }
@@ -54,31 +161,7 @@ pub(super) fn stop(job: &OwnedHandle, selected: &[Member]) -> io::Result<Vec<Sel
     if selected.iter().any(|member| !seen.insert(member.pid)) {
         return Err(io::Error::other("duplicate selective stop member"));
     }
-    let held = selected
-        .iter()
-        .map(|member| pin(job, member))
-        .collect::<io::Result<Vec<_>>>()?;
-    // Issue the entire batch before observing any process. Waiting zero keeps the supervisor responsive;
-    // an unsignalled handle or a failed termination has an unknown outcome and must be reconciled.
-    let requested: Vec<_> = held
-        .iter()
-        .map(|process| {
-            // SAFETY: every handle has PROCESS_TERMINATE and stays open through observation.
-            unsafe { TerminateProcess(process.as_raw_handle(), 1) != 0 }
-        })
-        .collect();
-    Ok(held
-        .iter()
-        .zip(requested)
-        .map(|(process, requested)| {
-            // SAFETY: the pinned handle has synchronize access and remains open.
-            if requested && unsafe { WaitForSingleObject(process.as_raw_handle(), 0) } == WAIT_OBJECT_0 {
-                SelectiveStopOutcome::Exited
-            } else {
-                SelectiveStopOutcome::Unknown
-            }
-        })
-        .collect())
+    Ok(())
 }
 
 pub(super) fn pin(job: &OwnedHandle, member: &Member) -> io::Result<OwnedHandle> {
@@ -110,6 +193,35 @@ pub(super) fn pin(job: &OwnedHandle, member: &Member) -> io::Result<OwnedHandle>
 }
 
 impl super::Supervisor {
+    pub(super) fn enforce_control_stops(&mut self, now: Instant) {
+        let mut completed = Vec::new();
+        let mut index = 0;
+        while index < self.control_stops.len() {
+            let outcomes = self.control_stops[index].receipt.advance(now);
+            if let Some(outcomes) = outcomes {
+                let pending = self.control_stops.swap_remove(index);
+                completed.push(omni_proto::Msg::ControlResults {
+                    req: pending.req,
+                    id: pending.id,
+                    outcomes,
+                });
+            } else {
+                index += 1;
+            }
+        }
+        for reply in completed {
+            self.send(&reply);
+        }
+    }
+
+    pub(super) fn next_control_stop_wake(&self) -> Option<Instant> {
+        self.control_stops.iter().map(PendingReceipt::next_due).min()
+    }
+
+    pub(super) fn abandon_control_stops(&mut self) {
+        self.control_stops.clear();
+    }
+
     pub(super) fn control_list(&mut self, req: u64, id: u64) -> omni_proto::Msg {
         let result = self.live(id).map(|tree| {
             if tree.gone || tree.stop.is_some() {
@@ -142,12 +254,12 @@ impl super::Supervisor {
         }
     }
 
-    pub(super) fn control_stop(
-        &mut self,
-        req: u64,
-        id: u64,
-        members: Vec<omni_proto::ControlMember>,
-    ) -> omni_proto::Msg {
+    pub(super) fn control_stop(&mut self, req: u64, id: u64, members: Vec<omni_proto::ControlMember>) {
+        let already_pending = self
+            .control_stops
+            .iter()
+            .map(PendingReceipt::held_handles)
+            .fold(0usize, usize::saturating_add);
         let result = self.live(id).map(|tree| {
             if tree.gone || tree.stop.is_some() {
                 return Err(io::Error::other("tree is not available for control"));
@@ -159,20 +271,27 @@ impl super::Supervisor {
                     birth: member.birth,
                 })
                 .collect();
-            stop(tree.inventory_job()?, &selected)
+            Receipt::start(tree.inventory_job()?, &selected, already_pending)
         });
         match result {
-            None => omni_proto::Msg::Ack {
+            None => self.send(&omni_proto::Msg::Ack {
                 req,
                 id,
                 result: omni_proto::Ack::Unknown,
-            },
-            Some(Err(_)) => omni_proto::Msg::Ack {
+            }),
+            Some(Err(_)) => self.send(&omni_proto::Msg::Ack {
                 req,
                 id,
                 result: omni_proto::Ack::Error,
-            },
-            Some(Ok(outcomes)) => omni_proto::Msg::ControlResults { req, id, outcomes },
+            }),
+            Some(Ok(mut receipt)) => {
+                let now = Instant::now();
+                if let Some(outcomes) = receipt.advance(now) {
+                    self.send(&omni_proto::Msg::ControlResults { req, id, outcomes });
+                } else {
+                    self.control_stops.push(PendingReceipt { req, id, receipt });
+                }
+            }
         }
     }
 }

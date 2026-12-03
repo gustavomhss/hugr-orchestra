@@ -1,30 +1,12 @@
-import type {
-  ImageAttachmentConfig,
-  LayoutConfig,
-  LogLevel,
-} from "./misc"
+import type { ImageAttachmentConfig, LayoutConfig, LogLevel } from "./misc"
 
-import type {
-  McpLocalConfig,
-  McpRemoteConfig,
-} from "./mcp"
+import type { McpLocalConfig, McpRemoteConfig } from "./mcp"
 
-import type {
-  ModelRef,
-  ProviderConfig,
-  ProviderRequest,
-} from "./provider"
+import type { ModelRef, ProviderConfig, ProviderRequest } from "./provider"
 
-import type {
-  PermissionConfig,
-  PermissionRuleset,
-  PermissionV2Ruleset,
-  PolicyEffect,
-} from "./permission"
+import type { PermissionConfig, PermissionRuleset, PermissionV2Ruleset, PolicyEffect } from "./permission"
 
-import type {
-  ServerConfig,
-} from "./relay"
+import type { ServerConfig } from "./relay"
 
 export type Agent = {
   id?: string
@@ -114,6 +96,7 @@ export type AgentConfig = {
 export type AgentInfo = {
   id: string
   name: string
+  native?: boolean
   model?: ModelRef
   request: ProviderRequest
   system?: string
@@ -125,6 +108,7 @@ export type AgentInfo = {
   steps?: number
   permissions: PermissionV2Ruleset
   skills?: Agent["skills"]
+  toolkit?: Agent["toolkit"]
 }
 export type AgentListInput = {
   readonly location?: {

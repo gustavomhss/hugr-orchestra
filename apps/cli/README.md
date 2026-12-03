@@ -65,6 +65,12 @@ ripgrep and its license under `bin/ripgrep`. Release Omni inputs come from `OMNI
 checkout's Omni build. Source runs find ripgrep on `PATH`, in a previous download, or through the pinned download
 that Core provides.
 
+### Native Bash capture and Lean
+
+The installed CLI runs the native `bash` tool through the project's `shell` setting and captures its
+output through the process service. The bundled Lean engine applies the project's `tool_output.lean`
+preferences to the captured result. The Lean dashboard reports the savings from that projection.
+
 ## Limits
 
 - Omni is disabled for Linux musl and Windows ARM64; tree-sitter is not shipped for musl; no pinned ripgrep bundle

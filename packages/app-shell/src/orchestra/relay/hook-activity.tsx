@@ -1,13 +1,13 @@
 import { useNavigate } from "@solidjs/router"
-import { createMemo, For, Show } from "solid-js"
+import { createEffect, createMemo, For, on, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLayout } from "@/context/layout"
 import { sessionHref } from "@/utils/session-route"
 import { operationGlyph } from "./catalog"
-import { decisionTime, type RelayDecision, type RelayNodeType } from "./client"
+import { decisionTime, type RelayDecision, type RelayInstall, type RelayNodeType } from "./client"
 import { outcomeTone, triggerName } from "./details-hook"
-import { type Flow, type HookProbe, TRIGGER, walkHook } from "./graph"
-import { NodeGlyph, RelayDialog, useRelayCopy } from "./ui"
+import { CONDITION, conditionHolds, type Flow, type HookProbe, nodeOf, TRIGGER, walkHook } from "./graph"
+import { Ic, NodeGlyph, RelayDialog, useRelayCopy } from "./ui"
 
 // The subject of a command or a prompt is its sha256, never its text.
 const HASH = /^[0-9a-f]{64}$/
@@ -44,6 +44,10 @@ export function ActivityRows(props: {
       .filter((decision) => !filter.outcome || decision.outcome === filter.outcome)
       .toSorted((a, b) => b.ts - a.ts || b.seq - a.seq),
   )
+  createEffect(() => {
+    if (filter.hook && !hooks().includes(filter.hook)) setFilter({ hook: "", outcome: "" })
+    if (filter.outcome && !outcomes().some((outcome) => outcome === filter.outcome)) setFilter("outcome", "")
+  })
   const title = (decision: RelayDecision) => {
     const event = operation(decision.trigger)
     if (HASH.test(decision.subject) && event === "prompt") return copy.t("orchestra.hooks.activity.promptHidden")
@@ -55,10 +59,10 @@ export function ActivityRows(props: {
   // The chapter belongs to the selected server, so its sessions open there.
   const openSession = (sessionID: string) => navigate(sessionHref(layout.home.selection().server, sessionID))
   return (
-    <>
-      <div class="mx-toolbar" style={{ "flex-wrap": "wrap" }}>
+    <div class="hk-activity">
+      <div class="mx-toolbar hk-activity-filters">
         <Show when={props.hookName && hooks().length > 1}>
-          <div class="mx-field" style={{ margin: "0", "min-inline-size": "180px" }}>
+          <div class="mx-field hk-activity-hook">
             <select
               aria-label={copy.t("orchestra.hooks.activity.hookFilter")}
               value={filter.hook}
@@ -106,23 +110,30 @@ export function ActivityRows(props: {
           </button>
         </Show>
       </div>
-      <Show when={shown().length} fallback={<p class="mx-empty">{copy.t("orchestra.hooks.activity.noMatches")}</p>}>
-        <div class="wf-lhead" aria-hidden="true">
+      <Show
+        when={shown().length}
+        fallback={
+          <p class="mx-empty hk-empty" role="status">
+            {copy.t("orchestra.hooks.activity.noMatches")}
+          </p>
+        }
+      >
+        <div class="wf-lhead hk-activity-head" aria-hidden="true">
           <span />
           <span>{copy.t("orchestra.hooks.head.event")}</span>
           <span>{copy.t("orchestra.hooks.head.result")}</span>
           <span>{copy.t("orchestra.hooks.head.when")}</span>
           <span />
         </div>
-        <div class="mx-table" role="list" aria-label={copy.t("orchestra.hooks.tab.activity")}>
+        <div class="mx-table hk-activity-table" role="list" aria-label={copy.t("orchestra.hooks.tab.activity")}>
           <For each={shown()}>
             {(decision) => (
-              <div class="mx-row wf-lrow static" role="listitem" data-decision={decision.decision}>
+              <div class="mx-row wf-lrow hk-activity-row static" role="listitem" data-decision={decision.decision}>
                 <span class="mx-mark wf-mark-glyph">
                   <NodeGlyph name={operationGlyph(operation(decision.trigger))} />
                 </span>
                 <div class="mx-grow">
-                  <strong style={{ font: "11.5px var(--mx-mono)" }}>{title(decision)}</strong>
+                  <strong class="hk-activity-subject">{title(decision)}</strong>
                   <small>
                     {triggerName(copy, operation(decision.trigger), timing(decision.trigger))}
                     <Show when={decision.tool}>
@@ -141,14 +152,13 @@ export function ActivityRows(props: {
                     {copy.t(`orchestra.hooks.outcome.${decision.outcome}`)}
                   </span>
                 </div>
-                <div class="wf-state">
+                <div class="wf-state hk-activity-time">
                   <span>
                     {copy.clock(decisionTime(decision))}
                     <small> · {copy.when(decisionTime(decision))}</small>
                     <button
                       type="button"
-                      class="mx-link"
-                      style={{ display: "block", "margin-top": "2px" }}
+                      class="mx-link hk-session-link"
                       title={decision.session}
                       onClick={() => openSession(decision.session)}
                     >
@@ -175,7 +185,7 @@ export function ActivityRows(props: {
           </For>
         </div>
       </Show>
-    </>
+    </div>
   )
 }
 
@@ -183,23 +193,37 @@ export function HookActivity(props: {
   decisions: RelayDecision[]
   loading: boolean
   installed: boolean
+  install?: Pick<RelayInstall, "enabled" | "unpublished">
   flow: Flow
   profile: string
 }) {
   const copy = useRelayCopy()
   return (
-    <div class="mx-page">
-      <div class="mx-inner" style={{ "padding-top": "28px" }}>
+    <div class="mx-page hk-activity-page">
+      <div class="mx-inner">
         <Show
           when={props.decisions.length}
           fallback={
-            <div class="mx-empty wf-empty">
+            <div class="mx-empty wf-empty hk-empty" role="status" aria-busy={props.loading}>
+              <span class="mx-mark">
+                <Ic name="history" />
+              </span>
               <strong>
                 {copy.t(props.loading ? "orchestra.hooks.activity.loading" : "orchestra.hooks.activity.empty")}
               </strong>
-              {copy.t(
-                props.installed ? "orchestra.hooks.activity.emptyInstalled" : "orchestra.hooks.activity.emptyOff",
-              )}
+              <Show when={!props.loading}>
+                <p>
+                  {copy.t(
+                    props.install?.unpublished
+                      ? "orchestra.hooks.row.unpublishedHint"
+                      : props.install && !props.install.enabled
+                        ? "orchestra.hooks.activity.emptyPaused"
+                        : props.installed
+                          ? "orchestra.hooks.activity.emptyInstalled"
+                          : "orchestra.hooks.activity.emptyOff",
+                  )}
+                </p>
+              </Show>
             </div>
           }
         >
@@ -224,17 +248,21 @@ const SAMPLE = { path: "src/generated/client.ts", command: "git push origin dev"
 const CALLS = ["read", "edit", "write", "command", "tool"] as const
 
 // Walks this draft with a sample call. Nothing is blocked, installed or executed.
+type HookTestResult = { path: string[]; result: string; label: string }
+type HookTestStep = { id: string; branch: "yes" | "no" | "pass" | undefined }
+type HookTestMessage = { node: string; name: string; text: string }
+
 export function TestDialog(props: {
   flow: Flow
   types: RelayNodeType[] | undefined
   onClose: () => void
-  onResult: (result: { path: string[]; result: string; label: string }) => void
+  onResult: (result: HookTestResult) => void
+  onInvalidate?: () => void
 }) {
   const copy = useRelayCopy()
   const trigger = () => props.flow.nodes.find((node) => node.type === TRIGGER)
   const event = () => String(trigger()?.parameters.operation ?? "edit")
   const timing = () => String(trigger()?.parameters.timing ?? "before")
-  // A tool trigger fires on one concrete call; for "Any tool" the test picks which.
   const toolCall = () => SAMPLE_TOOL[event()] !== undefined
   const first = event() === "tool" ? "edit" : event()
   const [sample, setSample] = createStore({
@@ -243,7 +271,24 @@ export function TestDialog(props: {
     path: SAMPLE.path,
     command: SAMPLE.command,
     invalid: false,
+    result: undefined as (HookTestResult & { steps: HookTestStep[]; messages: HookTestMessage[] }) | undefined,
   })
+  const invalidate = () => {
+    setSample({ invalid: false, result: undefined })
+    props.onInvalidate?.()
+  }
+  // A result belongs to one draft and one sample. Editing either clears it, including the canvas preview.
+  createEffect(
+    on(
+      [() => props.flow.nodes, () => props.flow.edges, () => props.flow.phases],
+      () => {
+        const operation = event() === "tool" ? (SAMPLE_TOOL[sample.operation] ? sample.operation : "edit") : event()
+        if (operation !== sample.operation) setSample({ operation, tool: SAMPLE_TOOL[operation] ?? "" })
+        invalidate()
+      },
+      { defer: true },
+    ),
+  )
   const file = () => sample.operation === "read" || sample.operation === "edit" || sample.operation === "write"
   const run = () => {
     const probe: HookProbe = {
@@ -254,26 +299,71 @@ export function TestDialog(props: {
       ...(sample.operation === "command" ? { command: sample.command } : {}),
     }
     const walked = walk(props.flow, probe)
-    if (!walked) return setSample("invalid", true)
-    const result = walked.actions.length
-      ? walked.actions.map((node) => node.name).join(" → ")
-      : copy.t("orchestra.hooks.testDialog.noAction")
-    const label = file()
-      ? sample.path
-      : sample.operation === "command"
-        ? sample.command
-        : toolCall()
-          ? sample.tool
-          : triggerName(copy, event(), timing())
-    props.onResult({ path: walked.path, result, label })
+    if (!walked) {
+      invalidate()
+      return setSample("invalid", true)
+    }
+    const result = {
+      path: walked.path,
+      result: walked.actions.length
+        ? walked.actions.map((node) => node.name).join(" → ")
+        : copy.t("orchestra.hooks.testDialog.noAction"),
+      label: file()
+        ? sample.path
+        : sample.operation === "command"
+          ? sample.command
+          : toolCall()
+            ? sample.tool
+            : triggerName(copy, event(), timing()),
+    }
+    setSample({
+      invalid: false,
+      result: {
+        ...result,
+        messages: walked.actions.flatMap((node) => {
+          const text = String(node.parameters.message ?? "")
+          return text.trim() ? [{ node: node.id, name: node.name, text }] : []
+        }),
+        steps: walked.path.map((id): HookTestStep => {
+          const node = nodeOf(props.flow, id)
+          return {
+            id,
+            branch:
+              node?.type === CONDITION
+                ? conditionHolds(node.parameters, probe)
+                  ? "yes"
+                  : "no"
+                : node?.type === "relay.hookVerify"
+                  ? "pass"
+                  : undefined,
+          }
+        }),
+      },
+    })
+    props.onResult(result)
   }
+  const labels = {
+    tool: "orchestra.hooks.field.tool",
+    path: "orchestra.hooks.field.path",
+    command: "orchestra.hooks.field.command",
+  } as const
+  const ports = {
+    yes: "orchestra.hooks.port.yes",
+    no: "orchestra.hooks.port.no",
+    pass: "orchestra.hooks.port.pass",
+  } as const
   const field = (key: "tool" | "path" | "command") => (
     <label class="mx-field">
-      <span>{copy.t(`orchestra.hooks.field.${key}`)}</span>
+      <span>{copy.t(labels[key])}</span>
       <input
+        class="hk-test-input"
         value={sample[key]}
-        style={{ "font-family": "var(--mx-mono)" }}
-        onInput={(input) => setSample(key, input.currentTarget.value)}
+        spellcheck={false}
+        autocomplete="off"
+        onInput={(input) => {
+          setSample(key, input.currentTarget.value)
+          invalidate()
+        }}
       />
     </label>
   )
@@ -286,55 +376,102 @@ export function TestDialog(props: {
       foot={
         <>
           <button type="button" class="mx-btn" onClick={props.onClose}>
-            {copy.t("orchestra.workflows.dialog.cancel")}
+            {copy.t(sample.result ? "orchestra.workflows.details.done" : "orchestra.workflows.dialog.cancel")}
           </button>
           <button type="submit" class="mx-btn primary" disabled={!trigger()}>
+            <Ic name="test" />
             {copy.t("orchestra.hooks.testDialog.run")}
           </button>
         </>
       }
     >
-      <Show when={trigger()} fallback={<p class="mx-error">{copy.t("orchestra.hooks.testDialog.noTrigger")}</p>}>
-        <dl class="wf-kv" style={{ "margin-bottom": "16px" }}>
-          <dt>{copy.t("orchestra.hooks.details.event")}</dt>
-          <dd>{triggerName(copy, event(), timing(), props.types)}</dd>
-        </dl>
+      <div class="hk-test" data-slot="hook-test">
         <Show
-          when={toolCall()}
+          when={trigger()}
           fallback={
-            <p class="mx-note" style={{ margin: "0" }}>
-              {copy.t("orchestra.hooks.testDialog.noSubject")}
+            <p class="mx-error" role="alert">
+              {copy.t("orchestra.hooks.testDialog.noTrigger")}
             </p>
           }
         >
-          <Show when={event() === "tool"}>
-            <label class="mx-field">
-              <span>{copy.t("orchestra.hooks.testDialog.call")}</span>
-              <select
-                value={sample.operation}
-                onChange={(input) =>
-                  setSample({
-                    operation: input.currentTarget.value,
-                    tool: SAMPLE_TOOL[input.currentTarget.value] ?? "",
-                  })
-                }
-              >
-                <For each={CALLS}>
-                  {(call) => <option value={call}>{copy.t(`orchestra.hooks.testDialog.call.${call}`)}</option>}
-                </For>
-              </select>
-            </label>
+          <dl class="wf-kv hk-test-event">
+            <dt>{copy.t("orchestra.hooks.details.event")}</dt>
+            <dd>{triggerName(copy, event(), timing(), props.types)}</dd>
+          </dl>
+          <Show when={toolCall()} fallback={<p class="mx-note">{copy.t("orchestra.hooks.testDialog.noSubject")}</p>}>
+            <Show when={event() === "tool"}>
+              <label class="mx-field">
+                <span>{copy.t("orchestra.hooks.testDialog.call")}</span>
+                <select
+                  value={sample.operation}
+                  onChange={(input) => {
+                    setSample({
+                      operation: input.currentTarget.value,
+                      tool: SAMPLE_TOOL[input.currentTarget.value] ?? "",
+                    })
+                    invalidate()
+                  }}
+                >
+                  <For each={CALLS}>
+                    {(call) => <option value={call}>{copy.t(`orchestra.hooks.testDialog.call.${call}`)}</option>}
+                  </For>
+                </select>
+              </label>
+            </Show>
+            {field("tool")}
+            <Show when={file()}>{field("path")}</Show>
+            <Show when={sample.operation === "command"}>{field("command")}</Show>
           </Show>
-          {field("tool")}
-          <Show when={file()}>{field("path")}</Show>
-          <Show when={sample.operation === "command"}>{field("command")}</Show>
+          <Show when={sample.invalid}>
+            <p class="mx-error" role="alert">
+              {copy.t("orchestra.hooks.testDialog.invalid")}
+            </p>
+          </Show>
+          <Show when={sample.result}>
+            {(result) => (
+              <section class="hk-test-result" data-slot="hook-test-result" role="status" aria-live="polite">
+                <div class="hk-test-result-head">
+                  <span class="mx-mark">
+                    <Ic name="test" />
+                  </span>
+                  <div>
+                    <strong>{result().result}</strong>
+                    <p>{copy.t("orchestra.hooks.canvas.graphOnly")}</p>
+                  </div>
+                </div>
+                <h3>{copy.t("orchestra.hooks.testDialog.path")}</h3>
+                <ol class="hk-test-path" data-slot="hook-test-path">
+                  <For each={result().steps}>
+                    {(step, index) => (
+                      <li data-node={step.id}>
+                        <span class="hk-test-node">{nodeOf(props.flow, step.id)?.name}</span>
+                        <Show when={step.branch}>
+                          {(branch) => (
+                            <span class="hk-test-branch" data-port={branch()}>
+                              {copy.t(ports[branch()])}
+                            </span>
+                          )}
+                        </Show>
+                        <Show when={index() < result().steps.length - 1}>
+                          <Ic name="chevron" />
+                        </Show>
+                      </li>
+                    )}
+                  </For>
+                </ol>
+                <For each={result().messages}>
+                  {(message) => (
+                    <div class="hk-test-message" data-slot="hook-test-message" data-node={message.node}>
+                      <h3>{message.name}</h3>
+                      <p>{message.text}</p>
+                    </div>
+                  )}
+                </For>
+              </section>
+            )}
+          </Show>
         </Show>
-        <Show when={sample.invalid}>
-          <p class="mx-error" role="alert">
-            {copy.t("orchestra.hooks.testDialog.invalid")}
-          </p>
-        </Show>
-      </Show>
+      </div>
     </RelayDialog>
   )
 }

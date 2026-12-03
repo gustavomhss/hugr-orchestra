@@ -1,0 +1,243 @@
+/* Skill exploration uses the profile's content material, without another glass layer. */
+.agent-skill-browser {
+  --agent-skill-gutter: 20px;
+  --agent-skill-indent: 14px;
+  --agent-skill-row-space: 10px;
+  --agent-skill-icon-size: 30px;
+  --agent-skill-rule-width: 1px;
+  --agent-skill-focus-width: 2px;
+  gap: var(--agent-skill-gutter);
+}
+.agent-skill-browser [hidden] {
+  display: none !important;
+}
+.agent-skill-browser-head {
+  display: grid;
+  gap: 6px;
+}
+.agent-skill-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-inline-size: 0;
+}
+.agent-skill-toolbar .agent-skill-search {
+  flex: 1;
+  inline-size: auto;
+  min-inline-size: 0;
+  max-inline-size: none;
+  margin: 0;
+}
+.agent-skill-toolbar-action {
+  flex: none;
+  white-space: nowrap;
+}
+.agent-skill-results {
+  margin: 0;
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
+}
+.agent-skill-group {
+  display: grid;
+  min-inline-size: 0;
+  gap: 10px;
+}
+.agent-skill-group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.agent-skill-group-head h3 {
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
+}
+.agent-skill-count {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 22px;
+  padding: 2px 6px;
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  color: var(--mx-dim);
+  font: 500 var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
+  font-variant-numeric: tabular-nums;
+}
+.agent-skill-list,
+.agent-skill-children {
+  display: grid;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.agent-skill-list {
+  gap: 10px;
+}
+.agent-skill-entry {
+  min-inline-size: 0;
+  margin: 0;
+}
+.agent-skill-entry[data-top-level] > .agent-skill-node {
+  border: var(--agent-skill-rule-width) solid var(--mx-line);
+  border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-raised);
+  box-shadow: var(--mx-highlight), var(--mx-card-shadow);
+}
+.agent-skill-entry[data-top-level] > .agent-skill-node:focus-within {
+  border-color: var(--mx-rim);
+}
+.agent-skill-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-inline-size: 0;
+  padding: 14px var(--agent-skill-gutter);
+  border-radius: var(--orchestra-radius-lg);
+  color: var(--mx-strong);
+  cursor: pointer;
+  list-style: none;
+}
+.agent-skill-summary::-webkit-details-marker {
+  display: none;
+}
+.agent-skill-summary:hover {
+  background: var(--mx-soft);
+}
+.agent-skill-summary:focus-visible {
+  outline: var(--agent-skill-focus-width) solid var(--orchestra-accent);
+  outline-offset: -3px;
+}
+.agent-skill-symbol {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--agent-skill-icon-size);
+  block-size: var(--agent-skill-icon-size);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
+  color: var(--mx-blue);
+}
+.agent-skill-label {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+  gap: 4px;
+}
+.agent-skill-label strong {
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-md) / 1.5 var(--mx-sans);
+  overflow-wrap: anywhere;
+}
+.agent-skill-preview {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-sm) / 1.6 var(--mx-sans);
+  overflow-wrap: anywhere;
+}
+.agent-skill-node[open] > .agent-skill-summary .agent-skill-preview {
+  display: none;
+}
+.agent-skill-chevron {
+  display: inline-flex;
+  flex: none;
+  color: var(--mx-dim);
+}
+.agent-skill-node[open] > .agent-skill-summary .agent-skill-chevron {
+  transform: rotate(90deg);
+}
+.agent-skill-node[open] > .agent-skill-summary:dir(rtl) .agent-skill-chevron {
+  transform: rotate(-90deg);
+}
+.agent-skill-entry[data-search-match] > .agent-skill-node > .agent-skill-summary {
+  background: var(--mx-soft);
+}
+.agent-skill-entry[data-search-match] > .agent-skill-node > .agent-skill-summary .agent-skill-label strong {
+  color: var(--mx-blue);
+}
+.agent-skill-content {
+  display: grid;
+  gap: 14px;
+  min-inline-size: 0;
+  padding: 0 var(--agent-skill-gutter) var(--agent-skill-gutter);
+}
+.agent-skill-description,
+.agent-skill-condition {
+  margin: 0;
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-sm) / 1.65 var(--mx-sans);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.agent-skill-condition {
+  padding: 10px 12px;
+  border-inline-start: var(--agent-skill-focus-width) solid var(--mx-line);
+  background: var(--mx-soft);
+}
+.agent-skill-location {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-xs) / 1.6 var(--mx-sans);
+}
+.agent-skill-location dt,
+.agent-skill-location dd {
+  min-inline-size: 0;
+  margin: 0;
+}
+.agent-skill-location code {
+  font: var(--orchestra-font-size-xs) / 1.6 var(--mx-mono);
+  overflow-wrap: anywhere;
+}
+.agent-skill-children {
+  gap: 2px;
+  padding-inline-start: var(--agent-skill-indent);
+  border-inline-start: var(--agent-skill-rule-width) solid var(--mx-line);
+}
+.agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-summary {
+  padding: var(--agent-skill-row-space) 10px;
+  border-radius: var(--orchestra-radius-sm);
+}
+.agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-summary .agent-skill-symbol {
+  inline-size: 16px;
+  block-size: 16px;
+  background: transparent;
+  color: var(--mx-dim);
+}
+.agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-content {
+  padding: 0 10px 14px;
+}
+.agent-skill-notice {
+  margin: 0;
+}
+@container agent-profile (max-width: 440px) {
+  .agent-skill-toolbar {
+    flex-wrap: wrap;
+  }
+  .agent-skill-toolbar .agent-skill-search {
+    flex-basis: 100%;
+  }
+  .agent-skill-toolbar-action {
+    margin-inline-start: auto;
+  }
+  .agent-skill-browser {
+    --agent-skill-indent: 10px;
+  }
+  .agent-skill-summary {
+    align-items: flex-start;
+  }
+  .agent-skill-summary > .agent-skill-count {
+    display: none;
+  }
+  .agent-skill-children > .agent-skill-entry > .agent-skill-node > .agent-skill-summary .agent-skill-symbol {
+    display: none;
+  }
+}

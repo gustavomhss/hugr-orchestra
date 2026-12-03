@@ -323,4 +323,8 @@ positional `"exited"` or `"unknown"` for each. Rust exposes `ControlMember` and 
 `Child::control_members` and `Child::stop_selected`. Exited means the pinned process was observed exited. Unknown
 means exit was not confirmed and the request may still take effect; reconcile by observation and do not retry
 automatically. A receipt timeout likewise leaves the effect unknown. The supervisor issues the whole batch before
-checking handles with zero wait, preserving responsiveness to other requests.
+checking handles with zero wait on the owner loop, preserving responsiveness to other requests. Successful
+termination requests receive a shared 100 ms observation window, sampled every 10 ms without blocking the owner
+loop. Only a signalled pinned handle confirms exit; a failed request, failed observation, or elapsed window remains
+unknown. The supervisor holds at most 1,024 selective-stop process handles across pending receipts and rejects an
+over-cap request before pinning or terminating any member.

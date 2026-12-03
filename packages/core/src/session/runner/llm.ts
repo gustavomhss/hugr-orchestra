@@ -22,6 +22,7 @@ import { Location } from "../../location"
 import { LocationMutation } from "../../location-mutation"
 import { ModelV2 } from "../../model"
 import { PermissionV2 } from "../../permission"
+import { SessionTrace } from "../../observability/session"
 import { ProviderV2 } from "../../provider"
 import { QuestionV2 } from "../../question"
 import { Relay } from "../../relay"
@@ -168,6 +169,9 @@ const layer = Layer.effect(
       const session = yield* getSession(sessionID)
       if (session.location.directory !== location.directory || session.location.workspaceID !== location.workspaceID)
         return yield* Effect.interrupt
+      yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
+        "session.id": session.id, "gen_ai.conversation.id": session.id, "orchestra.parent_session.id": session.parentID,
+      }))
       // Before agent selection and promotion: a refused turn leaves pending input pending.
       yield* governance.beforeTurn(session)
       const workflow = attempt.terminal ? undefined
@@ -215,6 +219,11 @@ const layer = Layer.effect(
         initialized ?? (yield* SessionContextEpoch.prepare(db, events, systemContextForTurn, session.id))
       const model = host ? undefined : yield* models.resolve(session)
       const modelRef = model ? SessionRunnerModel.reference(model) : hosted?.ref
+      yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
+        "orchestra.agent.id": agent.id,
+        "gen_ai.provider.name": modelRef?.providerID, "gen_ai.request.model": modelRef?.id,
+        "orchestra.engine": engine ?? "native", "orchestra.turn.step": currentStep,
+      }))
       yield* subagentModels.assert(session.id, modelRef)
       const entries = yield* SessionHistory.entriesForRunner(db, session.id, system.baselineSeq)
       const context = entries.map((entry) => entry.message)
@@ -503,6 +512,24 @@ const layer = Layer.effect(
           }
           const stepSettlement = publisher.stepSettlement()
           if (stepSettlement && !publisher.hasProviderError()) {
+            const estimate = model && stepSettlement.usageKnown
+              ? SessionRunnerModel.estimate(SessionRunnerModel.pricing(model), stepSettlement.tokens) : undefined
+            const cost = stepSettlement.cost ?? estimate ?? 0
+            const costSource = host ? "unavailable" : stepSettlement.cost !== undefined ? "provider"
+              : estimate !== undefined ? "catalog" : "unavailable"
+            yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
+              "orchestra.usage.known": stepSettlement.usageKnown,
+              ...(stepSettlement.usageKnown ? {
+                "gen_ai.usage.input_tokens": stepSettlement.tokens.input,
+                "gen_ai.usage.output_tokens": stepSettlement.tokens.output,
+                "orchestra.usage.reasoning_tokens": stepSettlement.tokens.reasoning,
+                "orchestra.usage.cache_read_tokens": stepSettlement.tokens.cache.read,
+                "orchestra.usage.cache_write_tokens": stepSettlement.tokens.cache.write,
+              } : {}),
+              "orchestra.cost.source": costSource,
+              ...(costSource === "provider" || (costSource === "catalog" && stepSettlement.usageKnown)
+                ? { "orchestra.cost.usd": cost } : {}),
+            }))
             const started = startSnapshot ?? (yield* snapshotReady)
             const endSnapshot = yield* snapshots.capture()
             const files =
@@ -518,8 +545,8 @@ const layer = Layer.effect(
                 assistantMessageID: yield* publisher.startAssistant(),
                 finish: stepSettlement.finish,
                 // What the provider or host reported, else the model's price list over the settled tokens.
-                cost: stepSettlement.cost ?? (model ? SessionRunnerModel.cost(SessionRunnerModel.pricing(model), stepSettlement.tokens) : 0),
-                costSource: host ? "unavailable" : stepSettlement.cost === undefined ? "catalog" : "provider",
+                cost,
+                costSource,
                 tokens: stepSettlement.tokens,
                 usageKnown: stepSettlement.usageKnown,
                 snapshot: endSnapshot,

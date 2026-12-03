@@ -1,5 +1,5 @@
 import type { RelayNodeType } from "./client"
-import { NODE, type Point, snap } from "./geometry"
+import { DOCUMENT_NODE, type Point, snap } from "./geometry"
 import {
   addPhase,
   chain,
@@ -121,7 +121,7 @@ function placement(flow: Flow, request: AddRequest, anchor: FlowNode | undefined
   if (request.at) return { x: snap(request.at.x), y: snap(request.at.y) }
   if (anchor && flow.kind === "workflow") return { x: anchor.x + STEP_GAP, y: anchor.y }
   if (anchor) return { x: anchor.x + HOOK_GAP, y: anchor.y + (request.anchor?.port ?? 0) * 90 }
-  const right = flow.nodes.length ? Math.max(...flow.nodes.map((node) => node.x)) + NODE + 84 : 120
+  const right = flow.nodes.length ? Math.max(...flow.nodes.map((node) => node.x)) + DOCUMENT_NODE + 84 : 120
   const top = flow.nodes.length ? Math.min(...flow.nodes.map((node) => node.y)) : 200
   return { x: snap(right), y: snap(top) }
 }
@@ -255,16 +255,21 @@ export function moveStep(flow: Flow, id: string, direction: -1 | 1): Flow {
       .map((phase) => ({
         ...phase,
         nodeIds:
-          phase === next
-            ? [...phase.nodeIds, ...moved]
-            : phase.nodeIds.filter((member) => !moved.includes(member)),
+          phase === next ? [...phase.nodeIds, ...moved] : phase.nodeIds.filter((member) => !moved.includes(member)),
       }))
       .filter((phase) => phase.nodeIds.length)
     return { ...flow, phases }
   }
   const ids = order.map((node) => node.id)
   const head = order[0]?.type === START ? [order[0].id] : []
-  const swapped = [...head, ...units.with(at, other).with(at + direction, units[at]).flat().map((node) => node.id)]
+  const swapped = [
+    ...head,
+    ...units
+      .with(at, other)
+      .with(at + direction, units[at])
+      .flat()
+      .map((node) => node.id),
+  ]
   const links = new Set(ids.slice(1).map((to, index) => `${ids[index]}>${to}`))
   const edges = flow.edges.filter((edge) => !links.has(`${edge.from}>${edge.to}`))
   return {

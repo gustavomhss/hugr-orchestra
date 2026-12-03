@@ -35,11 +35,11 @@ export const ICON = {
 
 // 24-unit canvas glyphs: thin line marks centred in the node tiles.
 export const GLYPH = {
-  start:
-    '<path d="M10.5 10.5 15 21l1.6-4.4L21 15z"/><path d="M6.2 13.6a6 6 0 1 1 7.4-7.4M3.4 14.6A9 9 0 1 1 14.6 3.4"/>',
+  start: '<path d="m4 3 7 18 2.5-7.5L21 11 4 3z"/>',
   execute: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15.5H17"/>',
   gate: '<path d="M12 3 4.6 6v5.4c0 4.6 3.1 8.2 7.4 9.6 4.3-1.4 7.4-5 7.4-9.6V6z"/><path d="m8.8 12.1 2.3 2.3 4.2-4.5"/>',
-  review: '<circle cx="9.5" cy="10" r="5.6"/><circle cx="14.5" cy="14" r="5.6"/>',
+  review:
+    '<path d="M7 3H4a1 1 0 0 0-1 1v3M17 3h3a1 1 0 0 1 1 1v3M21 17v3a1 1 0 0 1-1 1h-3M7 21H4a1 1 0 0 1-1-1v-3M4 12s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z"/><circle cx="12" cy="12" r="2"/>',
   inject: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.5h5"/>',
   human: '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3.2-5.6 6.5-5.6 1.4 0 2.6.3 3.6 1M15 18l2 2 4-4.5"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',

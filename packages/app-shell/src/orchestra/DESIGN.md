@@ -257,6 +257,31 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
 - **Sidebar overflow.** The chapter list scrolls under a fade mask (8px top, 32px bottom) with matching block
   padding, so no entry is clipped flat against the chrome. Composer chips (28px) name a mode in one word; the full
   sentence lives in the picker.
+- **Maestro.** A workspace inside the session frame at `?view=maestro`, with the shell navigation available.
+  Its header pairs the 48px official portrait with the conversation title and a single primary Back to chat action.
+  Session details stay in a secondary popover. Work, Plan, Reviews and Decisions share one 10px-radius surface;
+  the wide layout has a 308px record list and a reading pane. Compact layouts show the list or reader with a
+  Back to list action. The task or review message leads; agent identity, recorded state and time stay together.
+  The conversation and draft remain mounted, inert and visually hidden while the workspace is open, preserving
+  scroll geometry. With no active session, the Maestro chapter offers a searchable list of real conversations
+  in the selected scope, plus Start a conversation and Configure agents actions. This entry uses the chapter
+  kit's 1020px column, eyebrow, 4xl title and description, regular `.mx-btn` controls, `.mx-search` and `.mx-card`.
+  Its card footer has no divider or independent fill. Within the session workspace, tabs, list headings and the
+  reader share 20px inner gutters; controls use the kit's 30px height and sm radius. Session details use float glass.
+- **Agents.** Preserve the approved dark desktop directory composition. Below its split-layout breakpoint,
+  a profile replaces the directory with one Back action and the project context. The 56px portrait, 20px name,
+  role and ownership form one identity block. Four configuration facts use two columns where space permits;
+  capabilities follow in compact groups on the same 20px column gap and content gutters. Light mode uses the
+  shared text and card-shadow tokens. Only an explicitly opened profile is marked as the current route;
+  the default desktop preview uses a separate visual selection without claiming navigation state.
+- **Capability catalogs.** Tools and Toolkit use compact, bounded cards inside the existing profile surface,
+  with shared lg radius, content fills and card shadows; there is no extra glass layer. A tool’s exact identifier
+  and short purpose lead, and an explicit disclosure reveals the full description. Toolkit separates identity,
+  observed installation state and metadata, with filtering by the role returned by the server. Skill trees use
+  separate packaged/catalog groups and visible parent/child indentation; descriptions and loading conditions open
+  on demand. Search retains matching ancestors. Content wraps in compact windows, focus stays inside the surface,
+  and no origin, installed state or runtime readiness is inferred from an opaque tool name. The Skills library
+  uses the same card rhythm and source filters, with a reading view before editing and exact source available.
 - **Dialogs.** Float glass over the scrim, radius xl, title 2xl. The head is flat, the foot a
   `--mx-soft` wash, and the frame sits on `--mx-shadow` with no glint. The head's close icon is a 28px rounded
   square (radius sm, `--mx-dim`, `--mx-soft` on hover), so its focus ring is not a tight box around the glyph.
@@ -302,6 +327,29 @@ Measured at 1920×1200 in the dev app. Spacing values sit on a 2px grid; most ga
    around the modal; its body scrolls and footer remains available. This overrides DialogV2's generic frame.
    A 12px bottom fade finishes the body. No global glass/shadow token or blur architecture is changed; palette
    output is regenerated from the source stylesheet, never edited by hand.
+- **Relay editors.** Workflows and Hooks use the same neutral canvas and keep independent Canvas/List
+  preferences. The owner approved a local matte-metal treatment for their nodes on 2026-12-02: a quiet tonal
+  face, a short inset edge and a 3px lower thickness over contact and ambient shadows. This is a local content
+  treatment; global chrome and float glass remain unchanged. The dark face uses `--cv-node-top` #414247,
+  `--cv-node-mid` #34363a and `--cv-node-bottom` #292b2f over `--cv-field` #1c1d20. Light uses #fff,
+  #ededf0 and #d9dbe0 over #eeeeef. No green material cast or luminous edge.
+  Tiles are 104px, with xl radius (16px), 44px solid glyphs and labels outside. Glyph roles are blue for
+  Context/triggers (#8eb5e8 dark, #275a98 light), violet for agent work (#ada0df / #7151a4) and amber for
+  checkpoints/decisions (#d4b079 / #895b1b). Wires are neutral 3px curves (3.5px selected), with a small
+  midpoint direction arrow and a 20px invisible hit area. Input ports are 12×18px and output ports 14px.
+  Phase frames have a thin neutral border, a faint fill and a 44px header; no ordinal badge, header band,
+  divider or floating shadow. Context placed above its receiver keeps its real connection and uses bottom/top
+  ports; its label sits above the tile, with 132px frame headroom instead of the usual 88px.
+  The dotted field has a 22px world grid. Document coordinates retain their original meaning through a
+  reversible ×1.75 horizontal / ×2 vertical projection. Opening a saved graph never rearranges or saves it.
+  New template copies arrange neighbouring work steps 168 document units apart and Context 116 units above
+  the receiving step when they share a phase. Context from another phase keeps its own segment. Workflows remain a linear sequence; Hooks retain their actual branches.
+  Only the glyph shifts 1px on hover/press over the base 180ms transition. A 2.4s status pulse is reserved
+  for an observed running step. Idle nodes, historical outcomes and wires do not imply execution; reduced
+  motion disables all Relay canvas transitions and animations, including pseudo-elements.
+  List uses the existing content material, visible context on its receiving step, compact goal/retry settings,
+  quiet phase divisions and When/If/Then rule sections. Existing responsive Outline/Inspector panels,
+  keyboard actions, validation, simulation and persistence contracts remain in force.
 - **Focus.** A visible ring in `--orchestra-accent` on every interactive element (`hit-areas.spec.ts` pins it).
 - **Clipping.** Anything cut off gets a fade mask, never a hard edge.
 

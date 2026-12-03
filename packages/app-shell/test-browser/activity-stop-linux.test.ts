@@ -133,13 +133,19 @@ test("Linux Stop appears only after a live unsuspended single-member read", asyn
 
     next = "resume"
     button(selected.closest("tr")!, "Read members")!.click()
-    ;(await app.call(2, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
+    ;(await app.call(2, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond({
+      ...inspected,
+      records: inspected.records.map((row) => ({ ...row, sampledAt: 1_001 })),
+    })
     await until("suspended control read", () => reads.length === 2)
     expect(button(selected, "Stop members…")).toBeUndefined()
 
     next = "suspend"
     button(selected.closest("tr")!, "Read members")!.click()
-    ;(await app.call(3, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond(inspected)
+    ;(await app.call(3, `/api/activity/${encodeURIComponent(recordID)}/inspection`)).respond({
+      ...inspected,
+      records: inspected.records.map((row) => ({ ...row, sampledAt: 1_002 })),
+    })
     await until("unsuspended control restored", () => !!button(selected, "Stop members…"))
     button(selected, "Stop members…")!.click()
     await until("Stop request", () => stops.length === 1)

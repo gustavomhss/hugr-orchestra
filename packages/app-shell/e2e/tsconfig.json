@@ -45,6 +45,7 @@
     "./regression/janitor-pocket.spec.ts",
     "./regression/project-picker-recent-search.spec.ts",
     "./regression/session-timeline-context-resize.spec.ts",
+    "./regression/session-first-navigation.spec.ts",
     "./regression/session-research-result.spec.ts",
     "./regression/session-research-result.fixture.ts",
     "./regression/session-timeline-checklists.spec.ts",

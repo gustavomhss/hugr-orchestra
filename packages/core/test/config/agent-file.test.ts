@@ -122,6 +122,50 @@ describe("ConfigAgentFile", () => {
     expect(ConfigMarkdown.parse(render(shorthand, { mode: "all" })).data).toEqual({ permission: "allow", mode: "all" })
   })
 
+  test("honors the submitted permission order when a changed action must follow a wildcard", () => {
+    const existing = "---\npermission:\n  bash: allow\n  '*': allow\n---\n"
+    const next = render(existing, { permission: { "*": "allow", bash: "deny" } })
+    expect(Object.entries(ConfigMarkdown.parse(next).data.permission)).toEqual([
+      ["*", "allow"],
+      ["bash", "deny"],
+    ])
+    const unchanged = render(next, { permission: { "*": "allow", bash: "deny" } })
+    expect(unchanged).toBe(next)
+  })
+
+  test("ordered glob edits keep unrepresentable permission values anchored among the surviving rules", () => {
+    const existing = [
+      "---",
+      "# Project-owned policy metadata",
+      "temperature: 0.2",
+      "permission:",
+      "  bash: deny",
+      "  custom: maybe",
+      "  'b?sh': allow",
+      "  'docs_*': deny",
+      "  '*_search': allow",
+      "---",
+      "",
+    ].join("\n")
+    const permission = {
+      "b?sh": "allow" as const,
+      "*_search": "allow" as const,
+      bash: "deny" as const,
+      "docs_*": "deny" as const,
+    }
+    const next = render(existing, { permission })
+    expect(Object.entries(ConfigMarkdown.parse(next).data.permission)).toEqual([
+      ["custom", "maybe"],
+      ["b?sh", "allow"],
+      ["*_search", "allow"],
+      ["bash", "deny"],
+      ["docs_*", "deny"],
+    ])
+    expect(next).toContain("# Project-owned policy metadata")
+    expect(ConfigMarkdown.parse(next).data.temperature).toBe(0.2)
+    expect(ConfigAgentFile.parse(next)?.permission).toEqual(permission)
+  })
+
   test("clears a model variant only when the model changes and refuses unparseable front matter", () => {
     const existing = "---\nmodel: a/one\nvariant: high\n---\n"
     expect(ConfigMarkdown.parse(render(existing, { model: "a/one" })).data).toEqual({ model: "a/one", variant: "high" })

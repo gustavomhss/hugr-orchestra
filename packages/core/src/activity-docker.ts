@@ -14,8 +14,10 @@ export interface Monitor {
   readonly read: () => Effect.Effect<ActivityMonitor.DockerSnapshot, ReadUnavailable, AppProcess.Service>
 }
 
-const command = ChildProcess.make("docker", ["container", "ls", "--all", "--no-trunc", "--size", "--format", "json"])
-const limits = { timeout: 5_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 }
+const listArgs = ["container", "ls", "--all", "--no-trunc"]
+const inventoryCommand = ChildProcess.make("docker", [...listArgs, "--format", "json"])
+const sizesCommand = ChildProcess.make("docker", [...listArgs, "--size", "--format", "json"])
+const limits = { timeout: 12_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 }
 
 type Incomplete = {
   state: "partial" | "failed" | "unavailable"
@@ -33,36 +35,65 @@ export function make(): Monitor {
   }
   let flight: Deferred.Deferred<ActivityMonitor.DockerSnapshot, ReadUnavailable> | undefined
 
-  const refresh = Effect.gen(function* () {
+  const update = (readAt: number) => ({
+    snapshotRevision: (BigInt(current.snapshotRevision) + 1n).toString(),
+    readAt,
+  })
+
+  const refresh = Effect.fn("ActivityDocker.refresh")(function* (
+    done: Deferred.Deferred<ActivityMonitor.DockerSnapshot, ReadUnavailable>,
+  ) {
     const processService = yield* Effect.serviceOption(AppProcess.Service)
     if (Option.isNone(processService)) return yield* new ReadUnavailable()
 
+    const service = processService.value
     const startedAt = yield* Clock.currentTimeMillis
-    const outcome: Outcome = processService.value.omniEnabled
-      ? yield* processService.value
-          .run(command, limits)
-          .pipe(Effect.match({ onSuccess: classifyResult, onFailure: classifyError }))
+    const outcome: Outcome = service.omniEnabled
+      ? yield* service.run(inventoryCommand, limits).pipe(
+          Effect.match({ onSuccess: (result) => classifyResult(result, false), onFailure: classifyError }),
+        )
       : { state: "unavailable", gaps: ["process-unavailable"] }
     const sampledAt = yield* Clock.currentTimeMillis
-    const header = {
-      instanceID: current.instanceID,
-      snapshotRevision: (BigInt(current.snapshotRevision) + 1n).toString(),
-      readAt: sampledAt,
-      source: current.source,
-      coverage: current.coverage,
+    if (outcome.state !== "complete") {
+      current = {
+        ...current,
+        ...update(sampledAt),
+        attempt: { state: outcome.state, startedAt, sampledAt, gaps: outcome.gaps },
+      }
+      return current
     }
-    current =
-      outcome.state === "complete"
-        ? {
-            ...header,
-            inventory: { sampledAt, containers: outcome.containers },
-            attempt: { state: "complete", startedAt, sampledAt, gaps: [] },
-          }
-        : {
-            ...header,
-            ...(current.inventory && { inventory: current.inventory }),
-            attempt: { state: outcome.state, startedAt, sampledAt, gaps: outcome.gaps },
-          }
+    const attempt = { state: "complete", startedAt, sampledAt, gaps: [] } as const
+    const inventory: ActivityMonitor.DockerInventory = {
+      sampledAt,
+      containers: outcome.containers,
+      sizeState: outcome.containers.length ? "pending" : "complete",
+    }
+    current = { ...current, ...update(sampledAt), inventory, attempt }
+    if (inventory.sizeState !== "pending") return current
+
+    // Respond to POST waiters now, but own the same flight until sizing has settled.
+    yield* Deferred.succeed(done, current)
+    // Docker Desktop may need to wake its VM before calculating filesystem sizes.
+    const sized = yield* service.run(sizesCommand, { ...limits, timeout: 150_000 }).pipe(
+      Effect.match({ onSuccess: (result) => classifyResult(result, true), onFailure: classifyError }),
+    )
+    const sizes = new Map(
+      sized.state === "complete" ? sized.containers.map((row) => [row.containerID, row.sizeText] as const) : [],
+    )
+    const containers = inventory.containers.map((row) => {
+      const sizeText = sizes.get(row.containerID)
+      return sizeText === undefined ? row : { ...row, sizeText }
+    })
+    current = {
+      ...current,
+      ...update(yield* Clock.currentTimeMillis),
+      attempt,
+      inventory: {
+        ...inventory,
+        containers,
+        sizeState: containers.every((row) => row.sizeText !== undefined) ? "complete" : "unavailable",
+      },
+    }
     return current
   })
 
@@ -77,9 +108,19 @@ export function make(): Monitor {
           flight = done
           // The bounded flight belongs to the monitor, so cancelling a waiter cannot cancel other readers' sample.
           yield* Effect.forkDetach(
-            restore(refresh).pipe(
+            restore(refresh(done)).pipe(
               Effect.onExit((exit) =>
                 Effect.sync(() => {
+                  const inventory = current.inventory
+                  const attempt = current.attempt
+                  if (inventory?.sizeState === "pending" && attempt?.state === "complete") {
+                    current = {
+                      ...current,
+                      ...update(Date.now()),
+                      attempt,
+                      inventory: { ...inventory, sizeState: "unavailable" },
+                    }
+                  }
                   flight = undefined
                   Deferred.doneUnsafe(done, exit)
                 }),
@@ -117,7 +158,7 @@ function classifyError(error: AppProcess.AppProcessError): Incomplete {
 
 const decodeRecord = Schema.decodeUnknownOption(Schema.UnknownFromJsonString)
 
-function classifyResult(output: AppProcess.RunResult): Outcome {
+function classifyResult(output: AppProcess.RunResult, includeSize: boolean): Outcome {
   const gaps = truncationGaps(output)
   if (output.exitCode !== 0) return { state: "failed", gaps: ["nonzero-exit", ...gaps] }
   if (gaps.length) return { state: "partial", gaps }
@@ -150,7 +191,7 @@ function classifyResult(output: AppProcess.RunResult): Outcome {
     containers.push({
       containerID: row.ID,
       ...("Names" in row && typeof row.Names === "string" && { name: row.Names }),
-      ...("Size" in row && typeof row.Size === "string" && { sizeText: row.Size }),
+      ...(includeSize && "Size" in row && typeof row.Size === "string" && row.Size.trim() && { sizeText: row.Size }),
       owner: "",
       logical: null,
       unique: "não colapsei",

@@ -5,7 +5,7 @@ import { failure } from "./dialogs"
 import { RepairDialog } from "./hook-dialogs"
 import { relayPath } from "./route"
 import type { RelaySource } from "./source"
-import { useRelayCopy } from "./ui"
+import { Ic, useRelayCopy } from "./ui"
 
 export type HookQueryState = {
   kind: "installs" | "activity"
@@ -29,13 +29,16 @@ export function HookQueryStatus(props: HookQueryState) {
       when={props.kind === "installs" && props.query.isError && hooksDamaged(props.query.error)}
       fallback={
         <div
-          class={props.query.isError ? "mx-error" : "mx-note"}
+          class={props.query.isError ? "mx-error hk-query-status" : "mx-note hk-query-status"}
           role={props.query.isError ? "alert" : "status"}
           data-hook-status={props.kind}
         >
-          {copy.t(`orchestra.workflows.hookState.${props.kind}.${props.query.isError ? "error" : "loading"}`, {
-            reason: props.query.isError ? failure(props.query.error) : "",
-          })}
+          <Ic name={props.query.isError ? "warn" : "history"} />
+          <span>
+            {copy.t(`orchestra.workflows.hookState.${props.kind}.${props.query.isError ? "error" : "loading"}`, {
+              reason: props.query.isError ? failure(props.query.error) : "",
+            })}
+          </span>
           <Show when={props.query.isError}>
             <button type="button" class="mx-btn" onClick={() => void props.query.refetch()}>
               {copy.t("orchestra.workflows.retry")}
@@ -56,7 +59,10 @@ function DamagedHooks(props: { query: HookQueryState["query"]; source?: RelaySou
   return (
     <>
       <div class="hk-damaged" role="alert" data-hook-status="installs" data-hook-damaged="">
-        <strong>{copy.t("orchestra.hooks.repair.title")}</strong>
+        <div class="hk-damaged-head">
+          <Ic name="warn" />
+          <strong>{copy.t("orchestra.hooks.repair.title")}</strong>
+        </div>
         <p>{copy.t("orchestra.hooks.repair.body")}</p>
         <small>{failure(props.query.error)}</small>
         <div class="hk-damaged-actions">

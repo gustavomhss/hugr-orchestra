@@ -47,7 +47,7 @@ it.live("Docker GET stays unread and auth rejects both endpoints without running
       const unread = decodeSnapshot(await server.client.activity.docker())
       expect(unread.snapshotRevision).toBe("0")
       expect(unread.coverage).toBe("containers")
-      expect(unread.source).toBe("docker container ls --all --no-trunc --size --format json")
+      expect(unread.source).toBe("docker container ls --all --no-trunc --format json")
       expect(unread).not.toHaveProperty("inventory")
       expect(unread).not.toHaveProperty("attempt")
       const again = decodeSnapshot(await server.client.activity.docker())
@@ -63,7 +63,7 @@ it.live("Docker POST uses the fixed process request and publishes a sample the g
     const server = yield* serve({
       dockerProcess: dockerProcess((command, options) => {
         calls.push({ command, options })
-        return Effect.succeed(dockerResult('{"ID":"container-full-id","Size":"35.58 kB (virtual 109.2 MB)"}\n'))
+        return Effect.succeed(dockerResult())
       }),
     })
     yield* Effect.promise(async () => {
@@ -84,16 +84,7 @@ it.live("Docker POST uses the fixed process request and publishes a sample the g
         attempt: { state: "complete", gaps: [] },
       })
       expect(snapshot.inventory?.sampledAt).toBe(snapshot.attempt?.sampledAt)
-      expect(snapshot.inventory?.containers).toEqual([
-        {
-          containerID: "container-full-id",
-          sizeText: "35.58 kB (virtual 109.2 MB)",
-          owner: "",
-          logical: null,
-          unique: "não colapsei",
-          useProof: "unproved",
-        },
-      ])
+      expect(snapshot.inventory).toMatchObject({ containers: [], sizeState: "complete" })
 
       const cached = decodeSnapshot(await server.client.activity.docker())
       expect(cached).toEqual({ ...snapshot, readAt: cached.readAt })
@@ -104,13 +95,60 @@ it.live("Docker POST uses the fixed process request and publishes a sample the g
             "ls",
             "--all",
             "--no-trunc",
-            "--size",
             "--format",
             "json",
           ]),
-          options: { timeout: 5_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 },
+          options: { timeout: 12_000, maxOutputBytes: 262_144, maxErrorBytes: 16_384 },
         },
       ])
+    })
+  }),
+)
+
+it.live("Docker POST publishes identities while the separate size command is held", () =>
+  Effect.gen(function* () {
+    const started = Promise.withResolvers<void>()
+    const release = Promise.withResolvers<void>()
+    const calls: string[][] = []
+    const server = yield* serve({
+      dockerProcess: dockerProcess((command) => {
+        if (command._tag !== "StandardCommand") throw new Error("Expected a single Docker command")
+        calls.push([...command.args])
+        if (!command.args.includes("--size")) return Effect.succeed(dockerResult('{"ID":"full-id","Names":"front","Size":"0B"}'))
+        return Effect.promise(async () => {
+          started.resolve()
+          await release.promise
+          return dockerResult('{"ID":"other-id","Names":"front","Size":"999 GB"}\n{"ID":"full-id","Names":"renamed","Size":"4 kB"}')
+        })
+      }),
+    })
+    yield* Effect.promise(async () => {
+      const request = server.client.activity.readDocker()
+      try {
+        await bounded(started.promise)
+        expect(calls[0]).not.toContain("--size")
+        const first = decodeSnapshot(await bounded(request))
+        expect(first.inventory).toMatchObject({ sizeState: "pending", containers: [{ containerID: "full-id", name: "front" }] })
+        expect(first.inventory?.containers[0]).not.toHaveProperty("sizeText")
+        const cached = decodeSnapshot(await bounded(server.client.activity.docker()))
+        expect(cached).toEqual({ ...first, readAt: cached.readAt })
+        expect(decodeSnapshot(await bounded(server.client.activity.readDocker()))).toEqual(first)
+        expect(calls).toHaveLength(2)
+        release.resolve()
+        const enriched = await readSizes(() => server.client.activity.docker())
+        expect(BigInt(enriched.snapshotRevision)).toBeGreaterThan(BigInt(first.snapshotRevision))
+        expect(enriched.inventory).toMatchObject({
+          sizeState: "complete",
+          sampledAt: first.inventory?.sampledAt,
+          containers: [{ containerID: "full-id", name: "front", sizeText: "4 kB" }],
+        })
+        expect(enriched.inventory?.containers).toHaveLength(1)
+        expect(enriched.attempt).toEqual(first.attempt)
+        expect(calls).toHaveLength(2)
+      } finally {
+        release.resolve()
+        await bounded(Promise.allSettled([request]))
+      }
     })
   }),
 )
@@ -131,7 +169,7 @@ it.live("overlapping authenticated Docker POSTs share one flight while GET reads
           calls++
           started.resolve()
           await release.promise
-          return dockerResult('{"ID":"coalesced-container"}')
+          return dockerResult()
         }),
       ),
     })
@@ -215,6 +253,7 @@ it.live("Docker POST retains the complete sample across failures until a success
   Effect.gen(function* () {
     const results = [
       () => Effect.succeed(dockerResult('{"ID":"retained-container"}')),
+      () => Effect.succeed(dockerResult('{"ID":"retained-container","Size":"0B"}')),
       ...unsuccessful.map((result) => result.run),
       () => Effect.succeed(dockerResult()),
     ]
@@ -223,35 +262,45 @@ it.live("Docker POST retains the complete sample across failures until a success
       dockerProcess: dockerProcess(() => results[calls++]?.() ?? Effect.die("Unexpected Docker read")),
     })
     yield* Effect.promise(async () => {
-      const complete = decodeSnapshot(await server.client.activity.readDocker())
-      expect(complete.snapshotRevision).toBe("1")
+      await server.client.activity.readDocker()
+      const complete = await readSizes(() => server.client.activity.docker())
+      expect(complete.snapshotRevision).toBe("2")
       expect(complete.inventory?.containers.map((row) => row.containerID)).toEqual(["retained-container"])
       for (const [index, result] of unsuccessful.entries()) {
         const snapshot = decodeSnapshot(await server.client.activity.readDocker())
         expect(snapshot).toMatchObject({
           instanceID: complete.instanceID,
-          snapshotRevision: String(index + 2),
+          snapshotRevision: String(index + 3),
           attempt: { state: result.state, gaps: [result.gap] },
         })
         expect(snapshot.inventory).toEqual(complete.inventory)
         const cached = decodeSnapshot(await server.client.activity.docker())
         expect(cached).toEqual({ ...snapshot, readAt: cached.readAt })
-        expect(calls).toBe(index + 2)
+        expect(calls).toBe(index + 3)
       }
 
       const empty = decodeSnapshot(await server.client.activity.readDocker())
       expect(empty).toMatchObject({
         instanceID: complete.instanceID,
-        snapshotRevision: "5",
+        snapshotRevision: "6",
         attempt: { state: "complete", gaps: [] },
       })
-      expect(empty.inventory).toEqual({ sampledAt: empty.attempt?.sampledAt ?? -1, containers: [] })
+      expect(empty.inventory).toEqual({ sampledAt: empty.attempt?.sampledAt ?? -1, containers: [], sizeState: "complete" })
       const cached = decodeSnapshot(await server.client.activity.docker())
       expect(cached).toEqual({ ...empty, readAt: cached.readAt })
-      expect(calls).toBe(5)
+      expect(calls).toBe(6)
     })
   }),
 )
+
+async function readSizes(readCache: () => Promise<unknown>) {
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const snapshot = decodeSnapshot(await bounded(readCache()))
+    if (snapshot.inventory?.sizeState !== "pending") return snapshot
+    await Bun.sleep(10)
+  }
+  throw new Error("Docker sizing did not settle")
+}
 
 it.live("Docker POST maps a missing process service to typed 503 without advancing the cache", () =>
   Effect.gen(function* () {

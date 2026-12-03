@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test"
 import {
   card,
+  configuration,
+  disclosure,
   dialog,
   directory,
   openAgent,
@@ -19,13 +21,15 @@ test.use({ viewport: { width: 1400, height: 900 }, serviceWorkers: "block" })
 test.setTimeout(120_000)
 
 // Eligibility is a read-only POST query; every other non-read request must still be absent.
-const unexpectedWrites = (requests: ReadonlyArray<{ method: string; url: string }>) => requests.filter((request) =>
-  !["GET", "HEAD", "OPTIONS"].includes(request.method) &&
-  !(request.method === "POST" && new URL(request.url).pathname === "/api/model/execution"),
-)
+const unexpectedWrites = (requests: ReadonlyArray<{ method: string; url: string }>) =>
+  requests.filter(
+    (request) =>
+      !["GET", "HEAD", "OPTIONS"].includes(request.method) &&
+      !(request.method === "POST" && new URL(request.url).pathname === "/api/model/execution"),
+  )
 
 for (const scheme of ["dark", "light"] as const) {
-  test(`${scheme}: roster cards show the returned fields`, async ({ page }) => {
+  test(`${scheme}: directory rows show returned roles and real configuration issues`, async ({ page }) => {
     const mock = await setup(page, { scheme, models: true })
     await openAgents(page)
     const roster = page.getByRole("list", { name: "Configured agents" })
@@ -36,40 +40,33 @@ for (const scheme of ["dark", "light"] as const) {
       ),
     ).toHaveLength(1)
     await expect(roster).not.toContainText("secret")
-    await expect(page.locator(".orchestra-agents").getByRole("heading", { level: 1 })).toHaveText(
-      "Who is doing the work.",
-    )
+    await expect(page.locator(".orchestra-agents").getByRole("heading", { level: 1 })).toHaveText("Agents")
     await expect(page.getByRole("button", { name: "Create agent", exact: true })).toBeEnabled()
     const plan = card(page, "plan")
-    // A lead agent is any agent that is not a subagent; the card says "Specialist" for the rest.
-    expect.soft(await plan.locator(".agent-role").textContent()).toBe("Lead agent")
-    expect.soft(await card(page, "research").locator(".agent-role").textContent()).toBe("Specialist")
-    expect.soft(await card(page, "review").locator(".agent-role").textContent()).toBe("Lead agent")
-    expect.soft(await plan.locator(".agent-desc").textContent()).toBe("Plans repository work")
-    await expect(plan.locator(".agent-model")).toHaveText("Reasoner")
-    await expect(plan.locator(".agent-model")).toHaveAttribute("title", "example/reasoner")
-    await expect(plan.getByRole("img", { name: "Available", exact: true })).toHaveClass(/\bgood\b/)
-    await expect(card(page, "build").locator(".agent-model")).toHaveText("Default model")
-    await expect(card(page, "build").getByRole("img", { name: "Available", exact: true })).toHaveClass(/\bgood\b/)
-    await expect(card(page, "review").locator(".agent-model")).toHaveText("solo")
-    const offline = card(page, "review").getByRole("img", { name: "Provider not connected", exact: true })
-    await expect(offline).toHaveClass(/\bbad\b/)
+    await expect(plan.locator(".agent-role")).toHaveText("Direct access")
+    await expect(card(page, "research").locator(".agent-role")).toHaveText("Specialist")
+    await expect(card(page, "review").locator(".agent-role")).toHaveText("Direct or delegated")
+    await expect(plan.locator(".agent-desc")).toHaveText("Plans repository work")
+    await expect(roster).not.toContainText("Available")
+    await expect(card(page, "build").locator(".agent-row-state")).toHaveCount(0)
+    const offline = card(page, "review").locator(".agent-row-state")
+    await expect(offline).toHaveText("Model issues")
     await expect(offline).toHaveAttribute("title", "offline is not connected in this project.")
     await page.screenshot({ path: test.info().outputPath(`${scheme}.png`), fullPage: true })
-    // Only Maestro chats with you; every card opens its agent page.
     for (const name of ["plan", "research", "review", "build"]) {
-      await expect(card(page, name).getByRole("button", { name: "Open Chat", exact: true })).toHaveCount(0)
-      await expect(card(page, name).getByRole("button", { name, exact: true })).toBeEnabled()
+      await expect(card(page, name).getByRole("link")).toHaveAttribute("href", `/orchestra/agents/${name}`)
     }
-    const maestro = card(page, "maestro")
-    await expect(maestro.getByRole("button", { name: "Open Chat", exact: true })).toBeEnabled()
+    await expect(screen(page).getByRole("button", { name: "Open Chat", exact: true })).toBeEnabled()
+    await openAgent(page, "plan")
+    await expect(screen(page).locator(".agent-facts")).toContainText("Reasoner")
+    await expect(screen(page).getByRole("button", { name: "Open Chat", exact: true })).toHaveCount(0)
   })
 }
 
 test("Open Chat opens a blank draft with no agent choice for the same profile and sends nothing", async ({ page }) => {
   const mock = await setup(page)
   await openAgents(page)
-  await card(page, "maestro").getByRole("button", { name: "Open Chat", exact: true }).click()
+  await screen(page).getByRole("button", { name: "Open Chat", exact: true }).click()
   await expect(page).toHaveURL(/\/new-session\?draftId=/, { timeout: 30_000 })
   const draftID = new URL(page.url()).searchParams.get("draftId")
   await expect
@@ -105,8 +102,9 @@ test("Open Chat opens a blank draft with no agent choice for the same profile an
 test("agent and agent file requests target the selected profile", async ({ page }) => {
   const mock = await setup(page)
   await openAgents(page)
-  await expect(card(page, "build").getByRole("img", { name: "Provider not connected", exact: true })).toBeVisible()
+  await expect(card(page, "build").locator(".agent-row-state")).toHaveCount(0)
   await openAgent(page, "plan")
+  await configuration(page)
   await expect(screen(page).getByLabel("Description")).toHaveValue("Plans repository work")
   const targets = mock.requests.filter((request) => new URL(request.url).pathname === "/api/agent")
   expect(targets.length).toBeGreaterThan(0)
@@ -135,7 +133,7 @@ test("ordinary drafts offer no agent choice", async ({ page }) => {
 test("Open Chat opens a draft on Maestro's configured model", async ({ page }) => {
   const mock = await setup(page, { models: true })
   await openAgents(page)
-  await card(page, "maestro").getByRole("button", { name: "Open Chat", exact: true }).click()
+  await screen(page).getByRole("button", { name: "Open Chat", exact: true }).click()
   await expect(page).toHaveURL(/\/new-session\?draftId=/)
   // Maestro's model, not the provider default Builder, shows the draft runs on Maestro.
   await expect(page.locator('[data-action="prompt-model"]')).toContainText("Reasoner")
@@ -256,10 +254,10 @@ test("an agent request retains its response state while a later refresh changes 
 test("agents retain configured model, steps and permission rules", async ({ page }) => {
   await setup(page)
   await openAgents(page)
-  await expect(card(page, "plan").locator(".agent-model")).toHaveAttribute("title", "example/reasoner")
   await openAgent(page, "plan")
+  await configuration(page)
   await expect(screen(page).getByLabel("Provider-turn allowance")).toHaveValue("7")
-  await tab(page, "Tools").click()
+  await disclosure(page, "Tool permissions")
   await expect(screen(page).getByLabel("Edit", { exact: true }).locator("option:checked")).toHaveText("Inherit (deny)")
   await expect(screen(page).getByLabel("Read", { exact: true }).locator("option:checked")).toHaveText("Inherit (allow)")
 })
@@ -309,6 +307,7 @@ test("create agent writes the project agent file and reloads the roster", async 
         steps: 5,
         system: "Read the diff first.",
         permission: { bash: "deny" },
+        revision: "",
       },
     },
   ])
@@ -323,11 +322,12 @@ test("saving an agent without a file writes only what changed and shows resolved
   const mock = await setup(page)
   await openAgents(page)
   await openAgent(page, "plan")
+  await configuration(page)
   const form = screen(page)
   await expect(form.getByLabel("Description")).toHaveValue("Plans repository work")
   // Nothing changed yet, so there is nothing to save.
   await expect(saveBar(page)).toHaveCount(0)
-  await tab(page, "Tools").click()
+  await disclosure(page, "Tool permissions")
   // `plan` resolves `bash git *: ask` from elsewhere; with no file there is no pattern map to keep.
   const bash = form.getByLabel("Bash", { exact: true })
   await expect(bash).toHaveValue("inherit")
@@ -337,7 +337,7 @@ test("saving an agent without a file writes only what changed and shows resolved
   await expect(saveBar(page)).toBeVisible()
   await saveChanges(page)
   await expect(saveBar(page)).toHaveCount(0)
-  await expect(page.getByRole("status").filter({ hasText: "Saved." })).toBeVisible()
+  await expect(page.getByRole("status").filter({ hasText: "Project settings saved." })).toBeVisible()
   // Nothing resolved from built-ins is frozen into the new file.
   expect(mock.writes.map((write) => write.body)).toEqual([{ permission: { bash: "ask" }, revision: "" }])
 })
@@ -358,17 +358,18 @@ test("an agent page seeds from the project file and keeps pattern rules it does 
   })
   await openAgents(page)
   await openAgent(page, "plan")
+  await configuration(page)
   const form = screen(page)
   await expect(form.getByLabel("Description")).toHaveValue("From the file")
-  await tab(page, "System prompt").click()
+  await disclosure(page, "System instructions")
   await expect(form.getByLabel("System instructions")).toHaveValue("File prompt")
-  await tab(page, "Tools").click()
+  await disclosure(page, "Tool permissions")
   await expect(form.getByLabel("Edit", { exact: true })).toHaveValue("deny")
   await expect(form.getByLabel("Edit", { exact: true }).locator("option").first()).toHaveText("Inherit (allow)")
   await expect(form.getByLabel("Bash", { exact: true })).toHaveValue("custom")
 
   await form.getByLabel("Edit", { exact: true }).selectOption("inherit")
-  await tab(page, "Overview").click()
+  await configuration(page)
   await form.getByLabel("Model", { exact: true }).selectOption("")
   await saveChanges(page)
   await expect(saveBar(page)).toHaveCount(0)
@@ -389,18 +390,21 @@ test("the skill tree tab lists a seat's roots and opens a root to the nodes belo
   await setup(page)
   await openAgents(page)
   await openAgent(page, "research")
+  await tab(page, "Capabilities").click()
   await tab(page, "Skill tree").click()
-  const tree = screen(page).locator(".agent-tree")
-  await expect(tree.locator(":scope > li")).toHaveCount(1)
+  const tree = screen(page).locator(".agent-skill-browser")
+  await expect(tree.locator('.agent-skill-entry[data-top-level="true"]')).toHaveCount(1)
   const leaf = tree.getByText("research-survey-licenses", { exact: true })
   await expect(leaf).toBeHidden()
   await tree.getByText("research-survey", { exact: true }).click()
   await expect(leaf).toBeVisible()
   await expect(tree).toContainText("Check license terms")
-  await expect(tree).toContainText("Opens when: the dependency ships under a license")
+  await leaf.click()
+  await expect(tree.locator(".agent-skill-condition")).toHaveText("Opens when: the dependency ships under a license")
 })
 
-test("Discard and Back drop the draft; remove keeps the definition and disables it", async ({ page }) => {
+test("Discard and confirmed Back drop the draft; remove keeps the definition and disables it", async ({ page }) => {
+  await page.setViewportSize({ width: 780, height: 900 })
   const mock = await setup(page, {
     files: {
       plan: {
@@ -415,6 +419,7 @@ test("Discard and Back drop the draft; remove keeps the definition and disables 
   })
   await openAgents(page)
   await openAgent(page, "plan")
+  await configuration(page)
   const description = screen(page).getByLabel("Description")
   await description.fill("Changed")
   await expect(saveBar(page)).toBeVisible()
@@ -424,14 +429,25 @@ test("Discard and Back drop the draft; remove keeps the definition and disables 
 
   await description.fill("Changed again")
   await screen(page).getByRole("button", { name: "Agents", exact: true }).click()
+  await expect(description).toHaveValue("Changed again")
+  await page.getByRole("button", { name: "Discard and continue", exact: true }).click()
   await expect(page).toHaveURL(/\/orchestra\/agents$/)
-  await expect(screen(page)).toHaveCount(0)
+  await expect(screen(page)).toBeHidden()
   await openAgent(page, "plan")
+  await configuration(page)
   await expect(screen(page).getByLabel("Description")).toHaveValue("Plan file")
   expect(mock.writes).toEqual([])
 
+  await screen(page).getByLabel("Description").fill("Keep this draft through confirmation")
+  await disclosure(page, "Remove agent")
   await expect(screen(page)).toContainText("Existing sessions keep their recorded model and conversation.")
   await screen(page).getByRole("button", { name: "Remove agent", exact: true }).click()
+  await expect(saveBar(page).getByRole("button", { name: "Save", exact: true })).toBeDisabled()
+  await screen(page).getByRole("button", { name: "Agents", exact: true }).click()
+  await expect(page).toHaveURL(/\/orchestra\/agents\/plan$/)
+  await page.getByRole("button", { name: "Keep editing", exact: true }).click()
+  await expect(screen(page).getByLabel("Description")).toHaveValue("Keep this draft through confirmation")
+  await expect(screen(page).getByRole("button", { name: "Remove plan", exact: true })).toBeVisible()
   await expect(screen(page)).toContainText(
     "Adds disable: true to .orchestra/agent/plan.md and keeps the rest of the definition. Restore plan from the notice that follows, or later by creating an agent with the same name.",
   )
@@ -483,19 +499,20 @@ test("Maestro cannot be removed or taken out of primary mode; its other fields s
   })
   await openAgents(page)
   await openAgent(page, "maestro")
+  await configuration(page)
   const form = screen(page)
   await expect(form.getByLabel("Description")).toHaveValue("Hand edited")
   const mode = form.getByLabel("Mode", { exact: true })
   await expect(mode).toBeDisabled()
   await expect(mode).toHaveValue("primary")
   await expect(mode).toHaveAccessibleDescription(
-    "Maestro runs every session, so it cannot be removed or taken out of primary mode.",
+    "Maestro is the main conversation agent. Its identity and mode are managed by Orchestra.",
   )
   await expect(form.getByRole("button", { name: "Remove agent", exact: true })).toHaveCount(0)
 
   await form.getByLabel("Description").fill("Conducts the team")
   await form.getByLabel("Model", { exact: true }).selectOption("example/builder")
-  await tab(page, "Tools").click()
+  await disclosure(page, "Tool permissions")
   await form.getByLabel("Bash", { exact: true }).selectOption("ask")
   await saveChanges(page)
   await expect(saveBar(page)).toHaveCount(0)
@@ -509,14 +526,16 @@ test("Maestro cannot be removed or taken out of primary mode; its other fields s
     },
   ])
 
-  // Every other agent keeps both controls.
-  await form.getByRole("button", { name: "Agents", exact: true }).click()
+  // A server-confirmed configurable agent keeps both controls.
   await openAgent(page, "plan")
+  await configuration(page)
   await expect(screen(page).getByLabel("Mode", { exact: true })).toBeEnabled()
+  await disclosure(page, "Remove agent")
   await expect(screen(page).getByRole("button", { name: "Remove agent", exact: true })).toBeVisible()
 })
 
 test("Back while the file loads leaves the page and a late answer does not bring it back", async ({ page }) => {
+  await page.setViewportSize({ width: 780, height: 900 })
   const gate = { release: () => {} }
   const mock = await setup(page, {
     fileGate: new Promise<void>((resolve) => {
@@ -529,26 +548,25 @@ test("Back while the file loads leaves the page and a late answer does not bring
   await expect(saveBar(page)).toHaveCount(0)
   await screen(page).getByRole("button", { name: "Agents", exact: true }).click()
   await expect(page).toHaveURL(/\/orchestra\/agents$/)
-  await expect(screen(page)).toHaveCount(0)
+  await expect(screen(page)).toBeHidden()
   gate.release()
-  await expect.poll(() => mock.answered.length).toBe(1)
+  await expect.poll(() => mock.answered.includes("plan")).toBe(true)
   await expect(page).toHaveURL(/\/orchestra\/agents$/)
-  await expect(screen(page)).toHaveCount(0)
+  await expect(screen(page)).toBeHidden()
   await expect(page.getByRole("list", { name: "Configured agents" })).toBeVisible()
   expect(mock.writes).toEqual([])
 })
 
-// Production builds hide the WIP tooltip (`showWip`), and this suite runs one, so the tooltip never opens.
-test.fixme("Escape closes the dialog while a navigation tooltip still shows behind it", async ({ page }) => {
+test("Escape closes the dialog while a navigation tooltip still shows behind it", async ({ page }) => {
   const mock = await setup(page)
   await openAgents(page)
-  // The WIP row's tooltip is a Kobalte layer that also listens for Escape on the document.
-  await page.locator(".orchestra-agents .mx-heading").hover()
+  // The icon-only navigation toggle ships in production and owns the same Kobalte Escape layer.
+  await page.locator(".orchestra-agents .agents-heading").hover()
   await page
     .locator('[data-component="orchestra-sidebar"]')
-    .getByRole("button", { name: "Agents", exact: true })
+    .getByRole("button", { name: "Collapse sidebar", exact: true })
     .hover()
-  await expect(page.getByRole("tooltip")).toHaveText("Work in progress, revisit before production")
+  await expect(page.getByRole("tooltip")).toHaveText("Collapse sidebar")
   const opener = page.getByRole("button", { name: "Create agent", exact: true })
   await opener.focus()
   await page.keyboard.press("Enter")
@@ -564,6 +582,7 @@ test("load failures offer a retry; save conflicts and unsupported servers stay e
   const mock = await setup(page, { fileFailures: 1, writeStatus: 409 })
   await openAgents(page)
   await openAgent(page, "plan")
+  await configuration(page)
   const form = screen(page)
   await expect(form.getByRole("alert")).toHaveText("The agent configuration could not be loaded.")
   // A failed load leaves the page read-only: nothing can be edited, so nothing can be saved.
@@ -587,6 +606,7 @@ for (const fileApi of [false, "html"] as const) {
     const mock = await setup(page, { fileApi })
     await openAgents(page)
     await openAgent(page, "plan")
+    await configuration(page)
     const form = screen(page)
     await expect(form.getByRole("alert")).toHaveText("This server cannot save agent configuration.")
     await expect(saveBar(page)).toHaveCount(0)

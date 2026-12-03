@@ -14,6 +14,18 @@ on:
         description: Record protected Stop, Move, Restore and attestation in the packaged Linux Activity Monitor
         type: boolean
         default: false
+      windows_activity_monitor:
+        description: Exercise Stop and archive Empty in the packaged Windows Activity Monitor
+        type: boolean
+        default: false
+      windows_monitor_reuse_run_id:
+        description: Reuse the Windows package artifact from this workflow run ID
+        type: string
+        default: ''
+      windows_monitor_product_sha:
+        description: Product source SHA recorded in the reused app build manifest
+        type: string
+        default: ''
       lucy_skills_only:
         description: Run the packaged Lucy skills proof instead of the omni lifecycle smokes
         type: boolean
@@ -32,16 +44,17 @@ jobs:
   # Linux producer builds all three, as runtime-products.yml does, with the omni pairs and tree-sitter
   # bundles built on their own hosts, and hands them to the Windows build as ORCHESTRA_CLI_PREBUILT_DIR.
   guest-omni:
-    if: ${{ !inputs.activity_monitor_only && !inputs.activity_monitor_demo }}
+    if: ${{ !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
     uses: ./.github/workflows/omni-artifacts.yml
 
   guest-tree-sitter:
-    if: ${{ !inputs.activity_monitor_only && !inputs.activity_monitor_demo }}
+    if: ${{ !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
     uses: ./.github/workflows/tree-sitter-artifacts.yml
     with:
       targets: '["linux-arm64","win32-x64"]'
 
   windows-cli:
+    if: ${{ !inputs.windows_monitor_reuse_run_id }}
     needs: [guest-omni, guest-tree-sitter]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -121,11 +134,12 @@ jobs:
 
   smoke:
     name: actual packaged desktop (${{ matrix.os }})
+    if: ${{ !inputs.windows_monitor_reuse_run_id }}
     needs: [windows-cli]
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022, macos-15]
+        os: ${{ fromJSON(inputs.windows_activity_monitor && '["windows-2022"]' || '["ubuntu-24.04","windows-2022","macos-15"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     defaults:
@@ -185,7 +199,7 @@ jobs:
           ORCHESTRA_CI_PACKAGED_SKILLS_SHA256="$digest" bun test/omni-smoke/lucy-skills.ts
 
       - name: Actual packaged Desktop V2/V10, mutants then restored
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only && !inputs.windows_activity_monitor }}
         working-directory: apps/desktop
         run: |
           # App must discover its own Resources/omni. Environment cannot rescue packaging.
@@ -196,7 +210,7 @@ jobs:
       # (pointed at it as main points the server, and its installed copy) searches with it and never downloads one,
       # each with its mutant (test/omni-smoke/ripgrep.ts).
       - name: Packaged ripgrep, used by the packaged CLI and never downloaded, mutants then restored
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only && !inputs.windows_activity_monitor }}
         working-directory: apps/desktop
         run: bun test/omni-smoke/ripgrep.ts
 
@@ -205,11 +219,121 @@ jobs:
         working-directory: apps/desktop
         run: bun test/omni-smoke/distributables.ts
 
+      - name: Prove packaged Windows Activity Monitor Stop and Empty
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
+        working-directory: apps/desktop
+        run: |
+          WINDOWS_MONITOR_BASE="$(git merge-base "${DESKTOP_PR_BASE:-origin/dev}" HEAD)"
+          test -n "$WINDOWS_MONITOR_BASE"
+          git merge-base --is-ancestor "$WINDOWS_MONITOR_BASE" HEAD
+          git diff --exit-code "$WINDOWS_MONITOR_BASE" HEAD -- apps/desktop/src apps/cli packages modules native tooling
+          export WINDOWS_MONITOR_BASE
+          echo "WINDOWS_MONITOR_BASE=$WINDOWS_MONITOR_BASE" >> "$GITHUB_ENV"
+          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
+          bun test/omni-smoke/windows-monitor.ts
+
+      - name: Preserve exact unsigned Windows app for hosted retries
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
+        run: tar -czf windows-unsigned-app.tar.gz -C . apps/desktop/dist/win-unpacked apps/desktop/.omni-desktop-evidence/build.json
+
+      - name: Upload exact unsigned Windows app and build manifest
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-unsigned-app-${{ github.sha }}
+          path: windows-unsigned-app.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Preserve actual proof, red cells and source/artifact pins
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: omni-desktop-${{ matrix.os }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: apps/desktop/.omni-desktop-evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  windows-monitor-reuse:
+    name: reuse packaged Windows Activity Monitor
+    if: ${{ inputs.windows_monitor_reuse_run_id != '' }}
+    runs-on: windows-2022
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    env:
+      DESKTOP_PR_HEAD: ${{ inputs.windows_monitor_product_sha }}
+    steps:
+      - name: Checkout latest test harness source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+
+      - name: Download exact unsigned Windows app and build manifest
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: windows-unsigned-app-${{ inputs.windows_monitor_product_sha }}
+          run-id: ${{ inputs.windows_monitor_reuse_run_id }}
+          github-token: ${{ github.token }}
+          path: .windows-package
+
+      - name: Restore package paths and assert exact product/runtime provenance
+        run: |
+          set -euo pipefail
+          test -s .windows-package/windows-unsigned-app.tar.gz
+          mkdir -p apps/desktop/.omni-desktop-evidence
+          tar -xzf .windows-package/windows-unsigned-app.tar.gz -C .
+          test -s apps/desktop/.omni-desktop-evidence/build.json
+          WINDOWS_MONITOR_BASE="$(git merge-base origin/dev HEAD)"
+          test -n "$WINDOWS_MONITOR_BASE"
+          test "$(git merge-base origin/dev "$DESKTOP_PR_HEAD")" = "$WINDOWS_MONITOR_BASE"
+          git merge-base --is-ancestor "$WINDOWS_MONITOR_BASE" HEAD
+          git merge-base --is-ancestor "$DESKTOP_PR_HEAD" HEAD
+          git diff --exit-code "$DESKTOP_PR_HEAD" HEAD -- apps/desktop/src apps/cli packages modules native tooling
+          PRODUCT_BASE="$(jq -er '.base' apps/desktop/.omni-desktop-evidence/build.json)"
+          git merge-base --is-ancestor "$PRODUCT_BASE" "$DESKTOP_PR_HEAD"
+          test "$(jq -er '.sourceSHA' apps/desktop/.omni-desktop-evidence/build.json)" = "$DESKTOP_PR_HEAD"
+          node - <<'NODE'
+          const fs = require("node:fs")
+          const crypto = require("node:crypto")
+          const manifest = JSON.parse(fs.readFileSync("apps/desktop/.omni-desktop-evidence/build.json", "utf8"))
+          const files = Object.entries(manifest.sourceHashes).filter(([file]) => /^(apps\/desktop\/src\/|apps\/cli\/|packages\/|modules\/|native\/|tooling\/)/.test(file))
+          if (!files.length) throw new Error("package manifest has no runtime source hashes")
+          for (const [file, expected] of files) {
+            const actual = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex")
+            if (actual !== expected) throw new Error(`packaged runtime source differs from test checkout: ${file}`)
+          }
+          console.log(`PACKAGE_RUNTIME_SOURCE_MATCH files=${files.length} sha=${manifest.sourceSHA} base=${manifest.base}`)
+          NODE
+          echo "WINDOWS_MONITOR_BASE=$WINDOWS_MONITOR_BASE" >> "$GITHUB_ENV"
+
+      - name: Typecheck scoped smoke hook and driver
+        working-directory: apps/desktop/test/omni-smoke
+        run: bun typecheck
+
+      - name: Prove Stop and Empty in the exact packaged Windows app
+        working-directory: apps/desktop
+        run: |
+          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
+          bun test/omni-smoke/windows-monitor.ts
+
+      - name: Preserve reused package proof and receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-monitor-reuse-${{ github.sha }}
           path: apps/desktop/.omni-desktop-evidence/
           include-hidden-files: true
           if-no-files-found: error

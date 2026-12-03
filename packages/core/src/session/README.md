@@ -11,6 +11,7 @@ Orientation only; the rules are in AGENTS.md and the `session-core-maintenance` 
 Admission, execution and the runner:
 
 - `input.ts`: `session_input` admission, retry identity, lifecycle conflicts.
+- `list-input.ts`: the shared list-query schema used by the Session facade and archive reader.
 - `execution.ts` (service) and `execution/local.ts` (process-local coordinator); `run-coordinator.ts` is the generic per-key run coordinator it uses.
 - `runner/index.ts` (service contract), `runner/llm.ts` (the Location-scoped runner), `runner/model.ts` (model reference, pricing, cost), `runner/to-llm-message.ts` (projected history to provider messages), `runner/publish-llm-event.ts`, `runner/step-tools.ts`, `runner/max-steps.ts`, `runner/turn-transition.ts`, `runner/title.ts`, `runner/mentions.ts`, `runner/direct-commands.ts`.
 - `runner/execution-host.ts` and `runner/hosted-call.ts`: the `ExecutionHost` seam for an agent whose `engine` names one (today `claude-code`).
@@ -30,6 +31,7 @@ Meetings:
 Other readers and importers:
 
 - `activity.ts` (home dashboard activity), `lean-project.ts` and `lean-profile-preferences.ts` (Lean dashboard inputs), `legacy-import.ts` and `legacy-transcript.ts` (read-only decode of pre-V2 `message` and `part` rows; nothing writes that shape).
+- `diagnostics.ts`: bounded native Session accounting and coverage, exported as `SessionDiagnostics` through `@orchestra/core/session`.
 
 ## Tests
 

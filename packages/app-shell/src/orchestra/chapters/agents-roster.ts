@@ -1,22 +1,21 @@
 import type { Agent, Provider } from "@/v2-wire"
-import type {
-  AgentFileAction,
-  AgentFileInfo,
-  AgentFileInput,
-  AgentFilePermission,
-} from "@/v2-types"
+import type { AgentFileAction, AgentFileInfo, AgentFileInput, AgentFilePermission } from "@/v2-types"
 import { agentKey } from "@/context/agent-identity"
 import { modelUnavailable } from "@/components/subagent-model-rules"
+import { modelSupportsExecution } from "@/hooks/model-execution"
+import { permissionPatternMatches, permissionPatternsOverlap } from "./agents-permission-pattern"
 
-export function agentModels(providers: readonly Provider[]) {
+export function agentModels(providers: readonly Provider[], engine?: Agent["engine"]) {
   return providers.map((provider) => ({
     id: provider.id,
     name: provider.name,
-    models: Object.values(provider.models).map((model) => ({
-      value: `${provider.id}/${model.id}`,
-      label: model.name,
-      unavailable: modelUnavailable(model),
-    })),
+    models: Object.values(provider.models)
+      .filter((model) => modelSupportsExecution(provider.id, provider, model, engine))
+      .map((model) => ({
+        value: `${provider.id}/${model.id}`,
+        label: model.name,
+        unavailable: modelUnavailable(model),
+      })),
   }))
 }
 
@@ -70,7 +69,7 @@ export function agentRoster(agents: readonly Agent[]) {
     .map((agent) => ({
       agent,
       subagent: agent.mode === "subagent",
-      // The user talks only to Maestro; every other agent works through it.
+      // This action opens the main conversation. Direct seats have their own entry point.
       chat: agentKey(agent) === "maestro",
     }))
 }
@@ -102,9 +101,25 @@ export function modelKey(agent: Agent) {
   return agent.model ? `${agent.model.providerID}/${agent.model.modelID}` : ""
 }
 
-/** Every session runs on Maestro, so the editor keeps it primary and never removes it. */
+/** The conductor keeps its stable identity and main-conversation role. */
 export function isMaestro(agent: Agent | undefined) {
   return !!agent && agentKey(agent) === "maestro"
+}
+
+/** Older servers do not expose lifecycle ownership; an absent fact never enables a destructive control. */
+export function configurableAgent(agent: Agent | undefined) {
+  return !agent || (agent.native === false && !isMaestro(agent))
+}
+
+/** Native specialist policy is appended after project configuration; its file cannot edit that policy. */
+export function editablePermissions(agent: Agent | undefined) {
+  return !agent || isMaestro(agent) || agent.native === false
+}
+
+export function agentRole(agent: Agent) {
+  if (isMaestro(agent)) return "coordinator" as const
+  if (agent.mode === "subagent") return "subagent" as const
+  return agent.mode === "all" ? ("all" as const) : ("primary" as const)
 }
 
 /** Existing agents are always addressed by id, including removal and labels containing spaces. */
@@ -124,22 +139,29 @@ export function agentDraft(
   const steps = file?.steps ?? agent?.steps
   return {
     name: isMaestro(agent) ? "maestro" : (agent?.name ?? ""),
-    mode: isMaestro(agent) ? "primary" : (file?.mode ?? agent?.mode ?? "subagent"),
+    mode: isMaestro(agent)
+      ? "primary"
+      : agent && !configurableAgent(agent)
+        ? agent.mode
+        : (file?.mode ?? agent?.mode ?? "subagent"),
     description: file?.description ?? agent?.description ?? "",
     model: file?.model ?? "",
     avatar: file?.avatar ?? agent?.avatar ?? "",
     steps: steps === undefined ? "" : String(steps),
     system: file?.system ?? agent?.prompt ?? "",
     permission: Object.fromEntries(
-      [...PERMISSION_TOOLS, ...servers.map(mcpPermission)].map((tool) => [tool, choiceOf(file?.permission?.[tool])]),
+      [...PERMISSION_TOOLS, ...servers.map(mcpPermission)].map((tool) => [
+        tool,
+        permissionChoice(file?.permission, tool, file?.path),
+      ]),
     ),
   }
 }
 
 /**
  * Builds the file payload. A value the file does not set and the user left at the resolved value stays out,
- * so saving never freezes a built-in default into the file. Rules keep the file's order (later entries win):
- * a changed tool is replaced in place, a new one goes last, and pattern maps or tools the draft does not list stay.
+ * so saving never freezes a built-in default into the file. Untouched rules keep their order; explicit changes
+ * go last so a later wildcard cannot silently undo the selected action. Pattern maps and unlisted tools stay.
  */
 export function agentFileInput(
   draft: AgentDraft,
@@ -156,24 +178,32 @@ export function agentFileInput(
   const permission = Object.fromEntries([
     ...Object.entries(current).flatMap(([tool, value]): [string, AgentFilePermission][] => {
       const choice = draft.permission[tool]
-      if (choice === undefined) return [[tool, value]]
-      if (choice === "inherit") return []
-      return [[tool, choice === "custom" ? value : choice]]
+      if (choice === undefined || choice === "custom") return [[tool, value]]
+      if (choice === "inherit" || choice !== permissionChoice(current, tool, file?.path)) return []
+      return [[tool, choice]]
     }),
     ...Object.entries(draft.permission).flatMap(([tool, choice]): [string, AgentFilePermission][] =>
-      Object.hasOwn(current, tool) || choice === "inherit" || choice === "custom" ? [] : [[tool, choice]],
+      choice === "inherit" || choice === "custom" || choice === permissionChoice(current, tool, file?.path)
+        ? []
+        : [[tool, choice]],
     ),
   ])
   return {
-    ...(isMaestro(agent) ? { mode: "primary" } : keep("mode", draft.mode) ? { mode: draft.mode } : {}),
+    ...(isMaestro(agent)
+      ? { mode: "primary" }
+      : !configurableAgent(agent)
+        ? {}
+        : keep("mode", draft.mode)
+          ? { mode: draft.mode }
+          : {}),
     ...(keep("description", description) ? { description } : {}),
     // The empty choice removes the file override. Any chosen model is explicit, even if it matches inheritance.
     ...(draft.model ? { model: draft.model } : {}),
     ...(keep("avatar", draft.avatar) ? { avatar: draft.avatar } : {}),
     ...(keep("steps", steps) ? { steps: Number(steps) } : {}),
     ...(keep("system", system) ? { system } : {}),
-    permission,
-    ...(file ? { revision: file.revision } : {}),
+    permission: editablePermissions(agent) ? permission : current,
+    revision: file?.revision ?? "",
   }
 }
 
@@ -209,7 +239,12 @@ export function draftError(draft: AgentDraft, names: readonly string[], creating
  * What a tool falls back to without this agent's override. The server returns the merged ruleset with
  * the file's rules last, so drop the last copy of each override rule and read the remaining `*` rule.
  */
-export function inheritedAction(rules: Agent["permission"], tool: string, override: AgentFilePermission | undefined) {
+export function inheritedAction(
+  rules: Agent["permission"],
+  tool: string,
+  override: AgentFilePermission | undefined,
+  filePath?: string,
+) {
   const own = override === undefined ? [] : typeof override === "string" ? [["*", override]] : Object.entries(override)
   const remaining = own.reduce((list, [pattern, action]) => {
     const index = list.findLastIndex(
@@ -217,21 +252,24 @@ export function inheritedAction(rules: Agent["permission"], tool: string, overri
     )
     return index === -1 ? list : list.toSpliced(index, 1)
   }, rules)
-  return remaining.findLast((rule) => rule.pattern === "*" && wildcard(rule.permission, tool))?.action
+  return remaining.findLast(
+    (rule) => rule.pattern === "*" && permissionPatternMatches(rule.permission, tool, filePath),
+  )?.action
 }
 
-function choiceOf(value: AgentFilePermission | undefined): PermissionChoice {
+/** A scalar overridden by a later rule must not appear as an effective action in the editor. */
+export function permissionChoice(
+  permission: AgentFileInfo["permission"],
+  tool: string,
+  filePath?: string,
+): PermissionChoice {
+  const value = permission?.[tool]
   if (value === undefined) return "inherit"
-  if (typeof value === "string") return value
-  return "custom"
-}
-
-function wildcard(pattern: string, value: string) {
-  if (pattern === value || pattern === "*") return true
-  if (!pattern.includes("*")) return false
-  const source = pattern
-    .split("*")
-    .map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))
-    .join(".*")
-  return new RegExp(`^${source}$`).test(value)
+  if (typeof value !== "string") return "custom"
+  const entries = Object.entries(permission ?? {})
+  const later = entries.slice(entries.findIndex(([key]) => key === tool) + 1)
+  // MCP rows name a family: intersect the two pattern languages, not their literal spellings.
+  return later.some(([key, action]) => action !== value && permissionPatternsOverlap(key, tool, filePath))
+    ? "custom"
+    : value
 }

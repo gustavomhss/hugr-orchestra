@@ -1,6 +1,6 @@
 # The agents
 
-Agents are called seats. Each seat has a role, a prompt, a tool set and its own skill tree. You talk to Maestro, the lead; it dispatches the other seats. Read this to know which seat does what and how each one is held to its evidence.
+Agents are called seats. Each seat has a role, a prompt, a tool set and its own skill tree. The main conversation is with Maestro, the coordinator; it dispatches specialists. The meeting copilot has its own direct entry point. Read this to know which seat does what and how each one is held to its evidence.
 
 | Role | What it does | State |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Agents are called seats. Each seat has a role, a prompt, a tool set and its own 
 
 How the code review seat (`lucy`) reviews, and how to read its card: [Code review](review.md).
 
-Maestro's name is fixed, because the app and other sessions address it by name. Every other seat has a stable id and a display name you can change, along with its prompt, tools, skills and picture, on the Agents screen ([guide](agent-screen.md)).
+The app and other sessions address each agent by a stable ID. Display labels do not change that identity. The Agents screen ([guide](agent-screen.md)) shows the current role and capabilities and edits supported project defaults, including instructions, model and picture. Orchestra manages native seats' access mode, lifecycle and role permissions; their packaged skill trees are read-only.
 
 Each seat works by a method written in its prompt and in a skill tree it loads on demand. Most of the method is guidance the model follows. A smaller set of rules is **enforced by the host**, so it holds even when a model ignores its prompt. Each seat below lists both.
 
@@ -116,3 +116,11 @@ You talk to it during a live call. It answers fast and labels where each answer 
 - **Work goes through Maestro.** When you ask or agree, it sends Maestro a note, which Maestro reads as a teammate's note, never your approval; Maestro's prompt says to run nothing until you confirm. At the end, one call writes a summary card (decisions, commitments, open questions). You pick what to send on; the handoff adds items to Maestro's session without waking it.
 
 *Example:* a customer says "you promised the double-charge fix for this week". The seat answers "**Yes: you committed to Friday in the last call with them.**", labelled as recalled with that meeting's date. After the call you send the commitment to Maestro from the meeting card; Maestro receives it without being woken.
+
+## Project configuration and recovery
+
+The [Agents screen](agent-screen.md) manages project defaults for configurable agents. Creating an agent cannot
+replace an existing definition silently. A removed agent can be restored from its notice or by entering its name in
+**Create agent** and confirming **Restore**; restoration preserves its saved settings. Permission choices marked
+**overridden** have a later matching rule. Selecting a new action writes that override last, while untouched rules
+retain their order.

@@ -12,6 +12,7 @@ export const PALETTE_SOURCES = [
   "orchestra/background.css",
   "orchestra/theme.css",
   "orchestra/shell.css",
+  "orchestra/maestro-entry.css",
   "orchestra/tabs.css",
   "orchestra/session.css",
   "orchestra/composer.css",
@@ -21,6 +22,10 @@ export const PALETTE_SOURCES = [
   "orchestra/chapters/inbox/inbox.css",
   "orchestra/chapters/kpis.css",
   "orchestra/chapters/agents.css",
+  "orchestra/chapters/agents-detail.css",
+  "orchestra/chapters/agents-tools.css",
+  "orchestra/chapters/agents-skill-tree.css",
+  "orchestra/chapters/agents-dialog.css",
   "orchestra/chapters/cicd.css",
   "orchestra/chapters/dock.css",
   "orchestra/chapters/env.css",
@@ -31,11 +36,16 @@ export const PALETTE_SOURCES = [
   "orchestra/chapters/shortcuts.css",
   "orchestra/chapters/skills.css",
   "orchestra/chapters/workspaces.css",
+  "orchestra/relay/relay.css",
+  "orchestra/relay/relay-canvas-refinement.css",
+  "orchestra/relay/relay-hooks-refinement.css",
+  "orchestra/relay/relay-list-refinement.css",
   "components/settings-v2/view/settings-view.css",
   "pages/session/apps-panel.css",
   "pages/session/orchestra-cockpit.css",
   "pages/session/orchestra-dock.css",
   "pages/session/orchestra-governance.css",
+  "pages/session/maestro-record-reader.css",
   "pages/session/linux-menu.css",
 ]
 
@@ -49,6 +59,7 @@ const SESSION_SOURCES = new Set([
   "pages/session/orchestra-cockpit.css",
   "pages/session/orchestra-dock.css",
   "pages/session/orchestra-governance.css",
+  "pages/session/maestro-record-reader.css",
 ])
 
 // Role tokens every palette holds at AA even where no Orchestra stylesheet sets them as `color`.

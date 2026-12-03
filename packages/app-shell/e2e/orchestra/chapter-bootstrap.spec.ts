@@ -28,7 +28,10 @@ test("restored local profile loads agents and opens a draft through the mocked A
         "orchestra.global.dat:server",
         JSON.stringify({ projects: { local: [{ worktree: directory }] } }),
       )
-      localStorage.setItem("orchestra.global.dat:layout", JSON.stringify({ home: { selection: { server, directory } } }))
+      localStorage.setItem(
+        "orchestra.global.dat:layout",
+        JSON.stringify({ home: { selection: { server, directory } } }),
+      )
     },
     { server, directory },
   )
@@ -54,10 +57,7 @@ test("restored local profile loads agents and opens a draft through the mocked A
   await expect(roster.getByRole("listitem", { name: "Maestro", exact: true })).toBeVisible()
   expect(agents).toContain(server)
   expect(agents.filter((origin) => origin !== server)).toEqual([])
-  await roster
-    .getByRole("listitem", { name: "Maestro", exact: true })
-    .getByRole("button", { name: "Open Chat", exact: true })
-    .click()
+  await page.locator(".agent-screen").getByRole("button", { name: "Open Chat", exact: true }).click()
   await expect(page).toHaveURL(/\/new-session\?draftId=/)
   await expect(page.locator('[data-component="prompt-input"][contenteditable="true"]')).toBeEditable()
   await expect(page.locator('[data-component="prompt-input"][contenteditable="true"]')).toHaveText("")

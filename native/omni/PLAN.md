@@ -269,6 +269,19 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 
 > Cada card tem **Completude** (itens que precisam ficar verdes), **Sucesso** (o que o usuário observa), **Invariantes**, **Qualidade** e **DoD**. Só aparece o que é específico do WP; as seções 4.3–4.5 valem sempre. O `scripts/plan-sections-check.py` falha se algum card não tiver um desses campos (PLAN-01).
 
+### Serviço standalone (2026-12-02)
+
+#### SERVICE · Instalação única e descoberta automática
+- **Quem:** lead e três frentes independentes (runtime, instalação, empacotamento/QA). **Depende:** ADR-0006.
+- **Escreve:** `crates/omni-service/**`, `bindings/node/cli/**`, empacotamento e build dos binários, workflow Linux dedicado e documentação do serviço.
+- **Completude:** daemon por usuário, inventário automático, IPC privado limitado, identidade nativa, sinal individual Linux, CLI e instalação reversível; prova de consumidor instalado no GitHub Actions.
+- **Sucesso:** depois de `omni install`, processos iniciados por qualquer launcher do usuário aparecem sem prefixo ou adapter. A CLI mostra `observed` e as capacidades reais; não afirma contenção universal.
+- **Invariantes:** SDK e protocolo do supervisor preservados; nenhum processo externo se torna `managed` por heurística; sem coleta de argumentos/ambiente/stdio; parar/desinstalar o observador preserva workloads.
+- **Qualidade:** no máximo 400 linhas por arquivo de código; respostas e clientes limitados; identidades obsoletas recusadas; install idempotente sem sobrescrever arquivos estranhos; processos e service manager reais nos testes Linux.
+- **DoD:** gate Linux do SDK e prova de pacote/serviço verdes no GitHub Actions, revisão independente sem P0/P1, evidência por plataforma documentada. macOS/Windows não executados não recebem status de qualificação.
+- **Evidência:** implementação e aceite Linux concluídos no candidato `654b7da`; gate nativo, 14 testes Rust do serviço, 31 testes CLI e prova real de instalação verdes. [Recibos e limites](docs/evidence/service-2026-12-02/README.md). K4 de produto, matriz completa e publicação continuam no plano de release.
+- **Não fazer:** publicar registries ou ativar serviço na máquina do stakeholder; interceptar todo exec; migrar cgroups arbitrários; adotar Jobs; instalar hooks de shell ou adapters de agentes; declarar o release standalone pronto sem qualificação nativa.
+
 ### Fase 0: validação
 
 #### H0 · Owner: decisões, conversas, aprovações
@@ -875,3 +888,5 @@ Merge no bundle só com os 5 campos em `pass`, zero P0/P1 e a verificação do l
 - 2026-11-11 · Lead-approved amendment: expose Rust `Child::tree_id()` and readonly JS `Child.treeId`, forwarding the existing supervisor generation/tree identity as an exact opaque decimal string. Host-local across supervisor generations, stable after exit/stop, no I/O or control guarantee; no wire-protocol change. Frozen integration contract: Orchestra `docs/specs/activity/NATIVE-IDENTITY.md`. Child remains one glossary concept; parity records the added member.
 
 - 2026-11-27 · A observação de membros do Activity Monitor usa um worker somente leitura por supervisor. A thread de controle continua dona de spawn, stop e estado das árvores. O host negocia `Observe` pelo bit 2 de `Ready.info`.
+
+- 2026-12-02 · Stakeholder aprovou planejar e executar o modelo standalone de instalação única, independente de agente. Lead (D12): ADR-0006 separa o daemon de descoberta do supervisor por host; aprova `serde`/`serde_json` já travados para o protocolo do novo executável e `libc` em sua fronteira `sys`. Sem mudança no contrato congelado do SDK. Gates desta mudança somente no GitHub Actions Linux; plataformas sem execução permanecem não qualificadas. Contenção automática de processos externos exige um backend futuro com fronteira real e não é inferida do inventário.

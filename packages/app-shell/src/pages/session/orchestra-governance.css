@@ -1,274 +1,471 @@
-/* Generic dialog bounds from A04: 560px wide, 80dvh tall, radius 12, padding 24. */
-[data-component="dialog-v2"] [data-slot="dialog-container"].orchestra-governance-dialog {
-  inline-size: min(560px, calc(100vw - 32px));
-  max-block-size: 80dvh;
+@import "./maestro-record-reader.css";
+
+/* Reuse the session's reading material without adding another glass filter. */
+body[data-new-layout] [data-session-layout="maestro-workspace"] {
+  background: var(--orchestra-session-background, var(--v2-background-bg-base));
+}
+
+/* Maestro shares the Agents workspace: one conversation, one calm list and one reader. */
+.orchestra-governance-workspace {
+  container: maestro-workspace / inline-size;
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-md);
+  line-height: 24px;
+}
+.maestro-workspace-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  inline-size: min(1320px, calc(100% - 64px));
+  max-inline-size: min(1320px, calc(100% - 64px));
+  min-inline-size: 0;
+  min-block-size: 0;
+  margin-inline: auto;
+  padding-block: 30px 24px;
+}
+.maestro-workspace-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.orchestra-governance-identity {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: 14px;
+}
+.orchestra-governance-portrait {
+  inline-size: 48px;
+  block-size: 48px;
+  flex: none;
+  object-fit: contain;
+}
+.maestro-workspace-title {
+  min-inline-size: 0;
+}
+.maestro-workspace-context {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--mx-dim);
+  font-size: var(--orchestra-font-size-xs);
+}
+.maestro-workspace-context > span {
+  color: var(--mx-strong);
+  font-weight: 500;
+}
+.maestro-workspace-title h1 {
+  margin: 4px 0 0;
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-2xl) / 1.3 var(--mx-emphasis);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.maestro-session-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  padding-inline-start: 12px;
+  border: 0;
+  border-inline-start: 1px solid var(--mx-line);
+  background: transparent;
+  color: var(--mx-dim);
+  font: inherit;
+  cursor: pointer;
+}
+.maestro-session-trigger:hover {
+  color: var(--mx-strong);
+}
+.maestro-workspace-chat,
+.maestro-record-action {
+  flex: none;
+  min-inline-size: 0;
+  white-space: normal;
+}
+.orchestra-governance-workspace .mx-btn:not(.primary) {
+  background: transparent;
+}
+.orchestra-governance-workspace .mx-btn:not(.primary):hover {
+  background: var(--orchestra-surface-hover);
+}
+.orchestra-governance-workspace :is(.mx-btn, .mx-link, .maestro-session-trigger) [data-component="icon"] {
+  color: inherit;
+}
+.maestro-workspace-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
+  background: var(--mx-modal);
+  box-shadow: var(--mx-highlight), var(--mx-card-shadow);
 }
-
-/* Matches the shared dialog-v2 selector depth so the header stays fixed while the body scrolls. */
-[data-component="dialog-v2"]
-  [data-slot="dialog-container"].orchestra-governance-dialog
-  [data-slot="dialog-content"]
-  [data-slot="dialog-header"] {
-  padding: 24px 24px 16px;
+.orchestra-governance-tabs {
+  display: flex;
+  flex: none;
+  gap: 20px;
+  padding-inline: 20px;
+  border-block-end: 1px solid var(--mx-line);
 }
-
-[data-component="dialog-v2"]
-  .orchestra-governance-dialog
-  [data-slot="dialog-content"]
-  [data-slot="dialog-header"]
-  [data-slot="dialog-close-button"] {
-  inline-size: 28px;
-  block-size: 28px;
+.orchestra-governance-tabs > button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 10px 0;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: transparent;
+  color: var(--mx-dim);
+  font: 500 var(--orchestra-font-size-sm) / 1.5 var(--mx-sans);
+  white-space: nowrap;
+  cursor: pointer;
 }
-
-[data-component="dialog-v2"]
-  [data-slot="dialog-container"].orchestra-governance-dialog
-  [data-slot="dialog-content"]
-  .orchestra-governance-body {
+.orchestra-governance-tabs > button:hover,
+.orchestra-governance-tabs > button[aria-selected="true"] {
+  color: var(--mx-strong);
+}
+.orchestra-governance-tabs > button[aria-selected="true"] {
+  border-block-end-color: var(--mx-blue);
+}
+.maestro-tab-compact {
+  display: none;
+}
+.orchestra-governance-body,
+.maestro-view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+}
+.maestro-view[hidden] {
+  display: none;
+}
+.maestro-record-browser {
+  --maestro-compact: 0;
+  display: grid;
+  grid-template-columns: 308px minmax(0, 1fr);
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+}
+.maestro-record-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  min-inline-size: 0;
+  min-block-size: 0;
+  border-inline-end: 1px solid var(--mx-line);
+}
+.maestro-record-list h3 {
+  margin: 0;
+  padding: 20px 20px 14px;
+  color: var(--mx-dim);
+  font: 500 var(--orchestra-font-size-xs) / 18px var(--mx-sans);
+}
+.maestro-record-list ul {
+  min-block-size: 0;
+  margin: 0;
+  padding: 0 10px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  scrollbar-width: thin;
+}
+.maestro-record-list li + li {
+  margin-block-start: 4px;
+}
+.maestro-record-list button {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  inline-size: 100%;
+  min-block-size: 80px;
+  padding: 14px 10px;
+  border: 1px solid transparent;
+  border-inline-start-width: 2px;
+  border-radius: var(--orchestra-radius-md);
+  background: transparent;
+  color: var(--mx-strong);
+  text-align: start;
+  cursor: pointer;
+}
+.maestro-record-list button:hover {
+  background: var(--mx-soft);
+}
+.maestro-record-list button[aria-pressed="true"] {
+  border-color: var(--mx-line);
+  border-inline-start-color: var(--mx-blue);
+  background: color-mix(in srgb, var(--mx-blue) 9%, var(--mx-modal));
+}
+.maestro-record-list-leading {
+  display: flex;
+  flex: none;
+  padding-block-start: 2px;
+}
+.maestro-record-list-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-inline-size: 0;
+}
+.maestro-record-list-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: var(--mx-strong);
+  font: 600 var(--orchestra-font-size-md) / 1.5 var(--mx-sans);
+  overflow-wrap: anywhere;
+}
+.maestro-record-list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-xs) / 18px var(--mx-sans);
+}
+.maestro-record-list-meta .orchestra-governance-time {
+  font-size: var(--orchestra-font-size-2xs);
+}
+.maestro-row-state[data-state="running"] {
+  color: var(--mx-blue);
+}
+.maestro-row-state[data-state="needs-input"],
+.maestro-row-state[data-state="hold"] {
+  color: var(--orchestra-warm);
+}
+.maestro-row-state[data-state="failed"],
+.maestro-row-state[data-state="error"] {
+  color: var(--mx-bad);
+}
+.maestro-record-chevron {
+  display: none;
+  flex: none;
+  color: var(--mx-dim);
+}
+.maestro-record-chevron [data-component="icon"] {
+  color: inherit;
+}
+.orchestra-governance-scroll {
+  min-inline-size: 0;
   min-block-size: 0;
   overflow-y: auto;
-  padding: 0 24px 24px;
-  color: var(--v2-text-text-base);
-  font-size: var(--orchestra-font-size-sm);
-  line-height: 18px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 20px;
 }
-
-.orchestra-governance-body p {
+.orchestra-governance-scroll,
+.maestro-record-list ul {
+  mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
+}
+.maestro-record-back {
+  display: none;
+}
+.orchestra-governance-notice {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-block-end: 1px solid var(--mx-line);
+  color: var(--mx-dim);
+  background: var(--mx-soft);
+  font-size: var(--orchestra-font-size-sm);
+}
+.orchestra-governance-notice > div {
+  flex: 1;
+  min-inline-size: 0;
+}
+.orchestra-governance-notice p {
   margin: 0;
 }
-
-.orchestra-governance-body bdi {
-  overflow-wrap: anywhere;
+.orchestra-governance-notice strong {
+  color: var(--mx-strong);
+  font-size: var(--orchestra-font-size-md);
+  font-weight: 500;
 }
-
-.orchestra-governance-body code {
-  font-family: var(--font-family-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+.orchestra-governance-notice[data-tone="warning"] > [data-component="icon"] {
+  color: var(--orchestra-warm);
+}
+.maestro-history-note {
+  flex: none;
+  margin: 0;
+  padding: 10px 20px;
+  border-block-end: 1px solid var(--mx-line);
+  color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
 }
-
-.orchestra-governance-facts {
-  display: grid;
-  gap: 8px;
-  margin: 0;
+.orchestra-governance-empty {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
-
-.orchestra-governance-facts > div {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
+.orchestra-governance-empty p {
+  max-inline-size: 48ch;
+  margin-inline: auto;
+}
+.maestro-session-popover[data-component="popover-content"] {
+  inline-size: 420px;
+  max-inline-size: calc(100dvw - 32px);
+  max-block-size: min(520px, calc(100dvh - 80px));
+  overflow-y: auto;
+  border-radius: var(--orchestra-radius-md);
+  color: var(--mx-strong);
+  font-family: var(--mx-sans);
+}
+.maestro-session-popover .orchestra-governance-facts > div {
+  grid-template-columns: 90px minmax(0, 1fr);
   gap: 12px;
 }
-
-.orchestra-governance-facts dt {
-  color: var(--v2-text-text-muted);
+.maestro-session-popover .orchestra-governance-note + .orchestra-governance-note {
+  margin-block-start: 12px;
 }
-
-.orchestra-governance-facts dd {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  min-inline-size: 0;
-  margin: 0;
-}
-
-.orchestra-governance-facts code,
-.orchestra-governance-id {
-  overflow: hidden;
-  max-inline-size: 100%;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--v2-text-text-muted);
-}
-
-.orchestra-governance-notice {
-  display: grid;
-  grid-template-columns: 16px minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 8px 12px;
-  padding: 12px;
-  border: 1px solid var(--v2-border-border-muted);
-  border-inline-start: 2px solid var(--v2-text-text-muted);
-  border-radius: var(--orchestra-radius-md);
-  color: var(--v2-text-text-muted);
-}
-
-.orchestra-governance-notice[data-tone="warning"],
-.orchestra-governance-notice[data-tone="partial"] {
-  border-inline-start-color: var(--v2-state-fg-warning);
-}
-
-.orchestra-governance-notice > [data-component="icon"] {
-  margin-block-start: 1px;
-}
-
-.orchestra-governance-notice[data-tone="warning"] > [data-component="icon"],
-.orchestra-governance-notice[data-tone="partial"] > [data-component="icon"] {
-  color: var(--v2-state-fg-warning);
-}
-
-.orchestra-governance-notice strong {
-  display: block;
-  color: var(--v2-text-text-base);
-  font-size: var(--orchestra-font-size-lg);
-  font-weight: 530;
-  line-height: 20px;
-}
-
-.orchestra-governance-section {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.orchestra-governance-section h3 {
-  margin: 0;
-  color: var(--v2-text-text-base);
-  font-size: var(--orchestra-font-size-lg);
-  font-weight: 530;
-  line-height: 20px;
-}
-
-.orchestra-governance-summary {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px;
-  border: 1px solid var(--v2-border-border-muted);
-  border-radius: var(--orchestra-radius-md);
-  color: var(--v2-text-text-muted);
-}
-
-.orchestra-governance-summary strong {
-  color: var(--v2-text-text-base);
-  font-size: var(--orchestra-font-size-lg);
-  font-weight: 530;
-  line-height: 20px;
-}
-
-.orchestra-governance-summary[data-state="hold"] {
-  border-inline-start: 2px solid var(--v2-state-fg-warning);
-}
-
-.orchestra-governance-note,
-.orchestra-governance-empty {
-  color: var(--v2-text-text-muted);
-}
-
-.orchestra-governance-records {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.orchestra-governance-record {
-  display: grid;
-  grid-template-columns: 16px minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 4px 12px;
-  padding-block: 8px;
-  border-block-start: 1px solid var(--v2-border-border-muted);
-}
-
-.orchestra-governance-record:first-child {
-  border-block-start: 0;
-}
-
-.orchestra-governance-record > [data-component="icon"] {
-  margin-block-start: 1px;
-  color: var(--v2-text-text-muted);
-}
-
-.orchestra-governance-record[data-state="hold"] > [data-component="icon"] {
-  color: var(--v2-state-fg-warning);
-}
-
-.orchestra-governance-record-main {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-inline-size: 0;
-}
-
-.orchestra-governance-record-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 8px;
-}
-
-.orchestra-governance-kind {
-  color: var(--v2-text-text-base);
-  font-weight: 530;
-}
-
-.orchestra-governance-state,
-.orchestra-governance-time {
-  color: var(--v2-text-text-muted);
-}
-
-.orchestra-governance-reason {
-  overflow-wrap: anywhere;
-  color: var(--v2-text-text-base);
-}
-
-.orchestra-governance-side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-}
-
-.orchestra-governance-time {
-  white-space: nowrap;
-}
-
-.orchestra-governance-side > [data-component="button-v2"] {
-  min-block-size: 28px;
-}
-
-.orchestra-governance-body [data-component="button-v2"]:focus-visible {
-  outline: 2px solid var(--v2-border-border-focus);
+.orchestra-governance-workspace :where(button, summary, a, [role="tabpanel"]):focus-visible {
+  outline: 2px solid var(--mx-blue);
   outline-offset: 2px;
 }
-
-.orchestra-governance-output summary {
-  cursor: pointer;
-  min-block-size: 28px;
-  padding-block: 4px;
+.orchestra-governance-tabs > button:focus-visible,
+.maestro-record-list button:focus-visible {
+  outline-offset: -3px;
 }
-
-.orchestra-governance-output summary:focus-visible {
-  outline: 2px solid var(--v2-border-border-focus);
-  outline-offset: 2px;
+.orchestra-governance-scroll:focus {
+  outline: none;
 }
-
-.orchestra-governance-output pre {
-  margin: 4px 0;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-size: var(--orchestra-font-size-xs);
-}
-
-@media (max-width: 600px) {
-  .orchestra-governance-record {
-    grid-template-columns: 16px minmax(0, 1fr);
+@container maestro-workspace (max-width: 760px) {
+  .maestro-workspace-inner {
+    inline-size: calc(100% - 32px);
+    max-inline-size: calc(100% - 32px);
+    gap: 16px;
+    padding-block: 20px 16px;
   }
-
-  .orchestra-governance-side {
-    grid-column: 2;
-    flex-direction: row;
-    flex-wrap: wrap;
+  .maestro-workspace-heading {
+    gap: 16px;
+  }
+  .orchestra-governance-portrait {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+  .orchestra-governance-identity {
+    gap: 10px;
+  }
+  .maestro-workspace-title h1 {
+    font-size: var(--orchestra-font-size-xl);
+  }
+  .maestro-record-browser {
+    --maestro-compact: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .maestro-record-list {
+    flex: 1;
+    border-inline-end: 0;
+  }
+  .maestro-record-list button {
     align-items: center;
-    justify-content: space-between;
+    min-block-size: 80px;
   }
-
+  .maestro-record-chevron {
+    display: block;
+  }
+  .maestro-record-browser[data-detail="true"] > .maestro-record-list,
+  .maestro-record-browser[data-detail="false"] > .orchestra-governance-scroll {
+    display: none;
+  }
+  .orchestra-governance-scroll {
+    flex: 1;
+  }
+  .maestro-record-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 30px;
+    padding: 0;
+    margin-block-end: 14px;
+  }
+  .orchestra-governance-record-main {
+    gap: 20px;
+  }
+  .maestro-record-source {
+    margin-inline-start: 0;
+  }
+  .orchestra-governance-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding-inline: 20px;
+  }
+  .orchestra-governance-tabs > button {
+    justify-content: center;
+    min-inline-size: 0;
+  }
+  .maestro-tab-full {
+    display: none;
+  }
+  .maestro-tab-compact {
+    display: inline;
+  }
   .orchestra-governance-facts > div {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
+    gap: 4px;
+  }
+  .orchestra-governance-notice {
+    flex-wrap: wrap;
+    padding: 10px 20px;
+  }
+  .orchestra-governance-notice > div {
+    flex-basis: 65%;
+  }
+  .maestro-history-note {
+    padding-inline: 20px;
+  }
+  .orchestra-governance-empty {
+    padding: 24px 20px;
+  }
+}
+@container maestro-workspace (max-width: 480px) {
+  .maestro-workspace-chat {
+    inline-size: 30px;
+    padding: 0;
+  }
+  .maestro-workspace-chat > span {
+    display: none;
+  }
+  .maestro-workspace-context {
+    gap: 8px;
+  }
+  .maestro-session-trigger {
+    padding-inline-start: 8px;
+  }
+  .orchestra-governance-tabs > button {
+    font-size: var(--orchestra-font-size-xs);
+  }
+}
+@media (max-height: 560px) {
+  .maestro-workspace-inner {
+    gap: 12px;
+    padding-block: 14px 12px;
   }
 }

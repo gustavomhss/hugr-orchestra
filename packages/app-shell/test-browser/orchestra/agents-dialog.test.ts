@@ -65,6 +65,7 @@ const agent: Agent = {
   id: "backend",
   name: "Services / 后端",
   mode: "subagent",
+  native: false,
   permission: [],
   options: {},
   description: "Backend role",
@@ -88,6 +89,7 @@ async function mount(
   const writes: { id: string; input: AgentFileInput }[] = []
   const closed: boolean[] = []
   const removed: string[] = []
+  const navigation = { guard: undefined as ((proceed: () => void) => boolean) | undefined }
   const dispose = render(
     () =>
       createComponent(PlatformProvider, {
@@ -122,6 +124,7 @@ async function mount(
                 },
                 onRemoved: (removedAgent) => removed.push(removedAgent.id ?? removedAgent.name),
                 onClose: () => closed.push(true),
+                onLeaveGuard: (guard) => { navigation.guard = guard },
               })
             },
           })
@@ -134,7 +137,7 @@ async function mount(
     root.remove()
   })
   await new Promise((resolve) => setTimeout(resolve, 0))
-  return { root, reads, writes, closed, removed }
+  return { root, reads, writes, closed, removed, navigation }
 }
 
 function submit(root: HTMLElement) {
@@ -185,6 +188,96 @@ test("create rejects an occupied stable id even when its display name differs", 
   expect(form.root.querySelector('[role="alert"]')?.textContent).toBe("An agent with this name already exists.")
 })
 
+test("creation reads the destination and refuses an existing file absent from the catalog", async () => {
+  const form = await mount({ agents: [] })
+  const name = form.root.querySelector<HTMLInputElement>('input[name="name"]')!
+  name.value = "reviewer"
+  name.dispatchEvent(new Event("input", { bubbles: true }))
+  await submit(form.root)
+  expect(form.reads).toEqual(["reviewer"])
+  expect(form.writes).toEqual([])
+  expect(form.root.querySelector('[role="alert"]')?.textContent).toBe("An agent with this name already exists.")
+})
+
+test("creation sends an empty revision so a later file cannot be silently replaced", async () => {
+  const form = await mount({ agents: [], file: { ...file, exists: false, revision: "" } })
+  const name = form.root.querySelector<HTMLInputElement>('input[name="name"]')!
+  name.value = "reviewer"
+  name.dispatchEvent(new Event("input", { bubbles: true }))
+  await submit(form.root)
+  expect(form.writes).toEqual([{ id: "reviewer", input: { mode: "subagent", permission: {}, revision: "" } }])
+})
+
+test("a removed definition requires explicit restoration and keeps every retained field", async () => {
+  const retained: AgentFileInfo = {
+    ...file,
+    disable: true,
+    description: "Retained remit",
+    mode: "primary",
+    model: "example/reasoner",
+    steps: 7,
+    system: "Keep these instructions.",
+    permission: { "*": "ask", edit: "deny" },
+  }
+  const form = await mount({ agents: [], file: retained })
+  const name = form.root.querySelector<HTMLInputElement>('input[name="name"]')!
+  name.value = "reviewer"
+  name.dispatchEvent(new Event("input", { bubbles: true }))
+  const description = form.root.querySelector<HTMLInputElement>('input[name="description"]')!
+  description.value = "Replacement remit"
+  description.dispatchEvent(new Event("input", { bubbles: true }))
+  await submit(form.root)
+  expect(form.writes).toEqual([])
+  expect(form.root.querySelector("h2")?.textContent).toBe("Restore reviewer?")
+  await submit(form.root)
+  expect(form.writes).toEqual([{
+    id: "reviewer",
+    input: {
+      description: retained.description,
+      mode: "primary",
+      model: retained.model,
+      steps: 7,
+      system: retained.system,
+      permission: retained.permission,
+      revision: "r1",
+      disable: undefined,
+      avatar: undefined,
+    },
+  }])
+})
+
+test("Escape and route changes keep a dirty modal until an explicit choice", async () => {
+  const form = await mount({ agent })
+  const description = form.root.querySelector<HTMLInputElement>('input[name="description"]')!
+  description.value = "Unsaved remit"
+  description.dispatchEvent(new Event("input", { bubbles: true }))
+  form.root.querySelector("dialog")!.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }))
+  expect(form.closed).toEqual([])
+  const keep = [...form.root.querySelectorAll("button")].find((button) => button.textContent === "Keep editing")!
+  expect(keep).toBeDefined()
+  keep.click()
+  expect(description.value).toBe("Unsaved remit")
+  const resumed: boolean[] = []
+  expect(form.navigation.guard?.(() => resumed.push(true))).toBe(false)
+  expect(resumed).toEqual([])
+  const discard = [...form.root.querySelectorAll("button")].find((button) => button.textContent === "Discard")!
+  discard.click()
+  expect(form.closed).toEqual([true])
+  expect(resumed).toEqual([true])
+  expect(form.writes).toEqual([])
+})
+
+test("an overridden permission is visible and selecting Deny writes it after the wildcard", async () => {
+  const form = await mount({ agent, file: { ...file, permission: { bash: "deny", "*": "allow" } } })
+  const select = form.root.querySelector<HTMLSelectElement>('select[name="perm-bash"]')!
+  expect(select.value).toBe("custom")
+  expect(select.selectedOptions[0]?.textContent).toBe("Deny (overridden)")
+  select.value = "deny"
+  select.dispatchEvent(new Event("change", { bubbles: true }))
+  await submit(form.root)
+  expect(Object.entries(form.writes[0].input.permission ?? {})).toEqual([["*", "allow"], ["bash", "deny"]])
+})
+
 test("Maestro keeps its fixed name and mode and cannot be removed", async () => {
   const form = await mount({ agent: { ...agent, id: "maestro", name: "maestro", mode: "primary" } })
   expect(form.root.querySelector<HTMLInputElement>('input[name="name"]')?.readOnly).toBe(true)
@@ -192,6 +285,23 @@ test("Maestro keeps its fixed name and mode and cannot be removed", async () => 
   expect([...form.root.querySelectorAll("button")].some((item) => item.textContent === "Remove agent")).toBe(false)
   await submit(form.root)
   expect(form.writes[0]).toMatchObject({ id: "maestro", input: { mode: "primary" } })
+})
+
+test("native and unknown agents have read-only lifecycle and resolved policy, while other settings save", async () => {
+  for (const native of [true, undefined]) {
+    const form = await mount({
+      agent: { ...agent, native, permission: [{ permission: "edit", pattern: "*", action: "allow" }] },
+      file: { ...file, mode: "primary", permission: { edit: "deny" } },
+    })
+    const mode = form.root.querySelector<HTMLSelectElement>('select[name="mode"]')!
+    expect(mode.disabled).toBe(true)
+    expect(mode.value).toBe("subagent")
+    expect(form.root.querySelector('select[name="perm-edit"]')).toBeNull()
+    expect(form.root.querySelector('[aria-label="Resolved permission rules"]')?.textContent).toContain("Allow")
+    expect([...form.root.querySelectorAll("button")].some((item) => item.textContent === "Remove agent")).toBe(false)
+    await submit(form.root)
+    expect(form.writes[0]?.input).toEqual({ permission: { edit: "deny" }, revision: "r1" })
+  }
 })
 
 test("inheritance is explicit; slash model choices survive a failed save and retry", async () => {
@@ -216,7 +326,7 @@ test("an unavailable configured model is retained until inheritance is selected"
   const form = await mount({ agent, file: { ...file, model: "offline/team/model" } })
   const model = form.root.querySelector<HTMLSelectElement>('select[name="model"]')!
   expect(model.value).toBe("offline/team/model")
-  expect(form.root.querySelector("#agents-model-issue")).not.toBeNull()
+  expect(form.root.querySelector("#agents-dialog-model-issue")).not.toBeNull()
   model.value = ""
   model.dispatchEvent(new Event("change", { bubbles: true }))
   await submit(form.root)

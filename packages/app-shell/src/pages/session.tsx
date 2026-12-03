@@ -1,12 +1,34 @@
 export { SessionRouteErrorBoundary } from "./session/session-route-frame"
-import { SessionProviders, TargetServerScopedProviders, SessionRouteErrorBoundary, SessionRouteFrame, SessionPanelFrame } from "./session/session-route-frame"
+import {
+  SessionProviders,
+  TargetServerScopedProviders,
+  SessionRouteErrorBoundary,
+  SessionRouteFrame,
+  SessionPanelFrame,
+} from "./session/session-route-frame"
 import type { FilePart } from "@/v2-types"
 import type { UserMessage } from "@/v2-wire"
 import type { Project } from "@/v2-types"
 import { getFilename } from "@orchestra/core/util/path"
 import { useDialog } from "@orchestra/ui/context/dialog"
 import { useMutation } from "@tanstack/solid-query"
-import { batch, ErrorBoundary, onCleanup, Suspense, Show, Match, Switch, createMemo, createEffect, createComputed, createSignal, on, onMount, untrack } from "solid-js"
+import {
+  batch,
+  ErrorBoundary,
+  lazy,
+  onCleanup,
+  Suspense,
+  Show,
+  Match,
+  Switch,
+  createMemo,
+  createEffect,
+  createComputed,
+  createSignal,
+  on,
+  onMount,
+  untrack,
+} from "solid-js"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createMediaQuery } from "@solid-primitives/media"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
@@ -47,8 +69,19 @@ import { setCursorPosition } from "@/components/prompt-input/editor-dom"
 import { promptLength } from "@/components/prompt-input/history"
 import { type FollowupDraft, sendFollowupDraft } from "@/components/prompt-input/submit"
 import { createSubmissionOwner } from "@/components/prompt-input/submission-policy"
-import { type QueuedPrompt, createQueuedPromptStore, queuedPromptPayload, queuedPromptSources } from "@/components/prompt-input/queued-prompt"
-import { createEvidenceComposerActions, createPromptInputController, createSessionComposerController, createSessionComposerRegionController, SessionComposerRegion } from "@/pages/session/composer"
+import {
+  type QueuedPrompt,
+  createQueuedPromptStore,
+  queuedPromptPayload,
+  queuedPromptSources,
+} from "@/components/prompt-input/queued-prompt"
+import {
+  createEvidenceComposerActions,
+  createPromptInputController,
+  createSessionComposerController,
+  createSessionComposerRegionController,
+  SessionComposerRegion,
+} from "@/pages/session/composer"
 import { createOpenReviewFile, createSessionTabs, createSizing, shouldShowFileTree } from "@/pages/session/helpers"
 import { MessageTimeline } from "@/pages/session/timeline/message-timeline"
 import { createExecutionEvidenceRenderer } from "@/pages/session/orchestra-evidence"
@@ -80,6 +113,11 @@ import { createSessionLineage } from "./session/session-lineage"
 import { createSessionVcsReview } from "./session/session-vcs-review"
 import { SessionCapabilitiesProvider } from "./session/capabilities"
 import { sessionRecoveryLanguage } from "@/i18n/session-recovery"
+
+const OrchestraGovernanceWorkspace = lazy(async () => {
+  const module = await import("./session/orchestra-governance")
+  return { default: module.OrchestraGovernanceWorkspace }
+})
 
 type FollowupItem = QueuedPrompt
 type FollowupEdit = Pick<FollowupItem, "id" | "prompt" | "context">
@@ -118,7 +156,9 @@ async function runPromptRollbackMutation<T, R>(input: {
 export function SessionPage() {
   return (
     <SessionProviders>
-      <SessionCapabilitiesProvider><Page /></SessionCapabilitiesProvider>
+      <SessionCapabilitiesProvider>
+        <Page />
+      </SessionCapabilitiesProvider>
     </SessionProviders>
   )
 }
@@ -213,13 +253,20 @@ export default function Page() {
   const comments = useComments()
   const command = useCommand()
   const terminal = useTerminal()
-  const [searchParams, setSearchParams] = useSearchParams<{ prompt?: string }>()
+  const [searchParams, setSearchParams] = useSearchParams<{ prompt?: string; view?: string }>()
   const location = useLocation()
   const navigate = useNavigate()
   const { params, sessionKey, workspaceKey, tabs, view } = useSessionLayout()
   const reviewMode = () => view().review.mode() ?? "git"
   const reviewFile = () => view().review.file()
   const sessionOwnership = createSessionOwnership(sessionKey)
+  const maestroOpen = createMemo(() => !!params.id && searchParams.view === "maestro")
+  const chatHref = (hash = location.hash) => {
+    const search = new URLSearchParams(location.search)
+    search.delete("view")
+    const query = search.toString()
+    return `${location.pathname}${query ? `?${query}` : ""}${hash}`
+  }
 
   createEffect(() => {
     if (!prompt.ready()) return
@@ -388,7 +435,7 @@ export default function Page() {
   followSessionModel(local, {
     lastUserMessage,
     info,
-    editor: () => prompt.ready() ? prompt.capture() : undefined,
+    editor: () => (prompt.ready() ? prompt.capture() : undefined),
     sessionID: () => params.id,
   })
 
@@ -407,27 +454,42 @@ export default function Page() {
   const [store, setStore] = createStore({
     ...sessionViewState(),
     newSessionWorktree: "main",
-    deferRender: false,
+    renderedKey: undefined as string | undefined,
     reviewPanelV2Rendered: false,
     initialContentKey: undefined as string | undefined,
   })
+  const deferRender = createMemo(() => store.renderedKey !== sessionKey())
 
   const followupOwner = { serverScopeKey: serverSDK().scope, directory: sdk().directory }
   const [followup, setFollowup] = createQueuedPromptStore(followupOwner)
   const followupBaseOwnership = createSubmissionOwner(() => ({
-    server: serverSDK(), sdk: sdk(), credentials: JSON.stringify(serverSDK().server.http),
-    scope: sdk().scope, directory: sdk().directory, sessionID: params.id, client: sdk().orchestra, api: sdk().api,
-    sessionDirectory: info()?.directory, workspaceID: info()?.workspaceID,
+    server: serverSDK(),
+    sdk: sdk(),
+    credentials: JSON.stringify(serverSDK().server.http),
+    scope: sdk().scope,
+    directory: sdk().directory,
+    sessionID: params.id,
+    client: sdk().orchestra,
+    api: sdk().api,
+    sessionDirectory: info()?.directory,
+    workspaceID: info()?.workspaceID,
     active: serverSDK().transportCurrent?.() !== false && sdk().transportCurrent?.() !== false,
   }))
   const followupOwnership = createSubmissionOwner(() => ({
-    server: serverSDK(), sdk: sdk(), credentials: JSON.stringify(serverSDK().server.http),
-    scope: sdk().scope, directory: sdk().directory, sessionID: params.id, client: sdk().orchestra, api: sdk().api,
-    sessionDirectory: info()?.directory, workspaceID: info()?.workspaceID,
+    server: serverSDK(),
+    sdk: sdk(),
+    credentials: JSON.stringify(serverSDK().server.http),
+    scope: sdk().scope,
+    directory: sdk().directory,
+    sessionID: params.id,
+    client: sdk().orchestra,
+    api: sdk().api,
+    sessionDirectory: info()?.directory,
+    workspaceID: info()?.workspaceID,
     epoch: serverSDK().connectionEpoch?.() ?? 0,
     policyEpoch: serverSDK().modelExecutionPolicyEpoch?.(),
     context: local.model.execution.context(),
-    policyVersion: params.id ? serverSDK().sessionManagement.subagentModelsWriteVersion?.(params.id) ?? 0 : 0,
+    policyVersion: params.id ? (serverSDK().sessionManagement.subagentModelsWriteVersion?.(params.id) ?? 0) : 0,
   }))
   const queuedItemOwner = (() => {
     const entries = new Map<string, { item: QueuedPrompt; fingerprint: string; token: AbortController }>()
@@ -438,32 +500,40 @@ export default function Page() {
     })
     return createMemo(() => {
       const present = new Set<string>()
-      Object.entries(followup.items).forEach(([sessionID, items]) => items?.forEach((item) => {
-        const key = JSON.stringify([sessionID, item.id])
-        present.add(key)
-        const fingerprint = JSON.stringify(item)
-        const previous = entries.get(key)
-        if (previous?.item === item && previous.fingerprint === fingerprint) return
-        entries.set(key, { item, fingerprint, token: new AbortController() })
-        previous?.token.abort()
-      }))
-      entries.forEach((value, key) => { if (!present.has(key)) { entries.delete(key); value.token.abort() } })
+      Object.entries(followup.items).forEach(([sessionID, items]) =>
+        items?.forEach((item) => {
+          const key = JSON.stringify([sessionID, item.id])
+          present.add(key)
+          const fingerprint = JSON.stringify(item)
+          const previous = entries.get(key)
+          if (previous?.item === item && previous.fingerprint === fingerprint) return
+          entries.set(key, { item, fingerprint, token: new AbortController() })
+          previous?.token.abort()
+        }),
+      )
+      entries.forEach((value, key) => {
+        if (!present.has(key)) {
+          entries.delete(key)
+          value.token.abort()
+        }
+      })
       return entries
     })
   })()
   // Observe intermediate edit/removal generations even when the eventual payload returns to the same text.
   createComputed(queuedItemOwner)
 
-  createComputed((prev) => {
+  createEffect(() => {
     const key = sessionKey()
-    if (key !== prev) {
-      setStore("deferRender", true)
-      const owner = sessionOwnership.capture()
-      requestAnimationFrame(() => {
-        setTimeout(() => owner.run(() => setStore("deferRender", false)), 0)
-      })
-    }
-    return key
+    const owner = sessionOwnership.capture()
+    let timer: number | undefined
+    const frame = requestAnimationFrame(() => {
+      timer = window.setTimeout(() => owner.run(() => setStore("renderedKey", key)), 0)
+    })
+    onCleanup(() => {
+      cancelAnimationFrame(frame)
+      if (timer !== undefined) window.clearTimeout(timer)
+    })
   })
 
   let reviewFrame: number | undefined
@@ -504,8 +574,7 @@ export default function Page() {
   const mobileChanges = createMemo(() => !isDesktop() && store.mobileTab === "changes")
   const wantsReview = createMemo(() =>
     isDesktop()
-      ? desktopFileTreeOpen() ||
-        (desktopReviewOpen() && (activeTab() === "review" || !!activeFileTab()))
+      ? desktopFileTreeOpen() || (desktopReviewOpen() && (activeTab() === "review" || !!activeFileTab()))
       : store.mobileTab === "changes",
   )
   const vcsReview = createSessionVcsReview({ mode: reviewMode, wantsReview })
@@ -575,6 +644,7 @@ export default function Page() {
   }
 
   function navigateMessageByOffset(offset: number) {
+    if (maestroOpen()) return
     const msgs = visibleUserMessages()
     if (msgs.length === 0) return
 
@@ -635,8 +705,8 @@ export default function Page() {
     gitMutation.mutate()
   }
 
-  let inputRef!: HTMLDivElement
-  let promptDock: HTMLDivElement | undefined
+  let inputRef: HTMLDivElement | undefined
+  const [promptDock, setPromptDock] = createSignal<HTMLDivElement>()
   let dockHeight = 0
   let scroller: HTMLDivElement | undefined
   let content: HTMLDivElement | undefined
@@ -813,6 +883,7 @@ export default function Page() {
   }
 
   const handleKeyDown = (event: KeyboardEvent) => {
+    if (maestroOpen()) return
     const path = event.composedPath()
     const target = path.find((item): item is HTMLElement => item instanceof HTMLElement)
     const activeElement = deepActiveElement()
@@ -900,7 +971,31 @@ export default function Page() {
     setFileTreeTab("all")
   }
 
+  let chatFocusFrame: number | undefined
+  const focusChat = (messageID?: string) => {
+    const owner = sessionOwnership.capture()
+    if (chatFocusFrame !== undefined) cancelAnimationFrame(chatFocusFrame)
+    chatFocusFrame = requestAnimationFrame(() => {
+      chatFocusFrame = undefined
+      if (!owner.current() || maestroOpen() || dialog.active) return
+      if (messageID && location.hash !== `#${anchor(messageID)}`) return
+      const target = messageID
+        ? (document.getElementById(anchor(messageID)) ?? scroller)
+        : isChildSession()
+          ? scroller
+          : inputRef
+      if (!target?.isConnected) return
+      if (target !== inputRef && !target.hasAttribute("tabindex")) target.tabIndex = -1
+      target.focus({ preventScroll: true })
+      if (target === inputRef) setCursorPosition(target, prompt.cursor() ?? promptLength(prompt.current()))
+    })
+  }
   const focusInput = () => {
+    if (maestroOpen()) {
+      navigate(chatHref(), { replace: true })
+      focusChat()
+      return
+    }
     if (isChildSession()) return
     inputRef?.focus()
   }
@@ -1040,7 +1135,7 @@ export default function Page() {
     loadingClass: string
     emptyClass: string
   }) => (
-    <Show when={!store.deferRender}>
+    <Show when={!deferRender()}>
       <SessionReviewTab
         title={changesTitle()}
         empty={reviewEmpty(input)}
@@ -1127,7 +1222,7 @@ export default function Page() {
       store.reviewPanelV2Rendered ||
       store.initialContentKey !== key ||
       !messagesReady() ||
-      store.deferRender
+      deferRender()
     )
       return
     const owner = sessionOwnership.capture()
@@ -1148,8 +1243,6 @@ export default function Page() {
       </Show>
     </div>
   )
-
-
 
   createEffect(
     on(
@@ -1376,6 +1469,7 @@ export default function Page() {
   const historyFailed = new Set<string>()
   let historyContinuationFrame: number | undefined
   const loadOlder = async () => {
+    if (maestroOpen()) return
     const owner = sessionOwnership.capture()
     if (historyLoading() || historyRequests.has(owner.key)) return
     historyRequests.add(owner.key)
@@ -1400,7 +1494,7 @@ export default function Page() {
       .finally(() => historyRequests.delete(owner.key))
     if (!loaded) return
     historyFailed.delete(owner.key)
-    if (!owner.current() || timeline.messages().length <= before) return
+    if (!owner.current() || maestroOpen() || timeline.messages().length <= before) return
     if (!autoScroll.userScrolled() || !scroller || scroller.scrollTop >= 200 || !historyMore()) return
     if (historyContinuationFrame !== undefined) cancelAnimationFrame(historyContinuationFrame)
     historyContinuationFrame = requestAnimationFrame(() => {
@@ -1410,6 +1504,7 @@ export default function Page() {
   }
   const onHistoryScroll = () => {
     if (
+      maestroOpen() ||
       historyRequests.has(sessionOwnership.key()) ||
       historyLoading() ||
       !autoScroll.userScrolled() ||
@@ -1425,7 +1520,7 @@ export default function Page() {
   })
 
   const fillHistory = () => {
-    if (!params.id || !messagesReady()) return
+    if (maestroOpen() || !params.id || !messagesReady()) return
     if (autoScroll.userScrolled() || historyLoading() || historyFailed.has(sessionOwnership.key())) return
 
     if (!scroller || scroller.scrollHeight > scroller.clientHeight + 1 || !historyMore()) return
@@ -1433,6 +1528,7 @@ export default function Page() {
   }
 
   fill = () => {
+    if (maestroOpen()) return
     fillPending = true
     scheduleLayoutFrame()
   }
@@ -1447,11 +1543,13 @@ export default function Page() {
           historyLoading(),
           autoScroll.userScrolled(),
           visibleUserMessages().length,
+          maestroOpen(),
         ] as const,
       ([id, ready, more, loading, scrolled]) => {
         if (!id || !ready || !more || loading) return
-        if (scrolled) { if (!historyFailed.has(sessionOwnership.key())) onHistoryScroll() }
-        else fill()
+        if (scrolled) {
+          if (!historyFailed.has(sessionOwnership.key())) onHistoryScroll()
+        } else fill()
       },
       { defer: true },
     ),
@@ -1539,14 +1637,25 @@ export default function Page() {
       const itemOwner = queuedItemOwner().get(identity)?.token
       if (!itemOwner) return
       const policyVersion = server.sessionManagement.subagentModelsWriteVersion?.(input.sessionID) ?? 0
-      const baseCurrent = () => owner.current() && base.current() &&
-        serverSDK() === server && sdk().scope === directorySDK.scope && server.transportCurrent?.() !== false &&
-        directorySDK.transportCurrent?.() !== false && sdk().directory === directorySDK.directory && params.id === sessionID &&
-        (info()?.directory ?? directorySDK.directory) === directory && info()?.workspaceID === workspaceID &&
-        sdk().orchestra === directorySDK.orchestra && sdk().api === directorySDK.api &&
+      const baseCurrent = () =>
+        owner.current() &&
+        base.current() &&
+        serverSDK() === server &&
+        sdk().scope === directorySDK.scope &&
+        server.transportCurrent?.() !== false &&
+        directorySDK.transportCurrent?.() !== false &&
+        sdk().directory === directorySDK.directory &&
+        params.id === sessionID &&
+        (info()?.directory ?? directorySDK.directory) === directory &&
+        info()?.workspaceID === workspaceID &&
+        sdk().orchestra === directorySDK.orchestra &&
+        sdk().api === directorySDK.api &&
         JSON.stringify(server.server.http) === credentials
       const itemCurrent = () => queuedItemOwner().get(identity)?.token === itemOwner
-      const current = () => baseCurrent() && binding.current() && itemCurrent() &&
+      const current = () =>
+        baseCurrent() &&
+        binding.current() &&
+        itemCurrent() &&
         (server.sessionManagement.subagentModelsWriteVersion?.(input.sessionID) ?? 0) === policyVersion
 
       if (input.manual) setFollowup("paused", input.sessionID, undefined)
@@ -1563,7 +1672,10 @@ export default function Page() {
         optimisticBusy: item.sessionDirectory === directorySDK.directory,
         deliberate: input.manual === true,
         currentSource: {
-          serverScopeKey: directorySDK.scope, directory, workspaceID, sessionID,
+          serverScopeKey: directorySDK.scope,
+          directory,
+          workspaceID,
+          sessionID,
           management: server.sessionManagement,
           current,
         },
@@ -1661,8 +1773,7 @@ export default function Page() {
   }
 
   // A failed interrupt rejects so the revert rolls back and toasts instead of staging over a running turn.
-  const halt = (sessionID: string) =>
-    busy(sessionID) ? sdk().api.session.interrupt({ sessionID }) : Promise.resolve()
+  const halt = (sessionID: string) => (busy(sessionID) ? sdk().api.session.interrupt({ sessionID }) : Promise.resolve())
 
   const revertMutation = useMutation(() => ({
     mutationFn: async (input: { sessionID: string; messageID: string }) => {
@@ -1785,7 +1896,7 @@ export default function Page() {
   })
 
   createResizeObserver(
-    () => promptDock,
+    promptDock,
     ({ height }) => {
       const next = Math.ceil(height)
 
@@ -1807,6 +1918,7 @@ export default function Page() {
   )
 
   const { clearMessageHash, scrollToMessage } = useSessionHashScroll({
+    active: () => !maestroOpen(),
     sessionKey,
     sessionID: () => params.id,
     messagesReady,
@@ -1846,6 +1958,7 @@ export default function Page() {
   })
 
   onCleanup(() => {
+    if (chatFocusFrame !== undefined) cancelAnimationFrame(chatFocusFrame)
     if (reviewFrame !== undefined) cancelAnimationFrame(reviewFrame)
     if (todoFrame !== undefined) cancelAnimationFrame(todoFrame)
     if (todoTimer !== undefined) window.clearTimeout(todoTimer)
@@ -1893,6 +2006,16 @@ export default function Page() {
 
   const sessionErrorFallback = (error: unknown, reset: () => void) => {
     createEffect(on(sessionKey, reset, { defer: true }))
+    // Retry from either surface also recovers the other boundary while its panel is hidden.
+    createEffect(
+      on(
+        () => sessionSync.state,
+        (state) => {
+          if (state === "ready") reset()
+        },
+        { defer: true },
+      ),
+    )
     const serverKey = params.serverKey ? requireServerKey(params.serverKey) : undefined
     return (
       <SessionErrorFallback
@@ -1911,9 +2034,7 @@ export default function Page() {
   const sessionPanelContent = () => (
     <>
       {sessionSync() ?? ""}
-      <Show when={!isDesktop() && !!params.id && !mobileTabsBottom()}>
-        {mobileTabs(true)}
-      </Show>
+      <Show when={!isDesktop() && !!params.id && !mobileTabsBottom()}>{mobileTabs(true)}</Show>
       <div data-session-layout="timeline-region" class="flex-1 min-h-0 overflow-hidden">
         <Switch>
           <Match when={params.id && mobileChanges()}>
@@ -1993,7 +2114,7 @@ export default function Page() {
             sessionKey,
             sessionID: () => params.id,
             prompt,
-            ready: () => !store.deferRender && messagesReady(),
+            ready: () => !deferRender() && messagesReady(),
             centered,
             todo: {
               collapsed: () => view().todoCollapsed.get(),
@@ -2028,10 +2149,14 @@ export default function Page() {
               )
             },
             setPromptRef: (el) => {
-              inputRef = el
+              onMount(() => (inputRef = el))
+              onCleanup(() => {
+                if (inputRef === el) inputRef = undefined
+              })
             },
             setDockRef: (el) => {
-              promptDock = el
+              onMount(() => setPromptDock(el))
+              onCleanup(() => setPromptDock((current) => (current === el ? undefined : current)))
             },
           })
           // A component, so each mount of the composer slot creates its own controller under its own owner.
@@ -2041,7 +2166,10 @@ export default function Page() {
                 return inputController()
               },
               ref: (el) => {
-                inputRef = el
+                onMount(() => (inputRef = el))
+                onCleanup(() => {
+                  if (inputRef === el) inputRef = undefined
+                })
               },
               get newSessionWorktree() {
                 return newSessionWorktree()
@@ -2078,6 +2206,9 @@ export default function Page() {
       <div
         ref={panelRow}
         data-session-layout="panel-row"
+        inert={maestroOpen()}
+        aria-hidden={maestroOpen() ? true : undefined}
+        style={{ visibility: maestroOpen() ? "hidden" : undefined }}
         class="flex-1 min-h-0 flex flex-col md:flex-row"
         classList={{
           "gap-2 p-2": !isDesktop(),
@@ -2095,15 +2226,15 @@ export default function Page() {
             width: panelSizing.width(),
           }}
         >
-          <Show when={sessionPanelKey()} keyed>
-            {(_) => (
-              <SessionPanelFrame raised={!!params.id}>
-                <ErrorBoundary fallback={sessionErrorFallback}>
-                  <Suspense fallback={<SessionLoading />}>{sessionPanelContent()}</Suspense>
-                </ErrorBoundary>
-              </SessionPanelFrame>
-            )}
-          </Show>
+          <SessionPanelFrame raised={!!params.id}>
+            <ErrorBoundary fallback={sessionErrorFallback}>
+              <Suspense fallback={<SessionLoading />}>
+                <Show when={sessionPanelKey()} keyed>
+                  {(_) => sessionPanelContent()}
+                </Show>
+              </Suspense>
+            </ErrorBoundary>
+          </SessionPanelFrame>
 
           <Show when={desktopSessionResizeOpen()}>
             <div onPointerDown={() => size.start()}>
@@ -2189,6 +2320,57 @@ export default function Page() {
           </div>
         </Show>
       </div>
+      <Show when={maestroOpen() ? sessionPanelKey() : undefined} keyed>
+        {(_) => {
+          const sessionID = params.id!
+          const owner = sessionOwnership.capture()
+          const current = () => owner.current() && maestroOpen()
+          const origin = typeof document === "undefined" ? undefined : document.activeElement
+          let workspace!: HTMLDivElement
+          onMount(() => {
+            const frame = requestAnimationFrame(() => {
+              if (!current() || dialog.active) return
+              // Opening the lazy workspace must not override focus the user has moved in the meantime.
+              if (document.activeElement !== origin && document.activeElement !== document.body) return
+              workspace.focus({ preventScroll: true })
+            })
+            onCleanup(() => cancelAnimationFrame(frame))
+          })
+          return (
+            <div
+              ref={workspace}
+              data-session-layout="maestro-workspace"
+              data-prevent-autofocus
+              tabIndex={-1}
+              class="absolute inset-0 z-20 flex min-h-0 overflow-hidden bg-v2-background-bg-base outline-none"
+            >
+              <ErrorBoundary fallback={sessionErrorFallback}>
+                <Suspense fallback={<SessionLoading />}>
+                  <OrchestraGovernanceWorkspace
+                    sessionID={sessionID}
+                    loadError={sessionSync.error}
+                    retrying={sessionSync.loading}
+                    onRetry={() => void timeline.refetch()}
+                    current={current}
+                    dispose={() => {
+                      if (current()) focusInput()
+                    }}
+                    onShowMessage={(id) => {
+                      if (!current()) return
+                      autoScroll.pause()
+                      batch(() => {
+                        setUi("pendingMessage", id)
+                        navigate(chatHref(`#${anchor(id)}`), { replace: true })
+                      })
+                      focusChat(id)
+                    }}
+                  />
+                </Suspense>
+              </ErrorBoundary>
+            </div>
+          )
+        }}
+      </Show>
     </SessionRouteFrame>
   )
 }

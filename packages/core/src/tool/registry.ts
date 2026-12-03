@@ -5,6 +5,7 @@ import { Cause, Context, DateTime, Effect, Exit, Layer, Option, Redacted, Scope 
 import { SessionEvent } from "@orchestra/schema/session-event"
 import { AgentV2 } from "../agent"
 import { PermissionV2 } from "../permission"
+import { SessionTrace } from "../observability/session"
 import { SessionMessage } from "../session/message"
 import { SessionSchema } from "../session/schema"
 import { SessionStore } from "../session/store"
@@ -106,6 +107,12 @@ const registryLayer = Layer.effect(
     ))
 
     const settleWith = Effect.fn("ToolRegistry.settle")(function* (input: ExecuteInput, advertised?: object) {
+      yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
+        "session.id": input.sessionID, "gen_ai.conversation.id": input.sessionID,
+        "orchestra.agent.id": input.agent, "orchestra.message.id": input.assistantMessageID,
+        "orchestra.tool.name": input.call.name, "orchestra.tool.call_id": input.call.id,
+        "gen_ai.provider.name": input.model?.providerID, "gen_ai.request.model": input.model?.id,
+      }))
       const registration =
         local.get(input.call.name)?.at(-1)?.registration ?? applications.entries().get(input.call.name)
       if (!registration)

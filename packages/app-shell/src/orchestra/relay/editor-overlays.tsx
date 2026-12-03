@@ -152,6 +152,7 @@ export function EditorDialogs(props: {
   onDialog: (next?: EditorDialog) => void
   onEmptied: () => void
   onTest: (result: TestResult) => void
+  onInvalidateTest: () => void
 }) {
   const copy = useRelayCopy()
   return (
@@ -229,8 +230,8 @@ export function EditorDialogs(props: {
             flow={props.flow}
             types={props.source.nodeTypes.isSuccess ? props.source.nodeTypes.data.hook : undefined}
             onClose={() => props.onDialog()}
+            onInvalidate={props.onInvalidateTest}
             onResult={(result) => {
-              props.onDialog()
               props.onTest(result)
               if (props.route.tab !== "editor") props.go(relayPath.editor(props.kind, props.id))
             }}

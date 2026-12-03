@@ -1,5 +1,7 @@
 import { Option, Schema } from "effect"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
+import { MaestroToolResult } from "@orchestra/schema/maestro-tool-result"
+import { isTaskTool } from "@orchestra/core/util/task-tool"
 import type { Agent } from "@/v2-wire"
 import type { ToolStateCompleted } from "@/v2-types"
 import type { AssistantMessage, Message, Part, ToolPart } from "@/v2-wire"
@@ -9,7 +11,7 @@ import type { SessionMessageAssistantTool } from "@/v2-wire"
 import type { SessionMessageInfo } from "@/session-types"
 
 import type { State } from "@/context/global-sync/types"
-import { agentKey } from "@/context/agent-identity"
+import { agentKey } from "../../context/agent-identity"
 
 // Session message APIs retain tool results, not a current Maestro read projection. Session history
 // exposes Session events. These are
@@ -29,18 +31,20 @@ export type GovernanceKind =
 export type GovernanceRecord = {
   key: string
   kind: GovernanceKind
-  state: "recorded" | "hold" | "running"
+  state: "recorded" | "hold" | "running" | "failed" | "interrupted" | "unavailable" | "unverified" | "superseded"
   id?: string
   outcome?: string
   extra?: string
   detail?: string
   output?: string
   partial?: boolean
-  reason?: "unreadable" | "foreign" | "synthetic" | "superseded" | "interrupted" | "unconfirmed"
+  reason?: "unreadable" | "foreign" | "synthetic" | "superseded" | "interrupted" | "unconfirmed" | "noReceipt"
   messageID: string
   turnID?: string
   time?: number
   review?: GovernanceReview
+  plan?: MaestroToolResult.PlanContent
+  context?: { mode: string; skillCount: number }
 }
 
 // What a review receipt or a `review-result` card carries beyond its verdict. Receipts recorded before the routed
@@ -53,7 +57,19 @@ export type GovernanceReview = {
   routing?: ReviewRoutingRecord
 }
 
-export type ApprovalState = "none" | "running" | "awaiting" | "approved" | "declined" | "pending" | "hold"
+export type ApprovalState =
+  | "none"
+  | "running"
+  | "awaiting"
+  | "approved"
+  | "declined"
+  | "pending"
+  | "hold"
+  | "failed"
+  | "interrupted"
+  | "unavailable"
+  | "unverified"
+  | "superseded"
 
 type ToolSpec = {
   kind: GovernanceKind
@@ -123,13 +139,15 @@ const decodeCardFindings = Schema.decodeUnknownOption(
   ),
 )
 
-export function readGovernance(input: {
+export type GovernanceInput = {
   sessionID: string
   working: boolean | undefined
   messages: readonly Message[]
   source?: readonly SessionMessageInfo[]
   parts: (messageID: string) => readonly Part[] | undefined
-}) {
+}
+
+export function readGovernance(input: GovernanceInput) {
   const turns = new Set(
     input.messages
       .filter((message) => message.role === "user" && message.sessionID === input.sessionID)
@@ -168,7 +186,7 @@ export function readGovernance(input: {
   const records = found.map(
     (record): GovernanceRecord =>
       record.kind === "presentation" && record.state === "recorded" && record.id !== current?.id
-        ? { ...record, state: "hold", reason: "superseded" }
+        ? { ...record, state: "superseded", reason: "superseded" }
         : record,
   )
   const latest = (kind: GovernanceKind) => records.findLast((record) => record.kind === kind)
@@ -201,8 +219,7 @@ export function maestroCapability(agents: readonly Agent[], read: State["load"][
 
 function approvalState(record: GovernanceRecord | undefined): ApprovalState {
   if (!record) return "none"
-  if (record.state === "running") return "running"
-  if (record.state === "hold") return "hold"
+  if (record.state !== "recorded") return record.state
   if (record.kind === "presentation") return "awaiting"
   if (record.outcome === "APPROVED") return "approved"
   if (record.outcome === "DECLINED") return "declined"
@@ -225,25 +242,25 @@ function governanceRecord(
     part.messageID !== message.id ||
     message.agent !== (tool.kind === "review" ? "lucy" : "maestro")
   )
-    return { ...base, state: "hold", reason: "foreign", time: message.time.created }
+    return { ...base, state: "unverified", reason: "foreign", time: message.time.created }
   if ("synthetic" in message && message.synthetic === true)
-    return { ...base, state: "hold", reason: "synthetic", time: message.time.created }
+    return { ...base, state: "unverified", reason: "synthetic", time: message.time.created }
   if (
     source &&
     (source.name !== part.tool || (part.state.status !== "pending" && source.state.status !== part.state.status))
   )
-    return { ...base, state: "hold", reason: "unreadable" }
+    return { ...base, state: "unverified", reason: "unreadable" }
   if (part.state.status === "pending" || part.state.status === "running") {
     const time = part.state.status === "running" ? part.state.time.start : message.time.created
     // A server that stopped mid-call can leave the part open after its session went idle.
-    if (working === false) return { ...base, state: "hold", reason: "interrupted", time }
+    if (working === false) return { ...base, state: "interrupted", reason: "interrupted", time }
     if (working === undefined) return { ...base, state: "running", reason: "unconfirmed", time }
     return { ...base, state: "running", time }
   }
   if (part.state.status === "error")
     return {
       ...base,
-      state: "hold",
+      state: "failed",
       detail: part.state.error || undefined,
       time: source ? source.time.completed : part.state.time.end,
     }
@@ -260,16 +277,16 @@ function governanceRecord(
               : {},
         }
       : part.state
-  const result = completed(tool, state)
+  const result = completed(tool, state, sessionID)
   return {
     ...base,
     ...result,
     time: source ? source.time.completed : part.state.time.end,
-    // Preserve the producer's catalog and presentation without parsing prose into authority.
-    ...(result.state === "recorded" && (tool.kind === "catalog" || tool.kind === "presentation") && part.state.output
+    // A completed call may lack readable structured details. Keep its returned text without upgrading it to authority.
+    ...(part.state.output
       ? {
           output: part.state.output.slice(0, 16_384),
-          partial: state.metadata.truncated === true || part.state.output.length > 16_384,
+          partial: partialOutput(part.state.output, state.metadata, source),
         }
       : {}),
   }
@@ -278,40 +295,83 @@ function governanceRecord(
 function completed(
   tool: ToolSpec,
   state: ToolStateCompleted,
+  sessionID: string,
 ): Omit<GovernanceRecord, "key" | "kind" | "messageID" | "time"> {
-  if (tool === reviewTask) return reviewCard(state.metadata.workResult)
+  if (tool === reviewTask) {
+    const work = object(taskWork(state.metadata))
+    if (
+      (state.metadata.sessionID !== undefined && !nativeTask(state.metadata, sessionID)) ||
+      (state.metadata.parentSessionId !== undefined && state.metadata.parentSessionId !== sessionID) ||
+      (state.metadata.sessionId !== undefined && state.metadata.sessionId !== work?.executionSessionId)
+    )
+      return { state: "unverified", reason: "foreign" }
+    return reviewCard(work)
+  }
+  const decode = resultSchemas.get(tool.kind)
+  if (state.metadata.schema !== undefined && decode) {
+    const decoded = object(Option.getOrUndefined(decode(state.metadata)))
+    if (!decoded) return { state: "unavailable", reason: "unreadable" }
+    state = { ...state, metadata: decoded }
+  }
+  if (tool.kind === "lucy" && state.metadata.schema === "maestro-review-text-v1")
+    return { state: "unavailable", reason: "noReceipt" }
   const id = text(state.metadata[tool.id])
   const extra = tool.extra ? text(state.metadata[tool.extra]) : undefined
   const review = tool.kind === "lucy" || tool.kind === "review" ? receiptReview(state.metadata) : undefined
-  if (review === null) return { state: "hold", reason: "unreadable" }
+  if (review === null) return { state: "unavailable", reason: "unreadable" }
   if (tool.kind === "lucy") {
-    // Lucy's verdict is only reported in the server-written output, as "<VERDICT>: <receipt>".
-    if (!id) return { state: "hold", extra, detail: state.output || undefined }
-    const verdict = verdicts.find((verdict) => state.output === `${verdict}: ${id}`)
-    if (!verdict || state.metadata.truncated === true) return { state: "hold", reason: "unreadable" }
+    if (!id) return { state: "unavailable", extra, reason: "unreadable" }
+    // Current receipts carry a typed verdict independently of the model-facing text and findings.
+    // The exact legacy result remains supported; arbitrary prose prefixes never establish a verdict.
+    const verdict =
+      state.metadata.schema === "maestro-review-result-v1"
+        ? verdicts.find((value) => value === state.metadata.verdict)
+        : state.metadata.truncated !== true
+          ? verdicts.find((value) => state.output === `${value}: ${id}`)
+          : undefined
+    if (!verdict) return { state: "unavailable", reason: "unreadable" }
     return { state: "recorded", id, outcome: verdict, extra, ...(review ? { review } : {}) }
   }
   const outcome = tool.outcome ? text(state.metadata[tool.outcome.key]) : undefined
   if (tool.outcome && (!outcome || !tool.outcome.values.includes(outcome)))
-    return { state: "hold", reason: "unreadable" }
+    return { state: "unavailable", reason: "unreadable" }
   if (tool.kind === "decision" && outcome) {
     const detail = state.output.startsWith(`${outcome}: `) ? state.output.slice(outcome.length + 2) : undefined
     if (outcome === "HOLD") return { state: "hold", outcome, detail }
     if (outcome === "PENDING") return { state: "recorded", outcome, detail }
     // A decision without the reply message it was bound to authorizes nothing.
-    if (!id) return { state: "hold", reason: "unreadable" }
+    if (!id) return { state: "unavailable", reason: "unreadable" }
     return { state: "recorded", id, outcome }
   }
-  if (!id) return { state: "hold", reason: "unreadable" }
-  return { state: outcome === "HOLD" ? "hold" : "recorded", id, outcome, extra, ...(review ? { review } : {}) }
+  if (!id) return { state: "unavailable", reason: "unreadable" }
+  const plan =
+    tool.kind === "plan" && state.metadata.schema === "maestro-plan-result-v1"
+      ? Option.getOrUndefined(Schema.decodeUnknownOption(MaestroToolResult.PlanContent)(state.metadata.plan))
+      : undefined
+  const context =
+    tool.kind === "context" &&
+    state.metadata.schema === "maestro-context-result-v1" &&
+    typeof state.metadata.skillCount === "number" &&
+    outcome
+      ? { mode: outcome, skillCount: state.metadata.skillCount }
+      : undefined
+  return {
+    state: outcome === "HOLD" ? "hold" : "recorded",
+    id,
+    outcome,
+    extra,
+    ...(review ? { review } : {}),
+    ...(plan ? { plan } : {}),
+    ...(context ? { context } : {}),
+  }
 }
 
 function reviewWork(part: ToolPart, source?: SessionMessageAssistantTool) {
-  if (part.tool !== "task" || part.state.status !== "completed") return false
+  if (!isTaskTool(part.tool) || part.state.status !== "completed") return false
   // Same precedence as the completed result: the retained structured output, else the normalized metadata.
   const structured = source && "structured" in source.state ? source.state.structured : undefined
   const metadata = structured !== undefined ? object(structured) : part.state.metadata
-  return object(metadata?.workResult)?.schema === "review-work-result-v1"
+  return object(metadata && taskWork(metadata))?.schema === "review-work-result-v1"
 }
 
 // The card the server strictly decoded (`ReviewResultV2.parse`); a card that did not decode carries no verdict.
@@ -321,14 +381,15 @@ function reviewCard(value: unknown): Omit<GovernanceRecord, "key" | "kind" | "me
   const result = object(work?.review)
   const id = text(card?.messageID)
   const extra = text(work?.executionSessionId)
-  if (card?.parsed !== true || !id || !result) return { state: "hold", reason: "unreadable", extra }
+  if (work?.memberId !== "lucy" || card?.parsed !== true || !id || !result)
+    return { state: "unavailable", reason: "unreadable", extra }
   const findings = Option.getOrUndefined(decodeCardFindings(result.findings))
   const routing = routingRecord(result.routing)
-  if (!findings || !routing) return { state: "hold", reason: "unreadable", extra }
+  if (!findings || !routing) return { state: "unavailable", reason: "unreadable", extra }
   const routingDigest = digest(work?.routingDigest)
   const review = { findings, routing, catalogDigest: routing.catalog, ...(routingDigest ? { routingDigest } : {}) }
   if (result.outcome === "blocked") return { state: "hold", id, extra, review }
-  if (result.outcome !== "done") return { state: "hold", reason: "unreadable", extra }
+  if (result.outcome !== "done") return { state: "unavailable", reason: "unreadable", extra }
   // Audit, diligence and compliance profiles finish without a merge verdict.
   const verdict = verdicts.find((verdict) => verdict === result.verdict)
   return { state: "recorded", id, outcome: verdict, extra, review }
@@ -363,4 +424,123 @@ function text(value: unknown) {
 
 function timestamp(value: number | undefined) {
   return value !== undefined && Number.isFinite(value) && Math.abs(value) <= 8.64e15 ? value : undefined
+}
+
+function partialOutput(
+  output: string,
+  metadata: Record<string, unknown> | undefined,
+  source?: SessionMessageAssistantTool,
+) {
+  const paths =
+    source?.state.status === "completed" && "outputPaths" in source.state ? source.state.outputPaths : undefined
+  return metadata?.truncated === true || output.length > 16_384 || (Array.isArray(paths) && paths.length > 0)
+}
+
+const resultSchemas = new Map<GovernanceKind, (value: unknown) => Option.Option<unknown>>([
+  ["catalog", Schema.decodeUnknownOption(MaestroToolResult.Catalog)],
+  ["plan", Schema.decodeUnknownOption(MaestroToolResult.Plan)],
+  ["context", Schema.decodeUnknownOption(MaestroToolResult.Context)],
+  ["validation", Schema.decodeUnknownOption(MaestroToolResult.Validation)],
+  ["presentation", Schema.decodeUnknownOption(MaestroToolResult.Presentation)],
+  ["authorization", Schema.decodeUnknownOption(MaestroToolResult.Authorization)],
+  ["review", Schema.decodeUnknownOption(MaestroToolResult.Review)],
+  ["lucy", Schema.decodeUnknownOption(MaestroToolResult.ReviewOutput)],
+])
+
+// Native Task returns an envelope whose own `structured` field holds the domain result. Older
+// imported Task records held workResult directly; only those two documented shapes are supported.
+function taskWork(metadata: Record<string, unknown>) {
+  return metadata.sessionID !== undefined ? object(metadata.structured)?.workResult : metadata.workResult
+}
+
+function nativeTask(metadata: Record<string, unknown>, sessionID: string) {
+  return (
+    typeof metadata.sessionID === "string" &&
+    metadata.sessionID.startsWith("ses_") &&
+    metadata.sessionId === metadata.sessionID &&
+    metadata.parentSessionId === sessionID &&
+    typeof metadata.agent === "string" &&
+    metadata.agent.length > 0 &&
+    metadata.agentId === metadata.agent &&
+    typeof metadata.text === "string" &&
+    (metadata.background === undefined || metadata.background === true) &&
+    (metadata.structured === undefined || object(metadata.structured) !== undefined)
+  )
+}
+
+export type DelegationRecord = {
+  key: string
+  messageID: string
+  state: "unsettled" | "returned" | "failed" | "unverified"
+  detail?: string
+  output?: string
+  partial?: boolean
+}
+
+// Retained call results, joined to the canonical Tasks projection by source message and part. These
+// states describe only the call record; current child status belongs exclusively to `deriveTasks`.
+export function readDelegations(input: GovernanceInput): DelegationRecord[] {
+  const sources = new Map(
+    (input.source ?? [])
+      .filter((message) => message.type === "assistant")
+      .map((message) => [
+        message.id,
+        new Map(message.content.filter((part) => part.type === "tool").map((part) => [part.id, part])),
+      ]),
+  )
+  return input.messages
+    .flatMap((message) => {
+      if (message.role !== "assistant") return []
+      return (input.parts(message.id) ?? []).flatMap((part): DelegationRecord[] => {
+        if (part.type !== "tool" || !isTaskTool(part.tool)) return []
+        const source = sources.get(message.id)?.get(part.id)
+        const base = { key: part.id, messageID: message.id }
+        if (
+          part.sessionID !== input.sessionID ||
+          message.sessionID !== input.sessionID ||
+          part.messageID !== message.id ||
+          ("synthetic" in message && message.synthetic === true) ||
+          (source &&
+            (source.name !== part.tool ||
+              (part.state.status !== "pending" && source.state.status !== part.state.status)))
+        )
+          return [{ ...base, state: "unverified" }]
+        const raw =
+          source && "structured" in source.state
+            ? source.state.structured
+            : part.state.status === "pending"
+              ? undefined
+              : part.state.metadata
+        const metadata = object(raw)
+        const child = text(metadata?.sessionId)
+        const work = metadata && object(taskWork(metadata))
+        if (
+          metadata &&
+          ((metadata.sessionID !== undefined && !nativeTask(metadata, input.sessionID)) ||
+            (metadata.parentSessionId !== undefined && metadata.parentSessionId !== input.sessionID) ||
+            (child && work?.executionSessionId !== undefined && work.executionSessionId !== child))
+        )
+          return [{ ...base, state: "unverified" }]
+        if (part.state.status === "error") return [{ ...base, state: "failed", detail: part.state.error || undefined }]
+        if (part.state.status === "pending" || part.state.status === "running") return [{ ...base, state: "unsettled" }]
+        const nativeText =
+          metadata && nativeTask(metadata, input.sessionID) && typeof metadata.text === "string"
+            ? metadata.text
+            : undefined
+        const output = nativeText ?? part.state.output
+        return [
+          {
+            ...base,
+            state: "returned",
+            ...(output
+              ? {
+                  output: output.slice(0, 16_384),
+                  partial: nativeText !== undefined ? output.length > 16_384 : partialOutput(output, metadata, source),
+                }
+              : {}),
+          },
+        ]
+      })
+    })
+    .reverse()
 }

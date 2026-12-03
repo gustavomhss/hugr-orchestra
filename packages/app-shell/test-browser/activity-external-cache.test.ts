@@ -66,7 +66,9 @@ test("Monitor keeps a separate filter for each tab and tab navigation only reads
       new KeyboardEvent("keydown", { key: "Home", bubbles: true, cancelable: true }),
     )
     expect(filter().value).toBe("tree filter")
-    app.host.querySelector<HTMLButtonElement>(".mx-toolbar button")!.click()
+    const clearFilter = [...app.host.querySelectorAll("button")].find((button) => text(button) === "Clear filter")
+    expect(clearFilter).toBeDefined()
+    clearFilter!.click()
     expect(filter().value).toBe("")
     expect(document.activeElement).toBe(filter())
 
@@ -159,7 +161,7 @@ test("partial declared cache readings show observed bytes in the table and prese
       const line = declared()
       return !!line && column(line, "State") === "Partial · Observed bytes 64 B · Entries 3"
     })
-    expect(column(declared()!, "Logical")).toBe("unread")
+    expect(column(declared()!, "Logical")).toBe("No complete reading")
 
     const logical = { bytes: 321, sampledAt: 3_000 }
     app.setCacheRoot({ ...root, logical, attempt: {

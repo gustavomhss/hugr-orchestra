@@ -6,6 +6,7 @@ test("invocations that cannot spawn skip the omni preflight", () => {
   expect(needsOmni(["run", "--help"])).toBe(false)
   expect(needsOmni(["help"])).toBe(false)
   expect(needsOmni(["db", "path"])).toBe(false)
+  expect(needsOmni(["db", "verify-backup", "orchestra.db.backup-fixture"])).toBe(false)
 })
 
 test("commands that may spawn keep the omni preflight", () => {

@@ -11,6 +11,20 @@ Linux. Built for AI agents and developer tools.
 - Pseudo-terminals (openpty / ConPTY) that never hang on exit.
 - One native Rust core, thin packages per language, one shared conformance suite.
 
+## Standalone background service (preview)
+
+The package also includes `omni`, a CLI for a local process discovery service. Run `omni install` once to activate
+it, then `omni status` or `omni ps`. Discovery works independently of the terminal, editor, or agent that starts a
+process; no per-command prefix or agent adapter is required.
+
+The service reports externally discovered processes as **observed**. It does not yet adopt them into managed
+trees, capture their output, or clean up arbitrary descendants automatically. The existing SDK below retains
+its managed-child guarantees. Linux has explicit pidfd signalling and a systemd user installer; macOS discovery
+and LaunchAgent installation are experimental; Windows service activation is unavailable.
+
+See the [service guide](docs/guide/service.md) for candidate/source installation, commands, privacy, and precise
+coverage. The service is pre-release too: this source change does not publish a package or activate a service.
+
 ## Install
 
 ```sh
