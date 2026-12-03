@@ -3,7 +3,7 @@ export * as CredentialCipher from "./cipher"
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
-import { Context, Effect, Layer, Option } from "effect"
+import { Context, Effect, Exit, Layer, Option } from "effect"
 import { makeGlobalNode } from "../effect/app-node"
 import { Flag } from "../flag/flag"
 import { CredentialKeychain } from "./keychain"
@@ -48,7 +48,14 @@ export class Service extends Context.Service<Service, Interface>()("@orchestra/C
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
-    if (!loaded) loaded = yield* load()
+    const started = performance.now()
+    CredentialKeychain.trace("credential-initialize-start")
+    if (!loaded) loaded = yield* (CredentialKeychain.tracingEnabled()
+      ? load().pipe(Effect.onExit((exit) => Effect.sync(() =>
+        CredentialKeychain.trace(Exit.isSuccess(exit) ? "credential-initialize-success" : "credential-initialize-failed", started),
+      )))
+      : load())
+    else CredentialKeychain.trace("credential-initialize-reused", started)
     return Service.of({ seal: (plain) => seal(plain), open })
   }),
 )
@@ -59,16 +66,36 @@ function load() {
   return Effect.gen(function* () {
     const file = Flag.ORCHESTRA_CREDENTIAL_KEY_FILE
     if (file) {
+      CredentialKeychain.trace("credential-explicit-file-selected")
       yield* Effect.promise(() => refuseNewKey(file))
       return [fileKey(file)]
     }
     const { Global } = yield* Effect.promise(() => import("../global"))
     const fallback = path.join(Global.Path.data, "credential.key")
-    const keychain = yield* Effect.tryPromise((signal) => keychainKey(fallback, signal)).pipe(
+    const state = { settled: false, aborted: false }
+    const started = performance.now()
+    CredentialKeychain.trace("credential-keychain-request-start")
+    const keychain = yield* Effect.tryPromise((signal) => {
+      if (!CredentialKeychain.tracingEnabled()) return keychainKey(fallback, signal)
+      const abort = () => { state.aborted = true }
+      signal.addEventListener("abort", abort, { once: true })
+      if (signal.aborted) abort()
+      return keychainKey(fallback, signal).finally(() => {
+        state.settled = true
+        signal.removeEventListener("abort", abort)
+      })
+    }).pipe(
       Effect.timeout("10 seconds"),
       Effect.option,
     )
-    if (Option.isSome(keychain)) return [keychain.value, ...(existsSync(fallback) ? [fileKey(fallback)] : [])]
+    if (Option.isSome(keychain)) {
+      CredentialKeychain.trace("credential-keychain-request-success", started)
+      return [keychain.value, ...(existsSync(fallback) ? [fileKey(fallback)] : [])]
+    }
+    CredentialKeychain.trace(state.aborted || !state.settled
+      ? CredentialKeychain.nativePending() ? "credential-keychain-deadline-native-pending" : "credential-keychain-deadline-other"
+      : "credential-keychain-request-failed", started)
+    CredentialKeychain.trace("credential-keychain-fallback-selected")
     yield* Effect.logWarning(
       "OS keychain unavailable: stored credentials are encrypted with a key file in the data directory, which is weaker",
       { path: fallback },
