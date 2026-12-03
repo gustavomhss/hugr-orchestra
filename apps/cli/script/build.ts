@@ -245,8 +245,8 @@ for (const { item, name, omni, omniFiles, treeSitter } of prepared) {
       directory: `dist/${name}/bin/ripgrep`,
       archives: process.env[RipgrepBundle.ARCHIVES],
     })
-  // The payload admits only package.json and bin/**; the bundled hugr-lean notices ship beside the binary.
-  await leanNotices(`dist/${name}/bin`)
+  // The payload admits package.json and bin/**, including the Lean notices and POSIX collector.
+  await leanNotices(`dist/${name}/bin`, item.os !== "win32")
 
   await Bun.write(
     `./dist/${name}/package.json`,

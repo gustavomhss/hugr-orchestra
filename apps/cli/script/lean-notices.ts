@@ -15,7 +15,7 @@ export const leanPin = {
 }
 export const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
 
-export async function leanNotices(outdir: string) {
+export async function leanNotices(outdir: string, includeCollector: boolean) {
   const core = path.resolve(import.meta.dirname, "../../../packages/core")
   const archive = new Uint8Array(await Bun.file(path.join(core, "vendor", leanPin.artifact)).arrayBuffer())
   if (sha256(archive) !== leanPin.sha256) throw new Error("Unapproved Lean archive")
@@ -27,20 +27,31 @@ export async function leanNotices(outdir: string) {
   if (!metadata) throw new Error("Missing Lean package metadata")
   const pkg = JSON.parse(await metadata.text())
   if (pkg.name !== leanPin.name || pkg.version !== leanPin.version) throw new Error("Unapproved Lean package")
+  const write = async (directory: string, file: string) => {
+    if (path.isAbsolute(file) || file.includes("\\") || file.split("/").some((part) => !part || part === "." || part === "..")) throw new Error(`Invalid Lean material path: ${file}`)
+    const original = files.get(`package/${file}`)
+    if (!original) throw new Error(`Missing Lean material: ${file}`)
+    const bytes = new Uint8Array(await original.arrayBuffer())
+    if (!bytes.length) throw new Error(`Empty Lean material: ${file}`)
+    await Bun.write(path.join(outdir, directory, file), bytes)
+    return bytes
+  }
   // Extension: derive all shipped license/source notes from the digest-verified archive, not a second inventory.
   const names = [...files.keys()].filter((file) => file === "package/LICENSE" || file === "package/NOTICE" || file.startsWith("package/licenses/") || file.endsWith("/SOURCES.md"))
     .map((file) => file.slice("package/".length)).sort()
   for (const required of ["LICENSE", "NOTICE"]) if (!names.includes(required)) throw new Error(`Missing Lean material: ${required}`)
   if (!names.some((file) => file.startsWith("licenses/"))) throw new Error("Missing Lean donor licenses")
   if (!names.some((file) => file.endsWith("/SOURCES.md"))) throw new Error("Missing Lean source provenance")
-  const materials = await Promise.all(names.map(async (file) => {
-    if (path.isAbsolute(file) || file.includes("\\") || file.split("/").some((part) => !part || part === "." || part === "..")) throw new Error(`Invalid Lean material path: ${file}`)
-    const original = files.get(`package/${file}`)
-    if (!original) throw new Error(`Missing Lean material: ${file}`)
-    const bytes = new Uint8Array(await original.arrayBuffer())
-    if (!bytes.length) throw new Error(`Empty Lean material: ${file}`)
-    await Bun.write(path.join(outdir, "licenses/hugr-lean", file), bytes)
-    return { path: file, sha256: sha256(bytes) }
-  }))
+  const materials = await Promise.all(names.map(async (file) => ({
+    path: file,
+    sha256: sha256(await write("licenses/hugr-lean", file)),
+  })))
   await Bun.write(path.join(outdir, "licenses/hugr-lean/manifest.json"), JSON.stringify({ ...leanPin, materials }, null, 2) + "\n")
+
+  if (!includeCollector) return
+  const runtime = [...files.keys()].filter((file) => file === "package/package.json" || file.startsWith("package/dist/"))
+    .map((file) => file.slice("package/".length))
+  for (const required of ["dist/cli/shell.js", "dist/cli/shell-relay.js"])
+    if (!runtime.includes(required)) throw new Error(`Missing Lean collector runtime: ${required}`)
+  await Promise.all(runtime.map((file) => write("lean", file)))
 }
