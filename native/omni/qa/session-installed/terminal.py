@@ -15,6 +15,14 @@ from support import Pinned, identity
 from fixture import PREFIX
 
 
+def bounded_output(value, limit=4096):
+    if isinstance(value, bytes):
+        value = value.decode(errors="replace")
+    if len(value) <= limit * 2:
+        return value
+    return value[:limit] + "\n[... output omitted ...]\n" + value[-limit:]
+
+
 class Terminal:
     def __init__(self, argv, env, cwd, mask=0o077):
         pid, self.fd = pty.fork()
@@ -23,14 +31,26 @@ class Terminal:
                 os.chdir(cwd)
                 os.umask(mask)
                 os.execve(argv[0], argv, env)
-            finally:
+            except BaseException as error:
+                os.write(2, ("PTY exec failed: " + repr(error) + "\n").encode(errors="replace"))
                 os._exit(127)
         self.pid = pid
         self.pin = Pinned(identity(pid))
         self.buffer = ""
         self.transcript = ""
         self.reaped = False
+        self.returncode = None
         self.resize(80, 24)
+
+    def diagnostics(self, message):
+        if not self.reaped:
+            pid, status = os.waitpid(self.pid, os.WNOHANG)
+            if pid:
+                self.reaped = True
+                self.returncode = os.waitstatus_to_exitcode(status)
+        return message + "; diagnostics=" + json.dumps({
+            "pid": self.pid, "exitCode": self.returncode,
+            "transcript": bounded_output(self.transcript)})
 
     def resize(self, columns, lines):
         fcntl.ioctl(self.fd, termios.TIOCSWINSZ, struct.pack("HHHH", lines, columns, 0, 0))
@@ -47,15 +67,15 @@ class Terminal:
     def read(self, deadline):
         remaining = deadline - time.monotonic()
         if remaining <= 0 or not select.select([self.fd], [], [], remaining)[0]:
-            raise TimeoutError("The terminal did not reach the required marker before its deadline")
+            raise TimeoutError(self.diagnostics("The terminal did not reach its required marker"))
         try:
             data = os.read(self.fd, 65536)
         except OSError as error:
             if error.errno == errno.EIO:
-                raise RuntimeError("The terminal closed before the required marker") from error
+                raise RuntimeError(self.diagnostics("The terminal closed before its required marker")) from error
             raise
         if not data:
-            raise RuntimeError("The terminal ended before the required marker")
+            raise RuntimeError(self.diagnostics("The terminal ended before its required marker"))
         text = data.decode(errors="replace")
         self.buffer += text
         self.transcript += text
@@ -86,10 +106,12 @@ class Terminal:
         self.buffer = self.buffer[end:]
 
     def wait(self, timeout=15):
-        self.pin.wait(timeout)
-        _, status = os.waitpid(self.pid, 0)
-        self.reaped = True
-        return os.waitstatus_to_exitcode(status)
+        if not self.reaped:
+            self.pin.wait(timeout)
+            _, status = os.waitpid(self.pid, 0)
+            self.reaped = True
+            self.returncode = os.waitstatus_to_exitcode(status)
+        return self.returncode
 
     def close(self):
         try:
@@ -105,19 +127,38 @@ class Terminal:
 def pipe_event(process, expected, timeout=15):
     deadline = time.monotonic() + timeout
     buffer = b""
+    streams = {process.stdout.fileno(): "stdout", process.stderr.fileno(): "stderr"}
+    output = {"stdout": b"", "stderr": b""}
+
+    def diagnostics(message):
+        return message + "; diagnostics=" + json.dumps({
+            "pid": process.pid, "exitCode": process.poll(),
+            **{name: bounded_output(value) for name, value in output.items()}})
+
     while True:
         remaining = deadline - time.monotonic()
-        if remaining <= 0 or not select.select([process.stdout], [], [], remaining)[0]:
-            raise TimeoutError("The program did not publish its required readiness marker")
-        chunk = os.read(process.stdout.fileno(), 65536)
-        if not chunk:
-            raise RuntimeError("The program ended before publishing readiness")
-        buffer += chunk
-        if len(buffer) > 65536:
-            raise AssertionError("The readiness marker exceeded its size bound")
-        while b"\n" in buffer:
-            line, buffer = buffer.split(b"\n", 1)
-            if line.startswith(PREFIX.encode()):
-                value = json.loads(line[len(PREFIX):])
-                if value.get("event") == expected:
-                    return value
+        if not streams:
+            raise RuntimeError(diagnostics("The program ended before publishing readiness"))
+        readable = select.select(list(streams), [], [], max(0, remaining))[0]
+        if remaining <= 0 or not readable:
+            raise TimeoutError(diagnostics("The program did not publish its required readiness marker"))
+        for fd in readable:
+            name = streams[fd]
+            chunk = os.read(fd, 65536)
+            if not chunk:
+                del streams[fd]
+                continue
+            output[name] += chunk
+            if sum(map(len, output.values())) > 4 * 1024 * 1024:
+                raise AssertionError(diagnostics("The program output exceeded its acceptance size bound"))
+            if name != "stdout":
+                continue
+            buffer += chunk
+            if len(buffer) > 65536:
+                raise AssertionError(diagnostics("The readiness marker exceeded its size bound"))
+            while b"\n" in buffer:
+                line, buffer = buffer.split(b"\n", 1)
+                if line.startswith(PREFIX.encode()):
+                    value = json.loads(line[len(PREFIX):])
+                    if value.get("event") == expected:
+                        return value

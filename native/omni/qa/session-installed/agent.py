@@ -8,6 +8,7 @@ import shlex
 from context import alive
 from shell import command, enable, exit_shell, prepare, startup
 from support import run
+from terminal import bounded_output
 
 
 COMMIT = "04d809ceab9df28f9adaed044884180159172930"
@@ -18,9 +19,8 @@ EXPECTED_BLOBS = {"run/mini.py": "ed1ecee4df04cf5b95ea7f65d7058bceb726c9f9",
 METADATA = """
 import hashlib, importlib.metadata as m, json
 from pathlib import Path
-import minisweagent
 d=m.distribution('mini-swe-agent')
-root=Path(minisweagent.__file__).parent
+root=Path(d.locate_file('minisweagent'))
 files=['run/mini.py','models/test_models.py','environments/local.py']
 data={p:(root/p).read_bytes() for p in files}
 print(json.dumps({'version':d.version,'origin':json.loads(d.read_text('direct_url.json')),
@@ -31,7 +31,15 @@ print(json.dumps({'version':d.version,'origin':json.loads(d.read_text('direct_ur
 
 
 def external_agent(case):
-    metadata = json.loads(run([case.settings["miniPython"], "-c", METADATA], case.env, timeout=30).stdout)
+    result = run([case.settings["miniPython"], "-c", METADATA], case.env, timeout=30, check=False)
+    try:
+        if result.returncode:
+            raise ValueError("The metadata interpreter failed")
+        metadata = json.loads(result.stdout)
+    except (ValueError, TypeError) as error:
+        details = {"exitCode": result.returncode, "stdout": bounded_output(result.stdout),
+                   "stderr": bounded_output(result.stderr)}
+        raise AssertionError("Public-agent metadata failed: " + json.dumps(details)) from error
     origin = metadata["origin"]
     if origin.get("url", "").removesuffix(".git") != UPSTREAM:
         raise AssertionError("The installed agent does not identify the selected public upstream")

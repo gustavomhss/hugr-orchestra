@@ -24,10 +24,18 @@ pub(crate) fn policy(fields: &Fields) -> Result<(), ApiError> {
         ("Delegate", "no"),
         ("KillSignal", "15"),
         ("FinalKillSignal", "9"),
-        ("ExecStop", ""),
-        ("ExecStopPost", ""),
     ] {
         if fields.get(key).map(String::as_str) != Some(expected) {
+            return Err(ApiError::new(
+                "SESSION_POLICY",
+                format!("Effective session policy differs at {key}."),
+            ));
+        }
+    }
+    // systemctl's Exec* array printer omits empty arrays even with --all (systemd v255).
+    // Only these explicitly requested array properties may be absent; scalar policy stays mandatory.
+    for key in ["ExecStop", "ExecStopPost"] {
+        if fields.get(key).is_some_and(|commands| !commands.is_empty()) {
             return Err(ApiError::new(
                 "SESSION_POLICY",
                 format!("Effective session policy differs at {key}."),
@@ -263,13 +271,22 @@ mod tests {
             ("Delegate", "no"),
             ("KillSignal", "15"),
             ("FinalKillSignal", "9"),
-            ("ExecStop", ""),
-            ("ExecStopPost", ""),
         ]
         .into_iter()
         .map(|(key, value)| (key.into(), value.into()))
         .collect::<Fields>();
+        // Real systemctl show --all output omits the two empty Exec* arrays.
         assert!(policy(&fields).is_ok());
+        for key in fields.keys() {
+            let mut missing = fields.clone();
+            missing.remove(key);
+            assert!(policy(&missing).is_err(), "Missing scalar {key} was accepted.");
+        }
+        for key in ["ExecStop", "ExecStopPost"] {
+            let mut explicit_empty = fields.clone();
+            explicit_empty.insert(key.into(), String::new());
+            assert!(policy(&explicit_empty).is_ok());
+        }
         for (key, bad) in [
             ("KillMode", "process"),
             ("ExitType", "cgroup"),
@@ -277,6 +294,7 @@ mod tests {
             ("TimeoutStopUSec", "infinity"),
             ("Transient", "no"),
             ("ExecStop", "arbitrary command"),
+            ("ExecStopPost", "arbitrary command"),
         ] {
             let mut changed = fields.clone();
             changed.insert(key.into(), bad.into());

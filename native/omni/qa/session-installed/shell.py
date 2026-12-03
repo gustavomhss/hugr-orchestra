@@ -6,7 +6,7 @@ import re
 import shlex
 
 from context import alive, payload
-from support import wait_group_empty
+from support import run, wait_group_empty
 
 
 BEGIN = "# >>> hugr-omni bash sessions v1 >>>"
@@ -37,6 +37,26 @@ def enable(case):
     if status.get("enabled") is not True or status.get("shell") != "bash":
         raise AssertionError("Bash integration status did not reflect enable")
     return result
+
+
+def unavailable_manager(case):
+    runtime = case.root / "unavailable-runtime"
+    runtime.mkdir(mode=0o700)
+    env = {**case.env, "XDG_RUNTIME_DIR": str(runtime),
+           "DBUS_SESSION_BUS_ADDRESS": "unix:path=" + str(runtime / "bus")}
+    manager = run(["/usr/bin/systemctl", "--user", "show", "--property=Version", "--value"],
+                  env, check=False)
+    if manager.returncode == 0:
+        raise AssertionError("The unavailable-manager fixture still reached a user manager")
+    probe = run([case.binary, "session-probe", "--state-dir", str(case.state), "--json"],
+                env, check=False)
+    result = payload(probe)
+    if (probe.returncode != 20 or result.get("supported") is not False
+            or result.get("inside") is not False or result.get("sessionId") is not None):
+        raise AssertionError("The verified unavailable manager did not yield an explicit unsupported probe")
+    case.outcome["unavailableManager"] = {
+        "systemctlExitCode": manager.returncode, "probeExitCode": probe.returncode, "probe": result}
+    return env
 
 
 def startup(case, login=False, forged=False, trace=False):
@@ -81,7 +101,7 @@ def exit_shell(case, terminal, session, code=0):
 
 def toggles(case):
     original = prepare(case)
-    unavailable = {**case.env, "DBUS_SESSION_BUS_ADDRESS": "unix:path=" + str(case.root / "no-bus")}
+    unavailable = unavailable_manager(case)
     failed = case.cli_call(["sessions", "enable", "--shell", "bash"], check=False, env=unavailable)
     if failed.returncode == 0:
         raise AssertionError("Enable accepted an unavailable manager")
@@ -207,7 +227,7 @@ def fallback(case, missing_binary=False):
     if missing_binary:
         os.rename(case.binary, moved)
     else:
-        env["DBUS_SESSION_BUS_ADDRESS"] = "unix:path=" + str(case.root / "no-bus")
+        env = unavailable_manager(case)
     try:
         terminal = case.terminal(["/bin/bash", "-i"], env)
         ready = terminal.event("report", "startup")
