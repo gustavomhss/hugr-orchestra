@@ -1,114 +1,88 @@
-name: Focused Agents validation
+name: Focused Atlas qualification
 
 on:
   workflow_dispatch:
     inputs:
-      app_source:
-        description: Exact App Shell candidate commit
-        required: true
+      atlas_source:
         type: string
+        required: true
+        description: Exact Atlas candidate source commit
 
 permissions:
   contents: read
 
 jobs:
-  agents:
+  atlas:
+    name: atlas
     runs-on: ubuntu-24.04
-    timeout-minutes: 16
-    env:
-      APP_SOURCE: ${{ inputs.app_source }}
-      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: modules/atlas
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
-          ref: ${{ inputs.app_source }}
+          fetch-depth: 0
+          ref: ${{ inputs.atlas_source }}
           persist-credentials: false
-      - name: Verify the exact candidate checkout
+      - name: Verify the exact Atlas candidate checkout
+        working-directory: ${{ github.workspace }}
+        env:
+          ATLAS_SOURCE: ${{ inputs.atlas_source }}
         run: |
-          [[ "$APP_SOURCE" =~ ^[a-f0-9]{40}$ ]]
-          test "$(git rev-parse HEAD)" = "$APP_SOURCE"
-      - uses: ./.github/actions/setup-bun
-        with:
-          node-version: "24.15"
-      - uses: ./.github/actions/ripgrep
-      - name: Read Playwright version
-        id: version
-        run: |
-          version=$(node -p 'require("./package.json").workspaces.catalog["@playwright/test"]')
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-      - name: Restore the repository's Chromium cache
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        id: playwright
-        with:
-          path: ${{ env.PLAYWRIGHT_BROWSERS_PATH }}
-          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ steps.version.outputs.version }}-chromium
-      - name: Install Chromium dependencies
-        working-directory: packages/app-shell
-        run: bunx playwright install-deps chromium
-      - name: Install Chromium
-        if: steps.playwright.outputs.cache-hit != 'true'
-        working-directory: packages/app-shell
-        run: bunx playwright install chromium
-      - name: Trace keyboard and screenshot focus events
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
+          [[ "$ATLAS_SOURCE" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$ATLAS_SOURCE"
 
-          spec = Path("packages/app-shell/e2e/orchestra/visual-adversarial.spec.ts")
-          body = spec.read_text()
-          start = "    await page.emulateMedia({ reducedMotion: input.reducedMotion })"
-          assert start in body
-          body = body.replace(start, '''    page.on("console", (entry) => {
-                if (entry.text().startsWith("AGENT_FOCUS")) console.log(entry.text())
-              })
-              await page.addInitScript(() => {
-                const summarize = (node: EventTarget | null) => node instanceof HTMLElement
-                  ? [node.tagName, node.id, node.getAttribute("role"), node.isConnected] : null
-                for (const event of ["focusin", "focusout", "keydown"])
-                  document.addEventListener(event, (value) => console.info("AGENT_FOCUS", event,
-                    JSON.stringify(summarize(value.target)), value instanceof KeyboardEvent ? value.key : ""), true)
-                for (const event of ["blur", "focus"])
-                  window.addEventListener(event, () => console.info("AGENT_FOCUS", "window", event), false)
-                const focus = HTMLElement.prototype.focus
-                HTMLElement.prototype.focus = function(options) {
-                  focus.call(this, options)
-                  if (this.closest(".orchestra-agents")) console.info("AGENT_FOCUS", "call",
-                    JSON.stringify(summarize(this)), JSON.stringify(summarize(document.activeElement)))
-                }
-                let oldTab: Element | null = null
-                const observer = new MutationObserver(() => {
-                  const tab = document.querySelector("#agent-tab-configuration")
-                  if (tab !== oldTab) console.info("AGENT_FOCUS", "tab-replaced", !!tab, oldTab?.isConnected,
-                    !!document.querySelector('[data-slot="orchestra-chapter-loading"]'))
-                  oldTab = tab
-                })
-                observer.observe(document, { subtree: true, childList: true })
-              })
-          ''' + start)
-          screenshot = '    await page.screenshot({ path: info.outputPath("agents-tab-focus.png") })'
-          assert screenshot in body
-          snapshot = '''await page.evaluate(() => ({
-                active: document.activeElement?.tagName,
-                id: document.activeElement?.id,
-                focus: document.hasFocus(),
-              }))'''
-          body = body.replace(screenshot,
-            '    console.log("AGENT_FOCUS before-screenshot", JSON.stringify(' + snapshot + '))\n' +
-            screenshot + '\n' +
-            '    console.log("AGENT_FOCUS after-screenshot", JSON.stringify(' + snapshot + '))')
-          spec.write_text(body)
-          PY
-      - name: Reproduce the dark tab strip scenario
-        working-directory: packages/app-shell
-        run: |
-          bun run test:e2e:local --retries=0 --repeat-each=5 e2e/orchestra/visual-adversarial.spec.ts -g 'dark: keyboard focus outlines'
-      - name: Preserve Playwright evidence
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          name: agents-focus-${{ inputs.app_source }}
-          path: |
-            packages/app-shell/e2e/test-results
-            packages/app-shell/e2e/playwright-report
-          if-no-files-found: ignore
-          retention-days: 7
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: modules/atlas/package-lock.json
+
+      # modules/atlas/.github/workflows/ci.yml documents Atlas's standalone
+      # contract. This host-level job makes that contract reachable in this repo.
+      - name: Install Atlas dependencies
+        run: npm ci
+
+      - name: Typecheck Atlas
+        run: npm run typecheck
+
+      - name: Set Atlas EARS baseline
+        env:
+          BASE_SHA: ${{ inputs.atlas_source }}
+        run: node ../../script/atlas-baseline.mjs "$BASE_SHA"
+
+      - name: Run Atlas guards
+        run: |
+          npm run godfile-guard
+          npm run layer-guard
+          npm run reference-model-guard
+          npm run spec-conformance-guard
+          npm run id-integrity
+          npm run command-doc-guard
+          npm run wiring-guard
+          npm run adr-citation-guard
+          npm run req-clause-guard
+          npm run ears-coamend-guard
+          npm run doc-transcript-guard
+          npm run service-gate-guard
+          npm run own-snapshot-guard
+
+      - name: Test Own snapshot materializer
+        run: node --test scripts/materialize-own-snapshot.test.mjs
+
+      - name: Test Atlas historical source roots
+        run: node --test scripts/git-source-root.test.mjs scripts/own-history.test.mjs
+
+      - name: Test Own snapshot gate
+        run: npm test -- harness/gates/own-snapshot-guard.test.mjs
+
+      # The atlas-genesis workflow's scripts (frontier gate, judge): plain node:test, no install.
+      - name: Test atlas-genesis scripts
+        working-directory: ${{ github.workspace }}
+        run: node --test script/atlas-genesis/*.test.mjs
+
+      - name: Test Atlas product suite
+        run: npm test
