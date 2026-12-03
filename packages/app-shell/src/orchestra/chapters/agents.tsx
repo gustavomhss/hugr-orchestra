@@ -102,6 +102,7 @@ export default function Agents(props: ChapterPageProps) {
     const agent = displayed()
     return agent && agentKey(agent)
   }
+  // The profile stays interactive while this separate catalog loads or fails.
   const detail = useQuery(() => {
     const id = displayedID() ?? ""
     return {
@@ -436,7 +437,7 @@ export default function Agents(props: ChapterPageProps) {
                             status={availability(agent())}
                             working={workingAgents() ? working(agent()) : undefined}
                             modelName={modelName(agent())}
-                            detail={detail.isPending ? undefined : detail.data}
+                            detail={detail.dataUpdatedAt ? detail.data : undefined}
                             mcpServers={Object.keys(sync()[0].mcp)}
                             detailFailed={detail.isError}
                             onRetryDetail={() => void detail.refetch()}

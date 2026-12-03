@@ -11,6 +11,12 @@ for (const input of [
   test(input.scheme + ": keyboard focus outlines remain visible inside both tab strips", async ({ page }, info) => {
     await page.emulateMedia({ reducedMotion: input.reducedMotion })
     await setup(page, { models: true, roster: nativeAgents, scheme: input.scheme })
+    await page.route("**/api/agent/backend/detail?*", (route) =>
+      route.fulfill({
+        headers: { "access-control-allow-origin": "*" },
+        json: { location: { directory }, data: { tools: [], skills: [], engines: [] } },
+      }),
+    )
     await openAgents(page)
     await openAgent(page, "Backend specialist", true, "backend")
     await screen(page).getByRole("tab", { name: "Overview", exact: true }).focus()
@@ -26,8 +32,11 @@ for (const input of [
     expect(main.clipped).toEqual([])
     await page.screenshot({ path: info.outputPath("agents-tab-focus.png") })
 
+    await expect(configuration).toBeFocused()
     await page.keyboard.press("ArrowRight")
-    await expect(screen(page).getByRole("tab", { name: "Capabilities", exact: true })).toHaveAttribute("aria-selected", "true")
+    const capabilitiesTab = screen(page).getByRole("tab", { name: "Capabilities", exact: true })
+    await expect(capabilitiesTab).toHaveAttribute("aria-selected", "true")
+    await expect(capabilitiesTab).toBeFocused()
     await screen(page).getByRole("tab", { name: /^Tools/ }).focus()
     await page.keyboard.press("ArrowRight")
     const toolkit = screen(page).getByRole("tab", { name: /^Toolkit/ })
