@@ -214,7 +214,7 @@ async function prepareCliArtifact(logger: Logger, signal?: AbortSignal) {
   }
 }
 
-async function verifyBootstrapSignature(target: string, file: string, signal?: AbortSignal) {
+export async function verifyBootstrapSignature(target: string, file: string, signal?: AbortSignal) {
   signal?.throwIfAborted()
   const { signatureCheck } = await import("./cli-artifacts")
   const check = signatureCheck(target, file)

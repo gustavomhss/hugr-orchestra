@@ -1,16 +1,13 @@
-import { existsSync } from "node:fs"
 import { access } from "node:fs/promises"
-import { homedir } from "node:os"
 import { dirname, join, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 import { app } from "electron"
-import { credentialKeyEnv } from "./credential-key-env"
 import { MAC_SIGNED } from "./constants"
 import { getLogger } from "./logging"
-import { ripgrepEnv } from "./ripgrep-env"
 import { getUserShell, loadShellEnvAsync } from "./shell-env"
 import { getStore } from "./store"
 import { DEFAULT_SERVER_URL_KEY } from "./store-keys"
+import { createSidecarEnvironment, desktopEnv, filterShellEnv, sidecarEnvironment } from "./sidecar-env"
 
 export function getDefaultServerUrl(): string | null {
   const value = getStore().get(DEFAULT_SERVER_URL_KEY)
@@ -26,40 +23,15 @@ export function setDefaultServerUrl(url: string | null) {
   getStore().delete(DEFAULT_SERVER_URL_KEY)
 }
 
-function desktopEnv(userDataPath: string) {
-  return {
-    ORCHESTRA_EXPERIMENTAL_ICON_DISCOVERY: "true",
-    ORCHESTRA_EXPERIMENTAL_FILEWATCHER: "true",
-    ORCHESTRA_CLIENT: "desktop",
-    XDG_STATE_HOME: process.env.XDG_STATE_HOME ?? userDataPath,
-  }
-}
-
 export function applyDesktopEnv(userDataPath: string) {
   Object.assign(process.env, desktopEnv(userDataPath))
 }
 
-// Injectors must not ride the login shell into Electron or the sidecar. PATH still does:
-// the owned server needs the user's toolchain. Secrets stay on the sidecar only.
-const SHELL_ENV_BLOCKED = new Set([
-  "NODE_OPTIONS",
-  "NODE_REPL_EXTERNAL_MODULE",
-  "LD_PRELOAD",
-  "LD_LIBRARY_PATH",
-  "DYLD_INSERT_LIBRARIES",
-  "DYLD_LIBRARY_PATH",
-  "DYLD_FRAMEWORK_PATH",
-])
-
 let loginShellEnv: Record<string, string> | null = null
 
 function acceptShellEnv(shellEnv: Record<string, string> | null) {
-  if (!shellEnv) return null
-  const kept: Record<string, string> = {}
-  for (const [key, value] of Object.entries(shellEnv)) {
-    if (SHELL_ENV_BLOCKED.has(key)) continue
-    kept[key] = value
-  }
+  const kept = filterShellEnv(shellEnv)
+  if (!kept) return null
   loginShellEnv = kept
   if (kept.PATH) process.env.PATH = kept.PATH
   return kept
@@ -95,35 +67,10 @@ export async function sidecarLaunchEnv(userDataPath: string, shellReady?: Promis
     getLogger().warn("running from a build output that the next build deletes; install the app elsewhere", {
       resources: process.resourcesPath,
     })
-  return {
-    ...createSidecarEnv(),
-    // The SDK gets an explicit real-file path; its bundled module cannot resolve optional native packages.
-    ORCHESTRA_CLAUDE_CODE_EXECUTABLE: claudeExecutable,
-    ...ripgrepEnv(app.isPackaged, process.resourcesPath),
-    ORCHESTRA_CLAUDE_CODE_RESOURCES: dirname(claudeExecutable),
-    ORCHESTRA_LINUX_ROOT: join(userDataPath, "app-dock-linux"),
-    // Maestro's playbooks ship outside the app archive, where every tool can read them. Dev runs read the
-    // repository copy, since the bundled server cannot locate it from its own path.
-    ORCHESTRA_PLAYBOOKS_DIR: app.isPackaged
-      ? join(process.resourcesPath, "playbooks")
-      : resolve(outDir, "../../../../modules/maestro/coordination/playbooks"),
-    ...credentialKeyEnv({
-      platform: process.platform,
-      signed: MAC_SIGNED,
-      dataHome: process.env.XDG_DATA_HOME,
-      home: homedir(),
-      exists: existsSync,
-    }),
-  }
+  return sidecarEnvironment({ env: process.env, shell: loginShellEnv, userDataPath,
+    resourcesPath: process.resourcesPath, outDir, packaged: app.isPackaged, signed: MAC_SIGNED, claudeExecutable })
 }
 
 export function createSidecarEnv(): Record<string, string> {
-  const env = Object.fromEntries(
-    Object.entries(process.env).flatMap(([key, value]) => (value === undefined ? [] : [[key, value]])),
-  )
-  if (loginShellEnv) Object.assign(env, loginShellEnv)
-  delete env.DEBUG
-  for (const key of SHELL_ENV_BLOCKED) delete env[key]
-  if (process.platform === "linux") delete env.LD_PRELOAD
-  return env
+  return createSidecarEnvironment(process.env, loginShellEnv)
 }
