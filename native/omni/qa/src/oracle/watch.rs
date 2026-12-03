@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 use serde_json::Value;
 
 use super::rules::{self, Found, History, Who};
-use super::{Probe, Proc, Victim, filetime_now, host_usage, reap, snapshot};
+use super::{Probe, Proc, Reaped, Victim, filetime_now, host_usage, reap, snapshot};
 
 /// While a batch runs on Windows, a snapshot at least this often (the CIM query itself takes about as long), so that
 /// parent links are seen before parents exit.
@@ -45,11 +45,11 @@ impl Watch {
     /// The oracle for `host`, the process that uses the library (a runner; the orchestrator for its control). On
     /// Windows its history keeps every process created from `start` on (`before_spawn()`, read before the host or
     /// anything observed was started).
-    pub fn start(host: u32, start: u64) -> Watch {
+    pub fn start(host: u32, start: u64, trace: bool) -> Watch {
         let (tx, rx) = mpsc::channel();
         let left = Arc::new(Mutex::new(Vec::new()));
         let shared = left.clone();
-        std::thread::spawn(move || serve(host, start, &rx, &shared));
+        std::thread::spawn(move || serve(host, start, &rx, &shared, trace));
         Watch { tx, left }
     }
 
@@ -77,7 +77,7 @@ impl Watch {
     }
 }
 
-fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>) {
+fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>, trace: bool) {
     let who = Who {
         host,
         me: std::process::id(),
@@ -87,6 +87,7 @@ fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>) {
     // The roots named by the checks of the batch so far: on its last check, none of them is "the batch's".
     let mut named = BTreeSet::new();
     let mut armed = false;
+    let mut trace_checks = if trace { 2 } else { 0 };
     // Windows: the first snapshot pins the host's identity, while the orchestrator still holds its handle.
     // The time is read before the snapshot, as for every later sample: `last_seen` is when the observation began.
     if windows {
@@ -166,7 +167,15 @@ fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>) {
                         rules::victims(snap, &found.proven, &marked, &|_| false)
                     };
                     victims.extend(rules::victims(snap, &found.batch, &|_| false, &|p| hist.is_anchor(p)));
-                    kill(&victims, left);
+                    let trace = trace_checks > 0;
+                    if trace {
+                        trace_checks -= 1;
+                        trace_check(snap, who, &probe, &found, &victims);
+                    }
+                    let reaped = kill(&victims, left);
+                    if trace {
+                        eprintln!("qa-oracle-trace: task={} cleanup={reaped:?}", probe.tag);
+                    }
                     serde_json::to_value(found).map_err(|e| e.to_string())
                 }
                 (Ask::Final { prefix }, Ok(snap)) => {
@@ -194,14 +203,28 @@ fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>) {
     }
 }
 
+/// Records only the existing snapshot's identities for a diagnostic check. No extra lookup or cleanup.
+fn trace_check(snap: &[Proc], who: Who, probe: &Probe, found: &Found, victims: &[Victim]) {
+    let runner = snap.iter().find(|p| p.pid == who.host);
+    let supervisor = rules::supervisor(snap, who.host);
+    eprintln!(
+        "qa-oracle-trace: task={} since={} runner={runner:?} supervisor={supervisor:?} found={found:?}",
+        probe.tag, probe.since
+    );
+    for victim in victims {
+        eprintln!("qa-oracle-trace: task={} candidate={victim:?}", probe.tag);
+    }
+}
+
 /// Kills the `victims` that are confirmed again (`reap`); records those left running.
-fn kill(victims: &[Victim], left: &Mutex<Vec<u32>>) {
+fn kill(victims: &[Victim], left: &Mutex<Vec<u32>>) -> Reaped {
     let reaped = reap(victims);
     if let Ok(mut left) = left.lock() {
-        for pid in reaped.left {
+        for &pid in &reaped.left {
             if !left.contains(&pid) {
                 left.push(pid);
             }
         }
     }
+    reaped
 }

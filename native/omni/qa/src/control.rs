@@ -65,7 +65,7 @@ fn control_with(setup: &Setup, life: Duration, identify: Identify) -> Result<Res
         log(&tag, "go"),
         log(&tag, "decoy"),
     ];
-    let watch = Watch::start(std::process::id(), oracle::before_spawn());
+    let watch = Watch::start(std::process::id(), oracle::before_spawn(), false);
     let since = oracle::filetime_now();
     let ms = life.as_millis().to_string();
     let mut sentinel = start(Command::new(&setup.fixture).arg(format!("sleep={ms}")), "sentinel")?;

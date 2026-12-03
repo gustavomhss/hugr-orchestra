@@ -44,7 +44,11 @@ pub fn invoke(
         .map_err(|e| format!("{lang} runner: {e}"))?;
     let stdout = child.stdout.take().ok_or("no runner stdout")?;
     let stdin = Arc::new(Mutex::new(child.stdin.take().ok_or("no runner stdin")?));
-    let watch = Watch::start(child.id(), start);
+    let trace = cfg!(windows)
+        && (lang, workload, arm) == ("rust", "QA-E", "omni")
+        && std::env::var("GITHUB_ACTIONS").as_deref() == Ok("true")
+        && std::env::var("HUGR_QA_WIN_ORACLE_TRACE").as_deref() == Ok("1");
+    let watch = Watch::start(child.id(), start, trace);
     let records = Arc::new(Mutex::new(Vec::new()));
     let (done, drained) = mpsc::channel();
     let seen = records.clone();

@@ -23,7 +23,7 @@ fn an_expired_ask_kills_nothing() {
         .stderr(Stdio::null())
         .spawn()
         .unwrap();
-    let watch = Watch::start(std::process::id(), before_spawn());
+    let watch = Watch::start(std::process::id(), before_spawn(), false);
     let (tx, rx) = mpsc::channel();
     let answer: Answer = Box::new(move |result| {
         let _ = tx.send(result);
