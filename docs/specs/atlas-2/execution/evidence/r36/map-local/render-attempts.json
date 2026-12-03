@@ -1,0 +1,28 @@
+{
+  "baselineSource": "c1aefc71775ef33601a67e3e405e1764eaa44caf",
+  "candidateSource": "8b3c24b9b15d64366b02c217539aca5f572b124a",
+  "baselineModelSha256": "3c6eb96a6c53eafb916dc4323736137279c675628d6196c7474528a221742be4",
+  "candidateModelSha256": "0ceac454c0cc0180418e0959b3151650db130d864f645a17a3c16bd15238f04e",
+  "attempts": [
+    {
+      "scope": "full web app",
+      "result": "stopped",
+      "lastBuildPhase": "transforming",
+      "elapsedAtCancellationSeconds": 790,
+      "htmlEmitted": false,
+      "observations": 0
+    },
+    {
+      "scope": "Explorer replay before providing AtlasContext",
+      "result": "failed",
+      "error": "useAtlas must be used inside the Atlas chapter",
+      "observations": 0
+    },
+    {
+      "scope": "Explorer replay with AtlasContext and incomplete language adapter alias",
+      "result": "failed",
+      "error": "Language context must be used within a context provider",
+      "observations": 0
+    }
+  ]
+}
