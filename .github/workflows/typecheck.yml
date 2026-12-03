@@ -7,12 +7,17 @@ on:
         description: Exact Maestro history candidate commit
         required: true
         type: string
+      unit_only:
+        description: Repeat only the session store and baseline proof
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   browser:
+    if: ${{ !inputs.unit_only }}
     runs-on: windows-latest
     defaults:
       run:
@@ -99,4 +104,5 @@ jobs:
             exit 1
           fi
           cat "$log"
-          rg '^\(fail\).*pagination while session metadata is pending' "$log"
+          grep -E '^\(fail\).*pagination while session metadata is pending' "$log"
+          grep -F 'error: session metadata unavailable' "$log"
