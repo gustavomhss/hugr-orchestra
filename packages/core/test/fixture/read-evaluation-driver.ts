@@ -302,12 +302,11 @@ export function summary(episode: Episode) {
     success: episode.success, answerCorrect: episode.answerCorrect, evidenceCorrect: episode.evidenceCorrect,
     calls: episode.calls.length, readCalls: episode.calls.filter((call) => call.name === "read").length,
     grepCalls: episode.calls.filter((call) => call.name === "grep").length,
-    toolErrors: episode.calls.filter((call) => call.result.type === "error" && !call.denied).length,
-    invalidCalls: episode.calls.filter((call) => call.surfaceInvalid ||
-      (call.result.type === "error" && !call.denied && /invalid|schema|must|cannot combine|use path/i.test(ReadEvaluationSurface.resultText(call.result)))).length,
+    nonPermissionToolErrors: episode.calls.filter((call) => call.result.type === "error" && !call.denied).length,
+    surfaceInvalidCalls: episode.calls.filter((call) => call.surfaceInvalid).length,
     retainedReplayCalls: episode.calls.filter((call) => call.native !== null && typeof call.native === "object" &&
       "type" in call.native && call.native.type === "retained-page").length,
-    recoveryCalls: episode.calls.filter((call) => {
+    referenceCalls: episode.calls.filter((call) => {
       const input = call.canonicalInput
       return input !== null && typeof input === "object" && "ref" in input
     }).length,
