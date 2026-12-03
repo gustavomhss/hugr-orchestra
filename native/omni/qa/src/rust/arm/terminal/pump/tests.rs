@@ -6,14 +6,13 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::task::Poll;
 use std::time::{Duration, Instant};
 
-use hugr_omni::{Chunk, Data, Stream};
 use tokio::sync::mpsc::{UnboundedReceiver, UnboundedSender, unbounded_channel};
 use tokio::sync::oneshot;
 
-use super::{Reader, Seen, Terminal, Writer, during, more};
+use super::{OutputChunk, Reader, Seen, Terminal, Writer, during, more};
 
-impl Reader for UnboundedReceiver<Result<Chunk, String>> {
-    async fn next(&mut self) -> Option<Result<Chunk, String>> {
+impl Reader for UnboundedReceiver<Result<OutputChunk, String>> {
+    async fn next(&mut self) -> Option<Result<OutputChunk, String>> {
         self.recv().await
     }
 }
@@ -53,11 +52,10 @@ fn replies(fail: bool) -> (Replies, UnboundedReceiver<String>) {
     )
 }
 
-fn chunk(text: &str, lost: u64) -> Result<Chunk, String> {
-    Ok(Chunk {
-        stream: Stream::Pty,
-        data: Data::Text(text.to_owned()),
-        lost_before: (lost > 0).then_some(lost),
+fn chunk(text: &str, lost: u64) -> Result<OutputChunk, String> {
+    Ok(OutputChunk {
+        text: text.to_owned(),
+        lost,
     })
 }
 

@@ -3,7 +3,7 @@
 use std::future::Future;
 use std::time::Instant;
 
-use hugr_omni::{Child, Chunk, Output};
+use hugr_omni::{Child, Output};
 
 use super::{Seen, Terminal};
 
@@ -11,8 +11,13 @@ use super::{Seen, Terminal};
 mod tests;
 
 // These private boundaries let controls coordinate actual pending futures without a second output consumer.
+pub(super) struct OutputChunk {
+    text: String,
+    lost: u64,
+}
+
 pub(super) trait Reader {
-    fn next(&mut self) -> impl Future<Output = Option<Result<Chunk, String>>> + Send;
+    fn next(&mut self) -> impl Future<Output = Option<Result<OutputChunk, String>>> + Send;
 }
 
 pub(super) trait Writer {
@@ -20,8 +25,15 @@ pub(super) trait Writer {
 }
 
 impl Reader for Output {
-    async fn next(&mut self) -> Option<Result<Chunk, String>> {
-        Output::next(self).await.map(|chunk| chunk.map_err(|e| e.to_string()))
+    async fn next(&mut self) -> Option<Result<OutputChunk, String>> {
+        Output::next(self).await.map(|chunk| {
+            chunk
+                .map(|chunk| OutputChunk {
+                    text: chunk.data.to_string(),
+                    lost: chunk.lost_before.unwrap_or(0),
+                })
+                .map_err(|e| e.to_string())
+        })
     }
 }
 
@@ -89,12 +101,12 @@ pub(super) async fn during<T>(
 
 enum Event<T> {
     Done(Result<T, String>),
-    Chunk(Option<Result<Chunk, String>>),
+    Chunk(Option<Result<OutputChunk, String>>),
 }
 
 async fn consume(
     terminal: &mut Terminal,
-    chunk: Option<Result<Chunk, String>>,
+    chunk: Option<Result<OutputChunk, String>>,
     writer: &impl Writer,
     seen: &mut Seen,
     until: Option<Instant>,
@@ -104,9 +116,8 @@ async fn consume(
         return Ok(false);
     };
     let chunk = chunk?;
-    let text = chunk.data.to_string();
-    let replies = terminal.feed(&text, chunk.lost_before.unwrap_or(0));
-    seen.push(&text);
+    let replies = terminal.feed(&chunk.text, chunk.lost);
+    seen.push(&chunk.text);
     for reply in replies? {
         bounded(until, writer.write(&reply)).await?;
     }

@@ -4,6 +4,8 @@ mod selective;
 mod wire;
 
 #[cfg(test)]
+mod spawn_tests;
+#[cfg(test)]
 mod tests;
 
 use crate::{Ack, Exit, FailCode, MAX_FRAME, Msg, ProcEntry, ProtoError, Slot, Spawn};
@@ -304,12 +306,14 @@ pub fn decode(buf: &[u8]) -> Result<Option<(Msg, usize)>, ProtoError> {
 fn spawn(r: &mut Reader<'_>) -> Result<Spawn, ProtoError> {
     let req = r.u64()?;
     let program = r.bytes()?;
-    let mut argv = Vec::new();
-    for _ in 0..r.count(4)? {
+    let count = r.count(4)?;
+    let mut argv = Vec::with_capacity(count);
+    for _ in 0..count {
         argv.push(r.bytes()?);
     }
-    let mut env = Vec::new();
-    for _ in 0..r.count(8)? {
+    let count = r.count(8)?;
+    let mut env = Vec::with_capacity(count);
+    for _ in 0..count {
         env.push((r.bytes()?, r.bytes()?));
     }
     let cwd = r.bytes()?;

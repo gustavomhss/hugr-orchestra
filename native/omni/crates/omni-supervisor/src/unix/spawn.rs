@@ -10,6 +10,9 @@ use std::os::unix::ffi::OsStrExt;
 
 use omni_proto::{FailCode, Spawn};
 
+#[cfg(test)]
+mod tests;
+
 /// Why a spawn failed, as reported in `SpawnFailed`.
 #[derive(Debug)]
 pub(super) struct Fail {
@@ -33,9 +36,9 @@ pub(super) struct Prepared {
 }
 
 impl Prepared {
-    pub(super) fn new(s: &Spawn) -> Result<Prepared, Fail> {
+    pub(super) fn new(s: Spawn) -> Result<Prepared, Fail> {
         let invalid = |what: &str| Fail::new(FailCode::Invalid, 0, what.to_owned());
-        let c = |b: &[u8], what: &str| CString::new(b).map_err(|_| invalid(&format!("{what} contains a NUL byte")));
+        let c = |b: Vec<u8>, what: &str| CString::new(b).map_err(|_| invalid(&format!("{what} contains a NUL byte")));
         if s.program.first() != Some(&b'/') {
             return Err(invalid("the program path is not absolute"));
         }
@@ -49,17 +52,21 @@ impl Prepared {
             return Err(invalid("a verbatim command line exists only on Windows"));
         }
         let mut envp = Vec::with_capacity(s.env.len());
-        for (k, v) in &s.env {
+        for (mut k, v) in s.env {
             if k.is_empty() || k.contains(&b'=') {
                 return Err(invalid("an environment name is empty or contains '='"));
             }
-            envp.push(c(&[k.as_slice(), b"=", v.as_slice()].concat(), "an environment entry")?);
+            // Reuse the decoded key, including room for CString's trailing NUL. No request bytes are cached.
+            k.reserve_exact(v.len() + 2);
+            k.push(b'=');
+            k.extend_from_slice(&v);
+            envp.push(c(k, "an environment entry")?);
         }
         Ok(Prepared {
-            program: c(&s.program, "the program path")?,
-            argv: s.argv.iter().map(|a| c(a, "an argument")).collect::<Result<_, _>>()?,
+            program: c(s.program, "the program path")?,
+            argv: s.argv.into_iter().map(|a| c(a, "an argument")).collect::<Result<_, _>>()?,
             envp,
-            cwd: c(&s.cwd, "the working directory")?,
+            cwd: c(s.cwd, "the working directory")?,
         })
     }
 

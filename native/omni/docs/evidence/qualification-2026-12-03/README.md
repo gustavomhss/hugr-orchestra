@@ -1,12 +1,12 @@
 # Linux contracts and full-workload qualification — 2026-12-03
 
-Status: **IN PROGRESS; K4 RUST AND POWERSHELL INTERACTIVE BLOCK QUALIFICATION**. This round starts from canonical Orchestra
+Status: **IN PROGRESS; RUST K4 AND QA PREFLIGHT BLOCK QUALIFICATION**. This round starts from canonical Orchestra
 `38ea5b85143e318f1a8009f2d178190070989a00`, after PR #1840. Version remains `0.1.0`, with the main npm
 package and all eight native optional packages. The previous [release evidence](../release-2026-12-03/README.md)
 retains its own source identities and results.
 
 The implementation is reviewed in [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843).
-All four failed runs are retained below. Passing lanes retain their limited results; the candidate has no global PASS.
+All five failed runs are retained below. Passing lanes retain their limited results; the candidate has no global PASS.
 
 ## Finite acceptance boundary
 
@@ -213,3 +213,53 @@ scenarios and seven installed consumers; all nine staged binaries were identical
 they do not replace the missing x64 release and full-workload measurements. The public registry observation
 again establishes no publishing authority. The [preparation review](reviews/preflight-corrections.json)
 records the bounded corrections; the next candidate must pass the original gates.
+
+## Fifth run: Rust K4 fails; QA test-target preparation fails
+
+Source `fd3daddc1cefd18674fba88500eea1b75322db5c`, tree `62c8aecd0bed8925b4f6942b52de7f0fa09c600e`,
+Omni tree `40d008804889db94fc1a18e09d263f2778d96e3d` ran once in
+[run 47125009274](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47125009274). Overall **FAIL**.
+The [run record](runs/fd3daddc/run.json) preserves all six artifact identities and job outcomes. The
+[retention manifest](runs/fd3daddc/retained-files.json) maps 196 original archive entries and both failed-job
+logs to their retained bytes. Twenty-one binary, tarball and compressed-trace entries remain in the
+identified Actions archives, whose expiry dates are recorded; they are not claimed as permanently retained.
+
+The three additional Linux contract and installed-SDK lanes passed: 38 suites, 491 contract-scenario executions,
+seven installed consumers, 35 common cases, six Node Worker controls and six literal Node guide examples.
+An independent audit matched the 369 source inputs, 138 raw suite-output references and all build/SDK identities.
+The x64 release gate reached the original
+K4 with 30 warmups and 1,000 samples per arm. Both Rust metrics failed; both Node metrics passed.
+
+| Median, microseconds | Omni | stdlib | Original limit | Result |
+| --- | ---: | ---: | ---: | --- |
+| Rust until PID | 578.077 | 148.169 | 448.169 | FAIL |
+| Rust round trip | 1,062.138 | 663.590 | 963.590 | FAIL |
+| Node until PID | 1,184.835 | 1,397.299 | 1,746.624 | PASS |
+| Node round trip | 1,694.610 | 1,852.401 | 2,315.501 | PASS |
+
+The [K4 receipt](runs/fd3daddc/k4/receipt.json) and original raw records retain this failure. The separate
+[diagnostic](runs/fd3daddc/k4/diagnostic/receipt.json) remains `qualifying:false`; its traced timings cannot
+replace either failed metric. The reader pool and private channel buffer are present in this source, so the
+older formatting-only explanation no longer describes the K4 blocker.
+
+The [full-QA job](runs/fd3daddc/full-qa-job.txt) built the release QA host and fixture, then failed its Clippy
+test-target check. A control constructed the public `#[non_exhaustive] Chunk` as a struct literal (E0639).
+The private terminal state also enlarged `Proc::Omni` enough to trigger `large_enum_variant` under
+`-D warnings`. No full workload or negative-orphan measurement ran on this source. The full-QA artifact
+contains only the two compiled executables; there is no successful workload report to infer from it.
+
+### Recovery corrections pending qualification
+
+The [independent preparation review](reviews/resume-qa-preflight.json) accepts the three-file harness
+correction for CI. Only the PTY terminal state is boxed, leaving the pipe/K4 path without a new allocation.
+The output adapter converts public chunks into a private text/loss payload; controls exercise the same
+pump without constructing a public extensible struct. No assertion, deadline, output-loss check or lint is
+removed. Static review is not a compiler or runtime result.
+
+The lead also authorized a bounded allocation correction after inspecting the r15 trace: reserve decoded
+argument/environment vectors from already-validated counts, and transfer owned request bytes into the
+supervisor's prepared C strings. This removes repeated growth and temporary copies; it adds no environment
+cache and changes no wire message, public API, signals or containment scans. The mechanism must receive
+independent review and the original untraced K4 gate. The [derived trace analysis](runs/fd3daddc/k4-allocation-analysis.json)
+records the evidence and its limits; the [independent source review](reviews/resume-spawn-allocation.json)
+accepts the five files and six private controls for CI without P0/P1 findings. Its measured benefit remains unknown.

@@ -1,0 +1,3 @@
+{"kind":"k4","workload":"K4","name":"spawn-exit","arm":"omni","ms":0,"hung":false,"orphans":0,"incomplete":0,"unobserved":false,"lost":0,"pid_p50_us":578.077,"rt_p50_us":1062.138,"samples":1000}
+{"kind":"k4","workload":"K4","name":"spawn-exit","arm":"std","ms":0,"hung":false,"orphans":0,"incomplete":0,"unobserved":false,"lost":0,"pid_p50_us":148.169,"rt_p50_us":663.59,"samples":1000}
+{"kind":"end","workload":"","name":"","arm":"","ms":0,"hung":false,"orphans":0,"incomplete":0,"unobserved":false,"lost":0}

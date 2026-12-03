@@ -1,0 +1,20 @@
+{
+  "schema": "hugr-omni-static-review-v1",
+  "baseHead": "fd3daddc1cefd18674fba88500eea1b75322db5c",
+  "reviewer": "independent read-only recovery reviewer",
+  "verdict": "PASS_FOR_CI",
+  "p0": 0,
+  "p1": 0,
+  "runtimeVerification": "NOT_RUN: requires GitHub Actions Linux",
+  "files": [
+    {"path": "qa/src/rust/arm.rs", "sha256": "646867a0616d474f836e8624d3c01190a680759d1bb46063f1480f380edc74b4"},
+    {"path": "qa/src/rust/arm/terminal/pump.rs", "sha256": "63b3cd28ecdc2d1a350c7bbffd365a200f201561bc83c69465e4f4928c8afd88"},
+    {"path": "qa/src/rust/arm/terminal/pump/tests.rs", "sha256": "9b6e8baf726611d1f7bd448a5da881441466f1028bc5f3212d63135ea4576de3"}
+  ],
+  "findings": [
+    "Box is allocated only for PTY state; pipe, soak and K4 gain no allocation.",
+    "Private OutputChunk retains the previous text conversion and lost_before normalization without changing the public API.",
+    "All existing controls and assertions remain; one output reader, one pinned operation, root-exit semantics, absolute deadlines and failure poisoning are preserved.",
+    "Git diff whitespace validation passed; no local product build, test or formatter ran."
+  ]
+}

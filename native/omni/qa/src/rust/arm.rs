@@ -242,12 +242,12 @@ pub struct OmniProc {
     child: OmniChild,
     out: Output,
     seen: Seen,
-    terminal: Option<terminal::Terminal>,
+    terminal: Option<Box<terminal::Terminal>>,
 }
 
 impl OmniProc {
     fn new(child: OmniChild, out: Output) -> OmniProc {
-        let terminal = matches!(&child, OmniChild::Pty(_)).then(terminal::Terminal::new);
+        let terminal = matches!(&child, OmniChild::Pty(_)).then(|| Box::new(terminal::Terminal::new()));
         OmniProc {
             child,
             out,
