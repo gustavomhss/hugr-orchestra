@@ -83,6 +83,22 @@ fn a_clean_env_is_only_what_was_passed_plus_system_root_on_windows() {
 }
 
 #[test]
+fn clean_unix_env_keeps_final_assignments_in_call_order() {
+    let overrides = [
+        (os("PATH"), Some(os("/first"))),
+        (os("Drop"), Some(os("1"))),
+        (os("Path"), Some(os("/other"))),
+        (os("Z"), Some(os("last unique"))),
+        (os("PATH"), Some(os("/last"))),
+        (os("Drop"), None),
+    ];
+    assert_eq!(
+        merge(vars(&[("Host", "ignored")]), &overrides, false, Os::Unix),
+        vars(&[("Path", "/other"), ("Z", "last unique"), ("PATH", "/last")])
+    );
+}
+
+#[test]
 fn env_names_ignore_case_on_windows_only() {
     let host = vars(&[("Path", "/old"), ("Äpfel", "1")]);
     let overrides = [(os("PATH"), Some(os("/new"))), (os("äPFEL"), None)];
