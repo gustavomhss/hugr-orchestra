@@ -1,0 +1,103 @@
+{
+  "schema": "hugr-omni-windows-node-retention-probe-v1",
+  "qualifying": false,
+  "source": "eddd8f8dafec5fd97737085db1c8d5c871697f7e",
+  "node": {
+    "version": "v22.23.5",
+    "arch": "arm64",
+    "executable": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\arm64\\node.exe",
+    "pid": 8432
+  },
+  "identityBefore": {
+    "fixture": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-fixture.exe",
+      "sha256": "6f83b0328e1d6890b33c5310ad0022b98dc0be241d49203b0bffcb0d5fb37214"
+    },
+    "supervisor": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\conpty-k6\\package\\hugr-omni-supervisor.exe",
+      "sha256": "8df8eb56d33ef5930a6162bc14db3bcc267d67b588194d43dfe625b5dc1cf413"
+    },
+    "addon": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\conpty-k6\\package\\hugr_omni.node",
+      "sha256": "cc96e7aacbfbe2e8a68e597615ffd73bdff420ed04a407badc9bb3c3eeba123d"
+    },
+    "conpty": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\conpty-k6\\package\\conpty.dll",
+      "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+    },
+    "openConsole": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\conpty-k6\\package\\OpenConsole.exe",
+      "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+    }
+  },
+  "baseline": [
+    {
+      "at": "2026-12-03T23:39:50.112Z",
+      "handles": 73
+    },
+    {
+      "at": "2026-12-03T23:39:50.619Z",
+      "handles": 73
+    },
+    {
+      "at": "2026-12-03T23:39:51.132Z",
+      "handles": 73
+    }
+  ],
+  "recovery": [
+    {
+      "at": "2026-12-03T23:39:52.302Z",
+      "handles": 73,
+      "finalized": [
+        1292,
+        7632,
+        8212,
+        9060,
+        2436
+      ]
+    }
+  ],
+  "pass": true,
+  "supervisor": {
+    "created": "134408147893704110",
+    "architecture": "Arm64",
+    "parentPid": 8432,
+    "image": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\conpty-k6\\package\\hugr-omni-supervisor.exe",
+    "pid": 10936
+  },
+  "baselineHandles": 73,
+  "held": {
+    "at": "2026-12-03T23:39:51.774Z",
+    "handles": 78
+  },
+  "heldPids": [
+    9060,
+    8212,
+    7632,
+    1292,
+    2436
+  ],
+  "heldDelta": 5,
+  "identityAfter": {
+    "fixture": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-fixture.exe",
+      "sha256": "6f83b0328e1d6890b33c5310ad0022b98dc0be241d49203b0bffcb0d5fb37214"
+    },
+    "supervisor": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\conpty-k6\\package\\hugr-omni-supervisor.exe",
+      "sha256": "8df8eb56d33ef5930a6162bc14db3bcc267d67b588194d43dfe625b5dc1cf413"
+    },
+    "addon": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\conpty-k6\\package\\hugr_omni.node",
+      "sha256": "cc96e7aacbfbe2e8a68e597615ffd73bdff420ed04a407badc9bb3c3eeba123d"
+    },
+    "conpty": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\conpty-k6\\package\\conpty.dll",
+      "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+    },
+    "openConsole": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\conpty-k6\\package\\OpenConsole.exe",
+      "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+    }
+  }
+}
