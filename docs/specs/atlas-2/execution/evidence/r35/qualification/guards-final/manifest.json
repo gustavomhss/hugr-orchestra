@@ -1,0 +1,71 @@
+{
+  "schema": "atlas-r35-final-checks-archive-v1",
+  "verifiedPRHead": "6520c28842e705d4909fa76c96a21d2831e941e5",
+  "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "files": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-final/README.md",
+      "bytes": 2775,
+      "sha256": "373a7d9d2fffecfc4c91e4f49bed70253a903d6d8ddeb15e52bbfa6197e569af",
+      "gitBlob": "fcaaec678a002f9ad6ebb74486274f917c07696f",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-final/atlas-guard-job.log.gz",
+      "bytes": 24757,
+      "sha256": "c45a1e2f101193ce941fa4ac2c98af631c48b08e2f4854a81025de49e49f222e",
+      "gitBlob": "6826e8926d4c506b34d34d665196b88cd6b94f41",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-final/findings.json",
+      "bytes": 50396,
+      "sha256": "ed40f02ecae1f126418fc2c30d86ee3e1748b099dde684ad23c9b505f5af090a",
+      "gitBlob": "795000d1c734e38dcae76d63b090902671e5ade1",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-final/github-metadata.json",
+      "bytes": 44260,
+      "sha256": "74e94382b7a96ac144cbb91d7e3b45955139b3d8a90e419f46064203de405cc7",
+      "gitBlob": "a155a4b98911150e9bd0ea2b6bc8af4846c3b7cf",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-final/guards-job.log.gz",
+      "bytes": 29613,
+      "sha256": "dd739ba959a65deeabe37c518f27b567dc8f679f3e1570b541b7e6cf30c10bfe",
+      "gitBlob": "b171016c3c181df353555297cf9c56fa3802cac4",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-final/publication-independent-review.json",
+      "bytes": 4958,
+      "sha256": "8ff071300c6060edd6204146b06b53b59e270f0a8e420f329a8f7a9085f6b2da",
+      "gitBlob": "d44799178a048c73281fc36e5e1d980d4affa66f",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-final/publication.json",
+      "bytes": 709,
+      "sha256": "2f3ad081035a32f7a5c19f23355a3b34c6ebb5722bea64d582fa96258e068582",
+      "gitBlob": "43543b54b4a856c0c460dfcb37eb75ff002171ab",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-final/review.json",
+      "bytes": 5007,
+      "sha256": "3e8cd4973255945832a03aa1e5d27733e346f3b87c76f013405759c54a4dde58",
+      "gitBlob": "b99dbe0553c260c450f28d53af73a846df2e81b3",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-final/source-bindings.json",
+      "bytes": 35545,
+      "sha256": "f4379eb78d437daf8890137149d0642be94c7e4f19ad4c93b0e33e74807a1016",
+      "gitBlob": "e5913df0cfc0be1689f58f99456f0fc8c6b102db",
+      "mode": "100644"
+    }
+  ],
+  "selfExcluded": true
+}

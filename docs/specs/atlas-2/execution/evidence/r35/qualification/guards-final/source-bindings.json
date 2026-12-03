@@ -1,0 +1,1061 @@
+{
+  "schema": "atlas.r35.guards-final.source-bindings.v1",
+  "head": "6520c28842e705d4909fa76c96a21d2831e941e5",
+  "headTree": "6d45276a808478ecd029e7c462a0d0901eb5d41b",
+  "parent": "d38334b270acd08e11c1f2425f647ce462f68886",
+  "syntheticMerge": {
+    "sha": "0f6d031ac9c97d6b1a6d665923004859217de1cb",
+    "tree": "27be3732e65f1eed0df593d4a85e8cb333b0051d",
+    "parents": [
+      "b2437db1424a31351863ceda6c2920119cd4ab83",
+      "6520c28842e705d4909fa76c96a21d2831e941e5"
+    ]
+  },
+  "comparison": {
+    "repository_full_name": "gustavomhss/hugr-orchestra",
+    "base": "d38334b270acd08e11c1f2425f647ce462f68886",
+    "head": "6520c28842e705d4909fa76c96a21d2831e941e5",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "d38334b270acd08e11c1f2425f647ce462f68886",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/d38334b270acd08e11c1f2425f647ce462f68886",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/d38334b270acd08e11c1f2425f647ce462f68886"
+    },
+    "merge_base_commit": {
+      "sha": "d38334b270acd08e11c1f2425f647ce462f68886",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/d38334b270acd08e11c1f2425f647ce462f68886",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/d38334b270acd08e11c1f2425f647ce462f68886"
+    },
+    "files": [
+      {
+        "filename": "docs/specs/atlas-2/execution/CURRENT.md",
+        "status": "modified",
+        "additions": 38,
+        "deletions": 26,
+        "changes": 64,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/RESUME.md",
+        "status": "modified",
+        "additions": 38,
+        "deletions": 4,
+        "changes": 42,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/README.md",
+        "status": "added",
+        "additions": 45,
+        "deletions": 0,
+        "changes": 45,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/checkpoint-verification.json",
+        "status": "added",
+        "additions": 12,
+        "deletions": 0,
+        "changes": 12,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/README.md",
+        "status": "added",
+        "additions": 61,
+        "deletions": 0,
+        "changes": 61,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/archive-binding.json",
+        "status": "added",
+        "additions": 2140,
+        "deletions": 0,
+        "changes": 2140,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/assemble_review.py",
+        "status": "added",
+        "additions": 115,
+        "deletions": 0,
+        "changes": 115,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/audit-reproducer.tar.xz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/comparison-r33-r35.json",
+        "status": "added",
+        "additions": 398,
+        "deletions": 0,
+        "changes": 398,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/contract.json",
+        "status": "added",
+        "additions": 173,
+        "deletions": 0,
+        "changes": 173,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/exact-source-provenance.json",
+        "status": "added",
+        "additions": 116,
+        "deletions": 0,
+        "changes": 116,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/execution-manifest.json",
+        "status": "added",
+        "additions": 281,
+        "deletions": 0,
+        "changes": 281,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/github/README.md",
+        "status": "added",
+        "additions": 26,
+        "deletions": 0,
+        "changes": 26,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/github/artifactmetadata.json",
+        "status": "added",
+        "additions": 25,
+        "deletions": 0,
+        "changes": 25,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/github/cleanuplog.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/github/jobs.initial.json",
+        "status": "added",
+        "additions": 200,
+        "deletions": 0,
+        "changes": 200,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/github/jobs.json",
+        "status": "added",
+        "additions": 341,
+        "deletions": 0,
+        "changes": 341,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/github/logged-summaries.json",
+        "status": "added",
+        "additions": 236,
+        "deletions": 0,
+        "changes": 236,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/github/request.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/github/review.json",
+        "status": "added",
+        "additions": 174,
+        "deletions": 0,
+        "changes": 174,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/github/run.initial.json",
+        "status": "added",
+        "additions": 224,
+        "deletions": 0,
+        "changes": 224,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/github/run.json",
+        "status": "added",
+        "additions": 224,
+        "deletions": 0,
+        "changes": 224,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/github/snapshot-commit.json",
+        "status": "added",
+        "additions": 35,
+        "deletions": 0,
+        "changes": 35,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/github/source-bindings.json",
+        "status": "added",
+        "additions": 51,
+        "deletions": 0,
+        "changes": 51,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/github/workflow.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/images/README.md",
+        "status": "added",
+        "additions": 13,
+        "deletions": 0,
+        "changes": 13,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/images/final-review.json",
+        "status": "added",
+        "additions": 2888,
+        "deletions": 0,
+        "changes": 2888,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/images/image-inventory.json",
+        "status": "added",
+        "additions": 13059,
+        "deletions": 0,
+        "changes": 13059,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/images/independent-visual-review.json",
+        "status": "added",
+        "additions": 345,
+        "deletions": 0,
+        "changes": 345,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/images/inventory_images.py",
+        "status": "added",
+        "additions": 250,
+        "deletions": 0,
+        "changes": 250,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/images/manifest.json",
+        "status": "added",
+        "additions": 28,
+        "deletions": 0,
+        "changes": 28,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/images/provenance.json",
+        "status": "added",
+        "additions": 20,
+        "deletions": 0,
+        "changes": 20,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/images/representative-plan.json",
+        "status": "added",
+        "additions": 408,
+        "deletions": 0,
+        "changes": 408,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/images/root-visual-review.json",
+        "status": "added",
+        "additions": 149,
+        "deletions": 0,
+        "changes": 149,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/preservation.json",
+        "status": "added",
+        "additions": 2508,
+        "deletions": 0,
+        "changes": 2508,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/preserve_artifact.py",
+        "status": "added",
+        "additions": 105,
+        "deletions": 0,
+        "changes": 105,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/r35-performance-original.zip.xz.part01",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/review.initial.json",
+        "status": "added",
+        "additions": 12231,
+        "deletions": 0,
+        "changes": 12231,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/performance/review.json",
+        "status": "added",
+        "additions": 313,
+        "deletions": 0,
+        "changes": 313,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/publication-manifest.json",
+        "status": "added",
+        "additions": 899,
+        "deletions": 0,
+        "changes": 899,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/README.md",
+        "status": "added",
+        "additions": 34,
+        "deletions": 0,
+        "changes": 34,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/artifacts/atlas-r35-page-final.zip",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/artifacts/atlas-snapshot-refresh-receipt.json",
+        "status": "added",
+        "additions": 114,
+        "deletions": 0,
+        "changes": 114,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/artifacts/inventory.json",
+        "status": "added",
+        "additions": 103,
+        "deletions": 0,
+        "changes": 103,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/artifacts/playwright-runtime.json",
+        "status": "added",
+        "additions": 192,
+        "deletions": 0,
+        "changes": 192,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/artifacts/playwright-selection.json",
+        "status": "added",
+        "additions": 107,
+        "deletions": 0,
+        "changes": 107,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/artifacts/runtime-request.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/artifacts/stability.json",
+        "status": "added",
+        "additions": 25,
+        "deletions": 0,
+        "changes": 25,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/gates.json",
+        "status": "added",
+        "additions": 426,
+        "deletions": 0,
+        "changes": 426,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/inputs/combined-page.ci-run.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/inputs/combined-requests.json",
+        "status": "added",
+        "additions": 62,
+        "deletions": 0,
+        "changes": 62,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/inputs/combined-types.ci-run.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/inputs/combined-ui.ci-run.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47130026918-144336878039.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47130026918-144338367782.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47130035870-144336911691.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47130035870-144340472206.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47130046718-144336946501.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47130046718-144338441711.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47131235651-144341195381.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47131235651-144344717390.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47132373967-144345259003.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47132373967-144346503547.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47132383743-144345292143.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47132383743-144348211431.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47132394330-144345328903.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/47132394330-144347630842.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/logs/index.json",
+        "status": "added",
+        "additions": 174,
+        "deletions": 0,
+        "changes": 174,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/manifest.json",
+        "status": "added",
+        "additions": 332,
+        "deletions": 0,
+        "changes": 332,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/commit-41138d6f7c4e2c28e8369d5f7e6a462bac49c420.json",
+        "status": "added",
+        "additions": 40,
+        "deletions": 0,
+        "changes": 40,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/commit-898be25800d67d8dd6e788142b756c175dc45af0.json",
+        "status": "added",
+        "additions": 40,
+        "deletions": 0,
+        "changes": 40,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/commit-ac4a52695ef12513c6fc8988627e4e56c420a9ec.json",
+        "status": "added",
+        "additions": 40,
+        "deletions": 0,
+        "changes": 40,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/compare-41138d6f7c4e2c28e8369d5f7e6a462bac49c420.json",
+        "status": "added",
+        "additions": 30,
+        "deletions": 0,
+        "changes": 30,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/compare-898be25800d67d8dd6e788142b756c175dc45af0.json",
+        "status": "added",
+        "additions": 30,
+        "deletions": 0,
+        "changes": 30,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/compare-ac4a52695ef12513c6fc8988627e4e56c420a9ec.json",
+        "status": "added",
+        "additions": 30,
+        "deletions": 0,
+        "changes": 30,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/final-page-artifacts.json",
+        "status": "added",
+        "additions": 23,
+        "deletions": 0,
+        "changes": 23,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-git-41138d6f7c4e2c28e8369d5f7e6a462bac49c420.json",
+        "status": "added",
+        "additions": 35,
+        "deletions": 0,
+        "changes": 35,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-git-898be25800d67d8dd6e788142b756c175dc45af0.json",
+        "status": "added",
+        "additions": 35,
+        "deletions": 0,
+        "changes": 35,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-git-ac4a52695ef12513c6fc8988627e4e56c420a9ec.json",
+        "status": "added",
+        "additions": 35,
+        "deletions": 0,
+        "changes": 35,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-git-b96c055f5f416b246773cc05c07f6239d888f9e0.json",
+        "status": "added",
+        "additions": 35,
+        "deletions": 0,
+        "changes": 35,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-run-47130026918.json",
+        "status": "added",
+        "additions": 224,
+        "deletions": 0,
+        "changes": 224,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-run-47130035870.json",
+        "status": "added",
+        "additions": 224,
+        "deletions": 0,
+        "changes": 224,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-run-47130046718.json",
+        "status": "added",
+        "additions": 224,
+        "deletions": 0,
+        "changes": 224,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-run-47131235651.json",
+        "status": "added",
+        "additions": 224,
+        "deletions": 0,
+        "changes": 224,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-run-47132373967.json",
+        "status": "added",
+        "additions": 224,
+        "deletions": 0,
+        "changes": 224,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-run-47132383743.json",
+        "status": "added",
+        "additions": 224,
+        "deletions": 0,
+        "changes": 224,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-run-47132394330.json",
+        "status": "added",
+        "additions": 224,
+        "deletions": 0,
+        "changes": 224,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-tree-5ba9bc9bce67b2f35e90988ba3840a850ee219b5.json",
+        "status": "added",
+        "additions": 340,
+        "deletions": 0,
+        "changes": 340,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-tree-674c0321719e66974a1fb7065db91378fbcade68.json",
+        "status": "added",
+        "additions": 340,
+        "deletions": 0,
+        "changes": 340,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-tree-99915d44e61512592efd37ba8db8e0c342c96eab.json",
+        "status": "added",
+        "additions": 340,
+        "deletions": 0,
+        "changes": 340,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/raw-tree-ec8785f3547da4436ff30a27d9d33bfaffde2215.json",
+        "status": "added",
+        "additions": 332,
+        "deletions": 0,
+        "changes": 332,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/request-41138d6f7c4e2c28e8369d5f7e6a462bac49c420.json",
+        "status": "added",
+        "additions": 7,
+        "deletions": 0,
+        "changes": 7,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/request-898be25800d67d8dd6e788142b756c175dc45af0.json",
+        "status": "added",
+        "additions": 7,
+        "deletions": 0,
+        "changes": 7,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/request-ac4a52695ef12513c6fc8988627e4e56c420a9ec.json",
+        "status": "added",
+        "additions": 7,
+        "deletions": 0,
+        "changes": 7,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/run-47130026918-jobs.json",
+        "status": "added",
+        "additions": 228,
+        "deletions": 0,
+        "changes": 228,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/run-47130035870-jobs.json",
+        "status": "added",
+        "additions": 228,
+        "deletions": 0,
+        "changes": 228,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/run-47130046718-jobs.json",
+        "status": "added",
+        "additions": 222,
+        "deletions": 0,
+        "changes": 222,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/run-47131235651-jobs.json",
+        "status": "added",
+        "additions": 234,
+        "deletions": 0,
+        "changes": 234,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/run-47132373967-jobs.json",
+        "status": "added",
+        "additions": 228,
+        "deletions": 0,
+        "changes": 228,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/run-47132383743-jobs.json",
+        "status": "added",
+        "additions": 228,
+        "deletions": 0,
+        "changes": 228,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/run-47132394330-jobs.json",
+        "status": "added",
+        "additions": 234,
+        "deletions": 0,
+        "changes": 234,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/runs-41138d6f7c4e2c28e8369d5f7e6a462bac49c420.json",
+        "status": "added",
+        "additions": 14,
+        "deletions": 0,
+        "changes": 14,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/runs-898be25800d67d8dd6e788142b756c175dc45af0.json",
+        "status": "added",
+        "additions": 14,
+        "deletions": 0,
+        "changes": 14,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/metadata/runs-ac4a52695ef12513c6fc8988627e4e56c420a9ec.json",
+        "status": "added",
+        "additions": 14,
+        "deletions": 0,
+        "changes": 14,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/combined/source-bindings.json",
+        "status": "added",
+        "additions": 116,
+        "deletions": 0,
+        "changes": 116,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-interim/README.md",
+        "status": "added",
+        "additions": 28,
+        "deletions": 0,
+        "changes": 28,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-interim/atlas-guard-job.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-interim/findings.json",
+        "status": "added",
+        "additions": 829,
+        "deletions": 0,
+        "changes": 829,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-interim/github-metadata.json",
+        "status": "added",
+        "additions": 721,
+        "deletions": 0,
+        "changes": 721,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-interim/guards-job.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/guards-interim/review.json",
+        "status": "added",
+        "additions": 117,
+        "deletions": 0,
+        "changes": 117,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/server/README.md",
+        "status": "added",
+        "additions": 13,
+        "deletions": 0,
+        "changes": 13,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/server/cleanup-job.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/server/github-metadata.json",
+        "status": "added",
+        "additions": 314,
+        "deletions": 0,
+        "changes": 314,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/server/request.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/server/review.json",
+        "status": "added",
+        "additions": 89,
+        "deletions": 0,
+        "changes": 89,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/server/server-job.log.gz",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/qualification/server/source-bindings.json",
+        "status": "added",
+        "additions": 46,
+        "deletions": 0,
+        "changes": 46,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/reviews/independent-static.json",
+        "status": "added",
+        "additions": 35,
+        "deletions": 0,
+        "changes": 35,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/reviews/integration-guard-preflight.json",
+        "status": "added",
+        "additions": 212,
+        "deletions": 0,
+        "changes": 212,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/reviews/next-bottleneck.json",
+        "status": "added",
+        "additions": 167,
+        "deletions": 0,
+        "changes": 167,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/reviews/page-visual.json",
+        "status": "added",
+        "additions": 34,
+        "deletions": 0,
+        "changes": 34,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/reviews/preexisting-stale-owner.json",
+        "status": "added",
+        "additions": 58,
+        "deletions": 0,
+        "changes": 58,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/reviews/server-proposal.md",
+        "status": "added",
+        "additions": 43,
+        "deletions": 0,
+        "changes": 43,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/reviews/signal-author.json",
+        "status": "added",
+        "additions": 64,
+        "deletions": 0,
+        "changes": 64,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/reviews/signal-independent.json",
+        "status": "added",
+        "additions": 40,
+        "deletions": 0,
+        "changes": 40,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/reviews/ui-initial.md",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/specs/atlas-2/execution/evidence/r35/source-bindings.json",
+        "status": "added",
+        "additions": 321,
+        "deletions": 0,
+        "changes": 321,
+        "previous_filename": null
+      }
+    ]
+  },
+  "interpretation": "The final head is one commit after d38334b and changes 128 documentation/evidence paths only. This check proof is attached to 6520c288 itself."
+}

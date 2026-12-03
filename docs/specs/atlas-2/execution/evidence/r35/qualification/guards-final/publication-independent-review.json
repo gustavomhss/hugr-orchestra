@@ -1,0 +1,85 @@
+{
+  "schema": "atlas-r35-publication-independent-review-v1",
+  "reviewer": "r33_recovery_review",
+  "observedAtUtc": "2026-12-03 15:57:45 UTC",
+  "verdict": "PASS_PUBLICATION_BINDING_NO_CONCRETE_FACTUAL_CONTRADICTION_FOUND",
+  "scope": "Read-only verification of the requested publication manifest, exact non-docs product tree identity, and published CURRENT/performance README. No product, build, test, CI or GitHub mutation.",
+  "publication": {
+    "commit": "6520c28842e705d4909fa76c96a21d2831e941e5",
+    "tree": "6d45276a808478ecd029e7c462a0d0901eb5d41b",
+    "parents": [
+      "d38334b270acd08e11c1f2425f647ce462f68886"
+    ],
+    "commitTreeAndParentMatch": true,
+    "pr": {
+      "number": 1836,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1836",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "6520c28842e705d4909fa76c96a21d2831e941e5",
+      "headRef": "atlas-integration-r32",
+      "baseRef": "dev",
+      "headMatchesRequestedCommit": true
+    }
+  },
+  "product": {
+    "commit": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+    "tree": "ec8785f3547da4436ff30a27d9d33bfaffde2215",
+    "nonDocsRootEntriesCompared": 42,
+    "nonDocsNamesModesTypesAndShasExactlyEqual": true,
+    "conclusion": "Every root entry outside docs has identical type/mode/object SHA; equality includes the complete contents of matching subtrees. No added, removed or changed non-docs root entry."
+  },
+  "manifest": {
+    "path": "execution/r35-final-manifest.json",
+    "sha256": "5d64e587f9ccf1e570815255ca6eac4790c5f3c64efa5a42f93a2325d9cb34f2",
+    "manifestBytes": 61116,
+    "expectedFiles": 128,
+    "checkedFiles": 128,
+    "matchedFiles": 128,
+    "expectedFileBytes": 12552133,
+    "allPathsUnderDocs": true,
+    "publishedDocsTree": "b4036ca9c07932314682e72dee5d5213ee734f5f",
+    "recursiveDocsEntries": 1607,
+    "treeTruncated": false,
+    "comparedFields": [
+      "path",
+      "blob type",
+      "Git blob SHA",
+      "file mode",
+      "bytes"
+    ],
+    "localFileBytesSha256AndGitBlobRechecked": true,
+    "missingOrMismatched": []
+  },
+  "publishedTextReview": [
+    {
+      "path": "docs/specs/atlas-2/execution/CURRENT.md",
+      "gitBlob": "d0be6bee020f394d4ee4dc745c512d4ab571ccd4",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6520c28842e705d4909fa76c96a21d2831e941e5/docs/specs/atlas-2/execution/CURRENT.md"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r35/performance/README.md",
+      "gitBlob": "96064107ee4de90dd4617a2fb71098e488336a4c",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6520c28842e705d4909fa76c96a21d2831e941e5/docs/specs/atlas-2/execution/evidence/r35/performance/README.md"
+    }
+  ],
+  "factualChecks": [
+    "Published counts and p95 values agree with the immutable independent numeric audit: 306 samples, 204 qualified Event Timing bindings, 4181 PASS/zero FAIL; bitmap 3446.4/402.7/428.6 ms for first map/scope/selection.",
+    "Bitmap, DOM and Event Timing observations remain separate; the first-map failure to reach the target and NOT_CERTIFIED are stated without replacing the primary selection bound with supplemental timing.",
+    "Corpus and observed profile agree with the original receipts, including 21693 objects, 71120 edges, 8871 indexed documents, the exact manifest, Chromium 147.0.7727.15, Xeon 6975P-C, four logical CPUs and recorded memory bytes.",
+    "Thirteen distinct directly reviewed files, eleven byte/RGB classes and 293 equality-linked files are reported without treating duplicate/reviewer observations as additional distinct states or human acceptance.",
+    "The source comparison explicitly corrects the overly broad interim harness claim: request/protocol/spec/config/measurement helpers identical, two literal native-host changes removing the disabled opt-in profile retained in provenance.",
+    "The pre-existing owner-switch interleaving is identified as statically plausible and not runtime reproduced; signal adoption is not claimed to fix it.",
+    "Campaign remains IN_PROGRESS/NOT_GRANTED, humans 0/5, C05 CLOSED; intermediate guards are not substituted for final-HEAD guards, and no merge/deployment is claimed."
+  ],
+  "concreteFactualContradictions": [],
+  "limits": [
+    "Read-only review is anchored to the observed PR head and immutable commit, not a guarantee about future branch movements.",
+    "No new CI was initiated and no independent claim is made here that the final HEAD guards have completed; CURRENT correctly distinguishes their requirement from the interim receipt.",
+    "Non-docs tree equality proves product-file identity; it does not transfer measured checkout corpus, latency values or human acceptance to this documentation commit.",
+    "Existing numerical/visual evidence was compared; no measurement rerun, source refinement or editorial revision was performed."
+  ],
+  "productTestBuildTypecheckRuns": 0,
+  "githubMutations": 0
+}

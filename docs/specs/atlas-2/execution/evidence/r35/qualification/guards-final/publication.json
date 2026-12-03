@@ -1,0 +1,15 @@
+{
+  "sha": "6520c28842e705d4909fa76c96a21d2831e941e5",
+  "tree": "6d45276a808478ecd029e7c462a0d0901eb5d41b",
+  "parent": "d38334b270acd08e11c1f2425f647ce462f68886",
+  "branch": "atlas-integration-r32",
+  "productSource": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "performanceSnapshot": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+  "files": 128,
+  "bytes": 12552133,
+  "qualification": "NOT_CERTIFIED",
+  "res05": "OPEN",
+  "purpose": "Archive final checks of the frozen PR head without moving that head again. This receipt is documentation only, not a new product candidate or measurement.",
+  "intendedReceiptBranch": "atlas-guards-r35",
+  "verifiedPRHead": "6520c28842e705d4909fa76c96a21d2831e941e5"
+}
