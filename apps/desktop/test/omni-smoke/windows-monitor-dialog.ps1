@@ -56,6 +56,12 @@ public static class MonitorWindows {
         GetWindowThreadProcessId(handle, out owner);
         return owner;
     }
+    public static bool IsOwnedBy(IntPtr handle, uint process) {
+        return Process(handle) == process;
+    }
+    public static bool IsOwnedModal(IntPtr handle, uint process) {
+        return OwnerProcess(handle) == process;
+    }
 
     public static IntPtr[] ForProcess(uint process) {
         var windows = new List<IntPtr>();
@@ -269,8 +275,9 @@ do {
       throw "The native dialog did not expose the bound statement and decision button. Missing: $missing. OCR: $detail. Child controls: $inventory"
     }
     if ([MonitorWindows]::GetForegroundWindow() -ne $handle) { [void][MonitorWindows]::SetForegroundWindow($handle) }
-    if ([MonitorWindows]::Title($handle) -cne $Title -or [MonitorWindows]::Process($handle) -ne $OwnerPid -or
-        [MonitorWindows]::OwnerProcess($handle) -ne $OwnerPid -or ![MonitorWindows]::Click($target, $handle, $OwnerPid, $OwnerBirth, $Button)) {
+    if ([MonitorWindows]::Title($handle) -cne $Title -or ![MonitorWindows]::IsOwnedBy($handle, [uint32]$OwnerPid) -or
+        ![MonitorWindows]::IsOwnedModal($handle, [uint32]$OwnerPid) -or
+        ![MonitorWindows]::Click($target, $handle, [uint32]$OwnerPid, $OwnerBirth, $Button)) {
       throw "The exact foreground owned button did not receive a hit-tested native input click"
     }
     $closed = $false
