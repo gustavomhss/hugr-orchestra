@@ -37,7 +37,7 @@ export interface AtlasNativeReady {
 
 // A Bun child hosts the actual Core and Server packages. No Core runtime enters Playwright's Node transform.
 // Only the previously absent index output belongs to this fixture; the existing native store is never installed.
-async function serveAtlas(directory: string, receiptPath: string, diagnostics = false, ownProfile = false) {
+async function serveAtlas(directory: string, receiptPath: string, diagnostics = false, ownProfile = false, snapshotProfile = false) {
   const started = performance.now()
   const progress = (phase: string, detail: Record<string, unknown> = {}) => {
     const memory = process.memoryUsage()
@@ -250,6 +250,8 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
       { disableLogger: true },
     )
     const ownObserver = ownProfile ? await import("./atlas-own-profile") : undefined
+    const snapshotObserver = snapshotProfile ? await import("./atlas-snapshot-profile") : undefined
+    let snapshotRequests = 0
     let ownProfileRequested = false
     const requests: { method: string; path: string; status: number }[] = []
     const server = Bun.serve({
@@ -259,9 +261,15 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
         const observe = !ownProfileRequested && request.method === "GET" &&
           new URL(request.url).pathname === "/api/atlas/own" ? ownObserver : undefined
         if (observe) ownProfileRequested = true
-        const response = observe
-          ? await observe.profileAtlasOwn(request, (input) => web.handler(input), join(dirname(receiptPath), "atlas-own-profile.json"), progress)
-          : await web.handler(request)
+        const snapshotSequence = snapshotObserver && request.method === "GET" &&
+          new URL(request.url).pathname === "/api/atlas/snapshot" ? snapshotRequests++ : undefined
+        // Preparation is sequence zero and remains unprofiled. Later requests are never replayed.
+        const response = snapshotSequence !== undefined && snapshotSequence > 0 && snapshotObserver
+          ? await snapshotObserver.profileAtlasSnapshot(request, (input) => web.handler(input),
+            join(dirname(receiptPath), `atlas-snapshot-profile-${snapshotSequence}.json.gz`), snapshotSequence, progress)
+          : observe
+            ? await observe.profileAtlasOwn(request, (input) => web.handler(input), join(dirname(receiptPath), "atlas-own-profile.json"), progress)
+            : await web.handler(request)
         // The actual event route heartbeats every 15s; Bun's default 10s idle timer must not cut that stream.
         if (response.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() === "text/event-stream")
           listener.timeout(request, 0)
@@ -280,7 +288,19 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
     progress("snapshot-start")
     const response = await fetch(url)
     assert.equal(response.status, 200, await response.clone().text())
-    const snapshot = Schema.decodeUnknownSync(Schema.Struct({ data: AtlasSnapshotResult }))(await response.json()).data
+    const preparationBytes = snapshotProfile ? Buffer.from(await response.arrayBuffer()) : undefined
+    if (preparationBytes) {
+      const { gzipSync } = await import("node:zlib")
+      const file = "atlas-snapshot-body-0.json.gz"
+      writeFileSync(join(dirname(receiptPath), file), gzipSync(preparationBytes))
+      receipt.snapshotPreparation = {
+        status: response.status, contentType: response.headers.get("content-type"),
+        bytes: preparationBytes.length, sha256: digest(preparationBytes), file,
+      }
+    }
+    const snapshot = Schema.decodeUnknownSync(Schema.Struct({ data: AtlasSnapshotResult }))(
+      preparationBytes ? JSON.parse(preparationBytes.toString("utf8")) : await response.json(),
+    ).data
     assert.equal(snapshot.state, "ok")
     if (snapshot.state !== "ok" || !snapshot.catalog || !snapshot.readManifest)
       throw new Error("HTTP did not return the native catalog and manifest")
@@ -507,9 +527,9 @@ function storeBytes(directory: string, excludeOutput = false): { path: string; k
 if (import.meta.main) {
   const [directory, receiptPath, ...modes] = process.argv.slice(2)
   assert.ok(directory && receiptPath, "Expected checkout and native receipt paths")
-  assert.ok(modes.every((mode) => mode === "--diagnostics" || mode === "--own-profile"), "Unsupported native fixture argument")
+  assert.ok(modes.every((mode) => mode === "--diagnostics" || mode === "--own-profile" || mode === "--snapshot-profile"), "Unsupported native fixture argument")
   try {
-    await serveAtlas(directory, receiptPath, modes.includes("--diagnostics"), modes.includes("--own-profile"))
+    await serveAtlas(directory, receiptPath, modes.includes("--diagnostics"), modes.includes("--own-profile"), modes.includes("--snapshot-profile"))
   } catch (error) {
     if (!existsSync(receiptPath))
       writeFileSync(
@@ -530,3 +550,4 @@ if (import.meta.main) {
     throw error
   }
 }
+

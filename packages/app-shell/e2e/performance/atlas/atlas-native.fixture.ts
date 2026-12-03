@@ -8,7 +8,7 @@ import type { Page, TestInfo } from "@playwright/test"
 import type { AtlasNativeReady } from "./atlas-native.runtime"
 
 /** Boots the real HttpApi in Bun; the browser does not intercept or fulfill any API request. */
-export async function startAtlasNative(testInfo: TestInfo, options: { diagnostics?: boolean; ownProfile?: boolean } = {}) {
+export async function startAtlasNative(testInfo: TestInfo, options: { diagnostics?: boolean; ownProfile?: boolean; snapshotProfile?: boolean } = {}) {
   assert.ok(process.env.CI === "true" && process.env.GITHUB_WORKSPACE, "Actions checkout required")
   const temporary = mkdtempSync(join(tmpdir(), "atlas-performance-"))
   const receiptPath = testInfo.outputPath("atlas-native-receipt.json")
@@ -22,7 +22,8 @@ export async function startAtlasNative(testInfo: TestInfo, options: { diagnostic
   const child = spawn(
     process.versions.bun ? process.execPath : "bun",
     [fileURLToPath(new URL("./atlas-native.runtime.ts", import.meta.url)), process.env.GITHUB_WORKSPACE, receiptPath,
-      ...(options.diagnostics ? ["--diagnostics"] : []), ...(options.ownProfile ? ["--own-profile"] : [])],
+      ...(options.diagnostics ? ["--diagnostics"] : []), ...(options.ownProfile ? ["--own-profile"] : []),
+      ...(options.snapshotProfile ? ["--snapshot-profile"] : [])],
     {
       cwd: process.env.GITHUB_WORKSPACE,
       stdio: ["pipe", "pipe", "pipe"],
@@ -215,3 +216,4 @@ export async function prepareAtlasPage(page: Page, native: AtlasNativeReady) {
     )
   }, native)
 }
+
