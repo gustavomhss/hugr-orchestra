@@ -21,6 +21,8 @@ const configs = {
   "e2e/performance/playwright.config.ts": { prefix: "e2e/performance/", repeat: 3 },
 }
 
+const atlasDiagnostic = "e2e/performance/atlas/atlas-r36-diagnostics.spec.ts"
+
 export function parseOptions(argv: string[]) {
   const positional: string[] = []
   const options = {
@@ -130,6 +132,8 @@ export function validateRequest(
     return file
   })
   if (new Set(args).size !== args.length) throw new Error("playwright spec files repeated")
+  if (args.includes(atlasDiagnostic) && (args.length !== 1 || benchmarkRenderer !== "current"))
+    throw new Error("Atlas R36 diagnostics require a standalone request with the current renderer")
   return { package: name, ...location, runner: "playwright", args, env, config: request.config, benchmarkRenderer }
 }
 
@@ -161,9 +165,12 @@ export function playwrightArgs(request: ReturnType<typeof validateRequest>) {
   if (!request.config || !Object.hasOwn(configs, request.config)) throw new Error("playwright config required")
   // Playwright treats CLI filenames as regexes against absolute paths, including Windows separators.
   const files = request.args.map((file) => `(^|[\\\\/])${file.replaceAll(".", "\\.").replaceAll("/", "[\\\\/]")}$`)
+  const repeat = request.args.length === 1 && request.args[0] === atlasDiagnostic
+    ? 1
+    : configs[request.config as keyof typeof configs].repeat
   return [
     "--config", request.config, "--workers", "1", "--retries", "0",
-    "--repeat-each", String(configs[request.config as keyof typeof configs].repeat), ...files,
+    "--repeat-each", String(repeat), ...files,
   ]
 }
 

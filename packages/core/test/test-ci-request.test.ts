@@ -16,8 +16,9 @@ const config = "e2e/playwright.production.config.ts"
 const spec = "e2e/regression/session-research-result.spec.ts"
 const benchmark = "e2e/performance/timeline/session-research-benchmark.spec.ts"
 const performance = "e2e/performance/playwright.config.ts"
+const atlasDiagnostic = "e2e/performance/atlas/atlas-r36-diagnostics.spec.ts"
 const files = new Set(["packages/app/package.json", `packages/app/${config}`, `packages/app/${spec}`,
-  `packages/app/${performance}`, `packages/app/${benchmark}`, "packages/relay/requirements-dev.txt"])
+  `packages/app/${performance}`, `packages/app/${benchmark}`, `packages/app/${atlasDiagnostic}`, "packages/relay/requirements-dev.txt"])
 const isFile = (file: string) => files.has(file)
 const valid = { package: "app", runner: "playwright", config, args: [spec] }
 
@@ -33,6 +34,15 @@ test("explicit production and benchmark requests select exact paths on both sepa
   expect(filter.test(`C:\\repo\\packages\\app\\${spec.replaceAll("/", "\\")}`)).toBe(true)
   expect(filter.test(`/repo/packages/app/${spec}.other.spec.ts`)).toBe(false)
   expect(playwrightArgs(validateRequest({ ...valid, config: performance, benchmarkRenderer: "current", args: [benchmark] }, isFile))[7]).toBe("3")
+})
+
+test("Atlas R36 diagnostics run once without changing the qualification benchmark repeats", () => {
+  const input = { ...valid, config: performance, benchmarkRenderer: "current", args: [atlasDiagnostic] }
+  expect(playwrightArgs(validateRequest(input, isFile)).slice(2, 8))
+    .toEqual(["--workers", "1", "--retries", "0", "--repeat-each", "1"])
+  expect(() => validateRequest({ ...input, args: [atlasDiagnostic, benchmark] }, isFile)).toThrow("standalone")
+  expect(() => validateRequest({ ...input, benchmarkRenderer: "legacy" }, isFile)).toThrow("current renderer")
+  expect(playwrightArgs(validateRequest({ ...input, args: [benchmark] }, isFile))[7]).toBe("3")
 })
 
 test("legacy runner inference, explicit pytest, defaults and added OS choices stay valid", () => {
