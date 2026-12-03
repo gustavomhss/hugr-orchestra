@@ -130,7 +130,10 @@ export function createV2SessionReducer() {
         })
       case "session.shell.started":
         return append({
-          id: messageID(event.id),
+          // Live delivery and history must project the same shell turn.
+          id: "messageID" in event.data && typeof event.data.messageID === "string"
+            ? event.data.messageID
+            : messageID(event.id),
           type: "shell",
           metadata: event.metadata,
           shellID: event.data.shell.id,
