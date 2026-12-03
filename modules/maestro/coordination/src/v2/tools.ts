@@ -39,7 +39,7 @@ import { WorkflowAdmissionV2 } from "./governance/workflow-admission"
 import { MaestroSeats } from "./seats-service"
 import { MaestroToolGate } from "./tools/gate"
 import { MaestroResearchTools } from "./tools/research"
-import { MaestroReviewTools } from "./tools/review"
+import { Execution, executionNode } from "./tools/review-execution"
 import { WorkflowArmV2 } from "./workflow/arm"
 import { WorkflowRelayV2 } from "./workflow/relay"
 
@@ -58,6 +58,7 @@ const layer = Layer.effectDiscard(
       MaestroAtlasMemoryTools,
       MaestroPlanningTools,
       MaestroResultTools,
+      MaestroReviewTools,
       MaestroReviewCheckTools,
       MaestroReviewEvidenceTools,
       MaestroWorkflowDraftTools,
@@ -126,7 +127,7 @@ const layer = Layer.effectDiscard(
           gate,
           permission,
           sessions: yield* GovernanceBackgroundV2.Sessions,
-          execution: yield* MaestroReviewTools.Execution,
+          execution: yield* Execution,
           processes: yield* AppProcess.Service,
         }),
         ...MaestroReviewCheckTools.tools({ gate, permission, processes: yield* AppProcess.Service }),
@@ -137,7 +138,7 @@ const layer = Layer.effectDiscard(
         ...MaestroHookDraftTools.tools({ services, gate, relay, location, permission }),
         ...MaestroModernizationTools.tools({ services, gate, permission, location }),
         ...MaestroSkillEvaluationTools.tools({ gate, permission, store, database, location,
-          execution: yield* MaestroReviewTools.Execution }),
+          execution: yield* Execution }),
         ...MaestroAtlasMemoryTools.tools({ agents, seats, permission, git, location }),
         ...MaestroResearchTools.tools({
           db: database.db,
@@ -226,7 +227,7 @@ export const node = makeLocationNode({
     GitCli.node,
     SkillV2.node,
     GovernanceBackgroundV2.sessionsNode,
-    MaestroReviewTools.executionNode,
+    executionNode,
     ArsenalObservations.node,
     ResearchAllowance.node,
     ResearchRecords.node,
