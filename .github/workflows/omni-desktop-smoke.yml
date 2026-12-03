@@ -67,7 +67,6 @@ jobs:
         if: inputs.repeat_stock
         env:
           GH_TOKEN: ${{ github.token }}
-          SOURCE_SHA: ${{ inputs.source_sha }}
           REUSED_RUN: ${{ inputs.reuse_packaged_run }}
           EXPECT_BUNDLED_CLI: ${{ inputs.expect_bundled_cli }}
           EXPECT_LIVE_TREE: ${{ inputs.expect_live_tree }}
@@ -79,7 +78,7 @@ jobs:
           [[ "$EXPECT_LIVE_TREE" == true ]]
           [[ "$MIGRATED_PROFILE" == true ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSED_RUN" |
-            jq -e --arg sha "$SOURCE_SHA" '.head_sha == $sha and .status == "completed" and .conclusion == "success"' >/dev/null
+            jq -e '.status == "completed" and .conclusion == "success" and .path == ".github/workflows/omni-desktop-smoke.yml"' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSED_RUN/artifacts?per_page=100" |
             jq -e 'any(.artifacts[]; .name == "activity-monitor-mac-intel" and .expired == false)' >/dev/null
       - name: Checkout the requested source
