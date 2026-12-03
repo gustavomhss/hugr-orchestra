@@ -68,7 +68,8 @@ export async function shells(runner) {
   if (runner.arm !== "omni") throw new Error("QA-C has no std arm: the stdlib has no terminal");
   const STEP = 20_000;
   const all = JSON.parse(readFileSync(join(setup.root, "qa/workloads/shells.json"), "utf8")).shells;
-  for (const shell of all.filter((s) => s.os.includes(setup.os))) {
+  const onlyNode = process.env.HUGR_QA_NODE_REPL_DIAGNOSTIC === "1";
+  for (const shell of all.filter((s) => s.os.includes(setup.os) && (!onlyNode || s.name === "node-repl"))) {
     const ctx = runner.ctx();
     const body = async () => {
       const sh = spawnPty(ctx.spec(shell.program, shell.args, { env: { ...ctx.env, ...shell.env } }), ctx);
