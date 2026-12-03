@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto"
 import { Clock, Context, Effect, Layer, Schema } from "effect"
 import { makeLocationNode } from "../effect/app-node"
 import { ToolOutputStore } from "../tool-output-store"
+import type { ReadSelect } from "./read-select"
 
 export const TTL_MILLIS = 15 * 60 * 1_000
 export const MAX_REFERENCES = 256
@@ -28,7 +29,7 @@ interface Base {
   readonly source: Source
   readonly revision: Revision
   readonly representation: string
-  readonly requested: { readonly offset: number; readonly limit?: number }
+  readonly requested: { readonly offset: number; readonly limit?: number; readonly select?: ReadSelect.Input }
   readonly maximum: { readonly maxLines: number; readonly maxBytes: number }
   /** Inert inspection data. The artifact contains the authoritative retained representation. */
   readonly evidence?: unknown
@@ -41,16 +42,45 @@ export interface ContinueOperation extends Base {
   readonly limit: number
 }
 
+export interface SpanOperation extends Base {
+  readonly kind: "span"
+  readonly revision: Extract<Revision, { kind: "sha256" }>
+  readonly representation: "source-span"
+  readonly start: number
+  readonly end: number
+  readonly position: number
+  readonly limit: number
+}
+
+export interface OutlineEntry {
+  readonly name: string
+  readonly span: { readonly start: number; readonly end: number }
+  readonly line: number
+  readonly depth: number
+}
+
+export interface OutlineOperation extends Base {
+  readonly kind: "outline"
+  readonly revision: Extract<Revision, { kind: "sha256" }>
+  readonly representation: "outline" | "candidates"
+  readonly entries: readonly OutlineEntry[]
+  readonly position: number
+  readonly limit: number
+  readonly notice: string
+}
+
+export type SourceOperation = ContinueOperation | SpanOperation | OutlineOperation
+
 export interface RetainedOperation extends Base {
   readonly kind: "retained"
   readonly artifact: ToolOutputStore.RetainedArtifact
   /** UTF-16 positions in the retained representation, not source line offsets. */
   readonly position: number
   readonly end: number
-  readonly next?: ContinueOperation
+  readonly next?: SourceOperation
 }
 
-export type Operation = ContinueOperation | RetainedOperation
+export type Operation = SourceOperation | RetainedOperation
 
 export interface Invocation extends Owner {
   closed: boolean
@@ -387,12 +417,32 @@ function validate(operation: Operation) {
       throw new Error("A continuation needs a verifiable revision and a positive range")
     return
   }
+  if (operation.kind === "span") {
+    if (operation.revision.kind !== "sha256" || operation.source.kind !== "file" ||
+      operation.representation !== "source-span" || !positive(operation.limit) ||
+      ![operation.start, operation.end, operation.position].every((value) => Number.isSafeInteger(value) && value >= 0) ||
+      operation.start > operation.position || operation.position > operation.end)
+      throw new Error("Invalid selected source range")
+    return
+  }
+  if (operation.kind === "outline") {
+    if (operation.revision.kind !== "sha256" || operation.source.kind !== "file" ||
+      !["outline", "candidates"].includes(operation.representation) || !positive(operation.limit) ||
+      !Number.isSafeInteger(operation.position) || operation.position < 0 || operation.position > operation.entries.length ||
+      operation.entries.length > 4_096 || typeof operation.notice !== "string" ||
+      operation.entries.some((entry) => typeof entry.name !== "string" || !positive(entry.line) ||
+        !Number.isSafeInteger(entry.depth) || entry.depth < 0 ||
+        ![entry.span.start, entry.span.end].every((value) => Number.isSafeInteger(value) && value >= 0) ||
+        entry.span.start > entry.span.end))
+      throw new Error("Invalid structural outline")
+    return
+  }
   if (operation.kind !== "retained" || !Number.isSafeInteger(operation.position) ||
     !Number.isSafeInteger(operation.end) || operation.position < 0 || operation.position > operation.end ||
     operation.end > operation.artifact.length) throw new Error("Invalid retained representation range")
   if (operation.next) {
     validate(operation.next)
-    if (operation.next.kind !== "continue" ||
+    if (!["continue", "span", "outline"].includes(operation.next.kind) ||
       identity(operation.next) !== identity(operation))
       throw new Error("Continuation cannot switch source, revision or representation")
   }
