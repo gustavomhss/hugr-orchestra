@@ -71,11 +71,23 @@ export async function verifyCliArtifact(
   const digest = await withCliFile(directory, artifact.file, async (handle) => {
     const hash = createHash("sha256")
     // The installed CLI can be hundreds of MiB. Bound the allocation on every verified startup.
-    const buffer = Buffer.allocUnsafe(bufferSize)
+    const buffers = [Buffer.allocUnsafe(bufferSize), Buffer.allocUnsafe(bufferSize)]
+    let index = 0
+    let position = 0
+    let read = handle.read(buffers[index]!, 0, bufferSize, position)
     for (;;) {
-      const result = await handle.read(buffer, 0, buffer.length, null)
+      const result = await read
       if (result.bytesRead === 0) return hash.digest("hex")
-      hash.update(buffer.subarray(0, result.bytesRead))
+      position += result.bytesRead
+      index = 1 - index
+      // Schedule the next read before hashing, keeping both operations on the same open file.
+      read = handle.read(buffers[index]!, 0, bufferSize, position)
+      try {
+        hash.update(result.buffer.subarray(0, result.bytesRead))
+      } catch (error) {
+        await read.catch(() => undefined)
+        throw error
+      }
     }
   })
   if (digest !== artifact.sha256) throw new Error(`CLI artifact digest mismatch: ${target}`)
