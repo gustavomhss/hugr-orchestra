@@ -656,7 +656,7 @@ jobs:
               for await (const file of mainLogs.scan({ cwd: profileRoot, absolute: true })) {
                 const lines = (await Bun.file(file).text()).split("\n")
                 const milestones = lines.filter((line) =>
-                  /\]\s+(app starting|native app ready|desktop feature imports started|owned sidecar acquisition started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready|desktop startup failed|owned serve health check failed)\b/.test(line))
+                  /\]\s+(app starting|native app ready|desktop feature imports started|owned sidecar acquisition started|owned sidecar launch worker started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready|desktop startup failed|owned serve health check failed)\b/.test(line))
                 console.error("Desktop startup milestones before failure", milestones.join("\n"))
               }
             }
