@@ -7,6 +7,11 @@ on:
         description: Exact App Shell candidate commit
         required: true
         type: string
+      regression_source:
+        description: Source of the regression spec for a pre-fix negative control
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -17,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-24.04]
+        os: ${{ fromJSON(inputs.regression_source != '' && '["ubuntu-24.04"]' || '["windows-latest","ubuntu-24.04"]') }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -25,6 +30,7 @@ jobs:
     timeout-minutes: 16
     env:
       APP_SOURCE: ${{ inputs.app_source }}
+      REGRESSION_SOURCE: ${{ inputs.regression_source }}
       PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -58,7 +64,27 @@ jobs:
         if: steps.playwright.outputs.cache-hit != 'true'
         working-directory: packages/app-shell
         run: bunx playwright install chromium
+      - name: Fetch the exact regression spec
+        if: inputs.regression_source != ''
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.regression_source }}
+          persist-credentials: false
+          path: regression-source
+          sparse-checkout: packages/app-shell/e2e/orchestra/visual-adversarial.spec.ts
+          sparse-checkout-cone-mode: false
+      - name: Run the exact regression against the pre-fix product
+        if: inputs.regression_source != ''
+        working-directory: packages/app-shell
+        timeout-minutes: 6
+        run: |
+          [[ "$REGRESSION_SOURCE" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git -C ../../regression-source rev-parse HEAD)" = "$REGRESSION_SOURCE"
+          cp ../../regression-source/packages/app-shell/e2e/orchestra/visual-adversarial.spec.ts e2e/orchestra/visual-adversarial.spec.ts
+          bun run test:e2e:local --workers=1 --retries=0 --trace=on --repeat-each=2 \
+            e2e/orchestra/visual-adversarial.spec.ts -g 'compact keyboard transitions'
       - name: Verify the exact App Shell source
+        if: inputs.regression_source == ''
         working-directory: packages/app-shell
         timeout-minutes: 12
         run: |
@@ -71,7 +97,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: agents-keyboard-trace-${{ matrix.os }}-${{ inputs.app_source }}
+          name: agents-catalog-${{ matrix.os }}-${{ inputs.app_source }}
           path: |
             packages/app-shell/e2e/test-results
             packages/app-shell/e2e/playwright-report
