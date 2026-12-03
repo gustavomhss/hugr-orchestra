@@ -1,0 +1,2835 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r36-diagnostic",
+  "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+  "state": "collected",
+  "failures": [],
+  "revision": "4f8d412a4ffd26e93817c74e0b836e3ab67faeea",
+  "requestSha256": "750a012c87ff550507ff8ab8db11af2bd6dd3d1f12c1ff5e90ee5687953e8aac",
+  "runnerSelectionSha256": "f9af4e4b970557a7cd270117757651069f3f8477f05931a669419383c7769d41",
+  "profile": {
+    "platform": "linux",
+    "chromium": "147.0.7727.15",
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "logicalCPUs": 4,
+    "memoryBytes": 16464269312,
+    "workers": 1,
+    "viewport": [
+      1440,
+      900
+    ],
+    "applicationLocale": "pt-BR"
+  },
+  "corpus": {
+    "manifestId": "eb116ad390c563e8072c19c4b804953262d1e5fbc8fd0f676ea81e32ef179a09",
+    "nodes": 21887,
+    "edges": 71329,
+    "documents": 8874,
+    "indexSha256": "ad6b6ca09c0af3345fac75c2d8a609cff09776b83c7800468b51abd799195b23"
+  },
+  "nativeCleanupCompleted": true,
+  "sameBrowserSnapshotBodySize": true,
+  "wireLengthCoverage": {
+    "expected": 5,
+    "compared": 5,
+    "matched": 5,
+    "rows": [
+      {
+        "index": 0,
+        "serverBytes": 21800076,
+        "browserDecodedBytes": 21800076
+      },
+      {
+        "index": 1,
+        "serverBytes": 21800076,
+        "browserDecodedBytes": 21800076
+      },
+      {
+        "index": 2,
+        "serverBytes": 21800076,
+        "browserDecodedBytes": 21800076
+      },
+      {
+        "index": 3,
+        "serverBytes": 21800076,
+        "browserDecodedBytes": 21800076
+      },
+      {
+        "index": 4,
+        "serverBytes": 21800076,
+        "browserDecodedBytes": 21800076
+      }
+    ]
+  },
+  "nativeRecordsMatched": true,
+  "expectedBrowserNavigations": 5,
+  "rows": [
+    {
+      "index": 0,
+      "kind": "warmup",
+      "state": "observed",
+      "requests": [
+        "snapshot",
+        "review"
+      ],
+      "responses": [
+        {
+          "endpoint": "snapshot",
+          "status": 200
+        },
+        {
+          "endpoint": "review",
+          "status": 200
+        }
+      ],
+      "issues": [],
+      "browser": {
+        "observedAt": 3098.100000000093,
+        "timeOrigin": 1796329905685.7,
+        "locale": {
+          "language": "en-US",
+          "languages": [
+            "en-US"
+          ],
+          "intl": "en-US"
+        },
+        "marks": [],
+        "resources": [
+          {
+            "endpoint": "snapshot",
+            "startTime": 536.5,
+            "requestStart": 579.2000000000698,
+            "responseStart": 2092.8000000000466,
+            "responseEnd": 2154.5,
+            "decodedBodySize": 21800076,
+            "encodedBodySize": 21800076,
+            "transferSize": 21800376
+          },
+          {
+            "endpoint": "review",
+            "startTime": 536.6000000000931,
+            "requestStart": 584.1000000000931,
+            "responseStart": 2114.600000000093,
+            "responseEnd": 2115.3000000000466,
+            "decodedBodySize": 323,
+            "encodedBodySize": 323,
+            "transferSize": 623
+          }
+        ]
+      },
+      "rendererMetrics": [
+        {
+          "name": "Timestamp",
+          "value": 689.730228
+        },
+        {
+          "name": "LayoutCount",
+          "value": 16
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 29
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 0.062829
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.052021
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0.170334
+        },
+        {
+          "name": "TaskDuration",
+          "value": 0.820361
+        }
+      ],
+      "server": {
+        "schemaVersion": 1,
+        "sequence": 1,
+        "outcome": "success",
+        "status": 200,
+        "totalMs": 1512.9072820000001,
+        "wireBytes": 21800076,
+        "stages": [
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 57.24659500003327
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.06836900004418567
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.014047999982722104
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.006271000020205975
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "catalog.enumerate",
+            "ms": 0.02429999999003485
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.005675000022165477
+          },
+          {
+            "stage": "artifact.readFile",
+            "ms": 299.10093600000255
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "available",
+            "bytes": 433847769
+          },
+          {
+            "stage": "artifact.freshSha256",
+            "ms": 247.93401899997843
+          },
+          {
+            "stage": "artifact.digestCache",
+            "result": "hit"
+          },
+          {
+            "stage": "catalog.capture",
+            "ms": 547.4201880000182
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.1474650000454858
+          },
+          {
+            "stage": "catalog.key",
+            "ms": 0.26260700001148507
+          },
+          {
+            "stage": "catalog.cache",
+            "result": "hit"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.23423000000184402
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.21295200003078207
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.012633999984245747
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.04632700001820922
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 33.04327899997588
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.02670899999793619
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.02757400000700727
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.024239999998826534
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.02055999997537583
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 132.92568699998083
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.32117700000526384
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.04294600000139326
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.016186000022571534
+          },
+          {
+            "stage": "response.read",
+            "ms": 1135.4431580000091,
+            "result": "success"
+          },
+          {
+            "stage": "response.eligibility",
+            "ms": 102.04472399997758,
+            "result": "eligible",
+            "proofHits": 54344,
+            "proofs": 54374,
+            "proofLimit": 65536
+          },
+          {
+            "stage": "response.identity",
+            "ms": 0.050423999957274646,
+            "result": "eligible"
+          },
+          {
+            "stage": "response.equality",
+            "ms": 256.41640200000256,
+            "result": "hit",
+            "equalityProofHits": 0
+          },
+          {
+            "stage": "response.cache",
+            "result": "hit",
+            "generation": 1
+          },
+          {
+            "stage": "response.body",
+            "ms": 8.673856999957934,
+            "bytes": 21800076
+          }
+        ],
+        "droppedStages": 0
+      }
+    },
+    {
+      "index": 1,
+      "kind": "instrumented",
+      "state": "observed",
+      "requests": [
+        "snapshot",
+        "review"
+      ],
+      "responses": [
+        {
+          "endpoint": "review",
+          "status": 200
+        },
+        {
+          "endpoint": "snapshot",
+          "status": 200
+        }
+      ],
+      "issues": [],
+      "browser": {
+        "observedAt": 2169.5,
+        "timeOrigin": 1796329908848.1,
+        "locale": {
+          "language": "en-US",
+          "languages": [
+            "en-US"
+          ],
+          "intl": "en-US"
+        },
+        "marks": [
+          {
+            "phase": "review-text-start",
+            "time": 548.6999999999534
+          },
+          {
+            "phase": "review-text-end",
+            "time": 549
+          },
+          {
+            "phase": "review-parse-start",
+            "time": 549
+          },
+          {
+            "phase": "review-parse-end",
+            "time": 549
+          },
+          {
+            "phase": "review-settled",
+            "time": 549
+          },
+          {
+            "phase": "snapshot-text-start",
+            "time": 1783.1999999999534
+          },
+          {
+            "phase": "snapshot-text-end",
+            "time": 1862.0999999999767
+          },
+          {
+            "phase": "snapshot-parse-start",
+            "time": 1862.1999999999534
+          },
+          {
+            "phase": "snapshot-parse-end",
+            "time": 1904.5
+          },
+          {
+            "phase": "snapshot-settled",
+            "time": 1904.5
+          },
+          {
+            "phase": "pair-settled",
+            "time": 1904.5
+          },
+          {
+            "phase": "publish-start",
+            "time": 1904.5
+          },
+          {
+            "phase": "model-start",
+            "time": 1905.0999999999767
+          },
+          {
+            "phase": "model-end",
+            "time": 1905.6999999999534
+          },
+          {
+            "phase": "publish-end",
+            "time": 2043.4000000000233
+          }
+        ],
+        "resources": [
+          {
+            "endpoint": "snapshot",
+            "startTime": 426.4000000000233,
+            "requestStart": 504.69999999995343,
+            "responseStart": 1782.1999999999534,
+            "responseEnd": 1837.6999999999534,
+            "decodedBodySize": 21800076,
+            "encodedBodySize": 21800076,
+            "transferSize": 21800376
+          },
+          {
+            "endpoint": "review",
+            "startTime": 426.69999999995343,
+            "requestStart": 506.80000000004657,
+            "responseStart": 542.1999999999534,
+            "responseEnd": 542.6999999999534,
+            "decodedBodySize": 323,
+            "encodedBodySize": 323,
+            "transferSize": 623
+          }
+        ]
+      },
+      "rendererMetrics": [
+        {
+          "name": "Timestamp",
+          "value": 691.963596
+        },
+        {
+          "name": "LayoutCount",
+          "value": 15
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 28
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 0.043588
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.049489
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0.149301
+        },
+        {
+          "name": "TaskDuration",
+          "value": 0.699954
+        }
+      ],
+      "server": {
+        "schemaVersion": 1,
+        "sequence": 2,
+        "outcome": "success",
+        "status": 200,
+        "totalMs": 1238.8638320000027,
+        "wireBytes": 21800076,
+        "stages": [
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 36.48726899997564
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.04860100004589185
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.0053530000150203705
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.004238000023178756
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "catalog.enumerate",
+            "ms": 0.012624000024516135
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.0038350000395439565
+          },
+          {
+            "stage": "artifact.readFile",
+            "ms": 166.72981999994954
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "available",
+            "bytes": 433847769
+          },
+          {
+            "stage": "artifact.freshSha256",
+            "ms": 281.30206800001906
+          },
+          {
+            "stage": "artifact.digestCache",
+            "result": "hit"
+          },
+          {
+            "stage": "catalog.capture",
+            "ms": 448.2464410000248
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.15031400002771989
+          },
+          {
+            "stage": "catalog.key",
+            "ms": 0.20291499997256324
+          },
+          {
+            "stage": "catalog.cache",
+            "result": "hit"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.22830899996915832
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.2097770000109449
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.014093000034336
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.04315899999346584
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 32.97002100001555
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.030789999989792705
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.0261620000237599
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.027468000014778227
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.026704000018071383
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 135.00255899998592
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.30493400001432747
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.08135399996535853
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.011104999983217567
+          },
+          {
+            "stage": "response.read",
+            "ms": 950.4745359999943,
+            "result": "success"
+          },
+          {
+            "stage": "response.eligibility",
+            "ms": 145.57523899996886,
+            "result": "eligible",
+            "proofHits": 54344,
+            "proofs": 54389,
+            "proofLimit": 65536
+          },
+          {
+            "stage": "response.identity",
+            "ms": 0.08634600002551451,
+            "result": "eligible"
+          },
+          {
+            "stage": "response.equality",
+            "ms": 130.16113200003747,
+            "result": "hit",
+            "equalityProofHits": 54344
+          },
+          {
+            "stage": "response.cache",
+            "result": "hit",
+            "generation": 1
+          },
+          {
+            "stage": "response.body",
+            "ms": 2.6091299999970943,
+            "bytes": 21800076
+          }
+        ],
+        "droppedStages": 0
+      }
+    },
+    {
+      "index": 2,
+      "kind": "instrumented",
+      "state": "observed",
+      "requests": [
+        "snapshot",
+        "review"
+      ],
+      "responses": [
+        {
+          "endpoint": "snapshot",
+          "status": 200
+        },
+        {
+          "endpoint": "review",
+          "status": 200
+        }
+      ],
+      "issues": [],
+      "browser": {
+        "observedAt": 2180.5999999999767,
+        "timeOrigin": 1796329911077.4,
+        "locale": {
+          "language": "en-US",
+          "languages": [
+            "en-US"
+          ],
+          "intl": "en-US"
+        },
+        "marks": [
+          {
+            "phase": "snapshot-text-start",
+            "time": 1795.5
+          },
+          {
+            "phase": "review-text-start",
+            "time": 1813.3999999999069
+          },
+          {
+            "phase": "review-text-end",
+            "time": 1813.6999999999534
+          },
+          {
+            "phase": "review-parse-start",
+            "time": 1813.6999999999534
+          },
+          {
+            "phase": "review-parse-end",
+            "time": 1813.7999999999302
+          },
+          {
+            "phase": "review-settled",
+            "time": 1813.8999999999069
+          },
+          {
+            "phase": "snapshot-text-end",
+            "time": 1898.7999999999302
+          },
+          {
+            "phase": "snapshot-parse-start",
+            "time": 1898.7999999999302
+          },
+          {
+            "phase": "snapshot-parse-end",
+            "time": 1946.5999999999767
+          },
+          {
+            "phase": "snapshot-settled",
+            "time": 1946.5999999999767
+          },
+          {
+            "phase": "pair-settled",
+            "time": 1946.6999999999534
+          },
+          {
+            "phase": "publish-start",
+            "time": 1946.6999999999534
+          },
+          {
+            "phase": "model-start",
+            "time": 1947.1999999999534
+          },
+          {
+            "phase": "model-end",
+            "time": 1947.7999999999302
+          },
+          {
+            "phase": "publish-end",
+            "time": 2076
+          }
+        ],
+        "resources": [
+          {
+            "endpoint": "review",
+            "startTime": 470.0999999999767,
+            "requestStart": 527,
+            "responseStart": 1812.6999999999534,
+            "responseEnd": 1813,
+            "decodedBodySize": 323,
+            "encodedBodySize": 323,
+            "transferSize": 623
+          },
+          {
+            "endpoint": "snapshot",
+            "startTime": 470.0999999999767,
+            "requestStart": 504.69999999995343,
+            "responseStart": 1794.5,
+            "responseEnd": 1883.0999999999767,
+            "decodedBodySize": 21800076,
+            "encodedBodySize": 21800076,
+            "transferSize": 21800376
+          }
+        ]
+      },
+      "rendererMetrics": [
+        {
+          "name": "Timestamp",
+          "value": 694.20669
+        },
+        {
+          "name": "LayoutCount",
+          "value": 15
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 27
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 0.030568
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.044871
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0.156561
+        },
+        {
+          "name": "TaskDuration",
+          "value": 0.708307
+        }
+      ],
+      "server": {
+        "schemaVersion": 1,
+        "sequence": 3,
+        "outcome": "success",
+        "status": 200,
+        "totalMs": 1267.181163000001,
+        "wireBytes": 21800076,
+        "stages": [
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 40.65248099999735
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.04112100001657382
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.005086000019218773
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.0060449999873526394
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "catalog.enumerate",
+            "ms": 0.015943999984301627
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.004860999993979931
+          },
+          {
+            "stage": "artifact.readFile",
+            "ms": 160.6337390000117
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "available",
+            "bytes": 433847769
+          },
+          {
+            "stage": "artifact.freshSha256",
+            "ms": 280.83125699998345
+          },
+          {
+            "stage": "artifact.digestCache",
+            "result": "hit"
+          },
+          {
+            "stage": "catalog.capture",
+            "ms": 441.76248700002907
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.15476800000760704
+          },
+          {
+            "stage": "catalog.key",
+            "ms": 0.2592290000175126
+          },
+          {
+            "stage": "catalog.cache",
+            "result": "hit"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.2484369999729097
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.21655199996894225
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.01820900000166148
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.051113000023178756
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 33.2514599999995
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.03512100002262741
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.029005000018514693
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.025080000050365925
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.028986999997869134
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 135.4797120000003
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.27889200003119186
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.04255300003569573
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.011724999989382923
+          },
+          {
+            "stage": "response.read",
+            "ms": 932.4785259999917,
+            "result": "success"
+          },
+          {
+            "stage": "response.eligibility",
+            "ms": 174.0330369999865,
+            "result": "eligible",
+            "proofHits": 54344,
+            "proofs": 54404,
+            "proofLimit": 65536
+          },
+          {
+            "stage": "response.identity",
+            "ms": 0.04561700002523139,
+            "result": "eligible"
+          },
+          {
+            "stage": "response.equality",
+            "ms": 131.8376639999915,
+            "result": "hit",
+            "equalityProofHits": 54344
+          },
+          {
+            "stage": "response.cache",
+            "result": "hit",
+            "generation": 1
+          },
+          {
+            "stage": "response.body",
+            "ms": 2.588822999969125,
+            "bytes": 21800076
+          }
+        ],
+        "droppedStages": 0
+      }
+    },
+    {
+      "index": 3,
+      "kind": "instrumented",
+      "state": "observed",
+      "requests": [
+        "snapshot",
+        "review"
+      ],
+      "responses": [
+        {
+          "endpoint": "snapshot",
+          "status": 200
+        },
+        {
+          "endpoint": "review",
+          "status": 200
+        }
+      ],
+      "issues": [],
+      "browser": {
+        "observedAt": 2078.29999999993,
+        "timeOrigin": 1796329913320,
+        "locale": {
+          "language": "en-US",
+          "languages": [
+            "en-US"
+          ],
+          "intl": "en-US"
+        },
+        "marks": [
+          {
+            "phase": "snapshot-text-start",
+            "time": 1731.6999999999534
+          },
+          {
+            "phase": "review-text-start",
+            "time": 1743.5999999999767
+          },
+          {
+            "phase": "review-text-end",
+            "time": 1743.8999999999069
+          },
+          {
+            "phase": "review-parse-start",
+            "time": 1744
+          },
+          {
+            "phase": "review-parse-end",
+            "time": 1744
+          },
+          {
+            "phase": "review-settled",
+            "time": 1744
+          },
+          {
+            "phase": "snapshot-text-end",
+            "time": 1805.0999999999767
+          },
+          {
+            "phase": "snapshot-parse-start",
+            "time": 1805.0999999999767
+          },
+          {
+            "phase": "snapshot-parse-end",
+            "time": 1844
+          },
+          {
+            "phase": "snapshot-settled",
+            "time": 1844
+          },
+          {
+            "phase": "pair-settled",
+            "time": 1844
+          },
+          {
+            "phase": "publish-start",
+            "time": 1844
+          },
+          {
+            "phase": "model-start",
+            "time": 1844.5999999999767
+          },
+          {
+            "phase": "model-end",
+            "time": 1845.1999999999534
+          },
+          {
+            "phase": "publish-end",
+            "time": 1845.8999999999069
+          }
+        ],
+        "resources": [
+          {
+            "endpoint": "review",
+            "startTime": 502,
+            "requestStart": 505.0999999999767,
+            "responseStart": 1739.7999999999302,
+            "responseEnd": 1740.2999999999302,
+            "decodedBodySize": 323,
+            "encodedBodySize": 323,
+            "transferSize": 623
+          },
+          {
+            "endpoint": "snapshot",
+            "startTime": 502,
+            "requestStart": 505.0999999999767,
+            "responseStart": 1730.5,
+            "responseEnd": 1793.5,
+            "decodedBodySize": 21800076,
+            "encodedBodySize": 21800076,
+            "transferSize": 21800376
+          }
+        ]
+      },
+      "rendererMetrics": [
+        {
+          "name": "Timestamp",
+          "value": 696.34356
+        },
+        {
+          "name": "LayoutCount",
+          "value": 15
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 30
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 0.028021
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.050796
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0.153931
+        },
+        {
+          "name": "TaskDuration",
+          "value": 0.737765
+        }
+      ],
+      "server": {
+        "schemaVersion": 1,
+        "sequence": 4,
+        "outcome": "success",
+        "status": 200,
+        "totalMs": 1221.5232320000068,
+        "wireBytes": 21800076,
+        "stages": [
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 48.3393329999526
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.046223999990615994
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.006596999999601394
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.0053999999654479325
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "catalog.enumerate",
+            "ms": 0.039800999977160245
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.003856999974232167
+          },
+          {
+            "stage": "artifact.readFile",
+            "ms": 162.21443899994483
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "available",
+            "bytes": 433847769
+          },
+          {
+            "stage": "artifact.freshSha256",
+            "ms": 273.2978329999605
+          },
+          {
+            "stage": "artifact.digestCache",
+            "result": "hit"
+          },
+          {
+            "stage": "catalog.capture",
+            "ms": 435.8821020000032
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.16689300001598895
+          },
+          {
+            "stage": "catalog.key",
+            "ms": 0.28207999997539446
+          },
+          {
+            "stage": "catalog.cache",
+            "result": "hit"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.22486099996604025
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.22947099996963516
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.015513000020291656
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.06938599998829886
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 32.90876700001536
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.03739000001223758
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.027141000027768314
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.03716800000984222
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.020424999995157123
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 136.60792400001083
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.28371500002685934
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.06265199999324977
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.01080099999671802
+          },
+          {
+            "stage": "response.read",
+            "ms": 933.6719719999819,
+            "result": "success"
+          },
+          {
+            "stage": "response.eligibility",
+            "ms": 151.12538699997822,
+            "result": "eligible",
+            "proofHits": 54344,
+            "proofs": 54419,
+            "proofLimit": 65536
+          },
+          {
+            "stage": "response.identity",
+            "ms": 0.04878800001461059,
+            "result": "eligible"
+          },
+          {
+            "stage": "response.equality",
+            "ms": 124.0867379999836,
+            "result": "hit",
+            "equalityProofHits": 54344
+          },
+          {
+            "stage": "response.cache",
+            "result": "hit",
+            "generation": 1
+          },
+          {
+            "stage": "response.body",
+            "ms": 2.618030000012368,
+            "bytes": 21800076
+          }
+        ],
+        "droppedStages": 0
+      }
+    },
+    {
+      "index": 4,
+      "kind": "control",
+      "state": "observed",
+      "requests": [
+        "snapshot",
+        "review"
+      ],
+      "responses": [
+        {
+          "endpoint": "review",
+          "status": 200
+        },
+        {
+          "endpoint": "snapshot",
+          "status": 200
+        }
+      ],
+      "issues": [],
+      "browser": {
+        "observedAt": 2104.5,
+        "timeOrigin": 1796329915869.6,
+        "locale": {
+          "language": "en-US",
+          "languages": [
+            "en-US"
+          ],
+          "intl": "en-US"
+        },
+        "marks": [],
+        "resources": [
+          {
+            "endpoint": "snapshot",
+            "startTime": 407.9000000000233,
+            "requestStart": 420.80000000004657,
+            "responseStart": 1739.5999999999767,
+            "responseEnd": 1819.3000000000466,
+            "decodedBodySize": 21800076,
+            "encodedBodySize": 21800076,
+            "transferSize": 21800376
+          },
+          {
+            "endpoint": "review",
+            "startTime": 408,
+            "requestStart": 420.9000000000233,
+            "responseStart": 458.4000000000233,
+            "responseEnd": 458.80000000004657,
+            "decodedBodySize": 323,
+            "encodedBodySize": 323,
+            "transferSize": 623
+          }
+        ]
+      },
+      "rendererMetrics": [
+        {
+          "name": "Timestamp",
+          "value": 698.919026
+        },
+        {
+          "name": "LayoutCount",
+          "value": 13
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 27
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 0.024639
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.046534
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0.148479
+        },
+        {
+          "name": "TaskDuration",
+          "value": 0.732179
+        }
+      ],
+      "server": {
+        "schemaVersion": 1,
+        "sequence": 5,
+        "outcome": "success",
+        "status": 200,
+        "totalMs": 1281.8189110000385,
+        "wireBytes": 21800076,
+        "stages": [
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 54.35691800003406
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.06953400000929832
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.00623299996368587
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.005839999997988343
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "catalog.enumerate",
+            "ms": 0.01462199998786673
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.005413999955635518
+          },
+          {
+            "stage": "artifact.readFile",
+            "ms": 193.8996530000004
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "available",
+            "bytes": 433847769
+          },
+          {
+            "stage": "artifact.freshSha256",
+            "ms": 255.43014399998356
+          },
+          {
+            "stage": "artifact.digestCache",
+            "result": "hit"
+          },
+          {
+            "stage": "catalog.capture",
+            "ms": 449.64029399998253
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.1633039999869652
+          },
+          {
+            "stage": "catalog.key",
+            "ms": 0.2111169999698177
+          },
+          {
+            "stage": "catalog.cache",
+            "result": "hit"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.23414099996443838
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.2069589999737218
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.0120069999829866
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.05840200005332008
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 32.98612099996535
+          },
+          {
+            "stage": "artifact.stat",
+            "ms": 0.04628100001718849
+          },
+          {
+            "stage": "artifact.capture",
+            "result": "missing"
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.031934000027831644
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.029451000038534403
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.02883800002746284
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 137.01201899995795
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.3962750000064261
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.09482900000875816
+          },
+          {
+            "stage": "read.canonicalDigest",
+            "ms": 0.013742999988608062
+          },
+          {
+            "stage": "response.read",
+            "ms": 991.0608450000291,
+            "result": "success"
+          },
+          {
+            "stage": "response.eligibility",
+            "ms": 92.98824899998726,
+            "result": "eligible",
+            "proofHits": 54344,
+            "proofs": 54434,
+            "proofLimit": 65536
+          },
+          {
+            "stage": "response.identity",
+            "ms": 0.04563000000780448,
+            "result": "eligible"
+          },
+          {
+            "stage": "response.equality",
+            "ms": 185.29420900001423,
+            "result": "hit",
+            "equalityProofHits": 54344
+          },
+          {
+            "stage": "response.cache",
+            "result": "hit",
+            "generation": 1
+          },
+          {
+            "stage": "response.body",
+            "ms": 2.589090999972541,
+            "bytes": 21800076
+          }
+        ],
+        "droppedStages": 0
+      }
+    }
+  ],
+  "selectionState": "partial",
+  "selections": [
+    {
+      "state": "INCONCLUSIVE",
+      "issues": [
+        "SEMANTICS_NOT_READY_DURING_DISPATCH"
+      ],
+      "domMs": 153.40000000002328,
+      "eventDurationIntervalMs": {
+        "lower": 100,
+        "upper": 108
+      },
+      "entries": [
+        {
+          "startTime": 2130.399999999907,
+          "duration": 104,
+          "processingStart": 2133.79999999993,
+          "processingEnd": 2160.899999999907,
+          "interactionId": 2578,
+          "targetMatches": true,
+          "targetUnavailable": false,
+          "capturedTargetDisconnected": false
+        }
+      ],
+      "metricsBefore": [
+        {
+          "name": "Timestamp",
+          "value": 696.369082
+        },
+        {
+          "name": "LayoutCount",
+          "value": 15
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 30
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 0.028021
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.050796
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0.153931
+        },
+        {
+          "name": "TaskDuration",
+          "value": 0.747352
+        }
+      ],
+      "metricsAfter": [
+        {
+          "name": "Timestamp",
+          "value": 696.553766
+        },
+        {
+          "name": "LayoutCount",
+          "value": 19
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 46
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 0.030761
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.071101
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0.162491
+        },
+        {
+          "name": "TaskDuration",
+          "value": 0.820695
+        }
+      ]
+    },
+    {
+      "state": "EVENT_AND_SYNCHRONOUS_SEMANTICS_BOUND",
+      "issues": [],
+      "domMs": 103.69999999995343,
+      "eventDurationIntervalMs": {
+        "lower": 92,
+        "upper": 100
+      },
+      "entries": [
+        {
+          "startTime": 2364.1999999999534,
+          "duration": 96,
+          "processingStart": 2366,
+          "processingEnd": 2384.29999999993,
+          "interactionId": 2585,
+          "targetMatches": true,
+          "targetUnavailable": false,
+          "capturedTargetDisconnected": false
+        }
+      ],
+      "metricsBefore": [
+        {
+          "name": "Timestamp",
+          "value": 696.563934
+        },
+        {
+          "name": "LayoutCount",
+          "value": 19
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 47
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 0.030761
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.071161
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0.162491
+        },
+        {
+          "name": "TaskDuration",
+          "value": 0.823683
+        }
+      ],
+      "metricsAfter": [
+        {
+          "name": "Timestamp",
+          "value": 696.733415
+        },
+        {
+          "name": "LayoutCount",
+          "value": 22
+        },
+        {
+          "name": "RecalcStyleCount",
+          "value": 64
+        },
+        {
+          "name": "LayoutDuration",
+          "value": 0.032057
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.076637
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0.171029
+        },
+        {
+          "name": "TaskDuration",
+          "value": 0.873284
+        }
+      ]
+    }
+  ],
+  "serverRows": [
+    {
+      "schemaVersion": 1,
+      "sequence": 0,
+      "outcome": "success",
+      "status": 200,
+      "totalMs": 27835.10811999999,
+      "wireBytes": 21800076,
+      "stages": [
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 38.66382799996063
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.06113600003300235
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.01657599996542558
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.0041749999509193
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "catalog.enumerate",
+          "ms": 0.062271000002510846
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.004850999976042658
+        },
+        {
+          "stage": "artifact.readFile",
+          "ms": 66.42319699999643
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "available",
+          "bytes": 433847769
+        },
+        {
+          "stage": "artifact.freshSha256",
+          "ms": 273.60871900001075
+        },
+        {
+          "stage": "artifact.digestCache",
+          "result": "miss"
+        },
+        {
+          "stage": "artifact.canonicalDigest",
+          "ms": 15871.977552000026
+        },
+        {
+          "stage": "catalog.capture",
+          "ms": 16213.029465000029
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.36273299995809793
+        },
+        {
+          "stage": "catalog.key",
+          "ms": 0.5933240000158548
+        },
+        {
+          "stage": "catalog.cache",
+          "result": "miss"
+        },
+        {
+          "stage": "catalog.deserialize",
+          "ms": 7420.439933000016
+        },
+        {
+          "stage": "catalog.build",
+          "ms": 1897.456622000027
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.2237650000024587
+        },
+        {
+          "stage": "catalog.freeze",
+          "ms": 80.37883699999657
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.49415500002214685
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.3928460000315681
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.040994999988470227
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.04673599998932332
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 38.199016999977175
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.026572000002488494
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.02744400000665337
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.03333300002850592
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.05587600002763793
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 150.9805050000432
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.47781599999871105
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.10287699999753386
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.021027999988291413
+        },
+        {
+          "stage": "response.read",
+          "ms": 26548.07459600002,
+          "result": "success"
+        },
+        {
+          "stage": "response.eligibility",
+          "ms": 143.49699200002942,
+          "result": "eligible",
+          "proofHits": 0,
+          "proofs": 54359,
+          "proofLimit": 65536
+        },
+        {
+          "stage": "response.identity",
+          "ms": 0.2837510000099428,
+          "result": "eligible"
+        },
+        {
+          "stage": "response.cloneFreeze",
+          "ms": 220.17134499998065,
+          "result": "success"
+        },
+        {
+          "stage": "response.serialize",
+          "ms": 357.9981530000223,
+          "result": "success"
+        },
+        {
+          "stage": "response.cache",
+          "result": "admitted",
+          "bytes": 21800076,
+          "generation": 1
+        },
+        {
+          "stage": "response.body",
+          "ms": 12.659662000020035,
+          "bytes": 21800076
+        }
+      ],
+      "droppedStages": 0
+    },
+    {
+      "schemaVersion": 1,
+      "sequence": 1,
+      "outcome": "success",
+      "status": 200,
+      "totalMs": 1512.9072820000001,
+      "wireBytes": 21800076,
+      "stages": [
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 57.24659500003327
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.06836900004418567
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.014047999982722104
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.006271000020205975
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "catalog.enumerate",
+          "ms": 0.02429999999003485
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.005675000022165477
+        },
+        {
+          "stage": "artifact.readFile",
+          "ms": 299.10093600000255
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "available",
+          "bytes": 433847769
+        },
+        {
+          "stage": "artifact.freshSha256",
+          "ms": 247.93401899997843
+        },
+        {
+          "stage": "artifact.digestCache",
+          "result": "hit"
+        },
+        {
+          "stage": "catalog.capture",
+          "ms": 547.4201880000182
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.1474650000454858
+        },
+        {
+          "stage": "catalog.key",
+          "ms": 0.26260700001148507
+        },
+        {
+          "stage": "catalog.cache",
+          "result": "hit"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.23423000000184402
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.21295200003078207
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.012633999984245747
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.04632700001820922
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 33.04327899997588
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.02670899999793619
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.02757400000700727
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.024239999998826534
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.02055999997537583
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 132.92568699998083
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.32117700000526384
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.04294600000139326
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.016186000022571534
+        },
+        {
+          "stage": "response.read",
+          "ms": 1135.4431580000091,
+          "result": "success"
+        },
+        {
+          "stage": "response.eligibility",
+          "ms": 102.04472399997758,
+          "result": "eligible",
+          "proofHits": 54344,
+          "proofs": 54374,
+          "proofLimit": 65536
+        },
+        {
+          "stage": "response.identity",
+          "ms": 0.050423999957274646,
+          "result": "eligible"
+        },
+        {
+          "stage": "response.equality",
+          "ms": 256.41640200000256,
+          "result": "hit",
+          "equalityProofHits": 0
+        },
+        {
+          "stage": "response.cache",
+          "result": "hit",
+          "generation": 1
+        },
+        {
+          "stage": "response.body",
+          "ms": 8.673856999957934,
+          "bytes": 21800076
+        }
+      ],
+      "droppedStages": 0
+    },
+    {
+      "schemaVersion": 1,
+      "sequence": 2,
+      "outcome": "success",
+      "status": 200,
+      "totalMs": 1238.8638320000027,
+      "wireBytes": 21800076,
+      "stages": [
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 36.48726899997564
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.04860100004589185
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.0053530000150203705
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.004238000023178756
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "catalog.enumerate",
+          "ms": 0.012624000024516135
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.0038350000395439565
+        },
+        {
+          "stage": "artifact.readFile",
+          "ms": 166.72981999994954
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "available",
+          "bytes": 433847769
+        },
+        {
+          "stage": "artifact.freshSha256",
+          "ms": 281.30206800001906
+        },
+        {
+          "stage": "artifact.digestCache",
+          "result": "hit"
+        },
+        {
+          "stage": "catalog.capture",
+          "ms": 448.2464410000248
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.15031400002771989
+        },
+        {
+          "stage": "catalog.key",
+          "ms": 0.20291499997256324
+        },
+        {
+          "stage": "catalog.cache",
+          "result": "hit"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.22830899996915832
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.2097770000109449
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.014093000034336
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.04315899999346584
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 32.97002100001555
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.030789999989792705
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.0261620000237599
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.027468000014778227
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.026704000018071383
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 135.00255899998592
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.30493400001432747
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.08135399996535853
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.011104999983217567
+        },
+        {
+          "stage": "response.read",
+          "ms": 950.4745359999943,
+          "result": "success"
+        },
+        {
+          "stage": "response.eligibility",
+          "ms": 145.57523899996886,
+          "result": "eligible",
+          "proofHits": 54344,
+          "proofs": 54389,
+          "proofLimit": 65536
+        },
+        {
+          "stage": "response.identity",
+          "ms": 0.08634600002551451,
+          "result": "eligible"
+        },
+        {
+          "stage": "response.equality",
+          "ms": 130.16113200003747,
+          "result": "hit",
+          "equalityProofHits": 54344
+        },
+        {
+          "stage": "response.cache",
+          "result": "hit",
+          "generation": 1
+        },
+        {
+          "stage": "response.body",
+          "ms": 2.6091299999970943,
+          "bytes": 21800076
+        }
+      ],
+      "droppedStages": 0
+    },
+    {
+      "schemaVersion": 1,
+      "sequence": 3,
+      "outcome": "success",
+      "status": 200,
+      "totalMs": 1267.181163000001,
+      "wireBytes": 21800076,
+      "stages": [
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 40.65248099999735
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.04112100001657382
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.005086000019218773
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.0060449999873526394
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "catalog.enumerate",
+          "ms": 0.015943999984301627
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.004860999993979931
+        },
+        {
+          "stage": "artifact.readFile",
+          "ms": 160.6337390000117
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "available",
+          "bytes": 433847769
+        },
+        {
+          "stage": "artifact.freshSha256",
+          "ms": 280.83125699998345
+        },
+        {
+          "stage": "artifact.digestCache",
+          "result": "hit"
+        },
+        {
+          "stage": "catalog.capture",
+          "ms": 441.76248700002907
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.15476800000760704
+        },
+        {
+          "stage": "catalog.key",
+          "ms": 0.2592290000175126
+        },
+        {
+          "stage": "catalog.cache",
+          "result": "hit"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.2484369999729097
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.21655199996894225
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.01820900000166148
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.051113000023178756
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 33.2514599999995
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.03512100002262741
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.029005000018514693
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.025080000050365925
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.028986999997869134
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 135.4797120000003
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.27889200003119186
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.04255300003569573
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.011724999989382923
+        },
+        {
+          "stage": "response.read",
+          "ms": 932.4785259999917,
+          "result": "success"
+        },
+        {
+          "stage": "response.eligibility",
+          "ms": 174.0330369999865,
+          "result": "eligible",
+          "proofHits": 54344,
+          "proofs": 54404,
+          "proofLimit": 65536
+        },
+        {
+          "stage": "response.identity",
+          "ms": 0.04561700002523139,
+          "result": "eligible"
+        },
+        {
+          "stage": "response.equality",
+          "ms": 131.8376639999915,
+          "result": "hit",
+          "equalityProofHits": 54344
+        },
+        {
+          "stage": "response.cache",
+          "result": "hit",
+          "generation": 1
+        },
+        {
+          "stage": "response.body",
+          "ms": 2.588822999969125,
+          "bytes": 21800076
+        }
+      ],
+      "droppedStages": 0
+    },
+    {
+      "schemaVersion": 1,
+      "sequence": 4,
+      "outcome": "success",
+      "status": 200,
+      "totalMs": 1221.5232320000068,
+      "wireBytes": 21800076,
+      "stages": [
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 48.3393329999526
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.046223999990615994
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.006596999999601394
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.0053999999654479325
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "catalog.enumerate",
+          "ms": 0.039800999977160245
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.003856999974232167
+        },
+        {
+          "stage": "artifact.readFile",
+          "ms": 162.21443899994483
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "available",
+          "bytes": 433847769
+        },
+        {
+          "stage": "artifact.freshSha256",
+          "ms": 273.2978329999605
+        },
+        {
+          "stage": "artifact.digestCache",
+          "result": "hit"
+        },
+        {
+          "stage": "catalog.capture",
+          "ms": 435.8821020000032
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.16689300001598895
+        },
+        {
+          "stage": "catalog.key",
+          "ms": 0.28207999997539446
+        },
+        {
+          "stage": "catalog.cache",
+          "result": "hit"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.22486099996604025
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.22947099996963516
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.015513000020291656
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.06938599998829886
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 32.90876700001536
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.03739000001223758
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.027141000027768314
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.03716800000984222
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.020424999995157123
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 136.60792400001083
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.28371500002685934
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.06265199999324977
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.01080099999671802
+        },
+        {
+          "stage": "response.read",
+          "ms": 933.6719719999819,
+          "result": "success"
+        },
+        {
+          "stage": "response.eligibility",
+          "ms": 151.12538699997822,
+          "result": "eligible",
+          "proofHits": 54344,
+          "proofs": 54419,
+          "proofLimit": 65536
+        },
+        {
+          "stage": "response.identity",
+          "ms": 0.04878800001461059,
+          "result": "eligible"
+        },
+        {
+          "stage": "response.equality",
+          "ms": 124.0867379999836,
+          "result": "hit",
+          "equalityProofHits": 54344
+        },
+        {
+          "stage": "response.cache",
+          "result": "hit",
+          "generation": 1
+        },
+        {
+          "stage": "response.body",
+          "ms": 2.618030000012368,
+          "bytes": 21800076
+        }
+      ],
+      "droppedStages": 0
+    },
+    {
+      "schemaVersion": 1,
+      "sequence": 5,
+      "outcome": "success",
+      "status": 200,
+      "totalMs": 1281.8189110000385,
+      "wireBytes": 21800076,
+      "stages": [
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 54.35691800003406
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.06953400000929832
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.00623299996368587
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.005839999997988343
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "catalog.enumerate",
+          "ms": 0.01462199998786673
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.005413999955635518
+        },
+        {
+          "stage": "artifact.readFile",
+          "ms": 193.8996530000004
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "available",
+          "bytes": 433847769
+        },
+        {
+          "stage": "artifact.freshSha256",
+          "ms": 255.43014399998356
+        },
+        {
+          "stage": "artifact.digestCache",
+          "result": "hit"
+        },
+        {
+          "stage": "catalog.capture",
+          "ms": 449.64029399998253
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.1633039999869652
+        },
+        {
+          "stage": "catalog.key",
+          "ms": 0.2111169999698177
+        },
+        {
+          "stage": "catalog.cache",
+          "result": "hit"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.23414099996443838
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.2069589999737218
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.0120069999829866
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.05840200005332008
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 32.98612099996535
+        },
+        {
+          "stage": "artifact.stat",
+          "ms": 0.04628100001718849
+        },
+        {
+          "stage": "artifact.capture",
+          "result": "missing"
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.031934000027831644
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.029451000038534403
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.02883800002746284
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 137.01201899995795
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.3962750000064261
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.09482900000875816
+        },
+        {
+          "stage": "read.canonicalDigest",
+          "ms": 0.013742999988608062
+        },
+        {
+          "stage": "response.read",
+          "ms": 991.0608450000291,
+          "result": "success"
+        },
+        {
+          "stage": "response.eligibility",
+          "ms": 92.98824899998726,
+          "result": "eligible",
+          "proofHits": 54344,
+          "proofs": 54434,
+          "proofLimit": 65536
+        },
+        {
+          "stage": "response.identity",
+          "ms": 0.04563000000780448,
+          "result": "eligible"
+        },
+        {
+          "stage": "response.equality",
+          "ms": 185.29420900001423,
+          "result": "hit",
+          "equalityProofHits": 54344
+        },
+        {
+          "stage": "response.cache",
+          "result": "hit",
+          "generation": 1
+        },
+        {
+          "stage": "response.body",
+          "ms": 2.589090999972541,
+          "bytes": 21800076
+        }
+      ],
+      "droppedStages": 0
+    }
+  ],
+  "clocks": {
+    "browser": "monotonic ms since document timeOrigin",
+    "server": "monotonic ms by request; independent of browser",
+    "rendererMetrics": "CDP seconds or counts; cumulative during the renderer session"
+  },
+  "interpretation": {
+    "control": "Unmarked browser after the measured rows on the same instrumented server. Comparison is descriptive and includes run order; server probe overhead remains.",
+    "overlap": "Parallel HTTP endpoints and inclusive publication/model and native phase intervals overlap. Compare rows without summing these intervals.",
+    "bytes": "Lengths are compared where the server exposes them. Equal lengths alone do not establish byte identity.",
+    "codec": "Response.text combines body buffering and UTF-8 decoding. Parse end to SDK settlement includes client work and scheduling.",
+    "dom": "Playwright-observed useful DOM and font readiness; includes automation, and is not a paint measurement."
+  }
+}
