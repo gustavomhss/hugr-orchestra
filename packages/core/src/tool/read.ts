@@ -239,7 +239,8 @@ const layer = Layer.effectDiscard(
               /\.(?:ts|tsx|js|jsx|mjs|cjs|py|rs|go)$/i.test(target.resource) &&
               acquisition.content.split(/\r\n|\r|\n/).length >= 180) {
               const indexed = yield* symbols.inspect(target.canonical, acquisition.content)
-              if (indexed.complete && indexed.candidates.filter((candidate) => candidate.depth === 0).length >= 3) {
+              if (indexed.complete && indexed.candidates.filter((candidate) => candidate.depth <= 1 &&
+                ["function", "method", "class", "constructor"].includes(candidate.symbolKind ?? "")).length >= 3) {
                 const selected = yield* ReadStructure.render({
                   path: target.resource, acquisition, select: { outline: true }, maximum,
                   owner, references, symbols, indexed,

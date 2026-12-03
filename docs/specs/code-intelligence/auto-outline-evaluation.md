@@ -2,7 +2,7 @@
 
 ## Contract
 
-The native `read` tool selects a body-free symbol outline only for an implicit path-only read when all conditions hold: supported code extension, at least 180 lines in a fully captured UTF-8 source, at least three top-level symbols, and a complete symbol index. Existing read permissions, credential scanning, revision guards and output budgets apply. `offset:1` is the explicit literal-source escape hatch. No new model-facing tool or parameter is introduced.
+The native `read` tool selects a body-free symbol outline only for an implicit path-only read when all conditions hold: supported code extension, at least 180 lines in a fully captured UTF-8 source, at least three function/class/method declarations (up to one nested level), and a complete symbol index. Existing read permissions, credential scanning, revision guards and output budgets apply. `offset:1` is the explicit literal-source escape hatch. No new model-facing tool or parameter is introduced.
 
 The initial policy deliberately does not auto-outline a file whose whole source cannot already be captured within the ordinary output budget. Such files keep the existing paginated path, pending an independently qualified single-acquisition optimization. A path-only read with no confident structural understanding also stays literal.
 

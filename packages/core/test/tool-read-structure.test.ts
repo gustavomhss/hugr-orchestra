@@ -504,7 +504,7 @@ describe("structural read through canonical settlement", () => {
         candidates: ["alpha", "beta", "gamma"].map((name) => {
           const start = text.indexOf("export function " + name)
           const end = text.indexOf("\n", start) + 1
-          return { name, shortName: name, line: 181, depth: 0,
+          return { name, shortName: name, line: 181, depth: 0, symbolKind: "function",
             span: { start, end }, select: { symbol: name } }
         }),
       }),
