@@ -1,0 +1,82 @@
+{
+  "sourceHead": "dae640394db3a2b23fecaa3878b0d30c79687e2f",
+  "sourceTree": "0d8973c7329434111dd90792e671291e6c3d6c46",
+  "omniTree": "a7bc7f4cb9aa00c72d7ef8b746d1cc28100f58e8",
+  "observedAtUTC": "2026-12-03 06:41:13 UTC",
+  "repository": "gustavomhss/hugr-orchestra",
+  "query": "GitHub Actions runs for the exact candidate head, pull_request event",
+  "runs": [
+    {
+      "id": 47049325733,
+      "name": "omni-session",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 11,
+      "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325733/jobs",
+      "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325733/logs",
+      "workflow_id": 439100225
+    },
+    {
+      "id": 47049325726,
+      "name": "omni",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 1170,
+      "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325726/jobs",
+      "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325726/logs",
+      "workflow_id": 376899890
+    },
+    {
+      "id": 47049325740,
+      "name": "atlas-guard",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2734,
+      "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325740/jobs",
+      "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325740/logs",
+      "workflow_id": 388991278
+    },
+    {
+      "id": 47049325822,
+      "name": "omni-cli-smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 697,
+      "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325822/jobs",
+      "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325822/logs",
+      "workflow_id": 376934857
+    },
+    {
+      "id": 47049325706,
+      "name": "guards",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2871,
+      "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325706/jobs",
+      "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325706/logs",
+      "workflow_id": 395644667
+    },
+    {
+      "id": 47049325700,
+      "name": "omni-service",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 20,
+      "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325700/jobs",
+      "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325700/logs",
+      "workflow_id": 439016027
+    },
+    {
+      "id": 47049325812,
+      "name": "omni-release-linux",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 9,
+      "jobs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325812/jobs",
+      "logs_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47049325812/logs",
+      "workflow_id": 439177882
+    }
+  ],
+  "intentionallySkipped": "The multi-OS omni workflow requires the epic label or manual dispatch; this campaign is Linux-only and did not trigger it.",
+  "scope": "Observed qualification source is fixed here. Later evidence/documentation commits do not change the provenance of these results."
+}

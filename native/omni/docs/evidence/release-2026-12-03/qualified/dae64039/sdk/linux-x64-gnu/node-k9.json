@@ -1,0 +1,75 @@
+{
+  "id": "linux-x64-gnu",
+  "identity": {
+    "runtime": "node",
+    "os": "linux",
+    "cpu": "x64",
+    "version": "22.23.5",
+    "execPath": "/opt/hostedtoolcache/node/22.23.5/x64/bin/node"
+  },
+  "runtimeBinary": {
+    "format": "elf",
+    "cpu": "x64",
+    "static": false,
+    "needed": [
+      "libdl.so.2",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ]
+  },
+  "runtimeSha256": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+  "binaries": {
+    "addon": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": false,
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2",
+        "libpthread.so.0",
+        "libdl.so.2"
+      ]
+    },
+    "supervisor": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": true,
+      "needed": []
+    },
+    "service": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": true,
+      "needed": []
+    }
+  },
+  "crtImports": {},
+  "mainFiles": {
+    "index.js": "642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d",
+    "index.d.ts": "f1d2a3738da6ed976d8584716349a59f050877f35f6cc0e094beff1a402ad7cc",
+    "package.json": "c845c2b367fa4ca203b4c2682d79ec56b37a2cbad00104512bd4c5b2c8dbd2de"
+  },
+  "sha256": {
+    "hugr_omni.node": "a601bb832d6403840b7daabc3ae6a3753b105f705f772677d06cd486a036eaa1",
+    "hugr-omni-supervisor": "abfb9fb6e1d33a0d011e89f4089174446de2a9c4bea7705e7b3cbd5bb1c372eb",
+    "hugr-omni-service": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+  },
+  "tarballs": [
+    {
+      "name": "hugr-omni",
+      "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f"
+    },
+    {
+      "name": "hugr-omni-linux-x64-gnu",
+      "sha256": "c6c396fca43268a335859e52936bf188e23bb9526742bac3fcd94dd6c7bda879"
+    }
+  ],
+  "installSeconds": 0.289721718,
+  "quickstartSeconds": 0.12349336300000005,
+  "quickstart": "true ?? .npmrc\n?? identity.cjs\n?? node_modules/\n?? out/\n?? package-lock.json\n?? package.json\n?? quickstart.ts\n?? target/\n\n[ { pid: 22504, parentPid: null, name: 'node' } ]\n"
+}

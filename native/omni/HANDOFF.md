@@ -6,24 +6,36 @@ Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A
 `gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
 atualizado exclusivamente pelo workflow canônico existente.
 
-- SERVICE e SESSION integrados: PR #1837, merge `0802dd57fc8fa8d1cb087591f833c24be07bc5e9`.
+- Baseline SERVICE e SESSION integrada: PR #1837, merge `0802dd57fc8fa8d1cb087591f833c24be07bc5e9`.
   Mirror `8f293f65514986a10926f45234915ea8ccc527fc` tem o mesmo tree
   `7a49b6db1cab1a2f993dc965dacf80652055d72f` do subtree; run de mirror `47032416291` verde.
 - Sessões: 14 cenários instalados, agente mini-swe-agent 2.4.6 sem adaptação, 55 testes CLI e 22 testes Rust do
   serviço; [recibos exatos](docs/evidence/session-2026-12-02/README.md). Root é Bash; observer restart não mata
   workloads. Não transformar essa prova em garantia de máquina inteira, de todo agente filho ou de outro OS.
-- Próximo card é RELEASE no PLAN: K4 real, SDK instalado e quatro variantes Linux, sem alterar a matriz de oito
-  opcionais ou a versão candidata `0.1.0`. [Runbook](RELEASING.md) e
-  [evidência de release](docs/evidence/release-2026-12-03/README.md) registram o estado de cada requisito.
+- RELEASE tem qualificação Linux em `dae640394db3a2b23fecaa3878b0d30c79687e2f` (PR #1840): gate completo
+  `47049325812`, gate nativo `47049325700`. A versão candidata continua `0.1.0`, com oito opcionais nativos.
+  O [relatório central](docs/evidence/release-2026-12-03/README.md) identifica os resultados de SDK, K4,
+  serviço e sessões separadamente; o [runbook](RELEASING.md) continua a regra de publicação.
+  A integração e a comparação exata desta preparação são registradas no PR #1840.
+- K9 e SDK instalado passaram nas quatro variantes Linux. Os
+  [24 recibos originais e o manifesto](docs/evidence/release-2026-12-03/qualified/dae64039/sdk/manifest.json)
+  registram dez consumidores: Node 22 e Bun em glibc/musl x64/arm64, Deno somente em glibc. São 50 casos
+  comuns, oito controles Worker Node e oito execuções literais dos exemplos Node. Node 24 tem prova de
+  contrato/idiomas no código-fonte x64 glibc; não é o runtime dos recibos Node instalados. As demais três
+  variantes não herdaram a suíte completa de contrato do x64 glibc.
 - Execução somente em GitHub Actions Linux. Sem testes/build/formatters locais, runners nativos macOS/Windows,
   ativação no host, publicação de registry ou tags nesta preparação. Edições estáticas e revisão em paralelo são
   permitidas; o lead integra e fecha somente com os checks aplicáveis verdes.
-- K4 de produto usa o benchmark existente em `qa/` (tempo até PID e exit observado, Rust/Node), 1000 amostras,
-  30 warmups, critério 1,25× OU +300 µs em ambas as métricas. O roundtrip do supervisor de eco continua regressão
-  de transporte; não satisfaz K4 de produto. Nenhum waiver está concedido.
-- WP-H: contrato/hardening Linux recente existe; receipts de outubro anteriores às correções não qualificam o
-  candidato. Windows ACL/module lookup exige correção compatível com o pacote e prova nativa continua aberta.
-  Node 24/Deno e instalação por runtime têm seus próprios gates. Uma observação pública npm não prova publisher.
+- K4 de produto passou nessa fonte com os binários entregues, Rust/Node, 1000 amostras e 30 warmups por braço,
+  mantendo 1,25× OU +300 µs para tempo até PID e exit observado. Os FAIL anteriores e diagnósticos permanecem
+  no relatório. O roundtrip do supervisor de eco continua regressão de transporte; nenhum waiver foi concedido.
+- WP-H: os gates Linux reexecutaram contrato/hardening Node 22 e Bun e contrato/idiomas Node 24 e Deno.
+  H2 já foi corrigido no fonte: Windows não aceita implicitamente o diretório do módulo e o pacote instalado
+  resolve seu supervisor explicitamente. Compilação/controles em Linux não qualificam esse comportamento no
+  Windows; H2/H5/H8 e os demais requisitos nativos aplicáveis continuam abertos. Recibos de outubro não
+  substituem essas provas. W14/W21 completos permanecem parciais pela matriz não Linux, pelos KPIs completos
+  e pela autoridade de publicação. Publisher npm continua `NOT_VERIFIED`; observação pública não prova
+  autoridade de publicação.
 - A publicação continua um passo separado após candidato concreto, nove tarballs e autorização do owner para a
   versão exata. O guia de release não autoriza reduzir a matriz ou publicar apenas o pacote principal.
 

@@ -167,8 +167,17 @@ source guidance, not installation evidence for the current candidate. Those orig
 
 ## Verification status
 
-The installed SDK lane is being qualified in Linux GitHub Actions. Its existence is not a passing receipt.
-The [release evidence](../../native/omni/docs/evidence/release-2026-12-03/README.md) records the actual candidate,
-completed scenarios, runtime executables and remaining gaps. The earlier observer and session receipts above
-continue to identify their own tested binaries. The [API contract](../../native/omni/docs/api-contract.md)
-defines behavior; wider platform claims require evidence in [GUARANTEES.md](../../native/omni/GUARANTEES.md).
+The installed SDK candidate passed on all four Linux package variants at source
+`dae640394db3a2b23fecaa3878b0d30c79687e2f`, version `0.1.0`. The
+[original receipts and manifest](../../native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/manifest.json)
+identify Node 22 and Bun on x64/arm64 glibc and musl, plus Deno on glibc. Each of those ten consumers passed
+the five common SDK cases. Each Node consumer also passed both Worker policy controls and both marked
+examples above, executed verbatim. The Node 24 contract/idiom checks used the source build; they are separate
+from the installed Node 22 proof. Deno on musl and Bun/Deno executions of the Node-only examples remain N/A.
+
+The [release evidence](../../native/omni/docs/evidence/release-2026-12-03/README.md) records product K4,
+source suites, service/session receipts and the remaining release gates. Earlier observer and session receipts
+retain their own source and binary identities. The eight native optional packages are unchanged; macOS/Windows
+qualification, npm publisher authority and the owner publication step remain open. The
+[API contract](../../native/omni/docs/api-contract.md) defines behavior, and
+[GUARANTEES.md](../../native/omni/GUARANTEES.md) states the evidence scope per platform.
