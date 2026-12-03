@@ -1,6 +1,6 @@
 # Read evolution: work packages
 
-Status: **implementation NOT_STARTED**. This is the approved scope broken into reviewable increments, not a record of completed features. Source baseline: `dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33`.
+Status: **WP01 implemented and qualified; WP00 partially complete; WP02–WP07 not started**. This is the approved scope broken into reviewable increments. Completed corrective evidence is recorded in [wp01-evidence.md](wp01-evidence.md). Source baseline: `dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33`.
 
 Each increment must record its source SHA, actual changed paths, invariant coverage, GitHub Actions run URLs, review disposition and remaining limitations. Repository `AGENTS.md` rules apply. Run scoped tests through GitHub Actions on Linux. Run the required full qualification once at integration, not for every documentation change.
 
@@ -114,8 +114,8 @@ Acceptance: deterministic invariants pass, basic model workflows have no materia
 
 | Package | Implementation | Runtime evidence | Model/UI evidence |
 |---|---|---|---|
-| WP00 | NOT_STARTED | NOT_RUN | NOT_RUN |
-| WP01 | NOT_STARTED | NOT_RUN | NOT_RUN |
+| WP00 | PARTIAL: deterministic fixtures delivered; model runner pending | WP01 regression CI passed | NOT_RUN |
+| WP01 | IMPLEMENTED | Qualified; 136-test suite, final 26-test presentation gate, core typecheck | Model comparison not part of this corrective increment |
 | WP02 | NOT_STARTED | NOT_RUN | NOT_RUN |
 | WP03 | NOT_STARTED | NOT_RUN | NOT_RUN |
 | WP04 | NOT_STARTED | NOT_RUN | NOT_RUN |
