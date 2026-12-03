@@ -1,5 +1,5 @@
 {
-  "about": "QA-C: interactive programs in a terminal (omni only: neither std::process nor child_process has one). For each: wait for `prompt`, type `say` and see `said`, type `long` (a command that runs 30 s or more) and see `longing`, which it prints once it runs, press Ctrl-C and see the prompt again, type `exit` and see the program exit 0. `said` and `longing` are computed by the program, so the terminal's echo of the typed line never matches them. `${FIXTURE}` is omni-fixture: a shell's long command is a program that prints its marker itself, so Ctrl-C never lands before the shell made it the foreground job. A program the OS does not have is reported as skipped.",
+  "about": "QA-C: interactive programs in a terminal (omni only: neither std::process nor child_process has one). For each: wait for `prompt`, type `say` and see `said`, type `long` (a command that runs 30 s or more) and see `longing`, which it prints once it runs, press Ctrl-C and see `interrupted` when specified and then the prompt again, type `exit` and see the program exit 0. `said`, `longing` and `interrupted` are computed by the program, so the terminal's echo of the typed line never matches them. `${FIXTURE}` is omni-fixture: a shell's long command is a program that prints its marker itself, so Ctrl-C never lands before the shell made it the foreground job. The Python command catches KeyboardInterrupt to keep the Python 3.14 basic REPL from re-raising SIGINT at exit, and prints `interrupted` from that handler. A program the OS does not have is reported as skipped.",
   "shells": [
     {
       "name": "bash",
@@ -75,8 +75,9 @@
       "prompt": ">>> ",
       "say": "print('QA' + str(40 + 2))\r",
       "said": "QA42",
-      "long": "print('LO' + 'NG'); import time; time.sleep(30)\r",
+      "long": "exec(\"import time\\ntry:\\n print('LO' + 'NG', flush=True)\\n time.sleep(30)\\nexcept KeyboardInterrupt:\\n print('QA_PYTHON_' + 'INTERRUPTED', flush=True)\")\r",
       "longing": "LONG",
+      "interrupted": "QA_PYTHON_INTERRUPTED",
       "exit": "raise SystemExit(0)\r"
     }
   ]

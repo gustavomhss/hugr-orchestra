@@ -2,7 +2,7 @@
 //! omni only: the stdlib has no terminal.
 
 use std::collections::BTreeMap;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use serde::Deserialize;
 
@@ -21,6 +21,7 @@ pub struct Shell {
     pub said: String,
     pub long: String,
     pub longing: String,
+    pub interrupted: Option<String>,
     pub exit: String,
 }
 
@@ -71,9 +72,15 @@ pub async fn shells(runner: &mut Runner) -> Result<(), String> {
                 sh.write(&shell.long.replace("${FIXTURE}", &fixture)).await?;
                 sh.expect(&shell.longing, STEP).await?;
                 sh.write("\u{3}").await?;
-                sh.expect(&shell.prompt, STEP)
-                    .await
-                    .map_err(|e| format!("Ctrl-C: {e}"))?;
+                let interrupt_deadline = Instant::now() + STEP;
+                let remaining = || interrupt_deadline.saturating_duration_since(Instant::now());
+                let restarted = async {
+                    if let Some(marker) = &shell.interrupted {
+                        sh.expect(marker, remaining()).await?;
+                    }
+                    sh.expect(&shell.prompt, remaining()).await
+                };
+                restarted.await.map_err(|e| format!("Ctrl-C: {e}"))?;
                 sh.write(&shell.exit).await?;
                 let code = sh.wait(STEP).await?;
                 sh.stop(GRACE).await?;
