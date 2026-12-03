@@ -1,28 +1,13 @@
 # Omni standalone release preparation
 
-Status: **BLOCKED after r21 formatting.** Head `ebf67632c99c3ff8280c5ddafd603f0065138230`,
-[run 47155910657](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910657), stopped at rustfmt,
-the fourth of 51 canonical release stages, on one hunk in `codec/frame_tests.rs`. Clippy, canonical test
-suites, the five new frame controls and original Rust/Node K4 were NOT_RUN in this release lane, as were its
-x64 glibc pack/installed SDK/executed-doc stages. The literal formatting correction needs a later original
-gate. This attempt establishes no new performance result.
+Status: **r22 Linux qualification PASS** at `eaef44988c90092278da85c0a33ea86c9eb4946c`, candidate `0.1.0`, in
+[run 47162167799][Q4]. The [qualification report][Q2] identifies source suites and installed SDK for all four
+Linux targets, plus full QA and original K4 on x64 glibc. r19 PASS, r20 Rust PID K4 FAIL, r21 rustfmt FAIL
+with K4 NOT_RUN and the earlier `dae64039` [release evidence][R2] retain their original scopes.
 
-Retained **r20 K4 FAIL:** head `d9df4447a6d07c7193a946df435b7216928590e0`,
-[run 47150206972](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47150206972), failed original
-Rust time to PID: 505.642 µs against the 470.969 µs limit. Rust round trip and both Node metrics passed.
-Matching r19 binaries do not override the failure. Integration is suspended; a later source requires its own
-complete original gates. The x64 glibc pack/installed SDK/executed-doc stages after K4 were NOT_RUN on r20.
-
-Historical Linux runtime evidence remains **PASS** at `30b009cae572990ed495694f2a442b30eadec45e`, candidate `0.1.0`,
-in [run 47144708713][Q1]. The [current qualification report][Q2] defines source-contract and installed SDK
-coverage on all four Linux targets, plus full QA and original K4 on Linux x64 glibc. The earlier
-`dae640394db3a2b23fecaa3878b0d30c79687e2f` release retains [its own report][R2] and [SDK receipts][R3].
-Full W14/W21 and the unchanged eight-native-package release remain **PARTIAL**; non-Linux qualification,
-npm publisher authority and the owner publication step remain open.
-
-These product receipts belong to `30b009ca`. A documentation/evidence head requires its own applicable Linux
-checks. Canonical integration and exact mirror comparison are recorded in [PR #1843][Q3]; the runtime result
-does not itself establish either integration or a post-merge mirror identity.
+Full W14/W21 and the eight-native-package release remain **PARTIAL**. Non-Linux qualification,
+npm publisher authority and the owner publication step remain open. [PR #1843][Q3] records final head,
+canonical integration and exact mirror verification.
 
 Earlier baseline: standalone service and automatic Linux Bash sessions implemented; installed observer and
 Node K9 passed, and all 14 installed session scenarios plus native regression passed at
@@ -73,9 +58,9 @@ cgroup escape or recreation is outside the containment guarantee.
 | Source lives in Orchestra `native/omni`; `gustavomhss/hugr-omni` is its existing read-only mirror | [mirror workflow][O3] | SOURCE_VERIFIED |
 | Mirror `main` at `f5c8a8fbace3937e06d35236ba0cd36acf54e859` and the source subtree share tree `45807f26ee19e7b3e61dcc5053fb4b3c3b1af89b` | [mirror commit][O4], [source subtree][O5] | SOURCE_VERIFIED at inspection; recheck for the candidate |
 | `pending.txt` contains comments and no pending contract entries | [pending list][O6] | SOURCE_VERIFIED; does not itself prove a green run |
-| Guarantees distinguish four-target Linux source contracts and installed SDK evidence while retaining historical OS rows | [current GUARANTEES](../../../native/omni/GUARANTEES.md), [qualification report][Q2] | PASS at `30b009ca` for the recorded Linux scope; non-Linux remains open |
+| Guarantees distinguish four-target Linux source contracts and installed SDK evidence while retaining historical OS rows | [current GUARANTEES](../../../native/omni/GUARANTEES.md), [qualification report][Q2] | PASS at `eaef4498` for the recorded Linux scope; non-Linux remains open |
 | README labels the TypeScript distribution pre-release and not yet published | [README][O8], [release report][R2] | Public registry observation is retained separately; npm publisher is NOT_VERIFIED |
-| Existing packaging/build/verify scripts produce the main package and four Linux native packages | [packaging guide][O2], [retained r19 run][Q1], [qualification report][Q2] | Build, pack, K9 and installed SDK PASS at `30b009ca` for four Linux variants; r21 integration blocked and full release open |
+| Existing packaging/build/verify scripts produce the main package and four Linux native packages | [packaging guide][O2], [r22 run][Q4], [qualification report][Q2] | Build, pack, K9 and installed SDK PASS at `eaef4498` for four Linux variants; full release open |
 
 ### Artifact inventory
 
@@ -104,7 +89,7 @@ that this preparation authorizes.
 The current release skill, mirror reference, packaging guide, HANDOFF and W14/W21 cards use `native/omni`,
 eight platform packages and TypeScript-first v0.1. Historical five-target receipts and ADRs remain history.
 The [release runbook](../../../native/omni/RELEASING.md) and [current qualification report][Q2] identify
-source `30b009cae572990ed495694f2a442b30eadec45e` and the six successful jobs of run `47144708713`.
+source `eaef44988c90092278da85c0a33ea86c9eb4946c` and the six successful jobs of run `47162167799`.
 
 Applicable source suites passed on all four Linux targets. The three additional lanes contain 38 suites
 and 491 contract-scenario executions; x64 glibc retains its own canonical release-gate results.
@@ -136,13 +121,28 @@ publisher authority and publication remain partial or unverified. The documentat
 its own applicable checks; [PR #1843][Q3] records canonical integration and the exact mirror comparison.
 An older mirror identity or pre-merge preview does not establish that post-merge proof.
 
+### Native evidence still required
+
+| Requirement | Remaining evidence |
+| --- | --- |
+| W14 and native matrix | Exact release tarballs and clean Node, Bun and Deno installs on darwin-x64, darwin-arm64, win32-x64-msvc and win32-arm64-msvc. The complete matrix has 22 applicable target/runtime combinations, including the ten already qualified on Linux. |
+| WP-H | Native host/runtime hardening on macOS and Windows. Windows H2 needs native lookup behavior, H5 needs the packaged PE imports, and H8 needs native environment-variable case folding. Linux cross-checks record source coverage. |
+| Workload and KPI matrix | Native applicable K1–K7 and Windows K8 parity, including original Rust/Node K4 on the release artifacts and complete QA workloads. |
+| W21 prerequisites | Historical Q2/K10 already has owner sign-off. Record REL-02/K11 design-partner evidence for at least two languages, confirm the native gates, and verify the npm account and the per-name trusted publisher. |
+
+The [historical package matrix](https://github.com/gustavomhss/hugr-orchestra/actions/runs/37799127882)
+qualified native installation on its October source. The
+[recent selective Stop proof](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47018188627)
+covers its own filtered scenario. The changed shared codec and package inputs require candidate-specific
+receipts for the four remaining targets.
+
 ## Finite worklist
 
 | ID | Work and acceptance | State |
 | --- | --- | --- |
 | OMN-01 | Reconcile canonical path, eight-package inventory, release version/registry ownership, WP-H status and named maintainer. Preserve mirror ownership and local licenses. Resolve the specific stale documentation above. | PARTIAL: canonical path, eight-package inventory, candidate 0.1.0 and Linux WP-H results reconciled; npm authority and full native WP-H remain open |
-| OMN-02 | Build an evidence matrix from existing receipts: exact source SHA, artifact hash/version, OS/CPU/libc, runtime and tested promises. Keep unavailable receipts and planned rows open; retain the K4 question explicitly. | PARTIAL: four-target Linux contracts/SDK and x64 glibc full QA/K4 qualified at `30b009ca`; exact receipts retained; non-Linux matrix remains open |
-| OMN-03 | Build and pack the Linux candidate in Linux GitHub Actions with the existing scripts. Retain main/native tarballs, executable modes, hashes and file manifests. Keep Cargo, binding, optional packages and plugin versions consistent if a version change is needed. | PASS for all four permitted Linux variants at `30b009ca`; exact main plus four native artifacts and original receipts identified in the [qualification report][Q2] |
+| OMN-02 | Build an evidence matrix from existing receipts: exact source SHA, artifact hash/version, OS/CPU/libc, runtime and tested promises. Keep unavailable receipts and planned rows open; retain the K4 question explicitly. | PARTIAL: four-target Linux contracts/SDK and x64 glibc full QA/K4 qualified at `eaef4498`; exact receipts retained; non-Linux matrix remains open |
+| OMN-03 | Build and pack the Linux candidate in Linux GitHub Actions with the existing scripts. Retain main/native tarballs, executable modes, hashes and file manifests. Keep Cargo, binding, optional packages and plugin versions consistent if a version change is needed. | PASS for all four permitted Linux variants at `eaef4498`; exact main plus four native artifacts and original receipts identified in the [qualification report][Q2] |
 | OMN-04 | Install the identified pair in an external Linux consumer with no Orchestra checkout. Exercise a finite command, output, typed spawn failure, timeout, streaming/tree stop and the documented PTY case. Run the existing applicable contract/release checks; retain logs and artifact identity. Execute the new guide's examples against the same source or packed entry. | PASS for four-target applicable source suites and installed SDK: 50 common cases, eight Node Worker controls and eight literal Node guide executions; full workloads are scoped to x64 glibc |
 | OMN-05 | Complete the current release support matrix using applicable existing receipts or later authorized jobs. Musl, macOS and Windows claims need their own artifacts and evidence. Record Node/Bun/Deno support separately; Deno has no musl build in the existing matrix. No new Windows/macOS jobs are authorized by this plan. | PARTIAL: four Linux contract/K9/SDK variants qualified; four non-Linux targets and remaining applicable native requirements remain open |
 | OMN-06 | Reconcile README, package descriptions, installation instructions and guarantees with the qualified artifact. Resolve the declared K4/WP-H requirements and prove the mirror matches the canonical candidate source. Freeze the release receipt and exact tarball list. | PARTIAL: bounded Linux evidence reconciled; full WP-H/KPI/eight-target requirements, final mirror identity for the full release and publication prerequisites remain open |
@@ -211,3 +211,4 @@ Neither path promises ownership of every process already on a user's computer.
 [Q1]: https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144708713
 [Q2]: ../../../native/omni/docs/evidence/qualification-2026-12-03/README.md
 [Q3]: https://github.com/gustavomhss/hugr-orchestra/pull/1843
+[Q4]: https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799

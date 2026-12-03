@@ -1,0 +1,73 @@
+{
+  "id": "linux-x64-gnu",
+  "identity": {
+    "runtime": "bun",
+    "os": "linux",
+    "cpu": "x64",
+    "version": "1.4.5",
+    "execPath": "/home/runner/work/_temp/omni-ci-runtimes.FPdklT/node_modules/bun/bin/bun.exe"
+  },
+  "runtimeBinary": {
+    "format": "elf",
+    "cpu": "x64",
+    "static": false,
+    "needed": [
+      "libc.so.6",
+      "ld-linux-x86-64.so.2",
+      "libpthread.so.0",
+      "libdl.so.2",
+      "libm.so.6"
+    ]
+  },
+  "runtimeSha256": "f05d28a3862f4b84395c7fa32480b835dd47482e80b7e7a49a115227f0c06083",
+  "binaries": {
+    "addon": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": false,
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2",
+        "libpthread.so.0",
+        "libdl.so.2"
+      ]
+    },
+    "supervisor": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": true,
+      "needed": []
+    },
+    "service": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": true,
+      "needed": []
+    }
+  },
+  "crtImports": {},
+  "mainFiles": {
+    "index.js": "642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d",
+    "index.d.ts": "f1d2a3738da6ed976d8584716349a59f050877f35f6cc0e094beff1a402ad7cc",
+    "package.json": "c845c2b367fa4ca203b4c2682d79ec56b37a2cbad00104512bd4c5b2c8dbd2de"
+  },
+  "sha256": {
+    "hugr_omni.node": "661fd97ea75d71790e55e65534ffb5f287f97945d179bf1f9e77f533a4cceee1",
+    "hugr-omni-supervisor": "75128f5ce37046b46ef0399eaf0525232eccbdf025e614d895cacb0bcb39adc7",
+    "hugr-omni-service": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+  },
+  "tarballs": [
+    {
+      "name": "hugr-omni",
+      "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f"
+    },
+    {
+      "name": "hugr-omni-linux-x64-gnu",
+      "sha256": "e20964595a45aa93b3052e6de3d1f5ec6b8e10b6fb6b7a0a3857ac3e4f4dabc6"
+    }
+  ],
+  "installSeconds": 0.04029276000000002,
+  "quickstartSeconds": 0.10050985499999998,
+  "quickstart": "true ?? .npmrc\n?? bun.lock\n?? identity.cjs\n?? node_modules/\n?? package.json\n?? quickstart.ts\n?? target/\n\n[\n  {\n    pid: 24067,\n    parentPid: null,\n    name: \"node\",\n  }\n]\n"
+}

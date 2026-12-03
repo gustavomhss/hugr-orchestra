@@ -33,9 +33,11 @@ reconcile its existing TechLead origin before a second identity is selected.
 - Omni has a standalone service guide, a source-based SDK guide, and an explanation of its Orchestra integration.
 - The Linux Omni service has an installed-consumer/systemd proof with [retained receipts](../../../native/omni/docs/evidence/service-2026-12-02/README.md).
 - The 14 installed Linux Bash session scenarios, including an unmodified public agent, passed at historical source `1a0139b2e87d38dec9f808deb6aa1ea4f3f38510`; [exact receipts](../../../native/omni/docs/evidence/session-2026-12-02/README.md) also preserve the separate mechanism proof and qualify new supported work sessions. The current SDK/release lane does not rerun those scenarios.
-- **Omni integration is BLOCKED after r21 formatting:** head `ebf67632c99c3ff8280c5ddafd603f0065138230`, [run 47155910657](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910657), stopped at rustfmt, fourth of 51 canonical release stages, on one hunk in `codec/frame_tests.rs`. Clippy, canonical test suites, the five new frame controls, original Rust/Node K4 and later x64 glibc pack/installed SDK/executed-doc stages were NOT_RUN in that lane. The literal CI correction requires a later original gate and establishes no performance result.
-- **Retained r20 K4 FAIL:** head `d9df4447a6d07c7193a946df435b7216928590e0`, [run 47150206972](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47150206972), failed original Rust K4 time to PID (505.642 µs against 470.969 µs). Rust round trip and both Node metrics passed. Its x64 glibc pack/installed SDK/executed-doc stages after K4 were NOT_RUN; identical r19 binaries do not override the failure.
-- Omni's historical Linux runtime evidence passed at `30b009cae572990ed495694f2a442b30eadec45e`, run `47144708713`: source contracts and installed SDK on four targets, with full QA and original K4 on x64 glibc. The [qualification report](../../../native/omni/docs/evidence/qualification-2026-12-03/README.md) retains exact coverage, artifacts and limitations.
+- **Omni r22 Linux qualification passed** at `eaef44988c90092278da85c0a33ea86c9eb4946c` in [run 47162167799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799).
+  Source contracts and installed SDK cover four Linux variants. Full QA and original K4 cover x64 glibc.
+  The [qualification report](../../../native/omni/docs/evidence/qualification-2026-12-03/README.md) retains
+  the original r19 PASS, r20 Rust PID K4 FAIL and r21 rustfmt FAIL with K4 NOT_RUN. [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843)
+  tracks final-head checks, canonical integration and mirror verification.
 - Each plan distinguishes inspected implementation from a newly installed and tested standalone artifact.
 - Follow-on waves have a recorded boundary; they are not dependencies of Omni's release candidate.
 
@@ -47,7 +49,7 @@ No registry upload, release tag, new public repository or direct mirror mutation
 
 | Candidate | Finite tasks | Current state | Candidate completion |
 | --- | --- | --- | --- |
-| Omni | OMN-01 through OMN-07; bounded SERVICE, SESSION and QUALIFY deliveries | r21 formatting blocks integration, new frame controls/K4 NOT_RUN; r20 K4 FAIL, Linux observer, historical 14-session proof and Linux PASS at `30b009ca` retained; full eight-target release partial | Identified main/native tarballs, matching source/version, applicable platform evidence and a reproducible external install |
+| Omni | OMN-01 through OMN-07; bounded SERVICE, SESSION and QUALIFY deliveries | r22 Linux PASS at `eaef4498`; final integration tracked in #1843; full eight-target release partial | Identified main/native tarballs, matching source/version, applicable platform evidence and a reproducible external install |
 | Relay | REL-01 through REL-08 | REL-01 source scope recorded; new qualification `NOT_RUN` | Identified wheel and shell bundle with separate integrity/acceptance semantics and external Linux receipts |
 | Arsenal | ARS-01 through ARS-07 | Extraction and qualification `NOT_RUN` | Exactly the selected SDK/MCP operations installed outside Orchestra, with one shared implementation |
 | Continuity | CON-01 through CON-05 | `NOT_STARTED`; qualification `NOT_RUN` | One external host and recoverable archive/recall behavior with preserved Orchestra adapter behavior |
@@ -116,7 +118,7 @@ this release sequence. No CookieJar implementation was established in the inspec
 implementation task here.
 
 The active candidate remains Omni. The bounded QUALIFY work supplies Linux source-contract and workload
-evidence under OMN-02 through OMN-06. Product receipts belong to `30b009ca`; the documentation/evidence head
+evidence under OMN-02 through OMN-06. r22 product receipts belong to `eaef4498`; the documentation/evidence head
 requires its own applicable Linux checks. Canonical integration and exact mirror comparison are recorded in
 [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843).
 

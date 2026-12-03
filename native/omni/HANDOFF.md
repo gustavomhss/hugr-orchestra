@@ -6,36 +6,20 @@ Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A
 `gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
 atualizado exclusivamente pelo workflow canônico existente.
 
-- **Integração BLOCKED após formato na r21:** head `ebf67632c99c3ff8280c5ddafd603f0065138230`,
-  [run `47155910657`](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910657), parou no rustfmt,
-  quarta de 51 etapas canônicas do release, por um único hunk em `codec/frame_tests.rs`. Clippy, suítes
-  canônicas, cinco controles novos de frames e K4 Rust/Node foram NOT_RUN nessa lane; pack, SDK instalado e
-  documentação executada x64 glibc também não foram alcançados. A correção literal emitida pela CI precisa
-  do próximo gate original. Esta tentativa não produziu nova medida de desempenho.
-- **Histórico r20 K4 FAIL:** head `d9df4447a6d07c7193a946df435b7216928590e0`,
-  [run `47150206972`](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47150206972), falhou K4 Rust
-  PID: 505,642 µs contra limite 470,969 µs, excedendo-o em 34,673 µs. RTT Rust passou em 1.089,017 µs contra
-  1.091,435 µs; ambos os Node passaram. Os binários iguais à r19 não anulam este FAIL. Pack, SDK instalado e
-  documentação executada x64 glibc, posteriores ao K4, foram NOT_RUN. A próxima fonte precisa completar os
-  gates originais; merge e comparação pós-merge do mirror permanecem suspensos.
-- A evidência histórica retida de QUALIFY passou na fonte `30b009cae572990ed495694f2a442b30eadec45e`,
-  [run `47144708713`](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144708713): seis jobs verdes.
-  O [relatório desta rodada](docs/evidence/qualification-2026-12-03/README.md) retém os recibos, auditorias
-  independentes e tentativas anteriores. A versão candidata continua `0.1.0`, com oito opcionais nativos.
-- Contratos e suítes aplicáveis passaram nas quatro variantes Linux. As três lanes adicionais somam 38 suítes
-  e 491 execuções de cenários; x64 glibc mantém seu gate canônico separado. Node 22/24 e Bun têm as suítes
-  aplicáveis; Deno vale para glibc e permanece N/A em musl. O core Rust ligado aos testes e os binários staged
-  das três lanes adicionais mantêm suas identidades separadas dos builds do gate x64 glibc.
-- K9/SDK instalado passou em dez consumidores: 50 casos comuns, oito controles Worker Node e oito exemplos
-  literais Node. Node 22 instalado permanece distinto do Node 24 das suítes de fonte.
-- QA-A..E/K6 completo passou somente no Linux x64 glibc: 20 invocações, 1.302 tarefas Omni, 1.292 stdlib e
-  dois soaks de 1.000 tarefas. Houve zero defeitos Omni; os cinco terminais passaram em Rust e TypeScript.
-  O negativo separado detectou exatamente dez órfãos injetados, sem outra falha Omni. A auditoria conferiu
-  79 inputs de fonte, 48 outputs e as identidades antes/depois. Não extrapolar essa carga a outro CPU/libc/OS.
-- Na r19, K4 original passou nas duas métricas Rust/Node, com 1.000 amostras e 30 warmups por braço, mantendo
-  1,25× OU +300 µs para PID e exit observado. Os controles de sinais GNU/musl também passaram. Os FAIL e
-  diagnósticos anteriores permanecem retidos; o roundtrip do supervisor de eco é uma regressão de transporte.
-  Nenhum waiver foi concedido, e o trace separado não qualifica tempos.
+- **r22 PASS no candidato Linux:** fonte `eaef44988c90092278da85c0a33ea86c9eb4946c`,
+  [run 47162167799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799), seis jobs verdes e seis ZIPs conferidos.
+  O [relatório da rodada](docs/evidence/qualification-2026-12-03/README.md) conserva os recibos originais,
+  resultados históricos, hashes, revisão independente e limites de cada prova.
+- x64 glibc completou as 51 etapas, os cinco controles de frame e os controles de sinais GNU/musl.
+  As outras três variantes completaram 38 suítes e 491 cenários. O SDK instalado passou em dez consumidores,
+  com 50 casos comuns, oito controles Worker Node e oito exemplos Node. Node 22 é a prova instalada.
+  Node 24 é prova de fonte e Deno é N/A em musl.
+- QA-A..E/K6 x64 glibc completou 20 invocações, 1.302 tarefas Omni, 1.292 stdlib e dois soaks de 1.000.
+  Zero defeitos Omni. O negativo confirmou exatamente dez órfãos deliberados e nenhuma falha independente.
+  K4 original passou nas quatro métricas, com 1.000 amostras e 30 warmups por braço, sem retry.
+- r19 PASS (`30b009ca`, run `47144708713`), r20 Rust PID K4 FAIL (`d9df4447`, run `47150206972`,
+  505,642 µs contra 470,969 µs) e r21 rustfmt FAIL com K4 NOT_RUN (`ebf67632`, run `47155910657`)
+  conservam suas identidades e resultados.
 - Baseline SERVICE/SESSION histórica: PR #1837, merge `0802dd57fc8fa8d1cb087591f833c24be07bc5e9`.
   Mirror `8f293f65514986a10926f45234915ea8ccc527fc`, tree `7a49b6db1cab1a2f993dc965dacf80652055d72f`,
   run `47032416291`. Esses identificadores não são a comparação pós-merge da rodada atual.
@@ -49,7 +33,7 @@ atualizado exclusivamente pelo workflow canônico existente.
   [24 recibos SDK originais](docs/evidence/release-2026-12-03/qualified/dae64039/sdk/manifest.json)
   conservam suas fontes, artefatos e cobertura.
 - Execução somente em GitHub Actions Linux. Sem testes/build/formatters locais, runners nativos macOS/Windows,
-  ativação no host, upload de registry ou tags. Os recibos de produto pertencem a `30b009ca`; o head documental
+  ativação no host, upload de registry ou tags. Os recibos r22 pertencem a `eaef4498`; o head documental
   exige seus próprios checks Linux aplicáveis. Integração canônica e comparação exata do mirror são registradas
   no [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843). Um preview não é prova pós-merge.
 - H2 está corrigido no fonte, mas Linux não qualifica Windows H2/H5/H8 nem os demais requisitos nativos de WP-H.

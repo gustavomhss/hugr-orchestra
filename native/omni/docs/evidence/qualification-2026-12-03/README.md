@@ -1,16 +1,15 @@
 # Linux contracts and full-workload qualification — 2026-12-03
 
-Status: **CURRENT HEAD BLOCKED — r21 rustfmt FAIL; K4 NOT_RUN; r20 FAIL and r19 PASS retained**. This round starts from canonical Orchestra
-`38ea5b85143e318f1a8009f2d178190070989a00`, after PR #1840. Version remains `0.1.0`, with the main npm
-package and all eight native optional packages. The previous [release evidence](../release-2026-12-03/README.md)
-retains its own source identities and results.
+Status: **r22 PASS for the original Linux qualification run** at `eaef44988c90092278da85c0a33ea86c9eb4946c`.
+Version `0.1.0` retains the main npm package and all eight native optional packages. The qualification round
+started after [PR #1840](https://github.com/gustavomhss/hugr-orchestra/pull/1840), whose
+[release evidence](../release-2026-12-03/README.md) retains its original source identities.
 
-The implementation is reviewed in [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843).
-The first eight failed workflow runs remain retained with their original verdicts. The ninth run passed all six
-Linux workflow jobs at `30b009ca`. The tenth run, at documentation/evidence head `d9df4447`, failed the original
-Rust PID K4 with identical production binaries. The eleventh run, at frame-encoder source `ebf67632`,
-stopped at rustfmt before K4; its independent full-QA and three additional contract/SDK lanes passed.
-All original outcomes are retained; integration is blocked.
+All six jobs passed in [run 47162167799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799). The
+[r22 receipt and audit](#twelfth-run-original-linux-qualification-passed) record its exact scope.
+[PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843) tracks final-head CI, integration and post-merge mirror verification.
+The first eight failed runs, r19 PASS, r20 Rust PID K4 FAIL, and r21 rustfmt FAIL with K4 NOT_RUN retain their
+original receipts and verdicts below.
 
 ## Finite acceptance boundary
 
@@ -671,5 +670,61 @@ sample counts, budgets or thresholds. The [independent format review](reviews/re
 checks that exact delta; compilation, the five new unit controls and original K4 remain required on the
 next head. Product and formatter execution remain restricted to GitHub Actions Linux.
 
-Integration remains blocked until the final source passes its complete original gates. No rerun, host
-selection, waiver or direct mirror write is used to bypass either the rustfmt failure or the retained K4 failure.
+At the r21 checkpoint, integration remained blocked until the corrected source passed its original gates.
+The r20 and r21 failures retain their verdicts.
+
+## Twelfth run: original Linux qualification passed
+
+[Original r22 / 47162167799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799) checked out `eaef44988c90092278da85c0a33ea86c9eb4946c`.
+The [run record](runs/eaef4498/run.json) binds all six jobs and official archives to root tree
+`f1531fb225484dc52434ac6f37554075615a5e8e` and Omni subtree `0e2a5b0242c23e84725838a663503176a93fce81`.
+The [retention manifest](runs/eaef4498/retained-files.json) verifies all 280 original ZIP members. It maps 254
+members and five original job logs to byte-preserving copies. The remaining 26 binary, tarball and compressed
+trace entries carry their Actions archive identity, size, SHA-256 and January 2, 2027 expiry in the run record.
+The [tarball manifest](runs/eaef4498/tarballs.json) identifies five distinct 0.1.0 tarballs and each packaged
+file's mode, size and SHA-256. All four package jobs produced an identical main tarball.
+
+| Lane | Audited result |
+| --- | --- |
+| x64 glibc release | All 51 canonical stages passed. The [original job log](runs/eaef4498/release-job.txt) shows all five codec controls and inherited realtime-signal controls under GNU and the musl supervisor. It also shows packaging, Node/Bun/Deno K9 and the documentation/skill execution stages. |
+| Additional source contracts | arm64 glibc and x64/arm64 musl passed 38 suites and 491 contract-scenario executions. Audited 374 source inputs per target, 16 receipts and before/after identities for 13 runtime runs. The musl receipts and original logs show the Rust, Node 24 and installed Alpine stages ran on both architectures. |
+| Clean installed SDK | Ten target/runtime combinations passed 50 common cases, eight Node Worker controls and eight literal Node guide blocks. The audit checked 12 staged and packed binary identities, 20 tarball references and 60 installed-file references. Node 22 installed, Node 24 source and glibc-only Deno retain separate scope. |
+| Full workload | Linux x64 glibc completed 20 invocations in 447.997 s, with 1,302 Omni tasks, 1,292 stdlib tasks and two 1,000-task soaks. All five interactive programs passed in Rust and TypeScript. Omni reported zero failures, hangs, orphans, lost bytes, incomplete observations and final leftovers. K3 p95 beyond grace was 18 ms / 16 ms, host RSS grew 220 KiB / 2,644 KiB, and host/supervisor descriptor deltas were zero. |
+| Real negative control | The second phase completed 20 invocations in 146.102 s and exited 1 as designed. It detected exactly one deliberate orphan in each Rust/TS QA-A–E invocation and zero elsewhere. Its two K3 surviving-tree observations refer to the same two QA-B orphans. The cleanup oracle passed and no unrelated Omni failure was seen. |
+| Installed service and docs | The two daemon/systemd phases and four literal service-documentation blocks passed, with original state restored and independent processes preserved. The 14 installed Bash-session scenarios retain their earlier source and run. |
+| Registry | Nine public HTTP 404 observations. Per-name ownership, npm account authority and trusted publisher configuration remain NOT_VERIFIED. |
+
+The [full-QA wrapper receipt](runs/eaef4498/full-qa/receipt.json) binds 79 source inputs and 48 retained outputs,
+including the separate full and negative reports. Guards, CLI smoke and Atlas guard passed. The full native
+`omni` workflow skipped under its existing `epic` label gate and supplies no qualification result here.
+
+### Original K4
+
+The [K4 receipt](runs/eaef4498/k4/receipt.json) and both raw outputs record 1,000 measured samples per arm after
+30 warmups, sequentially with zero retries. Each median independently uses the original limit of 1.25× stdlib
+or 300 µs additional latency. The separate diagnostic trace has `qualifying:false`.
+
+| Median, microseconds | Omni | stdlib | Original limit | Result |
+| --- | ---: | ---: | ---: | --- |
+| Rust until PID | 321.965 | 105.649 | 405.649 | PASS |
+| Rust round trip | 786.003 | 594.685 | 894.685 | PASS |
+| Node until PID | 637.230 | 1,030.102 | 1,330.102 | PASS |
+| Node round trip | 1,105.766 | 1,459.449 | 1,824.311 | PASS |
+
+All 12 production binaries match r21 byte for byte. Compared with r19 and r20, the eight supervisor/addon
+hashes changed and the four service hashes remained identical. All 11 recorded K4 inputs match r20. The r22
+measurement qualifies its own source and runner. Historical failures and the source-only r21 formatting stop
+remain part of the record.
+
+### Reviews and delivery
+
+Independent static review found zero P0/P1 in the changed crate and harness code. The encoder review covered
+wire bytes, append, error atomicity and the exact body limit. The Unix review covered descriptor custody,
+signal disposition, masks and session boundaries. The QA review covered one-reader PTY behavior and preserved
+deadlines. The largest changed code file has 391 lines.
+
+The review found that the negative wrapper accepts more than one orphan per injection and does not apply K5/K6
+thresholds in that phase. Independent inspection of the raw report checked the exact ten-orphan distribution,
+K5/K6, and the absence of other Omni defects for this run. Final-head evidence requires the same checks.
+The Linux delivery ends when the final candidate head passes its applicable gates and [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843)
+records the actual canonical merge, mirror workflow, matching Git tree and `Orchestra-Commit` trailer.

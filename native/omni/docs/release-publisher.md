@@ -61,7 +61,10 @@ verify the OIDC publisher. GitHub repository ownership, local credentials and pu
 prove permission to publish all nine names. Keep credentials and token values out of the record.
 
 For names absent from the public registry, the first-publication setup remains an explicit unresolved account
-step until its supported route and authority are established. Do not invent a placeholder publish to close it.
+step until its supported route and authority are established. npm tracks
+[initial OIDC publication for new names](https://github.com/npm/cli/issues/8544). The nine names in the
+Linux receipt returned public 404 at observation time. Reconfirm their state and agree the authorized
+bootstrap route with the owner before configuring per-package trust.
 
 ## Account setup and publication window
 
