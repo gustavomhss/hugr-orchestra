@@ -13,6 +13,7 @@ import { execFileSync } from "node:child_process";
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { conptyFiles, conptyMode, readConptyArtifact } from "../../../scripts/vendor-conpty.mjs";
 
 const nodeDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const root = resolve(nodeDir, "../..");
@@ -130,6 +131,7 @@ const mainOnly = wanted.length === 1 && wanted[0] === "--main-only";
 if (mainOnly) assert.notEqual(process.platform, "win32", "the canonical main package must be packed on POSIX");
 const ids = mainOnly ? [] : wanted.length > 0 ? wanted : Object.keys(PLATFORMS);
 for (const id of ids) assert(PLATFORMS[id], `unknown platform ${id} (one of ${Object.keys(PLATFORMS).join(", ")})`);
+const vendorConpty = conptyMode(ids.length === 1 ? ids[0] : undefined);
 
 // The main package: static optionalDependencies, exactly the eight platform packages at its own version, no scripts.
 const main = JSON.parse(readFileSync(join(nodeDir, "package.json"), "utf8"));
@@ -172,9 +174,11 @@ for (const id of ids) {
   const p = PLATFORMS[id];
   const exe = `hugr-omni-supervisor${p.os === "win32" ? ".exe" : ""}`;
   const serviceExe = `hugr-omni-service${p.os === "win32" ? ".exe" : ""}`;
-  const addon = join(target, p.addon, "release", p.lib);
-  const supervisor = join(target, p.supervisor, "release", exe);
-  const service = join(target, p.supervisor, "release", serviceExe);
+  const staged = vendorConpty ? readConptyArtifact(id) : undefined;
+  const addon = staged ? join(staged.directory, "hugr_omni.node") : join(target, p.addon, "release", p.lib);
+  const supervisor = staged ? join(staged.directory, exe) : join(target, p.supervisor, "release", exe);
+  const service = staged ? join(staged.directory, serviceExe) : join(target, p.supervisor, "release", serviceExe);
+  const extras = staged ? Object.fromEntries(conptyFiles.map((name) => [name, join(staged.directory, name)])) : {};
   console.log(`binary proof ${id}: ${JSON.stringify(validateBinaries(id, addon, supervisor, service))}`);
 
   pack(
@@ -190,10 +194,10 @@ for (const id of ids) {
       cpu: [p.cpu],
       ...(p.libc && { libc: [p.libc] }),
       main: "hugr-omni.node",
-      files: ["hugr-omni.node", exe, serviceExe, ...Object.keys(licenses)],
+      files: ["hugr-omni.node", exe, serviceExe, ...Object.keys(licenses), ...Object.keys(extras)],
       engines: main.engines,
     },
-    { "hugr-omni.node": addon, [exe]: supervisor, [serviceExe]: service, ...licenses },
+    { "hugr-omni.node": addon, [exe]: supervisor, [serviceExe]: service, ...licenses, ...extras },
     [exe, serviceExe],
   );
 }
