@@ -129,9 +129,11 @@ describe("read output recovery through canonical settlement", () => {
               recovered.push(visible)
               break
             }
+            const next = page.next
+            if (next === undefined) throw new Error("Truncated source page omitted its continuation offset")
             const continuation = splitContinuation(visible)
             expect(continuation.body).toBe(page.content)
-            expect(continuation.input).toEqual({ path: "lines.txt", offset: page.next })
+            expect(continuation.input).toEqual({ path: "lines.txt", offset: next })
             expect(continuation.input.offset).toBeGreaterThan(input.offset ?? 1)
             recovered.push(continuation.body)
             input = continuation.input
@@ -271,9 +273,11 @@ function recoverArtifact(
         contents.push(visible)
         return contents.join("\n")
       }
+      const next = page.next
+      if (next === undefined) throw new Error("Truncated artifact page omitted its continuation offset")
       const continuation = splitContinuation(visible)
       expect(continuation.body).toBe(page.content)
-      expect(continuation.input).toEqual({ path: artifact, offset: page.next })
+      expect(continuation.input).toEqual({ path: artifact, offset: next })
       expect(continuation.input.offset).toBeGreaterThan(offset)
       contents.push(continuation.body)
       offset = continuation.input.offset
@@ -302,7 +306,14 @@ function withTools<A, E, R>(
       })
     }).pipe(Effect.provide(AppNodeBuilder.build(
       // Acquisition, projection, settlement, retention and recovery all use the real services.
-      LayerNode.group([ToolRegistry.node, ToolRegistry.toolsNode, LocationMutation.node, ReadTool.node]),
+      LayerNode.group([
+        ToolRegistry.node,
+        ToolRegistry.toolsNode,
+        ToolOutputStore.node,
+        FileReads.node,
+        LocationMutation.node,
+        ReadTool.node,
+      ]),
       [
         [Global.node, Global.layerWith({ data: path.join(tmp.path, "state") })],
         [Location.node, Layer.succeed(
