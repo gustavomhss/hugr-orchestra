@@ -1,6 +1,11 @@
 # Linux contracts and full-workload qualification — 2026-12-03
 
-Final-head status: **r23 Rust PID K4 FAIL.** The [original run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) on `27685c8ac3e9cc22296782bc61f603cfb3f410e3`
+Current candidate `ef927b0` passed the original Linux qualification. Native blockers keep
+[PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843) in draft.
+The [baseline](runs/ef927b0/README.md) and [follow-up controls](runs/ef927b0/native-recovery.md)
+record the exact sources and results.
+
+Historical status: **r23 Rust PID K4 FAIL.** The [original run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) on `27685c8ac3e9cc22296782bc61f603cfb3f410e3`
 recorded 492.515 µs against the 467.452 µs limit. Merge and post-merge mirror verification remain blocked.
 
 Status: **r22 PASS for the original Linux qualification run** at `eaef44988c90092278da85c0a33ea86c9eb4946c`.
@@ -782,3 +787,7 @@ CRLF sources and CLI mode 0644, giving SHA-256
 `340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f`. These are distinct install inputs.
 The next native qualification uses one POSIX main tarball across the four rows. The baseline workflow
 ran K9 but supplied no original K4, full QA, complete native source-gate or expanded installed-SDK results.
+
+## Correction candidate ef927b0
+
+[The current Linux and native report](runs/ef927b0/README.md) identifies the first original K4 PASS of the corrected source and the independent non-Linux blockers.

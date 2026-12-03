@@ -56,6 +56,11 @@ the candidate. Completed assertions and retained receipts establish what passed.
 installed consumers, original K4 and full QA against exact candidate receipts. The
 [previous release report](docs/evidence/release-2026-12-03/README.md) retains its own baseline source and results.
 
+**Corrected Linux candidate ef927b0 PASS.** The [current report](docs/evidence/qualification-2026-12-03/runs/ef927b0/README.md)
+retains the six Linux gate results and the exact nine-tarball K9 matrix. Native product qualification and merge
+remain blocked. [Native recovery controls](docs/evidence/qualification-2026-12-03/runs/ef927b0/native-recovery.md)
+record the causes and scoped evidence. r23 below retains its historical verdict.
+
 **Final-head r23 K4 FAIL:** [run 47202778615](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) measured Rust time to PID at
 492.515 µs against the original 467.452 µs limit. The subsequent x64 glibc packaging,
 installed SDK and executed documentation were NOT_RUN. Canonical integration is blocked.

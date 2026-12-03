@@ -1,0 +1,30 @@
+{
+  "schema": "hugr-omni-windows-arm64-environment-control-v1",
+  "qualifying": false,
+  "productionSource": "ef927b0d4455219a1495f7df6720a9c0c1f4ea5f",
+  "repository": "gustavomhss/hugr-orchestra",
+  "run": "47213090388",
+  "attempt": "1",
+  "job": "arm64-environment-control",
+  "imageOs": "win11-vs2026-arm64",
+  "imageVersion": "20261123.225.2",
+  "windowsVersion": "10.0.26200.0",
+  "rust": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: aarch64-pc-windows-msvc\nrelease: 1.98.0\nLLVM version: 22.1.8",
+  "controlPeMachine": "0xaa64",
+  "fixturePeMachine": "0xaa64",
+  "fixtureSha256": "be35a5715a72cec631d848a70f4acef8090e830accec2903eedc359e87f6a4be",
+  "fixtureInvocations": 1,
+  "stdControl": {
+    "omniOnly": true,
+    "systemRootPresent": true,
+    "processorArchitecture": "ARM64"
+  },
+  "previousOmni": {
+    "run": "47209319607",
+    "job": "144623379240",
+    "scenario": "C-ENV-01.windows",
+    "processorArchitecture": "ARM64",
+    "contractResult": "FAIL"
+  },
+  "stdMatchesObservedOmniArchitecture": true
+}

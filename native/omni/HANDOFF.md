@@ -6,12 +6,18 @@ Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A
 `gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
 atualizado exclusivamente pelo workflow canônico existente.
 
+- O candidato `ef927b0` passou os seis jobs Linux, incluindo o K4 original. As quatro lanes nativas
+  tinham K9 verde com um único pacote principal POSIX. A integração continua bloqueada pelos gates nativos.
+  Os hashes e vereditos estão no [recibo atual](docs/evidence/qualification-2026-12-03/runs/ef927b0/README.md).
+- Os [controles nativos de recuperação](docs/evidence/qualification-2026-12-03/runs/ef927b0/native-recovery.md)
+  vinculam o head isolado de cada check, os diagnósticos confirmados e as correções ainda pendentes de
+  QA/K4 completos. O PR #1843 permanece no head original enquanto os controles são executados.
 - O owner autorizou os quatro runners macOS/Windows em 2026-12-03. A matriz inicial de pacote e K9
   [47206154107](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47206154107) usa o SHA r23.
   Contrato, QA e K4 nativos precisam de resultados próprios no candidato.
   A [correção de alocações](PLAN.md#qualify--contratos-linux-e-carga-completa-do-candidato) registra o escopo
   e a preservação do K4 original.
-- **Integração bloqueada pelo K4 de r23.** O head final `27685c8ac3e9cc22296782bc61f603cfb3f410e3` incorporou
+- **Falha histórica do K4 de r23.** O head daquela tentativa `27685c8ac3e9cc22296782bc61f603cfb3f410e3` incorporou
   `dev` em `d0ba856b5`. No [run 47202778615](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615), Rust PID mediu 492,515 µs contra o limite
   original de 467,452 µs. Rust RTT e as duas métricas Node passaram. As sete etapas posteriores a K4,
   incluindo pack/SDK/docs x64 glibc, ficaram NOT_RUN. O PR #1843 permanece draft e o mirror ainda aponta

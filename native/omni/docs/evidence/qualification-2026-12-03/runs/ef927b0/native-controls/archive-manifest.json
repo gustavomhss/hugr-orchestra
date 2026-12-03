@@ -1,0 +1,93 @@
+[
+  {
+    "artifact": 15781266148,
+    "zipSha256": "0f824cc9f863b93b7aae0f5e8caca7551deeb4cb90387bc1cb15285910c4810f",
+    "member": "omni-arm64-cim-control.json",
+    "file": "windows-arm64-cim.json",
+    "memberSha256": "abb5c735043ba56a173b532a269643aa258f25ec3a7c281705792ab48a4b367c"
+  },
+  {
+    "artifact": 15781072902,
+    "zipSha256": "a4f2b41b32453b25b1a917638b7f329e888315c52ed92086f58d61f93b64d5d8",
+    "member": "qa/out/macos-python-pty/receipt.json",
+    "file": "macos-x64-python-pty.json",
+    "memberSha256": "64f722a36b72506e5675780401f5025b12e4341e5265db6dc08aa2f78d6a4958"
+  },
+  {
+    "artifact": 15782735169,
+    "zipSha256": "067c1234d9c4f50f49b25bb2a52a7f8ece880f699caa80cbc68f96c3149f5f47",
+    "member": "qa/out/macos-python-pty/receipt.json",
+    "file": "macos-arm64-python-pty.json",
+    "memberSha256": "b325df25a5904adbf8c2beaebd3dc7320b4ae0ae69550d7d31b323b9caa98456"
+  },
+  {
+    "artifact": 15781501218,
+    "zipSha256": "88d33598b0ca28d34994d1128ae4696ff55159b8aee64869faaba774ed40c012",
+    "member": "node-path-control.json",
+    "file": "windows-x64-node-path.json",
+    "memberSha256": "e572e7dfdb3b38e2e6f24b74c533269bf4b1562fb751de8ee3d5a01b5a6d2135"
+  },
+  {
+    "artifact": 15782002127,
+    "zipSha256": "82c1eec860a676953d16e28bee177a10212460042f5b482fbdd1174df4d6e771",
+    "member": "qa/out/windows-oracle-control/diagnostic.json",
+    "file": "windows-x64-oracle.json",
+    "memberSha256": "110aacf3da19d5bb6cc1b6cd8ca47d4edfd00c63d42e3c733e2c01a47e5da763"
+  },
+  {
+    "artifact": 15782002127,
+    "zipSha256": "82c1eec860a676953d16e28bee177a10212460042f5b482fbdd1174df4d6e771",
+    "member": "qa/out/windows-oracle-control.log",
+    "file": "windows-x64-oracle.log.txt",
+    "memberSha256": "74f497c48e9150eb90bfb48b2ba3cf71214af673079eae8fd4e50f4ae2b613a1"
+  },
+  {
+    "artifact": 15782071714,
+    "zipSha256": "17abb4d9010007a640e731f819fe424ec7d4413ac0630c2c4f136db882fe8940",
+    "member": "omni-conpty-handle-control.json",
+    "file": "windows-x64-conpty.json",
+    "memberSha256": "217e7c495657b9cad990bd7a1ead1692e8ef260ca668a8c12735940d8ac9d6b7"
+  },
+  {
+    "artifact": 15780948284,
+    "zipSha256": "a8b52f61d3993e25810e4850869f637d500a930ad557b75b7045e49489308529",
+    "member": "qa/out/qa-ci/receipt.json",
+    "file": "windows-x64-qa-retention.json",
+    "memberSha256": "74e92885f00a481e8fbd4531e289a406cd593fc3a54463937d4c5d336fd699af"
+  },
+  {
+    "artifact": 15780948284,
+    "zipSha256": "a8b52f61d3993e25810e4850869f637d500a930ad557b75b7045e49489308529",
+    "member": "qa/out/qa-ci/full/logs/ts-QA-E-omni.log",
+    "file": "windows-x64-qa-node-baseline.log.txt",
+    "memberSha256": "8d2e30fb85b4ec9566d57d32425e2d9619faf318d204e24ac5519246462c1034"
+  },
+  {
+    "artifact": 15782176352,
+    "zipSha256": "b83e3da46a8479ffdcc9df2956cc4397c7850484a5edae39efb7da3c7229a01c",
+    "member": "qa/out/windows-oracle-control/diagnostic.json",
+    "file": "windows-arm64-oracle-repair.json",
+    "memberSha256": "8382cadf69301fb3f2e037c4cc88dbe3f68d828cee934d27ef4e52fd46b156f9"
+  },
+  {
+    "artifact": 15782975146,
+    "zipSha256": "5a1c9e9ca4c95e07f5f5d7afa552ea39248d85bb8d0121041bfc0cf0ea62c7b2",
+    "member": "qa/out/macos-python-pty/receipt.json",
+    "file": "macos-x64-python-pty-repair.json",
+    "memberSha256": "d2782e3825acca889c5cf2697c8f3f2bc5f0c094e74f042063f547fd07255f56"
+  },
+  {
+    "artifact": 15780978239,
+    "zipSha256": "13c80af4569b7ce28c3ac92071c15656425143f9d929a488d6db6d9b3f41ed3a",
+    "member": "qa/out/windows-node-startup/q-node-b9cf2271f2948f889d362d1ca7e410e0/std.json",
+    "file": "windows-x64-ts-std-repair.json",
+    "memberSha256": "c2a55d8a3959b87d0c288fa5c78b9d52008de400fbfa67716e04647b704695ee"
+  },
+  {
+    "artifact": 15780978239,
+    "zipSha256": "13c80af4569b7ce28c3ac92071c15656425143f9d929a488d6db6d9b3f41ed3a",
+    "member": "qa/out/windows-node-startup/q-node-b9cf2271f2948f889d362d1ca7e410e0/omni.json",
+    "file": "windows-x64-ts-omni-repair.json",
+    "memberSha256": "ef3a6ee47fe5278b7c4ac90bc05f7c335f9d2a43d4787b5dafe767c354b09bef"
+  }
+]

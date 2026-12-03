@@ -336,7 +336,12 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Execução nativa autorizada pelo owner em 2026-12-03:** macOS arm64/x64 e Windows arm64/x64 no CI.
   A matriz precisa de recibos próprios de contrato, WP-H, K9, QA e K4. A publicação, staging e tags seguem fora
   desta autorização. A integração exige todos os gates aplicáveis verdes no candidato, ainda em draft.
-- **Admissão final:** r23 em `27685c8ac3e9cc22296782bc61f603cfb3f410e3` falhou o K4 original de Rust PID
+- **Candidato com correção:** `ef927b0` passou as quatro métricas K4 e os seis jobs Linux. K9 passou nos
+  oito alvos, com um único tarball principal. Os [recibos](docs/evidence/qualification-2026-12-03/runs/ef927b0/README.md)
+  conservam separadamente os bloqueios nativos e o controle diagnóstico ARM64.
+  Os [controles posteriores](docs/evidence/qualification-2026-12-03/runs/ef927b0/native-recovery.md)
+  registram as causas reproduzidas e os checks dirigidos no CI. A admissão segue pendente.
+- **Tentativa histórica:** r23 em `27685c8ac3e9cc22296782bc61f603cfb3f410e3` falhou o K4 original de Rust PID
   (492,515 µs contra 467,452 µs), no [run 47202778615](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615). Merge e prova pós-merge do mirror seguem
   bloqueados. A tentativa permanece junto dos recibos históricos.
 - **Estado:** r22 PASS em `eaef44988c90092278da85c0a33ea86c9eb4946c`, [run 47162167799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799), seis jobs verdes. A
