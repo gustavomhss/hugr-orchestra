@@ -1,0 +1,631 @@
+{
+  "schema": "hugr-omni-derived-release-audit-v1",
+  "qualifying": false,
+  "status": "audited-release-pass",
+  "runId": "47144708713",
+  "jobId": "144389435632",
+  "source": {
+    "head": "30b009cae572990ed495694f2a442b30eadec45e",
+    "tree": "6b74dbf82aaa095038bb9196f30a1f4da11f1af8",
+    "omniTree": "484eac05dd99036bcf30f7b26de493dc50624b94",
+    "prefix": "native/omni"
+  },
+  "artifact": {
+    "id": 15747615763,
+    "name": "omni-release-linux-x64-gnu-30b009cae572990ed495694f2a442b30eadec45e",
+    "size_in_bytes": 5973989,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15747615763",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15747615763/zip",
+    "expired": false,
+    "created_at": "2026-12-03T16:06:00Z",
+    "expires_at": "2027-01-02T16:05:59Z",
+    "updated_at": "2026-12-03T16:06:00Z",
+    "digest": "sha256:5dcfadfc4e0f5e057e7763a77173a966af9ddd9b8dec1a7502ffa6a2e5a30a4a",
+    "workflow_run": {
+      "id": 47144708713,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-qualification",
+      "head_sha": "30b009cae572990ed495694f2a442b30eadec45e"
+    }
+  },
+  "originalLog": {
+    "file": "release-job.txt",
+    "sha256": "8734a71689e082f1d59dcce04a29c1766d46e44c0f01dfe2c09a9dc0e3380115",
+    "bytes": 411874
+  },
+  "validations": {
+    "artifact ZIP official digest": true,
+    "artifact ZIP declared size": true,
+    "source head": true,
+    "source tree": true,
+    "source matches staged proof": true,
+    "K4 identities before after": true,
+    "K4 original passes": true,
+    "K4 original sample counts": true,
+    "K4 criterion unchanged": true,
+    "K4 no retries": true,
+    "K4 stdout records rust": true,
+    "K4 stdout records node": true,
+    "staged binary hugr_omni.node": true,
+    "staged binary hugr-omni-supervisor": true,
+    "staged binary hugr-omni-service": true,
+    "measurement unchanged scripts/k4-ci.mjs": true,
+    "measurement unchanged qa/src/rust/perf.rs": true,
+    "measurement unchanged qa/src/setup.rs": true,
+    "measurement unchanged qa/src/record.rs": true,
+    "measurement unchanged qa/src/report/kpis.rs": true,
+    "measurement unchanged qa/node/perf.mjs": true,
+    "measurement unchanged qa/node/qa.mjs": true,
+    "measurement unchanged qa/node/runner.mjs": true,
+    "release canonical job step passes": true,
+    "canonical log green": true,
+    "diagnostic links original receipt": true,
+    "diagnostic source unchanged": true,
+    "diagnostic identities unchanged": true,
+    "diagnostic explicitly nonqualifying": true,
+    "diagnostic gzip hash": true,
+    "diagnostic raw hash": true,
+    "packed binary hugr_omni.node": true,
+    "packed binary hugr-omni-supervisor": true,
+    "packed binary hugr-omni-service": true,
+    "node SDK source": true,
+    "node SDK run": true,
+    "node SDK pass and cleanup": true,
+    "node SDK 5 complete cases": true,
+    "node SDK K9 receipt link": true,
+    "node SDK runtime identity": true,
+    "node SDK native binary hashes": true,
+    "node packed main index.js": true,
+    "node packed main index.d.ts": true,
+    "node packed main package.json": true,
+    "node tarball hugr-omni": true,
+    "node tarball hugr-omni-linux-x64-gnu": true,
+    "node SDK tarballs same as K9": true,
+    "node SDK file addon": true,
+    "node SDK file supervisor": true,
+    "node SDK file service": true,
+    "node SDK worker policy": true,
+    "node SDK guide": true,
+    "node 2 Worker controls": true,
+    "node 2 guide examples": true,
+    "bun SDK source": true,
+    "bun SDK run": true,
+    "bun SDK pass and cleanup": true,
+    "bun SDK 5 complete cases": true,
+    "bun SDK K9 receipt link": true,
+    "bun SDK runtime identity": true,
+    "bun SDK native binary hashes": true,
+    "bun packed main index.js": true,
+    "bun packed main index.d.ts": true,
+    "bun packed main package.json": true,
+    "bun tarball hugr-omni": true,
+    "bun tarball hugr-omni-linux-x64-gnu": true,
+    "bun SDK tarballs same as K9": true,
+    "bun SDK file addon": true,
+    "bun SDK file supervisor": true,
+    "bun SDK file service": true,
+    "bun SDK worker policy": true,
+    "bun SDK guide": true,
+    "deno SDK source": true,
+    "deno SDK run": true,
+    "deno SDK pass and cleanup": true,
+    "deno SDK 5 complete cases": true,
+    "deno SDK K9 receipt link": true,
+    "deno SDK runtime identity": true,
+    "deno SDK native binary hashes": true,
+    "deno packed main index.js": true,
+    "deno packed main index.d.ts": true,
+    "deno packed main package.json": true,
+    "deno tarball hugr-omni": true,
+    "deno tarball hugr-omni-linux-x64-gnu": true,
+    "deno SDK tarballs same as K9": true,
+    "deno SDK file addon": true,
+    "deno SDK file supervisor": true,
+    "deno SDK file service": true,
+    "deno SDK worker policy": true,
+    "deno SDK guide": true,
+    "service source": true,
+    "service binary": true,
+    "service CLI": true,
+    "service 2 phases": true,
+    "service restoration": true,
+    "service docs receipt link": true,
+    "docs source": true,
+    "docs 4 complete blocks": true,
+    "docs command exits": true,
+    "docs cleanup": true,
+    "docs startup restored exactly": true,
+    "docs K9 receipt link": true,
+    "docs tarball hugr-omni": true,
+    "docs tarball hugr-omni-linux-x64-gnu": true,
+    "3 signal controls cargo test": true,
+    "3 signal controls supervisor suite (musl)": true,
+    "51 canonical steps complete": true
+  },
+  "originalK4": {
+    "receiptSha256": "4dd3675905bb853d08fb4986f1d14af78a1c595cd459d71aed433bd1ad1e2819",
+    "status": "pass",
+    "criterion": {
+      "ratio": 1.25,
+      "additionalUs": 300,
+      "operator": "OR",
+      "metrics": [
+        "pid_p50_us",
+        "rt_p50_us"
+      ]
+    },
+    "samplesPerArm": 1000,
+    "warmupPerArm": 30,
+    "retries": 0,
+    "measurements": [
+      {
+        "runner": "rust",
+        "result": {
+          "pass": true,
+          "metrics": {
+            "pid_p50_us": {
+              "omniUs": 331.02799999999996,
+              "stdUs": 98.998,
+              "limitUs": 398.998,
+              "additionalUs": 232.02999999999997,
+              "ratio": 3.343784722923695,
+              "pass": true
+            },
+            "rt_p50_us": {
+              "omniUs": 718.797,
+              "stdUs": 477.937,
+              "limitUs": 777.937,
+              "additionalUs": 240.86,
+              "ratio": 1.5039576345836376,
+              "pass": true
+            }
+          }
+        }
+      },
+      {
+        "runner": "node",
+        "result": {
+          "pass": true,
+          "metrics": {
+            "pid_p50_us": {
+              "omniUs": 772.6470000000063,
+              "stdUs": 1099.9129999995603,
+              "limitUs": 1399.9129999995603,
+              "additionalUs": -327.26599999955397,
+              "ratio": 0.702461921988662,
+              "pass": true
+            },
+            "rt_p50_us": {
+              "omniUs": 1182.4830000000475,
+              "stdUs": 1444.1859999999451,
+              "limitUs": 1805.2324999999314,
+              "additionalUs": -261.70299999989766,
+              "ratio": 0.8187885770947041,
+              "pass": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  "canonicalSteps": [
+    "file-size guard",
+    "file-size guard (own tests)",
+    "plan sections",
+    "rustfmt",
+    "surface checks (own tests)",
+    "K4 receipt controls",
+    "service docs receipt controls",
+    "session cgroup oracle controls",
+    "installed loader policy controls (simulated platforms)",
+    "surface parity",
+    "binding surface",
+    "guarantees ledger",
+    "docs blocks (static)",
+    "skills",
+    "skill blocks (static)",
+    "tsc",
+    "tsc (tests)",
+    "service CLI",
+    "K4 existing QA runner",
+    "clippy",
+    "build",
+    "build addon",
+    "readme-check teeth",
+    "cargo test",
+    "TS runner teeth",
+    "TS contract (node 22)",
+    "TS idioms (node 22)",
+    "TS hardening (node 22)",
+    "TS contract (bun)",
+    "TS hardening (bun)",
+    "tree identity (bun)",
+    "musl executables",
+    "musl supervisor is static",
+    "supervisor suite (musl)",
+    "TS contract (node 24)",
+    "TS contract (deno)",
+    "TS idioms (node 24)",
+    "TS idioms (bun)",
+    "TS idioms (deno)",
+    "release workspace binaries",
+    "transport latency regression (echo supervisor)",
+    "K9 zig",
+    "K9 build and ABI receipt",
+    "K4 real spawn and exit with shipped binaries (Rust and Node)",
+    "K9 artifact mutation controls",
+    "K9 pack",
+    "K9 verify (node)",
+    "K9 verify (bun)",
+    "K9 verify (deno)",
+    "docs blocks (run, service commands require their exact receipt)",
+    "skill blocks (run)"
+  ],
+  "signalControls": {
+    "cargo test": [
+      "test a_pipe_root_leads_its_session_with_only_stdio_and_default_signals ... ok",
+      "test each_supervisor_captures_its_own_inherited_realtime_dispositions ... ok",
+      "test repeated_pipe_children_reset_realtime_signals_without_changing_the_supervisor ... ok"
+    ],
+    "supervisor suite (musl)": [
+      "test a_pipe_root_leads_its_session_with_only_stdio_and_default_signals ... ok",
+      "test each_supervisor_captures_its_own_inherited_realtime_dispositions ... ok",
+      "test repeated_pipe_children_reset_realtime_signals_without_changing_the_supervisor ... ok"
+    ]
+  },
+  "installedSDK": [
+    {
+      "runtime": "node",
+      "version": "22.23.5",
+      "runtimeSha256": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+      "k9ReceiptSha256": "4f0454f3daa8b092238a4808ca858c60384e0593b564ebdf4ca3d88f88e21823",
+      "sdkReceiptSha256": "b346805f2994423d1a5786e95825baa6a0cee83e47ef17fafd0793285433b0ee",
+      "cases": [
+        {
+          "name": "finite-output-and-nonzero",
+          "status": "pass"
+        },
+        {
+          "name": "typed-startup-errors",
+          "status": "pass"
+        },
+        {
+          "name": "timeout-tree-absence",
+          "status": "pass"
+        },
+        {
+          "name": "streaming-stop-tree-absence",
+          "status": "pass"
+        },
+        {
+          "name": "pty-input-resize-and-absence",
+          "status": "pass"
+        }
+      ],
+      "cleanup": "pass",
+      "workerPolicy": "pass",
+      "guide": "pass"
+    },
+    {
+      "runtime": "bun",
+      "version": "1.4.5",
+      "runtimeSha256": "f05d28a3862f4b84395c7fa32480b835dd47482e80b7e7a49a115227f0c06083",
+      "k9ReceiptSha256": "e0d153575a9d6ca4acdcd128de2cefff99b30368758d9832ef26e8abf4e3b911",
+      "sdkReceiptSha256": "81b18c00b0984ef25f682284a33551dfb325ada412c7e0ebf43bfa6302518df2",
+      "cases": [
+        {
+          "name": "finite-output-and-nonzero",
+          "status": "pass"
+        },
+        {
+          "name": "typed-startup-errors",
+          "status": "pass"
+        },
+        {
+          "name": "timeout-tree-absence",
+          "status": "pass"
+        },
+        {
+          "name": "streaming-stop-tree-absence",
+          "status": "pass"
+        },
+        {
+          "name": "pty-input-resize-and-absence",
+          "status": "pass"
+        }
+      ],
+      "cleanup": "pass",
+      "workerPolicy": "not_applicable",
+      "guide": "not_applicable"
+    },
+    {
+      "runtime": "deno",
+      "version": "2.9.6",
+      "runtimeSha256": "bceb5b6a6239b0b010418406d8c77a508f67cf4337d94288f1c19fe71304aab0",
+      "k9ReceiptSha256": "458474b0dc0069c14f59ee39202091d211c00678d85d16529b05e56a0adfcd39",
+      "sdkReceiptSha256": "1a8baad7a4c66e5bbc6236b909a430f4b1cea9554df7ee16db5bbc7f54e8b4cc",
+      "cases": [
+        {
+          "name": "finite-output-and-nonzero",
+          "status": "pass"
+        },
+        {
+          "name": "typed-startup-errors",
+          "status": "pass"
+        },
+        {
+          "name": "timeout-tree-absence",
+          "status": "pass"
+        },
+        {
+          "name": "streaming-stop-tree-absence",
+          "status": "pass"
+        },
+        {
+          "name": "pty-input-resize-and-absence",
+          "status": "pass"
+        }
+      ],
+      "cleanup": "pass",
+      "workerPolicy": "not_applicable",
+      "guide": "not_applicable"
+    }
+  ],
+  "service": {
+    "sourceHead": "30b009cae572990ed495694f2a442b30eadec45e",
+    "phases": [
+      {
+        "name": "daemon",
+        "inventory": "external-observed",
+        "identityMismatchRejected": true,
+        "individualSignal": true,
+        "daemonRestart": true,
+        "independentProcessSurvived": true
+      },
+      {
+        "name": "systemd",
+        "install": true,
+        "repeatInstall": true,
+        "uninstall": true,
+        "privateSocket": true,
+        "independentProcessSurvived": true,
+        "existingDataPreserved": true
+      }
+    ],
+    "restoredManager": true,
+    "restoredLinger": true
+  },
+  "docs": {
+    "status": "pass",
+    "blocks": 4,
+    "commands": 11,
+    "cleanupPass": true,
+    "startupRestored": true,
+    "unitAbsent": true,
+    "source": {
+      "head": "30b009cae572990ed495694f2a442b30eadec45e",
+      "omniTree": "484eac05dd99036bcf30f7b26de493dc50624b94"
+    }
+  },
+  "logDocsSummaries": [
+    "readme-check: OK, 25 blocks in 5 files; ran: none (static rules only); service blocks with verified execution receipts 0; N/A Linux/systemd Bash recipes 0; not run: text 0, toml 1 (the rust blocks' dependencies), pre-release install lines 6",
+    "readme-check: OK, 10 blocks in 14 files; ran: none (static rules only); service blocks with verified execution receipts 0; N/A Linux/systemd Bash recipes 0; not run: text 4, toml 0 (the rust blocks' dependencies), pre-release install lines 0",
+    "readme-check: OK, 25 blocks in 5 files; ran: ts 16, rust 1, sh 5; service blocks with verified execution receipts 4; N/A Linux/systemd Bash recipes 0; not run: text 0, toml 1 (the rust blocks' dependencies), pre-release install lines 6",
+    "readme-check: OK, 10 blocks in 14 files; ran: ts 6, rust 0, sh 0; service blocks with verified execution receipts 0; N/A Linux/systemd Bash recipes 0; not run: text 4, toml 0 (the rust blocks' dependencies), pre-release install lines 0"
+  ],
+  "packages": {
+    "hugr-omni": {
+      "path": "dist/npm/tarballs/hugr-omni-0.1.0.tgz",
+      "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f",
+      "version": "0.1.0"
+    },
+    "hugr-omni-linux-x64-gnu": {
+      "path": "dist/npm/tarballs/hugr-omni-linux-x64-gnu-0.1.0.tgz",
+      "sha256": "8225b5ca24429b0d64c89cccf394903ef553009b5a827a08f43974946f46ef63",
+      "version": "0.1.0"
+    }
+  },
+  "artifactProof": {
+    "id": "linux-x64-gnu",
+    "source": {
+      "headSHA": "30b009cae572990ed495694f2a442b30eadec45e",
+      "treeHash": "6b74dbf82aaa095038bb9196f30a1f4da11f1af8",
+      "omniTreeHash": "484eac05dd99036bcf30f7b26de493dc50624b94"
+    },
+    "host": {
+      "os": "linux",
+      "cpu": "x64"
+    },
+    "binaries": {
+      "addon": {
+        "format": "elf",
+        "cpu": "x64",
+        "static": false,
+        "needed": [
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libpthread.so.0",
+          "libdl.so.2"
+        ]
+      },
+      "supervisor": {
+        "format": "elf",
+        "cpu": "x64",
+        "static": true,
+        "needed": []
+      },
+      "service": {
+        "format": "elf",
+        "cpu": "x64",
+        "static": true,
+        "needed": []
+      }
+    },
+    "checks": {
+      "glibcFloor": "GLIBC_2.17"
+    },
+    "sha256": {
+      "hugr_omni.node": "6d1d94952aaa281c25cdd64e0059c9ca53d8bcccce623761554f12d8376eae6c",
+      "hugr-omni-supervisor": "5bb0ba1058b6c4d3bb29a1f096628a3eceb0e2312df9d16b2f37b75c540eae00",
+      "hugr-omni-service": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+    },
+    "deno": "required clean-install proof"
+  },
+  "retainedDiagnostic": {
+    "qualifying": false,
+    "origin": "Already executed by the unchanged CI workflow after the official gate; no additional diagnostic or rerun requested.",
+    "receiptSha256": "603a615e4d1ce026f23f45835c044306a035694eb2d590c1240fad69b2b38be5",
+    "gzipSha256": "38d9144dd4ed3bb2bc4f7b7ac86000f4f8b9eda67004f2f59a3796933cc333e4",
+    "rawSha256": "2a902df1ac50fa910d1540829748fd21c27d49d9e76cd10d28479f70237004d5",
+    "fixtureSignalActionCounts": {
+      "omni": {
+        "12": 230
+      },
+      "std": {
+        "6": 230
+      }
+    },
+    "supervisorCounts": {
+      "mmap": 1363,
+      "munmap": 1357,
+      "rt_sigaction": 72,
+      "clone": 230
+    },
+    "interpretation": "Omni fixtures use 12 rt_sigaction calls each (r17: 66); std uses 6. Counts demonstrate removal of redundant resets. Traced timings never qualify K4."
+  },
+  "manifest": [
+    {
+      "file": "dist/npm/proofs/linux-x64-gnu-bun-sdk.json",
+      "bytes": 39741,
+      "sha256": "81b18c00b0984ef25f682284a33551dfb325ada412c7e0ebf43bfa6302518df2"
+    },
+    {
+      "file": "dist/npm/proofs/linux-x64-gnu-bun.json",
+      "bytes": 2179,
+      "sha256": "e0d153575a9d6ca4acdcd128de2cefff99b30368758d9832ef26e8abf4e3b911"
+    },
+    {
+      "file": "dist/npm/proofs/linux-x64-gnu-deno-sdk.json",
+      "bytes": 40042,
+      "sha256": "1a8baad7a4c66e5bbc6236b909a430f4b1cea9554df7ee16db5bbc7f54e8b4cc"
+    },
+    {
+      "file": "dist/npm/proofs/linux-x64-gnu-deno.json",
+      "bytes": 2194,
+      "sha256": "458474b0dc0069c14f59ee39202091d211c00678d85d16529b05e56a0adfcd39"
+    },
+    {
+      "file": "dist/npm/proofs/linux-x64-gnu-docs.json",
+      "bytes": 16469,
+      "sha256": "8d1329049d3eca64da2a3dc9617ebca8a80ba5157c416527a20f7a7825a3b4b0"
+    },
+    {
+      "file": "dist/npm/proofs/linux-x64-gnu-node-sdk.json",
+      "bytes": 53172,
+      "sha256": "b346805f2994423d1a5786e95825baa6a0cee83e47ef17fafd0793285433b0ee"
+    },
+    {
+      "file": "dist/npm/proofs/linux-x64-gnu-node.json",
+      "bytes": 2175,
+      "sha256": "4f0454f3daa8b092238a4808ca858c60384e0593b564ebdf4ca3d88f88e21823"
+    },
+    {
+      "file": "dist/npm/proofs/linux-x64-gnu-service.json",
+      "bytes": 1536,
+      "sha256": "80fef5717deb65903b5d4d57380836deaa4f3de7b2e9a9de4c445abcf2a82b3b"
+    },
+    {
+      "file": "dist/npm/tarballs/hugr-omni-0.1.0.tgz",
+      "bytes": 33942,
+      "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f"
+    },
+    {
+      "file": "dist/npm/tarballs/hugr-omni-linux-x64-gnu-0.1.0.tgz",
+      "bytes": 2022046,
+      "sha256": "8225b5ca24429b0d64c89cccf394903ef553009b5a827a08f43974946f46ef63"
+    },
+    {
+      "file": "dist/omni/linux-x64-gnu/hugr-omni-service",
+      "bytes": 1354168,
+      "sha256": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+    },
+    {
+      "file": "dist/omni/linux-x64-gnu/hugr-omni-supervisor",
+      "bytes": 1063296,
+      "sha256": "5bb0ba1058b6c4d3bb29a1f096628a3eceb0e2312df9d16b2f37b75c540eae00"
+    },
+    {
+      "file": "dist/omni/linux-x64-gnu/hugr_omni.node",
+      "bytes": 2299032,
+      "sha256": "6d1d94952aaa281c25cdd64e0059c9ca53d8bcccce623761554f12d8376eae6c"
+    },
+    {
+      "file": "dist/omni/linux-x64-gnu/proof.json",
+      "bytes": 1145,
+      "sha256": "f65abfd443e0d9e7f717a741c692994ba723e3ecf6e48bb7548b570d25e8a596"
+    },
+    {
+      "file": "qa/out/k4-ci/diagnostic/receipt.json",
+      "bytes": 19824,
+      "sha256": "603a615e4d1ce026f23f45835c044306a035694eb2d590c1240fad69b2b38be5"
+    },
+    {
+      "file": "qa/out/k4-ci/diagnostic/rust.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "qa/out/k4-ci/diagnostic/rust.stdout.jsonl",
+      "bytes": 539,
+      "sha256": "36c43c48bbbf45fd781a313d0077500c1f184e90b5680b2d3648d553f2a942c3"
+    },
+    {
+      "file": "qa/out/k4-ci/diagnostic/rust.strace.log.gz",
+      "bytes": 1874573,
+      "sha256": "38d9144dd4ed3bb2bc4f7b7ac86000f4f8b9eda67004f2f59a3796933cc333e4"
+    },
+    {
+      "file": "qa/out/k4-ci/diagnostic/strace.help.txt",
+      "bytes": 9459,
+      "sha256": "c5724e4ace42e85e70c048563c972a23473aaefc0a49bf30cad630ef0f3841ff"
+    },
+    {
+      "file": "qa/out/k4-ci/diagnostic/strace.version.txt",
+      "bytes": 326,
+      "sha256": "9cbcd41c9492f2188db6a3fae935c7211b826b655fed03b41259cfdd22725da4"
+    },
+    {
+      "file": "qa/out/k4-ci/node.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "qa/out/k4-ci/node.stdout.jsonl",
+      "bytes": 295,
+      "sha256": "094425c8c5d8b8a319fd0a44ebc8a608a7f6f81ce4114a8d631ea9fa51e42189"
+    },
+    {
+      "file": "qa/out/k4-ci/receipt.json",
+      "bytes": 16737,
+      "sha256": "4dd3675905bb853d08fb4986f1d14af78a1c595cd459d71aed433bd1ad1e2819"
+    },
+    {
+      "file": "qa/out/k4-ci/rust.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "qa/out/k4-ci/rust.stdout.jsonl",
+      "bytes": 520,
+      "sha256": "f8e4630db767771df2c20d26cab826dc1a8e4900d116b5727cf8459faec5e6ca"
+    }
+  ],
+  "limits": [
+    "This report audits the release lane only; full QA and the three other target lanes require their separate receipts.",
+    "Official r17/r19 latencies were measured on different CI hosts; exact causal speedup is not inferred.",
+    "This pass does not qualify macOS/Windows or authorize publication.",
+    "No local product, compiler, formatter or test execution occurred."
+  ]
+}

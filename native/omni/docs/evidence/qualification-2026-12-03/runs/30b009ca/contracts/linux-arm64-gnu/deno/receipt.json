@@ -1,0 +1,365 @@
+{
+  "schema": "hugr-omni-linux-contracts-v1",
+  "status": "pass",
+  "id": "linux-arm64-gnu",
+  "mode": "deno",
+  "started": "2026-12-03T16:01:08.180Z",
+  "scope": "Unchanged checkout JS harness and binding, with exact staged release addon/supervisor; not a clean installed consumer",
+  "actions": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "runId": "47144708713",
+    "attempt": "1",
+    "job": "packages",
+    "workflowSHA": "c52c1ca3d54971558da27488302cc42abcec7ac9"
+  },
+  "preparation": [
+    {
+      "name": "runtime-identity",
+      "command": "/home/runner/work/_temp/omni-ci-runtimes.loZvHG/node_modules/deno/deno",
+      "args": [
+        "run",
+        "--allow-all",
+        "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/contracts/linux-arm64-gnu/deno/runtime-identity.cjs"
+      ],
+      "started": "2026-12-03T16:01:08.250Z",
+      "elapsedMs": 90.74871200000001,
+      "boundMs": 30000,
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "file": "runtime-identity.stdout.log",
+        "sha256": "fb69d7dafc75b26b78f5c68074a0f63d55f8595d7db26b42430cd087b12aeeb2"
+      },
+      "stderr": {
+        "file": "runtime-identity.stderr.log",
+        "sha256": "6ad56029d4a3240c8fd0158d6cb4035ea7f52faa3bca73baa00a91a40dbe90fb"
+      }
+    }
+  ],
+  "suites": [
+    {
+      "name": "contract",
+      "execution": {
+        "command": "/home/runner/work/_temp/omni-ci-runtimes.loZvHG/node_modules/deno/deno",
+        "args": [
+          "run",
+          "--allow-all",
+          "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node/test/contract.mjs"
+        ],
+        "started": "2026-12-03T16:01:08.463Z",
+        "elapsedMs": 16786.939425999997,
+        "boundMs": 300000,
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": {
+          "file": "contract.stdout.log",
+          "sha256": "3c01f1500b22d85346ffd8db566f1ea6dd6ef14d3d30afd868e28692794a8306"
+        },
+        "stderr": {
+          "file": "contract.stderr.log",
+          "sha256": "6ad56029d4a3240c8fd0158d6cb4035ea7f52faa3bca73baa00a91a40dbe90fb"
+        }
+      },
+      "result": {
+        "passed": 38,
+        "pending": 0,
+        "failed": 0,
+        "skipped": 0,
+        "scenarios": [
+          "C-ENV-01.clean",
+          "C-ENV-01.inherit",
+          "C-ERR-01.not-executable",
+          "C-ERR-01.outcomes",
+          "C-ERR-02.inputs",
+          "C-ERR-02.numbers",
+          "C-EXIT-01.codes",
+          "C-EXIT-01.precedence",
+          "C-EXIT-01.signal",
+          "C-IO-01.decode",
+          "C-IO-01.lines",
+          "C-IO-01.live",
+          "C-IO-01.merge",
+          "C-IO-02.no-consumer",
+          "C-IO-02.paused",
+          "C-IO-02.single-consumer",
+          "C-IO-03.stdin",
+          "C-IO-04.hold",
+          "C-IO-04.run",
+          "C-KILL-01.tree",
+          "C-KILL-02.forced",
+          "C-KILL-02.graceful",
+          "C-KILL-03.setsid",
+          "C-PROC-01.tree",
+          "C-PTY-01.size",
+          "C-PTY-02.interact",
+          "C-PTY-03.output",
+          "C-PTY-04.tree",
+          "C-RUN-01.output-limit",
+          "C-RUN-01.result",
+          "C-RUN-01.timeout-after-exit",
+          "C-SPAWN-01.child-path",
+          "C-SPAWN-01.no-path",
+          "C-SPAWN-02.args",
+          "C-SPAWN-02.verbatim-unix",
+          "C-SPAWN-03.relative",
+          "C-TMO-01.tree",
+          "C-TMO-02.abort"
+        ],
+        "files": 45,
+        "other": 7
+      }
+    },
+    {
+      "name": "idioms",
+      "execution": {
+        "command": "/home/runner/work/_temp/omni-ci-runtimes.loZvHG/node_modules/deno/deno",
+        "args": [
+          "run",
+          "--allow-all",
+          "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/bindings/node/test/idioms.mjs"
+        ],
+        "started": "2026-12-03T16:01:25.251Z",
+        "elapsedMs": 3666.5487189999985,
+        "boundMs": 300000,
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": {
+          "file": "idioms.stdout.log",
+          "sha256": "31dbbb86e2073d9a972adfe4cf3924720c27c561435b0845b5f17504c01aa19a"
+        },
+        "stderr": {
+          "file": "idioms.stderr.log",
+          "sha256": "6ad56029d4a3240c8fd0158d6cb4035ea7f52faa3bca73baa00a91a40dbe90fb"
+        }
+      },
+      "result": {
+        "passed": 19,
+        "pending": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cases": [
+          "for await reads `output` chunk by chunk until the child ends",
+          "leaving a for await loop detaches the single consumer for good (lines() and output are one consumer)",
+          "await using: disposal is `stop()`, and the whole tree is gone when it resolves",
+          "AbortSignal: one already aborted throws or rejects ABORTED, and nothing runs",
+          "AbortSignal: aborting a launched child stops its tree and `wait()` reports `aborted`",
+          "AbortSignal: aborting a `run` rejects it with ABORTED",
+          "OmniError: an Error with a `code`, thrown synchronously by spawn and rejecting run",
+          "PipeChild and PtyChild: only a pipe child has closeStdin, only a terminal child has resize",
+          "a value index.d.ts does not allow is INVALID_ARGUMENT naming the field and the value: thrown by spawn, rejected by run and the methods",
+          "zero `any` in index.d.ts",
+          "host: when it ends normally, with nothing left to wait for, its whole tree is gone within 5000 ms",
+          "host: when it calls process.exit(), its whole tree is gone within 5000 ms",
+          "host: when it dies of an uncaught exception, its whole tree is gone within 5000 ms",
+          "host: when it is sent SIGINT, its whole tree is gone within 5000 ms",
+          "host: when it is sent SIGTERM, its whole tree is gone within 5000 ms",
+          "host: when it is hard killed (SIGKILL; TerminateProcess on Windows), its whole tree is gone within 5000 ms",
+          "a live Child keeps the event loop alive: a host that spawns and never awaits runs until the child ends, then ends by itself",
+          "GC never kills a child: every reference dropped and a collection forced, the child still runs, until the host dies",
+          "GC never kills a child after its root exited: the collected Child's live descendant still runs, until the host dies"
+        ]
+      }
+    }
+  ],
+  "source": {
+    "head": "30b009cae572990ed495694f2a442b30eadec45e",
+    "tree": "6b74dbf82aaa095038bb9196f30a1f4da11f1af8",
+    "omniTree": "484eac05dd99036bcf30f7b26de493dc50624b94",
+    "prefix": "native/omni"
+  },
+  "host": {
+    "os": "linux",
+    "cpu": "arm64",
+    "libc": "glibc",
+    "kernel": "7.0.0-1020-azure",
+    "uid": 1001,
+    "euid": 1001
+  },
+  "artifact": {
+    "buildReceiptSha256": "6368bd26b4463007ce8d857733637c5ed8bb6e0fc90bc4b603476f52e767d105",
+    "sha256": {
+      "hugr_omni.node": "97d572172111cd6b73bedb6465cb6b1334a20db39d8f6d69437b6f00759b6f3a",
+      "hugr-omni-supervisor": "11080fb2ead0bffa961d7263cd2dea7e999637aab3bc643aa4b1452370c0f3cd",
+      "hugr-omni-service": "521d1c136c4abdf3ae137b05a308cdd7ae4732aaf79c8b51105df9f829356101"
+    },
+    "binaries": {
+      "addon": {
+        "format": "elf",
+        "cpu": "arm64",
+        "static": false,
+        "needed": [
+          "libm.so.6",
+          "libc.so.6",
+          "libpthread.so.0",
+          "libdl.so.2"
+        ]
+      },
+      "supervisor": {
+        "format": "elf",
+        "cpu": "arm64",
+        "static": true,
+        "needed": []
+      },
+      "service": {
+        "format": "elf",
+        "cpu": "arm64",
+        "static": true,
+        "needed": []
+      }
+    }
+  },
+  "inventory": {
+    "rust": {
+      "files": 45,
+      "ids": [
+        "C-ENV-01.clean",
+        "C-ENV-01.inherit",
+        "C-ERR-01.not-executable",
+        "C-ERR-01.outcomes",
+        "C-ERR-02.inputs",
+        "C-EXIT-01.codes",
+        "C-EXIT-01.precedence",
+        "C-EXIT-01.signal",
+        "C-IO-01.decode",
+        "C-IO-01.lines",
+        "C-IO-01.live",
+        "C-IO-01.merge",
+        "C-IO-02.no-consumer",
+        "C-IO-02.paused",
+        "C-IO-02.single-consumer",
+        "C-IO-03.stdin",
+        "C-IO-04.hold",
+        "C-IO-04.run",
+        "C-KILL-01.tree",
+        "C-KILL-02.forced",
+        "C-KILL-02.graceful",
+        "C-KILL-03.setsid",
+        "C-PROC-01.tree",
+        "C-PTY-01.size",
+        "C-PTY-02.interact",
+        "C-PTY-03.output",
+        "C-PTY-04.tree",
+        "C-RUN-01.output-limit",
+        "C-RUN-01.result",
+        "C-RUN-01.timeout-after-exit",
+        "C-SPAWN-01.child-path",
+        "C-SPAWN-01.no-path",
+        "C-SPAWN-02.args",
+        "C-SPAWN-02.verbatim-unix",
+        "C-SPAWN-03.relative",
+        "C-TMO-01.tree",
+        "C-TMO-02.abort"
+      ]
+    },
+    "ts": {
+      "files": 45,
+      "ids": [
+        "C-ENV-01.clean",
+        "C-ENV-01.inherit",
+        "C-ERR-01.not-executable",
+        "C-ERR-01.outcomes",
+        "C-ERR-02.inputs",
+        "C-ERR-02.numbers",
+        "C-EXIT-01.codes",
+        "C-EXIT-01.precedence",
+        "C-EXIT-01.signal",
+        "C-IO-01.decode",
+        "C-IO-01.lines",
+        "C-IO-01.live",
+        "C-IO-01.merge",
+        "C-IO-02.no-consumer",
+        "C-IO-02.paused",
+        "C-IO-02.single-consumer",
+        "C-IO-03.stdin",
+        "C-IO-04.hold",
+        "C-IO-04.run",
+        "C-KILL-01.tree",
+        "C-KILL-02.forced",
+        "C-KILL-02.graceful",
+        "C-KILL-03.setsid",
+        "C-PROC-01.tree",
+        "C-PTY-01.size",
+        "C-PTY-02.interact",
+        "C-PTY-03.output",
+        "C-PTY-04.tree",
+        "C-RUN-01.output-limit",
+        "C-RUN-01.result",
+        "C-RUN-01.timeout-after-exit",
+        "C-SPAWN-01.child-path",
+        "C-SPAWN-01.no-path",
+        "C-SPAWN-02.args",
+        "C-SPAWN-02.verbatim-unix",
+        "C-SPAWN-03.relative",
+        "C-TMO-01.tree",
+        "C-TMO-02.abort"
+      ]
+    }
+  },
+  "inputs": {
+    "file": "inputs.json",
+    "sha256": "fab092f738360233ad256a47c9b3905e470b020787d1341580cfffc4804848fb",
+    "count": 373
+  },
+  "selectedEnvironment": {
+    "CARGO_TARGET_DIR": "/tmp/omni-contracts-8lwy5i",
+    "HUGR_OMNI_ADDON": "/tmp/omni-contracts-8lwy5i/debug/libhugr_omni_node.so",
+    "HUGR_OMNI_SUPERVISOR": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-arm64-gnu/hugr-omni-supervisor",
+    "HUGR_OMNI_FIXTURE": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/aarch64-unknown-linux-gnu/debug/omni-fixture"
+  },
+  "fixture": {
+    "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/aarch64-unknown-linux-gnu/debug/omni-fixture",
+    "bytes": 6331144,
+    "sha256": "89418bb330a361678e4a611cd43aed242630e918b3414c4ee6471fe769dd6b2c",
+    "mode": 493,
+    "binary": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": false,
+      "needed": [
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ]
+    }
+  },
+  "runtime": {
+    "name": "deno",
+    "os": "linux",
+    "cpu": "arm64",
+    "version": "2.9.6",
+    "execPath": "/home/runner/work/_temp/omni-ci-runtimes.loZvHG/node_modules/deno/deno",
+    "libc": "glibc",
+    "path": "/home/runner/work/_temp/omni-ci-runtimes.loZvHG/node_modules/deno/deno",
+    "bytes": 84905856,
+    "sha256": "d08d392418df53f4e6e88a08909c0e1bccbf9adcead7232df72b6ad6075ec416",
+    "mode": 493,
+    "binary": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": false,
+      "needed": [
+        "libdl.so.2",
+        "libgcc_s.so.1",
+        "libpthread.so.0",
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ]
+    },
+    "sha256After": "d08d392418df53f4e6e88a08909c0e1bccbf9adcead7232df72b6ad6075ec416"
+  },
+  "addonAlias": {
+    "sha256": "97d572172111cd6b73bedb6465cb6b1334a20db39d8f6d69437b6f00759b6f3a",
+    "purpose": "The unchanged H4 configure-host resolves CARGO_TARGET_DIR/debug; these are the staged release bytes.",
+    "sha256After": "97d572172111cd6b73bedb6465cb6b1334a20db39d8f6d69437b6f00759b6f3a"
+  },
+  "sourceAfter": {
+    "head": "30b009cae572990ed495694f2a442b30eadec45e",
+    "tree": "6b74dbf82aaa095038bb9196f30a1f4da11f1af8",
+    "omniTree": "484eac05dd99036bcf30f7b26de493dc50624b94",
+    "prefix": "native/omni"
+  },
+  "finished": "2026-12-03T16:01:29.082Z"
+}

@@ -1,17 +1,19 @@
 # Linux contracts and full-workload qualification — 2026-12-03
 
-Status: **IN PROGRESS; FULL QA PASSED, FINAL RELEASE GATE AND K4 REMAIN OPEN**. This round starts from canonical Orchestra
+Status: **LINUX QUALIFICATION PASS for source `30b009ca`; integration is recorded in PR #1843**. This round starts from canonical Orchestra
 `38ea5b85143e318f1a8009f2d178190070989a00`, after PR #1840. Version remains `0.1.0`, with the main npm
 package and all eight native optional packages. The previous [release evidence](../release-2026-12-03/README.md)
 retains its own source identities and results.
 
 The implementation is reviewed in [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843).
-All eight failed workflow runs are retained below. Passing lanes retain their limited results; the candidate has no global PASS.
+The eight earlier failed workflow runs remain retained with their original verdicts. The ninth run passed all six
+Linux workflow jobs; its audited receipts are recorded below. This finite result does not complete the full release.
 
 ## Finite acceptance boundary
 
 The existing `omni-release-linux` workflow adds the following qualification to its Linux package lanes.
-These are required executions, not results; no row is green until its complete receipt has been checked.
+The table defines the acceptance boundary. All applicable rows completed and their original receipts were
+checked for source `30b009ca` in run `47144708713`.
 
 | Target | Required source suites against the staged distribution |
 | --- | --- |
@@ -37,8 +39,11 @@ measurement budgets remain 30 minutes for full and six minutes for quick; extern
 ## Publication and completion
 
 This round requires applicable Linux CI, retained original evidence, independent review without P0/P1 blockers,
-canonical merge and exact mirror verification. Runtime results, run/job IDs, artifact identities and any failed
-attempts will be recorded here once observed; this preparation is not a passing receipt.
+canonical merge and exact mirror verification. The source-pinned runtime results, run/job IDs, artifact identities,
+original receipts and earlier failures are retained below. A later documentation/evidence head must pass its own
+applicable checks before merge; it does not change the source identity of these receipts. The final head, canonical
+merge and exact mirror comparison are recorded in [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843)
+and [campaign #1828](https://github.com/gustavomhss/hugr-orchestra/issues/1828).
 
 The [publisher procedure](../../release-publisher.md) identifies the future standalone publishing route.
 Publisher authority/configuration remain **NOT_VERIFIED**. Native macOS/Windows, full cross-platform WP-H,
@@ -380,7 +385,7 @@ The [run record](runs/fccaa83c/run.json) identifies all five official archives a
 job logs and three derived audits; 20 binary/tarball entries remain in the identified Actions archives.
 There is no release-lane archive: that lane stopped before producing any of its expected artifact paths.
 
-The release lane passed formatting and 19 canonical preparation stages, then Clippy's test-target
+The release lane passed 19 canonical preparation stages, including formatting, then Clippy's test-target
 compilation found E0308 in the new `unix_spawn_signals` control. `ProcEntry.pid` is `u32`, while the
 existing helper's `Tree.pid` is `i32`; their direct equality did not compile. The
 [original release log](runs/fccaa83c/release-job.txt) and [audit](runs/fccaa83c/analysis/release-audit.json)
@@ -410,3 +415,115 @@ controls and six literal Node guide blocks. It verified 373 source inputs per va
 staged and installed binaries and runtime identities against the original commit. These passing results
 exercise the new production source but do not qualify the signal controls that failed compilation in the
 separate release gate, or replace its missing K4 and installed x64 glibc proof.
+
+
+## Ninth run: original Linux qualification passes
+
+Source `30b009cae572990ed495694f2a442b30eadec45e`, tree `6b74dbf82aaa095038bb9196f30a1f4da11f1af8`,
+Omni tree `484eac05dd99036bcf30f7b26de493dc50624b94` ran once in
+[run 47144708713](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144708713). All six jobs
+completed successfully. The [run record](runs/30b009ca/run.json) preserves their exact identities and the
+other applicable checks: guards, atlas-guard and omni-cli-smoke passed; the label-gated native omni workflow
+was skipped. No native macOS/Windows execution is inferred from that skipped workflow.
+
+The [retention manifest](runs/30b009ca/retained-files.json) maps 254 original archive entries to their
+byte-preserving copies, along with both decoded job logs and three explicitly derived audits. All six
+archive digests were verified. Twenty-six binary, tarball and compressed diagnostic entries remain in
+the identified Actions archives, with byte counts, SHA-256 hashes and expiry dates; those bytes are not
+claimed as permanently archived in Git. Duplicate copies of the same build proof share one retained path.
+
+### Release gate, signals and original K4
+
+The [release audit](runs/30b009ca/analysis/release-audit.json) checked 107 conditions and all 51 canonical
+stages, including formatting, Clippy, source suites, static musl supervisor tests, artifact mutation
+controls, packing, clean installed consumers and executable documentation. Both new signal controls
+passed in GNU and musl, alongside the existing hostile-host/default-signal control. They verify inherited
+realtime ignores, the empty child mask, repeated children after an observation worker, unchanged supervisor
+dispositions and separate supervisor instances. The r18 compiler failure remains recorded separately.
+
+The [original K4 receipt](runs/30b009ca/k4/receipt.json) retains 30 warmups, 1,000 measured samples per arm
+and zero retries. Both metrics use the unchanged rule: at most 1.25 times stdlib OR at most 300 microseconds
+additional latency. The eight measured source inputs match r17; no benchmark, sample count, workload,
+internal timeout or KPI threshold was changed to obtain this result.
+
+| Median, microseconds | Omni | stdlib | Original limit | Result |
+| --- | ---: | ---: | ---: | --- |
+| Rust until PID | 331.028 | 98.998 | 398.998 | PASS |
+| Rust round trip | 718.797 | 477.937 | 777.937 | PASS |
+| Node until PID | 772.647 | 1,099.913 | 1,399.913 | PASS |
+| Node round trip | 1,182.483 | 1,444.186 | 1,805.2325 | PASS |
+
+The existing post-measurement [diagnostic](runs/30b009ca/k4/diagnostic/receipt.json) remains
+`qualifying:false`. Its 230 Omni children each made 12 `rt_sigaction` calls, compared with 66 in r17;
+the 230 stdlib children still made six each. This confirms the reduction in repeated reset work.
+Its traced timings do not qualify K4, and different CI hosts prevent an exact causal latency-speedup claim.
+
+### Four installed Linux packages and additional source contracts
+
+All four Linux CPU/libc variants passed their clean installed-package proofs: ten runtime/target consumers,
+50 common SDK cases, eight Node Worker-policy controls and eight literal Node guide blocks, with independent
+cleanup checks. The x64 glibc consumers use Node 22.23.5, Bun 1.4.5 and Deno 2.9.6. Deno runs on both glibc
+variants and remains N/A on musl; Node 24 source-contract execution is not an installed Node 24 proof.
+
+The [additional-lane audit](runs/30b009ca/analysis/contract-sdk-audit.json) checked 373 source inputs per
+variant, 138 unique retained log files, 13 runtime identities and 16 receipts. ARM64 glibc, x64 musl and
+ARM64 musl completed 38 suites and 491 contract-scenario executions, plus their seven installed consumers.
+Rust source tests link the debug core; applicable source suites use the staged supervisor/addon. The x64
+glibc source gate has its own build and must not be relabeled as an installed distribution test. Every
+installed SDK proof separately binds staged, packed and installed binary identities and its exact tarballs.
+
+The [x64 glibc build receipt](runs/30b009ca/build/linux-x64-gnu.json) identifies the shipped addon,
+static musl supervisor and static musl service. GNU symbol checks record the addon floor GLIBC_2.17;
+they do not establish a newly tested operating-system support floor. All 12 production binaries across
+the four variants are byte-identical to r18, whose test-only PID mismatch prevented its release gate.
+The main package is identical in all four lane archives; the package contract keeps eight native optional
+dependencies, all at `0.1.0`. Four qualified Linux native packages do not qualify the other four targets.
+
+The installed observer/service proof passed daemon and systemd phases. Independent processes survived,
+existing data was preserved, and the user manager and linger state were restored. Four literal service
+documentation receipts cover 11 commands, with successful cleanup, exact startup restoration and no
+remaining service unit. The documentation runner also executed 16 TypeScript, one Rust and five shell
+blocks; skills executed six TypeScript blocks. These results are recorded in the release audit and original
+log. The separate 14-case installed-session harness was not enabled in this workflow; its historical
+qualification remains tied to `1a0139b` in the [session report](../session-2026-12-02/README.md).
+
+### Full workloads and real negative control
+
+The [full-QA audit](runs/30b009ca/analysis/full-qa-audit.json) matched all 79 source inputs, 48 retained
+outputs and source/binary/runtime identities before and after. The original full phase completed all
+20 invocations in 500.217 seconds: 1,302 Omni tasks, 1,292 stdlib tasks and two 1,000-task soaks.
+Omni recorded zero failed/skipped tasks, orphans, hangs, lost bytes, crashes, incomplete observations or
+final leftovers. Bash, zsh, PowerShell, Node REPL and Python REPL passed in Rust and TypeScript;
+PowerShell took 2,176 ms and 699 ms respectively.
+
+| Full-workload metric | Rust | TypeScript | Existing gate |
+| --- | ---: | ---: | --- |
+| K3 p95 additional stop time beyond grace | 21 ms | 17 ms | At most 500 ms |
+| K6 host descriptor delta | 0 | 0 | Original judge passed |
+| K6 supervisor descriptor delta | 0 | 0 | Original judge passed |
+| K6 host RSS growth | 220 KiB | 2,688 KiB | Original judge passed |
+
+The separate negative phase completed all 20 invocations in 156.571 seconds. It exited one and its judge
+returned FAIL for exactly the ten intended injected orphans: one in the first QA-A..E task of each language.
+The two K3 surviving-tree observations are those same injected QA-B/vite-0 orphans. There was no other
+Omni task failure, hang, skip, lost byte or incomplete observation; the independent cleanup oracle passed.
+The wrapper correctly accepted that detection. The additional PowerShell diagnosis was not run after the
+successful full workload. Full workload qualification is Linux x64 glibc only; these measurements do not
+establish full-workload parity on ARM64, musl, native macOS or Windows.
+
+### Delivery and remaining release boundary
+
+Independent implementation and evidence reviews found no active P0/P1 blockers in this finite Linux scope.
+All builds, runtime controls, formatting and product tests ran in GitHub Actions Linux. Local work was limited
+to source edits, read-only Git inspection and deterministic receipt/archive analysis. Historical failures
+remain failures, including the r17 Rust PID result; this later success does not rewrite their receipts.
+
+The closing documentation/evidence commit changes no product, harness, benchmark or threshold. Its own
+applicable checks must pass before canonical integration. [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843)
+and [issue #1828](https://github.com/gustavomhss/hugr-orchestra/issues/1828) record the final head, merge,
+mirror workflow and the comparison of the mirror root tree with the canonical `native/omni` subtree.
+
+The public registry observation still proves neither package ownership nor publishing configuration.
+Publisher authority is **NOT_VERIFIED** and its workflow is **NOT_IMPLEMENTED**. The eight-native-target
+release, native macOS/Windows evidence, complete WP-H/W14/W21, registry publication and release tags remain
+separate. This increment does not close OMN-06 or promote Relay/Arsenal; the wider campaign stays open.

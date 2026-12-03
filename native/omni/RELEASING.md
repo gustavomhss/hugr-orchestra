@@ -51,8 +51,15 @@ even after unpublish. See the official [npm publish rules](https://docs.npmjs.co
 The candidate lane is Orchestra
 [`.github/workflows/omni-release-linux.yml`](https://github.com/gustavomhss/hugr-orchestra/blob/dev/.github/workflows/omni-release-linux.yml).
 Use its exact checkout SHA and record the run/job URLs. Its presence, dispatch or pending status does not qualify
-the candidate. Completed assertions and retained receipts establish what passed. The
-[release qualification report](docs/evidence/release-2026-12-03/README.md) tracks observed results and remaining gates.
+the candidate. Completed assertions and retained receipts establish what passed. The current
+[Linux contracts/full-workload report](docs/evidence/qualification-2026-12-03/README.md) tracks source suites,
+installed consumers, original K4 and full QA against exact candidate receipts. The
+[previous release report](docs/evidence/release-2026-12-03/README.md) retains its own baseline source and results.
+
+The current product receipts identify `30b009cae572990ed495694f2a442b30eadec45e` and run `47144708713`.
+A documentation/evidence head requires its own applicable Linux checks; the earlier product run cannot
+override a later failure. Canonical integration and exact mirror identity are recorded in
+[PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843), separately from the runtime receipts.
 
 The current campaign permits execution only in **Linux GitHub Actions**. No local build, test, formatter or
 product execution is part of it. It does not authorize macOS/Windows runners, registry uploads, release tags or
@@ -75,6 +82,11 @@ Reuse the existing build and package path on the native Linux OS/CPU/ABI:
    literal standalone-guide blocks run on Node 22 and are N/A for Bun/Deno. Retain the independent process-identity
    observations used to prove tree absence.
 
+The additional source-contract lanes use `scripts/contracts-ci.mjs` on native arm64 glibc and x64/arm64 musl.
+Retain each runtime receipt, aggregate, exact source-input hashes and raw suite output. Their Rust tests link
+the recorded core build; their JavaScript runners use the staged release addon and supervisor. Node 24
+source-contract coverage is separate from installed Node 22 acceptance; Deno remains N/A on musl.
+
 Cross compilation or emulation does not qualify a native release row. Metadata stubs for other platforms in the
 localhost fixture registry are not their binary receipts. Selecting a subset of IDs for a Linux run does not
 authorize reducing the main manifest or publishing it before all eight native packages exist at that version.
@@ -96,6 +108,13 @@ at most **1.25 times the standard library or 0.3 ms extra**, applied to both tim
 is a transport measurement and does not close this requirement. The historical loaded-macOS measurement does
 not replace a quiet Linux release measurement. A failing K4 value requires an owner decision; do not invent a waiver.
 
+Full Linux x64 glibc workloads use the existing `scripts/qa-ci.mjs` wrapper. Qualification requires all 20
+full invocations and all 20 negative-control invocations, the five applicable interactive programs, QA-A..E
+and K6's 1,000-task soaks. Retain full and negative outputs separately and apply the unchanged judge,
+thresholds and coverage checks. The negative phase must fail specifically because it detected the ten
+deliberately injected Omni orphans; unrelated failures cannot satisfy it. Full QA does not replace original
+K4, K8 Windows parity, other CPU/libc workload evidence or native macOS/Windows qualification.
+
 The observer and automatic Bash sessions have separate installed acceptance:
 
 | Path | Boundary | Receipt scope |
@@ -108,6 +127,8 @@ These paths do not substitute for one another or for K4. The existing
 [observer receipt](docs/evidence/service-2026-12-02/README.md) and
 [automatic-session receipt](docs/evidence/session-2026-12-02/README.md) identify prior qualified sources and
 artifacts. Reusing one requires an explicit match to the candidate's relevant artifact hashes and tested promise.
+The 14 installed Bash-session scenarios retain source `1a0139b2e87d38dec9f808deb6aa1ea4f3f38510` and its
+artifact identity. The current SDK/release lane does not set `HUGR_SESSION_PROOF=1`; it does not rerun that receipt.
 No Linux result qualifies macOS/Windows service activation or the rest of the eight-package release by implication.
 
 Update [GUARANTEES.md](GUARANTEES.md), the consumer README in `bindings/node/README.md` and user-facing guides to

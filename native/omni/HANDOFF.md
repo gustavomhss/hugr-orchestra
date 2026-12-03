@@ -6,38 +6,46 @@ Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A
 `gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
 atualizado exclusivamente pelo workflow canônico existente.
 
-- Baseline SERVICE e SESSION integrada: PR #1837, merge `0802dd57fc8fa8d1cb087591f833c24be07bc5e9`.
-  Mirror `8f293f65514986a10926f45234915ea8ccc527fc` tem o mesmo tree
-  `7a49b6db1cab1a2f993dc965dacf80652055d72f` do subtree; run de mirror `47032416291` verde.
-- Sessões: 14 cenários instalados, agente mini-swe-agent 2.4.6 sem adaptação, 55 testes CLI e 22 testes Rust do
-  serviço; [recibos exatos](docs/evidence/session-2026-12-02/README.md). Root é Bash; observer restart não mata
-  workloads. Não transformar essa prova em garantia de máquina inteira, de todo agente filho ou de outro OS.
-- RELEASE tem qualificação Linux em `dae640394db3a2b23fecaa3878b0d30c79687e2f` (PR #1840): gate completo
-  `47049325812`, gate nativo `47049325700`. A versão candidata continua `0.1.0`, com oito opcionais nativos.
-  O [relatório central](docs/evidence/release-2026-12-03/README.md) identifica os resultados de SDK, K4,
-  serviço e sessões separadamente; o [runbook](RELEASING.md) continua a regra de publicação.
-  A integração e a comparação exata desta preparação são registradas no PR #1840.
-- K9 e SDK instalado passaram nas quatro variantes Linux. Os
-  [24 recibos originais e o manifesto](docs/evidence/release-2026-12-03/qualified/dae64039/sdk/manifest.json)
-  registram dez consumidores: Node 22 e Bun em glibc/musl x64/arm64, Deno somente em glibc. São 50 casos
-  comuns, oito controles Worker Node e oito execuções literais dos exemplos Node. Node 24 tem prova de
-  contrato/idiomas no código-fonte x64 glibc; não é o runtime dos recibos Node instalados. As demais três
-  variantes não herdaram a suíte completa de contrato do x64 glibc.
+- A evidência Linux de QUALIFY passou na fonte `30b009cae572990ed495694f2a442b30eadec45e`,
+  [run `47144708713`](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144708713): seis jobs verdes.
+  O [relatório desta rodada](docs/evidence/qualification-2026-12-03/README.md) retém os recibos, auditorias
+  independentes e tentativas anteriores. A versão candidata continua `0.1.0`, com oito opcionais nativos.
+- Contratos e suítes aplicáveis passaram nas quatro variantes Linux. As três lanes adicionais somam 38 suítes
+  e 491 execuções de cenários; x64 glibc mantém seu gate canônico separado. Node 22/24 e Bun têm as suítes
+  aplicáveis; Deno vale para glibc e permanece N/A em musl. O core Rust ligado aos testes e os binários staged
+  das três lanes adicionais mantêm suas identidades separadas dos builds do gate x64 glibc.
+- K9/SDK instalado passou em dez consumidores: 50 casos comuns, oito controles Worker Node e oito exemplos
+  literais Node. Node 22 instalado permanece distinto do Node 24 das suítes de fonte.
+- QA-A..E/K6 completo passou somente no Linux x64 glibc: 20 invocações, 1.302 tarefas Omni, 1.292 stdlib e
+  dois soaks de 1.000 tarefas. Houve zero defeitos Omni; os cinco terminais passaram em Rust e TypeScript.
+  O negativo separado detectou exatamente dez órfãos injetados, sem outra falha Omni. A auditoria conferiu
+  79 inputs de fonte, 48 outputs e as identidades antes/depois. Não extrapolar essa carga a outro CPU/libc/OS.
+- K4 original passou nas duas métricas Rust/Node, com 1.000 amostras e 30 warmups por braço, mantendo
+  1,25× OU +300 µs para PID e exit observado. Os controles de sinais GNU/musl também passaram. Os FAIL e
+  diagnósticos anteriores permanecem retidos; o roundtrip do supervisor de eco é uma regressão de transporte.
+  Nenhum waiver foi concedido, e o trace separado não qualifica tempos.
+- Baseline SERVICE/SESSION histórica: PR #1837, merge `0802dd57fc8fa8d1cb087591f833c24be07bc5e9`.
+  Mirror `8f293f65514986a10926f45234915ea8ccc527fc`, tree `7a49b6db1cab1a2f993dc965dacf80652055d72f`,
+  run `47032416291`. Esses identificadores não são a comparação pós-merge da rodada atual.
+- Sessões históricas na fonte `1a0139b2e87d38dec9f808deb6aa1ea4f3f38510`: 14 cenários instalados, agente
+  mini-swe-agent 2.4.6 sem adaptação, 55 testes CLI e 22 testes Rust do serviço;
+  [recibos exatos](docs/evidence/session-2026-12-02/README.md). O gate SDK/release atual não reexecuta os 14
+  cenários. Root é Bash; observer restart não mata workloads. A prova não cobre máquina inteira, todo agente
+  filho ou outro OS.
+- RELEASE anterior: `dae640394db3a2b23fecaa3878b0d30c79687e2f`, PR #1840, runs `47049325812` e `47049325700`.
+  O [relatório anterior](docs/evidence/release-2026-12-03/README.md) e os
+  [24 recibos SDK originais](docs/evidence/release-2026-12-03/qualified/dae64039/sdk/manifest.json)
+  conservam suas fontes, artefatos e cobertura.
 - Execução somente em GitHub Actions Linux. Sem testes/build/formatters locais, runners nativos macOS/Windows,
-  ativação no host, publicação de registry ou tags nesta preparação. Edições estáticas e revisão em paralelo são
-  permitidas; o lead integra e fecha somente com os checks aplicáveis verdes.
-- K4 de produto passou nessa fonte com os binários entregues, Rust/Node, 1000 amostras e 30 warmups por braço,
-  mantendo 1,25× OU +300 µs para tempo até PID e exit observado. Os FAIL anteriores e diagnósticos permanecem
-  no relatório. O roundtrip do supervisor de eco continua regressão de transporte; nenhum waiver foi concedido.
-- WP-H: os gates Linux reexecutaram contrato/hardening Node 22 e Bun e contrato/idiomas Node 24 e Deno.
-  H2 já foi corrigido no fonte: Windows não aceita implicitamente o diretório do módulo e o pacote instalado
-  resolve seu supervisor explicitamente. Compilação/controles em Linux não qualificam esse comportamento no
-  Windows; H2/H5/H8 e os demais requisitos nativos aplicáveis continuam abertos. Recibos de outubro não
-  substituem essas provas. W14/W21 completos permanecem parciais pela matriz não Linux, pelos KPIs completos
-  e pela autoridade de publicação. Publisher npm continua `NOT_VERIFIED`; observação pública não prova
-  autoridade de publicação.
-- A publicação continua um passo separado após candidato concreto, nove tarballs e autorização do owner para a
-  versão exata. O guia de release não autoriza reduzir a matriz ou publicar apenas o pacote principal.
+  ativação no host, upload de registry ou tags. Os recibos de produto pertencem a `30b009ca`; o head documental
+  exige seus próprios checks Linux aplicáveis. Integração canônica e comparação exata do mirror são registradas
+  no [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843). Um preview não é prova pós-merge.
+- H2 está corrigido no fonte, mas Linux não qualifica Windows H2/H5/H8 nem os demais requisitos nativos de WP-H.
+  W14/W21 continuam parciais pela matriz não Linux, requisitos fora deste escopo e publicação. Publisher npm
+  permanece `NOT_VERIFIED`; observação pública não comprova autoridade.
+- Publicação exige candidato concreto, nove tarballs qualificados e autorização do owner para a versão exata.
+  O [runbook](RELEASING.md) não autoriza reduzir a matriz ou publicar só o pacote principal. A prova Linux
+  não fecha automaticamente OMN-06 nem promove Relay.
 
 ## Histórico de retomada (2026-10-02 em diante)
 
