@@ -203,16 +203,19 @@ describe("ReadToolFileSystem", () => {
       const changing = FSUtil.Service.of({
         ...fs,
         open: (input, options) => fs.open(input, options).pipe(
-          Effect.map((opened) => ({
-            ...opened,
-            readAlloc: (size: Parameters<typeof opened.readAlloc>[0]) => opened.readAlloc(size).pipe(
-              Effect.tap((chunk) => {
-                if (!Option.isNone(chunk) || changed) return Effect.void
-                changed = true
-                return files.writeFileString(file, "a different current revision\n")
-              }),
-            ),
-          })),
+          Effect.map((opened) => {
+            // Preserve the real File handle: stat and other members live on its prototype.
+            const readAlloc = opened.readAlloc.bind(opened)
+            return Object.assign(opened, {
+              readAlloc: (size: Parameters<typeof opened.readAlloc>[0]) => readAlloc(size).pipe(
+                Effect.tap((chunk) => {
+                  if (!Option.isNone(chunk) || changed) return Effect.void
+                  changed = true
+                  return files.writeFileString(file, "a different current revision\n")
+                }),
+              ),
+            })
+          }),
         ),
       })
 
@@ -237,14 +240,16 @@ describe("ReadToolFileSystem", () => {
       const growing = FSUtil.Service.of({
         ...fs,
         open: (input, options) => fs.open(input, options).pipe(
-          Effect.map((opened) => ({
-            ...opened,
-            readAlloc: (size: Parameters<typeof opened.readAlloc>[0]) => Effect.suspend(() => {
-              if (changed) return opened.readAlloc(size)
-              changed = true
-              return files.writeFileString(file, grown).pipe(Effect.andThen(opened.readAlloc(size)))
-            }),
-          })),
+          Effect.map((opened) => {
+            const readAlloc = opened.readAlloc.bind(opened)
+            return Object.assign(opened, {
+              readAlloc: (size: Parameters<typeof opened.readAlloc>[0]) => Effect.suspend(() => {
+                if (changed) return readAlloc(size)
+                changed = true
+                return files.writeFileString(file, grown).pipe(Effect.andThen(readAlloc(size)))
+              }),
+            })
+          }),
         ),
       })
 
@@ -267,15 +272,17 @@ describe("ReadToolFileSystem", () => {
       const growing = FSUtil.Service.of({
         ...fs,
         open: (input, options) => fs.open(input, options).pipe(
-          Effect.map((opened) => ({
-            ...opened,
-            readAlloc: (size: Parameters<typeof opened.readAlloc>[0]) => Effect.suspend(() => {
-              if (changed) return opened.readAlloc(size)
-              changed = true
-              return files.truncate(file, ReadToolFileSystem.MAX_TRACKED_BYTES + 1)
-                .pipe(Effect.andThen(opened.readAlloc(size)))
-            }),
-          })),
+          Effect.map((opened) => {
+            const readAlloc = opened.readAlloc.bind(opened)
+            return Object.assign(opened, {
+              readAlloc: (size: Parameters<typeof opened.readAlloc>[0]) => Effect.suspend(() => {
+                if (changed) return readAlloc(size)
+                changed = true
+                return files.truncate(file, ReadToolFileSystem.MAX_TRACKED_BYTES + 1)
+                  .pipe(Effect.andThen(readAlloc(size)))
+              }),
+            })
+          }),
         ),
       })
 
