@@ -44,7 +44,7 @@ fn rejects_entire_set_before_effect_when_identity_is_wrong() {
         pid: second.id(),
         birth: 0,
     };
-    assert!(selective_stop::stop(&job, &[first_id, wrong]).is_err());
+    assert!(selective_stop::Receipt::start(&job, &[first_id, wrong], 0).is_err());
     assert!(first.try_wait().unwrap().is_none());
     assert!(second.try_wait().unwrap().is_none());
     first.kill().unwrap();
@@ -85,17 +85,13 @@ fn supervisor_control_targets_only_selected_job_member() {
     assert!(owner.sup.step().is_none());
     if !owner.sup.control_stops.is_empty() {
         // A pending Stop receipt must not prevent the owner from servicing an unrelated request.
-        let unrelated = owner.request(|req| Msg::ControlFreeze {
-            req,
-            id: 42,
-            members: Vec::new(),
-        });
+        let unrelated = owner.request(|req| Msg::Go { req, id: 42 });
         assert_eq!(
             owner.until(|msg| matches!(msg, Msg::Ack { req: r, .. } if *r == unrelated)).1,
             Msg::Ack {
                 req: unrelated,
                 id: 42,
-                result: omni_proto::Ack::Error,
+                result: omni_proto::Ack::Ok,
             }
         );
     }
