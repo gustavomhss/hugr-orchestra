@@ -770,3 +770,15 @@ their Linux x64 glibc scope. Integration remains blocked on the original K4 resu
 The [PR](https://github.com/gustavomhss/hugr-orchestra/pull/1843) and
 [campaign issue update](https://github.com/gustavomhss/hugr-orchestra/issues/1828#issuecomment-7392651461)
 record the shared handoff. The current post-merge proof remains the earlier #1840 mirror delivery.
+
+### Baseline package matrix after native runner authorization
+
+The owner authorized macOS arm64/x64 and Windows arm64/x64 on December 3. The separately dispatched
+[package matrix 47206154107](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47206154107) at
+`27685c8ac3e9cc22296782bc61f603cfb3f410e3` passed all eight build and clean-install rows. Both Windows
+rows ran native Node, Bun and Deno and passed installed PE import checks. The Windows main tarball used
+CRLF sources and CLI mode 0644, giving SHA-256
+`495ccf53` (prefix), while the POSIX main tarball used LF and CLI mode 0755, giving SHA-256
+`340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f`. These are distinct install inputs.
+The next native qualification uses one POSIX main tarball across the four rows. The baseline workflow
+ran K9 but supplied no original K4, full QA, complete native source-gate or expanded installed-SDK results.
