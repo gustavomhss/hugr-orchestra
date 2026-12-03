@@ -53,6 +53,15 @@ export class ReadAcquisitionLimitError extends Schema.TaggedErrorClass<ReadAcqui
   }
 }
 
+export class ReadSelectionLimitError extends Schema.TaggedErrorClass<ReadSelectionLimitError>()(
+  "ReadTool.ReadSelectionLimitError",
+  { resource: Schema.String },
+) {
+  override get message() {
+    return `Structural selection requires UTF-8 text no larger than ${MAX_TRACKED_BYTES} bytes: ${this.resource}. Use a path read with offset/limit for larger files.`
+  }
+}
+
 export class ReadOutputBudgetError extends Schema.TaggedErrorClass<ReadOutputBudgetError>()(
   "ReadTool.ReadOutputBudgetError",
   {
@@ -99,6 +108,7 @@ export type ReadError =
   | MediaIngestLimitError
   | ReadAcquisitionLimitError
   | ReadOutputBudgetError
+  | ReadSelectionLimitError
   | MalformedUtf8Error
   | OffsetOutOfRangeError
   | PathKindError
@@ -139,7 +149,7 @@ export interface Interface {
     resource: string,
     page?: PageInput,
     limits?: OutputLimits,
-    representation?: "text-lines" | "line-chunks",
+    representation?: "text-lines" | "line-chunks" | "utf8",
     expected?: string,
   ) => Effect.Effect<FileSystem.Content | TextPage, ReadError>
   readonly list: (path: AbsolutePath, page?: PageInput) => Effect.Effect<ListPage, FSUtil.Error>
@@ -226,7 +236,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
   resource: string,
   page: PageInput = {},
   limits: OutputLimits = { maxLines: MAX_READ_LINES, maxBytes: MAX_READ_BYTES },
-  representation?: "text-lines" | "line-chunks",
+  representation?: "text-lines" | "line-chunks" | "utf8",
   expected?: string,
 ) {
   const real = yield* fs.realPath(input)
@@ -261,6 +271,8 @@ export const read = Effect.fn("ReadTool.read")(function* (
         if (evidence.digest !== expected)
           return yield* new ReadEvidence.RevisionError({ resource, reason: "changed" })
       }
+      if (representation === "utf8" && captured === undefined)
+        return yield* new ReadSelectionLimitError({ resource })
       let acquiredBytes = captured?.length ?? 0
       let acquiredComplete = captured !== undefined
       const attest = <T extends FileSystem.Content | TextPage>(
@@ -332,9 +344,9 @@ export const read = Effect.fn("ReadTool.read")(function* (
         return reason ? Effect.fail(new ToolSafety.Denied({ reason })) : Effect.void
       }
       yield* inspectChunk(first)
-      const paged = representation !== undefined || size > Math.min(MAX_READ_BYTES, limits.maxBytes) ||
+      const paged = representation !== "utf8" && (representation !== undefined || size > Math.min(MAX_READ_BYTES, limits.maxBytes) ||
         page.offset !== undefined || page.limit !== undefined ||
-        (captured !== undefined && captured.reduce((count, byte) => count + (byte === 10 ? 1 : 0), 1) > limits.maxLines)
+        (captured !== undefined && captured.reduce((count, byte) => count + (byte === 10 ? 1 : 0), 1) > limits.maxLines))
       if (!paged) {
         if (binary(resource, first)) return yield* Effect.fail(new BinaryFileError({ resource }))
         // A BOM is source content too; preserving it keeps replay of the acquisition literal.
