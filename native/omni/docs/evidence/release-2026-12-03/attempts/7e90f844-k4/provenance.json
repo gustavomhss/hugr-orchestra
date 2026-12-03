@@ -12,5 +12,9 @@
     "receipt.json": "24d0571d0bd8df0b7423bc3c8425f649020887a8c5028c091080a9f6e74f0c57",
     "rust.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "rust.stdout.jsonl": "cf778421ade955806b1a4e94087ae761b231376adfee55b8a0f40d572671ae8c"
+  },
+  "repositoryRetention": {
+    "receiptAndStdout": "Retained byte-for-byte in this directory.",
+    "stderr": "Both stderr files are empty (SHA-256 recorded above). They remain in the original Actions artifact; repository guards prohibit committing .log tool output."
   }
 }
