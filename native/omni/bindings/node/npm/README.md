@@ -9,7 +9,8 @@ declare `os`/`cpu`/`libc`. Installation resolves packaged files without compilin
 `0.1.0` is the current **candidate version**, not a registry reservation or a published-release claim. The current
 qualification campaign executes only in Linux GitHub Actions and keeps all eight native dependencies. The table
 below is the distribution contract; a Linux receipt does not qualify a macOS/Windows row. Follow
-[RELEASING.md](../../../RELEASING.md) for the evidence and owner publication gate.
+[RELEASING.md](../../../RELEASING.md) for the evidence and owner publication gate, and the
+[release qualification report](../../../docs/evidence/release-2026-12-03/README.md) for observed results and remaining gates.
 
 | id | built with | `.node` from | supervisor and service from |
 |---|---|---|---|
@@ -36,7 +37,7 @@ node scripts/build-artifacts.mjs linux-x64-gnu    # native host/CPU for this id;
 `scripts/build-artifacts.mjs` is the shared build for the mirror's `release.yml` (then `pack.mjs` and
 `verify.mjs`, below) and Orchestra's `omni-artifacts.yml`, which uploads each platform's files as the artifact
 `omni-<id>` and, with its `pack` input, also packs and proves like `release.yml` (artifact `npm-<id>`). The candidate
-lane being added at Orchestra `.github/workflows/omni-release-linux.yml` reuses the same build/pack/verify path
+lane at Orchestra `.github/workflows/omni-release-linux.yml` reuses the same build/pack/verify path
 for the authorized Linux targets. Per id the builder runs
 the build of the table's column with its check: zig with the glibc 2.17 floor read by `objdump -T`; Alpine with the
 addon's musl `DT_NEEDED` read by `readelf -d`; native, and on Windows no `vcruntime`/`msvcp` in any shipped import table.
@@ -109,7 +110,7 @@ With `node` it also checks the loader's messages for an unsupported platform and
 
 ## Installed SDK acceptance (candidate Linux lane)
 
-The candidate lane adds `HUGR_SDK_PROOF=1` to `verify.mjs`, which calls `scripts/sdk-ci.mjs` with the same installed
+The candidate lane sets `HUGR_SDK_PROOF=1` for `verify.mjs`, which calls `scripts/sdk-ci.mjs` with the same installed
 consumer. Its cases live in `qa/installed-sdk/{acceptance.mjs,fixture.py,identity.mjs}`. They cover a finite command,
 output, typed spawn failure, timeout, streaming and tree stop, and the documented PTY path. Common cases run in
 Node, Bun and Deno on glibc, and Node/Bun on musl. Verbatim standalone-guide blocks run in Node 22; those guide

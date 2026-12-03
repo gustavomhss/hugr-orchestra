@@ -42,6 +42,7 @@ const steps = [
   { name: "surface checks (own tests)", on: lint, cmd: ["node", "--test", "scripts/surface-check/surface.test.mjs", "scripts/guarantees-check/check.test.mjs", "scripts/skill-check/check.test.mjs"] },
   { name: "K4 receipt controls", on: lint, cmd: ["node", "--test", "scripts/k4-ci.test.mjs"] },
   { name: "service docs receipt controls", on: lint, cmd: ["node", "--test", "scripts/readme-check/service.test.mjs"] },
+  { name: "session cgroup oracle controls", on: lint, cmd: ["python3", "qa/session-proof/support_test.py"] },
   { name: "installed loader policy controls (simulated platforms)", on: lint, cmd: ["node", "--test", "bindings/node/test/loader-policy.mjs"] },
   { name: "surface parity", on: lint, cmd: ["node", "scripts/surface-check/parity.mjs"] },
   { name: "binding surface", on: lint, cmd: ["node", "scripts/surface-check/binding.mjs"] },
@@ -105,8 +106,12 @@ function packageSteps() {
   return [
     // Linux: built against glibc 2.17 with zig, and the floor checked.
     { name: "K9 zig", on: ["linux"], release: true, run: () => {
-      if (spawnSync("zig", ["version"]).status === 0 && spawnSync("cargo", ["zigbuild", "--version"]).status === 0) return null;
-      for (const c of [["pip", "install", "--break-system-packages", "-q", "ziglang"], ["cargo", "install", "--locked", "-q", "cargo-zigbuild"]]) {
+      // Probe cargo-zigbuild directly: --version belongs to its top-level CLI.
+      for (const [probe, c] of [
+        [["zig", "version"], ["pip", "install", "--break-system-packages", "-q", "ziglang"]],
+        [["cargo-zigbuild", "--version"], ["cargo", "install", "--locked", "-q", "cargo-zigbuild"]],
+      ]) {
+        if (spawnSync(probe[0], probe.slice(1)).status === 0) continue;
         if (spawnSync(c[0], c.slice(1), { stdio: "inherit" }).status !== 0) return `${c.join(" ")} failed`;
       }
       return null;

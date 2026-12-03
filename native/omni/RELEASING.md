@@ -46,10 +46,11 @@ even after unpublish. See the official [npm publish rules](https://docs.npmjs.co
 
 ## 2. Qualify the permitted Linux work
 
-The candidate lane being added is Orchestra
+The candidate lane is Orchestra
 [`.github/workflows/omni-release-linux.yml`](https://github.com/gustavomhss/hugr-orchestra/blob/dev/.github/workflows/omni-release-linux.yml).
 Use its exact checkout SHA and record the run/job URLs. Its presence, dispatch or pending status does not qualify
-the candidate. Completed assertions and retained receipts establish what passed.
+the candidate. Completed assertions and retained receipts establish what passed. The
+[release qualification report](docs/evidence/release-2026-12-03/README.md) tracks observed results and remaining gates.
 
 The current campaign permits execution only in **Linux GitHub Actions**. No local build, test, formatter or
 product execution is part of it. It does not authorize macOS/Windows runners, registry uploads, release tags or
@@ -66,7 +67,7 @@ Reuse the existing build and package path on the native Linux OS/CPU/ABI:
 3. `bindings/node/npm/verify.mjs` installs the identified tarballs into a clean external consumer through a
    localhost registry. It records native/runtime identity, tarball and binary hashes, and K9 assertions. Node,
    Bun and Deno are separate runtime rows; Deno on musl is explicitly N/A.
-4. The installed SDK path being added uses `HUGR_SDK_PROOF=1` through `verify.mjs`, calling `scripts/sdk-ci.mjs`.
+4. The installed SDK path uses `HUGR_SDK_PROOF=1` through `verify.mjs`, calling `scripts/sdk-ci.mjs`.
    Cases in `qa/installed-sdk/{acceptance.mjs,fixture.py,identity.mjs}` exercise finite output, typed spawn failure,
    timeout, streaming/tree stop and PTY behavior from that installed package. Common cases apply to Node/Bun/Deno;
    literal standalone-guide blocks run on Node 22 and are N/A for Bun/Deno. Retain the independent process-identity
@@ -87,7 +88,7 @@ Run the applicable `scripts/ci.mjs --release` checks in the authorized CI lane. 
 `conformance/pending.txt` is a source condition, not proof that all contract checks ran. Keep WP-H reconciliation,
 per-platform guarantees and the full runtime/artifact matrix tied to their actual receipts.
 
-The product K4 path being added is `node scripts/k4-ci.mjs`. It requires the real release supervisor, addon and QA
+The product K4 path is `node scripts/k4-ci.mjs`. It requires the real release supervisor, addon and QA
 crate; retain `qa/out/k4-ci/receipt.json`, its raw records and artifact hashes. The Linux reference threshold is
 at most **1.25 times the standard library or 0.3 ms extra**, applied to both time-to-PID and observed exit. The fast gate's echo-supervisor roundtrip
 is a transport measurement and does not close this requirement. The historical loaded-macOS measurement does

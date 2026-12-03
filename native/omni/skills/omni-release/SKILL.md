@@ -62,9 +62,10 @@ receipts for a different source or package version without proving the relevant 
 
 ## 3. Prove it
 
-- Use the candidate lane being added at Orchestra `.github/workflows/omni-release-linux.yml`, described in
+- Use the candidate lane at Orchestra `.github/workflows/omni-release-linux.yml`, described in
   [RELEASING.md](../../RELEASING.md). It reuses `scripts/build-artifacts.mjs`, `bindings/node/npm/pack.mjs` and
-  `verify.mjs`. Its existence is not a PASS; retain the exact run, source, hashes and completed assertions.
+  `verify.mjs`. Its existence is not a PASS; retain the exact run, source, hashes and completed assertions. Consult the
+  [release qualification report](../../docs/evidence/release-2026-12-03/README.md) for observed results and remaining gates.
 - Run the applicable `node scripts/ci.mjs --release` checks in authorized CI. Keep the product K4 receipt from
   `node scripts/k4-ci.mjs` separate from the fast transport check. The installed SDK proof is
   `HUGR_SDK_PROOF=1` through `verify.mjs`, which calls `scripts/sdk-ci.mjs` in the clean consumer.
