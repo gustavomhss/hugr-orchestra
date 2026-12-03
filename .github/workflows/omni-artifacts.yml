@@ -28,12 +28,10 @@ jobs:
       HUGR_PROOF_HEAD: ${{ inputs.ref }}
     steps:
       - name: Require an immutable native qualification source
-        env:
-          PACK: "true"
         shell: bash
         run: |
-          if [[ "$PACK" != true || ! "$HUGR_PROOF_HEAD" =~ ^[0-9a-f]{40}$ ]]; then
-            echo '::error::Native qualification needs pack=true and a full lowercase Git SHA in ref.'
+          if [[ ! "$HUGR_PROOF_HEAD" =~ ^[0-9a-f]{40}$ ]]; then
+            echo '::error::Windows QA requires a full lowercase Git SHA in ref.'
             exit 1
           fi
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -73,11 +71,11 @@ jobs:
             build: native
             runtimes: node bun deno
     runs-on: ${{ matrix.os }}
-    timeout-minutes: ${{ 150 }}
+    timeout-minutes: 150
     env:
       CARGO_TERM_COLOR: always
-      HUGR_BUN: npx -y bun@${{ '1.4.5' }}
-      HUGR_DENO: npx -y deno@${{ '2.9.6' }}
+      HUGR_BUN: npx -y bun@1.4.5
+      HUGR_DENO: npx -y deno@2.9.6
       HUGR_PROOF_HEAD: ${{ inputs.ref }}
       HUGR_PROOF_ID: ${{ matrix.id }}
     defaults:
@@ -110,24 +108,6 @@ jobs:
             "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
             printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
           fi
-
-      - name: Rust cache
-        if: matrix.build != 'alpine'
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: native/omni -> target
-          key: release-${{ matrix.id }}
-          save-if: false
-
-      - name: Setup zig
-        if: matrix.build == 'zig'
-        uses: mlugg/setup-zig@v2
-
-      - name: Install cargo-zigbuild
-        if: matrix.build == 'zig'
-        uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-zigbuild
 
       - name: Identify the native checkout and prepare workload tools
         id: native_tools
@@ -216,11 +196,11 @@ jobs:
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
 
       - name: Full native workloads and real orphan control (Rust and Node)
-        if: !cancelled() && steps.qa_build.outcome == 'success'
+        if: ${{ !cancelled() && steps.qa_build.outcome == 'success' }}
         run: node scripts/qa-ci.mjs
 
       - name: Native source contracts, runtime idioms and hardening
-        if: !cancelled() && steps.native_tools.outcome == 'success'
+        if: ${{ !cancelled() && steps.native_tools.outcome == 'success' }}
         run: |
           HUGR_NATIVE_CPU="$(node -p 'process.arch')"
           export HUGR_NATIVE_CPU
