@@ -11,6 +11,11 @@ on:
         description: Successful release-desktop installer producer run
         type: string
         required: true
+      installer_arch:
+        description: Native Windows installer architecture
+        type: choice
+        options: [x64, arm64, both]
+        default: x64
       node_diagnosis:
         description: Run the source Desktop Node suite and timing probe
         type: boolean
@@ -78,10 +83,15 @@ jobs:
           node --experimental-strip-types --test --test-name-pattern='128 capacity is the SUM' src/main/live-delivery-manager.node.test.ts
 
   windows-installed:
-    name: Install and exercise the exact Windows x64 Desktop package
-    runs-on: windows-2022
+    name: Install and exercise the exact Windows ${{ matrix.arch }} Desktop package
+    runs-on: ${{ matrix.arch == 'x64' && 'windows-2022' || 'windows-11-arm' }}
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJSON(inputs.installer_arch == 'both' && '["x64","arm64"]' || format('["{0}"]', inputs.installer_arch)) }}
     env:
+      INSTALLER_ARCH: ${{ matrix.arch }}
       PRODUCT_SHA: ${{ inputs.product_sha }}
       PRODUCER_RUN: ${{ inputs.producer_run }}
     steps:
@@ -99,7 +109,7 @@ jobs:
             and .repository.full_name == $repo and .conclusion == "success"
           ' "$RUNNER_TEMP/windows-desktop-producer.json"
           gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$PRODUCER_RUN/jobs" --jq '.jobs[]' |
-            jq -se 'map(select(.name == "build (win-x64)" and .conclusion == "success")) | length == 1'
+            jq -se --arg name "build (win-$INSTALLER_ARCH)" 'map(select(.name == $name and .conclusion == "success")) | length == 1'
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
@@ -109,7 +119,7 @@ jobs:
       - name: Download installer from successful build
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: desktop-win-x64
+          name: desktop-win-${{ matrix.arch }}
           run-id: ${{ inputs.producer_run }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/windows-desktop-dist
@@ -124,14 +134,14 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $package = 'orchestra-desktop-win-x64.exe'
+          $package = "orchestra-desktop-win-$env:INSTALLER_ARCH.exe"
           $receipts = Join-Path $env:RUNNER_TEMP 'windows-desktop-receipts'
           New-Item -ItemType Directory -Path $receipts | Out-Null
           $installer = Join-Path $env:RUNNER_TEMP "windows-desktop-dist/$package"
           $checksum = @(Get-Content (Join-Path $env:RUNNER_TEMP 'windows-desktop-feed/SHA256SUMS') | Where-Object { $_ -match "^[0-9a-f]{64}  $([regex]::Escape($package))$" })
           if ($checksum.Count -ne 1) { throw "Missing unique $package checksum in the producer feed" }
           $hash = (Get-FileHash $installer -Algorithm SHA256).Hash.ToLowerInvariant()
-          if ($hash -cne $checksum[0].Substring(0, 64)) { throw "Windows x64 installer hash differs from producer feed" }
+          if ($hash -cne $checksum[0].Substring(0, 64)) { throw "Windows installer hash differs from producer feed" }
           $root = Join-Path $env:RUNNER_TEMP 'orchestra-install'
           $install = Start-Process $installer -ArgumentList "/S /D=$root" -Wait -PassThru
           if ($install.ExitCode -ne 0) { throw "NSIS exited $($install.ExitCode)" }
@@ -140,12 +150,22 @@ jobs:
           if (!(Test-Path (Join-Path $root 'resources/app.asar'))) { throw "Installer returned without app.asar" }
           $feed = Get-Content (Join-Path $env:RUNNER_TEMP 'windows-desktop-feed/latest.yml')
           $version = ($feed | Select-String '^version: (.+)$').Matches[0].Groups[1].Value.Trim("'").Trim('"')
-          if (!$installed.VersionInfo.ProductVersion.StartsWith($version)) { throw "Installed version differs from producer feed" }
+          $machine = if ($env:INSTALLER_ARCH -eq 'x64') { 0x8664 } else { 0xAA64 }
+          $reader = [IO.BinaryReader]::new([IO.File]::OpenRead($exe))
+          try {
+            if ($reader.ReadUInt16() -ne 0x5A4D) { throw "Installed executable is missing its DOS header" }
+            $reader.BaseStream.Position = 0x3C
+            $reader.BaseStream.Position = $reader.ReadUInt32()
+            if ($reader.ReadUInt32() -ne 0x4550) { throw "Installed executable is missing its PE header" }
+            $installedMachine = $reader.ReadUInt16()
+            if ($installedMachine -ne $machine) { throw "Installed executable architecture differs from its artifact" }
+          } finally { $reader.Dispose() }
           $installReceipt = Join-Path $receipts 'install.json'
           @{
             sourceSHA = $env:PRODUCT_SHA; producerRun = $env:PRODUCER_RUN; installer = $package
             installerSha256 = $hash; signature = (Get-AuthenticodeSignature $installer).Status.ToString()
-            installedVersion = $installed.VersionInfo.ProductVersion; version = $version; exitCode = $install.ExitCode
+            architecture = $env:INSTALLER_ARCH; peMachine = $installedMachine; peProductVersion = $installed.VersionInfo.ProductVersion
+            version = $version; exitCode = $install.ExitCode
           } | ConvertTo-Json | Set-Content $installReceipt
           "INSTALLED_DESKTOP=$exe" >> $env:GITHUB_ENV
           "INSTALL_RECEIPT=$installReceipt" >> $env:GITHUB_ENV
@@ -162,7 +182,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: windows-x64-installed-${{ inputs.product_sha }}
+          name: windows-${{ matrix.arch }}-installed-${{ inputs.product_sha }}
           path: ${{ runner.temp }}/windows-desktop-receipts/
           if-no-files-found: warn
           retention-days: 14

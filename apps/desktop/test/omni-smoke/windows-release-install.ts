@@ -9,7 +9,7 @@ import { events, type Report } from "./fixtures"
 import { emergency } from "./inventory"
 
 assert.equal(process.platform, "win32")
-assert.equal(process.arch, "x64")
+assert.equal(process.arch, process.env.INSTALLER_ARCH)
 assert.equal(process.env.CI, "true")
 assert.match(process.env.PRODUCT_SHA ?? "", /^[0-9a-f]{40}$/)
 assert.match(process.env.PRODUCER_RUN ?? "", /^[0-9]+$/)
@@ -94,6 +94,11 @@ try {
     const text = await response.text()
     return (text ? JSON.parse(text) : undefined) as T
   }
+
+  stage = "installed sidecar health"
+  const health = await api<{ healthy: boolean; pid: number; version: string }>("/api/health")
+  assert.deepEqual(health, { healthy: true, pid: ready.utilityPID, version: installReceipt.version })
+  evidence.installedVersion = health.version
 
   stage = "session native shell tool"
   const { data: session } = await api<{ data: { id: string } }>("/api/session", "POST", {
