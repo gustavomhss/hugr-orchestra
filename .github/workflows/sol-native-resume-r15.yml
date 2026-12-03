@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 0b73f66f90b9577404092b9399252310a33bf28f
+          ref: 95c54c29f7c90de4883d7e4d97d0aa598120590e
           persist-credentials: false
       - name: Check exact source graph and three actual qualification jobs
         run: |
@@ -34,9 +34,9 @@ jobs:
           prefix = "script/sol-native-recovery-r15/"
           packages = {
               "script/sol-native-recovery-r15/restore": "aedac973dae314fb79fe9ea9f6cba10b746d36ab5555240503ca6c26204217fc",
-              "script/sol-native-recovery-r15/credentials": "e54f140d5e318797d856edbc5e3cf17da9f588757b21e239a461f28331a08ad8",
-              "script/sol-native-recovery-r15/native-bridge": "6a90997bc20c69e87f03ae5fa234fd15e6b96dfac0c8302fe27f2d6634e18025",
-              "script/sol-v11-tail-r15": "651a7a8988ac0f4b468978ced567259d85d98a0d3d94c3b8c42dd641fa5f5427",
+              "script/sol-native-recovery-r15/credentials": "7ce5d0422720357ad6413c861f7eee4bad10a45d6b9427f148bcc2c2a2d0c16e",
+              "script/sol-native-recovery-r15/native-bridge": "662ac1b093d6b60c76f72f732112a8b5738cfacb42b801c0221d3f6148ea35b7",
+              "script/sol-v11-tail-r15": "ab7c946ee43f773ae93cef9d4450198f5ae80389e252da2a1cfca488beccab8a",
               "script/sol-v11-tail-r13-r2": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
               "script/sol-c2-supplement-r14": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
               "script/sol-c2-typeerror-r15": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",
@@ -64,13 +64,13 @@ jobs:
               with urllib.request.urlopen(request, timeout=30) as response:
                   assert response.status == 200
                   return json.load(response)
-          run = api("actions/runs/47175661818")
-          assert run["id"] == 47175661818 and run["run_attempt"] == 1
-          assert run["head_sha"] == "0b73f66f90b9577404092b9399252310a33bf28f" and run["status"] == "completed" and run["conclusion"] == "success"
+          run = api("actions/runs/47199453055")
+          assert run["id"] == 47199453055 and run["run_attempt"] == 1
+          assert run["head_sha"] == "95c54c29f7c90de4883d7e4d97d0aa598120590e" and run["status"] == "completed" and run["conclusion"] == "success"
           assert run["path"] == ".github/workflows/sol-native-recovery-r15.yml"
-          jobs = [(144500673303, "qualify-restore"),
-                  (144500673184, "qualify-credentials"),
-                  (144500672535, "qualify-native-bridge")]
+          jobs = [(144586680879, "qualify-restore"),
+                  (144586680807, "qualify-credentials"),
+                  (144586680528, "qualify-native-bridge")]
           assert len({value[0] for value in jobs}) == 3
           for job_id, name in jobs:
               job = api("actions/jobs/" + str(job_id))
@@ -96,11 +96,11 @@ jobs:
       SOL_CASE_TREE: e31ac27d009ee9112a62ebce499f7f0b12225614
       SOL_SESSION: ses_ddcdd167effe1eV28PIu3oGtEJ
       SOL_PROJECT: 6d2de99a197af9c167f4291bc31321b4dd341c0c
-      SOL_OPERATOR_SOURCE: 0b73f66f90b9577404092b9399252310a33bf28f
+      SOL_OPERATOR_SOURCE: 95c54c29f7c90de4883d7e4d97d0aa598120590e
       SOL_RESTORE_MANIFEST_SHA: aedac973dae314fb79fe9ea9f6cba10b746d36ab5555240503ca6c26204217fc
-      SOL_CREDENTIAL_MANIFEST_SHA: e54f140d5e318797d856edbc5e3cf17da9f588757b21e239a461f28331a08ad8
-      SOL_NATIVE_MANIFEST_SHA: 6a90997bc20c69e87f03ae5fa234fd15e6b96dfac0c8302fe27f2d6634e18025
-      SOL_TAIL_MANIFEST_SHA: 651a7a8988ac0f4b468978ced567259d85d98a0d3d94c3b8c42dd641fa5f5427
+      SOL_CREDENTIAL_MANIFEST_SHA: 7ce5d0422720357ad6413c861f7eee4bad10a45d6b9427f148bcc2c2a2d0c16e
+      SOL_NATIVE_MANIFEST_SHA: 662ac1b093d6b60c76f72f732112a8b5738cfacb42b801c0221d3f6148ea35b7
+      SOL_TAIL_MANIFEST_SHA: ab7c946ee43f773ae93cef9d4450198f5ae80389e252da2a1cfca488beccab8a
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
