@@ -58,6 +58,49 @@ test("listener hint joins a stalled authenticated probe before retrying once", a
   }
 }, 10_000)
 
+test("listener hint retries after a partially received response closes", async () => {
+  const first = Promise.withResolvers<void>()
+  const hint = new AbortController()
+  const stop = new AbortController()
+  const state = { requests: 0, inFlight: 0, maxInFlight: 0 }
+  const server = Bun.serve({
+    hostname: "127.0.0.1", port: 0,
+    fetch(request) {
+      state.requests++
+      if (request.headers.get("authorization") !== `Basic ${Buffer.from("orchestra:fixture-password").toString("base64")}`)
+        return new Response(null, { status: 401 })
+      if (state.requests === 1) return new Response(new ReadableStream({
+        start(controller) {
+          controller.enqueue(new TextEncoder().encode('{"healthy":'))
+          first.resolve()
+        },
+      }), { headers: { "content-type": "application/json" } })
+      return Response.json({ healthy: true, version: "1.2.3" })
+    },
+  })
+  const ready = pollOwnedServeHealth(async (signal) => {
+    state.inFlight++
+    state.maxInFlight = Math.max(state.maxInFlight, state.inFlight)
+    try {
+      return await probeOwnedServeHealth(Number(server.url.port), "fixture-password", signal, "1.2.3")
+    } finally {
+      state.inFlight--
+    }
+  }, stop.signal, hint.signal)
+  try {
+    await bounded(first.promise, "partial response")
+    await Bun.sleep(100)
+    hint.abort()
+    await bounded(ready, "partial response retry")
+    expect(state.requests).toBe(2)
+    expect(state.maxInFlight).toBe(1)
+  } finally {
+    stop.abort()
+    server.stop(true)
+    await bounded(ready.catch(() => {}), "partial response cleanup")
+  }
+}, 10_000)
+
 test("a listener hint cannot accept a different server version", async () => {
   const test = await fixture("1.2.2")
   const stop = new AbortController()

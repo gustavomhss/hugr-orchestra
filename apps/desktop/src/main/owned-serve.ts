@@ -983,7 +983,8 @@ export function probeOwnedServeHealth(port: number, password: string, signal: Ab
       status = response.statusCode
       if (trace) headersMs = elapsed()
       response.once("error", failed)
-      response.once("close", failed)
+      // An incomplete response's close ends that response even when its request closed before its body.
+      response.once("close", () => { if (!response.complete) resolve(undefined) })
       if (status === undefined || status < 200 || status >= 300) {
         response.destroy()
         return failed()
@@ -1005,8 +1006,8 @@ export function probeOwnedServeHealth(port: number, password: string, signal: Ab
     })
     if (trace) req.once("socket", (socket) => socket.once("connect", () => { connectMs = elapsed() }))
     req.once("error", failed)
-    // Bun can close the request before the response body ends; only cancellation or no response ends the probe here.
-    req.once("close", () => { if (attempt.aborted || !state.responseStarted) resolve(undefined) })
+    // Bun can close the request before the response body ends. Once a response starts, its end or close owns settlement.
+    req.once("close", () => { if (!state.responseStarted) resolve(undefined) })
     req.end()
   })
     .then((body): unknown => body === undefined ? undefined : JSON.parse(body))
