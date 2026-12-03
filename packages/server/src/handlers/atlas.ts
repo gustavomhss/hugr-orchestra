@@ -1,5 +1,4 @@
-import { Atlas } from "@orchestra/core/atlas"
-import { readAtlasGenesisKnowledge } from "@orchestra/core/atlas-genesis"
+import type { Atlas } from "@orchestra/core/atlas"
 import { SessionRunnerModel } from "@orchestra/core/session/runner"
 import { Catalog } from "@orchestra/core/catalog"
 import { Integration } from "@orchestra/core/integration"
@@ -27,6 +26,7 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
       response(
         Effect.gen(function* () {
           const location = yield* Location.Service
+          const { Atlas } = yield* Effect.promise(() => import("@orchestra/core/atlas"))
           return yield* call(
             Atlas.open(
               dependencies,
@@ -76,6 +76,10 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
         response(
           Effect.gen(function* () {
             const location = yield* Location.Service
+            const [{ Atlas }, { readAtlasGenesisKnowledge }] = yield* Effect.promise(() => Promise.all([
+              import("@orchestra/core/atlas"),
+              import("@orchestra/core/atlas-genesis"),
+            ]))
             return yield* readAtlasGenesisKnowledge(
               Atlas.storeRoot(location.project.directory, location.directory),
               dependencies.processes,
@@ -103,6 +107,7 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
       .handle("atlas.index", () => at((atlas) => atlas.index()))
       .handle("atlas.delegate", (ctx) =>
         Effect.gen(function* () {
+          const { Atlas } = yield* Effect.promise(() => import("@orchestra/core/atlas"))
           const ask = yield* model(ctx.payload.providerID, ctx.payload.modelID, Atlas.DELEGATE_SYSTEM)
           return yield* at((atlas) =>
             Atlas.delegate(
@@ -121,6 +126,7 @@ export const AtlasHandler = HttpApiBuilder.group(Api, "server.atlas", (handlers)
       )
       .handle("atlas.mine", (ctx) =>
         Effect.gen(function* () {
+          const { Atlas } = yield* Effect.promise(() => import("@orchestra/core/atlas"))
           const ask = yield* model(ctx.payload.providerID, ctx.payload.modelID, Atlas.MINE_SYSTEM)
           return yield* at((atlas) => Atlas.mine({ atlas, model: ask }, ctx.payload))
         }),
