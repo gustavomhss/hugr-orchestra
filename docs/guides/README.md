@@ -12,6 +12,7 @@ How Orchestra works:
 - [Atlas](atlas.md)
 - [Rag Studio](rag-studio.md)
 - [Omni](omni.md)
+- [Use Omni in your own program](omni-standalone.md)
 - [Models and engines](models.md)
 - [Maturity and limits](limits.md)
 
