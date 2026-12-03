@@ -1,0 +1,106 @@
+name: SOL R15 Owner Custody Manifest Qualification
+on:
+  push:
+    branches: [sol-v11-operators]
+    paths: [.github/workflows/sol-v11-r15-owner-custody.yml]
+permissions:
+  contents: read
+jobs:
+  qualify-owner-manifest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Validate the owner manifest with the unchanged custody loader
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          import tempfile
+
+          def digest(raw):
+              return hashlib.sha256(raw).hexdigest()
+
+          def encoded(value):
+              return (json.dumps(value, indent=2) + "\n").encode()
+
+          source = Path("script/sol-native-recovery-r15/credentials").resolve(strict=True)
+          native = (source / "source-manifest.json").read_bytes()
+          base_pin = "c8ae82fc1df4b2f34abf39e6ed41aa310b0c9c8642a4009d9186e9f3a92b2229"
+          owner_pin = "c324793ecc140ed327cf75b62eac23059a8a121d6d4aefa1fb37c022a37405f1"
+          assert digest(native) == base_pin
+          manifest = json.loads(native)
+          historical = (source / "historical/source-manifest.json").read_bytes()
+          historical_row, = (r for r in manifest["files"] if r["path"] == "historical/source-manifest.json")
+          assert digest(historical) == historical_row["sha256"]
+          watcher_pin = json.loads(historical)["qualifiedWatcherSHA256"]
+          owner = dict(manifest, qualifiedWatcherSHA256=watcher_pin)
+          owner_raw = encoded(owner)
+          assert digest(owner_raw) == owner_pin
+
+          with tempfile.TemporaryDirectory() as directory:
+              package = Path(directory).resolve()
+              for row in manifest["files"]:
+                  raw = (source / row["path"]).read_bytes()
+                  assert len(raw) == row["bytes"] and digest(raw) == row["sha256"]
+                  result = package / row["path"]
+                  result.parent.mkdir(parents=True, exist_ok=True)
+                  result.write_bytes(raw)
+              target = package / "source-manifest.json"
+              target.write_bytes(owner_raw)
+              sys.path.insert(0, str(package))
+              import custody_common_r11 as custody
+              import credentials_r15 as credentials
+              assert custody.verify_package(owner_pin) == owner
+              assert watcher_pin == custody.QUALIFIED_SHA and owner["custodyPolicy"] == credentials.POLICY
+
+              cases = (
+                  (native, base_pin, "Qualified watcher policy differs"),
+                  (encoded(dict(owner, qualifiedWatcherSHA256="0" * 64)), None, "Qualified watcher policy differs"),
+              )
+              for candidate, pin, failure in cases:
+                  target.write_bytes(candidate)
+                  try:
+                      custody.verify_package(pin or digest(candidate))
+                  except ValueError as error:
+                      assert str(error) == failure
+                  else:
+                      raise AssertionError("The unchanged watcher-pin check accepted an invalid manifest")
+
+              target.write_bytes(owner_raw)
+              member = package / "custody_watch_r11.py"
+              member.write_bytes(member.read_bytes() + b"\n")
+              try:
+                  custody.verify_package(owner_pin)
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError("The unchanged package loader accepted a changed watcher member")
+
+          out = Path("owner-custody-evidence")
+          out.mkdir()
+          (out / "source-manifest.json").write_bytes(owner_raw)
+          (out / "qualification-readback.json").write_bytes(encoded({
+              "schema": "sol-r15-owner-custody-manifest-qualification-v1",
+              "repository": os.environ["GITHUB_REPOSITORY"], "commit": os.environ["GITHUB_SHA"],
+              "runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "baseManifestSHA256": base_pin, "ownerManifestSHA256": owner_pin,
+              "watcherSHA256": watcher_pin, "custodyPolicy": owner["custodyPolicy"],
+              "unchangedSourceMembers": len(manifest["files"]), "actualChecksPassed": 4,
+              "nativeInputSubmitted": False,
+          }))
+          PY
+      - name: Retain the verified owner manifest and results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-r15-owner-custody-manifest
+          path: owner-custody-evidence/
+          if-no-files-found: error
