@@ -28,6 +28,40 @@ const retained = (artifact: ToolOutputStore.RetainedArtifact): ReadReferences.Re
 })
 
 describe("prepared read references", () => {
+  it.effect("commits, expires and isolates retained baseline IDs through the existing lifecycle", () =>
+    withReferences(({ refs }) => Effect.gen(function* () {
+      const current = ReadReferences.invocation(owner)
+      const artifact = yield* inside(current, refs.retain(owner, "baseline bytes"))
+      const id = yield* inside(current, refs.prepare(owner, {
+        kind: "baseline", source, revision, representation: "utf8", requested: { offset: 1 },
+        maximum, artifact, scope: { kind: "file" },
+      }))
+      expect(id).toMatch(/^readbase_[a-f0-9]{32}$/)
+      expect(failure(yield* refs.resolveBaseline(id, owner.sessionID).pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* refs.finish(current, true)
+      expect((yield* refs.resolveBaseline(id, owner.sessionID)).operation.artifact.digest).toBe(artifact.digest)
+      expect(failure(yield* refs.resolve(id, owner.sessionID).pipe(Effect.exit)).reason).toBe("malformed")
+      expect(failure(yield* refs.resolveBaseline(id, "ses_other").pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* adjust(ReadReferences.TTL_MILLIS)
+      expect(failure(yield* refs.resolveBaseline(id, owner.sessionID).pipe(Effect.exit)).reason).toBe("expired")
+    })),
+  )
+
+  it.live("does not activate a comparison baseline when canonical settlement fails", () =>
+    withReferences(({ refs, fs }) => Effect.gen(function* () {
+      const current = ReadReferences.invocation(owner)
+      const artifact = yield* inside(current, refs.retain(owner, "not committed"))
+      const id = yield* inside(current, refs.prepare(owner, {
+        kind: "baseline", source, revision, representation: "utf8", requested: { offset: 1 },
+        maximum, artifact, scope: { kind: "file" },
+      }))
+      yield* refs.finish(current, false)
+      expect(failure(yield* refs.resolveBaseline(id, owner.sessionID).pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* refs.cleanup()
+      expect(yield* fs.exists(artifact.path)).toBe(false)
+    })),
+  )
+
   it.live("activates only after canonical success and freezes the complete operation", () =>
     withReferences(({ refs }) => Effect.gen(function* () {
       const current = ReadReferences.invocation(owner)

@@ -30,7 +30,7 @@ export type Page = typeof Page.Type
 export const render = Effect.fn("ReadStructure.render")(function* (input: {
   readonly path: string
   readonly acquisition: ReadEvidence.Acquisition
-  readonly select?: ReadSelect.Input
+  readonly select?: ReadSelect.Structural
   readonly operation?: ReadReferences.SpanOperation | ReadReferences.OutlineOperation
   readonly limit?: number
   readonly maximum: { readonly maxLines: number; readonly maxBytes: number }

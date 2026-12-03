@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto"
 import { Clock, Context, Effect, Layer, Schema } from "effect"
 import { makeLocationNode } from "../effect/app-node"
 import { ToolOutputStore } from "../tool-output-store"
+import type { ReadBaselines } from "./read-baselines"
 import type { ReadSelect } from "./read-select"
 
 export const TTL_MILLIS = 15 * 60 * 1_000
@@ -81,7 +82,14 @@ export interface RetainedOperation extends Base {
   readonly next?: SourceOperation
 }
 
-export type Operation = SourceOperation | RetainedOperation
+export interface BaselineOperation extends Base {
+  readonly kind: "baseline"
+  readonly revision: Extract<Revision, { kind: "sha256" }>
+  readonly artifact: ToolOutputStore.RetainedArtifact
+  readonly scope: ReadBaselines.Scope
+}
+
+export type Operation = SourceOperation | RetainedOperation | BaselineOperation
 
 export interface Invocation extends Owner {
   closed: boolean
@@ -120,6 +128,7 @@ export interface Interface {
   readonly prepare: (owner: Owner, operation: Operation) => Effect.Effect<string, ReferenceError>
   /** Metadata only. Reauthorize the original source before loading content or executing the operation. */
   readonly resolve: (ref: string, sessionID: string) => Effect.Effect<Resolved, ReferenceError>
+  readonly resolveBaseline: (id: string, sessionID: string) => Effect.Effect<Resolved & { operation: BaselineOperation }, ReferenceError>
   /** Called after source authorization; validates the immutable artifact during bounded acquisition. */
   readonly load: (artifact: ToolOutputStore.RetainedArtifact) => Effect.Effect<string, ReferenceError>
   readonly finish: (current: Invocation, succeeded: boolean) => Effect.Effect<void>
@@ -296,8 +305,8 @@ const layer = Layer.effect(
         catch: () => new ReferenceError({ reason: "invalid-operation" }),
       })
       yield* cleanup()
-      const artifact = copied.operation.kind === "retained" ? artifactOf(copied.operation.artifact) : undefined
-      if (copied.operation.kind === "retained" && (!artifact || artifact.sessionID !== owner.sessionID))
+      const artifact = copied.operation.kind === "retained" || copied.operation.kind === "baseline" ? artifactOf(copied.operation.artifact) : undefined
+      if ((copied.operation.kind === "retained" || copied.operation.kind === "baseline") && (!artifact || artifact.sessionID !== owner.sessionID))
         return yield* new ReferenceError({ reason: "artifact" })
       if (artifact) {
         const binding = identity(copied.operation)
@@ -313,7 +322,7 @@ const layer = Layer.effect(
         yield* collect()
       }
       if (current.closed) return yield* new ReferenceError({ reason: "inactive" })
-      const ref = "readref_" + randomUUID().replaceAll("-", "")
+      const ref = (operation.kind === "baseline" ? "readbase_" : "readref_") + randomUUID().replaceAll("-", "")
       references.set(ref, {
         ref, owner: Object.freeze({ ...owner }), operation: copied.operation, bytes: copied.bytes,
         evidence: copied.evidence, artifact: artifact?.key, pins: new Set(), active: false, expiresAt: 0,
@@ -322,8 +331,8 @@ const layer = Layer.effect(
       return ref
     })
 
-    const resolve = Effect.fn("ReadReferences.resolve")(function* (ref: string, sessionID: string) {
-      if (!/^readref_[a-f0-9]{32}$/.test(ref)) return yield* new ReferenceError({ reason: "malformed" })
+    const resolveEntry = Effect.fn("ReadReferences.resolveEntry")(function* (ref: string, sessionID: string, baseline: boolean) {
+      if (!(baseline ? /^readbase_[a-f0-9]{32}$/ : /^readref_[a-f0-9]{32}$/).test(ref)) return yield* new ReferenceError({ reason: "malformed" })
       const now = yield* Clock.currentTimeMillis
       const entry = references.get(ref)
       if (!entry?.active || entry.owner.sessionID !== sessionID)
@@ -342,6 +351,13 @@ const layer = Layer.effect(
         }
       }
       return Object.freeze({ ref, operation: entry.operation, expiresAt: entry.expiresAt })
+    })
+
+    const resolve = (ref: string, sessionID: string) => resolveEntry(ref, sessionID, false)
+    const resolveBaseline = Effect.fn("ReadReferences.resolveBaseline")(function* (id: string, sessionID: string) {
+      const resolved = yield* resolveEntry(id, sessionID, true)
+      if (resolved.operation.kind !== "baseline") return yield* new ReferenceError({ reason: "invalid-operation" })
+      return { ...resolved, operation: resolved.operation }
     })
 
     const load = Effect.fn("ReadReferences.load")(function* (handle: ToolOutputStore.RetainedArtifact) {
@@ -379,7 +395,7 @@ const layer = Layer.effect(
       })
     }))
 
-    return Service.of({ retain, prepare, resolve, load, finish, cleanup })
+    return Service.of({ retain, prepare, resolve, resolveBaseline, load, finish, cleanup })
   }),
 )
 
@@ -413,6 +429,20 @@ function validate(operation: Operation) {
     (operation.revision.kind !== "unverified" &&
       (operation.revision.kind !== "sha256" || !/^[a-f0-9]{64}$/.test(operation.revision.digest))))
     throw new Error("Invalid read operation metadata")
+  if (operation.kind === "baseline") {
+    const scope = operation.scope
+    if (operation.source.kind !== "file" || operation.revision.kind !== "sha256" ||
+      !["utf8", "text-lines", "line-chunks", "source-span"].includes(operation.representation) ||
+      !["file", "lines", "selection"].includes(scope.kind) ||
+      (scope.kind === "lines" && (!positive(scope.offset) || !Number.isSafeInteger(scope.count) || scope.count < 0 ||
+        scope.count > 100_000 || !["lf", "literal"].includes(scope.normalization))) ||
+      (scope.kind === "selection" && (!Number.isSafeInteger(scope.start) || !Number.isSafeInteger(scope.end) ||
+        scope.start < 0 || scope.start > scope.end || Object.keys(scope.select).length !== 1 ||
+        !Object.entries(scope.select).every(([key, value]) =>
+          ["symbol", "heading", "pointer"].includes(key) && typeof value === "string"))))
+      throw new Error("Invalid retained comparison scope")
+    return
+  }
   if (operation.kind === "continue") {
     if (operation.revision.kind !== "sha256" || !positive(operation.offset) || !positive(operation.limit))
       throw new Error("A continuation needs a verifiable revision and a positive range")

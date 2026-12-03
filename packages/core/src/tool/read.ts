@@ -12,6 +12,8 @@ import { AbsolutePath } from "../schema"
 import { FileReads } from "./file-reads"
 import { ToolPermissionFailure } from "./permission-failure"
 import { ReadEvidence } from "./read-evidence"
+import { ReadBaselines } from "./read-baselines"
+import { ReadChanges } from "./read-changes"
 import { ReadSelect } from "./read-select"
 import { ReadStructure } from "./read-structure"
 import { ReadSymbols } from "./read-symbols"
@@ -32,7 +34,7 @@ const Input = Schema.Struct({
     description: "Maximum text lines, directory entries or outline entries; use only with path",
   }),
   select: ReadSelect.Input.pipe(Schema.optional).annotate({
-    description: "Select one symbol, exact Markdown heading, JSON Pointer, or outline. Requires path; do not combine with offset.",
+    description: "One symbol, exact Markdown heading, JSON Pointer, outline, or since baseline ID. Requires path; no offset.",
   }),
   ref: Schema.String.pipe(Schema.optional).annotate({
     description: "Copy a supplied read reference. Use ref alone; it fixes source, revision, position and maximum budget.",
@@ -47,7 +49,7 @@ const ReplayPage = Schema.Struct({
   end: Schema.Number,
   total: Schema.Number,
 })
-const Output = Schema.Union([FileSystem.Content, ReadToolFileSystem.TextPage, ReadToolFileSystem.ListPage, ReplayPage, ReadStructure.Page])
+const Output = Schema.Union([FileSystem.Content, ReadToolFileSystem.TextPage, ReadToolFileSystem.ListPage, ReplayPage, ReadStructure.Page, ReadChanges.Page])
 const Navigation = Schema.Struct({
   ref: Schema.String.pipe(Schema.optional),
   path: Schema.String.pipe(Schema.optional),
@@ -58,6 +60,7 @@ const Presentation = Schema.Struct({
   next: Navigation.pipe(Schema.optional),
   notice: Schema.String.pipe(Schema.optional),
   sourceName: Schema.String.pipe(Schema.optional),
+  baseline: ReadBaselines.Receipt.pipe(Schema.optional),
 })
 type Presentation = typeof Presentation.Type
 
@@ -76,16 +79,17 @@ const layer = Layer.effectDiscard(
     yield* tools.register({
       [name]: Tool.make({
         description: [
-          "Read a file, a structural selection, or one directory.",
+          "Read files, selections, or one directory.",
           "",
-          "- Use path with optional offset/limit. Small UTF-8 files return whole; ordinary reads never start a language server.",
-          "- For a known target, add select:{symbol:\"name\"}, {heading:\"Title\"}, or {pointer:\"/key/0\"}. Headings match exact inline text. JSON Pointer uses ~0/~1 escapes; an empty pointer selects the root.",
-          "- Request select:{outline:true} for bounded navigation. Ambiguities supply ready refs. Select requires a file up to 4 MB and cannot combine with offset.",
-          "- Copy supplied ref alone to continue or recover. References fix source and position, recheck permissions, and fail on changed source; retained recovery preserves old content.",
-          "- Offset counts 1-based text lines or directory entries. Limit bounds lines/entries; output normally fits 2000 lines and 50 KB. Follow labeled fragments and continuations.",
+          "- Use path with optional offset/limit. Ordinary reads never start a language server.",
+          "- Select one {symbol:\"name\"}, {heading:\"Title\"}, or {pointer:\"/key/0\"}. Headings match exact inline text. JSON Pointer uses ~0/~1 escapes; empty selects root.",
+          "- Request {outline:true} for bounded navigation. Ambiguities supply refs. Select needs a file up to 4 MB and cannot combine with offset.",
+          "- Compare using {since:\"readbase_…\"} and the same path. Copy a supplied baseline ID; comparison inherits its retained scope. Line scopes are positional. Missing/expired baselines require a fresh read.",
+          "- Copy supplied ref alone to continue/recover. Refs recheck permissions and reject source changes; retained recovery preserves old content.",
+          "- Offset counts 1-based text lines or directory entries. Limit caps lines/entries. Output normally fits 2000 lines and 50 KB; follow labeled continuations.",
           "- Relative paths use the working directory; external paths ask the owner. Directories list one level.",
-          "- JPEG, PNG, GIF and WebP up to 20 MB return attachments. Other binary formats and non-UTF-8 text are refused.",
-          "- Receipts describe settled output, not later context presence.",
+          "- JPEG/PNG/GIF/WebP up to 20 MB return attachments. Other binary formats and non-UTF-8 text are refused.",
+          "- Receipts never establish later context presence.",
         ].join("\n"),
         input: Input,
         inputParseOptions: { onExcessProperty: "error" },
@@ -105,6 +109,10 @@ const layer = Layer.effectDiscard(
             const prepared = input.ref === undefined ? undefined
               : yield* references.resolve(input.ref, context.sessionID)
             const operation = prepared?.operation
+            if (operation?.kind === "baseline")
+              return yield* new ReadReferences.ReferenceError({ reason: "invalid-operation" })
+            const baseline = input.select && "since" in input.select
+              ? yield* ReadBaselines.resolve(references, input.select.since, context.sessionID) : undefined
             const requestedPath = operation?.source.resource ?? input.path!
             const source = {
               type: "tool" as const,
@@ -130,6 +138,9 @@ const layer = Layer.effectDiscard(
             })
             if (operation && (target.canonical !== operation.source.canonical || target.resource !== operation.source.resource))
               return yield* new ReadEvidence.RevisionError({ resource: operation.source.resource, reason: "source" })
+            if (baseline && (target.canonical !== baseline.operation.source.canonical ||
+              target.resource !== baseline.operation.source.resource))
+              return yield* new ReadBaselines.BaselineError({ reason: "belongs to another source" })
             const current = yield* outputs.limits()
             const maximum = operation ? {
               maxLines: Math.min(current.maxLines, operation.maximum.maxLines),
@@ -176,7 +187,35 @@ const layer = Layer.effectDiscard(
             const type = yield* reader.inspect(absolute)
             if (operation && type !== operation.source.kind)
               return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
-            if (input.select !== undefined || operation?.kind === "span" || operation?.kind === "outline") {
+            if (baseline) {
+              if (type !== "file") return yield* new ReadBaselines.BaselineError({ reason: "requires the original file" })
+              const before = yield* references.load(baseline.operation.artifact).pipe(
+                Effect.mapError((error) => new ReadBaselines.BaselineError({ reason: error.reason })))
+              const content = yield* reader.read(absolute, target.resource, {}, maximum, "utf8")
+              const observed = ReadToolFileSystem.observation(content)
+              if (!("encoding" in content) || content.encoding !== "utf8" || !observed?.acquisition)
+                return yield* new ReadToolFileSystem.BinaryFileError({ resource: target.resource })
+              if (observed.acquisition.source.canonical !== target.canonical)
+                return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
+              const changed = yield* ReadChanges.render({
+                id: baseline.ref, baseline: baseline.operation, before, symbols,
+                acquisition: { ...observed.acquisition, source: { ...observed.acquisition.source, resource: target.resource } },
+              })
+              yield* reads.stage({ ...owner, path: target.canonical, digest: observed.digest })
+              const comparable = changed.comparison ? yield* ReadBaselines.capture({
+                acquisition: changed.acquisition, comparison: changed.comparison,
+                representation: baseline.operation.representation, owner, references, maximum,
+              }).pipe(Effect.catchTag("ReadTool.ReferenceError", () => Effect.succeed(undefined))) : undefined
+              const presentation: Presentation = { body: changed.body, notice: changed.notice, baseline: comparable }
+              const projected = project(presentation)
+              yield* ReadEvidence.stage(owner, {
+                acquisition: { ...changed.acquisition, ...(comparable ? { baseline: comparable } : {}) }, projectedText: projected.text, bodyStart: projected.bodyStart,
+                view: { start: 0, end: changed.acquisition.content.length }, maximum,
+              })
+              return presentation
+            }
+            if ((input.select !== undefined && !("since" in input.select)) ||
+              operation?.kind === "span" || operation?.kind === "outline") {
               if (type !== "file")
                 return yield* new ToolFailure({ message: "Structural selection requires a file. Use path alone to list a directory." })
               const content = yield* reader.read(absolute, target.resource, {}, maximum, "utf8", operation?.revision.digest)
@@ -191,20 +230,25 @@ const layer = Layer.effectDiscard(
                   ...observed.acquisition,
                   source: { ...observed.acquisition.source, resource: target.resource },
                 },
-                select: input.select,
+                select: input.select && !("since" in input.select) ? input.select : undefined,
                 operation: operation?.kind === "span" || operation?.kind === "outline" ? operation : undefined,
                 limit: input.limit,
                 maximum, owner, references, symbols,
               })
               yield* reads.stage({ ...owner, path: target.canonical, digest: observed.digest })
+              const comparable = yield* ReadBaselines.capture({
+                acquisition: selected.acquisition, sourceText: observed.acquisition.content,
+                owner, references, maximum,
+              }).pipe(Effect.catchTag("ReadTool.ReferenceError", () => Effect.succeed(undefined)))
               const presentation: Presentation = {
                 body: selected.body,
+                baseline: comparable,
                 notice: selected.notice,
                 ...(selected.next ? { next: { ref: selected.next } } : {}),
               }
               const projected = project(presentation)
               yield* ReadEvidence.stage(owner, {
-                acquisition: selected.acquisition,
+                acquisition: { ...selected.acquisition, ...(comparable ? { baseline: comparable } : {}) },
                 projectedText: projected.text,
                 bodyStart: projected.bodyStart,
                 encoded: selected.encoded,
@@ -264,8 +308,12 @@ const layer = Layer.effectDiscard(
                 limit: page.limit ?? ReadToolFileSystem.MAX_READ_LINES,
               } : undefined
             const next = nextOperation ? yield* references.prepare(owner, nextOperation) : undefined
+            const comparable = acquisition ? yield* ReadBaselines.capture({
+              acquisition, owner, references, maximum,
+            }).pipe(Effect.catchTag("ReadTool.ReferenceError", () => Effect.succeed(undefined))) : undefined
             const presentation: Presentation = {
               body: content,
+              baseline: comparable,
               ...(next ? { next: { ref: next } } : nextOffset === undefined ? {} : {
                 next: { path: input.path ?? target.resource, offset: nextOffset },
               }),
@@ -275,7 +323,7 @@ const layer = Layer.effectDiscard(
             if (acquisition) {
               const projected = project(presentation)
               yield* ReadEvidence.stage(owner, {
-                acquisition,
+                acquisition: { ...acquisition, ...(comparable ? { baseline: comparable } : {}) },
                 projectedText: projected.text,
                 bodyStart: projected.bodyStart,
                 view: { start: 0, end: acquisition.content.length },
@@ -302,6 +350,7 @@ const layer = Layer.effectDiscard(
                 error instanceof ReadToolFileSystem.OffsetOutOfRangeError ||
                 error instanceof ReadToolFileSystem.PathKindError ||
                 error instanceof ReadReferences.ReferenceError ||
+                error instanceof ReadBaselines.BaselineError ||
                 error instanceof ReadEvidence.RevisionError ||
                 error instanceof Image.DecodeError ||
                 error instanceof Image.SizeError
@@ -317,8 +366,6 @@ const layer = Layer.effectDiscard(
 
 function project(presentation: typeof Presentation.Encoded) {
   const body = presentation.body
-  if ("encoding" in body && body.encoding === "utf8")
-    return { parts: [{ type: "text" as const, text: body.content }], text: body.content, bodyStart: 0 }
   if ("encoding" in body && body.encoding === "base64")
     return {
       parts: [
@@ -338,10 +385,10 @@ function project(presentation: typeof Presentation.Encoded) {
       : "Continue reading source: read(" + JSON.stringify({
         path: presentation.next.path, offset: presentation.next.offset,
       }) + ")"
-  const notes = [presentation.notice, representation, continuation].filter(Boolean).join(" ")
+  const baseline = presentation.baseline ? "Baseline " + ReadBaselines.label(presentation.baseline.scope) + ": " + presentation.baseline.id : ""
+  const notes = [presentation.notice, baseline, representation, continuation].filter(Boolean).join(" ")
   const header = Buffer.byteLength(notes, "utf8") <= 255 ? notes
-    : [presentation.notice, representation,
-      "Continue reading source at offset " + presentation.next?.offset + " using the same path."].filter(Boolean).join(" ")
+    : [baseline, representation, continuation || presentation.notice].filter(Boolean).join(" ")
   const content = "entries" in body ? ReadEvidence.directoryText(body.entries)
     : encoded ? JSON.stringify({ text: body.content }) : body.content
   const text = header ? header + "\n" + content : content
