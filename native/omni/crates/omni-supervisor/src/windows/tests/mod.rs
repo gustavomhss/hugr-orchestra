@@ -25,6 +25,7 @@ mod cohort_admission;
 mod job_lifetime;
 mod members;
 mod observe;
+mod root_watch;
 mod selective_stop;
 
 /// Polls `f` until it holds, for at most 10 s.
