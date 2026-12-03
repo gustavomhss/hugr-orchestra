@@ -1003,7 +1003,7 @@ export function probeOwnedServeHealth(port: number, password: string, signal: Ab
     req.end()
   })
     .then(async (body): Promise<unknown> => {
-      await closed.promise
+      if (signal.aborted) await closed.promise
       return body === undefined ? undefined : JSON.parse(body)
     })
     .catch(() => undefined)
