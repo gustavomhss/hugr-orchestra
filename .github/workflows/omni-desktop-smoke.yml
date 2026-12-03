@@ -301,7 +301,7 @@ jobs:
           test "$(git merge-base origin/dev "$DESKTOP_PR_HEAD")" = "$WINDOWS_MONITOR_BASE"
           git merge-base --is-ancestor "$WINDOWS_MONITOR_BASE" HEAD
           git merge-base --is-ancestor "$DESKTOP_PR_HEAD" HEAD
-          git diff --exit-code origin/dev "$DESKTOP_PR_HEAD" -- apps/desktop/src apps/cli packages modules native tooling
+          git diff --exit-code "$DESKTOP_PR_HEAD" HEAD -- apps/desktop/src apps/cli packages modules native tooling
           PRODUCT_BASE="$(jq -er '.base' apps/desktop/.omni-desktop-evidence/build.json)"
           git merge-base --is-ancestor "$PRODUCT_BASE" "$DESKTOP_PR_HEAD"
           test "$(jq -er '.sourceSHA' apps/desktop/.omni-desktop-evidence/build.json)" = "$DESKTOP_PR_HEAD"
