@@ -132,25 +132,27 @@ export function createAtlasController(
     // A previous owner/refresh may have resolved its snapshot before abort while its review was pending.
     // Never publish that old snapshot after a newer refresh (including a new owner selection) starts.
     if (life.disposed || state.unavailable || order !== life.sequence) return
-    setState("loading", false)
-    if (data === undefined || order < life.accepted) return
-    life.accepted = order
-    life.readAt = now()
-    if (isAtlasEmpty(data)) {
-      life.readVersion++
-      warm.write(state.key!, { empty: true })
-      return batch(() => {
+    // A loading observer can select another owner. Notify it after the accepted reading is published.
+    batch(() => {
+      setState("loading", false)
+      if (data === undefined || order < life.accepted) return
+      life.accepted = order
+      life.readAt = now()
+      if (isAtlasEmpty(data)) {
+        life.readVersion++
+        warm.write(state.key!, { empty: true })
         setSnapshot(undefined)
         setState({ review: undefined, empty: true, reasoning: {}, own: {}, health: undefined })
-      })
-    }
-    const kept = review === undefined || isAtlasEmpty(review) ? undefined : review
-    warm.write(state.key!, { snapshot: data, review: kept, empty: false })
-    const changed = !same(state.snapshot, data)
-    if (changed) life.readVersion++
-    // An unchanged read keeps the stored objects, so the model built from the snapshot is not rebuilt.
-    batch(() => {
-      if (changed) setSnapshot(() => data)
+        return
+      }
+      const kept = review === undefined || isAtlasEmpty(review) ? undefined : review
+      warm.write(state.key!, { snapshot: data, review: kept, empty: false })
+      const changed = !same(state.snapshot, data)
+      if (changed) {
+        life.readVersion++
+        setSnapshot(() => data)
+      }
+      // An unchanged read keeps the stored objects, so the model built from the snapshot is not rebuilt.
       setState({
         ...(changed ? { reasoning: {}, own: {}, health: undefined } : {}),
         ...(same(state.review, kept) ? {} : { review: kept }),
