@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
-import { card, directory, nativeAgents, openAgent, openAgents, screen, setup } from "./chapter-agents.fixture"
+import { installSseTransport } from "../utils/sse-transport"
+import { card, directory, nativeAgents, openAgent, openAgents, screen, serverA, setup } from "./chapter-agents.fixture"
 
 test.use({ viewport: { width: 1400, height: 900 }, serviceWorkers: "block" })
 test.describe.configure({ retries: 0 })
@@ -69,6 +70,19 @@ test("compact keyboard transitions focus the destination and restore the origina
   await page.setViewportSize({ width: 560, height: 760 })
   await page.emulateMedia({ reducedMotion: "reduce" })
   await setup(page, { scheme: "light", models: true, roster: nativeAgents })
+  const events = await installSseTransport(page, { server: serverA })
+  const reconnect = async () => {
+    // The app suppresses directory refreshes for 1.5 seconds after bootstrap.
+    await page.waitForTimeout(1_700)
+    const before = await events.waitForConnection()
+    const refreshed = page.waitForResponse((response) => {
+      const url = new URL(response.url())
+      return url.origin === serverA && url.pathname === "/api/mcp" && response.ok()
+    })
+    await events.close()
+    await events.waitForConnection({ after: before.id })
+    expect(await (await refreshed).finished()).toBeNull()
+  }
   const detail = Promise.withResolvers<void>()
   const detailRequested = Promise.withResolvers<void>()
   await page.route("**/api/agent/backend/detail?*", async (route) => {
@@ -81,6 +95,7 @@ test("compact keyboard transitions focus the destination and restore the origina
   })
   await openAgents(page)
   const row = card(page, "Backend specialist").getByRole("link")
+  const originalRow = await row.evaluateHandle((element) => element)
   await row.focus()
   await page.keyboard.press("Enter")
   await expect(page).toHaveURL(/\/orchestra\/agents\/backend$/)
@@ -98,6 +113,11 @@ test("compact keyboard transitions focus the destination and restore the origina
   await expect(page).toHaveURL(/\/orchestra\/agents$/)
   await expect(row).toBeVisible()
   await expect(row).toBeFocused()
+  await reconnect()
+  expect(
+    await row.evaluate((element, original) => element === original && element === document.activeElement, originalRow),
+  ).toBe(true)
+  await originalRow.dispose()
   const returned = await focusState(page)
 
   await page.keyboard.press("Enter")
@@ -118,8 +138,19 @@ test("compact keyboard transitions focus the destination and restore the origina
   await tools.focus()
   await page.keyboard.press("Enter")
   await expect(screen(page).getByRole("tab", { name: "Capabilities", exact: true })).toHaveAttribute("aria-selected", "true")
-  await expect(screen(page).getByRole("tab", { name: /^Tools/ })).toHaveAttribute("aria-selected", "true")
+  const toolsTab = screen(page).getByRole("tab", { name: /^Tools/ })
+  await expect(toolsTab).toHaveAttribute("aria-selected", "true")
   await expect.poll(() => focusState(page)).toMatchObject({ inProfile: true, visible: true })
+  await expect(toolsTab).toBeFocused()
+  const focusedToolsTab = await toolsTab.evaluateHandle((element) => element)
+  await reconnect()
+  expect(
+    await toolsTab.evaluate(
+      (element, original) => element === original && element === document.activeElement,
+      focusedToolsTab,
+    ),
+  ).toBe(true)
+  await focusedToolsTab.dispose()
   const capabilities = await focusState(page)
   await info.attach("agents-keyboard-focus", {
     body: JSON.stringify({ opened, returned, configured, capabilities }, null, 2),
