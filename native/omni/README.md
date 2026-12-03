@@ -119,8 +119,11 @@ CI, not from this file.
 
 ## Working on it
 
-The gate is `node scripts/ci.mjs`. The `omni` workflow (`.github/workflows/omni.yml` in the Orchestra repository) runs
-it on Linux, Windows and macOS for changes under `native/omni`; it drives `cargo` itself. Start from
+The gate is `node scripts/ci.mjs`; it drives `cargo` itself. The `omni` workflow (`.github/workflows/omni.yml`
+in the Orchestra repository) runs it on Linux, Windows and macOS when dispatched manually or for epic-labeled
+pull requests that touch `native/omni`. The separate `omni-release-linux` workflow prepares candidate packages
+and installed-consumer evidence on Linux; its [release report](docs/evidence/release-2026-12-03/README.md) and
+[runbook](RELEASING.md) distinguish observed results from remaining publication requirements. Start from
 [AGENTS.md](AGENTS.md) and [PLAN.md](PLAN.md). `scripts/readme-check` runs every quickstart in this file, so keep
 exactly one `ts quickstart` and one `rust quickstart` block.
 

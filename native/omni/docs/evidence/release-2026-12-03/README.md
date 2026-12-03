@@ -43,6 +43,49 @@ The receipt identifies the staged binaries, source, runtime, AMD EPYC runner, ke
 Any subsequent traced execution is diagnostic only and cannot qualify K4. The original predicate and sample
 counts remain unchanged.
 
+### Subsequent qualification and separate diagnostic: `bdadcdcf`
+
+The next complete qualification at `bdadcdcf82b004fe5e7c70632da3453107a7e2b1` also remains **FAIL**.
+[Run 47045662609, job 144044678911](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47045662609/job/144044678911)
+retained the [original qualification receipt and stdout](attempts/bdadcdcf-k4/) byte-for-byte. The
+[provenance](attempts/bdadcdcf-k4/provenance.json) records artifact `15689134669`, ZIP, trace and log hashes.
+Both official runners again used **1000 measured samples plus 30 warmups per arm**; the Rust metrics block
+the combined verdict under the unchanged predicate.
+
+| Host and metric, p50 | Omni, µs | Standard library, µs | Allowed maximum, µs | Result |
+| --- | ---: | ---: | ---: | --- |
+| Rust spawn to PID | 639.654 | 165.789 | 465.789 | FAIL |
+| Rust spawn to observed exit | 1189.388 | 788.280 | 1088.280 | FAIL |
+| Node spawn to PID | 1169.230 | 1394.121 | 1742.651 | PASS |
+| Node spawn to observed exit | 1743.391 | 1956.850 | 2446.062 | PASS |
+
+A subsequent Rust invocation under `strace 6.8` completed as **diagnostic-only**, with **200 measured samples
+plus 30 warmups per arm**. Its [receipt](attempts/bdadcdcf-k4/diagnostic/receipt.json) and
+[stdout](attempts/bdadcdcf-k4/diagnostic/rust.stdout.jsonl) are retained separately; no traced timing is judged
+against K4. Source and input/output hashes matched before and after diagnosis. Read/write/IPC payloads
+remained raw, and the compressed trace stays in the Actions artifact rather than this repository.
+
+The 230 Omni spawns created 460 `CLONE_THREAD` readers named `hugr-omni-out`: exactly two per spawn,
+both created after the host received the `Spawned` IPC reply. In all 229 transitions, both readers of the
+previous pair had reached their `exit` syscall before the first clone of the next pair. The
+[reader decision record](attempts/bdadcdcf-k4/reader-cache-decision.json) retains counts, source and trace
+hashes, method and limits. This repeated creation motivates the single proposed experiment: a private
+cache of at most two idle readers, preserving active concurrency and existing I/O semantics. Arrival at
+`exit` is an observed ordering fact, not an additional post-exit absence proof or a performance result.
+
+The trace records 230 Omni spawns, 460 complete `/proc` inventories and 77,977 `getsid` calls, with 167–172
+calls per inventory. Each root's `Exited` reply preceded its first inventory. All 229 subsequent Spawn
+requests were sent while the supervisor was still inventorying the previous root: 114 during the first
+scan and 115 during the second. In 173 transitions both scans preceded the next request read; in 56 the
+second scan followed the next `Spawned` reply. The host's 25-byte and 21-byte cleanup messages and next
+7519-byte Spawn were coalesced into 229 supervisor reads of 7565 bytes. Message roles are inferred from
+the fixed encoder lengths and this K4 call path; message contents were not decoded.
+
+This establishes the observed request/inventory ordering under instrumentation. It does not quantify native
+latency savings: tracing can change whether a scan crosses the supervisor's 10 ms sweep interval. The
+original uninstrumented qualification remains the performance evidence, and no proposed optimization is
+qualified by this diagnostic.
+
 ## WP-H reconciliation
 
 | Requirement | Evidence before this candidate | Current gap |
