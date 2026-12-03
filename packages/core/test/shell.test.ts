@@ -41,8 +41,11 @@ describe("shell", () => {
     await mkdir(colonPath)
     await symlink(colonPath, colonAlias)
     await symlink(localShell, path.join(colonPath, "sh"))
+    const loop = path.join(host.path, "loop")
+    await symlink(loop, loop)
     expect(await Shell.hostSh(fallback.path, [workspace.path])).toBe(hostShell)
-    for (const unsafe of ["", ".", "bin", workspace.path, workspaceAlias, host.path, colonAlias]) {
+    expect(await Shell.hostSh([path.join(host.path, "missing"), fallback.path].join(path.delimiter), [workspace.path])).toBe(hostShell)
+    for (const unsafe of ["", ".", "bin", `${fallback.path}/../shells`, workspace.path, workspaceAlias, host.path, colonAlias, loop]) {
       expect(await Shell.hostSh([fallback.path, unsafe].join(path.delimiter), [workspace.path])).toBe("/bin/sh")
     }
     expect(await Shell.hostSh([fallback.path, workspace.path].join(path.delimiter), [workspaceAlias, workdir])).toBe("/bin/sh")

@@ -151,23 +151,25 @@ export function posix(file: string) {
 
 /** Resolve a user's PATH shell without letting the command's working tree supply its default interpreter. */
 export async function hostSh(searchPath: string | undefined, workspaces: readonly string[]) {
+  const resolvePath = (file: string) => realpath(file).catch((error: NodeJS.ErrnoException) =>
+    error.code === "ENOENT" || error.code === "ENOTDIR" ? undefined : null)
   const physical = await Promise.all(workspaces.map((workspace) => realpath(workspace).catch(() => undefined)))
   if (physical.some((workspace) => workspace === undefined)) return "/bin/sh"
   const roots = [...workspaces, ...physical.filter((workspace) => workspace !== undefined)]
   const inWorkspace = (file: string) => roots.some((workspace) => FSUtil.contains(workspace, file))
   const entries = (searchPath ?? "").split(path.delimiter)
   // A PATH wrapper may delegate to a later entry. Validate the full chain while preserving the command's PATH.
-  if (entries.some((entry) => !path.isAbsolute(entry) || inWorkspace(entry))) return "/bin/sh"
+  if (entries.some((entry) => !path.isAbsolute(entry) || entry.split(path.sep).includes("..") || inWorkspace(entry))) return "/bin/sh"
   let first: string | undefined
   for (const entry of entries) {
-    const directory = await realpath(entry).catch(() => undefined)
+    const directory = await resolvePath(entry)
+    if (directory === null) return "/bin/sh"
     if (!directory) continue
     if (inWorkspace(directory)) return "/bin/sh"
-    const shell = Bun.which(path.join(directory, "sh"))
-    if (!shell) continue
-    const executable = await realpath(shell).catch(() => undefined)
-    if (executable && inWorkspace(executable)) return "/bin/sh"
-    if (executable) first ??= shell
+    const shell = path.join(directory, "sh")
+    const executable = await resolvePath(shell)
+    if (executable === null || (executable && inWorkspace(executable))) return "/bin/sh"
+    if (executable) first ??= Bun.which(shell) ?? undefined
   }
   return first ?? "/bin/sh"
 }
