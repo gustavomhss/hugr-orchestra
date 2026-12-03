@@ -486,6 +486,8 @@ describe("structural read through canonical settlement", () => {
       expect(page.representation).toBe("outline")
       expect(page.total).toBe(3)
       expect(page.content).not.toContain("ALPHA_BODY")
+      // Payload-only comparison; this does not claim lower total tokens or better task outcomes.
+      expect(Buffer.byteLength(page.content, "utf8")).toBeLessThan(Buffer.byteLength(source, "utf8") / 3)
       expect(nativeText(initial)).toContain("offset:1")
       expect(indexCalls).toHaveLength(1)
       const first = page.candidates?.[0]
