@@ -259,6 +259,7 @@ const main = Effect.gen(function* () {
 
   applyDesktopEnv(app.getPath("userData"))
   const traceDesktopStartup = process.platform === "darwin" && process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1"
+  if (traceDesktopStartup) logger.log("desktop shell environment started")
   const shellEnvReady = loadDesktopShellEnv(app.getPath("userData")).then((environment) => {
     if (traceDesktopStartup) logger.log("desktop shell environment ready")
     return environment
@@ -372,9 +373,12 @@ const main = Effect.gen(function* () {
     const cwd = join(app.getPath("userData"), "global")
     return shutdown.startup.acquire(async (signal) => {
       mkdirSync(cwd, { recursive: true })
+      const environmentReady = earlyMacOwned
+        ? sidecarLaunchEnv(app.getPath("userData"), shellEnvReady)
+        : shellEnvReady.then(() => sidecarLaunchEnv(app.getPath("userData")))
       const [cli, env, dock] = await Promise.allSettled([
         resolveOwnedCli(logger, () => shellEnvReady.then((shellEnv) => shellEnv?.XDG_STATE_HOME), signal),
-        shellEnvReady.then(() => sidecarLaunchEnv(app.getPath("userData"))).then((environment) => {
+        environmentReady.then((environment) => {
           if (traceDesktopStartup) logger.log("owned sidecar environment ready")
           return environment
         }),
