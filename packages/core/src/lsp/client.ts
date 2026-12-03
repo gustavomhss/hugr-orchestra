@@ -19,6 +19,7 @@ const INITIALIZE_TIMEOUT_MS = 45_000
 // LSP spec constants
 const FILE_CHANGE_CREATED = 1
 const FILE_CHANGE_CHANGED = 2
+const TEXT_DOCUMENT_SYNC_FULL = 1
 const TEXT_DOCUMENT_SYNC_INCREMENTAL = 2
 
 export type Info = NonNullable<Awaited<ReturnType<typeof create>>>
@@ -64,6 +65,7 @@ type ServerCapabilities = {
   textDocumentSync?:
     | number
     | {
+        openClose?: boolean
         change?: number
       }
   diagnosticProvider?: unknown
@@ -242,6 +244,9 @@ export async function create(input: {
             didOpen: true,
             didChange: true,
           },
+          documentSymbol: {
+            hierarchicalDocumentSymbolSupport: true,
+          },
           diagnostic: {
             dynamicRegistration: true,
             relatedDocumentSupport: true,
@@ -258,6 +263,9 @@ export async function create(input: {
   })
 
   const syncKind = getSyncKind(initialized.capabilities)
+  const sync = initialized.capabilities?.textDocumentSync
+  const supportsSnapshots = (syncKind === TEXT_DOCUMENT_SYNC_FULL || syncKind === TEXT_DOCUMENT_SYNC_INCREMENTAL) &&
+    (typeof sync === "number" || sync?.openClose === true)
   const hasStaticPullDiagnostics = Boolean(initialized.capabilities?.diagnosticProvider)
 
   await connection.sendNotification("initialized", {})
@@ -544,6 +552,8 @@ export async function create(input: {
   }
 
   const documents = new Map<string, Promise<unknown>>()
+  // A rejected notification may already have reached the server. Only a new client can restore attestation.
+  const unverifiedDocuments = new Set<string>()
   const normalize = (file: string) => FSUtil.normalizePath(
     path.isAbsolute(file) ? file : path.resolve(input.directory, file),
   )
@@ -563,32 +573,35 @@ export async function create(input: {
   async function synchronize(file: string, text: string) {
     const document = files[file]
     const version = (document?.version ?? -1) + 1
-    // Reserve the version before any notification yields. The lock covers the matching request and response.
-    files[file] = { version, text }
-    await connection.sendNotification("workspace/didChangeWatchedFiles", {
-      changes: [{ uri: pathToFileURL(file).href, type: document ? FILE_CHANGE_CHANGED : FILE_CHANGE_CREATED }],
-    })
-    if (document) {
+    try {
+      await connection.sendNotification("workspace/didChangeWatchedFiles", {
+        changes: [{ uri: pathToFileURL(file).href, type: document ? FILE_CHANGE_CHANGED : FILE_CHANGE_CREATED }],
+      })
       // Keep diagnostics on a no-op change: some servers only publish when source text differs.
-      await connection.sendNotification("textDocument/didChange", {
+      if (!document) {
+        pushDiagnostics.delete(file)
+        pullDiagnostics.delete(file)
+      }
+      await connection.sendNotification(document ? "textDocument/didChange" : "textDocument/didOpen", document ? {
         textDocument: { uri: pathToFileURL(file).href, version },
         contentChanges: syncKind === TEXT_DOCUMENT_SYNC_INCREMENTAL
           ? [{ range: { start: { line: 0, character: 0 }, end: endPosition(document.text) }, text }]
           : [{ text }],
+      } : {
+        textDocument: {
+          uri: pathToFileURL(file).href,
+          languageId: LANGUAGE_EXTENSIONS[path.extname(file)] ?? "plaintext",
+          version,
+          text,
+        },
       })
+      // The shared lock serializes versions; only a completed text notification commits the cached source.
+      files[file] = { version, text }
       return version
+    } catch (error) {
+      unverifiedDocuments.add(file)
+      throw error
     }
-    pushDiagnostics.delete(file)
-    pullDiagnostics.delete(file)
-    await connection.sendNotification("textDocument/didOpen", {
-      textDocument: {
-        uri: pathToFileURL(file).href,
-        languageId: LANGUAGE_EXTENSIONS[path.extname(file)] ?? "plaintext",
-        version,
-        text,
-      },
-    })
-    return version
   }
 
   // --- Public API ---
@@ -613,7 +626,8 @@ export async function create(input: {
     async documentSymbolSnapshot(request: { path: string; text: string }): Promise<DocumentSnapshot | undefined> {
       const file = normalize(request.path)
       // A busy document falls back to the bounded structural reader instead of queuing another source snapshot.
-      if (!liveness.connected || documents.has(file) || !initialized.capabilities?.documentSymbolProvider ||
+      if (!liveness.connected || !supportsSnapshots || unverifiedDocuments.has(file) || documents.has(file) ||
+        !initialized.capabilities?.documentSymbolProvider ||
         (initialized.capabilities?.positionEncoding ?? "utf-16") !== "utf-16") return undefined
       const cancellation = new CancellationTokenSource()
       let active = true

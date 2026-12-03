@@ -1,6 +1,5 @@
 export * as ReadSymbols from "./read-symbols"
 
-import { pathToFileURL } from "url"
 import { Context, Effect, Layer } from "effect"
 import { makeLocationNode } from "../effect/app-node"
 import { LSP } from "../lsp"
@@ -70,12 +69,13 @@ export const inspect = Effect.fn("ReadSymbols.inspect")(function* (lsp: Pick<LSP
 })
 
 /** Validate hierarchical/flat LSP results against the text the client actually synchronized, never a path-only cache. */
-export function normalize(path: string, text: string, snapshots: readonly LSP.DocumentSnapshot[]): Result {
+export function normalize(_path: string, text: string, snapshots: readonly LSP.DocumentSnapshot[]): Result {
   const lines = positions(text)
   const candidates: Candidate[] = []
   const seen = new Set<string>()
   const pending: { item: unknown; parent?: Candidate; depth: number }[] = []
   let complete = snapshots.length > 0
+  let flat = false
   for (const snapshot of snapshots) {
     if (snapshot.text !== text || (snapshot.symbols !== null && !Array.isArray(snapshot.symbols))) {
       complete = false
@@ -94,14 +94,17 @@ export function normalize(path: string, text: string, snapshots: readonly LSP.Do
       complete = false
       continue
     }
-    const location = record(item.location)
-    const span = range(item.range ?? location?.range, text, lines)
+    // SymbolInformation is a location, often just the identifier. It cannot establish a declaration body.
+    if (item.range === undefined) {
+      flat = true
+      complete = false
+      continue
+    }
+    const span = range(item.range, text, lines)
     const selection = range(item.selectionRange, text, lines)
-    const nested = item.range !== undefined
     if (!span || (next.parent && (span.start < next.parent.span.start || span.end > next.parent.span.end)) ||
-      (nested && (!selection || selection.start < span.start || selection.end > span.end ||
-        text.slice(selection.start, selection.end) !== item.name)) ||
-      (!nested && (location?.uri !== pathToFileURL(path).href || !text.slice(span.start, span.end).includes(item.name)))) {
+      !selection || selection.start < span.start || selection.end > span.end ||
+      text.slice(selection.start, selection.end) !== item.name) {
       complete = false
       continue
     }
@@ -134,7 +137,8 @@ export function normalize(path: string, text: string, snapshots: readonly LSP.Do
     candidates: candidates.toSorted((left, right) => left.span.start - right.span.start || right.span.end - left.span.end),
     complete,
     basis: "lsp",
-    ...(!complete ? { reason: snapshots.length ? "unverified-symbols" : "no-active-language-server" } : {}),
+    ...(!complete ? { reason: flat ? "flat-symbol-location"
+      : snapshots.length ? "unverified-symbols" : "no-active-language-server" } : {}),
   }
 }
 
