@@ -266,7 +266,7 @@ jobs:
           rustup toolchain install --no-self-update
           rustup target add x86_64-unknown-linux-musl
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends zsh
+          sudo apt-get install -y --no-install-recommends zsh strace
           for omni_program in bash zsh pwsh node python3; do command -v "$omni_program" || exit 1; done
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Build QA host and fixture with the locked release source
@@ -281,10 +281,17 @@ jobs:
           cargo clippy --locked --manifest-path qa/Cargo.toml --target-dir target --all-targets -- -D warnings
           cargo test --locked --manifest-path qa/Cargo.toml --target-dir target
           node --test qa/node/runner.test.mjs scripts/qa-ci.test.mjs
+          python3 -m py_compile scripts/qa-pty-diagnose.py scripts/qa_pty_cursor.py
+          node --check scripts/qa-pty-diagnose.mjs
       - name: Build the shipped supervisor and addon with ABI receipt
         run: node scripts/build-artifacts.mjs linux-x64-gnu
       - name: Existing full workloads and negative orphan proof
+        id: workloads
         run: node scripts/qa-ci.mjs
+      - name: Diagnose PowerShell PTY bytes separately from qualification
+        if: ${{ failure() && steps.workloads.outcome == 'failure' }}
+        timeout-minutes: 9
+        run: timeout --signal=TERM --kill-after=5s 480s python3 scripts/qa-pty-diagnose.py
       - name: Keep full and negative evidence including failed runs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -292,6 +299,7 @@ jobs:
           name: omni-full-qa-linux-x64-gnu-${{ env.HUGR_PROOF_HEAD }}
           path: |
             native/omni/qa/out/qa-ci/
+            native/omni/qa/out/pty-diagnostic/
             native/omni/dist/omni/linux-x64-gnu/
             native/omni/target/release/omni-qa
             native/omni/target/release/omni-fixture

@@ -1,0 +1,19 @@
+
+running 3 tests
+test ledger_teeth ... ok
+pending C-KILL-01.product: step 0 (spawn): unexpected error NOT_FOUND: command "/omni-no-such-dir/omni-nope" was not found at "/omni-no-such-dir/omni-nope". Check the path and cwd, or pass the program's full path.
+FAIL    C-KILL-01.bad-matcher: bad scenario: step 0 (run): expect: exitCode: bad number matcher {"bogus":0}
+FAIL    C-KILL-01.bad-regex: bad scenario: step 1 (read): until: regex "(?!x)" uses look-around, a named group or an inline flag, outside the JS/Rust subset (SPEC)
+FAIL    C-KILL-01.broken-json: bad scenario: bad JSON: EOF while parsing an object at line 1 column 1
+FAIL    C-KILL-01.late-bad-files: bad scenario: `files` must be an object of name → text
+FAIL    C-KILL-01.late-close-pty: bad scenario: step 1 (write): `write` closes stdin, which a terminal does not have
+FAIL    C-KILL-01.late-no-handle: bad scenario: step 1 (wait): `wait` needs an earlier spawned child or `run` with `await: false`
+FAIL    C-KILL-01.late-no-pids: bad scenario: step 1 (os): pids: want a capture or a non-empty list of pids
+FAIL    C-KILL-01.late-no-rows: bad scenario: step 1 (resize): `resize` needs `cols` and `rows`
+FAIL    C-KILL-01.late-unknown-var: bad scenario: step 1 (os): pids: ${nope} is not defined by an earlier step
+FAIL    C-KILL-01.unknown-var: bad scenario: step 0 (spawn): spawn: ${NOPE} is not defined by an earlier step
+test harness_failures_are_never_pending ... ok
+test regex_table ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
