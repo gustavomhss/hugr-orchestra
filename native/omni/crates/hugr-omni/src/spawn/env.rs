@@ -77,7 +77,10 @@ fn merge_windows(
     let mut env = Vec::new();
     if inherit {
         // Preserve the order and multiplicity of inherited names no override touched.
-        env.extend(host.into_iter().filter(|(name, _)| !changed.contains(&folded_name(name))));
+        env.extend(
+            host.into_iter()
+                .filter(|(name, _)| !changed.contains(&folded_name(name))),
+        );
     } else {
         let system_root = OsStr::new("SystemRoot");
         let key = folded_name(system_root);
