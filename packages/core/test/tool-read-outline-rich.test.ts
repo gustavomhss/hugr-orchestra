@@ -7,6 +7,45 @@ const absent = { documentSymbolSnapshot: () => Effect.succeed([]) }
 const inspect = (path: string, text: string) => Effect.runPromise(ReadSymbols.inspect(absent, path, text))
 
 describe("literal code outlines and attached documentation", () => {
+  test("uses a complete local grammar without invoking the language-server provider", async () => {
+    const header = "export function local(value: string): number"
+    const text = "/** Local declaration docs. */\n" + header + " { return value.length }\n"
+    const result = await Effect.runPromise(ReadSymbols.inspect({
+      documentSymbolSnapshot: () => { throw new Error("A complete local parse must not query the language server") },
+    }, "/work/local.ts", text))
+    expect(result).toMatchObject({ complete: true, basis: "tree-sitter" })
+    expect(result.candidates).toHaveLength(1)
+    expect(result.candidates[0]).toMatchObject({ name: "local", symbolKind: "function", signature: header })
+    expect(text.slice(result.candidates[0].span.start, result.candidates[0].span.end)).toBe(text.trimEnd())
+  })
+
+  test("still consults synchronized LSP declarations for partial or empty local results", async () => {
+    for (const text of [
+      "export function target() { return 1 }\nfunction incomplete(",
+      "const { target } = source;\n",
+    ]) {
+      const requests: { file: string; text: string }[] = []
+      const result = await Effect.runPromise(ReadSymbols.inspect({
+        documentSymbolSnapshot: (input) => Effect.sync(() => {
+          requests.push(input)
+          return [{ text, symbols: [{
+            name: "target", kind: 12,
+            range: { start: { line: 0, character: 0 }, end: { line: 0, character: text.split("\n")[0].length } },
+            selectionRange: {
+              start: { line: 0, character: text.indexOf("target") },
+              end: { line: 0, character: text.indexOf("target") + "target".length },
+            },
+          }] }]
+        }),
+      }, "/work/fallback.ts", text))
+      expect(requests).toEqual([{ file: "/work/fallback.ts", text }])
+      expect(result).toMatchObject({ complete: true, basis: "lsp" })
+      expect(result.candidates).toHaveLength(1)
+      expect(result.candidates[0].name).toBe("target")
+      expect(result.candidates[0].signature).toBeUndefined()
+    }
+  })
+
   test("leaves a BOM outside a declaration while keeping its first-line documentation and CRLF", async () => {
     const chosen = "/** First declaration docs. */\r\nexport function first(): string { return 'café 😀' }"
     const text = "\uFEFF" + chosen + "\r\n"

@@ -28,6 +28,7 @@ describe("rich outline pages and revision-bound expansion", () => {
     expect(page.candidates?.map((entry) => [entry.name, entry.kind, entry.depth, entry.signature])).toEqual([
       ["Box", "class", 0, "export class Box"],
       ["Box.run", "method", 1, "run(value: string): { ok: boolean }"],
+      ["Box.run.ok", "property", 2, "ok: boolean"],
     ])
     expect(page.content).toContain('"depth":1')
     expect(page.content).toContain('"signature":')
@@ -44,6 +45,11 @@ describe("rich outline pages and revision-bound expansion", () => {
     expect(expanded.body.content).toBe("/** Perform one operation. */\n" +
       "  run(value: string): { ok: boolean } {\n" +
       "    // BODY_COMMENT\n    return { ok: value === 'BODY_SENTINEL' };\n  }")
+    const property = page.candidates?.find((entry) => entry.name === "Box.run.ok")!
+    const propertyReference = yield* refs.resolve(property.ref, owner.sessionID)
+    if (propertyReference.operation.kind !== "span") throw new Error("Expected a property-signature span")
+    const propertySource = yield* render(refs, source, { operation: propertyReference.operation })
+    expect(propertySource.body.content).toBe("ok: boolean")
   })))
 
   it.live("fits long Unicode headers into a small page and expands the entire original source", () => withReferences((refs) => Effect.gen(function* () {
@@ -63,9 +69,9 @@ describe("rich outline pages and revision-bound expansion", () => {
     const fragments: string[] = []
     let ref: string | undefined = candidate.ref
     for (let page = 0; ref && page < 32; page++) {
-      const resolved = yield* refs.resolve(ref, owner.sessionID)
+      const resolved: ReadReferences.Resolved = yield* refs.resolve(ref, owner.sessionID)
       if (resolved.operation.kind !== "span") throw new Error("Expected a selected source continuation")
-      const expanded = yield* render(refs, source, {
+      const expanded: Effect.Success<ReturnType<typeof render>> = yield* render(refs, source, {
         operation: resolved.operation, maximum: { maxLines: 2, maxBytes: 512 },
       })
       expect(expanded.body.encoding).toBe("json-fragment")

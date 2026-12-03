@@ -31,15 +31,17 @@ export const node = makeLocationNode({ service: Service, layer, deps: [LSP.node]
 
 /** Called only after source authorization and one bounded UTF-8 capture. Ordinary reads never enter here. */
 export const inspect = Effect.fn("ReadSymbols.inspect")(function* (lsp: Pick<LSP.Interface, "documentSymbolSnapshot">, path: string, text: string): Effect.fn.Return<Result> {
-  const snapshots = yield* lsp.documentSymbolSnapshot({ file: path, text })
-  const result = normalize(path, text, snapshots)
   // A synchronized LSP range proves location, not the implementation boundary or attached documentation. Prefer
-  // the local grammar for literal headers and spans; never present an LSP detail string as original source.
+  // the local grammar for literal headers and spans, without an RPC when it supplies usable declarations.
+  // Never present an LSP detail string as original source.
   // No index build, external process, or second file read is involved.
   const { CodeIndexFilter } = yield* Effect.promise(() => import("../research-toolkit/code-index/filter"))
   const grammar = CodeIndexFilter.grammar(path)
-  if (!grammar) return snapshots.length ? result : {
-    candidates: [], complete: false, basis: "tree-sitter", reason: "unsupported-language",
+  if (!grammar) {
+    const snapshots = yield* lsp.documentSymbolSnapshot({ file: path, text })
+    return snapshots.length ? normalize(path, text, snapshots) : {
+      candidates: [], complete: false, basis: "tree-sitter", reason: "unsupported-language",
+    }
   }
   const { CodeIndexTreeSitter } = yield* Effect.promise(() => import("../research-toolkit/code-index/tree-sitter"))
   const parsed = yield* CodeIndexTreeSitter.read(path, text, grammar)
@@ -66,8 +68,12 @@ export const inspect = Effect.fn("ReadSymbols.inspect")(function* (lsp: Pick<LSP
     }]
   })
   const complete = parsed.coverage.complete && parsed.definitions.length <= MAX_SYMBOLS && candidates.length === selected.length
-  if ((!parsed.coverage.complete || !candidates.length) && result.complete && result.candidates.length) return result
-  if (!complete && !candidates.length && result.candidates.length) return result
+  if (!parsed.coverage.complete || !candidates.length) {
+    const snapshots = yield* lsp.documentSymbolSnapshot({ file: path, text })
+    const fallback = normalize(path, text, snapshots)
+    if (fallback.complete && fallback.candidates.length) return fallback
+    if (!complete && !candidates.length && fallback.candidates.length) return fallback
+  }
   return {
     candidates,
     complete,

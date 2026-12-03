@@ -34,6 +34,7 @@ function withTool<A, E>(directory: string, options: {
   deny?: string
   evaluate?: (input: PermissionV2.AssertInput) => "allow" | "ask" | "deny"
   profile?: ToolSafety.Profile
+  unbound?: boolean
 }, body: (input: {
   registry: ToolRegistry.Interface
   requests: LSP.NavigationRequest[]
@@ -58,7 +59,7 @@ function withTool<A, E>(directory: string, options: {
     incomingCalls: unused, outgoingCalls: unused,
     navigate: (input) => Effect.sync(() => {
       requests.push(input)
-      return options.responses ?? [{ status: "ok", result: [hit(input.path)], truncated: false }]
+      return options.responses ?? [{ status: "ok" as const, result: [hit(input.path)], truncated: false }]
     }),
   }))
   const filesystem = Layer.effect(FSUtil.Service, Effect.gen(function* () {
@@ -72,6 +73,10 @@ function withTool<A, E>(directory: string, options: {
     return yield* body({ registry: yield* ToolRegistry.Service, requests, assertions, opens })
   }).pipe(
     Effect.provide(AppNodeBuilder.build(LayerNode.group([ToolRegistry.node, ToolRegistry.toolsNode, LspTool.node]), [
+      ...(options.unbound ? [] : [
+        [ToolRegistry.node, ToolRegistry.nativeNode] as const,
+        [ToolRegistry.toolsNode, ToolRegistry.nativeToolsNode] as const,
+      ]),
       [Location.node, Layer.succeed(Location.Service, Location.Service.of(location({ directory: AbsolutePath.make(directory) })))],
       [FSUtil.node, filesystem], [LSP.node, lsp], [PermissionV2.node, permission],
       [ToolOutputStore.node, ToolOutputStore.nodeWithoutConfig],
@@ -150,11 +155,26 @@ describe("native LSP navigation tool", () => {
       responses: [{ status: "ok", truncated: false, result: [hit(file), hit(blocked), hit(corpus)] }],
     }, ({ registry }) => Effect.gen(function* () {
       const settled = yield* settleTool(registry, call(request))
+      expect(settled.result).toMatchObject({ type: "text" })
       expect(Schema.decodeUnknownSync(LspTool.Output)(settled.output?.structured)).toMatchObject({
         status: "partial", filtered: true, locations: [{ path: "sample.ts" }],
       })
       expect(JSON.stringify(settled)).not.toContain("blocked.ts")
       expect(JSON.stringify(settled)).not.toContain("corpus.ts")
+    })))
+  })
+
+  test("a profile without native registry placement fails before source acquisition", async () => {
+    await using tmp = await tmpdir()
+    await fs.writeFile(path.join(tmp.path, "sample.ts"), "x")
+    await Effect.runPromise(withTool(tmp.path, {
+      unbound: true, profile: { neverTouch: ["blocked.ts"] },
+    }, ({ registry, requests, opens }) => Effect.gen(function* () {
+      expect(yield* executeTool(registry, call(request))).toEqual({
+        type: "error", value: "Tool safety HOLD: native-placement-or-events-missing",
+      })
+      expect(requests).toEqual([])
+      expect(opens).toEqual([])
     })))
   })
 

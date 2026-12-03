@@ -725,16 +725,22 @@ export async function create(input: {
           const calls = await Promise.all(items.map((item) => send(operation.method, { item })))
           if (calls.some((item) => !item || (item.value !== null && !Array.isArray(item.value))))
             return { status: "unavailable", reason: "request-failed" }
-          value = calls.flatMap((item) => item?.value ?? [])
+          const locations = calls.flatMap((item) => Array.isArray(item?.value) ? item.value.slice(0, 1000) : [])
+          truncated ||= locations.length > 1000 || calls.some((item) => Array.isArray(item?.value) && item.value.length > 1000)
+          value = locations.slice(0, 1000)
         }
         if (!active || files[file]?.version !== version || files[file]?.text !== request.text)
           return { status: "unavailable", reason: "source-changed" }
         return { status: "ok", result: value, truncated }
       })
       // The inner deadline releases the document lock even when a server ignores cancellation.
-      const bounded = withTimeout(task, 3_000).then(
+      const bounded = withTimeout(task, 3_000, "lsp-navigation-deadline").then(
         (value) => value,
-        (): NavigationResult => ({ status: "timeout", reason: "request-deadline" }),
+        (error: unknown): NavigationResult => {
+          if (error instanceof Error && error.message === "lsp-navigation-deadline")
+            return { status: "timeout", reason: "request-deadline" }
+          throw error
+        },
       )
       return bounded.finally(() => {
         abort()

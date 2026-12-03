@@ -172,7 +172,9 @@ const layer = Layer.effectDiscard(Effect.gen(function* () {
           status, locations, filtered, truncated,
         } satisfies Output
       }).pipe(Effect.mapError((error) => error instanceof ToolFailure ? error :
-        ToolPermissionFailure.of(error) ?? new ToolFailure({ message: "Unable to navigate the authorized source file.", error }))),
+        ToolPermissionFailure.of(error) ?? new ToolFailure({
+          message: error instanceof Error ? error.message : "Unable to navigate the authorized source file.", error,
+        }))),
     }),
   }).pipe(Effect.orDie)
 }))
