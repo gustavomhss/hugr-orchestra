@@ -79,6 +79,7 @@ class CurrentFixture:
         self.pins = dict(self.bound["authority"]["transportPins"],
             restorationHelperSHA256=M.sha(package.external["restorer"]["files"]["restore_r15.py"]))
         self.owner = h.owner; self.dispatch = copy.deepcopy(h.dispatch); self.held = copy.deepcopy(h.held)
+        self.complete_synthetic_task_records(V)
         self.add_post_task_readback(self.dispatch)
         self.add_post_task_readback(self.held)
         self.evidence = E = Evidence()
@@ -132,6 +133,62 @@ class CurrentFixture:
         self.index = {"source": {"runtime_build_sha": V.RUNTIME, "repository": "gustavomhss/hugr-orchestra"},
             "environment": {"github_actions_run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/" + str(self.host["runID"]),
                 "github_actions_job_id": self.host["jobID"], "run_attempt": self.host["attempt"]}}
+
+    def complete_synthetic_task_records(self, V):
+        """Extend the reused Handoff fixture with the receipts Final also verifies."""
+        owner, dispatch, held = self.owner, self.dispatch, self.held
+        presentation = owner["records"]["native-presentation.json"]["data"]
+        message_id = "msg_synthetic_final_owner_reply"
+        owner_head = owner["expectedSequence"]
+        admission = {"id": "evt_synthetic_final_owner_admission", "seq": owner_head + 1,
+                     "type": "session.next.prompt.admitted.1",
+                     "data": {"messageID": message_id, "prompt": {"text": "aprovo"}, "delivery": "queue"}}
+        method = presentation["methodVersion"]
+        decision_id = "evt_maestro_approval_decision_" + V.sha("\0".join((V.SESSION, message_id, method)).encode())
+        decision = {"id": decision_id, "seq": owner_head + 3, "type": "maestro.approval.decided.1",
+                    "data": {key: presentation[key] for key in
+                             ("planRevisionID", "validationRecordID", "revisionHash", "validationHash",
+                              "contextHash", "policyHash", "taskHash")}}
+        decision["data"].update(sessionID=V.SESSION, projectID=V.PROJECT, memberID="maestro", outcome="APPROVED",
+                                presentationID=presentation["id"], presentationMessageID=presentation["assistantMessageID"],
+                                approvalMessageID=message_id, methodVersion=method)
+        grant_id = "evt_maestro_authorization_" + V.sha("\0".join(
+            (V.SESSION, owner["validationRecordID"], message_id)).encode())
+        task_child = "ses_maestro_dispatch_" + V.sha(grant_id.encode())
+        grant = held["authorization"]
+        grant.update(id=grant_id, seq=owner_head + 4)
+        grant["data"].update(approvalMessageID=message_id, routedMemberID="backend",
+                             reviewerID="lucy", methodVersion="authorization-v1")
+        reservation = held["reservation"]
+        reservation["id"] = "evt_maestro_dispatch_" + V.sha(grant_id.encode())
+        reservation["data"].update(authorizationID=grant_id, childSessionID=task_child)
+        task = held["taskCall"]
+        task["data"]["tool"] = "task"
+        task["data"]["input"]["authorizationID"] = grant_id
+        held["executionSessionID"] = task_child
+        for name in ("hold", "workflowBound", "taskBound", "indexPinned"):
+            held[name]["aggregateID"] = task_child
+        held["workflowBound"]["data"]["binding"]["executionSessionID"] = task_child
+        held["current"]["binding"]["executionSessionID"] = task_child
+        held["taskBound"]["data"]["taskId"] = held["taskID"]
+        held["indexPinned"]["data"]["token"] = dispatch["token"]
+        held["host"]["jobFileMatched"] = True
+        held["observation"]["pendingInputs"] = 0
+        pins = dispatch["evidence"]
+        for pos, event in ((0, admission), (1, decision), (2, grant), (6, task), (7, reservation)):
+            pins[pos] = dict({key: event[key] for key in ("id", "seq", "type")},
+                             rawDataSHA256=V.sha(raw(event["data"])))
+        dispatch.update(state="first-dispatch-observed", snapshotStable=True, readOnly=True, postAttempted=False,
+                        authorizationID=grant_id, executionSessionID=task_child, reservationID=reservation["id"],
+                        taskInput=task["data"]["input"], taskInputSHA256=V.sha(V.canonical(task["data"]["input"])),
+                        authority={"ownerAdmission": admission, "decision": decision, "authorization": grant,
+                                   "approvalMessageID": message_id, "approvalMessageSHA256": V.sha(b"SYNTHETIC reply"),
+                                   "ownerMessageSequence": owner_head + 2},
+                        r13NativeLinkReadback={"schema": "sol-v11-first-dispatch-native-links-r13",
+                            "evidenceCount": len(pins), "taskCallEventID": task["id"],
+                            "armToolBase": {"sessionID": V.SESSION, "assistantMessageID": "msg_synthetic_arm",
+                                            "callID": "call_synthetic_arm"},
+                            "nativeEventsChanged": False, "nativeAuthorityCreated": False})
 
     def add_post_task_readback(self, value):
         p, h = self.package, self.h

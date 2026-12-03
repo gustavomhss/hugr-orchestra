@@ -1,6 +1,6 @@
 {
   "schema": "sol-native-final-return-source-r15",
-  "revision": 1,
+  "revision": 2,
   "entrypoint": "validate_final_return_r15.py",
   "testCount": 26,
   "testPattern": "test_final_return_r15.py",
@@ -57,8 +57,8 @@
     },
     {
       "path": "r15_test_fixtures.py",
-      "bytes": 14080,
-      "sha256": "5ea64e2f98abd9f9b8c8f186e5e05bec52545d63871fdc944a9da4f25488f504"
+      "bytes": 18364,
+      "sha256": "2d149a6616177fc3b5bc87623276917335d2c0a4551a3836d5d674dd02b4f484"
     },
     {
       "path": "r15_transport_evidence.py",
