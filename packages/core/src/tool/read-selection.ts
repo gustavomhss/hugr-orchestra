@@ -145,19 +145,20 @@ function json(text: string): Node | Failure {
   // Replacing it with one space preserves every node's source offset.
   const source = text.charCodeAt(0) === 0xfeff ? " " + text.slice(1) : text
   const scanner = createScanner(source, false)
-  let depth = 0
+  const nesting: SyntaxKind[] = []
   let tokens = 0
   for (let token = scanner.scan(); token !== SyntaxKind.EOF; token = scanner.scan()) {
     if (scanner.getTokenError() !== ScanError.None || token === SyntaxKind.Unknown ||
       token === SyntaxKind.LineCommentTrivia || token === SyntaxKind.BlockCommentTrivia) {
       return failure("invalid", "Invalid JSON near character " + scanner.getTokenOffset() + ". JSON Pointer requires strict JSON; use a path/line read for other formats.")
     }
-    if (token === SyntaxKind.OpenBraceToken || token === SyntaxKind.OpenBracketToken) {
-      depth++
+    if (token === SyntaxKind.OpenBraceToken || token === SyntaxKind.OpenBracketToken) nesting.push(token)
+    if (token === SyntaxKind.CloseBraceToken || token === SyntaxKind.CloseBracketToken) {
+      const expected = token === SyntaxKind.CloseBraceToken ? SyntaxKind.OpenBraceToken : SyntaxKind.OpenBracketToken
+      if (nesting.pop() !== expected) return failure("invalid", "Mismatched JSON delimiter. Fix the document or use a path/line read.")
     }
-    if (token === SyntaxKind.CloseBraceToken || token === SyntaxKind.CloseBracketToken) depth--
     if (token !== SyntaxKind.Trivia && token !== SyntaxKind.LineBreakTrivia) tokens++
-    if (depth > MAX_DEPTH || tokens > MAX_TOKENS) return failure("limit",
+    if (nesting.length > MAX_DEPTH || tokens > MAX_TOKENS) return failure("limit",
       "JSON exceeds the 128-level/100000-token selection limit. Use a bounded path/line read.")
   }
   const errors: ParseError[] = []

@@ -150,7 +150,7 @@ describe("ReadSelection JSON Pointer source spans", () => {
   })
 
   test("rejects malformed JSON instead of selecting from a recovered parser tree", () => {
-    for (const text of ['{"a":1,}', '{"a":1} garbage', '{"a":/*x*/1}', '{"a":"\\q"}', '{"a":01}', '{"a":1', '{"a":1}{}', ""]) {
+    for (const text of ['{"a":1,}', '{"a":1} garbage', '{"a":/*x*/1}', '{"a":"\\q"}', '{"a":01}', '{"a":1', '{"a":1}{}', "[}", "}".repeat(20) + "[".repeat(140) + "0" + "]".repeat(140), ""]) {
       expect(ReadSelection.select(text, { pointer: "/a" })).toMatchObject({ kind: "error", reason: "invalid" })
     }
   })
