@@ -1,15 +1,18 @@
 import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
-import { existsSync, readFileSync, writeFileSync } from "node:fs"
+import { readFileSync, writeFileSync } from "node:fs"
 import { cpus, totalmem } from "node:os"
 import { join } from "node:path"
 import type { CDPSession, Page } from "@playwright/test"
 import { atlasHref } from "../../../src/orchestra/chapters/atlas/atlas-route"
-import { benchmark, withBenchmarkPage } from "../benchmark"
+import { benchmark } from "../benchmark"
+import { closePageResources } from "../page-resources"
 import { observeAtlasEventTiming } from "./atlas-event-timing"
 import { nodeCard, readyView } from "./atlas-measurement"
 import { prepareAtlasPage, startAtlasNative } from "./atlas-native.fixture"
-import { atlasR36ServerPrefix, parseAtlasR36ServerLine } from "./atlas-r36-server-diagnostics"
+import type { parseAtlasR36ServerLine } from "./atlas-r36-server-diagnostics"
+
+benchmark.use({ trace: "off", video: "off", screenshot: "off" })
 
 const measuredNavigations = 3
 type Endpoint = "snapshot" | "review"
@@ -44,12 +47,13 @@ benchmark("attributes Atlas first-map and selection costs @production-channel", 
   assert.equal(selection.config.projects.find((project) => project.name === testInfo.project.name)?.repeatEach, 1)
   assert.equal(testInfo.repeatEachIndex, 0)
   const rows: Navigation[] = []
+  const serverRows: (NonNullable<ReturnType<typeof parseAtlasR36ServerLine>> | null)[] = []
   const selections: (Awaited<ReturnType<typeof selectionSample>> | { state: "FAILED" })[] = []
   let native: Awaited<ReturnType<typeof startAtlasNative>> | undefined
   let nativeReceipt: Record<string, unknown> | undefined
-  let failure: unknown
+  const failures: ("native-setup" | "browser-navigation" | "native-cleanup")[] = []
   try {
-    native = await startAtlasNative(testInfo, { r36Diagnostics: true })
+    native = await startAtlasNative(testInfo, { r36Diagnostics: (sample) => serverRows.push(sample) })
     const binding = native.ready
     const initial = { manifestId: binding.manifestId, scope: binding.scopeA, card: binding.scopeAChild, selection: null }
     const href = new URL(
@@ -69,49 +73,57 @@ benchmark("attributes Atlas first-map and selection costs @production-channel", 
       const row: Navigation = { index, kind, state: "started", requests: [], responses: [], issues: [] }
       rows.push(row)
       try {
-        await withBenchmarkPage(browser, `atlas-r36-${kind}-${index}`, async (page) => {
-          await prepareAtlasPage(page, binding)
-          if (kind === "instrumented") await page.addInitScript(instrumentBrowser, binding.origin)
-          page.on("request", (request) => {
-            const name = endpoint(request.url())
-            if (request.method() === "GET" && name) row.requests.push(name)
-          })
-          page.on("response", (response) => {
-            const name = endpoint(response.url())
-            if (response.request().method() === "GET" && name) row.responses.push({ endpoint: name, status: response.status() })
-          })
-          page.on("requestfailed", (request) => {
-            if (endpoint(request.url())) row.issues.push("request-failed")
-          })
-          page.on("pageerror", () => row.issues.push("page-error"))
-          page.on("console", (message) => {
-            if (message.type() === "error") row.issues.push("console-error")
-          })
-          const cdp = await page.context().newCDPSession(page)
+        const context = await browser.newContext()
+        try {
+          const page = await context.newPage()
           try {
-            await cdp.send("Performance.enable")
-            await page.goto(href, { waitUntil: "commit" })
+            await prepareAtlasPage(page, binding)
+            if (kind === "instrumented") await page.addInitScript(instrumentBrowser, binding.origin)
+            page.on("request", (request) => {
+              const name = endpoint(request.url())
+              if (request.method() === "GET" && name) row.requests.push(name)
+            })
+            page.on("response", (response) => {
+              const name = endpoint(response.url())
+              if (response.request().method() === "GET" && name) row.responses.push({ endpoint: name, status: response.status() })
+            })
+            page.on("requestfailed", (request) => {
+              if (endpoint(request.url())) row.issues.push("request-failed")
+            })
+            page.on("pageerror", () => row.issues.push("page-error"))
+            page.on("console", (message) => {
+              if (message.type() === "error") row.issues.push("console-error")
+            })
+            const cdp = await page.context().newCDPSession(page)
             try {
-              await readyView(page, initial)
-            } finally {
-              // Capture the same document's available timings on failure too.
-              row.browser = await observeBrowser(page, binding.origin)
-              row.rendererMetrics = await rendererMetrics(cdp)
-            }
-            if (index === measuredNavigations) {
-              for (const card of binding.selections) {
-                try {
-                  selections.push(await selectionSample(page, cdp, { ...initial, card, selection: card }))
-                } catch {
-                  selections.push({ state: "FAILED" })
-                  break
+              await cdp.send("Performance.enable")
+              await page.goto(href, { waitUntil: "commit" })
+              try {
+                await readyView(page, initial)
+              } finally {
+                // Capture the same document's available timings on failure too.
+                row.browser = await observeBrowser(page, binding.origin)
+                row.rendererMetrics = await rendererMetrics(cdp)
+              }
+              if (index === measuredNavigations) {
+                for (const card of binding.selections) {
+                  try {
+                    selections.push(await selectionSample(page, cdp, { ...initial, card, selection: card }))
+                  } catch {
+                    selections.push({ state: "FAILED" })
+                    break
+                  }
                 }
               }
+            } finally {
+              await cdp.detach()
             }
           } finally {
-            await cdp.detach()
+            await closePageResources(page)
           }
-        }, testInfo)
+        } finally {
+          await context.close()
+        }
         assert.deepEqual([...row.requests].sort(), ["review", "snapshot"])
         assert.deepEqual(row.responses.map((response) => response.endpoint).sort(), ["review", "snapshot"])
         assert.deepEqual(row.responses.map((response) => response.status), [200, 200])
@@ -131,34 +143,28 @@ benchmark("attributes Atlas first-map and selection costs @production-channel", 
         throw error
       }
     }
-  } catch (error) {
-    failure = error
+  } catch {
+    failures.push(native ? "browser-navigation" : "native-setup")
   } finally {
     try {
       nativeReceipt = await native?.close()
-    } catch (error) {
-      failure = failure === undefined ? error : new AggregateError([failure, error], "Native shutdown failed")
+    } catch {
+      failures.push("native-cleanup")
     }
-    const nativeLogPath = testInfo.outputPath("atlas-native.log")
-    const lines = existsSync(nativeLogPath)
-      ? readFileSync(nativeLogPath, "utf8").split("\n").filter((line) => line.startsWith(atlasR36ServerPrefix))
-      : []
-    // Keep valid and failed server samples even if a browser assertion prevented a verdict.
-    // Invalid lines are counted without exporting their contents.
-    const serverRows = lines.map((line) => {
-      try {
-        return parseAtlasR36ServerLine(line) ?? null
-      } catch {
-        return null
-      }
-    })
     const serverComplete = rows.length === measuredNavigations + 2
       && rows.every((row) => row.state === "observed")
       && serverRows.length === rows.length + 1
       && serverRows.every((sample, sequence) =>
         sample?.sequence === sequence && sample.outcome === "success" && sample.status === 200 && sample.droppedStages === 0
-        && (["response.read", "response.eligibility", "response.cache"] as const)
+        && (["response.read", "response.eligibility", "response.cache", "catalog.capture", "catalog.enumerate",
+          "catalog.key", "catalog.cache"] as const)
           .every((stage) => sample.stages.filter((event) => event.stage === stage).length === 1)
+        && (["artifact.stat", "artifact.capture", "artifact.readFile", "artifact.freshSha256",
+          "artifact.digestCache", "read.canonicalDigest"] as const)
+          .every((stage) => sample.stages.some((event) => event.stage === stage))
+        && (sample.stages.some((event) => event.stage === "catalog.cache" && event.result === "hit")
+          || (["catalog.deserialize", "catalog.build", "catalog.freeze"] as const)
+            .every((stage) => sample.stages.some((event) => event.stage === stage)))
       )
     if (serverComplete) {
       // The first GET is the native fixture's readiness check. Every browser context makes exactly one more.
@@ -175,27 +181,38 @@ benchmark("attributes Atlas first-map and selection costs @production-channel", 
       : null
     const bodySizes = rows.map((row) => row.browser?.resources.find((resource) => resource.endpoint === "snapshot")?.decodedBodySize)
     const sameBodySize = bodySizes[0] !== undefined && bodySizes.every((size) => size === bodySizes[0])
-    const wireSizesMatch = rows.every((row) =>
-      row.server?.wireBytes == null || row.server.wireBytes === bodySizes[row.index]
-    )
+    const wire = rows.flatMap((row) => {
+      if (row.server?.wireBytes == null) return []
+      return [{ index: row.index, serverBytes: row.server.wireBytes, browserDecodedBytes: bodySizes[row.index] ?? null }]
+    })
+    const comparedWireLengths = wire.length
+    const matchingWireLengths = wire.filter((item) => item.serverBytes === item.browserDecodedBytes).length
+    const wireMismatch = matchingWireLengths !== comparedWireLengths
+    const selectionState = selections.length === 2 && selections.every((row) => row.state === "EVENT_AND_SYNCHRONOUS_SEMANTICS_BOUND")
+      ? "observed"
+      : selections.length ? "partial" : "not-observed"
+    const state = failures.length || !serverComplete || !indexSha || !sameBodySize || wireMismatch ? "partial" : "collected"
     const receipt = {
       schemaVersion: 1,
       kind: "atlas-r36-diagnostic",
       qualification: "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
-      state: failure !== undefined || !serverComplete || !nativeReceipt || !sameBodySize || !wireSizesMatch ? "partial" : "collected",
+      state,
+      failures,
       revision,
       requestSha256: createHash("sha256").update(readFileSync(join(workspace, ".ci-run.json"))).digest("hex"),
       runnerSelectionSha256: createHash("sha256").update(selectionBytes).digest("hex"),
       profile: { platform: process.platform, chromium: browser.version(), cpu: cpus()[0]?.model, logicalCPUs: cpus().length,
-        memoryBytes: totalmem(), workers: testInfo.config.workers, viewport: [1440, 900], locale: "pt-BR" },
+        memoryBytes: totalmem(), workers: testInfo.config.workers, viewport: [1440, 900], applicationLocale: "pt-BR" },
       corpus: binding ? { manifestId: binding.manifestId, nodes: binding.catalogObjects, edges: binding.catalogEdges,
         documents: binding.indexedDocuments, indexSha256: indexSha } : null,
       nativeCleanupCompleted: nativeReceipt !== undefined,
       sameBrowserSnapshotBodySize: sameBodySize,
-      reportedWireSizesMatchBrowser: wireSizesMatch,
+      wireLengthCoverage: { expected: measuredNavigations + 2, compared: comparedWireLengths,
+        matched: matchingWireLengths, rows: wire },
       nativeRecordsMatched: serverComplete,
       expectedBrowserNavigations: measuredNavigations + 2,
       rows,
+      selectionState,
       selections,
       serverRows,
       clocks: {
@@ -204,7 +221,9 @@ benchmark("attributes Atlas first-map and selection costs @production-channel", 
         rendererMetrics: "CDP seconds or counts; cumulative during the renderer session",
       },
       interpretation: {
-        control: "Unmarked browser on the same instrumented server. Compare individual observations descriptively.",
+        control: "Unmarked browser after the measured rows on the same instrumented server. Comparison is descriptive and includes run order; server probe overhead remains.",
+        overlap: "Parallel HTTP endpoints and inclusive publication/model and native phase intervals overlap. Compare rows without summing these intervals.",
+        bytes: "Lengths are compared where the server exposes them. Equal lengths alone do not establish byte identity.",
         codec: "Response.text combines body buffering and UTF-8 decoding. Parse end to SDK settlement includes client work and scheduling.",
         dom: "Playwright-observed useful DOM and font readiness; includes automation, and is not a paint measurement.",
       },
@@ -220,14 +239,10 @@ benchmark("attributes Atlas first-map and selection costs @production-channel", 
       observedNavigations: rows.filter((row) => row.state === "observed").length,
       nativeRecordsMatched: serverComplete,
     })
-    if (failure === undefined) {
-      assert.ok(nativeReceipt)
-      assert.equal(serverComplete, true, "Expected one ordered diagnostic per successful snapshot GET, including native readiness")
-      assert.equal(sameBodySize, true, "Expected equal snapshot body sizes from the same prepared corpus")
-      assert.equal(wireSizesMatch, true, "Expected reported server wire bytes to match the correlated response")
-    }
+    assert.equal(state, "collected", `Incomplete R36 diagnostic: ${JSON.stringify({
+      failures, serverComplete, sameBodySize, wireMismatch, indexBound: indexSha !== null, nativeCleanup: nativeReceipt !== undefined,
+    })}`)
   }
-  if (failure !== undefined) throw failure
 })
 
 // Observe the two Response.text calls made by the generated client on this ephemeral page.
@@ -268,6 +283,7 @@ function observeBrowser(page: Page, origin: string) {
   return page.evaluate((origin) => ({
     observedAt: performance.now(),
     timeOrigin: performance.timeOrigin,
+    locale: { language: navigator.language, languages: [...navigator.languages], intl: Intl.DateTimeFormat().resolvedOptions().locale },
     marks: performance.getEntriesByType("mark")
       .filter((entry) => entry.name.startsWith("atlas-r36:"))
       .map((entry) => ({ phase: entry.name.slice("atlas-r36:".length), time: entry.startTime })),

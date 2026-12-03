@@ -5,18 +5,23 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import type { Page, TestInfo } from "@playwright/test"
+import { parseAtlasR36ServerLine, atlasR36ServerPrefix } from "./atlas-r36-server-diagnostics"
 import type { AtlasNativeReady } from "./atlas-native.runtime"
 
 /** Boots the real HttpApi in Bun; the browser does not intercept or fulfill any API request. */
 export async function startAtlasNative(testInfo: TestInfo, options: {
   diagnostics?: boolean
   ownProfile?: boolean
-  r36Diagnostics?: boolean
+  r36Diagnostics?: (sample: NonNullable<ReturnType<typeof parseAtlasR36ServerLine>> | null) => void
 } = {}) {
   assert.ok(process.env.CI === "true" && process.env.GITHUB_WORKSPACE, "Actions checkout required")
   const temporary = mkdtempSync(join(tmpdir(), "atlas-performance-"))
-  const receiptPath = testInfo.outputPath("atlas-native-receipt.json")
-  const logPath = testInfo.outputPath("atlas-native.log")
+  // Diagnostic raw logs and native receipts may contain checkout paths, URLs or error payloads.
+  // Keep them in the fixture's temporary directory and export only validated observations.
+  const receiptPath = options.r36Diagnostics
+    ? join(temporary, "atlas-native-receipt.json")
+    : testInfo.outputPath("atlas-native-receipt.json")
+  const logPath = options.r36Diagnostics ? join(temporary, "atlas-native.log") : testInfo.outputPath("atlas-native.log")
   const exitPath = testInfo.outputPath("atlas-native-process-exit.json")
   const deadlinePath = testInfo.outputPath("atlas-native-deadline.json")
   mkdirSync(join(temporary, "tmp"), { recursive: true })
@@ -165,23 +170,40 @@ export async function startAtlasNative(testInfo: TestInfo, options: {
     child.stdin.end()
     const result = await exited.promise
     try {
-      await testInfo.attach("atlas-native-log", { path: logPath, contentType: "text/plain" })
-      const ownProfilePath = join(testInfo.outputDir, "atlas-own-profile.json")
-      if (existsSync(ownProfilePath))
-        await testInfo.attach("atlas-own-profile", { path: ownProfilePath, contentType: "application/json" })
+      if (!options.r36Diagnostics) {
+        await testInfo.attach("atlas-native-log", { path: logPath, contentType: "text/plain" })
+        const ownProfilePath = join(testInfo.outputDir, "atlas-own-profile.json")
+        if (existsSync(ownProfilePath))
+          await testInfo.attach("atlas-own-profile", { path: ownProfilePath, contentType: "application/json" })
+      }
       if (existsSync(exitPath))
         await testInfo.attach("atlas-native-process-exit", { path: exitPath, contentType: "application/json" })
       if (existsSync(deadlinePath))
         await testInfo.attach("atlas-native-deadline", { path: deadlinePath, contentType: "application/json" })
       if (lifecycleFailure !== undefined) throw lifecycleFailure
       const native = JSON.parse(readFileSync(receiptPath, "utf8")) as Record<string, unknown>
-      await testInfo.attach("atlas-native-receipt", { path: receiptPath, contentType: "application/json" })
-      assert.equal(result.code, 0, JSON.stringify({ result, native }))
+      if (!options.r36Diagnostics)
+        await testInfo.attach("atlas-native-receipt", { path: receiptPath, contentType: "application/json" })
+      assert.equal(result.code, 0, options.r36Diagnostics ? "Native fixture failed" : JSON.stringify({ result, native }))
       assert.equal(deadlineExpired, false, "Native process or stdio closure exceeded the fixed lifetime")
       assert.equal(native.state, "completed")
       return native
     } finally {
-      rmSync(temporary, { recursive: true, force: true })
+      try {
+        const collect = options.r36Diagnostics
+        if (collect) {
+          for (const line of readFileSync(logPath, "utf8").split("\n")) {
+            if (!line.startsWith(atlasR36ServerPrefix)) continue
+            try {
+              collect(parseAtlasR36ServerLine(line) ?? null)
+            } catch {
+              collect(null)
+            }
+          }
+        }
+      } finally {
+        rmSync(temporary, { recursive: true, force: true })
+      }
     }
   }
   try {

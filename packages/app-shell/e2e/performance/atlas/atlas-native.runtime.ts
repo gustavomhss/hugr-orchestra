@@ -39,6 +39,7 @@ export interface AtlasNativeReady {
 // Only the previously absent index output belongs to this fixture; the existing native store is never installed.
 async function serveAtlas(directory: string, receiptPath: string, diagnostics = false, ownProfile = false) {
   const started = performance.now()
+  const shortDiagnostics = process.env.ORCHESTRA_ATLAS_R36_DIAGNOSTICS === "1"
   const progress = (phase: string, detail: Record<string, unknown> = {}) => {
     const memory = process.memoryUsage()
     process.stdout.write(
@@ -50,7 +51,7 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
         rssBytes: memory.rss,
         heapUsedBytes: memory.heapUsed,
         availableMemoryBytes: availableMemory(),
-        ...detail,
+        ...(!shortDiagnostics ? detail : {}),
       })}\n`,
     )
   }
@@ -249,7 +250,7 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
       ),
       { disableLogger: true },
     )
-    const snapshotDiagnostics = process.env.ORCHESTRA_ATLAS_R36_DIAGNOSTICS === "1"
+    const snapshotDiagnostics = shortDiagnostics
       ? (await import("./atlas-r36-server-diagnostics")).createAtlasR36ServerDiagnostics()
       : undefined
     const ownObserver = ownProfile ? await import("./atlas-own-profile") : undefined
