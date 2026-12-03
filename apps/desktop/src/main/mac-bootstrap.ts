@@ -12,15 +12,16 @@ import {
 } from "./desktop-bootstrap"
 import { hasActivityCustody, sidecarMode } from "./desktop-startup"
 import { applyDiskCacheCap } from "./disk-cache"
-import { initCrashReporter, initLogging, write as writeLog } from "./logging"
 import { startMacOwnedWorker } from "./mac-owned-worker"
 import { desktopEnv } from "./sidecar-env"
 
+type DesktopLogger = ReturnType<typeof import("./logging").initLogging>
+type StartupLog = { level: "log" | "warn"; args: [message: string, meta?: unknown] }
 type EarlyLink = { type: "open-url"; url: string } | { type: "second-instance"; argv: string[] }
 
 export type PreparedMacDesktop = {
   onboardingTestRoot: string | undefined
-  logger?: ReturnType<typeof initLogging>
+  logger?: DesktopLogger
   nativeReady?: Promise<void>
   worker?: Promise<ReturnType<typeof startMacOwnedWorker>>
   cancelWorker(reason: unknown): void
@@ -32,9 +33,24 @@ export type PreparedMacDesktop = {
 await startMacDesktop()
 
 async function startMacDesktop() {
+  const bootstrapStartedAt = Date.now()
   const cancellation = new AbortController()
   const queued: EarlyLink[] = []
-  const state: { worker?: PreparedMacDesktop["worker"]; closing?: Promise<void> } = {}
+  const workerLogs: StartupLog[] = []
+  const state: {
+    worker?: PreparedMacDesktop["worker"]
+    closing?: Promise<void>
+    logging?: Promise<DesktopLogger>
+    logger?: DesktopLogger
+  } = {}
+  const recordWorkerLog = (level: StartupLog["level"], ...args: StartupLog["args"]) => {
+    if (state.logger) state.logger[level](...args)
+    else workerLogs.push({ level, args })
+  }
+  const workerLogger = {
+    log: (...args: StartupLog["args"]) => recordWorkerLog("log", ...args),
+    warn: (...args: StartupLog["args"]) => recordWorkerLog("warn", ...args),
+  }
   const openURL = (event: Event, url: string) => {
     event.preventDefault()
     queued.push({ type: "open-url", url })
@@ -48,10 +64,16 @@ async function startMacDesktop() {
     const worker = await state.worker?.catch(() => undefined)
     await worker?.close()
   }
-  const cleanupFailed = (error: unknown) => writeLog("main", "Mac startup cleanup failed", { error }, "error")
+  const reportStartupError = async (message: string, details: Record<string, unknown>) => {
+    await state.logging?.catch(() => undefined)
+    const logging = await import("./logging").catch(() => undefined)
+    logging?.write("main", message, details, "error")
+  }
+  const cleanupFailed = (error: unknown) => reportStartupError("Mac startup cleanup failed", { error })
   const beforeQuit = (event: Event) => {
     event.preventDefault()
-    state.closing ??= closeWorker().catch(cleanupFailed).then(() => {
+    state.closing ??= closeWorker().catch(cleanupFailed).then(async () => {
+      await state.logging?.catch(() => undefined)
       detach()
       app.quit()
     })
@@ -83,13 +105,10 @@ async function startMacDesktop() {
 
     const earlyOwned = app.isPackaged && process.platform === "darwin" &&
       sidecarMode(process.env.ORCHESTRA_SIDECAR) === "owned" && !hasActivityCustody(process.env)
-    const logger = earlyOwned ? initLogging(Boolean(onboardingTestRoot)) : undefined
-    const nativeReady = logger ? app.whenReady().then(() => { logger.log("native app ready") }) : undefined
+    const nativeReady = earlyOwned ? app.whenReady().then(() => workerLogger.log("native app ready")) : undefined
     const userDataPath = app.getPath("userData")
-    if (logger) {
-      initCrashReporter()
+    if (earlyOwned) {
       ensureLoopbackNoProxy()
-      useEnvProxy(logger)
       Object.assign(process.env, desktopEnv(userDataPath))
       // Construct synchronously before loading the runtime. The Worker starts verification
       // immediately and waits for the runtime to supply the authenticated Dock channel.
@@ -101,12 +120,21 @@ async function startMacDesktop() {
           userDataPath,
           version: app.getVersion(),
           cwd,
-        }, logger, cancellation.signal))
-        logger.log("owned sidecar launch worker started")
+        }, workerLogger, cancellation.signal))
+        workerLogger.log("owned sidecar launch worker started", { bootstrapStartedAt, workerStartedAt: Date.now() })
       })
       void state.worker.catch(() => undefined)
+      useEnvProxy(workerLogger)
+      // Only launch milestones can queue here; the runtime handles child output after the Dock handoff.
+      state.logging = import("./logging").then((logging) => {
+        const logger = logging.initLogging(Boolean(onboardingTestRoot))
+        state.logger = logger
+        for (const entry of workerLogs.splice(0)) logger[entry.level](...entry.args)
+        logging.initCrashReporter()
+        return logger
+      })
     }
-    const { startDesktop } = await import("./index")
+    const [{ startDesktop }, logger] = await Promise.all([import("./index"), state.logging])
     if (state.closing) return
     startDesktop({
       onboardingTestRoot,
@@ -127,7 +155,7 @@ async function startMacDesktop() {
     if (state.closing) return
     detach()
     const reason = error instanceof Error ? error.message : String(error)
-    writeLog("main", "desktop startup failed", { reason }, "error")
+    await reportStartupError("desktop startup failed", { reason })
     await showDesktopStartupFailure(reason)
   }
 }
