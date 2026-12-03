@@ -966,8 +966,9 @@ export function probeOwnedServeHealth(port: number, password: string, signal: Ab
   let headersMs: number | undefined
   let status: number | undefined
   const elapsed = () => Math.round(performance.now() - started)
-  const closed = Promise.withResolvers<void>()
+  const attempt = AbortSignal.any([signal, AbortSignal.timeout(3000)])
   return new Promise<string | undefined>((resolve) => {
+    const failed = () => { if (!attempt.aborted) resolve(undefined) }
     const req = request({
       hostname: HOSTNAME,
       port,
@@ -975,15 +976,15 @@ export function probeOwnedServeHealth(port: number, password: string, signal: Ab
       method: "GET",
       agent: false,
       auth: `orchestra:${password}`,
-      signal: AbortSignal.any([signal, AbortSignal.timeout(3000)]),
+      signal: attempt,
     }, (response) => {
       status = response.statusCode
       if (trace) headersMs = elapsed()
-      response.once("error", () => resolve(undefined))
-      response.once("close", () => resolve(undefined))
+      response.once("error", failed)
+      response.once("close", failed)
       if (status === undefined || status < 200 || status >= 300) {
         response.destroy()
-        return resolve(undefined)
+        return failed()
       }
       const chunks: Buffer[] = []
       let bytes = 0
@@ -991,21 +992,21 @@ export function probeOwnedServeHealth(port: number, password: string, signal: Ab
         bytes += chunk.length
         if (bytes > 16_384) {
           response.destroy()
-          return resolve(undefined)
+          return failed()
         }
         chunks.push(chunk)
       })
-      response.once("end", () => resolve(response.complete ? Buffer.concat(chunks).toString("utf8") : undefined))
+      response.once("end", () => {
+        if (!response.complete) return failed()
+        resolve(Buffer.concat(chunks).toString("utf8"))
+      })
     })
     if (trace) req.once("socket", (socket) => socket.once("connect", () => { connectMs = elapsed() }))
-    req.once("error", () => resolve(undefined))
-    req.once("close", () => { closed.resolve(); resolve(undefined) })
+    req.once("error", failed)
+    req.once("close", () => resolve(undefined))
     req.end()
   })
-    .then(async (body): Promise<unknown> => {
-      if (signal.aborted) await closed.promise
-      return body === undefined ? undefined : JSON.parse(body)
-    })
+    .then((body): unknown => body === undefined ? undefined : JSON.parse(body))
     .catch(() => undefined)
     .then((body) => matchesHealthVersion(body, expectedVersion))
     .finally(() => trace?.log("owned serve health probe", { connectMs, headersMs, elapsedMs: elapsed(), status }))
