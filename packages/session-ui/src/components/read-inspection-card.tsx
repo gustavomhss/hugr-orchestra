@@ -118,11 +118,11 @@ export function ReadInspectionCard(props: { value: unknown; status?: string; err
               <Show when={read().extraction}>{(extraction) => <>
                 <dt>{i18n.t("ui.readInspection.extraction")}</dt><dd>{extraction()}</dd>
               </>}</Show>
-              <Show when={read().anchors.length}>
+              <Show when={read().anchors.length || read().omittedAnchors}>
                 <dt>{i18n.t("ui.readInspection.anchors")}</dt>
                 <dd><ul><For each={read().anchors}>{(anchor) =>
                   <li><code>{anchor.kind}</code> <bdi>{anchor.label}</bdi> <code dir="ltr">{ReadInspection.ranges([anchor])}</code></li>
-                }</For></ul></dd>
+                }</For></ul><Show when={read().omittedAnchors}><p>{i18n.t("ui.readInspection.anchorsOmitted", { count: read().omittedAnchors })}</p></Show></dd>
               </Show>
               <Show when={read().git}>{(git) => <>
                 <dt>{i18n.t("ui.readInspection.git")}</dt>

@@ -38,6 +38,7 @@ export const READ_INSPECTION_COPY = {
   "ui.readInspection.missing": "The selected scope no longer exists.",
   "ui.readInspection.lengths": "{{before}} → {{after}} UTF-16 units",
   "ui.readInspection.anchors": "Acquired rendering anchors (UTF-16)",
+  "ui.readInspection.anchorsOmitted": "Acquired anchors omitted from this card: {{count}}",
   "ui.readInspection.extraction": "Extraction",
   "ui.readInspection.git": "Immutable Git object",
   "ui.readInspection.output": "Emitted text",
