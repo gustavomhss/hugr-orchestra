@@ -4,7 +4,9 @@ This campaign incorporates the useful code-navigation and symbol-editing behavio
 
 The implementation is native TypeScript/Effect. It does not add either Python application, a parallel agent runtime, a second code index, or package dependencies. No GPL application source is copied. The [source inventory](upstream-inventory.md) pins licenses and records capability gaps rather than treating every upstream tool as already implemented.
 
-## Delivered surface in this branch
+The native Core surface is implemented and has passed directed Linux qualification. The broad Linux epic gate remains failed, with unresolved UI/workflow-authoring and module-boundary R5 failures. The directed checks do not establish full-repository qualification, complete upstream parity or a collapsible UI.
+
+## Implemented Core surface in this branch
 
 | Surface | Behavior | Ownership |
 |---|---|---|
@@ -27,10 +29,13 @@ Existing persistent code-index queries remain in the research/review seats. This
 
 Verification is performed in GitHub Actions on Linux, with the repository's Omni positive control, focused regressions, Core typecheck and repository guardrails. No product tests, build or typecheck are run on the local workstation. Evidence is recorded after the actual run; no performance or token-savings claim is inferred from code review alone.
 
+The [focused correction run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47148727305) and [canonical Atlas generation run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47148737469) both completed successfully for source `3cef9ab730fc293bb30494cc31c010a581c2b05d`. They do not turn the failed [broad Linux epic run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47141707334) into a pass. The [verification record](verification.md) separates the directed evidence, generated-artifact validation and remaining broad-gate failures.
+
 ## Guides
 
 - [Symbol editing](../../guides/symbol-editing.md)
 - [Live code navigation](../../guides/code-navigation.md)
 - [Upstream inventory and licensing](upstream-inventory.md)
+- [Verification evidence](verification.md)
 
 The concurrent structural-read campaign owns deltas, adapters and shared presentation work. This branch intentionally does not rewrite those work packages.
