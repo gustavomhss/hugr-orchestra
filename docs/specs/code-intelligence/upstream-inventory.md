@@ -2,7 +2,7 @@
 
 ## Status and purpose
 
-Research baseline: 2026-12-03. The native Core integration on `code-symbols` is implemented and has passed directed Linux qualification. The latest focused correction run and canonical Atlas generation run succeeded for source `3cef9ab730fc293bb30494cc31c010a581c2b05d`; the broad Linux epic gate remains failed. See the [verification record](verification.md) for the separate evidence and unresolved UI/workflow-authoring and module-boundary R5 failures. A collapsible UI is not implemented.
+Research baseline: 2026-12-03. The native Core integration on `code-symbols` is implemented and has passed directed Linux qualification. The latest focused correction run and canonical Atlas generation run succeeded for source `3cef9ab730fc293bb30494cc31c010a581c2b05d`; the broad Linux epic gate remains failed. See the [verification record](verification.md) for the separate evidence, unresolved UI/workflow-authoring and module-boundary R5 failures, and the subsequent Atlas reference-model guard failure. A collapsible UI is not implemented.
 
 This inventory records source capabilities, immutable references, licensing boundaries, reuse routes and implementation status. It does not establish complete parity or production qualification. No row claims runtime equivalence or an implemented feature solely because upstream supplies it. Unimplemented capability rows remain pending until a native patch and its validation evidence exist. This inventory does not authorize installing providers, purchasing IDE plugins, or changing runtime permissions.
 

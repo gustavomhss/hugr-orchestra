@@ -4,7 +4,7 @@ This campaign incorporates the useful code-navigation and symbol-editing behavio
 
 The implementation is native TypeScript/Effect. It does not add either Python application, a parallel agent runtime, a second code index, or package dependencies. No GPL application source is copied. The [source inventory](upstream-inventory.md) pins licenses and records capability gaps rather than treating every upstream tool as already implemented.
 
-The native Core surface is implemented and has passed directed Linux qualification. The broad Linux epic gate remains failed, with unresolved UI/workflow-authoring and module-boundary R5 failures. The directed checks do not establish full-repository qualification, complete upstream parity or a collapsible UI.
+The native Core surface is implemented and has passed directed Linux qualification. The broad Linux epic gate remains failed, with unresolved UI/workflow-authoring and module-boundary R5 failures. The subsequent Atlas quality run also reports a reference-model guard failure despite passing typecheck and Vitest. The directed checks do not establish full-repository qualification, complete upstream parity or a collapsible UI.
 
 ## Implemented Core surface in this branch
 
