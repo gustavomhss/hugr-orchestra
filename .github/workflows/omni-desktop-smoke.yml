@@ -290,6 +290,7 @@ jobs:
           test -n "$WINDOWS_MONITOR_BASE"
           git merge-base --is-ancestor "$WINDOWS_MONITOR_BASE" HEAD
           git diff --exit-code "$WINDOWS_MONITOR_BASE" HEAD -- apps/desktop/src apps/cli packages modules native tooling
+          test "$(jq -er '.base' apps/desktop/.omni-desktop-evidence/build.json)" = "$WINDOWS_MONITOR_BASE"
           test "$(jq -er '.sourceSHA' apps/desktop/.omni-desktop-evidence/build.json)" = "$DESKTOP_PR_HEAD"
           echo "WINDOWS_MONITOR_BASE=$WINDOWS_MONITOR_BASE" >> "$GITHUB_ENV"
 
