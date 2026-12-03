@@ -77,7 +77,14 @@ def _filter(tab, query, name):
         area = (max(680, anchor[0] + 335), anchor[1] - 20, 1595, anchor[1] + 20)
         # Restrict OCR to the visible search-field row with either Wayland window placement.
         candidates = g.crop_words(png, area, scale=2, psm=7)
-        pos = g.locate(candidates, f"Filter {tab}", area) or g.locate(words, f"Filter {tab}", area)
+        pos = (g.locate(candidates, f"Filter {tab}", area) or g.locate(words, f"Filter {tab}", area)
+               or g.locate(candidates, "Filter", area) or g.locate(words, "Filter", area))
+        if not pos:
+            # The screenshot shows the filter directly above the right-aligned action.
+            action = "Verify objects" if tab == PLAN else "Empty quarantine"
+            right = g.locate(words, action, (1020, anchor[1]+20, 1595, 1010))
+            if right and right[0] >= 1200:
+                pos = (right[0] - 150, anchor[1])
         if pos:
             FILTER_FIELDS[tab] = anchor, pos
             return pos, False
@@ -97,6 +104,11 @@ def _filter(tab, query, name):
     else:
         g.key("BackSpace")
     g.key("Tab")
+    if query:
+        _, point_words, _ = g.capture(name + "-typed")
+        if not g.locate(point_words, query, (850, 130, 1595, 460)):
+            # The later table row and native dialog still require the fixture identity.
+            print(f"Filter text {query!r} was not recognized by full-window OCR", flush=True)
 
 
 def _short(path):
@@ -133,8 +145,13 @@ def _row(path, state, name, action=None, timeout=17):
 
 
 def _read_plan(path, name):
-    _filter(PLAN, _short(path), name + "-filter")
     g.visible("Verify objects", name + "-verify", area=PANEL, click=True, timeout=14)
+    time.sleep(1)
+    png, _, screen = g.capture(name + "-verify-before-filter")
+    if "liveobjectverificationfailed" in g.normalize(screen):
+        g.record("MONITOR-05", "Verify ignored directories on protected storage", "fail", screen[-2000:], png)
+        raise g.Blocked(f"Verify objects returned a read failure ({png})")
+    _filter(PLAN, _short(path), name + "-filter")
 
     def state(words, screen):
         if "liveobjectverificationfailed" in g.normalize(screen):
