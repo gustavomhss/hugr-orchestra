@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { adopt, authoringSettlement, setupRelay } from "./relay.fixture"
+import { adopt, authoringSettlement, fitRelayCanvas, setupRelay } from "./relay.fixture"
 import { expandAdvanced } from "./compact-navigation.fixture"
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block", locale: "en-US" })
@@ -43,6 +43,7 @@ function version(document: Record<string, unknown>, counter: number, instruction
 async function openNode(page: Page, kind = "workflows", id = workflow, node = "green.implement") {
   await page.goto(`/orchestra/${kind}/${id}`, { waitUntil: "domcontentloaded" })
   await expect(canvas(page)).toBeVisible({ timeout: 60_000 })
+  if (kind === "workflows") await fitRelayCanvas(page)
   await canvas(page).locator(`.wf-node[data-id="${node}"] .wf-tile`).dblclick()
   await expect(details(page)).toBeVisible()
 }
@@ -289,6 +290,8 @@ test("lifetime: node Test dialog supports pointer, typing, submit and Escape res
   await trigger.click()
   await child.getByRole("textbox", { name: "File path" }).fill("src/generated/second.ts")
   await child.getByRole("button", { name: "Run test", exact: true }).click({ timeout: 5_000 })
+  await expect(child.getByRole("status")).toContainText("Block change")
+  await child.getByRole("button", { name: "Done", exact: true }).click()
   await expect(child).toHaveCount(0)
   await expect(details(page)).toBeVisible()
   await expect(details(page).getByRole("status").filter({ hasText: "src/generated/second.ts" })).toContainText("Block change")
@@ -330,6 +333,7 @@ for (const queued of [false, true]) {
     await expect(editor(page).locator('[data-save="saving"]')).toBeVisible()
     pending.resolve()
     await expect(editor(page).locator(`[data-save="${queued ? "conflict" : "saved"}"]`)).toBeVisible()
+    await fitRelayCanvas(page)
     await canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile').dblclick()
     await expect(details(page).getByRole("textbox", { name: "Instructions", exact: true })).toHaveValue(queued ? "Queued local instructions" : "Remote v3 instructions")
     if (!queued) await expect(editor(page).locator(".wf-name")).toHaveValue("Known v3 workflow")
@@ -364,6 +368,7 @@ test("lifetime: conflict reload updates shared cache before clean editor is rele
   const row = page.locator(`[data-document="${workflow}"]`)
   await expect(row).toContainText("Reloaded v2 workflow")
   await row.click()
+  await fitRelayCanvas(page)
   await canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile').dblclick()
   await expect(details(page).getByRole("textbox", { name: "Instructions", exact: true })).toHaveValue("Reloaded v2 instructions")
 })
@@ -389,16 +394,14 @@ test("lifetime: hook node observations distinguish pending, failure and successf
     return route.fulfill(refused(503))
   })
   await openNode(page, "hooks", "protect-generated", "b")
-  const input = details(page).getByRole("region", { name: "Input", exact: true })
-  const output = details(page).getByRole("region", { name: "Output", exact: true })
-  await expect(input).toContainText("Loading hook activity…")
-  await expect(output).toContainText("Loading hook activity…")
+  const activity = details(page).getByRole("region", { name: "Parameters", exact: true }).locator(".wf-ndv-summary")
+  await expect(activity.getByRole("heading", { name: "Activity", exact: true })).toBeVisible()
+  await expect(activity.getByRole("status")).toContainText("Loading hook activity…")
   pending.resolve()
-  await expect(input.getByRole("alert")).toContainText("Activity offline")
-  await expect(output.getByRole("alert")).toContainText("Activity offline")
+  await expect(activity.getByRole("alert")).toContainText("Activity offline")
   await expect(details(page).getByText("This hook has not fired yet.", { exact: false })).toHaveCount(0)
-  await input.getByRole("button", { name: "Try again" }).click()
-  await expect(input).toContainText("This hook has not fired yet.")
-  await expect(input.getByRole("alert")).toHaveCount(0)
+  await activity.getByRole("button", { name: "Try again", exact: true }).click()
+  await expect(activity).toContainText("This hook has not fired yet.")
+  await expect(activity.getByRole("alert")).toHaveCount(0)
   expect(attempts).toHaveLength(2)
 })
