@@ -1,6 +1,6 @@
 # Read evaluation credential resumption plan
 
-Status: **IMPLEMENTED; scoped deterministic qualification pending; no resumed calls launched**.
+Status: **QUALIFIED FOR RESUMPTION; awaiting credential replacement; no resumed calls launched**.
 
 The first campaign, [47159375070](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47159375070), has an immutable [evidence record](evidence.md). Both common probes received HTTP 401 “API key expired.” No task episode was attempted. Its two raw attempts and **$0.088575** of conservative reservations remain part of the evaluation history.
 
@@ -28,10 +28,14 @@ This quantity mixes metered charges and conservative reservations and must not b
 
 ## Qualification and launch
 
-Run the focused harness tests, whole-core typecheck and a dry freeze verifying the explicit reduced allocation. No new broad product suite is required solely for this bookkeeping change. Review the generated allocation and definition hashes before any live request.
+The scoped [qualification run 47165363976](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47165363976) passed on snapshot `f8877065c9dbb8e8af870517d71881806fb45e21` of implementation `c8182c5f76b330b02d08d72bebbda6c90736622c`. It ran 13 focused evaluator tests with 102 assertions and no failures, the whole-core typecheck, a dry freeze, all five canonical adapter replays (including both log-rotation phases), and no-call report assertions. Independent source review also passed. The temporary CI workflow and snapshot request are not product changes.
+
+The dry manifest kept qualified runtime `5c5de69ba3f5950690afb4e805fc6dfae99b6d54`, 180 core episodes, 10 adapter episodes, eight probes, and normalized read-definition sizes of C0 1201 / C1 1343 / C2 4395 bytes for both providers. It derived the six-way allocation from the remaining amount: `19.911425 / 6 = 3.3185708333333337` USD per ledger. The generated report retained historical liability of $0.088575, current campaign charges of $0, and aggregate budget use of $0.088575. Its incomplete-experiment exit was expected and explicitly asserted; it is not a model evaluation result. The run uploaded `read-resumption-dry` for review.
+
+No live credential or `RECORD=true` was supplied to this gate. The qualified runtime, schemas, scenarios, provider profiles, prices and paid workflow remain unchanged. No further broad product suite is required solely for this bookkeeping change.
 
 Once the owner has replaced the expired GitHub Actions secret, root can create a new reviewed source commit and trigger a new first-attempt workflow. The previous failed run must remain intact; its report must not be overwritten or described as a completed benchmark.
 
 The continuation still contains **180 pending core episodes, 10 pending adapter episodes and 8 planned accounting probes**. The two earlier failed authentication attempts are additional preserved preflight attempts, not completed definition probes or model task failures. Both new prerequisite probe jobs must pass before task admission. Any further authentication failure again persists evidence and stops admission within the reduced allocation.
 
-The bookkeeping changes are implemented. The recorded campaign remains stopped; no resumed provider call has been made. Scoped deterministic qualification and credential replacement remain the next steps.
+The bookkeeping changes are implemented and qualified. The recorded campaign remains stopped; no resumed provider call has been made. Credential replacement is the remaining external prerequisite before root reviews the final source and launches the bounded continuation.

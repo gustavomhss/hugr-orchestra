@@ -29,6 +29,8 @@ An independent fixture oracle records every detected source, revision or coverag
 
 ## Running and evidence
 
+The credential-resumption bookkeeping passed its [scoped deterministic gate](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47165363976): 13 tests, 102 assertions, whole-core typecheck, dry freeze, all five adapter replays and preserved-budget report assertions. See the [qualified resumption plan](resumption-plan.md) for source pins and launch prerequisites. No resumed provider call was made by that gate.
+
 The workflow is manual or triggered only by `read-evaluation-run`. The lead first fills `run.json` with the qualified product SHA and Actions gate URL. The workflow requires that product source to be unchanged in the evaluated checkout. Live calls require both `RECORD=true` and the configured provider key; keys and authorization headers are never serialized.
 
 The eight existing accounting probes run first as two prerequisite jobs. A failed provider or schema probe records its sanitized response, error, usage and charge, then fails task admission. No task shard starts unless both models pass. Each model's repetition-zero shard restores its original probe ledger and continues charging that same allocation; the workflow does not reset or duplicate the budget. The report collects probe evidence even if all task shards were blocked, and prefers each completed shard's later ledger over the probe checkpoint.
