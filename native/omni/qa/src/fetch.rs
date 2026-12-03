@@ -26,6 +26,11 @@ const COMMANDER: Pin = Pin {
     commit: "bd4ae263f6966183f3c9e8b105fb5ae3c568c047",
 };
 
+#[cfg(all(test, windows))]
+pub fn checkout_semver_for_startup_control(cache: &Path) -> Result<(), String> {
+    checkout(cache, &SEMVER)
+}
+
 /// The cache: `HUGR_QA_CACHE`, else `qa/.cache/<os>-<arch>` (per OS: the npm packages hold native binaries).
 pub fn cache_dir(root: &Path) -> PathBuf {
     match std::env::var_os("HUGR_QA_CACHE") {

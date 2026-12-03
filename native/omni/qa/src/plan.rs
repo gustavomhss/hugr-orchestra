@@ -10,6 +10,9 @@ use crate::report::{Invocation, Run};
 use crate::setup::{Mode, Setup};
 use crate::{control, fetch, oracle, report};
 
+#[cfg(all(test, windows))]
+mod windows_node_startup;
+
 /// The languages of v0.1. Python joins in v0.2 as one more runner speaking the same protocol (`qa/README.md`).
 const LANGS: [&str; 2] = ["rust", "ts"];
 
