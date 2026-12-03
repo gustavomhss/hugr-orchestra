@@ -78,8 +78,10 @@ jobs:
             request.args.includes(`./test/review-toolkit/lucy-c03-${name}.test.ts`)
           const publicCompliance = request.directory === 'modules/maestro/coordination' && request.runner === 'bun' &&
             request.args.includes('./test/lucy-c03-public.test.ts')
+          const leanNative = request.directory === 'packages/app-shell' && request.runner === 'bun' &&
+            request.args.includes('./test-browser/lean-native-product.test.ts')
           appendFileSync(process.env.GITHUB_OUTPUT,
-            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nc03_native=${publicCompliance || coreFixture('native') || coreFixture('kyverno') || coreFixture('axe-runtime')}\nc03_ort=${coreFixture('ort')}\nc03_ort_runtime=${coreFixture('ort-runtime')}\n`)
+            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nc03_native=${publicCompliance || coreFixture('native') || coreFixture('kyverno') || coreFixture('axe-runtime')}\nc03_ort=${coreFixture('ort')}\nc03_ort_runtime=${coreFixture('ort-runtime')}\nlean_native=${leanNative}\n`)
           NODE
 
       - name: Setup Java for the ORT evaluator fixture
@@ -99,6 +101,13 @@ jobs:
       - name: Setup Bun
         if: steps.request.outputs.runner != 'pytest'
         uses: ./.github/actions/setup-bun
+
+      - name: Setup Go for the Lean native CLI proof
+        if: runner.os == 'macOS' && steps.request.outputs.lean_native == 'true'
+        uses: actions/setup-go@7a3fe6cf4cb3a834922a1244abfce67bcef6a0c5 # v6.2.0
+        with:
+          go-version: '1.26.x'
+          cache: false
 
       # Tests find rg on PATH and must never download it (packages/core/src/ripgrep/binary.ts).
       - name: ripgrep

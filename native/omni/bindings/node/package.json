@@ -14,7 +14,12 @@
   "type": "commonjs",
   "main": "index.js",
   "types": "index.d.ts",
-  "files": ["index.js", "index.d.ts"],
+  "bin": { "omni": "cli/main.cjs" },
+  "files": [
+    "index.js", "index.d.ts",
+    "cli/main.cjs", "cli/paths.cjs", "cli/client.cjs",
+    "cli/resolve.cjs", "cli/install.cjs", "cli/units.cjs"
+  ],
   "engines": {
     "node": ">=22"
   },

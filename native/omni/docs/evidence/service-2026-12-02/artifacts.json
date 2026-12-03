@@ -1,0 +1,120 @@
+{
+  "sourceHead": "654b7da4206fd9fbb5e1ef6bd11defec353ec0f3",
+  "runId": 47012298954,
+  "artifactId": 15675168672,
+  "artifactName": "omni-service-linux-7076c622622a77c5118d593228ec454294f88d32",
+  "archiveSha256": "78c1d97aa44944d4914e349f9002ebb2999dd26794ca6471818c06ade40d944e",
+  "artifactExpiresAt": "2026-12-10T01:33:06Z",
+  "files": [
+    "omni/linux-x64-gnu/hugr-omni-service",
+    "omni/linux-x64-gnu/hugr-omni-supervisor",
+    "omni/linux-x64-gnu/hugr_omni.node",
+    "omni/linux-x64-gnu/proof.json",
+    "npm/tarballs/hugr-omni-0.1.0.tgz",
+    "npm/tarballs/hugr-omni-linux-x64-gnu-0.1.0.tgz",
+    "npm/proofs/linux-x64-gnu-node.json",
+    "npm/proofs/linux-x64-gnu-service.json"
+  ],
+  "tarballs": {
+    "npm/tarballs/hugr-omni-0.1.0.tgz": {
+      "sha256": "5cc9f516f2c675d7030a8a366d13b4cca7906bb7f05a8d1c6e8d6c18b1f0be60",
+      "members": [
+        {
+          "path": "package/LICENSE-APACHE",
+          "mode": "0o644",
+          "size": 11358
+        },
+        {
+          "path": "package/LICENSE-MIT",
+          "mode": "0o644",
+          "size": 1080
+        },
+        {
+          "path": "package/cli/client.cjs",
+          "mode": "0o644",
+          "size": 3659
+        },
+        {
+          "path": "package/cli/install.cjs",
+          "mode": "0o644",
+          "size": 14474
+        },
+        {
+          "path": "package/cli/main.cjs",
+          "mode": "0o755",
+          "size": 10710
+        },
+        {
+          "path": "package/cli/paths.cjs",
+          "mode": "0o644",
+          "size": 1405
+        },
+        {
+          "path": "package/cli/resolve.cjs",
+          "mode": "0o644",
+          "size": 2091
+        },
+        {
+          "path": "package/cli/units.cjs",
+          "mode": "0o644",
+          "size": 2246
+        },
+        {
+          "path": "package/index.js",
+          "mode": "0o644",
+          "size": 19861
+        },
+        {
+          "path": "package/package.json",
+          "mode": "0o644",
+          "size": 1338
+        },
+        {
+          "path": "package/README.md",
+          "mode": "0o644",
+          "size": 3666
+        },
+        {
+          "path": "package/index.d.ts",
+          "mode": "0o644",
+          "size": 10695
+        }
+      ]
+    },
+    "npm/tarballs/hugr-omni-linux-x64-gnu-0.1.0.tgz": {
+      "sha256": "77dbaea20b0790f95fcbeba5b699bbb21c9468446170d8737e302efc4e255963",
+      "members": [
+        {
+          "path": "package/hugr-omni-service",
+          "mode": "0o755",
+          "size": 1060728
+        },
+        {
+          "path": "package/hugr-omni-supervisor",
+          "mode": "0o755",
+          "size": 1062048
+        },
+        {
+          "path": "package/LICENSE-APACHE",
+          "mode": "0o644",
+          "size": 11358
+        },
+        {
+          "path": "package/LICENSE-MIT",
+          "mode": "0o644",
+          "size": 1080
+        },
+        {
+          "path": "package/package.json",
+          "mode": "0o644",
+          "size": 772
+        },
+        {
+          "path": "package/hugr-omni.node",
+          "mode": "0o755",
+          "size": 2283312
+        }
+      ]
+    }
+  }
+}

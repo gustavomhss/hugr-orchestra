@@ -48,6 +48,7 @@ const steps = [
   { name: "skill blocks (static)", on: lint, cmd: () => ["node", "scripts/readme-check/check.mjs", "--static", ...skillDocs()] },
   { name: "tsc", on: lint, cmd: tsc("bindings/node/tsconfig.json") },
   { name: "tsc (tests)", on: lint, cmd: tsc("bindings/node/test/tsconfig.json") },
+  { name: "service CLI", on: lint, cmd: ["node", "--test", "bindings/node/cli/test/args.test.cjs", "bindings/node/cli/test/client.test.cjs", "bindings/node/cli/test/install.test.cjs"] },
   { name: "clippy", cmd: ["cargo", "clippy", "--workspace", "--all-targets", "--", "-D", "warnings"] },
 
   // The suite on this OS.
@@ -70,7 +71,7 @@ const steps = [
   { name: "selective stop (bun Windows)", on: ["windows"], cmd: npx("bun@1", "test", "bindings/node/test/selective-stop-windows.test.ts") },
 
   // Release only.
-  { name: "musl supervisor", on: ["linux"], release: true, cmd: ["cargo", "build", "--release", "-p", "omni-supervisor", "--target", "x86_64-unknown-linux-musl"] },
+  { name: "musl executables", on: ["linux"], release: true, cmd: ["cargo", "build", "--release", "-p", "omni-supervisor", "-p", "omni-service", "--target", "x86_64-unknown-linux-musl"] },
   { name: "musl supervisor is static", on: ["linux"], release: true, run: () => {
     const elf = spawnSync("readelf", ["-l", join(target, "x86_64-unknown-linux-musl/release/hugr-omni-supervisor")], { encoding: "utf8" });
     return elf.status === 0 && !elf.stdout.includes("INTERP") ? null : "the supervisor is dynamically linked (or readelf failed)";
@@ -110,7 +111,7 @@ function packageSteps() {
     } },
     { name: "K9 pack", on: ["linux"], release: true, cmd: ["node", "bindings/node/npm/pack.mjs", "dist", "linux-x64-gnu"] },
     // macOS and Windows: this machine's triple.
-    { name: "K9 build", on: ["darwin", "windows"], release: true, cmd: () => ["cargo", "build", "--release", "-p", "hugr-omni-node", "-p", "omni-supervisor", "--target", host()] },
+    { name: "K9 build", on: ["darwin", "windows"], release: true, cmd: () => ["cargo", "build", "--release", "-p", "hugr-omni-node", "-p", "omni-supervisor", "-p", "omni-service", "--target", host()] },
     { name: "K9 pack", on: ["darwin", "windows"], release: true,
       cmd: () => ["node", "bindings/node/npm/pack.mjs", "dist", { darwin: host().startsWith("aarch64") ? "darwin-arm64" : "darwin-x64", windows: "win32-x64-msvc" }[os]] },
     ...["node", "bun", "deno"].map(verify),

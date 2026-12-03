@@ -4,6 +4,20 @@ Run processes and terminals from TypeScript (Node, Bun, Deno) with the same, tes
 Linux. No shell, ever; `npm` resolves the same way everywhere; and the **whole process tree** is stopped on stop,
 timeout, cancel or scope exit. Built for AI agents and developer tools.
 
+## Standalone service preview
+
+`omni install` activates a background service for the current user. `omni status`, `omni ps` and `omni doctor`
+show automatically discovered processes and actual coverage; no agent adapter or command prefix is required.
+`omni uninstall` removes the observer and leaves discovered processes running. Installing the npm package itself
+does not activate the service.
+
+External processes are **observed**, with no tree containment or stdio capture. Linux supports explicit
+identity-checked pidfd signalling and systemd user installation. macOS discovery/LaunchAgent support is
+experimental; Windows service activation is unavailable. The SDK below remains independent of this service.
+The service is pre-release; use the qualified candidate rather than assuming registry availability.
+
+Guide: https://github.com/gustavomhss/hugr-omni/blob/main/docs/guide/service.md
+
 ## Install
 
 ```sh

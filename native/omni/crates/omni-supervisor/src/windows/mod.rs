@@ -43,6 +43,7 @@ use boot::{start, watch};
 use diag::Diag;
 use members::Members;
 use queues::{Event, Inbox, Item, MAX_REPLIES, MAX_TREES, Outbox, Refused};
+use selective_stop::PendingReceipt;
 use tree::Tree;
 
 /// How long to wait, after the host died, beyond the longest tree deadline, before exiting 1 with trees not proven
@@ -93,6 +94,8 @@ struct Supervisor {
     stop_waiters: usize,
     /// The `Observe` reply owed (request id, tree id), reserved until its worker's event is consumed.
     observation: Option<(u64, u64)>,
+    /// Selective Stop replies owed while their pinned Windows handles are sampled by this owner loop.
+    control_stops: Vec<PendingReceipt>,
     /// After host death: when to exit even if trees remain (exiting closes their Jobs).
     host_gone: Option<Instant>,
     next_poll: Instant,
@@ -111,6 +114,7 @@ impl Supervisor {
             next_id: 1,
             stop_waiters: 0,
             observation: None,
+            control_stops: Vec::new(),
             host_gone: None,
             next_poll: Instant::now(),
         }
@@ -132,7 +136,8 @@ impl Supervisor {
                 return Some(ExitCode::FAILURE);
             }
         }
-        let owed = self.out.len() + self.stop_waiters + usize::from(self.observation.is_some());
+        let owed =
+            self.out.len() + self.stop_waiters + usize::from(self.observation.is_some()) + self.control_stops.len();
         let admit = self.host_gone.is_none() && owed < MAX_REPLIES;
         let wake = self.wake(now, admit).into_iter().chain(wait_until).min();
         let item = self.inbox.next(admit, wake);
@@ -172,6 +177,7 @@ impl Supervisor {
 
     /// Deadlines first, then (when due) membership: trees that became gone answer their `Stop`s.
     fn enforce(&mut self, now: Instant) {
+        self.enforce_control_stops(now);
         let poll = now >= self.next_poll;
         let mut stopped = Vec::new();
         for t in self.trees.values_mut() {
@@ -224,7 +230,12 @@ impl Supervisor {
         let poll = self.trees.values().any(Tree::polled).then_some(self.next_poll);
         // Requests held back by the reply limit: look again soon, even if no writer progress arrives.
         let held = (!admit && self.host_gone.is_none() && self.inbox.has_requests()).then_some(now + POLL_STOPPING);
-        deadlines.chain(poll).chain(held).chain(self.host_gone).min()
+        deadlines
+            .chain(poll)
+            .chain(self.next_control_stop_wake())
+            .chain(held)
+            .chain(self.host_gone)
+            .min()
     }
 
     fn request(&mut self, m: Msg, now: Instant) {
@@ -259,7 +270,7 @@ impl Supervisor {
                 result: Ack::Error,
             },
             Msg::ControlList { req, id } => self.control_list(req, id),
-            Msg::ControlStop { req, id, members } => self.control_stop(req, id, members),
+            Msg::ControlStop { req, id, members } => return self.control_stop(req, id, members),
             Msg::ControlStopBatch { req, .. } => Msg::ControlStopBatchResults {
                 req,
                 outcomes: Vec::new(),
@@ -366,6 +377,7 @@ impl Supervisor {
         }
         self.inbox.close();
         self.out.close();
+        self.abandon_control_stops();
         let mut last = now;
         for t in self.trees.values_mut().filter(|t| !t.gone) {
             t.stop(None, t.grace_ms, now);
