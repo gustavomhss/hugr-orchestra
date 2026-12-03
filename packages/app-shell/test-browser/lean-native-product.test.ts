@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import path from "node:path"
 import os from "node:os"
 import http from "node:http"
-import { mkdtemp, mkdir, realpath, rm } from "node:fs/promises"
+import { mkdtemp, mkdir, readFile, realpath, rm } from "node:fs/promises"
 import { createHash } from "node:crypto"
 import { Effect, Fiber, Option, Stream } from "effect"
 import { ChildProcess } from "effect/unstable/process"
@@ -213,25 +213,26 @@ function proof() {
       // The project disables Orchestra's projection, so every reduction must come from the configured shell.
       expect((yield* Effect.promise(() => dashboard(collectorProject))).enabled).toBe(false)
       const success = yield* Effect.promise(() => go("call_collector_success", collectorProject))
-
-      yield* Effect.promise(() => Bun.write(path.join(collectorProject, "lean-outcome"), "failure"))
-      const failure = yield* Effect.promise(() => go("call_collector_failure", collectorProject))
-      yield* Effect.promise(() => Bun.write(path.join(collectorProject, "lean-outcome"), "kill"))
-      const group = yield* Effect.forkScoped(killCollectorGroup(collectorProject, shell, server.pid))
-      const interrupted = yield* Effect.promise(() => go("call_collector_killed", collectorProject))
-      yield* Fiber.join(group)
-      console.log(`Lean native collector model-visible bytes: ${JSON.stringify({
-        success: Buffer.byteLength(success), failure: Buffer.byteLength(failure), interrupted: Buffer.byteLength(interrupted),
-      })}`)
       expect(success).not.toContain("=== RUN")
       expect(success).toContain("PASS")
       expect(success).toContain("Command exited with code 0")
+
+      yield* Effect.promise(() => Bun.write(path.join(collectorProject, "lean-outcome"), "failure"))
+      const failure = yield* Effect.promise(() => go("call_collector_failure", collectorProject))
       expect(failure).toContain(failDiagnostic)
       expect(failure.match(/=== RUN   TestCase\d+/g)).toHaveLength(30)
       expect(failure).toContain("Command exited with code 1")
+
+      yield* Effect.promise(() => Bun.write(path.join(collectorProject, "lean-outcome"), "kill"))
+      const group = yield* Effect.forkScoped(killCollectorGroup(collectorProject, shell, server.pid))
+      const interrupted = yield* Effect.promise(() => go("call_collector_killed", collectorProject))
+      console.log(`Lean native collector model-visible bytes: ${JSON.stringify({
+        success: Buffer.byteLength(success), failure: Buffer.byteLength(failure), interrupted: Buffer.byteLength(interrupted),
+      })}`)
       expect(interrupted).toContain(killDiagnostic)
       expect(interrupted.match(/=== RUN   TestCase\d+/g)).toHaveLength(30)
       expect(interrupted).toContain("Command exited with code 137")
+      yield* Fiber.join(group)
     }
   })
 }
@@ -263,9 +264,17 @@ func TestOutcome(t *testing.T) {
 function killCollectorGroup(project: string, shell: string, serverPid: number) {
   return Effect.gen(function* () {
     const app = yield* AppProcess.Service
-    const marker = Bun.file(path.join(project, "lean-kill-ready"))
-    while (!(yield* Effect.promise(() => marker.exists()))) yield* Effect.sleep("50 millis")
-    const worker = Number(yield* Effect.promise(() => marker.text()))
+    const marker = path.join(project, "lean-kill-ready")
+    const readMarker = () => readFile(marker, "utf8").catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error
+      return undefined
+    })
+    let pid = yield* Effect.promise(readMarker)
+    while (pid === undefined) {
+      yield* Effect.sleep("50 millis")
+      pid = yield* Effect.promise(readMarker)
+    }
+    const worker = Number(pid)
     const result = yield* app.run(ChildProcess.make("ps", ["-e", "-o", "pid=,ppid=,pgid=,args="]))
     expect(result.exitCode).toBe(0)
     const rows = result.stdout.toString().split("\n").flatMap((line) => {
@@ -282,5 +291,5 @@ function killCollectorGroup(project: string, shell: string, serverPid: number) {
     }
     process.kill(-group, "SIGKILL")
     console.log(`Lean native collector sent SIGKILL to group ${group}, with relay ${relay.pid} in group ${relay.group}`)
-  }).pipe(Effect.timeout("90 seconds"))
+  }).pipe(Effect.timeoutOrElse({ duration: "30 seconds", orElse: () => Effect.die(new Error("The Go fixture did not publish its PID")) }))
 }
