@@ -209,10 +209,16 @@ export default function FileTreeV2(props: {
   }
 
   const rowByKey = createMemo(() => new Map(rows().map((row) => [row.node.path, row] as const)))
-  const virtualItemByKey = createMemo(
-    () => new Map(virtualizer.getVirtualItems().map((item) => [item.key, item] as const)),
-  )
-  const virtualRowKeys = createMemo(() => virtualizer.getVirtualItems().map((item) => item.key))
+  const virtualRows = createMemo(() => {
+    const byPath = rowByKey()
+    return new Map(
+      virtualizer.getVirtualItems().flatMap((item) => {
+        if (typeof item.key !== "string") return []
+        const row = byPath.get(item.key)
+        return row ? [[item.key, { item, row }] as const] : []
+      }),
+    )
+  })
 
   return (
     <div
@@ -222,80 +228,78 @@ export default function FileTreeV2(props: {
       class="group/file-tree-v2"
       style={{ position: "relative", height: `${virtualizer.getTotalSize()}px` }}
     >
-      <For each={virtualRowKeys()}>
-        {(key) => (
-          <Show when={virtualItemByKey().get(key)}>
-            {(item) => (
-              <div
-                style={{
-                  position: "absolute",
-                  top: "0",
-                  "inset-inline-start": "0",
-                  width: "100%",
-                  height: `${item().size}px`,
-                  transform: `translateY(${item().start}px)`,
-                }}
-              >
-                <Show when={rowByKey().get(key as string)}>
-                  {(row) => (
-                    <Show
-                      when={row().node.type === "directory"}
-                      fallback={
-                        <FileTreeNodeV2
-                          node={row().node}
-                          level={row().level}
-                          active={active()}
-                          draggable={draggable()}
-                          kinds={props.kinds}
-                          as="button"
-                          type="button"
-                          class="relative"
-                          onFocus={() => setFocused(row().node.path)}
-                          onBlur={() => setFocused(undefined)}
-                          onClick={() => selectFile(row().node, props.onFileClick)}
-                          onDblClick={() => selectFile(row().node, props.onFileDoubleClick)}
-                        >
-                          <GuideLines level={row().level} />
-                          <Show when={row().level > 0}>
-                            <div class="w-4 shrink-0" />
-                          </Show>
-                          <span class="filetree-iconpair size-4">
-                            <FileIcon node={row().node} class="size-4 filetree-icon filetree-icon--color" />
-                            <FileIcon node={row().node} class="size-4 filetree-icon filetree-icon--mono" mono />
-                          </span>
-                        </FileTreeNodeV2>
-                      }
-                    >
-                      <FileTreeNodeV2
-                        node={row().node}
-                        level={row().level}
-                        active={active()}
-                        draggable={draggable()}
-                        kinds={props.kinds}
-                        as="button"
-                        type="button"
-                        class="relative"
-                        onFocus={() => setFocused(row().node.path)}
-                        onBlur={() => setFocused(undefined)}
-                        aria-expanded={expanded(row().node.path)}
-                        onClick={() => toggleDirectory(row().node.path, row().node.originalPath)}
-                      >
-                        <GuideLines level={row().level} />
-                        <div
-                          data-slot="file-tree-v2-chevron"
-                          data-expanded={expanded(row().node.path) ? "" : undefined}
-                          class="size-4 flex items-center justify-center"
-                        >
-                          <Icon name="chevron-down" />
-                        </div>
-                      </FileTreeNodeV2>
+      <For each={[...virtualRows().keys()]}>
+        {(key) => {
+          // A transition can remove this path before the retained row's DOM effects finish.
+          const current = createMemo((previous) => virtualRows().get(key) ?? previous, virtualRows().get(key)!)
+          const item = () => current().item
+          const row = () => current().row
+          return (
+            <div
+              style={{
+                position: "absolute",
+                top: "0",
+                "inset-inline-start": "0",
+                width: "100%",
+                height: `${item().size}px`,
+                transform: `translateY(${item().start}px)`,
+              }}
+            >
+              <Show
+                when={row().node.type === "directory"}
+                fallback={
+                  <FileTreeNodeV2
+                    node={row().node}
+                    level={row().level}
+                    active={active()}
+                    draggable={draggable()}
+                    kinds={props.kinds}
+                    as="button"
+                    type="button"
+                    class="relative"
+                    onFocus={() => setFocused(row().node.path)}
+                    onBlur={() => setFocused(undefined)}
+                    onClick={() => selectFile(row().node, props.onFileClick)}
+                    onDblClick={() => selectFile(row().node, props.onFileDoubleClick)}
+                  >
+                    <GuideLines level={row().level} />
+                    <Show when={row().level > 0}>
+                      <div class="w-4 shrink-0" />
                     </Show>
-                  )}
-                </Show>
-              </div>
-            )}
-          </Show>
-        )}
+                    <span class="filetree-iconpair size-4">
+                      <FileIcon node={row().node} class="size-4 filetree-icon filetree-icon--color" />
+                      <FileIcon node={row().node} class="size-4 filetree-icon filetree-icon--mono" mono />
+                    </span>
+                  </FileTreeNodeV2>
+                }
+              >
+                <FileTreeNodeV2
+                  node={row().node}
+                  level={row().level}
+                  active={active()}
+                  draggable={draggable()}
+                  kinds={props.kinds}
+                  as="button"
+                  type="button"
+                  class="relative"
+                  onFocus={() => setFocused(row().node.path)}
+                  onBlur={() => setFocused(undefined)}
+                  aria-expanded={expanded(row().node.path)}
+                  onClick={() => toggleDirectory(row().node.path, row().node.originalPath)}
+                >
+                  <GuideLines level={row().level} />
+                  <div
+                    data-slot="file-tree-v2-chevron"
+                    data-expanded={expanded(row().node.path) ? "" : undefined}
+                    class="size-4 flex items-center justify-center"
+                  >
+                    <Icon name="chevron-down" />
+                  </div>
+                </FileTreeNodeV2>
+              </Show>
+            </div>
+          )
+        }}
       </For>
     </div>
   )
