@@ -339,6 +339,9 @@ export async function setupSyntheticAtlas(
     setGenesis(response: SyntheticGenesis) {
       genesis = response
     },
+    setSnapshot(response: typeof syntheticSnapshot) {
+      snapshot = response
+    },
     provenance: {
       kind: "synthetic-ui-fixture",
       productionStore: false,

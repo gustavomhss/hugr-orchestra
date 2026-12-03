@@ -53,16 +53,25 @@ export function structuralCatalog(
   territory: TerritoryCatalog | null,
   options: AtlasSurfaceOptions,
 ): Omit<AtlasCatalog, "manifestId"> {
+  // Git and index files can repeat the same paths. Reuse their deterministic ancestors only for this call.
+  const ancestors = new Map<string, readonly string[]>()
+  const parentPaths = (path: string): readonly string[] => {
+    const present = ancestors.get(path)
+    if (present !== undefined) return present
+    const value = parents(path)
+    ancestors.set(path, value)
+    return value
+  }
   const tracked = new Set(code.files)
-  const trackedDirectories = new Set(code.files.flatMap((file) => parents(file)))
+  const trackedDirectories = new Set(code.files.flatMap((file) => parentPaths(file)))
   const indexFiles = new Set(index.files)
-  const indexDirectories = new Set(index.files.flatMap((file) => parents(file)))
+  const indexDirectories = new Set(index.files.flatMap((file) => parentPaths(file)))
   // A stale index may call a current directory a file (or put a child under a current file). Preserve Git identity
   // and expose the conflict as a gap instead of changing the kind of a tracked object to make its edges fit.
-  const conflicting = index.files.filter((file) => trackedDirectories.has(file) || indexDirectories.has(file) || parents(file).some((parent) => tracked.has(parent) || indexFiles.has(parent)))
+  const conflicting = index.files.filter((file) => trackedDirectories.has(file) || indexDirectories.has(file) || parentPaths(file).some((parent) => tracked.has(parent) || indexFiles.has(parent)))
   const indexed = new Set(index.files.filter((file) => !conflicting.includes(file)))
   const files = [...new Set([...tracked, ...indexed])].sort()
-  const directories = [...new Set(files.flatMap((file) => parents(file)))].sort()
+  const directories = [...new Set(files.flatMap((file) => parentPaths(file)))].sort()
   const catalog = territory?.projectId === options.projectId ? territory : null
   const node = (path: string, kind: AtlasCatalogNode["kind"]): AtlasCatalogNode => ({
     id: path,
@@ -156,3 +165,4 @@ function gitRead(repoPath: string, args: readonly string[]): string | undefined 
     return undefined
   }
 }
+
