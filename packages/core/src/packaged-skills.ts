@@ -4,7 +4,7 @@ import { createHash } from "node:crypto"
 import fs from "node:fs/promises"
 import path from "node:path"
 
-declare const ORCHESTRA_PACKAGED_SKILLS: unknown
+declare const ORCHESTRA_PACKAGED_SKILLS_JSON: string | undefined
 
 export type Trees = Readonly<Record<string, Readonly<Record<string, string>>>>
 
@@ -14,7 +14,8 @@ export class PackagingError extends Error {
 
 /** Undefined only in source execution. A defined but empty/malformed build must fail. */
 export function embedded(): unknown {
-  return typeof ORCHESTRA_PACKAGED_SKILLS === "undefined" ? undefined : ORCHESTRA_PACKAGED_SKILLS
+  if (typeof ORCHESTRA_PACKAGED_SKILLS_JSON === "undefined") return
+  return JSON.parse(ORCHESTRA_PACKAGED_SKILLS_JSON)
 }
 
 /** SHA-256 of sorted combined relative paths and their exact UTF-8 content hashes. */

@@ -137,7 +137,7 @@ export type Provider = Schema.Schema.Type<typeof Provider>
 
 export const Event = ModelsDev.Event
 
-declare const ORCHESTRA_MODELS_DEV: Record<string, Provider> | undefined
+declare const ORCHESTRA_MODELS_DEV_JSON: string | undefined
 
 export interface Interface {
   readonly get: () => Effect.Effect<Record<string, Provider>>
@@ -199,9 +199,11 @@ const layer = Layer.effect(
       Effect.map((v) => v as Record<string, Provider> | undefined),
     )
 
-    const loadSnapshot = Effect.sync(() =>
-      typeof ORCHESTRA_MODELS_DEV === "undefined" ? undefined : ORCHESTRA_MODELS_DEV,
-    )
+    const loadSnapshot = Effect.sync(() => {
+      if (typeof ORCHESTRA_MODELS_DEV_JSON === "undefined") return
+      // The build verifies this snapshot before embedding it.
+      return JSON.parse(ORCHESTRA_MODELS_DEV_JSON) as Record<string, Provider>
+    })
 
     const fetchAndWrite = Effect.fn("ModelsDev.fetchAndWrite")(function* () {
       const text = yield* fetchApi()

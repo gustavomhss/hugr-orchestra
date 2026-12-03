@@ -115,8 +115,9 @@ for (const { item, name, omni, omniFiles, treeSitter } of prepared) {
       "process.arch": JSON.stringify(item.arch),
       ORCHESTRA_VERSION: JSON.stringify(Script.version),
       ORCHESTRA_CLI_NAME: JSON.stringify(binary),
-      ORCHESTRA_MODELS_DEV: modelsData,
-      ORCHESTRA_PACKAGED_SKILLS: JSON.stringify(skillTrees),
+      // Keep these large snapshots as data until the catalog or skill tree first reads them.
+      ORCHESTRA_MODELS_DEV_JSON: JSON.stringify(modelsData),
+      ORCHESTRA_PACKAGED_SKILLS_JSON: JSON.stringify(JSON.stringify(skillTrees)),
       ORCHESTRA_CHANNEL: `'${Script.channel}'`,
       OMNI_ENABLED: JSON.stringify(omni.enabled),
       // A packaged CLI runs the rg in ripgrep/ beside it (or on PATH) and never downloads one.
