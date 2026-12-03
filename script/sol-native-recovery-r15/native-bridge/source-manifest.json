@@ -11,7 +11,7 @@
     "historicalHandoff": "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be",
     "handoffR14": "0872cf97567541edf7949dcd5c2db8287b31ef2ada2467b7e8737937b8760b97",
     "restorer": "aedac973dae314fb79fe9ea9f6cba10b746d36ab5555240503ca6c26204217fc",
-    "credentials": "ac957f6a192ff9823bfd74a015e8eb3ed66190e6a23847830ca51ca9d16e0309",
+    "credentials": "e54f140d5e318797d856edbc5e3cf17da9f588757b21e239a461f28331a08ad8",
     "legacyRestorer": "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab"
   },
   "historicalResultsRelabeled": false,
@@ -94,13 +94,13 @@
     },
     {
       "path": "test_handoff_bridge_r15.py",
-      "bytes": 36535,
-      "sha256": "4790e18d99b3053b3c9a1aa018e1c986be4e3c29d18c03463d2d13467820d3c8"
+      "bytes": 37812,
+      "sha256": "b5a08d266e925ac5167d01ae76cd36c1d3d66bfb01b4add0e16134c1320c95a9"
     },
     {
       "path": "test_native_bridge_r15.py",
-      "bytes": 46309,
-      "sha256": "5f5b625548a32265c688a8dac10d5fefbef0cc4b55bac9d46222b62d1c38fa72"
+      "bytes": 46306,
+      "sha256": "df5292d117e78dde8ac9f71a51de48f5e09e83594bab0aeba958fe3a066ce221"
     }
   ],
   "additiveC2ManifestSHA256": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",

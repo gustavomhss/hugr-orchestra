@@ -26,13 +26,13 @@ jobs:
             pattern: test_*_r15.py
             tests: 25
           - component: credentials
-            manifest: ac957f6a192ff9823bfd74a015e8eb3ed66190e6a23847830ca51ca9d16e0309
+            manifest: e54f140d5e318797d856edbc5e3cf17da9f588757b21e239a461f28331a08ad8
             schema: sol-native-credentials-source-r15
             entrypoint: credential_cold_r15.py
             pattern: test_*_r15.py
             tests: 33
           - component: native-bridge
-            manifest: 2e26d80802f869f845f04122abeff899fc80e06a88618404de22bd17b3228aac
+            manifest: 6a90997bc20c69e87f03ae5fa234fd15e6b96dfac0c8302fe27f2d6634e18025
             schema: sol-native-recovery-bridge-source-r15
             entrypoint: native_bridge_r15.py
             pattern: test_*_r15.py

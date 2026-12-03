@@ -466,7 +466,7 @@ class RuntimeBoundaryTests(unittest.TestCase):
                          custody.QUALIFIED_SHA)
         for field, message in (
             ('qualifiedWatcherSHA256', 'qualified watcher projection differs'),
-            ('predecessorColdEvidence', 'historical predecessor COLD evidence differs'),
+            ('predecessorColdEvidence', 'historical COLD lineage differs'),
         ):
             with self.subTest(field=field):
                 changed = c.encoded({**self.f.manifest, field: None})

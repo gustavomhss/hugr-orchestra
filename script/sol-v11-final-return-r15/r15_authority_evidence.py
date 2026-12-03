@@ -250,7 +250,7 @@ def check(package, links, evidence, observation, completion, host, pins, policie
             "currentC6ReadbackSHA256": evidence.hash(refs["c6Readback"]),
             "planCurrentOrigin": bound["authority"]["planCurrentOrigin"],
             "c6ValidationReviewHost": bound["authority"]["c6ValidationReviewHost"],
-            **env["common"].checkpoint_lineage(bound["authority"]),
+            **package.nativeEnv["common"].checkpoint_lineage(bound["authority"]),
             "closedExecutorRound": bound["authority"]["closedExecutorRound"],
             **({"credentialRenewal": dict(renewal["descriptor"],
                                           sourceQualification=renewal["sourceQualification"])}

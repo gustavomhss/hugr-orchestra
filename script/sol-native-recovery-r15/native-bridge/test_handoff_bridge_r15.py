@@ -72,6 +72,25 @@ class HandoffR15Tests(unittest.TestCase):
         self.owner_raw = self.b.encoded(self.owner)
         self.dispatch, self.held = self.make_task_records()
 
+    @contextlib.contextmanager
+    def staged_additive_readbacks(self, env):
+        """Stage the actual synthetic raw assets through the qualified reviewer-file path."""
+        primitive = env['nativeModules']['c6_evidence_v5']
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            directory = root / 'data/orchestra/tool-output'
+            directory.mkdir(parents=True)
+            rules = [{'action': action, 'resource': str(directory / '*'), 'effect': 'allow'}
+                     for action in ('read', 'external_directory')]
+            response = {'location': {'directory': str(primitive.CASE)},
+                        'data': [{'id': 'lucy', 'permissions': rules}]}
+            validation = copy.deepcopy(self.bound['validation'])
+            for ref in validation['state']['additiveC2']['reviewerFiles']:
+                ref['path'] = str(directory / Path(ref['path']).name)
+            with mock.patch.object(primitive, 'ROOT', root), mock.patch.object(primitive, 'get_api', return_value=response):
+                env['prepare'].additive.stage_reviewer_files(validation, env, create=True)
+                yield dict(self.bound, validation=validation)
+
     def make_owner_raws(self):
         b = self.b; state = self.f.authority['state']; value = self.presentation['input']
         seq = self.f.authority['parentTerminalSequence'] + 2; self.owner_head = seq + 4
@@ -496,7 +515,8 @@ class HandoffR15Tests(unittest.TestCase):
                     'agent': 'maestro', 'location': {'directory': self.b.CASE}}
         payload = {'r15Authority': self.bundle, 'state': self.bound['state'],
                    'r15OperationPhase': 'dispatch-observe'}
-        with mock.patch.object(H, 'reconstruct', return_value=self.bound), \
+        with self.staged_additive_readbacks(env) as bound, \
+             mock.patch.object(H, 'reconstruct', return_value=bound), \
              mock.patch.object(H, 'native_preservation', return_value={'syntheticIndependentPhaseReadback': True}), \
              mock.patch.object(H, 'verify_c6_files', return_value={'members': 9}), \
              mock.patch.object(q, 'get_data', side_effect=api):

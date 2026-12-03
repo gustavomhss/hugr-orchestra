@@ -178,16 +178,22 @@ class NativeBridgeTests(unittest.TestCase):
 
     def test_qualified_restore_lineage_cannot_promote_the_archived_branch(self):
         f = self.f
-        wrong_ancestor = dict(f.restoration_proof, sharedSealedAncestor=
-                              f.restoration_proof['historicalExecutionCheckpoint']['terminalPrefix'])
-        active_host = copy.deepcopy(f.restoration_proof)
-        active_host['historicalExecutionCheckpoint']['checkpointSourceHost'] = self.b.SOURCE_HOST
-        portable = dict(f.restoration_proof, historicalAuthorityPortable=True)
-        for forged in (wrong_ancestor, active_host, portable):
-            with self.subTest(proof=forged['sharedSealedAncestor']['throughSequence']), mock.patch.object(
-                    self.env['restore'], 'validate_bundle', return_value=forged):
+        historical = f.restoration_proof['historicalExecutionCheckpoint']
+        variants = (
+            {'sharedSealedAncestor': historical['terminalPrefix']},
+            {'historicalExecutionCheckpoint': dict(historical, checkpointSourceHost=self.b.SOURCE_HOST)},
+            {'historicalAuthorityPortable': True},
+        )
+        checked = self.env['restore']
+
+        def forged_projection(bundle):
+            return dict(checked.validate_bundle(bundle), **changed)
+
+        env = dict(self.env, restore=types.SimpleNamespace(validate_bundle=forged_projection))
+        for changed in variants:
+            with self.subTest(field=next(iter(changed))):
                 with self.assertRaisesRegex(ValueError, 'shared sealed ancestor|only as exact archival'):
-                    self.p.restoration(f.restoration_bundle, self.env)
+                    self.p.restoration(f.restoration_bundle, env)
 
     def test_history_current_host_relabel_is_rejected(self):
         value = copy.deepcopy(self.f.history_bundle)

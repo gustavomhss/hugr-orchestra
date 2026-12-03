@@ -462,7 +462,8 @@ class CurrentTailIntegrationTests(unittest.TestCase):
                 return {}
             return {"id": h.b.SID, "projectID": h.b.PROJECT, "parentID": None,
                     "agent": "maestro", "location": {"directory": h.b.CASE}}
-        with patch.object(H, "reconstruct", return_value=h.bound), \
+        with h.staged_additive_readbacks(env) as bound, \
+             patch.object(H, "reconstruct", return_value=bound), \
              patch.object(H, "native_preservation", return_value={"syntheticIndependentPhaseReadback": True}), \
              patch.object(H, "verify_c6_files", return_value={"members": 9}), \
              patch.object(h.modules["continuation_r11"], "get_data", side_effect=api):
