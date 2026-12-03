@@ -50,9 +50,15 @@ These are implementation decisions with explicit acceptance checks, not requests
 - Static source review: completed at the pinned baseline.
 - Independent design challenges: incorporated above.
 - Concrete document review: completed on the immutable package above; targeted corrections incorporated in this revision.
-- Corrective implementation: NOT_STARTED.
-- Deterministic and integration CI: NOT_RUN.
+- Corrective implementation: WP01 implemented; independent code review findings closed and CI evidence recorded in wp01-evidence.md.
+- WP01 deterministic/integration CI: passed. Advanced revision/reference/delta/adapter qualification remains NOT_RUN.
 - Model comparison: NOT_RUN.
 - UI qualification: NOT_RUN.
 
 A documentation commit may be approved as a plan. It must not be reported as qualification of the read implementation.
+
+## WP01 implementation review
+
+The acquisition/paging and observation/settlement changes received crossed reviews. Two material output findings at `59f031ba1a7598ce0147d2f101a4e5aa755310c9` were corrected: recursion under small configured budgets, and ambiguous directory names containing newlines. Their closure was checked at `b51c209c35130bab4f79d3ed9d8f64c1a42b85d1`. Runtime code remained unchanged through the fixture-only qualification commit `783f4ec67426e65767c42805e4c7143be148980f`.
+
+A final empty-directory-page label was made scope-accurate at `a241c1dc52b83cb0fad3eae2b3c66093ef1345a4` and received its focused gate. Detailed source/CI evidence, limitations and the failed first fixture run are in [wp01-evidence.md](wp01-evidence.md). This closes WP01; it does not qualify the planned expanded interface.

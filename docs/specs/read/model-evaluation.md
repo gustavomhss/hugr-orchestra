@@ -141,12 +141,12 @@ Shared-evidence and UI work need explicit unauthorized replay, missing context, 
 
 | Evidence | Current value |
 |---|---|
-| Implementation source | NOT_IMPLEMENTED |
+| Implementation source | Corrected WP01 base: a241c1dc52b83cb0fad3eae2b3c66093ef1345a4; advanced surface candidates NOT_IMPLEMENTED |
 | Model IDs and provider payloads | MODEL_SELECTION_PENDING |
-| Deterministic CI receipt | NOT_RUN |
+| Deterministic CI receipt | WP01 passed; see wp01-evidence.md. Advanced invariant gate remains pending. |
 | Pilot raw episodes | NOT_RUN |
 | Extended scenarios and reason | NOT_RUN |
 | Chosen candidate and measured rationale | PENDING |
-| Remaining limitations | Runtime and model behavior are unqualified. |
+| Remaining limitations | WP01 runtime is qualified within its declared scope; advanced runtime and model-use comparison remain unqualified. |
 
 Evaluation is complete when the contract is correct, the finite pilot has run, differences and uncertainty are recorded, and a surface has been chosen. A documentation-only PR does not satisfy this gate.

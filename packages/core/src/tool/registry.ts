@@ -15,6 +15,7 @@ import { Wildcard } from "../util/wildcard"
 import { ApplicationTools } from "./application-tools"
 import { definition, isOnDemand, permission, settle, validateName, type AnyTool, RegistrationError } from "./tool"
 import { Tools } from "./tools"
+import { FileReads } from "./file-reads"
 import { McpIdentity } from "../mcp/identity"
 import { makeLocationNode } from "../effect/app-node"
 import { ToolSafety } from "../tool-safety"
@@ -94,6 +95,7 @@ const registryLayer = Layer.effect(
     const applications = yield* ApplicationTools.Service
     const identities = yield* McpIdentity.Service
     const resources = yield* ToolOutputStore.Service
+    const reads = yield* FileReads.Service
     const safety = yield* ToolSafety.Service
     const native = yield* NativeBinding
     const capturedProfile = yield* ToolSafety.RuntimeProfile
@@ -361,19 +363,30 @@ const registryLayer = Layer.effect(
           ).filter((definition): definition is ToolDefinition => definition !== undefined),
           definition: (name) => definitions.get(name),
           registrationIdentity: (name) => registrations.get(name)?.identity,
-          settle: (input) => Effect.gen(function* () {
-            const registration = registrations.get(input.call.name)
-            const settlement: Settlement = registration ? yield* settleWith(input, registration.identity)
-              : { result: { type: "error", value: `Unknown tool: ${input.call.name}` } }
-            if (settlement.result.type !== "error") return settlement
-            // Failure text uses the same dynamic output budget and retention boundary as successful text.
-            const bounded = yield* resources.bound({ sessionID: input.sessionID, toolCallID: input.call.id,
-              output: { structured: {}, content: [{ type: "text", text: String(settlement.result.value) }] } })
-            const paths = [...new Set([...(settlement.outputPaths ?? []), ...bounded.outputPaths])]
-            return { result: { type: "error" as const, value: bounded.output.content
-              .flatMap((part) => part.type === "text" ? [part.text] : []).join("") },
-              ...(paths.length ? { outputPaths: paths } : {}) }
-          }).pipe(Effect.provideService(CapturedMaterialization, materialization)),
+          settle: (input) => Effect.suspend(() => {
+            const observation: FileReads.Observation = { sessionID: input.sessionID, callID: input.call.id, closed: false }
+            return Effect.gen(function* () {
+              const registration = registrations.get(input.call.name)
+              const settlement: Settlement = registration ? yield* settleWith(input, registration.identity)
+                : { result: { type: "error", value: `Unknown tool: ${input.call.name}` } }
+              if (settlement.result.type !== "error") return settlement
+              // Failure text uses the same dynamic output budget and retention boundary as successful text.
+              const bounded = yield* resources.bound({ sessionID: input.sessionID, toolCallID: input.call.id,
+                output: { structured: {}, content: [{ type: "text", text: String(settlement.result.value) }] } })
+              const paths = [...new Set([...(settlement.outputPaths ?? []), ...bounded.outputPaths])]
+              return { result: { type: "error" as const, value: bounded.output.content
+                .flatMap((part) => part.type === "text" ? [part.text] : []).join("") },
+                ...(paths.length ? { outputPaths: paths } : {}) }
+            }).pipe(
+              // Only the final canonical outcome can advance the read guard. Errors, defects and interruption discard it.
+              Effect.onExit((outcome) => reads.finish(
+                observation,
+                Exit.isSuccess(outcome) && outcome.value.result.type !== "error",
+              )),
+              Effect.provideService(FileReads.CurrentObservation, observation),
+              Effect.provideService(CapturedMaterialization, materialization),
+            )
+          }),
         }
         return materialization
       }),
@@ -403,21 +416,21 @@ export function whollyDisabled(actions: string | ReadonlyArray<string>, rules: P
 export const node = makeLocationNode({
   service: Service,
   layer,
-  deps: [ApplicationTools.node, McpIdentity.node, ToolOutputStore.node, ToolSafety.node, SessionStore.node],
+  deps: [ApplicationTools.node, McpIdentity.node, ToolOutputStore.node, FileReads.node, ToolSafety.node, SessionStore.node],
 })
 
 /** Native host composition replacements: captures real Location/Event services while constructing the registry. */
 export const nativeNode = makeLocationNode({
   service: Service, layer: nativeLayer,
-  deps: [ApplicationTools.node, McpIdentity.node, ToolOutputStore.node, ToolSafety.node, Location.node, EventV2.node, SessionStore.node],
+  deps: [ApplicationTools.node, McpIdentity.node, ToolOutputStore.node, FileReads.node, ToolSafety.node, Location.node, EventV2.node, SessionStore.node],
 })
 export const nativeToolsNode = makeLocationNode({
   service: Tools.Service, layer: nativeLayer,
-  deps: [ApplicationTools.node, McpIdentity.node, ToolOutputStore.node, ToolSafety.node, Location.node, EventV2.node, SessionStore.node],
+  deps: [ApplicationTools.node, McpIdentity.node, ToolOutputStore.node, FileReads.node, ToolSafety.node, Location.node, EventV2.node, SessionStore.node],
 })
 
 export const toolsNode = makeLocationNode({
   service: Tools.Service,
   layer,
-  deps: [ApplicationTools.node, McpIdentity.node, ToolOutputStore.node, ToolSafety.node, SessionStore.node],
+  deps: [ApplicationTools.node, McpIdentity.node, ToolOutputStore.node, FileReads.node, ToolSafety.node, SessionStore.node],
 })
