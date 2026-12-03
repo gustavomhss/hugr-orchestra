@@ -53,3 +53,19 @@ Na R36, o aquecimento do navegador teve 943,6 ms de cauda. As três linhas instr
 O número de calls canônicos desceu de 12 para 11 em cada amostra, o que demonstra a remoção dessa repetição. O SCM continuou fazendo as duas consultas frescas. Todos os hits de cache mantiveram leitura fresca e SHA-256. O maior intervalo após o fim de rede voltou a aparecer e atingiu 1.036,9 ms. A seleção continuou parcial, com uma observação inconclusiva e uma vinculada de 108–116 ms.
 
 As contagens do corpus e os tamanhos de resposta são iguais nas duas preparações. Os manifests, o hash do índice e a CPU mudaram. As diferenças de tempo descrevem essas duas coletas. A redução observada na elegibilidade veio acompanhada de aumento na igualdade e ainda não estabelece um ganho global causal. A qualificação representativa usa o produto sem instrumentação e o protocolo original.
+
+### Qualificação representativa no produto
+
+[Run Linux 47199861725](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47199861725), fonte `3244dda728aba49cdc33338450d74ed4404ea0ac`, snapshot `ef550cb82671dbe34aaf9e1b49adaff63a6c865f`. O request, os metadados, o log e o [resultado recalculado](representative-review.json) estão preservados. As três repetições passaram, com **306/306 observações**, sem falhas, skips ou retries. O p95 agregado é o 97º valor entre as 102 observações da operação. Nenhuma amostra foi removida e nenhum overhead foi descontado.
+
+| Operação | Meta primária | Bitmap p95 R35 | Bitmap p95 R36 | DOM p95 R36 | Resultado numérico primário |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Primeiro mapa já indexado | 2.000 ms | 3.446,4 ms | 3.459,1 ms | 3.321,9 ms | Acima da meta |
+| Escopo em cache | 500 ms | 402,7 ms | 342,7 ms | 151,6 ms | Dentro da meta |
+| Seleção local | 100 ms | 428,6 ms | 402,1 ms | 190,3 ms | Acima da meta |
+
+O Event Timing suplementar da seleção liga 102/102 eventos, com intervalo p95 **84–92 ms**. O escopo registra **116–124 ms**. O limite primário preserva a observação do DOM, a instrumentação do protocolo e o recebimento do bitmap. Os três relógios não representam a mesma grandeza.
+
+Corpus R36 estável nas três repetições, **21.913 objetos / 71.421 arestas / 8.881 documentos**, manifesto `13e9f30de58c8f4686512efbb1c821e705cea5269c3036bf648eb7bace67ed81`, consistência `mixed`, Linux AMD EPYC 9V45. As métricas R35 foram coletadas com corpus e CPU diferentes. As mudanças são descritivas. Na R36, 20/102 intervalos `responseEnd → DOM` ultrapassaram 800 ms, distribuídos em 7, 8 e 5 por repetição, ante 31/102 no R35.
+
+O [artefato original](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47199861725/artifacts/15772484790) tem 102.739.016 bytes e 354 membros. O SHA-256 é `a1207995de2d14de24a713bea507a1c388fa5d9a7e1cbdffe5f06838dc38baf1`. O auditor conferiu o CRC de todos os membros, digest e dimensão dos 306 PNGs e os vínculos de snapshot e manifesto. O resultado numérico não concede certificação global de performance. **RES-05 OPEN / NOT_CERTIFIED**.
