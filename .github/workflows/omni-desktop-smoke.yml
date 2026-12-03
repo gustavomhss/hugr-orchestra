@@ -39,7 +39,7 @@ jobs:
         run: |
           printf 'QA_PACKAGE=%s/provisioned-package\nQA_EVIDENCE=%s/provisioned-ui\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends weston xvfb xauth xdotool imagemagick tesseract-ocr openbox x11-utils
+          sudo apt-get install -y -qq --no-install-recommends weston xvfb xauth xdotool imagemagick tesseract-ocr openbox x11-utils acl
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           sudo sysctl -w kernel.yama.ptrace_scope=2
       - name: Wait for the exact packaged build

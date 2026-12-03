@@ -10,6 +10,7 @@ import stop
 
 CASE = "OMNI-04"
 DISPLAY_NAME = "Omni QA Qwen"
+PROVIDER_NAME = "Omni QA Ollama"
 INPUT = (350, 395, 1510, 1050)
 
 
@@ -57,11 +58,42 @@ def open_project():
 
 def select_model():
     control, _, _ = g.observe(["Select model", DISPLAY_NAME], "stop-model-control", timeout=15)
-    g.visible(control, "stop-select-model", area=INPUT, click=True)
+    png, words, _ = g.capture("stop-select-model")
+    trigger = g.locate(words, control, INPUT)
+    if trigger is None:
+        raise g.Blocked(f"The Chat model selector could not be identified ({png}).")
+    if control == DISPLAY_NAME:
+        g.record(CASE, "Select the trusted project's local model in Chat", "pass", DISPLAY_NAME, png)
+        return
+    g.click_xy(*trigger)
     g.visible("Search models", "stop-search-model", click=True)
     g.type_text(DISPLAY_NAME)
-    g.visible(DISPLAY_NAME, "stop-select-qwen", click=True)
-    png = g.visible(DISPLAY_NAME, "stop-chat-qwen-selected", area=INPUT, timeout=15)
+
+    # The search box contains the model text too. Read and click the result
+    # directly under its provider heading, where the UI also displays eligibility.
+    deadline = time.monotonic() + 12
+    while time.monotonic() < deadline:
+        png, words, _ = g.capture("stop-select-qwen")
+        heading = g.locate(words, PROVIDER_NAME)
+        if heading is not None:
+            row = (max(0, heading[0] - 55), heading[1] + 16,
+                   min(g.WIDTH, heading[0] + 237), heading[1] + 42)
+            result = g.crop_words(png, row, scale=3)
+            label = g.locate(result, DISPLAY_NAME, row) or g.locate(words, DISPLAY_NAME, row)
+            text = g.normalize(" ".join(word["text"] for word in result))
+            if "modelisnotsupp" in text:
+                raise g.Blocked(f"The model picker shows the local model as unsupported ({png}).")
+            if label is not None:
+                g.click_xy(*label)
+                break
+        time.sleep(0.6)
+    else:
+        raise g.Blocked(f"The configured local model could not be identified in its search result ({png}).")
+
+    # Confirm the resulting composer state at the original trigger, outside
+    # the model popup, instead of accepting the result row on its own.
+    selected_area = (trigger[0] - 90, trigger[1] - 12, trigger[0] + 185, trigger[1] + 12)
+    png = g.visible(DISPLAY_NAME, "stop-chat-qwen-selected", area=selected_area, timeout=15)
     g.record(CASE, "Select the trusted project's local model in Chat", "pass", DISPLAY_NAME, png)
 
 

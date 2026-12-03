@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import stat
+import subprocess
 import sys
 import tempfile
 
@@ -47,9 +48,21 @@ def main():
             or project.is_symlink()
         ):
             raise SystemExit("Expected the disposable Stop project under /tmp")
-        # A normal directory link makes the fixture selectable in the private HOME.
-        # The project itself stays accessible to the independent isolated workload UID.
-        (profile / project.name).symlink_to(project, target_is_directory=True)
+        # Trust approval records a real path. The folder chooser and Chat must
+        # open that same physical directory for the project's provider to run.
+        fixture = profile / project.name
+        fixture.mkdir(mode=0o755)
+        os.chown(fixture, uid, gid)
+        for name in ("README.txt", "orchestra.json"):
+            source = project / name
+            if not source.is_file() or source.is_symlink():
+                raise SystemExit(f"Expected the disposable Stop fixture file {name}")
+            destination = fixture / name
+            destination.write_bytes(source.read_bytes())
+            os.chown(destination, uid, gid)
+        # The isolated workload user changes into the project after dropping
+        # privileges. Grant directory traversal without listing the profile.
+        subprocess.run(["setfacl", "-m", "u:62000:--x", str(profile)], check=True)
     descriptor = 42
     if fd != descriptor:
         os.dup2(fd, descriptor)

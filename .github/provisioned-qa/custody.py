@@ -204,19 +204,20 @@ def _dialog(action, expected, destination, approve, name):
     button, message = ACTIONS[action]
     lead = " ".join(message.split()[:3])
 
-    def bind(words, _):
+    def bind(png, words, _):
         title = g.locate(words, lead, DIALOG)
         cancel = g.locate(words, "Cancel", DIALOG)
         if not title or not cancel or cancel[1] <= title[1] + 30:
             return None
-        dialog_words = _bounds(words, (DIALOG[0], title[1] - 13, DIALOG[2], cancel[1] + 12))
-        body = "\n".join(line for _, line in _lines(dialog_words))
-        if g.normalize(message) not in g.normalize(body):
-            return None
+        width = 490 if action != "empty" else 620
+        detail = (max(DIALOG[0], cancel[0] - 95), title[1] + 11,
+                  min(DIALOG[2], cancel[0] + width), cancel[1] - 24)
+        detail_words = g.crop_words(png, detail, scale=3, psm=6)
+        body = "\n".join(line for _, line in _lines(detail_words))
         return body, cancel
 
     time.sleep(6)
-    png, (body, cancel) = _poll(name + "-native-confirmation", bind, timeout=16)
+    png, (body, cancel) = _poll(name + "-native-confirmation", bind, timeout=16, with_png=True)
     def matches(dialog_text):
         visible_text = g.normalize(dialog_text)
         if not all(g.normalize(path) in visible_text for path in expected):
@@ -238,15 +239,15 @@ def _dialog(action, expected, destination, approve, name):
         g.click_xy(*cancel)
         return png
 
-    def confirm_button(words, screen):
-        bound = bind(words, screen)
+    def confirm_button(png, words, screen):
+        bound = bind(png, words, screen)
         if bound is None or not matches(bound[0]):
             return None
         same_row = (DIALOG[0], bound[1][1] - 13, DIALOG[2], bound[1][1] + 13)
         confirm = g.locate(words, button, same_row)
         return confirm if confirm is not None and confirm != bound[1] else None
 
-    _, point = _poll(name + "-same-dialog-confirm-button", confirm_button, timeout=6)
+    _, point = _poll(name + "-same-dialog-confirm-button", confirm_button, timeout=6, with_png=True)
     g.click_xy(*point)
     time.sleep(6)
     return png
