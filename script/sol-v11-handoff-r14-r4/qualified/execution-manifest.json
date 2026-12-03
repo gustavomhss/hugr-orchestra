@@ -1,0 +1,76 @@
+{
+  "schema": "sol-v11-execution-source-package",
+  "sourcePreparationOnly": true,
+  "independentReview": {
+    "reviewer": "/root/v11_independent_review",
+    "kind": "static source, contract, test and documentation review",
+    "outcome": "REVIEWED_NO_BLOCKER",
+    "nativeApproval": false,
+    "testsExecuted": false
+  },
+  "executionQualification": "NOT_RUN_REQUIRES_ACTUAL_GITHUB_ACTIONS_LINUX",
+  "expectedTestMethods": 20,
+  "dependencies": {
+    "planSourceManifestSHA256": "a01a188427629cff3599b773d08123b5a412f18cb31de0c8f1cea469b0ee5c71",
+    "permissionSourceManifestSHA256": "39bfaeceb9526195f8db77e2d38238e6549447d8c74bf08dc13fe3c1813f487e",
+    "qualifiedOwnerSourceSHA256": "788ada2ccf4f26dc009c1bcaa2439dc7ce9bea1bba4872a0fc4365a0b89a8be5"
+  },
+  "nativeAtomicCAS": false,
+  "singleOperatorRequired": true,
+  "automaticRetryPermitted": false,
+  "realNativeEventFixturesIncluded": false,
+  "privateInputsIncluded": false,
+  "actualCredentialsIncluded": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 12977,
+      "sha256": "876e4a7fc18034f450730a0e4c66388a96b501f96dbaca28d68214641ec57433"
+    },
+    {
+      "path": "execution_remote_v11.py",
+      "bytes": 19945,
+      "sha256": "e34bfbcd09ea92bb564f102baa5bbd195e3f9afd8d185fbd4e128fe71954a19f"
+    },
+    {
+      "path": "execution_support_v11.py",
+      "bytes": 13696,
+      "sha256": "8a99e86f0681700352b4204a1796a23899ac3a4f0729cfcd5a85ad7b312d6a4f"
+    },
+    {
+      "path": "first_task_v11.py",
+      "bytes": 9863,
+      "sha256": "5f999cee14db3d45fd67d68867068a5a1f6e67e5635b0198687e55332c349753"
+    },
+    {
+      "path": "owner_reply_v11.py",
+      "bytes": 18146,
+      "sha256": "27eab9b2db9d37edcd481ad288443baf414f0d4b28044f2cf47ecac67e055c87"
+    },
+    {
+      "path": "qualified/delegated_owner_reply_v10.py",
+      "bytes": 28833,
+      "sha256": "788ada2ccf4f26dc009c1bcaa2439dc7ce9bea1bba4872a0fc4365a0b89a8be5"
+    },
+    {
+      "path": "test_execution_v11.py",
+      "bytes": 27184,
+      "sha256": "aa89b063f85054eb32c8710f01bed3e237d27d54758123751456540bf6e63643"
+    }
+  ],
+  "revision": 2,
+  "priorFailedQualification": {
+    "sourceManifestSHA256": "4a61d810583b2879a52926f14d2ba957866afc63ff75d09febfbb747156ff187",
+    "sourceCommit": "a99161876158606db81357660d0e2d964686bc3f",
+    "runID": 46917086209,
+    "jobID": 143587963987,
+    "attempt": 1,
+    "testsPassed": 19,
+    "testsFailed": 1,
+    "conclusion": "failure",
+    "artifactID": 15625860833,
+    "artifactBytes": 2475,
+    "artifactSHA256": "e15507fc3a97a00663a642d2a781ffe0c7081368f88804108fd607840a147dd6",
+    "reason": "Uncommitted synthetic SQLite fixture was rolled back by the first expected rejection; production guards unchanged"
+  }
+}

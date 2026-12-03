@@ -1,0 +1,52 @@
+{
+  "schema": "sol-native-review-recovery-source-r13-r2",
+  "state": "SOURCE_PREPARED_FOR_ACTIONS_QUALIFICATION",
+  "testCount": 42,
+  "syntheticTestMethods": 42,
+  "entrypoint": "native_recovery_r13.py",
+  "testsExecutedLocally": false,
+  "nativeOperationsPerformed": false,
+  "operationPlatform": "Actions Linux",
+  "historicalSourceManifestSHA256": "a0bb18a05e7b6b2dc9c0e2b8cb276764099a71b875c5c302444b72b9a8f92f53",
+  "qualifiedV11ManifestSHA256": "a01a188427629cff3599b773d08123b5a412f18cb31de0c8f1cea469b0ee5c71",
+  "externalDependencies": {
+    "coldSourceManifestSHA256": "c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5404,
+      "sha256": "072a70d87624df07ebd2f0316ca2de02ee64fbc5e129891431006614fb469064"
+    },
+    {
+      "path": "historical_readonly_view_r13.py",
+      "bytes": 8424,
+      "sha256": "9a17b0fe51da7b5a3606d8feb9bcae4ffbf0a009f4858c494b5d7f11f2e9ba68"
+    },
+    {
+      "path": "native_recovery_contract_r13.py",
+      "bytes": 11342,
+      "sha256": "1926983315adc13ab57f560c82601070de4b440d935a2a3d2c2d43b0e19983f3"
+    },
+    {
+      "path": "native_recovery_r13.py",
+      "bytes": 18756,
+      "sha256": "213cde9732136613df2de3810f0d815a36b971e67748acd4d025e77f11a754d2"
+    },
+    {
+      "path": "native_recovery_remote_r13.py",
+      "bytes": 10828,
+      "sha256": "8a449a9897716133670d0704a84b078e50b6f5a381d4e28ddae6aa60d51a8035"
+    },
+    {
+      "path": "test_historical_readonly_view_r13.py",
+      "bytes": 7143,
+      "sha256": "568e35ced86f0b62efcf5957d3d5f496a5fcb776f9a19ec509ff99fe71d5a312"
+    },
+    {
+      "path": "test_native_recovery_r13.py",
+      "bytes": 17429,
+      "sha256": "d561a4cd7025ba07e464b6d844ba8678e4db9ab2ee3e07dc7eedac3774b55e35"
+    }
+  ]
+}
