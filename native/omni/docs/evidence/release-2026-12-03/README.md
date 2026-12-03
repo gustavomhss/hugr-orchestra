@@ -22,6 +22,27 @@ library OR at most +300 microseconds. The wrapper records CPU/load and raw proto
 measurements sequentially, once each, without parallel builds or retries in that job. Transport echo latency
 is a separate regression test and cannot satisfy this requirement.
 
+## Observed blocker: first complete K4 measurement
+
+The first complete measurement at `7e90f8440a7b9e09e452fa8d2916165a3a78d8d8` is **FAIL**. The
+[original receipt and protocol records](attempts/7e90f844-k4/) are preserved without relabeling, along with
+the [artifact provenance](attempts/7e90f844-k4/provenance.json). Linux Actions
+[run 47042727766, job 144034859214](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47042727766/job/144034859214)
+completed the source suites and built the shipped x64 glibc artifact before reaching this gate.
+
+| Host | Metric, p50 | Omni, µs | Standard library, µs | Allowed maximum, µs | Result |
+| --- | --- | ---: | ---: | ---: | --- |
+| Rust | Spawn to PID | 563.680 | 152.830 | 452.830 | FAIL |
+| Rust | Spawn to observed exit | 1104.866 | 701.878 | 1001.878 | FAIL |
+| Node | Spawn to PID | 982.621 | 1200.439 | 1500.549 | PASS |
+| Node | Spawn to observed exit | 1455.984 | 1655.215 | 2069.019 | PASS |
+
+Both runners completed 1000 samples per arm after 30 warmups, with no failed fixture exit or incomplete
+measurement. The Rust result blocks qualification; successful transport latency tests do not override it.
+The receipt identifies the staged binaries, source, runtime, AMD EPYC runner, kernel and CPU/load snapshots.
+Any subsequent traced execution is diagnostic only and cannot qualify K4. The original predicate and sample
+counts remain unchanged.
+
 ## WP-H reconciliation
 
 | Requirement | Evidence before this candidate | Current gap |

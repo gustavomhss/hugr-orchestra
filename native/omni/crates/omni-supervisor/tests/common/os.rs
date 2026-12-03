@@ -31,19 +31,31 @@ pub fn alive(pid: i32) -> bool {
         Some(b'Z') => {
             let tasks = match std::fs::read_dir(format!("/proc/{pid}/task")) {
                 Ok(dir) => dir,
-                Err(e) if e.kind() == std::io::ErrorKind::NotFound => return false,
+                Err(e) if proc_gone(&e) => return false,
                 Err(e) => panic!("cannot list the threads of {pid}: {e}"),
             };
-            tasks
-                .map(|t| {
-                    t.unwrap_or_else(|e| panic!("cannot list the threads of {pid}: {e}"))
-                        .file_name()
-                })
-                .filter_map(|tid| state(&format!("/proc/{pid}/task/{}/stat", tid.to_string_lossy())))
-                .any(|s| !matches!(s, b'Z' | b'X'))
+            for task in tasks {
+                let tid = match task {
+                    Ok(task) => task.file_name(),
+                    Err(e) if proc_gone(&e) => return false,
+                    Err(e) => panic!("cannot list the threads of {pid}: {e}"),
+                };
+                if state(&format!("/proc/{pid}/task/{}/stat", tid.to_string_lossy()))
+                    .is_some_and(|s| !matches!(s, b'Z' | b'X'))
+                {
+                    return true;
+                }
+            }
+            false
         }
         Some(_) => true,
     }
+}
+
+/// procfs may return ESRCH when its inode outlives the process, including during task enumeration.
+#[cfg(target_os = "linux")]
+fn proc_gone(error: &std::io::Error) -> bool {
+    error.kind() == std::io::ErrorKind::NotFound || error.raw_os_error() == Some(libc::ESRCH)
 }
 
 /// The state letter of a `stat` file; `None` when the process or thread is gone.
@@ -59,7 +71,7 @@ fn state(path: &str) -> Option<u8> {
                 .first()
                 .unwrap(),
         ),
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound || e.raw_os_error() == Some(libc::ESRCH) => None,
+        Err(e) if proc_gone(&e) => None,
         Err(e) => panic!("cannot read {path}: {e}"),
     }
 }

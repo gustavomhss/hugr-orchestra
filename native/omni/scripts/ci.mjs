@@ -100,7 +100,7 @@ const steps = [
 // K9: the npm package of this OS, built as it ships and installed clean with npm, Bun and Deno.
 function packageSteps() {
   const verify = (rt) => ({ name: `K9 verify (${rt})`, release: true, cmd: ["node", "bindings/node/npm/verify.mjs", os === "linux" ? "dist/npm/tarballs" : "dist/tarballs", rt],
-    env: () => ({ HUGR_BUN: "npx -y bun@1", HUGR_DENO: "npx -y deno@2",
+    env: () => ({ HUGR_BUN: process.env.HUGR_BUN ?? "npx -y bun@1", HUGR_DENO: process.env.HUGR_DENO ?? "npx -y deno@2",
       ...(os === "linux" && rt === "node" ? { HUGR_SERVICE_PROOF: "1", HUGR_DOCS_PROOF: "1",
         HUGR_SERVICE_DOCS_RECEIPT: resolve("dist/npm/proofs/linux-x64-gnu-docs.json") } : {}) }) });
   return [

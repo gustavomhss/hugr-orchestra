@@ -76,12 +76,12 @@ function collect(child) {
   done.catch((error) => { failure = error; for (const notify of [...waiting]) notify(); });
   return {
     lines, done,
-    async line(prefix, stream) {
+    async line(prefix, stream, from = 0) {
       let notify;
       try {
         return await bounded(new Promise((resolve, reject) => {
           notify = () => {
-            const found = lines.find((line) => line.stream === stream && line.text.startsWith(prefix));
+            const found = lines.find((line, index) => index >= from && line.stream === stream && line.text.startsWith(prefix));
             if (failure) reject(failure);
             else if (found) resolve(found.text.slice(prefix.length));
             else if (ended) reject(new Error(`stream ended before ${prefix}`));
@@ -226,10 +226,17 @@ try {
     const before = await pin(marker, 1, child);
     await child.write("ping-installed-sdk\n");
     assert.equal(await stream.line("OMNI_PONG ", "pty"), "installed-sdk");
-    child.resize(103, 37);
-    await child.write("size\n");
-    const resized = JSON.parse(await stream.line("OMNI_SIZE ", "pty"));
-    assert.deepEqual(resized, { cols: 103, rows: 37 });
+    const resize = await bounded((async () => {
+      const from = stream.lines.length;
+      child.resize(103, 37);
+      // Resize queues a supervisor request; a later stdin write is not its completion barrier.
+      const resizeEvent = JSON.parse(await stream.line("OMNI_RESIZED ", "pty", from));
+      assert.deepEqual(resizeEvent, { signal: "SIGWINCH", cols: 103, rows: 37 });
+      await child.write("size\n");
+      const resized = JSON.parse(await stream.line("OMNI_SIZE ", "pty", from));
+      assert.deepEqual(resized, { cols: 103, rows: 37 });
+      return { resizeEvent, resized };
+    })(), 5_000, "PTY resize event and size confirmation");
     const exit = await bounded(child.stop(), 5_000, "PTY stop");
     const after = await gone(before, child);
     assert.equal(exit.reason, "killed");
@@ -237,7 +244,7 @@ try {
     await bounded(stream.done, 5_000, "PTY EOF after stop");
     assert(stream.lines.every((line) => line.stream === "pty"));
     assert.deepEqual(child.droppedBytes, { stdout: 0, stderr: 0 });
-    return { before, after, initial: { cols: marker.cols, rows: marker.rows, tty: marker.tty }, resized, exit, lines: stream.lines };
+    return { before, after, initial: { cols: marker.cols, rows: marker.rows, tty: marker.tty }, ...resize, exit, lines: stream.lines };
   });
   receipt.status = "pass";
 } catch (error) {

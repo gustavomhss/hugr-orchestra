@@ -149,6 +149,16 @@ def tree(registry, depth, notify=None, ready=None):
 def tty(registry):
     resistant()
     member = register(registry, "pty-root")
+
+    def on_resize(number, _frame):
+        size = os.get_terminal_size(0)
+        event = {"signal": signal.Signals(number).name, "cols": size.columns, "rows": size.lines}
+        data = ("OMNI_RESIZED " + json.dumps(event) + "\n").encode()
+        # Avoid re-entering Python's buffered stdout from a signal handler.
+        if os.write(1, data) != len(data):
+            raise RuntimeError("Incomplete PTY resize marker")
+
+    signal.signal(signal.SIGWINCH, on_resize)
     size = os.get_terminal_size(0)
     event = {"event": "pty-ready", "members": [member], "tty": [os.isatty(fd) for fd in (0, 1, 2)],
              "cols": size.columns, "rows": size.lines}
