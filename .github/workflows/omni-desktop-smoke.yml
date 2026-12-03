@@ -245,6 +245,16 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Preserve actual proof, red cells and source/artifact pins
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: omni-desktop-${{ matrix.os }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: apps/desktop/.omni-desktop-evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
   windows-monitor-reuse:
     name: reuse packaged Windows Activity Monitor
     if: ${{ inputs.windows_monitor_reuse_run_id != '' }}
@@ -288,10 +298,25 @@ jobs:
           test -s apps/desktop/.omni-desktop-evidence/build.json
           WINDOWS_MONITOR_BASE="$(git merge-base origin/dev HEAD)"
           test -n "$WINDOWS_MONITOR_BASE"
+          test "$(git merge-base origin/dev "$DESKTOP_PR_HEAD")" = "$WINDOWS_MONITOR_BASE"
           git merge-base --is-ancestor "$WINDOWS_MONITOR_BASE" HEAD
-          git diff --exit-code "$WINDOWS_MONITOR_BASE" HEAD -- apps/desktop/src apps/cli packages modules native tooling
-          test "$(jq -er '.base' apps/desktop/.omni-desktop-evidence/build.json)" = "$WINDOWS_MONITOR_BASE"
+          git merge-base --is-ancestor "$DESKTOP_PR_HEAD" HEAD
+          git diff --exit-code origin/dev "$DESKTOP_PR_HEAD" -- apps/desktop/src apps/cli packages modules native tooling
+          PRODUCT_BASE="$(jq -er '.base' apps/desktop/.omni-desktop-evidence/build.json)"
+          git merge-base --is-ancestor "$PRODUCT_BASE" "$DESKTOP_PR_HEAD"
           test "$(jq -er '.sourceSHA' apps/desktop/.omni-desktop-evidence/build.json)" = "$DESKTOP_PR_HEAD"
+          node - <<'NODE'
+          const fs = require("node:fs")
+          const crypto = require("node:crypto")
+          const manifest = JSON.parse(fs.readFileSync("apps/desktop/.omni-desktop-evidence/build.json", "utf8"))
+          const files = Object.entries(manifest.sourceHashes).filter(([file]) => /^(apps\/desktop\/src\/|apps\/cli\/|packages\/|modules\/|native\/|tooling\/)/.test(file))
+          if (!files.length) throw new Error("package manifest has no runtime source hashes")
+          for (const [file, expected] of files) {
+            const actual = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex")
+            if (actual !== expected) throw new Error(`packaged runtime source differs from test checkout: ${file}`)
+          }
+          console.log(`PACKAGE_RUNTIME_SOURCE_MATCH files=${files.length} sha=${manifest.sourceSHA} base=${manifest.base}`)
+          NODE
           echo "WINDOWS_MONITOR_BASE=$WINDOWS_MONITOR_BASE" >> "$GITHUB_ENV"
 
       - name: Typecheck scoped smoke hook and driver
@@ -309,16 +334,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: windows-monitor-reuse-${{ github.sha }}
-          path: apps/desktop/.omni-desktop-evidence/
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Preserve actual proof, red cells and source/artifact pins
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: omni-desktop-${{ matrix.os }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: apps/desktop/.omni-desktop-evidence/
           include-hidden-files: true
           if-no-files-found: error
