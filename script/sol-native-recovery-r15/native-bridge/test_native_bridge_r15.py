@@ -277,6 +277,81 @@ class NativeBridgeTests(unittest.TestCase):
         self.assertEqual(actual, current)
         self.assertEqual(proof['executionHost'], self.f.plan['executionHost'])
 
+    def test_credential_cannot_fall_back_to_cold_after_an_apply_marker(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory).resolve()
+            (target / 'native-update-attempt.json').write_text('synthetic receipt pending')
+            with mock.patch.object(self.g, 'RENEWAL_OUTPUT', target), \
+                 mock.patch.object(self.env['credentialsEntry'], 'context_from_bundle') as loader, \
+                 self.assertRaisesRegex(ValueError, 'renewal was attempted'):
+                self.g.current_credential(self.f.campaign, self.env, require_valid=False)
+            loader.assert_not_called()
+
+    def test_renewal_loads_exact_installed_sources_receipt_and_qualification(self):
+        b = self.b
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            source = root / 'source'; source.mkdir(mode=0o700)
+            output = root / 'output'; output.mkdir(mode=0o700)
+            (source / 'inputs').mkdir(mode=0o700)
+            code = b'def verify_qualification(files, pin, qualification, qualifier, unpack):\n    assert qualification == {"synthetic": True}\n'
+            manifest = b.encoded({'schema': 'sol-credential-renew-source-r15', 'entrypoint': 'credential_renew_r15.py',
+                'files': [{'path': 'renewal_evidence.py', 'sha256': b.sha(code), 'bytes': len(code)}]})
+            qualification = b.encoded({'synthetic': True})
+            receipt = b.encoded({'sourceManifestSHA256': b.sha(manifest),
+                'executionHost': self.f.restoration_proof['executionHost'],
+                'originalColdGateSHA256': self.f.cold_proof['gateSHA256'],
+                'qualificationSHA256': b.sha(qualification)})
+            descriptor = dict(sourceManifestSHA256=b.sha(manifest), receiptSHA256=b.sha(receipt),
+                              qualificationSHA256=b.sha(qualification))
+            for path, raw, mode in ((source / 'source-manifest.json', manifest, 0o400),
+                                    (source / 'renewal_evidence.py', code, 0o400),
+                                    (source / 'inputs/qualification.json', qualification, 0o400),
+                                    (output / 'refresh-readback.json', receipt, 0o600)):
+                path.write_bytes(raw)
+                path.chmod(mode)
+            with mock.patch.multiple(self.g, RENEWAL_SOURCE=source, RENEWAL_OUTPUT=output), \
+                 mock.patch.dict(self.env['manifest'], {'credentialRenewalManifestSHA256': b.sha(manifest)}):
+                evidence, raw = self.g.renewal_evidence(self.f.campaign, self.env, descriptor)
+                self.assertEqual(raw, receipt)
+                self.assertEqual(Path(evidence.__file__).parent, source)
+                cases = (('sourceManifestSHA256', 'qualified native bridge pin'),
+                         ('receiptSHA256', 'receipt or qualification differs'),
+                         ('qualificationSHA256', 'receipt or qualification differs'))
+                for key, reason in cases:
+                    with self.subTest(field=key), self.assertRaisesRegex(ValueError, reason):
+                        self.g.renewal_evidence(self.f.campaign, self.env, dict(descriptor, **{key: '1' * 64}))
+                (source / 'renewal_evidence.py').chmod(0o600)
+                (source / 'renewal_evidence.py').write_bytes(b'print("unexpected execution")')
+                (source / 'renewal_evidence.py').chmod(0o400)
+                with self.assertRaisesRegex(ValueError, 'renewal source member differs'):
+                    self.g.renewal_evidence(self.f.campaign, self.env, descriptor)
+
+    def test_current_renewal_preserves_the_original_cold_and_live_evidence(self):
+        descriptor = dict(sourceManifestSHA256='1' * 64, receiptSHA256='2' * 64, qualificationSHA256='3' * 64)
+        receipt = b'private synthetic receipt'
+        current = self.f.cold_fixture.current()
+        context = {'restorationProof': self.f.restoration_proof}
+        renewed = {'renewal': dict(descriptor, executionHost=self.f.restoration_proof['executionHost'],
+                                  originalColdGateSHA256=self.f.cold_proof['gateSHA256'])}
+        evidence = types.SimpleNamespace(verify_current=mock.Mock(return_value=renewed))
+        with mock.patch.object(self.g, 'renewal_evidence', return_value=(evidence, receipt)), \
+             mock.patch.object(self.env['credentialsEntry'], 'context_from_bundle', return_value=context) as loader, \
+             mock.patch.object(self.env['credentialRuntime'], 'capture_current', return_value=current), \
+             mock.patch.object(self.g.time, 'time', return_value=current['observedAtEpoch']):
+            actual, proof = self.g.current_credential(self.f.campaign, self.env, require_valid=True, renewal=descriptor)
+            self.assertEqual(proof, renewed)
+            self.assertEqual(actual, current)
+            self.assertEqual(loader.call_args.args[0], self.f.cold_bundle)
+            evidence.verify_current.assert_called_once_with(
+                self.env['credentials'], self.f.cold_bundle, self.f.restoration_proof, current, receipt,
+                receipt_sha256=descriptor['receiptSHA256'], renewal_manifest_sha256=descriptor['sourceManifestSHA256'],
+                cold_manifest_sha256=self.env['dependencyPins']['credentials'], qualifier=self.env['qualifier'],
+                now=current['observedAtEpoch'], require_valid=True)
+            evidence.verify_current.return_value = {'renewal': dict(renewed['renewal'], receiptSHA256='4' * 64)}
+            with self.assertRaisesRegex(ValueError, 'exact prepared renewal'):
+                self.g.current_credential(self.f.campaign, self.env, require_valid=True, renewal=descriptor)
+
     def test_cold_wrong_rows_or_expiry_blocks_admission(self):
         current = self.f.cold_fixture.current()
         changed = copy.deepcopy(current); changed['credentials'][0]['valueSHA256'] = '0' * 64
@@ -435,6 +510,156 @@ class NativeBridgeTests(unittest.TestCase):
         self.assertEqual(result['phaseBindings'], self.c.bind_validation(prepared, source,
                          self.env['nativeModules']['generate_native_finish_v11'].CHECKS))
         post.assert_not_called()
+
+    @contextlib.contextmanager
+    def additive_payload(self):
+        b, f, module = self.b, self.f, self.p.additive
+        old_review = copy.deepcopy(f.review_observation)
+        failed_review = old_review['events'][1]
+        failed_review.update(type='session.next.tool.success.1', data={'synthetic': True})
+        reviewer = 'ses_synthetic_refused_review'
+        prior_valid = f.validation_observation['events'][1]
+        call = {'tool': 'maestro_record_review', 'sessionID': reviewer, 'callID': 'old_call',
+                'input': {'validationRecordID': prior_valid['id'],
+                    'findings': [{'id': 'C1', 'severity': 'P1', 'line': 60,
+                                  'path': b.ROOT + '/data/orchestra/tool-output/synthetic.source.oracle.ts'}]}}
+        refusal = {'host': f.plan['executionHost'], 'reviewerSession': reviewer,
+            'parent': [[row['id'], row['seq'], row['type'], row['data']] for row in old_review['events']],
+            'reviewer': [['evt_synthetic_refused_call', 24, 'session.next.tool.called.1', call],
+                         ['evt_synthetic_refused_error', 25, 'session.next.tool.failed.1',
+                          {'sessionID': reviewer, 'callID': 'old_call',
+                           'error': {'message': 'MaestroReviewRejected: malformed-finding'}}]]}
+        prior = {'validationPreparation': b.asset(b.encoded(f.validation)),
+            'validationObservation': b.asset(b.encoded(f.validation_observation)), 'validationAttempt': f.attempts['validation'],
+            'reviewPreparation': b.asset(b.encoded(f.review)), 'reviewObservation': b.asset(b.encoded(old_review)),
+            'reviewAttempt': f.attempts['review'], 'recorderRefusal': b.asset(b.encoded(refusal))}
+        source = b'def synthetic_fixture(): pass\n'
+        source_manifest = {'entrypoint': module.ENTRYPOINT, 'testCount': 6, 'qualificationWorkflow': module.WORKFLOW,
+            'frozenSourceManifestSHA256': 'f' * 64,
+            'files': [{'path': module.ENTRYPOINT, 'bytes': len(source), 'sha256': b.sha(source)}]}
+        manifest_raw = b.encoded(source_manifest); pin = b.sha(manifest_raw)
+        metadata = {'schema': 'sol-github-qualification-context-r13', 'runID': 91500, 'jobID': 91501,
+                    'attempt': 1, 'headSHA': 'c' * 40, 'workflow': module.WORKFLOW}
+        outcome = {'schema': 'sol-c2-typeerror-qualification-results-r15', 'sourceManifestSHA256': pin,
+            'frozenSourceManifestSHA256': source_manifest['frozenSourceManifestSHA256'], 'executionContext': metadata,
+            'outcome': 'PASS', 'historicalBNExecuted': False, 'liveCandidateClaimed': False,
+            'controls': {name: {'oracle': expected[0], 'expectedReturnCode': expected[1], 'subjectSHA256': '1' * 64,
+                'evidence': {kind: b.asset(b'synthetic bytes') for kind in ('observation', 'attempt', 'stdout', 'stderr')}}
+                for name, expected in module.CONTROLS.items()}}
+        readback = b.encoded(outcome)
+        run = {'id': 91500, 'run_attempt': 1, 'path': module.WORKFLOW, 'head_sha': metadata['headSHA'],
+               'head_branch': 'sol-v11-operators', 'repository': {'full_name': 'gustavomhss/hugr-orchestra'},
+               'status': 'completed', 'conclusion': 'success'}
+        jobs = {'jobs': [dict(id=91501, run_id=91500, run_attempt=1, head_sha=metadata['headSHA'],
+                             status='completed', conclusion='success', labels=['ubuntu-24.04'])]}
+        roster = {'schema': 'sol-r13-source-roster', 'status': 'PASS', 'sourceManifestSHA256': pin,
+                  'files': source_manifest['files']}
+        results = {'schema': 'sol-r13-unittest-results', 'expectedTests': 6, 'discoveredTests': 6, 'testsRun': 6,
+                   'successful': True, **{key: [] for key in
+                    ('failures', 'errors', 'skipped', 'expectedFailures', 'unexpectedSuccesses')}}
+        evidence = {name: b.asset(b.encoded(value)) for name, value in
+            (('run', run), ('jobs', jobs), ('roster', roster), ('results', results),
+             ('runMetadata', dict(metadata, qualificationResultsSHA256=b.sha(readback))))}
+        evidence['log'] = b.asset(b'Ran 6 tests in 0.001s\n\nOK\n')
+        value = {'schema': module.SCHEMA, 'prior': prior,
+            'qualification': {'manifest': b.asset(manifest_raw), 'source': b.asset(source),
+                'qualification': {'jobID': 91501, 'evidence': evidence}, 'reviewerReadback': b.asset(readback)}}
+        with mock.patch.multiple(module, HOST=f.plan['executionHost'], VALIDATION_ID=prior_valid['id'],
+                VALIDATION_SEQUENCE=prior_valid['seq'], HEAD=old_review['parentHead'],
+                PINS={key: asset['sha256'] for key, asset in prior.items()}), \
+             mock.patch.dict(self.env['manifest'], {'additiveC2ManifestSHA256': pin}):
+            yield value
+
+    def prepare_additive(self, value, renewal=None):
+        b, f = self.b, self.f
+        return self.p.prepare_validation(f.campaign_raw, b.encoded(f.plan), b.encoded(f.plan_observation),
+                    b.encoded(f.c6), f.manifest, self.env, additive_round_raw=b.encoded(value),
+                    credential_renewal_raw=b.encoded(renewal) if renewal is not None else None)
+
+    def test_additive_preparation_reconstructs_exact_renewal_descriptor(self):
+        b, f = self.b, self.f
+        renewal = dict(sourceManifestSHA256='1' * 64, receiptSHA256='2' * 64, qualificationSHA256='3' * 64)
+        with self.additive_payload() as additive, mock.patch.dict(
+                self.env['manifest'], {'credentialRenewalManifestSHA256': renewal['sourceManifestSHA256']}):
+            prepared = self.prepare_additive(additive, renewal)
+            self.assertEqual(prepared['state']['credentialRenewal'], renewal)
+            self.assertEqual(b.unpack(prepared['sources']['renewalProof']), b.encoded(renewal))
+            self.assertNotIn('renewalProof', f.validation['sources'])
+            self.assertEqual(self.p.validate_preparation(f.campaign_raw, prepared, f.manifest, self.env), prepared)
+            tampered = copy.deepcopy(prepared)
+            tampered['state']['credentialRenewal']['receiptSHA256'] = '4' * 64
+            self.rejected(lambda: self.p.validate_preparation(f.campaign_raw, tampered, f.manifest, self.env))
+
+    def test_current_observer_cross_checks_renewal_without_changing_legacy_evidence(self):
+        b, f = self.b, self.f
+        self.p.checked_observation(f.validation, f.validation_observation, self.env)
+        renewal = dict(sourceManifestSHA256='1' * 64, receiptSHA256='2' * 64, qualificationSHA256='3' * 64)
+        prepared = copy.deepcopy(f.validation)
+        prepared['state']['credentialRenewal'] = renewal
+        observed = copy.deepcopy(f.validation_observation)
+        observed['preparationSHA256'] = b.sha(b.encoded(prepared))
+        evidence = dict(renewal, executionHost=prepared['executionHost'],
+                        originalColdGateSHA256=prepared['transportPins']['coldGateSHA256'])
+        observed['guard']['credentialEvidence'] = {'renewal': evidence}
+        self.p.checked_observation(prepared, observed, self.env)
+        evidence['receiptSHA256'] = '4' * 64
+        with self.assertRaisesRegex(ValueError, 'exact prepared renewal'):
+            self.p.checked_observation(prepared, observed, self.env)
+
+    def test_additive_requalification_keeps_original_native_bindings_and_scope(self):
+        with self.additive_payload() as packet:
+            value = self.prepare_additive(packet)
+            self.assertEqual(self.p.validate_preparation(self.f.campaign_raw, value, self.f.manifest, self.env), value)
+            self.assertEqual(value['expectedSequence'], self.p.additive.HEAD)
+            self.assertEqual(value['state']['workCardID'], self.p.additive.CARD)
+            self.assertEqual(value['input']['checks'], self.f.validation['input']['checks'])
+            for key in ('planRevisionID', 'contextRecordID', 'contextHash'):
+                self.assertEqual(value['input'][key], self.f.validation['input'][key])
+            for key in ('c6', 'planPreparation', 'planObservation'):
+                self.assertEqual(value['sources'][key], self.f.validation['sources'][key])
+            self.assertEqual(self.p.phase_dir(self.f.validation), 'validation')
+            self.assertEqual(self.p.phase_dir(value), 'validation-c2-additive')
+            self.assertEqual(self.p.phase_dir(dict(value, phase='review')), 'review-c2-additive')
+            self.assertEqual(value['state']['priorNativeRound']['reviewOutcome'], 'terminal-without-review-receipt')
+            self.assertEqual(value['state']['additiveC2']['qualification']['testsRun'], 6)
+
+    def test_additive_requires_exact_frozen_attempts_and_refusal(self):
+        with self.additive_payload() as packet:
+            for key in ('validationAttempt', 'reviewAttempt', 'recorderRefusal'):
+                changed = copy.deepcopy(packet)
+                asset = changed['prior'][key]
+                changed['prior'][key] = self.b.asset(self.b.unpack(asset) + b' ')
+                with self.subTest(asset=key), self.assertRaisesRegex(ValueError, 'recorder refusal bytes differ'):
+                    self.prepare_additive(changed)
+
+    def test_additive_c2_receipt_requires_qualification_result_bytes(self):
+        with self.additive_payload() as packet:
+            asset = packet['qualification']['reviewerReadback']
+            packet['qualification']['reviewerReadback'] = self.b.asset(self.b.unpack(asset) + b' ')
+            with self.assertRaisesRegex(ValueError, 'raw result from this qualification job'):
+                self.prepare_additive(packet)
+
+    def test_additive_attempt_keeps_original_marker_and_submits_at_most_once(self):
+        with self.additive_payload() as raw:
+            value = self.prepare_additive(raw)
+            with self.engine_context() as (folder, guard, post, stack):
+                original_folder = folder / 'validation'
+                self.env['engine'].directory(folder)
+                self.env['engine'].directory(original_folder)
+                original = original_folder / 'attempt.json'
+                original.write_bytes(self.b.unpack(raw['prior']['validationAttempt']))
+                guard.return_value = self.f.guard_value(value)
+                stage = stack.enter_context(mock.patch.object(self.p.additive, 'stage_reviewer_files'))
+                inspection = self.r.execute(self.packet('inspect', value), {}, self.env, self.f.manifest)
+                packet = self.packet('admit', value)
+                packet['inspection'] = self.b.asset(self.b.encoded(inspection))
+                accepted = self.r.execute(packet, {}, self.env, self.f.manifest)
+                self.assertEqual(accepted['state'], 'admitted')
+                self.assertEqual(original.read_bytes(), self.b.unpack(raw['prior']['validationAttempt']))
+                self.assertTrue((folder / 'validation-c2-additive/attempt.json').is_file())
+                stage.assert_called_once_with(value, self.env, create=True)
+                self.rejected(lambda: self.r.execute(packet, {}, self.env, self.f.manifest))
+                post.assert_called_once()
 
     def test_native_database_reader_is_query_only(self):
         with tempfile.TemporaryDirectory() as directory:

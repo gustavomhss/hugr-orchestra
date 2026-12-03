@@ -79,7 +79,7 @@ def execute(packet, context, env, manifest):
         return env['engine'].run_c6(packet, prepared_raw, prepared, context, env)
     before = g.guard(prepared, context, env, expected=prepared['expectedSequence'], idle=True, admission=True)
     evidence = g.historical_evidence(prepared, env, current=prepared['phase'] != 'plan')
-    folder = g.ROUND / prepared['phase']
+    folder = g.ROUND / p.phase_dir(prepared)
     for name in ('attempt.json', 'response.json'):
         b.need(not os.path.lexists(folder / name), 'This phase already has an outcome/attempt; observe without another POST')
     with g.database() as db:
@@ -99,6 +99,8 @@ def execute(packet, context, env, manifest):
         if prepared['phase'] != 'plan':
             delivery = env['engine'].c2_delivery(p.plan_of(prepared), env['nativeModules'], create=False)
             b.need(delivery == prepared['state']['c2ReviewerDelivery'], 'Current C2 delivery changed')
+        if prepared['phase'] == 'review':
+            p.additive.stage_reviewer_files(p.validation_of(prepared), env, create=False)
         return inspection
     supplied_raw = b.unpack(packet['inspection']); supplied = b.parsed(supplied_raw)
     for name in ('schema', 'state', 'phase', 'executionHost', 'sourceManifestSHA256', 'campaign',
@@ -120,6 +122,7 @@ def execute(packet, context, env, manifest):
     delivery = env['engine'].c2_delivery(p.plan_of(prepared), env['nativeModules'], create=True)
     if prepared['phase'] != 'plan':
         b.need(delivery == prepared['state']['c2ReviewerDelivery'], 'Actual C2 delivery no longer matches the current card')
+        p.additive.stage_reviewer_files(p.validation_of(prepared), env, create=prepared['phase'] == 'validation')
     before = g.guard(prepared, context, env, expected=prepared['expectedSequence'], idle=True, admission=True)
     b.need(not any(os.path.lexists(folder / name) for name in ('attempt.json', 'response.json')),
            'Phase acquired an attempt/outcome while staging')

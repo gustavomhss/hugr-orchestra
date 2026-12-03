@@ -183,6 +183,36 @@ class HandoffR15Tests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 H.checked_current_state(state, self.env, self.manifest)
 
+    def test_additive_handoff_binds_native_refusal_and_uses_only_its_approved_review_pointer(self):
+        b = self.b; additive = self.env['prepare'].additive
+        original = self.bound['authority']
+        source_pin = b.sha(b'SYNTHETIC additive qualification')
+        prior = {'validationRecordID': additive.VALIDATION_ID, 'validationSequence': additive.VALIDATION_SEQUENCE,
+                 'reviewTerminalSequence': additive.HEAD, 'reviewOutcome': 'terminal-without-review-receipt',
+                 'recorderRefusalSHA256': additive.PINS['recorderRefusal']}
+        state = dict(original['state'], workCardID=additive.CARD,
+            nativeArtifactDirectory=H.ROUND_DIRECTORY + '/validation-c2-additive', priorNativeRound=prior,
+            additiveC2={'qualification': {'sourceManifestSHA256': source_pin}})
+        pointer = dict(original['activeReview'], workCardID=additive.CARD)
+        approved = dict(original, state=state, activeReview=pointer)
+        actual = H.ROUND_DIRECTORY + '/review-c2-additive/active-review.json'
+        with mock.patch.object(additive, 'HOST', self.f.authority['executionHost']), \
+             mock.patch.dict(self.env['manifest'], {'additiveC2ManifestSHA256': source_pin}):
+            guarded = H.review_guard(state, b.encoded(pointer), approved, self.env, self.manifest)
+            self.assertEqual(guarded['current']['path'], actual)
+            self.assertEqual(self.bridge['guard'].active_review_path(state), actual)
+            with self.assertRaisesRegex(ValueError, 'Actual R15 review pointer differs'):
+                H.review_guard(state, b.encoded(original['activeReview']), approved, self.env, self.manifest)
+            with self.assertRaisesRegex(ValueError, 'exact prior refusal'):
+                H.checked_current_state(dict(state, priorNativeRound=dict(prior, recorderRefusalSHA256='0' * 64)),
+                                        self.env, self.manifest)
+            with self.assertRaisesRegex(ValueError, 'native validation directory'):
+                H.checked_current_state(dict(state, nativeArtifactDirectory=original['state']['nativeArtifactDirectory']),
+                                        self.env, self.manifest)
+            with self.assertRaisesRegex(ValueError, 'exact prior refusal'):
+                H.checked_current_state(dict(state, r15SourceManifestSHA256=self.env['prepare'].PRIOR_VALIDATION_MANIFEST),
+                                        self.env, self.manifest)
+
     def test_actual_source_qualification_requires_linux_and_exact_test_count(self):
         for name in ('jobs', 'results'):
             bad = copy.deepcopy(self.bundle)
@@ -387,7 +417,10 @@ class HandoffR15Tests(unittest.TestCase):
 
     def test_held_current_source_contains_real_native_reader_and_new_pointer(self):
         remote = self.bridge['source'].adapted_held_remote(self.files['qualified/held_candidate_v11.py'].decode())
-        self.assertEqual(remote.count("pathlib.Path(" + repr(H.ACTIVE_REVIEW_PATH) + ")"), 2)
+        self.assertEqual(remote.count("_r15_active_review_path(state)"), 2)
+        constants = self.bridge['source'].held_remote_constants(self.modules)
+        self.assertIn("_HC_CARD = payload['state']['workCardID']", constants)
+        self.assertIn('_r13_guard.active_review_path(state)', H.PRELUDE)
         self.assertIn("subprocess.run([_r14_native_bun(), '--eval', _HC_NATIVE_READER]", remote)
         self.assertIn('executableSHA256', H.PRELUDE)
 

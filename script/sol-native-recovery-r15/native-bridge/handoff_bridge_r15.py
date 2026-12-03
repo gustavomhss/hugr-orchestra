@@ -122,13 +122,34 @@ def checked_current_state(state, env, manifest_sha):
     need(isinstance(state, dict), 'Actual current state required')
     c = env['contract']
     for key, wanted in (('sessionID', b.SID), ('projectID', b.PROJECT), ('runtimeRevision', b.RUNTIME),
-                         ('workCardID', b.CARD), ('methodVersion', b.METHOD),
+                         ('methodVersion', b.METHOD),
                          ('catalogAfterSeq', b.CATALOG_BASELINE),
                          ('planRevisionID', b.SOURCE_PLAN_ID), ('contextRecordID', b.SOURCE_CONTEXT_ID),
                          ('planCurrentOrigin', b.SOURCE_HOST)):
         need(state.get(key) == wanted, 'Current R15 state differs: ' + key)
-    need(state.get('r15SourceManifestSHA256') in (manifest_sha, env['prepare'].PRIOR_VALIDATION_MANIFEST),
-         'Only a qualified current or retained same-host validation state is allowed')
+    p = env['prepare']; card = state.get('workCardID')
+    validation_manifest = state.get('r15SourceManifestSHA256')
+    need(card in (b.CARD, p.additive.CARD), 'Exact original or additive R15 work card required')
+    need(state.get('nativeArtifactDirectory') == str(phase_directory(dict(phase='validation', state=state), env)),
+         'The work card must retain its own native validation directory')
+    if card == b.CARD:
+        need(validation_manifest in (manifest_sha, p.PRIOR_VALIDATION_MANIFEST)
+             and 'priorNativeRound' not in state and 'additiveC2' not in state,
+             'The original card must use its own qualified validation source')
+    else:
+        prior = state.get('priorNativeRound', {})
+        qualification = state.get('additiveC2', {}).get('qualification', {})
+        need(validation_manifest == manifest_sha
+             and tuple(state.get(key) for key in ('hostRun', 'hostJob', 'hostAttempt'))
+             == tuple(p.additive.HOST[key] for key in ('runID', 'jobID', 'attempt'))
+             and prior.get('validationRecordID') == p.additive.VALIDATION_ID
+             and prior.get('validationSequence') == p.additive.VALIDATION_SEQUENCE
+             and prior.get('reviewTerminalSequence') == p.additive.HEAD
+             and prior.get('reviewOutcome') == 'terminal-without-review-receipt'
+             and prior.get('recorderRefusalSHA256') == p.additive.PINS['recorderRefusal']
+             and qualification.get('sourceManifestSHA256') == env['manifest'].get('additiveC2ManifestSHA256')
+             and b.digest(qualification.get('sourceManifestSHA256')),
+             'The additive card must preserve its exact prior refusal and qualified source on the same executor')
     need(state.get('intentSHA256') == c.INTENT_SHA
          and state.get('frozenTestSHA256') == c.FIXED_ASSETS['frozenN'],
          'Exact original worker intent and frozen N required')
@@ -137,6 +158,14 @@ def checked_current_state(state, env, manifest_sha):
     for key in ('workCardHash', 'contextHash', 'revisionHash', 'campaignSHA256'):
         need(b.digest(state.get(key)), 'Current authority hash required: ' + key)
     return state
+
+def phase_directory(prepared, env):
+    return Path(ROUND_DIRECTORY) / env['prepare'].phase_dir(prepared)
+
+
+def active_review_path(state, env):
+    return str(phase_directory(dict(phase='review', state=state), env) / 'active-review.json')
+
 
 def reconstruct(bundle, env, manifest_sha):
     """Reconstruct the archived plan and the two live native admissions."""
@@ -171,6 +200,10 @@ def reconstruct(bundle, env, manifest_sha):
     validation_raw = b.unpack(review['sources']['validationPreparation'])
     validation_observed_raw = b.unpack(review['sources']['validationObservation'])
     validation = b.parsed(validation_raw); validation_observed = b.parsed(validation_observed_raw)
+    need(validation['state'] == review['state'] == state
+         and validation['input']['workCardID'] == review['activeReview']['workCardID'] == state['workCardID']
+         and ('additiveRound' in validation['sources']) == (state['workCardID'] == env['prepare'].additive.CARD),
+         'Current Handoff must bind exactly the approved work card and its validation lineage')
     plan_raw = b.unpack(validation['sources']['planPreparation'])
     plan_observed_raw = b.unpack(validation['sources']['planObservation'])
     plan = b.parsed(plan_raw); plan_observed = b.parsed(plan_observed_raw)
@@ -238,6 +271,7 @@ def validate(bundle, env, manifest_sha):
         'historicalNativeProofHost': value['historicalNativeProofHost'],
         'transportPins': value['transportPins'], 'bindings': value['bindings'],
         'parentTerminalSequence': value['parentTerminalSequence'],
+        'activeReviewPath': active_review_path(bound['state'], env),
         'reviewRecordID': bound['records']['native-review.json']['id'],
         'reviewRecordSHA256': sha(encoded(bound['records']['native-review.json'])),
         'campaignSHA256': value['campaign']['sha256'], 'c2Qualification': value['c2Qualification'],
@@ -252,12 +286,17 @@ def validate(bundle, env, manifest_sha):
 
 def review_guard(state, pointer_raw, authority, env, manifest_sha):
     checked_current_state(state, env, manifest_sha); pointer = b.parsed(pointer_raw)
-    need(pointer_raw == encoded(authority['activeReview']) and pointer == authority['activeReview']
+    wanted = dict(authority['state'])
+    if 'validationRecordID' in state:
+        wanted['validationRecordID'] = authority['bindings']['validationRecordID']
+    need(state == wanted and pointer_raw == encoded(authority['activeReview'])
+         and pointer == authority['activeReview']
          and pointer['validationRecordID'] == authority['bindings']['validationRecordID']
          and pointer['workCardID'] == state['workCardID'] and pointer['workCardHash'] == state['workCardHash'],
          'Actual R15 review pointer differs')
     return {'historicalBackupPath': b.ROOT + '/operator/active-review.json',
-        'current': {'path': ACTIVE_REVIEW_PATH, 'bytes': len(pointer_raw), 'sha256': sha(pointer_raw), 'mode': 0o600},
+        'current': {'path': active_review_path(state, env),
+                    'bytes': len(pointer_raw), 'sha256': sha(pointer_raw), 'mode': 0o600},
         'expectedValue': pointer, 'validationID': pointer['validationRecordID'],
         'contextRecordID': state['contextRecordID'], 'contextHash': state['contextHash'],
         'historicalPointerRewritten': False}
@@ -321,8 +360,11 @@ def native_preservation(db, context, payload, bound, env, modules):
     need(not any(os.path.lexists(plan_dir / name) for name in ('attempt.json', 'response.json')),
          'The restored plan has no current admission')
     g.check_observation_records(db, bound['planObservation'])
+    if 'additiveRound' in bound['validation']['sources']:
+        g.verify_additive_history(db, bound['validation'])
     for phase in CURRENT_PHASES:
-        folder = Path(ROUND_DIRECTORY) / phase; prepared = bound['preparations'][phase]
+        prepared = bound['preparations'][phase]
+        folder = phase_directory(prepared, env)
         need(g.regular(folder / 'prepared.json', mode=0o600) == bound['preparationRaws'][phase]
              and g.regular(folder / 'input.json', mode=0o600) == encoded(prepared['input'])
              and g.regular(folder / 'request.json', mode=0o600) == b.unpack(prepared['request'])
@@ -345,7 +387,7 @@ def native_preservation(db, context, payload, bound, env, modules):
                and event['data'].get('validationRecordID') == value['bindings']['validationRecordID']
                and event['data'].get('stage', 'plan') == 'plan']
     need(reviews == [bound['records']['native-review.json']], 'Fresh plan review is no longer unique')
-    pointer = g.regular(ACTIVE_REVIEW_PATH, mode=0o600)
+    pointer = g.regular(active_review_path(state, env), mode=0o600)
     review = review_guard(state, pointer, value, env, value['sourceManifestSHA256'])
     if payload.get('activeReviewGuard') is not None:
         need(payload['activeReviewGuard'] == review, 'Prepared current pointer differs')
@@ -392,7 +434,9 @@ def guard(context, modules, files, payload, env, manifest_sha, *,
     need(phase in PHASES, 'Explicit Handoff operation phase required')
     require_valid = not readback_only and not post_task and phase in ('presentation-inspect', 'presentation-apply', 'owner-inspect',
                               'owner-apply', 'fallback-inspect', 'fallback-apply')
-    current, credential = g.current_credential(bound['campaign'], env, require_valid=require_valid)
+    renewal = state.get('credentialRenewal')
+    current, credential = g.current_credential(bound['campaign'], env, require_valid=require_valid,
+                                               **({'renewal': renewal} if renewal is not None else {}))
     need(current['executionHost'] == proof['executionHost']
          and current['gateSHA256'] == context['coldGateSHA256'], 'Current credential/custody host differs')
     if post_task:
@@ -409,11 +453,14 @@ def guard(context, modules, files, payload, env, manifest_sha, *,
         case = restoration['currentState']
         filesystem = {'preTaskCurrentRestoration': restoration, 'excludedCurrentTaskPaths': []}
         modules['permissions_v11'].new_arm_absent(modules['continuation_r11'])
-    pointer = g.regular(ACTIVE_REVIEW_PATH, mode=0o600)
+    pointer = g.regular(active_review_path(state, env), mode=0o600)
     review_guard(state, pointer, bound['authority'], env, manifest_sha)
+    validation = bound['validation']
     for name in ('preparation-state.json', 'work-card.txt'):
-        need(g.regular(Path(ROUND_DIRECTORY) / 'validation' / name, mode=0o600) == bound['currentRaws'][name],
+        need(g.regular(phase_directory(validation, env) / name, mode=0o600) == bound['currentRaws'][name],
              'Current native validation source changed: ' + name)
+    if 'additiveRound' in validation['sources']:
+        env['prepare'].additive.stage_reviewer_files(validation, env, create=False)
     if verify_staged:
         for name, expected in dict(bound['currentRaws'],
                                    **{'r15-authority-bundle.json': encoded(payload['r15Authority'])}).items():
@@ -510,6 +557,8 @@ def _r13_check_h3_hosts(state):
          'Actual H3 transport differs')
 def v11_held_dispatch_readback(value):
     return _r14_source.checked_held_dispatch(value, payload['state'], payload['firstDispatch'])
+def _r15_active_review_path(state):
+    return pathlib.Path(_r13_guard.active_review_path(state))
 def _r14_native_bun():
     need(_r13_last_guard is not None, 'Fresh current runtime guard required before native reader')
     binary = _r13_last_guard['runtime']['nativeBinary']
@@ -575,8 +624,28 @@ def bootstrap_handoff(env, source_manifest_sha, *, handoff_directory=None):
     source_text = files['handoff_source_r13.py'].decode()
     need(source_text.count("'sol-native-scope-recovery-r14-c2'") == 4
          and source_text.count("'sol-recovery-20261202-r14-c2'") == 1, 'Frozen current card/method anchors differ')
-    source_text = source_text.replace("'sol-native-scope-recovery-r14-c2'", repr(b.CARD)).replace(
-        "'sol-recovery-20261202-r14-c2'", repr(b.METHOD))
+    for before, after, label in (
+        ("def checked_inputs(raws, state, execution_host):", "def checked_inputs(raws, state, execution_host, work_card_id):",
+         "validated work card parameter"),
+        ("state['workCardID'] == 'sol-native-scope-recovery-r14-c2'", "state['workCardID'] == work_card_id",
+         "check exact validated card on owner input"),
+        ("    authority.checked_current_state(state)\n    function = bind_function(adapted_checked_inputs",
+         "    work_card_id = authority.checked_current_state(state)['workCardID']\n    function = bind_function(adapted_checked_inputs",
+         "resolve work card from validated state"),
+        ("return function(raws, state, host)", "return function(raws, state, host, work_card_id)",
+         "carry exact validated state card into qualified code"),
+        ('"held[\'workCardID\'] == \'sol-native-scope-recovery-r14-c2\'"',
+         '"held[\'workCardID\'] == state[\'workCardID\']"', "compare held card to validated state"),
+        ("    need(held['workCardID'] == 'sol-native-scope-recovery-r14-c2' and",
+         "    authority.checked_current_state(state)\n    need(held['workCardID'] == state['workCardID'] and",
+         "bind checked held intent to the exact validated card"),
+        ("_HC_CARD = 'sol-native-scope-recovery-r14-c2'", "_HC_CARD = payload['state']['workCardID']",
+         "current H3 card from the verified operation"),
+        ("'pathlib.Path(' + repr(ACTIVE_REVIEW_R14) + ')'", "'_r15_active_review_path(state)'",
+         "current H3 pointer from validated state"),
+        ("'sol-recovery-20261202-r14-c2'", repr(b.METHOD), "unchanged method"),
+    ):
+        source_text = once(source_text, before, after, label)
     source_text = replace_definition(source_text, 'evidence_program', """def evidence_program(modules, host, state, include_c6=True, *, include_historical=None,
                      authority_bundle=None, files=None):
     need(type(include_c6) is bool and (include_historical is None or type(include_historical) is bool),
@@ -660,6 +729,8 @@ def bootstrap_handoff(env, source_manifest_sha, *, handoff_directory=None):
         return result
     guard_module = types.SimpleNamespace(
         guard=current_guard, preserved_files=preserved,
+        active_review_path=lambda state: active_review_path(checked_current_state(state, environment, source_manifest_sha),
+                                                           environment),
         native_preservation=lambda db, context, modules, payload, state, files:
             native_preservation(db, context, payload, reconstruct(payload['r15Authority'], environment,
                 source_manifest_sha), environment, modules),
@@ -743,15 +814,16 @@ def execute(packet, context, env, bridge):
 def tail_bridge(env, source_manifest_sha, authority_bundle, context):
     bridge = bootstrap_handoff(env, source_manifest_sha)
     prep = bridge['prep']; source = bridge['source']
-    prep.provenance(context, bridge['modules'], bridge['files'], source_manifest_sha,
-                    bridge['operatorSHA256'], authority_bundle)
+    provenance = prep.provenance(context, bridge['modules'], bridge['files'], source_manifest_sha,
+                                 bridge['operatorSHA256'], authority_bundle)
+    pointer = provenance['r15Authority']['activeReviewPath']
     prepared = types.SimpleNamespace(**vars(prep))
     prepared.provenance = lambda context, modules, files, manifest, operator: prep.provenance(
         context, modules, files, manifest, operator, authority_bundle)
     current_source = types.SimpleNamespace(**vars(source))
     current_source.evidence_program = lambda modules, host, state, include_c6=True, **options: source.evidence_program(
         modules, host, state, include_c6, authority_bundle=authority_bundle, files=bridge['files'], **options)
-    return dict(bridge, prep=prepared, source=current_source)
+    return dict(bridge, prep=prepared, source=current_source, activeReviewPath=pointer)
 
 def prepare_authority_bundle(authority_raw, qualification, attempts, env, manifest_sha):
     need(set(attempts) == set(CURRENT_PHASES), 'Current VALID and review attempts required')

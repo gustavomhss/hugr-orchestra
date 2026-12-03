@@ -85,6 +85,8 @@ def engine(env, current_contract, prepare, guard):
     for name in ('directory', 'exclusive', 'post', 'c2_delivery'):
         values[name], hashes[name] = compile_function(raw, name, space)
     values['phase_observe'], hashes['phase_observe'] = compile_function(raw, 'phase_observe', space, (
+        ("path = g.ROUND / prepared['phase']", "path = g.ROUND / prep.phase_dir(prepared)",
+         'resolve exact original or additive attempt namespace'),
         ("pending = db.execute('SELECT count(*) FROM session_input WHERE promoted_seq IS NULL').fetchone()[0]",
          "pending = db.execute('SELECT count(*) FROM session_input WHERE promoted_seq IS NULL').fetchone()[0]\n        event_prefix = g.prefix(db, current)", 'retain actual new event seals'),
         ("'parentHead': current, 'events': events, 'active': active, 'pendingInputs': pending,",

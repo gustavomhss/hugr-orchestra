@@ -136,7 +136,7 @@ class BridgeFixture:
         env['documents'] = composition.documents(env, self.c)
         facade = types.SimpleNamespace(documentary_plan=lambda plan, actual_env: p.documentary_plan(plan, actual_env),
             check_c6=lambda report, plan, observed, modules: p.check_c6(report, plan, observed, modules, env),
-            plan_of=p.plan_of)
+            plan_of=p.plan_of, phase_dir=p.phase_dir)
         env['engine'] = composition.engine(env, self.c, facade, env['guard'])
         self.plan = p.prepare_plan(self.campaign_raw, self.manifest, env)
         self.attempts = {}

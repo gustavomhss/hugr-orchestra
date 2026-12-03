@@ -9,6 +9,7 @@ import sqlite3
 import stat
 import sys
 import time
+import types
 
 import bridge_common_r15 as b
 import bridge_contract_r15 as p
@@ -16,6 +17,9 @@ import bridge_contract_r15 as p
 ROOT = Path(b.ROOT)
 ROUND = Path(b.NAMESPACE)
 DB = ROOT / 'orchestra.sqlite'
+RENEWAL_SOURCE = ROOT / 'operator/credential-renew-source-r15'
+RENEWAL_OUTPUT = ROOT / 'operator/credential-refresh-r14'
+RENEWAL_MARKERS = ('apply-attempt.json', 'native-update-attempt.json', 'refresh-readback.json')
 
 def now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -69,20 +73,72 @@ def prefix(db, through):
     return {'throughSequence': through, 'eventCount': len(rows), 'lastEventID': rows[-1][0],
             'lastSealHash': rows[-1][4], 'rawEventsSHA256': b.sha(raw)}
 
-def current_credential(bound, env, *, require_valid):
+def renewal_evidence(bound, env, descriptor):
+    source_pin = p.credential_renewal_descriptor(descriptor, env)['sourceManifestSHA256']
+    raw_manifest = regular(RENEWAL_SOURCE / 'source-manifest.json', mode=0o400)
+    b.need(b.sha(raw_manifest) == source_pin, 'Installed renewal source manifest differs')
+    manifest = b.parsed(raw_manifest)
+    b.need(manifest.get('schema') == 'sol-credential-renew-source-r15'
+           and manifest.get('entrypoint') == 'credential_renew_r15.py', 'Qualified renewal source schema differs')
+    files = {'source-manifest.json': raw_manifest}
+    for item in manifest['files']:
+        name = item['path']; path = Path(name)
+        b.need(not path.is_absolute() and '..' not in path.parts and str(path) == name
+               and name != '.' and name not in files, 'Unsafe or repeated renewal source path')
+        raw = regular(RENEWAL_SOURCE / path, mode=0o400)
+        b.need(len(raw) == item['bytes'] and b.sha(raw) == item['sha256'],
+               'Installed renewal source member differs: ' + name)
+        files[name] = raw
+    receipt_raw = regular(RENEWAL_OUTPUT / 'refresh-readback.json', mode=0o600)
+    qualification_raw = regular(RENEWAL_SOURCE / 'inputs/qualification.json', mode=0o400)
+    b.need(b.sha(receipt_raw) == descriptor['receiptSHA256']
+           and b.sha(qualification_raw) == descriptor['qualificationSHA256'],
+           'Installed renewal receipt or qualification differs')
+    receipt = b.parsed(receipt_raw)
+    b.need(receipt['sourceManifestSHA256'] == source_pin
+           and receipt['executionHost'] == bound['restoration']['executionHost']
+           and receipt['originalColdGateSHA256'] == bound['cold']['gateSHA256']
+           and receipt['qualificationSHA256'] == descriptor['qualificationSHA256'],
+           'Renewal receipt does not bind the same executor, original COLD and actual qualification')
+    evidence_path = RENEWAL_SOURCE / 'renewal_evidence.py'
+    evidence = types.ModuleType('r15_installed_renewal_evidence')
+    evidence.__file__ = str(evidence_path)
+    exec(compile(files[evidence_path.name], evidence.__file__, 'exec'), evidence.__dict__)
+    evidence.verify_qualification(files, source_pin, b.parsed(qualification_raw), env['qualifier'], b.unpack)
+    return evidence, receipt_raw
+
+
+def current_credential(bound, env, *, require_valid, renewal=None):
+    if renewal is None:
+        b.need(not any(os.path.lexists(RENEWAL_OUTPUT / name) for name in RENEWAL_MARKERS),
+               'A credential renewal was attempted. The exact current receipt and qualification are required.')
+    else:
+        evidence, receipt = renewal_evidence(bound, env, renewal)
     directories = env['directories']
+    cold = b.parsed(b.unpack(bound['bundle']['cold']))
+    restored = b.parsed(b.unpack(bound['bundle']['restoration']))
+    cold_pin = env['dependencyPins']['credentials']
     context = env['credentialsEntry'].context_from_bundle(
-        b.parsed(b.unpack(bound['bundle']['cold'])), b.parsed(b.unpack(bound['bundle']['restoration'])),
-        directories['credentials'], env['dependencyPins']['credentials'],
+        cold, restored, directories['credentials'], cold_pin,
         directories['restorer'], env['dependencyPins']['restorer'], directories['legacyRestorer'])
     b.need(context['restorationProof'] == bound['restoration'], 'COLD current loader changed restoration identity')
-    current = env['credentialRuntime'].capture_current(
-        b.parsed(b.unpack(bound['bundle']['cold'])), bound['restoration'], context)
-    proof = env['credentials'].verify_current(
-        b.parsed(b.unpack(bound['bundle']['cold'])), bound['restoration'], current,
-        now=time.time(), require_valid=require_valid,
-        source_manifest_sha=env['dependencyPins']['credentials'], qualifier=env['qualifier'])
+    current = env['credentialRuntime'].capture_current(cold, bound['restoration'], context)
+    qualifier = env['qualifier']
+    observed_at = time.time()
+    if renewal is None:
+        proof = env['credentials'].verify_current(
+            cold, bound['restoration'], current, now=observed_at, require_valid=require_valid,
+            source_manifest_sha=cold_pin, qualifier=qualifier)
+    else:
+        proof = evidence.verify_current(
+            env['credentials'], cold, bound['restoration'], current, receipt,
+            receipt_sha256=renewal['receiptSHA256'], renewal_manifest_sha256=renewal['sourceManifestSHA256'],
+            cold_manifest_sha256=cold_pin, qualifier=qualifier, now=observed_at, require_valid=require_valid)
+        b.need(proof['renewal'] == dict(renewal,
+                   executionHost=bound['restoration']['executionHost'], originalColdGateSHA256=bound['cold']['gateSHA256']),
+               'Current credential evidence differs from the exact prepared renewal')
     return current, proof
+
 
 def check_observation_records(db, observed):
     for record in observed['events']:
@@ -97,8 +153,7 @@ def prior_phases(db, prepared, env, plan_observation=None):
         bound = c.bind_plan(prepared, plan_observation)
         check_observation_records(db, plan_observation)
         return bound['planRevisionID']
-    validation = prepared if prepared['phase'] == 'validation' else b.parsed(
-        b.unpack(prepared['sources']['validationPreparation']))
+    validation = p.validation_of(prepared)
     plan = p.plan_of(validation)
     observed = b.parsed(b.unpack(validation['sources']['planObservation']))
     bound = c.bind_plan(plan, observed)
@@ -107,13 +162,35 @@ def prior_phases(db, prepared, env, plan_observation=None):
            and regular(ROUND / 'c6/response.json', mode=0o600) == b.unpack(validation['sources']['c6']),
            'Restored plan evidence or actual successor C6 changed')
     check_observation_records(db, observed)
+    if 'additiveRound' in validation['sources']:
+        verify_additive_history(db, validation)
     if prepared['phase'] == 'review':
-        b.need(regular(ROUND / 'validation/prepared.json', mode=0o600) == b.encoded(validation),
+        b.need(regular(ROUND / p.phase_dir(validation) / 'prepared.json', mode=0o600) == b.encoded(validation),
                'Actual new validation preparation changed')
         observed = b.parsed(b.unpack(prepared['sources']['validationObservation']))
         c.bind_validation(validation, observed, env['nativeModules']['generate_native_finish_v11'].CHECKS)
         check_observation_records(db, observed)
     return bound['planRevisionID']
+
+def verify_additive_history(db, validation):
+    prior = p.additive.prior_round(b.parsed(b.unpack(validation['sources']['additiveRound'])))
+    for phase in ('validation', 'review'):
+        folder = ROUND / phase
+        b.need(regular(folder / 'prepared.json', mode=0o600) == prior[phase + 'Preparation']
+               and regular(folder / 'attempt.json', mode=0o600) == prior[phase + 'Attempt'],
+               'Preserved original phase material changed: ' + phase)
+        check_observation_records(db, b.parsed(prior[phase + 'Observation']))
+    refusal = json.loads(prior['recorderRefusal'])
+    for identity, seq, kind, data in refusal['reviewer']:
+        actual = db.execute('SELECT seq,type,data FROM event WHERE aggregate_id=? AND id=?',
+                            (refusal['reviewerSession'], identity)).fetchone()
+        b.need(actual is not None and actual[:2] == (seq, kind) and json.loads(actual[2]) == data,
+               'Actual refusal in the previous Lucy Session changed')
+    b.need(not any(row['type'].startswith('maestro.review.received.')
+                   and row['data'].get('validationRecordID') == p.additive.VALIDATION_ID
+                   for row in events_after(db, p.additive.VALIDATION_SEQUENCE)),
+           'A receipt appeared for the prior VALID; reconcile before the new round')
+
 
 def parent_tail(db, head):
     return events_after(db, max(head - 3, -1), through=head)
@@ -137,7 +214,8 @@ def guard(prepared, context, env, *, expected=None, idle=False, admission=False,
            'Current phase/campaign execution host differs')
     actual = verified_restoration(context, env, idle=idle)
     b.need(actual['proof'] == bound['restoration'], 'Actual current restoration differs from prepared proof')
-    credential_current, credential_proof = current_credential(bound, env, require_valid=admission)
+    credential_current, credential_proof = current_credential(
+        bound, env, require_valid=admission, renewal=prepared.get('state', {}).get('credentialRenewal'))
     b.need(credential_current['executionHost'] == prepared['executionHost']
            and credential_current['gateSHA256'] == prepared['transportPins']['coldGateSHA256'],
            'Actual credential belongs to a different execution context')

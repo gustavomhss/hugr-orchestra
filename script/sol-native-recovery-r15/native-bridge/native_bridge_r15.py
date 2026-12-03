@@ -124,6 +124,7 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
     credential_modules = {}
     for name in ('credentials_r15', 'credential_runtime_r15', 'credential_cold_r15', 'custody_common_r11'):
         credential_modules[name] = load(name, credential_files[name + '.py'], directories['credentials'] / (name + '.py'))
+    load('bridge_additive_r15', files['bridge_additive_r15.py'], directory / 'bridge_additive_r15.py')
     load('bridge_archived_plan_r15', files['bridge_archived_plan_r15.py'], directory / 'bridge_archived_plan_r15.py')
     own = {}
     for name in ('bridge_contract_r15', 'bridge_guard_r15', 'bridge_composition_r15', 'bridge_runtime_r15'):
@@ -150,7 +151,7 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
     facade = types.SimpleNamespace(
         documentary_plan=lambda plan, actual_env: p.documentary_plan(plan, actual_env),
         check_c6=lambda report, plan, observed, modules: p.check_c6(report, plan, observed, modules, env),
-        plan_of=p.plan_of)
+        plan_of=p.plan_of, phase_dir=p.phase_dir)
     env['engine'] = composition.engine(env, env['contract'], facade, g)
     env['io'] = types.SimpleNamespace(regular=g.regular,
         output=lambda target, name, value: runtime.output(env, target, name, value))
@@ -198,6 +199,10 @@ def main():
     input_args(validation, 'campaign', 'plan_preparation', 'plan_observation', 'c6')
     validation.add_argument('--prior-c6-qualification', type=Path)
     validation.add_argument('--prior-c6-qualification-sha256')
+    validation.add_argument('--additive-round', type=Path)
+    validation.add_argument('--additive-round-sha256')
+    validation.add_argument('--credential-renewal', type=Path)
+    validation.add_argument('--credential-renewal-sha256')
     validation.add_argument('--out', type=Path, required=True)
     review = commands.add_parser('prepare-review')
     input_args(review, 'campaign', 'validation_preparation', 'validation_observation')
@@ -256,10 +261,16 @@ def main():
         elif args.command == 'prepare-validation':
             need((args.prior_c6_qualification is None) == (args.prior_c6_qualification_sha256 is None),
                  'Exact prior C6 qualification requires both path and digest')
+            need((args.additive_round is None) == (args.additive_round_sha256 is None),
+                 'Exact additive round requires both path and digest')
+            need((args.credential_renewal is None) == (args.credential_renewal_sha256 is None),
+                 'Exact credential renewal descriptor requires both path and digest')
             value = p.prepare_validation(campaign_raw, bound(args, 'plan_preparation'),
                 bound(args, 'plan_observation'), bound(args, 'c6'), args.source_manifest_sha256, env,
                 prior_c6_qualification=bound(args, 'prior_c6_qualification')
-                    if args.prior_c6_qualification is not None else None)
+                    if args.prior_c6_qualification is not None else None,
+                additive_round_raw=bound(args, 'additive_round') if args.additive_round is not None else None,
+                credential_renewal_raw=bound(args, 'credential_renewal') if args.credential_renewal is not None else None)
         elif args.command == 'prepare-review':
             need((args.prior_validation_qualification is None) == (args.prior_validation_qualification_sha256 is None),
                  'Exact prior validation qualification requires both path and digest')
