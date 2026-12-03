@@ -130,7 +130,6 @@ function proof() {
         "--ignore-scripts", "--offline", "--no-audit", "--no-fund", "--no-package-lock", pinnedArchive], scratch, env)
       expect(install.exitCode, install.stdout.toString() + install.stderr.toString()).toBe(0)
       yield* Effect.promise(() => prepareCollectorProject(project, collectorProject, shell))
-      env.HUGR_LEAN_REAL_SHELL = "/bin/sh"
     }
     const server = yield* app.spawn(ChildProcess.make(binary, ["serve", "--port", "0", "--hostname", "127.0.0.1"], { cwd: project, env, extendEnv: false }))
     const listening = yield* server.all.pipe(
@@ -156,7 +155,10 @@ function proof() {
     const go = async (callID: string, directory = project) => {
       turn.callID = callID
       turn.directory = directory
-      const session = (await call<{ data: { id: string } }>("/api/session", "POST", { agent: "maestro", model: { providerID: "test", id: "test-model" } }, directory)).data
+      const session = (await call<{ data: { id: string; location: { directory: string } } }>("/api/session", "POST", {
+        agent: "maestro", model: { providerID: "test", id: "test-model" }, location: { directory },
+      }, directory)).data
+      expect(session.location.directory).toBe(directory)
       await call(`/api/session/${session.id}/prompt`, "POST", { prompt: { text: "Run native tests once." } }, directory)
       await call(`/api/session/${session.id}/wait`, "POST", undefined, directory)
       const received = hits.flatMap((hit) => hit.messages).filter((message) => message.role === "tool" && message.tool_call_id === callID)
@@ -211,10 +213,6 @@ function proof() {
       // The project disables Orchestra's projection, so every reduction must come from the configured shell.
       expect((yield* Effect.promise(() => dashboard(collectorProject))).enabled).toBe(false)
       const success = yield* Effect.promise(() => go("call_collector_success", collectorProject))
-      if (success.includes("=== RUN")) {
-        const control = yield* run(shell, ["-c", "go test -v ."], collectorProject, env)
-        console.log(`Lean standalone control: exit ${control.exitCode}, stdout ${control.stdout.length} bytes, stderr ${control.stderr.toString()}`)
-      }
 
       yield* Effect.promise(() => Bun.write(path.join(collectorProject, "lean-outcome"), "failure"))
       const failure = yield* Effect.promise(() => go("call_collector_failure", collectorProject))
