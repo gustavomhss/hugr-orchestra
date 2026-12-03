@@ -195,7 +195,9 @@ const layer = Layer.effectDiscard(
                   total: operation.end,
                 },
                 ...(next ? { next: { ref: next } } : {}),
-                notice: "Retained rendering fragment: decode text and concatenate in order.",
+                notice: prepared?.shared
+                  ? "Shared retained fragment: decode text; concatenate. Embedded IDs keep access/expiry; if unavailable, reread the source path."
+                  : "Retained rendering fragment: decode text and concatenate in order.",
               }
               const projected = project(presentation)
               yield* ReadEvidence.stage(owner, {

@@ -72,8 +72,12 @@ describe("explicit read evidence handoffs", () => {
       const pieces: string[] = []
       let next: string | undefined = replay
       for (let index = 0; next && index < 20; index++) {
+        expect((yield* f.refs.resolve(next, child)).shared).toBe(true)
         const settled: ToolRegistry.Settlement = yield* settleTool(f.registry, call({ ref: next }, "replay-" + index, child))
         expect(settled.result.type).toBe("text")
+        const notice = String(settled.result.value).split("\n")[0]!
+        expect(notice).toContain("Embedded IDs keep access/expiry")
+        expect(Buffer.byteLength(notice, "utf8")).toBeLessThanOrEqual(255)
         const page = Schema.decodeUnknownSync(Page)(settled.output?.structured)
         expect(Schema.decodeUnknownSync(Fragment)(String(settled.result.value).split("\n").at(-1)!).text).toBe(page.content)
         pieces.push(page.content)

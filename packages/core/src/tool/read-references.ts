@@ -130,6 +130,8 @@ export class ReferenceError extends Schema.TaggedErrorClass<ReferenceError>()("R
 
 export interface Resolved {
   readonly ref: string
+  /** Content ownership can remain external through recipient-owned replay continuations. */
+  readonly shared?: true
   readonly operation: Operation
   readonly expiresAt: number
 }
@@ -371,7 +373,11 @@ const layer = Layer.effect(
           pinArtifact(current, artifact)
         }
       }
-      return Object.freeze({ ref, operation: entry.operation, expiresAt: entry.expiresAt })
+      const contentOwner = entry.artifact ? artifacts.get(entry.artifact)?.sessionID : entry.owner.sessionID
+      return Object.freeze({
+        ref, operation: entry.operation, expiresAt: entry.expiresAt,
+        ...(contentOwner !== sessionID ? { shared: true as const } : {}),
+      })
     })
 
     const share = Effect.fn("ReadReferences.share")(function* (ref: string, fromSessionID: string, toSessionID: string) {

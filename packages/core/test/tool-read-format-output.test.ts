@@ -20,6 +20,8 @@ import { SessionV2 } from "@orchestra/core/session"
 import { ToolOutputStore } from "@orchestra/core/tool-output-store"
 import { FileReads } from "../src/tool/file-reads"
 import { ReadSymbols } from "../src/tool/read-symbols"
+import { ReadFormats } from "../src/tool/read-formats"
+import { ReadReferences } from "../src/tool/read-references"
 import { ReadTool } from "@orchestra/core/tool/read"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { location } from "./fixture/location"
@@ -57,6 +59,7 @@ const Receipt = Schema.Struct({
 })
 type Limits = { maxLines: number; maxBytes: number }
 type Controls = {
+  formats?: ReadFormats.Interface
   denyRead?: boolean
   denyResource?: RegExp
   limits?: Limits
@@ -371,6 +374,133 @@ describe("format reading through the canonical leaf and settlement", () => {
     })),
   )
 
+  it.live("defers invisible choices beyond 256 real continuations and emits complete actionable refs", () => {
+    // The extractor is deterministic here; the leaf, registry, output bound and reference store are real.
+    const content = "x".repeat(256 * 300) + "😀\r\n"
+    return withTools(({ root, registry, controls }) => Effect.gen(function* () {
+      yield* Effect.promise(() => Bun.write(path.join(root, "navigation.xlsx"), "fixture"))
+      let input: { path: string } | { ref: string } = { path: "navigation.xlsx" }
+      let position = 0
+      let pages = 0
+      let choice: { readonly name: string; readonly ref: string } | undefined
+      const chunks: string[] = []
+      for (let index = 0; index < 512; index++) {
+        const settled: ToolRegistry.Settlement = yield* settleTool(registry, call(input, "navigation-page-" + index))
+        const body = format(settled)
+        expect(body.position).toBe(position)
+        expect(body.end).toBe(body.position + body.content.length)
+        expect(body.end).toBeGreaterThan(body.position)
+        expect(body.content).not.toContain("pending_")
+        expect(body.content.endsWith("\r")).toBe(false)
+        expect(Buffer.byteLength(nativeText(settled), "utf8")).toBeLessThanOrEqual(512)
+        expect(settled.outputPaths ?? []).toEqual([])
+        if (index < 256) expect(body.choices).toBeUndefined()
+        for (const visible of body.choices ?? []) {
+          expect(body.content).toContain("read(" + JSON.stringify({ ref: visible.ref }) + ")")
+          choice = visible
+        }
+        chunks.push(body.content)
+        position = body.end
+        pages++
+        const next: ReturnType<typeof receipt>["next"] = receipt(settled).next
+        if (!next) break
+        input = { ref: next.ref }
+      }
+      expect(pages).toBeGreaterThan(256)
+      if (!choice) throw new Error("Expected a newly visible actionable choice after the long rendering")
+      const expected = content + "\n" + JSON.stringify("Target") + ": read(" + JSON.stringify({ ref: choice.ref }) + ")"
+      expect(chunks.join("")).toBe(expected)
+      expect(position).toBe(expected.length)
+      controls.denyRead = true
+      const denied = yield* settleTool(registry, call({ ref: choice.ref }, "navigation-denied"))
+      expect(denied.result.type).toBe("error")
+      expect(String(denied.result.value)).toContain("permission rules deny")
+      controls.denyRead = false
+      const followed = yield* settleTool(registry, call({ ref: choice.ref }, "navigation-followed"))
+      expect(format(followed).content).toBe("resolved target")
+    }), { limits: { maxLines: 2, maxBytes: 512 }, formats: formatFixture(content) })
+  }, 60000)
+
+  it.live("prepares visible navigation for an explicitly shared recipient without granting nested refs", () =>
+    withTools(({ root, registry, references, controls }) => Effect.gen(function* () {
+      yield* Effect.promise(() => Bun.write(path.join(root, "navigation.xlsx"), "fixture"))
+      const child = SessionV2.ID.make("ses_read_format_recipient")
+      const forChild = (input: unknown, id: string) => ({ ...call(input, id), sessionID: child })
+      const first = yield* settleTool(registry, call({ path: "navigation.xlsx" }, "navigation-parent"))
+      const firstPage = format(first)
+      expect(firstPage.choices).toBeUndefined()
+      expect(firstPage.content).not.toContain("readref_")
+      expect(firstPage.content).not.toContain("pending_")
+      const outer = nextRef(first)
+      yield* shareReference(references, outer, child, "share-unseen-navigation")
+      const recipient = yield* settleTool(registry, forChild({ ref: outer }, "navigation-recipient"))
+      const recipientChoice = format(recipient).choices?.[0]
+      if (!recipientChoice) throw new Error("Expected a recipient-owned navigation choice")
+      expect(format(recipient).content).toContain("read(" + JSON.stringify({ ref: recipientChoice.ref }) + ")")
+      expect((yield* references.resolve(recipientChoice.ref, sessionID).pipe(Effect.exit))._tag).toBe("Failure")
+      expect(format(yield* settleTool(registry, forChild({ ref: recipientChoice.ref }, "recipient-follow"))).content).toBe("resolved target")
+
+      // A legacy/prefilled outer operation can carry an ID owned by the sender. Only the newly
+      // visible action is regenerated; the precise outer handoff never grants the sender's child ID.
+      const resolved = yield* references.resolve(outer, sessionID)
+      if (resolved.operation.kind !== "format") throw new Error("Expected a format operation")
+      const selected = { cells: { sheet: "Target", range: "A1" } }
+      const parentChoice = yield* publishReference(references, {
+        ...resolved.operation, select: selected, position: 0, choices: undefined, navigation: undefined,
+        requested: { ...resolved.operation.requested, select: selected },
+      }, "publish-parent-choice")
+      const prefilled = yield* publishReference(references, {
+        ...resolved.operation, choices: [{ name: "Target", ref: parentChoice }],
+      }, "publish-prefilled-navigation")
+      yield* shareReference(references, prefilled, child, "share-prefilled-navigation")
+      const fresh = yield* settleTool(registry, forChild({ ref: prefilled }, "recipient-prefilled"))
+      const choice = format(fresh).choices?.[0]
+      if (!choice) throw new Error("Expected a newly prepared recipient choice")
+      expect(choice.ref).not.toBe(parentChoice)
+      expect(format(fresh).content).toContain("read(" + JSON.stringify({ ref: choice.ref }) + ")")
+      expect((yield* references.resolve(parentChoice, child).pipe(Effect.exit))._tag).toBe("Failure")
+      controls.denyRead = true
+      const denied = yield* settleTool(registry, forChild({ ref: choice.ref }, "recipient-denied"))
+      expect(denied.result.type).toBe("error")
+      expect(String(denied.result.value)).toContain("permission rules deny")
+      controls.denyRead = false
+      expect(format(yield* settleTool(registry, forChild({ ref: choice.ref }, "recipient-authorized"))).content).toBe("resolved target")
+    }), { limits: { maxLines: 2, maxBytes: 512 }, formats: formatFixture("p".repeat(200)) }),
+  )
+
+  it.live("preserves essential XLSX provenance under long Unicode names and a two-line budget", () =>
+    withTools(({ root, registry }) => Effect.gen(function* () {
+      const sheetName = "界".repeat(31)
+      const bytes = yield* Effect.promise(async () => {
+        const book = new Workbook()
+        const sheet = book.addWorksheet(sheetName)
+        sheet.getCell("A1").value = "x".repeat(700)
+        sheet.getCell("B1").value = { formula: "1-1", result: 0 }
+        return new Uint8Array(await book.xlsx.writeBuffer())
+      })
+      yield* Effect.promise(() => Bun.write(path.join(root, "unicode.xlsx"), bytes))
+      for (const [index, input] of [
+        { path: "unicode.xlsx" },
+        { path: "unicode.xlsx", select: { cells: { sheet: sheetName, range: "A1:B1" } } },
+      ].entries()) {
+        const settled = yield* settleTool(registry, call(input, "unicode-notice-" + index))
+        const text = nativeText(settled)
+        expect(text).toContain(index === 0 ? "preview" : "selected cells")
+        expect(text).toContain("formulas/cache separate")
+        expect(text).toContain("no recalculation")
+        expect(text).toContain("JSON fragment")
+        expect(text).toContain(JSON.stringify({ ref: nextRef(settled) }))
+        expect(Buffer.byteLength(text, "utf8")).toBeLessThanOrEqual(512)
+        expect(text.split("\n").length).toBeLessThanOrEqual(2)
+        expect(settled.outputPaths ?? []).toEqual([])
+        const anchors = Schema.decodeUnknownSync(Schema.Struct({
+          read: Schema.Struct({ anchors: Schema.Array(Schema.Struct({ label: Schema.String })) }),
+        }))(settled.output?.structured).read.anchors
+        expect(anchors[0]?.label).toBe(sheetName + "!A1")
+      }
+    }), { limits: { maxLines: 2, maxBytes: 512 } }), 60000,
+  )
+
   it.live("rejects mixed format selectors and select-plus-offset before authorization", () =>
     withTools(({ root, registry, requests, gitCalls }) => Effect.gen(function* () {
       yield* Effect.promise(() => Bun.write(path.join(root, "data.csv"), "header\nvalue\n"))
@@ -422,11 +552,50 @@ function nativeText(settled: ToolRegistry.Settlement) {
   return settled.result.value
 }
 
+// Only expensive extraction is replaced for navigation-lifetime tests. Source authorization,
+// source-operation validation, canonical settlement and the bounded reference table stay real.
+function formatFixture(content: string): ReadFormats.Interface {
+  return ReadFormats.Service.of({
+    read: (request) => {
+      const selected = request.select !== undefined && "cells" in request.select
+      return Effect.succeed({
+        source: { canonical: request.path, resource: request.resource, kind: "file" as const },
+        revision: { kind: "sha256" as const, digest: createHash("sha256").update("fixture").digest("hex") },
+        acquired: { unit: "bytes" as const, ranges: [{ start: 0, end: 7 }], complete: true as const },
+        representation: "sheet-cells" as const,
+        content: selected ? "resolved target" : content,
+        anchors: [],
+        notice: "Deterministic first-sheet preview for navigation lifetime testing.",
+        ...(selected ? {} : { choices: [{ name: "Target", select: { cells: { sheet: "Target", range: "A1" } } }] }),
+      })
+    },
+  })
+}
+
+const publishReference = Effect.fn("read-format-test.publishReference")(function* (
+  references: ReadReferences.Interface, operation: ReadReferences.Operation, callID: string,
+) {
+  const current = ReadReferences.invocation({ sessionID, callID })
+  const ref = yield* references.prepare(current, operation).pipe(Effect.provideService(ReadReferences.CurrentInvocation, current))
+  yield* references.finish(current, true)
+  return ref
+})
+
+const shareReference = Effect.fn("read-format-test.shareReference")(function* (
+  references: ReadReferences.Interface, ref: string, recipient: string, callID: string,
+) {
+  const current = ReadReferences.invocation({ sessionID, callID })
+  yield* references.share(ref, sessionID, recipient).pipe(Effect.provideService(ReadReferences.CurrentInvocation, current))
+  yield* references.finish(current, true)
+})
+
+
 function withTools<A, E, R>(
   body: (services: {
     root: string
     registry: ToolRegistry.Interface
     reads: FileReads.Interface
+    references: ReadReferences.Interface
     requests: PermissionV2.AssertInput[]
     git: GitCli.Interface
     gitCalls: string[][]
@@ -439,7 +608,10 @@ function withTools<A, E, R>(
     (tmp) => {
       const requests: PermissionV2.AssertInput[] = []
       const gitCalls: string[][] = []
+      const formatReplacements: LayerNode.Replacements = controls.formats
+        ? [[ReadFormats.node, Layer.succeed(ReadFormats.Service, controls.formats)]] : []
       const replacements: LayerNode.Replacements = [
+        ...formatReplacements,
         [Global.node, Global.layerWith({ data: path.join(tmp.path, "state") })],
         [Location.node, Layer.succeed(Location.Service,
           Location.Service.of(location({ directory: AbsolutePath.make(tmp.path) })))],
@@ -502,6 +674,7 @@ function withTools<A, E, R>(
           root: tmp.path,
           registry: yield* ToolRegistry.Service,
           reads: yield* FileReads.Service,
+          references: yield* ReadReferences.Service,
           requests,
           git: yield* GitCli.Service,
           gitCalls,
@@ -513,6 +686,7 @@ function withTools<A, E, R>(
           ToolRegistry.toolsNode,
           ToolOutputStore.node,
           FileReads.node,
+          ReadReferences.node,
           LocationMutation.node,
           ReadTool.node,
           GitCli.node,
