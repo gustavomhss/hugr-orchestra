@@ -2,6 +2,7 @@
 import copy
 import json
 import os
+import shlex
 import sqlite3
 from pathlib import Path
 import tempfile
@@ -12,8 +13,133 @@ from unittest import mock
 import credentials_r15 as c
 import credential_cold_r15 as entry
 import custody_common_r11 as custody
+import custody_receive_r15
 import launch_custody_r15 as launcher
 from synthetic_credentials_r15 import CredentialFixture, HOST, NOW, raw_asset
+
+class CustodyReceiveTests(unittest.TestCase):
+    def setUp(self):
+        source = Path(__file__).resolve().parents[2] / 'sol-native-checkpoint-watch.py'
+        raw = source.read_bytes()
+        self.assertEqual(c.sha(raw), custody.QUALIFIED_SHA)
+        self.qualified = types.ModuleType('synthetic_transport_qualified_watcher')
+        exec(compile(raw, str(source), 'exec'), self.qualified.__dict__)
+        self.qualified.helper = self.transport
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.args = types.SimpleNamespace(directory=Path(directory.name).resolve(), remote_root='/synthetic')
+        self.payload = b'synthetic ciphertext fixture'
+        self.transmit = self.payload
+        identifier = 'a' * 32
+        self.receipt = {'checkpointID': identifier, 'checkpointFile': f'checkpoint-{identifier}.age',
+                        'ciphertextBytes': len(self.payload), 'ciphertextSHA256': c.sha(self.payload),
+                        'format': self.qualified.FORMAT, 'ciphertextReadback': True,
+                        'decryptedReadback': False, 'qualificationReceipt': False}
+        self.cipher = self.args.directory / self.receipt['checkpointFile']
+        self.commands = []
+
+    def transport(self, _args, command, output=None):
+        argv = shlex.split(command)
+        if argv[:2] == ['cat', '--']:
+            if output is None:
+                self.commands.append('receipt')
+                return self.qualified.encode(self.receipt)
+            self.commands.append('ciphertext')
+            output.write(self.transmit)
+            return None
+        self.commands.append('ack')
+        self.assertEqual(argv[:4], ['python3', '-c', self.qualified.REMOTE_ACK, self.args.remote_root])
+        ack = json.loads(argv[4])
+        local_ack = self.args.directory / f'checkpoint-{ack["checkpointID"]}.local-ack.json'
+        self.assertEqual(json.loads(local_ack.read_bytes()), ack)
+        self.assertEqual(ack['ciphertextSHA256'], self.receipt['ciphertextSHA256'])
+        self.assertTrue(ack['operatorFilesDurable'])
+        return self.qualified.encode({'ok': True, 'checkpointID': ack['checkpointID']})
+
+    def receive(self, timings):
+        return custody_receive_r15.receive(self.qualified, self.args, self.receipt, timings)
+
+    def test_durable_receive_reads_once_and_reports_stages_before_ack(self):
+        timings = []
+        with mock.patch.object(custody_receive_r15, 'measure', wraps=custody_receive_r15.measure) as measure:
+            self.receive(timings.append)
+            self.assertEqual(measure.call_count, 1)
+        self.assertEqual(self.commands, ['receipt', 'ciphertext', 'ack'])
+        self.assertEqual(self.cipher.read_bytes(), self.payload)
+        self.assertEqual(self.cipher.stat().st_nlink, 1)
+        self.assertEqual(self.cipher.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(list(self.args.directory.glob('.checkpoint-*')), [])
+        timing, = timings
+        self.assertEqual(timing['verifiedCiphertextPasses'], 1)
+        self.assertFalse(timing['reusedCiphertext'])
+        self.assertEqual(set(timing['stageMilliseconds']), {'receiptTransport', 'ciphertextTransport',
+                         'ciphertextFullSync', 'ciphertextReadback', 'ciphertextPublication',
+                         'ciphertextDirectorySync', 'localReceiptAndAck'})
+        self.assertTrue(all(type(ms) is int and ms >= 0 for ms in timing['stageMilliseconds'].values()))
+
+    def test_existing_ciphertext_is_fully_reverified_without_retransmission(self):
+        self.qualified.write_new(self.cipher, self.payload)
+        timings = []
+        self.receive(timings.append)
+        self.assertEqual(self.commands, ['receipt', 'ack'])
+        timing, = timings
+        self.assertTrue(timing['reusedCiphertext'])
+        self.assertEqual(timing['verifiedCiphertextPasses'], 1)
+        self.commands.clear()
+        self.cipher.write_bytes(b'x' * len(self.payload))
+        with self.assertRaisesRegex(self.qualified.OperatorError, 'ciphertext_rejected'):
+            self.receive(timings.append)
+        self.assertEqual(self.commands, ['receipt'])
+        self.assertEqual(len(timings), 1)
+
+    def test_wrong_ciphertext_removes_only_provisional_name_and_never_acks(self):
+        self.transmit = b'x' * len(self.payload)
+        with self.assertRaisesRegex(self.qualified.OperatorError, 'ciphertext_rejected'):
+            self.receive(lambda _: self.fail('Bad ciphertext cannot produce pre-ACK timings'))
+        self.assertEqual(self.commands, ['receipt', 'ciphertext'])
+        self.assertEqual(list(self.args.directory.iterdir()), [])
+
+    def test_rewrite_during_link_cannot_hide_behind_restored_mtime(self):
+        link = os.link
+
+        def rewrite_before_link(source, target, **kwargs):
+            if target == self.cipher.name:
+                directory_fd = kwargs['src_dir_fd']
+                before = os.stat(source, dir_fd=directory_fd, follow_symlinks=False)
+                fd = os.open(source, os.O_WRONLY | os.O_NOFOLLOW, dir_fd=directory_fd)
+                with os.fdopen(fd, 'wb') as output:
+                    output.write(b'x' * len(self.payload))
+                    output.flush()
+                    os.utime(output.fileno(), ns=(before.st_atime_ns, before.st_mtime_ns))
+            return link(source, target, **kwargs)
+
+        with mock.patch.object(custody_receive_r15.os, 'link', side_effect=rewrite_before_link):
+            with self.assertRaisesRegex(self.qualified.OperatorError, 'ciphertext_rejected'):
+                self.receive(lambda _: self.fail('Rewritten ciphertext cannot produce pre-ACK timings'))
+        self.assertEqual(self.commands, ['receipt', 'ciphertext'])
+        self.assertEqual(list(self.args.directory.iterdir()), [])
+
+    def test_post_publication_mutation_refuses_remote_ack(self):
+        def mutate(_timings):
+            os.link(self.cipher, self.args.directory / 'unexpected-hard-link')
+        with self.assertRaisesRegex(self.qualified.OperatorError, 'local_file_refused'):
+            self.receive(mutate)
+        self.assertEqual(self.commands, ['receipt', 'ciphertext'])
+
+    def test_exclusive_publication_preserves_concurrent_destination(self):
+        link = os.link
+
+        def collision(source, target, **kwargs):
+            if target == self.cipher.name:
+                self.cipher.write_bytes(b'concurrent owner bytes')
+            return link(source, target, **kwargs)
+
+        with mock.patch.object(custody_receive_r15.os, 'link', side_effect=collision), self.assertRaises(FileExistsError):
+            self.receive(lambda _: self.fail('Collision cannot produce pre-ACK timings'))
+        self.assertEqual(self.cipher.read_bytes(), b'concurrent owner bytes')
+        self.assertEqual(self.commands, ['receipt', 'ciphertext'])
+        self.assertEqual(list(self.args.directory.glob('.checkpoint-*')), [])
+
 
 class CredentialEvidenceTests(unittest.TestCase):
     def setUp(self):

@@ -1,7 +1,7 @@
 {
   "schema": "sol-native-recovery-bridge-source-r15",
   "entrypoint": "native_bridge_r15.py",
-  "testCount": 67,
+  "testCount": 70,
   "testPattern": "test_*_r15.py",
   "workflow": ".github/workflows/sol-native-recovery-r15.yml",
   "sourceDirectory": "script/sol-native-recovery-r15/native-bridge",
@@ -11,7 +11,7 @@
     "historicalHandoff": "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be",
     "handoffR14": "0872cf97567541edf7949dcd5c2db8287b31ef2ada2467b7e8737937b8760b97",
     "restorer": "aedac973dae314fb79fe9ea9f6cba10b746d36ab5555240503ca6c26204217fc",
-    "credentials": "e54f140d5e318797d856edbc5e3cf17da9f588757b21e239a461f28331a08ad8",
+    "credentials": "7ce5d0422720357ad6413c861f7eee4bad10a45d6b9427f148bcc2c2a2d0c16e",
     "legacyRestorer": "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab"
   },
   "historicalResultsRelabeled": false,
@@ -29,8 +29,8 @@
     },
     {
       "path": "bridge_additive_r15.py",
-      "bytes": 11089,
-      "sha256": "ff5b4c0f645e881afe0d01670af679b08baa5226e7c33beaaf3a0c89f8b576ee"
+      "bytes": 18649,
+      "sha256": "7c52454fe5b9597af6d7d9d9f097b0ac12aa39225efd2898866621b0c0729af0"
     },
     {
       "path": "bridge_archived_plan_r15.py",
@@ -39,8 +39,8 @@
     },
     {
       "path": "bridge_common_r15.py",
-      "bytes": 7069,
-      "sha256": "47e620a7b71c4d4060a6bae7eb8d9bceb0fe1e2e7f9919e68e75cdbdaa7902c1"
+      "bytes": 7316,
+      "sha256": "daefde4c74556a06e59aaac73347ac9465e95bb1538ae09a49e5195ed0def71c"
     },
     {
       "path": "bridge_composition_r15.py",
@@ -49,8 +49,8 @@
     },
     {
       "path": "bridge_contract_r15.py",
-      "bytes": 39960,
-      "sha256": "48e0de6214e600d9a1fbefb14e358de367d79786cbf57c08a1f71935550c0c73"
+      "bytes": 45985,
+      "sha256": "45a8093365d6009884c9b78012f7f68f9997cba015babbdfb66f9c9e25b399b0"
     },
     {
       "path": "bridge_guard_r15.py",
@@ -89,20 +89,21 @@
     },
     {
       "path": "synthetic_bridge_r15.py",
-      "bytes": 27903,
-      "sha256": "422e3b159683b5f1dd5d8228303a634fab5baa2a8fcf08fb6e916dbf21033f49"
+      "bytes": 31368,
+      "sha256": "7ff20b1fca31363adf83aced754ce8a5206377d4c752d4d7f46ec6e0c0128760"
     },
     {
       "path": "test_handoff_bridge_r15.py",
-      "bytes": 37812,
-      "sha256": "b5a08d266e925ac5167d01ae76cd36c1d3d66bfb01b4add0e16134c1320c95a9"
+      "bytes": 38138,
+      "sha256": "2b941bdf6043f060d6c5e688b0569de8257707c3295d48f83f18372c462861d1"
     },
     {
       "path": "test_native_bridge_r15.py",
-      "bytes": 46306,
-      "sha256": "df5292d117e78dde8ac9f71a51de48f5e09e83594bab0aeba958fe3a066ce221"
+      "bytes": 51268,
+      "sha256": "9bdb396b8ff46f2453642064ea9f9eb2bc37a0bff6bc58f9b47f39f4e2ee58b5"
     }
   ],
   "additiveC2ManifestSHA256": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",
-  "credentialRenewalManifestSHA256": "7937df78f081c1dc676321d288a2539c7cf8af7ed24ae06166e5b7b754aa231f"
+  "credentialRenewalManifestSHA256": "7937df78f081c1dc676321d288a2539c7cf8af7ed24ae06166e5b7b754aa231f",
+  "archived7851DocumentarySHA256": "8405fbe3d38a138fe7d69194e19da07a439f039841533e8d572aea618feb1527"
 }

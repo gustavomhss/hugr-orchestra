@@ -73,7 +73,8 @@ PINS = {
     'source-proof-v9.json': 'c54b7b59c7cb4ea2ebc052fbc8161bf71a43c3facfbb75d7f6fb2356835a66a5',
     'historical-key-metadata-proof.json': 'd8024fb91723551cf8e9667a27cf9cc3b766a0a05cfda00632de4c724edb8419',
     'qualified_qualification_r13.py': '549f74a8e4ff2b83cce4ae7d144c4967594b96442a1176319fc6717161e0ae3c',
-    'custody_watch_r11.py': '5629438f542b46a670fc20d1b42f6c361fb767dfca212e76c343372514401431',
+    'custody_watch_r11.py': '068d94f3a6dc9e7629017a6318dfdfd195f2ee00bf2b4c08129e635abe0eee97',
+    'custody_receive_r15.py': 'c8bbdb3ae3d442af7acfaf4cbf9fcd4303c3ab6add41d15ed9bad13800454851',
     'custody_ssh_r11.py': '29e30904151abf812179a159f8eb9fa499601fde6e21fd529cfea9a003ffe7d5',
 }
 MIN_VALIDITY = 3600

@@ -141,29 +141,147 @@ def check_qualification(value, env, qualified_source):
                               ((ENTRYPOINT, source), ('qualification-results.json', readback))]}
 
 
+ARCHIVED_COPY_SCHEMA = 'sol-archived-review-copy-refusal-7851-r15'
+ARCHIVED_COPY_ASSETS = ('artifactAcquisition', 'encryptedCheckpointReceipt', 'mismatchSummary', 'rawNativeRecords')
+COPY_REFUSAL = ('Review delegation validation mismatch: pass a validationRecordID recorded in this Session '
+                'and the byte-identical workCard it validated.')
+
+
+def archived_copy_bytes(value):
+    return (json.dumps(value, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(',', ':')) + '\n').encode()
+
+
+def archived_copy_refusal(asset, pin, *, directory=None):
+    raw = b.unpack(asset)
+    b.need(b.digest(pin) and b.sha(raw) == pin, 'Exact qualified 7851 documentary bytes required')
+    value = json.loads(raw)
+    b.need(archived_copy_bytes(value) == raw, 'Canonical compact 7851 documentary JSON required')
+    assets = value['assets']
+    b.need(value['schema'] == ARCHIVED_COPY_SCHEMA and value['executionHost'] == b.ARCHIVED_COPY_HOST
+           and value['parentSessionID'] == b.SID and value['terminalHead'] == 7851
+           and value['historicalOnly'] is True and value['currentExecutionAuthority'] is False
+           and value['pendingInputs'] == value['reviewChildren'] == value['reviewReceipts'] == 0
+           and set(assets) == set(ARCHIVED_COPY_ASSETS), 'Closed 7851 documentary-only boundary differs')
+    raws = {name: b.unpack(assets[name]) for name in ARCHIVED_COPY_ASSETS}
+    acquisition, checkpoint, summary, evidence = (json.loads(raws[name]) for name in ARCHIVED_COPY_ASSETS)
+    b.need(acquisition['runID'] == b.ARCHIVED_COPY_HOST['runID']
+           and acquisition['jobID'] == b.ARCHIVED_COPY_HOST['jobID']
+           and acquisition['verified'] is True and b.digest(acquisition['sha256'])
+           and type(acquisition['artifactID']) is int and acquisition['artifactID'] > 0
+           and checkpoint['checkpointID'] == value['checkpointID']
+           and checkpoint['format'] == 'orchestra-native-checkpoint-v1'
+           and checkpoint['ciphertextReadback'] is True
+           and checkpoint['decryptedReadback'] is False and checkpoint['qualificationReceipt'] is False
+           and b.digest(checkpoint['ciphertextSHA256'])
+           and 0 < checkpoint['ciphertextBytes'] < acquisition['bytes'],
+           'Closed 7851 encrypted custody identity differs')
+
+    b.need(evidence['pendingInputs'] == 0 and len(evidence['calls']) == len(evidence['failures']) == 1,
+           'Exact single refused copy call and empty input queue required')
+    rows = (evidence['validation'], evidence['calls'][0], evidence['failures'][0], evidence['terminal'])
+    kinds = ('maestro.validation.recorded.3', 'session.next.tool.called.1',
+             'session.next.tool.failed.1', 'session.next.step.ended.2')
+    b.need(all(len(row) == 5 and row[1:3] == [seq, kind] and b.digest(row[4])
+               for row, seq, kind in zip(rows, (7768, 7840, 7844, 7851), kinds)),
+           'Exact historical VALID, mismatch call, failure and terminal rows required')
+    validation, call, refusal, terminal = (json.loads(row[3]) for row in rows)
+    attempted = dict(call['input'])
+    submitted_card = attempted.pop('workCard').encode()
+    validated_card = validation['workCard'].encode()
+    arguments = {'validationRecordID': rows[0][0], 'reviewMethodVersion': 'review-v1',
+                 'stage': 'plan', 'profile': 'plan', 'tier': 'standard'}
+    b.need(all(row['sessionID'] == b.SID for row in (validation, call, refusal, terminal))
+           and call['tool'] == 'maestro_request_review' and attempted == arguments
+           and call['callID'] == refusal['callID'] == summary['toolCallID']
+           and call['assistantMessageID'] == refusal['assistantMessageID']
+           and call['timestamp'] <= refusal['timestamp'] <= terminal['timestamp']
+           and refusal['error']['message'] == COPY_REFUSAL and terminal['finish'] == 'stop'
+           and validation['outcome'] == 'VALID'
+           and summary['validationEventID'] == rows[0][0] and summary['toolCallSeq'] == rows[1][1]
+           and summary['receivedNonCardArgs'] == arguments
+           and summary['terminalHead'] == rows[-1][1] and summary['pendingInputs'] == 0
+           and summary['workCardIdentical'] is False and validated_card != submitted_card
+           and summary['expectedCardBytes'] == len(validated_card)
+           and summary['receivedCardBytes'] == len(submitted_card)
+           and summary['expectedCardSHA256'] == validation['workCardHash'] == b.sha(validated_card)
+           and summary['receivedCardSHA256'] == b.sha(submitted_card),
+           'Historical copy refusal, validation ID or exact card evidence differs')
+    directory = Path(directory or b.ROOT + '/data/orchestra/tool-output')
+    files = [{'path': str(directory / ('sol-r15-archive-7851-' + pin[:16] + '-' + name + '.json')),
+              'bytes': len(data), 'sha256': b.sha(data)} for name, data in raws.items()]
+    state = {key: value[key] for key in ('schema', 'executionHost', 'checkpointID', 'parentSessionID',
+             'terminalHead', 'historicalOnly', 'currentExecutionAuthority', 'pendingInputs', 'reviewChildren',
+             'reviewReceipts')}
+    return dict(state, documentarySHA256=pin, reviewerFiles=files), raws
+
+
 def successor_round(raw, closed, env, qualified_source):
     evidence = b.parsed(raw)
-    b.need(evidence.get('schema') == SUCCESSOR_SCHEMA
-           and set(evidence) == {'schema', 'previousAuthoritySHA256', 'qualification'}
+    archive_pin = env['manifest'].get('archived7851DocumentarySHA256')
+    fields = {'schema', 'previousAuthoritySHA256', 'qualification'}
+    if archive_pin is not None:
+        fields.add('archived7851')
+    b.need(evidence.get('schema') == SUCCESSOR_SCHEMA and set(evidence) == fields
            and evidence['previousAuthoritySHA256'] == CLOSED_AUTHORITY['sha256'],
            'Exact closed authority lineage and fresh portable additive C2 evidence required')
     proof = check_qualification(evidence['qualification'], env, qualified_source)
     b.need(proof == closed['additiveC2'], 'The fresh card must keep the exact qualified additive C2 proof')
-    return {'closedExecutorRound': closed, 'priorNativeRound': closed['priorNativeRound'], 'additiveC2': proof}
+    result = {'closedExecutorRound': closed, 'priorNativeRound': closed['priorNativeRound'], 'additiveC2': proof}
+    if archive_pin is not None:
+        result['archived7851'], _ = archived_copy_refusal(evidence['archived7851'], archive_pin)
+    return result
+
+
+def full_card_materials(raw):
+    stem = 'sol-r15-full-work-card-' + b.sha(raw)[:16]
+    text = raw.decode()
+    b.need(text.endswith('\n') and '\r' not in text, 'Full work card must retain its final LF')
+    page_limit, line_limit = 32 * 1024, 1000
+    pages = []
+    page = bytearray()
+    # Keep the exact raw original separately. Extra line breaks make long lines visible to the native read tool.
+    for line in text[:-1].split('\n'):
+        for start in range(0, max(1, len(line)), line_limit):
+            entry = (line[start:start + line_limit] + '\n').encode()
+            if len(page) + len(entry) > page_limit:
+                pages.append(bytes(page))
+                page.clear()
+            page.extend(entry)
+    pages.append(bytes(page))
+    readable_pages = [(f'{stem}-page-{index:02d}.txt', data) for index, data in enumerate(pages, 1)]
+    return [(stem + '.txt', raw), *readable_pages]
+
+
+def full_card_delivery(materials, directory):
+    raw, *pages = [{'path': str(Path(directory) / name), 'sha256': b.sha(raw), 'bytes': len(raw)}
+                   for name, raw in materials]
+    return dict(raw, reviewerPages=pages)
 
 
 def stage_reviewer_files(validation, env, *, create):
     if 'additiveRound' not in validation['sources']:
         return
-    qualification = b.parsed(b.unpack(validation['sources']['additiveRound']))['qualification']
+    evidence = b.parsed(b.unpack(validation['sources']['additiveRound']))
+    qualification = evidence['qualification']
     primitive = env['nativeModules']['c6_evidence_v5']
     directory, rules = primitive.registered_permissions()
+    refs = validation['state']['additiveC2']['reviewerFiles']
+    deliveries = list(zip(refs, (b.unpack(qualification[kind]) for kind in ('source', 'reviewerReadback')),
+                          strict=True))
+    if 'fullCard' in validation['sources']:
+        full_card = full_card_materials(b.unpack(validation['sources']['fullCard']))
+        expected = full_card_delivery(full_card, directory)
+        b.need(validation['state']['fullCardEvidence'] == expected, 'Full work card and reviewer pages differ')
+        deliveries.extend(zip([expected, *expected['reviewerPages']], (raw for _, raw in full_card), strict=True))
+    if 'archived7851' in evidence:
+        archived, raws = archived_copy_refusal(evidence['archived7851'],
+            env['manifest']['archived7851DocumentarySHA256'], directory=directory)
+        b.need(archived == validation['state']['archived7851'], 'Staged 7851 documentary references differ')
+        deliveries.extend(zip(archived['reviewerFiles'], raws.values(), strict=True))
     fd = primitive.destination_fd(directory)
     try:
-        refs = validation['state']['additiveC2']['reviewerFiles']
-        for ref, kind in zip(refs, ('source', 'reviewerReadback'), strict=True):
+        for ref, raw in deliveries:
             path = Path(ref['path'])
-            raw = b.unpack(qualification[kind])
             b.need(path.parent == directory and ref['sha256'] == b.sha(raw) and ref['bytes'] == len(raw)
                    and all(primitive.effect(rules, action, str(path)) == 'allow'
                            for action in ('read', 'external_directory')),
@@ -171,7 +289,7 @@ def stage_reviewer_files(validation, env, *, create):
             if create:
                 primitive.install(fd, path.name, raw)
             observed = primitive.observe(fd, path.name, ref['sha256'])
-            b.need(observed is not None and observed['bytes'] == len(raw), 'Actual additive C2 evidence is missing')
+            b.need(observed is not None and observed['bytes'] == len(raw), 'Actual reviewer evidence is missing or changed')
         if create:
             os.fsync(fd)
     finally:

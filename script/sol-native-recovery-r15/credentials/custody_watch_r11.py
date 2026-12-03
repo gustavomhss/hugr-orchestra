@@ -10,6 +10,7 @@ import subprocess
 import time
 import uuid
 import custody_common_r11 as c
+import custody_receive_r15
 
 
 def main():
@@ -140,9 +141,20 @@ def main():
                    and stat.S_ISREG(current.st_mode), 'Ciphertext changed before retention')
             cipher.unlink(); module.flush_directory(args.directory); c.save_new(audit, proof)
 
-    original_receive = module.receive
     def receive(args, receipt):
-        original_receive(args, receipt)
+        operation_id = uuid.uuid4().hex
+        started = time.monotonic_ns()
+
+        def report_timing(timing):
+            value = {'schema': 'sol-custody-receive-timing-r15', 'operationID': operation_id,
+                     'executionHost': binding['executionHost'], 'bindingSHA256': options.binding_sha256,
+                     'checkpointID': receipt['checkpointID'], 'ciphertextBytes': receipt['ciphertextBytes'],
+                     'observedAt': c.now(), 'elapsedToAckAttemptMilliseconds': (time.monotonic_ns() - started) // 1_000_000,
+                     'remoteAcknowledgmentObserved': False, **timing}
+            c.save_new(diagnostics / (operation_id + '.receive-timing.json'), value)
+            print(c.encode(value).decode().strip(), flush=True)
+
+        custody_receive_r15.receive(module, args, receipt, report_timing)
         durable_record(args, receipt)
         prune(args)
     module.receive = receive

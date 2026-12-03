@@ -333,6 +333,75 @@ def credential_renewal_descriptor(value, env):
     return value
 
 
+WORK_CARD_LIMIT = 6000
+
+
+def compact_work_card(plan, bindings, c2, full_card, checks, archived_copy):
+    first, second = plan['workflow']['writePaths']
+    host = '/'.join(str(bindings[key]) for key in ('hostRun', 'hostJob', 'hostAttempt'))
+    retained = c2['qualification']
+    hosted = [check for check in checks if check['id'] == '06-hosted-plan-payload']
+    b.need(len(checks) == 6 and len(hosted) == 1 and hosted[0]['status'] == 'PASS'
+           and b.digest(hosted[0]['detail']), 'Original six checks and the exact hosted-plan pin required')
+    check_lines = '\n'.join(f"{check['id']}: {check['detail']}" for check in checks)
+    page_lines = '\n'.join(f"- {page['path']} ({page['bytes']} bytes)" for page in full_card['reviewerPages'])
+    archive_line = ''
+    if archived_copy is not None:
+        summary = archived_copy['reviewerFiles'][2]
+        archive_line = ('Closed executor 7851 copied the card incorrectly and created no review. '
+                        f"Historical refusal summary {summary['path']} "
+                        f"(SHA-256 {summary['sha256']}).\n")
+    card = (
+        f"Work card {additive.SUCCESSOR_CARD}. Method {b.METHOD}. Routed seat backend.\n"
+        f"Native Plan {bindings['planRevisionID']} (SHA-256 {bindings['revisionHash']}).\n"
+        f"Grounded CURRENT {bindings['contextRecordID']} (SHA-256 {bindings['contextHash']}).\n"
+        f"Fresh Actions executor {host}. C6 SHA-256 {bindings['c6ReadbackSHA256']}. "
+        f"C6 stage manifest SHA-256 {bindings['c6StageManifestSHA256']}.\n"
+        f"Exact complete documentary card {full_card['path']} ({full_card['bytes']} bytes, SHA-256 {full_card['sha256']}). "
+        "Independently read every complete page below before the Standard verdict. The pages preserve the full "
+        "document with extra line breaks for read-tool limits. Use the committed diff to cite findings.\n"
+        f"{page_lines}\n{archive_line}\n"
+        "## Definition of Done\n\n"
+        f"The only authorized ordered product writes are first {first}, then {second}. Repair the generic "
+        "String(error) fallback. Add the exact literal frozen null-prototype regression with its final LF. "
+        "Preserve the original four cases, explicit top-level and nested message precedence, successful custom "
+        "coercion, native Error names/messages/stacks and formatted causes. A null-prototype Symbol.toPrimitive "
+        "works without toString or valueOf. String(error) coerces once without inferring from named methods. "
+        "Fallback applies only to throwing generic coercion. Preserve opaque and empty diagnostics and the raw "
+        "record implementation. Frozen test blob d5acaeaed47de9a5500bd62c9887c506f7180ba8 is 1995 bytes with final LF.\n\n"
+        "## Invariants\n\n"
+        "Preserve the original native Session and Atlas 14-unit closure, current checkout and workflow binding, "
+        "six parameters, runtime, permissions and Plan/CURRENT. C4 remains OPEN/P2 outside both writes. C22 "
+        "remains deferred. C5/P2 cleanup remains open. Native evidence and signed receipts are required for each "
+        "gate. No deployment is authorized. Actual native Standard APPROVE, owner consent and the original native "
+        "grant must precede any product edit, push, merge or Task.\n\n"
+        "## Quality Standards\n\n"
+        "Keep these six exact previously verified Linux checks and their signed hosted-plan pin.\n"
+        f"{check_lines}\n"
+        "Run the original frozen non-Error sentinel probe and the additive TypeError probe against top-level "
+        "and nested nonenumerable message getters at the exact held tree. The identical thrown object must escape "
+        "with zero coercion attempts. Both the baseline and narrow catch control pass. TypeError-only and Error-only "
+        "broad catch mutants fail the TypeError probe even though the original sentinel probe accepts them. "
+        f"Qualified getter source {retained['sourceManifestSHA256']}, Actions {retained['runID']}/{retained['jobID']}/"
+        f"{retained['attempt']}. These controls establish oracle coverage only.\n\n"
+        "## Completeness Criteria\n\n"
+        "Require fresh native VALID and independent Standard plan review on this executor. After consent and the "
+        "original native grant, preserve exact official Linux B/N and literal frozen N before judge-free prepare. "
+        "Observe first durable hold on the original Task with a fresh challenge before any result-tree C lookup. "
+        "Use the trusted read-only diagnostic checkout at the exact held tree, exact unchanged e599 diagnostic, "
+        "raw source/test/helper parity, retained JUnit, current H3 and ordered deterministic controls. Both original "
+        "and additive C2 held-tree gates must pass before signing and publishing only the exact eligible official C.\n\n"
+        "## Success Criteria\n\n"
+        "Require independent native code review APPROVE of the exact C after the hold and before the original "
+        "authorized Task resume. Settlement rechecks C and the current code APPROVE. Require the blocking product "
+        "judge, settlement, exact integration CI on dev, actual Atlas-after consumption for the landed case, "
+        "and the verified 24-key, 20-stage ZIP under original signing and custody. A missing, refused or uncertain "
+        "gate stops the round. No candidate, verdict, landing or return is claimed in this review.\n"
+    )
+    b.need(len(card.encode()) <= WORK_CARD_LIMIT, 'Compact native work card exceeds 6000 bytes')
+    return card
+
+
 def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, env, *,
                        prior_c6_qualification=None, additive_round_raw=None, credential_renewal_raw=None):
     bound = campaign(campaign_raw, env)
@@ -390,13 +459,18 @@ def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, e
                  + c2['qualification']['sourceManifestSHA256'] + '. Reviewer-readable evidence:\n')
     card += ''.join('- ' + row['path'] + ' ; SHA256 ' + row['sha256'] + ' ; ' + str(row['bytes']) + ' bytes.\n'
                     for row in c2['reviewerFiles'])
+    full_card = card.encode()
+    full_card_evidence = additive.full_card_delivery(additive.full_card_materials(full_card),
+                                                     b.ROOT + '/data/orchestra/tool-output')
+    checks = copy.deepcopy(env['nativeModules']['generate_native_finish_v11'].CHECKS)
+    card = compact_work_card(plan['input'], bindings, c2, full_card_evidence, checks, addition.get('archived7851'))
     old = historical_v11_state(bound['history']['plan'], env)
     state = copy.deepcopy(old)
     state.update(bindings)
     artifact_dir = '/validation-c2-additive'
     state.update(workCardID=work_card_id, workCardHash=b.sha(card.encode()), methodVersion=b.METHOD,
         nativeArtifactDirectory=b.NAMESPACE + artifact_dir, c6EvidenceDelivery=delivery,
-        c6ReadableEvidence=readable,
+        c6ReadableEvidence=readable, fullCardEvidence=full_card_evidence,
         historicalV11StateSHA256=env['contract'].FIXED_ASSETS['originalState'],
         historicalV11WorkCardSHA256=env['contract'].FIXED_ASSETS['originalCard'],
         historicalV11C6ReadbackSHA256=old['c6ReadbackSHA256'],
@@ -415,9 +489,9 @@ def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, e
     value = {'planRevisionID': bindings['planRevisionID'], 'contextRecordID': bindings['contextRecordID'],
              'contextHash': bindings['contextHash'], 'projectID': b.PROJECT, 'workCardID': work_card_id,
              'workCard': card, 'routedMemberID': 'backend', 'validatorVersion': b.METHOD,
-             'checks': copy.deepcopy(env['nativeModules']['generate_native_finish_v11'].CHECKS)}
-    sources = {'planPreparation': b.asset(plan_raw), 'planObservation': b.asset(observed_raw), 'c6': b.asset(c6_raw)}
-    sources['additiveRound'] = b.asset(additive_round_raw)
+             'checks': checks}
+    sources = {'planPreparation': b.asset(plan_raw), 'planObservation': b.asset(observed_raw), 'c6': b.asset(c6_raw),
+               'additiveRound': b.asset(additive_round_raw), 'fullCard': b.asset(full_card)}
     result = base_preparation('validation', value, bound, manifest, expected_sequence, sources, env)
     result.update(state=state, c2Qualification=plan['c2Qualification'])
     return result
@@ -478,7 +552,7 @@ def validate_preparation(campaign_raw, value, manifest, env):
         b.need(not sources, 'Plan cannot contain fabricated prior R15 phases')
         rebuilt = prepare_plan(campaign_raw, manifest, env)
     elif value['phase'] == 'validation':
-        keys = {'planPreparation', 'planObservation', 'c6'}
+        keys = {'planPreparation', 'planObservation', 'c6', 'fullCard'}
         b.need(keys <= set(sources) <= keys | {'priorC6Qualification', 'additiveRound', 'renewalProof'},
                'Validation source roster differs')
         rebuilt = prepare_validation(campaign_raw, *(b.unpack(sources[key]) for key in

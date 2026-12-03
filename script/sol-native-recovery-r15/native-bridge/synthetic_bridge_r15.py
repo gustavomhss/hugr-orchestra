@@ -106,6 +106,11 @@ class BridgeFixture:
         closed_state = {'authority': dict(p.additive.CLOSED_AUTHORITY), 'additiveC2': getter, 'priorNativeRound': prior}
         self.additive_evidence = {'schema': p.additive.SUCCESSOR_SCHEMA,
             'previousAuthoritySHA256': closed_state['authority']['sha256'], 'qualification': self.getter_bundle}
+        if 'archived7851DocumentarySHA256' in env['manifest']:
+            archive = self.make_archived_copy_refusal()
+            self.additive_evidence['archived7851'] = b.asset(p.additive.archived_copy_bytes(archive))
+            self.stack.enter_context(mock.patch.dict(env['manifest'],
+                {'archived7851DocumentarySHA256': self.additive_evidence['archived7851']['sha256']}))
         self.stack.enter_context(mock.patch.multiple(restorer,
             ORIGINAL_OBSERVER_STDERR_SHA256=b.sha(self.observer_stderr), PLAN_AND_CURRENT=record_pins,
             CLOSED_EXECUTOR_STATE=closed_state))
@@ -206,6 +211,42 @@ class BridgeFixture:
         self.add_attempt('review', self.review, self.review_observation)
         self.authority = p.authority(self.campaign_raw, b.encoded(self.review),
                                     b.encoded(self.review_observation), self.manifest, env)
+
+    def make_archived_copy_refusal(self):
+        b, additive = self.b, self.p.additive
+        validated, submitted = 'synthetic exact card\n', 'synthetic copied card\n'
+        validation_id, call_id, checkpoint_id = 'evt_synthetic_closed_valid', 'call_synthetic_copy', 'f' * 32
+        args = {'validationRecordID': validation_id, 'reviewMethodVersion': 'review-v1',
+                'stage': 'plan', 'profile': 'plan', 'tier': 'standard'}
+
+        def row(identity, sequence, event_type, data):
+            return [identity, sequence, event_type, json.dumps(dict(data, sessionID=b.SID)), 'a' * 64]
+
+        base = {'callID': call_id, 'assistantMessageID': 'msg_synthetic_copy'}
+        evidence = {'validation': row(validation_id, 7768, 'maestro.validation.recorded.3',
+                                      {'outcome': 'VALID', 'workCard': validated, 'workCardHash': b.sha(validated.encode())}),
+                    'calls': [row('evt_synthetic_copy_call', 7840, 'session.next.tool.called.1',
+                        dict(base, timestamp=100, tool='maestro_request_review', input=dict(args, workCard=submitted)))],
+                    'failures': [row('evt_synthetic_copy_refusal', 7844, 'session.next.tool.failed.1',
+                        dict(base, timestamp=110, error={'message': additive.COPY_REFUSAL}))],
+                    'terminal': row('evt_synthetic_copy_stop', 7851, 'session.next.step.ended.2',
+                                    {'finish': 'stop', 'timestamp': 120}), 'pendingInputs': 0}
+        summary = {'validationEventID': validation_id, 'toolCallID': call_id, 'toolCallSeq': 7840,
+                   'receivedNonCardArgs': args, 'workCardIdentical': False,
+                   'expectedCardBytes': len(validated.encode()), 'receivedCardBytes': len(submitted.encode()),
+                   'expectedCardSHA256': b.sha(validated.encode()), 'receivedCardSHA256': b.sha(submitted.encode()),
+                   'pendingInputs': 0, 'terminalHead': 7851}
+        values = {'artifactAcquisition': {'runID': b.ARCHIVED_COPY_HOST['runID'], 'jobID': b.ARCHIVED_COPY_HOST['jobID'],
+                     'sha256': 'b' * 64, 'bytes': 1000, 'artifactID': 99, 'verified': True},
+                  'encryptedCheckpointReceipt': {'checkpointID': checkpoint_id, 'ciphertextBytes': 900,
+                      'ciphertextSHA256': 'c' * 64, 'ciphertextReadback': True, 'decryptedReadback': False,
+                      'format': 'orchestra-native-checkpoint-v1', 'qualificationReceipt': False},
+                  'mismatchSummary': summary, 'rawNativeRecords': evidence}
+        return {'schema': additive.ARCHIVED_COPY_SCHEMA, 'executionHost': dict(b.ARCHIVED_COPY_HOST),
+                'checkpointID': checkpoint_id, 'parentSessionID': b.SID, 'terminalHead': 7851,
+                'historicalOnly': True, 'currentExecutionAuthority': False, 'pendingInputs': 0,
+                'reviewChildren': 0, 'reviewReceipts': 0, 'disposition': 'Historical synthetic safety fixture',
+                'assets': {key: b.asset(b.encoded(data)) for key, data in values.items()}}
 
     def make_getter_qualification(self):
         b, module = self.b, self.p.additive

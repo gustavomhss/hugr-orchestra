@@ -148,7 +148,7 @@ class NativeBridgeTests(unittest.TestCase):
                     self.p.campaign(self.b.encoded(campaign), self.env)
 
     def test_closed_executor_cannot_be_the_fresh_qualification_host(self):
-        for closed in (self.b.SOURCE_HOST, self.b.HISTORICAL_EXECUTION_HOST):
+        for closed in (self.b.SOURCE_HOST, self.b.HISTORICAL_EXECUTION_HOST, self.b.ARCHIVED_COPY_HOST):
             for changed in (closed, dict(closed, attempt=closed['attempt'] + 1)):
                 forged = dict(self.f.restoration_proof, executionHost=changed)
                 with self.subTest(executor=changed), self.assertRaisesRegex(ValueError, 'must remain distinct'):
@@ -643,6 +643,84 @@ class NativeBridgeTests(unittest.TestCase):
                 stage.assert_called_once_with(value, self.env, create=True)
                 self.rejected(lambda: self.r.execute(packet, {}, self.env, self.f.manifest))
                 post.assert_called_once()
+
+    def test_compact_card_preserves_native_checks_scope_and_complete_document(self):
+        b, f, p = self.b, self.f, self.p
+        prepared = f.validation
+        card = prepared['input']['workCard']
+        self.assertEqual(card, f.review['input']['workCard'])
+        self.assertLessEqual(len(card.encode()), 6000)
+        self.assertTrue(card.endswith('\n'))
+        self.assertNotIn('\r', card)
+        headings = [line for line in card.splitlines() if line.startswith('## ')]
+        self.assertEqual(headings, ['## Definition of Done', '## Invariants', '## Quality Standards',
+                                   '## Completeness Criteria', '## Success Criteria'])
+        self.assertEqual(prepared['input']['checks'], self.env['nativeModules']['generate_native_finish_v11'].CHECKS)
+        for check in prepared['input']['checks']:
+            self.assertEqual(card.splitlines().count(f"{check['id']}: {check['detail']}"), 1)
+        for fragment in ('TypeError-only and Error-only', 'zero coercion attempts', 'C4 remains OPEN/P2',
+                         'remains deferred', 'C5/P2 cleanup remains open', 'official Linux B/N', 'exact unchanged e599',
+                         'native code review APPROVE', 'blocking product', 'actual Atlas-after consumption',
+                         'Symbol.toPrimitive', '24-key, 20-stage ZIP',
+                         'No deployment is authorized'):
+            self.assertIn(fragment, card)
+        first, second = f.plan['input']['workflow']['writePaths']
+        self.assertLess(card.index(first), card.index(second))
+
+        raw = b.unpack(prepared['sources']['fullCard'])
+        self.assertGreater(len(raw), len(card.encode()))
+        historical = b.unpack(f.campaign['history']['plan']['sources']['originalCard'])
+        self.assertIn(historical, raw)
+        materials = p.additive.full_card_materials(raw)
+        self.assertEqual(materials[0][1], raw)
+        expected = p.additive.full_card_delivery(materials, b.ROOT + '/data/orchestra/tool-output')
+        self.assertEqual(prepared['state']['fullCardEvidence'], expected)
+        self.assertIn(expected['sha256'], card)
+        pages = [page for _, page in materials[1:]]
+        for page in pages:
+            self.assertLessEqual(len(page), 32 * 1024)
+            self.assertLessEqual(max(map(len, page.decode().splitlines())), 1000)
+        self.assertEqual(b''.join(pages).replace(b'\n', b''), raw.replace(b'\n', b''))
+
+    def test_compact_card_and_documentary_evidence_reject_any_missing_or_changed_bytes(self):
+        b, f = self.b, self.f
+        for name in ('normative scope', 'full card bytes', 'page digest'):
+            prepared = copy.deepcopy(f.validation)
+            if name == 'normative scope':
+                prepared['input']['workCard'] = prepared['input']['workCard'].replace('No deployment is authorized. ', '')
+            elif name == 'full card bytes':
+                raw = b.unpack(prepared['sources']['fullCard'])
+                prepared['sources']['fullCard'] = b.asset(raw + b'\n')
+            else:
+                prepared['state']['fullCardEvidence']['reviewerPages'][0]['sha256'] = '0' * 64
+            with self.subTest(evidence=name), self.assertRaisesRegex(ValueError, 'Prepared phase differs'):
+                self.p.validate_preparation(f.campaign_raw, prepared, f.manifest, self.env)
+
+    def test_archived_7851_document_is_required_and_has_no_current_authority(self):
+        b, f, additive = self.b, self.f, self.p.additive
+        asset = f.additive_evidence['archived7851']
+        pin = self.env['manifest']['archived7851DocumentarySHA256']
+        state, files = additive.archived_copy_refusal(asset, pin)
+        self.assertEqual(state, f.validation['state']['archived7851'])
+        self.assertEqual(tuple(files), additive.ARCHIVED_COPY_ASSETS)
+        self.assertTrue(state['historicalOnly'])
+        self.assertFalse(state['currentExecutionAuthority'])
+        self.assertNotEqual(state['executionHost'], f.validation['executionHost'])
+        self.assertIn('Closed executor 7851 copied the card incorrectly', f.validation['input']['workCard'])
+        missing = dict(f.additive_evidence)
+        del missing['archived7851']
+        with self.assertRaisesRegex(ValueError, 'Exact closed authority lineage'):
+            self.prepare_additive(missing)
+
+        forged = json.loads(b.unpack(asset))
+        summary = b.parsed(b.unpack(forged['assets']['mismatchSummary']))
+        summary['expectedCardSHA256'] = '0' * 64
+        forged['assets']['mismatchSummary'] = b.asset(b.encoded(summary))
+        tampered = b.asset(additive.archived_copy_bytes(forged))
+        with self.assertRaisesRegex(ValueError, 'Exact qualified 7851 documentary bytes'):
+            additive.archived_copy_refusal(tampered, pin)
+        with self.assertRaisesRegex(ValueError, 'exact card evidence differs'):
+            additive.archived_copy_refusal(tampered, tampered['sha256'])
 
     def test_public_cli_prepares_fresh_valid_review_and_handoff_authority(self):
         b, f = self.b, self.f

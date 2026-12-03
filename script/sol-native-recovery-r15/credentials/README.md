@@ -42,9 +42,14 @@ noncredential table must remain exact. A new native cipher is required before
 initialization. Each phase and native write has its own exclusive, durable
 attempt marker. An uncertain result stops for reconciliation without retry.
 
-Custody uses the original qualified watcher 319f3cfa and byte-exact wrapper
-sources. The source manifest projects the watcher digest from the pinned
-historical manifest so the same qualified package serves the owner and host.
+Custody keeps the original qualified watcher 319f3cfa and its remote
+capture and ACK operations. The R15 receive adapter uses one full SHA-256
+readback after durable flush and exclusive publication with the original
+descriptor held. It verifies that file's identity again immediately before
+remote ACK.
+The private timing record measures transport, full sync, hash readback,
+publication and local receipt processing. The separate remote result proves
+whether the runner accepted the ACK.
 The R15 common/launcher adapter verifies the new restoration and baseline.
 Cadence remains 180 seconds, lifetime 18000 seconds, at most three
 consecutive failures, and ACK freshness at most 900 seconds. The first durable
@@ -90,7 +95,7 @@ that projection explicitly and retain the original integer evidence.
 
 Public source path: script/sol-native-recovery-r15/credentials.
 Entry: credential_cold_r15.py.
-Test discovery: test_credentials_r15.py, 33 new methods, no old suite rerun.
+Test discovery: test_credentials_r15.py, 39 methods.
 The single qualification workflow is
 .github/workflows/sol-native-recovery-r15.yml, with separate restore,
 credentials, and native-bridge jobs. Each job uses its own manifest and count.

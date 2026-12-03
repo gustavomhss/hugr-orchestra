@@ -85,7 +85,14 @@ class HandoffR15Tests(unittest.TestCase):
             response = {'location': {'directory': str(primitive.CASE)},
                         'data': [{'id': 'lucy', 'permissions': rules}]}
             validation = copy.deepcopy(self.bound['validation'])
-            for ref in validation['state']['additiveC2']['reviewerFiles']:
+            state = validation['state']
+            refs = list(state['additiveC2']['reviewerFiles'])
+            full_card = state.get('fullCardEvidence')
+            if full_card is not None:
+                refs.extend((full_card, *full_card['reviewerPages']))
+            if 'archived7851' in state:
+                refs.extend(state['archived7851']['reviewerFiles'])
+            for ref in refs:
                 ref['path'] = str(directory / Path(ref['path']).name)
             with mock.patch.object(primitive, 'ROOT', root), mock.patch.object(primitive, 'get_api', return_value=response):
                 env['prepare'].additive.stage_reviewer_files(validation, env, create=True)

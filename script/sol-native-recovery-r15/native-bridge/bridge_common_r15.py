@@ -24,6 +24,9 @@ SOURCE_HOST = PLAN_SOURCE_HOST
 HISTORICAL_EXECUTION_HOST = {'runID': 47108146458, 'jobID': 144259511930, 'attempt': 1,
                'workflowSource': '09a08c5117aa7d38f77421ea154aa46afe97d308',
                'branch': 'sol-v10-transport'}
+ARCHIVED_COPY_HOST = {'runID': 47177975297, 'jobID': 144509257174, 'attempt': 1,
+                      'workflowSource': 'ba0dafd55d73e39eca3cb02931578093f8b10cf5',
+                      'branch': 'sol-v10-transport'}
 NATIVE_MANIFEST = '348a3889409d8828c43f2e8bedf3818f7416791adfae9b0edf5a6930baadc972'
 HANDOFF_MANIFEST = '5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be'
 PLAN_MANIFEST = '0cff74ae4b890bfe81d6316c960fe02c762f339497eb0966e7b92cfab1fc17e1'
@@ -97,7 +100,7 @@ def exact_hosts(restoration):
     host(restoration['executionHost'])
     need(restoration.get('checkpointSourceHost') == SOURCE_HOST
          and restoration.get('nativeProofHost') == SOURCE_HOST
-         and restoration['executionHost']['runID'] not in (SOURCE_HOST['runID'], HISTORICAL_EXECUTION_HOST['runID']),
+         and restoration['executionHost']['runID'] not in (SOURCE_HOST['runID'], HISTORICAL_EXECUTION_HOST['runID'], ARCHIVED_COPY_HOST['runID']),
          'Checkpoint/native-proof origin and new execution host must remain distinct')
     return restoration['executionHost']
 
