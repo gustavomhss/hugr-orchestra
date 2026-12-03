@@ -91,7 +91,7 @@ jobs:
           [[ "$REUSED_RUN" =~ ^[0-9]+$ && -z "$COMPARISON_RUN" && -z "$SIGNED_RUN" ]]
           [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
           [[ "$EXPECT_BUNDLED_CLI" == true && "$EXPECT_LIVE_TREE" == true && "$MIGRATED_PROFILE" == true ]]
-          [[ "$CREDENTIAL_STARTUP_TRACE" == true ]]
+          [[ "$CREDENTIAL_STARTUP_TRACE" == true || "$CREDENTIAL_STARTUP_TRACE" == false ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSED_RUN" |
             jq -e '.status == "completed" and .path == ".github/workflows/omni-desktop-smoke.yml"' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSED_RUN/jobs?per_page=100" |
@@ -534,6 +534,8 @@ jobs:
                   }, 5_000)
                 : await readChildPhases()
               console.log("Owned CLI startup phases (ms from launch)", JSON.stringify(childStartupMs))
+              const credentialStartupMs = Object.fromEntries(Object.entries(childStartupMs).filter(([phase]) => /credential|keychain/i.test(phase)))
+              if (Object.keys(credentialStartupMs).length > 0) console.log("Credential startup phases (ms from launch)", JSON.stringify(credentialStartupMs))
               const authenticatedMs = Number(phaseMs["owned sidecar authenticated"])
               console.log("Packaged Mac used only its owned server launch for version and readiness")
               if (expanded === "false") await click("Extensions toggle", extensions)
@@ -688,7 +690,7 @@ jobs:
                 console.log("The first trusted Live recovery request opened the Mac outbox")
               }
               const versionMs = await verifyCli()
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, keychainArm: process.env.KEYCHAIN_ARM, packageSha256: process.env.PACKAGE_SHA256, credentialStartupTrace: process.env.ORCHESTRA_CREDENTIAL_STARTUP_TRACE === "1", credentialMode: fixtureFileKey ? "disposable-file-key" : "system-keychain", migratedProfile, fixtureFileKey, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, keychainArm: process.env.KEYCHAIN_ARM, packageSha256: process.env.PACKAGE_SHA256, credentialStartupTrace: process.env.ORCHESTRA_CREDENTIAL_STARTUP_TRACE === "1", credentialMode: fixtureFileKey ? "disposable-file-key" : "system-keychain", migratedProfile, fixtureFileKey, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, credentialStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
               console.log(`Packaged application archive is ${archiveBytes} bytes`)
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
               if (memberProof?.error) console.error("Packaged Monitor live tree proof failed", memberProof.error)
@@ -730,7 +732,12 @@ jobs:
           fi
           if [[ "$KEYCHAIN_ABBA" == true ]]; then
             [[ -n "$REUSED_RUN" && -z "$COMPARISON_RUN" && -z "$SIGNED_RUN" && "$MIGRATED_PROFILE" == true ]]
-            [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ && "$CREDENTIAL_STARTUP_TRACE" == true && "$ORCHESTRA_CREDENTIAL_STARTUP_TRACE" == 1 ]]
+            [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+            if [[ "$CREDENTIAL_STARTUP_TRACE" == true ]]; then
+              [[ "$ORCHESTRA_CREDENTIAL_STARTUP_TRACE" == 1 ]]
+            else
+              [[ -z "${ORCHESTRA_CREDENTIAL_STARTUP_TRACE:-}" ]]
+            fi
             baseline="$PWD"
             package_sha256="$(shasum -a 256 orchestra-mac-intel.zip | awk '{print $1}')"
             sw_vers
@@ -754,12 +761,13 @@ jobs:
               echo '::endgroup::'
               rm -rf "$profile" "$arm_dir/desktop-tmp" "$arm_dir/HuGR Orchestra Beta.app"
             done
-            jq -s '[.[] | {source, keychainArm, packageSha256, credentialStartupTrace, credentialMode, migratedProfile, fixtureFileKey, pinnedBytes, sidebarReadyMs, authenticatedMs, monitorReadyMs, phaseMs, cliPreparationMs, childStartupMs, memberProof}]' \
+            jq -s '[.[] | {source, keychainArm, packageSha256, credentialStartupTrace, credentialMode, migratedProfile, fixtureFileKey, pinnedBytes, sidebarReadyMs, authenticatedMs, monitorReadyMs, phaseMs, cliPreparationMs, childStartupMs, credentialStartupMs, memberProof}]' \
               keychain-abba/{a1,b1,b2,a2}/mac-first-use.json | tee keychain-abba/summary.json
               jq -e 'length == 4 and .[0].fixtureFileKey == false and .[1].fixtureFileKey == true and .[2].fixtureFileKey == true and .[3].fixtureFileKey == false and
                 ([.[].packageSha256] | unique | length) == 1 and
-                all(.[]; .source == $sha and .credentialStartupTrace == true and .migratedProfile == true and .pinnedBytes >= 1380000000 and .memberProof.pid > 0)' \
-              --arg sha "$SOURCE_SHA" keychain-abba/summary.json >/dev/null
+                all(.[]; .source == $sha and .credentialStartupTrace == $trace and .migratedProfile == true and .pinnedBytes >= 1380000000 and .memberProof.pid > 0) and
+                (if $trace then (.[0].credentialStartupMs | length) > 0 and (.[3].credentialStartupMs | length) > 0 else true end)' \
+              --arg sha "$SOURCE_SHA" --argjson trace "$CREDENTIAL_STARTUP_TRACE" keychain-abba/summary.json >/dev/null
             exit
           fi
           if [[ -z "$COMPARISON_RUN" ]]; then
