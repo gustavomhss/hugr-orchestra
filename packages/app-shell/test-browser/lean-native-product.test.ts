@@ -18,6 +18,7 @@ import { requireDistributionHost } from "../../../apps/cli/test/fixture/distribu
 // loopback provider drives the npm-installed CLI through its native Bash process capture and Lean projection.
 const cli = path.resolve(import.meta.dir, "../../../apps/cli")
 const pinnedArchive = path.join(cli, "../../packages/core/vendor/hugr-lean-0.5.0-401b0d2e76ba.tgz")
+const agent = "lean-proof"
 const password = "lean-native-product-password"
 const authorization = `Basic ${Buffer.from(`orchestra:${password}`).toString("base64")}`
 const killDiagnostic = "Lean retained this interrupted command output: café 🔥"
@@ -62,20 +63,25 @@ function proof() {
     const shell = path.join(scratch, "configured-shell")
     const globalConfig = path.join(scratch, "global-config")
     const hits: { messages: { role: string; tool_call_id?: string; content: string }[] }[] = []
+    const requests: string[] = []
     const turn = { callID: "call_enabled", directory: project }
-    const provider = http.createServer(async (req, res) => {
+    const provider = http.createServer((req, res) => {
+      requests.push(req.url ?? "(missing route)")
       const bytes: Buffer[] = []
-      for await (const chunk of req) bytes.push(Buffer.from(chunk))
-      if (!req.url?.endsWith("/chat/completions")) return void res.writeHead(400).end("unexpected provider route")
-      const body = JSON.parse(Buffer.concat(bytes).toString("utf8"))
-      hits.push(body)
-      const complete = body.messages.some((message: { role: string; tool_call_id?: string }) => message.role === "tool" && message.tool_call_id === turn.callID)
-      const delta = complete ? { content: "done" } : { tool_calls: [{ index: 0, id: turn.callID, type: "function", function: {
-        name: "bash", arguments: JSON.stringify({ command: "go test -v .", workdir: turn.directory, timeout: 120000 }),
-      } }] }
-      res.writeHead(200, { "content-type": "text/event-stream" })
-      res.end([{ role: "assistant", ...delta }, {}].map((delta, index) => `data: ${JSON.stringify({ id: "completion", object: "chat.completion.chunk", created: 1,
-        model: "test-model", choices: [{ index: 0, delta, finish_reason: index ? (complete ? "stop" : "tool_calls") : null }] })}\n\n`).join("") + "data: [DONE]\n\n")
+      req.on("data", (chunk) => bytes.push(Buffer.from(chunk)))
+      req.on("end", () => {
+        if (!req.url?.endsWith("/chat/completions")) return void res.writeHead(400).end("unexpected provider route")
+        const body = JSON.parse(Buffer.concat(bytes).toString("utf8"))
+        hits.push(body)
+        const complete = body.messages.some((message: { role: string; tool_call_id?: string }) => message.role === "tool" && message.tool_call_id === turn.callID)
+        const invoke = !complete && body.tools?.some((tool: { function?: { name?: string } }) => tool.function?.name === "bash")
+        const delta = invoke ? { tool_calls: [{ index: 0, id: turn.callID, type: "function", function: {
+          name: "bash", arguments: JSON.stringify({ command: "go test -v .", workdir: turn.directory, timeout: 120000 }),
+        } }] } : { content: "done" }
+        res.writeHead(200, { "content-type": "text/event-stream" })
+        res.end([{ role: "assistant", ...delta }, {}].map((delta, index) => `data: ${JSON.stringify({ id: "completion", object: "chat.completion.chunk", created: 1,
+          model: "test-model", choices: [{ index: 0, delta, finish_reason: index ? (invoke ? "tool_calls" : "stop") : null }] })}\n\n`).join("") + "data: [DONE]\n\n")
+      })
     })
     yield* Effect.acquireRelease(
       Effect.promise(() => new Promise<void>((resolve) => provider.listen(0, "127.0.0.1", resolve))),
@@ -90,8 +96,9 @@ function proof() {
       await Bun.write(path.join(project, "go.mod"), "module example.test\n\ngo 1.20\n")
       await Bun.write(path.join(project, "native_test.go"), `package example\nimport "testing"\n${Array.from({ length: 30 }, (_, i) => `func TestCase${i}(t *testing.T) {}`).join("\n")}\n`)
       await Bun.write(path.join(project, "orchestra.json"), JSON.stringify({ model: "test/test-model", autoupdate: false,
+        default_agent: agent, plugin: [], formatter: false,
         ...(native ? { shell } : {}),
-        permission: { "*": "allow" }, agent: { maestro: { model: "test/test-model", permission: { "*": "allow" } } },
+        permission: { "*": "allow" }, agent: { [agent]: { mode: "primary", model: "test/test-model", permission: { "*": "allow" } } },
         tool_output: { max_lines: 2000, max_bytes: 50000, lean: { enabled: true } },
         provider: { test: { id: "test", name: "Test", env: [], npm: "@ai-sdk/openai-compatible", options: { apiKey: "synthetic-key", baseURL: `http://127.0.0.1:${address.port}/v1` },
           models: { "test-model": { id: "test-model", name: "Test", tool_call: true, limit: { context: 100000, output: 10000 }, cost: { input: 0, output: 0 } } } } } }))
@@ -102,7 +109,9 @@ function proof() {
       XDG_DATA_HOME: path.join(scratch, "data"), XDG_CACHE_HOME: path.join(scratch, "cache"), XDG_CONFIG_HOME: path.join(scratch, "config"), XDG_STATE_HOME: path.join(scratch, "state"),
       ORCHESTRA_CONFIG_DIR: globalConfig,
       ORCHESTRA_SERVER_PASSWORD: password, ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_DISABLE_MODELS_FETCH: "true",
+      ORCHESTRA_CREDENTIAL_KEY_FILE: path.join(scratch, "credential.key"),
       ORCHESTRA_DISABLE_AUTOUPDATE: "true", ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: "true",
+      ...(process.platform === "darwin" ? { ORCHESTRA_LOG_LEVEL: "DEBUG", ORCHESTRA_PRINT_LOGS: "1" } : {}),
       ORCHESTRA_DISABLE_LSP_DOWNLOAD: "true", GOTOOLCHAIN: "local", GOPROXY: "off", GOSUMDB: "off", CGO_ENABLED: "0", GOFLAGS: "-count=1",
       GOCACHE: path.join(scratch, "go-cache"), GOPATH: path.join(scratch, "go"), TMPDIR: path.join(scratch, "tmp"), TMP: path.join(scratch, "tmp"), TEMP: path.join(scratch, "tmp"),
       ...(process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {}), ...(process.env.PATHEXT ? { PATHEXT: process.env.PATHEXT } : {}),
@@ -144,19 +153,19 @@ function proof() {
     const logs: string[] = []
     yield* Effect.forkScoped(server.all.pipe(Stream.decodeText, Stream.splitLines, Stream.runForEach((line) => {
       logs.push(line)
-      if (logs.length > 40) logs.shift()
+      if (logs.length > 140) logs.shift()
       const url = line.match(/listening on (http:\/\/\S+)/)?.[1]
       return url ? Deferred.succeed(listening, url) : Effect.void
     })))
     const base = yield* Deferred.await(listening).pipe(Effect.timeout("120 seconds"))
 
-    const call = async <T>(route: string, method = "GET", body?: unknown, directory = project): Promise<T> => {
+    const call = async <T>(route: string, method = "GET", body?: unknown, directory = project, timeout = 180_000): Promise<T> => {
       const target = new URL(route, base)
       target.searchParams.set("location[directory]", directory)
-      const response = await fetch(target, { method, signal: AbortSignal.timeout(180_000),
+      const response = await fetch(target, { method, signal: AbortSignal.timeout(timeout),
         headers: { "content-type": "application/json", authorization },
         body: body === undefined ? undefined : JSON.stringify(body) })
-        .catch((cause) => { throw new Error(`${method} ${route} after ${hits.length} provider requests\n${logs.join("\n")}`, { cause }) })
+        .catch((cause) => { throw new Error(`${method} ${route} after ${requests.length} provider requests and ${hits.length} complete bodies\n${logs.join("\n")}`, { cause }) })
       const text = await response.text()
       if (!response.ok) throw new Error(`${method} ${route}: ${response.status} ${text}`)
       return text ? JSON.parse(text) : (undefined as T)
@@ -166,11 +175,17 @@ function proof() {
       turn.callID = callID
       turn.directory = directory
       const session = (await call<{ data: { id: string; location: { directory: string } } }>("/api/session", "POST", {
-        agent: "maestro", model: { providerID: "test", id: "test-model" }, location: { directory },
+        agent, model: { providerID: "test", id: "test-model" }, location: { directory },
       }, directory)).data
       expect(session.location.directory).toBe(directory)
-      await call(`/api/session/${session.id}/prompt`, "POST", { prompt: { text: "Run native tests once." } }, directory)
-      await call(`/api/session/${session.id}/wait`, "POST", undefined, directory)
+      await call(`/api/session/${session.id}/prompt`, "POST", { prompt: { text: "Run native tests once." }, delivery: "steer", resume: true }, directory)
+      try {
+        await call(`/api/session/${session.id}/wait`, "POST", undefined, directory, process.platform === "darwin" ? 75_000 : 180_000)
+      } catch (cause) {
+        const events = await call(`/api/session/${session.id}/message`, "GET", undefined, directory, 5_000).catch(() => [])
+        console.error(`Session events at timeout: ${JSON.stringify(events).slice(0, 4_000)}`)
+        throw cause
+      }
       const received = hits.flatMap((hit) => hit.messages).filter((message) => message.role === "tool" && message.tool_call_id === callID)
       expect(received).toHaveLength(1)
       return received[0]!.content
