@@ -1,0 +1,310 @@
+"""Click the packaged Desktop through protected Linux quarantine. Run only on hosted CI."""
+
+import os
+import re
+import time
+
+import gui as g
+
+
+PLAN = "IN/OUT"
+QUARANTINE = "Quarantine"
+TABLE = (285, 262, 1595, 1015)
+FILTER = (680, 134, 1595, 295)
+PANEL = (285, 205, 1595, 1040)
+DIALOG = (185, 145, 1515, 995)
+ACTIONS = {
+    "arm": ("Arm quarantine", "Arm quarantine for these targets"),
+    "apply": ("Apply quarantine", "Apply quarantine to this object"),
+    "restore": ("Restore quarantine", "Restore this object to its original location"),
+    "empty": ("Empty quarantine", "Permanently empty quarantine for every listed activity"),
+}
+
+
+def _center(word):
+    return (int(word["left"]) + int(word["width"]) // 2,
+            int(word["top"]) + int(word["height"]) // 2)
+
+
+def _bounds(words, area):
+    return [word for word in words
+            if area[0] <= _center(word)[0] <= area[2] and area[1] <= _center(word)[1] <= area[3]]
+
+
+def _lines(words):
+    rows = {}
+    for word in words:
+        group = tuple(word[key] for key in ("block_num", "par_num", "line_num"))
+        rows.setdefault(group, []).append(word)
+    return sorted(
+        ((min(_center(word)[1] for word in row),
+          " ".join(word["text"] for word in sorted(row, key=lambda item: int(item["left"]))))
+         for row in rows.values()),
+        key=lambda row: row[0],
+    )
+
+
+def _poll(name, condition, timeout=16):
+    deadline = time.monotonic() + timeout
+    while True:
+        png, words, screen = g.capture(name)
+        outcome = condition(words, screen)
+        if outcome:
+            return png, outcome
+        if time.monotonic() >= deadline:
+            print(f"CUSTODY LAST SCREEN {png}: {screen[-2600:]!r}", flush=True)
+            raise g.Unclear(f"{name}: expected visible evidence absent ({png})")
+        time.sleep(0.45)
+
+
+def _marker(marker, name, timeout=16, area=None):
+    def find(words, screen):
+        text = screen if area is None else "\n".join(line for _, line in _lines(_bounds(words, area)))
+        return g.normalize(marker) in g.normalize(text)
+
+    return _poll(name, find, timeout)[0]
+
+
+def _filter(tab, query, name):
+    def field(words, _):
+        clear = g.locate(words, "Clear filter", FILTER)
+        if clear:
+            return clear, True
+        pos = g.locate(words, f"Filter {tab}", FILTER)
+        return (pos, False) if pos else None
+
+    _, (pos, clearing) = _poll(name + "-control", field)
+    if clearing:
+        g.click_xy(*pos)
+        if not query:
+            return
+        _, (pos, _) = _poll(name + "-cleared", field)
+    if query:
+        g.click_xy(*pos)
+        g.key("ctrl+a")
+        g.type_text(query)
+        g.key("Tab")
+
+
+def _short(path):
+    return "/".join(path.rstrip("/").split("/")[-2:])
+
+
+def _path_in_filtered_row(path, text):
+    if g.normalize(_short(path)) in g.normalize(text):
+        return True
+    full = g.normalize(path)
+    parent = g.normalize(path.rsplit("/", 1)[0])
+    return any(g.normalize(word).startswith(parent) and full.startswith(g.normalize(word))
+               for word in text.split())
+
+
+def _row(path, state, name, action=None, timeout=17):
+    # Only call this after visibly setting the active tab filter to the exact worktree and basename.
+    # A table cell can hide its trailing path text. The native confirmations still require full paths.
+    def find(words, _):
+        table_words = _bounds(words, TABLE)
+        for y, text in _lines(table_words):
+            if not _path_in_filtered_row(path, text):
+                continue
+            band = (TABLE[0], y - 13, TABLE[2], y + 18)
+            if not g.locate(words, state, band):
+                continue
+            if action:
+                # Every action is bound to the row that visibly carries this path and state.
+                return g.locate(words, action, band)
+            return True
+        return None
+
+    return _poll(name, find, timeout)
+
+
+def _read_plan(path, name):
+    _filter(PLAN, _short(path), name + "-filter")
+    g.visible("Verify objects", name + "-verify", area=PANEL, click=True, timeout=14)
+
+    def state(words, screen):
+        if "liveobjectverificationfailed" in g.normalize(screen):
+            return "verification refused"
+        if "thisreadingispartial" in g.normalize(screen):
+            return "partial reading"
+        for y, text in _lines(_bounds(words, TABLE)):
+            if _path_in_filtered_row(path, text) and g.locate(words, "Ready", (285, y - 13, 1595, y + 18)):
+                return "ready"
+        return None
+
+    png, verdict = _poll(name + "-verified-plan", state, timeout=24)
+    if verdict != "ready":
+        g.record("MONITOR-05", "Verify ignored directories on protected storage", "blocked", verdict, png)
+        raise g.Blocked(f"Verify objects returned {verdict} for {path} ({png})")
+    return png
+
+
+def _dialog(action, expected, destination, approve, name):
+    button, message = ACTIONS[action]
+    lead = " ".join(message.split()[:3])
+
+    def bind(words, _):
+        title = g.locate(words, lead, DIALOG)
+        cancel = g.locate(words, "Cancel", DIALOG)
+        if not title or not cancel or cancel[1] <= title[1] + 30:
+            return None
+        dialog_words = _bounds(words, (DIALOG[0], title[1] - 13, DIALOG[2], cancel[1] + 12))
+        body = "\n".join(line for _, line in _lines(dialog_words))
+        if g.normalize(message) not in g.normalize(body):
+            return None
+        return body, cancel
+
+    png, (body, cancel) = _poll(name + "-native-confirmation", bind, timeout=16)
+    def matches(dialog_text):
+        visible_text = g.normalize(dialog_text)
+        if not all(g.normalize(path) in visible_text for path in expected):
+            return False
+        if len(re.findall(r"\bgeneration\s*:", dialog_text, flags=re.IGNORECASE)) != len(expected):
+            return False
+        if action in ("apply", "restore"):
+            return g.normalize(destination + "/q-") in visible_text
+        if action == "empty":
+            return len(re.findall(r"\boriginal path\s*:", dialog_text, flags=re.IGNORECASE)) == len(expected)
+        return True
+
+    if not matches(body):
+        g.click_xy(*cancel)
+        g.record("MONITOR-06" if action == "empty" else "MONITOR-05",
+                 name, "blocked", f"Native dialog identity did not match the disposable fixture: {body}", png)
+        raise g.Blocked(f"Cancelled unverified {action} dialog ({png})")
+    if not approve:
+        g.click_xy(*cancel)
+        return png
+
+    def confirm_button(words, screen):
+        bound = bind(words, screen)
+        if bound is None or not matches(bound[0]):
+            return None
+        same_row = (DIALOG[0], bound[1][1] - 13, DIALOG[2], bound[1][1] + 13)
+        confirm = g.locate(words, button, same_row)
+        return confirm if confirm is not None and confirm != bound[1] else None
+
+    _, point = _poll(name + "-same-dialog-confirm-button", confirm_button, timeout=6)
+    g.click_xy(*point)
+    return png
+
+
+def _arm(path, destination, name, check_cancel):
+    ready = _read_plan(path, name)
+    g.record("MONITOR-05", f"Verify {_short(path)}", "pass", "Ready row was visible after Verify objects", ready)
+    if check_cancel:
+        _, point = _row(path, "Ready", name + "-arm-cancel-trigger", action="Arm quarantine")
+        g.click_xy(*point)
+        cancel = _dialog("arm", (path,), destination, False, name + "-arm-cancel")
+        _read_plan(path, name + "-after-arm-cancel")
+        png, _ = _row(path, "Ready", name + "-cancel-remains-ready", action="Arm quarantine")
+        g.record("MONITOR-05", "Cancel native Arm", "pass",
+                 f"Same fixture qualified Ready after cancelling dialog {cancel}", png)
+    _, point = _row(path, "Ready", name + "-arm-confirm-trigger", action="Arm quarantine")
+    g.click_xy(*point)
+    _dialog("arm", (path,), destination, True, name + "-arm-confirm")
+    png, _ = _row(path, "Armed", name + "-observed-armed", action="Apply")
+    g.record("MONITOR-05", f"Arm {_short(path)}", "pass", "Armed row and Apply control appeared", png)
+
+
+def _apply(path, destination, name, check_cancel):
+    if check_cancel:
+        _, point = _row(path, "Armed", name + "-apply-cancel-trigger", action="Apply")
+        g.click_xy(*point)
+        cancel = _dialog("apply", (path,), destination, False, name + "-apply-cancel")
+        png, _ = _row(path, "Armed", name + "-cancel-remains-armed", action="Apply")
+        g.record("MONITOR-05", "Cancel native Apply", "pass",
+                 f"Same fixture stayed Armed after cancelling dialog {cancel}", png)
+    _, point = _row(path, "Armed", name + "-apply-confirm-trigger", action="Apply")
+    g.click_xy(*point)
+    _dialog("apply", (path,), destination, True, name + "-apply-confirm")
+    png, _ = _row(path, "Out", name + "-observed-out", timeout=24)
+    g.record("MONITOR-05", f"Apply {_short(path)}", "pass",
+             "The plan reported Out for the identified target after its persisted read", png)
+
+
+def _restore(path, destination):
+    g.select_tab(QUARANTINE)
+    _filter(QUARANTINE, _short(path), "roundtrip-restore-filter")
+    _, point = _row(path, "In custody", "roundtrip-restore-cancel-trigger", action="Restore")
+    g.click_xy(*point)
+    cancel = _dialog("restore", (path,), destination, False, "roundtrip-restore-cancel")
+    png, point = _row(path, "In custody", "roundtrip-cancel-remains-in-custody", action="Restore")
+    g.record("MONITOR-05", "Cancel native Restore", "pass",
+             f"Same fixture remained In custody after cancelling dialog {cancel}", png)
+
+    g.click_xy(*point)
+    _dialog("restore", (path,), destination, True, "roundtrip-restore-confirm")
+    png = _marker("Restore verified", "roundtrip-restore-receipt", timeout=24)
+    png, _ = _row(path, "Restored", "roundtrip-observed-restored", timeout=10)
+    g.record("MONITOR-05", "Restore the identified object", "pass",
+             "Restore verified appeared and the fixture row showed Restored", png)
+
+
+def _empty(paths, destination):
+    g.select_tab(QUARANTINE)
+    _filter(QUARANTINE, "", "empty-show-both-fixtures")
+    def session_has_two_entries(words, screen):
+        return re.search(r"\bregistered\s+entries\s*:\s*2(?![0-9])", screen, flags=re.IGNORECASE)
+
+    _poll("empty-number-of-registered-fixtures", session_has_two_entries, timeout=18)
+
+    def show_both(name):
+        for index, path in enumerate(paths):
+            _filter(QUARANTINE, _short(path), f"{name}-find-{index + 1}")
+            png, _ = _row(path, "In custody", f"{name}-present-{index + 1}")
+        _filter(QUARANTINE, "", name + "-clear-filter")
+        _poll(name + "-unfiltered-count", session_has_two_entries)
+        return png
+
+    show_both("empty-start")
+
+    def show_filtered(name):
+        _filter(QUARANTINE, _short(paths[0]), name + "-filter-one")
+        _row(paths[0], "In custody", name + "-visible-fixture")
+        png, _, screen = g.capture(name + "-second-fixture-hidden")
+        if g.normalize(_short(paths[1])) in g.normalize(screen):
+            raise g.Unclear(f"Expected second fixture to be hidden by filter ({png})")
+        return png
+
+    def click_empty(name):
+        return g.visible("Empty quarantine", name + "-trigger", area=PANEL, click=True, timeout=12)
+
+    show_filtered("empty-cancel")
+    click_empty("empty-cancel")
+    cancel = _dialog("empty", paths, destination, False, "empty-cancel")
+    png = show_both("empty-cancel-preserved")
+    g.record("MONITOR-06", "Cancel a native Empty over the filtered batch", "pass",
+             f"Dialog {cancel} listed both fixtures and both remained in custody after cancellation", png)
+
+    show_filtered("empty-confirm")
+    click_empty("empty-confirm")
+    _dialog("empty", paths, destination, True, "empty-confirm")
+    png = _marker("Emptying verified for 2 entries", "empty-verified-receipt", timeout=26)
+    g.record("MONITOR-06", "Confirm Empty for the exact two-object batch", "pass",
+             "Visible receipt verified both entries were emptied", png)
+    _filter(QUARANTINE, "", "empty-confirm-clear-filter")
+    png = _marker("No registered quarantine entries", "empty-confirm-absent-entries", timeout=14)
+    g.record("MONITOR-06", "Verify the resulting ledger was empty", "pass",
+             "No registered quarantine entries on the unfiltered ledger", png)
+
+
+def run():
+    names = ("QA_CUSTODY_RESTORE", "QA_CUSTODY_EMPTY_ONE", "QA_CUSTODY_EMPTY_TWO", "QA_CUSTODY_DESTINATION")
+    values = [os.environ.get(key, "") for key in names]
+    if not all(path.startswith("/") for path in values):
+        raise g.Blocked("Expected absolute administrator-provisioned custody fixture paths for the GUI checks")
+    original, first, second, destination = values
+    if len({original, first, second}) != 3:
+        raise g.Blocked("The round-trip and filtered batch require three distinct disposable objects")
+
+    g.monitor(PLAN)
+    _arm(original, destination, "roundtrip", check_cancel=True)
+    _apply(original, destination, "roundtrip", check_cancel=True)
+    _restore(original, destination)
+    for index, path in enumerate((first, second)):
+        g.select_tab(PLAN)
+        _arm(path, destination, f"batch-{index + 1}", check_cancel=False)
+        _apply(path, destination, f"batch-{index + 1}", check_cancel=False)
+    _empty((first, second), destination)
