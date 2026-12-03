@@ -18,13 +18,17 @@ on:
         description: Comma-separated workspace packages to typecheck (a merge queue lane); empty checks every package
         type: string
         default: ""
+      atlas_source:
+        description: Exact source commit for the release-blocking Atlas typecheck
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
   typecheck:
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
+    if: (github.event_name == 'workflow_dispatch' && inputs.atlas_source == '') || github.event.label.name == 'epic'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -62,3 +66,30 @@ jobs:
           request-input: orchestra_request
           inputs-json: '{"packages":${{ toJSON(inputs.packages) }}}'
           jobs-json: '["typecheck"]'
+
+  atlas-typecheck:
+    if: inputs.atlas_source != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ inputs.atlas_source }}
+          persist-credentials: false
+      - name: Verify the candidate checkout
+        env:
+          ATLAS_SOURCE: ${{ inputs.atlas_source }}
+        run: |
+          [[ "$ATLAS_SOURCE" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$ATLAS_SOURCE"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: modules/atlas/package-lock.json
+      - name: Install Atlas dependencies
+        working-directory: modules/atlas
+        run: npm ci
+      - name: Typecheck Atlas
+        working-directory: modules/atlas
+        run: npm run typecheck
