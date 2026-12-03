@@ -1,4 +1,5 @@
 import { app, autoUpdater, dialog } from "electron"
+import type { AppUpdater } from "electron-updater"
 import { MAC_SIGNED, UPDATER_ENABLED } from "./constants"
 import { confirmUpdaterQuit, createUpdaterController, prepareNativeUpdate, type UpdaterReadyRecord } from "./updater-controller"
 import { getLogger } from "./logging"
@@ -16,7 +17,7 @@ export function setupAutoUpdater() {
   const native = process.platform === "darwin" && MAC_SIGNED ? autoUpdater : undefined
   let nativeReady = false
   let quitting = false
-  let backend: Promise<(typeof import("electron-updater"))["default"]["autoUpdater"]> | undefined
+  let backend: Promise<AppUpdater> | undefined
   const onNativeReady = () => { nativeReady = true }
   native?.on("update-downloaded", onNativeReady)
   app.once("will-quit", () => { quitting = true; native?.off("update-downloaded", onNativeReady) })
