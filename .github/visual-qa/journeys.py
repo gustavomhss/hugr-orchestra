@@ -45,7 +45,7 @@ def capture(name):
     stem = out / f"{sequence:03d}-{name}"
     command("import", "-window", "root", "-depth", "8", str(stem) + ".png")
     raw = command("tesseract", str(stem) + ".png", "stdout", "--psm", "11", "tsv")
-    words = [row for row in csv.DictReader(io.StringIO(raw), delimiter="\t") if row["text"].strip()]
+    words = [row for row in csv.DictReader(io.StringIO(raw), delimiter="\t", quoting=csv.QUOTE_NONE) if row["text"].strip()]
     lines = {}
     for word in words:
         group = tuple(word[field] for field in ("block_num", "par_num", "line_num"))
@@ -93,12 +93,13 @@ def visible(label, name, *, area=(0, 0, WIDTH, HEIGHT), timeout=12, click=False)
         time.sleep(0.55)
 
 
-def observe(candidates, name, timeout=15):
+def observe(candidates, name, timeout=15, exact_token=False):
     until = time.monotonic() + timeout
     while True:
         png, _, screen = capture(name)
         for candidate in candidates:
-            if normalize(candidate) in normalize(screen):
+            matched = re.search(r"(?<![A-Za-z0-9])" + re.escape(candidate) + r"(?![A-Za-z0-9])", screen) if exact_token else normalize(candidate) in normalize(screen)
+            if matched:
                 return candidate, png, screen
         if time.monotonic() >= until:
             raise Unclear(f"No expected visual result after {timeout}s ({png})")
@@ -223,24 +224,34 @@ def custody():
 
 
 def chat():
+    screenshot, words, screen = capture("chat-entry")
+    if not any(normalize(item) in normalize(screen) for item in ("orchestra-qa-project", "Choose folder and trust it")):
+        if target := locate(words, "Home", sidebar):
+            click_xy(*target)
+            screenshot, words, screen = capture("onboarding-home")
+    if button := locate(words, "Choose folder and trust it"):
+        click_xy(*button)
+        time.sleep(1.0)
+        capture("onboarding-folder-picker")
+        key("ctrl+l")
+        type_text(os.environ["QA_PROJECT"])
+        key("Return")
+        time.sleep(1.6)
+        screenshot, words, _ = capture("onboarding-folder-selected")
+        # If the chooser is still present, accept via its visible action.
+        if locate(words, "Cancel") and (button := locate(words, "Open")):
+            click_xy(*button)
+        time.sleep(1.4)
+        capture("onboarding-project-result")
     visible("Chat", "nav-chat", area=sidebar, click=True)
-    _, words, screen = capture("chat-open")
-    if "openaproject" in normalize(screen) or "opensafolder" in normalize(screen):
-        for label in ("Open project", "Open a folder"):
-            if target := locate(words, label):
-                click_xy(*target)
-                time.sleep(1.1)
-                key("ctrl+l")
-                type_text(os.environ["QA_PROJECT"])
-                key("Return")
-                time.sleep(2.2)
-                key("Return")
-                break
     _, words, _ = capture("chat-session")
-    for label in ("New session", "New chat"):
+    for label in ("New session", "New chat", "Start a conversation"):
         if target := locate(words, label):
             click_xy(*target)
-            break
+            return
+    key("ctrl+shift+s")
+    time.sleep(1)
+    capture("new-session-shortcut")
 
 
 def pipe():
@@ -248,10 +259,10 @@ def pipe():
     key("ctrl+shift+x")
     _, png, _ = observe(["esc to exit", "shell mode"], "chat-shell-mode", timeout=8)
     record("OMNI-01", "Enter Chat shell mode", "observed", "Shell mode is visible", png)
-    type_text("printf '\\nORCHESTRAQASTART\\n'; /bin/sleep 150; printf '\\nORCHESTRAQAEND\\n'")
+    type_text("printf '%s%s\\n' ORCHESTRAQAPIPE START; /bin/sleep 150; printf '%s%s\\n' ORCHESTRAQAPIPE END")
     key("Return")
-    marker, png, screen = observe(["ORCHESTRAQASTART", "Permission required", "Request failed", "Shell command failed"], "chat-shell-run", timeout=22)
-    if marker != "ORCHESTRAQASTART":
+    marker, png, screen = observe(["ORCHESTRAQAPIPESTART"], "chat-shell-run", timeout=22, exact_token=True)
+    if marker != "ORCHESTRAQAPIPESTART":
         record("OMNI-01", "Start task from Chat", "fail", screen[-1600:], png)
         return
     record("OMNI-01", "Submit task from Chat", "observed", "Marker on screen; requires live row and member evidence", png)
@@ -280,7 +291,7 @@ def terminal():
     # Split markers in the input so the complete marker can only be from output.
     type_text("printf '%s%s\\n' ORCHESTRAQAPTY READY")
     key("Return")
-    _, png, _ = observe(["ORCHESTRAQAPTYREADY"], "terminal-output", timeout=15)
+    _, png, _ = observe(["ORCHESTRAQAPTYREADY"], "terminal-output", timeout=15, exact_token=True)
     record("OMNI-03", "Interactive command returns output", "pass", "ORCHESTRAQAPTYREADY", png)
     type_text("/bin/sleep 45")
     key("Return")
@@ -288,7 +299,7 @@ def terminal():
     key("ctrl+c")
     type_text("printf '%s%s\\n' ORCHESTRAQAPTY RESUMED")
     key("Return")
-    _, png, _ = observe(["ORCHESTRAQAPTYRESUMED"], "terminal-interrupt", timeout=12)
+    _, png, _ = observe(["ORCHESTRAQAPTYRESUMED"], "terminal-interrupt", timeout=12, exact_token=True)
     record("OMNI-03", "Interrupt foreground wait and run another command", "pass", "ORCHESTRAQAPTYRESUMED", png)
 
 

@@ -16,6 +16,9 @@ jobs:
   visual:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    services:
+      orchestra-qa-nginx:
+        image: nginx:1.27-alpine
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
@@ -49,6 +52,7 @@ jobs:
         run: |
           mkdir -p "$QA_EVIDENCE" "$QA_PROJECT"
           git init -q "$QA_PROJECT"
+          git -C "$QA_PROJECT" -c user.name=QA -c user.email=qa@example.invalid commit --allow-empty -qm "Disposable QA project"
           tar -C "$QA_PACKAGE" -xf "$QA_PACKAGE/orchestra-linux-x64.tar.gz"
           python3 - <<'PY'
           from hashlib import sha256
