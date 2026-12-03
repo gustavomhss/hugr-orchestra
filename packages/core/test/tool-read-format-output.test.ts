@@ -332,6 +332,28 @@ describe("format reading through the canonical leaf and settlement", () => {
     })), 60000,
   )
 
+  it.live("checks linked Git storage before reading a committed child", () =>
+    withTools(({ root, registry, git, gitCalls, controls, requests }) => Effect.acquireUseRelease(
+      Effect.promise(() => tmpdir()), (external) => Effect.gen(function* () {
+        expectSpawn(import.meta.path)
+        yield* setupGit(git, external.path, "linked.txt", "committed linked contents\n")
+        yield* runGit(git, external.path, ["worktree", "add", "-q", "--detach", path.join(root, "linked"), "HEAD"])
+        const tree = yield* settleTool(registry, call({ path: "linked", select: { git: { revision: "HEAD" } } }, "linked-tree"))
+        const choice = format(tree).choices?.find((item) => item.name === "linked.txt")
+        if (!choice) throw new Error("Expected committed child navigation")
+        const read = yield* settleTool(registry, call({ ref: choice.ref }, "linked-read"))
+        expect(format(read).content).toBe("committed linked contents\n")
+        controls.denyResource = /\/\.git$/
+        const before = gitCalls.length
+        const denied = yield* settleTool(registry, call({ ref: choice.ref }, "linked-deny"))
+        expect(denied.result.type).toBe("error")
+        expect(String(denied.result.value)).toContain("permission rules deny")
+        expect(requests.at(-1)?.resources[0]).toMatch(controls.denyResource)
+        expect(gitCalls.slice(before).some((args) => args.includes("cat-file"))).toBe(false)
+      }), (external) => Effect.promise(() => external[Symbol.asyncDispose]()),
+    )), 60000,
+  )
+
   it.live("pins Git child refs across HEAD movement, rejects corrupt objects and leaves overwrite guards intact", () =>
     withTools(({ root, registry, git, reads }) => Effect.gen(function* () {
       expectSpawn(import.meta.path)
@@ -569,6 +591,7 @@ function nativeText(settled: ToolRegistry.Settlement) {
 // source-operation validation, canonical settlement and the bounded reference table stay real.
 function formatFixture(content: string): ReadFormats.Interface {
   return ReadFormats.Service.of({
+    gitPlacement: () => Effect.die(new Error("Unexpected Git placement")),
     read: (request) => {
       const selected = request.select !== undefined && "cells" in request.select
       return Effect.succeed({

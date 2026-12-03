@@ -176,7 +176,18 @@ const layer = Layer.effectDiscard(
               maxLines: Math.min(current.maxLines, operation.maximum.maxLines),
               maxBytes: Math.min(current.maxBytes, operation.maximum.maxBytes),
             } : current
+            const authorizeGitStorage = (directory: string) => Effect.gen(function* () {
+              const storage = yield* mutation.resolve({ path: directory, kind: "directory" })
+              if (storage.canonical !== directory)
+                return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
+              if (storage.externalDirectory)
+                yield* permission.assert({ ...LocationMutation.externalDirectoryPermission(storage.externalDirectory),
+                  sessionID: context.sessionID, agent: context.agent, source })
+              yield* permission.assert({ action: name, resources: [storage.resource], save: ["*"],
+                sessionID: context.sessionID, agent: context.agent, source })
+            })
             if (operation?.kind === "retained") {
+              if (operation.source.gitCommonDir) yield* authorizeGitStorage(operation.source.gitCommonDir)
               const retained = yield* references.load(operation.artifact)
               const acquisition = yield* Effect.try({
                 try: () => ReadEvidence.restore(operation.evidence, retained),
@@ -262,8 +273,13 @@ const layer = Layer.effectDiscard(
                 return yield* new ToolFailure({ message: "Offset counts text lines or directory entries. Use explicit rows, cells or pages for this format." })
               const select = operation?.kind === "format" ? operation.select
                 : input.select && (ReadFormatSelect.isSelection(input.select) || "outline" in input.select) ? input.select : undefined
+              const gitPlacement = select && "git" in select ? yield* formats.gitPlacement(target.canonical) : undefined
+              const gitCommonDir = gitPlacement?.linked ? gitPlacement.commonDir : undefined
+              if (operation && operation.source.gitCommonDir !== gitCommonDir)
+                return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
+              if (gitCommonDir) yield* authorizeGitStorage(gitCommonDir)
               const result = yield* formats.read({
-                path: target.canonical, canonical: target.canonical, resource: target.resource, select,
+                path: target.canonical, canonical: target.canonical, resource: target.resource, select, gitPlacement,
                 expected: operation?.kind === "format" ? operation.expected : undefined,
               })
               if (result.source.canonical !== target.canonical || result.source.kind !== type)

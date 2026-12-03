@@ -13,6 +13,7 @@ const Source = Schema.Struct({
   canonical: Schema.String,
   resource: Schema.String,
   kind: Schema.Literals(["file", "directory"]),
+  gitCommonDir: Schema.String.pipe(Schema.optional),
 })
 const Revision = Schema.Union([
   Schema.Struct({ kind: Schema.Literal("sha256"), digest: Schema.String }),

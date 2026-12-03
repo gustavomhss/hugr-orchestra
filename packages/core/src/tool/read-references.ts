@@ -24,6 +24,7 @@ export interface Source {
   readonly canonical: string
   readonly resource: string
   readonly kind: "file" | "directory"
+  readonly gitCommonDir?: string
 }
 
 export type Revision = { readonly kind: "sha256"; readonly digest: string } | { readonly kind: "unverified" }
@@ -547,7 +548,7 @@ function validate(operation: Operation) {
 
 function identity(operation: Operation) {
   return JSON.stringify([
-    operation.source.canonical, operation.source.resource, operation.source.kind,
+    operation.source.canonical, operation.source.resource, operation.source.kind, operation.source.gitCommonDir,
     operation.revision.kind, operation.revision.kind === "sha256" ? operation.revision.digest : "",
     operation.representation, operation.kind === "baseline" ? operation.scope : undefined,
   ])
