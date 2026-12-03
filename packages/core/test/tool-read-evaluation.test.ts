@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test"
+import path from "node:path"
 import { Effect, Layer } from "effect"
 import { LLMClient, Message, Usage } from "@orchestra/llm"
 import { FetchHttpClient } from "effect/unstable/http"
@@ -181,6 +182,10 @@ describe("read model evaluation qualification", () => {
       expect(ReadEvaluationSurface.resultText(result.calls[1].result)).not.toContain("B=3")
       const proof = ReadEvaluationIntegrity.comparisons(scenario,result.calls)
       expect(proof.reconstructed[0].text).toContain("B=3\nC=4")
+      const visibleBaseline = result.calls[0].result
+      result.calls[0].result = {type:"text",value:"Earlier source content was removed"}
+      expect(ReadEvaluationIntegrity.comparisons(scenario,result.calls).reconstructed).toEqual([])
+      result.calls[0].result = visibleBaseline
       result.calls[1].result = {type:"text",value:ReadEvaluationSurface.resultText(result.calls[1].result).replace('"removed":"2"','"removed":"9"')}
       expect(ReadEvaluationIntegrity.comparisons(scenario,result.calls).violations.length).toBe(1)
     } finally {
@@ -219,11 +224,12 @@ describe("read model evaluation qualification", () => {
 
   test("receipt oracle reports source, revision and claimed-delivery errors independently of answers", async () => {
     const scenario = ReadEvaluationCases.scenarios[0]
-    const common = { scenario,root:"/fixture",phase:0,callID:"fake",native:{},result:{ type:"text" as const,value:"7" },artifacts:new Set<string>() }
+    const root = path.resolve("fixture")
+    const common = { scenario,root,phase:0,callID:"fake",native:{},result:{ type:"text" as const,value:"7" },artifacts:new Set<string>() }
     const missing = await ReadEvaluationIntegrity.inspect({ ...common,receipt:undefined })
     expect(missing.violations[0].kind).toBe("source")
     const revision = await ReadEvaluationIntegrity.inspect({ ...common,receipt:{
-      source:{canonical:"/fixture/small.ts",kind:"file"},revision:{kind:"sha256",digest:"0".repeat(64)},
+      source:{canonical:path.resolve(root,"small.ts"),kind:"file"},revision:{kind:"sha256",digest:"0".repeat(64)},
     } })
     expect(revision.violations[0].kind).toBe("revision")
   })

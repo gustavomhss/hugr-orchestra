@@ -27,6 +27,7 @@
     "./line-comment-annotations": "./src/components/line-comment-annotations.tsx",
     "./markdown": "./src/components/markdown.tsx",
     "./message-part": "./src/components/message-part.tsx",
+    "./read-inspection-card": "./src/components/read-inspection-card.tsx",
     "./pierre/selection-bridge": "./src/pierre/selection-bridge.ts",
     "./session-retry": "./src/components/session-retry.tsx",
     "./session-review": "./src/components/session-review.tsx",
