@@ -336,6 +336,11 @@ const layer = Layer.effectDiscard(
           }).pipe(
             Effect.mapError((error) => {
               if (error instanceof ToolFailure) return error
+              if (input.select && "since" in input.select &&
+                error._tag === "PlatformError" && error.reason._tag === "NotFound")
+                return new ToolFailure({ message: new ReadBaselines.BaselineError({
+                  reason: "current source is missing; no live file revision is available",
+                }).message })
               const refusal = ToolPermissionFailure.of(error)
               if (refusal) return refusal
               if (input.ref !== undefined && error instanceof ReadToolFileSystem.PathKindError)

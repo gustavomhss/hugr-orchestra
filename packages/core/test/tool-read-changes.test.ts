@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto"
+import fs from "node:fs/promises"
 import path from "node:path"
 import { describe, expect } from "bun:test"
 import { Effect, Layer, Schema } from "effect"
@@ -47,6 +48,7 @@ const Delta = Schema.Struct({
 type Limits = { maxLines: number; maxBytes: number }
 type Controls = {
   denyRead?: boolean
+  failRetain?: boolean
   inspect?: ReadSymbols.Interface["inspect"]
   limits?: Limits
   shrinkAtBound?: { callID: string; limits: Limits }
@@ -149,6 +151,32 @@ describe("explicit retained read comparisons", () => {
       }, "ambiguous-diff"))
       expect(changed.result.type).toBe("error")
       expect(String(changed.result.value)).toMatch(/ambiguous.*read the selection/i)
+    })),
+  )
+
+  it.live("reports a deleted source without inventing an empty-file revision", () =>
+    withTools(({ root, registry }) => Effect.gen(function* () {
+      yield* Effect.promise(() => Bun.write(path.join(root, "gone.txt"), "old source"))
+      const first = yield* settleTool(registry, call({ path: "gone.txt" }, "gone-base"))
+      yield* Effect.promise(() => fs.rm(path.join(root, "gone.txt")))
+      const changed = yield* settleTool(registry, call({
+        path: "gone.txt", select: { since: baseline(first).id },
+      }, "gone-diff"))
+      expect(changed.result.type).toBe("error")
+      expect(String(changed.result.value)).toMatch(/current source is missing.*no live file revision/)
+      expect(changed.output).toBeUndefined()
+    })),
+  )
+
+  it.live("omits an unavailable optional baseline while preserving an ordinary successful read", () =>
+    withTools(({ root, registry, controls }) => Effect.gen(function* () {
+      controls.failRetain = true
+      yield* Effect.promise(() => Bun.write(path.join(root, "available.txt"), "available content"))
+      const settled = yield* settleTool(registry, call({ path: "available.txt" }, "retention-unavailable"))
+      expect(nativeText(settled)).toBe("available content")
+      expect(receipt(settled).baseline).toBeUndefined()
+      expect(receipt(settled).delivered.complete).toBe(true)
+      expect(settled.outputPaths ?? []).toEqual([])
     })),
   )
 
@@ -313,6 +341,9 @@ function withTools<A, E, R>(
         const real = yield* ToolOutputStore.Service
         return ToolOutputStore.Service.of({
           ...real,
+          retain: (text, retention) => controls.failRetain
+            ? Effect.fail(new ToolOutputStore.StorageError({ operation: "write", cause: new Error("fixture storage unavailable") }))
+            : real.retain(text, retention),
           bound: (input) => Effect.gen(function* () {
             if (controls.shrinkAtBound?.callID === input.toolCallID)
               controls.limits = controls.shrinkAtBound.limits

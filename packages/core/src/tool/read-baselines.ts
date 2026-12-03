@@ -25,7 +25,7 @@ export class BaselineError extends Schema.TaggedErrorClass<BaselineError>()("Rea
   reason: Schema.String,
 }) {
   override get message() {
-    return "Read baseline " + this.reason + ". Read the path or selection again to obtain a new baseline ID."
+    return "Cannot compare read baseline: " + this.reason + ". Read the path or selection again to obtain a new baseline ID."
   }
 }
 
@@ -67,7 +67,7 @@ export const resolve = Effect.fn("ReadBaselines.resolve")(function* (
 
 export function label(scope: Scope) {
   if (scope.kind === "file") return "file"
-  if (scope.kind === "selection") return "selection"
+  if (scope.kind === "selection") return "acquired selection"
   return "lines " + scope.offset + "–" + (scope.offset + scope.count - 1) + " (positions)"
 }
 
