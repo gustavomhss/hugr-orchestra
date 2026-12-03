@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
-import { card, nativeAgents, openAgent, openAgents, screen, setup } from "./chapter-agents.fixture"
+import { card, directory, nativeAgents, openAgent, openAgents, screen, setup } from "./chapter-agents.fixture"
 
 test.use({ viewport: { width: 1400, height: 900 }, serviceWorkers: "block" })
 test.describe.configure({ retries: 0 })
@@ -11,6 +11,12 @@ for (const input of [
   test(input.scheme + ": keyboard focus outlines remain visible inside both tab strips", async ({ page }, info) => {
     await page.emulateMedia({ reducedMotion: input.reducedMotion })
     await setup(page, { models: true, roster: nativeAgents, scheme: input.scheme })
+    await page.route("**/api/agent/backend/detail?*", (route) =>
+      route.fulfill({
+        headers: { "access-control-allow-origin": "*" },
+        json: { location: { directory }, data: { tools: [], skills: [], engines: [] } },
+      }),
+    )
     await openAgents(page)
     await openAgent(page, "Backend specialist", true, "backend")
     await screen(page).getByRole("tab", { name: "Overview", exact: true }).focus()
@@ -26,8 +32,11 @@ for (const input of [
     expect(main.clipped).toEqual([])
     await page.screenshot({ path: info.outputPath("agents-tab-focus.png") })
 
+    await expect(configuration).toBeFocused()
     await page.keyboard.press("ArrowRight")
-    await expect(screen(page).getByRole("tab", { name: "Capabilities", exact: true })).toHaveAttribute("aria-selected", "true")
+    const capabilitiesTab = screen(page).getByRole("tab", { name: "Capabilities", exact: true })
+    await expect(capabilitiesTab).toHaveAttribute("aria-selected", "true")
+    await expect(capabilitiesTab).toBeFocused()
     await screen(page).getByRole("tab", { name: /^Tools/ }).focus()
     await page.keyboard.press("ArrowRight")
     const toolkit = screen(page).getByRole("tab", { name: /^Toolkit/ })
@@ -45,17 +54,43 @@ for (const input of [
   })
 }
 
+test("Back from a missing agent deep link focuses roster search", async ({ page }) => {
+  await page.setViewportSize({ width: 560, height: 760 })
+  await setup(page, { models: true, roster: nativeAgents })
+  await page.goto("/orchestra/agents/missing", { waitUntil: "domcontentloaded" })
+  const fallback = page.locator(".agents-detail-pane .agents-empty")
+  await expect(fallback.getByRole("heading", { name: "This agent is no longer in the project." })).toBeVisible()
+  await fallback.getByRole("button", { name: "Agents", exact: true }).press("Enter")
+  await expect(page).toHaveURL(/\/orchestra\/agents$/)
+  await expect(page.getByRole("searchbox", { name: "Search agents" })).toBeFocused()
+})
+
 test("compact keyboard transitions focus the destination and restore the originating row", async ({ page }, info) => {
   await page.setViewportSize({ width: 560, height: 760 })
   await page.emulateMedia({ reducedMotion: "reduce" })
   await setup(page, { scheme: "light", models: true, roster: nativeAgents })
+  const detail = Promise.withResolvers<void>()
+  const detailRequested = Promise.withResolvers<void>()
+  await page.route("**/api/agent/backend/detail?*", async (route) => {
+    detailRequested.resolve()
+    await detail.promise
+    await route.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      json: { location: { directory }, data: { tools: [], skills: [], engines: [] } },
+    })
+  })
   await openAgents(page)
   const row = card(page, "Backend specialist").getByRole("link")
   await row.focus()
   await page.keyboard.press("Enter")
   await expect(page).toHaveURL(/\/orchestra\/agents\/backend$/)
-  await expect(screen(page).getByRole("heading", { name: "Backend specialist", level: 2, exact: true })).toBeVisible()
-  await expect.poll(() => focusState(page)).toMatchObject({ inProfile: true, visible: true })
+  try {
+    await detailRequested.promise
+    const heading = screen(page).getByRole("heading", { name: "Backend specialist", level: 2, exact: true })
+    await expect(heading).toBeFocused()
+  } finally {
+    detail.resolve()
+  }
   const opened = await focusState(page)
   const back = screen(page).getByRole("button", { name: "Agents", exact: true })
   await back.focus()
