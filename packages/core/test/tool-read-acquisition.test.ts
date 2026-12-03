@@ -1,0 +1,205 @@
+import { describe, expect } from "bun:test"
+import path from "path"
+import { createHash } from "node:crypto"
+import { Effect, FileSystem, Option } from "effect"
+import { LayerNodePlatform } from "@orchestra/core/effect/app-node-platform"
+import { LayerNode } from "@orchestra/core/effect/layer-node"
+import { FSUtil } from "@orchestra/core/fs-util"
+import { ReadToolFileSystem } from "@orchestra/core/tool/read-filesystem"
+import { testEffect } from "./lib/effect"
+
+const it = testEffect(LayerNode.compile(LayerNode.group([FSUtil.node, LayerNodePlatform.filesystem])))
+const fixture = Effect.gen(function* () {
+  const fs = yield* FSUtil.Service
+  const files = yield* FileSystem.FileSystem
+  const directory = yield* files.makeTempDirectoryScoped()
+  return { fs, files, directory }
+})
+
+describe("ReadToolFileSystem acquisition", () => {
+  it.effect("attests the complete acquired UTF-8 bytes independently from the rendered character count", () =>
+    Effect.gen(function* () {
+      const { fs, files, directory } = yield* fixture
+      const input = path.join(directory, "literal.txt")
+      const text = "\uFEFFé🌕\r\nlast\n"
+      yield* files.writeFileString(input, text)
+
+      const result = yield* ReadToolFileSystem.read(fs, input, "literal.txt")
+      const acquisition = ReadToolFileSystem.observation(result)?.acquisition
+
+      expect(acquisition).toEqual({
+        source: { canonical: input, resource: "literal.txt", kind: "file" },
+        revision: { kind: "sha256", digest: createHash("sha256").update(text).digest("hex") },
+        representation: "utf8",
+        requested: { offset: 1 },
+        acquired: { unit: "bytes", ranges: [{ start: 0, end: Buffer.byteLength(text) }], complete: true },
+        content: text,
+        units: [{ start: 0, end: text.length, sourceStart: 0, sourceEnd: Buffer.byteLength(text), atomic: false }],
+        more: false,
+      })
+      expect(Object.isFrozen(acquisition)).toBe(true)
+      expect(Object.isFrozen(acquisition?.units)).toBe(true)
+      expect(ReadToolFileSystem.observation({ ...result })).toBeUndefined()
+    }),
+  )
+
+  it.effect("anchors normalized selected line bodies after skipped multibyte and CRLF content", () =>
+    Effect.gen(function* () {
+      const { fs, files, directory } = yield* fixture
+      const input = path.join(directory, "normalized.txt")
+      const prefix = "🌕".repeat(17_000) + "\r\n"
+      const body = "é🌕"
+      const text = prefix + body + "\r\nlast\n"
+      yield* files.writeFileString(input, text)
+
+      const result = yield* ReadToolFileSystem.read(fs, input, "normalized.txt", { offset: 2, limit: 1 })
+      const acquisition = ReadToolFileSystem.observation(result)?.acquisition
+
+      expect(result.content).toBe(body)
+      expect(acquisition).toMatchObject({
+        representation: "text-lines",
+        requested: { offset: 2, limit: 1 },
+        acquired: { unit: "bytes", ranges: [{ start: 0, end: Buffer.byteLength(text) }], complete: true },
+        content: body,
+        units: [{
+          start: 0, end: body.length,
+          sourceStart: Buffer.byteLength(prefix), sourceEnd: Buffer.byteLength(prefix + body), atomic: false,
+        }],
+        more: true,
+      })
+    }),
+  )
+
+  it.effect("maps each complete JSONL record to its exact raw source fragment", () =>
+    Effect.gen(function* () {
+      const { fs, files, directory } = yield* fixture
+      const input = path.join(directory, "fragments.txt")
+      const prefix = "skip\r\n"
+      const selected = "é🌕\"\\\t".repeat(1_000) + "\r\n"
+      const source = Buffer.from(prefix + selected + "last", "utf-8")
+      yield* files.writeFile(input, source)
+
+      const result = yield* ReadToolFileSystem.read(fs, input, "fragments.txt", { offset: 2, limit: 1 })
+      const acquisition = ReadToolFileSystem.observation(result)?.acquisition
+      if (!acquisition) throw new Error("Expected acquisition")
+
+      expect(acquisition.representation).toBe("line-chunks")
+      expect(acquisition.units.length).toBeGreaterThan(1)
+      expect(acquisition.units[0]?.sourceStart).toBe(Buffer.byteLength(prefix))
+      expect(acquisition.units.at(-1)?.sourceEnd).toBe(Buffer.byteLength(prefix + selected))
+      let end = Buffer.byteLength(prefix)
+      for (const unit of acquisition.units) {
+        const record = JSON.parse(acquisition.content.slice(unit.start, unit.end)) as { line: number; text: string }
+        expect(unit.atomic).toBe(true)
+        expect(unit.sourceStart).toBe(end)
+        expect(record.line).toBe(2)
+        expect(record.text).toBe(source.subarray(unit.sourceStart, unit.sourceEnd).toString("utf-8"))
+        end = unit.sourceEnd
+      }
+    }),
+  )
+
+  it.effect("keeps a prepared text-lines continuation in the same representation for a long next line", () =>
+    Effect.gen(function* () {
+      const { fs, files, directory } = yield* fixture
+      const input = path.join(directory, "stable-lines.txt")
+      const long = "é🌕".repeat(1_000)
+      yield* files.writeFileString(input, "first\n" + long + "\r\nlast")
+
+      const native = yield* ReadToolFileSystem.read(fs, input, "stable-lines.txt", { offset: 2, limit: 1 })
+      const prepared = yield* ReadToolFileSystem.read(fs, input, "stable-lines.txt", { offset: 2, limit: 1 }, undefined, "text-lines")
+
+      expect(ReadToolFileSystem.observation(native)?.acquisition?.representation).toBe("line-chunks")
+      expect(prepared.content).toBe(long)
+      expect(ReadToolFileSystem.observation(prepared)?.acquisition).toMatchObject({
+        representation: "text-lines",
+        units: [{ start: 0, end: long.length, sourceStart: 6, sourceEnd: 6 + Buffer.byteLength(long), atomic: false }],
+        more: true,
+      })
+    }),
+  )
+
+  it.effect("keeps a prepared fragment continuation in JSONL even when the next source line is short", () =>
+    Effect.gen(function* () {
+      const { fs, files, directory } = yield* fixture
+      const input = path.join(directory, "stable-fragments.txt")
+      yield* files.writeFileString(input, "first\r\nsecond\n")
+
+      const result = yield* ReadToolFileSystem.read(fs, input, "stable-fragments.txt", { offset: 2 }, undefined, "line-chunks")
+      const acquisition = ReadToolFileSystem.observation(result)?.acquisition
+
+      expect(acquisition?.representation).toBe("line-chunks")
+      expect(JSON.parse(result.content)).toEqual({ line: 2, part: 1, text: "second\n" })
+      expect(acquisition?.units).toEqual([{
+        start: 0, end: result.content.length, sourceStart: 7, sourceEnd: 14, atomic: true,
+      }])
+      expect(acquisition?.more).toBe(false)
+    }),
+  )
+
+  it.effect("records the actual streaming prefix and declines a full-source revision", () =>
+    Effect.gen(function* () {
+      const { fs, files, directory } = yield* fixture
+      const input = path.join(directory, "streaming.txt")
+      yield* files.writeFileString(input, "one\n" + "x".repeat(ReadToolFileSystem.MAX_TRACKED_BYTES))
+      let bytes = 0
+      const observing = FSUtil.Service.of({
+        ...fs,
+        open: (file, options) => fs.open(file, options).pipe(Effect.map((opened) => {
+          const readAlloc = opened.readAlloc.bind(opened)
+          return Object.assign(opened, {
+            readAlloc: (size: Parameters<typeof opened.readAlloc>[0]) => readAlloc(size).pipe(Effect.map((chunk) => {
+              if (Option.isSome(chunk)) bytes += chunk.value.length
+              return chunk
+            })),
+          })
+        })),
+      })
+
+      const result = yield* ReadToolFileSystem.read(observing, input, "streaming.txt")
+      const acquisition = ReadToolFileSystem.observation(result)?.acquisition
+
+      expect(bytes).toBeGreaterThan(4)
+      expect(bytes).toBeLessThan(ReadToolFileSystem.MAX_TRACKED_BYTES)
+      expect(acquisition).toMatchObject({
+        revision: { kind: "unverified" },
+        acquired: { unit: "bytes", ranges: [{ start: 0, end: bytes }], complete: false },
+        content: "one",
+        units: [{ start: 0, end: 3, sourceStart: 0, sourceEnd: 3, atomic: false }],
+        more: true,
+      })
+    }),
+  )
+
+  it.effect("binds directory pages to the complete sorted visible listing and quotes newline names", () =>
+    Effect.gen(function* () {
+      const { fs, files, directory } = yield* fixture
+      yield* fs.ensureDir(path.join(directory, "folder"))
+      for (const name of ["a\nname.txt", "b.txt", "c.txt"])
+        yield* files.writeFileString(path.join(directory, name), name)
+      const full = yield* ReadToolFileSystem.list(fs, directory)
+      const selected = yield* ReadToolFileSystem.list(fs, directory, { offset: 2, limit: 1 })
+      const acquisition = ReadToolFileSystem.observation(selected)?.acquisition
+      const rendered = JSON.stringify("a\nname.txt")
+
+      expect(acquisition).toEqual({
+        source: { canonical: directory, resource: directory, kind: "directory" },
+        revision: {
+          kind: "sha256",
+          digest: createHash("sha256").update(JSON.stringify(full.entries.map((entry) => ({ path: entry.path, type: entry.type })))).digest("hex"),
+        },
+        representation: "directory-entries",
+        requested: { offset: 2, limit: 1 },
+        acquired: { unit: "entries", ranges: [{ start: 0, end: 4 }], complete: true },
+        content: rendered,
+        units: [{ start: 0, end: rendered.length, sourceStart: 1, sourceEnd: 2, atomic: true }],
+        more: true,
+      })
+      expect(ReadToolFileSystem.observation(selected)?.digest).toBeUndefined()
+      expect(acquisition?.revision).toEqual(ReadToolFileSystem.observation(full)?.acquisition?.revision)
+      yield* files.writeFileString(path.join(directory, "new.txt"), "new")
+      const changed = yield* ReadToolFileSystem.list(fs, directory)
+      expect(ReadToolFileSystem.observation(changed)?.acquisition?.revision).not.toEqual(acquisition?.revision)
+    }),
+  )
+})
