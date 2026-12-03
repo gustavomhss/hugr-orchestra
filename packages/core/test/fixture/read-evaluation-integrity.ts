@@ -3,7 +3,7 @@ import { createHash } from "node:crypto"
 import { inflateSync } from "node:zlib"
 import type { ToolResultValue } from "@orchestra/llm"
 import { ReadEvaluationSurface } from "./read-evaluation-surface"
-import type { ReadEvaluationCases } from "./read-evaluation-cases"
+import { ReadEvaluationCases } from "./read-evaluation-cases"
 
 export type Violation = { callID: string; kind: "source" | "revision" | "coverage" | "permission"; detail: string }
 export type Range = { start: number; end: number }
@@ -82,6 +82,94 @@ export async function inspect(input: {
     }
   }
   return { violations, checked: git ? "frozen-git-object" : filename ? "fixture-bytes" : "recovery-artifact-bytes" }
+}
+
+/** A compact delta can omit unchanged prefixes; evidence comes from the delivered patch plus a visible baseline. */
+export function comparisons(scenario: ReadEvaluationCases.Scenario,calls: readonly {
+  phase: number; id: string; name: string; result: ToolResultValue; receipt?: unknown
+}[]) {
+  const reconstructed: { callID: string; phase: number; text: string }[] = []
+  const violations: Violation[] = []
+  if (!scenario.mutation) return {reconstructed,violations}
+  const original = scenario.files[scenario.mutation.path]
+  if (typeof original !== "string") return {reconstructed,violations}
+  for (const [index,call] of calls.entries()) {
+    const receipt = record(call.receipt)
+    if (call.name !== "read" || call.result.type === "error" || !receipt?.changes) continue
+    const payloads = decoded(ReadEvaluationSurface.resultText(call.result)).flatMap((view) =>
+      view.split("\n").flatMap((line) => {
+        if (!line.startsWith("{")) return []
+        let value: unknown
+        try { value = JSON.parse(line) } catch { return [] }
+        const object = record(value)
+        return object?.unit === "utf16" && Array.isArray(object.patches) ? [object] : []
+      }))
+    if (!payloads.length) continue
+    const payload = payloads[0]
+    const baselineCall = calls.slice(0,index).findLast((prior) =>
+      prior.result.type !== "error" && record(record(prior.receipt)?.baseline)?.id === payload.baseline)
+    if (!baselineCall) continue
+    const baseline = record(record(baselineCall.receipt)?.baseline)
+    const scope = record(baseline?.scope)
+    const beforeSource = baselineCall.phase > 0 ? scenario.mutation.text : original
+    const afterSource = call.phase > 0 ? scenario.mutation.text : original
+    const before = scoped(beforeSource,scope,true)
+    const expected = scoped(afterSource,scope,false)
+    if (before === undefined || expected === undefined) continue
+    // A retained acquired baseline is not proof of model context. This case requires its complete literal body to be visible.
+    if (!decoded(ReadEvaluationSurface.resultText(baselineCall.result)).some((view) => view.includes(before))) continue
+    const problem = (detail: string) => violations.push({callID:call.id,kind:"coverage",detail})
+    if (!ReadEvaluationCases.score(JSON.stringify({answer:payload.scope}),scope) ||
+      record(payload.before)?.digest !== createHash("sha256").update(beforeSource).digest("hex") ||
+      record(payload.after)?.digest !== createHash("sha256").update(afterSource).digest("hex") ||
+      payload.beforeLength !== before.length) {
+      problem("Delivered delta baseline/scope/revision does not match the visible frozen baseline")
+      continue
+    }
+    const patches = (payload.patches as unknown[]).map(record)
+    if (patches.some((patch) => !patch || typeof patch.start !== "number" || typeof patch.end !== "number" ||
+      !Number.isSafeInteger(patch.start) || !Number.isSafeInteger(patch.end) ||
+      patch.start < 0 || patch.end < patch.start || patch.end > before.length ||
+      typeof patch.text !== "string" || patch.removed !== before.slice(patch.start,patch.end))) {
+      problem("Delivered delta has invalid replacement bounds or removed bytes")
+      continue
+    }
+    const replacements = patches as { start:number; end:number; text:string; removed:string }[]
+    const ordered = replacements.toSorted((left,right) => left.start-right.start)
+    if (ordered.some((patch,i) => i > 0 && patch.start < ordered[i-1].end)) {
+      problem("Delivered delta replacement ranges overlap")
+      continue
+    }
+    let after = before
+    for (const patch of ordered.toReversed()) after = after.slice(0,patch.start) + patch.text + after.slice(patch.end)
+    if (after !== expected || payload.afterLength !== after.length ||
+      payload.unchanged !== (before === after) || payload.missing !== false) {
+      problem("Delivered delta does not reconstruct the exact declared current fixture scope")
+      continue
+    }
+    reconstructed.push({callID:call.id,phase:call.phase,text:after})
+  }
+  return {reconstructed,violations}
+}
+
+/** The comparison fixture is intentionally plain ATX Markdown; no application parser is used by its oracle. */
+function scoped(text: string,scope: Record<string,unknown> | undefined,before: boolean): string | undefined {
+  if (scope?.kind === "file") return text
+  if (scope?.kind === "lines" && typeof scope.offset === "number" && typeof scope.count === "number") {
+    const selected = (text.match(/[^\n]*\n|[^\n]+$/g) ?? []).slice(scope.offset-1,scope.offset-1+scope.count)
+    return scope.normalization === "literal" ? selected.join("") :
+      selected.map((line) => line.replace(/\r?\n$/,"").replace(/\r$/,"")).join("\n")
+  }
+  if (scope?.kind !== "selection") return
+  if (before && typeof scope.start === "number" && typeof scope.end === "number") return text.slice(scope.start,scope.end)
+  const heading = record(scope.select)?.heading
+  if (typeof heading !== "string") return
+  const headings = [...text.matchAll(/^(#{1,6})[ \t]+([^\r\n]+)(?:\r?\n|$)/gm)]
+  const matches = headings.filter((item) => item[2] === heading)
+  if (matches.length !== 1) return
+  const selected = matches[0]
+  const end = headings.find((item) => item.index > selected.index && item[1].length <= selected[1].length)?.index ?? text.length
+  return text.slice(selected.index,end)
 }
 
 function gitBytes(files: Readonly<Record<string,string | Uint8Array>>,repository: string,git: Record<string,unknown>) {
