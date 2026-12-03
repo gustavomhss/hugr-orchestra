@@ -658,7 +658,10 @@ jobs:
                 console.log("The first trusted Live recovery request opened the Mac outbox")
               }
               const versionMs = await verifyCli()
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, sample: Number(process.env.QUALIFICATION_SAMPLE), migratedProfile, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, childStartupCpuUs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              const credentialFileFallback = existsSync(join(desktopTemp, "data", "orchestra", "credential.key"))
+              console.log("Stock credential file fallback present", credentialFileFallback)
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, sample: Number(process.env.QUALIFICATION_SAMPLE), migratedProfile, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, childStartupCpuUs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, credentialFileFallback, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              assert.equal(credentialFileFallback, false, "Stock Keychain launch must not fall back to a credential file")
               console.log(`Packaged application archive is ${archiveBytes} bytes`)
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
               if (memberProof?.error) console.error("Packaged Monitor live tree proof failed", memberProof.error)
