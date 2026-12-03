@@ -165,7 +165,11 @@ export function makeAtlasSnapshotResponse<E, R>(
 function textResponse(text: string, trace: typeof diagnostics | undefined) {
   const started = trace ? performance.now() : 0
   const response = HttpServerResponse.text(text, responseOptions)
-  trace?.publish({ stage: "response.body", ms: performance.now() - started, bytes: response.body.contentLength })
+  if (trace) {
+    const bytes = Number(response.headers["content-length"] ?? Number.NaN)
+    trace.publish({ stage: "response.body", ms: performance.now() - started,
+      ...(Number.isSafeInteger(bytes) && bytes >= 0 ? { bytes } : {}) })
+  }
   return response
 }
 

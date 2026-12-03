@@ -17,6 +17,7 @@ const counters = ["bytes", "proofHits", "equalityProofHits", "proofs", "proofLim
 const stageSet: ReadonlySet<unknown> = new Set(stages)
 const resultSet: ReadonlySet<unknown> = new Set(results)
 const maxStages = 1_024
+const maxSamples = 8
 
 type Stage = {
   readonly stage: typeof stages[number]
@@ -50,6 +51,7 @@ export function createAtlasR36ServerDiagnostics() {
     }
     current.stages.push(event)
   }
+  const receipts: AtlasR36ServerSample[] = []
   let sequence = 0
   events.subscribe(capture)
   return {
@@ -79,13 +81,15 @@ export function createAtlasR36ServerDiagnostics() {
             stages: current.stages,
             droppedStages: current.droppedStages,
           }
-          process.stderr.write(`${atlasR36ServerPrefix}${JSON.stringify(receipt)}\n`)
+          if (receipts.length < maxSamples) receipts.push(receipt)
         }
       })
     },
     close() {
       events.unsubscribe(capture)
       scope.disable()
+      // Keep receipt serialization and pipe writes outside the measured response.
+      for (const receipt of receipts) process.stderr.write(`${atlasR36ServerPrefix}${JSON.stringify(receipt)}\n`)
     },
   }
 }

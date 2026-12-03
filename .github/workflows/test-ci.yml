@@ -62,7 +62,7 @@ jobs:
           node --input-type=module <<'NODE'
           import { appendFileSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
           import path from 'node:path'
-          import { omniControlScope, validateRequest } from './script/test-ci-request.ts'
+          import { isAtlasDiagnosticSelection, omniControlScope, validateRequest } from './script/test-ci-request.ts'
           import { locateTestPackage } from './script/test-ci-location.ts'
           import { isAtlasGeneratedRequest } from './packages/core/test/fixture/atlas-generated-request.ts'
           import { isClientGeneratedRequest } from './packages/core/test/fixture/client-generated-request.ts'
@@ -81,7 +81,7 @@ jobs:
           const leanNative = request.directory === 'packages/app-shell' && request.runner === 'bun' &&
             request.args.includes('./test-browser/lean-native-product.test.ts')
           appendFileSync(process.env.GITHUB_OUTPUT,
-            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nc03_native=${publicCompliance || coreFixture('native') || coreFixture('kyverno') || coreFixture('axe-runtime')}\nc03_ort=${coreFixture('ort')}\nc03_ort_runtime=${coreFixture('ort-runtime')}\nlean_native=${leanNative}\n`)
+            `package=${request.package}\ndirectory=${request.directory}\nrunner=${request.runner}\nomni_control=${omniControlScope(request)}\natlas_generated=${isAtlasGeneratedRequest(request)}\natlas_diagnostic=${isAtlasDiagnosticSelection(request)}\nclient_generated=${isClientGeneratedRequest(request)}\nc03_native=${publicCompliance || coreFixture('native') || coreFixture('kyverno') || coreFixture('axe-runtime')}\nc03_ort=${coreFixture('ort')}\nc03_ort_runtime=${coreFixture('ort-runtime')}\nlean_native=${leanNative}\n`)
           NODE
 
       - name: Setup Java for the ORT evaluator fixture
@@ -370,8 +370,21 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Upload Atlas R36 timings
+        if: always() && steps.request.outputs.atlas_diagnostic == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: atlas-r36-diagnostic-${{ github.run_attempt }}
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            test-ci-evidence/request.json
+            test-ci-evidence/benchmark-runtime.json
+            test-ci-evidence/playwright-selection.json
+            ${{ steps.request.outputs.directory }}/e2e/test-results/performance/**/atlas-r36-diagnostic.json
+
       - name: Upload Playwright evidence
-        if: always() && steps.request.outputs.runner == 'playwright'
+        if: always() && steps.request.outputs.runner == 'playwright' && steps.request.outputs.atlas_diagnostic != 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: playwright-${{ matrix.host }}-${{ github.run_attempt }}
