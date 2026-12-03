@@ -11,7 +11,7 @@ import { Location } from "@orchestra/core/location"
 import { Image } from "@orchestra/core/image"
 import { PermissionV2 } from "@orchestra/core/permission"
 import { SessionV2 } from "@orchestra/core/session"
-import { AbsolutePath } from "@orchestra/core/schema"
+import { AbsolutePath, RelativePath } from "@orchestra/core/schema"
 import { Global } from "@orchestra/core/global"
 import { LocationMutation } from "@orchestra/core/location-mutation"
 import { location } from "./fixture/location"
@@ -30,6 +30,7 @@ const readCalls: {
   page: ReadToolFileSystem.PageInput
 }[] = []
 const listCalls: ReadToolFileSystem.PageInput[] = []
+let listResult = new ReadToolFileSystem.ListPage({ entries: [], truncated: false })
 let resolvedType: "file" | "directory" = "file"
 let resolveFailure: unknown
 let readResult: FileSystem.Content | ReadToolFileSystem.TextPage = {
@@ -53,7 +54,7 @@ const reader = Layer.succeed(
     list: (_path, input = {}) =>
       Effect.sync(() => {
         listCalls.push(input)
-        return new ReadToolFileSystem.ListPage({ entries: [], truncated: false })
+        return listResult
       }),
   }),
 )
@@ -161,6 +162,7 @@ describe("ReadTool", () => {
     assertions.length = 0
     readCalls.length = 0
     listCalls.length = 0
+    listResult = new ReadToolFileSystem.ListPage({ entries: [], truncated: false })
     allow = true
     denyError = undefined
     resolvedType = "file"
@@ -188,16 +190,7 @@ describe("ReadTool", () => {
           ...toolIdentity,
           call: { type: "tool-call", id: "call-read", name: "read", input: { path: "README.md" } },
         }),
-      ).toEqual({
-        type: "json",
-        value: {
-          uri: "file:///README.md",
-          name: "README.md",
-          content: "hello",
-          encoding: "utf8",
-          mime: "text/plain",
-        },
-      })
+      ).toEqual({ type: "text", value: "hello" })
       expect(assertions).toMatchObject([{ sessionID, action: "read", resources: ["README.md"], save: ["*"] }])
       expect(readCalls).toEqual([
         {
@@ -219,7 +212,7 @@ describe("ReadTool", () => {
           ...toolIdentity,
           call: { type: "tool-call", id: "call-external-read", name: "read", input: { path: external } },
         }),
-      ).toMatchObject({ type: "json" })
+      ).toMatchObject({ type: "text" })
       expect(assertions).toMatchObject([
         {
           sessionID,
@@ -615,7 +608,7 @@ describe("ReadTool", () => {
             input: { path: "src", offset: 2, limit: 10 },
           },
         }),
-      ).toEqual({ type: "json", value: { entries: [], truncated: false } })
+      ).toEqual({ type: "text", value: "(no entries in this page)" })
       expect(assertions).toMatchObject([{ sessionID, action: "read", resources: ["src"], save: ["*"] }])
       expect(listCalls).toEqual([{ offset: 2, limit: 10 }])
     }),
@@ -681,8 +674,8 @@ describe("ReadTool", () => {
           },
         }),
       ).toEqual({
-        type: "json",
-        value: { type: "text-page", content: "hello", mime: "text/plain", offset: 2, truncated: true, next: 3 },
+        type: "text",
+        value: 'Continue reading source: read({"path":"large.txt","offset":3})\nhello',
       })
       expect(readCalls).toEqual([
         { input: AbsolutePath.make(path.join(process.cwd(), "large.txt")), page: { offset: 2, limit: 1 } },
@@ -710,4 +703,56 @@ describe("ReadTool", () => {
       ).toEqual({ type: "error", value: "Cannot read binary file: late-binary" })
     }),
   )
+  for (const error of [
+    new ReadToolFileSystem.OffsetOutOfRangeError({ offset: 999 }),
+    new ReadToolFileSystem.MalformedUtf8Error({ resource: "source.txt" }),
+    new ReadToolFileSystem.PathKindError({ resource: "source.txt", expected: "a file" }),
+    new ReadToolFileSystem.ReadAcquisitionLimitError({ resource: "source.txt", maximumBytes: 4 * 1024 * 1024 }),
+  ]) {
+    it.effect("preserves the actionable " + error._tag + " message", () =>
+      Effect.gen(function* () {
+        readFailure = error
+        const registry = yield* ToolRegistry.Service
+        expect(yield* executeTool(registry, {
+          sessionID,
+          ...toolIdentity,
+          call: { type: "tool-call", id: "call-actionable-error", name: "read", input: { path: "source.txt" } },
+        })).toEqual({ type: "error", value: error.message })
+      }),
+    )
+  }
+
+  it.effect("preserves structured source metadata alongside native text", () =>
+    Effect.gen(function* () {
+      const registry = yield* ToolRegistry.Service
+      const result = yield* settleTool(registry, {
+        sessionID,
+        ...toolIdentity,
+        call: { type: "tool-call", id: "call-native-text", name: "read", input: { path: "README.md" } },
+      })
+      expect(result.result).toEqual({ type: "text", value: "hello" })
+      expect(result.output?.structured).toEqual(readResult)
+      expect(result.outputPaths).toBeUndefined()
+    }),
+  )
+
+  it.effect("preserves directory entry boundaries for filenames containing line breaks", () =>
+    Effect.gen(function* () {
+      resolvedType = "directory"
+      listResult = new ReadToolFileSystem.ListPage({
+        entries: [
+          FileSystem.Entry.make({ path: RelativePath.make("first\nsecond"), type: "file" }),
+          FileSystem.Entry.make({ path: RelativePath.make("ordinary.txt"), type: "file" }),
+        ],
+        truncated: false,
+      })
+      const registry = yield* ToolRegistry.Service
+      expect(yield* executeTool(registry, {
+        sessionID,
+        ...toolIdentity,
+        call: { type: "tool-call", id: "call-directory-newline", name: "read", input: { path: "src" } },
+      })).toEqual({ type: "text", value: '"first\\nsecond"\nordinary.txt' })
+    }),
+  )
+
 })

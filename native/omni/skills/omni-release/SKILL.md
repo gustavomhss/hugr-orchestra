@@ -6,9 +6,15 @@ description: "Procedure for releasing hugr-omni - bumping one version across the
 # Releasing hugr-omni
 
 A release is one version for every artifact, proven per platform before anything is published. Publishing is
-**owner-gated**: an agent prepares everything, then stops and asks. The packaging rules are in
-[the npm packaging notes](../../bindings/node/npm/README.md) and [ADR-0004](../../docs/adr/0004-packaging.md). The
-current state of the release (what is open, what the owner decided) is in [HANDOFF.md](../../HANDOFF.md).
+**owner-gated**: finish the reviewable candidate before requesting approval for its publication. Follow
+[RELEASING.md](../../RELEASING.md) and [the npm packaging notes](../../bindings/node/npm/README.md).
+[ADR-0004](../../docs/adr/0004-packaging.md) preserves the historical spike; its five-target matrix is not the
+current eight-package contract. The current state and owner decisions are in [HANDOFF.md](../../HANDOFF.md).
+
+The current preparation keeps `0.1.0` as a candidate and executes only in Linux GitHub Actions. Do not run local
+builds, tests or formatters, dispatch macOS/Windows jobs, activate the user's host, publish packages or push release
+tags as part of this preparation. Linux receipts cannot qualify other operating systems or establish npm publisher
+identity. Preserve all eight native optional packages even when a qualification run builds a subset.
 
 ## When to use
 
@@ -25,42 +31,57 @@ current state of the release (what is open, what the owner decided) is in [HANDO
 
 ## 1. Preconditions
 
-- `conformance/pending.txt` lists no item. Every contract item passes.
+- `conformance/pending.txt` lists no item, and matching receipts prove the required contract items. An empty
+  pending list alone is not a passing gate.
 - [GUARANTEES.md](../../GUARANTEES.md) states, per OS, only what has evidence (INV-09). Rows still "planned" are not
   promised.
 - The integration plan's owner decision O8 holds: publish only after WP-H (the H2 to H5 fixes would otherwise ship)
   ([plan §5](../../docs/orchestra-integration.md#5-owner-decisions)).
-- **K4** (time to pid against the standard library, at most 1.25 times, or at most 0.3 ms more) is judged on quiet
-  CI release builds, with Linux as the reference. The macOS Rust figure (about +0.7 ms on a loaded machine) is still
-  open. If the CI figure misses the target, that is a decision for the owner, not a waiver the agent grants.
+- **K4** (time to PID and observed exit against the standard library, at most 1.25 times, or at most 0.3 ms more) is judged on quiet
+  CI release builds, with Linux as the reference. The historical loaded-macOS figure (about +0.7 ms) and the fast
+  gate's echo-supervisor roundtrip are not this product measurement. The candidate's `scripts/k4-ci.mjs` receipt
+  must identify the real release artifacts and raw measurements. If the CI figure misses the target, that is a
+  decision for the owner, not a waiver the agent grants.
+- Check the nine package names and the candidate version against the public npm registry, then separately verify
+  the intended publisher's authority. A public 404 or an unindexed search result does not prove ownership or reserve
+  a name. Do not infer npm access from GitHub ownership.
 
 ## 2. Bump the version, everywhere at once
 
-One version for all artifacts. Change it in:
+Keep one version for all artifacts. Do not bump the current `0.1.0` candidate merely to prepare it. If a release
+version change is needed, change it in:
 
-- `Cargo.toml` (`[workspace.package] version`). The crates inherit it, and `Cargo.lock` follows on the next build.
+- `Cargo.toml` (`[workspace.package] version`) and the workspace crate versions in `Cargo.lock`. The crates inherit
+  the manifest version; retain and verify the lockfile update produced by the authorized CI build.
 - `bindings/node/package.json`: `version` **and** the eight `optionalDependencies`. `pack.mjs` asserts that the
   package lists the eight platform packages at its own version.
 - `.claude-plugin/plugin.json`: `version` pins the skills plugin to it.
 
-Then search for the old version string, to catch anything new that carries it.
+Then search for the old version string, preserving historical receipts, and rebuild the candidate. Never reuse
+receipts for a different source or package version without proving the relevant artifacts are identical.
 
 ## 3. Prove it
 
-- `node scripts/ci.mjs --release` (or push a `v*` tag, which runs it on all three OSes). This adds the musl
-  supervisor, Node 24, Bun and Deno, every docs block run for real, K4 on a release build, and K9 for this OS.
-- The **release workflow** (`release.yml`, started by hand, or the Orchestra artifacts workflow once WP6 lands)
-  builds every platform package on its own OS and CPU, packs it with the main package, and proves a clean install
-  with npm, Bun and Deno. Its artifacts are the tarballs to publish. Take `hugr-omni-<version>.tgz` from a POSIX job:
-  Windows cannot keep the execute bit.
-- By hand on one platform: `node bindings/node/npm/pack.mjs dist <id>`, then
-  `node bindings/node/npm/verify.mjs dist/tarballs node` (and `bun`, `deno`).
+- Use the candidate lane at Orchestra `.github/workflows/omni-release-linux.yml`, described in
+  [RELEASING.md](../../RELEASING.md). It reuses `scripts/build-artifacts.mjs`, `bindings/node/npm/pack.mjs` and
+  `verify.mjs`. Its existence is not a PASS; retain the exact run, source, hashes and completed assertions. Consult the
+  [release qualification report](../../docs/evidence/release-2026-12-03/README.md) for observed results and remaining gates.
+- Run the applicable `node scripts/ci.mjs --release` checks in authorized CI. Keep the product K4 receipt from
+  `node scripts/k4-ci.mjs` separate from the fast transport check. The installed SDK proof is
+  `HUGR_SDK_PROOF=1` through `verify.mjs`, which calls `scripts/sdk-ci.mjs` in the clean consumer.
+- Orchestra's existing `omni-artifacts.yml` and the mirror's `release.yml` build the eight platform packages on
+  their own OS and CPU and run K9 with npm, Bun and Deno (npm/Bun only for musl). Both have multi-OS matrices;
+  do not dispatch them under a Linux-only authorization. Recover applicable receipts or keep those targets open.
+- Preserve tarballs, build/installation receipts, exact file manifests and executable modes. Take the reviewed
+  `hugr-omni-<version>.tgz` from a POSIX job; Windows cannot keep the execute bit. Selecting one target for
+  `pack.mjs` qualifies that target only and does not reduce the main package's eight optional dependencies.
 
 ## 4. Publish (owner-gated)
 
-**Stop here and ask the owner.** Publishing needs the owner's explicit yes in this conversation, and an npm account.
-Show what will be published: the package names, the version, and the tarball list from the release run. Wait. A yes
-for one release is not a yes for the next.
+**Publication requires the owner's explicit approval for this exact release and a verified npm publisher.**
+Prepare the complete version, package names, tarball hashes, CI receipts and remaining limitations first. Honor
+approval already given for that exact release; otherwise request it at this final step. Approval for preparation
+or for another version does not authorize publication.
 
 After the yes:
 
@@ -72,14 +93,17 @@ After the yes:
 3. The first publish ends the pre-release state. Remove the `PRE_RELEASE_INSTALL` exception from
    `scripts/readme-check/blocks.mjs`, and the pre-release notice from the README. The install lines then run in
    `--release` like any other block.
-4. Tag the release on the source of truth (Orchestra `packages/omni`), never on the mirror
+4. Tag the release on the source of truth (Orchestra `native/omni`), never on the mirror
    ([references/mirror.md](references/mirror.md)).
 
 ## Checklist
 
-- `pending.txt` is empty, and GUARANTEES holds only proven rows.
-- The version is the same in the Cargo workspace, `package.json` (with the five optional dependencies) and
-  `plugin.json`.
-- `--release` is green on three OSes, and the release workflow is green for every platform.
+- `pending.txt` is empty, required receipts are present, and GUARANTEES holds only proven rows.
+- The version is the same in the Cargo workspace/lockfile, `package.json` (with all eight optional dependencies)
+  and `plugin.json`.
+- Release checks have applicable evidence for all three OSes, and every native platform/runtime is qualified.
+  Missing macOS/Windows receipts stay open after a Linux-only campaign.
+- Product K4, WP-H, registry version/publisher identity and canonical-to-mirror tree equality are resolved.
+- The exact nine tarballs, their hashes and supporting receipts are frozen for review.
 - The owner said yes to this release.
 - Platform packages were published before `hugr-omni`. `PRE_RELEASE_INSTALL` is gone after the first publish.

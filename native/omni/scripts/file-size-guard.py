@@ -29,7 +29,7 @@ CODE_EXT = {
     ".py", ".pyi", ".sh", ".bash", ".ps1",
 }
 NOT_CODE_EXT = {
-    ".md", ".txt", ".json", ".jsonc", ".yaml", ".yml", ".toml", ".lock",
+    ".md", ".txt", ".json", ".jsonc", ".jsonl", ".yaml", ".yml", ".toml", ".lock",
     ".cfg", ".ini", ".dockerfile", ".svg", ".png", ".jpg", ".jpeg", ".gif", ".ico",
 }
 NOT_CODE_NAMES = {".gitignore", ".gitattributes", ".editorconfig", ".npmignore", "LICENSE"}

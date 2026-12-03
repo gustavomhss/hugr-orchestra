@@ -1,0 +1,25 @@
+{
+  "sourceHead": "dae640394db3a2b23fecaa3878b0d30c79687e2f",
+  "runId": 47049325700,
+  "jobId": 144056945547,
+  "status": "PASS",
+  "scope": "Linux native fast gate; other-platform compilation is not native behavioral qualification",
+  "cacheControls": [
+    "test io::queue::reader::cache::tests::a_disconnected_idle_channel_returns_the_job_to_creation_once ... ok",
+    "test io::queue::reader::cache::tests::a_foreign_pid_is_refused_before_an_inherited_mutex_or_channel_is_touched ... ok",
+    "test io::queue::reader::cache::tests::a_full_stale_channel_keeps_both_jobs_and_falls_back_without_waiting ... ok",
+    "test io::queue::reader::cache::tests::creation_failure_releases_the_new_pipe_and_keeps_an_existing_reader_independent ... ok",
+    "test io::queue::reader::cache::tests::occupied_readers_do_not_queue_new_pipes_and_only_two_idle_workers_remain ... ok",
+    "test io::queue::reader::cache::tests::repeated_handoff_reuses_the_thread_and_releases_file_and_capture_before_idle ... ok"
+  ],
+  "rustUnitSummary": "test result: ok. 157 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 15.74s",
+  "sourceRuntimeSummaries": [
+    "teeth: 29 passed, 0 failed (29 tests on linux/ts-node)",
+    "contract: 38 passed, 0 pending, 0 failed (38 scenarios run on linux/ts-node; 45 files, 7 for other OSes or languages)",
+    "idioms: 19 passed, 0 failed (19 tests on linux/ts-node)",
+    "hardening: 11 passed, 0 failed (11 tests on linux/ts-node)",
+    "contract: 38 passed, 0 pending, 0 failed (38 scenarios run on linux/ts-bun; 45 files, 7 for other OSes or languages)",
+    "hardening: 11 passed, 0 failed (11 tests on linux/ts-bun)"
+  ],
+  "finalGate": "ci: green"
+}

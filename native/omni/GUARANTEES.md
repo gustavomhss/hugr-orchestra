@@ -1,8 +1,29 @@
 # Guarantees
 
 What hugr-omni promises on each OS, and the evidence for it. A row is **planned** until its scenario or KPI is green
-on that OS in CI; then it links the run (`run <n>`: GitHub Actions of github.com/gustavomhss/hugr-omni). A promise without evidence on an OS is not made on that OS (INV-09).
+on that OS in CI; then it links the run. Historical `run 37509111310` refers to the hugr-omni mirror; the current
+`run 47049325812` is Orchestra's [Linux release run][r9]. A promise without evidence on an OS is not made on that OS (INV-09).
 The promises themselves are `docs/api-contract.md`; the items are `docs/acceptance.md`.
+
+## Current candidate evidence
+
+Source `dae640394db3a2b23fecaa3878b0d30c79687e2f`, version `0.1.0`, passed the Linux x64 glibc source gate:
+38 applicable contract scenarios on Node 22, Bun, Node 24 and Deno, with their applicable idiom/hardening checks.
+New green scenario rows below are limited to that source/target. Historical macOS/Windows rows retain their
+original evidence; they do not qualify this post-WP-H candidate. Other KPI requirements remain separate from
+the scenario results. Product K4's shipped-binary Rust/Node PASS is recorded in the [release report][release].
+The C-TMO-01/02 rows record scenario coverage; the candidate's full-workload K2 measurement remains a separate
+open KPI requirement.
+
+The [installed SDK receipts][sdk] cover four Linux targets and ten consumers: Node 22 and Bun on each target,
+Deno on glibc. Each consumer passed five common SDK cases; each Node consumer also passed two Worker controls
+and two verbatim guide examples. Node 24 here is a source-suite result, separate from the installed Node 22
+receipts. The other three Linux targets have those installed SDK cases, not a newly qualified full contract suite.
+
+H2's Windows implicit-module-directory correction and explicit installed-package supervisor lookup are in the
+source. Linux compilation and simulated controls do not replace native Windows H2/H5/H8 evidence. Full WP-H,
+W14/W21 and the unchanged eight-native-package release matrix remain partial; npm publisher authority and
+publication are separate gates. See [the release report][release] for their current status.
 
 ## Containment tiers (ADR-0005)
 
@@ -23,34 +44,43 @@ The promises themselves are `docs/api-contract.md`; the items are `docs/acceptan
 
 | Item | Linux | macOS | Windows | Evidence |
 |---|---|---|---|---|
-| C-SPAWN-01 resolution on the child's PATH (+PATHEXT) | planned | planned | planned | scenario |
-| C-SPAWN-02 args byte-identical, `.cmd`/`.bat` safe or refused | planned | planned | planned | scenario |
-| C-SPAWN-03 relative program and cwd | planned | planned | planned | scenario |
-| C-ERR-01 / C-ERR-02 typed errors before anything runs | planned | planned | planned | scenarios |
+| C-SPAWN-01 resolution on the child's PATH (+PATHEXT) | green (run 47049325812; x64 glibc scenarios) | planned | planned | scenario + omni-release-linux.yml run 47049325812 |
+| C-SPAWN-02 args byte-identical, `.cmd`/`.bat` safe or refused | green (run 47049325812; x64 glibc scenarios) | planned | planned | scenario + omni-release-linux.yml run 47049325812 |
+| C-SPAWN-03 relative program and cwd | green (run 47049325812; x64 glibc scenarios) | planned | planned | scenario + omni-release-linux.yml run 47049325812 |
+| C-ERR-01 / C-ERR-02 typed errors before anything runs | green (run 47049325812; x64 glibc scenarios) | planned | planned | scenarios + omni-release-linux.yml run 47049325812 |
 | C-ENV-01 environment | green (run 37509111310) | green (run 37509111310) | green (run 37509111310) | scenario + ci.yml run 37509111310 |
 | C-IO-01..04 output never blocks the child; loss counted in order; nothing lost at exit | green (run 37509111310) | green (run 37509111310) | green (run 37509111310) | scenarios + K5 + ci.yml run 37509111310 |
-| C-RUN-01 `run()` complete or `OUTPUT_LIMIT` | planned | planned | planned | scenario |
+| C-RUN-01 `run()` complete or `OUTPUT_LIMIT` | green (run 47049325812; x64 glibc scenarios) | planned | planned | scenario + omni-release-linux.yml run 47049325812 |
 | C-KILL-01 / C-KILL-02 whole tree, one deadline | green (run 37509111310) | green (run 37509111310) | green (run 37509111310) | scenarios + K1, K3 + ci.yml run 37509111310 |
-| C-KILL-03 deliberate escape behaves per tier | planned | planned | planned | scenario |
-| C-EXIT-01 exit codes and reason | planned | planned | planned | scenario |
-| C-PROC-01 `processes()` = what `stop()` reaches | planned | planned | planned | scenario |
+| C-KILL-03 deliberate escape behaves per tier | green (run 47049325812; x64 glibc scenarios) | planned | planned | scenario + omni-release-linux.yml run 47049325812 |
+| C-EXIT-01 exit codes and reason | green (run 47049325812; x64 glibc scenarios) | planned | planned | scenario + omni-release-linux.yml run 47049325812 |
+| C-PROC-01 `processes()` = what `stop()` reaches | green (run 47049325812; x64 glibc scenarios) | planned | planned | scenario + omni-release-linux.yml run 47049325812 |
 | C-SCOPE-01 scope exit kills the tree | green (run 37509111310) | green (run 37509111310) | green (run 37509111310) | idiom tests + ci.yml run 37509111310 |
-| C-TMO-01 / C-TMO-02 timeout and cancellation | planned | planned | planned | scenarios + K2 |
+| C-TMO-01 / C-TMO-02 timeout and cancellation | green (run 47049325812; x64 glibc scenarios) | planned | planned | scenarios + omni-release-linux.yml run 47049325812 |
 | C-HOST-01 host exit leaves trees per tier | green (run 37509111310) | green (run 37509111310) | green (run 37509111310) | idiom tests + K1 + ci.yml run 37509111310 |
 | C-PTY-01..04 terminal size, interaction, no lost output, tree stop | green (run 37509111310) | green (run 37509111310) | green (run 37509111310) | scenarios + ci.yml run 37509111310 |
 | ConPTY close bound: `stop()` of a terminal ends at its grace although `ClosePseudoConsole` blocks (about 5 s on Server 2022, build 20348) | – | – | green (run 37509111310) | W12w, ci.yml run 37509111310 |
 | ConPTY on builds < 26100: per-pseudoconsole handle leak | – | – | declared: 1 handle per terminal session stays in the supervisor on build 20348 (Server 2022); 0 on 26100 and later | W12w, windows.yml run 37067122812 (CONPTY-HANDLES) |
 | C-TS-01 / C-TS-02 TS on Node 22 | green (run 37509111310) | green (run 37509111310) | green (run 37509111310) | runner + ci.yml run 37509111310 |
-| C-TS-02 TS on Bun (fast gate from WP-H on), Node 24 and Deno (release gate) | planned | planned | planned | runner |
+| C-TS-02 TS on Bun (fast gate from WP-H on), Node 24 and Deno (release gate) | green (run 47049325812; x64 glibc source suite) | planned | planned | runner + omni-release-linux.yml run 47049325812 |
 
 ## Platform packages (K9)
 
-The OS columns above are Linux (glibc, x64 and arm64), macOS and Windows x64, as CI runs them. The three packages
-WP8a adds inherit a column's design but none of its evidence: each promise there is **planned** until a release run
-(`release.yml`) installs the package clean and runs the quickstart, and the contract suite has run on that platform.
+An OS column describes the design; its evidence applies only to the recorded CPU/libc/runtime. Clean package
+installation and the five installed SDK cases are distinct from the full source contract suite. The current
+four-target Linux receipts below do not qualify the four non-Linux packages or reduce the eight-package contract.
 
 | Package | Column it inherits | Clean install + quickstart (K9) | Contract suite |
 |---|---|---|---|
-| `linux-x64-musl` | Linux (static musl supervisor, as on glibc; the addon links musl dynamically) | planned (node, bun under Alpine; Deno has no musl build) | planned |
-| `linux-arm64-musl` | Linux (same) | planned (node, bun under Alpine; no Deno) | planned |
+| `linux-x64-gnu` | Linux | green [r9][r9], [receipts][sdk]: Node 22, Bun, Deno | source suite green [r9][r9]; installed proof covers the five SDK cases |
+| `linux-arm64-gnu` | Linux | green [r9][r9], [receipts][sdk]: Node 22, Bun, Deno | planned; five installed SDK cases per runtime passed |
+| `linux-x64-musl` | Linux (static musl supervisor; dynamic musl addon) | green [r9][r9], [receipts][sdk]: Node 22, Bun under Alpine; Deno N/A | planned; five installed SDK cases per runtime passed |
+| `linux-arm64-musl` | Linux (same) | green [r9][r9], [receipts][sdk]: Node 22, Bun under Alpine; Deno N/A | planned; five installed SDK cases per runtime passed |
+| `darwin-arm64` | macOS | planned for this candidate | planned for this candidate |
+| `darwin-x64` | macOS | planned for this candidate | planned for this candidate |
+| `win32-x64-msvc` | Windows | planned for this candidate | planned for this candidate |
 | `win32-arm64-msvc` | Windows (Job objects, ConPTY; static CRT, H5) | planned (node, bun, deno on `windows-11-arm`) | planned |
+
+[r9]: https://github.com/gustavomhss/hugr-orchestra/actions/runs/47049325812
+[release]: docs/evidence/release-2026-12-03/README.md
+[sdk]: docs/evidence/release-2026-12-03/qualified/dae64039/sdk/manifest.json

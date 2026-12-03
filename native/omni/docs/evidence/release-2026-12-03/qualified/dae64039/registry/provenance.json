@@ -1,0 +1,62 @@
+{
+  "source": "dae640394db3a2b23fecaa3878b0d30c79687e2f",
+  "runId": 47049325812,
+  "jobId": 144056945898,
+  "artifactId": 15691934536,
+  "artifactSha256": "6349a1b84647818ef75ee90519561b80b758f76b5dc56c4b870b597b04c34921",
+  "receiptSha256": "3288945245812f897211c89d5c6e8872633e9910a920c778a4d9fde23c02db57",
+  "status": "COMPLETE",
+  "manifestSha256": "5631782251b4af3d425d347d254b145bb5c19e1cfe60cd62e241f2440d94f664",
+  "candidate": "0.1.0",
+  "started": "2026-12-03T06:21:12.325Z",
+  "finished": "2026-12-03T06:21:12.542Z",
+  "packages": [
+    {
+      "name": "hugr-omni",
+      "httpStatus": 404,
+      "status": "PUBLIC_METADATA_ABSENT"
+    },
+    {
+      "name": "hugr-omni-win32-x64-msvc",
+      "httpStatus": 404,
+      "status": "PUBLIC_METADATA_ABSENT"
+    },
+    {
+      "name": "hugr-omni-win32-arm64-msvc",
+      "httpStatus": 404,
+      "status": "PUBLIC_METADATA_ABSENT"
+    },
+    {
+      "name": "hugr-omni-darwin-arm64",
+      "httpStatus": 404,
+      "status": "PUBLIC_METADATA_ABSENT"
+    },
+    {
+      "name": "hugr-omni-darwin-x64",
+      "httpStatus": 404,
+      "status": "PUBLIC_METADATA_ABSENT"
+    },
+    {
+      "name": "hugr-omni-linux-x64-gnu",
+      "httpStatus": 404,
+      "status": "PUBLIC_METADATA_ABSENT"
+    },
+    {
+      "name": "hugr-omni-linux-arm64-gnu",
+      "httpStatus": 404,
+      "status": "PUBLIC_METADATA_ABSENT"
+    },
+    {
+      "name": "hugr-omni-linux-x64-musl",
+      "httpStatus": 404,
+      "status": "PUBLIC_METADATA_ABSENT"
+    },
+    {
+      "name": "hugr-omni-linux-arm64-musl",
+      "httpStatus": 404,
+      "status": "PUBLIC_METADATA_ABSENT"
+    }
+  ],
+  "publisherAuthority": "NOT_VERIFIED",
+  "nameOwnership": "NOT_VERIFIED"
+}

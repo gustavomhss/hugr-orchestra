@@ -18,7 +18,7 @@ path. Read it; never copy it wholesale. It is throwaway code, with files above t
 
 | Where | What | May use |
 |---|---|---|
-| `crates/hugr-omni/src/binding` | hidden language adapter: numeric validation, supervisor configuration, Env run custody | `api`, `process` (only the non-owning `RunHandle`), `error`, `client` (only `configure_supervisor`) |
+| `crates/hugr-omni/src/binding` | hidden language adapter: numeric validation, supervisor configuration, Env run custody | `api`, `process` (only the non-owning `RunHandle`), `error`, `client` (only `configure_supervisor` and the low-priority installed-package `default_supervisor`) |
 | `crates/hugr-omni/src/api` | public surface (frozen) | everything below |
 | `crates/hugr-omni/src/process` | `Child`, timeout/cancel, `run` | `pty`, `client`, `io`, `spawn`, `error`, `types` |
 | `crates/hugr-omni/src/pty` | host side of terminals | `client`, `io`, `error`, `types` |

@@ -83,6 +83,8 @@ pub enum How {
     Timeout,
     Aborted,
     Killed,
+    /// omni only: the tree exceeded its resident-memory limit.
+    MemoryExceeded,
     /// omni only: over `max_output` (`OUTPUT_LIMIT`).
     Limit,
 }
@@ -205,6 +207,7 @@ fn how_of(reason: Reason) -> How {
         Reason::Killed => How::Killed,
         Reason::Timeout => How::Timeout,
         Reason::Aborted => How::Aborted,
+        Reason::MemoryExceeded => How::MemoryExceeded,
     }
 }
 

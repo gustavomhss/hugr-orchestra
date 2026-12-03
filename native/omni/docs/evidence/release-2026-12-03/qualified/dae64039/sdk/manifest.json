@@ -1,0 +1,238 @@
+{
+  "schema": "hugr-omni-linux-sdk-qualification-v1",
+  "status": "pass",
+  "scope": "Four Linux clean-installed package/SDK lanes; source suites, K4, service and sessions have separate receipts",
+  "source": {
+    "headSHA": "dae640394db3a2b23fecaa3878b0d30c79687e2f",
+    "treeHash": "0d8973c7329434111dd90792e671291e6c3d6c46",
+    "omniTreeHash": "a7bc7f4cb9aa00c72d7ef8b746d1cc28100f58e8"
+  },
+  "runId": 47049325812,
+  "runURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47049325812",
+  "version": "0.1.0",
+  "nativeOptionalPackages": 8,
+  "commonCaseNames": [
+    "finite-output-and-nonzero",
+    "typed-startup-errors",
+    "timeout-tree-absence",
+    "streaming-stop-tree-absence",
+    "pty-input-resize-and-absence"
+  ],
+  "commonCaseExecutions": 50,
+  "nodeWorkerExecutions": 8,
+  "nodeVerbatimGuideExecutions": 8,
+  "guideSourceSha256": "2dadc728b1569669ca899fc44c616a6242abcdf2e5e688bb279e52f2f5fa4b60",
+  "guideBlockSha256": {
+    "run-git.mjs": "b3a251749c9aa245043c8fee1441572b22d71d544fdd47c09572a95140089e8f",
+    "own-process.mjs": "337a92d35ff984806780a2e7f177056a7471832b4d4d23416aa4da768eea7757"
+  },
+  "tarballSha256": {
+    "hugr-omni-0.1.0.tgz": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f",
+    "hugr-omni-linux-x64-gnu-0.1.0.tgz": "c6c396fca43268a335859e52936bf188e23bb9526742bac3fcd94dd6c7bda879",
+    "hugr-omni-linux-arm64-gnu-0.1.0.tgz": "804c8fd80d8488399cec80199dd37397b4fb6b06403889d3b809c8f4896c8c36",
+    "hugr-omni-linux-x64-musl-0.1.0.tgz": "9ce8dc8436984649549a80c573fa205150c6ee0098917855725c48a0744bdb01",
+    "hugr-omni-linux-arm64-musl-0.1.0.tgz": "22b88965266b737d633a4d01c1e9de569cccfcf0108dc0f3b2c3c9cf0132a9fa"
+  },
+  "lanes": [
+    {
+      "target": "linux-x64-gnu",
+      "jobId": 144056946243,
+      "jobConclusion": "success",
+      "artifactId": 15692541102,
+      "artifactName": "omni-release-linux-x64-gnu-dae640394db3a2b23fecaa3878b0d30c79687e2f",
+      "zipSha256": "e50b30f830def13054b1f53efbb322058ec97e8ef70dfb4f30e98613175fa8c1",
+      "zipBytes": 6241907,
+      "archivePrefix": "dist/",
+      "nativeBinarySha256": {
+        "hugr_omni.node": "a601bb832d6403840b7daabc3ae6a3753b105f705f772677d06cd486a036eaa1",
+        "hugr-omni-supervisor": "abfb9fb6e1d33a0d011e89f4089174446de2a9c4bea7705e7b3cbd5bb1c372eb",
+        "hugr-omni-service": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+      },
+      "runtimes": {
+        "node": {
+          "version": "22.23.5",
+          "runtimeSha256": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+          "commonCases": 5,
+          "workerCases": 2,
+          "guideExamples": 2,
+          "uid": 1001,
+          "correctiveCleanupSignals": 0
+        },
+        "bun": {
+          "version": "1.4.5",
+          "runtimeSha256": "f05d28a3862f4b84395c7fa32480b835dd47482e80b7e7a49a115227f0c06083",
+          "commonCases": 5,
+          "workerCases": 0,
+          "guideExamples": "not_applicable",
+          "uid": 1001,
+          "correctiveCleanupSignals": 0
+        },
+        "deno": {
+          "version": "2.9.6",
+          "runtimeSha256": "bceb5b6a6239b0b010418406d8c77a508f67cf4337d94288f1c19fe71304aab0",
+          "commonCases": 5,
+          "workerCases": 0,
+          "guideExamples": "not_applicable",
+          "uid": 1001,
+          "correctiveCleanupSignals": 0
+        }
+      }
+    },
+    {
+      "target": "linux-arm64-gnu",
+      "jobId": 144056946111,
+      "jobConclusion": "success",
+      "artifactId": 15691169108,
+      "artifactName": "omni-release-linux-arm64-gnu-dae640394db3a2b23fecaa3878b0d30c79687e2f",
+      "zipSha256": "45fded1ab7e75ccce8099da534a48b4701c8f112776ad228d94ccf860178e38a",
+      "zipBytes": 3995645,
+      "archivePrefix": "",
+      "nativeBinarySha256": {
+        "hugr_omni.node": "ce33504b4ef94705ecb1c0833bc46da647ae9e9c79bb3e8be0f0df92df723d65",
+        "hugr-omni-supervisor": "7e990f1b2183b6b2c1c0d62032938925009ddaf54091ef412bd9517e4be5ae9f",
+        "hugr-omni-service": "521d1c136c4abdf3ae137b05a308cdd7ae4732aaf79c8b51105df9f829356101"
+      },
+      "runtimes": {
+        "node": {
+          "version": "22.23.5",
+          "runtimeSha256": "bb71f797d1b3d156d012c59b152c413cf7d4940156cafcde28f1731201ceaf1c",
+          "commonCases": 5,
+          "workerCases": 2,
+          "guideExamples": 2,
+          "uid": 1001,
+          "correctiveCleanupSignals": 0
+        },
+        "bun": {
+          "version": "1.4.5",
+          "runtimeSha256": "04778f1f42399a69d086853e9c7af4acf574b2f21a43d0dc673853d8b84a2923",
+          "commonCases": 5,
+          "workerCases": 0,
+          "guideExamples": "not_applicable",
+          "uid": 1001,
+          "correctiveCleanupSignals": 0
+        },
+        "deno": {
+          "version": "2.9.6",
+          "runtimeSha256": "d08d392418df53f4e6e88a08909c0e1bccbf9adcead7232df72b6ad6075ec416",
+          "commonCases": 5,
+          "workerCases": 0,
+          "guideExamples": "not_applicable",
+          "uid": 1001,
+          "correctiveCleanupSignals": 0
+        }
+      }
+    },
+    {
+      "target": "linux-x64-musl",
+      "jobId": 144056946228,
+      "jobConclusion": "success",
+      "artifactId": 15692620799,
+      "artifactName": "omni-release-linux-x64-musl-dae640394db3a2b23fecaa3878b0d30c79687e2f",
+      "zipSha256": "4fc916dffc9c3bd688bdc08fff0beffcadab27d6944c302f5a7ba6b65a69859b",
+      "zipBytes": 4346936,
+      "archivePrefix": "",
+      "nativeBinarySha256": {
+        "hugr_omni.node": "a00b7926b6fe012a5c45f2bd153fb364b4743f0d261f5c9192a24c58c5a6f216",
+        "hugr-omni-supervisor": "71ec09fbef07b99e1fd35b05fcd9949585616108a4f05f534c98efc61af1bb9f",
+        "hugr-omni-service": "cf4720ebf67f6ac76572dd8c5fceae82f73be16158524772bf5a9550f26b4fef"
+      },
+      "runtimes": {
+        "node": {
+          "version": "22.23.5",
+          "runtimeSha256": "2c1b08c4132e2bbba6ea77b14eb8c6c0298f64cf7e78b6fddd1b84fc5dc8f270",
+          "commonCases": 5,
+          "workerCases": 2,
+          "guideExamples": 2,
+          "uid": 0,
+          "correctiveCleanupSignals": 0
+        },
+        "bun": {
+          "version": "1.4.5",
+          "runtimeSha256": "cf5d285ddbe256785a5121a3c113191a6b577504976374c7cfd5aedca609b720",
+          "commonCases": 5,
+          "workerCases": 0,
+          "guideExamples": "not_applicable",
+          "uid": 0,
+          "correctiveCleanupSignals": 0
+        }
+      }
+    },
+    {
+      "target": "linux-arm64-musl",
+      "jobId": 144056946342,
+      "jobConclusion": "success",
+      "artifactId": 15691787314,
+      "artifactName": "omni-release-linux-arm64-musl-dae640394db3a2b23fecaa3878b0d30c79687e2f",
+      "zipSha256": "53c96ab72f1b3783e175361c7d288badfd06598a049dc06283be767fa2314f57",
+      "zipBytes": 4311826,
+      "archivePrefix": "",
+      "nativeBinarySha256": {
+        "hugr_omni.node": "c1c65a2c57e77c9d83c614c2e4f5e8688e05125edd0a65caa3b588fb7d4a5522",
+        "hugr-omni-supervisor": "2dee5c467d7b7db08d62f4cd8b719eec46b66f4cd3fb4380e9a2eb25b85f43f3",
+        "hugr-omni-service": "290cf09ea7226026a2d2bb88578bd523a19b007a07efb8ec65dae265d2e06388"
+      },
+      "runtimes": {
+        "node": {
+          "version": "22.23.5",
+          "runtimeSha256": "e0be34c28e8a4791222510269b7699274d807b7d9ea5fdbf4f84772005bc88ab",
+          "commonCases": 5,
+          "workerCases": 2,
+          "guideExamples": 2,
+          "uid": 0,
+          "correctiveCleanupSignals": 0
+        },
+        "bun": {
+          "version": "1.4.5",
+          "runtimeSha256": "9c48986093073afec8b76a3e285303598dd2462f52748aecb65e4d94866e1ea3",
+          "commonCases": 5,
+          "workerCases": 0,
+          "guideExamples": "not_applicable",
+          "uid": 0,
+          "correctiveCleanupSignals": 0
+        }
+      }
+    }
+  ],
+  "receiptSha256": {
+    "linux-x64-gnu/build.json": "4d42d85471da858efa1a2f675a8121472ebf46e8f3aa7ed4820003845e1c7e8a",
+    "linux-x64-gnu/node-k9.json": "55746ec9c11cc7e0391bdf299812b2c7f624cb02e86f1d33f15fff2d27580aaf",
+    "linux-x64-gnu/node-sdk.json": "b7c3b9c69eb2974cdb452080dd50ae5872ee4477291838f0f9b302b149ea6c1e",
+    "linux-x64-gnu/bun-k9.json": "fe6c9dc44a4971ee733d2580fb084fc375e3f8dfbf62cee96c300bc14c707138",
+    "linux-x64-gnu/bun-sdk.json": "05f56fb7d655f16454b1775d8fd1b0643136fc53070233a25e3be8dd0b42fde0",
+    "linux-x64-gnu/deno-k9.json": "f57fa50d12c7eb37e058032e354c6d92111eb6319fc2c21b098bc22005d9f998",
+    "linux-x64-gnu/deno-sdk.json": "21d4229f16aef8415c5fc6342205f5676aade866cbe6a3fae521e8c8f24b4d76",
+    "linux-arm64-gnu/build.json": "259b0efd580cb80f8146bd8500896c9141c54d07efb9b89730eb432ee847d344",
+    "linux-arm64-gnu/node-k9.json": "0f4f2cc1fc478b41d5fab0080151ec10d73d72ccb5e988d39692b42219792b8e",
+    "linux-arm64-gnu/node-sdk.json": "1c26b181496caa5a002267d962079a766763988406be5d759e27373ebb21cd55",
+    "linux-arm64-gnu/bun-k9.json": "9b9dcc7d915b9e95359bf69fbb30e3ae484738dab63e5edc2383cc938a1ea8ea",
+    "linux-arm64-gnu/bun-sdk.json": "e62aebf7cd8ddd97137b8fcca1e637488010152521751cbfb276967f8911f44d",
+    "linux-arm64-gnu/deno-k9.json": "367ce4b01ad0352f72d189ddc137bf945b2dd217979a312a4c6fd2ef9fb65adf",
+    "linux-arm64-gnu/deno-sdk.json": "c93e6646b84b2baf97542ce8204d6e872b66b2c04c72b800a9812e9589b14e88",
+    "linux-x64-musl/build.json": "c724ffb6a24b85b8a7ba67ea9cff90d359b2c87b2b70b5f8d0fcb12062e5a020",
+    "linux-x64-musl/node-k9.json": "5b2b91283cd1bb4f58183c7a9ecce1cd5878d4ae0f2bd3fe2601da99703742b6",
+    "linux-x64-musl/node-sdk.json": "b9e55a90e66be3b43a892461f6d8cd9e4754d280a7f954d5548c078526aeedb5",
+    "linux-x64-musl/bun-k9.json": "184be5f59f9feed562be5b9cd9e32d0d9fb758b4d9e6516cd413542dfdc6f45d",
+    "linux-x64-musl/bun-sdk.json": "5dbeed94ca4946e7fbd9aafaf6174138eba859b33835fe5829194ae6638f735c",
+    "linux-arm64-musl/build.json": "e4783db8c51ca55de5ddea419ae7e1e3a226515e3c94a871e299f122a4fe471f",
+    "linux-arm64-musl/node-k9.json": "4d4ff6cc688bd558f26f89b56a4919c6968abe4b228bdf64ba29153bb586070e",
+    "linux-arm64-musl/node-sdk.json": "444104e29ac7367a623faf42ded92e5c4abe6c5179e29a42d5d01976a01dbf73",
+    "linux-arm64-musl/bun-k9.json": "0809e800ef1541aca4e9921ad417c3c4616ad0c38ff9181d51169d36738e87b2",
+    "linux-arm64-musl/bun-sdk.json": "aedafbebf16d9e27d043d437dc57871fe43f3fd355209fa83e15d6ae86f91f51"
+  },
+  "limitations": [
+    "Only this source and these four Linux artifacts are qualified here; the eight-native-package contract is unchanged.",
+    "Installed Node 22 evidence is distinct from the Node 24 source suite. Bun/Deno Worker and literal Node guide examples are N/A.",
+    "Deno has no musl package. GNU ran as UID1001; Alpine musl consumers ran as container UID0.",
+    "Runtime/QA Python executables were not archived: their recorded hashes were cross-checked between receipts, not independently rehashed.",
+    "Python3 is QA fixture/oracle tooling, not a product dependency. No macOS/Windows, publisher-authority or publication claim."
+  ],
+  "sdkCleanupObservations": {
+    "workloadsBeforeCleanup": {
+      "absent": 86
+    },
+    "registeredIdentitiesAtFinalCleanup": {
+      "absent": 130
+    },
+    "correctiveSignals": 0
+  }
+}

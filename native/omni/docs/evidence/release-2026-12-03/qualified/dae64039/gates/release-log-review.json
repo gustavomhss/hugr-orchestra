@@ -1,0 +1,47 @@
+{
+  "sourceHead": "dae640394db3a2b23fecaa3878b0d30c79687e2f",
+  "sourceTree": "0d8973c7329434111dd90792e671291e6c3d6c46",
+  "runId": 47049325812,
+  "jobId": 144056946243,
+  "status": "PASS",
+  "scope": "Linux x64 glibc full release gate; this does not qualify native Windows/macOS or all full-workload KPIs",
+  "sourceRuntimeSummaries": [
+    "teeth: 29 passed, 0 failed (29 tests on linux/ts-node)",
+    "contract: 38 passed, 0 pending, 0 failed (38 scenarios run on linux/ts-node; 45 files, 7 for other OSes or languages)",
+    "idioms: 19 passed, 0 failed (19 tests on linux/ts-node)",
+    "hardening: 11 passed, 0 failed (11 tests on linux/ts-node)",
+    "contract: 38 passed, 0 pending, 0 failed (38 scenarios run on linux/ts-bun; 45 files, 7 for other OSes or languages)",
+    "hardening: 11 passed, 0 failed (11 tests on linux/ts-bun)",
+    "contract: 38 passed, 0 pending, 0 failed (38 scenarios run on linux/ts-node; 45 files, 7 for other OSes or languages)",
+    "contract: 38 passed, 0 pending, 0 failed (38 scenarios run on linux/ts-deno; 45 files, 7 for other OSes or languages)",
+    "idioms: 19 passed, 0 failed (19 tests on linux/ts-node)",
+    "idioms: 19 passed, 0 failed (19 tests on linux/ts-bun)",
+    "idioms: 19 passed, 0 failed (19 tests on linux/ts-deno)"
+  ],
+  "packageQuickstarts": [
+    "K9 ok  node  linux-x64-gnu  install 0.3 s  quickstart 0.1 s",
+    "K9 ok  bun  linux-x64-gnu  install 0.0 s  quickstart 0.1 s",
+    "K9 ok  deno  linux-x64-gnu  install 0.0 s  quickstart 0.1 s"
+  ],
+  "documentation": [
+    "readme-check: OK, 25 blocks in 4 files; ran: none (static rules only); service blocks with verified execution receipts 0; N/A Linux/systemd Bash recipes 0; not run: text 0, toml 1 (the rust blocks' dependencies), pre-release install lines 6",
+    "readme-check: not run (pre-release install): npm install hugr-omni",
+    "readme-check: not run (pre-release install): bun add hugr-omni",
+    "readme-check: not run (pre-release install): deno add npm:hugr-omni",
+    "readme-check: not run (pre-release install): npm install hugr-omni",
+    "readme-check: not run (pre-release install): bun add hugr-omni",
+    "readme-check: not run (pre-release install): deno add npm:hugr-omni",
+    "readme-check: OK, 10 blocks in 14 files; ran: none (static rules only); service blocks with verified execution receipts 0; N/A Linux/systemd Bash recipes 0; not run: text 4, toml 0 (the rust blocks' dependencies), pre-release install lines 0",
+    "readme-check: OK, 25 blocks in 4 files; ran: ts 16, rust 1, sh 5; service blocks with verified execution receipts 4; N/A Linux/systemd Bash recipes 0; not run: text 0, toml 1 (the rust blocks' dependencies), pre-release install lines 6",
+    "readme-check: not run (pre-release install): npm install hugr-omni",
+    "readme-check: not run (pre-release install): bun add hugr-omni",
+    "readme-check: not run (pre-release install): deno add npm:hugr-omni",
+    "readme-check: not run (pre-release install): npm install hugr-omni",
+    "readme-check: not run (pre-release install): bun add hugr-omni",
+    "readme-check: not run (pre-release install): deno add npm:hugr-omni",
+    "readme-check: OK, 10 blocks in 14 files; ran: ts 6, rust 0, sh 0; service blocks with verified execution receipts 0; N/A Linux/systemd Bash recipes 0; not run: text 4, toml 0 (the rust blocks' dependencies), pre-release install lines 0"
+  ],
+  "gate": "ci: green",
+  "officialK4": "pass",
+  "diagnosticQualifying": false
+}

@@ -1,6 +1,6 @@
 # CI: the same gate on Linux, macOS (arm64) and Windows, scripts/ci.mjs. This repository is a read-only mirror of
-# HuGR Orchestra's packages/omni (skills/omni-release/references/mirror.md): day-to-day CI runs there (omni.yml), and the
-# mirror job runs this gate on Linux before every push. Here it runs only on a v* tag, with the release checks, and by
+# HuGR Orchestra's native/omni (skills/omni-release/references/mirror.md): day-to-day CI runs in Orchestra. The
+# mirror sync does not run a gate. Here it runs only on a v* tag, with the release checks, and by
 # hand (`release` adds them). A newer run of the same ref cancels the older one.
 name: ci
 on:
@@ -31,6 +31,7 @@ jobs:
       CARGO_INCREMENTAL: "0"
       RELEASE: ${{ (startsWith(github.ref, 'refs/tags/v') || inputs.release) && '1' || '' }}
       TEST_FILTER: ${{ inputs.test_filter }}
+      HUGR_PROOF_HEAD: ${{ github.sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

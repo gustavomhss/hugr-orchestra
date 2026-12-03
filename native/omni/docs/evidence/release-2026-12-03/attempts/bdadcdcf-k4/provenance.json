@@ -1,0 +1,155 @@
+{
+  "kind": "original-failed-qualification-with-separate-diagnostic",
+  "sourceHead": "bdadcdcf82b004fe5e7c70632da3453107a7e2b1",
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47045662609",
+  "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47045662609/job/144044678911",
+  "artifactId": 15689134669,
+  "artifactSha256": "dd6172afd0a92694411a87ab8657ce401bb4186a8a1b917667c73e871dac3c41",
+  "qualificationStatus": "fail",
+  "qualification": {
+    "samplesPerArm": 1000,
+    "warmupPerArm": 30,
+    "criterion": {
+      "ratio": 1.25,
+      "additionalUs": 300,
+      "operator": "OR",
+      "metrics": [
+        "pid_p50_us",
+        "rt_p50_us"
+      ]
+    }
+  },
+  "diagnostic": {
+    "status": "diagnostic-only",
+    "outcome": "completed",
+    "qualifying": false,
+    "samplesPerArm": 200,
+    "warmupPerArm": 30,
+    "tracerVersion": "strace 6.8",
+    "payloads": "Read/write/IPC arguments remained raw; no protocol or environment payload was recorded.",
+    "traceLines": 215062,
+    "trace": {
+      "raw": {
+        "file": "rust.strace.log",
+        "bytes": 16822554,
+        "sha256": "ac0720e67fc9919ffc4c4ccec97422624c54c14c69064491ba62e1efa093bbcb"
+      },
+      "gzip": {
+        "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/k4-ci/diagnostic/rust.strace.log.gz",
+        "bytes": 2279085,
+        "sha256": "40c9e7a38544f03e33763012409cbbe5c9979a2eeb4224fd2ded613a234460e8"
+      },
+      "rawRetained": false
+    },
+    "topology": {
+      "supervisorPid": 28245,
+      "qaHostPid": 28231,
+      "qaMeasurementTid": 28239,
+      "omniSpawnsIncludingWarmup": 230,
+      "procInventories": 460,
+      "getsidCalls": 77977,
+      "getsidPerInventoryRange": [
+        167,
+        172
+      ],
+      "nextSpawnsSentDuringPriorInventory": 229,
+      "nextSpawnsSentDuringScan1": 114,
+      "nextSpawnsSentDuringScan2": 115,
+      "transitionsWithTwoScansBeforeNextReceive": 173,
+      "transitionsWithOneScanBeforeNextReceive": 56,
+      "allExitedRepliesPrecededFirstInventory": true,
+      "hostSendmsgSizesAndCounts": {
+        "7519": 230,
+        "25": 230,
+        "21": 230
+      },
+      "supervisorRecvmsgSizesAndCounts": {
+        "7519": 1,
+        "7565": 229
+      },
+      "interpretation": "Fixed encoder lengths plus the sole K4 call path identify Spawn, Stop and Release; payloads were not decoded.",
+      "limit": "Observed order under ptrace, not native latency or an estimate of any optimization's KPI improvement."
+    },
+    "readerCacheDecision": "reader-cache-decision.json"
+  },
+  "files": {
+    "receipt.json": {
+      "sha256": "9088a407fb10173e3a790204229c096160fa96de616e4c30c9f38d8249de2a66",
+      "bytes": 16798,
+      "committed": true
+    },
+    "rust.stdout.jsonl": {
+      "sha256": "60038ec15e534a80d2b4bce449d1de4d4a85c47b10c00c5217459ac403c454b0",
+      "bytes": 532,
+      "committed": true
+    },
+    "node.stdout.jsonl": {
+      "sha256": "e7e5ada3384bcbffea3c1472a81e97483844f6dbb651e150797a8b5a762f1c14",
+      "bytes": 295,
+      "committed": true
+    },
+    "diagnostic/receipt.json": {
+      "sha256": "b3ca71e03a43b53a127863cc6db4a1dea6a9e36988dbbaefa8c2a914dbcd2b60",
+      "bytes": 19828,
+      "committed": true
+    },
+    "diagnostic/rust.stdout.jsonl": {
+      "sha256": "98e4dd0ff7921819842b41caa4dbcbc0e08b62640b466b3850c01d742cb181b2",
+      "bytes": 514,
+      "committed": true
+    },
+    "rust.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "committed": false
+    },
+    "node.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "committed": false
+    },
+    "diagnostic/rust.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "committed": false
+    },
+    "diagnostic/rust.strace.log": {
+      "sha256": "ac0720e67fc9919ffc4c4ccec97422624c54c14c69064491ba62e1efa093bbcb",
+      "bytes": 16822554,
+      "committed": false
+    },
+    "diagnostic/rust.strace.log.gz": {
+      "sha256": "40c9e7a38544f03e33763012409cbbe5c9979a2eeb4224fd2ded613a234460e8",
+      "bytes": 2279085,
+      "committed": false
+    },
+    "diagnostic/strace.version.txt": {
+      "sha256": "9cbcd41c9492f2188db6a3fae935c7211b826b655fed03b41259cfdd22725da4",
+      "bytes": 326,
+      "committed": false
+    },
+    "diagnostic/strace.help.txt": {
+      "sha256": "c5724e4ace42e85e70c048563c972a23473aaefc0a49bf30cad630ef0f3841ff",
+      "bytes": 9459,
+      "committed": false
+    },
+    "reader-cache-decision.json": {
+      "sha256": "31c864ac723f9250e81482f70040fc071e47d10ee2fd3d0e4eb3a3085d8c293f",
+      "bytes": 2839,
+      "committed": true,
+      "derived": true
+    }
+  },
+  "workflowJobLog": {
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/jobs/144044678911/logs",
+    "retrievedThrough": "github_fetch_workflow_job_logs",
+    "sha256": "d4cd0f7ab001e37dee91a67f9d1190d579d0bbe85e9e7a8ba59f56eb4aad74db",
+    "bytes": 278310,
+    "committed": false
+  },
+  "repositoryRetention": {
+    "receiptAndStdout": "The qualification and diagnostic receipts and stdout listed as committed are retained byte-for-byte.",
+    "stderrAndTrace": "Empty stderr files, the gzip trace and tracer help/version remain in the original Actions artifact. The uncompressed trace was restored locally and verified against its recorded SHA256. No .log, gzip, ZIP or binary is committed.",
+    "workflowLogs": "The original job log was retained separately; its URL and SHA256 are recorded above."
+  }
+}

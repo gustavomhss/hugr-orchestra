@@ -26,6 +26,12 @@ pub fn supervisor(path: impl Into<std::path::PathBuf>) -> Result<(), Error> {
     crate::client::configure_supervisor(path.into())
 }
 
+/// A resolved installed package's low-priority supervisor hint. The first hint before startup wins; explicit
+/// configuration and the environment retain priority across all JS environments in this process.
+pub fn supervisor_default(path: impl Into<std::path::PathBuf>) -> Result<(), Error> {
+    crate::client::default_supervisor(path.into())
+}
+
 /// Disables default Linux process dumps and same-UID inspection before the host reads a custody credential.
 #[cfg(target_os = "linux")]
 pub fn protect_process_memory() -> bool {
