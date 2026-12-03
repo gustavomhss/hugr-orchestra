@@ -86,12 +86,18 @@ const layer = Layer.effectDiscard(
               })
               if (type === "directory")
                 return yield* reader.list(absolute, { offset: input.offset, limit: input.limit })
-              // Digested before the read, so a change in between only makes a later write refuse, never slip through.
-              yield* reads.record(context.sessionID, target.canonical)
               const content = yield* reader.read(absolute, resource, {
                 offset: input.offset,
                 limit: input.limit,
               })
+              const observation = ReadToolFileSystem.observation(content)
+              if (observation)
+                yield* reads.stage({
+                  sessionID: context.sessionID,
+                  callID: context.toolCallID,
+                  path: target.canonical,
+                  digest: observation.digest,
+                })
               if ("encoding" in content && content.encoding === "base64" && SUPPORTED_IMAGE_MIMES.has(content.mime)) {
                 return yield* image
                   .normalize(resource, { ...content, encoding: "base64" })
