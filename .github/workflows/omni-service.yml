@@ -1,0 +1,125 @@
+name: omni-service
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - native/omni/crates/omni-service/**
+      - native/omni/bindings/node/cli/**
+      - native/omni/bindings/node/package.json
+      - native/omni/bindings/node/npm/**
+      - native/omni/scripts/service-ci.mjs
+      - native/omni/scripts/build-artifacts.mjs
+      - native/omni/scripts/artifacts.node-smoke.mjs
+      - native/omni/scripts/ci.mjs
+      - .github/workflows/omni-service.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: omni-service-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-linux:
+    name: Native gate (Linux only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: native/omni
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Change guards
+        working-directory: .
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || 'origin/dev' }}
+        run: bun run script/guards/run.ts --base "$BASE_REF"
+      - name: Rust cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: native/omni -> target
+          key: service-fast-linux
+          save-if: false
+      - name: Prepare Linux gate
+        run: |
+          rustup show active-toolchain || rustup toolchain install --no-self-update
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Report a reviewable formatting patch on failure
+        run: |
+          if ! cargo fmt --all -- --check; then
+            cargo fmt --all
+            echo OMNI_FORMAT_PATCH_BEGIN
+            git diff -- .
+            echo OMNI_FORMAT_PATCH_END
+            exit 1
+          fi
+      - name: Canonical native fast gate
+        run: node scripts/ci.mjs
+      - name: Check service compilation for other platforms on Linux
+        run: |
+          rustup target add x86_64-pc-windows-msvc aarch64-apple-darwin
+          cargo check -p omni-service --target x86_64-pc-windows-msvc
+          cargo check -p omni-service --target aarch64-apple-darwin
+
+  installed-linux:
+    name: Installed service (Linux x64 only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      HUGR_PROOF_ID: linux-x64-gnu
+      HUGR_PROOF_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+    defaults:
+      run:
+        working-directory: native/omni
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Rust cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: native/omni -> target
+          key: service-package-linux
+          save-if: false
+      - name: Zig for the declared glibc floor
+        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
+      - name: cargo-zigbuild
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+        with:
+          tool: cargo-zigbuild
+      - name: Build addon, supervisor and service
+        run: node scripts/build-artifacts.mjs linux-x64-gnu
+      - name: Reject corrupt and wrong-architecture binaries
+        env:
+          HUGR_PROOF_REAL: 'true'
+        run: node --test scripts/artifacts.node-smoke.mjs
+      - name: Pack Linux consumer
+        run: node bindings/node/npm/pack.mjs dist/npm linux-x64-gnu
+      - name: Clean npm installation and real service lifecycle
+        env:
+          HUGR_SERVICE_PROOF: '1'
+        run: node bindings/node/npm/verify.mjs dist/npm/tarballs node
+      - name: Keep artifacts and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: omni-service-linux-${{ github.sha }}
+          path: |
+            native/omni/dist/omni/linux-x64-gnu/
+            native/omni/dist/npm/tarballs/*.tgz
+            native/omni/dist/npm/proofs/*.json
+          if-no-files-found: ignore
+          retention-days: 7

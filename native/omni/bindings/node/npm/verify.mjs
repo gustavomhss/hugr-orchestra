@@ -10,13 +10,13 @@
 // `deno`; e.g. `npx -y deno@2`). Any failure throws, and so does an install or a quickstart that takes 30 s.
 
 import assert from "node:assert/strict";
-import { exec, execFileSync } from "node:child_process";
+import { exec, execFile, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import http from "node:http";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { inspect, validateBinaries, validateRuntimeIdentity } from "./pack.mjs";
@@ -115,7 +115,7 @@ execFileSync("git", ["init", "-q"], { cwd: project }); // the quickstart runs `g
 
 // Nothing that points at a checkout; a clean cache for the package manager under test.
 const env = { ...process.env };
-for (const v of ["HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR", "CARGO_TARGET_DIR"]) delete env[v];
+for (const v of ["HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR", "HUGR_OMNI_SERVICE", "HUGR_OMNI_STATE_DIR", "CARGO_TARGET_DIR", "NODE_PATH"]) delete env[v];
 const sh = promisify(exec);
 async function timed(command, extraEnv) {
   const start = performance.now();
@@ -187,18 +187,20 @@ try {
     assert.throws(() => createRequire(main).resolve(`hugr-omni-${other}/package.json`), `hugr-omni-${other} must not be installed on ${id}`);
   }
   const supervisor = join(dirname(addon), process.platform === "win32" ? "hugr-omni-supervisor.exe" : "hugr-omni-supervisor");
+  const service = join(dirname(addon), process.platform === "win32" ? "hugr-omni-service.exe" : "hugr-omni-service");
   assert(existsSync(supervisor), "the supervisor is not next to the addon");
-  const binaries = validateBinaries(id, addon, supervisor);
+  assert(existsSync(service), "the service is not next to the addon");
+  const binaries = validateBinaries(id, addon, supervisor, service);
   const crtImports = {};
   if (process.platform === "win32") {
     // H5 (x64 and arm64): built with a static C runtime, so no Visual C++ Redistributable is needed. KERNEL32 is the
     // positive control: an import table read as empty would otherwise pass.
-    for (const file of [addon, supervisor]) {
+    for (const file of [addon, supervisor, service]) {
       const dlls = peImports(readFileSync(file));
       assert(dlls.some((d) => /^kernel32\.dll$/i.test(d)), `${file}: its import table reads ${JSON.stringify(dlls)}, without KERNEL32.dll`);
       const crt = dlls.filter((d) => /^(vcruntime|msvcp)/i.test(d));
       assert.deepEqual(crt, [], `${file} needs the Visual C++ runtime (${crt.join(", ")}): build it with +crt-static (.cargo/config.toml)`);
-      crtImports[file === addon ? "addon" : "supervisor"] = dlls;
+      crtImports[file === addon ? "addon" : file === supervisor ? "supervisor" : "service"] = dlls;
     }
   }
   for (const dir of [dirname(main), dirname(addon)]) assert.equal(JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).scripts, undefined, `${dir} has scripts`);
@@ -226,15 +228,34 @@ try {
   mkdirSync(proofs, { recursive: true });
   writeFileSync(join(proofs, `${id}-${runtime}.json`), JSON.stringify({
     id, identity, runtimeBinary, binaries, crtImports,
-    sha256: Object.fromEntries([["hugr_omni.node", addon], [process.platform === "win32" ? "hugr-omni-supervisor.exe" : "hugr-omni-supervisor", supervisor]].map(([name, file]) => [name, createHash("sha256").update(readFileSync(file)).digest("hex")])),
+    sha256: Object.fromEntries([["hugr_omni.node", addon], [basename(supervisor), supervisor], [basename(service), service]].map(([name, file]) => [name, createHash("sha256").update(readFileSync(file)).digest("hex")])),
     tarballs: entries.filter((e) => names.includes(e.json.name)).map((e) => ({ name: e.json.name, sha256: createHash("sha256").update(readFileSync(e.file)).digest("hex") })),
     installSeconds: installed.seconds, quickstartSeconds: hello.seconds, quickstart: hello.out,
   }, null, 2));
+
+  if (process.env.HUGR_SERVICE_PROOF === "1") {
+    assert(runtime === "node" && process.platform === "linux", "service installation proof requires Linux and Node");
+    const runner = resolve(dirname(fileURLToPath(import.meta.url)), "../../../scripts/service-ci.mjs");
+    try {
+      const result = await promisify(execFile)(process.execPath, [runner, project, join(proofs, `${id}-service.json`)], {
+        cwd: project, env, timeout: 180_000, maxBuffer: 4 * 1024 * 1024,
+      });
+      process.stdout.write(result.stdout);
+      process.stderr.write(result.stderr);
+    } catch (error) {
+      if (error.stdout) process.stdout.write(error.stdout);
+      if (error.stderr) process.stderr.write(error.stderr);
+      throw error;
+    }
+  }
 
   if (runtime === "node") {
     // The loader's messages, from the package alone (no platform package, no checkout): unsupported, and not installed.
     const alone = join(tmp, "alone");
     cpSync(dirname(main), join(alone, "node_modules", "hugr-omni"), { recursive: true });
+    const help = execFileSync(process.execPath, [join(alone, "node_modules/hugr-omni/cli/main.cjs"), "--help"], { cwd: alone, env, encoding: "utf8" });
+    assert.match(help, /install/);
+    assert.match(help, /\bps\b/);
     // The addon loads at the first use (WP-H), so the probe uses it: spawn() throws the loader's message.
     writeFileSync(join(alone, "probe.cjs"), `if (process.argv[2]) Object.defineProperty(process, "platform", { value: process.argv[2] });\ntry { require("hugr-omni").spawn("x"); console.log("LOADED"); } catch (e) { console.log(e.message); }\n`);
     const probe = (...args) => execFileSync(process.execPath, ["probe.cjs", ...args], { cwd: alone, env, encoding: "utf8" });
