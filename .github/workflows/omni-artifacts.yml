@@ -7,7 +7,7 @@ on:
         description: Native checks to run
         type: choice
         required: true
-        options: [repairs, diagnostics, x64-oracle]
+        options: [repairs, diagnostics, x64-oracle, x64-path-env]
 
 permissions:
   contents: read
@@ -193,5 +193,33 @@ jobs:
             native/omni/dist/omni/win32-x64-msvc/proof.json
             native/omni/qa/out/windows-oracle-control.log
             native/omni/qa/out/windows-oracle-control/
+          if-no-files-found: warn
+          retention-days: 30
+
+  x64-path-env:
+    name: Windows x64 Node entry and environment controls
+    if: github.ref == 'refs/heads/omni-native-controls' && inputs.profile == 'x64-path-env'
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          architecture: x64
+      - name: Compare exact Windows path forms in the QA entry
+        run: |
+          mkdir -p qa/out
+          node scripts/qa-node-path-control.mjs | tee qa/out/node-path-control.json
+      - name: Exercise existing Windows environment semantics and replacement ordering
+        run: cargo test --locked -p hugr-omni --lib spawn::tests
+      - name: Retain the path control
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: omni-win-node-path-control-${{ github.sha }}
+          path: native/omni/qa/out/node-path-control.json
           if-no-files-found: warn
           retention-days: 30
