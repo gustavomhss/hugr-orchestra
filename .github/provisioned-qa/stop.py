@@ -92,11 +92,20 @@ def exercise_qualified_targets(position):
     g.record(CASE, "Submit confirmed Stop", "pass", screen[-2200:], png)
 
     g.visible("Include recent history", "stop-include-history", area=g.panel, click=True)
-    _, png, screen = g.observe(["sleep PID"], "stop-selected-post", timeout=12)
-    # A submitted receipt alone never certifies the selected tree's exit.
-    if not re.search(r"sleep\s+pid\s+\d+[^\n\d]*(?:\n\s*)?(?:gone|exited)", screen, re.IGNORECASE):
-        g.record(CASE, "Observe selected fixture exit", "inconclusive", screen[-2200:], png)
-        return
+    deadline = time.monotonic() + 15
+    while True:
+        png, words, screen = g.capture("stop-selected-post")
+        process = g.locate(words, "sleep", area=(310, 370, 590, 1050))
+        column = g.locate(words, "State", area=(430, 350, 720, 850))
+        if process and column:
+            state_area = (column[0] - 45, process[1] - 10, column[0] + 60, process[1] + 10)
+            if any(g.locate(words, state, area=state_area) for state in ("gone", "exited")):
+                break
+        # A submitted receipt alone never certifies the selected tree's exit.
+        if time.monotonic() >= deadline:
+            g.record(CASE, "Observe selected fixture exit", "inconclusive", screen[-2200:], png)
+            return
+        time.sleep(1.0)
     g.record(CASE, "Observe selected fixture exit", "pass", screen[-2200:], png)
 
     set_filter(position, "tail")

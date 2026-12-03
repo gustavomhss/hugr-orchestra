@@ -27,11 +27,12 @@ def open_project():
         raise g.Blocked(f"The trusted project was not the disposable fixture ({png}).")
     g.record(CASE, "Trust the disposable project from Home", "pass", project_name, png)
     g.visible("Chat", "stop-project-chat", area=g.sidebar, click=True)
-    g.observe(["Ask anything", "Select model"], "stop-chat-model", timeout=15)
+    g.observe(["Ask anything", "Select model", DISPLAY_NAME], "stop-chat-model", timeout=15)
 
 
 def select_model():
-    g.visible("Select model", "stop-select-model", area=INPUT, click=True)
+    control, _, _ = g.observe(["Select model", DISPLAY_NAME], "stop-model-control", timeout=15)
+    g.visible(control, "stop-select-model", area=INPUT, click=True)
     g.visible("Search models", "stop-search-model", click=True)
     g.type_text(DISPLAY_NAME)
     g.visible(DISPLAY_NAME, "stop-select-qwen", click=True)
