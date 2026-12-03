@@ -191,6 +191,7 @@ describe("ReadToolFileSystem acquisition", () => {
   it.effect("binds directory pages to the complete sorted visible listing and quotes newline names", () =>
     Effect.gen(function* () {
       const { fs, files, directory } = yield* fixture
+      const canonical = yield* files.realPath(directory)
       yield* fs.ensureDir(path.join(directory, "folder"))
       // Win32 cannot create paths containing a newline. Exercise quoting directly on every platform.
       const newlineName = "a\nname.txt"
@@ -204,7 +205,7 @@ describe("ReadToolFileSystem acquisition", () => {
 
       expect(ReadEvidence.directoryText([{ path: newlineName }])).toBe('"a\\nname.txt"')
       expect(acquisition).toEqual({
-        source: { canonical: directory, resource: directory, kind: "directory" },
+        source: { canonical, resource: directory, kind: "directory" },
         revision: {
           kind: "sha256",
           digest: createHash("sha256").update(JSON.stringify(full.entries.map((entry) => ({ path: entry.path, type: entry.type })))).digest("hex"),
