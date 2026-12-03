@@ -1,0 +1,327 @@
+"""Synthetic integration of the actual qualified Handoff and Tail compositions.
+
+The separate C2 tests execute its real pure predicate. For code/continuation source
+composition here, a named spy substitutes only that already-tested external
+predicate; no synthetic C2 or native artifact is represented as an actual result.
+"""
+import base64
+import contextlib
+import copy
+import json
+import os
+from pathlib import Path
+import types
+import unittest
+from unittest.mock import patch
+
+import tail_r15 as E
+import tail_c2_r14 as C2
+import tail_adapter_r15 as A
+import test_tail_c2_r15 as F
+
+HERE = Path(__file__).resolve().parent
+NATIVE = Path(os.environ["R15_NATIVE_SOURCE"]).resolve()
+SHARED = NATIVE.parent / "shared"
+MANIFEST_RAW = (HERE / "source-manifest.json").read_bytes()
+MANIFEST_SHA = E.sha(MANIFEST_RAW)
+
+
+class CurrentTailIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        self.stack = contextlib.ExitStack(); self.addCleanup(self.stack.close)
+        self.package = E.bootstrap(HERE, MANIFEST_SHA, F.HISTORICAL, NATIVE,
+            Path(os.environ["R15_C2_SOURCE"]).resolve(), restorer_directory=NATIVE.parent / "restore",
+            credentials_directory=NATIVE.parent / "credentials", native_directory=SHARED / "native-round-r14-r6",
+            historical_handoff_directory=SHARED / "handoff-r13-r3", handoff_directory=SHARED / "handoff-r14-r5",
+            legacy_directory=SHARED / "restorer-r13")
+        nf = self.package["nativeFiles"]
+        E.load("native_bridge_r15", nf["native_bridge_r15.py"], NATIVE / "native_bridge_r15.py")
+        self.H = E.load("handoff_bridge_r15", nf["handoff_bridge_r15.py"], NATIVE / "handoff_bridge_r15.py")
+        E.load("synthetic_bridge_r15", nf["synthetic_bridge_r15.py"], NATIVE / "synthetic_bridge_r15.py")
+        fixture_module = E.load("synthetic_handoff_fixture_for_tail_r15",
+            nf["test_handoff_bridge_r15.py"], NATIVE / "test_handoff_bridge_r15.py")
+        self.fixture = fixture_module.HandoffR15Tests(
+            "test_complete_real_restorer_cold_native_and_handoff_reconstruction")
+        self.addCleanup(self.fixture.doCleanups)
+        self.fixture.setUp()  # Fixture only; no historical test method is executed.
+        h = self.fixture
+        self.package["nativeEnv"] = h.env
+        self.package["handoffModule"] = self.H
+        self.hfiles, self.hmodules = h.files, h.modules
+        self.hf = types.SimpleNamespace(bundle=h.bundle, context=h.context, bound=h.bound, owner=h.owner,
+            owner_raw=h.owner_raw, dispatch=h.dispatch, held=h.held, operator=h.operator, manifest=h.manifest,
+            c=h.f.c, host=h.f.authority["executionHost"], modules=h.modules,
+            dispatch_raw=h.b.encoded(h.dispatch), held_raw=h.b.encoded(h.held))
+        self.qualification = F.FIXTURE.synthetic_qualification()
+        self.stack.enter_context(patch.object(self.package["c2"], "C2_QUALIFICATION_SHA256", E.sha(self.qualification)))
+        # Reuse the fixture's already built real factory and its declared synthetic
+        # byte oracles. No authority reconstruction, H3 predicate or COLD validator is mocked.
+        self.stack.enter_context(patch.object(self.H, "bootstrap_handoff", return_value=h.bridge))
+        self.handoff, self.library = E.bridge(self.package, self.hf.bundle, self.hf.context)
+        self.P, self.R, self.S = (self.library[key] for key in ("prep", "runtime", "source"))
+        self.operator = E.sha(self.package["files"]["tail_r15.py"])
+        self.links = {name: self.P.descriptor(raw) for name, raw in (
+            ("ownerPreparation", self.hf.owner_raw), ("firstDispatch", self.hf.dispatch_raw),
+            ("heldObservation", self.hf.held_raw), ("c2Qualification", self.qualification))}
+        self.candidate = self.build("candidate", self.links)
+
+    def build(self, kind, links):
+        return self.P.build(kind, links, self.hf.context, self.handoff, self.library["modules"],
+                            self.package["tailFiles"], MANIFEST_SHA, self.operator)
+
+    def operation(self, phase, observation, *, supplement=None):
+        value = {"schema": "sol-native-tail-operation-result-r15", "phase": phase,
+            "observation": observation, "observationSHA256": self.P.sha(self.P.encoded(observation)),
+            "operatorAccepted": True, "r15Provenance": dict(self.candidate["r15Provenance"],
+                operationSourceSHA256="d" * 64, phase=phase)}
+        if supplement is not None:
+            value["r14C2Publication"] = supplement
+        return self.P.encoded(value)
+
+    def later_preparations(self):
+        held, state = self.hf.held, self.candidate["state"]
+        artifact, hold = held["artifact"], held["hold"]
+        cases = [{"file": "packages/tui/test/util/error.test.ts", "name": "synthetic case " + str(i)}
+                 for i in range(5)]
+        checks = [{"id": name, "status": "pass", "run": 111 + i, "job": 211 + i, "attempt": 1,
+                   "snapshot": "a" * 40, "invocation": "synthetic source-composition fixture",
+                   "workflow": ".github/workflows/synthetic.yml"}
+                  for i, name in enumerate(("repo:bun run lint", "repo:bun run typecheck", "repo:bun run test:ci"))]
+        checks[-1]["testCases"] = cases
+        receipt = {"version": 1, "platform": "linux", "repository": "gustavomhss/hugr-orchestra",
+            "worktree": artifact["worktree"], "base": artifact["baseSHA"],
+            "head": artifact["headSHA"], "tree": artifact["resultTree"],
+            "holdChallenge": hold["data"]["challenge"], "expectedPackageCases": cases, "checks": checks}
+        publication = {"schema": "sol-candidate-c-publication-v1", "installed": True,
+            "host": self.S.current_host(self.hf.host, state), "holdEventID": hold["id"],
+            "holdChallenge": hold["data"]["challenge"], "validationRecordID": state["validationRecordID"],
+            "resultTree": artifact["resultTree"], "worktree": artifact["worktree"],
+            "baseSHA": artifact["baseSHA"], "heldObservationSHA256": self.P.sha(self.hf.held_raw),
+            "envelopePath": self.library["modules"]["code_review_v11"].PUBLIC_CONFIG["receiptDirectory"] +
+                            "/" + artifact["headSHA"] + ".json",
+            "envelopeSHA256": "1" * 64, "payloadDigest": "2" * 64,
+            "capture": {"digest": "2" * 64, "receipt": receipt}}
+        supplement = {"syntheticExternalGateSpy": True}
+        publication_raw = self.operation("c-publish",
+            {"kind": "sol-c-phase-result-v1", "phase": "publish", "result": publication},
+            supplement=supplement)
+        code_links = dict(self.links, publicationResult=self.P.descriptor(publication_raw))
+        code = self.build("code", code_links)
+        code_sequence = held["observation"]["parentHead"] + 10
+        code_receipt = {"id": "evt_synthetic_current_code_approve", "seq": code_sequence,
+            "type": "maestro.review.received.2", "aggregateID": state["sessionID"],
+            "data": {"stage": "code", "validationRecordID": state["validationRecordID"],
+                "sessionID": state["sessionID"], "projectID": state["projectID"],
+                "workCardHash": state["workCardHash"], "reviewMethodVersion": "review-v2/code/standard",
+                "hostedChecksDigest": publication["payloadDigest"], "verdict": "APPROVE",
+                "hostRound": {"executionTier": "standard"},
+                "artifact": dict(artifact, workCardHash=state["workCardHash"])}}
+        observation = {"schema": "sol-code-review-observation-v1", **self.S.current_host(self.hf.host, state),
+            "active": {}, "pendingInputs": 0, "parentHead": code_sequence + 2, "heldCandidate": copy.deepcopy(held),
+            "currentCapture": {"digest": publication["payloadDigest"], "receipt": receipt,
+                "envelopePath": publication["envelopePath"], "envelopeSHA256": publication["envelopeSHA256"]},
+            "events": [code_receipt]}
+        links = dict(code_links, codeObservationResult=self.P.descriptor(self.operation("code-observe", observation)))
+        continuation = self.build("continuation", links)
+        return code, continuation, supplement, publication
+
+    def test_all_current_and_historical_dependency_rosters_are_authenticated(self):
+        self.assertEqual(len(self.package["tailFiles"]), 50)
+        self.assertEqual(len(self.package["c2Package"]["context"]["files"]), 18)
+        self.assertEqual(self.package["dependencies"]["historicalTailManifestSHA256"], A.TAIL_MANIFEST_SHA256)
+        self.assertEqual(self.package["dependencies"]["c2SourceManifestSHA256"], C2.C2_MANIFEST_SHA256)
+        self.assertEqual(self.handoff["activeReviewPath"],
+            "/home/runner/work/_temp/sol-native-recovery/operator/native-c2-round-r15/review/active-review.json")
+        self.assertEqual(self.package["dependencies"]["nativeSourceManifestSHA256"], E.NATIVE_MANIFEST)
+        legacy = self.package["nativeEnv"]["external"]["legacyRestorer"][1]
+        self.assertEqual(legacy["expectedTestCount"], 42)
+        self.assertEqual(E.roster_paths(legacy), [row["file"] for row in legacy["files"]])
+        self.assertEqual(len(E.roster_paths(legacy)), 9)
+        self.assertEqual(self.hf.operator, E.sha(self.package["nativeFiles"]["handoff_bridge_r15.py"]))
+
+    def test_factory_binds_five_argument_provenance_without_mutating_historical_modules(self):
+        before = {name: self.handoff["modules"][name].__r15_composition_sha256__
+                  for name in ("held_candidate_v11", "execution_support_v11", "v11_post_support")}
+        proof = self.handoff["prep"].provenance(self.hf.context, self.handoff["modules"], self.hfiles,
+                                               self.hf.manifest, self.hf.operator)
+        self.assertEqual(proof, self.hf.owner["r15Provenance"])
+        self.assertEqual(proof["sourceStateSHA256"], self.hf.bound["authority"]["stateSHA256"])
+        self.assertNotEqual(proof["sourceStateSHA256"], proof["historicalV11StateSHA256"])
+        self.assertEqual(before, {name: self.handoff["modules"][name].__r15_composition_sha256__ for name in before})
+        self.assertEqual(self.handoff["modules"]["held_candidate_v11"].CARD, "sol-native-scope-recovery-v11")
+
+    def test_current_candidate_preparation_keeps_authority_and_c2_qualification_separate(self):
+        self.assertEqual(self.candidate["schema"], "sol-native-tail-prepared-r15")
+        self.assertEqual(self.candidate["r15Authority"], self.hf.bundle)
+        self.assertEqual(self.candidate["r15Provenance"]["handoffManifestSHA256"], self.hf.manifest)
+        self.assertEqual(self.candidate["r15Provenance"]["historicalTailManifestSHA256"], E.TAIL_MANIFEST)
+        self.assertEqual(self.candidate["r15Provenance"]["c2SourceManifestSHA256"], E.C2_MANIFEST)
+        self.assertEqual(self.candidate["state"]["workCardID"], self.fixture.b.CARD)
+        self.assertEqual(self.candidate["state"]["intentSHA256"], self.hf.c.INTENT_SHA)
+        self.assertFalse(self.candidate["nativeAuthorityCreated"])
+        self.assertIn("OPEN/P2", self.candidate["r15Provenance"]["c4Disposition"])
+
+    def test_an_old_card_or_swapped_current_authority_cannot_prepare_a_candidate(self):
+        for variant in ("old-card", "authority"):
+            changed = copy.deepcopy(self.links)
+            if variant == "old-card":
+                held = copy.deepcopy(self.hf.held)
+                held["workCardID"] = "sol-native-scope-recovery-v11"
+                changed["heldObservation"] = self.P.descriptor(self.P.encoded(held))
+            else:
+                owner = copy.deepcopy(self.hf.owner)
+                owner["r15Authority"]["authority"]["sha256"] = "a" * 64
+                changed["ownerPreparation"] = self.P.descriptor(self.P.encoded(owner))
+            with self.subTest(variant=variant), self.assertRaises(ValueError):
+                self.build("candidate", changed)
+
+    def test_missing_or_changed_c2_qualification_stops_preparation(self):
+        for variant in ("missing", "changed"):
+            changed = copy.deepcopy(self.links)
+            if variant == "missing":
+                changed.pop("c2Qualification")
+            else:
+                changed["c2Qualification"] = self.P.descriptor(b'{"not":"a qualification"}\n')
+            with self.subTest(variant=variant), self.assertRaises(ValueError):
+                self.build("candidate", changed)
+
+    def test_all_six_candidate_programs_compile_with_current_guard_and_supplement(self):
+        for phase in ("c-attest", "c-supplement", "c-gates", "c-official", "c-official-readback", "c-publish"):
+            official = {"runID": 111, "jobID": 222, "attempt": 1} if phase == "c-official-readback" else None
+            packet = self.P.packet(phase, self.P.encoded(self.candidate),
+                                   self.hf.held["observation"]["parentHead"] + 100, official=official)
+            program, payload, proof = self.R.build(packet, self.hf.context, self.handoff,
+                self.library["modules"], self.package["tailFiles"], MANIFEST_SHA, self.operator)
+            with self.subTest(phase=phase):
+                compile(program, "<synthetic-current-candidate>", "exec")
+                self.assertEqual(payload["r15Authority"], self.hf.bundle)
+                self.assertEqual(payload["r15ActiveReviewPath"], self.handoff["activeReviewPath"])
+                self.assertEqual(payload["r15OperationPhase"], phase)
+                self.assertIn('_r14_c2_gate("before-signing", payload_digest)', program)
+                self.assertIn('_r14_c2_gate("before-publication", payload_digest, envelope_raw)', program)
+                self.assertIn("return _r15_tail_report(state, observed, payload[\"r15Authority\"])", program)
+                self.assertNotIn("root / 'operator/active-review.json'", program)
+                self.assertEqual(proof["handoffManifestSHA256"], self.hf.manifest)
+
+    def test_code_and_continuation_call_the_separate_gate_and_compile_current_boundaries(self):
+        with patch.object(self.package["c2"], "check_publication", return_value={"syntheticExternalGateSpy": True}) as gate:
+            code, continuation, supplement, publication = self.later_preparations()
+            self.assertEqual(gate.call_count, 2)
+            for call in gate.call_args_list:
+                self.assertEqual(call.args[:4], (supplement, publication, self.hf.held_raw, self.qualification))
+            for phase in ("code-admit", "code-observe", "continuation-admit", "continuation-observe"):
+                prepared = code if phase.startswith("code-") else continuation
+                expected = None if phase.endswith("observe") else self.hf.held["observation"]["parentHead"] + 100
+                packet = self.P.packet(phase, self.P.encoded(prepared), expected)
+                program, payload, _ = self.R.build(packet, self.hf.context, self.handoff, self.library["modules"],
+                    self.package["tailFiles"], MANIFEST_SHA, self.operator)
+                with self.subTest(phase=phase):
+                    compile(program, "<synthetic-current-native-tail>", "exec")
+                    self.assertEqual(payload["r15Authority"], self.hf.bundle)
+                    self.assertEqual(payload["r15OperationPhase"], phase)
+                    self.assertEqual(payload["state"]["workCardID"], self.fixture.b.CARD)
+                    self.assertNotIn("pointer_path = operator/'active-review.json'", program)
+                    if phase == "code-admit":
+                        self.assertIn("pointer_path = pathlib.Path(payload['r15ActiveReviewPath'])", program)
+            original = self.hf.held["taskCall"]["data"]["input"]
+            self.assertEqual(continuation["input"], {**original, "task_id": self.hf.held["taskID"]})
+            self.assertNotEqual(self.hf.held["taskID"], self.hf.held["executionSessionID"])
+
+    def test_external_gate_refusal_stops_code_preparation_before_any_native_input(self):
+        with patch.object(self.package["c2"], "check_publication", side_effect=ValueError("synthetic C2 refusal")) as gate:
+            with self.assertRaisesRegex(ValueError, "synthetic C2 refusal"):
+                self.later_preparations()
+            self.assertEqual(gate.call_count, 1)
+
+    def test_source_composition_refuses_any_changed_historical_module(self):
+        altered = dict(self.package["tailFiles"])
+        altered["tail_runtime_r13.py"] += b"\n# changed historical source\n"
+        with self.assertRaises(ValueError):
+            A.compose(altered, F.HISTORICAL, self.handoff, self.hf.manifest, self.hf.operator,
+                      self.package["c2"], self.package["c2Package"])
+
+    def test_signer_only_parameterizes_current_host_and_preserves_signature_protocol(self):
+        source = self.S.signing_function(self.package["tailFiles"], self.handoff)
+        compile(source, "<synthetic-current-owner-signer>", "exec")
+        self.assertIn("message.get(\"host\") == execution_host", source)
+        self.assertIn("sol-c-signed-envelope-v1", source)
+        self.assertNotIn("r14C2Publication", source)
+        self.assertNotIn("sourceManifestSHA256", source)
+
+    def test_tail_guard_refuses_pre_task_policy_without_touching_native_or_clean_case(self):
+        h = self.fixture
+        with patch.object(self.H, "reconstruct", side_effect=AssertionError("authority I/O")):
+            facade, proof = A.post_task_guard(self.handoff, self.H,
+                self.package["nativeFiles"]["handoff_bridge_r15.py"])
+            with self.assertRaisesRegex(ValueError, "pre-Task"):
+                facade.guard(h.context, None, h.modules, h.files, {}, post_task=False)
+        self.assertEqual(proof["exactAnchors"], 3)
+        self.assertTrue(proof["postTaskOnly"])
+        self.assertFalse(proof["historicalGuardModified"])
+        self.assertEqual(proof["validCredentialAdmissionPhases"], ["code-admit", "continuation-admit"])
+
+    def test_all_tail_phases_use_protected_cohort_and_only_admissions_require_fresh_credentials(self):
+        h = self.fixture; H = self.H
+        env = dict(h.bridge["env"]); g = types.SimpleNamespace(**vars(env["guard"])); env["guard"] = g
+        from unittest.mock import Mock, MagicMock
+        restore = types.SimpleNamespace(
+            verify_current=Mock(side_effect=AssertionError("pre-Task guard after Task")),
+            state=Mock(side_effect=AssertionError("clean case after Task")),
+            verify_native=Mock(side_effect=AssertionError("no-Task predicate after Task")),
+            verify_protected_cohort=Mock(return_value={"excludedCurrentTaskPaths": H.POST_EXCLUSIONS,
+                                                       "cleanCaseClaimed": False}))
+        env["restore"] = restore
+        credential = h.env["credentials"].verify_current(h.f.cold_bundle, h.f.restoration_proof,
+            h.f.current_credential, now=h.f.current_credential["observedAtEpoch"], require_valid=False,
+            source_manifest_sha=h.env["dependencyPins"]["credentials"], qualifier=h.env["qualifier"])
+        requirements = []
+        def current(*args, **kwargs):
+            requirements.append(kwargs["require_valid"])
+            return h.f.current_credential, credential
+        g.current_credential = current
+        values = {H.ACTIVE_REVIEW_PATH: h.bound["currentRaws"]["active-review.json"]}
+        for name in ("preparation-state.json", "work-card.txt"):
+            values[H.ROUND_DIRECTORY + "/validation/" + name] = h.bound["currentRaws"][name]
+        for name, value in dict(h.bound["currentRaws"], **{"r15-authority-bundle.json": h.b.encoded(h.bundle)}).items():
+            values[H.CURRENT_SOURCE_DIRECTORY + "/" + name] = value
+        g.regular = lambda path, **options: values[str(path)]
+        db = MagicMock(); head = h.f.authority["parentTerminalSequence"] + 20
+        db.execute.side_effect = lambda sql, params=(): types.SimpleNamespace(
+            fetchone=lambda: (head,) if "max(seq)" in sql else (0,))
+        @contextlib.contextmanager
+        def database():
+            yield db
+        g.database = database
+        legacy = types.SimpleNamespace(**vars(env["handoffGuardLegacy"]))
+        legacy.held_git = lambda *args: None
+        legacy.post_case = lambda *args: {"indexAuthority": "native Task.IndexPinned/H3"}
+        env["handoffGuardLegacy"] = legacy
+        def api(path):
+            if path.endswith("/permission-rules"):
+                return h.f.restoration_proof["currentPolicy"]["rules"]
+            if path.endswith("/active"):
+                return {}
+            return {"id": h.b.SID, "projectID": h.b.PROJECT, "parentID": None,
+                    "agent": "maestro", "location": {"directory": h.b.CASE}}
+        with patch.object(H, "reconstruct", return_value=h.bound), \
+             patch.object(H, "native_preservation", return_value={"syntheticIndependentPhaseReadback": True}), \
+             patch.object(H, "verify_c6_files", return_value={"members": 9}), \
+             patch.object(h.modules["continuation_r11"], "get_data", side_effect=api):
+            facade, _ = A.post_task_guard(dict(self.handoff, env=env), H,
+                self.package["nativeFiles"]["handoff_bridge_r15.py"])
+            for phase in A.TAIL_PHASES:
+                payload = {"r15Authority": h.bundle, "state": h.bound["state"], "r15OperationPhase": phase}
+                with self.subTest(phase=phase):
+                    result = facade.guard(h.context, None, h.modules, h.files, payload, post_task=True)
+                    self.assertTrue(result["postTask"])
+                    self.assertFalse(result["currentRestoration"]["preTaskCleanCaseClaimed"])
+            with self.assertRaises(ValueError):
+                facade.guard(h.context, None, h.modules, h.files,
+                    {"r15Authority": h.bundle, "state": h.bound["state"], "r15OperationPhase": "held-observe"},
+                    post_task=True)
+        self.assertEqual(requirements, [phase in ("code-admit", "continuation-admit") for phase in A.TAIL_PHASES])
+        self.assertEqual(restore.verify_protected_cohort.call_count, len(A.TAIL_PHASES))
+        restore.verify_current.assert_not_called()
+        restore.state.assert_not_called()
+        restore.verify_native.assert_not_called()
+

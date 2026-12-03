@@ -1,0 +1,209 @@
+"""Explicit TailR15 composition over unchanged TailR3 and separately qualified current authority."""
+import ast
+import hashlib
+import types
+
+TAIL_MANIFEST_SHA256 = "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
+TAIL_ENTRY_SHA256 = "15a55b5efbcf0be6a803c280c1905096b7ecb76690211ad04fbecb43f2f978c5"
+PINS = {
+    "tail_source_r13.py": "5463939d75f6358aa53e00f423840531a8c2f01b6ae103d21b50b14261665502",
+    "tail_prepare_r13.py": "94d9cbc31e9562caf145f98aad83bb7d70919651cdc6e6480218d690bdf1d03f",
+    "tail_runtime_r13.py": "d04112432ef93f6b389c2678ef403668001cda19a9ed597ccb68f383c8c5e6c3",
+}
+CURRENT_SOURCE_DIRECTORY = "/home/runner/work/_temp/sol-native-recovery/operator/native-c2-handoff-r15/native-inputs"
+REPORT_ADAPTER = '''
+def r13_report_readback(state):
+    observed = v11_postflight()
+    return _r15_tail_report(state, observed, payload["r15Authority"])
+'''
+
+def need(value, message):
+    if not value:
+        raise ValueError("TailR15 composition: " + message)
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def replace(text, old, new, label):
+    need(text.count(old) == 1, "unique source anchor differs: " + label)
+    return text.replace(old, new)
+
+def assignment(text, name, replacement):
+    nodes = [node for node in ast.parse(text).body if isinstance(node, ast.Assign)
+             and any(isinstance(target, ast.Name) and target.id == name for target in node.targets)]
+    need(len(nodes) == 1, "exact source assignment required: " + name)
+    node = nodes[0]
+    lines = text.splitlines(keepends=True)
+    return "".join(lines[:node.lineno - 1]) + replacement + "\n" + "".join(lines[node.end_lineno:])
+
+def isolated(name, text, namespace):
+    module = types.ModuleType(name)
+    module.__dict__.update(namespace)
+    module.__file__ = "<" + name + ">"
+    exec(compile(text, module.__file__, "exec"), module.__dict__)
+    module.composedSourceSHA256 = sha(text.encode())
+    module.composedSource = text
+    return module
+
+
+TAIL_PHASES = ("c-attest", "c-supplement", "c-gates", "c-official", "c-official-readback", "c-publish",
+               "code-admit", "code-observe", "continuation-admit", "continuation-observe")
+
+def post_task_guard(handoff, authority_module, qualified_member):
+    """Explicit new function scope; the current Handoff module itself is never changed."""
+    original = authority_module.definition(qualified_member.decode(), "guard")
+    changes = (
+        ("    need(sys.platform.startswith('linux'), 'Actual Actions Linux required')\n",
+         "    need(post_task is True, 'Tail may use only the protected post-Task boundary')\n"
+         "    need(sys.platform.startswith('linux'), 'Actual Actions Linux required')\n"),
+        ("    need(phase in PHASES, 'Explicit Handoff operation phase required')\n",
+         "    need(phase in _r15_tail_phases, 'Explicit Tail operation phase required')\n"),
+        ("    require_valid = not readback_only and not post_task and phase in ('presentation-inspect', 'presentation-apply', 'owner-inspect',\n"
+         "                              'owner-apply', 'fallback-inspect', 'fallback-apply')\n",
+         "    require_valid = not readback_only and phase in ('code-admit', 'continuation-admit')\n"),
+    )
+    composed = original
+    for old, new in changes:
+        composed = replace(composed, old, new, "post-Task guard boundary")
+    restored = composed
+    for old, new in reversed(changes):
+        restored = replace(restored, new, old, "post-Task guard reverse boundary")
+    need(restored == original, "current guard changed outside the explicit Tail policy")
+    namespace = {**vars(authority_module), "_r15_tail_phases": TAIL_PHASES}
+    exec(compile(composed, "<current-tail-r15-guard>", "exec"), namespace)
+    function = namespace["guard"]
+    facade = types.SimpleNamespace(**vars(handoff["guard"]))
+    def guard(context, cold, modules, files, payload, **policy):
+        need(policy.get("post_task") is True, "no pre-Task clean-case claim in Tail")
+        return function(context, modules, files, payload, handoff["env"], handoff["manifestSHA256"], **policy)
+    facade.guard = guard
+    proof = {"schema": "sol-native-tail-guard-composition-r15",
+             "qualifiedMemberSHA256": sha(qualified_member),
+             "originalFunctionSHA256": sha(original.encode()), "composedFunctionSHA256": sha(composed.encode()),
+             "exactAnchors": 3, "postTaskOnly": True,
+             "validCredentialAdmissionPhases": ["code-admit", "continuation-admit"],
+             "historicalGuardModified": False}
+    return facade, proof
+
+def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_operator, c2, c2_package):
+    need(handoff["currentSourceDirectory"] == CURRENT_SOURCE_DIRECTORY, "current source directory differs")
+    for path, digest in PINS.items():
+        need(sha(tail_files[path]) == digest, "historical module bytes differ: " + path)
+    source_text = tail_files["tail_source_r13.py"].decode()
+    source_text = assignment(source_text, "HANDOFF_MANIFEST", "HANDOFF_MANIFEST = _r14_handoff_manifest")
+    source_text = assignment(source_text, "HANDOFF_OPERATOR", "HANDOFF_OPERATOR = _r14_handoff_operator")
+    source_text = replace(source_text,
+        "    program = module.remote_held_preflight(held, require_no_code_review=no_code)\n",
+        "    program = module.remote_held_preflight(held, require_no_code_review=no_code)\n"
+        "    program = source.replace_once(program, module._remote_constants(),\n"
+        "        source.held_remote_constants(handoff['modules']), 'R15 current held constants')\n",
+        "held preflight constants")
+    source_text = replace(source_text,
+        "    return module._remote_constants() + handoff['source'].adapted_held_remote(\n",
+        "    return handoff['source'].held_remote_constants(handoff['modules']) + handoff['source'].adapted_held_remote(\n",
+        "settled continuation held definitions")
+    source_text = replace(source_text,
+        "    return raw.replace(anchor, 'r13_report_readback(state)', 1)\n",
+        "    result = raw.replace(anchor, 'r13_report_readback(state)', 1)\n"
+        "    if name == 'admit-code-review-v11.py' and literal == 'REMOTE_GUARDS':\n"
+        "        result = handoff['source'].replace_once(result, \"pointer_path = operator/'active-review.json'\",\n"
+        "            \"pointer_path = pathlib.Path(payload['r15ActiveReviewPath'])\", 'R15 current code pointer')\n"
+        "    return result\n", "code report and current pointer")
+    source_text = replace(source_text,
+        "            + files['qualified/candidate_c_remote.py'].decode())\n",
+        "            + _r14_c2.compose_candidate(files['qualified/candidate_c_remote.py'].decode(), sha))\n",
+        "two C2 gates and candidate probe")
+    source = isolated("tail_source_r15_composed", source_text,
+        {"_r14_handoff_manifest": handoff_manifest, "_r14_handoff_operator": handoff_operator, "_r14_c2": c2,
+         "sha": sha})
+    modules = source.load_qualified(tail_files, tail_directory, handoff)
+
+    prep_text = tail_files["tail_prepare_r13.py"].decode()
+    prep_text = replace(prep_text, "import tail_source_r13 as source\n", "", "isolated source dependency")
+    prep_text = replace(prep_text, "PHASES = ('c-attest', 'c-gates',", "PHASES = ('c-attest', 'c-supplement', 'c-gates',",
+                        "explicit supplemental phase")
+    prep_text = replace(prep_text, "schema='sol-v11-tail-r13-provenance'", "schema='sol-native-tail-provenance-r15'",
+                        "current Tail provenance schema")
+    prep_text = replace(prep_text, "                 firstDispatchSHA256=sha(dispatch_raw), heldObservationSHA256=sha(held_raw))",
+        "                 firstDispatchSHA256=sha(dispatch_raw), heldObservationSHA256=sha(held_raw),\n"
+        "                 historicalTailManifestSHA256=_r14_historical_manifest,\n"
+        "                 c2SourceManifestSHA256=_r14_c2.C2_MANIFEST_SHA256,\n"
+        "                 c2QualificationSHA256=_r14_c2.C2_QUALIFICATION_SHA256,\n"
+        "                 c4Disposition='OPEN/P2; no disposition created by this adapter')", "current C2 provenance")
+    prep_text = replace(prep_text, "    hm['v11_post_support'].checked_held_dispatch(held, state, dispatch)",
+                        "    hs.checked_held_dispatch(held, state, dispatch)", "current held Task/card boundary")
+    prep_text = replace(prep_text, "required = {'ownerPreparation', 'firstDispatch', 'heldObservation'}",
+                        "required = {'ownerPreparation', 'firstDispatch', 'heldObservation', 'c2Qualification'}",
+                        "exact source qualification link")
+    prep_text = replace(prep_text,
+        "    owner, dispatch, held, state = original_chain(owner_raw, dispatch_raw, held_raw, context, handoff)\n",
+        "    owner, dispatch, held, state = original_chain(owner_raw, dispatch_raw, held_raw, context, handoff)\n"
+        "    c2_proof = _r14_c2.qualified(_r14_c2_package['context'], _r14_c2_package['support'],\n"
+        "        _r14_c2_package['gate'], raw_values['c2Qualification'])\n"
+        "    if kind != 'candidate':\n"
+        "        wrapper = json.loads(raw_values['publicationResult'])\n"
+        "        _r14_c2.check_publication(wrapper['r14C2Publication'], wrapper['observation']['result'], held_raw,\n"
+        "            raw_values['c2Qualification'], _r14_c2_package['support'], _r14_c2_package['gate'])\n",
+        "replay actual C2 gates before code or continuation preparation")
+    prep_text = replace(prep_text, "'executionHost': host, 'state': state, 'r13Provenance': proof,",
+        "'executionHost': host, 'state': state, 'r13Provenance': proof,\n"
+        "             'r14C2SourceQualification': c2_proof, 'r15Authority': owner['r15Authority'],",
+        "retained current authority and source qualification")
+    prep_text = replace(prep_text, "'nativeSourceDirectory': ROOT + '/operator/native-inputs-v11',",
+        "'nativeSourceDirectory': _r14_current_source_directory,", "actual current source attribution")
+    # New prepared/operation wrappers remain distinct from the historical r13 wrappers.
+    for old, new in (("sol-v11-tail-prepared-r13", "sol-native-tail-prepared-r15"),
+                     ("sol-v11-tail-r13-operation-result", "sol-native-tail-operation-result-r15"),
+                     ("sol-v11-tail-r13-operation", "sol-native-tail-operation-r15")):
+        need(old in prep_text, "wrapper schema anchor absent")
+        prep_text = prep_text.replace(old, new)
+    prep_text = replace(prep_text, "expected_head > 7574", "expected_head > 7704", "restored current baseline")
+    prep_text = prep_text.replace("r13Provenance", "r15Provenance")
+    prep = isolated("tail_prepare_r15_composed", prep_text,
+        {"source": source, "_r14_c2": c2, "_r14_c2_package": c2_package,
+         "_r14_historical_manifest": TAIL_MANIFEST_SHA256,
+         "_r14_current_source_directory": CURRENT_SOURCE_DIRECTORY})
+
+    runtime_text = tail_files["tail_runtime_r13.py"].decode()
+    runtime_text = replace(runtime_text, "import tail_prepare_r13 as prep\n", "", "isolated preparation dependency")
+    runtime_text = replace(runtime_text, "import tail_source_r13 as source\n", "", "isolated source dependency")
+    runtime_text = assignment(runtime_text, "REPORT_ADAPTER", "REPORT_ADAPTER = _r14_report_adapter")
+    runtime_text = replace(runtime_text,
+        "    payload.update(handoff['runtime'].host_payload(state, host))\n",
+        "    payload.update(handoff['runtime'].host_payload(state, host))\n"
+        "    payload['r15ActiveReviewPath'] = handoff['activeReviewPath']\n"
+        "    payload['r15OperationPhase'] = phase\n",
+        "actual active-review pointer")
+    runtime_text = replace(runtime_text,
+        "    program, payload, proof = build(packet, context, handoff, modules, files, manifest_sha, operator_sha)\n",
+        "    program, payload, proof = build(packet, context, handoff, modules, files, manifest_sha, operator_sha)\n"
+        "    _, prepared = prep.unpack(packet, 'preparation')\n",
+        "retained candidate qualification input")
+    runtime_text = replace(runtime_text,
+        "                   '_r13_guard': handoff['guard']}\n",
+        "                   '_r13_guard': handoff['guard'], '_r15_tail_report': handoff['report_readback']}\n"
+        "    if is_candidate:\n"
+        "        qualification_raw, _ = prep.unpack(prepared['links'], 'c2Qualification')\n"
+        "        environment['_r14_c2_runtime'] = _r14_c2.CandidateC2(_r14_c2_package['context'],\n"
+        "            _r14_c2_package['support'], _r14_c2_package['gate'], qualification_raw,\n"
+        "            lambda: verify_custody_parent(handoff['io'].regular))\n",
+        "qualified candidate runtime and both custody gates")
+    runtime_text = replace(runtime_text,
+        "    if custody is not None:\n        result['custody'] = custody\n",
+        "    if custody is not None:\n        result['custody'] = custody\n"
+        "    if interactive:\n"
+        "        result['r14C2Publication'] = environment['_r14_c2_runtime'].published(environment, observation['result'])\n"
+        "    if packet['phase'] == 'c-supplement' and observation['result'].get('outcome') != 'PASS':\n"
+        "        result.update(operatorAccepted=False, rejection='Actual C2 candidate supplement did not pass')\n",
+        "C2 proof retention and fail-closed supplemental result")
+    runtime_text = runtime_text.replace("sol-v11-tail-r13-operation-result", "sol-native-tail-operation-result-r15")
+    runtime_text = runtime_text.replace("sol-v11-tail-r13-operation", "sol-native-tail-operation-r15")
+    runtime_text = runtime_text.replace("r13Provenance", "r15Provenance")
+    runtime = isolated("tail_runtime_r15_composed", runtime_text,
+        {"prep": prep, "source": source, "_r14_c2": c2, "_r14_c2_package": c2_package,
+         "_r14_report_adapter": REPORT_ADAPTER})
+    return {"source": source, "prep": prep, "runtime": runtime, "modules": modules,
+            "composition": {name: {"originalSHA256": PINS[path], "composedSHA256": module.composedSourceSHA256}
+                for name, path, module in (("source", "tail_source_r13.py", source),
+                                          ("preparation", "tail_prepare_r13.py", prep),
+                                          ("runtime", "tail_runtime_r13.py", runtime))}}

@@ -1,0 +1,207 @@
+name: SOL Current Tail R15 Qualification
+on:
+  push:
+    branches: [sol-v11-operators]
+    paths:
+      - script/sol-v11-tail-r15/**
+      - .github/workflows/sol-v11-tail-r15.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Verify frozen sources and compile only
+        run: |
+          python - <<'PY'
+          import ast, hashlib, json, os
+          from pathlib import Path
+          source = Path("script/sol-v11-tail-r15").resolve()
+          evidence = Path("r15-tail-evidence")
+          evidence.mkdir()
+          expected = "e8f02086f77b30a63323a5583ebdaaadf7d23bcd947ac98b1dfe995586779aca"
+          metadata = {
+              "schema": "sol-github-qualification-context-r13",
+              "runID": int(os.environ["GITHUB_RUN_ID"]),
+              "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "headSHA": os.environ["GITHUB_SHA"],
+              "jobKey": os.environ["GITHUB_JOB"],
+              "workflow": ".github/workflows/sol-v11-tail-r15.yml",
+              "workflowName": os.environ["GITHUB_WORKFLOW"],
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "sourceManifestSHA256": expected,
+          }
+          def save(name, value):
+              (evidence / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+          save("run-metadata.json", metadata)
+          raw = (source / "source-manifest.json").read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == expected, "Frozen source manifest differs"
+          manifest = json.loads(raw)
+          assert manifest["schema"] == "sol-native-tail-source-r15"
+          assert manifest["testCount"] == 32
+          assert len(manifest["files"]) == 6
+          assert len({r["path"] for r in manifest["files"]}) == 6
+          rows = []
+          for row in manifest["files"]:
+              path = source / row["path"]
+              assert path.resolve() == path and path.is_relative_to(source) and path.is_file()
+              data = path.read_bytes()
+              assert len(data) == row["bytes"], row["path"]
+              assert hashlib.sha256(data).hexdigest() == row["sha256"], row["path"]
+              if path.suffix == ".py":
+                  ast.parse(data, filename=row["path"])
+                  compile(data, row["path"], "exec")
+              rows.append(dict(row))
+          save("source-roster.json", {
+              "schema": "sol-r13-source-roster",
+              "sourceManifestSHA256": expected,
+              "status": "PASS", "files": rows, "compiledPythonSources": True,
+              "sourceCommit": os.environ["GITHUB_SHA"], "runID": int(os.environ["GITHUB_RUN_ID"]),
+              "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "nativeOperationPerformed": False,
+          })
+          (evidence / "source-manifest.json").write_bytes(raw)
+          dependencies = manifest["externalDependencies"]
+          required = {"historicalTailManifestSHA256", "c2SourceManifestSHA256", "nativeSourceManifestSHA256"}
+          assert set(dependencies) == required
+          assert dependencies["historicalTailManifestSHA256"] == "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
+          assert dependencies["c2SourceManifestSHA256"] == "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
+          assert dependencies["nativeSourceManifestSHA256"] == "d4d4fd6b169009676d5e790d45503bd00360941634ebdfd1c8c457d322817a0d"
+          def dependency(label, directory, digest):
+              directory = Path(directory).resolve()
+              raw = (directory / "source-manifest.json").read_bytes()
+              assert hashlib.sha256(raw).hexdigest() == digest, (label, "exact dependency manifest required")
+              value = json.loads(raw); members = value["files"]
+              legacy = digest == "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab"
+              if legacy:
+                  assert value["schema"] == "sol-v11-transport-restore-source-r13"
+                  assert value["revision"] == 2 and value["expectedTestCount"] == 42 and len(members) == 9
+              field = "file" if legacy else "path"
+              assert members and len(members) == len({row[field] for row in members})
+              for row in members:
+                  path = directory / row[field]
+                  assert path.resolve() == path and path.is_relative_to(directory) and path.is_file()
+                  data = path.read_bytes()
+                  assert len(data) == row["bytes"] and hashlib.sha256(data).hexdigest() == row["sha256"], (label, row[field])
+                  if path.suffix == ".py":
+                      ast.parse(data, filename=str(path))
+                      compile(data, str(path), "exec")
+              return {"sourceManifestSHA256": digest, "directory": str(directory),
+                      "schema": value["schema"], "testCount": value.get("testCount", value.get("expectedTestCount")),
+                      "files": members, "historicalTestsExecuted": 0}, value
+          records = {}
+          records["historicalTail"], historical = dependency("historicalTail", "script/sol-v11-tail-r13-r2",
+              dependencies["historicalTailManifestSHA256"])
+          records["c2"], c2 = dependency("c2", "script/sol-c2-supplement-r14", dependencies["c2SourceManifestSHA256"])
+          records["native"], native = dependency("native", "script/sol-native-recovery-r15/native-bridge",
+              dependencies["nativeSourceManifestSHA256"])
+          assert len(historical["files"]) == 50 and historical["testCount"] == 34
+          assert len(c2["files"]) == 18 and c2["testCount"] == 12
+          assert native["schema"] == "sol-native-recovery-bridge-source-r15"
+          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 45
+          directories = {"restorer": "restore", "credentials": "credentials", "nativeR6": "shared/native-round-r14-r6",
+              "historicalHandoff": "shared/handoff-r13-r3", "handoffR14": "shared/handoff-r14-r5",
+              "legacyRestorer": "shared/restorer-r13"}
+          assert set(native["dependencies"]) == set(directories)
+          for label, relative in directories.items():
+              records[label], _ = dependency(label, "script/sol-native-recovery-r15/" + relative,
+                                              native["dependencies"][label])
+          save("dependency-roster.json", {"schema": "sol-tail-complete-dependency-rosters-r15",
+               "sourceManifestSHA256": expected, "sourceCommit": os.environ["GITHUB_SHA"],
+               "runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+               "status": "PASS", "packages": records, "nativeOperationPerformed": False,
+               "historicalTestsExecuted": 0})
+          with Path(os.environ["GITHUB_ENV"]).open("a") as stream:
+              for name, label in (("R15_HISTORICAL_TAIL_SOURCE", "historicalTail"),
+                                  ("R15_C2_SOURCE", "c2"), ("R15_NATIVE_SOURCE", "native")):
+                  stream.write(name + "=" + records[label]["directory"] + "\n")
+          print("Verified current members, every complete dependency and Python syntax; no native operation.")
+          PY
+      - name: Run synthetic qualification and retain every actual outcome
+        run: |
+          python - <<'PY'
+          import collections, json, os, sys, time, unittest
+          from pathlib import Path
+          source = Path("script/sol-v11-tail-r15").resolve()
+          evidence = Path("r15-tail-evidence").resolve()
+          sys.path.insert(0, str(source))
+          assert sys.platform.startswith("linux"), "Qualification is Linux-only"
+          class Result(unittest.TextTestResult):
+              def __init__(self, *args, **kwargs):
+                  super().__init__(*args, **kwargs)
+                  self.observed = {}
+                  self.started = {}
+              def startTest(self, test):
+                  super().startTest(test)
+                  self.started[test.id()] = time.perf_counter()
+                  self.observed[test.id()] = {"id": test.id(), "status": "RUNNING"}
+              def mark(self, test, status):
+                  row = self.observed.setdefault(test.id(), {"id": test.id(), "status": "RUNNING",
+                                                             "durationSeconds": 0.0})
+                  row["status"] = status
+              def addSuccess(self, test):
+                  super().addSuccess(test); self.mark(test, "PASS")
+              def addFailure(self, test, error):
+                  super().addFailure(test, error); self.mark(test, "FAIL")
+              def addError(self, test, error):
+                  super().addError(test, error); self.mark(test, "ERROR")
+              def addSkip(self, test, reason):
+                  super().addSkip(test, reason); self.mark(test, "SKIP")
+              def addExpectedFailure(self, test, error):
+                  super().addExpectedFailure(test, error); self.mark(test, "EXPECTED_FAILURE")
+              def addUnexpectedSuccess(self, test):
+                  super().addUnexpectedSuccess(test); self.mark(test, "UNEXPECTED_SUCCESS")
+              def addSubTest(self, test, subtest, error):
+                  super().addSubTest(test, subtest, error)
+                  if error is not None:
+                      self.mark(test, "FAIL" if issubclass(error[0], test.failureException) else "ERROR")
+              def stopTest(self, test):
+                  started = self.started.get(test.id())
+                  row = self.observed.setdefault(test.id(), {"id": test.id(), "status": "RUNNING"})
+                  row["durationSeconds"] = time.perf_counter() - started if started is not None else 0.0
+                  super().stopTest(test)
+          suite = unittest.defaultTestLoader.discover(str(source), pattern="test_*.py", top_level_dir=str(source))
+          discovered = suite.countTestCases()
+          with (evidence / "tests.log").open("w") as stream:
+              result = unittest.TextTestRunner(stream=stream, verbosity=2, resultclass=Result).run(suite)
+          tests = list(result.observed.values())
+          counts = dict(collections.Counter(row["status"] for row in tests))
+          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 32
+                    and counts == {"PASS": 32} and not result.skipped
+                    and not result.expectedFailures and not result.unexpectedSuccesses)
+          report = {
+              "schema": "sol-r13-unittest-results", "expectedTests": 32, "discoveredTests": discovered,
+              "testsRun": result.testsRun, "successful": passed,
+              "historicalTestsExecuted": 0, "currentIntegrationTests": discovered,
+              "failures": [{"id": t.id(), "traceback": trace} for t, trace in result.failures],
+              "errors": [{"id": t.id(), "traceback": trace} for t, trace in result.errors],
+              "skipped": [{"id": t.id(), "reason": reason} for t, reason in result.skipped],
+              "expectedFailures": [{"id": t.id(), "traceback": trace} for t, trace in result.expectedFailures],
+              "unexpectedSuccesses": [t.id() for t in result.unexpectedSuccesses],
+              "nativeOperationPerformed": False,
+          }
+          (evidence / "test-results.json").write_text(json.dumps(report, indent=2) + "\n")
+          (evidence / "test-outcomes.json").write_text(json.dumps({
+              "schema": "sol-r13-unittest-outcomes", "tests": tests, "counts": counts,
+          }, indent=2) + "\n")
+          print((evidence / "tests.log").read_text())
+          print(json.dumps({"testsRun": result.testsRun, "successful": passed, "counts": counts}))
+          if not passed:
+              raise SystemExit(1)
+          PY
+      - name: Retain source roster, actual outcomes and complete logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-v11-tail-r15-qualification
+          path: r15-tail-evidence/
+          if-no-files-found: error
+          retention-days: 90
