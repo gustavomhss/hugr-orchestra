@@ -124,7 +124,7 @@ describe("V2 Lean projection", () => {
       Effect.gen(function* () {
         const settlement = yield* settleTool(registry, call("call_summarized"))
         const summary = text(settlement)
-        const id = summary?.match(/\[full output: lean recall ([a-f0-9]{32})\]$/)?.[1]
+        const id = summary?.match(/\[full output: hugr-lean recall ([a-f0-9]{32})\]$/)?.[1]
         expect(id).toBeDefined()
         expect(Buffer.byteLength(summary!)).toBeLessThan(Buffer.byteLength(large))
         // The model sees the summary; the exit note stays after it.

@@ -188,16 +188,18 @@ describe("ReadToolFileSystem acquisition", () => {
     }),
   )
 
-  it.effect("binds directory pages to the complete sorted visible listing and quotes newline names", () =>
+  it.effect("binds directory pages to the complete sorted visible listing and quotes special names", () =>
     Effect.gen(function* () {
       const { fs, files, directory } = yield* fixture
       yield* fs.ensureDir(path.join(directory, "folder"))
-      for (const name of ["a\nname.txt", "b.txt", "c.txt"])
+      // Windows forbids control characters in names; POSIX still exercises newline escaping.
+      const special = process.platform === "win32" ? "a 🌕 name.txt" : "a\nname.txt"
+      for (const name of [special, "b.txt", "c.txt"])
         yield* files.writeFileString(path.join(directory, name), name)
       const full = yield* ReadToolFileSystem.list(fs, directory)
       const selected = yield* ReadToolFileSystem.list(fs, directory, { offset: 2, limit: 1 })
       const acquisition = ReadToolFileSystem.observation(selected)?.acquisition
-      const rendered = JSON.stringify("a\nname.txt")
+      const rendered = JSON.stringify(special)
 
       expect(acquisition).toEqual({
         source: { canonical: directory, resource: directory, kind: "directory" },
@@ -212,6 +214,8 @@ describe("ReadToolFileSystem acquisition", () => {
         units: [{ start: 0, end: rendered.length, sourceStart: 1, sourceEnd: 2, atomic: true }],
         more: true,
       })
+      expect(JSON.parse(acquisition!.content)).toBe(special)
+      expect(acquisition!.content.split("\n")).toHaveLength(1)
       expect(ReadToolFileSystem.observation(selected)?.digest).toBeUndefined()
       expect(acquisition?.revision).toEqual(ReadToolFileSystem.observation(full)?.acquisition?.revision)
       yield* files.writeFileString(path.join(directory, "new.txt"), "new")

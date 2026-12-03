@@ -180,6 +180,14 @@ describe("read format acquisition", () => {
     expect(blob.git?.revision).toBe(tree.git?.revision)
     expect(blob.git?.path).toBe("src/answer.txt")
     expect(blob.git?.object).toMatch(/^[a-f0-9]{40}$/)
+    if (process.platform === "win32") {
+      const spelling = f.root.replaceAll("\\", "/").replace(/^[A-Z]:/, (drive) => drive.toLowerCase())
+      const same = yield* ReadFormats.read(f.fs, f.git, {
+        path: spelling, resource: ".", select: child.choices![0]!.select,
+      })
+      expect(same.content).toBe(blob.content)
+      expect(same.git).toEqual(blob.git)
+    }
     for (const revision of [blob.git!.object, child.git!.object]) {
       const unbound = yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".", select: { git: { revision } } }).pipe(Effect.flip)
       expect(unbound.message).toContain("must resolve to a commit")
