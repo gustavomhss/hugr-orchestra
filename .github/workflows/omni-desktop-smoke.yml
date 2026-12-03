@@ -350,8 +350,8 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-      - name: Retain the signed installer verifier
-        run: cp apps/desktop/test/omni-smoke/prepare-signed-lean.ts "$RUNNER_TEMP/prepare-signed-lean.ts"
+      - name: Retain the signed release harnesses
+        run: cp apps/desktop/test/omni-smoke/{prepare-signed-lean,lean-release-upgrade}.ts "$RUNNER_TEMP/"
       - name: Check out the unmodified candidate source
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -380,7 +380,21 @@ jobs:
       - name: Run Lean on and off through the same signed Desktop
         working-directory: apps/desktop
         run: bun test/omni-smoke/lean-global.ts
-      - name: Preserve signed installer provenance and Lean receipts
+      - name: Download the published signed 0.3.9 baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download desktop-v0.3.9 --repo "$GITHUB_REPOSITORY" --pattern 'orchestra-desktop-mac-arm64.dmg' --dir "$RUNNER_TEMP/lean-upgrade-baseline"
+      - name: Rehearse the native macOS update with the original ZIP
+        env:
+          RELEASE_UPGRADE_VERSION: ${{ inputs.lean_signed_version }}
+          RELEASE_UPGRADE_BASELINE_DMG: ${{ runner.temp }}/lean-upgrade-baseline/orchestra-desktop-mac-arm64.dmg
+          RELEASE_UPGRADE_BASELINE_SHA256: 71865950ff0fcf36b867e9ac0fdc2e403ce872b2d8d87318a729399405f93a8d
+          RELEASE_UPGRADE_CANDIDATE_ZIP: ${{ runner.temp }}/lean-signed-desktop/orchestra-desktop-mac-arm64.zip
+          RELEASE_UPGRADE_FEED: ${{ runner.temp }}/lean-signed-feed/latest-mac.yml
+        run: |
+          cp "$RUNNER_TEMP/lean-release-upgrade.ts" apps/desktop/test/omni-smoke/
+          bun apps/desktop/test/omni-smoke/lean-release-upgrade.ts
+      - name: Preserve signed installer provenance, Lean and update receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -388,6 +402,7 @@ jobs:
           path: |
             apps/desktop/.omni-desktop-evidence/build.json
             apps/desktop/.omni-desktop-evidence/lean-global.json
+            apps/desktop/.omni-desktop-evidence/lean-release-upgrade.json
           if-no-files-found: warn
           retention-days: 14
 
