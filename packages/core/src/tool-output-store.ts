@@ -10,6 +10,7 @@ import { makeGlobalNode, makeLocationNode } from "./effect/app-node"
 import { SessionSchema } from "./session/schema"
 import { LeanProfilePreferences } from "./session/lean-profile-preferences"
 import { LeanOutput } from "./tool/lean-output"
+import { ToolTextProjection } from "./tool/text-projection"
 import { Identifier } from "./util/identifier"
 import type { ToolOutput } from "@orchestra/llm"
 
@@ -86,35 +87,37 @@ const takeSuffix = (input: string, maximumBytes: number) => {
 }
 
 const preview = (text: string, maxLines: number, maxBytes: number) => {
+  const source = ToolTextProjection.identity(text)
   const lines = text.split("\n")
   const headLines = Math.ceil(maxLines / 2)
   const tailLines = Math.floor(maxLines / 2)
-  const sampled =
-    lines.length <= maxLines
-      ? text
-      : [
-          lines.slice(0, headLines).join("\n"),
-          ...(tailLines > 0 ? [lines.slice(lines.length - tailLines).join("\n")] : []),
-        ].join("\n")
-  if (Buffer.byteLength(sampled, "utf-8") <= maxBytes) {
-    return lines.length <= maxLines
-      ? { head: sampled, tail: "" }
-      : {
-          head: lines.slice(0, headLines).join("\n"),
-          tail: tailLines > 0 ? lines.slice(lines.length - tailLines).join("\n") : "",
-        }
-  }
+  const head = ToolTextProjection.slice(source, 0, lines.slice(0, headLines).join("\n").length)
+  const tail = tailLines > 0
+    ? ToolTextProjection.slice(source, text.length - lines.slice(lines.length - tailLines).join("\n").length)
+    : ToolTextProjection.literal("")
+  const sampled = lines.length <= maxLines
+    ? source
+    : ToolTextProjection.join([head, ...(tailLines > 0 ? [tail] : [])], "\n")
+  if (Buffer.byteLength(sampled.text, "utf-8") <= maxBytes)
+    return lines.length <= maxLines ? { head: sampled, tail: ToolTextProjection.literal("") } : { head, tail }
   const headBytes = Math.ceil(maxBytes / 2)
   const tailBytes = Math.floor(maxBytes / 2)
-  return { head: takePrefix(sampled, headBytes), tail: takeSuffix(sampled, tailBytes) }
+  return {
+    head: ToolTextProjection.slice(sampled, 0, takePrefix(sampled.text, headBytes).length),
+    tail: ToolTextProjection.slice(sampled, sampled.text.length - takeSuffix(sampled.text, tailBytes).length),
+  }
 }
 
 const boundedPreview = (text: string, marker: string, maxLines: number, maxBytes: number) => {
   const markerOnly = takePrefix(marker, maxBytes).split("\n").slice(0, maxLines).join("\n")
   const markerBytes = Buffer.byteLength(marker, "utf-8")
-  if (maxLines <= 4 || maxBytes <= markerBytes + 4) return markerOnly
+  if (maxLines <= 4 || maxBytes <= markerBytes + 4) return ToolTextProjection.literal(markerOnly)
   const bounded = preview(text, maxLines - 4, maxBytes - markerBytes - 4)
-  return bounded.tail ? `${bounded.head}\n\n${marker}\n\n${bounded.tail}` : `${bounded.head}\n\n${marker}`
+  return ToolTextProjection.join([
+    bounded.head,
+    ToolTextProjection.literal(marker),
+    ...(bounded.tail.text ? [bounded.tail] : []),
+  ], "\n\n")
 }
 
 const lineCount = (text: string) => {
@@ -185,19 +188,13 @@ const layer = Layer.effect(
       const outputPath = yield* write(contextual)
       const marker = `... output truncated; full content saved to ${outputPath} ...`
 
-      return {
-        output: {
-          structured: input.output.structured,
-          content: [
-            {
-              type: "text" as const,
-              text: boundedPreview(contextual, marker, outputLimits.maxLines, outputLimits.maxBytes),
-            },
-            ...media,
-          ],
-        },
-        outputPaths: [outputPath],
+      const projection = boundedPreview(contextual, marker, outputLimits.maxLines, outputLimits.maxBytes)
+      const output = {
+        structured: input.output.structured,
+        content: [{ type: "text" as const, text: projection.text }, ...media],
       }
+      ToolTextProjection.record(output, contextual, projection)
+      return { output, outputPaths: [outputPath] }
     })
 
     const cleanup = Effect.fn("ToolOutputStore.cleanup")(function* () {
