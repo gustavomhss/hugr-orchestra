@@ -11,6 +11,8 @@ import { ToolOutputStore } from "../tool-output-store"
 import { AbsolutePath } from "../schema"
 import { FileReads } from "./file-reads"
 import { ToolPermissionFailure } from "./permission-failure"
+import { ReadEvidence } from "./read-evidence"
+import { ReadReferences } from "./read-references"
 import { ReadToolFileSystem } from "./read-filesystem"
 import { ToolRegistry } from "./registry"
 import { Tool } from "./tool"
@@ -18,17 +20,40 @@ import { Tools } from "./tools"
 
 export const name = "read"
 const SUPPORTED_IMAGE_MIMES = new Set(["image/jpeg", "image/png", "image/gif", "image/webp"])
-const LocationInput = Schema.Struct({
-  path: Schema.String,
+const Input = Schema.Struct({
+  path: Schema.String.pipe(Schema.optional),
   offset: ReadToolFileSystem.PageInput.fields.offset.annotate({
-    description: "The 1-based directory entry or text line offset to start reading from",
+    description: "The 1-based directory entry or text line offset; use only with path",
   }),
   limit: ReadToolFileSystem.PageInput.fields.limit.annotate({
-    description: "The maximum number of directory entries or text lines to read",
+    description: "Maximum directory entries or text lines; use only with path",
+  }),
+  ref: Schema.String.pipe(Schema.optional).annotate({
+    description: "Copy a supplied read reference. Use ref alone; it fixes source, revision, position and maximum budget.",
   }),
 })
-const Input = LocationInput
-const Output = Schema.Union([FileSystem.Content, ReadToolFileSystem.TextPage, ReadToolFileSystem.ListPage])
+const ReplayPage = Schema.Struct({
+  type: Schema.Literal("retained-page"),
+  content: Schema.String,
+  encoding: Schema.Literal("json-fragment"),
+  representation: Schema.String,
+  position: Schema.Number,
+  end: Schema.Number,
+  total: Schema.Number,
+})
+const Output = Schema.Union([FileSystem.Content, ReadToolFileSystem.TextPage, ReadToolFileSystem.ListPage, ReplayPage])
+const Navigation = Schema.Struct({
+  ref: Schema.String.pipe(Schema.optional),
+  path: Schema.String.pipe(Schema.optional),
+  offset: Schema.Number.pipe(Schema.optional),
+})
+const Presentation = Schema.Struct({
+  body: Output,
+  next: Navigation.pipe(Schema.optional),
+  notice: Schema.String.pipe(Schema.optional),
+  sourceName: Schema.String.pipe(Schema.optional),
+})
+type Presentation = typeof Presentation.Type
 
 const layer = Layer.effectDiscard(
   Effect.gen(function* () {
@@ -38,125 +63,272 @@ const layer = Layer.effectDiscard(
     const image = yield* Image.Service
     const permission = yield* PermissionV2.Service
     const reads = yield* FileReads.Service
+    const references = yield* ReadReferences.Service
     const outputs = yield* ToolOutputStore.Service
 
-    yield* tools
-      .register({
-        [name]: Tool.make({
-          description: `Read file content, or list one directory.
-
-- Relative paths resolve from the working directory; external paths ask the owner first.
-- Small UTF-8 files return whole within the output budget. Paged reads use 1-based source-line offset/limit, normally within 2000 lines and 50 KB. Follow the supplied continuation. Budgets too small for recoverable pagination are refused.
-- Long source lines use labeled JSONL fragments when needed: concatenate each record's decoded text in order. This preserves Unicode and original line endings. A single source line over 4 MB is refused.
-- The final output budget may retain the full response in a managed file. Read that path with offset/limit to recover it.
-- Directories list one level, directories first, with a trailing path separator. Offset/limit count entries.
-- JPEG, PNG, GIF and WebP images up to 20 MB return as attachments. Other binary formats and non-UTF-8 text are refused.
-- Successful reads track source bytes up to 4 MB for the whole-file overwrite guard; larger files retain the existing untracked policy.`,
-          input: Input,
-          output: Output,
-          toModelOutput: ({ input, output }) => {
-            if ("encoding" in output) {
-              if (output.encoding === "utf8") return [{ type: "text", text: output.content }]
-              if (output.encoding !== "base64" || !SUPPORTED_IMAGE_MIMES.has(output.mime)) return []
-              return [
-                { type: "text", text: "Image read successfully" },
-                { type: "file", data: output.content, mime: output.mime, name: input.path },
-              ]
+    yield* tools.register({
+      [name]: Tool.make({
+        description: [
+          "Read a file or list one directory.",
+          "",
+          "- Use path with optional offset/limit, or copy a supplied ref alone. References fix source, revision, representation and position; current permissions and output limits still apply. Expired or changed references require a fresh path read.",
+          "- Relative paths resolve from the working directory; external paths ask the owner first.",
+          "- Small UTF-8 files return whole. Offset/limit count 1-based text lines or directory entries, normally within 2000 lines and 50 KB.",
+          "- Follow supplied continuations. Long lines use labeled JSONL fragments; concatenate decoded text. Retained recovery returns JSON text fragments of the original rendering, even if the source changes.",
+          "- Source continuations verify acquired bytes up to 4 MB. Larger sources are explicitly unverified. A source line over 4 MB and impractical recovery budgets are refused.",
+          "- Directories list one level, directories first, with a trailing separator.",
+          "- JPEG, PNG, GIF and WebP images up to 20 MB return attachments. Other binary formats and non-UTF-8 text are refused.",
+          "- Read receipts describe settled output, not what remains in later model context.",
+        ].join("\n"),
+        input: Input,
+        output: Presentation,
+        structured: Output,
+        toStructuredOutput: ({ output }) => Schema.decodeUnknownSync(Output)(output.body),
+        toModelOutput: ({ output }) => project(output).parts,
+        execute: (input, context) =>
+          Effect.gen(function* () {
+            if ((input.path === undefined) === (input.ref === undefined) ||
+              (input.ref !== undefined && (input.offset !== undefined || input.limit !== undefined)))
+              return yield* Effect.fail(new ToolFailure({
+                message: 'Use read({"path":"...","offset":1,"limit":200}) or read({"ref":"..."}). A reference must be used alone.',
+              }))
+            const owner = { sessionID: context.sessionID, callID: context.toolCallID }
+            const prepared = input.ref === undefined ? undefined
+              : yield* references.resolve(input.ref, context.sessionID)
+            const operation = prepared?.operation
+            const requestedPath = operation?.source.resource ?? input.path!
+            const source = {
+              type: "tool" as const,
+              messageID: context.assistantMessageID,
+              callID: context.toolCallID,
             }
-            const representation = "representation" in output && output.representation === "line-chunks"
-              ? "JSONL source fragments: concatenate each record's decoded text in order."
-              : ""
-            const continuation = output.next === undefined
-              ? ""
-              : `Continue reading source: read(${JSON.stringify({ path: input.path, offset: output.next })})`
-            // Half the minimum paginated byte budget remains available for metadata, including this newline.
-            const notes = [representation, continuation].filter(Boolean).join(" ")
-            const header = Buffer.byteLength(notes, "utf8") <= 255
-              ? notes
-              : [representation, `Continue reading source at offset ${output.next} using the same path.`].filter(Boolean).join(" ")
-            const content = "entries" in output
-              ? output.entries.map((entry) => /[\u0000-\u001f\u007f]/.test(entry.path) ? JSON.stringify(entry.path) : entry.path).join("\n") || "(no entries in this page)"
-              : output.content
-            return [{ type: "text", text: header ? `${header}\n${content}` : content }]
-          },
-          execute: (input, context) => {
-            return Effect.gen(function* () {
-              const source = {
-                type: "tool" as const,
-                messageID: context.assistantMessageID,
-                callID: context.toolCallID,
-              }
-              const target = yield* mutation.resolve({ path: input.path, kind: "directory" })
-              const external = target.externalDirectory
-              if (external)
-                yield* permission.assert({
-                  ...LocationMutation.externalDirectoryPermission(external),
-                  sessionID: context.sessionID,
-                  agent: context.agent,
-                  source,
-                })
-              const resource = target.resource
-              const absolute = AbsolutePath.make(target.canonical)
-              const type = yield* reader.inspect(absolute)
+            const target = yield* mutation.resolve({ path: requestedPath, kind: "directory" })
+            if (target.externalDirectory)
               yield* permission.assert({
-                action: name,
-                resources: [resource],
-                save: ["*"],
+                ...LocationMutation.externalDirectoryPermission(target.externalDirectory),
                 sessionID: context.sessionID,
                 agent: context.agent,
                 source,
               })
-              if (type === "directory")
-                return yield* reader.list(absolute, { offset: input.offset, limit: input.limit })
-              const limits = yield* outputs.limits()
-              const content = yield* reader.read(absolute, resource, {
-                offset: input.offset,
-                limit: input.limit,
-              }, limits)
-              const observation = ReadToolFileSystem.observation(content)
-              if (observation)
-                yield* reads.stage({
-                  sessionID: context.sessionID,
-                  callID: context.toolCallID,
-                  path: target.canonical,
-                  digest: observation.digest,
-                })
-              if ("encoding" in content && content.encoding === "base64" && SUPPORTED_IMAGE_MIMES.has(content.mime)) {
-                return yield* image
-                  .normalize(resource, { ...content, encoding: "base64" })
-                  .pipe(Effect.catchTag("Image.ResizerUnavailableError", () => Effect.succeed(content)))
+            // Replays authorize the original resource before touching retained bytes.
+            yield* permission.assert({
+              action: name,
+              resources: [target.resource],
+              save: ["*"],
+              sessionID: context.sessionID,
+              agent: context.agent,
+              source,
+            })
+            if (operation && (target.canonical !== operation.source.canonical || target.resource !== operation.source.resource))
+              return yield* new ReadEvidence.RevisionError({ resource: operation.source.resource, reason: "source" })
+            const current = yield* outputs.limits()
+            const maximum = operation ? {
+              maxLines: Math.min(current.maxLines, operation.maximum.maxLines),
+              maxBytes: Math.min(current.maxBytes, operation.maximum.maxBytes),
+            } : current
+            if (operation?.kind === "retained") {
+              const retained = yield* references.load(operation.artifact)
+              const acquisition = yield* Effect.try({
+                try: () => ReadEvidence.restore(operation.evidence, retained),
+                catch: () => new ReadReferences.ReferenceError({ reason: "invalid-operation" }),
+              })
+              const fragment = yield* retainedFragment(retained, operation.position, operation.end, maximum, target.resource)
+              const nextOperation = operation.next
+              const next = fragment.end < operation.end
+                ? yield* references.prepare(owner, { ...operation, position: fragment.end })
+                : nextOperation ? yield* references.prepare(owner, nextOperation) : undefined
+              const presentation: Presentation = {
+                body: {
+                  type: "retained-page",
+                  content: fragment.content,
+                  encoding: "json-fragment",
+                  representation: operation.representation,
+                  position: operation.position,
+                  end: fragment.end,
+                  total: operation.end,
+                },
+                ...(next ? { next: { ref: next } } : {}),
+                notice: "Retained rendering fragment: decode text and concatenate in order.",
               }
-              if ("encoding" in content && content.encoding === "base64")
-                return yield* Effect.fail(new ReadToolFileSystem.BinaryFileError({ resource }))
-              return content
-            }).pipe(
-              Effect.mapError((error) => {
-                const refusal = ToolPermissionFailure.of(error)
-                if (refusal) return refusal
-                const message =
-                  error instanceof ReadToolFileSystem.BinaryFileError ||
-                  error instanceof ReadToolFileSystem.MediaIngestLimitError ||
-                  error instanceof ReadToolFileSystem.ReadAcquisitionLimitError ||
-                  error instanceof ReadToolFileSystem.ReadOutputBudgetError ||
-                  error instanceof ReadToolFileSystem.MalformedUtf8Error ||
-                  error instanceof ReadToolFileSystem.OffsetOutOfRangeError ||
-                  error instanceof ReadToolFileSystem.PathKindError ||
-                  error instanceof Image.DecodeError ||
-                  error instanceof Image.SizeError
-                    ? error.message
-                    : `Unable to read ${input.path}`
-                return new ToolFailure({ message })
+              const projected = project(presentation)
+              yield* ReadEvidence.stage(owner, {
+                acquisition,
+                projectedText: projected.text,
+                bodyStart: projected.bodyStart,
+                encoded: true,
+                view: { start: operation.position, end: fragment.end },
+                maximum,
+                nextOperation,
+                next,
+              })
+              return presentation
+            }
+            const absolute = AbsolutePath.make(target.canonical)
+            const type = yield* reader.inspect(absolute)
+            if (operation && type !== operation.source.kind)
+              return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
+            const page = operation
+              ? { offset: operation.offset, limit: operation.limit }
+              : { offset: input.offset, limit: input.limit }
+            const representation = operation?.representation
+            if (operation && type === "file" && representation !== "text-lines" && representation !== "line-chunks")
+              return yield* new ReadReferences.ReferenceError({ reason: "invalid-operation" })
+            const content = type === "directory"
+              ? yield* reader.list(absolute, page)
+              : yield* reader.read(absolute, target.resource, page, maximum,
+                representation === "text-lines" || representation === "line-chunks" ? representation : undefined, operation?.revision.digest)
+            const observed = ReadToolFileSystem.observation(content)
+            const acquisition = observed?.acquisition ? {
+              ...observed.acquisition,
+              source: { ...observed.acquisition.source, resource: target.resource },
+            } : undefined
+            if (acquisition && acquisition.source.canonical !== target.canonical)
+              return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
+            if (operation) {
+              if (!acquisition || acquisition.revision.kind !== "sha256")
+                return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "unverified" })
+              if (operation.revision.kind !== "sha256" || acquisition.revision.digest !== operation.revision.digest)
+                return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "changed" })
+              if (acquisition.representation !== operation.representation)
+                return yield* new ReadReferences.ReferenceError({ reason: "invalid-operation" })
+            }
+            if (type === "file" && observed)
+              yield* reads.stage({ ...owner, path: target.canonical, digest: observed.digest })
+            if ("encoding" in content && content.encoding === "base64") {
+              if (!SUPPORTED_IMAGE_MIMES.has(content.mime))
+                return yield* new ReadToolFileSystem.BinaryFileError({ resource: target.resource })
+              return {
+                body: yield* image.normalize(target.resource, { ...content, encoding: "base64" }).pipe(
+                  Effect.catchTag("Image.ResizerUnavailableError", () => Effect.succeed(content))),
+                sourceName: input.path ?? content.name,
+              }
+            }
+            const nextOffset = "next" in content ? content.next : undefined
+            const nextOperation: ReadReferences.ContinueOperation | undefined =
+              nextOffset !== undefined && acquisition?.revision.kind === "sha256" ? {
+                kind: "continue",
+                source: acquisition.source,
+                revision: acquisition.revision,
+                representation: acquisition.representation,
+                requested: { offset: nextOffset, limit: page.limit },
+                maximum,
+                offset: nextOffset,
+                limit: page.limit ?? ReadToolFileSystem.MAX_READ_LINES,
+              } : undefined
+            const next = nextOperation ? yield* references.prepare(owner, nextOperation) : undefined
+            const presentation: Presentation = {
+              body: content,
+              ...(next ? { next: { ref: next } } : nextOffset === undefined ? {} : {
+                next: { path: input.path ?? target.resource, offset: nextOffset },
               }),
-            )
-          },
-        }),
-      })
-      .pipe(Effect.orDie)
+              ...(nextOffset !== undefined && acquisition?.revision.kind === "unverified"
+                ? { notice: "Source revision unverified; a path continuation reads current bytes." } : {}),
+            }
+            if (acquisition) {
+              const projected = project(presentation)
+              yield* ReadEvidence.stage(owner, {
+                acquisition,
+                projectedText: projected.text,
+                bodyStart: projected.bodyStart,
+                view: { start: 0, end: acquisition.content.length },
+                maximum,
+                nextOperation,
+                next,
+              })
+            }
+            return presentation
+          }).pipe(
+            Effect.mapError((error) => {
+              if (error instanceof ToolFailure) return error
+              const refusal = ToolPermissionFailure.of(error)
+              if (refusal) return refusal
+              if (input.ref !== undefined && error instanceof ReadToolFileSystem.PathKindError)
+                return new ToolFailure({ message: new ReadReferences.ReferenceError({ reason: "invalid-operation" }).message })
+              const actionable =
+                error instanceof ReadToolFileSystem.BinaryFileError ||
+                error instanceof ReadToolFileSystem.MediaIngestLimitError ||
+                error instanceof ReadToolFileSystem.ReadAcquisitionLimitError ||
+                error instanceof ReadToolFileSystem.ReadOutputBudgetError ||
+                error instanceof ReadToolFileSystem.MalformedUtf8Error ||
+                error instanceof ReadToolFileSystem.OffsetOutOfRangeError ||
+                error instanceof ReadToolFileSystem.PathKindError ||
+                error instanceof ReadReferences.ReferenceError ||
+                error instanceof ReadEvidence.RevisionError ||
+                error instanceof Image.DecodeError ||
+                error instanceof Image.SizeError
+              return new ToolFailure({ message: actionable ? error.message
+                : input.ref !== undefined ? new ReadReferences.ReferenceError({ reason: "unavailable" }).message
+                : "Unable to read " + input.path })
+            }),
+          ),
+      }),
+    }).pipe(Effect.orDie)
   }),
 )
+
+function project(presentation: typeof Presentation.Encoded) {
+  const body = presentation.body
+  if ("encoding" in body && body.encoding === "utf8")
+    return { parts: [{ type: "text" as const, text: body.content }], text: body.content, bodyStart: 0 }
+  if ("encoding" in body && body.encoding === "base64")
+    return {
+      parts: [
+        { type: "text" as const, text: "Image read successfully" },
+        { type: "file" as const, data: body.content, mime: body.mime, name: presentation.sourceName },
+      ],
+      text: "Image read successfully",
+      bodyStart: 0,
+    }
+  const retained = "type" in body && body.type === "retained-page"
+  const representation = !retained && "representation" in body && body.representation === "line-chunks"
+    ? "JSONL source fragments: concatenate each record's decoded text in order." : ""
+  const continuation = !presentation.next ? ""
+    : presentation.next.ref
+      ? "Continue reading: read(" + JSON.stringify({ ref: presentation.next.ref }) + ")"
+      : "Continue reading source: read(" + JSON.stringify({
+        path: presentation.next.path, offset: presentation.next.offset,
+      }) + ")"
+  const notes = [presentation.notice, representation, continuation].filter(Boolean).join(" ")
+  const header = Buffer.byteLength(notes, "utf8") <= 255 ? notes
+    : [presentation.notice, representation,
+      "Continue reading source at offset " + presentation.next?.offset + " using the same path."].filter(Boolean).join(" ")
+  const content = "entries" in body ? ReadEvidence.directoryText(body.entries)
+    : retained ? JSON.stringify({ text: body.content }) : body.content
+  const text = header ? header + "\n" + content : content
+  return { parts: [{ type: "text" as const, text }], text, bodyStart: header ? header.length + 1 : 0 }
+}
+
+/** JSON transport keeps CR/LF recoverable even when the current budget allows just one payload line. */
+function retainedFragment(
+  text: string,
+  position: number,
+  end: number,
+  limits: { maxLines: number; maxBytes: number },
+  resource: string,
+) {
+  return Effect.gen(function* () {
+    if (limits.maxLines < 2 || limits.maxBytes < 512)
+      return yield* new ReadToolFileSystem.ReadOutputBudgetError({ resource, ...limits })
+    const maximum = limits.maxBytes - Math.min(256, Math.floor(limits.maxBytes / 2))
+    let bytes = Buffer.byteLength(JSON.stringify({ text: "" }), "utf8")
+    let length = 0
+    for (const char of text.slice(position, end)) {
+      const size = Buffer.byteLength(JSON.stringify(char), "utf8") - 2
+      if (bytes + size > maximum) break
+      bytes += size
+      length += char.length
+    }
+    if (length === 0 && position < end)
+      return yield* new ReadToolFileSystem.ReadOutputBudgetError({ resource, ...limits })
+    return { content: text.slice(position, position + length), end: position + length }
+  })
+}
 
 export const node = makeLocationNode({
   name: "tool/read",
   layer,
-  deps: [ToolRegistry.node, ReadToolFileSystem.node, LocationMutation.node, Image.node, PermissionV2.node, FileReads.node, ToolOutputStore.node],
+  deps: [
+    ToolRegistry.node, ReadToolFileSystem.node, LocationMutation.node, Image.node,
+    PermissionV2.node, FileReads.node, ReadReferences.node, ToolOutputStore.node,
+  ],
 })

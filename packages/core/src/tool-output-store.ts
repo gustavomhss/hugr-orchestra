@@ -1,6 +1,7 @@
 export * as ToolOutputStore from "./tool-output-store"
 
 import path from "path"
+import { createHash, randomUUID } from "node:crypto"
 import { Context, Duration, Effect, Exit, Layer, Option, Schedule, Schema } from "effect"
 import type { LeanCoverage } from "@orchestra/schema/lean-coverage"
 import { Config } from "./config"
@@ -10,6 +11,7 @@ import { makeGlobalNode, makeLocationNode } from "./effect/app-node"
 import { SessionSchema } from "./session/schema"
 import { LeanProfilePreferences } from "./session/lean-profile-preferences"
 import { LeanOutput } from "./tool/lean-output"
+import { ToolTextProjection } from "./tool/text-projection"
 import { Identifier } from "./util/identifier"
 import type { ToolOutput } from "@orchestra/llm"
 
@@ -18,6 +20,20 @@ export const MAX_BYTES = 50 * 1024
 export const RETENTION = Duration.days(7)
 
 export const MANAGED_DIRECTORY = "tool-output"
+export const MAX_RETAINED_BYTES = 16 * 1024 * 1024
+
+/** An internal handle; possession never authorizes reading its original source. */
+export interface RetainedArtifact {
+  readonly path: string
+  readonly digest: string
+  readonly bytes: number
+  readonly length: number
+}
+
+/** Data-only ownership receipt, populated after exclusive creation and before the write can suspend. */
+export interface Retention {
+  artifact?: RetainedArtifact
+}
 
 export interface BoundInput {
   readonly sessionID: SessionSchema.ID
@@ -31,7 +47,7 @@ export interface BoundResult {
 }
 
 export class StorageError extends Schema.TaggedErrorClass<StorageError>()("ToolOutputStore.StorageError", {
-  operation: Schema.Literals(["encode", "write"]),
+  operation: Schema.Literals(["encode", "write", "read", "verify", "remove"]),
   cause: Schema.Defect(),
 }) {
   override get message() {
@@ -57,6 +73,9 @@ export interface Interface {
   readonly lean: (owner: LeanProfilePreferences.Owner) => Effect.Effect<Lean>
   readonly bound: (input: BoundInput) => Effect.Effect<BoundResult, Error>
   readonly cleanup: () => Effect.Effect<void>
+  readonly retain: (content: string, retention?: Retention) => Effect.Effect<RetainedArtifact, Error>
+  readonly load: (artifact: RetainedArtifact) => Effect.Effect<string, Error>
+  readonly remove: (artifact: RetainedArtifact) => Effect.Effect<void, Error>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/v2/ToolOutputStore") {}
@@ -86,35 +105,37 @@ const takeSuffix = (input: string, maximumBytes: number) => {
 }
 
 const preview = (text: string, maxLines: number, maxBytes: number) => {
+  const source = ToolTextProjection.identity(text)
   const lines = text.split("\n")
   const headLines = Math.ceil(maxLines / 2)
   const tailLines = Math.floor(maxLines / 2)
-  const sampled =
-    lines.length <= maxLines
-      ? text
-      : [
-          lines.slice(0, headLines).join("\n"),
-          ...(tailLines > 0 ? [lines.slice(lines.length - tailLines).join("\n")] : []),
-        ].join("\n")
-  if (Buffer.byteLength(sampled, "utf-8") <= maxBytes) {
-    return lines.length <= maxLines
-      ? { head: sampled, tail: "" }
-      : {
-          head: lines.slice(0, headLines).join("\n"),
-          tail: tailLines > 0 ? lines.slice(lines.length - tailLines).join("\n") : "",
-        }
-  }
+  const head = ToolTextProjection.slice(source, 0, lines.slice(0, headLines).join("\n").length)
+  const tail = tailLines > 0
+    ? ToolTextProjection.slice(source, text.length - lines.slice(lines.length - tailLines).join("\n").length)
+    : ToolTextProjection.literal("")
+  const sampled = lines.length <= maxLines
+    ? source
+    : ToolTextProjection.join([head, ...(tailLines > 0 ? [tail] : [])], "\n")
+  if (Buffer.byteLength(sampled.text, "utf-8") <= maxBytes)
+    return lines.length <= maxLines ? { head: sampled, tail: ToolTextProjection.literal("") } : { head, tail }
   const headBytes = Math.ceil(maxBytes / 2)
   const tailBytes = Math.floor(maxBytes / 2)
-  return { head: takePrefix(sampled, headBytes), tail: takeSuffix(sampled, tailBytes) }
+  return {
+    head: ToolTextProjection.slice(sampled, 0, takePrefix(sampled.text, headBytes).length),
+    tail: ToolTextProjection.slice(sampled, sampled.text.length - takeSuffix(sampled.text, tailBytes).length),
+  }
 }
 
 const boundedPreview = (text: string, marker: string, maxLines: number, maxBytes: number) => {
   const markerOnly = takePrefix(marker, maxBytes).split("\n").slice(0, maxLines).join("\n")
   const markerBytes = Buffer.byteLength(marker, "utf-8")
-  if (maxLines <= 4 || maxBytes <= markerBytes + 4) return markerOnly
+  if (maxLines <= 4 || maxBytes <= markerBytes + 4) return ToolTextProjection.literal(markerOnly)
   const bounded = preview(text, maxLines - 4, maxBytes - markerBytes - 4)
-  return bounded.tail ? `${bounded.head}\n\n${marker}\n\n${bounded.tail}` : `${bounded.head}\n\n${marker}`
+  return ToolTextProjection.join([
+    bounded.head,
+    ToolTextProjection.literal(marker),
+    ...(bounded.tail.text ? [bounded.tail] : []),
+  ], "\n\n")
 }
 
 const lineCount = (text: string) => {
@@ -162,6 +183,81 @@ const layer = Layer.effect(
       return file
     })
 
+    const retainedPath = (artifact: RetainedArtifact) =>
+      path.dirname(artifact.path) === directory && /^tool_read_[a-f0-9]{32}$/.test(path.basename(artifact.path))
+
+    const retain = Effect.fn("ToolOutputStore.retain")(function* (content: string, retention?: Retention) {
+      if (retention) retention.artifact = undefined
+      const bytes = Buffer.from(content, "utf8")
+      if (bytes.length > MAX_RETAINED_BYTES)
+        return yield* new StorageError({ operation: "write", cause: new Error("Retained read exceeds its byte limit") })
+      const artifact: RetainedArtifact = Object.freeze({
+        path: path.join(directory, "tool_read_" + randomUUID().replaceAll("-", "")),
+        digest: createHash("sha256").update(bytes).digest("hex"),
+        bytes: bytes.length,
+        length: content.length,
+      })
+      yield* fs.ensureDir(directory).pipe(Effect.mapError((cause) => new StorageError({ operation: "write", cause })))
+      const acquired = { created: false }
+      // Exclusive creation and ownership recording are inseparable. Close the descriptor before cleanup on failure.
+      yield* Effect.scoped(Effect.uninterruptibleMask((restore) => Effect.gen(function* () {
+        const file = yield* fs.open(artifact.path, { flag: "wx", mode: 0o600 })
+        acquired.created = true
+        if (retention) retention.artifact = artifact
+        yield* restore(file.writeAll(bytes))
+      }))).pipe(
+        Effect.mapError((cause) => new StorageError({ operation: "write", cause })),
+        Effect.onExit((exit) => Exit.isFailure(exit) && acquired.created
+          ? fs.remove(artifact.path, { force: true }).pipe(
+              Effect.tap(() => Effect.sync(() => { if (retention) retention.artifact = undefined })),
+              Effect.ignore,
+            ) : Effect.void),
+      )
+      return artifact
+    })
+
+    const load = Effect.fn("ToolOutputStore.load")(function* (artifact: RetainedArtifact) {
+      if (!retainedPath(artifact) || !Number.isSafeInteger(artifact.bytes) || artifact.bytes < 0 ||
+        artifact.bytes > MAX_RETAINED_BYTES || !Number.isSafeInteger(artifact.length) || artifact.length < 0 ||
+        !/^[a-f0-9]{64}$/.test(artifact.digest))
+        return yield* new StorageError({ operation: "verify", cause: new Error("Invalid retained read handle") })
+      return yield* Effect.scoped(Effect.gen(function* () {
+        const file = yield* fs.open(artifact.path, { flag: "r" })
+        const stat = yield* file.stat
+        if (stat.type !== "File" || Number(stat.size) !== artifact.bytes)
+          return yield* new StorageError({ operation: "verify", cause: new Error("Retained read is unavailable or changed") })
+        const chunks: Uint8Array[] = []
+        let total = 0
+        while (true) {
+          const chunk = yield* file.readAlloc(Math.min(64 * 1024, artifact.bytes + 1 - total))
+          if (Option.isNone(chunk)) break
+          total += chunk.value.length
+          if (total > artifact.bytes)
+            return yield* new StorageError({ operation: "verify", cause: new Error("Retained read grew during acquisition") })
+          chunks.push(chunk.value)
+        }
+        const bytes = Buffer.concat(chunks, total)
+        if (total !== artifact.bytes || createHash("sha256").update(bytes).digest("hex") !== artifact.digest)
+          return yield* new StorageError({ operation: "verify", cause: new Error("Retained read is unavailable or changed") })
+        const content = yield* Effect.try({
+          try: () => new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes),
+          catch: (cause) => new StorageError({ operation: "verify", cause }),
+        })
+        if (content.length !== artifact.length)
+          return yield* new StorageError({ operation: "verify", cause: new Error("Retained read representation changed") })
+        return content
+      })).pipe(Effect.mapError((cause) => cause instanceof StorageError
+        ? cause : new StorageError({ operation: "read", cause })))
+    })
+
+    const remove = Effect.fn("ToolOutputStore.remove")(function* (artifact: RetainedArtifact) {
+      if (!retainedPath(artifact))
+        return yield* new StorageError({ operation: "remove", cause: new Error("Invalid retained read handle") })
+      yield* fs.remove(artifact.path, { force: true }).pipe(
+        Effect.mapError((cause) => new StorageError({ operation: "remove", cause })),
+      )
+    })
+
     const bound = Effect.fn("ToolOutputStore.bound")(function* (input: BoundInput) {
       const outputLimits = yield* limits()
       const media = input.output.content.filter((item) => item.type === "file")
@@ -185,19 +281,13 @@ const layer = Layer.effect(
       const outputPath = yield* write(contextual)
       const marker = `... output truncated; full content saved to ${outputPath} ...`
 
-      return {
-        output: {
-          structured: input.output.structured,
-          content: [
-            {
-              type: "text" as const,
-              text: boundedPreview(contextual, marker, outputLimits.maxLines, outputLimits.maxBytes),
-            },
-            ...media,
-          ],
-        },
-        outputPaths: [outputPath],
+      const projection = boundedPreview(contextual, marker, outputLimits.maxLines, outputLimits.maxBytes)
+      const output = {
+        structured: input.output.structured,
+        content: [{ type: "text" as const, text: projection.text }, ...media],
       }
+      ToolTextProjection.record(output, contextual, projection)
+      return { output, outputPaths: [outputPath] }
     })
 
     const cleanup = Effect.fn("ToolOutputStore.cleanup")(function* () {
@@ -215,7 +305,7 @@ const layer = Layer.effect(
       }
     })
 
-    return Service.of({ limits, lean, bound, cleanup })
+    return Service.of({ limits, lean, bound, cleanup, retain, load, remove })
   }),
 )
 

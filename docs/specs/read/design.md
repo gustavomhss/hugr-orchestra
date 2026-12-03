@@ -1,6 +1,6 @@
 # Read evolution: capabilities with a small model interface
 
-Status: **proposed design; runtime and model evaluation NOT_RUN**. Scope approved by the owner on 2026-12-03. The exact public spelling remains subject to the finite evaluation in [model-evaluation.md](model-evaluation.md).
+Status: **advanced contract proposed; WP01 and the WP02 text/directory foundation qualified; model evaluation NOT_RUN**. Scope approved by the owner on 2026-12-03. The exact public spelling remains subject to the finite evaluation in [model-evaluation.md](model-evaluation.md).
 
 ## Goal
 
@@ -41,6 +41,10 @@ Acquisition also needs a running cap when a small file grows after stat. A separ
 | R14 | Measure ordinary and advanced model workflows; exposed complexity must earn its cost. |
 | R15 | Reuse canonical Tool/Tools/registry settlement, permissions, LSP, search and storage boundaries. |
 | R16 | Related-source navigation remains bounded and explicit; read does not recursively expand a dependency graph. |
+
+## Implemented foundation
+
+WP02 currently exposes `read({ path, offset?, limit? })` and `read({ ref })`, with exactly one source form. A ref is used alone. Completed ordinary text remains unchanged; partial results supply prepared continuations or retained recovery. Receipts are finalized after generic bounding and the context-pressure nudge. This is the text/directory foundation, not the complete structural candidate below. See [wp02-evidence.md](wp02-evidence.md) for source, limits, review and actual CI.
 
 ## Public interface candidate
 

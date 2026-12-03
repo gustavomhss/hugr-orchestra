@@ -10,6 +10,7 @@ import { makeLocationNode } from "../effect/app-node"
 import { AbsolutePath, PositiveInt, RelativePath } from "../schema"
 import { OutputInspector } from "../output-inspector"
 import { ToolSafety } from "../tool-safety"
+import { ReadEvidence } from "./read-evidence"
 
 export const MAX_READ_LINES = 2_000
 export const MAX_READ_BYTES = 50 * 1024
@@ -101,6 +102,7 @@ export type ReadError =
   | MalformedUtf8Error
   | OffsetOutOfRangeError
   | PathKindError
+  | ReadEvidence.RevisionError
   | ToolSafety.Denied
 
 export const PageInput = Schema.Struct({
@@ -137,16 +139,18 @@ export interface Interface {
     resource: string,
     page?: PageInput,
     limits?: OutputLimits,
+    representation?: "text-lines" | "line-chunks",
+    expected?: string,
   ) => Effect.Effect<FileSystem.Content | TextPage, ReadError>
   readonly list: (path: AbsolutePath, page?: PageInput) => Effect.Effect<ListPage, FSUtil.Error>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/ReadToolFileSystem") {}
 
-const observations = new WeakMap<object, Readonly<{ digest?: string }>>()
+const observations = new WeakMap<object, Readonly<{ digest?: string; acquisition?: ReadEvidence.Acquisition }>>()
 
 /** Internal acquisition evidence; absent on fabricated/copied outputs, never included in the public schema. */
-export function observation(content: FileSystem.Content | TextPage) {
+export function observation(content: FileSystem.Content | TextPage | ListPage) {
   return observations.get(content)
 }
 
@@ -222,6 +226,8 @@ export const read = Effect.fn("ReadTool.read")(function* (
   resource: string,
   page: PageInput = {},
   limits: OutputLimits = { maxLines: MAX_READ_LINES, maxBytes: MAX_READ_BYTES },
+  representation?: "text-lines" | "line-chunks",
+  expected?: string,
 ) {
   const real = yield* fs.realPath(input)
   return yield* Effect.scoped(
@@ -248,13 +254,40 @@ export const read = Effect.fn("ReadTool.read")(function* (
       const evidence = Object.freeze({
         digest: captured === undefined ? undefined : createHash("sha256").update(captured).digest("hex"),
       })
-      const attest = <T extends FileSystem.Content | TextPage>(content: T) => {
-        observations.set(content, evidence)
+      // A prepared continuation verifies this same acquisition before page or format errors can mask a changed source.
+      if (expected !== undefined) {
+        if (evidence.digest === undefined)
+          return yield* new ReadEvidence.RevisionError({ resource, reason: "unverified" })
+        if (evidence.digest !== expected)
+          return yield* new ReadEvidence.RevisionError({ resource, reason: "changed" })
+      }
+      let acquiredBytes = captured?.length ?? 0
+      let acquiredComplete = captured !== undefined
+      const attest = <T extends FileSystem.Content | TextPage>(
+        content: T,
+        rendered?: Pick<ReadEvidence.Acquisition, "representation" | "content" | "units" | "more">,
+      ) => {
+        observations.set(content, Object.freeze({
+          ...evidence,
+          ...(rendered ? { acquisition: freezeAcquisition({
+            source: { canonical: real, resource, kind: "file" },
+            revision: evidence.digest === undefined ? { kind: "unverified" } : { kind: "sha256", digest: evidence.digest },
+            requested: { offset: page.offset ?? 1, ...(page.limit === undefined ? {} : { limit: page.limit }) },
+            acquired: {
+              unit: "bytes", ranges: acquiredBytes ? [{ start: 0, end: acquiredBytes }] : [], complete: acquiredComplete,
+            },
+            ...rendered,
+          }) } : {}),
+        }))
         return content
       }
       let position = 0
       const readChunk = (maximum: number) => captured === undefined
-        ? file.readAlloc(maximum)
+        ? file.readAlloc(maximum).pipe(Effect.map((chunk) => {
+            if (Option.isNone(chunk)) acquiredComplete = true
+            if (Option.isSome(chunk)) acquiredBytes += chunk.value.length
+            return chunk
+          }))
         : Effect.sync(() => {
             if (position >= captured.length) return Option.none<Uint8Array>()
             const chunk = captured.subarray(position, position + maximum)
@@ -299,7 +332,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
         return reason ? Effect.fail(new ToolSafety.Denied({ reason })) : Effect.void
       }
       yield* inspectChunk(first)
-      const paged = size > Math.min(MAX_READ_BYTES, limits.maxBytes) ||
+      const paged = representation !== undefined || size > Math.min(MAX_READ_BYTES, limits.maxBytes) ||
         page.offset !== undefined || page.limit !== undefined ||
         (captured !== undefined && captured.reduce((count, byte) => count + (byte === 10 ? 1 : 0), 1) > limits.maxLines)
       if (!paged) {
@@ -316,12 +349,16 @@ export const read = Effect.fn("ReadTool.read")(function* (
         text.push(yield* decodeUtf8(resource, decoder))
         const reason = inspector.finish()
         if (reason) return yield* new ToolSafety.Denied({ reason })
+        const content = text.join("")
         return attest({
           uri: pathToFileURL(real).href,
           name: path.basename(real),
-          content: text.join(""),
+          content,
           encoding: "utf8" as const,
           mime: FSUtil.mimeType(real),
+        }, {
+          representation: "utf8", content, more: false,
+          units: [{ start: 0, end: content.length, sourceStart: 0, sourceEnd: acquiredBytes, atomic: false }],
         })
       }
       if (limits.maxLines < 2 || limits.maxBytes < 512)
@@ -332,11 +369,13 @@ export const read = Effect.fn("ReadTool.read")(function* (
       const pageLines = Math.min(PAGE_LINES, limits.maxLines - 1)
       const offset = page.offset ?? 1
       const limit = Math.min(page.limit ?? pageLines, pageLines)
-      const lines: { line: number; text: string; raw: string }[] = []
+      const lines: { line: number; text: string; raw: string; sourceStart: number }[] = []
       const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
       let pending = ""
       let pendingBytes = 0
       let line = 1
+      let sourcePosition = 0
+      let lineStart = 0
       let bytes = 0
       let next: number | undefined
       const append = (raw: string) => {
@@ -356,7 +395,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
           next = line
           return false
         }
-        lines.push({ line, text, raw })
+        lines.push({ line, text, raw, sourceStart: lineStart })
         bytes += size
         line++
         return true
@@ -371,6 +410,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
           const newline = chunk.indexOf(10, start)
           const end = newline === -1 ? chunk.length : newline + 1
           const segment = chunk.subarray(start, end)
+          sourcePosition += segment.length
           if (binary(resource, segment)) return yield* Effect.fail(new BinaryFileError({ resource }))
           const text = yield* decodeUtf8(resource, decoder, segment)
           if (line >= offset) {
@@ -388,6 +428,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
             if (!append(pending)) return false
             pending = ""
             pendingBytes = 0
+            lineStart = sourcePosition
           }
           start = end
         }
@@ -408,16 +449,18 @@ export const read = Effect.fn("ReadTool.read")(function* (
       if (lines.length === 0 && offset !== 1) return yield* Effect.fail(new OffsetOutOfRangeError({ offset }))
       const reason = inspector.finish()
       if (reason) return yield* new ToolSafety.Denied({ reason })
-      const chunked = lines.some((entry) => entry.text.length > MAX_LINE_LENGTH || Buffer.byteLength(entry.text, "utf-8") > pageBytes)
+      const chunked = representation === "line-chunks" || (representation !== "text-lines" &&
+        lines.some((entry) => entry.text.length > MAX_LINE_LENGTH || Buffer.byteLength(entry.text, "utf-8") > pageBytes))
+      const rendered = chunked ? lineChunks(lines, pageBytes) : lineText(lines)
       return attest(new TextPage({
         type: "text-page",
-        content: chunked ? lineChunks(lines, pageBytes) : lines.map((entry) => entry.text).join("\n"),
+        content: rendered.content,
         ...(chunked ? { representation: "line-chunks" as const } : {}),
         mime: FSUtil.mimeType(real),
         offset,
         truncated: next !== undefined,
         ...(next === undefined ? {} : { next }),
-      }))
+      }), { representation: chunked ? "line-chunks" : "text-lines", ...rendered, more: next !== undefined })
     }),
   )
 })
@@ -428,11 +471,22 @@ export const read = Effect.fn("ReadTool.read")(function* (
  * artifact can be read with ordinary offset/limit without generating a cascade of truncated recovery artifacts.
  * Concatenating each record's text reproduces the selected source bytes, including CRLF/LF and a final terminator.
  */
-function lineChunks(lines: readonly { line: number; raw: string }[], maxBytes: number) {
+function lineChunks(lines: readonly { line: number; raw: string; sourceStart: number }[], maxBytes: number) {
   const records: string[] = []
+  const units: ReadEvidence.Acquisition["units"][number][] = []
+  let rendered = 0
+  const append = (source: { line: number }, part: number, text: string, sourceStart: number) => {
+    const record = JSON.stringify({ line: source.line, part, text })
+    const sourceEnd = sourceStart + Buffer.byteLength(text, "utf-8")
+    records.push(record)
+    units.push({ start: rendered, end: rendered + record.length, sourceStart, sourceEnd, atomic: true })
+    rendered += record.length + 1
+    return sourceEnd
+  }
   for (const source of lines) {
     let part = 1
     let text = ""
+    let sourceStart = source.sourceStart
     const empty = JSON.stringify({ line: source.line, part, text })
     let length = empty.length
     let bytes = Buffer.byteLength(empty, "utf-8")
@@ -441,7 +495,7 @@ function lineChunks(lines: readonly { line: number; raw: string }[], maxBytes: n
       const size = encoded.length - 2
       const byteSize = Buffer.byteLength(encoded, "utf-8") - 2
       if (length + size >= MAX_LINE_LENGTH || bytes + byteSize > maxBytes) {
-        records.push(JSON.stringify({ line: source.line, part, text }))
+        sourceStart = append(source, part, text, sourceStart)
         part++
         text = ""
         const empty = JSON.stringify({ line: source.line, part, text })
@@ -452,9 +506,39 @@ function lineChunks(lines: readonly { line: number; raw: string }[], maxBytes: n
       length += size
       bytes += byteSize
     }
-    records.push(JSON.stringify({ line: source.line, part, text }))
+    append(source, part, text, sourceStart)
   }
-  return records.join("\n")
+  return { content: records.join("\n"), units }
+}
+
+function lineText(lines: readonly { text: string; sourceStart: number }[]) {
+  let start = 0
+  return {
+    content: lines.map((entry) => entry.text).join("\n"),
+    units: lines.map((entry) => {
+      const unit = {
+        start, end: start + entry.text.length,
+        sourceStart: entry.sourceStart, sourceEnd: entry.sourceStart + Buffer.byteLength(entry.text, "utf-8"),
+        atomic: false,
+      }
+      start = unit.end + 1
+      return unit
+    }),
+  }
+}
+
+function freezeAcquisition(input: ReadEvidence.Acquisition): ReadEvidence.Acquisition {
+  return Object.freeze({
+    ...input,
+    source: Object.freeze({ ...input.source }),
+    revision: Object.freeze({ ...input.revision }),
+    requested: Object.freeze({ ...input.requested }),
+    acquired: Object.freeze({
+      ...input.acquired,
+      ranges: Object.freeze(input.acquired.ranges.map((range) => Object.freeze({ ...range }))),
+    }),
+    units: Object.freeze(input.units.map((unit) => Object.freeze({ ...unit }))),
+  })
 }
 
 export const list = Effect.fn("ReadTool.list")(function* (fs: FSUtil.Interface, input: string, page: PageInput = {}) {
@@ -484,7 +568,29 @@ export const list = Effect.fn("ReadTool.list")(function* (fs: FSUtil.Interface, 
     .sort((a, b) => (a.type === b.type ? a.path.localeCompare(b.path) : a.type === "directory" ? -1 : 1))
   const selected = visible.slice(offset - 1, offset - 1 + limit)
   const truncated = offset - 1 + selected.length < visible.length
-  return new ListPage({ entries: selected, truncated, ...(truncated ? { next: offset + selected.length } : {}) })
+  const result = new ListPage({ entries: selected, truncated, ...(truncated ? { next: offset + selected.length } : {}) })
+  let start = 0
+  observations.set(result, Object.freeze({ acquisition: freezeAcquisition({
+    source: { canonical: real, resource: input, kind: "directory" },
+    revision: {
+      kind: "sha256",
+      digest: createHash("sha256").update(JSON.stringify(visible.map((entry) => ({ path: entry.path, type: entry.type })))).digest("hex"),
+    },
+    representation: "directory-entries",
+    requested: { offset, ...(page.limit === undefined ? {} : { limit: page.limit }) },
+    acquired: { unit: "entries", ranges: visible.length ? [{ start: 0, end: visible.length }] : [], complete: true },
+    content: ReadEvidence.directoryText(selected),
+    units: selected.map((entry, index) => {
+      const unit = {
+        start, end: start + ReadEvidence.directoryText([entry]).length,
+        sourceStart: offset - 1 + index, sourceEnd: offset + index, atomic: true,
+      }
+      start = unit.end + 1
+      return unit
+    }),
+    more: truncated,
+  }) }))
+  return result
 })
 
 const layer = Layer.effect(
@@ -493,7 +599,7 @@ const layer = Layer.effect(
     const fs = yield* FSUtil.Service
     return Service.of({
       inspect: (path) => inspect(fs, path),
-      read: (path, resource, page, limits) => read(fs, path, resource, page, limits),
+      read: (path, resource, page, limits, representation, expected) => read(fs, path, resource, page, limits, representation, expected),
       list: (path, page) => list(fs, path, page),
     })
   }),

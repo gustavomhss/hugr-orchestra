@@ -172,7 +172,7 @@ describe("ReadToolFileSystem", () => {
       expect(result).toMatchObject({ type: "text-page", truncated: false })
       expect("next" in result && result.next !== undefined).toBe(false)
       expect(recovered.map((part) => part.text).join("")).toBe(source)
-      expect(ReadToolFileSystem.observation(result)).toEqual({
+      expect(ReadToolFileSystem.observation(result)).toMatchObject({
         digest: createHash("sha256").update(source).digest("hex"),
       })
     }),
@@ -222,7 +222,7 @@ describe("ReadToolFileSystem", () => {
       const result = yield* ReadToolFileSystem.read(changing, file, "changing.txt")
 
       expect(result.content).toBe(original)
-      expect(ReadToolFileSystem.observation(result)).toEqual({
+      expect(ReadToolFileSystem.observation(result)).toMatchObject({
         digest: createHash("sha256").update(original).digest("hex"),
       })
       expect(yield* files.readFileString(file)).toBe("a different current revision\n")
@@ -257,7 +257,7 @@ describe("ReadToolFileSystem", () => {
 
       expect(result).toMatchObject({ type: "text-page", truncated: false })
       expect(fragments(result).map((part) => part.text).join("")).toBe(grown)
-      expect(ReadToolFileSystem.observation(result)).toEqual({
+      expect(ReadToolFileSystem.observation(result)).toMatchObject({
         digest: createHash("sha256").update(grown).digest("hex"),
       })
     }),
@@ -303,7 +303,7 @@ describe("ReadToolFileSystem", () => {
       const result = yield* ReadToolFileSystem.read(fs, file, "untracked.txt")
 
       expect(result).toMatchObject({ type: "text-page", content: "one", truncated: true, next: 2 })
-      expect(ReadToolFileSystem.observation(result)).toEqual({ digest: undefined })
+      expect(ReadToolFileSystem.observation(result)).toMatchObject({ digest: undefined })
     }),
   )
 
