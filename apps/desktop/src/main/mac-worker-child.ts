@@ -126,6 +126,8 @@ export function relayMacWorkerChild(port: MessagePort, child: DesktopOmni.Spawne
     }
     output("stdout")
     output("stderr")
+    // The real adapter drops writes after termination; a late control must not raise an unhandled stream error.
+    child.stdin.on("error", () => {})
     child.once("spawn", () => send({ type: "spawn", pid: child.pid }))
     child.once("error", (error) => send({ type: "error", message: error.message, name: error.name,
       code: "code" in error ? error.code : undefined, syscall: "syscall" in error ? error.syscall : undefined,
@@ -139,6 +141,11 @@ export function relayMacWorkerChild(port: MessagePort, child: DesktopOmni.Spawne
         if (state.exited) return
         if (!child.pid) { child.kill("SIGTERM"); return }
         try { process.kill(child.pid, "SIGTERM") } catch { /* The caller's stop watchdog handles a failed signal. */ }
+        return
+      }
+      if (child.stdin.destroyed || child.stdin.writableEnded) {
+        if (frame.type === "write") frame.data.fill(0)
+        send({ type: "stdin", id: frame.id })
         return
       }
       if (frame.type === "write") {
