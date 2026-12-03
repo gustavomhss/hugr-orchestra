@@ -2,6 +2,7 @@ import { NodeHttpServer, NodeRuntime, NodeServices } from "@effect/platform-node
 import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
 import { Credential } from "@orchestra/core/credential"
 import { Database } from "@orchestra/core/database/database"
+import { DesktopOwnedListenerHint } from "@orchestra/core/installation/version"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { Flag } from "@orchestra/core/flag/flag"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
@@ -36,6 +37,10 @@ export function runDesktopOwnedServe(port: number, trace?: (phase: string) => vo
     activityApprovalStdin: true,
     register: false,
     desktopStartupTrace: trace,
+    onListening: () => Effect.try({
+      try: () => { writeSync(1, `${DesktopOwnedListenerHint}\n`) },
+      catch: () => undefined,
+    }).pipe(Effect.ignore),
   }).pipe(
     Effect.provide(Daemon.layer),
     Effect.provide(NodeServices.layer),
