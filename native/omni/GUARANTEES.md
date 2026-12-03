@@ -68,6 +68,10 @@ publication remain separate gates. See [the qualification report][qualify].
 
 ## Promises
 
+For C-ENV-01, the [API contract](docs/api-contract.md#3-starting-a-process) admits the OS-supplied
+`PROCESSOR_ARCHITECTURE=ARM64` entry only on native Windows ARM64. The direct Win32 diagnostic is distinct from
+candidate qualification of the amended scenario.
+
 | Item | Linux | macOS | Windows | Evidence |
 |---|---|---|---|---|
 | C-SPAWN-01 resolution on the child's PATH (+PATHEXT) | green (run 47162167799; four Linux targets, source suites) | planned | planned | scenario + omni-release-linux.yml run 47049325812 + omni-release-linux.yml run 47162167799 |
