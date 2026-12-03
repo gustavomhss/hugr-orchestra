@@ -43,6 +43,8 @@ describe("prepared read references", () => {
       expect(Object.isFrozen(result.operation.evidence)).toBe(true)
       yield* refs.finish(current, false)
       expect((yield* refs.resolve(ref, owner.sessionID)).operation).toEqual(result.operation)
+      const later = yield* publish(refs, { ...continuation(), evidence: mutable.evidence })
+      expect((yield* refs.resolve(later, owner.sessionID)).operation.evidence).toEqual({ lines: [1, 2, 3] })
     })),
   )
 

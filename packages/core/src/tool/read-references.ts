@@ -242,7 +242,6 @@ const layer = Layer.effect(
       if (cached) return cached
       const copied = snapshot(value)
       const evidence: Evidence = { value: copied, bytes: Buffer.byteLength(JSON.stringify(copied), "utf8") }
-      if (typeof value === "object" && value !== null) evidenceCache.set(value, evidence)
       if (typeof copied === "object" && copied !== null) evidenceCache.set(copied, evidence)
       return evidence
     }

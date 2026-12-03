@@ -189,13 +189,17 @@ const layer = Layer.effect(
         length: content.length,
       })
       yield* fs.ensureDir(directory).pipe(Effect.mapError((cause) => new StorageError({ operation: "write", cause })))
-      // Cleanup begins only after exclusive creation succeeded; a failed wx never removes a planted entry.
-      yield* Effect.scoped(Effect.acquireUseRelease(
-        fs.open(artifact.path, { flag: "wx", mode: 0o600 }),
-        (file) => file.writeAll(bytes),
-        (_, exit) => Exit.isFailure(exit)
-          ? fs.remove(artifact.path, { force: true }).pipe(Effect.ignore) : Effect.void,
-      )).pipe(Effect.mapError((cause) => new StorageError({ operation: "write", cause })))
+      const acquired = { created: false }
+      // Exclusive creation and ownership recording are inseparable. Close the descriptor before cleanup on failure.
+      yield* Effect.scoped(Effect.uninterruptibleMask((restore) => Effect.gen(function* () {
+        const file = yield* fs.open(artifact.path, { flag: "wx", mode: 0o600 })
+        acquired.created = true
+        yield* restore(file.writeAll(bytes))
+      }))).pipe(
+        Effect.mapError((cause) => new StorageError({ operation: "write", cause })),
+        Effect.onExit((exit) => Exit.isFailure(exit) && acquired.created
+          ? fs.remove(artifact.path, { force: true }).pipe(Effect.ignore) : Effect.void),
+      )
       return artifact
     })
 
