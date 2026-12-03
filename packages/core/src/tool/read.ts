@@ -152,6 +152,13 @@ const layer = Layer.effectDiscard(
                 try: () => ReadEvidence.restore(operation.evidence, retained),
                 catch: () => new ReadReferences.ReferenceError({ reason: "invalid-operation" }),
               })
+              // A shared outer replay does not grant nested baseline capabilities to its recipient.
+              const retainedBaseline = acquisition.baseline
+                ? yield* references.resolveBaseline(acquisition.baseline.id, owner.sessionID).pipe(
+                    Effect.as(acquisition.baseline),
+                    Effect.catchTag("ReadTool.ReferenceError", () => Effect.succeed(undefined)),
+                  )
+                : undefined
               const fragment = yield* retainedFragment(retained, operation.position, operation.end, maximum, target.resource)
               const nextOperation = operation.next
               const next = fragment.end < operation.end
@@ -172,7 +179,7 @@ const layer = Layer.effectDiscard(
               }
               const projected = project(presentation)
               yield* ReadEvidence.stage(owner, {
-                acquisition,
+                acquisition: { ...acquisition, baseline: retainedBaseline },
                 projectedText: projected.text,
                 bodyStart: projected.bodyStart,
                 encoded: true,
