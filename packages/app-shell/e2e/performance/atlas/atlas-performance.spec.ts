@@ -3,10 +3,11 @@ import { createHash } from "node:crypto"
 import { readFileSync, writeFileSync } from "node:fs"
 import { cpus, totalmem } from "node:os"
 import { join } from "node:path"
-import type { ConsoleMessage, Page, Request, Response } from "@playwright/test"
+import type { ConsoleMessage, Locator, Page, Request, Response } from "@playwright/test"
 import { atlasHref } from "../../../src/orchestra/chapters/atlas/atlas-route"
 import { benchmark, withBenchmarkPage } from "../benchmark"
 import { startAtlasNative, prepareAtlasPage } from "./atlas-native.fixture"
+import { observeAtlasEventTiming } from "./atlas-event-timing"
 import {
   armClick,
   captureUsefulBitmap,
@@ -62,6 +63,14 @@ benchmark(
     assert.equal(protocol.sampling.warmupLocalSelections, 6)
     for (const [operation, budget] of Object.entries(targets))
       assert.equal(protocol.operations[operation].budgetP95ms, budget)
+    const eventTimingEnabled = true
+    const eventProtocolBytes = readFileSync(join(process.env.GITHUB_WORKSPACE,
+      "docs/specs/atlas-2/execution/evidence/native-event-timing-protocol.json"))
+    const eventProtocol = JSON.parse(eventProtocolBytes.toString("utf8")) as { id: string; sampling: { runnerRepeats: number; samplesPerOperationPerRepeat: number }; productBudgetsP95ms: Record<string, number> }
+    assert.equal(eventProtocol.id, "AT2-NATIVE-EVENT-TIMING-v1")
+    assert.equal(eventProtocol.sampling.runnerRepeats, runnerRepeats)
+    assert.equal(eventProtocol.sampling.samplesPerOperationPerRepeat, samplesPerOperation)
+    assert.deepEqual(eventProtocol.productBudgetsP95ms, targets)
     const samples: AtlasSample[] = []
     const requests: { path: string; status: number }[] = []
     const errors: string[] = []
@@ -120,19 +129,25 @@ benchmark(
         card: binding.scopeBChild,
         selection: null,
       }
-      const collect = async (page: Page, sample: AtlasSample, action: () => Promise<void>) => {
+      const collect = async (page: Page, sample: AtlasSample, action: () => Promise<void>, input?: Locator) => {
         samples.push(sample)
         const cdp = await page.context().newCDPSession(page)
+        let probe: Awaited<ReturnType<typeof observeAtlasEventTiming>> | undefined
         try {
+          if (eventTimingEnabled && input) probe = await observeAtlasEventTiming(input, sample.expected)
           await action()
           await captureUsefulBitmap(page, cdp, testInfo, sample)
+          if (probe) sample.eventTiming = await probe.finish()
+          if (eventTimingEnabled && sample.operation === "indexedFirstUsefulMap")
+            sample.resources = await page.evaluate(() => performance.getEntriesByType("resource").map((entry) => entry.toJSON()))
           assert.deepEqual(errors, [], "The real HTTP/application path reported failures")
         } catch (error) {
           sample.state = "failed"
           sample.error = error instanceof Error ? error.message : String(error)
           throw error
         } finally {
-          await cdp.detach()
+          try { await probe?.dispose() }
+          finally { await cdp.detach() }
         }
       }
 
@@ -186,6 +201,7 @@ benchmark(
                 page,
                 { operation: "cachedScope", index, expected: index % 2 === 0 ? viewB : viewA, state: "measuring" },
                 () => action.click(),
+                action,
               )
             }
             const selectionView = (index: number): AtlasExpectedView => ({
@@ -203,7 +219,7 @@ benchmark(
               const action = nodeCard(page, expected.card).locator(".atv-node-select")
               await armClick(action)
               await collect(page, { operation: "localSelection", index, expected, state: "measuring" }, () =>
-                action.click(),
+                action.click(), action,
               )
             }
           } finally {
@@ -225,6 +241,11 @@ benchmark(
           schemaVersion: 1,
           protocol: protocol.id,
           protocolSha256: createHash("sha256").update(protocolBytes).digest("hex"),
+        supplementalEventTiming: eventTimingEnabled ? {
+          protocol: eventProtocol.id, sha256: createHash("sha256").update(eventProtocolBytes).digest("hex"),
+          qualification: "PENDING_INDEPENDENT_REVIEW",
+          note: "Additional browser observations change instrumentation overhead; preserve v1 receipts without claiming direct latency comparability. No first-map paint or global budget verdict.",
+        } : null,
           revision: process.env.GITHUB_SHA ?? null,
           state: native ? "cleanup-pending" : "setup-not-ready",
           qualification: "NOT_CERTIFIED",
@@ -267,6 +288,11 @@ benchmark(
         schemaVersion: 1,
         protocol: protocol.id,
         protocolSha256: createHash("sha256").update(protocolBytes).digest("hex"),
+        supplementalEventTiming: eventTimingEnabled ? {
+          protocol: eventProtocol.id, sha256: createHash("sha256").update(eventProtocolBytes).digest("hex"),
+          qualification: "PENDING_INDEPENDENT_REVIEW",
+          note: "Additional browser observations change instrumentation overhead; preserve v1 receipts without claiming direct latency comparability. No first-map paint or global budget verdict.",
+        } : null,
         state: failure ? "blocked-or-partial" : "collected",
         qualification: "NOT_CERTIFIED",
         bitmapReview: "PENDING",
@@ -316,3 +342,4 @@ benchmark(
     if (failure) throw failure
   },
 )
+
