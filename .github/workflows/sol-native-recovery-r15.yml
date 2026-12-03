@@ -32,7 +32,7 @@ jobs:
             pattern: test_credentials_r15.py
             tests: 33
           - component: native-bridge
-            manifest: cd68419bc93c6364e384e125dec0b408540d3a773cd3dbe605b0eefc5112d081
+            manifest: 968305e7409f4a3782cce9c3ea950080c2ac09ea6bff7eb5545138cc83f493f5
             schema: sol-native-recovery-bridge-source-r15
             entrypoint: native_bridge_r15.py
             pattern: test_*_r15.py

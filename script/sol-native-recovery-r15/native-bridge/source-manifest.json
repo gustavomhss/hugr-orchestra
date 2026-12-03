@@ -74,8 +74,8 @@
     },
     {
       "path": "synthetic_bridge_r15.py",
-      "bytes": 23424,
-      "sha256": "357037e4c9a467288ce22f6bb1ef39ea410dd23a48e2d4cd97287c15f3870334"
+      "bytes": 23869,
+      "sha256": "e684a4d118a8f394db5f61b52cef6779c83cb5a77b65b9a820873f7858f16a7b"
     },
     {
       "path": "test_handoff_bridge_r15.py",

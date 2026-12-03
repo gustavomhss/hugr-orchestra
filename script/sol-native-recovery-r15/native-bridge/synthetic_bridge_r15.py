@@ -209,14 +209,18 @@ class BridgeFixture:
         success = self.event(self.catalog_seq + 1, 'session.next.tool.success.1', {'callID': 'synthetic_catalog'})
         call = self.event(7731, 'session.next.tool.called.1',
             {'tool': 'maestro_record_plan_revision', 'input': actual}, archived.PLAN_CALL)
-        revision = self.event(7734, 'maestro.plan_revision.recorded.3',
-            dict(actual, id=b.SOURCE_PLAN_ID, sessionID=b.SID, revisionHash=b.SOURCE_PLAN_ID.rsplit('_', 1)[1]),
-            b.SOURCE_PLAN_ID)
-        current = self.event(7747, 'maestro.context.recorded.2',
-            {'id': b.SOURCE_CONTEXT_ID, 'projectID': b.PROJECT, 'sessionID': b.SID,
-             'planRevisionID': revision['id'], 'planRevisionHash': revision['data']['revisionHash'],
-             'status': 'CURRENT', 'mode': 'GROUNDED', 'directory': b.CASE,
-             'contextHash': b.SOURCE_CONTEXT_ID.rsplit('_', 1)[1]}, b.SOURCE_CONTEXT_ID)
+        historical_events = self.historical.f.plan_observation['events']
+        native_plan = copy.deepcopy(next(row['data'] for row in historical_events
+                                         if row['type'] == 'maestro.plan_revision.recorded.3'))
+        native_plan.update(id=b.SOURCE_PLAN_ID, revisionHash=b.SOURCE_PLAN_ID.rsplit('_', 1)[1],
+                           methodVersion=actual['methodVersion'], constraints=actual['constraints'])
+        revision = self.event(7734, 'maestro.plan_revision.recorded.3', native_plan, b.SOURCE_PLAN_ID)
+        native_context = copy.deepcopy(next(row['data'] for row in historical_events
+                                            if row['type'] == 'maestro.context.recorded.2'))
+        native_context.update(id=b.SOURCE_CONTEXT_ID, planRevisionID=revision['id'],
+                              planRevisionHash=native_plan['revisionHash'],
+                              contextHash=b.SOURCE_CONTEXT_ID.rsplit('_', 1)[1])
+        current = self.event(7747, 'maestro.context.recorded.2', native_context, b.SOURCE_CONTEXT_ID)
         terminal = self.event(b.BASELINE, 'session.next.step.ended.2', {'finish': 'stop'}, archived.TERMINAL)
         selected = {event['seq']: event for event in (catalog, success, call, revision, current, terminal)}
         events = [selected.get(seq) or self.event(seq, 'session.next.step.started.1', {})
