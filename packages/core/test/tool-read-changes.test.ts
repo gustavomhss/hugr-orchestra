@@ -17,6 +17,7 @@ import { ToolOutputStore } from "@orchestra/core/tool-output-store"
 import { FileReads } from "../src/tool/file-reads"
 import { ReadChanges } from "../src/tool/read-changes"
 import { ReadBaselines } from "../src/tool/read-baselines"
+import { ReadStructure } from "../src/tool/read-structure"
 import { ReadSymbols } from "../src/tool/read-symbols"
 import { ReadTool } from "@orchestra/core/tool/read"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
@@ -183,6 +184,37 @@ describe("explicit retained read comparisons", () => {
       }, "ambiguous-diff"))
       expect(changed.result.type).toBe("error")
       expect(String(changed.result.value)).toMatch(/ambiguous.*read the selection/i)
+    })),
+  )
+
+  it.live("compares the chosen heading span at its original revision", () =>
+    withTools(({ root, registry }) => Effect.gen(function* () {
+      const file = path.join(root, "candidates.md")
+      const left = "# Target\nleft\n"
+      const right = "# Target\nlonger right\n"
+      yield* Effect.promise(() => Bun.write(file, left + right))
+      const listed = yield* settleTool(registry, call({
+        path: "candidates.md", select: { heading: "Target" },
+      }, "candidate-list"))
+      const candidate = Schema.decodeUnknownSync(ReadStructure.Page)(listed.output?.structured).candidates?.[1]
+      if (!candidate) throw new Error("Expected the second heading candidate")
+      const chosen = yield* settleTool(registry, call({ ref: candidate.ref }, "candidate-choice"))
+      const base = baseline(chosen)
+      expect(base.scope).toEqual({
+        kind: "selection", select: { heading: "Target" }, start: left.length, end: left.length + right.length,
+      })
+
+      const input = { path: "candidates.md", select: { since: base.id } }
+      const unchanged = yield* settleTool(registry, call(input, "candidate-same"))
+      expect(receipt(unchanged).changes).toMatchObject({
+        unchanged: true, scope: base.scope, beforeLength: right.length, afterLength: right.length,
+      })
+      expect(delta(unchanged).patches).toEqual([])
+
+      yield* Effect.promise(() => Bun.write(file, left + right + "edited\n"))
+      const ambiguous = yield* settleTool(registry, call(input, "candidate-diff"))
+      expect(ambiguous.result.type).toBe("error")
+      expect(String(ambiguous.result.value)).toMatch(/ambiguous.*read the selection/i)
     })),
   )
 

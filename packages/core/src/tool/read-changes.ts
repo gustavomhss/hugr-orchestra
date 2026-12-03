@@ -44,11 +44,19 @@ export const render = Effect.fn("ReadChanges.render")(function* (input: {
   const acquired = input.acquisition
   if (acquired.revision.kind !== "sha256")
     return yield* new ReadBaselines.BaselineError({ reason: "requires a verifiable current source" })
-  const current = yield* select(acquired, input.baseline.scope, input.symbols)
+  const scope = input.baseline.scope
+  // A candidate ref fixes a span at this revision even when its selector names multiple spans.
+  const sameSelectionRevision = scope.kind === "selection" && acquired.revision.digest === input.baseline.revision.digest
+  const current = sameSelectionRevision
+    ? { text: acquired.content.slice(scope.start, scope.end), missing: false, scope }
+    : yield* select(acquired, scope, input.symbols)
+  if (sameSelectionRevision && (scope.end > acquired.content.length || current.text !== input.before ||
+    insidePair(acquired.content, scope.start) || insidePair(acquired.content, scope.end)))
+    return yield* new ReadBaselines.BaselineError({ reason: "retained selection does not match the verified source span" })
   const change = patch(input.before, current.text)
   const receipt: Receipt = {
     baseline: input.id, before: input.baseline.revision, after: acquired.revision,
-    scope: input.baseline.scope, unchanged: input.before === current.text,
+    scope, unchanged: input.before === current.text,
     missing: current.missing, beforeLength: input.before.length, afterLength: current.text.length,
   }
   const content = JSON.stringify({
@@ -65,7 +73,7 @@ export const render = Effect.fn("ReadChanges.render")(function* (input: {
     body: { type: "changes-page" as const, representation: "changes" as const, content },
     comparison: current.missing ? undefined : { text: current.text, scope: current.scope },
     acquisition,
-    notice: "Changes to " + ReadBaselines.label(input.baseline.scope) +
+    notice: "Changes to " + ReadBaselines.label(scope) +
       "; apply UTF-16 patches to the retained baseline. No context presence is assumed.",
   }
 })
