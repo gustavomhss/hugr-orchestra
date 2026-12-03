@@ -230,7 +230,12 @@ fn runner(lang: &str, me: &Path, root: &Path, workload: &str, arm: &str) -> Comm
         cmd
     } else {
         let mut cmd = Command::new("node");
-        cmd.arg(root.join("qa/node/qa.mjs"));
+        if cfg!(windows) {
+            // Node cannot load the verbatim drive path returned by Windows canonicalize.
+            cmd.current_dir(root).arg("qa/node/qa.mjs");
+        } else {
+            cmd.arg(root.join("qa/node/qa.mjs"));
+        }
         cmd
     };
     cmd.args([workload, arm]);
