@@ -1,5 +1,6 @@
 import { createMemo, For, Match, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
+import { Option, Schema } from "effect"
 import { useLanguage } from "@/context/language"
 import { isAtlasEmpty } from "../atlas-api"
 import { useAtlas } from "../atlas-context"
@@ -22,6 +23,16 @@ export type AtlasResumeSelection = {
 }
 
 const MEMBERS: readonly AtlasMemberId[] = ["backend", "jimmy", "archie", "maestro"]
+const logbookEntry = Schema.decodeUnknownOption(
+  Schema.Struct({
+    prId: Schema.optional(Schema.String),
+    shipped: Schema.optional(Schema.String),
+    decisions: Schema.optional(Schema.String),
+    tradeoffs: Schema.optional(Schema.String),
+    risks: Schema.optional(Schema.String),
+    openThreads: Schema.optional(Schema.String),
+  }),
+)
 
 export function AtlasMemoryWorkspace(
   props: AtlasKnowledgeViewProps & { onResume?: (selection: AtlasResumeSelection) => void },
@@ -33,7 +44,12 @@ export function AtlasMemoryWorkspace(
   const member = () => MEMBERS.find((id) => id === parts()[0]) ?? "backend"
   const taskId = () => (parts()[1] === "task" ? parts().slice(2).join("/") : "")
   const memory = () => props.model.memory[member()]
-  const logbook = () => (props.model.R.memory.orch ?? []).filter((record) => record.kind === "logbook").toReversed()
+  const logbook = createMemo(() =>
+    (props.model.R.memory.orch ?? []).filter((record) => record.kind === "logbook").toReversed().map((record) => ({
+      record,
+      entry: Option.getOrUndefined(logbookEntry(record.entry)),
+    })),
+  )
   const tasks = createMemo(() => taskLog(memory()).toReversed())
   const task = () => tasks().find((entry) => entry.taskId === taskId())
   const selected = () => selectedCheckpoint(task()?.records ?? [], props.route.query.checkpoint)
@@ -80,10 +96,12 @@ export function AtlasMemoryWorkspace(
         <section class="atk-operation-panel" data-atlas-v2="project-logbook">
           <h2>{language.t("orchestra.atlas.memory.projectLogbook")}</h2>
           <For each={logbook()}>
-            {(record) => (
+            {({ record, entry }) => (
               <details class="atk-record-origin">
-                <summary>{record.text.trim().split("\n", 1)[0]}</summary>
-                <p style={{ "white-space": "pre-wrap" }}>{record.text}</p>
+                <summary>{entry?.prId || record.at || record.eventId}</summary>
+                <For each={[entry?.shipped || record.text, entry?.decisions, entry?.tradeoffs, entry?.risks, entry?.openThreads].filter(Boolean)}>
+                  {(text) => <p style={{ "white-space": "pre-wrap" }}>{text}</p>}
+                </For>
               </details>
             )}
           </For>
