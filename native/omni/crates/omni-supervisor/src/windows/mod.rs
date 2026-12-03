@@ -136,10 +136,8 @@ impl Supervisor {
                 return Some(ExitCode::FAILURE);
             }
         }
-        let owed = self.out.len()
-            + self.stop_waiters
-            + usize::from(self.observation.is_some())
-            + self.control_stops.len();
+        let owed =
+            self.out.len() + self.stop_waiters + usize::from(self.observation.is_some()) + self.control_stops.len();
         let admit = self.host_gone.is_none() && owed < MAX_REPLIES;
         let wake = self.wake(now, admit).into_iter().chain(wait_until).min();
         let item = self.inbox.next(admit, wake);

@@ -37,11 +37,7 @@ pub(super) struct Receipt {
 }
 
 impl Receipt {
-    pub(super) fn start(
-        job: &OwnedHandle,
-        selected: &[Member],
-        already_pending: usize,
-    ) -> io::Result<Receipt> {
+    pub(super) fn start(job: &OwnedHandle, selected: &[Member], already_pending: usize) -> io::Result<Receipt> {
         validate(selected)?;
         if already_pending.saturating_add(selected.len()) > MAX_PENDING_HANDLES {
             return Err(io::Error::other("selective stop pending handle limit reached"));
@@ -258,12 +254,7 @@ impl super::Supervisor {
         }
     }
 
-    pub(super) fn control_stop(
-        &mut self,
-        req: u64,
-        id: u64,
-        members: Vec<omni_proto::ControlMember>,
-    ) {
+    pub(super) fn control_stop(&mut self, req: u64, id: u64, members: Vec<omni_proto::ControlMember>) {
         let already_pending = self
             .control_stops
             .iter()

@@ -87,7 +87,9 @@ fn supervisor_control_targets_only_selected_job_member() {
         // A pending Stop receipt must not prevent the owner from servicing an unrelated request.
         let unrelated = owner.request(|req| Msg::Go { req, id: 42 });
         assert_eq!(
-            owner.until(|msg| matches!(msg, Msg::Ack { req: r, .. } if *r == unrelated)).1,
+            owner
+                .until(|msg| matches!(msg, Msg::Ack { req: r, .. } if *r == unrelated))
+                .1,
             Msg::Ack {
                 req: unrelated,
                 id: 42,
@@ -100,7 +102,10 @@ fn supervisor_control_targets_only_selected_job_member() {
         unreachable!()
     };
     assert_eq!(outcomes.len(), 1);
-    assert!(matches!(outcomes.as_slice(), [omni_proto::SelectiveStopOutcome::Exited]));
+    assert!(matches!(
+        outcomes.as_slice(),
+        [omni_proto::SelectiveStopOutcome::Exited]
+    ));
     assert!(until(|| selected.try_wait().unwrap().is_some()));
     assert!(retained.try_wait().unwrap().is_none());
     retained.kill().unwrap();
