@@ -33,6 +33,10 @@ const skillDocs = () =>
 const npx = (...a) => ["npx", "-y", ...a];
 const bun = (...args) => npx(sourceOnly ? "bun@1.4.5" : "bun@1", ...args);
 const deno = (...args) => npx(sourceOnly ? "deno@2.9.6" : "deno@2", ...args);
+// The direct Bun suites do not call test/support.mjs. Windows checkout tests must explicitly select the built supervisor.
+const checkoutSupervisor = () => os === "windows" && !process.env.HUGR_OMNI_SUPERVISOR
+  ? { HUGR_OMNI_SUPERVISOR: resolve(target, "debug", "hugr-omni-supervisor.exe") }
+  : {};
 const tsc = (p) => npx("-p", "typescript@5", "tsc", "-p", p);
 
 function host() {
@@ -79,10 +83,10 @@ const steps = [
   // Bun runs Orchestra (the TUI's server runs in a Bun Worker): its contract and the WP-H hardening are fast-gate steps.
   { name: "TS contract (bun)", cmd: bun("bindings/node/test/contract.mjs") },
   { name: "TS hardening (bun)", cmd: bun("bindings/node/test/hardening.mjs") },
-  { name: "tree identity (bun)", cmd: bun("test", "bindings/node/test/tree-identity.test.ts") },
+  { name: "tree identity (bun)", cmd: bun("test", "bindings/node/test/tree-identity.test.ts"), env: checkoutSupervisor },
 
-  { name: "quarantine (bun Windows)", on: ["windows"], cmd: bun("test", "bindings/node/test/quarantine-windows.test.ts") },
-  { name: "selective stop (bun Windows)", on: ["windows"], cmd: bun("test", "bindings/node/test/selective-stop-windows.test.ts") },
+  { name: "quarantine (bun Windows)", on: ["windows"], cmd: bun("test", "bindings/node/test/quarantine-windows.test.ts"), env: checkoutSupervisor },
+  { name: "selective stop (bun Windows)", on: ["windows"], cmd: bun("test", "bindings/node/test/selective-stop-windows.test.ts"), env: checkoutSupervisor },
 
   // Release only.
   { name: "musl executables", on: ["linux"], release: true, cmd: ["cargo", "build", "--release", "-p", "omni-supervisor", "-p", "omni-service", "--target", "x86_64-unknown-linux-musl"] },
