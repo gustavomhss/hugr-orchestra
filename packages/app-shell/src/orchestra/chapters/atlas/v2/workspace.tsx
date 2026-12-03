@@ -354,7 +354,7 @@ export default function AtlasWorkspace(props: AtlasViewProps & { active?: boolea
     }
   })
   const currentDocument = createMemo(() => {
-    if (own.error) return
+    if (own.error || own.loading) return
     const result = own()
     if (result?.scope !== (ownId() === "." ? "" : ownId())) return
     return nativeOwnershipDocument(result, props.model)
