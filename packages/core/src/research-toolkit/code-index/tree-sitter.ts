@@ -98,7 +98,7 @@ export const read = Effect.fn("CodeIndexTreeSitter.read")(function* (path: strin
   const tree = entry.parser.parse(source)
   if (!tree)
     return { definitions: [], coverage: { complete: false, reason: "partial-parse" } } satisfies ReadExtract
-  const ranges = new Map<number, { start: number; end: number }>()
+  const ranges = new Map<number, { start: number; end: number; startLine: number; endLine: number }>()
   const result = {
     definitions: definitions(entry.tags, tree.rootNode, grammar, ranges).map((definition, index) => ({
       ...definition, ...ranges.get(index)!,
@@ -147,7 +147,7 @@ const CALL_IMPORTS = `
 // locals inside bodies do not flood the outline.
 const SCOPES = new Set(["program", "export_statement", "statement_block", "module"])
 
-function definitions(query: Query, root: Node, grammar: Grammar, ranges?: Map<number, { start: number; end: number }>) {
+function definitions(query: Query, root: Node, grammar: Grammar, ranges?: Map<number, { start: number; end: number; startLine: number; endLine: number }>) {
   const found = new Map<number, { node: Node; name: Node; kind: string }>()
   query.matches(root).forEach((match) => {
     const definition = match.captures.find((capture) => capture.name.startsWith("definition."))
@@ -221,7 +221,13 @@ function literalSpan(node: Node) {
   const declaration = node.type === "variable_declarator" && node.parent?.namedChildCount === 1 ? node.parent : node
   const outer = ["export_statement", "decorated_definition"].includes(declaration.parent?.type ?? "")
     ? declaration.parent! : declaration
-  return { start: outer.startIndex, end: outer.endIndex }
+  return {
+    start: outer.startIndex,
+    end: outer.endIndex,
+    startLine: outer.startPosition.row + 1,
+    endLine: outer.endPosition.column === 0 && outer.endPosition.row > outer.startPosition.row
+      ? outer.endPosition.row : outer.endPosition.row + 1,
+  }
 }
 
 function exported(node: Node, name: string, parent: Definition | undefined, root: Node, grammar: Grammar) {

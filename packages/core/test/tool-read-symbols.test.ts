@@ -105,6 +105,8 @@ describe("read symbol source spans", () => {
     const result = await inspect("/work/a.ts", text)
     expect(result.complete).toBe(true)
     expect(result.candidates.map((item) => text.slice(item.span.start, item.span.end))).toEqual(["left = 1", "right = 2"])
+    const multiline = await inspect("/work/a.ts", "export const left = 1,\n  right = 2;\n")
+    expect(multiline.candidates.find((item) => item.name === "right")?.line).toBe(2)
   })
 
   test("preserves decorated Python and nested method source", async () => {
