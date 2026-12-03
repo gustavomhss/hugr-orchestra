@@ -7,7 +7,7 @@ on:
         description: Native checks to run
         type: choice
         required: true
-        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty, functional, mac-pid, x64-node-launch, x64-oracle-pin, x64-repl, unix-env]
+        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty, functional, mac-pid, x64-node-launch, x64-oracle-pin, x64-repl, unix-env, os-spawn]
 
 permissions:
   contents: read
@@ -461,3 +461,60 @@ jobs:
           cargo build --locked --workspace --bins
           cargo build --locked -p hugr-omni-node
           node bindings/node/test/hardening.mjs
+
+  mac-spawn:
+    name: macOS kernel spawn attribute comparison (${{ matrix.os }})
+    if: github.ref == 'refs/heads/omni-native-controls' && inputs.profile == 'os-spawn'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Prepare exact native inputs and record paired timings
+        run: |
+          cargo build --locked --release -p omni-fixture
+          xcrun clang -std=c11 -O2 -Wall -Wextra -Werror scripts/k4-darwin-spawn-control.c -o "$RUNNER_TEMP/omni-spawn-control"
+          mkdir -p qa/out/macos-spawn-control
+          fixture="$PWD/${CARGO_TARGET_DIR:-target}/release/omni-fixture"
+          shasum -a 256 "$fixture" | tee qa/out/macos-spawn-control/fixture.sha256
+          "$RUNNER_TEMP/omni-spawn-control" "$fixture" "$PWD" | tee qa/out/macos-spawn-control/paired.csv
+          shasum -a 256 -c qa/out/macos-spawn-control/fixture.sha256
+      - name: Retain the paired kernel measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: omni-mac-spawn-attributes-${{ matrix.os }}-${{ github.sha }}
+          path: native/omni/qa/out/macos-spawn-control/
+          if-no-files-found: warn
+          retention-days: 30
+
+  arm-environment:
+    name: Windows ARM64 raw Win32 environment before CRT
+    if: github.ref == 'refs/heads/omni-native-controls' && inputs.profile == 'os-spawn'
+    runs-on: windows-11-arm
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Observe the explicit two-entry environment through native Win32
+        shell: pwsh
+        working-directory: .
+        run: '& ./.github/omni-qualification/arm64-environment/run.ps1 -ExpectedHead $env:GITHUB_SHA'
+      - name: Retain the receipt and native executable proof
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: omni-win-arm64-raw-environment-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/omni-arm64-raw-environment/receipt.json
+            ${{ runner.temp }}/omni-arm64-raw-environment/raw-child-imports.txt
+            ${{ runner.temp }}/omni-arm64-raw-environment/raw-child.exe
+            ${{ runner.temp }}/omni-arm64-raw-environment/launcher.exe
+          if-no-files-found: warn
+          retention-days: 30
