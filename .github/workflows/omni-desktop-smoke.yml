@@ -14,7 +14,7 @@ permissions:
   actions: read
 jobs:
   visual:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -23,8 +23,12 @@ jobs:
           persist-credentials: false
       - name: Prepare the graphical session
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends xvfb xauth xdotool openbox imagemagick tesseract-ocr
+          packages=(xvfb xauth xdotool openbox imagemagick tesseract-ocr)
+          apt=(sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=12 -o Acquire::https::Timeout=12)
+          if ! timeout 75s "${apt[@]}" install -y -qq --no-install-recommends "${packages[@]}"; then
+            timeout 75s "${apt[@]}" update -qq
+            timeout 75s "${apt[@]}" install -y -qq --no-install-recommends "${packages[@]}"
+          fi
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Wait for the exact packaged build
         env:
