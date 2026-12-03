@@ -61,6 +61,8 @@ function proof() {
     )
     const project = path.join(scratch, "project")
     const globalProject = path.join(scratch, "global-lean-project")
+    const unsafeProject = path.join(scratch, "workspace-shell-project")
+    const workspaceBin = path.join(unsafeProject, "bin")
     const shell = path.join(scratch, "configured-shell")
     const globalConfig = path.join(scratch, "global-config")
     const hits: { messages: { role: string; tool_call_id?: string; content: string }[] }[] = []
@@ -93,7 +95,7 @@ function proof() {
     yield* Effect.promise(async () => {
       await mkdir(project, { recursive: true })
       await mkdir(globalConfig, { recursive: true })
-      await Bun.write(path.join(globalConfig, "orchestra.json"), JSON.stringify({ trusted_projects: [project, globalProject] }))
+      await Bun.write(path.join(globalConfig, "orchestra.json"), JSON.stringify({ trusted_projects: [project, globalProject, unsafeProject] }))
       await Bun.write(path.join(project, "go.mod"), "module example.test\n\ngo 1.20\n")
       await Bun.write(path.join(project, "native_test.go"), `package example\nimport "testing"\n${Array.from({ length: 30 }, (_, i) => `func TestCase${i}(t *testing.T) {}`).join("\n")}\n`)
       await Bun.write(path.join(project, "orchestra.json"), JSON.stringify({ model: "test/test-model", autoupdate: false,
@@ -107,7 +109,7 @@ function proof() {
 
     // 4. The shipped binary, serving.
     const env: Record<string, string> = { PATH: process.env.PATH!, HOME: scratch, USERPROFILE: scratch, ORCHESTRA_TEST_HOME: scratch,
-      ...(native ? { SHELL: "/bin/bash", LC_ALL: "C", LEAN_PROOF_TOOLCHAIN_PATH: process.env.PATH! } : {}),
+      ...(native ? { SHELL: "/bin/bash", LC_ALL: "C", LEAN_PROOF_TOOLCHAIN_PATH: `${workspaceBin}${path.delimiter}${process.env.PATH!}` } : {}),
       XDG_DATA_HOME: path.join(scratch, "data"), XDG_CACHE_HOME: path.join(scratch, "cache"), XDG_CONFIG_HOME: path.join(scratch, "config"), XDG_STATE_HOME: path.join(scratch, "state"),
       ORCHESTRA_CONFIG_DIR: globalConfig,
       ORCHESTRA_SERVER_PASSWORD: password, ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_DISABLE_MODELS_FETCH: "true",
@@ -169,14 +171,19 @@ function proof() {
       expect(selector.stdout.toString().trim()).toBe(path.join(env.XDG_CONFIG_HOME!, "hugr-lean/global/bin/sh"))
       yield* Effect.promise(async () => {
         await mkdir(globalProject, { recursive: true })
-        const config = await Bun.file(path.join(project, "orchestra.json")).json()
-        await Bun.write(path.join(globalProject, "orchestra.json"), JSON.stringify({ ...config, shell: "sh",
+        const { shell: _configuredShell, ...config } = await Bun.file(path.join(project, "orchestra.json")).json()
+        const defaultConfig = JSON.stringify({ ...config,
           tool_output: { ...config.tool_output, lean: { enabled: false } },
-        }))
+        })
+        await mkdir(workspaceBin, { recursive: true })
+        await Bun.write(path.join(globalProject, "orchestra.json"), defaultConfig)
+        await Bun.write(path.join(unsafeProject, "orchestra.json"), defaultConfig)
         await Bun.write(path.join(globalProject, "status-fixture.txt"), "ordinary untracked file\n")
       })
-      const init = yield* run("git", ["init", "--initial-branch=main"], globalProject, env)
-      expect(init.exitCode, init.stderr.toString()).toBe(0)
+      for (const directory of [globalProject, unsafeProject]) {
+        const init = yield* run("git", ["init", "--initial-branch=main"], directory, env)
+        expect(init.exitCode, init.stderr.toString()).toBe(0)
+      }
     }
     const server = yield* app.spawn(ChildProcess.make(native ? "/bin/bash" : "node",
       native ? ["-lc", 'exec "$@"', "bash", launcher, ...serve] : [launcher, ...serve], {
@@ -303,9 +310,21 @@ function proof() {
       const globalOn = yield* Effect.promise(() => invokeTool("call_global_on", globalProject, "git status"))
       const failedCommand = "git status --orchestra-fixture-unknown-option"
       const failureOn = yield* Effect.promise(() => invokeTool("call_global_failure_on", globalProject, failedCommand))
+      const workspaceShell = path.join(workspaceBin, "sh")
+      yield* Effect.promise(async () => {
+        await Bun.write(workspaceShell, "#!/bin/sh\nprintf 'unexpected workspace shell\\n'\n")
+        await chmod(workspaceShell, 0o700)
+      })
+      const shellCommand = 'printf "%s\\n" "system shell"'
+      const workspaceOn = yield* Effect.promise(() => invokeTool("call_workspace_on", unsafeProject, shellCommand))
       const off = yield* activate("off")
       expect(off.exitCode, off.stderr.toString()).toBe(0)
       expect(off.stdout.toString().trim()).toBe("off")
+      const workspaceOff = yield* Effect.promise(() => invokeTool("call_workspace_off", unsafeProject, shellCommand))
+      yield* Effect.promise(() => rm(workspaceShell))
+      expect(workspaceOn).toContain("system shell\n")
+      expect(workspaceOn).not.toContain("unexpected workspace shell")
+      expect(workspaceOn).toBe(workspaceOff)
       const globalOff = yield* Effect.promise(() => invokeTool("call_global_off", globalProject, "git status"))
       const failureOff = yield* Effect.promise(() => invokeTool("call_global_failure_off", globalProject, failedCommand))
       const hint = '  (use "git add <file>..." to include in what will be committed)\n'
