@@ -3,6 +3,8 @@ import { Context, Layer } from "effect"
 import { makeGlobalNode, makeLocationNode } from "../src/effect/app-node"
 import { Host } from "../src/host"
 import { LocationServiceMap } from "../src/location-service-map"
+import { locationServiceNames } from "../src/location-service-names"
+import { locationServices } from "../src/location-services"
 import { ScheduledTask } from "../src/scheduled-task"
 import { SessionV2 } from "../src/session"
 import { SessionExecution } from "../src/session/execution"
@@ -74,5 +76,9 @@ describe("Host.merge", () => {
     expect(() => Host.merge([{ id: "one", locationNodes: [ToolRegistry.node] }])).toThrow(
       `Host contribution Location node is not unique: ${ToolRegistry.node.name}`,
     )
+  })
+
+  test("validates contributions against the built-in Location graph's exact node names", () => {
+    expect(locationServiceNames).toEqual(locationServices.dependencies.map((item) => item.name))
   })
 })

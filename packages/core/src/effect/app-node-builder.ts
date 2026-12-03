@@ -1,5 +1,5 @@
-import { buildLocationServiceMap, type LocationError } from "../location-services"
-import { LocationServiceMap } from "../location-service-map"
+import { buildLocationServiceMap, LocationServiceMap } from "../location-service-map"
+import type { LocationError } from "../location-services"
 import { LayerNode } from "./layer-node"
 import { makeGlobalNode, type Node } from "./app-node"
 import { Context, Deferred, Layer } from "effect"

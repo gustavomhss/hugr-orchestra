@@ -7,7 +7,8 @@ import type { EventV2 } from "./event"
 import type { LayerNode } from "./effect/layer-node"
 import type { Node } from "./effect/app-node"
 import { LocationServiceMap } from "./location-service-map"
-import { locationServices, type LocationError } from "./location-services"
+import { locationServiceNames } from "./location-service-names"
+import type { LocationError } from "./location-services"
 import { ScheduledTask } from "./scheduled-task"
 import { SessionV2 } from "./session"
 import { SessionExecution } from "./session/execution"
@@ -38,6 +39,7 @@ export interface Contribution {
 
 // One coordinator per process: these stay owned by the composition root.
 const reserved = [SessionExecution.node, SessionV2.node, LocationServiceMap.node, ScheduledTask.node, ScheduledTask.daemonNode]
+const builtInLocationNames = new Set(locationServiceNames)
 
 /** Flatten contributions in order; synchronous because it only validates data. */
 export function merge(contributions: ReadonlyArray<Contribution>) {
@@ -51,8 +53,8 @@ export function merge(contributions: ReadonlyArray<Contribution>) {
   const node = repeated(nodes.map((item) => item.name))
   if (node) throw new Error(`Host contribution node is not unique: ${node}`)
   // A contributed Location node may not shadow a built-in one either; changing a built-in is a replacement.
-  const builtIn = new Set(locationServices.dependencies.map((item) => item.name))
-  const location = repeated(locationNodes.map((item) => item.name)) ?? locationNodes.find((item) => builtIn.has(item.name))?.name
+  const location =
+    repeated(locationNodes.map((item) => item.name)) ?? locationNodes.find((item) => builtInLocationNames.has(item.name))?.name
   if (location) throw new Error(`Host contribution Location node is not unique: ${location}`)
   const [first, ...rest] = contributions.flatMap((item) => (item.references ? [item.references] : []))
   const references: Layer.Layer<never, never, ReferenceServices> = !first ? Layer.empty : rest.length === 0 ? first : Layer.mergeAll(first, ...rest)

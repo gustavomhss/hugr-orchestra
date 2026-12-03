@@ -1,5 +1,5 @@
 import { Database } from "@orchestra/core/database/database"
-import { LocationServiceMap } from "@orchestra/core/location-services"
+import { LocationServiceMap } from "@orchestra/core/location-service-map"
 import { Location } from "@orchestra/core/location"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { SessionV2 } from "@orchestra/core/session"

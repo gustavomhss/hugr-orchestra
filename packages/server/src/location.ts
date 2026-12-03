@@ -1,6 +1,6 @@
 import { stat } from "node:fs/promises"
 import { Location } from "@orchestra/core/location"
-import { LocationServiceMap } from "@orchestra/core/location-services"
+import { LocationServiceMap } from "@orchestra/core/location-service-map"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { WorkspaceV2 } from "@orchestra/core/workspace"
 import { InvalidRequestError } from "@orchestra/protocol/errors"
