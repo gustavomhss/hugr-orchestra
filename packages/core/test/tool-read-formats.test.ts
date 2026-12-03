@@ -188,6 +188,7 @@ describe("read format acquisition", () => {
     expect((yield* ReadFormats.read(f.fs, f.git, { path: path.join(f.root, "src"), resource: "src", select: { git: { revision: "HEAD" } } }).pipe(Effect.flip)).message).toContain("repository root")
     const object = blob.git!.object
     const forged = Buffer.from("different answer\n", "utf8")
+    yield* f.fs.chmod(path.join(f.root, ".git", "objects", object.slice(0, 2), object.slice(2)), 0o644)
     yield* f.fs.writeFile(path.join(f.root, ".git", "objects", object.slice(0, 2), object.slice(2)),
       deflateSync(Buffer.concat([Buffer.from("blob " + forged.length + "\0"), forged])))
     expect((yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".",
