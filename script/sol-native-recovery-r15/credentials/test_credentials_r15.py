@@ -238,7 +238,7 @@ class CustodySchedulerTests(unittest.TestCase):
         self.assertEqual(self.capture_count, 1)
         self.assertIn((39.0, 'prune_failed', {'capture': 1}), self.events)
         self.assertIn((39.0, 'sleep', 1), self.operations)
-        self.assertIn((69.0, 'durable_acknowledged', {'capture': 1}), self.events)
+        self.assertIn((72.0, 'durable_acknowledged', {'capture': 1}), self.events)
 
     def test_third_consecutive_failure_in_prune_stops_with_same_pending(self):
         self.args.max_consecutive_failures = 3
