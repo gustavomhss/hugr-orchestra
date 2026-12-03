@@ -511,6 +511,31 @@ describe("structural read through canonical settlement", () => {
     }),
   )
 
+  it.live("auto-outlines a single class with multiple methods, not only top-level functions", () =>
+    withTools(({ root, registry }) => Effect.gen(function* () {
+      const prefix = Array.from({ length: 180 }, (_, i) => "// Context " + i).join("\n") + "\n"
+      const implementation = "export class Service {\n  a() { return 'A_BODY' }\n" +
+        "  b() { return 'B_BODY' }\n  c() { return 'C_BODY' }\n}\n"
+      yield* Effect.promise(() => Bun.write(path.join(root, "class.ts"), prefix + implementation))
+      const result = yield* settleTool(registry, call({ path: "class.ts" }, "auto-class"))
+      expect(selection(result).representation).toBe("outline")
+      expect(selection(result).total).toBe(4)
+      expect(nativeText(result)).not.toContain("A_BODY")
+    }), {
+      inspect: (_file, text) => Effect.succeed({
+        complete: true, basis: "tree-sitter" as const,
+        candidates: ["Service", "Service.a", "Service.b", "Service.c"].map((name) => {
+          const signature = name === "Service" ? "export class Service" : name.split(".")[1] + "()"
+          const start = text.indexOf(signature)
+          return { name, shortName: name.split(".").at(-1)!, symbolKind: name === "Service" ? "class" : "method",
+            line: 181, depth: name === "Service" ? 0 : 1,
+            span: { start, end: name === "Service" ? text.length : text.indexOf("\n", start) },
+            select: { symbol: name } }
+        }),
+      }),
+    }),
+  )
+
   it.live("keeps small, ambiguous, non-code and unstructured reads literal", () =>
     withTools(({ root, registry, indexCalls }) => Effect.gen(function* () {
       const source = Array.from({ length: 180 }, (_, i) => "// Context " + i).join("\n") + "\n" +
