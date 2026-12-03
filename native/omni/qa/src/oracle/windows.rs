@@ -1,5 +1,5 @@
-//! The Windows process table, from `Win32_Process` (CIM) through Windows PowerShell, which every Windows has. A
-//! process's identity is its pid with its creation time.
+//! The Windows process table, from `Win32_Process` (CIM) through PowerShell. A process's identity is its pid with
+//! its creation time.
 
 use super::{Proc, Usage, tool};
 
@@ -8,8 +8,14 @@ const SNAPSHOT: &str = "Get-CimInstance Win32_Process -Property ProcessId,Parent
     $(if ($_.CreationDate) { $_.CreationDate.ToFileTimeUtc() } else { 0 }), $_.Name }";
 
 fn powershell(script: &str) -> Result<String, String> {
+    // On the native Arm64 image, Windows PowerShell stalls importing CimCmdlets.
+    let program = if cfg!(target_arch = "aarch64") {
+        "pwsh.exe"
+    } else {
+        "powershell.exe"
+    };
     tool(
-        "powershell.exe",
+        program,
         &["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script],
     )
 }
