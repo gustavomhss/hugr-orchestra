@@ -66,7 +66,12 @@ describe("surface ReadManifest — fixed HEAD and native identity", () => {
     expect(first.readOperation.manifestId).toBe(first.readManifest.manifestId)
     expect(first.readOperation.operation).toMatchObject({ kind: "snapshot", scope: ".", direction: "none", policy: { readMode: "inspection" } })
     expect(first.readOperation.cacheKey).toBe(identifyReadOperation(first.readManifest, first.readOperation.operation).cacheKey)
-    expect(snapshot(path).readManifest.manifestId).toBe(first.readManifest.manifestId)
+    const stageArgs = ["ls-files", "--stage", "-z"]
+    const stageReads = vi.mocked(runGit).mock.calls.filter((call) =>
+      call[0] === path && call[1].length === stageArgs.length && call[1].every((arg, index) => arg === stageArgs[index]))
+    expect(stageReads).toHaveLength(2)
+    expect(first.readManifest.code?.trackedDigest).toBe(readDigest(runGit(path, stageArgs)))
+    expect(JSON.stringify(snapshot(path))).toBe(JSON.stringify(first))
   })
 
   it("identifies the consumed Git index separately from unconsumed source working-tree bytes", () => {

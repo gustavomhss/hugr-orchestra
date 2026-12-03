@@ -17,7 +17,7 @@ export interface CatalogCodeWitness {
 }
 
 /** Enumerate the Git index even when no knowledge store, facts or code index exists. */
-export function readCatalogCode(repoPath: string): CatalogCodeRead {
+export function readCatalogCode(repoPath: string): CatalogCodeRead & { readonly recaptureWitness: () => CatalogCodeWitness } {
   const stage = gitRead(repoPath, ["ls-files", "--stage", "-z"])
   const revision = gitRead(repoPath, ["rev-parse", "--verify", "HEAD"])?.trim() ?? null
   const tree = revision === null ? null : gitRead(repoPath, ["rev-parse", `${revision}^{tree}`])?.trim() ?? null
@@ -25,25 +25,28 @@ export function readCatalogCode(repoPath: string): CatalogCodeRead {
     const tab = entry.indexOf("\t")
     return tab === -1 ? [] : [entry.slice(tab + 1)]
   }))].sort()
+  const trackedDigest = stage === undefined ? null : readDigest(stage)
   return {
     source: {
       revision,
       tree,
-      trackedDigest: stage === undefined ? null : readDigest(stage),
+      trackedDigest,
       mode: "git-index",
       enumeration: stage === undefined ? "unavailable" : "complete",
       workingTreeConsumed: false,
     },
     files,
     matchesHead: revision !== null && gitRead(repoPath, ["diff-index", "--cached", "--name-only", "-z", revision, "--"]) === "",
+    recaptureWitness() {
+      const currentStage = gitRead(repoPath, ["ls-files", "--stage", "-z"])
+      const currentRevision = gitRead(repoPath, ["rev-parse", "--verify", "HEAD"])?.trim() ?? null
+      // Reuse only the deterministic digest of an identical input from this read. Both Git observations stay fresh.
+      const currentDigest = currentStage === stage
+        ? trackedDigest
+        : currentStage === undefined ? null : readDigest(currentStage)
+      return { source: { revision: currentRevision, trackedDigest: currentDigest } }
+    },
   }
-}
-
-/** Recapture the final Git observation without rebuilding unused catalog derivations. */
-export function readCatalogCodeWitness(repoPath: string): CatalogCodeWitness {
-  const stage = gitRead(repoPath, ["ls-files", "--stage", "-z"])
-  const revision = gitRead(repoPath, ["rev-parse", "--verify", "HEAD"])?.trim() ?? null
-  return { source: { revision, trackedDigest: stage === undefined ? null : readDigest(stage) } }
 }
 
 export function structuralCatalog(

@@ -39,7 +39,7 @@ import { gitStoreProvenance } from "../store-provenance.js"
 import { createVerifyFactLeg, verifyFactVerdict } from "../verify-fact-source.js"
 import { childrenOf, langCounts, trackedStore, withDrift } from "./read-git.js"
 import { readMemoryState, readOrientationState, readOwn, readTerritoryState } from "./read-own-memory.js"
-import { readCatalogCode, readCatalogCodeWitness, structuralCatalog } from "./read-catalog.js"
+import { readCatalogCode, structuralCatalog } from "./read-catalog.js"
 import { readCatalogIndex } from "./read-catalog-index.js"
 import type { CatalogIndexRead, CatalogIndexVerificationRead } from "./read-catalog-index.js"
 import { createReadSources, identifyReadOperation } from "./read-source.js"
@@ -215,7 +215,7 @@ function capturedSnapshot(repoPath: string, options: AtlasSurfaceOptions, verifi
     orientation: orientation.orientation,
     territories: territory.territories,
   }
-  const readManifest = snapshotReadManifest({ repoPath, options, code, finalCode: readCatalogCodeWitness(repoPath), index, store: files, sources, memory, orientation, territory, values })
+  const readManifest = snapshotReadManifest({ repoPath, options, code, finalCode: code.recaptureWitness(), index, store: files, sources, memory, orientation, territory, values })
   const readOperation = identifyReadOperation(readManifest, {
     kind: "snapshot",
     scope: ".",
