@@ -1,4 +1,6 @@
-// The QA terminal peer: cursor state only, not a screen or a product terminal emulator.
+// The QA terminal peer: cursor state and optional ConPTY prompt cells.
+import { PromptScreen } from "./prompt-screen.mjs";
+
 export class Terminal {
   #row = 1;
   #col = 1;
@@ -8,6 +10,7 @@ export class Terminal {
   #state = "text";
   #sequence = "";
   #string = "";
+  #promptScreen;
 
   constructor(cols = 100, rows = 30) {
     if (!Number.isSafeInteger(cols) || cols <= 0 || !Number.isSafeInteger(rows) || rows <= 0) {
@@ -15,6 +18,15 @@ export class Terminal {
     }
     this.cols = cols;
     this.rows = rows;
+  }
+
+  trackNodePrompt() { this.#promptScreen = new PromptScreen(this.cols, this.rows); }
+
+  promptCheckpoint() { return this.#promptScreen?.revision; }
+
+  nodePrompt(after) {
+    if (this.#unknown) throw new Error(`QA terminal cannot establish a rendered Node prompt: ${this.#unknown}`);
+    return this.#state === "text" && this.#promptScreen.matches(this.#row, this.#col, after);
   }
 
   push(text, lostBefore = 0) {
@@ -67,12 +79,13 @@ export class Terminal {
       }
       if (char === "\x1b") this.#state = "esc";
       else if (char === "\r") this.#move(this.#row, 1);
-      else if (char === "\n") this.#move(this.#row + 1, this.#col);
+      else if (char === "\n") this.#lineFeed(this.#col);
       else if (char === "\b") this.#move(this.#row, this.#col - 1);
       else if (char === "\t") this.#move(this.#row, Math.floor((this.#col - 1) / 8 + 1) * 8 + 1);
       else if (char === "\0" || char === "\x07" || char === "\x7f") continue;
       else if (char >= " " && char <= "~") {
-        if (this.#wrap) this.#move(this.#row + 1, 1);
+        if (this.#wrap) this.#lineFeed(1);
+        this.#promptScreen?.put(this.#row, this.#col, char);
         if (this.#col === this.cols) this.#wrap = true;
         else this.#col++;
       } else this.#invalidate("unknown control or Unicode cell width");
@@ -90,6 +103,11 @@ export class Terminal {
     this.#wrap = false;
   }
 
+  #lineFeed(col) {
+    if (this.#row === this.rows) this.#promptScreen?.scroll();
+    this.#move(this.#row + 1, col);
+  }
+
   #restore() {
     if (this.#saved) [this.#row, this.#col, this.#wrap] = this.#saved;
     else this.#invalidate("cursor restore without a saved position");
@@ -103,9 +121,17 @@ export class Terminal {
     const final = sequence.at(-1);
     const body = sequence.slice(0, -1);
     if (final === "m" && /^\d*(?:[;:]\d*)*$/.test(body)) return;
-    if ("hl".includes(final) && /^\?(?:1|25|2004)$/.test(body)) return;
+    if (this.#promptScreen && final === "q" && /^[0-6]? $/.test(body)) return;
+    if ("hl".includes(final)) {
+      if (this.#promptScreen && /^\?(?:1|12|25|1004|2004|9001)(?:;(?:1|12|25|1004|2004|9001))*$/.test(body)) {
+        if (body.slice(1).split(";").includes("25")) this.#promptScreen.visible = final === "h";
+        return;
+      }
+      if (/^\?(?:1|25|2004)$/.test(body)) return;
+    }
     if ("JK".includes(final) && /^\d*$/.test(body) && Number(body) <= (final === "J" ? 3 : 2)) {
       if (this.#wrap) this.#invalidate("erase at the pending wrap boundary");
+      else this.#promptScreen?.erase(this.#row, this.#col, final, Number(body));
       return;
     }
     if (!/^\d*(?:;\d*)?$/.test(body)) return this.#invalidate("unknown CSI effect");

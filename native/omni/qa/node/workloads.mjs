@@ -73,18 +73,21 @@ export async function shells(runner) {
     const body = async () => {
       const sh = spawnPty(ctx.spec(shell.program, shell.args, { env: { ...ctx.env, ...shell.env } }), ctx);
       if (sh === null) return { skip: `${shell.program} is not installed` };
-      await sh.expect(shell.prompt, STEP);
+      if (setup.os === "windows" && shell.name === "node-repl") sh.trackNodePrompt();
+      await sh.expectPrompt(shell.prompt, sh.promptCheckpoint(), STEP);
+      const afterSay = sh.promptCheckpoint();
       await sh.write(shell.say);
       await sh.expect(shell.said, STEP);
-      await sh.expect(shell.prompt, STEP);
+      await sh.expectPrompt(shell.prompt, afterSay, STEP);
       await sh.write(shell.long.replaceAll("${FIXTURE}", setup.fixture));
       await sh.expect(shell.longing, STEP);
+      const afterInterrupt = sh.promptCheckpoint();
       await sh.write("\x03");
       const interruptDeadline = Date.now() + STEP;
       const remaining = () => Math.max(0, interruptDeadline - Date.now());
       try {
         if (shell.interrupted !== undefined) await sh.expect(shell.interrupted, remaining());
-        await sh.expect(shell.prompt, remaining());
+        await sh.expectPrompt(shell.prompt, afterInterrupt, remaining());
       } catch (error) {
         throw new Error(`Ctrl-C: ${error.message}`);
       }

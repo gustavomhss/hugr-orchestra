@@ -3,6 +3,37 @@
 use super::Terminal;
 
 #[test]
+fn rendered_node_prompt_requires_fresh_cells_and_the_active_cursor() -> Result<(), String> {
+    for false_prompt in [
+        ">\u{1b}[1;2H",
+        ">\u{1b}[2;3H",
+        "> different text\u{1b}[1;3H",
+        "\u{1b}]0;> \u{7}\u{1b}[1;3H",
+        "\u{1b}[?25l>\u{1b}[1;3H",
+        ">\u{1b}[1;3H\u{1b}[2J",
+    ] {
+        let mut terminal = Terminal::new();
+        terminal.track_node_prompt();
+        terminal.feed(false_prompt, 0)?;
+        assert!(!terminal.node_prompt(0)?, "{false_prompt:?}");
+    }
+
+    let mut terminal = Terminal::new();
+    terminal.track_node_prompt();
+    let redraw = "\u{1b}[2J\u{1b}[3;1H\u{1b}[?25l>\u{1b}[K\r\n\u{1b}[K\r\n\u{1b}[3;3H\u{1b}[?25h";
+    for byte in redraw.as_bytes().chunks(1) {
+        terminal.feed(std::str::from_utf8(byte).map_err(|error| error.to_string())?, 0)?;
+    }
+    assert!(terminal.node_prompt(0)?);
+    let after = terminal.prompt_checkpoint().ok_or("missing prompt checkpoint")?;
+    terminal.feed("\u{1b}[2;3H\u{1b}[3;3H", 0)?;
+    assert!(!terminal.node_prompt(after)?);
+    terminal.feed("\u{1b}[30;1H>\u{1b}[K\r\n\u{1b}[29;3H", 0)?;
+    assert!(terminal.node_prompt(after)?);
+    Ok(())
+}
+
+#[test]
 fn original_r13_transcript_has_the_same_six_replies_across_chunks() -> Result<(), String> {
     let raw = include_bytes!(concat!(
         "../../../../../docs/evidence/qualification-2026-12-03/runs/93e4c37/pty-diagnostic/",

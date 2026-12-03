@@ -220,6 +220,19 @@ class OmniProc extends Proc {
     }
   }
   write = (data) => this.#terminal ? this.#terminal.write(data) : this.child.write(data);
+  trackNodePrompt() { this.#terminal.trackNodePrompt(); }
+  promptCheckpoint() { return this.#terminal.promptCheckpoint(); }
+  async expectPrompt(needle, after, withinMs) {
+    if (after === undefined) return this.expect(needle, withinMs);
+    const until = Date.now() + withinMs;
+    try {
+      while (!this.#terminal.nodePrompt(after)) {
+        if (!await this.more(until)) throw new Error("output ended");
+      }
+    } catch (error) {
+      throw new Error(`${error.message} waiting for the rendered Node prompt; last output ${JSON.stringify(this.seen.tail())}`);
+    }
+  }
   async stop(graceMs) {
     const t0 = performance.now();
     await this.child.stop({ graceMs });
