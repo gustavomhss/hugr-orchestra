@@ -1,10 +1,10 @@
-name: Focused Agents validation
+name: Focused Maestro history validation
 
 on:
   workflow_dispatch:
     inputs:
       app_source:
-        description: Exact App Shell candidate commit
+        description: Exact Maestro history candidate commit
         required: true
         type: string
 
@@ -12,8 +12,11 @@ permissions:
   contents: read
 
 jobs:
-  agents:
-    runs-on: ubuntu-24.04
+  browser:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 16
     env:
       APP_SOURCE: ${{ inputs.app_source }}
@@ -44,27 +47,56 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ steps.version.outputs.version }}-chromium
       - name: Install Chromium dependencies
         working-directory: packages/app-shell
+        if: runner.os == 'Linux'
         run: bunx playwright install-deps chromium
       - name: Install Chromium
         if: steps.playwright.outputs.cache-hit != 'true'
         working-directory: packages/app-shell
         run: bunx playwright install chromium
-      - name: Verify keyboard focus and picker layout
+      - name: Repeat the Windows Maestro history scenario from release qualification
         working-directory: packages/app-shell
         run: |
-          bun run test:e2e:local --retries=0 \
-            e2e/orchestra/visual-adversarial.spec.ts \
-            e2e/orchestra/agent-picker.browser.test.ts \
-            e2e/orchestra/agents-tools-design.spec.ts
-          bun run test:e2e:local --retries=0 --repeat-each=3 e2e/orchestra/visual-adversarial.spec.ts \
-            -g 'keyboard transitions|keyboard focus outlines|missing agent deep link'
+          bun run test:e2e:local --retries=0 --repeat-each=4 e2e/orchestra/maestro-workspace-navigation.spec.ts \
+            -g 'a pending history response cannot retake a different conversation'
       - name: Preserve Playwright evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: agents-focus-${{ inputs.app_source }}
+          name: maestro-history-${{ inputs.app_source }}
           path: |
             packages/app-shell/e2e/test-results
             packages/app-shell/e2e/playwright-report
           if-no-files-found: ignore
           retention-days: 7
+
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      APP_SOURCE: ${{ inputs.app_source }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.app_source }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify the exact candidate checkout
+        run: |
+          [[ "$APP_SOURCE" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$APP_SOURCE"
+      - uses: ./.github/actions/setup-bun
+      - name: Run the session store tests
+        working-directory: packages/app-shell
+        run: bun test --conditions=solid --preload ./happydom.ts ./src/context/server-session.test.ts
+      - name: Verify the new regression detects the previous implementation
+        working-directory: packages/app-shell
+        run: |
+          git show HEAD^:packages/app-shell/src/context/server-session.ts > src/context/server-session.ts
+          log="$RUNNER_TEMP/maestro-history-regression.log"
+          if NO_COLOR=1 bun test --conditions=solid --preload ./happydom.ts ./src/context/server-session.test.ts -t 'pagination while session metadata is pending' >"$log" 2>&1; then
+            cat "$log"
+            echo "The regression did not detect the previous implementation"
+            exit 1
+          fi
+          cat "$log"
+          rg '^\(fail\).*pagination while session metadata is pending' "$log"
