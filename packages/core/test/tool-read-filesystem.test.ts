@@ -312,4 +312,84 @@ describe("ReadToolFileSystem", () => {
     }),
   )
 
+  for (const [maxBytes, maximumRecordBytes] of [[512, 256], [1_000, 500]] as const) {
+    it.effect("keeps Unicode recovery records readable within a " + maxBytes + "-byte budget", () =>
+      Effect.gen(function* () {
+        const { fs, files, directory } = yield* fixture
+        const sourcePath = path.join(directory, "budgeted-source.txt")
+        const artifact = path.join(directory, "managed-fragments.txt")
+        const source = "🌕é\"\\".repeat(250) + "\r\n"
+        const limits = { maxLines: 2, maxBytes }
+        yield* files.writeFileString(sourcePath, source)
+
+        const result = yield* ReadToolFileSystem.read(fs, sourcePath, "budgeted-source.txt", { limit: 1 }, limits)
+        const recovered = fragments(result)
+        expect(recovered.map((part) => part.text).join("")).toBe(source)
+        for (const record of result.content.split("\n"))
+          expect(Buffer.byteLength(record, "utf-8")).toBeLessThanOrEqual(maximumRecordBytes)
+
+        // This is the textual body retained by the existing managed output store, not a second recovery mechanism.
+        yield* files.writeFileString(artifact, result.content)
+        const rows: string[] = []
+        for (let offset = 1; offset <= recovered.length; offset++) {
+          const page = yield* ReadToolFileSystem.read(fs, artifact, "managed-fragments.txt", { offset, limit: 1 }, limits)
+          expect("representation" in page && page.representation !== undefined).toBe(false)
+          expect(Buffer.byteLength(page.content, "utf-8")).toBeLessThanOrEqual(maximumRecordBytes)
+          expect(page).toMatchObject({
+            type: "text-page", offset, truncated: offset < recovered.length,
+          })
+          if (offset < recovered.length) expect(page).toMatchObject({ next: offset + 1 })
+          rows.push(page.content)
+        }
+        expect(rows.join("\n")).toBe(result.content)
+        expect(rows.map((row) => (JSON.parse(row) as { text: string }).text).join("")).toBe(source)
+      }),
+    )
+  }
+
+  it.effect("pages byte-small text when its complete line count exceeds the output budget", () =>
+    Effect.gen(function* () {
+      const { fs, files, directory } = yield* fixture
+      const file = path.join(directory, "many-lines.txt")
+      yield* files.writeFileString(file, "one\ntwo\nthree")
+
+      const result = yield* ReadToolFileSystem.read(
+        fs, file, "many-lines.txt", {}, { maxLines: 2, maxBytes: 1_000 },
+      )
+
+      expect(result).toMatchObject({ type: "text-page", content: "one", truncated: true, next: 2 })
+    }),
+  )
+
+  it.effect("still returns an entire tiny file under a budget too small for pagination", () =>
+    Effect.gen(function* () {
+      const { fs, files, directory } = yield* fixture
+      const file = path.join(directory, "tiny.txt")
+      yield* files.writeFileString(file, "hello")
+
+      const result = yield* ReadToolFileSystem.read(fs, file, "tiny.txt", {}, { maxLines: 1, maxBytes: 32 })
+
+      expect(result).toMatchObject({ encoding: "utf8", content: "hello" })
+    }),
+  )
+
+  for (const limits of [{ maxLines: 1, maxBytes: 1_000 }, { maxLines: 2, maxBytes: 511 }]) {
+    it.effect("refuses paged output without a usable line and byte recovery budget " + JSON.stringify(limits), () =>
+      Effect.gen(function* () {
+        const { fs, files, directory } = yield* fixture
+        const file = path.join(directory, "too-small-budget.txt")
+        yield* files.writeFileString(file, "one\ntwo")
+
+        const error = yield* ReadToolFileSystem.read(
+          fs, file, "too-small-budget.txt", { limit: 1 }, limits,
+        ).pipe(Effect.flip)
+
+        expect(error).toBeInstanceOf(ReadToolFileSystem.ReadOutputBudgetError)
+        expect(error.message).toBe(new ReadToolFileSystem.ReadOutputBudgetError({
+          resource: "too-small-budget.txt", ...limits,
+        }).message)
+      }),
+    )
+  }
+
 })
