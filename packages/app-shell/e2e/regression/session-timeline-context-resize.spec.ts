@@ -27,7 +27,8 @@ const messages = [...Array.from({ length: 8 }, (_, index) => turn(index, false))
 
 test.describe("regression: session timeline context group resize", () => {
   test("opens and closes grouped read evidence with the keyboard", async ({ page }) => {
-    const ref = "readref_" + "a".repeat(32)
+    const next = { ref: "readref_" + "a".repeat(32) }
+    const replay = { ref: "readref_" + "b".repeat(32) }
     await mockServer(page, [], turn(10, true, "completed", {
       read: {
         source: { canonical: `${directory}/src/recent-a.ts`, resource: "src/recent-a.ts", kind: "file" },
@@ -43,7 +44,8 @@ test.describe("regression: session timeline context group resize", () => {
         },
         fragment: { unit: "utf16", start: 0, end: 24 },
         more: true,
-        next: { ref },
+        next,
+        replay,
       },
     }))
     await configurePage(page)
@@ -63,8 +65,10 @@ test.describe("regression: session timeline context group resize", () => {
     await page.keyboard.press("Enter")
     await expect(evidence).toBeVisible()
     await expect(evidence.getByText("bytes · [0, 8), [16, 24)", { exact: true })).toBeVisible()
-    await expect(evidence.getByText(`read(${JSON.stringify({ ref })})`, { exact: true })).toBeVisible()
-    await expect(evidence.getByRole("button", { name: "Copy read call", exact: true })).toBeVisible()
+    await expect(evidence.getByText(`read(${JSON.stringify(next)})`, { exact: true })).toBeVisible()
+    await expect(evidence.getByText(`read(${JSON.stringify(replay)})`, { exact: true })).toBeVisible()
+    await expect(evidence.getByRole("button", { name: "Copy continuation call", exact: true })).toBeVisible()
+    await expect(evidence.getByRole("button", { name: "Copy replay call", exact: true })).toBeVisible()
     await expect(summary).toBeFocused()
     await page.keyboard.press("Enter")
     await expect(card).toHaveCount(0)
