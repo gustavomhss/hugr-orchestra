@@ -84,7 +84,7 @@ describe("live LSP navigation transport", () => {
     expectSpawn(import.meta.path)
     await client(async (opened, file) => {
       expect(await opened.navigate(request(file))).toEqual({ status: "unsupported", reason: "server-capability" })
-      expect(await opened.connection.sendRequest("orchestra/current", { uri: pathToFileURL(file).href })).toBeNull()
+      expect(await opened.connection.sendRequest<string | null>("orchestra/current", { uri: pathToFileURL(file).href })).toBeNull()
     }, ["--unsupported"])
     await client(async (opened, file) => {
       expect(await opened.navigate(request(file, "empty"))).toEqual({ status: "ok", result: [], truncated: false })
@@ -95,7 +95,7 @@ describe("live LSP navigation transport", () => {
     expectSpawn(import.meta.path)
     for (const mode of ["--utf8", "--no-sync"]) await client(async (opened, file) => {
       expect(await opened.navigate(request(file))).toEqual({ status: "unsupported", reason: "source-synchronization" })
-      expect(await opened.connection.sendRequest("orchestra/current", { uri: pathToFileURL(file).href })).toBeNull()
+      expect(await opened.connection.sendRequest<string | null>("orchestra/current", { uri: pathToFileURL(file).href })).toBeNull()
     }, [mode])
   })
 
@@ -109,11 +109,11 @@ describe("live LSP navigation transport", () => {
       await writeFile(file, "disk-after")
       const opening = opened.notify.open({ path: file })
       expect(await opened.navigate(request(file, "another"))).toMatchObject({ status: "unavailable" })
-      expect(await opened.connection.sendRequest("orchestra/current", { uri: pathToFileURL(file).href })).toBe("hold:captured")
+      expect(await opened.connection.sendRequest<string | null>("orchestra/current", { uri: pathToFileURL(file).href })).toBe("hold:captured")
       await opened.connection.sendRequest("orchestra/release")
       expect(await navigating).toMatchObject({ status: "ok" })
       await opening
-      expect(await opened.connection.sendRequest("orchestra/current", { uri: pathToFileURL(file).href })).toBe("disk-after")
+      expect(await opened.connection.sendRequest<string | null>("orchestra/current", { uri: pathToFileURL(file).href })).toBe("disk-after")
     })
   })
 
