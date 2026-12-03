@@ -16,6 +16,7 @@ jobs:
       FEATURE_PARENT: 913672cd103d9667a55565236fc87d37ce1f2582
       DEV_PARENT: dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33
       BOOTSTRAP_TREE: 0227f6fe99cd1bbecc679eed939b188385c13263
+      BOOTSTRAP_COMMIT: 77a4ae86e616b783e105dde4480273da35d0cf1b
       BOOTSTRAP_LOCK: ea7d0c7c4c935df3749c66af7ee80f30df615bb5
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -28,6 +29,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          git fetch --no-tags --depth=2 origin "$BOOTSTRAP_COMMIT"
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict'
           import { createHash } from 'node:crypto'
@@ -38,19 +40,20 @@ jobs:
           assert.equal(process.platform, 'linux')
           assert.equal(process.env.GITHUB_REPOSITORY, 'gustavomhss/hugr-orchestra')
           assert.equal(git('rev-parse', 'HEAD'), process.env.GITHUB_SHA)
-          assert.equal(git('rev-parse', 'HEAD^1^{tree}'), process.env.BOOTSTRAP_TREE)
-          assert.equal(git('rev-list', '--parents', '-n', '1', 'HEAD^1').split(' ').slice(1).join(' '),
+          assert.equal(git('rev-parse', `${process.env.BOOTSTRAP_COMMIT}^{tree}`), process.env.BOOTSTRAP_TREE)
+          assert.equal(git('rev-list', '--parents', '-n', '1', process.env.BOOTSTRAP_COMMIT).split(' ').slice(1).join(' '),
             `${process.env.FEATURE_PARENT} ${process.env.DEV_PARENT}`)
-          assert.equal(git('diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD^1', 'HEAD'),
+          assert.equal(git('diff-tree', '--no-commit-id', '--name-only', '-r', process.env.BOOTSTRAP_COMMIT, 'HEAD'),
             '.github/workflows/atlas-lock-refresh.yml')
           assert.equal(git('rev-parse', 'HEAD:bun.lock'), process.env.BOOTSTRAP_LOCK)
           assert.equal(git('status', '--porcelain', '--untracked-files=no'), '')
-          const manifests = git('ls-files', '-z').split('\0').filter(file => /(^|\/)package\.json$/.test(file)).sort()
+          const manifests = git('ls-files', '-z', '--', 'package.json', ':(glob)**/package.json')
+            .split('\0').filter(Boolean).sort()
           const receipt = {
             schemaVersion: 1, kind: 'atlas-r32-official-linux-lock-producer', qualified: false,
             startedAt: new Date().toISOString(), runId: process.env.GITHUB_RUN_ID,
             runAttempt: process.env.GITHUB_RUN_ATTEMPT, source: process.env.GITHUB_SHA,
-            integrationSource: git('rev-parse', 'HEAD^1'), integrationTree: process.env.BOOTSTRAP_TREE,
+            integrationSource: process.env.BOOTSTRAP_COMMIT, integrationTree: process.env.BOOTSTRAP_TREE,
             parents: [process.env.FEATURE_PARENT, process.env.DEV_PARENT],
             bootstrapLock: { gitBlob: process.env.BOOTSTRAP_LOCK, sha256: hash('bun.lock') },
             manifests: manifests.map(path => ({ path, sha256: hash(path) })),
