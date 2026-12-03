@@ -10,6 +10,7 @@ import { GlobTool } from "./glob"
 import { GrepTool } from "./grep"
 import { LeanRecallTool } from "./lean-recall"
 import { LiveLookTool } from "./live-look"
+import { LspTool } from "./lsp"
 import { MeetingRecallTool } from "./meeting-recall"
 import { QuestionTool } from "./question"
 import { ReadTool } from "./read"
@@ -32,7 +33,7 @@ import { CapabilityTools } from "../capability/tools"
  * services once to this merged set.
  *
  * TODO: Port the remaining launch-follow-up leaves deliberately: edit fuzzy
- * parity, LSP,
+ * parity,
  * repo_clone, repo_overview, and Rune/code mode. Keep MCP and plugin
  * transforms separate from this static built-in list.
  */
@@ -49,6 +50,7 @@ export const node = makeLocationNode({
     GrepTool.node,
     LeanRecallTool.node,
     LiveLookTool.node,
+    LspTool.node,
     MeetingRecallTool.node,
     QuestionTool.node,
     ReadTool.node,

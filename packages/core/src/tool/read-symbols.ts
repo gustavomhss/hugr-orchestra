@@ -33,8 +33,9 @@ export const node = makeLocationNode({ service: Service, layer, deps: [LSP.node]
 export const inspect = Effect.fn("ReadSymbols.inspect")(function* (lsp: Pick<LSP.Interface, "documentSymbolSnapshot">, path: string, text: string): Effect.fn.Return<Result> {
   const snapshots = yield* lsp.documentSymbolSnapshot({ file: path, text })
   const result = normalize(path, text, snapshots)
-  if (snapshots.length && result.complete && result.candidates.length) return result
-  // Reuse the shipped research grammar layer. No index build, external process, or second file read is involved.
+  // A synchronized LSP range proves location, not the implementation boundary or attached documentation. Prefer
+  // the local grammar for literal headers and spans; never present an LSP detail string as original source.
+  // No index build, external process, or second file read is involved.
   const { CodeIndexFilter } = yield* Effect.promise(() => import("../research-toolkit/code-index/filter"))
   const grammar = CodeIndexFilter.grammar(path)
   if (!grammar) return snapshots.length ? result : {
@@ -55,10 +56,17 @@ export const inspect = Effect.fn("ReadSymbols.inspect")(function* (lsp: Pick<LSP
       span: { start: item.start, end: item.end },
       line: item.startLine,
       depth,
+      symbolKind: item.kind,
+      ...(item.signature === undefined ? {} : {
+        signature: item.signature,
+        signatureTruncated: item.signatureTruncated,
+        signatureBytes: item.signatureBytes,
+      }),
       select: { symbol: item.qualified },
     }]
   })
   const complete = parsed.coverage.complete && parsed.definitions.length <= MAX_SYMBOLS && candidates.length === selected.length
+  if ((!parsed.coverage.complete || !candidates.length) && result.complete && result.candidates.length) return result
   if (!complete && !candidates.length && result.candidates.length) return result
   return {
     candidates,
@@ -116,6 +124,8 @@ export function normalize(_path: string, text: string, snapshots: readonly LSP.D
     }
     const candidate: Candidate = {
       name, shortName: item.name, span, line: lineAt(span.start, lines.starts), depth: next.depth,
+      symbolKind: typeof item.kind === "number" && Number.isSafeInteger(item.kind)
+        ? LSP_KINDS[item.kind - 1] ?? "symbol" : "symbol",
       select: { symbol: name },
     }
     const key = JSON.stringify([name, span.start, span.end])
@@ -141,6 +151,13 @@ export function normalize(_path: string, text: string, snapshots: readonly LSP.D
       : snapshots.length ? "unverified-symbols" : "no-active-language-server" } : {}),
   }
 }
+
+// LSP SymbolKind numeric values are presentation metadata only; source and name anchors are validated above.
+const LSP_KINDS = [
+  "file", "module", "namespace", "package", "class", "method", "property", "field", "constructor", "enum",
+  "interface", "function", "variable", "constant", "string", "number", "boolean", "array", "object", "key",
+  "null", "enum-member", "struct", "event", "operator", "type-parameter",
+] as const
 
 function record(value: unknown): Record<string, unknown> | undefined {
   return value !== null && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : undefined

@@ -16,15 +16,19 @@ import { FSUtil } from "../fs-util"
 import { LocationMutation } from "../location-mutation"
 import { LSP } from "../lsp"
 import { PermissionV2 } from "../permission"
+import { AbsolutePath } from "../schema"
+import { EditSymbol } from "./edit-symbol"
 import { FileReads } from "./file-reads"
 import { ToolPermissionFailure } from "./permission-failure"
+import { ReadSymbols } from "./read-symbols"
+import { ReadToolFileSystem } from "./read-filesystem"
 import { ToolRegistry } from "./registry"
 import { Tool } from "./tool"
 import { Tools } from "./tools"
 
 export const name = "edit"
 
-export const Input = Schema.Struct({
+const TextInput = Schema.Struct({
   path: Schema.String.annotate({
     description: "The file to edit, absolute or relative to the working directory",
   }),
@@ -34,6 +38,18 @@ export const Input = Schema.Struct({
     description: "Replace all exact occurrences of oldString (default false)",
   }),
 })
+
+export const Input = Schema.Union([
+  TextInput,
+  Schema.Struct({
+    path: TextInput.fields.path,
+    select: EditSymbol.Select.annotate({ description: "One exact or qualified symbol from a current read" }),
+    newString: Schema.String.annotate({ description: "Replacement for the exact source span returned by read, or literal text to insert" }),
+    placement: EditSymbol.Placement.pipe(Schema.optional).annotate({
+      description: "Replace the selected source span (default), or insert literal text before/after it; include separator whitespace",
+    }),
+  }),
+])
 
 export const Output = Schema.Struct({
   files: Schema.Array(FileDiff.Info),
@@ -99,6 +115,8 @@ const layer = Layer.effectDiscard(
     const permission = yield* PermissionV2.Service
     const lsp = yield* LSP.Service
     const reads = yield* FileReads.Service
+    const reader = yield* ReadToolFileSystem.Service
+    const symbols = yield* ReadSymbols.Service
 
     yield* tools
       .register({
@@ -110,11 +128,19 @@ const layer = Layer.effectDiscard(
 - \`oldString\` cannot be empty and must differ from \`newString\`; to create a file, use \`write\`.
 - The file keeps its line endings and any byte-order mark.
 - A relative \`path\` resolves from the working directory; a path outside it asks the owner first.
-- The result names the file and the number of replacements.`,
+- The result names the file and the number of replacements.
+- For a source revision observed by \`read\` (including an outline) or a successful write in this Session, use \`path, select:{symbol:"Name"}, newString\` instead of \`oldString\`. The source must still match that observation. Read the selected declaration first to understand its behavior. This replaces the exact source span returned by read, including attached documentation; preserve comments you want to keep. In a multi-binding declaration the span can be only one declarator, so keep its surrounding syntax valid. Optional \`placement:"before"|"after"\` inserts literal text at its boundary; include separator whitespace. Ambiguous or incomplete symbol indexes refuse the change.`,
             input: Input,
+            inputParseOptions: { onExcessProperty: "error" },
             output: Output,
             toModelOutput: ({ input, output }) => [
-              { type: "text", text: toModelOutput(output, input.oldString, input.newString) },
+              { type: "text", text: "oldString" in input
+                ? toModelOutput(output, input.oldString, input.newString)
+                : [
+                    `Edited symbol ${input.select.symbol} (${input.placement ?? "replace"}): ${output.files[0]?.file}`,
+                    "Replacements: 1",
+                    ...(output.diagnostics ? [output.diagnostics] : []),
+                  ].join("\n") },
             ],
             execute: (input, context) => {
               const unableToEdit = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
@@ -134,12 +160,12 @@ const layer = Layer.effectDiscard(
                   messageID: context.assistantMessageID,
                   callID: context.toolCallID,
                 }
-                if (input.oldString === input.newString) {
+                if ("oldString" in input && input.oldString === input.newString) {
                   return yield* new ToolFailure({
                     message: "No changes to apply: oldString and newString are identical.",
                   })
                 }
-                if (input.oldString === "") {
+                if ("oldString" in input && input.oldString === "") {
                   return yield* new ToolFailure({
                     message: "oldString must not be empty. Use write to create or overwrite a file.",
                   })
@@ -158,6 +184,15 @@ const layer = Layer.effectDiscard(
                   )
                 }
 
+                if ("select" in input)
+                  yield* unableToEdit(permission.assert({
+                    action: "read",
+                    resources: [target.resource],
+                    save: ["*"],
+                    sessionID: context.sessionID,
+                    agent: context.agent,
+                    source: permissionSource,
+                  }))
                 yield* unableToEdit(
                   permission.assert({
                     action: "edit",
@@ -168,29 +203,60 @@ const layer = Layer.effectDiscard(
                     source: permissionSource,
                   }),
                 )
-                const source = decodeUtf8(yield* unableToEdit(fs.readFile(target.canonical)))
+                const source = "select" in input
+                  ? yield* Effect.gen(function* () {
+                      const unchanged = yield* reads.unchanged(context.sessionID, target.canonical)
+                      if (!unchanged)
+                        return yield* new ToolFailure({
+                          message: "Read the source in the current Session before editing it. No verified source observation is available.",
+                        })
+                      const captured = yield* reader.read(AbsolutePath.make(target.canonical), target.resource, {},
+                        { maxLines: ReadToolFileSystem.MAX_READ_LINES, maxBytes: ReadToolFileSystem.MAX_READ_BYTES }, "utf8")
+                        .pipe(Effect.mapError((error) => ToolPermissionFailure.of(error) ?? new ToolFailure({ message: error.message })))
+                      const acquisition = ReadToolFileSystem.observation(captured)?.acquisition
+                      if (!acquisition || acquisition.revision.kind !== "sha256" ||
+                        acquisition.source.canonical !== target.canonical)
+                        return yield* new ToolFailure({ message: "Cannot verify the symbol source. Read the current file again." })
+                      const content = Buffer.from(acquisition.content, "utf8")
+                      if (!unchanged(content))
+                        return yield* new ToolFailure({ message: "File changed since this Session read it. Read the symbol again before editing." })
+                      // Keep the BOM in the parser's text so all source offsets refer to these exact bytes.
+                      return { bom: false, content, text: acquisition.content }
+                    })
+                  : decodeUtf8(yield* unableToEdit(fs.readFile(target.canonical)))
                 const ending = detectLineEnding(source.text)
-                const oldString = convertToLineEnding(input.oldString, ending)
                 const newString = convertToLineEnding(input.newString, ending)
-                const replacements = countOccurrences(source.text, oldString)
-                if (replacements === 0) {
-                  return yield* new ToolFailure({
-                    message:
-                      "Could not find oldString in the file. It must match exactly, including whitespace and indentation.",
-                  })
-                }
-                if (replacements > 1 && input.replaceAll !== true) {
-                  return yield* new ToolFailure({
-                    message:
-                      "Found multiple exact matches for oldString. Provide more surrounding context or set replaceAll to true.",
-                  })
-                }
-
-                // A replacer function, not the string: `$&`, `$'`, `` $` `` and `$$` in newString are code to keep as written.
-                const replaced =
-                  input.replaceAll === true
-                    ? source.text.replaceAll(oldString, () => newString)
-                    : source.text.replace(oldString, () => newString)
+                const change = "select" in input
+                  ? {
+                      replacements: 1,
+                      replaced: yield* EditSymbol.plan({
+                        text: source.text,
+                        indexed: yield* symbols.inspect(target.canonical, source.text),
+                        symbol: input.select.symbol,
+                        replacement: newString,
+                        placement: input.placement ?? "replace",
+                      }),
+                    }
+                  : yield* Effect.gen(function* () {
+                      const oldString = convertToLineEnding(input.oldString, ending)
+                      const replacements = countOccurrences(source.text, oldString)
+                      if (replacements === 0)
+                        return yield* new ToolFailure({
+                          message: "Could not find oldString in the file. It must match exactly, including whitespace and indentation.",
+                        })
+                      if (replacements > 1 && input.replaceAll !== true)
+                        return yield* new ToolFailure({
+                          message: "Found multiple exact matches for oldString. Provide more surrounding context or set replaceAll to true.",
+                        })
+                      // Replacement text is literal, including JavaScript replacement tokens such as $&.
+                      return {
+                        replacements,
+                        replaced: input.replaceAll === true
+                          ? source.text.replaceAll(oldString, () => newString)
+                          : source.text.replace(oldString, () => newString),
+                      }
+                    })
+                const replaced = change.replaced
                 const counts = diffLines(source.text, replaced).reduce(
                   (result, item) => ({
                     additions: result.additions + (item.added ? (item.count ?? 0) : 0),
@@ -220,7 +286,7 @@ const layer = Layer.effectDiscard(
                       ...counts,
                     },
                   ],
-                  replacements,
+                  replacements: change.replacements,
                   diagnostics: diagnosticReport || undefined,
                 } satisfies Output
               })
@@ -244,5 +310,7 @@ export const node = makeLocationNode({
     PermissionV2.node,
     LSP.node,
     FileReads.node,
+    ReadToolFileSystem.node,
+    ReadSymbols.node,
   ],
 })
