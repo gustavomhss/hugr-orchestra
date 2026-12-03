@@ -72,16 +72,26 @@ test("compact keyboard transitions focus the destination and restore the origina
   await setup(page, { scheme: "light", models: true, roster: nativeAgents })
   const events = await installSseTransport(page, { server: serverA })
   const reconnect = async () => {
-    // The app suppresses directory refreshes for 1.5 seconds after bootstrap.
-    await page.waitForTimeout(1_700)
+    // Advance past the bootstrap cooldown while the reconnect timers keep running normally.
+    const now = await page.evaluate(() => Date.now())
+    await page.clock.setFixedTime(now + 2_000)
     const before = await events.waitForConnection()
-    const refreshed = page.waitForResponse((response) => {
-      const url = new URL(response.url())
-      return url.origin === serverA && url.pathname === "/api/mcp" && response.ok()
-    })
+    const refreshed = ["/api/provider", "/api/model", "/api/model/default", "/api/mcp"].map((path) =>
+      page
+        .waitForResponse((response) => {
+          const url = new URL(response.url())
+          return (
+            url.origin === serverA &&
+            url.pathname === path &&
+            url.searchParams.get("location[directory]") === directory &&
+            response.ok()
+          )
+        })
+        .then((response) => response.finished()),
+    )
     await events.close()
     await events.waitForConnection({ after: before.id })
-    expect(await (await refreshed).finished()).toBeNull()
+    expect(await Promise.all(refreshed)).toEqual([null, null, null, null])
   }
   const detail = Promise.withResolvers<void>()
   const detailRequested = Promise.withResolvers<void>()
