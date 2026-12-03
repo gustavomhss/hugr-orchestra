@@ -275,7 +275,7 @@ do {
         [regex]::IsMatch((Normalize-Ocr $_), [regex]::Escape('Pinned artifact installer'), [Text.RegularExpressions.RegexOptions]::IgnoreCase)
       } | Select-Object -First 1)[0]
       $archiveNamePattern = [regex]::Escape([string]$statement.archiveName).Replace('1_', '[1Il]_')
-      if (!$archiveLine -or ![regex]::IsMatch([string]$archiveLine, $archiveNamePattern, [Text.RegularExpressions.RegexOptions]::IgnoreCase)) {
+      if (!$archiveLine -or ![regex]::IsMatch([string]$archiveLine, '(?<![A-Za-z0-9_.-])' + $archiveNamePattern + '(?![A-Za-z0-9_.-])', [Text.RegularExpressions.RegexOptions]::IgnoreCase)) {
         $missing += "Archive filename: " + $statement.archiveName
       }
     }
@@ -284,7 +284,7 @@ do {
         [regex]::IsMatch($_, '(?i)^\s*ID\s*[^0-9a-z\r\n]{1,3}\s*"?[0-9a-fOIl]{8}-[0-9a-fOIl]{4}-[0-9a-fOIl]{4}-[0-9a-fOIl]{4}-[0-9a-fOIl]{12}')
       } | Select-Object -First 1)[0]
       $idMatch = [regex]::Match([string]$idLine,
-        '(?i)^\s*ID\s*[^0-9a-z\r\n]{1,3}\s*"?([0-9a-fOIl]{8}-[0-9a-fOIl]{4}-[0-9a-fOIl]{4}-[0-9a-fOIl]{4}-[0-9a-fOIl]{12})')
+        '(?i)^\s*ID\s*[^0-9a-z\r\n]{1,3}\s*"?([0-9a-fOIl]{8}-[0-9a-fOIl]{4}-[0-9a-fOIl]{4}-[0-9a-fOIl]{4}-[0-9a-fOIl]{12})(?![0-9a-z-])')
       $observedID = $idMatch.Groups[1].Value.ToLowerInvariant().Replace('o', '0').Replace('i', '1').Replace('l', '1')
       if (!$idMatch.Success -or $observedID -cne ([string]$statement.archiveUUID).ToLowerInvariant()) {
         $missing += "Archive ID: " + $statement.archiveUUID
