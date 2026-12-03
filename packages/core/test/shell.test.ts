@@ -33,6 +33,8 @@ describe("shell", () => {
     await writeFile(hostShell, "#!/bin/sh\n", { mode: 0o700 })
     const workspaceAlias = path.join(host.path, "workspace")
     await symlink(workspace.path, workspaceAlias)
+    const workdir = path.join(workspace.path, "nested")
+    await mkdir(workdir)
     await symlink(localShell, path.join(host.path, "sh"))
     const colonPath = path.join(host.path, "host:shells")
     const colonAlias = path.join(host.path, "host-shells")
@@ -43,6 +45,7 @@ describe("shell", () => {
     for (const unsafe of ["", ".", "bin", workspace.path, workspaceAlias, host.path, colonAlias]) {
       expect(await Shell.hostSh([fallback.path, unsafe].join(path.delimiter), [workspace.path])).toBe("/bin/sh")
     }
+    expect(await Shell.hostSh([fallback.path, workspace.path].join(path.delimiter), [workspaceAlias, workdir])).toBe("/bin/sh")
     expect(await Shell.hostSh(undefined, [workspace.path])).toBe("/bin/sh")
   })
 

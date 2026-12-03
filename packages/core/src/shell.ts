@@ -151,7 +151,10 @@ export function posix(file: string) {
 
 /** Resolve a user's PATH shell without letting the command's working tree supply its default interpreter. */
 export async function hostSh(searchPath: string | undefined, workspaces: readonly string[]) {
-  const inWorkspace = (file: string) => workspaces.some((workspace) => FSUtil.contains(workspace, file))
+  const physical = await Promise.all(workspaces.map((workspace) => realpath(workspace).catch(() => undefined)))
+  if (physical.some((workspace) => workspace === undefined)) return "/bin/sh"
+  const roots = [...workspaces, ...physical.filter((workspace) => workspace !== undefined)]
+  const inWorkspace = (file: string) => roots.some((workspace) => FSUtil.contains(workspace, file))
   const entries = (searchPath ?? "").split(path.delimiter)
   // A PATH wrapper may delegate to a later entry. Validate the full chain while preserving the command's PATH.
   if (entries.some((entry) => !path.isAbsolute(entry) || inWorkspace(entry))) return "/bin/sh"
