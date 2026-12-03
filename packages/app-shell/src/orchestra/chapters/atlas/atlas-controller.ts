@@ -122,13 +122,16 @@ export function createAtlasController(
     if (!owner || life.disposed || state.unavailable) return
     read?.abort()
     const order = ++life.sequence
-    setState({ loading: true, error: undefined })
-    read = request()
-    // D34: the review log is read beside the snapshot, under the same abort, so the two always match.
-    const [data, review] = await Promise.all([
-      run((transport, signal) => transport.snapshot(signal), read),
-      run((transport, signal) => transport.review(signal), read),
-    ])
+    const [data, review] = await batch(() => {
+      const abort = request()
+      read = abort
+      setState({ loading: true, error: undefined })
+      // D34: both requests start under the same abort before loading observers can select another owner.
+      return Promise.all([
+        run((transport, signal) => transport.snapshot(signal), abort),
+        run((transport, signal) => transport.review(signal), abort),
+      ])
+    })
     // A previous owner/refresh may have resolved its snapshot before abort while its review was pending.
     // Never publish that old snapshot after a newer refresh (including a new owner selection) starts.
     if (life.disposed || state.unavailable || order !== life.sequence) return
