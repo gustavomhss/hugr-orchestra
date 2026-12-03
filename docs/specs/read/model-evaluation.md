@@ -1,6 +1,6 @@
 # Read evolution: model usability evaluation
 
-Status: **PREPARED; live pilot NOT_RUN**. Deterministic runtime qualification passed at `1fa189fce0ab4ec6604c343113d54a3c2cdf0a0a`; the runtime/probe-staging follow-up is in progress. Models are pinned below. Planned counts and engineering targets are not measured task outcomes.
+Status: **BLOCKED by expired provider credentials before any task episode**. Frozen source `759c4ad3c7820683bc45d7ca1df45764f2c47ebd` passed deterministic qualification at `5c5de69ba3f5950690afb4e805fc6dfae99b6d54`. In [run 47159375070](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47159375070), both common accounting probes returned HTTP 401, `API key expired`. No read-schema probe or task episode reached a model. No task-success, token-ratio or model-efficiency result is claimed.
 
 ## Question
 
@@ -154,16 +154,43 @@ The core pilot chooses the common contract. Each later adapter also needs a boun
 
 Shared-evidence and UI work need explicit unauthorized replay, missing context, expiry and disjoint coverage cases. Scope these tests to the concrete risk rather than expanding the entire pilot by default.
 
+
+## Pre-registered fairness and concision review
+
+Natural task success accepts sufficient evidence from the actual canonical read **or grep**. Correctly answering from a grep result is not a failed read workflow and enters paired successful cost comparisons normally. Empty or insufficient tool evidence cannot pass. R09 retains its actual initial read and observed blocked-read requirement; R10 retains its fresh post-compaction read and normalized-request content proof. The independent byte-coverage/revision oracle applies to read receipts; a grep result does not acquire a fictitious read receipt.
+
+The common fixture budget is deliberately **40 rendered lines / 4,096 bytes**, with **8 lines / 1,024 bytes** in R03 and R09. These stress continuation and bound episode cost; they are not the normal product defaults or representative workload proportions. Parser-cold and parser-warm refer to local parser state. Disabling client cache placement does not disable provider prefix caching, and the prerequisite probes can warm provider caches. Provider input-token counters include cached prompt tokens; actual cached counts and charges are reported separately, with missing counts left unknown.
+
+The required concision review examined the unchanged C2 public definition before live execution. Its 177-word description meets the provisional 180-word target. Actual normalized definition bytes are **C0 1,201; C1 1,343; C2 4,395**. The resulting 3.659×/3.273× ratios are byte ratios, not measured tokenizer ratios. Ten strictly typed selectors account for much of the added schema.
+
+Four shorter field annotations and three prose consolidations could preserve the current rules while saving 194 serialized bytes, approximately 4.4%, and reduce the description to 169 words. The projected 4,201-byte definition has not been rematerialized or tested. The review keeps current C2 frozen for this campaign, retains every selector and validation bound, and requires measured task benefit to justify the observed cost. C0/C1 are experimental subsets and cannot silently replace required discovery, changes and typed format access. No later shortened definition may inherit this candidate's measured results without being identified separately.
+
+
+## Authentication stop and remaining budget
+
+The freeze succeeded and retained exact definitions, fixtures, normalized requests and the finite schedule. Both model profiles then sent one common/grep-only probe with tool choice none. Each returned HTTP 401, `API key expired`, without reported usage or cost. The prerequisite dependency prevented all 190 task episodes and all six candidate-schema probes from starting.
+
+The ledger retained the configured conservative admission reservations: **USD 0.075520** for GPT-5.5 and **USD 0.013055** for Haiku, a total of **USD 0.088575**. These are upper-bound budget allocations, not measured billing. Provider input tokens, output tokens and actual charge remain unknown. A resumed campaign must preserve that history and use at most **USD 19.911425** of new ledger capacity, keeping the original combined ceiling at USD 20.
+
+The 401 responses occurred before any read definition reached a provider. They say nothing about C0/C1/C2 usability, model task quality, candidate-schema acceptance, marginal read tokens or successful model latency. The public-surface decision remains pending. The repository credential `OPENROUTER_API_KEY` must be renewed directly in GitHub Actions secrets before resuming.
+
+
+## Qualified resumption
+
+The concrete resumption is implemented at `c8182c5f76b330b02d08d72bebbda6c90736622c` and documented at `c6ebc8029a3c6e5a1bf3f27551fecc9fd75927ca`. [Run 47165363976](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47165363976) passed **13 focused tests, 102 assertions, whole-Core typecheck, dry freezing, all five adapter replays and no-call accounting assertions**. Cleanup passed. No provider key was supplied to this qualification.
+
+Freeze verifies the predecessor archive and ledger hashes, identities and reservations. Both new and restored ledgers enforce the reduced allocation before network admission. The report adds historical liability once and exposes prior/current/aggregate amounts separately. The [resumption record](evaluation/resumption-plan.md) is ready; credential renewal remains required before launching the pending 190 tasks and eight accounting probes. This bookkeeping qualification supplies no model task result.
+
 ## Completion record
 
 | Evidence | Current value |
 |---|---|
-| Implementation source | WP01 corrected base: a241c1dc52b83cb0fad3eae2b3c66093ef1345a4. WP02 references/coverage: 300245fad4ec10a6b07588e7b3ab47f7ef2c4517. WP03 structural source is pinned in wp03-evidence.md. All C2 operations, including select.since, five adapters and sharing, are implemented. Final qualified runtime: `1fa189fce0ab4ec6604c343113d54a3c2cdf0a0a`; the finite manifest freezes exact fixture bytes and normalized definitions at execution. |
-| Model IDs and provider payloads | Pinned OpenRouter GPT-5.5 and Haiku 4.5 profiles above; dry actual-definition/fixture freezing and R08 reconstruction passed; final probe-staging gate pending |
+| Implementation source | WP01 corrected base: a241c1dc52b83cb0fad3eae2b3c66093ef1345a4. WP02 references/coverage: 300245fad4ec10a6b07588e7b3ab47f7ef2c4517. WP03 structural source is pinned in wp03-evidence.md. All C2 operations, including select.since, five adapters and sharing, are implemented. Final qualified runtime: `5c5de69ba3f5950690afb4e805fc6dfae99b6d54`; the finite manifest freezes exact fixture bytes and normalized definitions at execution. |
+| Model IDs and provider payloads | Pinned OpenRouter GPT-5.5 and Haiku 4.5 profiles above; actual-definition/fixture freezing, R08 reconstruction, probe admission and natural grep evidence passed; live prerequisite probes are blocked by expired credentials |
 | Deterministic CI receipt | WP01 passed. WP02 text/directory/reference gate passed: 178 tests and full core typecheck; see wp02-evidence.md. WP03 structural invariants are recorded separately in wp03-evidence.md. Final combined delta/adapter/reference/Task gate passed: [147 tests, 13 files, full Core typecheck](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47141022484). |
-| Pilot raw episodes | NOT_RUN |
+| Pilot raw episodes | [Run 47159375070](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47159375070): zero of 180 core and zero of ten adapter episodes started; two common/grep-only prerequisite probes failed authentication. Raw attempts and reservations are retained. |
 | Extended scenarios and reason | NOT_RUN |
 | Chosen candidate and measured rationale | PENDING |
-| Remaining limitations | The five-field interface and 177-word description remain source measurements, not model-usability evidence. Runtime and UI scopes are qualified; actual-model outcomes, measured provider token ratios and the full epic gate remain pending. Automatic context-dependent omission stays disabled. |
+| Remaining limitations | The five-field interface and 177-word description remain source measurements, not model-usability evidence. Runtime and UI scopes are qualified; actual-model outcomes and measured provider token ratios are blocked by the expired provider key. The full epic attempt finished with failure; exact focused closures and unresolved independent lanes are recorded in integration-audit.md. Automatic context-dependent omission stays disabled. |
 
 Evaluation is complete when the contract is correct, the finite pilot has run, differences and uncertainty are recorded, and a surface has been chosen. A documentation-only PR does not satisfy this gate.

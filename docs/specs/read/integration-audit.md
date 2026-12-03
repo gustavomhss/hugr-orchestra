@@ -4,9 +4,9 @@ This ledger records the original epic run, focused follow-ups, and actual baseli
 
 ## Status at this revision
 
-The original epic run [47144338687](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687) is still active. Its latest observed 100 jobs comprise **73 successful, 21 failed, 2 cancelled, 1 skipped, and 3 running**. Its final conclusion remains pending. An old focus/agent-picker retry is deferred because newer upstream work now directly addresses those failures; its qualification must be assessed on the integrated source.
+The original epic attempt [47144338687 / 1](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/attempts/1) is complete with conclusion **failure**. Its 100 jobs comprise **74 successful, 21 failed, 4 cancelled, and 1 skipped**. Two later, individually authorized job retries are recorded separately below: the Cassandra shard failed again, while the CLI lock-count case passed on its one retry. An isolated Cassandra baseline check passed, so that failure is **not proven pre-existing**. The focus/agent-picker follow-up uses the independently qualified upstream correction described below; qualification of the combined read integration remains a separate claim.
 
-The read inspection DOM tests are green on Linux and Windows after the public export correction. The whole repository TypeScript check passed 31 of 31 tasks. The module-boundary checker still exits with the same three independently reproduced baseline violations; this is parity evidence, not a waived or green boundary gate. The final Git root, evaluator, and corrected Omni fixture tests and Core typechecks pass on both platforms in [47156183925](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47156183925); its cleanup is pending.
+The read inspection DOM tests are green on Linux and Windows after the public export correction. The whole repository TypeScript check passed 31 of 31 tasks. The module-boundary checker still exits with the same three independently reproduced baseline violations; this is parity evidence, not a waived or green boundary gate. The final Git root, evaluator, and corrected Omni fixture tests and Core typechecks pass on both platforms in [47156183925](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47156183925); cleanup also passed.
 
 ## Source provenance
 
@@ -19,7 +19,7 @@ The read inspection DOM tests are green on Linux and Windows after the public ex
 | Typecheck, evaluator, Lean, Omni, and boundary comparison | Product [443d007b85cac6e3cd3313f480f2d13f7a11a8a3](https://github.com/gustavomhss/hugr-orchestra/commit/443d007b85cac6e3cd3313f480f2d13f7a11a8a3); CI snapshot `be05b40dfd1b5d318cf85177ff1c3a12a99ae26f`; run [47153315141](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47153315141). |
 | Linux inspection follow-up | Same product `443d007b85cac6e3cd3313f480f2d13f7a11a8a3`; CI snapshot `9ec14102ab20d74b8dd1ea33bf3f87ad9f5770a4`; run [47153439016](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47153439016). |
 | Windows inspection follow-up | Product [08c01dd3ffd1ada0f4b92a5f5c401daa75f227d2](https://github.com/gustavomhss/hugr-orchestra/commit/08c01dd3ffd1ada0f4b92a5f5c401daa75f227d2), with the same inspection UI; CI snapshot `5a0b57a4d4bc853fe607dfc441057d54f846a06e`; run [47154070652](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47154070652). |
-| Final read portability follow-up | Product [5c5de69ba3f5950690afb4e805fc6dfae99b6d54](https://github.com/gustavomhss/hugr-orchestra/commit/5c5de69ba3f5950690afb4e805fc6dfae99b6d54); CI snapshot `f96c43006cd355f3824ab613bb0a1909c2869823`; run [47156183925](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47156183925). Each platform passed 59 tests and core typecheck; Windows recorded 2999 assertions and Linux 2998. Cleanup is pending. |
+| Final read portability follow-up | Product [5c5de69ba3f5950690afb4e805fc6dfae99b6d54](https://github.com/gustavomhss/hugr-orchestra/commit/5c5de69ba3f5950690afb4e805fc6dfae99b6d54); CI snapshot `f96c43006cd355f3824ab613bb0a1909c2869823`; run [47156183925](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47156183925). Each platform passed 59 tests and core typecheck; Windows recorded 2999 assertions and Linux 2998. Cleanup also passed. |
 | Executed workflow-authoring baseline | Product `b2437db1424a31351863ceda6c2920119cd4ab83`; CI snapshot `329ce73cd49edff932f5d33b11a6ff530c2fc2b9`, tree `0f58cc72813fc03502abc686c242f22ab88eb9a7`. The only added file is `.ci-run.json`; no runtime, test, or runner source changed. Run [47153124544](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47153124544). |
 
 ## Original epic attempt: failed and cancelled jobs
@@ -32,7 +32,7 @@ These are the original attempt's observations. A later focused passing run close
 | Linux core 8/17, [144390556326](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390556326) | `lean-items.test.ts:59` surfaces core TS2345 at `script/read-evaluation.ts:114`. | Corrected type boundary; whole-repository typecheck closure below. |
 | Linux core 9/17, [144390556307](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390556307) | `tool-safety-p1.test.ts:67` expects an old aggregate reader shape/crop. | Acquisition assertion updated; credential denial cases preserved and passed in portability follow-up. |
 | Linux core 10/17, [144390556493](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390556493) | `lean-processor.test.ts:199` surfaces the same TS2345. | Same typecheck closure. |
-| Linux core 13/17, [144390556659](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390556659) | Owned Cassandra parser case in `tool-safety-loopback.test.ts`: TCP sandbox readiness times out after 5002 ms, with zero ready-prefix and stderr bytes. | Unclassified runtime failure. Unchanged inspected inputs alone do not prove a baseline failure. |
+| Linux core 13/17, [144390556659](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390556659) | Owned Cassandra parser case in `tool-safety-loopback.test.ts`: TCP sandbox readiness times out after 5002 ms, with zero ready-prefix and stderr bytes. | Same readiness failure on one exact job retry; isolated baseline case passes. Cause remains unclassified; see scope comparison below. |
 | Linux core 14/17, [144390556509](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390556509) | `lean-v2-projection.test.ts:128` cannot find the old recall suffix. | Pinned vendor spelling and exact assertion correction verified below. |
 | Windows core 3/16, [144390556905](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390556905) | Immutable Git navigation rejects an actual repository at `read-format-git.ts:51`. | New Git adapter root identity defect. First spelling fix was insufficient; native Git root proof passes the final Linux and Windows gates. |
 | Windows core 5/16, [144390561510](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390561510) | Lean suffix failure plus `tool-read-acquisition.test.ts` creating illegal Windows filename `a\nname.txt`. | Lean assertion corrected; acquisition fixture portability follow-up below. |
@@ -43,14 +43,16 @@ These are the original attempt's observations. A later focused passing run close
 | Linux app browser 1/3, [144390567869](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390567869) | `lean-types.test.ts` combined check fails on old core TS2345. All six read-inspection DOM tests pass. | No failed inspection assertion; focused Linux and Windows UI closures below. |
 | Linux app browser 2/3, [144390567896](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390567896) | Two `workflow-authoring.test.ts` assertions expect unnormalized template/copy coordinates. | Exact two failures reproduced on the baseline, below. |
 | Windows app browser 2/3, [144390579022](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390579022) | Same two workflow assertions; native CLI Lean proof also raises `TimeoutError` after 194.4 seconds. | Coordinate failures have executed baseline proof. Native timeout remains unclassified; installed payload verification and six Omni spawns completed before timeout. |
-| Linux CLI/server/clients, [144390569760](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390569760) | `apps/cli/test/daemon-password.test.ts:154` expects one exclusive SQLite lock file and receives five. | Unclassified suite interaction; no read change to the inspected test. |
+| Linux CLI/server/clients, [144390569760](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390569760) | `apps/cli/test/daemon-password.test.ts:154` expects one exclusive SQLite lock file and receives five. | Fresh CLI execution passes on its one exact job retry. Original failure retained; a shared lock-directory fixture assumption is a static hypothesis, not proven cause. |
 | Linux gates/relay, [144390577411](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390577411) | Boundary checker reports five new R5 imports: two read-inspection imports and three Lean native-product imports. | Own two imports corrected; actual baseline/current parity proves the remaining three. Strict checker remains nonzero. |
 | E2E Linux 3/9, [144389519798](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144389519798) | Agent editor has two columns instead of one at 390/195 CSS pixels and native 200% zoom; then a pending-save workflow case exhausts the 12-minute step. | Agent-picker layout has a qualified upstream correction below. The pending-save workflow failure remains unclassified. |
 | E2E Linux 4/9, [144389519736](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144389519736) | `visual-adversarial.spec.ts:58`: compact navigation renders the destination but leaves focus outside `.agent-screen`. | Captured artifact confirms focus loss. New upstream PR #1851 has a passing focused Chromium receipt; old-job retry deferred for integrated qualification. |
 | E2E Linux 7/9, [144389519793](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144389519793) | `workflow-unsaved.spec.ts:52`: Instructions textbox missing after reload; 86 other tests pass. | Baseline execution/retry unresolved. |
-| E2E Linux 9/9, [144389519898](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144389519898) | Several workflow-lifetime cases cannot open node details, child Test hook dialog stays open, and review-state persistence misses the Beta heading; step times out. | Baseline execution/retry unresolved. |
+| E2E Linux 9/9, [144389519898](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144389519898) | Several workflow-lifetime cases cannot open node details, the child Test hook dialog stays open, and a separate session review-state regression misses the Beta heading; step times out. | Baseline execution/retry unresolved. |
 | Windows app browser 1/3, [144390578760](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390578760) — cancelled | Dependency installation cannot initially resolve `@happy-dom/global-registrator@20.12.0`; install retry consumes the job budget before tests start. | No inspection test result from this job. Focused Windows inspection subsequently passes. |
 | Windows Maestro 2/14, [144390585557](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390585557) — cancelled | Unit tests had started and were still emitting governance/location activity when cancelled; no final suite result. | Incomplete qualification, not a passing or proven baseline lane. |
+| Windows Maestro 13/14, [144390592969](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390592969) — cancelled | Tests ran for approximately 106 seconds after setup, then the job was cancelled at approximately ten minutes elapsed. Last active file: `packages/maestro/test/lucy-history-boundaries.test.ts`, after the H05 graft-state history check passed. No failed assertion appears in the log. | Incomplete qualification; no final suite count or baseline proof. |
+| Windows Script, [144390591261](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390591261) — cancelled | Bun setup took 9 minutes 3 seconds. Turbo then selected `@orchestra/script` but emitted no test result before cancellation, approximately 15 minutes after the job began. No failed assertion appears in the log. | Incomplete qualification; no test count or baseline proof. |
 
 Ancillary run [47144338509](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338509) is `.github/workflows/typecheck.yml`, despite its display name being the PR title. Job [144388112020](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338509/job/144388112020) failed on the same evaluator TS2345; it was not a PR-title validation failure.
 
@@ -138,7 +140,7 @@ At product `5c5de69ba3f5950690afb4e805fc6dfae99b6d54`, snapshot `f96c43006cd355f
 
 The exact files are `tool-read-formats.test.ts`, `tool-read-format-output.test.ts`, `tool-read-acquisition.test.ts`, `test-omni-control.test.ts`, and `tool-read-evaluation.test.ts`. They close the native Git-root, portable directory fixture, exact activity-mutation target, and evaluator-oracle fixture failures. Evaluator assertions also cover probe staging, natural grep evidence, independently reconstructed compact deltas, and the read-specific revocation/compaction lifecycle.
 
-Cleanup job `144439667852` is pending. This focused result does not close unrelated full-suite failures.
+Cleanup job [144439667852](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47156183925/job/144439667852) succeeded; the overall focused run is **successful**. This focused result does not close unrelated full-suite failures.
 
 ## Inspection UI after the boundary correction
 
@@ -168,7 +170,82 @@ An attempted single-job retry was rejected by GitHub with 403 because the origin
 
 Static comparisons found identical baseline/epic blobs for the inspected agent route, detail, roster, dialog, and CSS files; the affected workflow specs; the Cassandra test/startup helper; and the CLI lock-count fixture. Those comparisons narrow the investigation but **do not establish a baseline runtime failure**. Only the executed workflow-authoring and boundary reproductions above are labeled as such.
 
-The workflow E2E failures, Cassandra readiness timeout, native Windows Lean proof timeout, CLI lock-count failure, and cancelled Maestro lane remain unresolved or unclassified here. Agent focus and picker layout have a separately qualified upstream correction, recorded below. A successful focused read gate will not be represented as a successful full epic run.
+The workflow E2E failures, Cassandra readiness timeout, native Windows Lean proof timeout, and cancelled Maestro and Script lanes remain unresolved or unclassified here. The CLI lock-count case passed on its single retry, with its original failure and uncertain cause preserved below. Agent focus and picker layout have a separately qualified upstream correction, recorded below. A successful focused read gate will not be represented as a successful full epic run.
+
+## Authorized individual retries and Cassandra baseline check
+
+These are additional observations, not replacements for attempt 1. Both job retries use the unchanged epic product `baa920be35a79482eeaa23bb3048ebbd57a35664`; their checkout logs independently show synthetic merge `6a233ac2ab19fd1f10758fef5c5f34043d743e2b`, whose product tree is recorded above. The API operation was `rerun_workflow_job` for each selected lane. No whole-workflow or all-failed-jobs retry was requested.
+
+GitHub carries old results into later attempts using new job IDs and their original execution timestamps. Those carried-forward rows are not counted as new executions. After the Cassandra retry, GitHub rejected the original CLI job ID because it belonged to an older attempt. The corresponding current-attempt row `144450799609` was verified against the same lane name, head SHA, original start and completion times before requesting the one CLI execution.
+
+| Observation | Exact execution | Result |
+| --- | --- | --- |
+| Original Cassandra failure | Attempt 1, job [144390556659](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390556659) | `sandbox-tcp-proxy-listen-acquisition`, `ready-timeout` after 5002 ms; zero ready-prefix bytes, zero stderr bytes, stderr still open. |
+| One Cassandra shard retry | Attempt 2, job [144450812673](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144450812673) | **368 passed, 1 failed, 7 skipped**, 2673 assertions across 55 files. The same named case fails at the same acquisition boundary after 5006 ms with the same zero-byte observations. |
+| Isolated baseline Cassandra case | Run [47163179557](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47163179557), job [144456002558](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47163179557/job/144456002558) | **1 passed, 0 failed, 18 assertions**, one file; named case took 25.19 seconds. Cleanup [144458543251](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47163179557/job/144458543251) also succeeded. |
+| One CLI/server/clients retry | Attempt 3, job [144453766547](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144453766547) | **Successful job**. Fresh CLI suite: **430 passed, 0 failed, 3 skipped**, 9786 assertions across 58 files, including the exact paused-rotation case. Turbo reports seven successful tasks, **six reused from cache**; only CLI is a fresh task execution. |
+
+### Cassandra scope and limits
+
+The original and retried Cassandra shard's Bun command is byte-identical. It includes the complete 55-file scope shown here, and the failing case is `owned cassandra4 parser consumes real broker routes and rejects malformed map, undeclared port and foreign addresses`.
+
+```sh
+bun test --timeout 30000 --only-failures --preload ./test/file-start.ts test/actions/config-environment-reviewers.test.ts test/actions/gitlab-command-launch.test.ts test/actions/output-targets.test.ts test/activity-disk.test.ts test/activity-quarantine.test.ts test/backend-toolkit-project-version.test.ts test/board-queue-red.test.ts test/capability-artifact-bootstrap.test.ts test/capability-child-stores.test.ts test/capability-connection-setup-bot.test.ts test/capability-materialization.test.ts test/capability-tools.test.ts test/client-generated-artifact.test.ts test/config/agent.test.ts test/credential-refuse-new-key.test.ts test/database-migration.test.ts test/effect/cross-spawn-spawner-pipeline.test.ts test/file-mutation-format.test.ts test/guarded-network-bundle.test.ts test/http-guarded-client.test.ts "test/inbox/qa-mock-2.test.ts" test/knowledge-replay-negation.test.ts test/maestro-arsenal.test.ts test/mcp/identity-authority.test.ts test/mcp/oauth-manager-authority.test.ts test/migration-generator-config.test.ts test/patch.test.ts test/plugin/provider-cloudflare-ai-gateway.test.ts test/plugin/provider-opencode.test.ts test/prompt-context-compaction.test.ts test/reference.test.ts test/research-process-capture.test.ts test/research-toolkit/code-index-tree-sitter.test.ts test/review-code-plan.test.ts test/review-toolkit/actionlint-report.test.ts test/review-toolkit/ast-grep.test.ts test/review-toolkit/engagement-evidence.test.ts test/review-toolkit/native-informational-acceptance.test.ts test/review-toolkit/ruff-analyze.test.ts test/review/actionlint.test.ts test/scheduled-task-model.test.ts test/session-diagnostics.test.ts test/session-recovery-crash.test.ts test/session-revert-concurrency.test.ts test/session-runner-cache.test.ts test/session-stop-runs.test.ts test/session-todo.test.ts test/skill/guidance.test.ts test/tool-live-look.test.ts test/tool-read-observation.test.ts test/tool-safety-git-host.test.ts test/tool-safety-loopback.test.ts test/tool-safety-sandbox.test.ts test/tool-skill-bounds.test.ts test/tool-todowrite.test.ts
+```
+
+The retry's suite-wide Omni positive control passed with **1744 Omni spawns and 4 delegated spawns**. No guard or test timeout was changed.
+
+The baseline check's product is `b2437db1424a31351863ceda6c2920119cd4ab83`. Its snapshot [590972100984dc9bfe2fb1cccf854143330ee9d6](https://github.com/gustavomhss/hugr-orchestra/commit/590972100984dc9bfe2fb1cccf854143330ee9d6), tree `89b5d8213b5a9f3db3cffd33e095fd166e17c9e3`, adds only `.ci-run.json`. The test blob is `c6d911b6c0bace7ba82dc8f57199315ef39d704d`. It ran on Ubuntu 24.04 through the existing test-ci workflow, with its Linux sandbox dependencies, native Omni enabled, and this exact request:
+
+```json
+{
+  "package": "core",
+  "directory": "packages/core",
+  "args": [
+    "./test/tool-safety-loopback.test.ts",
+    "--timeout",
+    "30000",
+    "-t",
+    "^owned cassandra4 parser consumes real broker routes and rejects malformed map, undeclared port and foreign addresses$"
+  ],
+  "runner": "bun",
+  "env": {
+    "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+  }
+}
+```
+
+The filtered request uses the runner's existing declared control scope. Its nonce `cdd3b56a99a11cca48ecb2aea44e5ffa` reports a focused pass with no declaring test and **12 actual Omni spawns, zero delegated**. It is not the same control aggregation or test selection as the 55-file suite.
+
+**The isolated baseline passes; the candidate shard fails twice.** This does not prove a baseline defect or establish a read regression, because the test selections and process histories differ. The original readiness failure remains unresolved. No additional candidate retry, broader protocol suite, timeout extension, or product edit was performed.
+
+### CLI lock-count observation
+
+The retry freshly executed the CLI task (cache miss `f39f88d7a5437433`), including `daemon password file > a startup waits for a paused rotation and then binds the newly published credential`, which passed in 95.37 ms. The CLI suite's Omni positive control passed with seven Omni spawns and zero delegated spawns. The other six successful Turbo tasks replayed cache results; their logs are not represented as newly executed runtime evidence.
+
+The static fixture check remains fragile: `apps/cli/test/daemon-password.test.ts` counts every `*.exclusive.sqlite` file in the global lock directory. `Flock.exclusive` deliberately retains a stable SQLite file per key, while the daemon's key is `daemon-password`. `Global.Path.state` is captured when its module loads, and the CLI runner does not isolate every test file, so changing `XDG_STATE_HOME` after another import cannot guarantee a private already-loaded Global module. This is a plausible explanation for the original count of five, **not a demonstrated runtime cause**. No lock implementation or assertion was changed.
+
+The inspected baseline blobs are `0f22acd43b103fbca54c542b46015e74bf04c09d` (password test), `d6be255947b4445ff5f3d41606be267526c143c0` (Flock), `ba7790536b60c6075ff37854c4db14909b779183` (Global), `7d66031d7d727dc2e35ccdae6d99786679512f35` (daemon), and `2b53afa24ab9cc4d70d12d7c75431be6f337a1e2` (CLI runner).
+
+## Static workflow producer/test contradictions
+
+Inspection compared baseline [b2437db1424a31351863ceda6c2920119cd4ab83](https://github.com/gustavomhss/hugr-orchestra/commit/b2437db1424a31351863ceda6c2920119cd4ab83) with frozen integration [759c4ad3c7820683bc45d7ca1df45764f2c47ebd](https://github.com/gustavomhss/hugr-orchestra/commit/759c4ad3c7820683bc45d7ca1df45764f2c47ebd). The relevant producer and test blobs are identical. This establishes that the source contradictions already exist in the baseline; **it is not an executed baseline-browser reproduction**.
+
+| Assertion in `workflow-lifetime.spec.ts` | Existing producer behavior |
+| --- | --- |
+| The node Test-dialog case expects zero Test hook dialogs immediately after **Run test** (line 292). The original job receives one. | `TestDialog.run` stores and renders the result, then calls `onResult`. The editor callback stores the preview without closing the dialog. The dialog offers **Done** after a result. |
+| The hook-observations case expects pending/error/empty activity inside separate **Input** and **Output** regions while no decision exists (line 394 onward). | `HookDetails` passes `runs={!!decision}`. Without a decision, `NodeDetails` omits those regions and the producer renders the activity state in the parameters summary instead. |
+
+| Identical source path under `packages/app-shell/` | Blob SHA |
+| --- | --- |
+| [e2e/orchestra/workflow-lifetime.spec.ts](https://github.com/gustavomhss/hugr-orchestra/blob/759c4ad3c7820683bc45d7ca1df45764f2c47ebd/packages/app-shell/e2e/orchestra/workflow-lifetime.spec.ts) | `7932c1684e9c9ff59c9acd19fec4041aa6e3e5ad` |
+| [src/orchestra/relay/hook-activity.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/759c4ad3c7820683bc45d7ca1df45764f2c47ebd/packages/app-shell/src/orchestra/relay/hook-activity.tsx) | `a1ee9e3ba14720f868b8660618c71156eea73d30` |
+| [src/orchestra/relay/details-hook.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/759c4ad3c7820683bc45d7ca1df45764f2c47ebd/packages/app-shell/src/orchestra/relay/details-hook.tsx) | `9804aa9332dc4ae500ac77b313b2c9d452d297e1` |
+| [src/orchestra/relay/details.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/759c4ad3c7820683bc45d7ca1df45764f2c47ebd/packages/app-shell/src/orchestra/relay/details.tsx) | `400206931b94897394f26785592bb5f3e65bcabf` |
+| [src/orchestra/relay/editor.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/759c4ad3c7820683bc45d7ca1df45764f2c47ebd/packages/app-shell/src/orchestra/relay/editor.tsx) | `d98f7cb0ff22f946674e75c912193809788853cb` |
+| [src/orchestra/relay/editor-overlays.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/759c4ad3c7820683bc45d7ca1df45764f2c47ebd/packages/app-shell/src/orchestra/relay/editor-overlays.tsx) | `a9b76b82163a624dbb08760ba7ce03c97cf2d5dd` |
+
+These source findings do not establish the cause of the separate missing-node-modal, pending-save timeout, reload, or session-review navigation failures. The latter lives in `e2e/regression/review-state-persistence.spec.ts`, independently of the workflow editor. No assertions or producer behavior were changed, and no additional production-config browser build was launched: that would use a built bundle rather than the original Vite execution path.
 
 ## Subsequent upstream changes
 
@@ -186,7 +263,7 @@ These upstream changes and their focused qualification do not retroactively turn
 
 ## Remaining qualification at this revision
 
-- Record the final original epic conclusion and any later failed/cancelled jobs.
-- Record final read-gate cleanup completion; its requested tests and typechecks have passed on both platforms.
+- Preserve the unresolved Cassandra source-versus-suite distinction: the candidate shard fails twice while the exact isolated baseline case passes.
+
 - Assess the incoming upstream fixes on the integrated source; preserve useful targeted results separately from original failures and obtain supported baseline reproduction when needed.
 - Link the final actual-model evidence from the evaluation ledger when available. Deterministic fixtures, DOM tests, and typechecks are separate forms of evidence.

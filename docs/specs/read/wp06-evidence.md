@@ -177,3 +177,9 @@ Core behavior lives in `read-references.ts`, new `read-sharing.ts`, Task's exist
 The UI adds `read-inspection.ts`, `read-inspection-card.tsx`, `read-inspection.css` and the decoder/DOM/benchmark tests; it wires the card into the registered, grouped and error paths described above. BasicTool gains optional known content presence for lazy children. The stylesheet, shared UI i18n context/package export and app language fallback include the feature-owned copy.
 
 No public Protocol operation or additional model-facing tool parameter is introduced by WP06. No production deployment or final integration merge is claimed by this component evidence.
+
+## Public-export and Windows closure
+
+The full repository boundary check found two private imports in the new DOM test. It now loads the same actual components through the existing message-part export and one explicit read-inspection-card export. The real registered/grouped renderer, transitions, provenance, zero closed receipt access and bounded-anchor assertions remain unchanged.
+
+[Linux run 47153439016](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47153439016), job `144420873069`, and [Windows run 47154070652](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47154070652), job `144423163041`, each passed **six DOM tests and 42 assertions**. Both cleanups passed. The whole-workspace typecheck passed 31/31 tasks in [47153315141](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47153315141). The independent full boundary scan still finds three unchanged CLI test imports; actual baseline/current parity is recorded in [integration-audit.md](integration-audit.md), without an exemption or a claim that the full boundary gate is green.

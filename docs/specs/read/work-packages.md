@@ -1,6 +1,6 @@
 # Read evolution: work packages
 
-Status: **WP01–WP06 implemented and qualified within their deterministic scopes; actual-model and full-epic qualification are in progress**. This is the approved scope broken into reviewable increments. Evidence is recorded in the increment files linked below. Source baseline: `dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33`.
+Status: **WP01–WP06 implemented and qualified within their deterministic scopes; actual-model qualification is blocked by expired credentials; full-epic failures and focused closures are recorded**. This is the approved scope broken into reviewable increments. Evidence is recorded in the increment files linked below. Source baseline: `dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33`.
 
 Each increment must record its source SHA, actual changed paths, invariant coverage, GitHub Actions run URLs, review disposition and remaining limitations. Repository `AGENTS.md` rules apply. Run scoped tests through GitHub Actions on Linux. Run the required full qualification once at integration, not for every documentation change.
 
@@ -118,11 +118,11 @@ Acceptance: deterministic invariants pass, basic model workflows have no materia
 
 | Package | Implementation | Runtime evidence | Model/UI evidence |
 |---|---|---|---|
-| WP00 | Corrected shared engine, deterministic fixtures and finite model runner implemented | Runtime and initial evaluation-harness gates passed; final portability/probe-staging follow-up in progress | Supported model profiles selected; pilot pending |
+| WP00 | Corrected shared engine, deterministic fixtures and finite model runner implemented | Runtime and final evaluation-harness gates passed on Linux and Windows | Profiles/payloads frozen; both common probes failed with expired credentials before task execution |
 | WP01 | IMPLEMENTED | Qualified; 136-test suite, final 26-test presentation gate, core typecheck | Model comparison not part of this corrective increment |
 | WP02 | IMPLEMENTED; structural and adapter producers integrated by WP03/WP05 | Qualified: 178-test foundation gate plus later integrated regressions, full Core typecheck | Shared inspection implemented in WP06; model evaluation pending |
 | WP03 | IMPLEMENTED; common model comparison in WP07 | Qualified: 241-test broad gate, final 25-test gate, full Core typecheck; independent review closed | Actual-model comparison and separate parser timing qualifying |
 | WP04 | IMPLEMENTED: explicit retained scoped baselines and reconstructable changes; automatic omission disabled | 13 comparison cases plus store/settlement regressions; integrated 147-test gate passed | Baseline, mutation and compaction episodes in the frozen pilot |
 | WP05 | IMPLEMENTED: all five adapters with typed ranges and prepared navigation | 11 component cases and 14 canonical-leaf cases passed; full Core typecheck | Five actual-model tasks × two models prepared separately |
 | WP06 | IMPLEMENTED: explicit same-workspace parent/child Task grants and lazy inspection | 65-test sharing/Task gate and final 147-test combined gate passed | Nine decoder tests; seven app DOM/benchmark tests; package/app typechecks passed |
-| WP07 | IN_PROGRESS: final integration PR #1849 | Change-scoped gates passed; full epic run 47144338687 active; failures being closed or checked against baseline | 180 core episodes, ten adapter tasks and eight definition-accounting probes prepared; no live result claimed yet |
+| WP07 | IN_PROGRESS: final integration PR #1849 | Read gates passed on both platforms; full epic attempt failed, with focused closure and baseline comparisons in integration-audit.md | 190 task episodes skipped after two common probes returned expired-key errors; candidate decision remains pending |
