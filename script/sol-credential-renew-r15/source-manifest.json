@@ -1,0 +1,33 @@
+{
+  "entrypoint": "credential_renew_r15.py",
+  "files": [
+    {
+      "bytes": 3322,
+      "path": "README.md",
+      "sha256": "bb1e646a684e60da992412182158b722e9fa22895eb0d8e4e7911b59616638fb"
+    },
+    {
+      "bytes": 26183,
+      "path": "credential_renew_r15.py",
+      "sha256": "4491399886045c04993b2c82371e08b460c5d54451e0ef543f31f243dfcc68a6"
+    },
+    {
+      "bytes": 6523,
+      "path": "native_refresh_r14.ts",
+      "sha256": "01be74ec35bda818e94a81c2924f0b25dce0d5a08ef30dea5f819e87b9ae16bc"
+    },
+    {
+      "bytes": 13100,
+      "path": "renewal_evidence.py",
+      "sha256": "4f0584f1743948e8bcabea9ed363d2f681fa71e0a52867bdf4bc23972d15ac08"
+    },
+    {
+      "bytes": 8973,
+      "path": "test_credential_renew_r15.py",
+      "sha256": "7fdb2d8f4da4750a7b40309f0c49f4e6d8b754b91be907921318ecb748884466"
+    }
+  ],
+  "nativeSourceSHA256": "01be74ec35bda818e94a81c2924f0b25dce0d5a08ef30dea5f819e87b9ae16bc",
+  "schema": "sol-credential-renew-source-r15",
+  "testCount": 9
+}
