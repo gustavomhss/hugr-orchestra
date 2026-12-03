@@ -44,6 +44,7 @@ type Tab = (typeof TABS)[number]
 // The page for one agent (`/orchestra/agents/<id>`): who it is, what it is told, what it can use and what it remembers.
 export function AgentScreen(props: {
   agent: Agent
+  focusHeading: boolean
   agents: readonly Agent[]
   directory: string
   models: readonly ModelGroup[]
@@ -73,7 +74,7 @@ export function AgentScreen(props: {
 }) {
   const language = useLanguage()
   const maestro = isMaestro(props.agent)
-  const view = { element: undefined as HTMLDivElement | undefined }
+  const view = { element: undefined as HTMLDivElement | undefined, heading: undefined as HTMLHeadingElement | undefined }
   const [state, setState] = createStore({
     tab: "overview" as Tab,
     capability: "tools" as Capability,
@@ -105,6 +106,20 @@ export function AgentScreen(props: {
     if (tab === "memory") return memory()?.length
   }
 
+  let focusFrame: number | undefined
+  onCleanup(() => {
+    if (focusFrame !== undefined) cancelAnimationFrame(focusFrame)
+  })
+  const focusAfterLayout = (target: () => HTMLElement | null | undefined) => {
+    const trigger = document.activeElement
+    if (focusFrame !== undefined) cancelAnimationFrame(focusFrame)
+    // Tab changes can unmount the trigger. Respect any focus the user has already moved.
+    focusFrame = requestAnimationFrame(() => {
+      focusFrame = undefined
+      if (document.activeElement === trigger || document.activeElement === document.body) target()?.focus()
+    })
+  }
+
   const load = () => {
     setState({ phase: "loading", loadError: "" })
     props
@@ -120,6 +135,9 @@ export function AgentScreen(props: {
       })
   }
   onMount(() => {
+    if (props.focusHeading && !view.element?.contains(document.activeElement)) {
+      focusAfterLayout(() => view.heading)
+    }
     load()
     const beforeUnload = (event: BeforeUnloadEvent) => {
       if (!dirty() && !state.saving) return
@@ -198,8 +216,8 @@ export function AgentScreen(props: {
     setState("visited", state.capability, true)
   })
   const selectCapability = (capability: Capability) => {
+    focusAfterLayout(() => view.element?.querySelector<HTMLButtonElement>(`#agent-capability-${capability}`))
     setState({ tab: "capabilities", capability })
-    queueMicrotask(() => view.element?.querySelector<HTMLButtonElement>(`#agent-capability-${capability}`)?.focus())
   }
 
   return (
@@ -228,7 +246,7 @@ export function AgentScreen(props: {
               )}
             </span>
           </div>
-          <h2 tabIndex={-1}>
+          <h2 ref={(element) => { view.heading = element }} tabIndex={-1}>
             <bdi>{maestro ? language.t("orchestra.nav.maestro") : props.agent.name}</bdi>
           </h2>
           <Show when={props.working !== undefined}>
@@ -303,10 +321,8 @@ export function AgentScreen(props: {
               fileReady={state.phase !== "loading" && !readOnly()}
               fileLoading={state.phase === "loading"}
               onConfigure={() => {
+                focusAfterLayout(() => view.element?.querySelector<HTMLButtonElement>("#agent-tab-configuration"))
                 setState("tab", "configuration")
-                queueMicrotask(() =>
-                  view.element?.querySelector<HTMLButtonElement>("#agent-tab-configuration")?.focus(),
-                )
               }}
               onCapability={selectCapability}
             />
