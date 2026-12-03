@@ -79,8 +79,8 @@
     },
     {
       "path": "test_handoff_bridge_r15.py",
-      "bytes": 27623,
-      "sha256": "0b050150399347089299ec7ee20ecc9c682e66c960c740cb6edf52b3e6a13510"
+      "bytes": 27809,
+      "sha256": "d21691908caef69ff7d5a5a0c399751eb628c302cc27a4a5dd40f57e5fa7f43e"
     },
     {
       "path": "test_native_bridge_r15.py",

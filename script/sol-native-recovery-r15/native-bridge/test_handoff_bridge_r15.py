@@ -297,7 +297,9 @@ class HandoffR15Tests(unittest.TestCase):
         report = H.report_readback(self.bound['state'], observed, self.bundle, self.env, self.manifest)
         self.assertEqual(report['currentC6']['sourceManifestSHA256'], self.manifest)
         self.assertEqual(report['currentC6']['readbackSHA256'], self.f.c6['readback']['sha256'])
-        self.assertEqual(report['historyProof']['nativeProofHost'], self.b.SOURCE_HOST)
+        self.assertEqual(report['historyProof']['nativeProofHost'], self.b.HISTORICAL_VALIDATION_HOST)
+        self.assertEqual(report['checkpointSourceHost'], self.b.SOURCE_HOST)
+        self.assertEqual(report['executionHost'], self.f.authority['c6ValidationReviewHost'])
         self.assertFalse(report['c6Reexecuted'])
 
     def test_new_post_task_preservation_calls_real_prefix_and_protected_file_primitives(self):

@@ -7,7 +7,7 @@
   "workflow": ".github/workflows/sol-v11-final-return-r15.yml",
   "artifactName": "sol-v11-final-return-r15-qualification",
   "externalDependencies": {
-    "nativeBridge": "968305e7409f4a3782cce9c3ea950080c2ac09ea6bff7eb5545138cc83f493f5",
+    "nativeBridge": "643c477f3bed2923e826bd5e44e1c44f1eac8ef3ec2e6263d123f07d4c2627ac",
     "restorer": "a965c77b8a98dc5186f8034acef2a2a1a917a325e4c7ee7c46701f6b3bd39107",
     "credentials": "3b8049ca564413caf1067e17f4fe8d87dfad15619a1999b73efe6c684759c3db",
     "nativeR6": "348a3889409d8828c43f2e8bedf3818f7416791adfae9b0edf5a6930baadc972",
@@ -17,7 +17,7 @@
     "historicalFinal": "0d904286c5bb60c3d0d3668a24a3df984ce46390c641a43498ce7902b3281e25",
     "historicalTail": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
     "c2": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
-    "tail": "e232c52edea917a969fba0784564b8b1f6b5a25abc38d44227a5d5ee936c8720"
+    "tail": "50a6cd1796e79a53de3fb1550e4637bfd2c21dfca4b04280b85001fdceb22cb3"
   },
   "files": [
     {
