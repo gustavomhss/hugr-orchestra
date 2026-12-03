@@ -2,10 +2,8 @@ import "../test/preload"
 import path from "node:path"
 import { mkdir, rename } from "node:fs/promises"
 import { createHash } from "node:crypto"
-import { Effect, Layer } from "effect"
-import { FetchHttpClient } from "effect/unstable/http"
+import { Effect } from "effect"
 import { LLM, LLMClient, Message } from "@orchestra/llm"
-import { RequestExecutor } from "@orchestra/llm/route"
 import { ReadEvaluationFixture } from "../test/fixture/read-evaluation"
 import { adapters } from "../test/fixture/read-evaluation-adapters"
 import { ReadEvaluationCases } from "../test/fixture/read-evaluation-cases"
@@ -190,45 +188,22 @@ async function probe(slug: string, variantText: string) {
   const key = liveKey()
   const manifest = await frozen()
   if (!["common","C0","C1","C2"].includes(variantText)) throw new Error("Invalid definition probe")
+  const variant = variantText as ReadEvaluationDriver.Probe["variant"]
   const profile = ReadEvaluationConfig.profile(slug)
-  const budget = await ledger(profile, 0)
-  const attempts: ReadEvaluationTransport.Attempt[] = []
-  const id = slug + "-probe-" + variantText
-  const file = path.join(output, "probes", id + ".json")
+  const budget = await ledger(profile,0)
+  const id = slug + "-probe-" + variant
+  const file = path.join(output,"probes",id + ".json")
   if (await Bun.file(file).exists()) throw new Error("Refusing to repeat a recorded definition probe")
-  const result: { id: string; model: string; variant: string; sourceSha: string; status: string;
-    prepared?: unknown; response?: unknown; inputTokens?: number; outputTokens?: number; attempts: typeof attempts; error?: string } =
-    { id, model: profile.id, variant: variantText, sourceSha, status: "running", attempts }
-  const captured = ReadEvaluationTransport.transport({ episode: id, profile, budget, attempts, secret: key })
-  try {
-    await Effect.runPromise(ReadEvaluationFixture.withFixture({}, ({ registry }) => Effect.gen(function* () {
-      const materialized = yield* registry.materialize()
-      const tools = variantText === "common" ? materialized.definitions.filter((item) => item.name === "grep")
-        : ReadEvaluationSurface.definitions(materialized.definitions, variantText as ReadEvaluationSurface.Variant)
-      if (variantText !== "common" && hash(JSON.stringify(tools)) !== manifest.definitionHashes[variantText])
-        throw new Error("Frozen probe definition changed")
-      const prompt = LLM.updateRequest(ReadEvaluationDriver.request(profile,key,tools,[Message.user("Reply OK. Do not call a tool.")]),
-        { toolChoice: "none" })
-      const prepared = yield* LLMClient.prepare(prompt)
-      result.prepared = prepared.body
-      const response = yield* LLMClient.generate(prompt)
-      result.response = { message: response.message, events: response.events, usage: response.usage, finishReason: response.finishReason }
-      result.inputTokens = response.usage?.inputTokens
-      result.outputTokens = response.usage?.outputTokens
-      result.status = "completed"
-    })).pipe(
-      Effect.provide(LLMClient.layer.pipe(Layer.provide(RequestExecutor.fetchLayer))),
-      Effect.provideService(FetchHttpClient.Fetch, captured),
-      Effect.timeout(ReadEvaluationConfig.settings.maxMilliseconds),
-    ))
-  } catch (error) {
-    result.status = "error"
-    result.error = ReadEvaluationTransport.redact(error instanceof Error ? error.message : "probe-failure",key).slice(0,2000)
-  }
-  await writeJSON(file,result,key)
-  console.log("READ_EVAL_PROBE " + JSON.stringify({ id, model: profile.id, variant: variantText,
-    status: result.status, inputTokens: result.inputTokens, outputTokens: result.outputTokens,
-    costUSD: attempts.reduce((sum,item) => sum + (item.charge?.charged ?? 0),0), error: result.error }))
+  await ReadEvaluationDriver.probe({
+    profile,variant,sourceSha,secret:key,budget,
+    ...(variant === "common" ? {} : {definitionHash:manifest.definitionHashes[variant]}),
+    checkpoint: async (result) => {
+      await writeJSON(file,result,key)
+      console.log("READ_EVAL_PROBE " + JSON.stringify({id,model:profile.id,variant,status:result.status,
+        inputTokens:result.inputTokens,outputTokens:result.outputTokens,
+        costUSD:result.attempts.reduce((sum,item) => sum + (item.charge?.charged ?? 0),0),error:result.error}))
+    },
+  })
 }
 
 async function validateAdapters() {
