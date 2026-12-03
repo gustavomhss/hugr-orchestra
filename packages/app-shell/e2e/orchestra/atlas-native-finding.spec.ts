@@ -250,9 +250,36 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
       const file = "atlas-t2-stimulus-candidate.png"
       const output = testInfo.outputPath(file)
       const maskedSelectors = "h1, .atv-document-title h2, code, .atv-preparation strong, .atv-related-object, .atk-owner-declaration, .atv-document-lead, .atv-source"
-      const bytes = await own.screenshot({ path: output, animations: "disabled", mask: [own.locator(maskedSelectors)], maskColor: "#E5E7EB" })
+      // The document extends beyond a scrolling viewport; a locator screenshot also included the
+      // unmasked sticky context bar. Capture the actual viewport and mask each separate identity.
+      const chromeMaskSelectors = {
+        project: '[data-component="orchestra-atlas"] .atw-investigation-bar .atw-project',
+        target: '[data-component="orchestra-atlas"] .atw-investigation-bar .atw-target code',
+        breadcrumb: '[data-slot="orchestra-titlebar-breadcrumb"] span[title]',
+        profile: '[data-slot="orchestra-profile"] .orchestra-profile-text',
+      }
+      const projectIdentity = page.locator(chromeMaskSelectors.project)
+      const targetIdentity = page.locator(chromeMaskSelectors.target)
+      const breadcrumbIdentity = page.locator(chromeMaskSelectors.breadcrumb)
+        .filter({ hasText: new RegExp(`^${escapeRegex(binding.scopeA)}$`) })
+      const profileIdentity = page.locator(chromeMaskSelectors.profile)
+      for (const identity of [projectIdentity, targetIdentity, breadcrumbIdentity, profileIdentity]) {
+        await expect(identity).toHaveCount(1)
+        await expect(identity).toBeVisible()
+      }
+      await expect(projectIdentity.locator("code")).toHaveAttribute("title", process.env.GITHUB_SHA!)
+      await expect(targetIdentity).toHaveText(binding.scopeA)
+      await expect(breadcrumbIdentity).toHaveAttribute("title", binding.scopeA)
+      const viewport = page.viewportSize()
+      expect(viewport).toEqual({ width: 1440, height: 900 })
+      const bytes = await page.screenshot({ path: output, fullPage: false, animations: "disabled",
+        mask: [own.locator(maskedSelectors), projectIdentity, targetIdentity, breadcrumbIdentity, profileIdentity],
+        maskColor: "#E5E7EB" })
+      const imageSize = { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) }
+      expect(imageSize).toEqual(viewport)
       await testInfo.attach(file, { path: output, contentType: "image/png" })
       receipt.stimulusCandidate = { status: "PENDING_VISUAL_REVIEW", file, sha256: digest(bytes), maskedSelectors,
+        chromeMaskSelectors, breadcrumbScope: binding.scopeA, capture: "viewport", viewport, imageSize,
         url: page.url(), ownResponse: { file: basename(ownFile), sha256: digest(ownBytes), request: ownHTTP.url() },
         limitation: "New empty projection; current read only, no published ownership or human acceptance asserted." }
       checkpoint()
