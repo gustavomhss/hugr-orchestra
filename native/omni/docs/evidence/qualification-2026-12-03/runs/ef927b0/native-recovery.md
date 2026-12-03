@@ -27,6 +27,11 @@ The product implementation and its timeout are unchanged by this test-only corre
 The Windows x64 QA wrapper now gives each phase its own output directory. The existing harness writes
 directly to it. The diagnostic run uses the original workloads and budgets. It exercises evidence
 collection against staged binaries without the full installed-package and K4 qualification.
+The [retention receipt](native-controls/windows-x64-qa-retention.json) recorded 24 hashed outputs in
+each failed phase. Full QA exited 1 and the negative phase also exited 1 with an additional console
+host counted beyond the deliberate orphan. The [original TS stack](native-controls/windows-x64-qa-node-baseline.log.txt)
+matches the directed path failure. The separate real Rust launcher control later observed a successful
+`git-status` task in both TypeScript arms. [Launcher control](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47221307060)
 
 The original Windows x64 K6 reported +333 supervisor handles across 333 PTY iterations. The existing
 ADR reproduces one leaked handle per stock ConPTY on Windows Server 2022 build 20348 in a
@@ -51,25 +56,55 @@ Rust unit suite for the indexed environment merge. This supplies no new K4 resul
 The x64 [oracle diagnostic](native-controls/windows-x64-oracle.json) runs two unmodified Rust QA-E tasks.
 The [trace](native-controls/windows-x64-oracle.log.txt) shows the first task's final batch check counted and
 killed a system `conhost.exe` whose parent was the live Omni supervisor. The next task immediately returned
-`0xC0000142` with no output. An exact infrastructure identity correction is under development. Same-name
-processes created by a workload remain subject to the original oracle.
+`0xC0000142` with no output. A separate [exact-identity repair](native-controls/windows-x64-oracle-repair.json) recorded
+both tasks with successful exits and zero orphans, incomplete identities and remaining processes.
+Its regression checks retain same-name workload consoles and reused PIDs in the original candidate
+set. The scoped proof covers two Rust tasks. [Windows x64 repair control](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47224610534)
 
 The Windows Arm64 [CIM diagnostic](native-controls/windows-arm64-cim.json) showed that the original
 Windows PowerShell command reached module import start and timed out at 30.066 s. Native PowerShell 7.6.10
 completed the same query in 0.633 s, verifying the live sentinel's PID, PPID, creation time and name.
-The QA-only correction selects native PowerShell 7 on Arm64. The original env contract failure remains open.
+The QA-only correction selects native PowerShell 7 on Arm64. The focused QA preparation then
+completed and the two-task diagnostic exposed the same private-console ownership error seen on x64.
+The [raw Win32 control](native-controls/windows-arm64-raw-environment.json) independently launched one
+native ARM64 child without a C runtime. Its only import was `KERNEL32.dll`. It passed exactly two
+Unicode environment entries and the child's first `GetEnvironmentStringsW` observed exactly three,
+with `PROCESSOR_ARCHITECTURE=ARM64` as the additional entry. The exercised supported path reproduces
+the failure before application initialization. The frozen env gate remains FAIL.
+[Hosted raw Win32 receipt](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47224414629/artifacts/15781004666)
 
 On macOS [x64](native-controls/macos-x64-python-pty.json) with Python 3.14.7 and
 [arm64](native-controls/macos-arm64-python-pty.json) with Python 3.15.2, the system and Omni PTYs each
 captured 401 bytes for the original workload and returned SIGINT. The corrected Python command
 handles `KeyboardInterrupt` and emits a computed marker. Rust and TypeScript require the marker and
-prompt within the original 20 s, then require the original `SystemExit(0)` to return zero.
+prompt within the original 20 s, then require the original `SystemExit(0)` to return zero. The corrected
+[arm64](native-controls/macos-arm64-python-pty-repair.json) and
+[x64](native-controls/macos-x64-python-pty-repair.json) PTY comparisons both observed the computed
+marker and exit 0 on both transports.
 
 The [Windows Server 2022 ConPTY diagnostic](native-controls/windows-x64-conpty.json) recorded a
 settled handle delta of +200 with the in-box backend and 0 with the signed Microsoft backend at
 `1.25.261109001`. Both arms executed 200 create/close cycles without clients and left no console hosts.
 This supports an integration experiment against the same OS and K6, pending authorization for the
-additional package payload. It supplies no product K6 verdict.
+additional package payload. The owner authorized the payload only for Windows test packages.
+Test-only branch `omni-conpty-k6` at `684aae1c75e4561465c33244b69009b96115ea8d` runs
+native Node, Bun and Deno installs, matches the observed OpenConsole image to the tarball, and invokes
+the original Rust and TypeScript K6 with unchanged resources, counts and limits.
+[Windows test-package run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47225168677)
+
+The Windows x64 [Node REPL control](native-controls/windows-x64-node-repl.json) reproduced the
+20 s literal prompt timeout on both system and Omni ConPTY. Both rendered an active `> ` prompt
+with the cursor at column 3, interrupted running JavaScript and exited naturally with code 0.
+The raw transcripts were identical. The proposed QA observer looks at rendered terminal cells and
+keeps the same interaction and deadline.
+
+The macOS [phase trace](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47220997024) paired
+requests with exact child PIDs. One of 160 steady-state sampled requests overlapped a sweep, on Intel.
+The instrumented Intel median was dominated by the `posix_spawn` call. On arm64, work outside the
+core markers was larger than that call. On the same-host C controls the reduced signal-default set
+saved just 10 µs in the paired Intel median and 1 µs in the arm64 median across 48 pairs per target.
+The current signal reset remains unchanged. [Intel data](native-controls/macos-x64-spawn-attributes.csv) ·
+[Arm64 data](native-controls/macos-arm64-spawn-attributes.csv)
 
 The [archive manifest](native-controls/archive-manifest.json) records the Actions artifact digest and
 original member bytes for these receipts. The PR remains draft at the original source. Merge and publishing

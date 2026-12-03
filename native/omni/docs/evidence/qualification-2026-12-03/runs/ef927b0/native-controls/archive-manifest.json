@@ -89,5 +89,54 @@
     "member": "qa/out/windows-node-startup/q-node-b9cf2271f2948f889d362d1ca7e410e0/omni.json",
     "file": "windows-x64-ts-omni-repair.json",
     "memberSha256": "ef3a6ee47fe5278b7c4ac90bc05f7c335f9d2a43d4787b5dafe767c354b09bef"
+  },
+  {
+    "artifact": 15781004666,
+    "zipSha256": "bfffa639b030dc2154c9b6438e1efe5b19a328659472e104d8fae03dc1c73d21",
+    "member": "receipt.json",
+    "file": "windows-arm64-raw-environment.json",
+    "memberSha256": "156a14bf5811123747a181bafd76cce393908b98bd2fc5cad9fa83ede9ae55bb"
+  },
+  {
+    "artifact": 15781004666,
+    "zipSha256": "bfffa639b030dc2154c9b6438e1efe5b19a328659472e104d8fae03dc1c73d21",
+    "member": "raw-child-imports.txt",
+    "file": "windows-arm64-raw-environment-imports.txt",
+    "memberSha256": "ade6ccb69194e1628c25ed321417ad2274f3f0b880fce2cd98a9b0f9996bc5c0"
+  },
+  {
+    "artifact": 15781813034,
+    "zipSha256": "149cec3a7119a7818885206f3c22ae9e1d27a8570a07a8a093f1020286df78e7",
+    "member": "qa/out/windows-node-repl-pty/receipt.json",
+    "file": "windows-x64-node-repl.json",
+    "memberSha256": "257387e861df255da89430bec44897626dda8eceeec9382aac400407a8c83fbb"
+  },
+  {
+    "artifact": 15782594645,
+    "zipSha256": "c59395433ffd619b9612f362cb4b11c20f5392de2aa03e30ebf231c415def558",
+    "member": "paired.csv",
+    "file": "macos-x64-spawn-attributes.csv",
+    "memberSha256": "b25a7fd90ff7d6f770b3351740999e290af7e47d94657acaddab50017e9394fc"
+  },
+  {
+    "artifact": 15783286400,
+    "zipSha256": "7d64b87efa1baadd16f5e0a31c4c9a66dac11fc7a291df67f411b86d8deca235",
+    "member": "paired.csv",
+    "file": "macos-arm64-spawn-attributes.csv",
+    "memberSha256": "87776e1b553d7bd8bb1e5d40cb549f9488191d7cb7adfd7cfc8f5b83ac312b1f"
+  },
+  {
+    "artifact": 15781854654,
+    "zipSha256": "dca39409011cf05f9f347f06f23e1f949dc2ef1bc38c2f7a2677dca19661a465",
+    "member": "qa/out/windows-oracle-control/diagnostic.json",
+    "file": "windows-x64-oracle-repair.json",
+    "memberSha256": "9142827bb9d0a531c9f9b5421ca6b78b89744d9c0f6e9858ac5a62ea6dcebb39"
+  },
+  {
+    "artifact": 15783426884,
+    "zipSha256": "db6f054ca9864988023e7d36b66a509324be102b2a8efd7ffccde1c8737d2104",
+    "member": "qa/out/macos-python-pty/receipt.json",
+    "file": "macos-arm64-python-pty-repair.json",
+    "memberSha256": "1978d2f6d9fe5fc80daa411158722ba52469cb03a5c4249b1c0155bea054713e"
   }
 ]
