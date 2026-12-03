@@ -151,10 +151,16 @@ test("create preserves a custom name when selecting a template and caches its sa
   expect(opened).toEqual(["saved"])
   expect(api.requests).toHaveLength(1)
   const created = await api.requests[0].json()
+  const template = doc()
   expect(created).toMatchObject({
-    name: "Sprint review", nodes: doc().nodes, connections: doc().connections,
+    name: "Sprint review",
     meta: { relay: { kind: "workflow" } },
   })
+  expect(created.nodes).toEqual([
+    { ...template.nodes[0]!, position: [96, 132], parameters: { relayBrief: "" } },
+    { ...template.nodes[1]!, position: [240, 132] },
+  ])
+  expect(created.connections).toEqual(template.connections)
   // The copy is the user's own workflow, so it drops the profile mark that lists templates.
   expect(created.meta.relay).not.toHaveProperty("profile")
   // A template that cannot run stays visible, marked unavailable, and cannot be picked.
@@ -356,7 +362,9 @@ test("a document deleted elsewhere stops retrying and leaves as a copy of the lo
   const api = setup(async (request) => request.method === "POST"
     ? Response.json({ location: { directory: "/repo" }, data: doc("copied", { ...await request.json(), tags: [] }) })
     : Response.json({ _tag: "RelayNotFoundError", code: "not-found", message: "Resource not found" }, { status: 404 }))
-  const draft = openDraft(api.source, doc(), "workflow")!
+  const owned = doc("owned", { meta: { relay: { schema: 1, kind: "workflow" } } })
+  api.queryClient.setQueryData(api.key("documents"), [...api.source.list(), owned])
+  const draft = openDraft(api.source, owned, "workflow")!
   draft.edit(moveNodes(draft.state.flow, new Map([["start", [7, 7]]])))
   await draft.flush()
   expect(draft.state.save).toMatchObject({ state: "error", dirty: true, reason: "missing" })

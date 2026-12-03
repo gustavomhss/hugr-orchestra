@@ -22,8 +22,8 @@ const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
 export async function readGenesisKnowledge(scopes: readonly Scope[], mounts: readonly Mount[]) {
   const rows = await Promise.all(scopes.map(async (scope) => {
     const matching = mounts.filter((mount) => mount.scope === scope.scope && mount.manifest === scope.manifest)
-    const mount = matching[0]
-    if (matching.length !== 1 || !mount) throw new Error("Missing or duplicate Genesis mount")
+    const [mount] = matching
+    if (!mount || matching.length !== 1) throw new Error("Missing or duplicate Genesis mount")
     const cas = join(mount.root, ".atlas", "cas")
     const manifest = await readObject<Manifest>(cas, scope.manifest)
     if (manifest.kind !== "ownership-manifest" || manifest.scope !== scope.scope ||
