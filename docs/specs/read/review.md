@@ -51,7 +51,8 @@ These are implementation decisions with explicit acceptance checks, not requests
 - Independent design challenges: incorporated above.
 - Concrete document review: completed on the immutable package above; targeted corrections incorporated in this revision.
 - Corrective implementation: WP01 implemented; independent code review findings closed and CI evidence recorded in wp01-evidence.md.
-- WP01 deterministic/integration CI: passed. Advanced revision/reference/delta/adapter qualification remains NOT_RUN.
+- WP01 deterministic/integration CI: passed.
+- WP02 text/directory revision, reference and final-coverage CI: passed; see wp02-evidence.md. Delta, structural/adapter and UI qualification remain NOT_RUN.
 - Model comparison: NOT_RUN.
 - UI qualification: NOT_RUN.
 
@@ -62,3 +63,14 @@ A documentation commit may be approved as a plan. It must not be reported as qua
 The acquisition/paging and observation/settlement changes received crossed reviews. Two material output findings at `59f031ba1a7598ce0147d2f101a4e5aa755310c9` were corrected: recursion under small configured budgets, and ambiguous directory names containing newlines. Their closure was checked at `b51c209c35130bab4f79d3ed9d8f64c1a42b85d1`. Runtime code remained unchanged through the fixture-only qualification commit `783f4ec67426e65767c42805e4c7143be148980f`.
 
 A final empty-directory-page label was made scope-accurate at `a241c1dc52b83cb0fad3eae2b3c66093ef1345a4` and received its focused gate. Detailed source/CI evidence, limitations and the failed first fixture run are in [wp01-evidence.md](wp01-evidence.md). This closes WP01; it does not qualify the planned expanded interface.
+
+## WP02 implementation review
+
+The implementation received independent reviews of output provenance, reference ownership/retention and the complete model-facing invocation path. Four material findings were fixed before qualification:
+
+1. Activating references before asynchronous cleanup could turn a failed finalizer into a post-activation failure. Activation/release now ends synchronously, with physical cleanup outside the confirmation boundary.
+2. A failed write plus failed cleanup could lose artifact ownership and its byte charge. An inert retention cell records exclusive creation before interruptible writing; cleanup failure retains ownership and accounting, including the interruption handoff. The deletion claim also remains held until its indexes are removed.
+3. Resolving the canonical path instead of the bound permission resource could reject valid continuations when the Location root was a symlink. Replays now resolve the resource and still verify canonical/resource identity.
+4. Parsing before checking the expected digest could mask a changed source as an offset or encoding failure. The same captured bytes are verified before interpretation.
+
+Retention closure was checked at `63a13276f77394e09a821ce97171c47a06afbd5e`; source/authorization closure and integration were checked at `6e04e3d73c94572c2345ae59405ad290c73fc858`. The first integrated CI exposed a separate presentation-codec defect, corrected at `300245fad4ec10a6b07588e7b3ab47f7ef2c4517`. The final 178-test run and core typecheck passed. Exact receipts, the failed first run and scope limitations are in [wp02-evidence.md](wp02-evidence.md). No model-usability or UI qualification is inferred from this result.

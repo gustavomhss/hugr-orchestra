@@ -1,6 +1,6 @@
 # Read evolution: work packages
 
-Status: **WP01 implemented and qualified; WP00 partially complete; WP02–WP07 not started**. This is the approved scope broken into reviewable increments. Completed corrective evidence is recorded in [wp01-evidence.md](wp01-evidence.md). Source baseline: `dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33`.
+Status: **WP01 and the WP02 text/directory foundation implemented and qualified; WP00 partially complete; WP03–WP07 not started**. This is the approved scope broken into reviewable increments. Evidence is recorded in [wp01-evidence.md](wp01-evidence.md) and [wp02-evidence.md](wp02-evidence.md). Source baseline: `dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33`.
 
 Each increment must record its source SHA, actual changed paths, invariant coverage, GitHub Actions run URLs, review disposition and remaining limitations. Repository `AGENTS.md` rules apply. Run scoped tests through GitHub Actions on Linux. Run the required full qualification once at integration, not for every documentation change.
 
@@ -31,6 +31,8 @@ Acceptance: the original four failures have end-to-end regressions; include a la
 ## WP02 — Revision, coverage and prepared references
 
 Dependencies: WP01. Supplies the foundation for advanced capabilities.
+
+Delivered scope: source acquisition and final coverage for text/directories, optimistic verified continuation, and exact retained-rendering replay. The runtime exposes four fields: path, offset, limit and ref. The generic reference and projection contracts are ready for later producers; structural/adapter-specific continuation and coverage are qualified when WP03/WP05 implement those producers. Images retain their existing behavior and do not receive these text/directory receipts. See wp02-evidence.md for limits.
 
 - T02.1 Define source identity, source revision/verification guarantee, representation identity, requested coverage, acquired coverage and final delivered coverage separately.
 - T02.2 Finalize delivery receipts after generic output bounding. Support disjoint ranges when head/tail bounding removed a middle section. Do not introduce a second tool executor or settlement path.
@@ -114,9 +116,9 @@ Acceptance: deterministic invariants pass, basic model workflows have no materia
 
 | Package | Implementation | Runtime evidence | Model/UI evidence |
 |---|---|---|---|
-| WP00 | PARTIAL: deterministic fixtures delivered; model runner pending | WP01 regression CI passed | NOT_RUN |
+| WP00 | PARTIAL: deterministic fixtures delivered; model runner pending | WP01 and WP02 regression CI passed | NOT_RUN |
 | WP01 | IMPLEMENTED | Qualified; 136-test suite, final 26-test presentation gate, core typecheck | Model comparison not part of this corrective increment |
-| WP02 | NOT_STARTED | NOT_RUN | NOT_RUN |
+| WP02 | IMPLEMENTED for text/directories and retained renderings; future producers integrate in WP03/WP05 | Qualified: 178 tests/16 files, full core typecheck, independent findings closed | Actual-model evaluation and UI NOT_RUN |
 | WP03 | NOT_STARTED | NOT_RUN | NOT_RUN |
 | WP04 | NOT_STARTED | NOT_RUN | NOT_RUN |
 | WP05 | NOT_STARTED | NOT_RUN | NOT_RUN |

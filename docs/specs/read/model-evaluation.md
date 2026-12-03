@@ -141,12 +141,12 @@ Shared-evidence and UI work need explicit unauthorized replay, missing context, 
 
 | Evidence | Current value |
 |---|---|
-| Implementation source | Corrected WP01 base: a241c1dc52b83cb0fad3eae2b3c66093ef1345a4; advanced surface candidates NOT_IMPLEMENTED |
+| Implementation source | WP01 corrected base: a241c1dc52b83cb0fad3eae2b3c66093ef1345a4. WP02 references/coverage: 300245fad4ec10a6b07588e7b3ab47f7ef2c4517. Complete C0/C1/C2 comparison builds not yet frozen. |
 | Model IDs and provider payloads | MODEL_SELECTION_PENDING |
-| Deterministic CI receipt | WP01 passed; see wp01-evidence.md. Advanced invariant gate remains pending. |
+| Deterministic CI receipt | WP01 passed. WP02 text/directory/reference gate passed: 178 tests and full core typecheck; see wp02-evidence.md. Structural/delta/adapter invariants remain pending. |
 | Pilot raw episodes | NOT_RUN |
 | Extended scenarios and reason | NOT_RUN |
 | Chosen candidate and measured rationale | PENDING |
-| Remaining limitations | WP01 runtime is qualified within its declared scope; advanced runtime and model-use comparison remain unqualified. |
+| Remaining limitations | WP01 and WP02 foundation runtime are qualified within their declared scopes. A four-field surface and approximately 177-word description are source checks, not measured model usability. Actual-model comparison, later capabilities and UI remain unqualified. |
 
 Evaluation is complete when the contract is correct, the finite pilot has run, differences and uncertainty are recorded, and a surface has been chosen. A documentation-only PR does not satisfy this gate.
