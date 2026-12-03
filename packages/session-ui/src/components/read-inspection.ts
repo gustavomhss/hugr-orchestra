@@ -36,14 +36,15 @@ export interface Receipt {
 }
 
 export type State =
-  | { readonly kind: "loading" | "failed" | "expired" | "conflict" | "unavailable" }
+  | { readonly kind: "loading" | "failed" | "expired" | "baselineExpired" | "conflict" | "unavailable" }
   | { readonly kind: "receipt"; readonly receipt: Receipt }
 
 /** Inspect only settled metadata. Cached receipts never establish current model-context presence. */
 export function inspect(value: unknown, status?: string, error?: string): State {
   if (status === "pending" || status === "running") return { kind: "loading" }
   if (status === "error" || error) {
-    if (error && /\b(?:reference|baseline) expired\b/i.test(error)) return { kind: "expired" }
+    if (error && /\b(?:read baseline: expired|baseline expired)\b/i.test(error)) return { kind: "baselineExpired" }
+    if (error && /\breference expired\b/i.test(error)) return { kind: "expired" }
     if (error && /source (?:changed since|identity or kind changed)|revision can no longer be verified/i.test(error))
       return { kind: "conflict" }
     return { kind: "failed" }

@@ -40,7 +40,7 @@ export function ReadInspectionCard(props: { value: unknown; status?: string; err
   const [copy, setCopy] = createStore({ ref: "", failed: false })
   const copyCall = async (ref: string) => {
     const succeeded = await writeClipboard("read(" + JSON.stringify({ ref }) + ")")
-    setCopy({ ref: succeeded ? ref : "", failed: !succeeded })
+    setCopy({ ref, failed: !succeeded })
   }
   const coverage = (
     ranges: readonly { readonly start: number; readonly end: number }[],
@@ -66,6 +66,7 @@ export function ReadInspectionCard(props: { value: unknown; status?: string; err
         <p role="status">{i18n.t(
           state().kind === "loading" ? "ui.readInspection.loading" :
           state().kind === "expired" ? "ui.readInspection.expired" :
+          state().kind === "baselineExpired" ? "ui.readInspection.baselineExpired" :
           state().kind === "conflict" ? "ui.readInspection.conflict" :
           state().kind === "failed" ? "ui.readInspection.failed" : "ui.readInspection.unavailable",
         )}</p>
@@ -135,20 +136,25 @@ export function ReadInspectionCard(props: { value: unknown; status?: string; err
             </p>
             <div data-slot="read-navigation">
               <For each={[
-                { ref: read().next, label: "ui.readInspection.continue" as const },
-                { ref: read().replay, label: "ui.readInspection.replay" as const },
-              ].filter((item): item is { ref: string; label: "ui.readInspection.continue" | "ui.readInspection.replay" } => !!item.ref)}>
-                {(action) => <div>
-                  <span>{i18n.t(action.label)}</span>
-                  <code>{"read(" + JSON.stringify({ ref: action.ref }) + ")"}</code>
-                  <Button type="button" size="small" onClick={() => void copyCall(action.ref)}
-                    aria-label={i18n.t("ui.readInspection.copyCall")}>
-                    {i18n.t(copy.ref === action.ref ? "ui.message.copied" : "ui.message.copy")}
-                  </Button>
-                </div>}
+                { ref: read().next, label: "ui.readInspection.continue", copyLabel: "ui.readInspection.copyContinuation" },
+                { ref: read().replay, label: "ui.readInspection.replay", copyLabel: "ui.readInspection.copyReplay" },
+              ] as const}>
+                {(action) => <Show when={action.ref} keyed>{(ref) => (
+                  <div>
+                    <span>{i18n.t(action.label)}</span>
+                    <code>{"read(" + JSON.stringify({ ref }) + ")"}</code>
+                    <Button type="button" size="small" onClick={() => void copyCall(ref)}
+                      aria-label={i18n.t(action.copyLabel)}>
+                      {i18n.t("ui.message.copy")}
+                    </Button>
+                    <Show when={copy.ref === ref && copy.failed}>
+                      <p role="alert">{i18n.t("ui.readInspection.copyFailed")}</p>
+                    </Show>
+                    <span role="status">{copy.ref === ref && !copy.failed ? i18n.t("ui.message.copied") : ""}</span>
+                  </div>
+                )}</Show>}
               </For>
             </div>
-            <Show when={copy.failed}><p role="alert">{i18n.t("ui.readInspection.copyFailed")}</p></Show>
             <p data-slot="read-context-note">{i18n.t("ui.readInspection.context")}</p>
           </>
         )}

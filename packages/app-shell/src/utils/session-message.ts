@@ -28,7 +28,15 @@ function normalizeToolInput(name: string, input: Record<string, unknown>) {
   return { ...input, filePath: input.path }
 }
 
-function normalizeToolMetadata(name: string, metadata: Record<string, unknown>, structured?: unknown) {
+function normalizeToolMetadata(name: string, state: Exclude<SessionMessageAssistantTool["state"], { status: "streaming" }>) {
+  const metadata: Record<string, unknown> = state.metadata ?? {}
+  const structured = "structured" in state ? state.structured : undefined
+  if (name === "read") {
+    if (state.status === "completed")
+      return record(structured) && "read" in structured ? { ...metadata, read: structured.read } : metadata
+    const { read: _read, ...rest } = metadata
+    return rest
+  }
   // Native confirmed output is separate from display text, including retained Task result handles.
   const confirmed =
     (name === "todowrite" || name === "task") && record(structured) ? { ...metadata, ...structured } : metadata
@@ -415,11 +423,7 @@ function toolPart(sessionID: string, messageID: string, tool: SessionMessageAssi
       return {
         status: "running" as const,
         input: normalizeToolInput(tool.name, tool.state.input),
-        metadata: normalizeToolMetadata(
-          tool.name,
-          tool.state.metadata ?? {},
-          "structured" in tool.state ? tool.state.structured : undefined,
-        ),
+        metadata: normalizeToolMetadata(tool.name, tool.state),
         time: { start },
       }
     }
@@ -428,11 +432,7 @@ function toolPart(sessionID: string, messageID: string, tool: SessionMessageAssi
         status: "error" as const,
         input: normalizeToolInput(tool.name, tool.state.input),
         error: tool.state.error.message,
-        metadata: normalizeToolMetadata(
-          tool.name,
-          tool.state.metadata ?? {},
-          "structured" in tool.state ? tool.state.structured : undefined,
-        ),
+        metadata: normalizeToolMetadata(tool.name, tool.state),
         time: { start, end: tool.time.completed ?? start },
       }
     }
@@ -457,11 +457,7 @@ function toolPart(sessionID: string, messageID: string, tool: SessionMessageAssi
       output: tool.state.content.flatMap((item) => (item.type === "text" ? [item.text] : [])).join("\n"),
       title: tool.name,
       // Preserve confirmed native output even when its display text was truncated.
-      metadata: normalizeToolMetadata(
-        tool.name,
-        tool.state.metadata ?? {},
-        "structured" in tool.state ? tool.state.structured : undefined,
-      ),
+      metadata: normalizeToolMetadata(tool.name, tool.state),
       time: { start, end: tool.time.completed ?? start },
       attachments: attachments.length ? attachments : undefined,
     }

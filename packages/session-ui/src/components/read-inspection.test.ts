@@ -54,7 +54,9 @@ describe("read inspection uses settled scope and final delivery", () => {
     expect(ReadInspection.inspect(receipt, "running")).toEqual({ kind: "loading" })
     expect(ReadInspection.inspect(receipt, "pending")).toEqual({ kind: "loading" })
     expect(ReadInspection.inspect(receipt, "error", "Read reference expired. Restart with a path read.")).toEqual({ kind: "expired" })
-    expect(ReadInspection.inspect(receipt, "error", "Read baseline expired. Read the path again.")).toEqual({ kind: "expired" })
+    expect(ReadInspection.inspect(receipt, "error",
+      "Cannot compare read baseline: expired. Read the path or selection again to obtain a new baseline ID.",
+    )).toEqual({ kind: "baselineExpired" })
     expect(ReadInspection.inspect(receipt, "error", "The source changed since this reference. Restart.")).toEqual({ kind: "conflict" })
     expect(ReadInspection.inspect(receipt, "error", "Read denied")).toEqual({ kind: "failed" })
   })

@@ -11,6 +11,7 @@ const { ReadInspectionCard }: typeof import("@orchestra/session-ui/read-inspecti
   await import(solidDom("@orchestra/session-ui/read-inspection-card", import.meta.dir))
 
 const ref = "readref_" + "a".repeat(32)
+const replay = "readref_" + "b".repeat(32)
 const receipt = {
   source: { canonical: "/workspace/source.ts", resource: "source.ts", kind: "file" },
   revision: { kind: "sha256", digest: "b".repeat(64) },
@@ -18,7 +19,7 @@ const receipt = {
   scope: { unit: "utf16", start: 100, end: 500 },
   acquired: { unit: "bytes", ranges: [{ start: 0, end: 800 }], complete: true },
   delivered: { unit: "bytes", ranges: [{ start: 100, end: 160 }, { start: 460, end: 500 }], complete: false, verified: true },
-  fragment: { unit: "utf16", start: 0, end: 400 }, more: true, next: { ref },
+  fragment: { unit: "utf16", start: 0, end: 400 }, more: true, next: { ref }, replay: { ref: replay },
 }
 
 test("registered read renderer exposes receipt, exact output and accessible copy without executing read", () => {
@@ -45,7 +46,10 @@ test("registered read renderer exposes receipt, exact output and accessible copy
     expect(panel.textContent).toContain("This rendered page was only partly emitted.")
     expect(panel.textContent).toContain("The requested scope has more content.")
     expect(panel.textContent).toContain("They do not establish presence in a later model request.")
-    expect(panel.querySelector('button[aria-label="Copy read call"]')).not.toBeNull()
+    const continuationCopy = panel.querySelector('button[aria-label="Copy continuation call"]')
+    expect(continuationCopy?.previousElementSibling?.textContent).toBe('read({"ref":"' + ref + '"})')
+    const replayCopy = panel.querySelector('button[aria-label="Copy replay call"]')
+    expect(replayCopy?.previousElementSibling?.textContent).toBe('read({"ref":"' + replay + '"})')
     expect(panel.querySelector("pre code")?.textContent).toBe(output)
     expect(panel.querySelector("script")).toBeNull()
   } finally { dispose(); host.remove() }
@@ -92,6 +96,9 @@ test("reactive failure, expiry and conflict replace success without claiming del
     expect(host.textContent).toContain("This reference expired.")
     expect(host.querySelector("pre")).toBeNull()
     expect(host.textContent).not.toContain("Source revision")
+    setState("error", "Cannot compare read baseline: expired. Read the path or selection again to obtain a new baseline ID.")
+    expect(host.textContent).toContain("This comparison baseline expired.")
+    expect(host.querySelector("pre")).toBeNull()
     setState("error", "The source changed since this reference.")
     expect(host.textContent).toContain("The source changed.")
     setState("error", "Read denied by recipient permission.")
