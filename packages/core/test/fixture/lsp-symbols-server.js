@@ -2,6 +2,7 @@
 let buffer = Buffer.alloc(0)
 const files = new Map()
 const pending = []
+let hierarchical = false
 
 function send(message) {
   const json = JSON.stringify(message)
@@ -26,10 +27,22 @@ function handle(message) {
     return
   }
   if (message.id === undefined || message.method === undefined) return
-  if (message.method === "initialize") return send({
-    jsonrpc: "2.0", id: message.id,
-    result: { capabilities: { documentSymbolProvider: true, textDocumentSync: 2,
-      positionEncoding: process.argv.includes("--utf8") ? "utf-8" : "utf-16" } },
+  if (message.method === "initialize") {
+    hierarchical = message.params.capabilities?.textDocument?.documentSymbol?.hierarchicalDocumentSymbolSupport === true
+    return send({
+      jsonrpc: "2.0", id: message.id,
+      result: { capabilities: {
+        documentSymbolProvider: true,
+        ...(!process.argv.includes("--missing-sync") ? {
+          textDocumentSync: process.argv.includes("--no-sync") ? 0
+            : process.argv.includes("--no-open-close") ? { openClose: false, change: 2 } : 2,
+        } : {}),
+        positionEncoding: process.argv.includes("--utf8") ? "utf-8" : "utf-16",
+      } },
+    })
+  }
+  if (message.method === "orchestra/hierarchical") return send({
+    jsonrpc: "2.0", id: message.id, result: hierarchical,
   })
   if (message.method === "textDocument/documentSymbol") {
     if ((files.get(message.params.textDocument.uri) ?? "").startsWith("hold:")) {

@@ -1,7 +1,7 @@
 import path from "path"
 import { pathToFileURL } from "url"
 import { writeFile } from "fs/promises"
-import { describe, expect, test } from "bun:test"
+import { describe, expect, spyOn, test } from "bun:test"
 import { Effect, Layer, Schema } from "effect"
 import { Config } from "../src/config"
 import { AppNodeBuilder } from "../src/effect/app-node-builder"
@@ -97,6 +97,7 @@ describe("read captures through warm language servers", () => {
     expectSpawn(import.meta.path)
     await client(async (client, file) => {
       await writeFile(file, "disk")
+      expect(await client.connection.sendRequest<boolean>("orchestra/hierarchical")).toBe(true)
       const snapshot = await client.documentSymbolSnapshot({ path: file, text: "captured😀" })
       expect(snapshot).toMatchObject({
         text: "captured😀", symbols: [{ name: "captured😀", range: {
@@ -146,4 +147,54 @@ describe("read captures through warm language servers", () => {
       expect(await client.connection.sendRequest<string | null>("orchestra/current", { uri: pathToFileURL(file).href })).toBeNull()
     }, ["--utf8"])
   })
+  for (const mode of ["--no-sync", "--missing-sync", "--no-open-close"]) {
+    test("does not notify a server without source synchronization: " + mode, async () => {
+      expectSpawn(import.meta.path)
+      await client(async (client, file) => {
+        expect(await client.documentSymbolSnapshot({ path: file, text: "unaccepted capture" })).toBeUndefined()
+        expect(await client.connection.sendRequest<string | null>("orchestra/current", { uri: pathToFileURL(file).href })).toBeNull()
+      }, [mode])
+    })
+  }
+
+  test("a rejected didOpen disables later snapshot attestation even after an ordinary open succeeds", async () => {
+    expectSpawn(import.meta.path)
+    await client(async (client, file) => {
+      await writeFile(file, "disk")
+      const send = client.connection.sendNotification.bind(client.connection)
+      const transport = spyOn(client.connection, "sendNotification").mockImplementation((...args) =>
+        args[0] === "textDocument/didOpen" ? Promise.reject(new Error("fixture rejected write")) : send(...args))
+      try {
+        expect(await client.documentSymbolSnapshot({ path: file, text: "unsent" })).toBeUndefined()
+      } finally {
+        transport.mockRestore()
+      }
+      expect(await client.documentSymbolSnapshot({ path: file, text: "retry" })).toBeUndefined()
+      await client.notify.open({ path: file })
+      expect(await client.connection.sendRequest<string | null>("orchestra/current", { uri: pathToFileURL(file).href })).toBe("disk")
+      expect(await client.documentSymbolSnapshot({ path: file, text: "still unverified" })).toBeUndefined()
+    })
+  })
+
+  test("an ambiguous didChange write failure cannot certify a later captured source", async () => {
+    expectSpawn(import.meta.path)
+    await client(async (client, file) => {
+      await writeFile(file, "disk")
+      await client.notify.open({ path: file })
+      const send = client.connection.sendNotification.bind(client.connection)
+      const transport = spyOn(client.connection, "sendNotification").mockImplementation(async (...args) => {
+        await send(...args)
+        if (args[0] === "textDocument/didChange") throw new Error("fixture failed after delivery")
+      })
+      try {
+        expect(await client.documentSymbolSnapshot({ path: file, text: "arrived" })).toBeUndefined()
+      } finally {
+        transport.mockRestore()
+      }
+      // Observe the actual server, demonstrating why retaining the older local cache cannot prove its state.
+      expect(await client.connection.sendRequest<string | null>("orchestra/current", { uri: pathToFileURL(file).href })).toBe("arrived")
+      expect(await client.documentSymbolSnapshot({ path: file, text: "new capture" })).toBeUndefined()
+    })
+  })
+
 })

@@ -55,16 +55,29 @@ describe("read symbol source spans", () => {
     expect(result.candidates.map((item) => item.name)).toEqual(["Box"])
   })
 
-  test("normalizes same-file flat symbols and deduplicates repeated server results", () => {
+  test("does not treat flat symbol locations as declaration spans", () => {
     const text = "const answer = 42"
     const symbols = [{ name: "answer", containerName: "config", location: {
-      uri: "file:///work/a.ts", range: span(0, 0, 0, 17),
+      uri: "file:///work/a.ts", range: span(0, 6, 0, 12),
     } }]
     const result = ReadSymbols.normalize("/work/a.ts", text, [{ text, symbols }, { text, symbols }])
-    expect(result.complete).toBe(true)
-    expect(result.candidates).toHaveLength(1)
-    expect(result.candidates[0]).toMatchObject({
-      name: "config.answer", shortName: "answer", span: { start: 0, end: 17 },
+    expect(result).toMatchObject({ complete: false, reason: "flat-symbol-location", candidates: [] })
+  })
+
+  test("a name-only LSP location falls back to a full declaration from the captured source", async () => {
+    const text = "export function answer() { return 42 }\n"
+    const lsp = {
+      documentSymbolSnapshot: () => Effect.succeed([{
+        text,
+        symbols: [{ name: "answer", location: { uri: "file:///work/a.ts", range: span(0, 16, 0, 22) } }],
+      }]),
+    }
+    const result = await Effect.runPromise(ReadSymbols.inspect(lsp, "/work/a.ts", text))
+    expect(result).toMatchObject({ complete: true, basis: "tree-sitter" })
+    const candidate = result.candidates.find((item) => item.name === "answer")!
+    expect(text.slice(candidate.span.start, candidate.span.end)).toBe("export function answer() { return 42 }")
+    expect(await Effect.runPromise(ReadSymbols.inspect(lsp, "/work/a.custom", text))).toMatchObject({
+      complete: false, reason: "flat-symbol-location", candidates: [],
     })
   })
 
