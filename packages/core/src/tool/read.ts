@@ -75,7 +75,7 @@ const layer = Layer.effectDiscard(
               ? notes
               : [representation, `Continue reading source at offset ${output.next} using the same path.`].filter(Boolean).join(" ")
             const content = "entries" in output
-              ? output.entries.map((entry) => /[\u0000-\u001f\u007f]/.test(entry.path) ? JSON.stringify(entry.path) : entry.path).join("\n") || "(empty directory)"
+              ? output.entries.map((entry) => /[\u0000-\u001f\u007f]/.test(entry.path) ? JSON.stringify(entry.path) : entry.path).join("\n") || "(no entries in this page)"
               : output.content
             return [{ type: "text", text: header ? `${header}\n${content}` : content }]
           },
