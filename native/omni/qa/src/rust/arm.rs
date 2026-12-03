@@ -275,18 +275,32 @@ impl OmniProc {
     async fn write(&mut self, data: &str) -> Result<(), String> {
         let writing = async { self.child.write(data).await.map_err(|e| e.to_string()) };
         match &mut self.terminal {
-            Some(terminal) => terminal.during(&mut self.out, &self.child, &mut self.seen, writing, None).await,
+            Some(terminal) => {
+                terminal
+                    .during(&mut self.out, &self.child, &mut self.seen, writing, None)
+                    .await
+            }
             None => writing.await,
         }
     }
 
     async fn wait(&mut self, within: Duration) -> Result<Option<i64>, String> {
-        let waiting = async { self.child.wait().await.map(|e| e.code.map(i64::from)).map_err(|e| e.to_string()) };
+        let waiting = async {
+            self.child
+                .wait()
+                .await
+                .map(|e| e.code.map(i64::from))
+                .map_err(|e| e.to_string())
+        };
         if let Some(terminal) = &mut self.terminal {
             let until = Instant::now() + within;
-            return terminal.during(&mut self.out, &self.child, &mut self.seen, waiting, Some(until)).await;
+            return terminal
+                .during(&mut self.out, &self.child, &mut self.seen, waiting, Some(until))
+                .await;
         }
-        tokio::time::timeout(within, waiting).await.map_err(|_| format!("no exit within {within:?}"))?
+        tokio::time::timeout(within, waiting)
+            .await
+            .map_err(|_| format!("no exit within {within:?}"))?
     }
 }
 

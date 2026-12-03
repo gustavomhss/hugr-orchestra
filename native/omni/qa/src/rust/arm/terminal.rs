@@ -21,7 +21,11 @@ enum Escape {
     Esc,
     Csi(String),
     DiscardCsi,
-    String { osc: bool, code: Option<String>, escaped: bool },
+    String {
+        osc: bool,
+        code: Option<String>,
+        escaped: bool,
+    },
 }
 
 pub(super) struct Terminal {
@@ -86,10 +90,18 @@ impl Terminal {
                 Escape::Ground => self.ground(c),
                 Escape::Esc => match c {
                     '[' => Escape::Csi(String::new()),
-                    ']' => Escape::String { osc: true, code: Some(String::new()), escaped: false },
+                    ']' => Escape::String {
+                        osc: true,
+                        code: Some(String::new()),
+                        escaped: false,
+                    },
                     'P' | 'X' | '^' | '_' => {
                         self.unknown("unsupported control string");
-                        Escape::String { osc: false, code: None, escaped: false }
+                        Escape::String {
+                            osc: false,
+                            code: None,
+                            escaped: false,
+                        }
                     }
                     '7' => {
                         self.saved = Some((self.row, self.col, self.wrap));
@@ -151,7 +163,11 @@ impl Terminal {
                                 code = None;
                             }
                         }
-                        Escape::String { osc, code, escaped: c == '\u{1b}' }
+                        Escape::String {
+                            osc,
+                            code,
+                            escaped: c == '\u{1b}',
+                        }
                     }
                 }
             };
@@ -220,7 +236,12 @@ impl Terminal {
             if let Some(why) = self.unknown {
                 return Err(format!("QA terminal cannot answer cursor position: {why}"));
             }
-            return Ok(Some(format!("\u{1b}[{}{};{}R", if private { "?" } else { "" }, self.row, self.col)));
+            return Ok(Some(format!(
+                "\u{1b}[{}{};{}R",
+                if private { "?" } else { "" },
+                self.row,
+                self.col
+            )));
         }
         if matches!(final_byte, 'h' | 'l') && matches!(body, "?1" | "?25" | "?2004") {
             return Ok(None);

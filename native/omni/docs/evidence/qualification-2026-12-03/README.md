@@ -6,7 +6,7 @@ package and all eight native optional packages. The previous [release evidence](
 retains its own source identities and results.
 
 The implementation is reviewed in [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843).
-All three failed runs are retained below. Passing lanes retain their limited results; the candidate has no global PASS.
+All four failed runs are retained below. Passing lanes retain their limited results; the candidate has no global PASS.
 
 ## Finite acceptance boundary
 
@@ -186,3 +186,30 @@ without P0/P1 blockers. Its 15 Rust and 21 JavaScript controls still require exe
 The [derived analysis](runs/93e4c37/pty-analysis.json) identifies the raw captures and limits. Input/output
 binary captures are retained unchanged; the four syscall logs remain in the identified Actions artifact,
 with their byte counts and SHA-256 hashes retained in the manifest.
+
+## Fourth run: build succeeds, preparation gates stop measurement
+
+Source `504b59493798e0a21a0db0dcf74e3949967a58d8`, tree `4cac9513eb9a03bd8d07d9f4b03c245e7466e36b`,
+Omni tree `7676bb379653750a061d5d5d0742e55c169d1097` ran once in
+[run 47122885534](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47122885534). Overall **FAIL**.
+The [run record](runs/504b5949/run.json), [original-output manifest](runs/504b5949/retained-files.json) and
+decoded job logs retain the failures and the five archive identities.
+
+The release job stopped at the file-size guard: the eight raw `.bin` captures and four empty `.stderr` files
+had unclassified data extensions. No source file exceeded 400 lines. The correction explicitly classifies
+these two data formats; the 400-line limit, code extensions, line-count algorithm, unknown-extension failure
+and existing guard controls remain unchanged. Independent review confirmed all 12 files are nonexecutable
+evidence data with the retained hashes.
+
+The full-QA job compiled the release QA host and fixture successfully, then stopped at `cargo fmt --check`.
+Exactly the 21 formatting hunks from that CI log were applied to the five new Rust driver/control files,
+without a local formatter or semantic change. The resulting files have 391, 288, 140, 160 and 242 lines.
+The 15 Rust controls, 21 JS controls, full workload, negative control and diagnostic were **NOT_RUN** on r14;
+its QA artifact contains only the compiled host and fixture. K4 and the new channel unit control were also
+**NOT_RUN** because the release job stopped earlier.
+
+The three contract/installed-SDK lanes passed for this source. The audit again confirmed 38 suites, 491 contract
+scenarios and seven installed consumers; all nine staged binaries were identical to r13. Their receipts preserve that limited result;
+they do not replace the missing x64 release and full-workload measurements. The public registry observation
+again establishes no publishing authority. The [preparation review](reviews/preflight-corrections.json)
+records the bounded corrections; the next candidate must pass the original gates.

@@ -27,7 +27,9 @@ impl Reader for Output {
 
 impl Writer for Child {
     async fn write(&self, text: &str) -> Result<(), String> {
-        Child::write(self, text).await.map_err(|e| format!("QA terminal reply write failed: {e}"))
+        Child::write(self, text)
+            .await
+            .map_err(|e| format!("QA terminal reply write failed: {e}"))
     }
 }
 
@@ -118,7 +120,9 @@ async fn bounded<T>(until: Option<Instant>, future: impl Future<Output = Result<
             if Instant::now() >= until {
                 return Err("timed out".into());
             }
-            tokio::time::timeout_at(until.into(), future).await.map_err(|_| "timed out".to_owned())?
+            tokio::time::timeout_at(until.into(), future)
+                .await
+                .map_err(|_| "timed out".to_owned())?
         }
     }
 }

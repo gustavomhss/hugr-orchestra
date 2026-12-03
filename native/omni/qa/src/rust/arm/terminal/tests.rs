@@ -9,8 +9,7 @@ fn original_r13_transcript_has_the_same_six_replies_across_chunks() -> Result<()
         "plain-cursor-response/output.bin"
     ));
     assert_eq!(raw.len(), 3210);
-    let expected = ["1;1", "1;5", "5;1", "5;5", "10;1", "10;5"]
-        .map(|position| format!("\u{1b}[{position}R"));
+    let expected = ["1;1", "1;5", "5;1", "5;5", "10;1", "10;5"].map(|position| format!("\u{1b}[{position}R"));
     for width in [1, 2, 7, 31, 128, 1024, 3210] {
         let mut terminal = Terminal::new();
         let mut replies = Vec::new();
@@ -42,7 +41,10 @@ fn margins_wrap_only_on_the_next_printable_character() -> Result<(), String> {
         terminal.feed("\u{1b}[6n\u{1b}[93m\u{1b}[?1h\u{1b}[6n", 0)?,
         ["\u{1b}[1;100R", "\u{1b}[1;100R"]
     );
-    assert_eq!(terminal.feed("X\u{1b}[6n\r\n\u{1b}[6n", 0)?, ["\u{1b}[2;2R", "\u{1b}[3;1R"]);
+    assert_eq!(
+        terminal.feed("X\u{1b}[6n\r\n\u{1b}[6n", 0)?,
+        ["\u{1b}[2;2R", "\u{1b}[3;1R"]
+    );
     terminal.feed("\u{1b}[30;100H", 0)?;
     assert_eq!(terminal.feed("XY\u{1b}[6n", 0)?, ["\u{1b}[30;2R"]);
     Ok(())
@@ -97,7 +99,15 @@ fn unknown_strings_never_turn_payload_queries_into_requests() -> Result<(), Stri
 
 #[test]
 fn unknown_width_controls_or_unsaved_restore_never_fabricate_coordinates() -> Result<(), String> {
-    for text in ["é", "\u{1b}[?7l", "\u{1b}[1;20r", "\u{1b}8", "\u{1b}[s", "\u{1b}[u", "\u{1b}[?1;25h"] {
+    for text in [
+        "é",
+        "\u{1b}[?7l",
+        "\u{1b}[1;20r",
+        "\u{1b}8",
+        "\u{1b}[s",
+        "\u{1b}[u",
+        "\u{1b}[?1;25h",
+    ] {
         let mut terminal = Terminal::new();
         assert!(terminal.feed(text, 0)?.is_empty());
         assert!(terminal.feed("\u{1b}[1;1H\u{1b}[6n", 0).is_err());
@@ -135,7 +145,10 @@ fn loss_without_a_later_query_is_an_immediate_failure_even_at_empty_eof() {
 
 #[test]
 fn controls_have_bounded_prefixes_and_unknown_cannot_be_recovered_by_restore() -> Result<(), String> {
-    for text in [format!("\u{1b}[{}m", "0".repeat(129)), format!("\u{1b}]{};x\u{7}", "0".repeat(129))] {
+    for text in [
+        format!("\u{1b}[{}m", "0".repeat(129)),
+        format!("\u{1b}]{};x\u{7}", "0".repeat(129)),
+    ] {
         let mut terminal = Terminal::new();
         terminal.feed(&text, 0)?;
         assert!(terminal.feed("\u{1b}[6n", 0).is_err());
