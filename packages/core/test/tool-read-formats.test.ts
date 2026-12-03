@@ -204,7 +204,7 @@ describe("read format acquisition", () => {
     expect(blob.git?.object).toMatch(/^[a-f0-9]{40}$/)
     const tagged = yield* f.readGit({ path: f.root, resource: ".", select: { git: { revision: "fixture-v1", path: "src/answer.txt" } } })
     expect(tagged.git).toEqual(blob.git)
-    for (const revision of ["HEAD~0", "HEAD@{0}", blob.git!.revision.slice(0, 12)]) {
+    for (const revision of ["HEAD~0", "HEAD@{0}", "HEAD:src", blob.git!.revision.slice(0, 12)]) {
       const invalid = yield* f.readGit({ path: f.root, resource: ".", select: { git: { revision } } }).pipe(Effect.flip)
       expect(invalid.message).toContain("full Git commit ID")
     }

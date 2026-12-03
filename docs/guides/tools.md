@@ -88,7 +88,7 @@ Each format source is bounded to 4 MiB. XLSX supports at most 20 sheets and 10,0
 
 A PDF page with no extractable text is labeled scanned-or-blank; it is not evidence of an empty document. Normalized CSV/XLSX, PDF extraction and generated navigation do not claim literal source-byte delivery. The receipt keeps page/cell/row anchors and separately records visible UTF-16 ranges in the normalized rendering.
 
-Git accepts commits, refs and tags that resolve to a commit, with an optional safe committed path. The reader verifies the commit and the trees along the selected path before verifying the selected object. Symlink blobs return link text, and committed child permissions use the committed path. Linked worktrees also require access to their shared Git directory. Alternate object databases and submodule traversal are unsupported. Repository tree discovery and related-source navigation remain bounded and explicit.
+Git accepts full commit IDs, `HEAD`, named refs and tags that resolve to a commit, with an optional safe committed path. The reader verifies the commit and the trees along the selected path before verifying the selected object. Symlink blobs return link text, and committed child permissions use the committed path. Registered linked worktrees also require access to their shared Git directory. Alternate object databases, submodule traversal and other separately located Git metadata directories are unsupported. Repository tree discovery and related-source navigation remain bounded and explicit.
 
 ### Continuation and coverage
 

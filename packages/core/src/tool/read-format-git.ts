@@ -35,7 +35,9 @@ function commands(git: GitCli.Interface, placement: Placement) {
       value !== undefined && !key.toUpperCase().startsWith("GIT_"))),
     GIT_ALLOW_PROTOCOL: "", GIT_NO_REPLACE_OBJECTS: "1", GIT_NO_LAZY_FETCH: "1", GIT_TERMINAL_PROMPT: "0", GIT_OPTIONAL_LOCKS: "0",
     GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: process.platform === "win32" ? "NUL" : "/dev/null",
-    GIT_DIR: placement.gitDir, GIT_COMMON_DIR: placement.commonDir, GIT_OBJECT_DIRECTORY: placement.objectDir,
+    GIT_DIR: placement.gitDir, GIT_OBJECT_DIRECTORY: placement.objectDir,
+    // An explicit common directory makes Git ignore core.bare.
+    ...(placement.linked ? { GIT_COMMON_DIR: placement.commonDir } : {}),
   }
   return (args: string[], maximum = 4096) => git.run([
     "--no-pager", "--no-replace-objects", "-c", "protocol.allow=never",
