@@ -169,8 +169,8 @@ function proof() {
       expect(selector.stdout.toString().trim()).toBe(path.join(env.XDG_CONFIG_HOME!, "hugr-lean/global/bin/sh"))
       yield* Effect.promise(async () => {
         await mkdir(globalProject, { recursive: true })
-        const config = await Bun.file(path.join(project, "orchestra.json")).json()
-        await Bun.write(path.join(globalProject, "orchestra.json"), JSON.stringify({ ...config, shell: "sh",
+        const { shell: _configuredShell, ...config } = await Bun.file(path.join(project, "orchestra.json")).json()
+        await Bun.write(path.join(globalProject, "orchestra.json"), JSON.stringify({ ...config,
           tool_output: { ...config.tool_output, lean: { enabled: false } },
         }))
         await Bun.write(path.join(globalProject, "status-fixture.txt"), "ordinary untracked file\n")

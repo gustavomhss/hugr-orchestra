@@ -2,7 +2,7 @@ export * as Shell from "./shell"
 
 import path from "path"
 import { spawn, type ChildProcess } from "child_process"
-import { readFile } from "fs/promises"
+import { readFile, realpath } from "fs/promises"
 import { statSync } from "fs"
 import { setTimeout as sleep } from "node:timers/promises"
 import { Flag } from "./flag/flag"
@@ -147,6 +147,21 @@ export function login(file: string) {
 
 export function posix(file: string) {
   return meta(file)?.posix === true
+}
+
+/** Resolve a user's PATH shell without letting the command's working tree supply its default interpreter. */
+export async function hostSh(searchPath: string | undefined, workspaces: readonly string[]) {
+  const inWorkspace = (file: string) => workspaces.some((workspace) => FSUtil.contains(workspace, file))
+  for (const entry of (searchPath ?? "").split(path.delimiter)) {
+    if (!path.isAbsolute(entry) || inWorkspace(entry)) continue
+    const directory = await realpath(entry).catch(() => undefined)
+    if (!directory || inWorkspace(directory)) continue
+    const shell = Bun.which("sh", { PATH: directory })
+    if (!shell) continue
+    const executable = await realpath(shell).catch(() => undefined)
+    if (executable && !inWorkspace(executable)) return shell
+  }
+  return "/bin/sh"
 }
 
 export function ps(file: string) {

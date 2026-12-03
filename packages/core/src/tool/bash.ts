@@ -11,6 +11,7 @@ import { LocationMutation } from "../location-mutation"
 import { Location } from "../location"
 import { AppProcess } from "../process"
 import { Project } from "../project"
+import { Shell } from "../shell"
 import { SessionProcess } from "../session-process"
 import { PermissionV2 } from "../permission"
 import { PositiveInt } from "../schema"
@@ -63,10 +64,13 @@ const Output = Schema.Struct({
 
 type Output = typeof Output.Type
 
-/** The configured shell, else `/bin/sh` (`cmd.exe` on Windows); `!` commands and templates run in it too. */
-export const configuredShell = (entries: ReadonlyArray<Config.Entry>): string =>
-  Object.assign({}, ...entries.flatMap((entry) => (entry.type === "document" ? [entry.info] : []))).shell ??
-  (process.platform === "win32" ? (process.env.COMSPEC ?? "cmd.exe") : "/bin/sh")
+const shellSetting = (entries: ReadonlyArray<Config.Entry>): string | undefined =>
+  Object.assign({}, ...entries.flatMap((entry) => (entry.type === "document" ? [entry.info] : []))).shell
+
+const systemShell = () => process.platform === "win32" ? (process.env.COMSPEC ?? "cmd.exe") : "/bin/sh"
+
+/** The configured shell or fixed system default for `!` commands and templates. */
+export const configuredShell = (entries: ReadonlyArray<Config.Entry>): string => shellSetting(entries) ?? systemShell()
 // cmd.exe, the default shell on Windows, does not treat single quotes as quoting.
 const commitExample =
   process.platform === "win32" ? `git commit -m "subject" -m "body"` : "git commit -m 'subject' -m 'body'"
@@ -221,7 +225,12 @@ const layer = Layer.effectDiscard(
               // A background process outlives the call, so a profile that confines shells refuses it.
               if (input.background && (profile?.requireSandbox || profile?.sandbox?.enabled || profile?.sandbox?.readRoots))
                 return yield* new ToolSafety.Denied({ reason: "background-process-sandbox-unbound" })
-              const shell = configuredShell(yield* config.entries())
+              const projectDirectory = Project.isRoot(location.project.directory) ? location.directory : location.project.directory
+              const environment = ToolSafetySandbox.environment()
+              const useHostShell = process.platform !== "win32" && !input.background && !profile?.requireSandbox && !profile?.sandbox
+              const shell = shellSetting(yield* config.entries()) ?? (useHostShell
+                ? yield* Effect.promise(() => Shell.hostSh(environment.PATH, [projectDirectory, target.canonical]))
+                : systemShell())
               const command = ChildProcess.make(input.command, [], {
                 cwd: target.canonical,
                 shell,
@@ -231,8 +240,8 @@ const layer = Layer.effectDiscard(
               })
               const timeout = input.timeout ?? DEFAULT_TIMEOUT_MS
               yield* ToolSafetyGit.before({ command: policyCommand, directory: location.directory,
-                projectDirectory: Project.isRoot(location.project.directory) ? location.directory : location.project.directory,
-                cwd: target.canonical, env: ToolSafetySandbox.environment(), managedPaths: profile?.managedPaths,
+                projectDirectory,
+                cwd: target.canonical, env: environment, managedPaths: profile?.managedPaths,
                 neverTouch: profile?.neverTouch,
               }).pipe(Effect.provideService(FSUtil.Service, fs), Effect.provideService(AppProcess.Service, appProcess))
 

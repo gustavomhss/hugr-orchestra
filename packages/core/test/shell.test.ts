@@ -1,8 +1,10 @@
 import { describe, expect, test } from "bun:test"
+import { symlink, writeFile } from "node:fs/promises"
 import path from "path"
 import { Shell } from "@orchestra/core/shell"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { which } from "@orchestra/core/util/which"
+import { tmpdir } from "./fixture/tmpdir"
 
 const withShell = async (shell: string | undefined, fn: () => void | Promise<void>) => {
   const prev = process.env.SHELL
@@ -21,6 +23,23 @@ const withShell = async (shell: string | undefined, fn: () => void | Promise<voi
 }
 
 describe("shell", () => {
+  test.skipIf(process.platform === "win32")("uses a host sh without accepting a workspace interpreter", async () => {
+    await using workspace = await tmpdir()
+    await using host = await tmpdir()
+    await using fallback = await tmpdir()
+    const localShell = path.join(workspace.path, "sh")
+    const hostShell = path.join(fallback.path, "sh")
+    await writeFile(localShell, "#!/bin/sh\n", { mode: 0o700 })
+    await writeFile(hostShell, "#!/bin/sh\n", { mode: 0o700 })
+    const workspaceAlias = path.join(host.path, "workspace")
+    await symlink(workspace.path, workspaceAlias)
+    await symlink(localShell, path.join(host.path, "sh"))
+    const candidates = ["", ".", "bin", workspace.path, workspaceAlias, host.path, fallback.path]
+    expect(await Shell.hostSh(candidates.join(path.delimiter), [workspace.path])).toBe(hostShell)
+    expect(await Shell.hostSh(candidates.slice(0, -1).join(path.delimiter), [workspace.path])).toBe("/bin/sh")
+    expect(await Shell.hostSh(undefined, [workspace.path])).toBe("/bin/sh")
+  })
+
   test("normalizes shell names", () => {
     expect(Shell.name("/bin/bash")).toBe("bash")
     if (process.platform === "win32") {
