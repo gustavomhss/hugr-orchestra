@@ -236,8 +236,8 @@ const layer = Layer.effectDiscard(
             // Explicit offsets/limits and continuation refs always retain the literal read contract.
             if (type === "file" && !operation && input.offset === undefined && input.limit === undefined &&
               acquisition?.representation === "utf8" && "encoding" in content && content.encoding === "utf8" &&
-              /\\.(?:ts|tsx|js|jsx|mjs|cjs|py|rs|go)$/i.test(target.resource) &&
-              acquisition.content.split(/\\r\\n|\\r|\\n/).length >= 180) {
+              /\.(?:ts|tsx|js|jsx|mjs|cjs|py|rs|go)$/i.test(target.resource) &&
+              acquisition.content.split(/\r\n|\r|\n/).length >= 180) {
               const indexed = yield* symbols.inspect(target.canonical, acquisition.content)
               if (indexed.complete && indexed.candidates.filter((candidate) => candidate.depth === 0).length >= 3) {
                 const selected = yield* ReadStructure.render({
