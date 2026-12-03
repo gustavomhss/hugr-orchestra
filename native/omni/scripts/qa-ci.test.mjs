@@ -12,16 +12,16 @@ const plans = {
 const pairs = [["QA-A", "omni"], ["QA-A", "std"], ["QA-B", "omni"], ["QA-B", "std"], ["QA-C", "omni"],
   ["QA-D", "omni"], ["QA-D", "std"], ["QA-E", "omni"], ["QA-E", "std"], ["K6", "omni"]];
 
-function measurements(workload, arm, negative) {
+function measurements(workload, arm, negative, os) {
   const reps = negative ? 1 : 3;
   const repeated = (values) => Array.from({ length: reps }, () => values).flat();
   const tasks = {
     "QA-A": repeated(negative && arm === "std" ? ["cargo-test-cut", "npm-test-cut"]
       : ["cargo-test", "cargo-test-cut", "npm-test", "npm-test-cut"]),
     "QA-B": Array.from({ length: negative ? 2 : 10 }, (_, i) => "vite-" + i),
-    "QA-C": ["bash", "zsh", "pwsh", "node-repl", "python-repl"],
+    "QA-C": os === "windows" ? ["powershell", "pwsh", "node-repl"] : ["bash", "zsh", "pwsh", "node-repl", "python-repl"],
     "QA-D": repeated(["daemon", "ignore-term", "flood", "lines", "editor", "prompt", "short-leftover", "beside-a-long-task"]),
-    "QA-E": Array.from({ length: negative ? 200 : 600 }, (_, i) =>
+    "QA-E": Array.from({ length: negative || os === "windows" ? 200 : 600 }, (_, i) =>
       plans.agent.commands[i % plans.agent.commands.length].name + (i % 4 === 3 ? "-cancelled" : "")),
     K6: ["soak"],
   };
@@ -37,9 +37,9 @@ function measurements(workload, arm, negative) {
   });
 }
 
-function complete(negative = false) {
+function complete(negative = false, os = "linux", arch = "x86_64") {
   const invocations = ["rust", "ts"].flatMap((lang) => pairs.map(([workload, arm]) => ({
-    lang, workload, arm, seconds: 1, leftovers: [], records: [...measurements(workload, arm, negative), { kind: "end" }],
+    lang, workload, arm, seconds: 1, leftovers: [], records: [...measurements(workload, arm, negative, os), { kind: "end" }],
   })));
   const omni = { tasks: negative ? 219 : 651, k1_orphans: negative ? 5 : 0, k1_tasks: negative ? 5 : 0,
     k1_incomplete: 0, k1_unobserved: 0, k1_left_running: [], k2_hung: 0,
@@ -47,10 +47,10 @@ function complete(negative = false) {
     k4_pid_p50_us: null, k4_round_trip_p50_us: null, k5_lost_bytes: 0,
     k6_host_fds_delta: 0, k6_supervisor_fds_delta: 0, k6_rss_growth_kb: 6, k7_crashes: 0,
     failed: [], skipped: [] };
-  return { os: "linux", arch: "x86_64", mode: negative ? "quick" : "full", commit: "aaaaaaaa",
+  return { os, arch, mode: negative ? "quick" : "full", commit: "aaaaaaaa",
     versions: "test fixture", seconds: 1, inject_orphan: negative, no_k4: true,
     verdict: negative ? "fail" : "pass", oracle_control: { ok: true, detail: "test fixture: positive and negative controls" },
-    k8_windows_parity: null, kpis: { rust: { omni: structuredClone(omni), std: {} }, ts: { omni: structuredClone(omni), std: {} } }, invocations };
+    k8_windows_parity: os === "windows" ? !negative : null, kpis: { rust: { omni: structuredClone(omni), std: {} }, ts: { omni: structuredClone(omni), std: {} } }, invocations };
 }
 
 test("complete full measurements and a real negative control qualify separately", () => {
@@ -153,4 +153,36 @@ test("stdlib behavior remains a measured baseline rather than an Omni target", (
   const row = report.invocations.find((i) => i.arm === "std").records[0];
   Object.assign(row, { orphans: 2, incomplete: 1, hung: true, fail: "root-only timeout left a descendant", lost: 3 });
   assert.equal(qualify(report, 0, source, plans).pass, true);
+});
+
+test("native QA uses the exact Windows shell and 200-command coverage without claiming K8", () => {
+  const host = { os: "win32", cpu: "arm64" };
+  const full = complete(false, "windows", "aarch64");
+  const negative = complete(true, "windows", "aarch64");
+  const qualification = qualify(full, 0, source, plans, false, host);
+  assert.equal(qualification.k8, "PENDING_SEPARATE_K4");
+  assert.equal(qualification.coverage.find((row) => row.workload === "QA-E").records, 200);
+  assert.equal(qualify(negative, 1, source, plans, true, host).k8, "CONTROL_ONLY");
+  full.k8_windows_parity = false;
+  assert.throws(() => qualify(full, 0, source, plans, false, host), /Windows parity flag/);
+
+  const mac = qualify(complete(false, "macos", "aarch64"), 0, source, plans, false, { os: "darwin", cpu: "arm64" });
+  assert.equal(mac.k8, "N/A");
+  assert.equal(mac.coverage.find((row) => row.workload === "QA-E").records, 600);
+});
+
+test("the intentional orphan must be exact, with no smaller or extra count, lost output or failed soak", () => {
+  const run = (mutate) => {
+    const report = complete(true);
+    const qaB = report.invocations.find((row) => row.workload === "QA-B" && row.arm === "omni").records;
+    const soak = report.invocations.find((row) => row.workload === "K6").records[0];
+    mutate(report, qaB, soak);
+    return () => qualify(report, 1, source, plans, true);
+  };
+  assert.throws(run((_, qaB) => { qaB[0].orphans = 2; }), /one injected orphan/);
+  assert.throws(run((_, qaB) => { qaB[1].orphans = 1; }), /unexpected orphan/);
+  assert.throws(run((_, qaB) => { qaB[0].lost = 1; }), /lost output/);
+  assert.throws(run((_, _qaB, soak) => { soak.after.host.fds++; }), /descriptors/);
+  assert.throws(run((r) => { r.kpis.rust.omni.k6_rss_growth_kb = 10 * 1024 + 1; }), /RSS/);
+  assert.throws(run((r) => { r.kpis.rust.omni.k3_trees_survived++; }), /surviving tree/);
 });
