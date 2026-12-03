@@ -288,7 +288,7 @@ export default function Agents(props: ChapterPageProps) {
       ;(row ?? elements.root?.querySelector<HTMLInputElement>(".agents-search input"))?.focus()
     })
     onCleanup(() => cancelAnimationFrame(frame))
-  }, { defer: true }))
+  }))
   const openChat = () => {
     if (requestLeave(startChat)) startChat()
   }

@@ -45,6 +45,17 @@ for (const input of [
   })
 }
 
+test("Back from a missing agent deep link focuses roster search", async ({ page }) => {
+  await page.setViewportSize({ width: 560, height: 760 })
+  await setup(page, { models: true, roster: nativeAgents })
+  await page.goto("/orchestra/agents/missing", { waitUntil: "domcontentloaded" })
+  const fallback = page.locator(".agents-detail-pane .agents-empty")
+  await expect(fallback.getByRole("heading", { name: "This agent is no longer in the project." })).toBeVisible()
+  await fallback.getByRole("button", { name: "Agents", exact: true }).press("Enter")
+  await expect(page).toHaveURL(/\/orchestra\/agents$/)
+  await expect(page.getByRole("searchbox", { name: "Search agents" })).toBeFocused()
+})
+
 test("compact keyboard transitions focus the destination and restore the originating row", async ({ page }, info) => {
   await page.setViewportSize({ width: 560, height: 760 })
   await page.emulateMedia({ reducedMotion: "reduce" })

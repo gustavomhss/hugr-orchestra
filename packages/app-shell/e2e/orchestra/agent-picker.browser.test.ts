@@ -232,7 +232,9 @@ for (const width of [390, 195]) {
       await dialog.evaluate((element) => {
         const fields = getComputedStyle(element.querySelector(".mx-fields")!)
         return {
-          overflow: element.scrollWidth > element.clientWidth,
+          overflow: [element, ...element.querySelectorAll("form, .mx-dialog-body")].some(
+            (surface) => surface.scrollWidth > surface.clientWidth,
+          ),
           pageOverflow: document.documentElement.scrollWidth > innerWidth,
           display: fields.display,
           columns: fields.gridTemplateColumns.split(" ").length,
@@ -287,7 +289,9 @@ test("native Chromium 200 percent zoom retains a usable 390px agent editor", asy
       await dialog.evaluate((element) => {
         const fields = getComputedStyle(element.querySelector(".mx-fields")!)
         return {
-          overflow: element.scrollWidth > element.clientWidth,
+          overflow: [element, ...element.querySelectorAll("form, .mx-dialog-body")].some(
+            (surface) => surface.scrollWidth > surface.clientWidth,
+          ),
           pageOverflow: document.documentElement.scrollWidth > innerWidth,
           display: fields.display,
           columns: fields.gridTemplateColumns.split(" ").length,
