@@ -1,0 +1,1352 @@
+{
+  "kind": "independent-byte-and-runner-verification",
+  "protocols": {
+    "performance-protocol.json": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+    "native-event-timing-protocol.json": "6a6a8d8d134477f2c8723956f326961e4fa29562dc7d75bf6680fa7ef2b358be"
+  },
+  "runnerStats": {
+    "startTime": "2026-12-03T02:53:10.482Z",
+    "duration": 1656826.162,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "checks": [
+    {
+      "check": "three passed runner results, no retries, no errors",
+      "passed": true
+    },
+    {
+      "check": "zero skipped, unexpected and flaky",
+      "passed": true
+    },
+    {
+      "check": "Linux x64 exact revision",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 baseline protocol exact hash",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 supplement protocol exact hash",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 runner selection exact hash",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 native process orderly exit",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 0 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 1 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 2 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 3 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 4 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 5 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 6 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 7 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 8 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 9 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 10 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 11 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 12 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 13 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 14 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 15 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 16 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 17 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 18 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 19 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 20 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 21 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 22 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 23 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 24 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 25 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 26 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 27 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 28 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 29 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 30 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 31 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 32 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 indexedFirstUsefulMap 33 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 0 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 1 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 2 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 3 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 4 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 5 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 6 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 7 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 8 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 9 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 10 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 11 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 12 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 13 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 14 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 15 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 16 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 17 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 18 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 19 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 20 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 21 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 22 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 23 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 24 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 25 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 26 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 27 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 28 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 29 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 30 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 31 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 32 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 cachedScope 33 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 0 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 1 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 2 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 3 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 4 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 5 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 6 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 7 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 8 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 9 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 10 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 11 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 12 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 13 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 14 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 15 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 16 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 17 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 18 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 19 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 20 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 21 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 22 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 23 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 24 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 25 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 26 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 27 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 28 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 29 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 30 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 31 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 32 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 0 localSelection 33 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 baseline protocol exact hash",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 supplement protocol exact hash",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 runner selection exact hash",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 native process orderly exit",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 0 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 1 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 2 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 3 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 4 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 5 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 6 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 7 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 8 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 9 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 10 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 11 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 12 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 13 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 14 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 15 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 16 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 17 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 18 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 19 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 20 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 21 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 22 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 23 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 24 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 25 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 26 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 27 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 28 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 29 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 30 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 31 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 32 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 indexedFirstUsefulMap 33 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 0 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 1 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 2 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 3 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 4 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 5 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 6 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 7 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 8 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 9 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 10 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 11 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 12 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 13 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 14 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 15 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 16 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 17 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 18 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 19 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 20 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 21 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 22 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 23 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 24 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 25 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 26 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 27 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 28 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 29 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 30 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 31 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 32 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 cachedScope 33 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 0 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 1 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 2 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 3 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 4 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 5 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 6 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 7 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 8 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 9 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 10 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 11 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 12 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 13 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 14 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 15 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 16 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 17 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 18 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 19 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 20 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 21 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 22 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 23 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 24 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 25 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 26 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 27 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 28 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 29 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 30 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 31 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 32 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 1 localSelection 33 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 baseline protocol exact hash",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 supplement protocol exact hash",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 runner selection exact hash",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 native process orderly exit",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 0 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 1 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 2 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 3 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 4 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 5 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 6 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 7 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 8 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 9 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 10 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 11 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 12 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 13 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 14 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 15 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 16 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 17 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 18 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 19 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 20 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 21 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 22 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 23 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 24 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 25 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 26 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 27 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 28 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 29 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 30 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 31 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 32 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 indexedFirstUsefulMap 33 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 0 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 1 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 2 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 3 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 4 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 5 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 6 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 7 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 8 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 9 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 10 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 11 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 12 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 13 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 14 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 15 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 16 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 17 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 18 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 19 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 20 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 21 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 22 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 23 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 24 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 25 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 26 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 27 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 28 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 29 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 30 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 31 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 32 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 cachedScope 33 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 0 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 1 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 2 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 3 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 4 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 5 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 6 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 7 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 8 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 9 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 10 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 11 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 12 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 13 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 14 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 15 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 16 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 17 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 18 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 19 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 20 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 21 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 22 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 23 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 24 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 25 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 26 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 27 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 28 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 29 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 30 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 31 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 32 exact PNG path",
+      "passed": true
+    },
+    {
+      "check": "repeat 2 localSelection 33 exact PNG path",
+      "passed": true
+    }
+  ],
+  "failed": [],
+  "processExits": [
+    {
+      "schemaVersion": 1,
+      "kind": "atlas-native-process-exit",
+      "revision": "9253bc4d8dd914ca6509eb1834ff505623846509",
+      "repeatEachIndex": 0,
+      "at": "2026-12-03T03:02:54.773Z",
+      "elapsedMs": 551794.1263990001,
+      "deadlineMs": 1500000,
+      "deadlineSignal": "SIGKILL",
+      "code": 0,
+      "signal": null,
+      "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-03T03:02:54.688Z\",\"elapsedMs\":551565.43881,\"rssBytes\":929161216,\"heapUsedBytes\":264780591,\"availableMemoryBytes\":13775749120,\"state\":\"completed\"}",
+      "stdioCutoff": false,
+      "qualification": "NOT_CERTIFIED",
+      "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "atlas-native-process-exit",
+      "revision": "9253bc4d8dd914ca6509eb1834ff505623846509",
+      "repeatEachIndex": 1,
+      "at": "2026-12-03T03:12:03.754Z",
+      "elapsedMs": 548260.0220710001,
+      "deadlineMs": 1500000,
+      "deadlineSignal": "SIGKILL",
+      "code": 0,
+      "signal": null,
+      "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-03T03:12:03.670Z\",\"elapsedMs\":548020.002614,\"rssBytes\":936935424,\"heapUsedBytes\":263945041,\"availableMemoryBytes\":13804195840,\"state\":\"completed\"}",
+      "stdioCutoff": false,
+      "qualification": "NOT_CERTIFIED",
+      "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "atlas-native-process-exit",
+      "revision": "9253bc4d8dd914ca6509eb1834ff505623846509",
+      "repeatEachIndex": 2,
+      "at": "2026-12-03T03:20:47.117Z",
+      "elapsedMs": 522717.119857,
+      "deadlineMs": 1500000,
+      "deadlineSignal": "SIGKILL",
+      "code": 0,
+      "signal": null,
+      "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-03T03:20:47.033Z\",\"elapsedMs\":522462.73171400005,\"rssBytes\":926773248,\"heapUsedBytes\":265824352,\"availableMemoryBytes\":13787213824,\"state\":\"completed\"}",
+      "stdioCutoff": false,
+      "qualification": "NOT_CERTIFIED",
+      "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+    }
+  ]
+}
