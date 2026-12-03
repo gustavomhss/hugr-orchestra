@@ -1,8 +1,8 @@
 {
   "schema": "sol-native-tail-source-r15",
-  "revision": 3,
+  "revision": 4,
   "entrypoint": "tail_r15.py",
-  "testCount": 32,
+  "testCount": 35,
   "testPattern": "test_*.py",
   "workflow": ".github/workflows/sol-v11-tail-r15.yml",
   "artifactName": "sol-v11-tail-r15-qualification",
@@ -10,7 +10,8 @@
   "externalDependencies": {
     "historicalTailManifestSHA256": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
     "c2SourceManifestSHA256": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
-    "nativeSourceManifestSHA256": "1d13b7477a5a0560c1e9a2155e953ae7054e25455056f3bd55d4f73a9fcf0318"
+    "nativeSourceManifestSHA256": "45d1a4f5c8d3bcba1b56ccb44e1c0d3d5921234274964e61ed11829a6195614a",
+    "getterSourceManifestSHA256": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82"
   },
   "files": [
     {
@@ -19,9 +20,14 @@
       "sha256": "463dced941241d4bc87bfe12895c1f8d4ba8f39853882dcf051c3ca8fca7ef0d"
     },
     {
+      "path": "additive_tail.py",
+      "bytes": 10175,
+      "sha256": "e8da280c3196bd3f2e5ade37377623689526678ad5b4233f253b17d7bb80bd2c"
+    },
+    {
       "path": "tail_adapter_r15.py",
-      "bytes": 14540,
-      "sha256": "05484f21a6bff3d5df97fc9f377cf6dcbb61f8c3b2509c5c078f93efcdece6b4"
+      "bytes": 16545,
+      "sha256": "dc9312400ca2c743bf85ea70f564349e4873807989944fce8494930d61e1de22"
     },
     {
       "path": "tail_c2_r14.py",
@@ -30,18 +36,18 @@
     },
     {
       "path": "tail_r15.py",
-      "bytes": 24897,
-      "sha256": "920a88a96e7c93815f6867828aee1d42dfd2e06fa4afdfed86e39755aeb99dfa"
+      "bytes": 28100,
+      "sha256": "b747a2cf9e7e49ccfe1866f4c534ea8d1a280c03d3143ff2ac5ae243855c3961"
     },
     {
       "path": "test_current_handoff_tail_r15.py",
-      "bytes": 22519,
-      "sha256": "f21d3df97d807537e07a42977768bf3184b8cbd9ed61a8d62c4276a71cc40603"
+      "bytes": 27575,
+      "sha256": "d72f28354d68b95b16087eeb8a14381f127d719086d9be4644ad6b831bafc1c7"
     },
     {
       "path": "test_tail_c2_r15.py",
-      "bytes": 18598,
-      "sha256": "bb9f1bb58337edd39895b09ad3bbf89b28c01862bbb7e49f43ffe8a23f6fd7a5"
+      "bytes": 19732,
+      "sha256": "bead9f31d1a22132ec989a4d55d15ff98d707fa192beb9e8d3ee171da6753a59"
     }
   ]
 }

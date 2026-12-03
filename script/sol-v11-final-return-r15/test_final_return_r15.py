@@ -93,6 +93,54 @@ class CurrentAuthorityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.package.r15_authority_evidence.phase_readback(self.package, bad, self.x.bound, self.x.pins)
 
+    def test_renewed_readback_requires_retained_evidence_and_replays_at_renewed_expiry(self):
+        phase = self.package.r15_authority_evidence.phase_readback
+        descriptor = {"sourceManifestSHA256": "a" * 64, "receiptSHA256": "b" * 64,
+                      "qualificationSHA256": "c" * 64}
+        bound = dict(self.x.bound, state=dict(self.x.bound["state"], credentialRenewal=descriptor))
+        value = copy.deepcopy(self.x.held)
+        recorded = value["r15CurrentGuard"]["credential"]
+        expiry = self.x.bound["campaign"]["cold"]["candidateExpiresAtEpoch"] + 3600
+        recorded["candidateExpiresAtEpoch"] = expiry
+        recorded["renewal"] = descriptor
+        renewal = {"descriptor": descriptor, "expiresAtEpoch": expiry, "receiptRaw": b"SYNTHETIC exact renewal"}
+        with self.assertRaisesRegex(ValueError, "retained renewal evidence"):
+            phase(self.package, value, bound, self.x.pins)
+        with self.assertRaisesRegex(ValueError, "retained renewal evidence"):
+            self.package.r15_authority_evidence.retained_renewal(
+                self.package, bound, self.x.refs, self.x.evidence)
+        with mock.patch.object(self.package.renewalEvidence, "verify_current", return_value=recorded) as replay, \
+             mock.patch.object(self.package.nativeEnv["credentials"], "verify_current",
+                               side_effect=AssertionError("Renewal must never use the original expiry")):
+            phase(self.package, value, bound, self.x.pins, renewal=renewal)
+            replay.assert_called_once()
+            self.assertEqual(replay.call_args.args[4], renewal["receiptRaw"])
+            self.assertEqual(replay.call_args.kwargs["now"], expiry - recorded["remainingValiditySeconds"])
+            self.assertFalse(replay.call_args.kwargs["require_valid"])
+
+    def test_getter_addendum_requires_both_linked_receipts_and_the_consumed_envelope(self):
+        check = self.package.r15_tail_evidence.check_getter_publication
+        getter = self.package.tailPackage["getter"]["adapter"]
+        state = {"additiveC2": {"synthetic": True}}
+        raw = b"SYNTHETIC exact getter qualification"
+        sha = "1" * 64
+        receipt = {"envelopeSHA256": sha, "payloadDigest": "2" * 64, "candidateReceipt": {"sha256": "3" * 64}}
+        refs = {"getterQualification": self.x.evidence.add("getter-q", raw),
+                "getterAddendumPublication": self.x.evidence.add("getter-publication", receipt)}
+        with self.assertRaisesRegex(ValueError, "approved work card"):
+            check(self.package, refs, self.x.evidence, {}, {}, b"", {}, sha)
+        with self.assertRaisesRegex(ValueError, "retained TypeError candidate evidence"):
+            check(self.package, {"getterQualification": refs["getterQualification"]}, self.x.evidence,
+                  state, {}, b"", {}, sha)
+        with mock.patch.object(getter, "qualified", return_value={"synthetic": True}), \
+             mock.patch.object(getter, "check_publication", return_value=receipt) as replay:
+            with self.assertRaisesRegex(ValueError, "same signed C"):
+                check(self.package, refs, self.x.evidence, state, {}, b"", {}, "4" * 64)
+            result = check(self.package, refs, self.x.evidence, state, {}, b"", {}, sha)
+            self.assertEqual(result["qualificationSHA256"], self.x.b.sha(raw))
+            self.assertEqual(result["candidateReceiptSHA256"], receipt["candidateReceipt"]["sha256"])
+            self.assertEqual(replay.call_count, 2)
+
     def test_recorded_cipher_metadata_change_is_detected_without_reading_key_contents(self):
         bad = copy.deepcopy(self.x.held)
         bad["r15CurrentGuard"]["credential"]["current"]["cipherFile"]["mtimeNS"] += 1

@@ -46,8 +46,40 @@ def checked_bundle(package, links, evidence, host, pins):
     return bundle, bound
 
 
-def phase_readback(package, value, bound, pins):
-    """Replay recorded COLD current-read predicates; this performs no fresh observation."""
+def retained_renewal(package, bound, refs, evidence):
+    """Verify the exact qualified same-ID renewal retained in this return."""
+    V, env = package.historical.support.base, package.nativeEnv
+    descriptor = bound["state"].get("credentialRenewal")
+    names = {"credentialRenewalReceipt", "credentialRenewalQualification"}
+    V.need(names.intersection(refs) == (names if descriptor is not None else set()),
+           "The actual authority and its retained renewal evidence must agree")
+    if descriptor is None:
+        return None
+    item = package.external["credentialRenewal"]
+    manifest_sha = item["manifestSHA256"]
+    V.need(set(descriptor) == {"receiptSHA256", "qualificationSHA256", "sourceManifestSHA256"}
+           and descriptor["sourceManifestSHA256"] == manifest_sha
+           == env["manifest"].get("credentialRenewalManifestSHA256"),
+           "Renewal source must match the exact native authority and qualified dependency")
+    receipt_raw = evidence.raw[evidence.require(refs["credentialRenewalReceipt"])]
+    qualification_raw = evidence.raw[evidence.require(refs["credentialRenewalQualification"])]
+    V.need(V.sha(receipt_raw) == descriptor["receiptSHA256"]
+           and V.sha(qualification_raw) == descriptor["qualificationSHA256"],
+           "Actual renewal receipt or qualification bytes differ from native authority")
+    verifier = package.renewalEvidence
+    qualification = verifier.verify_qualification(
+        dict(item["files"], **{"source-manifest.json": item["manifestRaw"]}),
+        manifest_sha, verifier.canonical(qualification_raw), env["qualifier"], env["common"].unpack)
+    receipt = verifier.canonical(receipt_raw)
+    V.need(receipt["qualificationSHA256"] == descriptor["qualificationSHA256"],
+           "The same-ID credential renewal must bind this exact hosted qualification")
+    _, expiry = verifier.check_receipt(receipt, bound["campaign"]["cold"], manifest_sha)
+    return {"descriptor": descriptor, "receiptRaw": receipt_raw, "expiresAtEpoch": expiry,
+            "sourceQualification": qualification}
+
+
+def phase_readback(package, value, bound, pins, *, renewal=None):
+    """Replay original or renewed credential proofs against their recorded observation."""
     V, env, H = package.historical.support.base, package.nativeEnv, package.handoff
     guard = value["r15CurrentGuard"]
     proof, cold = bound["campaign"]["restoration"], bound["campaign"]["cold"]
@@ -81,11 +113,24 @@ def phase_readback(package, value, bound, pins):
     V.need(type(remaining) in (int, float) and math.isfinite(remaining)
            and recorded.get("requiredValiditySeconds") == 0,
            "Post-operation readback must preserve its recorded time/validity policy")
-    at = cold["candidateExpiresAtEpoch"] - remaining
-    replay = env["credentials"].verify_current(
-        env["common"].parsed(env["common"].unpack(bound["campaign"]["bundle"]["cold"])),
-        proof, current, now=at, require_valid=False,
-        source_manifest_sha=env["dependencyPins"]["credentials"], qualifier=env["qualifier"])
+    descriptor = bound["state"].get("credentialRenewal")
+    V.need((renewal is None) == (descriptor is None), "Exact retained renewal evidence required for this readback")
+    credential_contract = env["credentials"]
+    cold_bundle = env["common"].parsed(env["common"].unpack(bound["campaign"]["bundle"]["cold"]))
+    cold_pin = env["dependencyPins"]["credentials"]
+    if renewal is None:
+        at = cold["candidateExpiresAtEpoch"] - remaining
+        replay = credential_contract.verify_current(cold_bundle, proof, current, now=at, require_valid=False,
+            source_manifest_sha=cold_pin, qualifier=env["qualifier"])
+    else:
+        V.need(renewal["descriptor"] == descriptor
+               and recorded.get("candidateExpiresAtEpoch") == renewal["expiresAtEpoch"],
+               "Recorded renewal expiry or native authority differs")
+        at = renewal["expiresAtEpoch"] - remaining
+        replay = package.renewalEvidence.verify_current(credential_contract, cold_bundle, proof, current,
+            renewal["receiptRaw"], receipt_sha256=descriptor["receiptSHA256"],
+            renewal_manifest_sha256=descriptor["sourceManifestSHA256"], cold_manifest_sha256=cold_pin,
+            now=at, require_valid=False, qualifier=env["qualifier"])
     left, right = dict(recorded), dict(replay)
     V.need(abs(left.pop("remainingValiditySeconds") - right.pop("remainingValiditySeconds")) <= 0.000001
            and left == right, "Recorded current credential/custody proof differs from the real pure checker")
@@ -126,6 +171,7 @@ def check(package, links, evidence, observation, completion, host, pins, policie
     V.need(summary["bundleSHA256"] == bundle_sha and summary["authoritySHA256"] == authority_sha,
            "Current source summary and raw export differ")
     state = dict(bound["state"], validationRecordID=bound["authority"]["bindings"]["validationRecordID"])
+    renewal = retained_renewal(package, bound, refs, evidence)
     readbacks = {}
     for name in ("firstDispatch", "heldObservation"):
         item = evidence.json(refs[name])
@@ -137,7 +183,7 @@ def check(package, links, evidence, observation, completion, host, pins, policie
                    and item["report"].get("r15AuthoritySHA256") == authority_sha
                    and item["report"].get("r15CurrentGuard") == item["r15CurrentGuard"],
                    "Current report differs from its enclosing operation")
-        readbacks[name] = phase_readback(package, item, bound, pins)
+        readbacks[name] = phase_readback(package, item, bound, pins, renewal=renewal)
     dispatch_raw = evidence.raw[evidence.require(refs["firstDispatch"])]
     held_raw = evidence.raw[evidence.require(refs["heldObservation"])]
     dispatch = package.handoffSource.checked_dispatch(package.handoffModules, package.handoffFiles,
@@ -180,6 +226,9 @@ def check(package, links, evidence, observation, completion, host, pins, policie
             "currentC6ReadbackSHA256": evidence.hash(refs["c6Readback"]),
             "planCurrentOrigin": bound["authority"]["planCurrentOrigin"],
             "c6ValidationReviewHost": bound["authority"]["c6ValidationReviewHost"],
+            **({"credentialRenewal": dict(renewal["descriptor"],
+                                          sourceQualification=renewal["sourceQualification"])}
+               if renewal is not None else {}),
             "historicalFixFirstRetainedSeparately": True,
             "historicalR14PlanC6ValidationReusedAsCurrent": False,
             "c4Disposition": "OPEN/P2; no disposition created by this adapter",

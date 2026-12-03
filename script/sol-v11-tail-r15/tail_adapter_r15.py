@@ -85,7 +85,7 @@ def post_task_guard(handoff, authority_module, qualified_member):
              "historicalGuardModified": False}
     return facade, proof
 
-def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_operator, c2, c2_package):
+def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_operator, c2, c2_package, getter):
     need(handoff["currentSourceDirectory"] == CURRENT_SOURCE_DIRECTORY, "current source directory differs")
     for path, digest in PINS.items():
         need(sha(tail_files[path]) == digest, "historical module bytes differ: " + path)
@@ -133,21 +133,32 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
     prep_text = replace(prep_text, "    hm['v11_post_support'].checked_held_dispatch(held, state, dispatch)",
                         "    hs.checked_held_dispatch(held, state, dispatch)", "current held Task/card boundary")
     prep_text = replace(prep_text, "required = {'ownerPreparation', 'firstDispatch', 'heldObservation'}",
-                        "required = {'ownerPreparation', 'firstDispatch', 'heldObservation', 'c2Qualification'}",
-                        "exact source qualification link")
+                        "required = {'ownerPreparation', 'firstDispatch', 'heldObservation', 'c2Qualification'}\n"
+                        "    if 'getterQualification' in links:\n        required.add('getterQualification')",
+                        "exact source qualification links")
     prep_text = replace(prep_text,
         "    owner, dispatch, held, state = original_chain(owner_raw, dispatch_raw, held_raw, context, handoff)\n",
         "    owner, dispatch, held, state = original_chain(owner_raw, dispatch_raw, held_raw, context, handoff)\n"
         "    c2_proof = _r14_c2.qualified(_r14_c2_package['context'], _r14_c2_package['support'],\n"
         "        _r14_c2_package['gate'], raw_values['c2Qualification'])\n"
+        "    getter_raw = raw_values.get('getterQualification')\n"
+        "    getter_proof = _getter['adapter'].qualified(state, getter_raw, _getter['context'], _getter['entry'])\n"
         "    if kind != 'candidate':\n"
         "        wrapper = json.loads(raw_values['publicationResult'])\n"
-        "        _r14_c2.check_publication(wrapper['r14C2Publication'], wrapper['observation']['result'], held_raw,\n"
-        "            raw_values['c2Qualification'], _r14_c2_package['support'], _r14_c2_package['gate'])\n",
-        "replay actual C2 gates before code or continuation preparation")
+        "        publication = wrapper['observation']['result']\n"
+        "        original = wrapper['r14C2Publication']\n"
+        "        _r14_c2.check_publication(original, publication, held_raw, raw_values['c2Qualification'],\n"
+        "            _r14_c2_package['support'], _r14_c2_package['gate'])\n"
+        "        need(('getterAddendumPublication' in wrapper) == (getter_proof is not None),\n"
+        "             'Getter publication evidence must match the accepted work card')\n"
+        "        if getter_proof is not None:\n"
+        "            _getter['adapter'].check_publication(wrapper['getterAddendumPublication'], publication, held_raw,\n"
+        "                getter_raw, original, _getter['context'], _getter['entry'], _r14_c2)\n",
+        "replay original and additive C2 gates before code or continuation preparation")
     prep_text = replace(prep_text, "'executionHost': host, 'state': state, 'r13Provenance': proof,",
         "'executionHost': host, 'state': state, 'r13Provenance': proof,\n"
-        "             'r14C2SourceQualification': c2_proof, 'r15Authority': owner['r15Authority'],",
+        "             'r14C2SourceQualification': c2_proof, 'getterSourceQualification': getter_proof,\n"
+        "             'r15Authority': owner['r15Authority'],",
         "retained current authority and source qualification")
     prep_text = replace(prep_text, "'nativeSourceDirectory': ROOT + '/operator/native-inputs-v11',",
         "'nativeSourceDirectory': _r14_current_source_directory,", "actual current source attribution")
@@ -161,7 +172,7 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
                         "restored current baseline")
     prep_text = prep_text.replace("r13Provenance", "r15Provenance")
     prep = isolated("tail_prepare_r15_composed", prep_text,
-        {"source": source, "_r14_c2": c2, "_r14_c2_package": c2_package,
+        {"source": source, "_r14_c2": c2, "_r14_c2_package": c2_package, "_getter": getter,
          "_r14_historical_manifest": TAIL_MANIFEST_SHA256,
          "_r14_current_source_directory": CURRENT_SOURCE_DIRECTORY,
          "_r15_resume_boundary": handoff["env"]["common"].BASELINE})
@@ -188,21 +199,34 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
         "        qualification_raw, _ = prep.unpack(prepared['links'], 'c2Qualification')\n"
         "        environment['_r14_c2_runtime'] = _r14_c2.CandidateC2(_r14_c2_package['context'],\n"
         "            _r14_c2_package['support'], _r14_c2_package['gate'], qualification_raw,\n"
-        "            lambda: verify_custody_parent(handoff['io'].regular))\n",
+        "            lambda: verify_custody_parent(handoff['io'].regular))\n"
+        "        getter_proof = prepared['getterSourceQualification']\n"
+        "        if getter_proof is not None:\n"
+        "            getter_raw, _ = prep.unpack(prepared['links'], 'getterQualification')\n"
+        "            environment['_r14_c2_runtime'] = _getter['adapter'].CandidateC2WithGetter(\n"
+        "                environment['_r14_c2_runtime'], _getter, getter_raw, getter_proof, _r14_c2)\n",
         "qualified candidate runtime and both custody gates")
     runtime_text = replace(runtime_text,
         "    if custody is not None:\n        result['custody'] = custody\n",
         "    if custody is not None:\n        result['custody'] = custody\n"
         "    if interactive:\n"
-        "        result['r14C2Publication'] = environment['_r14_c2_runtime'].published(environment, observation['result'])\n"
-        "    if packet['phase'] == 'c-supplement' and observation['result'].get('outcome') != 'PASS':\n"
-        "        result.update(operatorAccepted=False, rejection='Actual C2 candidate supplement did not pass')\n",
+        "        supplement = environment['_r14_c2_runtime']\n"
+        "        result['r14C2Publication'] = supplement.published(environment, observation['result'])\n"
+        "        if prepared['getterSourceQualification'] is not None:\n"
+        "            result['getterAddendumPublication'] = supplement.getter_publication(\n"
+        "                environment, observation['result'], result['r14C2Publication'])\n"
+        "    if packet['phase'] == 'c-supplement':\n"
+        "        probe = observation['result']\n"
+        "        if probe.get('outcome') != 'PASS':\n"
+        "            result.update(operatorAccepted=False, rejection='Actual C2 candidate supplement did not pass')\n"
+        "        elif prepared['getterSourceQualification'] is not None and probe.get('getterAddendum', {}).get('outcome') != 'PASS':\n"
+        "            result.update(operatorAccepted=False, rejection='Actual getter candidate addendum did not pass')\n",
         "C2 proof retention and fail-closed supplemental result")
     runtime_text = runtime_text.replace("sol-v11-tail-r13-operation-result", "sol-native-tail-operation-result-r15")
     runtime_text = runtime_text.replace("sol-v11-tail-r13-operation", "sol-native-tail-operation-r15")
     runtime_text = runtime_text.replace("r13Provenance", "r15Provenance")
     runtime = isolated("tail_runtime_r15_composed", runtime_text,
-        {"prep": prep, "source": source, "_r14_c2": c2, "_r14_c2_package": c2_package,
+        {"prep": prep, "source": source, "_r14_c2": c2, "_r14_c2_package": c2_package, "_getter": getter,
          "_r14_report_adapter": REPORT_ADAPTER})
     return {"source": source, "prep": prep, "runtime": runtime, "modules": modules,
             "composition": {name: {"originalSHA256": PINS[path], "composedSHA256": module.composedSourceSHA256}

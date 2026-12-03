@@ -1,13 +1,13 @@
 {
   "schema": "sol-native-final-return-source-r15",
-  "revision": 7,
+  "revision": 8,
   "entrypoint": "validate_final_return_r15.py",
-  "testCount": 27,
+  "testCount": 29,
   "testPattern": "test_final_return_r15.py",
   "workflow": ".github/workflows/sol-v11-final-return-r15.yml",
   "artifactName": "sol-v11-final-return-r15-qualification",
   "externalDependencies": {
-    "nativeBridge": "1d13b7477a5a0560c1e9a2155e953ae7054e25455056f3bd55d4f73a9fcf0318",
+    "nativeBridge": "45d1a4f5c8d3bcba1b56ccb44e1c0d3d5921234274964e61ed11829a6195614a",
     "restorer": "a965c77b8a98dc5186f8034acef2a2a1a917a325e4c7ee7c46701f6b3bd39107",
     "credentials": "3b8049ca564413caf1067e17f4fe8d87dfad15619a1999b73efe6c684759c3db",
     "nativeR6": "348a3889409d8828c43f2e8bedf3818f7416791adfae9b0edf5a6930baadc972",
@@ -17,7 +17,9 @@
     "historicalFinal": "0d904286c5bb60c3d0d3668a24a3df984ce46390c641a43498ce7902b3281e25",
     "historicalTail": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
     "c2": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
-    "tail": "6642784a53defa0109cccfeeb19931971c204aaf794df713b5fa6ecd2fc50236"
+    "tail": "e3cabcc1b70acb598825f13cb15c39b71fd5430d4a88ef8c2f34ec487b813f50",
+    "credentialRenewal": "7937df78f081c1dc676321d288a2539c7cf8af7ed24ae06166e5b7b754aa231f",
+    "getterC2": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82"
   },
   "files": [
     {
@@ -32,8 +34,8 @@
     },
     {
       "path": "r15_authority_evidence.py",
-      "bytes": 14444,
-      "sha256": "a6677c983b148cc907b7a7a13dce68eddcf826fae6168f13fcc4ca72d7e383cf"
+      "bytes": 17742,
+      "sha256": "6788f319da0b4ed539905550d4cc8344c009233453ad1236c3c1a9633eeaaa4c"
     },
     {
       "path": "r15_evidence.py",
@@ -47,18 +49,18 @@
     },
     {
       "path": "r15_source.py",
-      "bytes": 9957,
-      "sha256": "610ab00a229cb0080691224d394bd79800b26685cbb82633d5e95a5cb876ee74"
+      "bytes": 11315,
+      "sha256": "d341045da0349ec5b40e36037ec43cd6f7fccdbd457377af7245f8b4da2f898f"
     },
     {
       "path": "r15_tail_evidence.py",
-      "bytes": 10702,
-      "sha256": "0058a1b27f58290f930cb2450ad960b97d86c89bc0a2890263b1559d98a6bc24"
+      "bytes": 12571,
+      "sha256": "62fdbb8202ab6d450e9664f9454f37ab0cdec42a448f290bcd67679859742329"
     },
     {
       "path": "r15_test_fixtures.py",
-      "bytes": 19134,
-      "sha256": "7b3f9a4678b0aff9010406377d5eb05fd71411aa874c727f00c4ae20647229c3"
+      "bytes": 19247,
+      "sha256": "f1f924d763eb857f5f64706dcc07df38cfe424e3bc3514e42bfb75113d424d4f"
     },
     {
       "path": "r15_transport_evidence.py",
@@ -67,13 +69,13 @@
     },
     {
       "path": "test_final_return_r15.py",
-      "bytes": 17294,
-      "sha256": "fb1e36a8c13d9d5a2954160b9ad18ec3011bd9b9d38d67c58767288bf9b1fe29"
+      "bytes": 20804,
+      "sha256": "020eb49907f1f7df3e84feb170393c099f74a840268edd9fa03de6eb546311b4"
     },
     {
       "path": "validate_final_return_r15.py",
-      "bytes": 16431,
-      "sha256": "5e5ce76a1a9b7ee40e51cb807a438ad06ca95daa90846562397f6353205970c7"
+      "bytes": 16877,
+      "sha256": "66f030bd71ffff175de67bf62a3b200e3d651b149434ebbc7c901f4b50c37801"
     }
   ]
 }

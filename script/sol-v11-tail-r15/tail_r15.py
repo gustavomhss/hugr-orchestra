@@ -19,7 +19,9 @@ ROOT = Path("/home/runner/work/_temp/sol-native-recovery")
 TAIL_MANIFEST = "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
 TAIL_ENTRY = "15a55b5efbcf0be6a803c280c1905096b7ecb76690211ad04fbecb43f2f978c5"
 C2_MANIFEST = "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
-NATIVE_MANIFEST = "1d13b7477a5a0560c1e9a2155e953ae7054e25455056f3bd55d4f73a9fcf0318"
+NATIVE_MANIFEST = "45d1a4f5c8d3bcba1b56ccb44e1c0d3d5921234274964e61ed11829a6195614a"
+GETTER_MANIFEST = "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82"
+GETTER_DIRECTORY = ROOT / "operator/c2-typeerror-source-r15"
 SCHEMA = "sol-native-tail-source-r15"
 SOURCE_DIRECTORY = ROOT / "operator/tail-source-r15"
 
@@ -39,7 +41,9 @@ def load(name, raw, path):
 
 def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *,
               restorer_directory, credentials_directory, native_directory,
-              historical_handoff_directory, handoff_directory, legacy_directory):
+              historical_handoff_directory, handoff_directory, legacy_directory, getter_directory=None):
+    if getter_directory is None:
+        getter_directory = c2_dir.with_name("sol-c2-typeerror-r15")
     # Authenticate the historical file reader before calling it; no historical main is invoked.
     entry_path = historical_dir / "tail_r13.py"
     need(entry_path.is_absolute() and entry_path.resolve(strict=True) == entry_path,
@@ -53,13 +57,15 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
     files, manifest = base.verified_package(source_dir, expected, SCHEMA)
     need(manifest["entrypoint"] == "tail_r15.py", "wrong current entrypoint")
     dependencies = manifest["externalDependencies"]
-    need(set(dependencies) == {"historicalTailManifestSHA256", "c2SourceManifestSHA256", "nativeSourceManifestSHA256"}
+    need(set(dependencies) == {"historicalTailManifestSHA256", "c2SourceManifestSHA256",
+                              "nativeSourceManifestSHA256", "getterSourceManifestSHA256"}
+         and dependencies["getterSourceManifestSHA256"] == GETTER_MANIFEST
          and dependencies["historicalTailManifestSHA256"] == TAIL_MANIFEST
          and dependencies["c2SourceManifestSHA256"] == C2_MANIFEST
          and dependencies["nativeSourceManifestSHA256"] == NATIVE_MANIFEST,
          "complete qualified dependency pins differ")
     nf, nm = base.verified_package(native_bridge_dir, NATIVE_MANIFEST, "sol-native-recovery-bridge-source-r15")
-    need(nm["entrypoint"] == "native_bridge_r15.py" and nm["testCount"] == 52,
+    need(nm["entrypoint"] == "native_bridge_r15.py" and nm["testCount"] == 62,
          "current native/Handoff source identity differs")
     native_entry = load("qualified_native_r15_entry", nf["native_bridge_r15.py"],
                         native_bridge_dir / "native_bridge_r15.py")
@@ -83,11 +89,18 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
          "C2 integration bytes changed")
     c2 = load("tail_c2_r14", files["tail_c2_r14.py"], source_dir / "tail_c2_r14.py")
     adapter = load("tail_adapter_r15", files["tail_adapter_r15.py"], source_dir / "tail_adapter_r15.py")
+    gf, gm = base.verified_package(getter_directory, GETTER_MANIFEST, "sol-c2-typeerror-source-r15")
+    need(gm["testCount"] == 6 and gm["entrypoint"] == "typeerror_getter_r15.py", "getter source qualification differs")
+    getter_entry = load("qualified_tail_typeerror_getter", gf[gm["entrypoint"]], getter_directory / gm["entrypoint"])
+    getter_context = getter_entry.load_source(getter_directory, GETTER_MANIFEST, c2_dir)
+    need(getter_context["files"] == gf, "complete getter source roster differs")
+    getter_adapter = load("tail_additive_getter", files["additive_tail.py"], source_dir / "additive_tail.py")
     return {"files": files, "manifest": manifest, "base": base, "tailFiles": tail_files,
             "tailDirectory": historical_dir, "nativeDirectory": native_bridge_dir,
             "nativeFiles": nf, "nativeEntry": native_entry, "nativeEnv": env,
             "handoffModule": handoff_module, "handoffTemplate": template,
             "dependencies": dependencies, "c2": c2, "adapter": adapter,
+            "getter": {"entry": getter_entry, "context": getter_context, "adapter": getter_adapter},
             "c2Package": {"context": c2_context, "support": support, "gate": gate, "qualifier": qualifier}}
 
 def bridge(package, authority_bundle, context):
@@ -100,7 +113,7 @@ def bridge(package, authority_bundle, context):
         package["nativeFiles"]["handoff_bridge_r15.py"])
     handoff = dict(handoff, guard=facade)
     library = package["adapter"].compose(package["tailFiles"], package["tailDirectory"], handoff,
-        NATIVE_MANIFEST, handoff["operatorSHA256"], package["c2"], package["c2Package"])
+        NATIVE_MANIFEST, handoff["operatorSHA256"], package["c2"], package["c2Package"], package["getter"])
     library["composition"]["guard"] = guard_proof
     return handoff, library
 
@@ -112,8 +125,9 @@ def runtime_path(package, authority_bundle, phase):
     """Select the existing Serve binary from current credential/process proof; no restart."""
     env = package["nativeEnv"]
     bound = package["handoffModule"].reconstruct(authority_bundle, env, NATIVE_MANIFEST)
+    renewal = bound["state"].get("credentialRenewal")
     current, credential = env["guard"].current_credential(bound["campaign"], env,
-        require_valid=phase in ("code-admit", "continuation-admit"))
+        require_valid=phase in ("code-admit", "continuation-admit"), renewal=renewal)
     descriptor = current["nativeBinary"]; observed = current["process"]; binary = Path(descriptor["path"])
     need(binary.is_absolute() and binary.resolve(strict=True) == binary and binary.name == "bun"
          and os.access(binary, os.X_OK) and descriptor["sha256"] == observed["executableSHA256"],
@@ -126,10 +140,12 @@ def runtime_path(package, authority_bundle, phase):
              "candidate tools resolve a different Bun executable")
         yield {"process": observed, "nativeBinary": descriptor, "coldGateSHA256": credential["gateSHA256"],
                "existingProcessOnly": True}
-        after, after_credential = env["guard"].current_credential(bound["campaign"], env, require_valid=False)
+        after, after_credential = env["guard"].current_credential(bound["campaign"], env,
+            require_valid=False, renewal=renewal)
         need(after["process"] == observed and after["nativeBinary"] == descriptor
-             and after_credential["gateSHA256"] == credential["gateSHA256"],
-             "current native process or COLD gate changed during Tail operation")
+             and after_credential["gateSHA256"] == credential["gateSHA256"]
+             and after_credential.get("renewal") == credential.get("renewal"),
+             "current native process, COLD gate or renewal changed during Tail operation")
     finally:
         if previous is None:
             os.environ.pop("PATH", None)
@@ -183,7 +199,7 @@ def global_arguments(args):
     values = ["--source-dir", str(args.source_dir), "--source-manifest-sha256", args.source_manifest_sha256,
               "--historical-tail-source-dir", str(args.historical_tail_source_dir),
               "--native-bridge-source-dir", str(args.native_bridge_source_dir),
-              "--c2-source-dir", str(args.c2_source_dir)]
+              "--c2-source-dir", str(args.c2_source_dir), "--getter-source-dir", str(args.getter_source_dir)]
     for name in DEPENDENCY_DIRECTORIES:
         values.extend(["--" + name.replace("_", "-") + "-directory", str(getattr(args, name + "_directory"))])
     return values
@@ -207,6 +223,7 @@ def canonical_sources(args, package):
          and args.historical_tail_source_dir == ROOT / "operator/tail-source-r13"
          and args.native_bridge_source_dir == ROOT / "operator/native-round-source-r15"
          and args.c2_source_dir == ROOT / "operator/c2-supplement-source-r14"
+         and args.getter_source_dir == GETTER_DIRECTORY
          and all(getattr(args, key + "_directory") == ROOT / "operator" / value
                  for key, value in DEPENDENCY_DIRECTORIES.items()),
          "actual canonical installed source directories required")
@@ -214,6 +231,7 @@ def canonical_sources(args, package):
     packages = [(args.source_dir, package["manifest"]), (args.historical_tail_source_dir,
         json.loads(package["base"].regular(args.historical_tail_source_dir / "source-manifest.json"))),
         (args.c2_source_dir, json.loads(package["c2Package"]["context"]["manifestRaw"])),
+        (args.getter_source_dir, package["getter"]["context"]["manifest"]),
         (args.native_bridge_source_dir, env["manifest"])]
     packages.extend((env["directories"][key], value[1]) for key, value in env["external"].items())
     for directory, manifest in packages:
@@ -229,6 +247,7 @@ def parser():
     for name, path in DEPENDENCY_DIRECTORIES.items():
         cli.add_argument("--" + name.replace("_", "-") + "-directory", type=Path, default=ROOT / "operator" / path)
     cli.add_argument("--c2-source-dir", type=Path, default=ROOT / "operator/c2-supplement-source-r14")
+    cli.add_argument("--getter-source-dir", type=Path, default=GETTER_DIRECTORY)
     sub = cli.add_subparsers(dest="command", required=True)
     for name in ("prepare-candidate", "prepare-code", "prepare-continuation"):
         item = sub.add_parser(name)
@@ -237,6 +256,8 @@ def parser():
             for field in ("owner-preparation", "first-dispatch", "held", "c2-qualification"):
                 item.add_argument("--" + field, required=True, type=Path)
                 item.add_argument("--" + field + "-sha256", required=True)
+            item.add_argument("--getter-qualification-proof", type=Path)
+            item.add_argument("--getter-qualification-proof-sha256")
         else:
             item.add_argument("--prior-preparation", required=True, type=Path)
             item.add_argument("--prior-preparation-sha256", required=True)
@@ -267,7 +288,7 @@ def parser():
 def main():
     args = parser().parse_args()
     package = bootstrap(args.source_dir, args.source_manifest_sha256, args.historical_tail_source_dir,
-        args.native_bridge_source_dir, args.c2_source_dir,
+        args.native_bridge_source_dir, args.c2_source_dir, getter_directory=args.getter_source_dir,
         **{name + "_directory": getattr(args, name + "_directory") for name in DEPENDENCY_DIRECTORIES})
     base, files = package["base"], package["tailFiles"]
     operator_sha = sha(package["files"]["tail_r15.py"])
@@ -356,16 +377,30 @@ def main():
                      "names = {'c-supplement':'candidate-c2-supplement-readback.json', 'c-attest':'candidate-diagnostic-attestation.json',"),
                 ], {"runtime": runtime, "bound": lambda path, digest: private_bound(base, path, digest)},
                     renames=(("r13Provenance", "r15Provenance"), ("-r13-provenance.json", "-r15-provenance.json")))
-                result = function(args, prepared, context, handoff, modules, files,
-                                  args.source_manifest_sha256, operator_sha, prep)
                 response = json.loads(private_bound(base, args.response, args.response_sha256))
+                getter_required = prepared["getterSourceQualification"] is not None
                 if response["phase"] == "c-publish":
                     original_raw, _ = prep.unpack(prepared["links"], "heldObservation")
                     qualification_raw, _ = prep.unpack(prepared["links"], "c2Qualification")
-                    package["c2"].check_publication(response["r14C2Publication"], response["observation"]["result"],
-                        original_raw, qualification_raw, package["c2Package"]["support"], package["c2Package"]["gate"])
+                    publication = response["observation"]["result"]
+                    original = response["r14C2Publication"]
+                    package["c2"].check_publication(original, publication, original_raw, qualification_raw,
+                        package["c2Package"]["support"], package["c2Package"]["gate"])
+                    need(("getterAddendumPublication" in response) == getter_required,
+                         "Getter publication evidence must match the accepted work card")
+                    if getter_required:
+                        getter_raw, _ = prep.unpack(prepared["links"], "getterQualification")
+                        getter = package["getter"]
+                        getter["adapter"].check_publication(response["getterAddendumPublication"], publication,
+                            original_raw, getter_raw, original, getter["context"], getter["entry"], package["c2"])
+                result = function(args, prepared, context, handoff, modules, files,
+                                  args.source_manifest_sha256, operator_sha, prep)
+                if response["phase"] == "c-publish":
                     handoff["io"].output(args.out, "candidate-c2-publication-readback.json",
                                          prep.encoded(response["r14C2Publication"]))
+                    if getter_required:
+                        handoff["io"].output(args.out, "candidate-typeerror-publication-readback.json",
+                                             prep.encoded(response["getterAddendumPublication"]))
             print(json.dumps(result, ensure_ascii=False, allow_nan=False))
             return
         kind = args.command.removeprefix("prepare-")
@@ -376,6 +411,10 @@ def main():
                 ("firstDispatch", args.first_dispatch, args.first_dispatch_sha256),
                 ("heldObservation", args.held, args.held_sha256),
                 ("c2Qualification", args.c2_qualification, args.c2_qualification_sha256))}
+            getter_path, getter_pin = args.getter_qualification_proof, args.getter_qualification_proof_sha256
+            need((getter_path is None) == (getter_pin is None), "Paired getter qualification path and digest required")
+            if getter_path is not None:
+                links["getterQualification"] = prep.descriptor(base.bound(getter_path, getter_pin))
         else:
             need(prepared["kind"] == ("candidate" if kind == "code" else "code"), "previous phase differs")
             links = dict(prepared["links"])

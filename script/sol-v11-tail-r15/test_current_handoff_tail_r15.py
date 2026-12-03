@@ -178,6 +178,75 @@ class CurrentTailIntegrationTests(unittest.TestCase):
             with self.subTest(variant=variant), self.assertRaises(ValueError):
                 self.build("candidate", changed)
 
+    def test_additive_card_requires_its_exact_separate_getter_qualification(self):
+        getter = self.package["getter"]
+        proof = {"sourceManifestSHA256": E.GETTER_MANIFEST, "sourceCommit": "c" * 40,
+                 "runID": 1101, "jobID": 1201, "attempt": 1, "readbackSHA256": "e" * 64,
+                 "controlCount": 6}
+        native = {key: value for key, value in proof.items() if key not in ("readbackSHA256", "controlCount")}
+        native["testsRun"] = 6
+        descriptor = {"path": "/synthetic/operator-oracle-qualification-results.json",
+                      "bytes": 100, "sha256": proof["readbackSHA256"]}
+        additive = {"qualification": native, "reviewerFiles": [descriptor]}
+        original = self.P.original_chain
+
+        def with_additive(*args):
+            owner, dispatch, held, state = original(*args)
+            return owner, dispatch, held, dict(state, additiveC2=additive)
+
+        links = dict(self.links, getterQualification=self.P.descriptor(b'{"synthetic":true}'))
+        with patch.object(self.P, "original_chain", side_effect=with_additive), \
+             patch.object(getter["entry"], "bound_qualification", return_value=proof):
+            with self.assertRaisesRegex(ValueError, "qualification and work card"):
+                self.build("candidate", self.links)
+            prepared = self.build("candidate", links)
+            self.assertEqual(prepared["getterSourceQualification"], proof)
+            self.assertEqual(prepared["r14C2SourceQualification"], self.candidate["r14C2SourceQualification"])
+            for item, key, wrong in ((descriptor, "sha256", "0" * 64), (native, "jobID", 1300)):
+                with patch.dict(item, {key: wrong}), self.assertRaisesRegex(ValueError, "work card qualification"):
+                    self.build("candidate", links)
+        with self.assertRaisesRegex(ValueError, "qualification and work card"):
+            self.build("candidate", links)
+
+    def test_getter_publication_replays_both_original_h3_inputs(self):
+        getter = self.package["getter"]
+        entry, adapter, context = getter["entry"], getter["adapter"], getter["context"]
+        legacy, support = self.package["c2"], context["support"]
+        publication = {"installed": True, "payloadDigest": "1" * 64, "envelopeSHA256": "2" * 64,
+                       "envelopePath": "/synthetic/candidate-C.json"}
+        held, attestation = b'{"held":true}', b'{"attested":true}'
+        current = (b'{"current":1}', b'{"current":2}')
+        qualification_raw, receipt_raw = b'{"source":"synthetic"}', b'{"receipt":"synthetic"}'
+        original = {key: value for key, value in publication.items() if key != "installed"}
+        original["gates"] = [
+            {"stage": stage, "outcome": "PASS", "originalHeldSHA256": E.sha(held),
+             "currentHeldSHA256": E.sha(current[i]), "attestationSHA256": E.sha(attestation),
+             "payloadDigest": publication["payloadDigest"], "custody": {"synthetic": True},
+             "envelopeSHA256": None if i == 0 else publication["envelopeSHA256"]}
+            for i, (stage, _) in enumerate(adapter.STAGES)]
+        original["evidence"] = {"attestation": legacy.asset(attestation, support)}
+        original["evidence"].update({name: legacy.asset(current[i], support)
+                                     for i, (_, name) in enumerate(adapter.STAGES)})
+        verified = {"outcome": "PASS", "syntheticTestOfComposition": True}
+        getter_sidecar = {"schema": adapter.PUBLICATION_SCHEMA, **{key: original[key] for key in
+            ("payloadDigest", "envelopeSHA256", "envelopePath")},
+            "qualificationSHA256": E.sha(qualification_raw), "candidateReceipt": entry.bound_assets(receipt_raw),
+            "originalC2PublicationSHA256": E.sha(support.encoded(original)),
+            "gates": [adapter.gate_record(stage, original["gates"][i], verified, receipt_raw, support)
+                      for i, (stage, _) in enumerate(adapter.STAGES)]}
+        with patch.object(entry, "verify_probe", return_value=verified) as verifier:
+            self.assertEqual(adapter.check_publication(getter_sidecar, publication, held, qualification_raw,
+                                                       original, context, entry, legacy), getter_sidecar)
+            self.assertEqual([call.args[3] for call in verifier.call_args_list], list(current))
+            altered = copy.deepcopy(getter_sidecar)
+            altered["gates"][1]["currentHeldSHA256"] = altered["gates"][0]["currentHeldSHA256"]
+            with self.assertRaisesRegex(ValueError, "receipts differ"):
+                adapter.check_publication(altered, publication, held, qualification_raw,
+                                          original, context, entry, legacy)
+            with self.assertRaisesRegex(ValueError, "published C"):
+                adapter.check_publication(getter_sidecar, dict(publication, envelopeSHA256="3" * 64),
+                                           held, qualification_raw, original, context, entry, legacy)
+
     def test_missing_or_changed_c2_qualification_stops_preparation(self):
         for variant in ("missing", "changed"):
             changed = copy.deepcopy(self.links)
@@ -243,7 +312,7 @@ class CurrentTailIntegrationTests(unittest.TestCase):
         altered["tail_runtime_r13.py"] += b"\n# changed historical source\n"
         with self.assertRaises(ValueError):
             A.compose(altered, F.HISTORICAL, self.handoff, self.hf.manifest, self.hf.operator,
-                      self.package["c2"], self.package["c2Package"])
+                      self.package["c2"], self.package["c2Package"], self.package["getter"])
 
     def test_signer_only_parameterizes_current_host_and_preserves_signature_protocol(self):
         source = self.S.signing_function(self.package["tailFiles"], self.handoff)

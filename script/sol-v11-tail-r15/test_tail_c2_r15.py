@@ -257,17 +257,22 @@ class PublicationSeamTests(unittest.TestCase):
         self.assertEqual(len(saved), 2)
 
 class RuntimePathTests(unittest.TestCase):
-    def package(self, binary):
+    def package(self, binary, renewal=None):
         digest = entry.sha(binary.read_bytes())
         current = {"nativeBinary": {"path": str(binary), "sha256": digest},
                    "process": {"pid": 123, "startTimeTicks": 10, "executableSHA256": digest,
                                "synthetic": "explicit current process fixture"}}
         calls = []
-        def credential(campaign, env, require_valid):
-            calls.append(require_valid)
-            return copy.deepcopy(current), {"gateSHA256": "a" * 64}
+        def credential(campaign, env, *, require_valid, renewal=None):
+            calls.append((require_valid, renewal))
+            proof = {"gateSHA256": "a" * 64}
+            if renewal is not None:
+                proof["renewal"] = copy.deepcopy(renewal)
+            return copy.deepcopy(current), proof
+        state = {"credentialRenewal": renewal} if renewal is not None else {}
         package = {"nativeEnv": {"guard": types.SimpleNamespace(current_credential=credential)},
-                   "handoffModule": types.SimpleNamespace(reconstruct=lambda *args: {"campaign": {"synthetic": True}})}
+                   "handoffModule": types.SimpleNamespace(reconstruct=lambda *args:
+                       {"campaign": {"synthetic": True}, "state": state})}
         return package, current, calls
 
     def test_qualified_serve_bun_is_selected_and_previous_path_restored(self):
@@ -282,8 +287,21 @@ class RuntimePathTests(unittest.TestCase):
                 self.assertEqual(process["process"], current["process"])
                 self.assertEqual(process["nativeBinary"], current["nativeBinary"])
                 self.assertTrue(process["existingProcessOnly"])
-            self.assertEqual(calls, [True, False])
+            self.assertEqual(calls, [(True, None), (False, None)])
             self.assertEqual(os.environ.get("PATH"), previous)
+
+    def test_both_runtime_reads_use_renewal_from_reconstructed_authority(self):
+        renewal = {"sourceManifestSHA256": "1" * 64,
+                   "receiptSHA256": "2" * 64, "qualificationSHA256": "3" * 64}
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / "bun"
+            binary.write_bytes(b"synthetic executable")
+            binary.chmod(0o700)
+            package, _, calls = self.package(binary, renewal)
+            authority = {"state": {"credentialRenewal": {"receiptSHA256": "4" * 64}}}
+            with entry.runtime_path(package, authority, "continuation-admit") as process:
+                self.assertEqual(set(process), {"process", "nativeBinary", "coldGateSHA256", "existingProcessOnly"})
+            self.assertEqual(calls, [(True, renewal), (False, renewal)])
 
     def test_missing_qualified_bun_cannot_fall_back_to_another_binary(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -300,7 +318,7 @@ class RuntimePathTests(unittest.TestCase):
                     with entry.runtime_path(package, {"synthetic": "authority"}, "c-attest"):
                         self.fail("a different binary was selected")
                 self.assertEqual(os.environ["PATH"], str(other.parent))
-            self.assertEqual(calls, [False])
+            self.assertEqual(calls, [(False, None)])
             self.assertEqual(os.environ.get("PATH"), previous)
 
 class CurrentPrivateFrameTests(unittest.TestCase):

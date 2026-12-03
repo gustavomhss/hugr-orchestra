@@ -145,7 +145,7 @@ def core_validator(package, expected):
         history["archivedPlanAndCurrent"] = package.r15_history_evidence.archived_plan(package, bound)
         tail = package.r15_tail_evidence.check(package, links, evidence, observation, completion, host, expected,
             policies["tail"], operators["tail"], policies["nativeBridge"],
-            package.handoffBridge["operatorSHA256"], proof)
+            package.handoffBridge["operatorSHA256"], proof, bound["state"])
         return {"currentR15Authority": current, "retainedPredecessorHistory": history, "currentR15Tail": tail,
                 "historicalEvidenceRelabeled": False, "nativeAuthorityCreated": False}
 
@@ -199,6 +199,12 @@ def validate(package, root, index_raw, links_id, host, expected, previous_sha, p
         "relay_evaluations": [refs["heldObservation"], refs["tailProvenance"], refs["c2Publication"], refs["tailOperation"]],
         "current_linux_ci": [refs["c2SourceQualification"], refs["c2Publication"]],
     }
+    if "credentialRenewalReceipt" in refs:
+        additional["readiness"].extend([refs["credentialRenewalReceipt"], refs["credentialRenewalQualification"]])
+    if "getterQualification" in refs:
+        additional["native_plan_review"].append(refs["getterQualification"])
+        additional["current_linux_ci"].append(refs["getterQualification"])
+        additional["relay_evaluations"].append(refs["getterAddendumPublication"])
     for name, values in additional.items():
         V.need(set(values) <= set(stages[name]["evidence_refs"]), "Stage omits actual current/historical evidence: " + name)
     result.update(schema="sol-final-return-validation-r15", sourceManifestSHA256=package.sourceManifestSHA256,

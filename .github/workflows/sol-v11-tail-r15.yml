@@ -27,7 +27,7 @@ jobs:
           source = Path("script/sol-v11-tail-r15").resolve()
           evidence = Path("r15-tail-evidence")
           evidence.mkdir()
-          expected = "6642784a53defa0109cccfeeb19931971c204aaf794df713b5fa6ecd2fc50236"
+          expected = "e3cabcc1b70acb598825f13cb15c39b71fd5430d4a88ef8c2f34ec487b813f50"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -46,9 +46,9 @@ jobs:
           assert hashlib.sha256(raw).hexdigest() == expected, "Frozen source manifest differs"
           manifest = json.loads(raw)
           assert manifest["schema"] == "sol-native-tail-source-r15"
-          assert manifest["testCount"] == 32
-          assert len(manifest["files"]) == 6
-          assert len({r["path"] for r in manifest["files"]}) == 6
+          assert manifest["testCount"] == 35
+          assert len(manifest["files"]) == 7
+          assert len({r["path"] for r in manifest["files"]}) == 7
           rows = []
           for row in manifest["files"]:
               path = source / row["path"]
@@ -70,11 +70,11 @@ jobs:
           })
           (evidence / "source-manifest.json").write_bytes(raw)
           dependencies = manifest["externalDependencies"]
-          required = {"historicalTailManifestSHA256", "c2SourceManifestSHA256", "nativeSourceManifestSHA256"}
+          required = {"historicalTailManifestSHA256", "c2SourceManifestSHA256", "nativeSourceManifestSHA256", "getterSourceManifestSHA256"}
           assert set(dependencies) == required
           assert dependencies["historicalTailManifestSHA256"] == "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
           assert dependencies["c2SourceManifestSHA256"] == "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
-          assert dependencies["nativeSourceManifestSHA256"] == "1d13b7477a5a0560c1e9a2155e953ae7054e25455056f3bd55d4f73a9fcf0318"
+          assert dependencies["nativeSourceManifestSHA256"] == "45d1a4f5c8d3bcba1b56ccb44e1c0d3d5921234274964e61ed11829a6195614a"
           def dependency(label, directory, digest):
               directory = Path(directory).resolve()
               raw = (directory / "source-manifest.json").read_bytes()
@@ -101,12 +101,13 @@ jobs:
           records["historicalTail"], historical = dependency("historicalTail", "script/sol-v11-tail-r13-r2",
               dependencies["historicalTailManifestSHA256"])
           records["c2"], c2 = dependency("c2", "script/sol-c2-supplement-r14", dependencies["c2SourceManifestSHA256"])
+          records["getter"], getter = dependency("getter", "script/sol-c2-typeerror-r15", dependencies["getterSourceManifestSHA256"])
           records["native"], native = dependency("native", "script/sol-native-recovery-r15/native-bridge",
               dependencies["nativeSourceManifestSHA256"])
           assert len(historical["files"]) == 50 and historical["testCount"] == 34
           assert len(c2["files"]) == 18 and c2["testCount"] == 12
           assert native["schema"] == "sol-native-recovery-bridge-source-r15"
-          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 52
+          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 62
           directories = {"restorer": "restore", "credentials": "credentials", "nativeR6": "shared/native-round-r14-r6",
               "historicalHandoff": "shared/handoff-r13-r3", "handoffR14": "shared/handoff-r14-r5",
               "legacyRestorer": "shared/restorer-r13"}
@@ -174,11 +175,11 @@ jobs:
               result = unittest.TextTestRunner(stream=stream, verbosity=2, resultclass=Result).run(suite)
           tests = list(result.observed.values())
           counts = dict(collections.Counter(row["status"] for row in tests))
-          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 32
-                    and counts == {"PASS": 32} and not result.skipped
+          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 35
+                    and counts == {"PASS": 35} and not result.skipped
                     and not result.expectedFailures and not result.unexpectedSuccesses)
           report = {
-              "schema": "sol-r13-unittest-results", "expectedTests": 32, "discoveredTests": discovered,
+              "schema": "sol-r13-unittest-results", "expectedTests": 35, "discoveredTests": discovered,
               "testsRun": result.testsRun, "successful": passed,
               "historicalTestsExecuted": 0, "currentIntegrationTests": discovered,
               "failures": [{"id": t.id(), "traceback": trace} for t, trace in result.failures],

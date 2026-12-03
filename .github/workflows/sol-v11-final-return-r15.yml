@@ -29,7 +29,7 @@ jobs:
           source = Path("script/sol-v11-final-return-r15").resolve()
           evidence = Path("r15-final-return-evidence")
           evidence.mkdir()
-          expected = "d84ba68f3001edb6e48c391ac4d44b3b1416725e9c3e04020a22ff56bec257b9"
+          expected = "3bb2b7b5c69eeb8a252f33517f34e2e67ae0c21fe51a35b54ecc37d01843f122"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -48,7 +48,7 @@ jobs:
           assert hashlib.sha256(raw).hexdigest() == expected, "Frozen source manifest differs"
           manifest = json.loads(raw)
           assert manifest["schema"] == "sol-native-final-return-source-r15"
-          assert manifest["testCount"] == 27
+          assert manifest["testCount"] == 29
           assert len(manifest["files"]) == 11
           assert len({r["path"] for r in manifest["files"]}) == 11
           rows = []
@@ -106,6 +106,8 @@ jobs:
               "historicalTail": "script/sol-v11-tail-r13-r2",
               "c2": "script/sol-c2-supplement-r14",
               "tail": "script/sol-v11-tail-r15",
+              "credentialRenewal": "script/sol-credential-renew-r15",
+              "getterC2": "script/sol-c2-typeerror-r15",
           }
           assert set(dependencies) == set(directories)
           records = {label: dependency(label, directory, dependencies[label])[0]
@@ -166,11 +168,11 @@ jobs:
               result = unittest.TextTestRunner(stream=stream, verbosity=2, resultclass=Result).run(suite)
           tests = list(result.observed.values())
           counts = dict(collections.Counter(row["status"] for row in tests))
-          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 27
-                    and counts == {"PASS": 27} and not result.skipped
+          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 29
+                    and counts == {"PASS": 29} and not result.skipped
                     and not result.expectedFailures and not result.unexpectedSuccesses)
           report = {
-              "schema": "sol-r13-unittest-results", "expectedTests": 27, "discoveredTests": discovered,
+              "schema": "sol-r13-unittest-results", "expectedTests": 29, "discoveredTests": discovered,
               "testsRun": result.testsRun, "successful": passed,
               "historicalTestsExecuted": 0, "currentIntegrationTests": discovered,
               "failures": [{"id": t.id(), "traceback": trace} for t, trace in result.failures],

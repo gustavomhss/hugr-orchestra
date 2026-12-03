@@ -17,6 +17,8 @@ CONFIG = {
     "nativeBridge": ("sol-native-recovery-bridge-source-r15", "native_bridge_r15.py"),
     "restorer": ("sol-native-restorer-source-r15", "driver_r15.py"),
     "credentials": ("sol-native-credentials-source-r15", "credential_cold_r15.py"),
+    "credentialRenewal": ("sol-credential-renew-source-r15", "credential_renew_r15.py"),
+    "getterC2": ("sol-c2-typeerror-source-r15", "typeerror_getter_r15.py"),
     "nativeR6": ("sol-native-c2-round-validation-envelope-source-r14-r6", "native_c2_round_r14.py"),
     "historicalHandoff": ("sol-v11-handoff-r13-source-package", "handoff_r13.py"),
     "handoffR14": ("sol-native-handoff-source-r14", "handoff_r14.py"),
@@ -112,7 +114,7 @@ def module(name, raw, path, dependencies=None):
 def load_package(directory, expected, paths, dependencies):
     """Read verified source packages only. No live guard, database or operation is called."""
     own = verified(directory, expected, SCHEMA, ENTRY)
-    need(set(paths) == set(dependencies) == set(CONFIG), "Eleven explicit dependency directories and pins required")
+    need(set(paths) == set(dependencies) == set(CONFIG), "Exact explicit dependency directories and pins required")
     need(all(dependencies[name] == value for name, value in FROZEN.items()),
          "Preserved source generations changed")
     need(own["manifest"]["externalDependencies"] == dependencies,
@@ -123,6 +125,9 @@ def load_package(directory, expected, paths, dependencies):
     need(np == {name: dependencies[name] for name in
          ("nativeR6", "historicalHandoff", "handoffR14", "restorer", "credentials", "legacyRestorer")},
          "Native bridge dependency graph differs")
+    need(native["manifest"].get("credentialRenewalManifestSHA256") == dependencies["credentialRenewal"]
+         and native["manifest"].get("additiveC2ManifestSHA256") == dependencies["getterC2"],
+         "Native bridge renewal and additive C2 pins must match Final's qualified dependencies")
     old = ext["historicalFinal"]
     old_entry = module("retained_final_r5_entry", old["files"]["validate_final_return_r13.py"],
                        old["directory"] / "validate_final_return_r13.py")
@@ -146,15 +151,27 @@ def load_package(directory, expected, paths, dependencies):
     tail = ext["tail"]; tf = tail["files"]; td = tail["directory"]
     te = module("qualified_tail_entry_for_final_r15", tf["tail_r15.py"], td / "tail_r15.py")
     ta = module("qualified_tail_adapter_for_final_r15", tf["tail_adapter_r15.py"], td / "tail_adapter_r15.py")
-    need(te.NATIVE_MANIFEST == native["manifestSHA256"]
+    getter = ext["getterC2"]; gd = getter["directory"]
+    gr = module("qualified_getter_entry_for_final_r15", getter["files"]["typeerror_getter_r15.py"],
+                gd / "typeerror_getter_r15.py")
+    ga = module("qualified_tail_getter_adapter_for_final_r15", tf["additive_tail.py"],
+                td / "additive_tail.py")
+    context = gr.load_source(gd, getter["manifestSHA256"], cd)
+    need(context["files"] == getter["files"] and te.GETTER_MANIFEST == getter["manifestSHA256"]
+         and te.NATIVE_MANIFEST == native["manifestSHA256"]
          and tail["manifest"]["externalDependencies"] == {
             "nativeSourceManifestSHA256": native["manifestSHA256"],
-            "historicalTailManifestSHA256": HISTORICAL_TAIL, "c2SourceManifestSHA256": C2_MANIFEST},
-         "Tail current and historical dependency composition differs")
+            "historicalTailManifestSHA256": HISTORICAL_TAIL, "c2SourceManifestSHA256": C2_MANIFEST,
+            "getterSourceManifestSHA256": getter["manifestSHA256"]},
+         "Tail current, historical and additive C2 composition differs")
+    renewal = ext["credentialRenewal"]
+    renew_evidence = module("qualified_credential_renewal_for_final_r15", renewal["files"]["renewal_evidence.py"],
+                            renewal["directory"] / "renewal_evidence.py")
     tail_package = {"nativeEnv": env, "handoffModule": handoff, "nativeFiles": native["files"],
         "adapter": ta, "tailFiles": ext["historicalTail"]["files"],
         "tailDirectory": ext["historicalTail"]["directory"], "c2": tc,
-        "c2Package": {"context": cp, "support": cs, "gate": cg, "qualifier": cq}}
+        "c2Package": {"context": cp, "support": cs, "gate": cg, "qualifier": cq},
+        "getter": {"context": context, "entry": gr, "adapter": ga}}
     modules = {name: module("final_r15_" + name, own["files"][name + ".py"],
                            Path(directory) / (name + ".py")) for name in
                ("r15_history_evidence", "r15_transport_evidence", "r15_authority_evidence",
@@ -165,4 +182,5 @@ def load_package(directory, expected, paths, dependencies):
         nativeEnv=env, handoff=handoff, handoffBridge=bridge,
         handoffAuthority=bridge["authority"], handoffSource=bridge["source"],
         handoffPrep=bridge["prep"], handoffModules=bridge["modules"], handoffFiles=bridge["files"],
-        c2Support=cs, c2Gate=cg, c2Qualifier=cq, tailC2=tc, tailEntry=te, tailPackage=tail_package, **modules)
+        renewalEvidence=renew_evidence, c2Support=cs, c2Gate=cg, c2Qualifier=cq, tailC2=tc,
+        tailEntry=te, tailPackage=tail_package, **modules)

@@ -28,7 +28,7 @@ def historical_dependencies(package):
 
 
 def check(package, links, evidence, observation, completion, host, pins,
-          tail_policy, tail_operator, handoff_policy, handoff_operator, handoff_provenance):
+          tail_policy, tail_operator, handoff_policy, handoff_operator, handoff_provenance, state):
     S, F = package.historical.support, package.historical.frozen
     V, tc = S.base, package.tailC2
     refs = links["r15"]
@@ -43,6 +43,7 @@ def check(package, links, evidence, observation, completion, host, pins,
         "historicalTailManifestSHA256": package.external["historicalTail"]["manifestSHA256"],
         "c2SourceManifestSHA256": package.external["c2"]["manifestSHA256"],
         "nativeSourceManifestSHA256": handoff_policy["manifest"],
+        "getterSourceManifestSHA256": package.external["getterC2"]["manifestSHA256"],
     }, "Tail source dependency graph differs from the actual current native/C2 source")
     historical = historical_dependencies(package)
     expected = dict(handoff_provenance,
@@ -91,6 +92,8 @@ def check(package, links, evidence, observation, completion, host, pins,
            "Supplemental C2 gates used another attested candidate")
     V.need(replay["envelopeSHA256"] == completion["cEnvelopeSHA256"],
            "Supplemental C2 gates do not bind the envelope consumed by native completion")
+    getter = check_getter_publication(package, refs, evidence, state, publication, original_held_raw,
+                                      sidecar, completion["cEnvelopeSHA256"])
     return {"sourceManifestSHA256": tail_policy["manifest"], "operatorSourceSHA256": tail_operator,
             "operationSourceSHA256": proof["operationSourceSHA256"], **output_hashes,
             "historicalTailManifestSHA256": package.external["historicalTail"]["manifestSHA256"],
@@ -101,9 +104,33 @@ def check(package, links, evidence, observation, completion, host, pins,
                    "beforePublicationHeldSHA256": replay["evidence"]["beforePublicationHeld"]["sha256"],
                    "payloadDigest": replay["payloadDigest"], "envelopeSHA256": replay["envelopeSHA256"],
                    "actualPredicatesReplayed": 2, "liveProbeExecutedByThisGuard": False},
+            **({"getterC2": getter} if getter is not None else {}),
             "sourceComposition": composition,
             "completionProjectionChanged": False, "nativeAuthorityCreated": False,
             "c4ResolvedByThisAdapter": False}
+
+
+def check_getter_publication(package, refs, evidence, state, publication, held_raw, first_sidecar, completion_sha):
+    V = package.historical.support.base
+    names = {"getterQualification", "getterAddendumPublication"}
+    required = "additiveC2" in state
+    V.need(names.intersection(refs) == (names if required else set()),
+           "The approved work card and retained TypeError candidate evidence must agree")
+    if not required:
+        return None
+    getter = package.tailPackage["getter"]
+    adapter, context, entry = getter["adapter"], getter["context"], getter["entry"]
+    qualification_raw = evidence.raw[evidence.require(refs["getterQualification"])]
+    qualified = adapter.qualified(state, qualification_raw, context, entry)
+    receipt = adapter.check_publication(evidence.json(refs["getterAddendumPublication"]), publication,
+        held_raw, qualification_raw, first_sidecar, context, entry, package.tailC2)
+    V.need(receipt["envelopeSHA256"] == completion_sha,
+           "The additive gates must bind the same signed C consumed by the original Task")
+    return {"sourceQualification": qualified, "qualificationSHA256": V.sha(qualification_raw),
+            "publicationEvidenceSHA256": evidence.hash(refs["getterAddendumPublication"]),
+            "candidateReceiptSHA256": receipt["candidateReceipt"]["sha256"],
+            "payloadDigest": receipt["payloadDigest"], "envelopeSHA256": receipt["envelopeSHA256"],
+            "actualPredicatesReplayed": 2, "liveProbeExecutedByThisGuard": False}
 
 
 def operation_composition(package, links, evidence, provenance, completion):
