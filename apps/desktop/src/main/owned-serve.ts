@@ -999,7 +999,7 @@ export function probeOwnedServeHealth(port: number, password: string, signal: Ab
     })
     if (trace) req.once("socket", (socket) => socket.once("connect", () => { connectMs = elapsed() }))
     req.once("error", () => resolve(undefined))
-    req.once("close", () => closed.resolve())
+    req.once("close", () => { closed.resolve(); resolve(undefined) })
     req.end()
   })
     .then(async (body): Promise<unknown> => {
