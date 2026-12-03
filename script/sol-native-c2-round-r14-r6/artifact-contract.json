@@ -1,0 +1,24 @@
+{
+  "schema": "sol-native-validation-envelope-artifact-contract-r14-r6",
+  "sourceSchema": "sol-native-c2-round-validation-envelope-source-r14-r6",
+  "sourceManifest": "source-manifest.json",
+  "testDiscovery": "test_validation_envelope_r14.py",
+  "testCount": 26,
+  "historicalTestsSeparate": {
+    "R4": 75,
+    "R5": 22
+  },
+  "artifactMembers": [
+    "source-manifest.json",
+    "source-roster.json",
+    "source-roster.log",
+    "run-metadata.json",
+    "test-results.json",
+    "test-outcomes.json",
+    "tests.log"
+  ],
+  "nativeOperationsInQualification": 0,
+  "testsExecutedOnMac": false,
+  "requiresExactRunJobAttemptHeadAndArtifact": true,
+  "rawPrivateEvidencePublished": false
+}

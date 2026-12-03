@@ -1,0 +1,29 @@
+{
+  "schema": "sol-native-c2-round-qualification-artifact-r14",
+  "artifactName": "sol-native-c2-round-r14-r4-qualification",
+  "expectedTests": 75,
+  "sourceSchema": "sol-native-c2-round-source-r14",
+  "workflow": ".github/workflows/sol-native-c2-round-r14-r4.yml",
+  "publicSourceDirectory": "script/sol-native-c2-round-r14-r4",
+  "requiredMembers": [
+    "source-manifest.json",
+    "source-roster.json",
+    "source-roster.log",
+    "run-metadata.json",
+    "test-results.json",
+    "test-outcomes.json",
+    "tests.log"
+  ],
+  "nativeOperationPerformedByQualification": false,
+  "historicalCaseTestsExecuted": false,
+  "ownerConsentCreated": false,
+  "originalRoundManifestSHA256": "0f6adb404160ee7711023a01d08213da19e61ae97890a8ec87328dfd5983c06c",
+  "credentialRefreshManifestSHA256": "4afbabd5ab2a3e06bf7329a5f775a1ef41768a63066151b8b1c88d421e63d1d7",
+  "previousRoundManifestSHA256": "3d65a01b5e5c132a458f49f3f09df4ba5e89dc9649a7ff067ba0f5ac025be145",
+  "observedBoundarySHA256": "7ce481db98db3b29f4225ec302f98a109d4ec3f4e37095b728a135e4c0b6780e",
+  "runtimeInspectionRegression": {
+    "productionChange": "Include exact projectID in historical evidence payload",
+    "oldRoundPreserved": true,
+    "oldInspectionRefusedBeforeNativeInput": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "sol-native-plan-reconciliation-artifact-contract-r14-r5",
+  "entrypoint": "native_c2_round_r14.py",
+  "sourceMembers": 36,
+  "testCount": 22,
+  "testDiscovery": "test_plan_reconciliation_r14.py",
+  "historicalPlanSourceManifestSHA256": "0cff74ae4b890bfe81d6316c960fe02c762f339497eb0966e7b92cfab1fc17e1",
+  "historicalQualification": {
+    "commit": "2a39e1504b5c8a04cde16f0cb8e26e9dd3f53423",
+    "runID": 46992325035,
+    "jobID": 143862361807,
+    "attempt": 1,
+    "tests": 75,
+    "currentTestExecution": false
+  },
+  "sourcePreparationIsQualification": false,
+  "originalPlanPostRepeated": false,
+  "exactDifference": {
+    "field": "constraints[10].value",
+    "expectedSHA256": "d7ea3fc48a1a835eb371e9368c7711a954a1b628b951ceb481b214f680484c9f",
+    "actualSHA256": "3212605200d42504d02ad6642f745b4b67295366ede7047fa94016cbd3d74886",
+    "expectedBytes": 7224,
+    "actualBytes": 7218,
+    "deletedASCII": " --- |",
+    "start": 5001,
+    "end": 5007,
+    "genericNormalization": false
+  },
+  "originalRefusalSHA256": "a93c8a74a346f6825c16c209506bdd70d19722ace0da465eb28a0adeccf18c27",
+  "privateRawEvidenceIncluded": false,
+  "artifactMembers": [
+    "source-manifest.json",
+    "source-roster.json",
+    "source-roster.log",
+    "run-metadata.json",
+    "test-results.json",
+    "test-outcomes.json",
+    "tests.log"
+  ]
+}
