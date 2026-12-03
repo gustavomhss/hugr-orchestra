@@ -62,6 +62,7 @@ type Controls = {
   formats?: ReadFormats.Interface
   denyRead?: boolean
   denyResource?: RegExp
+  denyExternal?: RegExp
   limits?: Limits
   shrinkAtBound?: { callID: string; limits: Limits }
 }
@@ -332,26 +333,40 @@ describe("format reading through the canonical leaf and settlement", () => {
     })), 60000,
   )
 
-  it.live("checks linked Git storage before reading a committed child", () =>
+  it.live("authorizes linked Git storage before starting Git and keeps its replay scope", () =>
     withTools(({ root, registry, git, gitCalls, controls, requests }) => Effect.acquireUseRelease(
       Effect.promise(() => tmpdir()), (external) => Effect.gen(function* () {
         expectSpawn(import.meta.path)
-        yield* setupGit(git, external.path, "linked.txt", "committed linked contents\n")
+        const content = "committed linked contents\n".repeat(80)
+        yield* setupGit(git, external.path, "linked.txt", content)
         yield* runGit(git, external.path, ["worktree", "add", "-q", "--detach", path.join(root, "linked"), "HEAD"])
         const tree = yield* settleTool(registry, call({ path: "linked", select: { git: { revision: "HEAD" } } }, "linked-tree"))
         const choice = format(tree).choices?.find((item) => item.name === "linked.txt")
         if (!choice) throw new Error("Expected committed child navigation")
         const read = yield* settleTool(registry, call({ ref: choice.ref }, "linked-read"))
-        expect(format(read).content).toBe("committed linked contents\n")
+        expect(format(read).content).toBe(content)
         controls.denyResource = /\/\.git$/
         const before = gitCalls.length
         const denied = yield* settleTool(registry, call({ ref: choice.ref }, "linked-deny"))
         expect(denied.result.type).toBe("error")
         expect(String(denied.result.value)).toContain("permission rules deny")
         expect(requests.at(-1)?.resources[0]).toMatch(controls.denyResource)
-        expect(gitCalls.slice(before).some((args) => args.includes("cat-file"))).toBe(false)
+        expect(gitCalls.length).toBe(before)
+        controls.denyResource = undefined
+        const retained = yield* settleTool(registry, call({ ref: choice.ref }, "linked-retain"))
+        const replay = receipt(retained).replay
+        if (!replay) throw new Error("Expected retained Git rendering")
+        yield* Effect.promise(() => fs.rename(path.join(external.path, ".git"), path.join(external.path, "moved")))
+        controls.denyExternal = /\/\.git\/\*$/
+        const beforeReplay = gitCalls.length
+        const deniedReplay = yield* settleTool(registry, call({ ref: replay.ref }, "linked-deny-retained"))
+        expect(deniedReplay.result.type).toBe("error")
+        expect(String(deniedReplay.result.value)).toContain("permission rules deny")
+        expect(requests.at(-1)?.action).toBe("external_directory")
+        expect(requests.at(-1)?.resources[0]).toMatch(controls.denyExternal)
+        expect(gitCalls.length).toBe(beforeReplay)
       }), (external) => Effect.promise(() => external[Symbol.asyncDispose]()),
-    )), 60000,
+    ), { shrinkAtBound: { callID: "linked-retain", limits: { maxLines: 2, maxBytes: 768 } } }), 60000,
   )
 
   it.live("pins Git child refs across HEAD movement, rejects corrupt objects and leaves overwrite guards intact", () =>
@@ -670,10 +685,12 @@ function withTools<A, E, R>(
           askExplicit: () => Effect.die("unused"),
           assert: (input) => Effect.gen(function* () {
             requests.push(input)
-            if (input.action === "read" && (controls.denyRead || controls.denyResource &&
-              input.resources.some((resource) => controls.denyResource!.test(resource.replaceAll("\\", "/")))))
+            const deny = input.action === "read" ? controls.denyResource :
+              input.action === "external_directory" ? controls.denyExternal : undefined
+            if (input.action === "read" && controls.denyRead ||
+              deny && input.resources.some((resource) => deny.test(resource.replaceAll("\\", "/"))))
               return yield* Effect.fail(new PermissionV2.BlockedError({
-                rules: [{ action: "read", resource: "*", effect: "deny" }],
+                rules: [{ action: input.action, resource: "*", effect: "deny" }],
               }))
           }),
           ask: () => Effect.die("unused"),

@@ -28,19 +28,19 @@ export function permissionPath(repository: string, file = "") {
   return file ? path.join(repository, file) : repository
 }
 
-function commands(git: GitCli.Interface, repository: string, placement?: Placement) {
+function commands(git: GitCli.Interface, placement: Placement) {
   // No inherited Git placement/config injection or lazy fetch. These plumbing commands never check out content.
   const env = {
     ...Object.fromEntries(Object.entries(ToolSafetySandbox.environment()).filter(([key, value]) =>
       value !== undefined && !key.toUpperCase().startsWith("GIT_"))),
     GIT_ALLOW_PROTOCOL: "", GIT_NO_REPLACE_OBJECTS: "1", GIT_NO_LAZY_FETCH: "1", GIT_TERMINAL_PROMPT: "0", GIT_OPTIONAL_LOCKS: "0",
     GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: process.platform === "win32" ? "NUL" : "/dev/null",
-    ...(placement ? { GIT_DIR: placement.gitDir, GIT_COMMON_DIR: placement.commonDir, GIT_OBJECT_DIRECTORY: placement.objectDir } : {}),
+    GIT_DIR: placement.gitDir, GIT_COMMON_DIR: placement.commonDir, GIT_OBJECT_DIRECTORY: placement.objectDir,
   }
   return (args: string[], maximum = 4096) => git.run([
     "--no-pager", "--no-replace-objects", "-c", "protocol.allow=never",
     "-c", "core.fsmonitor=false", "-c", "submodule.recurse=false", ...args,
-  ], { cwd: repository, env, extendEnv: false, maxOutputBytes: maximum, timeout: "5 seconds" }).pipe(
+  ], { cwd: placement.repository, env, extendEnv: false, maxOutputBytes: maximum, timeout: "5 seconds" }).pipe(
     Effect.flatMap((result) => result.exitCode !== 0 || result.truncated
       ? Effect.fail(new ReadFormats.FormatError({ reason: result.truncated ? "limit" : "unavailable",
         detail: "Git object unavailable or exceeds the bounded read budget. Use an existing local immutable object and a narrower path; no fetch was performed." }))
@@ -50,13 +50,34 @@ function commands(git: GitCli.Interface, repository: string, placement?: Placeme
 
 const samePath = (left: string, right: string) => path.relative(left, right) === ""
 const placementError = () => new ReadFormats.FormatError({ reason: "invalid", detail: "Git repository storage is not in the authorized repository or a registered linked worktree." })
+const rootError = () => new ReadFormats.FormatError({ reason: "invalid", detail: "The Git path must identify the repository root, not a nested directory." })
+const fullOID = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i
 
-/** Discover physical storage before the read leaf authorizes any separate linked repository. */
-export const discover = Effect.fn("ReadFormatGit.discover")(function* (fs: FSUtil.Interface, git: GitCli.Interface, repository: string) {
-  const query = commands(git, repository)
+/** Identify candidate storage without letting Git open metadata before the leaf authorizes it. */
+export const discover = Effect.fn("ReadFormatGit.discover")(function* (fs: FSUtil.Interface, repository: string) {
+  const dotGit = path.join(repository, ".git")
+  const entry = yield* metadataEntry(dotGit)
+  if (!entry) {
+    if (!(yield* metadataEntry(path.join(repository, "HEAD")))?.isFile() ||
+      !(yield* metadataEntry(path.join(repository, "objects")))?.isDirectory())
+      return yield* rootError()
+    return { repository, gitDir: repository, commonDir: repository, objectDir: path.join(repository, "objects"), linked: false }
+  }
+  if (entry.isDirectory())
+    return { repository, gitDir: dotGit, commonDir: dotGit, objectDir: path.join(dotGit, "objects"), linked: false }
+  if (!entry.isFile()) return yield* placementError()
+  const outward = yield* worktreeTarget(dotGit)
+  const gitDir = yield* fs.realPath(path.resolve(repository, outward))
+  const worktrees = path.dirname(gitDir)
+  const commonDir = path.dirname(worktrees)
+  if (!samePath(worktrees, path.join(commonDir, "worktrees"))) return yield* placementError()
+  return { repository, gitDir, commonDir, objectDir: path.join(commonDir, "objects"), linked: true }
+})
+
+const confirmPlacement = Effect.fnUntraced(function* (fs: FSUtil.Interface, placement: Placement, query: ReturnType<typeof commands>) {
   const bare = (yield* query(["rev-parse", "--is-bare-repository"])).toString("utf8").trim() === "true"
+  if (bare !== samePath(placement.repository, placement.gitDir)) return yield* rootError()
   // Ask Git about this exact cwd; its Windows long path may differ from the filesystem's 8.3 spelling.
-  // Bare validation checks "." itself before Git searches any ancestor repository.
   const root = yield* query(bare
     ? ["rev-parse", "--resolve-git-dir", "."]
     : ["rev-parse", "--is-inside-work-tree", "--show-prefix"]).pipe(
@@ -64,9 +85,7 @@ export const discover = Effect.fn("ReadFormatGit.discover")(function* (fs: FSUti
       Effect.catchTag("ReadTool.FormatError", (error) => error.reason === "unavailable"
         ? Effect.succeed(false) : Effect.fail(error)),
     )
-  if (!root || !samePath(repository, yield* fs.realPath(repository)))
-    return yield* new ReadFormats.FormatError({ reason: "invalid",
-      detail: "The Git path must identify the repository root, not a nested directory." })
+  if (!root) return yield* rootError()
   const metadata = yield* query([
     "rev-parse", "--path-format=absolute", "--absolute-git-dir", "--git-common-dir", "--git-path", "objects",
   ], 32 * 1024)
@@ -76,11 +95,8 @@ export const discover = Effect.fn("ReadFormatGit.discover")(function* (fs: FSUti
   const [gitDir, commonDir, objectDir] = yield* Effect.all([
     fs.realPath(paths[0]!), fs.realPath(paths[1]!), fs.realPath(paths[2]!),
   ])
-  const linked = !samePath(gitDir, bare ? repository : path.join(repository, ".git"))
-  if (!samePath(objectDir, path.join(commonDir, "objects")) ||
-    (linked ? bare || !samePath(path.dirname(gitDir), path.join(commonDir, "worktrees")) : !samePath(gitDir, commonDir)))
+  if (!samePath(gitDir, placement.gitDir) || !samePath(commonDir, placement.commonDir) || !samePath(objectDir, placement.objectDir))
     return yield* placementError()
-  return { repository, gitDir, commonDir, objectDir, linked } satisfies Placement
 })
 
 export const read = Effect.fn("ReadFormatGit.read")(function* (
@@ -94,12 +110,14 @@ export const read = Effect.fn("ReadFormatGit.read")(function* (
       throw error
     },
   })
-  if (!input.revision || input.revision.length > 256 || /[\0\r\n]/.test(input.revision) || input.revision.startsWith("-"))
-    return yield* new ReadFormats.FormatError({ reason: "invalid", detail: "Specify a Git commit or a ref/tag that resolves to a commit; select its tree or file with a repository path." })
+  if (!input.revision || input.revision.length > 256 || /[\u0000-\u0020\u007f:^~?*\[\\]/.test(input.revision) ||
+    input.revision.startsWith("-") || input.revision === "@" || input.revision.includes("@{") || input.revision.includes(".."))
+    return yield* revisionError()
   yield* validatePlacement(fs, placement)
-  const query = commands(git, placement.repository, placement)
-  const revision = (yield* query(["rev-parse", "--verify", "--end-of-options", input.revision + "^{}"])).toString("utf8").trim()
-  if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(revision))
+  const query = commands(git, placement)
+  yield* confirmPlacement(fs, placement, query)
+  const revision = yield* resolveRevision(query, input.revision)
+  if (!fullOID.test(revision))
     return yield* new ReadFormats.FormatError({ reason: "unavailable", detail: "Git did not return a complete immutable object identity." })
   const type = (yield* query(["cat-file", "-t", revision])).toString("utf8").trim()
   if (type !== "commit")
@@ -178,6 +196,18 @@ export const read = Effect.fn("ReadFormatGit.read")(function* (
   orElse: () => Effect.fail(new ReadFormats.FormatError({ reason: "limit", detail: "Git path verification exceeded its time budget." })),
 }))
 
+const revisionError = () => new ReadFormats.FormatError({ reason: "invalid", detail: "Specify a full Git commit ID, HEAD, or a named ref or tag that resolves to a commit." })
+
+const resolveRevision = Effect.fnUntraced(function* (query: ReturnType<typeof commands>, revision: string) {
+  if (fullOID.test(revision)) return revision.toLowerCase()
+  const ref = revision === "HEAD" ? revision
+    : (yield* query(["rev-parse", "--symbolic-full-name", "--verify", "--end-of-options", revision]).pipe(
+      Effect.catchTag("ReadTool.FormatError", (error) => Effect.fail(error.reason === "unavailable" ? revisionError() : error)),
+    )).toString("utf8").trim()
+  if (ref !== "HEAD" && !/^refs\/[^\r\n]+$/.test(ref)) return yield* revisionError()
+  return (yield* query(["rev-parse", "--verify", "--end-of-options", ref + "^{}"])).toString("utf8").trim()
+})
+
 const validatePlacement = Effect.fnUntraced(function* (placementFS: FSUtil.Interface, placement: Placement) {
   const directories = [placement.repository, placement.gitDir, placement.commonDir, placement.objectDir]
   const checked = yield* Effect.forEach(directories, (directory) => Effect.gen(function* () {
@@ -186,25 +216,41 @@ const validatePlacement = Effect.fnUntraced(function* (placementFS: FSUtil.Inter
   if (checked.some((valid) => !valid)) return yield* placementError()
   if (placement.linked) {
     const dotGit = path.join(placement.repository, ".git")
-    const outward = /^gitdir: (.+)$/.exec(yield* marker(dotGit))?.[1]
+    const outward = yield* worktreeTarget(dotGit)
     const inward = yield* marker(path.join(placement.gitDir, "gitdir"))
-    if (!outward || !samePath(placement.gitDir, yield* placementFS.realPath(path.resolve(placement.repository, outward))) ||
-      !samePath(dotGit, yield* placementFS.realPath(path.resolve(placement.gitDir, inward))))
+    const common = yield* marker(path.join(placement.gitDir, "commondir"))
+    if (!samePath(placement.gitDir, yield* placementFS.realPath(path.resolve(placement.repository, outward))) ||
+      !samePath(dotGit, yield* placementFS.realPath(path.resolve(placement.gitDir, inward))) ||
+      !samePath(placement.commonDir, yield* placementFS.realPath(path.resolve(placement.gitDir, common))))
       return yield* placementError()
   }
+  if (!placement.linked && (yield* metadataEntry(path.join(placement.gitDir, "commondir"))))
+    return yield* placementError()
+  for (const config of [path.join(placement.commonDir, "config"), path.join(placement.gitDir, "config.worktree")]) {
+    const entry = yield* metadataEntry(config)
+    if (entry && !entry.isFile()) return yield* placementError()
+  }
+  for (const directory of [path.join(placement.objectDir, "info"), path.join(placement.objectDir, "pack")]) {
+    const entry = yield* metadataEntry(directory)
+    if (entry && !entry.isDirectory()) return yield* placementError()
+  }
   // Git loads repository alternates even with GIT_ALTERNATE_OBJECT_DIRECTORIES cleared.
-  const alternate = yield* Effect.tryPromise({
-    try: () => lstat(path.join(placement.objectDir, "info", "alternates")).then(
-      () => true,
-      (error: NodeJS.ErrnoException) => {
-        if (error.code === "ENOENT") return false
-        throw error
-      },
-    ),
-    catch: placementError,
-  })
-  if (alternate)
+  if (yield* metadataEntry(path.join(placement.objectDir, "info", "alternates")))
     return yield* new ReadFormats.FormatError({ reason: "unsupported", detail: "Git alternate object databases require separately authorized storage." })
+})
+
+const metadataEntry = (file: string) => Effect.tryPromise({
+  try: () => lstat(file, { bigint: true }).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return undefined
+    throw error
+  }),
+  catch: placementError,
+})
+
+const worktreeTarget = Effect.fnUntraced(function* (dotGit: string) {
+  const target = /^gitdir: (.+)$/.exec(yield* marker(dotGit))?.[1]
+  if (!target) return yield* placementError()
+  return target
 })
 
 const marker = (file: string) => Effect.tryPromise({

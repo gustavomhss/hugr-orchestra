@@ -67,10 +67,10 @@ export interface Interface {
 export class Service extends Context.Service<Service, Interface>()("@orchestra/ReadFormats") {}
 
 export const gitPlacement = Effect.fn("ReadFormats.gitPlacement")(function* (
-  fs: FSUtil.Interface, git: GitCli.Interface, repository: string,
+  fs: FSUtil.Interface, repository: string,
 ) {
   const { ReadFormatGit } = yield* Effect.promise(() => import("./read-format-git"))
-  return yield* ReadFormatGit.discover(fs, git, repository)
+  return yield* ReadFormatGit.discover(fs, repository)
 })
 
 /** No permissions are inferred here. The read leaf authorizes the source and every Git child path first. */
@@ -230,6 +230,6 @@ const log = Effect.fn("ReadFormats.log")(function* (bytes: Uint8Array, tail: num
 const layer = Layer.effect(Service, Effect.gen(function* () {
   const fs = yield* FSUtil.Service
   const git = yield* GitCli.Service
-  return Service.of({ read: (input) => read(fs, git, input), gitPlacement: (repository) => gitPlacement(fs, git, repository) })
+  return Service.of({ read: (input) => read(fs, git, input), gitPlacement: (repository) => gitPlacement(fs, repository) })
 }))
 export const node = makeLocationNode({ service: Service, layer, deps: [FSUtil.node, GitCli.node] })

@@ -24,7 +24,7 @@ const fixture = Effect.gen(function* () {
   const read = (name: string, select?: ReadFormats.Select, expected?: string) =>
     ReadFormats.read(fs, git, { path: path.join(root, name), resource: name, select, expected })
   const readGit = (request: ReadFormats.Request) => Effect.gen(function* () {
-    const placement = yield* ReadFormats.gitPlacement(fs, git, yield* fs.realPath(request.path))
+    const placement = yield* ReadFormats.gitPlacement(fs, yield* fs.realPath(request.path))
     return yield* ReadFormats.read(fs, git, { ...request, gitPlacement: placement })
   })
   return { fs, git, root, read, readGit }
@@ -181,6 +181,7 @@ describe("read format acquisition", () => {
     yield* f.fs.writeFileString(path.join(f.root, "src", "\uFEFFanswer.txt"), "distinct committed answer\n")
     yield* run(["add", "--", "src"])
     yield* run(["-c", "user.name=Test", "-c", "user.email=test@orchestra.test", "-c", "commit.gpgsign=false", "commit", "-qm", "fixture"])
+    yield* run(["-c", "user.name=Test", "-c", "user.email=test@orchestra.test", "-c", "tag.gpgSign=false", "tag", "-a", "fixture-v1", "-m", "fixture"])
     yield* f.fs.writeFileString(path.join(f.root, "src", "answer.txt"), "uncommitted different answer\n")
     const unplaced = yield* ReadFormats.read(f.fs, f.git, {
       path: f.root, resource: ".", select: { git: { revision: "HEAD" } },
@@ -201,6 +202,12 @@ describe("read format acquisition", () => {
     expect(blob.git?.revision).toBe(tree.git?.revision)
     expect(blob.git?.path).toBe("src/answer.txt")
     expect(blob.git?.object).toMatch(/^[a-f0-9]{40}$/)
+    const tagged = yield* f.readGit({ path: f.root, resource: ".", select: { git: { revision: "fixture-v1", path: "src/answer.txt" } } })
+    expect(tagged.git).toEqual(blob.git)
+    for (const revision of ["HEAD~0", "HEAD@{0}", blob.git!.revision.slice(0, 12)]) {
+      const invalid = yield* f.readGit({ path: f.root, resource: ".", select: { git: { revision } } }).pipe(Effect.flip)
+      expect(invalid.message).toContain("full Git commit ID")
+    }
     if (process.platform === "win32") {
       const spelling = f.root.replaceAll("\\", "/").replace(/^[A-Z]:/, (drive) => drive.toLowerCase())
       const same = yield* f.readGit({
