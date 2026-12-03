@@ -51,7 +51,10 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
     investigationHref(
       props.route,
       view,
-      view === "explore" && !props.route.query.surface && atlas.genesisKnowledge()?.kind === "knowledge"
+      view === "explore" &&
+      !props.route.query.surface &&
+      !atlas.genesisKnowledge.loading &&
+      atlas.genesisKnowledge()?.kind === "knowledge"
         ? { surface: "knowledge", corpus: "genesis" }
         : {},
       view === "memory" ? memory() : "",

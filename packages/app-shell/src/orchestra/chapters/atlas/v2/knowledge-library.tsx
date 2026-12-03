@@ -137,7 +137,7 @@ export function AtlasKnowledgeLibrary(props: AtlasKnowledgeViewProps) {
                     />
                   }
                 >
-                  <Show when={atlas.genesisKnowledge()?.kind === "knowledge"}>
+                  <Show when={!atlas.genesisKnowledge.loading && atlas.genesisKnowledge()?.kind === "knowledge"}>
                     <Btn
                       label={language.t("orchestra.atlas.narrative.surface.knowledge")}
                       onClick={() =>
