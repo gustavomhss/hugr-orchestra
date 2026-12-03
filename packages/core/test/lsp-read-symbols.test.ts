@@ -162,7 +162,7 @@ describe("read captures through warm language servers", () => {
     await client(async (client, file) => {
       await writeFile(file, "disk")
       const send = client.connection.sendNotification.bind(client.connection)
-      const transport = spyOn(client.connection, "sendNotification").mockImplementation((...args) =>
+      const transport = spyOn(client.connection, "sendNotification").mockImplementation((...args: Parameters<typeof send>) =>
         args[0] === "textDocument/didOpen" ? Promise.reject(new Error("fixture rejected write")) : send(...args))
       try {
         expect(await client.documentSymbolSnapshot({ path: file, text: "unsent" })).toBeUndefined()
@@ -182,7 +182,7 @@ describe("read captures through warm language servers", () => {
       await writeFile(file, "disk")
       await client.notify.open({ path: file })
       const send = client.connection.sendNotification.bind(client.connection)
-      const transport = spyOn(client.connection, "sendNotification").mockImplementation(async (...args) => {
+      const transport = spyOn(client.connection, "sendNotification").mockImplementation(async (...args: Parameters<typeof send>) => {
         await send(...args)
         if (args[0] === "textDocument/didChange") throw new Error("fixture failed after delivery")
       })
