@@ -475,9 +475,9 @@ describe("structural read through canonical settlement", () => {
 
   it.live("automatically gives a substantial code file a body-free outline with revision-bound expansion", () =>
     withTools(({ root, registry, indexCalls }) => Effect.gen(function* () {
-      const prefix = Array.from({ length: 180 }, (_, i) => "// Context " + i).join("\\n") + "\\n"
+      const prefix = Array.from({ length: 180 }, (_, i) => "// Context " + i).join("\n") + "\n"
       const parts = ["alpha", "beta", "gamma"].map((name) =>
-        "export function " + name + "() { return '" + name.toUpperCase() + "_BODY' }\\n")
+        "export function " + name + "() { return '" + name.toUpperCase() + "_BODY' }\n")
       const source = prefix + parts.join("")
       const target = path.join(root, "large.ts")
       yield* Effect.promise(() => Bun.write(target, source))
@@ -501,7 +501,7 @@ describe("structural read through canonical settlement", () => {
         complete: true, basis: "tree-sitter" as const,
         candidates: ["alpha", "beta", "gamma"].map((name) => {
           const start = text.indexOf("export function " + name)
-          const end = text.indexOf("\\n", start) + 1
+          const end = text.indexOf("\n", start) + 1
           return { name, shortName: name, line: 181, depth: 0,
             span: { start, end }, select: { symbol: name } }
         }),
@@ -511,8 +511,8 @@ describe("structural read through canonical settlement", () => {
 
   it.live("keeps small, ambiguous, non-code and unstructured reads literal", () =>
     withTools(({ root, registry, indexCalls }) => Effect.gen(function* () {
-      const source = Array.from({ length: 180 }, (_, i) => "// Context " + i).join("\\n") + "\\n" +
-        "export function only() { return 1 }\\n"
+      const source = Array.from({ length: 180 }, (_, i) => "// Context " + i).join("\n") + "\n" +
+        "export function only() { return 1 }\n"
       yield* Effect.promise(() => Bun.write(path.join(root, "single.ts"), source))
       const single = yield* settleTool(registry, call({ path: "single.ts" }, "auto-single"))
       expect(nativeText(single)).toBe(source)
@@ -521,7 +521,7 @@ describe("structural read through canonical settlement", () => {
       expect(nativeText(notes)).toBe(source)
       expect(indexCalls).toHaveLength(1)
       yield* Effect.promise(() => Bun.write(path.join(root, "small.ts"),
-        "export function one() { return 1 }\\nexport function two() { return 2 }\\n"))
+        "export function one() { return 1 }\nexport function two() { return 2 }\n"))
       const small = yield* settleTool(registry, call({ path: "small.ts" }, "auto-small"))
       expect(nativeText(small)).toContain("export function one()")
       expect(indexCalls).toHaveLength(1)
