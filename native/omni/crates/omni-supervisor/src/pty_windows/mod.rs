@@ -34,9 +34,9 @@ use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
 use std::sync::mpsc::{self, Sender};
 use std::time::Instant;
 
+use windows_sys::Win32::System::Console::{COORD, HPCON};
 #[cfg(not(feature = "vendor-conpty"))]
 use windows_sys::Win32::System::Console::{ClosePseudoConsole, CreatePseudoConsole, ResizePseudoConsole};
-use windows_sys::Win32::System::Console::{COORD, HPCON};
 use windows_sys::Win32::System::Pipes::CreatePipe;
 
 #[cfg(feature = "vendor-conpty")]

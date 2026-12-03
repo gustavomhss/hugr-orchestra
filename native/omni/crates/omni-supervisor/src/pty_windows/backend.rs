@@ -51,7 +51,9 @@ impl Api {
     fn load() -> io::Result<Self> {
         let executable = std::env::current_exe()?;
         if !executable.is_absolute() {
-            return Err(io::Error::other("cannot locate the supervisor's absolute executable path"));
+            return Err(io::Error::other(
+                "cannot locate the supervisor's absolute executable path",
+            ));
         }
         let dll_path = executable.with_file_name("conpty.dll");
         let host_path = executable.with_file_name("OpenConsole.exe");
@@ -114,7 +116,10 @@ impl Module {
         };
         if module.is_null() {
             let e = io::Error::last_os_error();
-            return Err(io::Error::new(e.kind(), format!("could not load {}: {e}", path.display())));
+            return Err(io::Error::new(
+                e.kind(),
+                format!("could not load {}: {e}", path.display()),
+            ));
         }
         Ok(Self(module))
     }

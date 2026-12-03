@@ -52,7 +52,12 @@ fn harness_failures_are_never_pending() {
         load(r#""arch":["arm64"],"#).unwrap().applies(),
         cfg!(target_arch = "aarch64")
     );
-    for invalid in [r#""arch":"x64","#, r#""arch":[],"#, r#""arch":["x86_64"],"#, r#""arch":[null],"#] {
+    for invalid in [
+        r#""arch":"x64","#,
+        r#""arch":[],"#,
+        r#""arch":["x86_64"],"#,
+        r#""arch":[null],"#,
+    ] {
         assert!(load(invalid).err().is_some_and(|error| error.starts_with("arch")));
     }
 
