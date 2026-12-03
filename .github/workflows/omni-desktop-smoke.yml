@@ -450,6 +450,7 @@ jobs:
                 }
               })
               assert.doesNotMatch(mainLog, /v2 CLI command started/)
+              assert.match(mainLog, /^\[[^\]]+\] \[info\]\s+owned sidecar launch worker started\b/m)
               if (migratedProfile) {
                 assert.match(mainLog, /onboardingTest: false/)
                 const owned = await waitFor("persisted database report", async () =>
@@ -466,10 +467,11 @@ jobs:
                   assert.fail(`Owned Mac startup created a CLI cache directory: ${path}`)
               }
               const phaseMs = Object.fromEntries(mainLog.split("\n").flatMap((line) => {
-                const match = /^\[([^\]]+)\] \[info\]\s+(app starting|native app ready|desktop startup priority elapsed|desktop feature imports started|owned sidecar acquisition started|desktop shell environment ready|desktop shell environment started|owned sidecar environment ready|owned Dock channel ready|sidecar connection started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready)\b/.exec(line)
+                const match = /^\[([^\]]+)\] \[info\]\s+(app starting|native app ready|desktop startup priority elapsed|desktop feature imports started|owned sidecar acquisition started|owned sidecar launch worker started|desktop shell environment ready|desktop shell environment started|owned sidecar environment ready|owned Dock channel ready|sidecar connection started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready)\b/.exec(line)
                 return match ? [[match[2], Date.parse(match[1]) - startedEpoch]] : []
               }))
               console.log("Desktop startup phases (ms from launch)", JSON.stringify(phaseMs))
+              assert.ok(Number.isFinite(phaseMs["owned sidecar launch worker started"]), "Packaged startup must use the owned sidecar launch worker")
               const featuresAt = phaseMs["desktop feature imports started"]
               const priorityElapsedAt = phaseMs["desktop startup priority elapsed"]
               if (featuresAt !== undefined)
@@ -679,7 +681,7 @@ jobs:
               for await (const file of mainLogs.scan({ cwd: profileRoot, absolute: true })) {
                 const lines = (await Bun.file(file).text()).split("\n")
                 const milestones = lines.filter((line) =>
-                  /\]\s+(app starting|native app ready|desktop feature imports started|owned sidecar acquisition started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready|desktop startup failed|owned serve health check failed)\b/.test(line))
+                  /\]\s+(app starting|native app ready|desktop feature imports started|owned sidecar acquisition started|owned sidecar launch worker started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready|desktop startup failed|owned serve health check failed)\b/.test(line))
                 console.error("Desktop startup milestones before failure", milestones.join("\n"))
               }
             }
