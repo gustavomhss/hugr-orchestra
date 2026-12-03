@@ -57,22 +57,35 @@ it.live("raw process hook sees credentials after memory cap; unbound provider pr
   }),
 )
 
-it.live("Core reader scans the full acquired line before rendering chunks, including chunk-crossing credentials", () =>
+it.live("Core reader scans the full acquired line before pagination, including chunk-crossing credential", () =>
   Effect.gen(function* () {
     const tmp = yield* fixture
     const fs = yield* FSUtil.Service
     const file = path.join(tmp.path, "large.txt")
-    const clean = "ordinary " + "x".repeat(70_000) + "\n"
-    yield* fs.writeFileString(file, clean)
+    const selected = "ordinary "+"x".repeat(70000)+"\n"
+    yield* fs.writeFileString(file, selected+"after\n")
     const control = yield* ReadToolFileSystem.read(fs, file, file, { limit: 1 })
-    expect(control).toMatchObject({ type: "text-page", representation: "line-chunks" })
-    if (!("type" in control)) throw new Error("Expected the long text line to be split into chunks")
-    const reconstructed = control.content.split("\n").map((record) => (JSON.parse(record) as { text: string }).text).join("")
-    expect(reconstructed).toBe(clean)
+    expect(control).toMatchObject({ type: "text-page", representation: "line-chunks", offset: 1, truncated: true, next: 2 })
+    const decode = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Struct({
+      line: Schema.Number, part: Schema.Number, text: Schema.String,
+    })))
+    // The acquisition keeps the whole first line. Its replay records are bounded individually; the registry
+    // bounds/retains the full model page. No crop may hide the tail from the credential scanner.
+    const fragments = control.content.split("\n").map((record, index) => {
+      expect(record.length).toBeLessThan(2_000)
+      const fragment = decode(record)
+      expect(fragment).toMatchObject({ line: 1, part: index+1 })
+      return fragment.text
+    })
+    expect(fragments.join("")).toBe(selected)
+    const resumed = yield* ReadToolFileSystem.read(fs, file, file, { offset: 2, limit: 1 })
+    expect(resumed).toMatchObject({ type: "text-page", content: "after", offset: 2, truncated: false })
+    expect("next" in resumed && resumed.next !== undefined).toBe(false)
     for (const prefix of [1980, 65520]) {
       yield* fs.writeFileString(file, "x".repeat(prefix)+" "+secret+"\n"+"ordinary\n".repeat(10000))
       const denied = yield* Effect.flip(ReadToolFileSystem.read(fs, file, file, { limit: 1 }))
       expect(denied).toBeInstanceOf(ToolSafety.Denied)
+      expect(denied).toMatchObject({ reason: "recognized-secret-output" })
     }
   }),
 )

@@ -58,6 +58,10 @@ export interface OutlineEntry {
   readonly span: { readonly start: number; readonly end: number }
   readonly line: number
   readonly depth: number
+  readonly symbolKind?: string
+  readonly signature?: string
+  readonly signatureTruncated?: boolean
+  readonly signatureBytes?: number
 }
 
 export interface OutlineOperation extends Base {

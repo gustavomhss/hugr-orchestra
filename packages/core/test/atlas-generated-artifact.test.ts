@@ -16,7 +16,7 @@ import { expectSpawn } from "./fixture/omni-expect"
 const root = path.resolve(import.meta.dir, "../../..")
 const boundary = path.join(root, "modules/atlas/boundary")
 const artifact = path.join(root, "test-ci-evidence/atlas-generated")
-const generated = ["boundary", "materialize", "native-header", "native-memory", "surface", "mine", "context", "record", "record-log"]
+const generated = ["boundary", "materialize", "native-header", "native-memory", "surface", "genesis-knowledge", "mine", "context", "record", "record-log"]
   .flatMap((name) => [`src/generated/${name}.js`, `src/generated/${name}.d.ts`]).sort()
 const request = readRequest()
 

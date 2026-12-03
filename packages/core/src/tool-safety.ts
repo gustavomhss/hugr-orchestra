@@ -360,6 +360,9 @@ export type Settlement = {
 
 export interface Interface {
   readonly before: (input: Invocation) => Effect.Effect<void, Denied>
+  /** Check a result path under the active call's profile, without repeating its already requested approvals.
+   * This grants no access; the native leaf must still evaluate read/external-directory permissions. */
+  readonly readPath: (input: { readonly path: string; readonly directory?: string; readonly projectID?: string }) => Effect.Effect<void, Denied>
   readonly inspect: (output: unknown) => Effect.Effect<void, Denied>
   readonly run: <A, E, R>(
     input: Invocation,
@@ -396,6 +399,83 @@ export const make = Effect.gen(function* () {
   const canonical = (target: string): Effect.Effect<string, Denied> =>
     fs ? physical(fs, target) : Effect.fail(new Denied({ reason: "filesystem-acquisition" }))
 
+  const checkPaths = Effect.fn("ToolSafety.checkPaths")(function* (input: {
+    readonly directory: string
+    readonly paths: readonly string[]
+    readonly writing: boolean
+    readonly reading: boolean
+    readonly sourceRead: boolean
+    readonly limit: unknown
+  }, profile: Profile) {
+    if (!fs) return yield* new Denied({ reason: "filesystem-acquisition" })
+    const directory = yield* fs
+      .realPath(input.directory)
+      .pipe(Effect.mapError(() => new Denied({ reason: "binding-acquisition" })))
+    yield* Effect.forEach(
+      input.paths,
+      (target) =>
+        Effect.gen(function* () {
+          const physical = yield* canonical(path.resolve(directory, target))
+          const relative = path.relative(directory, physical).replaceAll("\\", "/")
+          if (profile.neverTouch?.some((pattern) => fs.globMatch(pattern, relative) || fs.globMatch(pattern, physical)))
+            return yield* new Denied({ reason: "project-never-touch" })
+          const literalDenies = yield* Effect.forEach(
+            (profile.neverTouch ?? []).filter((pattern) => !/[*?[]/.test(pattern)),
+            (entry) => canonical(path.resolve(directory, entry)).pipe(Effect.map((entry) => contains(entry, physical))),
+          )
+          if (literalDenies.some(Boolean)) return yield* new Denied({ reason: "project-never-touch" })
+          const matches = (entries: ReadonlyArray<string> = []) =>
+            Effect.forEach(entries, (entry) =>
+              canonical(path.resolve(directory, entry)).pipe(Effect.map((entry) => contains(entry, physical))),
+            ).pipe(Effect.map((entries) => entries.some(Boolean)))
+          if (input.writing) {
+            if (profile.writeRoots !== undefined) {
+              // A root may be a file or a path not created yet; it resolves through its nearest existing ancestor on
+              // every call, so a root later replaced by a symlink is judged by where it points now.
+              const roots = yield* Effect.forEach(profile.writeRoots, (root) =>
+                canonical(path.resolve(directory, root)).pipe(
+                  Effect.mapError(() => new Denied({ reason: "write-root-acquisition" })),
+                ),
+              )
+              if (!roots.some((root) => contains(root, physical)))
+                return yield* new Denied({ reason: "write-outside-physical-roots" })
+            }
+            if ((yield* matches(profile.protectedWrites)) && !(yield* matches(profile.allowedConfigEdits)))
+              return yield* new Denied({ reason: "protected-instruction-or-config-write" })
+            // Native leaf edit/external_directory permissions still decide authorization.
+            if (!input.reading) return
+          }
+          if (yield* matches(profile.corpusFiles)) {
+            const info = yield* fs
+              .stat(physical)
+              .pipe(Effect.mapError(() => new Denied({ reason: "corpus-stat-acquisition" })))
+            if (info.type !== "File") return yield* new Denied({ reason: "corpus-not-file" })
+            if (input.sourceRead || typeof input.limit !== "number" || !Number.isInteger(input.limit) || input.limit <= 0 || input.limit > 400)
+              return yield* new Denied({ reason: "defense-corpus-bulk-read" })
+          }
+          if (yield* matches(profile.transcriptFiles)) {
+            const cap = profile.maxTranscriptBytes ?? 400_000
+            if (!Number.isSafeInteger(cap) || cap <= 0)
+              return yield* new Denied({ reason: "invalid-transcript-budget" })
+            const info = yield* fs
+              .stat(physical)
+              .pipe(Effect.mapError(() => new Denied({ reason: "transcript-stat-acquisition" })))
+            if (info.type !== "File") return yield* new Denied({ reason: "transcript-not-file" })
+            if (info.size > cap) return yield* new Denied({ reason: "transcript-context-budget" })
+          }
+        }),
+      { discard: true },
+    )
+  })
+
+  const readPath: Interface["readPath"] = (input) => Effect.gen(function* () {
+    const profile = native(yield* RuntimeProfile)
+    if (!profile) return
+    if (!input.directory || !input.projectID) return yield* new Denied({ reason: "missing-native-binding" })
+    yield* checkPaths({ directory: input.directory, paths: [input.path], writing: false,
+      reading: true, sourceRead: true, limit: undefined }, profile)
+  })
+
   const before = Effect.fn("ToolSafety.before")(function* (input: Invocation) {
     const args = record(input.args)
     const command = ToolSafetyCommands.command(input.tool, input.args)
@@ -431,7 +511,10 @@ export const make = Effect.gen(function* () {
     }
     if (!profile) return
     if (!input.directory || !input.projectID) return yield* new Denied({ reason: "missing-native-binding" })
-    const actions = command ? ToolSafetyCommands.actions(command) : [input.tool]
+    // Symbol edits acquire source to resolve the declaration, so both native read and write policy apply.
+    const symbolEdit = input.tool === "edit" && typeof record(args.select).symbol === "string"
+    const sourceRead = symbolEdit || input.tool === "lsp"
+    const actions = command ? ToolSafetyCommands.actions(command) : sourceRead ? [input.tool, "read"] : [input.tool]
     const required = actions.filter((action) => profile.askBefore?.includes(action))
     if (required.length) {
       const hosted = yield* HostedHooks
@@ -453,7 +536,7 @@ export const make = Effect.gen(function* () {
       return yield* new Denied({ reason: "required-process-sandbox-unbound" })
 
     const writing = ["write", "edit", "multiedit", "apply_patch"].includes(input.tool)
-    const reading = input.tool === "read"
+    const reading = input.tool === "read" || sourceRead
     if (!writing && !reading) return
     // Patch.parse is the grammar the apply_patch tools apply, so these are exactly the files a patch writes
     const paths =
@@ -467,65 +550,7 @@ export const make = Effect.gen(function* () {
           })
         : [args.path, args.filePath].filter((path) => typeof path === "string")
     if (paths.length === 0) return yield* new Denied({ reason: "missing-native-path" })
-    if (!fs) return yield* new Denied({ reason: "filesystem-acquisition" })
-    const directory = yield* fs
-      .realPath(input.directory)
-      .pipe(Effect.mapError(() => new Denied({ reason: "binding-acquisition" })))
-    yield* Effect.forEach(
-      paths,
-      (target) =>
-        Effect.gen(function* () {
-          const physical = yield* canonical(path.resolve(directory, target))
-          const relative = path.relative(directory, physical).replaceAll("\\", "/")
-          if (profile.neverTouch?.some((pattern) => fs.globMatch(pattern, relative) || fs.globMatch(pattern, physical)))
-            return yield* new Denied({ reason: "project-never-touch" })
-          const literalDenies = yield* Effect.forEach(
-            (profile.neverTouch ?? []).filter((pattern) => !/[*?[]/.test(pattern)),
-            (entry) => canonical(path.resolve(directory, entry)).pipe(Effect.map((entry) => contains(entry, physical))),
-          )
-          if (literalDenies.some(Boolean)) return yield* new Denied({ reason: "project-never-touch" })
-          const matches = (entries: ReadonlyArray<string> = []) =>
-            Effect.forEach(entries, (entry) =>
-              canonical(path.resolve(directory, entry)).pipe(Effect.map((entry) => contains(entry, physical))),
-            ).pipe(Effect.map((entries) => entries.some(Boolean)))
-          if (writing) {
-            if (profile.writeRoots !== undefined) {
-              // A root may be a file or a path not created yet; it resolves through its nearest existing ancestor on
-              // every call, so a root later replaced by a symlink is judged by where it points now.
-              const roots = yield* Effect.forEach(profile.writeRoots, (root) =>
-                canonical(path.resolve(directory, root)).pipe(
-                  Effect.mapError(() => new Denied({ reason: "write-root-acquisition" })),
-                ),
-              )
-              if (!roots.some((root) => contains(root, physical)))
-                return yield* new Denied({ reason: "write-outside-physical-roots" })
-            }
-            if ((yield* matches(profile.protectedWrites)) && !(yield* matches(profile.allowedConfigEdits)))
-              return yield* new Denied({ reason: "protected-instruction-or-config-write" })
-            // Native leaf edit/external_directory permissions still decide authorization.
-            return
-          }
-          if (yield* matches(profile.corpusFiles)) {
-            const info = yield* fs
-              .stat(physical)
-              .pipe(Effect.mapError(() => new Denied({ reason: "corpus-stat-acquisition" })))
-            if (info.type !== "File") return yield* new Denied({ reason: "corpus-not-file" })
-            if (typeof args.limit !== "number" || !Number.isInteger(args.limit) || args.limit <= 0 || args.limit > 400)
-              return yield* new Denied({ reason: "defense-corpus-bulk-read" })
-          }
-          if (yield* matches(profile.transcriptFiles)) {
-            const cap = profile.maxTranscriptBytes ?? 400_000
-            if (!Number.isSafeInteger(cap) || cap <= 0)
-              return yield* new Denied({ reason: "invalid-transcript-budget" })
-            const info = yield* fs
-              .stat(physical)
-              .pipe(Effect.mapError(() => new Denied({ reason: "transcript-stat-acquisition" })))
-            if (info.type !== "File") return yield* new Denied({ reason: "transcript-not-file" })
-            if (info.size > cap) return yield* new Denied({ reason: "transcript-context-budget" })
-          }
-        }),
-      { discard: true },
-    )
+    yield* checkPaths({ directory: input.directory, paths, writing, reading, sourceRead, limit: args.limit }, profile)
   })
 
   const run: Interface["run"] = (input, effect, observe, outcome) => {
@@ -622,7 +647,7 @@ export const make = Effect.gen(function* () {
       return yield* ToolSafetyHooks.session({ installs: loaded.hooks, event: input, profile: native(loaded), ambient })
     })
 
-  return Service.of({ before, inspect, run, session })
+  return Service.of({ before, readPath, inspect, run, session })
 })
 
 /** Stateless boundary usable by native producers before retention, including plugin producers. */
