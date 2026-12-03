@@ -193,7 +193,20 @@ describe("read format acquisition", () => {
       expect(unbound.message).toContain("must resolve to a commit")
     }
     expect(yield* f.fs.readFileString(path.join(f.root, "src", "answer.txt"))).toBe("uncommitted different answer\n")
-    expect((yield* ReadFormats.read(f.fs, f.git, { path: path.join(f.root, "src"), resource: "src", select: { git: { revision: "HEAD" } } }).pipe(Effect.flip)).message).toContain("repository root")
+    for (const nested of ["src", ".git"])
+      expect((yield* ReadFormats.read(f.fs, f.git, {
+        path: path.join(f.root, nested), resource: nested, select: { git: { revision: "HEAD" } },
+      }).pipe(Effect.flip)).message).toContain("repository root")
+    const bare = path.join(f.root, "bare.git")
+    yield* run(["clone", "--bare", "--no-hardlinks", "--", f.root, bare])
+    const archived = yield* ReadFormats.read(f.fs, f.git, {
+      path: bare, resource: "bare.git", select: { git: { revision: blob.git!.revision, path: "src/answer.txt" } },
+    })
+    expect(archived.content).toBe(blob.content)
+    expect(archived.git).toEqual(blob.git)
+    expect((yield* ReadFormats.read(f.fs, f.git, {
+      path: path.join(bare, "objects"), resource: "bare.git/objects", select: { git: { revision: "HEAD" } },
+    }).pipe(Effect.flip)).message).toContain("repository root")
     const object = blob.git!.object
     const forged = Buffer.from("different answer\n", "utf8")
     yield* f.fs.chmod(path.join(f.root, ".git", "objects", object.slice(0, 2), object.slice(2)), 0o644)

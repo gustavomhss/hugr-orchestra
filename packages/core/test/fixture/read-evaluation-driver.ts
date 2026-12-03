@@ -335,7 +335,7 @@ export async function run(input: {
 export function evidence(scenario: ReadEvaluationCases.Scenario, episode: Pick<Episode,
   "calls" | "denialObserved" | "compactionVerified" | "compactionFinalVerified">) {
   const successful = episode.calls.filter((call) => call.result.type !== "error")
-  if (!successful.some((call) => call.name === "read")) return false
+  if (!successful.some((call) => call.name === "read" || call.name === "grep")) return false
   const comparisons = ReadEvaluationIntegrity.comparisons(scenario,episode.calls)
   const text = (phase?: number) => [
     ...successful.filter((call) => phase === undefined || call.phase === phase)

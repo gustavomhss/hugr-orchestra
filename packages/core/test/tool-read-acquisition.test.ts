@@ -188,7 +188,7 @@ describe("ReadToolFileSystem acquisition", () => {
     }),
   )
 
-  it.effect("binds directory pages to the complete sorted visible listing and quotes special names", () =>
+  it.effect("binds sorted directory pages and preserves special names", () =>
     Effect.gen(function* () {
       const { fs, files, directory } = yield* fixture
       yield* fs.ensureDir(path.join(directory, "folder"))
@@ -199,10 +199,10 @@ describe("ReadToolFileSystem acquisition", () => {
       const full = yield* ReadToolFileSystem.list(fs, directory)
       const selected = yield* ReadToolFileSystem.list(fs, directory, { offset: 2, limit: 1 })
       const acquisition = ReadToolFileSystem.observation(selected)?.acquisition
-      const rendered = JSON.stringify(special)
+      const rendered = process.platform === "win32" ? special : JSON.stringify(special)
 
       expect(acquisition).toEqual({
-        source: { canonical: directory, resource: directory, kind: "directory" },
+        source: { canonical: yield* fs.realPath(directory), resource: directory, kind: "directory" },
         revision: {
           kind: "sha256",
           digest: createHash("sha256").update(JSON.stringify(full.entries.map((entry) => ({ path: entry.path, type: entry.type })))).digest("hex"),
@@ -214,7 +214,7 @@ describe("ReadToolFileSystem acquisition", () => {
         units: [{ start: 0, end: rendered.length, sourceStart: 1, sourceEnd: 2, atomic: true }],
         more: true,
       })
-      expect(JSON.parse(acquisition!.content)).toBe(special)
+      if (process.platform !== "win32") expect(JSON.parse(acquisition!.content)).toBe(special)
       expect(acquisition!.content.split("\n")).toHaveLength(1)
       expect(ReadToolFileSystem.observation(selected)?.digest).toBeUndefined()
       expect(acquisition?.revision).toEqual(ReadToolFileSystem.observation(full)?.acquisition?.revision)

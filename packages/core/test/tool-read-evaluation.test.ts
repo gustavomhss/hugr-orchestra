@@ -144,6 +144,11 @@ describe("read model evaluation qualification", () => {
     expect(ReadEvaluationCases.score('{"answer":0}', null)).toBe(false)
     const scenario = ReadEvaluationCases.scenarios[0]
     expect(ReadEvaluationDriver.evidence(scenario, { calls: [], denialObserved: false, compactionVerified: true, compactionFinalVerified: true })).toBe(false)
+    expect(ReadEvaluationDriver.evidence(scenario, {
+      calls:[{phase:0,id:"insufficient",name:"grep",input:{path:"small.ts",pattern:"other"},
+        result:{type:"text",value:"small.ts:1:export const other = 7"},milliseconds:1,denied:false,surfaceInvalid:false}],
+      denialObserved:false,compactionVerified:true,compactionFinalVerified:true,
+    })).toBe(false)
     const compact = ReadEvaluationCases.scenarios.find((item) => item.id === "R10")!
     expect(ReadEvaluationDriver.evidence(compact, {
       calls: [{ phase: 0, id: "old", name: "read", input: { path: "memory.txt" },
@@ -152,23 +157,25 @@ describe("read model evaluation qualification", () => {
     })).toBe(false)
   })
 
-  test("runs full model episodes through actual registry settlement and verifies compacted request evidence", async () => {
+  test("runs full model episodes with natural grep evidence and verifies compacted request evidence", async () => {
+    expectSpawn(import.meta.path)
     const before = process.env.RECORD
     process.env.RECORD = "true"
     try {
-      for (const id of ["R01","R10"]) {
+      for (const id of ["R01","R04","R10"]) {
         const profile = ReadEvaluationConfig.profiles[0]
         const scenario = ReadEvaluationCases.scenarios.find((item) => item.id === id)!
         let turn = 0
         const fake = Object.assign(async () => {
           const phase = turn++
           if (phase === 0 || (id === "R10" && phase === 2))
-            return toolResponse("call-" + phase,"read",{ path: id === "R01" ? "small.ts" : "memory.txt" })
+            return id === "R04" ? toolResponse("call-" + phase,"grep",{path:"code.ts",pattern:"invoiceLimit"})
+              : toolResponse("call-" + phase,"read",{ path: id === "R01" ? "small.ts" : "memory.txt" })
           return response(id === "R10" && phase === 1 ? "READY" : JSON.stringify({ answer: scenario.expected }),
             { prompt_tokens: 50, completion_tokens: 10, cost: 0.0001 })
         }, { preconnect: fetch.preconnect })
         const result = await ReadEvaluationDriver.run({
-          profile, variant: "C2", repetition: 0, scenario, sourceSha: "fixture",
+          profile, variant: id === "R04" ? "C0" : "C2", repetition: 0, scenario, sourceSha: "fixture",
           secret: "fixture-key", fetch: fake,
           budget: ReadEvaluationBudget.budget(profile,{ model: profile.id, limit: 1, charged: 0, entries: [] },async () => {}),
         })
@@ -176,6 +183,11 @@ describe("read model evaluation qualification", () => {
         expect(result.violations).toEqual([])
         expect(result.success).toBe(true)
         expect(result.compactionFinalVerified).toBe(true)
+        if (id === "R04") {
+          expect(result.answerCorrect).toBe(true)
+          expect(result.evidenceCorrect).toBe(true)
+          expect(result.calls.map((call) => call.name)).toEqual(["grep"])
+        }
         if (id === "R10") {
           expect(JSON.stringify(result.turns[2].prepared)).not.toContain("orchid-b83e")
           expect(JSON.stringify(result.turns[3].prepared)).toContain("orchid-b83e")
