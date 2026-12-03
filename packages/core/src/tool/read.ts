@@ -180,9 +180,11 @@ const layer = Layer.effectDiscard(
               const storage = yield* mutation.resolve({ path: directory, kind: "directory" })
               if (storage.canonical !== directory)
                 return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
-              if (storage.externalDirectory)
-                yield* permission.assert({ ...LocationMutation.externalDirectoryPermission(storage.externalDirectory),
+              if (storage.externalDirectory) {
+                const resource = path.join(directory, "*").replaceAll("\\", "/")
+                yield* permission.assert({ action: storage.externalDirectory.action, resources: [resource], save: [resource],
                   sessionID: context.sessionID, agent: context.agent, source })
+              }
               yield* permission.assert({ action: name, resources: [storage.resource], save: ["*"],
                 sessionID: context.sessionID, agent: context.agent, source })
             })
