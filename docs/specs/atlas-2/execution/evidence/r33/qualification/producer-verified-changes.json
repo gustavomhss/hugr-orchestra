@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "4d64c5d6bdd711bc3fec4d51de526ca7d18b7868",
+  "snapshot": "5800b09ae69903dc91b68bc5b7e3041a0e62adee",
+  "runID": "47104975630",
+  "artifactID": 15716254468,
+  "artifactSHA256": "d3e07c357d9b31fbe549b28ec438048c18fe6ea32c38298fd789ec1322f5f8aa",
+  "changes": [
+    {
+      "path": "src/generated/surface.js",
+      "sha256": "956b37e7dd6ba8e6a14116dfa2d7f843781cdee862bfb482086ea7d434f77987",
+      "bytes": 638015
+    }
+  ],
+  "before": [
+    {
+      "path": "src/generated/surface.js",
+      "sha256": "a4f807f4870f7c78486a07bda2f01a602befaf0f67ca30923186016fe1936d31",
+      "bytes": 637829
+    }
+  ],
+  "verified": true
+}

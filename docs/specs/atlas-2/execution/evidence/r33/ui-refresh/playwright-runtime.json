@@ -1,0 +1,192 @@
+{
+  "config": {
+    "configFile": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/playwright.production.config.ts",
+    "rootDir": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e",
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": {},
+    "maxFailures": 0,
+    "metadata": {
+      "bundle": "production",
+      "ci": {
+        "commitHref": "https://github.com/gustavomhss/hugr-orchestra/commit/4c4a863197201fb2b7873d478ba1fdba842d4dbb",
+        "commitHash": "4c4a863197201fb2b7873d478ba1fdba842d4dbb",
+        "buildHref": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47101732775"
+      },
+      "gitCommit": {
+        "shortHash": "4c4a8631",
+        "hash": "4c4a863197201fb2b7873d478ba1fdba842d4dbb",
+        "subject": "test(atlas): request the R33 Linux ui gate",
+        "body": "test(atlas): request the R33 Linux ui gate",
+        "author": {
+          "name": "gustavomhss",
+          "email": "gmhelmold@gmail.com",
+          "time": 1796299359000
+        },
+        "committer": {
+          "name": "gustavomhss",
+          "email": "gmhelmold@gmail.com",
+          "time": 1796299359000
+        },
+        "branch": "ci-run-linux-atlasr33-refresh"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "bundle": "production",
+          "ci": {
+            "commitHref": "https://github.com/gustavomhss/hugr-orchestra/commit/4c4a863197201fb2b7873d478ba1fdba842d4dbb",
+            "commitHash": "4c4a863197201fb2b7873d478ba1fdba842d4dbb",
+            "buildHref": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47101732775"
+          },
+          "gitCommit": {
+            "shortHash": "4c4a8631",
+            "hash": "4c4a863197201fb2b7873d478ba1fdba842d4dbb",
+            "subject": "test(atlas): request the R33 Linux ui gate",
+            "body": "test(atlas): request the R33 Linux ui gate",
+            "author": {
+              "name": "gustavomhss",
+              "email": "gmhelmold@gmail.com",
+              "time": 1796299359000
+            },
+            "committer": {
+              "name": "gustavomhss",
+              "email": "gmhelmold@gmail.com",
+              "time": 1796299359000
+            },
+            "branch": "ci-run-linux-atlasr33-refresh"
+          },
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e",
+        "testIgnore": [
+          "compliance/**",
+          "performance/**"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html"
+      ],
+      [
+        "line"
+      ],
+      [
+        "json"
+      ],
+      [
+        "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/utils/flaky-reporter.ts"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.59.1",
+    "workers": 1,
+    "webServer": {
+      "command": "bun run build && bun run serve -- --host 0.0.0.0 --port 3000 --strictPort",
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/web",
+      "url": "http://127.0.0.1:3000",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "VITE_ORCHESTRA_SERVER_HOST": "127.0.0.1",
+        "VITE_ORCHESTRA_SERVER_PORT": "4096"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "orchestra/atlas-snapshot-refresh.spec.ts",
+      "file": "orchestra/atlas-snapshot-refresh.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Atlas refresh replaces label and relations under the same HEAD and manifest while keeping selection @production-channel",
+          "ok": true,
+          "tags": [
+            "production-channel"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3325,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T12:05:07.782Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "atlas-snapshot-refresh-before.png",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/attachments/atlas-snapshot-refresh-before-png-e6ef131f317ed05803d4eca4981be309dc144062.png"
+                    },
+                    {
+                      "name": "atlas-snapshot-refresh-after-identical-refresh.png",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/attachments/atlas-snapshot-refresh-after-identical-refresh-png-cf413b747d1b3307c18354e81b0dfd8f0ee674b2.png"
+                    },
+                    {
+                      "name": "atlas-snapshot-refresh-receipt.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJzY2hlbWFWZXJzaW9uIjogMSwKICAicXVhbGlmaWNhdGlvbiI6ICJGT0NBTF9QUk9EVUNUSU9OX1BBR0VfUkVGUkVTSF9XSVRIX1NZTlRIRVRJQ19IVFRQX0RBVEEiLAogICJvdXRjb21lIjogIkNPTVBMRVRFRCIsCiAgInNvdXJjZSI6ICI0YzRhODYzMTk3MjAxZmIyYjc4NzNkNDc4YmExZmRiYTg0MmQ0ZGJiIiwKICAiYnVuZGxlIjogInByb2R1Y3Rpb24iLAogICJwcm92ZW5hbmNlIjogewogICAgImtpbmQiOiAic3ludGhldGljLXVpLWZpeHR1cmUiLAogICAgInByb2R1Y3Rpb25TdG9yZSI6IGZhbHNlLAogICAgIm5hdGl2ZUV2aWRlbmNlIjogZmFsc2UsCiAgICAiZXZlbnRTY2FmZm9sZCI6ICJQZXJzaXN0ZW50IGxvb3BiYWNrIEhUVFAgU1NFOyBzeW50aGV0aWMgc2VydmVyLmNvbm5lY3RlZCBhbmQgcHJvdG9jb2wgaGVhcnRiZWF0cyBvbmx5LiIsCiAgICAiZGVjbGFyYXRpb24iOiAiTm8gbmF0aXZlIGluZGV4ZXIsIEdpdCBjb21wYXJpc29uLCB2ZXJpZmljYXRpb24sIGhvc3QgZGVsaXZlcnkgb3IgbW9kZWwgaW5mZXJlbmNlIGNyZWF0ZWQgdGhlc2UgcmVzcG9uc2VzLiIsCiAgICAic25hcHNob3REaWdlc3QiOiAiNWYwMTk0MDVkYjdhYjgwOTk2NzBlY2YzYTg0ZDY1ODQzMTJmODg5ZDFjMTE3M2VhZjQ1Y2ZiZWJjNDM5ZDc0MyIKICB9LAogICJ0cmlnZ2VyIjogIlNpbXVsYXRlZCB3aW5kb3cgZm9jdXMgdGhyb3VnaCB0aGUgaW5zdGFsbGVkIEF0bGFzUGFnZSBsaXN0ZW5lcjsgZml4ZWQgRGF0ZSBhZHZhbmNlcyBwYXN0IGl0cyBleGlzdGluZyB0aHJvdHRsZS4iLAogICJsaW1pdHMiOiBbCiAgICAiTm8gcmVhbCByZXBvc2l0b3J5L3N0b3JlIG9yIG5hdGl2ZSBIVFRQIHNlcnZlciBxdWFsaWZpY2F0aW9uLiIsCiAgICAiTm8gcGVyZm9ybWFuY2UsIHBoeXNpY2FsIGZvY3VzLCBodW1hbiBmaW5kYWJpbGl0eSBvciBnbG9iYWwgYWNjZXB0YW5jZSBjbGFpbS4iLAogICAgIlRoZSBpZGVudGljYWwtcmVzcG9uc2Ugc3RlcCB2ZXJpZmllcyB2aXNpYmxlIHN0YWJpbGl0eSwgbm90IGludGVybmFsIG9iamVjdCBvciBtZW1vIGlkZW50aXR5LiIKICBdLAogICJoZWFkIjogIjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLAogICJtYW5pZmVzdElkIjogInN5bnRoZXRpYy11aS1tYW5pZmVzdC1oZWFkIiwKICAic2VsZWN0ZWRPYmplY3QiOiAicGFja2FnZXMvYXBwLXNoZWxsL3NyYy9vcmNoZXN0cmEvY2hhcHRlcnMvYXRsYXMvYXRsYXMtcm91dGUudHMiLAogICJzbmFwc2hvdERpZ2VzdHMiOiB7CiAgICAib3JpZ2luYWwiOiAiNWYwMTk0MDVkYjdhYjgwOTk2NzBlY2YzYTg0ZDY1ODQzMTJmODg5ZDFjMTE3M2VhZjQ1Y2ZiZWJjNDM5ZDc0MyIsCiAgICAicmVwbGFjZW1lbnQiOiAiYTFmZDFiNjMwZDA0Y2Y2NzRlZTIyODhmYzBjMGEwNDhhNDg0MGM2YmY1NDIxY2U0MmQ4NWExMmYwMDAxMTk0YiIKICB9LAogICJjb21wbGV0ZWQiOiBbCiAgICAiaW5pdGlhbC1zZWxlY3RlZC1yZWFkaW5nIiwKICAgICJyZXBsYWNlbWVudC12aXNpYmxlLXdpdGgtc2VsZWN0aW9uIiwKICAgICJpZGVudGljYWwtcmVzcG9uc2UtcHJlc2VydmVzLXZpc2libGUtcmVzdWx0IgogIF0sCiAgImNhcHR1cmVzIjogWwogICAgewogICAgICAic3RhZ2UiOiAiYmVmb3JlIiwKICAgICAgInNoYTI1NiI6ICIxYTA5MzAzN2ZjY2Q3NzUzMWVhYTYxZDljNWZmZDVmZDkwMjYzNzQ5MTBmYjkyNDQ1NDdkY2E3NmE0YzQzMmU0IiwKICAgICAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjMwMDAvb3JjaGVzdHJhL2F0bGFzL2V4cGxvcmU/c2NvcGU9cGFja2FnZXMlMkZhcHAtc2hlbGwlMkZzcmMlMkZvcmNoZXN0cmElMkZjaGFwdGVycyUyRmF0bGFzJmV4cGVyaWVuY2U9MiZvYmplY3Q9cGFja2FnZXMlMkZhcHAtc2hlbGwlMkZzcmMlMkZvcmNoZXN0cmElMkZjaGFwdGVycyUyRmF0bGFzJTJGYXRsYXMtcm91dGUudHMiCiAgICB9LAogICAgewogICAgICAic3RhZ2UiOiAiYWZ0ZXItaWRlbnRpY2FsLXJlZnJlc2giLAogICAgICAic2hhMjU2IjogIjUwM2YzZWRmNDk1N2IwYjQ2NmMzYmZiMTUxNDIyOWQzMTA5M2ZhN2UwMDAzMjg2NDMwYjVlMGRmOTIxNjY1YmMiLAogICAgICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6MzAwMC9vcmNoZXN0cmEvYXRsYXMvZXhwbG9yZT9zY29wZT1wYWNrYWdlcyUyRmFwcC1zaGVsbCUyRnNyYyUyRm9yY2hlc3RyYSUyRmNoYXB0ZXJzJTJGYXRsYXMmZXhwZXJpZW5jZT0yJm9iamVjdD1wYWNrYWdlcyUyRmFwcC1zaGVsbCUyRnNyYyUyRm9yY2hlc3RyYSUyRmNoYXB0ZXJzJTJGYXRsYXMlMkZhdGxhcy1yb3V0ZS50cyIKICAgIH0KICBdLAogICJyZXF1ZXN0cyI6IFsKICAgIHsKICAgICAgIm1ldGhvZCI6ICJHRVQiLAogICAgICAicGF0aCI6ICIvYXBpL2F0bGFzL3NuYXBzaG90IiwKICAgICAgImJvZHkiOiBudWxsLAogICAgICAicmVzcG9uc2VEaWdlc3QiOiAiYmNmYWYzZDNiYTk4MDg1NTdkMTU5OGNkNDJkMDAwNzJmZWQ1M2ZlZmI2MjQwYWY0ZDlkM2Q5MDFkZjkwMGViYSIKICAgIH0sCiAgICB7CiAgICAgICJtZXRob2QiOiAiR0VUIiwKICAgICAgInBhdGgiOiAiL2FwaS9hdGxhcy9yZXZpZXciLAogICAgICAiYm9keSI6IG51bGwsCiAgICAgICJyZXNwb25zZURpZ2VzdCI6ICJkZTE0NDBhZjU2MWVlZmNiZGJjZWYzOTNmY2I4ODAzYmQxNzZhMzBkZjc0NDg0NDVlMDU5YmVlN2EzNzg4YmUzIgogICAgfSwKICAgIHsKICAgICAgIm1ldGhvZCI6ICJHRVQiLAogICAgICAicGF0aCI6ICIvYXBpL2F0bGFzL2dlbmVzaXMva25vd2xlZGdlIiwKICAgICAgImJvZHkiOiBudWxsLAogICAgICAicmVzcG9uc2VEaWdlc3QiOiAiOWJlMTQ1Njk0MGIwYmUxMDMxYTY4Y2MzMTYzMDM4NjRmY2M4MzBlMmVkZTJiNWQyYzY5YmFmYzQ0ZGNhNzUyNCIKICAgIH0sCiAgICB7CiAgICAgICJtZXRob2QiOiAiR0VUIiwKICAgICAgInBhdGgiOiAiL2FwaS9hdGxhcy9zbmFwc2hvdCIsCiAgICAgICJib2R5IjogbnVsbCwKICAgICAgInJlc3BvbnNlRGlnZXN0IjogIjA1YmEzNjQwYWVhODdlODgyZTdjMzEwMjY1YTE3OTdkOTkyNjBkZGEwZTRmNzQzNTYwMWYwMTA3Y2E1NTJiMDAiCiAgICB9LAogICAgewogICAgICAibWV0aG9kIjogIkdFVCIsCiAgICAgICJwYXRoIjogIi9hcGkvYXRsYXMvcmV2aWV3IiwKICAgICAgImJvZHkiOiBudWxsLAogICAgICAicmVzcG9uc2VEaWdlc3QiOiAiZGUxNDQwYWY1NjFlZWZjYmRiY2VmMzkzZmNiODgwM2JkMTc2YTMwZGY3NDQ4NDQ1ZTA1OWJlZTdhMzc4OGJlMyIKICAgIH0sCiAgICB7CiAgICAgICJtZXRob2QiOiAiR0VUIiwKICAgICAgInBhdGgiOiAiL2FwaS9hdGxhcy9nZW5lc2lzL2tub3dsZWRnZSIsCiAgICAgICJib2R5IjogbnVsbCwKICAgICAgInJlc3BvbnNlRGlnZXN0IjogIjliZTE0NTY5NDBiMGJlMTAzMWE2OGNjMzE2MzAzODY0ZmNjODMwZTJlZGUyYjVkMmM2OWJhZmM0NGRjYTc1MjQiCiAgICB9LAogICAgewogICAgICAibWV0aG9kIjogIkdFVCIsCiAgICAgICJwYXRoIjogIi9hcGkvYXRsYXMvc25hcHNob3QiLAogICAgICAiYm9keSI6IG51bGwsCiAgICAgICJyZXNwb25zZURpZ2VzdCI6ICIwNWJhMzY0MGFlYTg3ZTg4MmU3YzMxMDI2NWExNzk3ZDk5MjYwZGRhMGU0Zjc0MzU2MDFmMDEwN2NhNTUyYjAwIgogICAgfSwKICAgIHsKICAgICAgIm1ldGhvZCI6ICJHRVQiLAogICAgICAicGF0aCI6ICIvYXBpL2F0bGFzL3JldmlldyIsCiAgICAgICJib2R5IjogbnVsbCwKICAgICAgInJlc3BvbnNlRGlnZXN0IjogImRlMTQ0MGFmNTYxZWVmY2JkYmNlZjM5M2ZjYjg4MDNiZDE3NmEzMGRmNzQ0ODQ0NWUwNTliZWU3YTM3ODhiZTMiCiAgICB9LAogICAgewogICAgICAibWV0aG9kIjogIkdFVCIsCiAgICAgICJwYXRoIjogIi9hcGkvYXRsYXMvZ2VuZXNpcy9rbm93bGVkZ2UiLAogICAgICAiYm9keSI6IG51bGwsCiAgICAgICJyZXNwb25zZURpZ2VzdCI6ICI5YmUxNDU2OTQwYjBiZTEwMzFhNjhjYzMxNjMwMzg2NGZjYzgzMGUyZWRlMmI1ZDJjNjliYWZjNDRkY2E3NTI0IgogICAgfQogIF0sCiAgInVuZXhwZWN0ZWQiOiBbXSwKICAicGFnZUVycm9ycyI6IFtdLAogICJjbGVhbnVwIjogWwogICAgewogICAgICAicmVzb3VyY2UiOiAicGFnZSIsCiAgICAgICJjb21wbGV0ZSI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJyZXNvdXJjZSI6ICJzeW50aGV0aWMtZXZlbnQtc3RyZWFtIiwKICAgICAgImNvbXBsZXRlIjogdHJ1ZQogICAgfQogIF0sCiAgImZhaWx1cmUiOiBudWxsCn0K"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e7326072c09e8b6ca0e9-ba4ddf1b822bc273278f",
+          "file": "orchestra/atlas-snapshot-refresh.spec.ts",
+          "line": 21,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T12:04:22.279Z",
+    "duration": 49135.693999999996,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

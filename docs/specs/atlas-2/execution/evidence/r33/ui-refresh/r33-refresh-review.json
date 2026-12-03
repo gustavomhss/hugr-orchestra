@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS",
+  "qualification": "FOCAL_PRODUCTION_PAGE_REFRESH_WITH_SYNTHETIC_HTTP_DATA",
+  "acceptanceScope": "Focused functional regression on the real AtlasPage in a production bundle, supplied with explicitly synthetic HTTP responses.",
+  "globalAcceptance": "UNCHANGED: this focal PASS grants neither performance nor human UX acceptance.",
+  "source": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "runId": 47101732775,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47101732775",
+    "runAttempt": 1,
+    "testJobId": 144236951089,
+    "cleanupJobId": 144238409901,
+    "snapshot": "4c4a863197201fb2b7873d478ba1fdba842d4dbb",
+    "snapshotTree": "950d9fbb55e143b9423d8cb2b3e865c7ef999ac1",
+    "snapshotParent": "b35f5e544c84d97cd36b494d30b8a769cd823ddf",
+    "productBaseline": "1391ebfa7da4ca2955155f164ada6999f3f69228",
+    "productSourceDelta": false,
+    "productSourceDeltaEvidence": "Pinned GitHub comparison contains exactly 7 files, all under packages/app-shell/e2e/ except .ci-run.json.",
+    "sourceFiles": [
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-snapshot-refresh.spec.ts",
+        "gitBlob": "d8e3acf11ffe9f25b4046301d2d85d4894138272",
+        "sha256": "137e1719c5262c7e4e739e0b55515d44726f5ea493cef1495801d42f9925bfce",
+        "localSourceMatchesExecutedSnapshot": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.fixture.ts",
+        "gitBlob": "6d5b316aaff236b2b04abb5802796bf54ad53b81",
+        "sha256": "fe2d41e53e8c305797130184a2f83c4290b8e75199b216e1e5dec082a410bb3d",
+        "localSourceMatchesExecutedSnapshot": true
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15714309342,
+    "name": "playwright-ubuntu-24.04-1",
+    "archive": "../inputs/atlas-r33-refresh.zip",
+    "bytes": 2033584,
+    "sha256": "e2eea436bc653f7a14d54536b76a1e513bcee2f7c365f43ef4c214664f9942c1",
+    "githubDigestMatched": true,
+    "expiresAt": "2026-12-10T12:05:11Z"
+  },
+  "execution": {
+    "platform": "Linux ubuntu-24.04 x64",
+    "bundle": "production",
+    "browser": "chromium",
+    "playwrightVersion": "1.59.1",
+    "workers": 1,
+    "repeatEach": 1,
+    "configuredRetries": 0,
+    "testsPassed": 1,
+    "testsFailed": 0,
+    "testsSkipped": 0,
+    "testsFlaky": 0,
+    "attempts": 1,
+    "actualRetries": 0,
+    "runtimeErrors": 0,
+    "testDurationMs": 3325,
+    "playwrightTotalDurationMs": 49135.693999999996,
+    "assertionCount": null,
+    "assertionCountNote": "The Playwright JSON reporter does not provide an assertion count. No count inferred.",
+    "listOnlySelectionNote": "playwright-selection.json records one skipped entry during --list enumeration. The actual runtime report and stability receipt record one executed passed test and zero skipped tests."
+  },
+  "verifiedBehavior": {
+    "stages": [
+      "initial-selected-reading",
+      "replacement-visible-with-selection",
+      "identical-response-preserves-visible-result"
+    ],
+    "constantHead": "2222222222222222222222222222222222222222",
+    "constantManifestId": "synthetic-ui-manifest-head",
+    "selectedObject": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+    "initialLabel": "atlas-route.ts",
+    "replacementLabel": "Navegação atualizada · cenário sintético",
+    "initialRelationPaths": [
+      "packages/server/src/handlers/atlas.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+    ],
+    "replacementRelationPaths": [
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+    ],
+    "relationVerification": "The real inspector relation-row DOM text was asserted before replacement and after each refresh; removed consumer path has count zero after both refreshes.",
+    "headManifestSelectionUrlStable": true,
+    "identicalResponseSameDigest": true,
+    "identicalResponseVisibleResultStable": true,
+    "snapshotBodyDigests": {
+      "original": "5f019405db7ab8099670ecf3a84d6584312f889d1c1173eaf45cfbebc439d743",
+      "replacement": "a1fd1b630d04cf674ee2288fc0c0a048a4840c6bf5421ce42d85a12f0001194b"
+    },
+    "snapshotHttpEnvelopeDigests": [
+      "bcfaf3d3ba9808557d1598cd42d00072fed53fefb6240af4d9d3d901df900eba",
+      "05ba3640aea87e882e7c310265a1797d99260dda0e4f7435601f0107ca552b00",
+      "05ba3640aea87e882e7c310265a1797d99260dda0e4f7435601f0107ca552b00"
+    ],
+    "requestCounts": {
+      "GET /api/atlas/snapshot": 3,
+      "GET /api/atlas/review": 3,
+      "GET /api/atlas/genesis/knowledge": 3
+    },
+    "requestTotal": 9,
+    "unexpectedRequests": 0,
+    "pageErrors": 0,
+    "cleanup": [
+      {
+        "resource": "page",
+        "complete": true
+      },
+      {
+        "resource": "synthetic-event-stream",
+        "complete": true
+      }
+    ],
+    "githubCleanupJob": "success"
+  },
+  "visualReview": {
+    "result": "PASS_WITH_EXPLICIT_COVERAGE_LIMIT",
+    "reviewedOriginals": [
+      {
+        "path": "atlas-snapshot-refresh-before.png",
+        "stage": "before",
+        "sha256": "1a093037fccd77531eaa61d9c5ffd5fd9026374910fb9244547dca76a4c432e4",
+        "bytes": 307822,
+        "width": 1440,
+        "height": 900,
+        "visualReview": "Inspected original at 1440 by 900 using view_image; no image editing or rescaling."
+      },
+      {
+        "path": "atlas-snapshot-refresh-after-identical-refresh.png",
+        "stage": "after-identical-refresh",
+        "sha256": "503f3edf4957b0b466c3bfb1514229d31093fa7e0003286430b5e0df921665bc",
+        "bytes": 307898,
+        "width": 1440,
+        "height": 900,
+        "visualReview": "Inspected original at 1440 by 900 using view_image; no image editing or rescaling."
+      }
+    ],
+    "before": "The atlas-route.ts map card has the selection outline. The inspector heading and path match that selected object. The synthetic HEAD prefix is 22222222.",
+    "afterIdenticalRefresh": "The selected card and inspector both show Navegação atualizada · cenário sintético. The card remains selected, the inspector path remains atlas-route.ts, and the map has recomputed its layout.",
+    "relationSection": "The Relações disclosure is expanded in both captures, with count 2 and an upward chevron. The member rows fall below the visible scroll area / fixed footer; their full names are not legible in either PNG.",
+    "relationClaimLimit": "The two PNGs support the visible label and selection claims. Relation membership changes are supported by the passing DOM content assertions and receipt, not by raster visibility of each relation name.",
+    "rerunNeeded": false,
+    "rerunReason": "No concrete functional defect found. The screenshots were not requested to prove all scrolled content, and the DOM assertions already cover the member paths."
+  },
+  "limits": [
+    "No real repository/store or native HTTP server qualification.",
+    "No performance, physical focus, human findability or global acceptance claim.",
+    "The identical-response step verifies visible stability, not internal object or memo identity.",
+    "The HTTP snapshot, review, genesis data and SSE events are synthetic; this does not qualify a native repository, indexer, store, Git comparison, verification, delivery or model inference.",
+    "The focus event is programmatically dispatched through the installed AtlasPage listener; fixed Date advances beyond its existing throttle. This is not a physical-focus experiment.",
+    "The relationship-content assertions inspect DOM text; individual relation names are outside the captured visible inspector area.",
+    "There is one focused Chromium/Linux scenario. It does not establish cross-browser coverage, statistical stability, performance thresholds or behavior for all catalog sizes.",
+    "No internal object identity, memo identity or no-render claim is made for the identical response."
+  ],
+  "localOperations": "Only GitHub artifact retrieval, SHA/ZIP/JSON/PNG inspection, source comparison and evidence-file writing. No local product, test, typecheck or build execution.",
+  "evidenceFiles": [
+    {
+      "path": "atlas-snapshot-refresh-receipt.json",
+      "sha256": "18f4b610e27d45f5d179be96b5654dc0258bf3eb106869ca3ca2810400070690",
+      "bytes": 4227
+    },
+    {
+      "path": "playwright-runtime.json",
+      "sha256": "1b3581a3e65a8b44707c841296fa17646f56f1ae5e41b21220e8982b731b3dbc",
+      "bytes": 12265
+    },
+    {
+      "path": "playwright-selection.json",
+      "sha256": "d02f6beab41db8f4b4ad8f647c0ca3734caa98314dc5cc0b6c6e6067069982e3",
+      "bytes": 2936
+    },
+    {
+      "path": "request.json",
+      "sha256": "43153ce6f70ab58a5a971623d5b7f2790baf3964256e7ed2f5c6cca4643f266c",
+      "bytes": 303
+    },
+    {
+      "path": "stability.json",
+      "sha256": "b18d27966cfe59ca470e7316cd256168c64330dd0487c08ca45cfe7058d3c2f0",
+      "bytes": 649
+    },
+    {
+      "path": "github-evidence-metadata.json",
+      "sha256": "40997ed1cfb6b62ac876c9beb33115325505a728f029d62abcf0e61cac502c71",
+      "bytes": 9039
+    }
+  ]
+}

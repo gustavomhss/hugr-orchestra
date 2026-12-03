@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r33-native-qualification",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": "4d64c5d6bdd711bc3fec4d51de526ca7d18b7868",
+  "installedSource": "8b1fe45b195789ccc5f75b68c389c3eec844e94a",
+  "integrationSource": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+  "quality": {
+    "runId": 47104967982,
+    "snapshot": "94a42fa85f20aa1c52d178ce4e7d41acb573b70e",
+    "jobId": 144248223248,
+    "conclusion": "success",
+    "wrapper": {
+      "passed": 1,
+      "failed": 0,
+      "assertions": 80,
+      "omniSpawns": 21
+    },
+    "native": {
+      "filesPassed": 597,
+      "filesSkipped": 2,
+      "testsPassed": 4602,
+      "testsSkipped": 17,
+      "testsTodo": 3,
+      "testsTotal": 4622
+    },
+    "scope": "Standalone native typecheck, thirteen guards, and the native Vitest suite. Filesystem folding legs remain untested on Linux; skipped/todo results are not PASS."
+  },
+  "producer": {
+    "runId": 47104975630,
+    "snapshot": "5800b09ae69903dc91b68bc5b7e3041a0e62adee",
+    "jobId": 144248250709,
+    "conclusion": "success",
+    "passed": 1,
+    "failed": 0,
+    "assertions": 68,
+    "omniSpawns": 7,
+    "artifactId": 15716254468,
+    "artifactBytes": 440166,
+    "artifactSHA256": "d3e07c357d9b31fbe549b28ec438048c18fe6ea32c38298fd789ec1322f5f8aa",
+    "outputs": 24,
+    "changedOutputs": 1,
+    "changedDeclarations": 0,
+    "generatedDiffIdentity": "38c2e44341c15b9a316de46266324ed84e91de1add6fb3eba450f4e019e571a9",
+    "checks": "Two generations match exactly; every artifact file hash verified; cleanupJoined true. Only src/generated/surface.js adopted, without editing."
+  },
+  "consumers": {
+    "runId": 47107116736,
+    "snapshot": "ab1fc44d48f6c566a7a36df2e28f9d3367511195",
+    "source": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+    "attempts": [
+      {
+        "attempt": 1,
+        "jobId": 144255750276,
+        "conclusion": "failure",
+        "stage": "Setup Bun",
+        "reason": "HTTP403 downloading the configured Bun release. Tests did not start.",
+        "testsExecuted": 0,
+        "cleanup": "success; snapshot branch removed"
+      },
+      {
+        "attempt": 2,
+        "jobId": 144257208065,
+        "conclusion": "success",
+        "passed": 3,
+        "failed": 0,
+        "assertions": 61,
+        "scope": "Real generator reproduces installed bytes and refuses mismatch/absence; installed bundled surface reads empty and real-store fixtures.",
+        "cleanup": "completed; DELETE returned422 because the first attempt had already removed the snapshot branch. No branch remained."
+      }
+    ]
+  },
+  "combinedTypes": {
+    "runId": 47101742063,
+    "snapshot": "27cd6b69f3be39fe2af47dadf7965dc85b91946b",
+    "source": "b35f5e544c84d97cd36b494d30b8a769cd823ddf",
+    "conclusion": "success",
+    "scope": "Combined Schema/Core/Client/Server/app/session-ui/ui types. app typecheck invokes typecheck:e2e then tsgo -b; log confirms tsgo -p e2e/tsconfig.json. Thus includes both new UI E2E files."
+  },
+  "extraE2ETypes": {
+    "runId": 47107558910,
+    "snapshot": "1dc22dcec439cff75e6fa418be286a4cdcb9e00c",
+    "source": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+    "jobId": 144257288047,
+    "conclusion": "success",
+    "passed": 1,
+    "failed": 0,
+    "scope": "Additional redundant check. Initial review inferred a gap from product tsconfig without following package script; that inference was corrected after reading the actual script and log. It was not an outstanding requirement."
+  },
+  "guards": {
+    "source": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+    "runs": [
+      {
+        "runId": 47107104369,
+        "name": "guards",
+        "conclusion": "success"
+      },
+      {
+        "runId": 47107104501,
+        "name": "atlas-guard",
+        "conclusion": "success",
+        "qualification": "Own change detector succeeded. Setup Node, dependency installation, contract build and Own snapshot guard were skipped because no Own-anchored paths changed; this workflow is not a new Own functional proof."
+      }
+    ]
+  },
+  "performance": {
+    "state": "NOT_CERTIFIED",
+    "speedup": "NOT_ESTABLISHED",
+    "pendingRunId": 47106624728,
+    "snapshot": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+    "source": "8b1fe45b195789ccc5f75b68c389c3eec844e94a",
+    "note": "Functional qualification and generator reproducibility do not demonstrate speedup. The separate full measurement remains source-bound."
+  }
+}

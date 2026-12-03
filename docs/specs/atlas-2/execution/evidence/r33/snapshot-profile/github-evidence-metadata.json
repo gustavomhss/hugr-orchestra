@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "provenance": "Selected fields from GitHub MCP read-only API responses; no signed download URLs retained. This is metadata derived from those responses, not a verbatim API body.",
+  "repository": "gustavomhss/hugr-orchestra",
+  "sourceUrls": [
+    "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47101549099",
+    "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/47101549099/jobs?per_page=100",
+    "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/3c49bfd0ffa27e88153e605279a42db67be55ac1",
+    "https://api.github.com/repos/gustavomhss/hugr-orchestra/compare/1391ebfa7da4ca2955155f164ada6999f3f69228...3c49bfd0ffa27e88153e605279a42db67be55ac1"
+  ],
+  "run": {
+    "id": 47101549099,
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47101549099",
+    "name": "test-ci",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "head_branch": "ci-run-linux-atlasr33-snapshot",
+    "head_sha": "3c49bfd0ffa27e88153e605279a42db67be55ac1",
+    "created_at": "2026-12-03T12:01:34Z",
+    "updated_at": "2026-12-03T12:10:37Z"
+  },
+  "jobs": [
+    {
+      "id": 144236311215,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Assert Linux ARM64",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 4,
+          "name": "Assert macOS arm64",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 5,
+          "name": "Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Read request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Setup Java for the ORT evaluator fixture",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 8,
+          "name": "Fetch source history for Script fixtures",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 9,
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Setup Go for the Lean native CLI proof",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 11,
+          "name": "ripgrep",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Install Chromium",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Linux sandbox dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 16,
+          "name": "Install Python test dependencies",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 17,
+          "name": "Configure git identity",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Export requested environment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "omni binaries",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 20,
+          "name": "Rust toolchain (rust-toolchain.toml)",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 21,
+          "name": "Omni control nonce",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 22,
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 23,
+          "name": "Upload Client generation qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 24,
+          "name": "Upload Atlas boundary qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 25,
+          "name": "Upload configuration schema qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 26,
+          "name": "Upload Lean dashboard previews (extension)",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 27,
+          "name": "Upload Playwright evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 51,
+          "name": "Post Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 52,
+          "name": "Post Setup Bun",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 53,
+          "name": "Post Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 54,
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 55,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 144241404261,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Delete the snapshot branch",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "sha": "3c49bfd0ffa27e88153e605279a42db67be55ac1",
+    "tree": "f3e77b3f420c47403dcd0cc4c3388c659fca447b",
+    "parents": [
+      "3a52a01cffbd38c2d7c162272c3c7ce1bdbd5e5d"
+    ]
+  },
+  "comparison": {
+    "base": "1391ebfa7da4ca2955155f164ada6999f3f69228",
+    "head": "3c49bfd0ffa27e88153e605279a42db67be55ac1",
+    "status": "ahead",
+    "ahead_by": 2,
+    "behind_by": 0,
+    "total_commits": 2,
+    "files": [
+      {
+        "filename": ".ci-run.json",
+        "status": "added",
+        "sha": "f184e34dcbff5617f1a7527240bb27faa6df0b05"
+      },
+      {
+        "filename": "packages/app-shell/e2e/orchestra/atlas-snapshot-profile.spec.ts",
+        "status": "added",
+        "sha": "70eaab02fe96f045a9bba82ad0a12bcedc7c76b6"
+      },
+      {
+        "filename": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+        "status": "modified",
+        "sha": "fb6eaf69d3a9fa4bbba3fa5c46c122d058b76e36"
+      },
+      {
+        "filename": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+        "status": "modified",
+        "sha": "f412578fdd308cb6ced4358dee33c380ec7f68ac"
+      },
+      {
+        "filename": "packages/app-shell/e2e/performance/atlas/atlas-snapshot-profile.ts",
+        "status": "added",
+        "sha": "7e247075a46b7a1492c82ec20deefab314cf7453"
+      }
+    ]
+  }
+}
+

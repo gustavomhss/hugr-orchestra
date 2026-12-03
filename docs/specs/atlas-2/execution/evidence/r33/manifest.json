@@ -1,0 +1,1551 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r33-original-evidence-preservation",
+  "repository": "gustavomhss/hugr-orchestra",
+  "repositoryRootPath": "docs/specs/atlas-2/execution/evidence/r33",
+  "preparation": {
+    "localOnly": true,
+    "publicationPerformedByPreparation": false,
+    "productExecutionPerformed": false,
+    "testsBuildsTypechecksPerformed": false,
+    "operations": [
+      "read-only GitHub metadata retrieval",
+      "ZIP/JSON/gzip inspection",
+      "SHA256 and full byte comparisons",
+      "exact copies",
+      "manifest writing"
+    ]
+  },
+  "qualificationLimits": [
+    "Snapshot profiles contain three warm reads from one preparation with profiler overhead; this is not a benchmark p95 or performance certification.",
+    "UI refresh is a focused production-page regression with explicitly synthetic HTTP data, not native-store or human UX acceptance.",
+    "No global Atlas acceptance is granted by preservation.",
+    "Instrumentation harness source is not included as product code; only evidence is staged under docs/.",
+    "Original receipts and analyses are copied without rewriting their recorded paths. Use this manifest to resolve original paths and reconstruct byte-identical omitted aliases."
+  ],
+  "runs": [
+    {
+      "key": "snapshot-profile",
+      "runId": 47101549099,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47101549099",
+      "runAttempt": 1,
+      "runConclusion": "success",
+      "jobs": [
+        {
+          "id": 144236311215,
+          "name": "test (ubuntu-24.04)",
+          "conclusion": "success"
+        },
+        {
+          "id": 144241404261,
+          "name": "cleanup",
+          "conclusion": "success"
+        }
+      ],
+      "executedSourceRevision": "3c49bfd0ffa27e88153e605279a42db67be55ac1",
+      "snapshotTree": "f3e77b3f420c47403dcd0cc4c3388c659fca447b",
+      "snapshotParents": [
+        "3a52a01cffbd38c2d7c162272c3c7ce1bdbd5e5d"
+      ],
+      "productBaseline": "1391ebfa7da4ca2955155f164ada6999f3f69228",
+      "productSourceDelta": false,
+      "sourceBindingEvidence": "Pinned GitHub comparison contains only .ci-run.json and packages/app-shell/e2e files.",
+      "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+      "artifact": {
+        "id": 15715119448,
+        "name": "playwright-ubuntu-24.04-1",
+        "originalArchivePath": "inputs/atlas-r33-snapshot.zip",
+        "bytes": 18038880,
+        "sha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "githubDigestMatched": true,
+        "zipCRC": "PASS",
+        "archiveMemberCount": 38,
+        "expiresAt": "2026-12-10T12:10:26Z",
+        "archiveCopied": false,
+        "archiveOmissionReason": "Selected original member bytes are preserved with exhaustive member mapping; duplicate members and the HTML presentation wrapper are explicitly accounted for."
+      }
+    },
+    {
+      "key": "ui-refresh",
+      "runId": 47101732775,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47101732775",
+      "runAttempt": 1,
+      "runConclusion": "success",
+      "jobs": [
+        {
+          "id": 144236951089,
+          "name": "test (ubuntu-24.04)",
+          "conclusion": "success"
+        },
+        {
+          "id": 144238409901,
+          "name": "cleanup",
+          "conclusion": "success"
+        }
+      ],
+      "executedSourceRevision": "4c4a863197201fb2b7873d478ba1fdba842d4dbb",
+      "snapshotTree": "950d9fbb55e143b9423d8cb2b3e865c7ef999ac1",
+      "snapshotParents": [
+        "b35f5e544c84d97cd36b494d30b8a769cd823ddf"
+      ],
+      "productBaseline": "1391ebfa7da4ca2955155f164ada6999f3f69228",
+      "productSourceDelta": false,
+      "sourceBindingEvidence": "Pinned GitHub comparison contains only .ci-run.json and packages/app-shell/e2e files.",
+      "qualification": "FOCAL_PRODUCTION_PAGE_REFRESH_WITH_SYNTHETIC_HTTP_DATA",
+      "artifact": {
+        "id": 15714309342,
+        "name": "playwright-ubuntu-24.04-1",
+        "originalArchivePath": "inputs/atlas-r33-refresh.zip",
+        "bytes": 2033584,
+        "sha256": "e2eea436bc653f7a14d54536b76a1e513bcee2f7c365f43ef4c214664f9942c1",
+        "githubDigestMatched": true,
+        "zipCRC": "PASS",
+        "archiveMemberCount": 12,
+        "expiresAt": "2026-12-10T12:05:11Z",
+        "archiveCopied": false,
+        "archiveOmissionReason": "Selected original member bytes are preserved with exhaustive member mapping; duplicate members and the HTML presentation wrapper are explicitly accounted for."
+      }
+    }
+  ],
+  "deduplicationPolicy": {
+    "criterion": "identical complete file bytes, verified by direct comparison and SHA256/length",
+    "recompression": false,
+    "jsonReformatting": false,
+    "imageEditing": false,
+    "rawTraceFiltering": false,
+    "preparationBody": "Retained separately because its gzip bytes differ from the warm-read gzip bytes, although decompressed JSON bytes are equal.",
+    "warmBodies": "Reads 1, 2 and 3 have identical gzip bytes; each recorded source path maps explicitly to the retained read-1 gzip.",
+    "scope": "Deduplication is within each run. Tiny equal metadata files in different runs are retained independently."
+  },
+  "snapshotBodyCaptures": [
+    {
+      "sequence": 0,
+      "role": "preparation",
+      "recordedFile": "atlas-snapshot-body-0.json.gz",
+      "originalArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-0.json.gz",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-0.json.gz",
+      "compressedBytes": 1750945,
+      "compressedSha256": "37d8ca508dbcca1269b0c65ccff547b6b68ed998053b89c348afac8926db2241",
+      "uncompressedBytes": 21541294,
+      "uncompressedSha256": "37156ed4c205300b75cb83c29eb97bb445af68a001696295f4d1d4421b9422e2"
+    },
+    {
+      "sequence": 1,
+      "role": "warm-read",
+      "recordedFile": "atlas-snapshot-body-1.json.gz",
+      "originalArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "compressedBytes": 1767843,
+      "compressedSha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "uncompressedBytes": 21541294,
+      "uncompressedSha256": "37156ed4c205300b75cb83c29eb97bb445af68a001696295f4d1d4421b9422e2"
+    },
+    {
+      "sequence": 2,
+      "role": "warm-read",
+      "recordedFile": "atlas-snapshot-body-2.json.gz",
+      "originalArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-2.json.gz",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "compressedBytes": 1767843,
+      "compressedSha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "uncompressedBytes": 21541294,
+      "uncompressedSha256": "37156ed4c205300b75cb83c29eb97bb445af68a001696295f4d1d4421b9422e2"
+    },
+    {
+      "sequence": 3,
+      "role": "warm-read",
+      "recordedFile": "atlas-snapshot-body-3.json.gz",
+      "originalArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-3.json.gz",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "compressedBytes": 1767843,
+      "compressedSha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "uncompressedBytes": 21541294,
+      "uncompressedSha256": "37156ed4c205300b75cb83c29eb97bb445af68a001696295f4d1d4421b9422e2"
+    }
+  ],
+  "snapshotRawProfiles": [
+    {
+      "sequence": 1,
+      "originalArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-1.json.gz",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-1.json.gz",
+      "compressedBytes": 20122,
+      "compressedSha256": "11010b9755bff2e9a9b2141244a9432997dfdfcabadbcbdf76b13293f8964e83",
+      "uncompressedBytes": 845855,
+      "uncompressedSha256": "1021658134adbf6c3039ac8d0a3844186c2ecbc5469c10cc5be1178325a09dff",
+      "rawStackTraceCount": 198,
+      "preservation": "complete original gzip; no trace, frame, function report or bytecode report removed"
+    },
+    {
+      "sequence": 2,
+      "originalArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-2.json.gz",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-2.json.gz",
+      "compressedBytes": 23910,
+      "compressedSha256": "1fc4ccbab70e9dbffc56d168db7e4049c7a3538e7a5607c519b663a052fa00be",
+      "uncompressedBytes": 1034314,
+      "uncompressedSha256": "cb73ef33b79869028854fbeb8780a7c480e97fe8882e47e56f917b0f4eabf881",
+      "rawStackTraceCount": 221,
+      "preservation": "complete original gzip; no trace, frame, function report or bytecode report removed"
+    },
+    {
+      "sequence": 3,
+      "originalArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-3.json.gz",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-3.json.gz",
+      "compressedBytes": 21388,
+      "compressedSha256": "3297fa75ecdb8ea9be5b4c213eded327f412774971abcfac308d80713093ec63",
+      "uncompressedBytes": 893269,
+      "uncompressedSha256": "f32f68486495650e5752a678d9ced1414f7b3b0c11fc6d140cd8ed0d981b414b",
+      "rawStackTraceCount": 201,
+      "preservation": "complete original gzip; no trace, frame, function report or bytecode report removed"
+    }
+  ],
+  "uiReceipt": {
+    "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-receipt.json",
+    "bytes": 4227,
+    "sha256": "18f4b610e27d45f5d179be96b5654dc0258bf3eb106869ca3ca2810400070690",
+    "sourceRuntimeAttachmentPointer": "/suites/0/specs/0/tests/0/results/0/attachments/2/body"
+  },
+  "uiCaptures": [
+    {
+      "stage": "before",
+      "originalArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-before.png",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-before.png",
+      "sha256": "1a093037fccd77531eaa61d9c5ffd5fd9026374910fb9244547dca76a4c432e4",
+      "bytes": 307822,
+      "transform": "none"
+    },
+    {
+      "stage": "after-identical-refresh",
+      "originalArtifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-after-identical-refresh.png",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-after-identical-refresh.png",
+      "sha256": "503f3edf4957b0b466c3bfb1514229d31093fa7e0003286430b5e0df921665bc",
+      "bytes": 307898,
+      "transform": "none"
+    }
+  ],
+  "preservedFiles": [
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-preparation-receipt.json",
+      "bytes": 14396,
+      "sha256": "b344f777f51824eb7f39a386a6ec6fec6e31c3fbfcb3032f606395354f25081f",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-preparation-receipt.json",
+        "localOriginalPath": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-preparation-receipt.json"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-process-exit.json",
+      "bytes": 782,
+      "sha256": "6acf7449a4ede043d7d1a350e83122fc31e35b0d14352d316dfe30db217d1fff",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-process-exit.json",
+        "localOriginalPath": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-process-exit.json"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-receipt.json",
+      "bytes": 14810,
+      "sha256": "6d93dd3a74b34a199ddafe321e7002e1c6fa51cdae78a23d883826c686087a86",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-receipt.json",
+        "localOriginalPath": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-receipt.json"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
+      "bytes": 10347,
+      "sha256": "b1c4906371a391eb9fb29d62e95b9be96e90e09cdb00f4ce510f1baf46b80b0d",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log",
+        "localOriginalPath": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-0.json.gz",
+      "bytes": 1750945,
+      "sha256": "37d8ca508dbcca1269b0c65ccff547b6b68ed998053b89c348afac8926db2241",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-0.json.gz",
+        "localOriginalPath": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-0.json.gz"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+        "localOriginalPath": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-diagnostic-receipt.json",
+      "bytes": 21168,
+      "sha256": "8d1441c2bb7a67167a5d3288b9488a5dd9b2ac466ebfbd1bef5b960f5fe85a9a",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-diagnostic-receipt.json",
+        "localOriginalPath": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-diagnostic-receipt.json"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-1.json.gz",
+      "bytes": 20122,
+      "sha256": "11010b9755bff2e9a9b2141244a9432997dfdfcabadbcbdf76b13293f8964e83",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-1.json.gz",
+        "localOriginalPath": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-1.json.gz"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-2.json.gz",
+      "bytes": 23910,
+      "sha256": "1fc4ccbab70e9dbffc56d168db7e4049c7a3538e7a5607c519b663a052fa00be",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-2.json.gz",
+        "localOriginalPath": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-2.json.gz"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-3.json.gz",
+      "bytes": 21388,
+      "sha256": "3297fa75ecdb8ea9be5b4c213eded327f412774971abcfac308d80713093ec63",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-3.json.gz",
+        "localOriginalPath": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-3.json.gz"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/benchmark-runtime.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "test-ci-evidence/benchmark-runtime.json",
+        "localOriginalPath": "snapshot-evidence/test-ci-evidence/benchmark-runtime.json"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/github-artifact-metadata.json",
+      "bytes": 767,
+      "sha256": "1897eb227d8b81105375d9d1ad9e16b1e9759f1e0f43f2a274fdfe0eda6220b5",
+      "source": {
+        "kind": "github-artifact-metadata-record",
+        "originalPath": "inputs/atlas-r33-snapshot-metadata.json",
+        "localOriginalPath": "inputs/atlas-r33-snapshot-metadata.json",
+        "runId": 47101549099
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/github-evidence-metadata.json",
+      "bytes": 8374,
+      "sha256": "5aada5bdc1a49496bce2f090a16a4f00e253477d057935d7a38902f664b68c87",
+      "source": {
+        "kind": "metadata-derived-from-readonly-github-api",
+        "originalPath": "snapshot-analysis/r33-snapshot-github-metadata.json",
+        "localOriginalPath": "snapshot-analysis/r33-snapshot-github-metadata.json",
+        "runId": 47101549099
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/playwright-runtime.json",
+      "bytes": 25286,
+      "sha256": "3992e48457cef67c60ef71a20b01f43db2263c30f88250a08aac84c00656a6a8",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "test-ci-evidence/playwright-runtime.json",
+        "localOriginalPath": "snapshot-evidence/test-ci-evidence/playwright-runtime.json"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/playwright-selection.json",
+      "bytes": 2899,
+      "sha256": "9c5dc2d6dc32022969194289a97c0730eb35d8fe32d4a0606ef2cc8f6dee1c28",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "test-ci-evidence/playwright-selection.json",
+        "localOriginalPath": "snapshot-evidence/test-ci-evidence/playwright-selection.json"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/r33-index-fingerprint-review.json",
+      "bytes": 4160,
+      "sha256": "c92dc4daedc9177a66cc2190b57de8995b3c29a22cfe1a4511633a969d368c54",
+      "source": {
+        "kind": "derived-analysis-original-file",
+        "originalPath": "snapshot-analysis/r33-index-fingerprint-review.json",
+        "localOriginalPath": "snapshot-analysis/r33-index-fingerprint-review.json",
+        "runId": 47101549099
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/r33-snapshot-analysis.json",
+      "bytes": 95974,
+      "sha256": "78353c4795a8ebc61d4388d56c9e8d7a37f5e9bd55b32b9dfcf2f71036c03c9a",
+      "source": {
+        "kind": "derived-analysis-original-file",
+        "originalPath": "snapshot-analysis/r33-snapshot-analysis.json",
+        "localOriginalPath": "snapshot-analysis/r33-snapshot-analysis.json",
+        "runId": 47101549099
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/request.json",
+      "bytes": 336,
+      "sha256": "06ee2a15b1a12426d6ecd3e88e28a1ccebb653f766d42d03ed8db0774ac0c214",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "test-ci-evidence/request.json",
+        "localOriginalPath": "snapshot-evidence/test-ci-evidence/request.json"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/stability.json",
+      "bytes": 602,
+      "sha256": "540d4d3f9f863113076d2502c1d4850d2dcfb8a7fb33aa6ee351064accbefa39",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101549099,
+        "artifactId": 15715119448,
+        "archivePath": "inputs/atlas-r33-snapshot.zip",
+        "archiveSha256": "cfcc0ee6ad508281289ce116eaaa71dec4e8d1e845de655b435f2ca01e229409",
+        "originalPath": "packages/app-shell/e2e/test-results/stability.json",
+        "localOriginalPath": "snapshot-evidence/packages/app-shell/e2e/test-results/stability.json"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-after-identical-refresh.png",
+      "bytes": 307898,
+      "sha256": "503f3edf4957b0b466c3bfb1514229d31093fa7e0003286430b5e0df921665bc",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101732775,
+        "artifactId": 15714309342,
+        "archivePath": "inputs/atlas-r33-refresh.zip",
+        "archiveSha256": "e2eea436bc653f7a14d54536b76a1e513bcee2f7c365f43ef4c214664f9942c1",
+        "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-after-identical-refresh.png",
+        "localOriginalPath": "ui-refresh-evidence/atlas-snapshot-refresh-after-identical-refresh.png"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-before.png",
+      "bytes": 307822,
+      "sha256": "1a093037fccd77531eaa61d9c5ffd5fd9026374910fb9244547dca76a4c432e4",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101732775,
+        "artifactId": 15714309342,
+        "archivePath": "inputs/atlas-r33-refresh.zip",
+        "archiveSha256": "e2eea436bc653f7a14d54536b76a1e513bcee2f7c365f43ef4c214664f9942c1",
+        "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-before.png",
+        "localOriginalPath": "ui-refresh-evidence/atlas-snapshot-refresh-before.png"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-receipt.json",
+      "bytes": 4227,
+      "sha256": "18f4b610e27d45f5d179be96b5654dc0258bf3eb106869ca3ca2810400070690",
+      "source": {
+        "kind": "original-base64-attachment-decoded-without-content-change",
+        "runId": 47101732775,
+        "artifactId": 15714309342,
+        "archivePath": "inputs/atlas-r33-refresh.zip",
+        "originalPath": "test-ci-evidence/playwright-runtime.json",
+        "jsonPointer": "/suites/0/specs/0/tests/0/results/0/attachments/2/body",
+        "encoding": "base64",
+        "localOriginalPath": "ui-refresh-evidence/atlas-snapshot-refresh-receipt.json",
+        "note": "The artifact has no standalone receipt member. The complete original JSON bytes are embedded as a base64 attachment in the preserved runtime report."
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/benchmark-runtime.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101732775,
+        "artifactId": 15714309342,
+        "archivePath": "inputs/atlas-r33-refresh.zip",
+        "archiveSha256": "e2eea436bc653f7a14d54536b76a1e513bcee2f7c365f43ef4c214664f9942c1",
+        "originalPath": "test-ci-evidence/benchmark-runtime.json"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/github-evidence-metadata.json",
+      "bytes": 9039,
+      "sha256": "40997ed1cfb6b62ac876c9beb33115325505a728f029d62abcf0e61cac502c71",
+      "source": {
+        "kind": "metadata-derived-from-readonly-github-api",
+        "originalPath": "ui-refresh-evidence/github-evidence-metadata.json",
+        "localOriginalPath": "ui-refresh-evidence/github-evidence-metadata.json",
+        "runId": 47101732775
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/playwright-runtime.json",
+      "bytes": 12265,
+      "sha256": "1b3581a3e65a8b44707c841296fa17646f56f1ae5e41b21220e8982b731b3dbc",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101732775,
+        "artifactId": 15714309342,
+        "archivePath": "inputs/atlas-r33-refresh.zip",
+        "archiveSha256": "e2eea436bc653f7a14d54536b76a1e513bcee2f7c365f43ef4c214664f9942c1",
+        "originalPath": "test-ci-evidence/playwright-runtime.json",
+        "localOriginalPath": "ui-refresh-evidence/playwright-runtime.json"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/playwright-selection.json",
+      "bytes": 2936,
+      "sha256": "d02f6beab41db8f4b4ad8f647c0ca3734caa98314dc5cc0b6c6e6067069982e3",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101732775,
+        "artifactId": 15714309342,
+        "archivePath": "inputs/atlas-r33-refresh.zip",
+        "archiveSha256": "e2eea436bc653f7a14d54536b76a1e513bcee2f7c365f43ef4c214664f9942c1",
+        "originalPath": "test-ci-evidence/playwright-selection.json",
+        "localOriginalPath": "ui-refresh-evidence/playwright-selection.json"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/r33-refresh-review.json",
+      "bytes": 9057,
+      "sha256": "6a9eb5fccedfb03ad1da80e123bc6a82c65b30ff8b30b91c83f87c8ffc3034f2",
+      "source": {
+        "kind": "derived-analysis-original-file",
+        "originalPath": "ui-refresh-evidence/r33-refresh-review.json",
+        "localOriginalPath": "ui-refresh-evidence/r33-refresh-review.json",
+        "runId": 47101732775
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/request.json",
+      "bytes": 303,
+      "sha256": "43153ce6f70ab58a5a971623d5b7f2790baf3964256e7ed2f5c6cca4643f266c",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101732775,
+        "artifactId": 15714309342,
+        "archivePath": "inputs/atlas-r33-refresh.zip",
+        "archiveSha256": "e2eea436bc653f7a14d54536b76a1e513bcee2f7c365f43ef4c214664f9942c1",
+        "originalPath": "test-ci-evidence/request.json",
+        "localOriginalPath": "ui-refresh-evidence/request.json"
+      },
+      "transform": "none; exact byte copy"
+    },
+    {
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/stability.json",
+      "bytes": 649,
+      "sha256": "b18d27966cfe59ca470e7316cd256168c64330dd0487c08ca45cfe7058d3c2f0",
+      "source": {
+        "kind": "github-actions-artifact-member",
+        "runId": 47101732775,
+        "artifactId": 15714309342,
+        "archivePath": "inputs/atlas-r33-refresh.zip",
+        "archiveSha256": "e2eea436bc653f7a14d54536b76a1e513bcee2f7c365f43ef4c214664f9942c1",
+        "originalPath": "packages/app-shell/e2e/test-results/stability.json",
+        "localOriginalPath": "ui-refresh-evidence/stability.json"
+      },
+      "transform": "none; exact byte copy"
+    }
+  ],
+  "archiveMemberMappings": [
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/14f53873c84376910d5118df92585be46064f4d5.log",
+      "bytes": 10347,
+      "sha256": "b1c4906371a391eb9fb29d62e95b9be96e90e09cdb00f4ce510f1baf46b80b0d",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/2f8eec13f101b883655e39fcc98674bd145380c4.json",
+      "bytes": 14810,
+      "sha256": "6d93dd3a74b34a199ddafe321e7002e1c6fa51cdae78a23d883826c686087a86",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-receipt.json",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-receipt.json",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/51f821ca55765e5e85791bc6b70fc46891f0aea3.gz",
+      "bytes": 1750945,
+      "sha256": "37d8ca508dbcca1269b0c65ccff547b6b68ed998053b89c348afac8926db2241",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-0.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-0.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/61fd71d4fa6ed89158b31ea2a45de82a244f3865.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/9c55bc65cee4e6cb4a79b353ac6133101469ce91.json",
+      "bytes": 21168,
+      "sha256": "8d1441c2bb7a67167a5d3288b9488a5dd9b2ac466ebfbd1bef5b960f5fe85a9a",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-diagnostic-receipt.json",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-diagnostic-receipt.json",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/d027f64eaf8abe07e90620dab671af6abd147969.json",
+      "bytes": 782,
+      "sha256": "6acf7449a4ede043d7d1a350e83122fc31e35b0d14352d316dfe30db217d1fff",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-process-exit.json",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-process-exit.json",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/d80942f14d2a30ee888ece4010f278f75d100713.gz",
+      "bytes": 23910,
+      "sha256": "1fc4ccbab70e9dbffc56d168db7e4049c7a3538e7a5607c519b663a052fa00be",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-2.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-2.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/da3de47bcae814bb460cf71b2b60380cdaa96267.gz",
+      "bytes": 21388,
+      "sha256": "3297fa75ecdb8ea9be5b4c213eded327f412774971abcfac308d80713093ec63",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-3.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-3.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/e5a36b1bacd8599e87f167a9501d4104fb7d1d27.gz",
+      "bytes": 20122,
+      "sha256": "11010b9755bff2e9a9b2141244a9432997dfdfcabadbcbdf76b13293f8964e83",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/index.html",
+      "bytes": 534084,
+      "sha256": "2f4a8c32c4d30bd2c52d73ca9fa09aa91cb1a626ff205b4d7fd8303425042d71",
+      "destinationPath": null,
+      "disposition": "omitted-presentation-wrapper",
+      "reason": "Playwright HTML presentation wrapper. Original runtime, selection, receipts, payloads and images are preserved independently; this wrapper is not treated as a byte-identical duplicate."
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-preparation-receipt.json",
+      "bytes": 14396,
+      "sha256": "b344f777f51824eb7f39a386a6ec6fec6e31c3fbfcb3032f606395354f25081f",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-preparation-receipt.json",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-process-exit.json",
+      "bytes": 782,
+      "sha256": "6acf7449a4ede043d7d1a350e83122fc31e35b0d14352d316dfe30db217d1fff",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-process-exit.json",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-receipt.json",
+      "bytes": 14810,
+      "sha256": "6d93dd3a74b34a199ddafe321e7002e1c6fa51cdae78a23d883826c686087a86",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-receipt.json",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log",
+      "bytes": 10347,
+      "sha256": "b1c4906371a391eb9fb29d62e95b9be96e90e09cdb00f4ce510f1baf46b80b0d",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-0.json.gz",
+      "bytes": 1750945,
+      "sha256": "37d8ca508dbcca1269b0c65ccff547b6b68ed998053b89c348afac8926db2241",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-0.json.gz",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-2.json.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-3.json.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-diagnostic-receipt.json",
+      "bytes": 21168,
+      "sha256": "8d1441c2bb7a67167a5d3288b9488a5dd9b2ac466ebfbd1bef5b960f5fe85a9a",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-diagnostic-receipt.json",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-1.json.gz",
+      "bytes": 20122,
+      "sha256": "11010b9755bff2e9a9b2141244a9432997dfdfcabadbcbdf76b13293f8964e83",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-1.json.gz",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-2.json.gz",
+      "bytes": 23910,
+      "sha256": "1fc4ccbab70e9dbffc56d168db7e4049c7a3538e7a5607c519b663a052fa00be",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-2.json.gz",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-3.json.gz",
+      "bytes": 21388,
+      "sha256": "3297fa75ecdb8ea9be5b4c213eded327f412774971abcfac308d80713093ec63",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-3.json.gz",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-native-log-5cb18f05fa99b4b796b9a162fd526accbf69ae36.log",
+      "bytes": 10347,
+      "sha256": "b1c4906371a391eb9fb29d62e95b9be96e90e09cdb00f4ce510f1baf46b80b0d",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-native-process-exit-cf1dee914411cee4079c75224ba272aacf3b1081.json",
+      "bytes": 782,
+      "sha256": "6acf7449a4ede043d7d1a350e83122fc31e35b0d14352d316dfe30db217d1fff",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-process-exit.json",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-process-exit.json",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-native-receipt-f54eb2f8c874e47c40578493a7757dc9c9fbac2f.json",
+      "bytes": 14810,
+      "sha256": "6d93dd3a74b34a199ddafe321e7002e1c6fa51cdae78a23d883826c686087a86",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-receipt.json",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-receipt.json",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-body-0-cdc932fc95854a394cd1ed7c80d3fea438e0611c.gz",
+      "bytes": 1750945,
+      "sha256": "37d8ca508dbcca1269b0c65ccff547b6b68ed998053b89c348afac8926db2241",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-0.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-0.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-body-1-eb6936e6e3daa78ab4abde7924e0efa4d87c3c3f.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-body-2-2b1aa59c322ae4357cb33496d26804a201aae868.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-body-3-e2ac3753d80c0b9f3904015afbfde68210c257f9.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-diagnostic-receipt-8c9f78941f60abd1d251804f8ccf388e92958fbe.json",
+      "bytes": 21168,
+      "sha256": "8d1441c2bb7a67167a5d3288b9488a5dd9b2ac466ebfbd1bef5b960f5fe85a9a",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-diagnostic-receipt.json",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-diagnostic-receipt.json",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-profile-1-f558253f7ca109f56b92b021321cb4a709b6eb8c.gz",
+      "bytes": 20122,
+      "sha256": "11010b9755bff2e9a9b2141244a9432997dfdfcabadbcbdf76b13293f8964e83",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-profile-2-519a387dc80212569282a8ba5d0c74923d741704.gz",
+      "bytes": 23910,
+      "sha256": "1fc4ccbab70e9dbffc56d168db7e4049c7a3538e7a5607c519b663a052fa00be",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-2.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-2.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-profile-3-1b87851a5b953e979c607c91aa79fea3f3e8be01.gz",
+      "bytes": 21388,
+      "sha256": "3297fa75ecdb8ea9be5b4c213eded327f412774971abcfac308d80713093ec63",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-3.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-3.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 602,
+      "sha256": "540d4d3f9f863113076d2502c1d4850d2dcfb8a7fb33aa6ee351064accbefa39",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/stability.json",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "test-ci-evidence/benchmark-runtime.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/benchmark-runtime.json",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "test-ci-evidence/playwright-runtime.json",
+      "bytes": 25286,
+      "sha256": "3992e48457cef67c60ef71a20b01f43db2263c30f88250a08aac84c00656a6a8",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/playwright-runtime.json",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "test-ci-evidence/playwright-selection.json",
+      "bytes": 2899,
+      "sha256": "9c5dc2d6dc32022969194289a97c0730eb35d8fe32d4a0606ef2cc8f6dee1c28",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/playwright-selection.json",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "test-ci-evidence/request.json",
+      "bytes": 336,
+      "sha256": "06ee2a15b1a12426d6ecd3e88e28a1ccebb653f766d42d03ed8db0774ac0c214",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/request.json",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/9936e693c79b261efec2aba66815ca1ed800a15a.png",
+      "bytes": 307822,
+      "sha256": "1a093037fccd77531eaa61d9c5ffd5fd9026374910fb9244547dca76a4c432e4",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-before.png",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-before.png",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/bf28571f23d6265dad006dfa63a3d2c7b21653e4.png",
+      "bytes": 307898,
+      "sha256": "503f3edf4957b0b466c3bfb1514229d31093fa7e0003286430b5e0df921665bc",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-after-identical-refresh.png",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-after-identical-refresh.png",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/index.html",
+      "bytes": 534848,
+      "sha256": "5e806f371248b9202c420cfc300b731a579a353989e7eb59b10a01d820422199",
+      "destinationPath": null,
+      "disposition": "omitted-presentation-wrapper",
+      "reason": "Playwright HTML presentation wrapper. Original runtime, selection, receipts, payloads and images are preserved independently; this wrapper is not treated as a byte-identical duplicate."
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-after-identical-refresh.png",
+      "bytes": 307898,
+      "sha256": "503f3edf4957b0b466c3bfb1514229d31093fa7e0003286430b5e0df921665bc",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-after-identical-refresh.png",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-before.png",
+      "bytes": 307822,
+      "sha256": "1a093037fccd77531eaa61d9c5ffd5fd9026374910fb9244547dca76a4c432e4",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-before.png",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/attachments/atlas-snapshot-refresh-after-identical-refresh-png-cf413b747d1b3307c18354e81b0dfd8f0ee674b2.png",
+      "bytes": 307898,
+      "sha256": "503f3edf4957b0b466c3bfb1514229d31093fa7e0003286430b5e0df921665bc",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-after-identical-refresh.png",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-after-identical-refresh.png",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/attachments/atlas-snapshot-refresh-before-png-e6ef131f317ed05803d4eca4981be309dc144062.png",
+      "bytes": 307822,
+      "sha256": "1a093037fccd77531eaa61d9c5ffd5fd9026374910fb9244547dca76a4c432e4",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-before.png",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-before.png",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 649,
+      "sha256": "b18d27966cfe59ca470e7316cd256168c64330dd0487c08ca45cfe7058d3c2f0",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/stability.json",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "test-ci-evidence/benchmark-runtime.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/benchmark-runtime.json",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "test-ci-evidence/playwright-runtime.json",
+      "bytes": 12265,
+      "sha256": "1b3581a3e65a8b44707c841296fa17646f56f1ae5e41b21220e8982b731b3dbc",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/playwright-runtime.json",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "test-ci-evidence/playwright-selection.json",
+      "bytes": 2936,
+      "sha256": "d02f6beab41db8f4b4ad8f647c0ca3734caa98314dc5cc0b6c6e6067069982e3",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/playwright-selection.json",
+      "disposition": "preserved-exact-original"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "test-ci-evidence/request.json",
+      "bytes": 303,
+      "sha256": "43153ce6f70ab58a5a971623d5b7f2790baf3964256e7ed2f5c6cca4643f266c",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/request.json",
+      "disposition": "preserved-exact-original"
+    }
+  ],
+  "omittedExactDuplicates": [
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/14f53873c84376910d5118df92585be46064f4d5.log",
+      "bytes": 10347,
+      "sha256": "b1c4906371a391eb9fb29d62e95b9be96e90e09cdb00f4ce510f1baf46b80b0d",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/2f8eec13f101b883655e39fcc98674bd145380c4.json",
+      "bytes": 14810,
+      "sha256": "6d93dd3a74b34a199ddafe321e7002e1c6fa51cdae78a23d883826c686087a86",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-receipt.json",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-receipt.json",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/51f821ca55765e5e85791bc6b70fc46891f0aea3.gz",
+      "bytes": 1750945,
+      "sha256": "37d8ca508dbcca1269b0c65ccff547b6b68ed998053b89c348afac8926db2241",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-0.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-0.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/61fd71d4fa6ed89158b31ea2a45de82a244f3865.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/9c55bc65cee4e6cb4a79b353ac6133101469ce91.json",
+      "bytes": 21168,
+      "sha256": "8d1441c2bb7a67167a5d3288b9488a5dd9b2ac466ebfbd1bef5b960f5fe85a9a",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-diagnostic-receipt.json",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-diagnostic-receipt.json",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/d027f64eaf8abe07e90620dab671af6abd147969.json",
+      "bytes": 782,
+      "sha256": "6acf7449a4ede043d7d1a350e83122fc31e35b0d14352d316dfe30db217d1fff",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-process-exit.json",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-process-exit.json",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/d80942f14d2a30ee888ece4010f278f75d100713.gz",
+      "bytes": 23910,
+      "sha256": "1fc4ccbab70e9dbffc56d168db7e4049c7a3538e7a5607c519b663a052fa00be",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-2.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-2.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/da3de47bcae814bb460cf71b2b60380cdaa96267.gz",
+      "bytes": 21388,
+      "sha256": "3297fa75ecdb8ea9be5b4c213eded327f412774971abcfac308d80713093ec63",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-3.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-3.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/e5a36b1bacd8599e87f167a9501d4104fb7d1d27.gz",
+      "bytes": 20122,
+      "sha256": "11010b9755bff2e9a9b2141244a9432997dfdfcabadbcbdf76b13293f8964e83",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-2.json.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-3.json.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-native-log-5cb18f05fa99b4b796b9a162fd526accbf69ae36.log",
+      "bytes": 10347,
+      "sha256": "b1c4906371a391eb9fb29d62e95b9be96e90e09cdb00f4ce510f1baf46b80b0d",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-native-process-exit-cf1dee914411cee4079c75224ba272aacf3b1081.json",
+      "bytes": 782,
+      "sha256": "6acf7449a4ede043d7d1a350e83122fc31e35b0d14352d316dfe30db217d1fff",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-process-exit.json",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-process-exit.json",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-native-receipt-f54eb2f8c874e47c40578493a7757dc9c9fbac2f.json",
+      "bytes": 14810,
+      "sha256": "6d93dd3a74b34a199ddafe321e7002e1c6fa51cdae78a23d883826c686087a86",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native-receipt.json",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native-receipt.json",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-body-0-cdc932fc95854a394cd1ed7c80d3fea438e0611c.gz",
+      "bytes": 1750945,
+      "sha256": "37d8ca508dbcca1269b0c65ccff547b6b68ed998053b89c348afac8926db2241",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-0.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-0.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-body-1-eb6936e6e3daa78ab4abde7924e0efa4d87c3c3f.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-body-2-2b1aa59c322ae4357cb33496d26804a201aae868.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-body-3-e2ac3753d80c0b9f3904015afbfde68210c257f9.gz",
+      "bytes": 1767843,
+      "sha256": "ebae222f8aa47760e69eb836d4056256538ef033c429bb1c54033c7ed974f584",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-diagnostic-receipt-8c9f78941f60abd1d251804f8ccf388e92958fbe.json",
+      "bytes": 21168,
+      "sha256": "8d1441c2bb7a67167a5d3288b9488a5dd9b2ac466ebfbd1bef5b960f5fe85a9a",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-diagnostic-receipt.json",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-diagnostic-receipt.json",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-profile-1-f558253f7ca109f56b92b021321cb4a709b6eb8c.gz",
+      "bytes": 20122,
+      "sha256": "11010b9755bff2e9a9b2141244a9432997dfdfcabadbcbdf76b13293f8964e83",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-1.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-1.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-profile-2-519a387dc80212569282a8ba5d0c74923d741704.gz",
+      "bytes": 23910,
+      "sha256": "1fc4ccbab70e9dbffc56d168db7e4049c7a3538e7a5607c519b663a052fa00be",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-2.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-2.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-snapshot-profile-3-1b87851a5b953e979c607c91aa79fea3f3e8be01.gz",
+      "bytes": 21388,
+      "sha256": "3297fa75ecdb8ea9be5b4c213eded327f412774971abcfac308d80713093ec63",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-3.json.gz",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-profile-3.json.gz",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/9936e693c79b261efec2aba66815ca1ed800a15a.png",
+      "bytes": 307822,
+      "sha256": "1a093037fccd77531eaa61d9c5ffd5fd9026374910fb9244547dca76a4c432e4",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-before.png",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-before.png",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/data/bf28571f23d6265dad006dfa63a3d2c7b21653e4.png",
+      "bytes": 307898,
+      "sha256": "503f3edf4957b0b466c3bfb1514229d31093fa7e0003286430b5e0df921665bc",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-after-identical-refresh.png",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-after-identical-refresh.png",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/attachments/atlas-snapshot-refresh-after-identical-refresh-png-cf413b747d1b3307c18354e81b0dfd8f0ee674b2.png",
+      "bytes": 307898,
+      "sha256": "503f3edf4957b0b466c3bfb1514229d31093fa7e0003286430b5e0df921665bc",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-after-identical-refresh.png",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-after-identical-refresh.png",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/attachments/atlas-snapshot-refresh-before-png-e6ef131f317ed05803d4eca4981be309dc144062.png",
+      "bytes": 307822,
+      "sha256": "1a093037fccd77531eaa61d9c5ffd5fd9026374910fb9244547dca76a4c432e4",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/ui-refresh/atlas-snapshot-refresh-before.png",
+      "disposition": "omitted-byte-identical-duplicate",
+      "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-r-37a34-election-production-channel-chromium/atlas-snapshot-refresh-before.png",
+      "equalityVerification": "full byte comparison and matching SHA256/length"
+    }
+  ],
+  "omittedNonDuplicateMembers": [
+    {
+      "runId": 47101549099,
+      "artifactId": 15715119448,
+      "archivePath": "inputs/atlas-r33-snapshot.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/index.html",
+      "bytes": 534084,
+      "sha256": "2f4a8c32c4d30bd2c52d73ca9fa09aa91cb1a626ff205b4d7fd8303425042d71",
+      "destinationPath": null,
+      "disposition": "omitted-presentation-wrapper",
+      "reason": "Playwright HTML presentation wrapper. Original runtime, selection, receipts, payloads and images are preserved independently; this wrapper is not treated as a byte-identical duplicate."
+    },
+    {
+      "runId": 47101732775,
+      "artifactId": 15714309342,
+      "archivePath": "inputs/atlas-r33-refresh.zip",
+      "originalPath": "packages/app-shell/e2e/playwright-report/index.html",
+      "bytes": 534848,
+      "sha256": "5e806f371248b9202c420cfc300b731a579a353989e7eb59b10a01d820422199",
+      "destinationPath": null,
+      "disposition": "omitted-presentation-wrapper",
+      "reason": "Playwright HTML presentation wrapper. Original runtime, selection, receipts, payloads and images are preserved independently; this wrapper is not treated as a byte-identical duplicate."
+    }
+  ],
+  "summary": {
+    "archiveMembersAccountedFor": 50,
+    "preservedPayloadFiles": 29,
+    "preservedPayloadBytes": 4438309,
+    "omittedExactDuplicateMembers": 26,
+    "omittedPresentationWrappers": 2,
+    "originalRawProfiles": 3,
+    "originalPngs": 2,
+    "snapshotBodyCapturesMapped": 4,
+    "distinctOriginalSnapshotGzipBodiesRetained": 2,
+    "manifestExcludedFromItsOwnFileInventory": true
+  }
+}
