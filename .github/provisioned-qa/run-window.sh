@@ -13,21 +13,9 @@ desktop="$QA_PACKAGE/linux-unpacked/ai.hugr.orchestra.beta"
 openbox --sm-disable >"$QA_EVIDENCE/openbox.log" 2>&1 &
 window_manager_pid=$!
 trap 'kill "$window_manager_pid" 2>/dev/null || true' EXIT
-wm_ready=false
-for attempt in {1..60}; do
-  if xprop -root _NET_SUPPORTED 2>/dev/null | rg -q _NET_WM_STATE_FULLSCREEN; then
-    wm_ready=true
-    break
-  fi
-  sleep 0.15
-done
-if [ "$wm_ready" != true ]; then
-  cat "$QA_EVIDENCE/openbox.log"
-  echo 'The outer window manager did not publish fullscreen support.'
-  exit 1
-fi
+sleep 0.8
 
-XDG_RUNTIME_DIR="$runtime" weston --backend=x11 --renderer=pixman --fullscreen --no-config --idle-time=0 --width=1600 --height=1100 --socket="$socket_name" >"$QA_EVIDENCE/weston.log" 2>&1 &
+XDG_RUNTIME_DIR="$runtime" weston --backend=x11 --renderer=pixman --no-config --idle-time=0 --width=1560 --height=1030 --socket="$socket_name" >"$QA_EVIDENCE/weston.log" 2>&1 &
 display_pid=$!
 trap 'kill "$display_pid" "$window_manager_pid" 2>/dev/null || true' EXIT
 for attempt in {1..100}; do
@@ -49,7 +37,8 @@ chown "$QA_RUNNER_UID:$QA_RUNNER_GID" "$socket"
 chmod 0600 "$socket"
 weston_window="$(timeout 15s xdotool search --onlyvisible --sync --class "^Weston Compositor$" | head -1)" || true
 if [ -n "$weston_window" ]; then
-  xdotool windowactivate --sync "$weston_window"
+  xdotool windowmove "$weston_window" 10 12
+  timeout 10s xdotool windowactivate --sync "$weston_window" || xdotool windowfocus "$weston_window"
 fi
 
 env CI=true python3 "$workspace/.github/provisioned-qa/custody-launcher.py" "$QA_TOKEN" "$QA_RUNNER_UID" "$QA_RUNNER_GID" "$socket" "$desktop" >"$QA_EVIDENCE/desktop-launch.log" 2>&1 &
