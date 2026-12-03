@@ -1,0 +1,334 @@
+import csv
+import io
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+
+out = Path(os.environ["QA_EVIDENCE"])
+out.mkdir(parents=True, exist_ok=True)
+results = []
+sequence = 0
+WIDTH, HEIGHT = 1600, 1100
+
+
+class Blocked(Exception):
+    pass
+
+
+class Unclear(Exception):
+    pass
+
+
+def command(*args):
+    return subprocess.check_output(args, text=True, stderr=subprocess.DEVNULL)
+
+
+def key(*keys):
+    command("xdotool", "key", "--clearmodifiers", *keys)
+
+
+def type_text(value):
+    command("xdotool", "type", "--clearmodifiers", "--delay", "1", "--", value)
+
+
+def click_xy(x, y):
+    command("xdotool", "mousemove", str(x), str(y), "click", "1")
+    time.sleep(0.35)
+
+
+def capture(name):
+    global sequence
+    sequence += 1
+    stem = out / f"{sequence:03d}-{name}"
+    command("import", "-window", "root", "-depth", "8", str(stem) + ".png")
+    raw = command("tesseract", str(stem) + ".png", "stdout", "--psm", "11", "tsv")
+    words = [row for row in csv.DictReader(io.StringIO(raw), delimiter="\t") if row["text"].strip()]
+    lines = {}
+    for word in words:
+        group = tuple(word[field] for field in ("block_num", "par_num", "line_num"))
+        lines.setdefault(group, []).append(word)
+    rendered = "\n".join(" ".join(word["text"] for word in row) for row in lines.values())
+    stem.with_suffix(".txt").write_text(rendered + "\n")
+    return stem.name + ".png", words, rendered
+
+
+def normalize(value):
+    return re.sub(r"[^a-z0-9]", "", value.lower())
+
+
+def locate(words, label, area=(0, 0, WIDTH, HEIGHT)):
+    expected = normalize(label)
+    for start, word in enumerate(words):
+        left, top, width, height = (int(word[k]) for k in ("left", "top", "width", "height"))
+        if not (area[0] <= left + width / 2 <= area[2] and area[1] <= top + height / 2 <= area[3]):
+            continue
+        seen = ""
+        for candidate in words[start:start + 10]:
+            if abs(int(candidate["top"]) - top) > 7:
+                break
+            seen += normalize(candidate["text"])
+            if not expected.startswith(seen):
+                break
+            if seen == expected:
+                right = int(candidate["left"]) + int(candidate["width"])
+                return (left + right) // 2, top + height // 2
+    return None
+
+
+def visible(label, name, *, area=(0, 0, WIDTH, HEIGHT), timeout=12, click=False):
+    until = time.monotonic() + timeout
+    while True:
+        png, words, _ = capture(name)
+        where = locate(words, label, area)
+        if where:
+            if click:
+                print(f"CLICK {label!r} {where} {png}", flush=True)
+                click_xy(*where)
+            return png
+        if time.monotonic() >= until:
+            raise Unclear(f"Could not locate {label!r} on screen ({png})")
+        time.sleep(0.55)
+
+
+def observe(candidates, name, timeout=15):
+    until = time.monotonic() + timeout
+    while True:
+        png, _, screen = capture(name)
+        for candidate in candidates:
+            if normalize(candidate) in normalize(screen):
+                return candidate, png, screen
+        if time.monotonic() >= until:
+            raise Unclear(f"No expected visual result after {timeout}s ({png})")
+        time.sleep(0.65)
+
+
+def record(case, step, status, detail, png=None):
+    row = dict(case=case, step=step, status=status, detail=detail, screenshot=png)
+    results.append(row)
+    (out / "results.json").write_text(json.dumps(results, indent=2) + "\n")
+    print(json.dumps(row), flush=True)
+
+
+def run_case(case, step, action):
+    try:
+        action()
+    except Blocked as failure:
+        record(case, step, "blocked", str(failure))
+    except Unclear as failure:
+        record(case, step, "inconclusive", str(failure))
+
+
+sidebar = (0, 55, 360, HEIGHT)
+tabs = (120, 40, WIDTH, 440)
+panel = (170, 100, WIDTH, HEIGHT)
+
+
+def monitor(tab=None):
+    _, words, _ = capture("navigation")
+    action = locate(words, "Monitor", sidebar)
+    if not action:
+        group = locate(words, "Extensions", sidebar)
+        if not group:
+            raise Unclear("Monitor and Extensions were not visible in the sidebar")
+        click_xy(*group)
+        visible("Monitor", "extensions-open", area=sidebar, click=True)
+    else:
+        click_xy(*action)
+    visible("Trees", "monitor-category-bar", area=tabs)
+    if tab:
+        visible(tab, "select-" + normalize(tab), area=tabs, click=True)
+
+
+def readings():
+    monitor("Trees")
+    marker, png, _ = observe(["Active trees", "The process snapshot could not be read", "No pipe spawns"], "trees-opening")
+    status = "fail" if "could not be read" in marker else "pass"
+    record("MONITOR-01", "Open Monitor and render Trees", status, marker, png)
+    for tab, markers in [
+        ("Worktrees", ["Registered worktrees", "Attest landed commits"]),
+        ("Cache", ["Declared roots", "External caches", "Read disk usage"]),
+        ("Docker", ["Read containers"]),
+        ("Temporary", ["Declared roots", "Read disk usage"]),
+        ("Logs", ["Declared roots", "Read disk usage"]),
+        ("IN/OUT", ["Move files", "Verify objects", "No objects"]),
+        ("Quarantine", ["registered quarantine entries", "No registered quarantine entries", "Quarantine storage"]),
+    ]:
+        def inspect():
+            visible(tab, "category-" + normalize(tab), area=tabs, click=True)
+            marker, png, _ = observe(markers, "panel-" + normalize(tab), timeout=7)
+            record("MONITOR-01", "Open " + tab, "pass", marker, png)
+        run_case("MONITOR-01", "Open " + tab, inspect)
+
+
+def docker():
+    monitor("Docker")
+    png, _, initial = capture("docker-before-manual")
+    record("MONITOR-02", "Open Docker before any manual read", "observed", initial[:1200], png)
+    visible("Refresh cache", "docker-cache-click", area=panel, click=True)
+    png, _, state = capture("docker-cache-refresh")
+    if "hasnotbeenread" in normalize(initial) and "hasnotbeenread" in normalize(state):
+        record("MONITOR-02", "Refresh cache stays unread", "pass", "Inventory still says it has not been read", png)
+    else:
+        record("MONITOR-02", "Refresh cache visible outcome", "observed", state[:1200], png)
+    for attempt in range(2):
+        visible("Read containers", f"docker-read-{attempt+1}-click", area=panel, click=True)
+        marker, png, screen = observe([
+            "No containers in the last complete reading",
+            "Latest attempt: Complete",
+            "Latest attempt: Failed",
+            "Latest attempt: Unavailable",
+            "Latest attempt: Partial",
+            "Container sizes are unavailable",
+            "The Docker inventory request failed",
+        ], f"docker-read-{attempt+1}-result", timeout=30)
+        record("MONITOR-02", f"Manual Docker reading {attempt+1}",
+               "pass" if "complete" in marker.lower() else "fail", screen[-1800:], png)
+    record("MONITOR-03", "Daemon failure and recovery", "blocked", "This run did not switch the Docker daemon off and on from a graphical surface")
+
+
+def disk():
+    for tab in ("Worktrees", "Cache", "Temporary", "Logs"):
+        def inspect():
+            monitor(tab)
+            png, _, screen = capture("disk-" + tab.lower() + "-before")
+            if tab == "Worktrees" and any(normalize(item) in normalize(screen) for item in [
+                "Registered worktrees: 0", "No recorded Git worktrees", "No registered worktrees"
+            ]):
+                record("MONITOR-04", tab, "blocked", "No registered worktree on this profile", png)
+                return
+            visible("Read disk usage", "disk-" + tab.lower() + "-click", area=panel, timeout=5, click=True)
+            marker, png, screen = observe([
+                "Observed bytes", "walk complete", "walk partial", "The disk reading failed",
+                "The selected server returned no directory",
+            ], "disk-" + tab.lower() + "-result", timeout=16)
+            status = "fail" if "failed" in marker or "returned no" in marker else "pass"
+            record("MONITOR-04", tab + " manual disk reading", status, screen[-1500:], png)
+        run_case("MONITOR-04", tab, inspect)
+
+
+def custody():
+    for case, tab in [("MONITOR-05", "IN/OUT"), ("MONITOR-06", "Quarantine"), ("MONITOR-07", "IN/OUT"), ("MONITOR-07", "Worktrees")]:
+        def inspect():
+            monitor(tab)
+            if case == "MONITOR-07" and tab == "Worktrees":
+                _, words, _ = capture("attestation-worktrees")
+                if locate(words, "Read checkout pairs", panel):
+                    visible("Read checkout pairs", "attestation-read", area=panel, click=True)
+            png, _, screen = capture(case.lower() + "-" + normalize(tab) + "-qualification")
+            record(case, tab + " qualification", "blocked", screen[-1800:] or "No visible task fixture", png)
+        run_case(case, tab + " qualification", inspect)
+
+
+def chat():
+    visible("Chat", "nav-chat", area=sidebar, click=True)
+    _, words, screen = capture("chat-open")
+    if "openaproject" in normalize(screen) or "opensafolder" in normalize(screen):
+        for label in ("Open project", "Open a folder"):
+            if target := locate(words, label):
+                click_xy(*target)
+                time.sleep(1.1)
+                key("ctrl+l")
+                type_text(os.environ["QA_PROJECT"])
+                key("Return")
+                time.sleep(2.2)
+                key("Return")
+                break
+    _, words, _ = capture("chat-session")
+    for label in ("New session", "New chat"):
+        if target := locate(words, label):
+            click_xy(*target)
+            break
+
+
+def pipe():
+    chat()
+    key("ctrl+shift+x")
+    _, png, _ = observe(["esc to exit", "shell mode"], "chat-shell-mode", timeout=8)
+    record("OMNI-01", "Enter Chat shell mode", "observed", "Shell mode is visible", png)
+    type_text("printf '\\nORCHESTRAQASTART\\n'; /bin/sleep 150; printf '\\nORCHESTRAQAEND\\n'")
+    key("Return")
+    marker, png, screen = observe(["ORCHESTRAQASTART", "Permission required", "Request failed", "Shell command failed"], "chat-shell-run", timeout=22)
+    if marker != "ORCHESTRAQASTART":
+        record("OMNI-01", "Start task from Chat", "fail", screen[-1600:], png)
+        return
+    record("OMNI-01", "Submit task from Chat", "observed", "Marker on screen; requires live row and member evidence", png)
+    monitor("Trees")
+    png, words, screen = capture("trees-after-chat-task")
+    if locate(words, "Technical columns", panel):
+        visible("Technical columns", "trees-technical", area=panel, click=True)
+    png, words, screen = capture("trees-technical-reading")
+    if locate(words, "Read members", panel):
+        visible("Read members", "trees-read-members", area=panel, click=True)
+        time.sleep(2)
+        png, _, screen = capture("trees-member-result")
+        record("OMNI-01", "Read live members", "observed", screen[-1800:], png)
+    else:
+        record("OMNI-01", "Find live task and Read members", "inconclusive", screen[-1800:], png)
+    record("OMNI-02", "Cancel A, keep B, then reopen", "blocked", "Two independent live tasks have not been identified in Trees")
+
+
+def terminal():
+    chat()
+    key("ctrl+alt+t")
+    time.sleep(1.5)
+    png, _, screen = capture("terminal-open")
+    if not any(normalize(term) in normalize(screen) for term in ("Terminal", "bash", "orchestra-qa-project")):
+        raise Unclear(f"Terminal could not be identified after its visible command ({png})")
+    # Split markers in the input so the complete marker can only be from output.
+    type_text("printf '%s%s\\n' ORCHESTRAQAPTY READY")
+    key("Return")
+    _, png, _ = observe(["ORCHESTRAQAPTYREADY"], "terminal-output", timeout=15)
+    record("OMNI-03", "Interactive command returns output", "pass", "ORCHESTRAQAPTYREADY", png)
+    type_text("/bin/sleep 45")
+    key("Return")
+    time.sleep(0.6)
+    key("ctrl+c")
+    type_text("printf '%s%s\\n' ORCHESTRAQAPTY RESUMED")
+    key("Return")
+    _, png, _ = observe(["ORCHESTRAQAPTYRESUMED"], "terminal-interrupt", timeout=12)
+    record("OMNI-03", "Interrupt foreground wait and run another command", "pass", "ORCHESTRAQAPTYRESUMED", png)
+
+
+def native():
+    monitor("Trees")
+    png, _, screen = capture("native-controls-qualification")
+    for case, step in [("OMNI-04", "Stop A while B remains active"), ("OMNI-05", "Suspend and resume one member")]:
+        record(case, step, "blocked", "This stock hosted profile has no verified pair of disposable isolated targets. " + screen[-1000:], png)
+
+
+started = time.monotonic()
+until = started + 100
+while True:
+    png, words, screen = capture("desktop-startup")
+    if locate(words, "Extensions", sidebar) or locate(words, "Monitor", sidebar):
+        record("SETUP", "Open normal packaged Desktop", "pass", f"Sidebar visible after {time.monotonic() - started:.1f}s in this GUI runner", png)
+        break
+    if "erroroccurredwhilestartingthelocalserver" in normalize(screen):
+        record("SETUP", "Open normal packaged Desktop", "fail", screen[-1300:], png)
+        break
+    if time.monotonic() >= until:
+        record("SETUP", "Open normal packaged Desktop", "inconclusive", screen[-1300:], png)
+        break
+    time.sleep(1)
+
+if results[0]["status"] == "pass":
+    for case, step, action in [
+        ("MONITOR-01", "First readings and navigation", readings),
+        ("MONITOR-02", "Docker cache and manual read", docker),
+        ("OMNI-01", "Live Chat task and Trees", pipe),
+        ("OMNI-03", "Interactive Terminal", terminal),
+        ("MONITOR-04", "Named disk readings", disk),
+        ("MONITOR-05/06/07", "Custody availability", custody),
+        ("OMNI-04/05", "Native control availability", native),
+    ]:
+        run_case(case, step, action)
+
+with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+    summary.write("## Packaged Desktop visual journeys\n\n")
+    summary.write("| Journey | Step | Result | Screenshot |\n|---|---|---|---|\n")
+    for row in results:
+        summary.write(f"| {row['case']} | {row['step']} | {row['status']} | {row['screenshot'] or ''} |\n")
+raise SystemExit(1 if any(row["status"] in ("fail", "inconclusive") for row in results) else 0)
