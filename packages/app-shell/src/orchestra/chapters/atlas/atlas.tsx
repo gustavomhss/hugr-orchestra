@@ -5,7 +5,7 @@ import { AtlasSetupWorkspace } from "./v2/operations-workspace"
 import { useLocation, useNavigate } from "@solidjs/router"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createEffect, createMemo, createResource, lazy, Match, onCleanup, Show, Switch } from "solid-js"
-import { createStore } from "solid-js/store"
+import { createStore, unwrap } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useSDK } from "@/context/sdk"
 import { ServerConnection } from "@/context/server"
@@ -89,7 +89,10 @@ export default function AtlasPage(props: ChapterPageProps) {
     genesisRefresh.checkedAt = Date.now()
     refreshGenesis()
   })
-  const model = createMemo(() => (controller.state.snapshot ? createAtlasModel(controller.state.snapshot) : undefined))
+  const model = createMemo(() => {
+    const snapshot = controller.state.snapshot
+    return snapshot ? createAtlasModel(unwrap(snapshot)) : undefined
+  })
   const toaster = createToaster()
   const [frame, setFrame] = createStore({
     flush: false,
