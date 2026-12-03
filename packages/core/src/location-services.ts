@@ -1,4 +1,4 @@
-import { Context, Deferred, Effect, Layer, LayerMap } from "effect"
+import { Context, Effect, Layer } from "effect"
 import { AgentV2 } from "./agent"
 import { Actions } from "./actions"
 import { AISDK } from "./aisdk"
@@ -20,7 +20,8 @@ import { Location } from "./location"
 import { LocationMutation } from "./location-mutation"
 import { LSP } from "./lsp"
 import { Guardrail } from "./guardrail"
-import { LocationServiceMap } from "./location-service-map"
+import { buildLocationServiceMap, LocationServiceMap } from "./location-service-map"
+import { locationServiceNames } from "./location-service-names"
 import { Mcp } from "./mcp"
 import { PermissionV2 } from "./permission"
 import { PluginV2 } from "./plugin"
@@ -57,7 +58,7 @@ import { TaskGovernance } from "./tool/task-governance"
 import { ToolRegistry } from "./tool/registry"
 import { ToolOutputStore } from "./tool-output-store"
 
-export { LocationServiceMap } from "./location-service-map"
+export { buildLocationServiceMap, LocationServiceMap } from "./location-service-map"
 
 export const locationServices = LayerNode.group([
   Location.node,
@@ -118,60 +119,51 @@ export const locationServices = LayerNode.group([
   MeetingConsolidation.node,
 ])
 
+if (
+  locationServices.dependencies.length !== locationServiceNames.length ||
+  !locationServices.dependencies.every((item, index) => item.name === locationServiceNames[index])
+) {
+  throw new Error("Built-in Location node names do not match the Location service graph")
+}
+
 export type LocationServices = LayerNode.Output<typeof locationServices>
 export type LocationError = LayerNode.Error<typeof locationServices>
 
-export function buildLocationServiceMap(
-  replacements: LayerNode.Replacements = [],
-  extra: ReadonlyArray<Node.LocationNode<unknown, LocationError>> = [],
-): Layer.Layer<LocationServiceMap.Service> {
-  return Layer.effect(
-    LocationServiceMap.Service,
-    Effect.gen(function* () {
-      // A hoisted global (for example Arsenal observations) may depend on the Location map itself. Its node is
-      // unbound inside the hoisted graph, so it is bound to this map once the map exists.
-      const self = Deferred.makeUnsafe<Context.Service.Shape<typeof LocationServiceMap.Service>>()
-      const locations = yield* LayerMap.make(
-        (ref: Location.Ref) => {
-          const allReplacements: LayerNode.Replacements = [
-            [ToolRegistry.node, ToolRegistry.nativeNode],
-            [ToolRegistry.toolsNode, ToolRegistry.nativeToolsNode],
-            ...replacements,
-            [Location.node, Location.boundNode(ref)],
-          ]
-          // Apply replacements during hoist, not afterward: replacements can
-          // introduce new tagged dependencies (Location.boundNode depends on
-          // Project), and the hoist walk is the only pass that can still slice
-          // those back out.
-          const location = LayerNode.hoist(LayerNode.group([locationServices, ...extra]), Node.tags.values.global, allReplacements)
-          // Contributed nodes (Host.Contribution.locationNodes) add services; the map still exposes LocationServices.
-          const services: Layer.Layer<LocationServices, LocationError> = LayerNode.compile(location.node)
+export function buildLocationLayer(
+  ref: Location.Ref,
+  replacements: LayerNode.Replacements,
+  extra: ReadonlyArray<Node.LocationNode<unknown, LocationError>>,
+  self: Effect.Effect<Context.Service.Shape<typeof LocationServiceMap.Service>>,
+): Layer.Layer<LocationServices, LocationError> {
+  const allReplacements: LayerNode.Replacements = [
+    [ToolRegistry.node, ToolRegistry.nativeNode],
+    [ToolRegistry.toolsNode, ToolRegistry.nativeToolsNode],
+    ...replacements,
+    [Location.node, Location.boundNode(ref)],
+  ]
+  // Replacements can introduce globals (Location.boundNode depends on Project), so hoist must apply them first.
+  const location = LayerNode.hoist(LayerNode.group([locationServices, ...extra]), Node.tags.values.global, allReplacements)
+  // Contributed nodes (Host.Contribution.locationNodes) add services; the map still exposes LocationServices.
+  const services: Layer.Layer<LocationServices, LocationError> = LayerNode.compile(location.node)
 
-          return services.pipe(
-            Layer.fresh,
-            Layer.tap((context) =>
-              Effect.gen(function* () {
-                const recovery = Context.get(context, RelayHookRecovery.Service)
-                yield* Effect.logInfo("booting location services", {
-                  directory: ref.directory,
-                  workspaceID: ref.workspaceID,
-                })
-                // Start only after the entire graph succeeds; the Location scope owns this one pass.
-                yield* recovery.recover().pipe(Effect.forkScoped)
-              }),
-            ),
-            Layer.provide(
-              LayerNode.compile(location.hoisted, [
-                [LocationServiceMap.node, Layer.effect(LocationServiceMap.Service, Deferred.await(self))],
-              ]),
-            ),
-          )
-        },
-        { idleTimeToLive: "60 minutes" },
-      )
-      yield* Deferred.succeed(self, locations)
-      return locations
-    }),
+  return services.pipe(
+    Layer.fresh,
+    Layer.tap((context) =>
+      Effect.gen(function* () {
+        const recovery = Context.get(context, RelayHookRecovery.Service)
+        yield* Effect.logInfo("booting location services", {
+          directory: ref.directory,
+          workspaceID: ref.workspaceID,
+        })
+        // Start only after the entire graph succeeds; the Location scope owns this one pass.
+        yield* recovery.recover().pipe(Effect.forkScoped)
+      }),
+    ),
+    Layer.provide(
+      LayerNode.compile(location.hoisted, [
+        [LocationServiceMap.node, Layer.effect(LocationServiceMap.Service, self)],
+      ]),
+    ),
   )
 }
 
