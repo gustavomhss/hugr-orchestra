@@ -167,7 +167,12 @@ try {
     const response = await fetch(`http://127.0.0.1:${endpoint}/json/list`, { signal: AbortSignal.timeout(2000), redirect: "error" }).catch(() => undefined)
     if (!response?.ok) return undefined
     const pages = await response.json() as { type: string; url: string; webSocketDebuggerUrl?: string }[]
-    return pages.find((page) => page.type === "page" && packagedRenderer(page.url) && !new URL(page.url).search)?.webSocketDebuggerUrl
+    evidence.rendererTargets = pages.flatMap((page) => {
+      const url = URL.parse(page.url)
+      return url ? [{ type: page.type, protocol: url.protocol, host: url.hostname, pathname: url.pathname,
+        splash: url.searchParams.has("splash") }] : []
+    })
+    return pages.find((page) => page.type === "page" && packagedRenderer(page.url))?.webSocketDebuggerUrl
   }, 120_000)
   const socketURL = new URL(socket)
   assert.equal(socketURL.origin, `ws://127.0.0.1:${endpoint}`)
