@@ -1,11 +1,8 @@
 "use strict";
 const { existsSync, readFileSync } = require("node:fs");
-const { join } = require("node:path");
+const { dirname, join } = require("node:path");
 
-/**
- * The platform packages `hugr-omni-<id>` (ADR-0004), by `<process.platform>-<process.arch>` and, on Linux, the C
- * library: each holds the addon and, next to it, the supervisor.
- */
+// The platform packages (ADR-0004) each hold the addon, supervisor and service for one OS/CPU/libc.
 const PLATFORMS = {
   "win32-x64": "win32-x64-msvc",
   "win32-arm64": "win32-arm64-msvc",
@@ -65,15 +62,17 @@ const given = (path) => (typeof path === "string" && path !== "" ? path : undefi
  * package; this checkout's Cargo build, only when nothing explicit was given (no `configure()` path, no variable), so a
  * bundle that baked a checkout's `__dirname` never picks that checkout up.
  */
-function addonPath() {
+function addonLocation() {
   const explicit = given(config.addon) ?? given(process.env.HUGR_OMNI_ADDON);
-  if (explicit !== undefined) return explicit;
+  if (explicit !== undefined) return { path: explicit };
   const platform = platformKey();
   const id = PLATFORMS[platform];
   const installed = platformPackage(id);
-  if (installed !== undefined) return installed;
+  if (installed !== undefined) {
+    return { path: installed, supervisor: join(dirname(installed), `hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}`) };
+  }
   const built = config.explicit ? undefined : checkoutBuild();
-  if (built !== undefined) return built;
+  if (built !== undefined) return { path: built };
   if (id === undefined) {
     throw new Error(`hugr-omni: ${platform} is not supported. Supported: ${Object.values(PLATFORMS).join(", ")}.`);
   }
@@ -92,7 +91,7 @@ let loadedFrom;
 let started = false;
 function load() {
   if (native !== undefined) return native;
-  const path = addonPath();
+  const { path, supervisor: packagedSupervisor } = addonLocation();
   const addon = { exports: {} };
   try {
     process.dlopen(addon, path);
@@ -102,10 +101,10 @@ function load() {
   }
   addon.exports.setup(OmniError); // the addon throws and rejects with this class
   [native, loadedFrom] = [addon.exports, path];
-  // The supervisor, in this order: configure({ supervisor }); HUGR_OMNI_SUPERVISOR as JS sees it (Bun's process.env is
-  // not the C environment); else the addon looks next to itself and next to the executable.
+  // Caller paths win over the installed package's supervisor. A custom/extracted addon grants no sibling trust.
   const supervisor = given(config.supervisor) ?? given(process.env.HUGR_OMNI_SUPERVISOR);
   if (supervisor !== undefined) native.configure(supervisor);
+  else if (packagedSupervisor !== undefined) native.configureDefault(packagedSupervisor);
   return native;
 }
 /** `INVALID_ARGUMENT` from this file (the addon may not be loaded yet). */

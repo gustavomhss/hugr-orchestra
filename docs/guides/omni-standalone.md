@@ -21,8 +21,9 @@ candidate, tarballs and real systemd acceptance. The separate
 [automatic-session evidence](../../native/omni/docs/evidence/session-2026-12-02/README.md) records the ownership
 mechanism and installed-product qualification status. The SDK examples below retain their separate execution status.
 
-The source-based SDK examples below are a separate path for applications that need to create and own managed
-process trees. Their pinned baseline predates the service and demonstrates only the SDK.
+The SDK examples below use the installed package in a separate consumer project. They are for applications
+that need to create and own process trees explicitly; ordinary commands in an enabled Bash session do not need
+these imports.
 
 ## The process SDK
 
@@ -53,36 +54,36 @@ There are also explicit exceptions in [the spawn allowlist](../../script/spawn-a
 not mean every process in every subsystem uses Omni. The separate `ORCHESTRA_AGENT_TERMINAL` flag controls the
 agent's visible terminal mode; it is not the switch that enables Omni.
 
-## Try the standalone library from source
+## Try the installed candidate
 
-The [Omni README](../../native/omni/README.md) currently marks TypeScript v0.1 as **pre-release and not yet
-published**. Public npm availability has not been verified for this guide. The steps below use a checkout and
-do not depend on a published npm package.
+The current source version is `0.1.0`, a pre-release candidate. Use the main tarball and the native tarball from
+one identified qualification run; do not assume that a registry package with the same name is this candidate.
+The [release runbook](../../native/omni/RELEASING.md) identifies the required source, package and runtime receipts.
+A Linux qualification does not establish macOS or Windows support for that candidate.
 
-You need Node.js 22 or later, Git, Rust through rustup, and your platform's native build tools. Rustup reads
-the version in [rust-toolchain.toml](../../native/omni/rust-toolchain.toml).
-Use a fresh checkout with no `HUGR_OMNI_ADDON`, `HUGR_OMNI_SUPERVISOR` or `CARGO_TARGET_DIR` override:
+Create a separate directory with Node.js 22 or later, Git and npm. Run `npm init -y` and install the two downloaded
+tarballs. For Linux x64 with glibc, replacing the absolute paths with your downloaded artifacts:
 
 ```sh
-git clone https://github.com/gustavomhss/hugr-omni.git
-cd hugr-omni
-git checkout --detach f5c8a8fbace3937e06d35236ba0cd36acf54e859
-cargo build --locked --release -p hugr-omni-node -p omni-supervisor
+npm install --ignore-scripts --offline /absolute/path/hugr-omni-linux-x64-gnu-0.1.0.tgz /absolute/path/hugr-omni-0.1.0.tgz
 ```
 
-Alternatively, use a separate, clean Orchestra checkout at `fc8ae331eb481432f70208beb061bcbb63d1776c`
-and run the commands from `native/omni`. Avoid reusing an older build directory: the loader checks debug
-artifacts before release artifacts. The pinned mirror above has the same source tree as this Orchestra revision.
-The build creates the native addon and supervisor in `target/release`. The JavaScript binding can load that
-checkout build directly; the examples use `.mjs` files so Node can run top-level `await` without a TypeScript
-compiler. Save both example files in the Omni root, alongside `Cargo.toml`.
+Use the native package matching your CPU and libc; the [packaging guide](../../native/omni/bindings/node/npm/README.md)
+lists the eight targets. The main package carries the JavaScript SDK and CLI, while the native package carries
+its addon, supervisor and observer executable. Installation does not activate the observer or sessions.
+For those features, follow the service guide above after making the installed `omni` executable available.
+
+Run `git init` in this consumer project, then save the two files below there. Both examples import `hugr-omni`
+from the installed package, without a source-checkout fallback. They use `.mjs` so Node runs top-level `await`
+without a TypeScript compiler. Do not set `HUGR_OMNI_ADDON` or `HUGR_OMNI_SUPERVISOR` for this installed trial.
 
 ### 1. Run a command and collect its result
 
 Save this as `run-git.mjs`:
 
+<!-- omni-installed-example: run-git.mjs -->
 ```js
-import omni from "./bindings/node/index.js";
+import omni from "hugr-omni";
 
 const result = await omni.run("git", ["status", "--short"], {
   timeoutMs: 10_000,
@@ -93,7 +94,7 @@ process.stdout.write(result.stdout);
 process.stderr.write(result.stderr);
 ```
 
-Run `node run-git.mjs` from the Omni root. `run()` waits for completion and returns stdout, stderr and status.
+Run `node run-git.mjs` from the consumer project. `run()` waits for completion and returns stdout, stderr and status.
 A command that exits unsuccessfully returns `success: false`; inspect `reason` and `exitCode`. Failure to start,
 such as Git not being found, rejects with an `OmniError`. A timeout returns `reason: "timeout"`.
 
@@ -101,8 +102,9 @@ such as Git not being found, rejects with an `OmniError`. A timeout returns `rea
 
 Save this as `own-process.mjs`. It starts a small Node process that announces readiness and stays running:
 
+<!-- omni-installed-example: own-process.mjs -->
 ```js
-import omni from "./bindings/node/index.js";
+import omni from "hugr-omni";
 
 const child = omni.spawn(process.execPath, [
   "-e",
@@ -141,26 +143,32 @@ Pass the command and each argument separately. Omni does not interpret your argu
 It is a process-management library, not a security sandbox: on Unix, a descendant can deliberately leave the
 tracked session, and killing the supervisor has different consequences across platforms.
 
-## Prepare a package for another project
+## Build packages in CI
 
-The direct source build above is for a local trial. Distributable packages use an explicit platform build and
-the existing packaging script. For example, on an Intel Mac, from the Omni root:
+The canonical [Linux preparation workflow](../../.github/workflows/omni-release-linux.yml) uses
+`scripts/build-artifacts.mjs`, `bindings/node/npm/pack.mjs` and `verify.mjs`. It retains source identity,
+binary and tarball hashes, ABI checks and installation receipts. Its SDK proof runs finite output and nonzero
+exit, typed startup errors, timeout cleanup, streaming tree stop and a real PTY through the installed package.
+Node runs the two marked blocks above verbatim and records their hashes. Bun and Deno use the common SDK
+scenarios; these Node examples are explicitly not their guide qualification. Deno is not a musl target.
 
-```sh
-node scripts/build-artifacts.mjs darwin-x64
-node bindings/node/npm/pack.mjs dist darwin-x64
-```
+Selecting one target for a qualification run preserves all eight native optional dependencies in the main
+manifest. It does not publish anything or reduce the distribution contract. See the release runbook for the
+remaining platform and publisher prerequisites.
 
-This writes the main package and the selected native platform package to `dist/tarballs`. It does not publish
-either package. Other platform IDs and required build tools are documented in the
-[packaging guide](../../native/omni/bindings/node/npm/README.md). A release must prove clean installation of the
-paired packages in CI; the main JavaScript tarball alone does not contain the native addon or supervisor.
+## Historical source-only trial
+
+The original guide was inspected against Orchestra `fc8ae331eb481432f70208beb061bcbb63d1776c` and the equivalent
+mirror `f5c8a8fbace3937e06d35236ba0cd36acf54e859` on 2026-12-02. That route used a clean checkout, Rust through
+rustup, native build tools and `cargo build --locked --release -p hugr-omni-node -p omni-supervisor`, then imported
+`./bindings/node/index.js` from examples saved in the Omni root. It predates the service and is historical SDK
+source guidance, not installation evidence for the current candidate. Those original source commands were
+`NOT_RUN` when that guide was prepared.
 
 ## Verification status
 
-This guide was checked against source at Orchestra `fc8ae331eb481432f70208beb061bcbb63d1776c`, including the
-[binding](../../native/omni/bindings/node/index.js), [TypeScript surface](../../native/omni/bindings/node/index.d.ts),
-[flag parser](../../packages/core/src/flag/flag.ts) and [spawner adapter](../../packages/core/src/omni-spawner.ts).
-The examples and build commands have **not been executed as part of preparing this guide** (`NOT_RUN`).
-The [API contract](../../native/omni/docs/api-contract.md) defines behavior; platform claims require the evidence
-listed in [GUARANTEES.md](../../native/omni/GUARANTEES.md).
+The installed SDK lane is being qualified in Linux GitHub Actions. Its existence is not a passing receipt.
+The [release evidence](../../native/omni/docs/evidence/release-2026-12-03/README.md) records the actual candidate,
+completed scenarios, runtime executables and remaining gaps. The earlier observer and session receipts above
+continue to identify their own tested binaries. The [API contract](../../native/omni/docs/api-contract.md)
+defines behavior; wider platform claims require evidence in [GUARANTEES.md](../../native/omni/GUARANTEES.md).

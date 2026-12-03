@@ -1,7 +1,9 @@
 # hugr-omni
 
-Run processes and terminals from TypeScript (Node, Bun, Deno) with the same, tested behavior on Windows, macOS and
-Linux. Built for AI agents and developer tools.
+Run processes and terminals from TypeScript (Node, Bun, Deno), with a native supervisor that owns their
+lifecycle. Enable automatic Linux Bash work sessions for ordinary commands and agents. The standalone service
+requires no Orchestra installation. Platform and runtime qualification follows the identified artifact receipts
+in [RELEASING.md](RELEASING.md).
 
 > **Status: pre-release.** v0.1 (TypeScript) is not published yet. The Rust core is usable from this repository;
 > Python and the crates.io package come in v0.2.
@@ -44,8 +46,11 @@ bun add hugr-omni         # Bun
 deno add npm:hugr-omni    # Deno
 ```
 
-Node 22+, Bun or Deno; prebuilt for Windows (x64, arm64), macOS (arm64, x64) and Linux (x64, arm64; glibc, and musl
-for Node and Bun on Alpine). Nothing is compiled or downloaded at install time.
+The distribution declares Node 22+, Bun and Deno on Windows (x64, arm64), macOS (arm64, x64) and Linux
+(x64, arm64; glibc, plus musl for Node and Bun on Alpine). Candidate qualification is tracked per artifact and
+runtime; Linux evidence does not qualify another OS. There is no lifecycle install script that compiles code or
+downloads executables outside the package manager. Before publication, use the identified main/native tarballs
+in the release runbook; the registry commands above describe the intended published installation.
 
 ## Quickstart
 

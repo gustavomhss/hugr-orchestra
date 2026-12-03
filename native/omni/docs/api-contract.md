@@ -241,11 +241,16 @@ glossary keeps its 15 concepts: `configure` is placed under *spawn* and `backpre
   - The addon loads lazily: at the first `configure()`, `run()` or `spawn()`, never at `require`. Its path, in order:
     `configure({ addon })`; `HUGR_OMNI_ADDON` as `process.env` holds it; the installed platform package; this
     checkout's Cargo build, only when no path was given at all (no `configure()` path, no variable).
-  - The supervisor, in order: `configure({ supervisor })`; `HUGR_OMNI_SUPERVISOR` as `process.env` holds it; next to
-    the module, only when that directory (and the binary in it) belongs to the user or root and is writable by neither
-    group nor others (Unix; Windows keeps the candidate, see `client/start.rs`); next to the executable as started,
-    then next to its canonical path (a symlinked install).
-  - Rust: the same supervisor order without `configure`; `HUGR_OMNI_SUPERVISOR` is read from the C environment.
+  - The supervisor, in order: `configure({ supervisor })`; `HUGR_OMNI_SUPERVISOR` as `process.env` holds it; the
+    supervisor shipped beside the addon when the binding resolved an installed native platform package. That
+    package path is a process-wide default: a later Worker cannot overwrite explicit configuration or replace
+    a selection already used to start a supervisor. An
+    explicit or extracted addon path does not gain that automatic package default. Without that resolved package,
+    Unix considers the module directory only when it and the binary belong to the user or root and are writable
+    by neither group nor others; Windows drops that implicit candidate. Next come the executable directory as
+    started and then its canonical directory (a symlinked install).
+  - Rust: `HUGR_OMNI_SUPERVISOR` is read from the C environment, followed by the trusted Unix module and executable
+    candidates above. The Rust client does not resolve npm packages; the TS binding supplies that package path.
 - **`inheritEnv: true` inherits the environment the language sees.** In TS that is `process.env` at the call, on Node,
   Bun and Deno alike (Bun's `process.env` writes reach no C environment). `env` is merged over it; on Windows names
   compare ignoring case, so one spelling of each variable reaches the child (`Path` or `PATH`, never both: `env`'s

@@ -78,10 +78,12 @@ that this preparation authorizes.
 
 ## Concrete reconciliation items
 
-The release skill and mirror reference still contain older `packages/omni` paths, and their historical
-checklists/HANDOFF refer to five platform packages. The current workflow uses `native/omni` and the manifest
-contains eight. Correct these specific statements in the canonical subtree during implementation; preserve
-historical decisions and identify them as history instead of rewriting old evidence.
+The current release skill, mirror reference, packaging guide, HANDOFF and W14/W21 cards now use `native/omni`,
+eight platform packages and TypeScript-first v0.1. Historical five-target receipts and ADRs remain history.
+The current [release runbook](../../../native/omni/RELEASING.md) and
+[qualification report](../../../native/omni/docs/evidence/release-2026-12-03/README.md) track the next candidate.
+A dedicated Linux workflow connects the existing real K4 benchmark and installed SDK scenarios; pending
+execution is not a passing claim.
 
 `GUARANTEES.md` still marks several contract/runtime rows and the musl/Windows-arm64 qualification as planned.
 Recover the referenced CI receipts and match source, artifact, platform and runtime before changing those rows.

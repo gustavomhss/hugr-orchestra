@@ -1,4 +1,34 @@
-# HANDOFF — estado do hugr-omni (2026-10-02, tarde)
+# HANDOFF — estado atual do hugr-omni (2026-12-03)
+
+## Qualificação do candidato standalone
+
+Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A fonte canônica é
+`gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
+atualizado exclusivamente pelo workflow canônico existente.
+
+- SERVICE e SESSION integrados: PR #1837, merge `0802dd57fc8fa8d1cb087591f833c24be07bc5e9`.
+  Mirror `8f293f65514986a10926f45234915ea8ccc527fc` tem o mesmo tree
+  `7a49b6db1cab1a2f993dc965dacf80652055d72f` do subtree; run de mirror `47032416291` verde.
+- Sessões: 14 cenários instalados, agente mini-swe-agent 2.4.6 sem adaptação, 55 testes CLI e 22 testes Rust do
+  serviço; [recibos exatos](docs/evidence/session-2026-12-02/README.md). Root é Bash; observer restart não mata
+  workloads. Não transformar essa prova em garantia de máquina inteira, de todo agente filho ou de outro OS.
+- Próximo card é RELEASE no PLAN: K4 real, SDK instalado e quatro variantes Linux, sem alterar a matriz de oito
+  opcionais ou a versão candidata `0.1.0`. [Runbook](RELEASING.md) e
+  [evidência de release](docs/evidence/release-2026-12-03/README.md) registram o estado de cada requisito.
+- Execução somente em GitHub Actions Linux. Sem testes/build/formatters locais, runners nativos macOS/Windows,
+  ativação no host, publicação de registry ou tags nesta preparação. Edições estáticas e revisão em paralelo são
+  permitidas; o lead integra e fecha somente com os checks aplicáveis verdes.
+- K4 de produto usa o benchmark existente em `qa/` (tempo até PID e exit observado, Rust/Node), 1000 amostras,
+  30 warmups, critério 1,25× OU +300 µs em ambas as métricas. O roundtrip do supervisor de eco continua regressão
+  de transporte; não satisfaz K4 de produto. Nenhum waiver está concedido.
+- WP-H: contrato/hardening Linux recente existe; receipts de outubro anteriores às correções não qualificam o
+  candidato. Windows ACL/module lookup exige correção compatível com o pacote e prova nativa continua aberta.
+  Node 24/Deno e instalação por runtime têm seus próprios gates. Uma observação pública npm não prova publisher.
+- A publicação continua um passo separado após candidato concreto, nove tarballs e autorização do owner para a
+  versão exata. O guia de release não autoriza reduzir a matriz ou publicar apenas o pacote principal.
+
+## Histórico de retomada (2026-10-02 em diante)
+
 
 ## Pós-landing — 2026-10-11
 

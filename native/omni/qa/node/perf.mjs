@@ -34,13 +34,16 @@ export async function spawnOverhead() {
       } else {
         const child = cpSpawn(setup.fixture, ["exit=0"], { stdio: ["ignore", "pipe", "pipe"] });
         tPid = performance.now();
-        exited = new Promise((resolve, reject) => child.on("exit", resolve).on("error", reject));
+        exited = new Promise((resolve, reject) => child.on("exit", (code, signal) => resolve({ code, signal })).on("error", reject));
       }
-      if ((await before(exited.then(() => true), until)) === null) {
+      const status = await before(exited.then((result) => result), until);
+      if (status === null) {
         emit(hung("K4", "spawn-exit", boundMs));
         return;
       }
       const tExit = performance.now();
+      const success = arm === "omni" ? status.success === true && status.exitCode === 0 : status.code === 0 && status.signal === null;
+      if (!success) throw new Error(`K4 ${arm} fixture did not exit successfully: ${JSON.stringify(status)}`);
       if (i >= setup.sizes.k4Warm) {
         samples[arm][0].push((tPid - t0) * 1000);
         samples[arm][1].push((tExit - t0) * 1000);

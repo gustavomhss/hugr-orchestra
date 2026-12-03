@@ -28,6 +28,7 @@ import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { commands, extract, isPreReleaseInstall, isRun, validate } from "./blocks.mjs";
 import { Unrunnable, runBlocks } from "./run.mjs";
+import { requireServiceReceipt, serviceMode } from "./service.mjs";
 
 const here = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -106,17 +107,30 @@ function main() {
   }
   if (blocks.length === 0) throw new Unrunnable(`${docs.join(", ")}: no code block found (the extraction came back EMPTY)`);
   violations.push(...validate(blocks, docs, "README.md", repositoryUrl(repo)));
+  for (const block of blocks) {
+    try { serviceMode(block, root); } catch (error) { violations.push(error.message); }
+  }
   const toRun = blocks.filter(isRun);
   const skipped = blocks.filter(isPreReleaseInstall).flatMap((b) => commands(b.code).map((c) => c.line));
-  const executed = violations.length === 0 && !staticOnly;
-  if (executed) {
-    violations.push(...runBlocks(toRun, { repo, timeoutMs, cache: process.env.HUGR_README_CHECK_CACHE ?? join(tmpdir(), "hugr-omni-readme-check-ts5") }));
+  let executed = false;
+  let service = [];
+  if (violations.length === 0 && !staticOnly) {
+    try {
+      service = requireServiceReceipt(toRun, { root, repo, receiptPath: process.env.HUGR_SERVICE_DOCS_RECEIPT });
+    } catch (error) { violations.push(`service documentation: ${error.message}`); }
+    if (violations.length === 0) {
+      executed = true;
+      const delegated = new Set(service);
+      violations.push(...runBlocks(toRun.filter((block) => !delegated.has(block)),
+        { repo, timeoutMs, cache: process.env.HUGR_README_CHECK_CACHE ?? join(tmpdir(), "hugr-omni-readme-check-ts5") }));
+    }
   }
   const count = (lang) => toRun.filter((b) => b.lang === lang).length;
-  const ran = executed ? `ts ${count("ts")}, rust ${count("rust")}, sh ${count("sh")}` : "none (static rules only)";
+  const ran = executed ? `ts ${count("ts")}, rust ${count("rust")}, sh ${count("sh")}`
+    : staticOnly ? "none (static rules only)" : "none (validation failed)";
   const text = blocks.filter((b) => b.lang === "text").length;
   const toml = blocks.filter((b) => b.lang === "toml").length;
-  const note = `${blocks.length} blocks in ${docs.length} files; ran: ${ran}; not run: text ${text}, toml ${toml} (the rust blocks' dependencies), pre-release install lines ${skipped.length}`;
+  const note = `${blocks.length} blocks in ${docs.length} files; ran: ${ran}; service blocks with verified execution receipts ${service.length}; not run: text ${text}, toml ${toml} (the rust blocks' dependencies), pre-release install lines ${skipped.length}`;
   return { violations, note, skipped };
 }
 

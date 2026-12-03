@@ -60,6 +60,45 @@ gets `CARGO_NET_OFFLINE=true` and `npm_config_offline=true`.
 The std arm runs the same tasks and is reported next to omni, not judged: its K1/K2 is what hugr-omni removes.
 K9–K11 are not this harness's (W14, Q2, the design partners).
 
+### Linux release K4 gate
+
+`node scripts/k4-ci.mjs` runs only the existing Rust and Node K4 measurements from this harness, sequentially,
+on Linux GitHub Actions. Each measures `omni-fixture exit=0` with 30 warm-up spawns and 1000 measured samples per
+arm, alternating Omni and the language's stdlib. Each fixture must exit with code zero; status checks happen after
+the measured elapsed time is captured. Both the time to the PID and the time to observed exit must satisfy
+the unchanged target above. A missing arm, incomplete run, malformed measurement or failure record cannot pass.
+The separate echo-supervisor regression measures IPC; it is not this product K4 measurement.
+
+Build prerequisites, from the Omni root, using the same target directory for all three commands:
+
+```bash
+cargo build --release --workspace --bins
+cargo build --release --manifest-path qa/Cargo.toml --target-dir target
+node scripts/build-artifacts.mjs linux-x64-gnu
+node scripts/k4-ci.mjs
+```
+
+`CARGO_TARGET_DIR` may choose another target directory; pass that same directory to the QA build's `--target-dir`.
+The gate selects the native release QA runner and fixture, and requires the staged distribution binaries at
+`dist/omni/linux-x64-gnu/{hugr_omni.node,hugr-omni-supervisor}`. Their hashes, build source commit and source trees
+must match `proof.json` from `build-artifacts.mjs` and this checkout. It never substitutes a native host build or
+an earlier debug addon. Rust measures the core statically linked into the QA host with the distribution supervisor;
+Node measures the distribution addon and supervisor through the checkout JS binding. The Node arm uses the current
+Node executable (22+). It runs Rust once, then Node once, with a 180 s bound for each and no retries. K4 alone needs
+no pinned workload downloads or orphan-oracle queries.
+
+The receipt is `qa/out/k4-ci/receipt.json`, beside the runners' raw stdout and stderr; `HUGR_K4_OUT` can choose
+another output directory. It retains the checked-out source commit and Omni tree, SHA-256 hashes of the measured
+binaries and measurement sources before and after the run, runtime versions, raw records and each metric's verdict.
+Tracked source changes and identity changes during measurement fail qualification. This receipt covers the
+distribution's native bytes; packing and clean installed-package qualification remain separate gates.
+
+Run it after builds and checks have finished, with no other harness work on that runner. The receipt includes CPU
+metadata and load/CPU snapshots before and after each language. The existing K4 contract defines no numerical
+quiet-load threshold, so this wrapper invents none and never retries until it obtains a favorable sample. A run
+with observed contention is retained for diagnosis; it does not settle the quiet-CI release requirement. Isolate
+measurement on a fresh Linux runner if contention prevents a decisive result.
+
 **Limits.** The measured part of a run (controls, runners, report; not the builds and the one-time fetch) has a
 budget: 6 minutes for `--quick` (the card's 5 plus a margin; 18 on Windows, where omni's `run()` tasks are checked
 one at a time and quick runs in CI), 30 for `--full` (on Windows with 200 agent commands instead of 600). Each runner

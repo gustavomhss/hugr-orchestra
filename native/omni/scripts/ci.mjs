@@ -11,7 +11,7 @@
 // prints how long each step took.
 import { spawnSync } from "node:child_process";
 import { readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 const os = { linux: "linux", darwin: "darwin", win32: "windows" }[process.platform];
 const release = process.argv.includes("--release") || process.env.RELEASE === "1" || /^v/.test(process.env.CI_COMMIT_TAG ?? "");
@@ -40,6 +40,9 @@ const steps = [
   { name: "plan sections", on: lint, cmd: ["python3", "scripts/plan-sections-check.py"] },
   { name: "rustfmt", on: lint, cmd: ["cargo", "fmt", "--all", "--", "--check"] },
   { name: "surface checks (own tests)", on: lint, cmd: ["node", "--test", "scripts/surface-check/surface.test.mjs", "scripts/guarantees-check/check.test.mjs", "scripts/skill-check/check.test.mjs"] },
+  { name: "K4 receipt controls", on: lint, cmd: ["node", "--test", "scripts/k4-ci.test.mjs"] },
+  { name: "service docs receipt controls", on: lint, cmd: ["node", "--test", "scripts/readme-check/service.test.mjs"] },
+  { name: "installed loader policy controls (simulated platforms)", on: lint, cmd: ["node", "--test", "bindings/node/test/loader-policy.mjs"] },
   { name: "surface parity", on: lint, cmd: ["node", "scripts/surface-check/parity.mjs"] },
   { name: "binding surface", on: lint, cmd: ["node", "scripts/surface-check/binding.mjs"] },
   { name: "guarantees ledger", on: lint, cmd: ["node", "scripts/guarantees-check/check.mjs"] },
@@ -83,33 +86,34 @@ const steps = [
     ...(t === "contract" ? [] : [{ name: `TS ${t} (bun)`, release: true, cmd: npx("bun@1", `bindings/node/test/${t}.mjs`) }]),
     { name: `TS ${t} (deno)`, release: true, cmd: npx("deno@2", "run", "-A", `bindings/node/test/${t}.mjs`) },
   ]),
-  { name: "docs blocks (run)", release: true, cmd: ["node", "scripts/readme-check/check.mjs"] },
-  { name: "skill blocks (run)", release: true, cmd: () => ["node", "scripts/readme-check/check.mjs", ...skillDocs()] },
-  { name: "K4 (release build)", release: true, cmd: ["cargo", "build", "--release", "--workspace", "--bins"] },
-  { name: "K4", release: true, cmd: ["cargo", "test", "--release", "-p", "hugr-omni", "--no-fail-fast", "--", "k4"] },
+  { name: "release workspace binaries", release: true, cmd: ["cargo", "build", "--release", "--workspace", "--bins"] },
+  { name: "transport latency regression (echo supervisor)", release: true, cmd: ["cargo", "test", "--release", "-p", "hugr-omni", "--no-fail-fast", "--", "k4"] },
+  { name: "K4 existing QA runner", on: lint, release: true, cmd: ["cargo", "build", "--locked", "--release", "--manifest-path", "qa/Cargo.toml", "--target-dir", resolve(target)] },
   ...packageSteps(),
+  { name: "docs blocks (run, service commands require their exact receipt)", release: true, cmd: ["node", "scripts/readme-check/check.mjs"],
+    env: () => os === "linux" ? { HUGR_SERVICE_DOCS_RECEIPT: resolve("dist/npm/proofs/linux-x64-gnu-docs.json") } : {} },
+  { name: "skill blocks (run)", release: true, cmd: () => ["node", "scripts/readme-check/check.mjs", ...skillDocs()] },
 ];
 
 // K9: the npm package of this OS, built as it ships and installed clean with npm, Bun and Deno.
 function packageSteps() {
-  const verify = (rt) => ({ name: `K9 verify (${rt})`, release: true, cmd: ["node", "bindings/node/npm/verify.mjs", "dist/tarballs", rt],
-    env: () => ({ HUGR_BUN: "npx -y bun@1", HUGR_DENO: "npx -y deno@2" }) });
-  const linux = "x86_64-unknown-linux-gnu";
+  const verify = (rt) => ({ name: `K9 verify (${rt})`, release: true, cmd: ["node", "bindings/node/npm/verify.mjs", os === "linux" ? "dist/npm/tarballs" : "dist/tarballs", rt],
+    env: () => ({ HUGR_BUN: "npx -y bun@1", HUGR_DENO: "npx -y deno@2",
+      ...(os === "linux" && rt === "node" ? { HUGR_SERVICE_PROOF: "1", HUGR_DOCS_PROOF: "1",
+        HUGR_SERVICE_DOCS_RECEIPT: resolve("dist/npm/proofs/linux-x64-gnu-docs.json") } : {}) }) });
   return [
     // Linux: built against glibc 2.17 with zig, and the floor checked.
     { name: "K9 zig", on: ["linux"], release: true, run: () => {
+      if (spawnSync("zig", ["version"]).status === 0 && spawnSync("cargo", ["zigbuild", "--version"]).status === 0) return null;
       for (const c of [["pip", "install", "--break-system-packages", "-q", "ziglang"], ["cargo", "install", "--locked", "-q", "cargo-zigbuild"]]) {
         if (spawnSync(c[0], c.slice(1), { stdio: "inherit" }).status !== 0) return `${c.join(" ")} failed`;
       }
       return null;
     } },
-    { name: "K9 build", on: ["linux"], release: true, cmd: ["cargo", "zigbuild", "--release", "-p", "hugr-omni-node", "--target", `${linux}.2.17`] },
-    { name: "K9 glibc floor", on: ["linux"], release: true, run: () => {
-      const dump = spawnSync("objdump", ["-T", join(target, linux, "release/libhugr_omni_node.so")], { encoding: "utf8" }).stdout ?? "";
-      const top = [...dump.matchAll(/GLIBC_([0-9.]+)/g)].map((m) => m[1]).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).pop();
-      return top === "2.17" ? null : `the addon needs GLIBC_${top}, above the 2.17 floor`;
-    } },
-    { name: "K9 pack", on: ["linux"], release: true, cmd: ["node", "bindings/node/npm/pack.mjs", "dist", "linux-x64-gnu"] },
+    { name: "K9 build and ABI receipt", on: ["linux"], release: true, cmd: ["node", "scripts/build-artifacts.mjs", "linux-x64-gnu"] },
+    { name: "K4 real spawn and exit with shipped binaries (Rust and Node)", on: ["linux"], release: true, cmd: ["node", "scripts/k4-ci.mjs"] },
+    { name: "K9 artifact mutation controls", on: ["linux"], release: true, cmd: ["node", "--test", "scripts/artifacts.node-smoke.mjs"], env: () => ({ HUGR_PROOF_REAL: "true" }) },
+    { name: "K9 pack", on: ["linux"], release: true, cmd: ["node", "bindings/node/npm/pack.mjs", "dist/npm", "linux-x64-gnu"] },
     // macOS and Windows: this machine's triple.
     { name: "K9 build", on: ["darwin", "windows"], release: true, cmd: () => ["cargo", "build", "--release", "-p", "hugr-omni-node", "-p", "omni-supervisor", "-p", "omni-service", "--target", host()] },
     { name: "K9 pack", on: ["darwin", "windows"], release: true,

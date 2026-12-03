@@ -77,8 +77,12 @@ async fn omni_once(fixture: &Path) -> Result<(Duration, Duration), String> {
         .spawn()
         .map_err(|e| e.to_string())?;
     let pid = t0.elapsed();
-    child.wait().await.map_err(|e| e.to_string())?;
-    Ok((pid, t0.elapsed()))
+    let status = child.wait().await.map_err(|e| e.to_string())?;
+    let exit = t0.elapsed();
+    if !status.success() {
+        return Err(format!("K4 omni fixture did not exit successfully: {status:?}"));
+    }
+    Ok((pid, exit))
 }
 
 /// std with its pipes, as omni has them (stdout and stderr captured, stdin at its end).
@@ -93,8 +97,12 @@ fn std_once(fixture: &Path) -> Result<(Duration, Duration), String> {
         .spawn()
         .map_err(|e| e.to_string())?;
     let pid = t0.elapsed();
-    child.wait().map_err(|e| e.to_string())?;
-    Ok((pid, t0.elapsed()))
+    let status = child.wait().map_err(|e| e.to_string())?;
+    let exit = t0.elapsed();
+    if !status.success() {
+        return Err(format!("K4 std fixture did not exit successfully: {status:?}"));
+    }
+    Ok((pid, exit))
 }
 
 fn p50(values: &mut [f64]) -> f64 {

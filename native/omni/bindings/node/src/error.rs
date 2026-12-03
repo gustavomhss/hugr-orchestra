@@ -44,6 +44,13 @@ pub fn configure(env: Env, supervisor: String) -> napi::Result<()> {
     hugr_omni::binding::supervisor(supervisor).map_err(|e| omni(&env, &e))
 }
 
+/// Internal loader hint from a resolved installed platform package. It cannot override another Env's explicit
+/// supervisor or change a process that has already started one. Public `configure()` remains explicit.
+#[napi]
+pub fn configure_default(env: Env, supervisor: String) -> napi::Result<()> {
+    hugr_omni::binding::supervisor_default(supervisor).map_err(|e| omni(&env, &e))
+}
+
 /// The environment's data goes with it. Its `OmniError` reference is let go of, not deleted: the environment is being
 /// torn down and frees it itself, and a dying environment may refuse the delete (Bun, with the termination of a Worker
 /// pending), which napi-rs would turn into a panic inside a finalizer.
