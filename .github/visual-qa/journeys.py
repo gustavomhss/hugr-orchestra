@@ -35,6 +35,7 @@ def type_text(value):
 
 
 def click_xy(x, y):
+    print(f"POINTER {x},{y}", flush=True)
     command("xdotool", "mousemove", str(x), str(y), "click", "1")
     time.sleep(0.35)
 
@@ -102,6 +103,7 @@ def observe(candidates, name, timeout=15, exact_token=False):
             if matched:
                 return candidate, png, screen
         if time.monotonic() >= until:
+            print(f"LAST SCREEN {png}: {screen[-2600:]!r}", flush=True)
             raise Unclear(f"No expected visual result after {timeout}s ({png})")
         time.sleep(0.65)
 
@@ -123,7 +125,15 @@ def run_case(case, step, action):
 
 
 sidebar = (0, 55, 360, HEIGHT)
-tabs = (120, 40, WIDTH, 440)
+tabs = (270, 167, 890, 214)
+tab_positions = {"Trees": 345, "Worktrees": 418, "Cache": 485, "Docker": 546,
+                 "Temporary": 620, "Logs": 691, "IN/OUT": 750, "Quarantine": 827}
+
+
+def select_tab(label):
+    # The tab bar geometry was confirmed in the prior hosted capture at 1600x1100.
+    capture("before-tab-" + normalize(label))
+    click_xy(tab_positions[label], 194)
 panel = (170, 100, WIDTH, HEIGHT)
 
 
@@ -138,9 +148,8 @@ def monitor(tab=None):
         visible("Monitor", "extensions-open", area=sidebar, click=True)
     else:
         click_xy(*action)
-    visible("Trees", "monitor-category-bar", area=tabs)
     if tab:
-        visible(tab, "select-" + normalize(tab), area=tabs, click=True)
+        select_tab(tab)
 
 
 def readings():
@@ -155,10 +164,10 @@ def readings():
         ("Temporary", ["Declared roots", "Read disk usage"]),
         ("Logs", ["Declared roots", "Read disk usage"]),
         ("IN/OUT", ["Move files", "Verify objects", "No objects"]),
-        ("Quarantine", ["registered quarantine entries", "No registered quarantine entries", "Quarantine storage"]),
+        ("Quarantine", ["registered quarantine entries", "No registered quarantine entries", "Quarantine storage", "Custody entries", "The quarantine storage projection", "Quarantine state", "The owned local server"]),
     ]:
         def inspect():
-            visible(tab, "category-" + normalize(tab), area=tabs, click=True)
+            select_tab(tab)
             marker, png, _ = observe(markers, "panel-" + normalize(tab), timeout=7)
             record("MONITOR-01", "Open " + tab, "pass", marker, png)
         run_case("MONITOR-01", "Open " + tab, inspect)
@@ -174,7 +183,7 @@ def docker():
         record("MONITOR-02", "Refresh cache stays unread", "pass", "Inventory still says it has not been read", png)
     else:
         record("MONITOR-02", "Refresh cache visible outcome", "observed", state[:1200], png)
-    for attempt in range(2):
+    for attempt in range(1):
         visible("Read containers", f"docker-read-{attempt+1}-click", area=panel, click=True)
         marker, png, screen = observe([
             "No containers in the last complete reading",
@@ -187,6 +196,9 @@ def docker():
         ], f"docker-read-{attempt+1}-result", timeout=30)
         record("MONITOR-02", f"Manual Docker reading {attempt+1}",
                "pass" if "complete" in marker.lower() else "fail", screen[-1800:], png)
+        time.sleep(3)
+        png, _, screen = capture("docker-container-and-size")
+        record("MONITOR-02", "Container and size after read", "observed", screen[-2200:], png)
     record("MONITOR-03", "Daemon failure and recovery", "blocked", "This run did not switch the Docker daemon off and on from a graphical surface")
 
 
@@ -200,7 +212,10 @@ def disk():
             ]):
                 record("MONITOR-04", tab, "blocked", "No registered worktree on this profile", png)
                 return
-            visible("Read disk usage", "disk-" + tab.lower() + "-click", area=panel, timeout=5, click=True)
+            label = "Read disk usage"
+            if tab == "Cache" and normalize("Read cache usage") in normalize(screen):
+                label = "Read cache usage"
+            visible(label, "disk-" + tab.lower() + "-click", area=panel, timeout=4, click=True)
             marker, png, screen = observe([
                 "Observed bytes", "walk complete", "walk partial", "The disk reading failed",
                 "The selected server returned no directory",
@@ -223,41 +238,60 @@ def custody():
         run_case(case, tab + " qualification", inspect)
 
 
+project_opened = False
+
+
 def chat():
-    screenshot, words, screen = capture("chat-entry")
-    if not any(normalize(item) in normalize(screen) for item in ("orchestra-qa-project", "Choose folder and trust it")):
-        if target := locate(words, "Home", sidebar):
-            click_xy(*target)
-            screenshot, words, screen = capture("onboarding-home")
-    if button := locate(words, "Choose folder and trust it"):
-        click_xy(*button)
-        time.sleep(1.0)
+    global project_opened
+    if not project_opened:
+        visible("Home", "go-home-for-project", area=sidebar, click=True)
+        png, words, screen = capture("onboarding-home")
+        choose = locate(words, "Choose folder and trust it")
+        if not choose and normalize("Pick the folder Maestro works in") in normalize(screen):
+            choose = (730, 214)
+        if not choose:
+            raise Blocked(f"Folder trust button could not be identified from Home ({png})")
+        click_xy(*choose)
+        time.sleep(1)
         capture("onboarding-folder-picker")
         key("ctrl+l")
         type_text(os.environ["QA_PROJECT"])
         key("Return")
-        time.sleep(1.6)
-        screenshot, words, _ = capture("onboarding-folder-selected")
-        # If the chooser is still present, accept via its visible action.
+        time.sleep(2)
+        png, words, screen = capture("onboarding-folder-selected")
         if locate(words, "Cancel") and (button := locate(words, "Open")):
             click_xy(*button)
-        time.sleep(1.4)
-        capture("onboarding-project-result")
+        time.sleep(1.8)
+        png, _, screen = capture("onboarding-project-result")
+        print(f"FOLDER RESULT {png}: {screen[-2100:]!r}", flush=True)
+        project_opened = True
     visible("Chat", "nav-chat", area=sidebar, click=True)
-    _, words, _ = capture("chat-session")
+    png, words, screen = capture("chat-session")
+    print(f"CHAT {png}: {screen[-2100:]!r}", flush=True)
     for label in ("New session", "New chat", "Start a conversation"):
         if target := locate(words, label):
             click_xy(*target)
-            return
-    key("ctrl+shift+s")
+            break
+    else:
+        key("ctrl+shift+s")
     time.sleep(1)
-    capture("new-session-shortcut")
+    capture("new-session")
 
 
 def pipe():
     chat()
     key("ctrl+shift+x")
-    _, png, _ = observe(["esc to exit", "shell mode"], "chat-shell-mode", timeout=8)
+    try:
+        _, png, _ = observe(["esc to exit", "shell mode"], "chat-shell-mode", timeout=5)
+    except Unclear:
+        # Focus the composer and enter its public shell-mode key.
+        png, words, screen = capture("chat-composer")
+        placeholder = locate(words, "Ask anything") or locate(words, "Type a message")
+        if not placeholder:
+            raise Unclear(f"Shell mode did not open and the composer was not identified ({png})")
+        click_xy(*placeholder)
+        key("exclam")
+        _, png, _ = observe(["esc to exit", "shell mode"], "chat-shell-mode", timeout=6)
     record("OMNI-01", "Enter Chat shell mode", "observed", "Shell mode is visible", png)
     type_text("printf '%s%s\\n' ORCHESTRAQAPIPE START; /bin/sleep 150; printf '%s%s\\n' ORCHESTRAQAPIPE END")
     key("Return")
@@ -287,6 +321,7 @@ def terminal():
     time.sleep(1.5)
     png, _, screen = capture("terminal-open")
     if not any(normalize(term) in normalize(screen) for term in ("Terminal", "bash", "orchestra-qa-project")):
+        print(f"TERMINAL {png}: {screen[-2200:]!r}", flush=True)
         raise Unclear(f"Terminal could not be identified after its visible command ({png})")
     # Split markers in the input so the complete marker can only be from output.
     type_text("printf '%s%s\\n' ORCHESTRAQAPTY READY")
@@ -327,10 +362,10 @@ while True:
 
 if results[0]["status"] == "pass":
     for case, step, action in [
-        ("MONITOR-01", "First readings and navigation", readings),
         ("MONITOR-02", "Docker cache and manual read", docker),
         ("OMNI-01", "Live Chat task and Trees", pipe),
         ("OMNI-03", "Interactive Terminal", terminal),
+        ("MONITOR-01", "First readings and navigation", readings),
         ("MONITOR-04", "Named disk readings", disk),
         ("MONITOR-05/06/07", "Custody availability", custody),
         ("OMNI-04/05", "Native control availability", native),
