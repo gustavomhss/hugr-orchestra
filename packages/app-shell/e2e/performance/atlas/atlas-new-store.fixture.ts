@@ -17,7 +17,7 @@ export async function prepareNewEvaluationStore(directory: string) {
   const store = join(directory, ".atlas")
   assert.ok(lstatSync(store).isDirectory() && !lstatSync(store).isSymbolicLink())
   const hash = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
-  const inventory = () => readdirSync(store, { recursive: true }).sort().map((path) => {
+  const inventory = () => readdirSync(store, { encoding: "utf8", recursive: true }).sort().map((path) => {
     const stat = lstatSync(join(store, path))
     assert.ok(!stat.isSymbolicLink() && (stat.isDirectory() || stat.isFile()), `Unsupported store entry: ${path}`)
     return { path, sha256: stat.isFile() ? hash(readFileSync(join(store, path))) : null }
