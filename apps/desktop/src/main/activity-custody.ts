@@ -3,6 +3,7 @@ import { isAbsolute } from "node:path"
 import { Omni } from "@orchestra/core/omni"
 import { ArtifactCustodyChannel } from "@orchestra/core/capability/artifact/custody-channel"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
+import { hasActivityCustody } from "./desktop-startup"
 
 const SOCKET = "ORCHESTRA_ACTIVITY_CUSTODY_SOCKET"
 const FD = "ORCHESTRA_ACTIVITY_CUSTODY_FD"
@@ -14,7 +15,7 @@ export type ActivityCustody = {
 }
 
 export function activityCustodyConfigured() {
-  return process.env[SOCKET] !== undefined || process.env[FD] !== undefined
+  return hasActivityCustody(process.env)
 }
 
 export function clearActivityCustodyEnvironment(env: NodeJS.ProcessEnv) {

@@ -30,8 +30,7 @@ import {
 import { revealWindow, safeWebContentsURL } from "./window-state"
 import { cleanupStoreFiles } from "./store-cleanup"
 import { resolveOwnedCli, startBackgroundCli } from "./background-cli"
-import { sidecarMode, startOwnedServe } from "./owned-serve"
-import { activityCustodyConfigured, loadActivityCustody } from "./activity-custody"
+import type { startOwnedServe } from "./owned-serve"
 import { startDockChannel } from "./dock-channel"
 import { nativeT, setNativeTranslations } from "./native-translations"
 import { applyDiskCacheCap } from "./disk-cache"
@@ -41,7 +40,7 @@ import { OmniSmoke } from "./omni-smoke"
 import { createDeepLinkDelivery } from "./deep-links"
 import type { LiveDeliveryOwner } from "./live-delivery-owner-contract"
 import type { LiveDeliveryConnection } from "./live-delivery-contract"
-import { createStartupFence, prioritizeOwnedStartup } from "./desktop-startup"
+import { createStartupFence, hasActivityCustody, prioritizeOwnedStartup, sidecarMode } from "./desktop-startup"
 import { rendererProtocol } from "./renderer-origin"
 
 // These process names keep their inherited values: Electron names the macOS Keychain item that encrypts saved browser
@@ -186,10 +185,13 @@ const main = Effect.gen(function* () {
     onboardingTest: Boolean(onboardingTestRoot),
   })
   OmniBoot.setup()
-  const custodyRequired = activityCustodyConfigured()
-  const custody = yield* Effect.promise(() => loadActivityCustody(app.isPackaged && SIDECAR_MODE === "owned" &&
-    !app.commandLine.hasSwitch("no-sandbox") && process.env.ELECTRON_DISABLE_SANDBOX !== "1" &&
-    (!app.commandLine.hasSwitch("ozone-platform") || app.commandLine.getSwitchValue("ozone-platform") === "wayland")))
+  const custodyRequired = hasActivityCustody(process.env)
+  const custody = custodyRequired ? yield* Effect.promise(async () => {
+    const { loadActivityCustody } = await import("./activity-custody")
+    return loadActivityCustody(app.isPackaged && SIDECAR_MODE === "owned" &&
+      !app.commandLine.hasSwitch("no-sandbox") && process.env.ELECTRON_DISABLE_SANDBOX !== "1" &&
+      (!app.commandLine.hasSwitch("ozone-platform") || app.commandLine.getSwitchValue("ozone-platform") === "wayland"))
+  }) : undefined
   if (custodyRequired && !custody) logger.warn("activity custody unavailable")
   if (custody) {
     app.commandLine.appendSwitch("ozone-platform", "wayland")
@@ -376,7 +378,7 @@ const main = Effect.gen(function* () {
       const environmentReady = earlyMacOwned
         ? sidecarLaunchEnv(app.getPath("userData"), shellEnvReady)
         : shellEnvReady.then(() => sidecarLaunchEnv(app.getPath("userData")))
-      const [cli, env, dock] = await Promise.allSettled([
+      const [cli, env, dock, owned] = await Promise.allSettled([
         resolveOwnedCli(logger, () => shellEnvReady.then((shellEnv) => shellEnv?.XDG_STATE_HOME), signal),
         environmentReady.then((environment) => {
           if (traceDesktopStartup) logger.log("owned sidecar environment ready")
@@ -395,14 +397,16 @@ const main = Effect.gen(function* () {
           shutdown.dock = channel
           if (traceDesktopStartup) logger.log("owned Dock channel ready")
         }, (channel) => channel.close()),
+        import("./owned-serve"),
       ])
       if (cli.status === "rejected") throw cli.reason
       if (env.status === "rejected") throw env.reason
       if (dock.status === "rejected") throw dock.reason
+      if (owned.status === "rejected") throw owned.reason
       signal.throwIfAborted()
       const sidecarEnv: Record<string, string | undefined> = { ...env.value, ...dock.value.env }
       const uid = process.getuid?.()
-      const sidecar = await startOwnedServe({
+      const sidecar = await owned.value.startOwnedServe({
         logger,
         privateActivityApproval: app.isPackaged,
         ...(app.isPackaged && process.platform === "linux" && uid && process.geteuid?.() && custody &&

@@ -1,5 +1,16 @@
 import { setTimeout } from "node:timers/promises"
 
+/** The desktop-owned child is the default; only "shared" selects the shared daemon. */
+export function sidecarMode(value: string | undefined) {
+  if (value === "shared") return "shared" as const
+  return "owned" as const
+}
+
+/** Even an empty inherited value must be consumed before a child can inherit it. */
+export function hasActivityCustody(env: NodeJS.ProcessEnv) {
+  return env.ORCHESTRA_ACTIVITY_CUSTODY_SOCKET !== undefined || env.ORCHESTRA_ACTIVITY_CUSTODY_FD !== undefined
+}
+
 /** Give acquisition priority while allowing a slow launch to show the window. */
 export async function prioritizeOwnedStartup(owned: Promise<unknown>, nativeReady: Promise<unknown>, graceMs = 2_000) {
   const timer = new AbortController()
