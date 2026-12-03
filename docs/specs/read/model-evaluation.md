@@ -1,6 +1,6 @@
 # Read evolution: model usability evaluation
 
-Status: **NOT_RUN**. Model selection: **MODEL_SELECTION_PENDING**. Numbers below are a proposed experiment budget and decision criteria, not measured results or statistical guarantees.
+Status: **PREPARED; live pilot NOT_RUN**. Deterministic runtime qualification passed at `1fa189fce0ab4ec6604c343113d54a3c2cdf0a0a`; the runtime/probe-staging follow-up is in progress. Models are pinned below. Planned counts and engineering targets are not measured task outcomes.
 
 ## Question
 
@@ -43,6 +43,23 @@ When discovery exposes an outline, C0 gets corresponding names and source ranges
 Use one tool named `read` in every episode. Do not reveal variant labels to the model. Alternate variant order. Do not teach the candidate through a special long task prompt. Include only its actual shipped tool definition and normal runtime guidance.
 
 Separate cold and warm conditions. Their prespecified distribution fits inside the three repetitions per cell; it does not silently double the model-episode budget. Do not warm indexes, parser or retention caches for only one variant. Reset state between episodes unless the scenario explicitly tests reuse. Additional deterministic parser timing is recorded separately from model episodes.
+
+## Frozen execution setup
+
+The [runner and artifact guide](evaluation/README.md) and [run configuration](evaluation/run.json) define the reproducible execution. C2 uses the actual shipped definition, with five top-level fields and a 177-word description. C0/C1 use the same corrected read/grep engine and canonical settlement; C0 has explicitly advertised synthetic recovery paths that translate only supplied references, so it is a generous experimental control rather than the historical product.
+
+| Profile | Provider/model | Request settings |
+|---|---|---|
+| Generalist | OpenRouter `openai/gpt-5.5` | 2,048 output tokens maximum, reasoning effort low; temperature omitted because the verified profile does not advertise it. |
+| Fast model | OpenRouter `anthropic/claude-haiku-4.5` | 2,048 output tokens maximum, temperature 0. |
+
+Availability and price metadata were checked through the configured provider's live model catalog on 2026-12-03 in [run 47131185030](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47131185030). Input/output list prices per million tokens were USD 5/30 for GPT-5.5 and USD 1/5 for Haiku 4.5. Actual provider cost is preferred; calculated or conservatively reserved amounts are labeled. No API keys or auth headers enter the recorded experiment.
+
+Each episode is a fresh process and has at most 12 tool calls, 16 provider turns, 120 seconds, 65,536 serialized input bytes per request and USD 0.75. Six independent ledgers reserve at most USD 20/6 each, for a USD 20 total campaign ceiling including retries, probes and adapter tasks. Every sent attempt reserves an intentionally conservative byte/token upper bound before the network request; absent metering keeps that reservation charged. Unknown/missing usage remains visible and is excluded from complete paired token comparisons.
+
+The 180 core episodes retain the prescribed cold/warm distribution: repetition 0 is cold; repetitions 1–2 prewarm the same unrelated TypeScript parser input for every variant. Cache placement is disabled in requests; provider-reported cache usage is still recorded. Five additional fresh-process timing samples separate parser first-load and warm execution, with no language server started by read.
+
+Five adapter tasks × two models run separately from the core comparison, and eight accounting probes measure the marginal input-token cost of read versus the same grep-only control. These are explicitly budgeted additional calls, not hidden repetitions of the core pilot. Maximum live shard concurrency is three so the campaign can overlap the repository's full test suite.
 
 ## Mandatory deterministic gate
 
@@ -141,12 +158,12 @@ Shared-evidence and UI work need explicit unauthorized replay, missing context, 
 
 | Evidence | Current value |
 |---|---|
-| Implementation source | WP01 corrected base: a241c1dc52b83cb0fad3eae2b3c66093ef1345a4. WP02 references/coverage: 300245fad4ec10a6b07588e7b3ab47f7ef2c4517. WP03 structural source is pinned in wp03-evidence.md. Complete C0/C1/C2 comparison builds not yet frozen; select.since is not implemented. |
-| Model IDs and provider payloads | MODEL_SELECTION_PENDING |
-| Deterministic CI receipt | WP01 passed. WP02 text/directory/reference gate passed: 178 tests and full core typecheck; see wp02-evidence.md. WP03 structural invariants are recorded separately in wp03-evidence.md. Delta/adapter invariants remain pending. |
+| Implementation source | WP01 corrected base: a241c1dc52b83cb0fad3eae2b3c66093ef1345a4. WP02 references/coverage: 300245fad4ec10a6b07588e7b3ab47f7ef2c4517. WP03 structural source is pinned in wp03-evidence.md. All C2 operations, including select.since, five adapters and sharing, are implemented. Final qualified runtime: `1fa189fce0ab4ec6604c343113d54a3c2cdf0a0a`; the finite manifest freezes exact fixture bytes and normalized definitions at execution. |
+| Model IDs and provider payloads | Pinned OpenRouter GPT-5.5 and Haiku 4.5 profiles above; dry actual-definition/fixture freezing and R08 reconstruction passed; final probe-staging gate pending |
+| Deterministic CI receipt | WP01 passed. WP02 text/directory/reference gate passed: 178 tests and full core typecheck; see wp02-evidence.md. WP03 structural invariants are recorded separately in wp03-evidence.md. Final combined delta/adapter/reference/Task gate passed: [147 tests, 13 files, full Core typecheck](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47141022484). |
 | Pilot raw episodes | NOT_RUN |
 | Extended scenarios and reason | NOT_RUN |
 | Chosen candidate and measured rationale | PENDING |
-| Remaining limitations | WP01–WP03 runtime evidence is limited to each declared deterministic scope. The current five-field interface and sub-180-word description are source checks, not measured model usability. Provider schema/token accounting, actual-model comparison, separate parser/server latency, later capabilities and UI remain unqualified. |
+| Remaining limitations | The five-field interface and 177-word description remain source measurements, not model-usability evidence. Runtime and UI scopes are qualified; actual-model outcomes, measured provider token ratios and the full epic gate remain pending. Automatic context-dependent omission stays disabled. |
 
 Evaluation is complete when the contract is correct, the finite pilot has run, differences and uncertainty are recorded, and a surface has been chosen. A documentation-only PR does not satisfy this gate.
