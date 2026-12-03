@@ -75,7 +75,7 @@ function verifySignedApp(bundle: string, version: string) {
   assert.equal(run("/usr/libexec/PlistBuddy", "-c", "Print :CFBundleShortVersionString", plist), version)
   assert.equal(run("/usr/libexec/PlistBuddy", "-c", "Print :CFBundleExecutable", plist), "HuGR Orchestra")
   const bundleID = run("/usr/libexec/PlistBuddy", "-c", "Print :CFBundleIdentifier", plist)
-  run("lipo", "-verify_arch", "arm64", path.join(contents, "MacOS/HuGR Orchestra"))
+  run("lipo", path.join(contents, "MacOS/HuGR Orchestra"), "-verify_arch", "arm64")
   run("codesign", "--verify", "--deep", "--strict", bundle)
   assert.match(run("spctl", "-a", "-t", "exec", "-vv", bundle), /^source=Notarized Developer ID/m)
   const signing = run("codesign", "-dv", "--verbose=4", bundle)

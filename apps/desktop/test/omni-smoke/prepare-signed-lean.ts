@@ -69,7 +69,7 @@ assert.equal(run("/usr/libexec/PlistBuddy", "-c", "Print :CFBundleShortVersionSt
 assert.equal(run("/usr/libexec/PlistBuddy", "-c", "Print :CFBundleExecutable", plist), "HuGR Orchestra")
 const executable = path.join(bundle, "MacOS", "HuGR Orchestra")
 const resources = path.join(bundle, "Resources")
-run("lipo", "-verify_arch", target === "x64" ? "x86_64" : "arm64", executable)
+run("lipo", executable, "-verify_arch", target === "x64" ? "x86_64" : "arm64")
 run("codesign", "--verify", "--deep", "--strict", "--verbose=2", app)
 const signingIdentity = run("codesign", "-dv", "--verbose=4", app)
 assert.match(signingIdentity, /^Authority=Developer ID Application:/m)
