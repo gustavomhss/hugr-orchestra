@@ -9,6 +9,6 @@ A comparação reutilizou um [snapshot capturado no R34](../../r34/navigation/RE
 | [Bun 1.3.14](bun-pairs.json) | 1.340,6 ms | 652,8 ms | 685,7 ms |
 | [Chromium 158](chromium-pairs.json) | 1.206,8 ms | 779,5 ms | 322,7 ms |
 
-A comparação de conteúdo conferiu o SHA-256 `7c2f30b55749882117c99023ae7b8ca4352ed124fed0c759ad1b37d8ca2398e8` dos nós apresentados, dos mapas para cinco escopos e das relações de consumo. Os testes focais executaram 37 casos e 151 asserções, sem falhas, incluindo o caso de arquivo repetido, ciclo e nó órfão.
+A comparação de conteúdo conferiu o SHA-256 `7c2f30b55749882117c99023ae7b8ca4352ed124fed0c759ad1b37d8ca2398e8` dos nós apresentados, dos mapas para cinco escopos e das relações de consumo. Os testes focais executaram 37 casos e 151 asserções, sem falhas, incluindo o caso de arquivo repetido, ciclo e nó órfão. A checagem TypeScript focada nos dois arquivos mudou de escopo depois que a checagem completa do app foi interrompida durante a etapa E2E. A checagem focada passou sob as opções estritas do app. Os guards de repositório passaram com zero gates e erros.
 
 A coleta mede computação isolada com um snapshot arquivado, sem comparar partidas da aplicação ou calibrar um p95 do protocolo representativo. O ensaio local da página inteira não chegou a executar o cenário. O recibo de bitmap da R36 continua sendo a evidência vigente para RES-05.
