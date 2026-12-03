@@ -50,6 +50,7 @@ export const DocumentSymbol = Schema.Struct({
   selectionRange: Range,
 }).annotate({ identifier: "DocumentSymbol" })
 export type DocumentSymbol = typeof DocumentSymbol.Type
+export type DocumentSnapshot = LSPClient.DocumentSnapshot
 
 export const Status = Schema.Struct({
   id: Schema.String,
@@ -132,6 +133,8 @@ export interface Interface {
   readonly references: (input: LocInput) => Effect.Effect<any[]>
   readonly implementation: (input: LocInput) => Effect.Effect<any[]>
   readonly documentSymbol: (uri: string) => Effect.Effect<(DocumentSymbol | Symbol)[]>
+  /** Active clients only; never resolves a server root, starts a process or rereads the file. */
+  readonly documentSymbolSnapshot: (input: { file: string; text: string }) => Effect.Effect<readonly DocumentSnapshot[]>
   readonly workspaceSymbol: (query: string) => Effect.Effect<Symbol[]>
   readonly prepareCallHierarchy: (input: LocInput) => Effect.Effect<any[]>
   readonly incomingCalls: (input: LocInput) => Effect.Effect<any[]>
@@ -418,6 +421,21 @@ const layer = Layer.effect(
       return (results.flat() as (DocumentSymbol | Symbol)[]).filter(Boolean)
     })
 
+    const documentSymbolSnapshot = Effect.fn("LSP.documentSymbolSnapshot")(function* (input: { file: string; text: string }) {
+      if (state.closing || (!FSUtil.contains(location.directory, input.file) &&
+        !FSUtil.contains(location.project.directory, input.file))) return []
+      const extension = path.parse(input.file).ext || input.file
+      // Only already-running matching clients participate. hasClients/getClients also discover or start servers.
+      const clients = state.clients.filter((client) => {
+        const server = state.servers[client.serverID]
+        return client.connected && FSUtil.contains(client.root, input.file) && server &&
+          (!server.extensions.length || server.extensions.includes(extension))
+      }).slice(0, 4)
+      const results = yield* Effect.promise(() => Promise.all(clients.map((client) =>
+        client.documentSymbolSnapshot({ path: input.file, text: input.text }))))
+      return results.filter((result): result is DocumentSnapshot => result !== undefined)
+    })
+
     const workspaceSymbol = Effect.fn("LSP.workspaceSymbol")(function* (query: string) {
       const results = yield* runAll((client) =>
         client.connection
@@ -476,6 +494,7 @@ const layer = Layer.effect(
       references,
       implementation,
       documentSymbol,
+      documentSymbolSnapshot,
       workspaceSymbol,
       prepareCallHierarchy,
       incomingCalls,

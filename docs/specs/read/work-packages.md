@@ -1,6 +1,6 @@
 # Read evolution: work packages
 
-Status: **WP01 implemented and qualified; WP00 partially complete; WP02–WP07 not started**. This is the approved scope broken into reviewable increments. Completed corrective evidence is recorded in [wp01-evidence.md](wp01-evidence.md). Source baseline: `dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33`.
+Status: **WP01, the WP02 text/directory foundation and WP03 structural reading implemented; WP00 partial; WP03 model comparison pending; WP04–WP07 not started**. This is the approved scope broken into reviewable increments. Evidence is recorded in [wp01-evidence.md](wp01-evidence.md), [wp02-evidence.md](wp02-evidence.md) and [wp03-evidence.md](wp03-evidence.md). Source baseline: `dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33`.
 
 Each increment must record its source SHA, actual changed paths, invariant coverage, GitHub Actions run URLs, review disposition and remaining limitations. Repository `AGENTS.md` rules apply. Run scoped tests through GitHub Actions on Linux. Run the required full qualification once at integration, not for every documentation change.
 
@@ -32,6 +32,8 @@ Acceptance: the original four failures have end-to-end regressions; include a la
 
 Dependencies: WP01. Supplies the foundation for advanced capabilities.
 
+Delivered scope: source acquisition and final coverage for text/directories, optimistic verified continuation, and exact retained-rendering replay. The runtime exposes four fields: path, offset, limit and ref. The generic reference and projection contracts are ready for later producers; structural/adapter-specific continuation and coverage are qualified when WP03/WP05 implement those producers. Images retain their existing behavior and do not receive these text/directory receipts. See wp02-evidence.md for limits.
+
 - T02.1 Define source identity, source revision/verification guarantee, representation identity, requested coverage, acquired coverage and final delivered coverage separately.
 - T02.2 Finalize delivery receipts after generic output bounding. Support disjoint ranges when head/tail bounding removed a middle section. Do not introduce a second tool executor or settlement path.
 - T02.3 Add bounded, expiring references for prepared read operations. Bind operation, source, revision, representation, selection and position. Reauthorize every replay, including cached and cross-agent content.
@@ -45,6 +47,8 @@ Acceptance: altered files cannot produce mixed-revision pagination; stale, malfo
 ## WP03 — Structural reading
 
 Dependencies: WP02. Grammar discovery can be prototyped earlier without changing runtime behavior.
+
+Delivered: one optional select field for direct symbols, exact Markdown headings, strict JSON Pointers and bounded outlines; revision-bound span/candidate continuations; literal source coverage; warm-only captured-text LSP and lazy existing-parser fallback. T03.1–T03.4 have deterministic implementation evidence in wp03-evidence.md. T03.5 remains incomplete: actual-model candidate comparison, provider token accounting and separate cold/warm latency measurements are NOT_RUN. The syntax is provisional until that evaluation; this is not full campaign qualification.
 
 - T03.1 Use existing LSP capabilities where appropriate, normalize nested document symbols and bind results to the source revision. Measure cold-start separately. A normal text read must not start or wait for LSP.
 - T03.2 Implement direct known-symbol selection with ambiguity candidates and literal source spans. Introduce parser fallback only where the measured coverage or latency justifies it.
@@ -114,10 +118,10 @@ Acceptance: deterministic invariants pass, basic model workflows have no materia
 
 | Package | Implementation | Runtime evidence | Model/UI evidence |
 |---|---|---|---|
-| WP00 | PARTIAL: deterministic fixtures delivered; model runner pending | WP01 regression CI passed | NOT_RUN |
+| WP00 | PARTIAL: deterministic fixtures delivered; model runner pending | WP01 and WP02 regression CI passed | NOT_RUN |
 | WP01 | IMPLEMENTED | Qualified; 136-test suite, final 26-test presentation gate, core typecheck | Model comparison not part of this corrective increment |
-| WP02 | NOT_STARTED | NOT_RUN | NOT_RUN |
-| WP03 | NOT_STARTED | NOT_RUN | NOT_RUN |
+| WP02 | IMPLEMENTED for text/directories and retained renderings; future producers integrate in WP03/WP05 | Qualified: 178 tests/16 files, full core typecheck, independent findings closed | Actual-model evaluation and UI NOT_RUN |
+| WP03 | Structural selection IMPLEMENTED; T03.5 model comparison pending | Qualified: 241-test broad runtime gate, final 25-test gate, full core typecheck; independent review closed | Actual-model comparison and separate latency benchmark NOT_RUN |
 | WP04 | NOT_STARTED | NOT_RUN | NOT_RUN |
 | WP05 | NOT_STARTED | NOT_RUN | NOT_RUN |
 | WP06 | NOT_STARTED | NOT_RUN | NOT_RUN |

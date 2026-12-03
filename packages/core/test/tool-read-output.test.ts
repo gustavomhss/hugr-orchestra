@@ -25,7 +25,11 @@ const it = testEffect(Layer.empty)
 const sessionID = SessionV2.ID.make("ses_read_output")
 const fragments = "JSONL source fragments: concatenate each record's decoded text in order."
 const Fragment = Schema.Struct({ line: PositiveInt, part: PositiveInt, text: Schema.String })
-const Continuation = Schema.Struct({ path: Schema.String, offset: PositiveInt })
+const Continuation = Schema.Union([
+  Schema.Struct({ path: Schema.String, offset: PositiveInt }),
+  Schema.Struct({ ref: Schema.String }),
+])
+type ReadInput = { path: string; offset?: number; limit?: number } | { ref: string }
 
 const permission = Layer.succeed(
   PermissionV2.Service,
@@ -93,7 +97,7 @@ describe("read output recovery through canonical settlement", () => {
         const recovered = yield* recoverArtifact(registry, artifact, 7)
         expect(recovered).toBe(yield* Effect.promise(() => Bun.file(artifact).text()))
         const continuation = splitContinuation(recovered)
-        expect(continuation.input).toEqual({ path: "long.txt", offset: 2 })
+        expectContinuation(continuation.input, "long.txt", 2)
         const acquired = decodeFragments(recovered, 1)
         expect(Buffer.from(acquired)).toEqual(Buffer.from(first))
 
@@ -117,7 +121,7 @@ describe("read output recovery through canonical settlement", () => {
           yield* Effect.promise(() => Bun.write(path.join(root, "lines.txt"), source))
 
           const recovered: string[] = []
-          let input: { path: string; offset?: number; limit?: number } = { path: "lines.txt", limit: 12 }
+          let input: ReadInput = { path: "lines.txt", limit: 12 }
           for (let index = 0; index < 17; index++) {
             const settled = yield* settleTool(registry, call(input, "limited-source-" + index))
             expect(settled.outputPaths ?? []).toEqual([])
@@ -133,8 +137,8 @@ describe("read output recovery through canonical settlement", () => {
             if (next === undefined) throw new Error("Truncated source page omitted its continuation offset")
             const continuation = splitContinuation(visible)
             expect(continuation.body).toBe(page.content)
-            expect(continuation.input).toEqual({ path: "lines.txt", offset: next })
-            expect(continuation.input.offset).toBeGreaterThan(input.offset ?? 1)
+            expectContinuation(continuation.input, "lines.txt", next)
+            expect(next).toBeGreaterThan(page.offset)
             recovered.push(continuation.body)
             input = continuation.input
           }
@@ -167,14 +171,16 @@ describe("read output recovery through canonical settlement", () => {
           const recovered = yield* recoverArtifact(registry, artifact, 1, 2, 1_000)
           expect(recovered).toBe(yield* Effect.promise(() => Bun.file(artifact).text()))
           const continuation = splitContinuation(recovered)
-          expect(continuation.input).toEqual({ path: "small-budget.txt", offset: 2 })
+          expectContinuation(continuation.input, "small-budget.txt", 2)
           const acquired = decodeFragments(recovered, 1)
           expect(Buffer.from(acquired)).toEqual(Buffer.from(first))
 
           const resumed = yield* settleTool(registry, call(continuation.input, "small-budget-resume"))
           expect(resumed.outputPaths ?? []).toEqual([])
           expectBudget(nativeText(resumed), 2, 1_000)
-          expect(Buffer.from(acquired + nativeText(resumed))).toEqual(Buffer.from(first + last))
+          const tail = Schema.decodeUnknownSync(ReadToolFileSystem.TextPage)(resumed.output?.structured)
+          expect(tail.representation).toBe("line-chunks")
+          expect(Buffer.from(acquired + decodeFragments(nativeText(resumed), 2))).toEqual(Buffer.from(first + last))
         }),
       new Config.Info({ tool_output: new ConfigToolOutput.Info({ max_lines: 2, max_bytes: 1_000 }) }),
     ),
@@ -219,19 +225,32 @@ function managedArtifact(settled: ToolRegistry.Settlement, root: string) {
   const artifact = settled.outputPaths?.[0]
   if (!artifact) throw new Error("Expected a managed output artifact")
   expect(path.dirname(artifact)).toBe(path.join(root, "state", ToolOutputStore.MANAGED_DIRECTORY))
-  expect(nativeText(settled)).toContain(artifact)
+  const replay = Schema.decodeUnknownSync(Schema.Struct({
+    read: Schema.Struct({
+      replay: Schema.Struct({ ref: Schema.String }).pipe(Schema.optional),
+    }).pipe(Schema.optional),
+  }))(settled.output?.structured).read?.replay
+  expect(nativeText(settled)).toContain(replay ? JSON.stringify({ ref: replay.ref }) : artifact)
   return artifact
 }
 
 function splitContinuation(text: string) {
   const boundary = text.indexOf("\n")
   const header = boundary < 0 ? "" : text.slice(0, boundary)
-  const match = /(?:^| )Continue reading source: read\((\{[^\n]+\})\)$/.exec(header)
+  const match = /\bread\((\{[^\n]+\})\)/.exec(header)
   if (!match?.[1]) throw new Error("Expected a visible, executable read continuation in the metadata line")
   return {
     body: text.slice(boundary + 1),
     input: Schema.decodeUnknownSync(Continuation)(JSON.parse(match[1])),
   }
+}
+
+function expectContinuation(input: typeof Continuation.Type, path: string, offset: number) {
+  if ("ref" in input) {
+    expect(input.ref).toMatch(/^readref_[a-f0-9]{32}$/)
+    return
+  }
+  expect(input).toEqual({ path, offset })
 }
 
 function decodeFragments(text: string, sourceLine: number) {
@@ -257,10 +276,9 @@ function recoverArtifact(
   return Effect.gen(function* () {
     const contents: string[] = []
     let offset = 1
+    let input: ReadInput = { path: artifact, offset, limit }
     for (let pageIndex = 0; pageIndex < 128; pageIndex++) {
-      const settled = yield* settleTool(registry, call(
-        { path: artifact, offset, limit }, "artifact-" + pageIndex,
-      ))
+      const settled = yield* settleTool(registry, call(input, "artifact-" + pageIndex))
       // An artifact of escaped fragments must not recursively become more escaped fragments or another artifact.
       expect(settled.outputPaths ?? []).toEqual([])
       const page = Schema.decodeUnknownSync(ReadToolFileSystem.TextPage)(settled.output?.structured)
@@ -277,10 +295,11 @@ function recoverArtifact(
       if (next === undefined) throw new Error("Truncated artifact page omitted its continuation offset")
       const continuation = splitContinuation(visible)
       expect(continuation.body).toBe(page.content)
-      expect(continuation.input).toEqual({ path: artifact, offset: next })
-      expect(continuation.input.offset).toBeGreaterThan(offset)
+      expectContinuation(continuation.input, artifact, next)
+      expect(next).toBeGreaterThan(offset)
       contents.push(continuation.body)
-      offset = continuation.input.offset
+      offset = next
+      input = continuation.input
     }
     throw new Error("Artifact recovery did not terminate within the fixture's bounded page count")
   })

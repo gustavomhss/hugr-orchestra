@@ -48,6 +48,8 @@ type Config<
 > = {
   readonly description: string
   readonly input: Input
+  /** Opt in to rejecting undeclared arguments before a decoder can strip them. */
+  readonly inputParseOptions?: { readonly onExcessProperty: "error" }
   readonly output: Output
   readonly structured?: Structured
   readonly toStructuredOutput?: (input: {
@@ -100,7 +102,7 @@ export function make<
       return definition
     },
     settle: (call, context) =>
-      Schema.decodeUnknownEffect(config.input)(call.input).pipe(
+      Schema.decodeUnknownEffect(config.input, config.inputParseOptions)(call.input).pipe(
         Effect.mapError((error) => new ToolFailure({ message: `Invalid tool input: ${error.message}` })),
         Effect.flatMap((input) =>
           config.execute(input, context).pipe(

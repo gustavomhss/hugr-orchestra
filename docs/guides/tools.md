@@ -6,7 +6,7 @@ Everything an agent can call: the built-in file, shell and web tools, Maestro's 
 
 | Tool | What it does |
 | --- | --- |
-| `read` | Native text, recoverable source pages, directory listings and images up to 20 MB. [Details](#read) |
+| `read` | Native text, structural selections, recoverable pages, directory listings and images up to 20 MB. [Details](#read) |
 | `write`, `edit` | Write and change files; return the language server's diagnostics for the changed file |
 | `apply_patch` | Multi-file patches with tolerant hunk matching; validates every file before writing any |
 | `bash` | Commands with a timeout (2 minutes default, 10 at most) and a 1 MB output cap; background jobs through `process_get`, `process_wait`, `process_cancel` |
@@ -31,28 +31,50 @@ The redirect guard checks the addresses a target name resolves to before the nex
 
 ## `read`
 
-A normal call still needs only `path`; `offset` and `limit` remain optional. Text reaches the model directly, while structured source metadata remains available for inspection.
+Read a file or list one directory with `read({ path, offset?, limit?, select? })`. Structural selection uses `select` without `offset`; ordinary reads require no extra argument. When a result supplies a prepared reference, copy `read({ ref })` exactly. A reference is used alone: it already fixes its source, revision, representation, position and maximum requested budget. Current permissions and output limits are checked again.
 
-| Input | Behavior |
-| --- | --- |
-| Small UTF-8 file | Returned whole when it fits the configured output budget, without line numbers or JSON escaping around the text. |
-| Paged file | Uses 1-based source-line `offset` and `limit`, up to the requested limit and the effective output budget. The normal cap remains 2,000 lines / 50 KiB, with room reserved for continuation. |
-| Long source line in a page, or a line exceeding its available byte budget | Labeled JSONL records `{line, part, text}` preserve the selected source. Concatenating the decoded `text` fields in order restores the selection, including Unicode, BOM and line endings. |
-| Final response exceeds the output budget | The normal output store retains the complete response and returns its managed path. Read that path with `offset`/`limit`; fragment records are sized to remain recoverable under the same budget. |
-| Directory | Lists one level, directories first, with entry-based pagination. Names containing control characters are quoted/escaped so one filename remains one entry. |
-| Image (JPEG, PNG, GIF, WebP, up to 20 MiB) | Detected from its bytes and sent as an attachment; existing image normalization remains in effect. |
-| Binary, PDF, invalid UTF-8 | Refused with the specific actionable error. PDF/document adapters are not part of this corrective increment. |
-| Path outside the working directory | Asks for external-directory permission first; relative paths resolve from the working directory. |
+| Situation | Result |
+|---|---|
+| Small UTF-8 file | Native text, without a fixed action menu or an extra required argument. |
+| Paged text | One-based source-line offset/limit; ordinary text pages normalize line separators. Follow the supplied continuation. |
+| Long source line | Labeled JSONL records `{line, part, text}` preserve the selected source, including Unicode, BOM and original line endings. Concatenate the decoded text fields. |
+| Output exceeds the final budget | The usual managed output path remains available, and a prepared replay recovers the exact retained rendering. Replay emits one JSON object with a text field per response; decode and concatenate those fields in order. |
+| Directory | One level, directories first, with a trailing separator. Offset/limit count entries. Names containing control characters are quoted as one entry. |
+| Supported image | JPEG, PNG, GIF and WebP up to 20 MiB return as attachments. Other binary formats and malformed UTF-8 are refused. |
 
-The continuation identifies the next source offset. When it includes a complete call, reuse that call; a very long source path uses a compact instruction to keep the same path and advance the offset. The compact header occupies at most one line.
+### Structural selections
 
-Recoverable pagination requires at least two output lines and 512 bytes. A smaller configured budget produces an explicit pagination-budget error when paging is required. A complete small result may still fit a smaller budget.
+| Request | Result |
+|---|---|
+| `read({path:"packages/core/src/tool/read.ts", select:{symbol:"retainedFragment"}})` | A literal definition when the available symbol set identifies it unambiguously. A qualified name can distinguish nested symbols. |
+| `read({path:"README.md", select:{heading:"Configuration"}})` | The exact document-level heading section, including subsections, ending before the next heading of equal or shallower depth. Match literal inline text, including markup and case. |
+| `read({path:"package.json", select:{pointer:"/scripts/test"}})` | The literal JSON value, without reserialization. RFC 6901 escaping uses `~0` for `~` and `~1` for `/`; the empty pointer selects the root. Null, missing values and invalid array indexes have different outcomes. |
+| `read({path:"README.md", select:{outline:true}, limit:10})` | A bounded navigation page with ready references. Markdown outlines list document-level headings, JSON outlines list immediate root entries, and code outlines list discovered symbols. |
 
-Successful file reads acquire and hash the same bytes up to 4 MiB. The overwrite guard is committed only after the canonical tool result settles successfully; a failed read, output-retention failure or interruption preserves the previous guard. A full-source digest used to protect a partial read does not claim the entire file was shown to the model. Larger sources keep the existing untracked overwrite policy.
+Known targets need no preliminary outline call. Duplicate headings, symbols or JSON members return candidates with exact span references; no first match is chosen silently. Each candidate and continuation verifies the original source revision and reauthorizes the source. A candidate from an outline preserves the original requested limit; generated navigation lines never claim to be literal source bytes.
 
-An acquisition that grows past the tracking cap, or an individual requested source line above 4 MiB, is refused explicitly. Large files with bounded source lines remain pageable in streaming mode.
+Structural capture is bounded to 4 MiB of UTF-8, hashed from the same bytes used for selection. Markdown supports ATX/Setext headings and excludes headings inside code, HTML, quotes and list items. JSON Pointer requires strict JSON. Markdown/JSON parsing has explicit depth, token and candidate limits; unsupported or oversized input offers a line-read fallback.
 
-*Example:* for a large test log, use `grep` to locate the failure, then `read` with that source-line offset. Follow the returned continuation when more source lines are needed; a managed recovery path refers to the retained response, not to the original source path.
+Symbols reuse already-running LSP clients that advertise text synchronization, synchronized to the captured text and checked for UTF-16 source coordinates, with a three-second request budget. Failed synchronization makes that document ineligible for snapshot reuse for the life of the client. Hierarchical document symbols provide definition ranges; legacy flat locations are treated as partial and sent through the parser fallback. They do not start a server. If no usable result is available, the existing Tree-sitter grammars load lazily for TypeScript/TSX/JavaScript, Python, Go and Rust, within their 2 MiB parser cap. Partial indexes can supply a labeled outline; they cannot prove a unique direct selection. First parser-load latency and actual-model task efficiency are not yet separately benchmarked.
+
+Selected content preserves original bytes, including Unicode and CR/LF/CRLF. Limit counts logical source lines; a byte limit can split within a long line, and its supplied continuation remains inside the selected span. A two-line output budget uses a labeled JSON text fragment: decode and concatenate. A structural receipt's `scope` is the full selected UTF-16 span; `delivered.complete` concerns only the current rendered page and can be true while `more:true`. The recorded delivered byte ranges identify exactly which source content survived final bounding.
+
+### Continuation and coverage
+
+A source continuation and a retained replay have different guarantees. A continuation verifies the expected digest against the same acquisition used to render the next page; if the source or its kind changed, it refuses and supplies a fresh path-read action. A replay reads the previously retained representation and can therefore recover it after the source changes. It always reauthorizes the original source, including external-directory permission; an opaque reference grants no access.
+
+References are local to the current Location and Session. Another agent in that Session still needs permission. Cross-session sharing is not implemented. References expire after 15 minutes and may be evicted under bounded retention: at most 256 references, 32 MiB of retained bytes and 8 MiB of operation metadata per Location. A retained artifact is limited to 16 MiB to allow escaped renderings of bounded source content. Failed and unreferenced artifacts remain charged until cleanup proves their removal; cleanup runs on later reference admission or explicitly, with the existing output-store cleanup as a fallback. Expired, evicted, malformed or changed references fail explicitly.
+
+Files up to 4 MiB are acquired and hashed from the same bytes. This identifies the acquired sequence; it is not an atomic filesystem snapshot. Larger files remain streaming and untracked, and their path continuations explicitly say that they read current bytes. They do not receive a versioned source-continuation reference. A directory reference verifies the complete visible listing.
+
+The structured read receipt separates source identity, revision, requested scope, acquired coverage, representation and final delivered coverage. Delivered ranges are derived after generic bounding and the context-pressure nudge, so a retained head and tail never imply that the middle was shown. A cut JSONL record does not certify delivery of its complete source fragment. Normalized text lines, literal UTF-8 and JSONL source fragments are distinct representations. Receipt completeness concerns the selected rendering; it does not certify whole-source coverage or presence in a later model request.
+
+Successful native file reads confirm the whole-file overwrite guard only after canonical settlement succeeds. Failure, late retention failure or interruption preserves the prior guard. Replaying old retained content does not replace a newer overwrite guard. Localized edit and patch conflict rules remain unchanged.
+
+An individual source line over 4 MiB is refused. Recoverable pagination requires at least two lines and 512 bytes; a smaller complete ordinary file may still fit. Prepared replay respects both its original maximum and the current budget, including reductions, and can advance through a long line without another recursive artifact.
+
+Comparisons, format adapters and cross-session shared evidence remain later increments. Structural selection and prepared references have deterministic regression coverage; actual-model usability evaluation is recorded separately in the read specification.
+
 ## Maestro's tools
 
 | Group | What it holds |

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { setupRelay } from "./relay.fixture"
+import { fitRelayCanvas, setupRelay } from "./relay.fixture"
 
 test.use({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block", locale: "en-US" })
 test.setTimeout(180_000)
@@ -22,28 +22,40 @@ async function workflows(page: Page) {
   await expect(canvas(page)).toBeVisible()
 }
 
+async function openImplementDetails(page: Page) {
+  await fitRelayCanvas(page)
+  const tile = canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile')
+  await expect(tile).toBeInViewport()
+  await tile.dblclick()
+  await expect(page).toHaveURL(/\/relay-wp-execute\/node\/green\.implement$/)
+  await expect(details(page)).toBeVisible()
+}
+
 test("cold review: pending save fails after navigation; returning restores exact draft and explicit retry", async ({ page }) => {
   const state = await setupRelay(page)
   await workflows(page)
-  await canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile').dblclick()
+  await openImplementDetails(page)
   const pending = Promise.withResolvers<void>()
-  const arrived = Promise.withResolvers<void>()
+  let arrived = false
   await page.route("**/api/relay/document/relay-wp-execute*", async (route) => {
     if (route.request().method() !== "PATCH") return route.fallback()
-    arrived.resolve()
+    arrived = true
     await pending.promise
     await route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ _tag: "RelayUnavailableError", message: "Disk full" }) })
   })
-  await details(page).getByRole("textbox", { name: "Instructions", exact: true }).fill("Keep these instructions after a late 503.")
-  await arrived.promise
-  await page.keyboard.press("Escape")
-  await editor(page).getByRole("link", { name: "Back to Workflows" }).click()
-  await expect(page).toHaveURL(/\/workflows$/)
-  pending.resolve()
+  try {
+    await details(page).getByRole("textbox", { name: "Instructions", exact: true }).fill("Keep these instructions after a late 503.")
+    await expect.poll(() => arrived).toBe(true)
+    await page.keyboard.press("Escape")
+    await editor(page).getByRole("link", { name: "Back to Workflows" }).click()
+    await expect(page).toHaveURL(/\/workflows$/)
+  } finally {
+    pending.resolve()
+  }
   await expect(page.getByText("Could not save changes to Relay · wp-execute", { exact: false })).toBeVisible()
   await page.getByRole("button", { name: "Open", exact: true }).click()
   await expect(editor(page).locator('[data-save="error"]')).toContainText("Disk full")
-  await canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile').dblclick()
+  await openImplementDetails(page)
   await expect(details(page).getByRole("textbox", { name: "Instructions", exact: true })).toHaveValue("Keep these instructions after a late 503.")
   await page.unroute("**/api/relay/document/relay-wp-execute*")
   await details(page).getByRole("button", { name: "Try again", exact: true }).click()
@@ -55,7 +67,7 @@ test("cold review: pending save fails after navigation; returning restores exact
 test("cold review: node modal owns wheel, traps focus and restores canvas focus", async ({ page }) => {
   await setupRelay(page)
   await workflows(page)
-  await canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile').dblclick()
+  await openImplementDetails(page)
   const instructions = details(page).getByRole("textbox", { name: "Instructions", exact: true })
   await instructions.fill(Array.from({ length: 120 }, (_, i) => `Instruction ${i}`).join("\n"))
   const before = await canvas(page).locator(".wf-world").getAttribute("style")
@@ -76,7 +88,7 @@ test("cold review: node modal owns wheel, traps focus and restores canvas focus"
 test("cold review: parameters remain usable at 390, 768, 1440, RTL and 200% zoom", async ({ page }) => {
   await setupRelay(page)
   await workflows(page)
-  await canvas(page).locator('.wf-node[data-id="green.implement"] .wf-tile').dblclick()
+  await openImplementDetails(page)
   for (const width of [390, 768, 1440]) {
     for (const direction of ["ltr", "rtl"]) {
       await page.setViewportSize({ width, height: 900 })

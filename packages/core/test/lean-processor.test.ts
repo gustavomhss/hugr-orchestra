@@ -10,10 +10,10 @@ const observation = { source: "shell" as const, command: "go test -v .", output,
   termination: { kind: "exited" as const, code: 0 }, completeness: "complete" as const, presentation: "unknown" as const }
 
 test("approved backend artifact identity and actual pure engine reduction", async () => {
-  const bytes = await Bun.file(path.join(import.meta.dir, "../vendor/hugr-lean-0.5.0-401b0d2e76ba.tgz")).arrayBuffer()
-  expect(bytes.byteLength).toBe(214402)
+  const bytes = await Bun.file(path.join(import.meta.dir, "../vendor/hugr-lean-0.6.0-aa1535d9d925.tgz")).arrayBuffer()
+  expect(bytes.byteLength).toBe(223399)
   expect(createHash("sha256").update(new Uint8Array(bytes)).digest("hex"))
-    .toBe("0fef86eb7c39edcdf8e794625824d6efd9792c8cce8f55d617ce015c2a8d3482")
+    .toBe("72b237195ec3fc2f57a391dfcadceb448bb6b3e97ee8904600f9d92f3f43f477")
   const result = LeanProcessor.process({ source: "shell", command: "go test -v .", output,
     termination: { kind: "exited", code: 0 }, completeness: "complete", presentation: "unknown" })
   expect(result.status).toBe("reduced")

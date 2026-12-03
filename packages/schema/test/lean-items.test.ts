@@ -24,7 +24,7 @@ test("only accepted engine literals decode; historical records need no itemID", 
   for (const engine of LeanEngine.accepted) {
     expect(String(LeanMetrics.decode({ ...decision, engine })?.engine)).toBe(engine)
   }
-  for (const engine of ["hugr-lean@0.4.0:5ff983c58aa056d8", "hugr-lean@0.4.1:c950d03e77a86190"] as const) {
+  for (const engine of ["hugr-lean@0.4.0:5ff983c58aa056d8", "hugr-lean@0.4.1:c950d03e77a86190", "hugr-lean@0.5.0:0fef86eb7c39edcd"] as const) {
     const previous = { ...decision, engine }
     expect(LeanMetrics.decode(previous)).toEqual(previous)
   }
