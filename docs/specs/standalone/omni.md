@@ -1,6 +1,13 @@
 # Omni standalone release preparation
 
-Status: **BLOCKED after r20 K4.** Head `d9df4447a6d07c7193a946df435b7216928590e0`,
+Status: **BLOCKED after r21 formatting.** Head `ebf67632c99c3ff8280c5ddafd603f0065138230`,
+[run 47155910657](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910657), stopped at rustfmt,
+the fourth of 51 canonical release stages, on one hunk in `codec/frame_tests.rs`. Clippy, canonical test
+suites, the five new frame controls and original Rust/Node K4 were NOT_RUN in this release lane, as were its
+x64 glibc pack/installed SDK/executed-doc stages. The literal formatting correction needs a later original
+gate. This attempt establishes no new performance result.
+
+Retained **r20 K4 FAIL:** head `d9df4447a6d07c7193a946df435b7216928590e0`,
 [run 47150206972](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47150206972), failed original
 Rust time to PID: 505.642 µs against the 470.969 µs limit. Rust round trip and both Node metrics passed.
 Matching r19 binaries do not override the failure. Integration is suspended; a later source requires its own
@@ -68,7 +75,7 @@ cgroup escape or recreation is outside the containment guarantee.
 | `pending.txt` contains comments and no pending contract entries | [pending list][O6] | SOURCE_VERIFIED; does not itself prove a green run |
 | Guarantees distinguish four-target Linux source contracts and installed SDK evidence while retaining historical OS rows | [current GUARANTEES](../../../native/omni/GUARANTEES.md), [qualification report][Q2] | PASS at `30b009ca` for the recorded Linux scope; non-Linux remains open |
 | README labels the TypeScript distribution pre-release and not yet published | [README][O8], [release report][R2] | Public registry observation is retained separately; npm publisher is NOT_VERIFIED |
-| Existing packaging/build/verify scripts produce the main package and four Linux native packages | [packaging guide][O2], [retained r19 run][Q1], [qualification report][Q2] | Build, pack, K9 and installed SDK PASS at `30b009ca` for four Linux variants; r20 integration blocked and full release open |
+| Existing packaging/build/verify scripts produce the main package and four Linux native packages | [packaging guide][O2], [retained r19 run][Q1], [qualification report][Q2] | Build, pack, K9 and installed SDK PASS at `30b009ca` for four Linux variants; r21 integration blocked and full release open |
 
 ### Artifact inventory
 

@@ -8,7 +8,14 @@ The promises themselves are `docs/api-contract.md`; the items are `docs/acceptan
 
 ## Current candidate evidence
 
-**Integration is BLOCKED after r20.** Head `d9df4447a6d07c7193a946df435b7216928590e0`,
+**Integration is BLOCKED after r21 formatting.** Head `ebf67632c99c3ff8280c5ddafd603f0065138230`,
+[run 47155910657](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910657), stopped at rustfmt,
+the fourth of 51 canonical release stages, on one formatting hunk in `codec/frame_tests.rs`.
+Clippy, the canonical test suites, the five new frame controls and original Rust/Node K4 were NOT_RUN in this
+release lane, as were its subsequent x64 glibc pack/installed SDK/executed-doc stages. The literal CI hunk
+requires a later original gate; no new performance result is established here.
+
+**Retained r20 K4 FAIL:** head `d9df4447a6d07c7193a946df435b7216928590e0`,
 [run 47150206972](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47150206972), failed original
 Rust K4 time to PID: 505.642 µs against the 470.969 µs limit (34.673 µs over). Rust round trip passed at
 1089.017 µs against 1091.435 µs, and both Node metrics passed. Matching r19 binaries do not override this

@@ -1,6 +1,6 @@
 # Linux contracts and full-workload qualification — 2026-12-03
 
-Status: **CURRENT HEAD BLOCKED — r20 K4 Rust PID FAIL; r19 PASS retained**. This round starts from canonical Orchestra
+Status: **CURRENT HEAD BLOCKED — r21 rustfmt FAIL; K4 NOT_RUN; r20 FAIL and r19 PASS retained**. This round starts from canonical Orchestra
 `38ea5b85143e318f1a8009f2d178190070989a00`, after PR #1840. Version remains `0.1.0`, with the main npm
 package and all eight native optional packages. The previous [release evidence](../release-2026-12-03/README.md)
 retains its own source identities and results.
@@ -8,7 +8,9 @@ retains its own source identities and results.
 The implementation is reviewed in [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843).
 The first eight failed workflow runs remain retained with their original verdicts. The ninth run passed all six
 Linux workflow jobs at `30b009ca`. The tenth run, at documentation/evidence head `d9df4447`, failed the original
-Rust PID K4 with identical production binaries. Both results are retained; integration is blocked.
+Rust PID K4 with identical production binaries. The eleventh run, at frame-encoder source `ebf67632`,
+stopped at rustfmt before K4; its independent full-QA and three additional contract/SDK lanes passed.
+All original outcomes are retained; integration is blocked.
 
 ## Finite acceptance boundary
 
@@ -603,3 +605,71 @@ Independent literal-byte, append, error-atomicity and exact-boundary controls pr
 measurement. No scan, signal rule, reader scheduling, deadline, sample count, benchmark or acceptance threshold
 changes. The expected mechanism is fewer allocations/copies; its sufficiency for K4 is not established.
 No rerun, waiver, merge or direct mirror write is used to bypass this failure.
+
+## Eleventh run: frame encoder candidate stopped at formatting
+
+Head `ebf67632c99c3ff8280c5ddafd603f0065138230`, root tree
+`56fb06f6837778af172495621d094fafcadc3efe`, Omni tree
+`9f1cee7747b6af99b9628dcf1bb460835f803756` ran in
+[original r21 / 47155910657](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910657).
+The [run record](runs/ebf67632/run.json) and [retention manifest](runs/ebf67632/retained-files.json)
+preserve 235 original archive mappings (235 distinct files), two decoded job logs, five derived audit/metadata files,
+two original failure-support files and 20 archive-only entries. All five official ZIP digests were verified. Archive-only binary/tarball entries
+retain their original hashes, Actions identities and expiry dates; those bytes are not claimed as permanent
+Git archival.
+
+### Release failure and exact scope
+
+The [release audit](runs/ebf67632/analysis/release-audit.json) reconciles the original decoded job log and
+the unchanged canonical ordering. The release passed its first three stages and stopped at stage four of
+51, `rustfmt`. The only emitted hunk changes the layout of the multiline literal passed to `hex` in
+`codec/frame_tests.rs`'s append golden. The string's bytes and expected frames remain identical.
+
+The 47 later stages were NOT_RUN in this release job: Clippy, workspace unit controls, existing signal
+controls, staged release build, original Rust/Node K4, x64 glibc pack/installed SDK and executed documentation
+were not reached. The five new codec unit controls executed zero times here. The workflow uploaded no
+release-lane artifact because none of its configured output paths existed. The separately compiled full-QA
+binaries and three additional package lanes have their own receipts; they do not change this verdict.
+
+This is a formatting failure, not a new performance measurement. The r20 Rust PID K4 failure and the r19
+PASS remain attached to their original sources. No speedup or current K4 PASS is inferred.
+
+### Completed independent lanes
+
+The [three-variant audit](runs/ebf67632/analysis/contract-sdk-audit.json) checked 374 source inputs per
+variant, 16 receipts, 13 runtime identities and 138 unique logs. All 38 suites passed; their summaries report 1,206 suite cases. The contract runners separately record
+491 scenario executions. These counts use different levels: each Rust contract summary counts one wrapper,
+while its receipt lists 37 scenarios. Seven installed consumers passed 35 common SDK cases, six Node Worker controls and
+six literal Node guide blocks; Deno musl remains N/A. These additional contract lanes do not execute the
+five new `omni-proto` unit tests. Their supervisor/addon binaries changed from r20, while their three service
+binaries remain byte-identical; neither observation qualifies latency.
+
+The [full-QA audit](runs/ebf67632/analysis/full-qa-audit.json) checked 79 source inputs, 48 outputs and
+all before/after identities. Full mode completed all 20 invocations in 531.940 seconds: 1,302 Omni tasks,
+1,292 stdlib tasks and two 1,000-task soaks. Omni had zero failed/skipped tasks, orphans, hangs, lost bytes,
+crashes, incomplete observations or final leftovers. All five interactive programs passed in both languages;
+PowerShell took 5,884 ms / 764 ms. Rust/TypeScript K3 p95 beyond grace was 15 ms / 19 ms; host RSS growth
+was 204 KiB / 2,616 KiB and both host and supervisor descriptor deltas were zero.
+
+The separate negative phase completed in 163.687 seconds and failed for exactly ten deliberately injected
+orphans, with no unrelated Omni defect. Its two K3 surviving-tree observations are the same injected QA-B
+orphans. The wrapper and independent cleanup oracle passed. Across the four separately built Linux variants,
+the eight supervisor/addon binaries changed from r20 and all four service binaries remained byte-identical.
+No full-workload result substitutes for the original K4, which did not run in r21.
+
+The [registry audit](runs/ebf67632/analysis/registry-audit.json) records nine exact candidate names at
+version `0.1.0`, each with HTTP 404 public metadata. Publisher authority and name ownership remain
+NOT_VERIFIED. The [auxiliary snapshot](runs/ebf67632/analysis/auxiliary-integration.json) records successful
+guards, CLI smoke and Atlas checks, the expected skipped native matrix, and a source-exact pre-merge
+preview. It is not a canonical merge or mirror proof.
+
+### Bounded next correction
+
+The lead recorded the exact visual correction in QUALIFY before implementation. Apply only the hunk
+emitted by this original CI run, without changing the literal bytes, production code, workloads, scenarios,
+sample counts, budgets or thresholds. The [independent format review](reviews/resume-r21-format.json)
+checks that exact delta; compilation, the five new unit controls and original K4 remain required on the
+next head. Product and formatter execution remain restricted to GitHub Actions Linux.
+
+Integration remains blocked until the final source passes its complete original gates. No rerun, host
+selection, waiver or direct mirror write is used to bypass either the rustfmt failure or the retained K4 failure.

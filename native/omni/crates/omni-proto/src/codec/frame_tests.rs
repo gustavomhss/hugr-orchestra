@@ -120,10 +120,8 @@ fn append_preserves_existing_bytes_and_exact_frame_boundaries() -> Result<(), Pr
         id: 9,
         result: Ack::Closed,
     };
-    let expected = hex(
-        "11 00 00 00 02 07 00 00 00 00 00 00 00 09 00 00 00 00 00 00 00
-         12 00 00 00 87 07 00 00 00 00 00 00 00 09 00 00 00 00 00 00 00 04",
-    );
+    let expected = hex("11 00 00 00 02 07 00 00 00 00 00 00 00 09 00 00 00 00 00 00 00
+         12 00 00 00 87 07 00 00 00 00 00 00 00 09 00 00 00 00 00 00 00 04");
     for prefix in [Vec::new(), vec![0xa5, 0x5a, 0xff]] {
         let mut out = prefix.clone();
         encode(&go, &mut out)?;

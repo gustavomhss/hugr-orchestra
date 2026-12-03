@@ -6,7 +6,13 @@ Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A
 `gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
 atualizado exclusivamente pelo workflow canônico existente.
 
-- **Integração BLOCKED após r20:** head `d9df4447a6d07c7193a946df435b7216928590e0`,
+- **Integração BLOCKED após formato na r21:** head `ebf67632c99c3ff8280c5ddafd603f0065138230`,
+  [run `47155910657`](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910657), parou no rustfmt,
+  quarta de 51 etapas canônicas do release, por um único hunk em `codec/frame_tests.rs`. Clippy, suítes
+  canônicas, cinco controles novos de frames e K4 Rust/Node foram NOT_RUN nessa lane; pack, SDK instalado e
+  documentação executada x64 glibc também não foram alcançados. A correção literal emitida pela CI precisa
+  do próximo gate original. Esta tentativa não produziu nova medida de desempenho.
+- **Histórico r20 K4 FAIL:** head `d9df4447a6d07c7193a946df435b7216928590e0`,
   [run `47150206972`](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47150206972), falhou K4 Rust
   PID: 505,642 µs contra limite 470,969 µs, excedendo-o em 34,673 µs. RTT Rust passou em 1.089,017 µs contra
   1.091,435 µs; ambos os Node passaram. Os binários iguais à r19 não anulam este FAIL. Pack, SDK instalado e

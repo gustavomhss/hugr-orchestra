@@ -56,7 +56,14 @@ the candidate. Completed assertions and retained receipts establish what passed.
 installed consumers, original K4 and full QA against exact candidate receipts. The
 [previous release report](docs/evidence/release-2026-12-03/README.md) retains its own baseline source and results.
 
-**Integration is BLOCKED after r20:** head `d9df4447a6d07c7193a946df435b7216928590e0`,
+**Integration is BLOCKED after r21 formatting:** head `ebf67632c99c3ff8280c5ddafd603f0065138230`,
+[run 47155910657](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910657), stopped at the fourth
+of 51 canonical release stages, rustfmt, on one hunk in `codec/frame_tests.rs`. Clippy, canonical test suites,
+the five new frame controls and original Rust/Node K4 were NOT_RUN in this lane, along with its subsequent
+x64 glibc pack/installed SDK/executed-doc stages. The literal CI formatting correction needs a later original
+gate; this attempt supplies no new performance result.
+
+**Retained r20 K4 FAIL:** head `d9df4447a6d07c7193a946df435b7216928590e0`,
 [run 47150206972](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47150206972), failed original
 Rust K4 time to PID (505.642 µs; limit 470.969 µs). Rust round trip and both Node metrics passed.
 Its x64 glibc packaging, installed SDK and executed-documentation stages after K4 were NOT_RUN. Retain this
