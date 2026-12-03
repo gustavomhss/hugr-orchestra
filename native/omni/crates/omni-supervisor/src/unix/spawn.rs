@@ -10,6 +10,8 @@ use std::os::unix::ffi::OsStrExt;
 
 use omni_proto::{FailCode, Spawn};
 
+#[cfg(target_os = "linux")]
+pub(super) mod signals;
 #[cfg(test)]
 mod tests;
 
@@ -84,7 +86,8 @@ impl Prepared {
     /// NULL-terminated pointer arrays for `execve`/`posix_spawn`; valid while `self` lives.
     pub(super) fn ptrs(&self) -> (Vec<*mut libc::c_char>, Vec<*mut libc::c_char>) {
         let list = |v: &[CString]| {
-            let mut p: Vec<*mut libc::c_char> = v.iter().map(|s| s.as_ptr().cast_mut()).collect();
+            let mut p = Vec::with_capacity(v.len() + 1);
+            p.extend(v.iter().map(|s| s.as_ptr().cast_mut()));
             p.push(std::ptr::null_mut());
             p
         };
@@ -173,6 +176,7 @@ pub(super) fn spawn_pipe(
     stdin: Option<BorrowedFd<'_>>,
     stdout: BorrowedFd<'_>,
     stderr: BorrowedFd<'_>,
+    #[cfg(target_os = "linux")] defaults: &signals::Defaults,
 ) -> Result<i32, Fail> {
     let io = |e: libc::c_int, what: &str| {
         Fail::new(
@@ -197,18 +201,26 @@ pub(super) fn spawn_pipe(
     let mut fa = Actions(raw);
 
     let flags = libc::c_short::try_from(SPAWN_FLAGS).map_err(|_| io(libc::EINVAL, "spawn flags"))?;
-    // SAFETY: sigset_t is plain old data; sigfillset/sigemptyset initialize it.
-    let (mut all, mut none): (libc::sigset_t, libc::sigset_t) = unsafe { (std::mem::zeroed(), std::mem::zeroed()) };
+    // SAFETY: sigset_t is plain old data; sigemptyset initializes it.
+    let mut none: libc::sigset_t = unsafe { std::mem::zeroed() };
+    #[cfg(target_os = "macos")]
+    // SAFETY: sigset_t is plain old data; sigfillset initializes it.
+    let mut all: libc::sigset_t = unsafe { std::mem::zeroed() };
     // SAFETY: every pointer is to a live, initialized object of the expected type, and every path is NUL-terminated.
     unsafe {
+        #[cfg(target_os = "macos")]
         check(libc::sigfillset(&raw mut all), "sigfillset")?;
+        #[cfg(target_os = "macos")]
+        let defaults = &all;
+        #[cfg(target_os = "linux")]
+        let defaults = defaults.as_set();
         check(libc::sigemptyset(&raw mut none), "sigemptyset")?;
         check(
             libc::posix_spawnattr_setflags(&raw mut attr.0, flags),
             "posix_spawnattr_setflags",
         )?;
         check(
-            libc::posix_spawnattr_setsigdefault(&raw mut attr.0, &raw const all),
+            libc::posix_spawnattr_setsigdefault(&raw mut attr.0, defaults),
             "setsigdefault",
         )?;
         check(

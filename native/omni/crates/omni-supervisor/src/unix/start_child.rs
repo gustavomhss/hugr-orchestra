@@ -61,6 +61,9 @@ impl Sup {
                             isolation.bootstraps.push(member, report, req, grace_ms);
                             return Ok(None);
                         }
+                        #[cfg(target_os = "linux")]
+                        let pid = spawn::spawn_pipe(&p, stdin, stdout, stderr.unwrap_or(stdout), &self.spawn_signals)?;
+                        #[cfg(target_os = "macos")]
                         let pid = spawn::spawn_pipe(&p, stdin, stdout, stderr.unwrap_or(stdout))?;
                         Ok(Some((pid, None, Exec::Running)))
                     }

@@ -6,7 +6,7 @@ package and all eight native optional packages. The previous [release evidence](
 retains its own source identities and results.
 
 The implementation is reviewed in [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843).
-All six failed workflow runs are retained below. Passing lanes retain their limited results; the candidate has no global PASS.
+All seven failed workflow runs are retained below. Passing lanes retain their limited results; the candidate has no global PASS.
 
 ## Finite acceptance boundary
 
@@ -298,3 +298,74 @@ one rustfmt hunk in `unix/spawn.rs` before K4. Its [original log](runs/7ac868d5/
 layout. Only that requested layout changed; the allocation correction, controls and benchmark remain identical.
 Both Rust and Node K4 are **NOT_RUN on r16**. The next original release gate must supply those measurements
 and the installed x64 glibc proof; passing full QA does not substitute for either.
+
+## Seventh run: full QA passes again; only Rust time to PID exceeds K4
+
+Source `f02d66896ac33437aa0c2eb58e259c975c14a0e4`, tree `8b0613c1ceb6b7d06abdf989d90c1ef395bf2579`,
+Omni tree `60b3603d8fec0c9f8d0777e9417fd58c9a1ad55f` ran once in
+[run 47134843235](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47134843235). Overall **FAIL**.
+The [run record](runs/f02d6689/run.json) identifies the six official archives and every job result. The
+[retention manifest](runs/f02d6689/retained-files.json) preserves 246 original archive entries, both decoded
+job logs and three explicitly derived audits. Twenty-four binary, tarball and compressed-trace entries
+remain in the identified Actions archives, with their original expiry dates and hashes.
+
+The full workload and negative-control job passed again. The
+[full-QA audit](runs/f02d6689/analysis/full-qa-audit.json) checked all 79 source inputs against the exact
+commit, 48 retained outputs and unchanged source/binary/runtime identities before and after. Full mode
+completed 20 invocations, 1,302 Omni tasks, 1,292 stdlib tasks and two 1,000-task soaks. Omni had zero
+failed/skipped tasks, orphans, hangs, lost bytes, crashes, incomplete observations or final leftovers.
+All five interactive programs passed in Rust and TypeScript; PowerShell took 4,637 ms and 638 ms.
+K3 p95 overhead beyond grace was 20 ms Rust / 13 ms TypeScript. K6 host/supervisor descriptor deltas were
+zero; host RSS grew 268 KiB / 2,728 KiB. Full mode took 451.991 seconds. The separate negative phase
+completed in 143.592 seconds and failed for exactly the intended ten injected orphans, without another
+Omni task failure. Its two surviving-tree K3 observations are those same injected QA-B orphans.
+
+The three additional contract/installed-SDK lanes also passed. Their
+[audit](runs/f02d6689/analysis/contract-sdk-audit.json) confirmed 38 suites, 491 contract-scenario executions,
+seven installed consumers, 35 common SDK cases, six Node Worker controls and six literal Node guide blocks.
+All 371 source inputs per variant, 138 unique retained logs and all staged/installed identities matched.
+Deno musl remains explicitly N/A. These results do not establish installed x64 glibc behavior for this source.
+
+### Original K4 result and bounded next correction
+
+The release lane passed the 43 canonical stages preceding K4, including formatting, Clippy, tests and the
+musl supervisor suite. It then ran the unchanged original benchmark with 30 warmups and 1,000 measured
+samples per arm. The rule remains at most 1.25 times stdlib OR at most 300 microseconds additional latency,
+independently for time to PID and round trip.
+
+| Median, microseconds | Omni | stdlib | Original limit | Result |
+| --- | ---: | ---: | ---: | --- |
+| Rust until PID | 455.935 | 139.384 | 439.384 | FAIL by 16.551 |
+| Rust round trip | 904.427 | 610.961 | 910.961 | PASS |
+| Node until PID | 1,052.853 | 1,300.709 | 1,625.886 | PASS |
+| Node round trip | 1,525.242 | 1,719.936 | 2,149.920 | PASS |
+
+The [original receipt](runs/f02d6689/k4/receipt.json) and raw records preserve this result. K9 mutation
+controls, packing, clean installed Node/Bun/Deno proofs and executed documentation occur after K4 in the
+canonical script, so they were **NOT_RUN** in this lane. Neither full QA nor the other three installed-SDK
+lanes substitute for them. No repeated run or host selection was used to obtain a different K4 result.
+
+The separate trace remains `qualifying:false`. The [release audit](runs/f02d6689/analysis/release-audit.json)
+verified its identity and compared it with r15: each has 230 Omni and 230 stdlib spawns. Supervisor `mmap`
+calls fell from 3,082 to 1,411 and `munmap` from 3,077 to 1,405; the repeated 16 KiB mapping fell from 204
+occurrences to one. The reader pool and receive buffer retain their expected behavior. Process-inventory
+`getdents64` counts remain 1,840 in both traces. This proves less allocation work, not a precise latency
+improvement across different CI hosts.
+
+Every traced Omni child still makes 66 `rt_sigaction` calls, compared with six in stdlib. The lead has
+authorized the next bounded correction in the QUALIFY card: reserve the pointer-list terminator up front,
+and capture the supervisor's nondefault application-signal dispositions once per Linux supervisor after
+signal setup. The selected reset set comes from the libc's own valid signal set; any query failure rejects
+the entire snapshot. No supervisor disposition, child signal guarantee, empty child mask, session boundary,
+PTY/isolated path or containment scan is relaxed. macOS keeps the existing full set. Independent source
+review, hostile-inheritance controls and the original GNU/musl gates are required before a new original
+K4 measurement can qualify this change. No performance PASS is claimed here.
+
+The [independent source review](reviews/resume-spawn-signals.json) now accepts the five-file correction
+for CI with no active P0/P1 findings. A private test initially expected the wrong reply variant for Observe;
+it was corrected to require Processes with the matching request, tree and live root. The final controls
+cover real inherited realtime ignores, an empty child mask, repeated children after an observation worker,
+unchanged supervisor dispositions and separate supervisors under different inherited states. Compilation,
+formatting, runtime controls and K4 remain pending the new original Actions execution. The separate
+[r17 retention review](reviews/resume-r17-retention.json) verifies the preceding original results and their
+byte-preserving archive mappings; it does not qualify this later implementation.

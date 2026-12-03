@@ -1,0 +1,67 @@
+{
+  "id": "linux-x64-musl",
+  "identity": {
+    "runtime": "bun",
+    "os": "linux",
+    "cpu": "x64",
+    "version": "1.4.5",
+    "execPath": "/tmp/omni-ci-runtimes.uonn76/node_modules/bun/bin/bun.exe"
+  },
+  "runtimeBinary": {
+    "format": "elf",
+    "cpu": "x64",
+    "static": false,
+    "needed": [
+      "libstdc++.so.6",
+      "libc.musl-x86_64.so.1"
+    ]
+  },
+  "runtimeSha256": "cf5d285ddbe256785a5121a3c113191a6b577504976374c7cfd5aedca609b720",
+  "binaries": {
+    "addon": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": false,
+      "needed": [
+        "libgcc_s.so.1",
+        "libc.musl-x86_64.so.1"
+      ]
+    },
+    "supervisor": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": true,
+      "needed": []
+    },
+    "service": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": true,
+      "needed": []
+    }
+  },
+  "crtImports": {},
+  "mainFiles": {
+    "index.js": "642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d",
+    "index.d.ts": "f1d2a3738da6ed976d8584716349a59f050877f35f6cc0e094beff1a402ad7cc",
+    "package.json": "c845c2b367fa4ca203b4c2682d79ec56b37a2cbad00104512bd4c5b2c8dbd2de"
+  },
+  "sha256": {
+    "hugr_omni.node": "b1dc856c88c976052778f5874409b52bb660de24950e625f20baa12535f0a420",
+    "hugr-omni-supervisor": "1938535046a7aa874aed2121780c233fae155bdd1b0c9d5131b803bf1e0f1da5",
+    "hugr-omni-service": "cf4720ebf67f6ac76572dd8c5fceae82f73be16158524772bf5a9550f26b4fef"
+  },
+  "tarballs": [
+    {
+      "name": "hugr-omni",
+      "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f"
+    },
+    {
+      "name": "hugr-omni-linux-x64-musl",
+      "sha256": "7e08ac42feb18170ce4ba8c3fac527caa63db4c1464f9dd3d2e63e0f3f2762b9"
+    }
+  ],
+  "installSeconds": 0.060032481999999984,
+  "quickstartSeconds": 0.18371236899999996,
+  "quickstart": "true ?? .npmrc\n?? bun.lock\n?? identity.cjs\n?? node_modules/\n?? package.json\n?? quickstart.ts\n?? target/\n\n[\n  {\n    pid: 1585,\n    parentPid: null,\n    name: \"node\",\n  }\n]\n"
+}
