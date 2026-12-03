@@ -35,7 +35,7 @@ jobs:
         run: |
           printf 'QA_PACKAGE=%s/provisioned-package\nQA_EVIDENCE=%s/provisioned-ui\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends weston xvfb xauth xdotool imagemagick tesseract-ocr
+          sudo apt-get install -y -qq --no-install-recommends weston xvfb xauth xdotool imagemagick tesseract-ocr openbox x11-utils
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           sudo sysctl -w kernel.yama.ptrace_scope=2
       - name: Wait for the exact packaged build
@@ -90,9 +90,17 @@ jobs:
           if [ -f .github/provisioned-qa/stop-provision.sh ]; then
             bash .github/provisioned-qa/stop-provision.sh "$QA_PACKAGE/admin-bin/hugr-omni-supervisor" "$QA_RUNNER_UID"
           fi
+      - name: Provision a real local model and a disposable trusted project
+        if: matrix.case == 'stop'
+        run: |
+          export QA_STOP_PROJECT=/tmp/orch-qa-stop-workloads
+          bash .github/provisioned-qa/stop-model.sh
+          echo "QA_STOP_PROJECT=$QA_STOP_PROJECT" >> "$GITHUB_ENV"
       - name: Drive the packaged Desktop only with mouse and keyboard
         run: |
-          dbus-run-session -- sudo --preserve-env=DBUS_SESSION_BUS_ADDRESS,QA_SOURCE,QA_PACKAGE,QA_CASE,QA_EVIDENCE,QA_TOKEN,QA_RUNNER_UID,QA_RUNNER_GID,QA_CUSTODY_RESTORE,QA_CUSTODY_EMPTY_ONE,QA_CUSTODY_EMPTY_TWO,QA_CUSTODY_DESTINATION,ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES,LANG,OMP_THREAD_LIMIT,GITHUB_STEP_SUMMARY             xvfb-run -a -s "-screen 0 1600x1100x24 -nolisten tcp"             bash .github/provisioned-qa/run-window.sh "$QA_CASE"
+          case_name="$QA_CASE"
+          if [ "$case_name" = stop ]; then case_name=stop_model; fi
+          dbus-run-session -- sudo --preserve-env=DBUS_SESSION_BUS_ADDRESS,QA_SOURCE,QA_PACKAGE,QA_CASE,QA_EVIDENCE,QA_TOKEN,QA_RUNNER_UID,QA_RUNNER_GID,QA_CUSTODY_RESTORE,QA_CUSTODY_EMPTY_ONE,QA_CUSTODY_EMPTY_TWO,QA_CUSTODY_DESTINATION,QA_STOP_PROJECT,ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES,LANG,OMP_THREAD_LIMIT,GITHUB_STEP_SUMMARY             xvfb-run -a -s "-screen 0 1600x1100x24 -nolisten tcp"             bash .github/provisioned-qa/run-window.sh "$case_name"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

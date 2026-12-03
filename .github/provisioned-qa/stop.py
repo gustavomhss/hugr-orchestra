@@ -47,7 +47,11 @@ def verify_native_scope(selected, kept, stage):
         re.search(r"\b" + re.escape(kept) + r"\b", entering.group(1), re.IGNORECASE)
         or re.search(r"\b" + re.escape(selected) + r"\b", entering.group(2), re.IGNORECASE)
     )
-    expected_members = entering and all("members" in g.normalize(group) for group in entering.groups())
+    expected_members = entering and all(
+        len(re.findall(r"\brecord\W*:", group, re.IGNORECASE)) == 1
+        and len(re.findall(r"\bmembers\W*:", group, re.IGNORECASE)) == 1
+        for group in entering.groups()
+    )
     if not selected_known or not kept_known or unexpected or not expected_members:
         g.visible("Cancel", stage + "-cancel-unclear", click=True)
         g.record(CASE, "Read exact native approval scope", "fail", screen[-2500:], png)

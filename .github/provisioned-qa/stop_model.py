@@ -1,0 +1,105 @@
+"""Try to create the disposable Omni Stop targets through ordinary Desktop Chat."""
+
+import os
+import re
+import time
+
+import gui as g
+import stop
+
+
+CASE = "OMNI-04"
+DISPLAY_NAME = "Omni QA Qwen"
+INPUT = (350, 395, 1510, 1050)
+
+
+def open_project():
+    g.visible("Home", "stop-project-home", area=g.sidebar, click=True)
+    g.visible("Choose folder and trust it", "stop-project-chooser", area=g.panel, click=True)
+    g.observe(["Open project", "Other Locations"], "stop-project-native-chooser", timeout=20)
+    g.key("ctrl+l")
+    g.observe(["Location"], "stop-project-location", timeout=5)
+    g.type_text(os.environ["QA_STOP_PROJECT"])
+    g.key("Return")
+    _, png, screen = g.observe(["What the agents", "actually shipped"], "stop-project-trusted", timeout=16)
+    project_name = os.path.basename(os.environ["QA_STOP_PROJECT"])
+    if g.normalize(project_name) not in g.normalize(screen):
+        raise g.Blocked(f"The trusted project was not the disposable fixture ({png}).")
+    g.record(CASE, "Trust the disposable project from Home", "pass", project_name, png)
+    g.visible("Chat", "stop-project-chat", area=g.sidebar, click=True)
+    g.observe(["Ask anything", "Select model"], "stop-chat-model", timeout=15)
+
+
+def select_model():
+    g.visible("Select model", "stop-select-model", area=INPUT, click=True)
+    g.visible("Search models", "stop-search-model", click=True)
+    g.type_text(DISPLAY_NAME)
+    g.visible(DISPLAY_NAME, "stop-select-qwen", click=True)
+    png = g.visible(DISPLAY_NAME, "stop-chat-qwen-selected", area=INPUT, timeout=15)
+    g.record(CASE, "Select the trusted project's local model in Chat", "pass", DISPLAY_NAME, png)
+
+
+def wait_for_start(executable, args, count):
+    deadline = time.monotonic() + 145
+    approval_clicked = False
+    while time.monotonic() < deadline:
+        png, words, screen = g.capture("stop-task-" + executable)
+        confirmation = g.locate(words, "Allow once", area=g.panel)
+        if confirmation:
+            formatted = "/usr/bin/" + executable + " " + " ".join(args)
+            expected = g.normalize(formatted)
+            # Match the exact requested command under the permission prompt. A mention in the
+            # user's chat message outside that section cannot authorize any tool execution.
+            prompt = g.locate(words, "Requested", area=(
+                max(300, confirmation[0] - 420), max(100, confirmation[1] - 270),
+                min(g.WIDTH, confirmation[0] + 550), confirmation[1],
+            ))
+            lines = {}
+            if prompt is not None:
+                for word in words:
+                    if prompt[1] + 7 < int(word["top"]) < confirmation[1] - 5 and (
+                        prompt[0] - 180 <= int(word["left"]) < confirmation[0] + 550
+                    ):
+                        line = tuple(word[key] for key in ("block_num", "par_num", "line_num"))
+                        lines.setdefault(line, []).append(word["text"])
+            commands = {g.normalize(" ".join(line)) for line in lines.values()}
+            if expected not in commands:
+                raise g.Blocked(f"An unexpected or unreadable permission request appeared for {executable} ({png}).")
+            if not approval_clicked:
+                g.click_xy(*confirmation)
+                approval_clicked = True
+            time.sleep(0.8)
+            continue
+        running = re.search(r"\b" + str(count) + r"\s+running\b", screen, re.IGNORECASE)
+        if running and "processcontrol" in g.normalize(screen):
+            g.record(CASE, "Start " + executable + " from Chat", "observed", screen[-2400:], png)
+            return
+        # This is only an early failure and never a fallback to command execution via the driver.
+        if "selectamodel" in g.normalize(screen) or "modelisunavailable" in g.normalize(screen):
+            raise g.Blocked(f"The connected model could not run the supported Chat tool in {png}.")
+        time.sleep(1.0)
+    raise g.Blocked(f"Chat did not show a live {executable} tool result ({png}).")
+
+
+def start_task(executable, args, count):
+    png, words, _ = g.capture("stop-chat-composer-" + executable)
+    editor = g.locate(words, "Ask anything", area=INPUT) or g.locate(words, "Message Maestro", area=INPUT)
+    if editor is None:
+        raise g.Blocked(f"The Chat composer was unavailable ({png}).")
+    g.click_xy(*editor)
+    argv = '["/usr/bin/' + executable + '",' + ",".join('"' + value + '"' for value in args) + "]"
+    g.type_text(
+        "Use the process_control tool exactly once. Set action to start, mode to pipe, and argv to "
+        + argv
+        + ". Do not use a shell and do not change files. Leave the process running and tell me whether the tool started."
+    )
+    g.key("Return")
+    wait_for_start(executable, args, count)
+
+
+def run():
+    open_project()
+    select_model()
+    start_task("sleep", ["420"], 1)
+    start_task("tail", ["-f", "/dev/null"], 2)
+    stop.run()

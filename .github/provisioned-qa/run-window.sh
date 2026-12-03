@@ -13,7 +13,7 @@ desktop="$QA_PACKAGE/linux-unpacked/ai.hugr.orchestra.beta"
 
 XDG_RUNTIME_DIR="$runtime/admin"   weston --backend=x11 --renderer=pixman --fullscreen --no-config --idle-time=0     --width=1600 --height=1100 --socket="$socket"     >"$QA_EVIDENCE/weston.log" 2>&1 &
 display_pid=$!
-trap 'kill "$display_pid" 2>/dev/null || true' EXIT
+trap 'kill "$display_pid" "$window_manager_pid" 2>/dev/null || true' EXIT
 
 for attempt in {1..80}; do
   if [ -S "$socket" ]; then break; fi
@@ -36,6 +36,6 @@ fi
 
 env CI=true python3 "$workspace/.github/provisioned-qa/custody-launcher.py"   "$QA_TOKEN" "$QA_RUNNER_UID" "$QA_RUNNER_GID" "$socket" "$desktop"   >"$QA_EVIDENCE/desktop-launch.log" 2>&1 &
 app_pid=$!
-trap 'kill "$app_pid" "$display_pid" 2>/dev/null || true' EXIT
+trap 'kill "$app_pid" "$display_pid" "$window_manager_pid" 2>/dev/null || true' EXIT
 
 python3 -u "$workspace/.github/provisioned-qa/drive.py" "$case_name"
