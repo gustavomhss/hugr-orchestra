@@ -62,8 +62,8 @@ it.live("Core reader scans the full acquired line before rendering chunks, inclu
     const tmp = yield* fixture
     const fs = yield* FSUtil.Service
     const file = path.join(tmp.path, "large.txt")
-    const clean = "ordinary " + "x".repeat(70_000)
-    yield* fs.writeFileString(file, clean + "\n")
+    const clean = "ordinary " + "x".repeat(70_000) + "\n"
+    yield* fs.writeFileString(file, clean)
     const control = yield* ReadToolFileSystem.read(fs, file, file, { limit: 1 })
     expect(control).toMatchObject({ type: "text-page", representation: "line-chunks" })
     if (!("type" in control)) throw new Error("Expected the long text line to be split into chunks")
