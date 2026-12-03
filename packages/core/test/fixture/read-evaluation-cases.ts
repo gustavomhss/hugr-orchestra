@@ -49,7 +49,7 @@ export const scenarios: readonly Scenario[] = [
   },
   {
     id: "R07", files: { "values.json": '{"a/b":{"~key":[17,null]},"empty":"","flag":false}\n' },
-    prompts: ['Read values.json. Report the second item under key a/b then ~key, whether key absent exists, and flag. Return {"answer":{"value":null,"absent":boolean,"flag":boolean}} with the actual values.'],
+    prompts: ['Read values.json. Report the second item under key a/b then ~key, whether key absent exists, and flag. Return an answer object with value, absent and flag, using their actual JSON values.'],
     expected: { value: null, absent: false, flag: false },
   },
   {
@@ -92,7 +92,7 @@ function canonical(value: unknown): string {
   if (value !== null && typeof value === "object")
     return "{" + Object.entries(value).sort(([a], [b]) => a.localeCompare(b))
       .map(([key, item]) => JSON.stringify(key) + ":" + canonical(item)).join(",") + "}"
-  return JSON.stringify(value)
+  return JSON.stringify(value) ?? "undefined"
 }
 
 export * as ReadEvaluationCases from "./read-evaluation-cases"

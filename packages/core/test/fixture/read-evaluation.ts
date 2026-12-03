@@ -17,7 +17,7 @@ import { location } from "./location"
 import { tmpdir } from "./tmpdir"
 import { toolIdentity } from "../lib/tool"
 
-export type Controls = { denied: boolean }
+export type Controls = { denied: boolean; parser: { path: string; milliseconds: number; basis: string; complete: boolean }[] }
 export const sessionID = SessionV2.ID.make("ses_read_evaluation")
 
 /** Each episode owns its filesystem, permissions, retention and Session state. No user credentials/database are inherited. */
@@ -34,7 +34,7 @@ export function withFixture<A, E, R>(
   return Effect.acquireUseRelease(
     Effect.promise(() => tmpdir()),
     (tmp) => {
-      const controls = { denied: false }
+      const controls: Controls = { denied: false, parser: [] }
       const replacements: LayerNode.Replacements = [
         [Global.node, Global.layerWith({ data: path.join(tmp.path, "state") })],
         [Location.node, Layer.succeed(Location.Service, Location.Service.of(location({
@@ -48,13 +48,18 @@ export function withFixture<A, E, R>(
           })]),
         }))],
         [ReadSymbols.node, Layer.succeed(ReadSymbols.Service, ReadSymbols.Service.of({
-          inspect: (file, text) => ReadSymbols.inspect({ documentSymbolSnapshot: () => Effect.succeed([]) }, file, text),
+          inspect: (file, text) => Effect.gen(function* () {
+            const started = performance.now()
+            const result = yield* ReadSymbols.inspect({ documentSymbolSnapshot: () => Effect.succeed([]) }, file, text)
+            controls.parser.push({ path: file, milliseconds: performance.now() - started, basis: result.basis, complete: result.complete })
+            return result
+          }),
         }))],
         [PermissionV2.node, Layer.succeed(PermissionV2.Service, PermissionV2.Service.of({
           evaluate: () => Effect.die("unused"),
           authorize: () => Effect.die("unused"),
           askExplicit: () => Effect.die("unused"),
-          assert: () => controls.denied
+          assert: (input) => controls.denied || input.action === "external_directory"
             ? Effect.fail(new PermissionV2.BlockedError({ rules: [{ action: "*", resource: "*", effect: "deny" }] }))
             : Effect.void,
           ask: () => Effect.die("unused"),
