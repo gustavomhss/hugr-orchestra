@@ -1,10 +1,10 @@
-name: Focused Agents validation
+name: Focused Relay workflow review
 
 on:
   workflow_dispatch:
     inputs:
       app_source:
-        description: Exact App Shell candidate commit
+        description: Exact Relay review fixture candidate commit
         required: true
         type: string
 
@@ -49,20 +49,14 @@ jobs:
         if: steps.playwright.outputs.cache-hit != 'true'
         working-directory: packages/app-shell
         run: bunx playwright install chromium
-      - name: Verify keyboard focus and picker layout
+      - name: Exercise the full workflow review spec
         working-directory: packages/app-shell
-        run: |
-          bun run test:e2e:local --retries=0 \
-            e2e/orchestra/visual-adversarial.spec.ts \
-            e2e/orchestra/agent-picker.browser.test.ts \
-            e2e/orchestra/agents-tools-design.spec.ts
-          bun run test:e2e:local --retries=0 --repeat-each=3 e2e/orchestra/visual-adversarial.spec.ts \
-            -g 'keyboard transitions|keyboard focus outlines|missing agent deep link'
+        run: bun run test:e2e:local --retries=0 e2e/orchestra/workflow-review.spec.ts
       - name: Preserve Playwright evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: agents-focus-${{ inputs.app_source }}
+          name: relay-review-${{ inputs.app_source }}
           path: |
             packages/app-shell/e2e/test-results
             packages/app-shell/e2e/playwright-report
