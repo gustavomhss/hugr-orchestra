@@ -178,20 +178,27 @@ jobs:
           $feed = Get-Content (Join-Path $env:RUNNER_TEMP 'windows-desktop-feed/latest.yml')
           $version = ($feed | Select-String '^version: (.+)$').Matches[0].Groups[1].Value.Trim("'").Trim('"')
           $machine = if ($env:INSTALLER_ARCH -eq 'x64') { 0x8664 } else { 0xAA64 }
-          $reader = [IO.BinaryReader]::new([IO.File]::OpenRead($exe))
-          try {
-            if ($reader.ReadUInt16() -ne 0x5A4D) { throw "Installed executable is missing its DOS header" }
-            $reader.BaseStream.Position = 0x3C
-            $reader.BaseStream.Position = $reader.ReadUInt32()
-            if ($reader.ReadUInt32() -ne 0x4550) { throw "Installed executable is missing its PE header" }
-            $installedMachine = $reader.ReadUInt16()
-            if ($installedMachine -ne $machine) { throw "Installed executable architecture differs from its artifact" }
-          } finally { $reader.Dispose() }
+          function Get-PeMachine($file) {
+            $reader = [IO.BinaryReader]::new([IO.File]::OpenRead($file))
+            try {
+              if ($reader.ReadUInt16() -ne 0x5A4D) { throw "Installed file is missing its DOS header: $file" }
+              $reader.BaseStream.Position = 0x3C
+              $reader.BaseStream.Position = $reader.ReadUInt32()
+              if ($reader.ReadUInt32() -ne 0x4550) { throw "Installed file is missing its PE header: $file" }
+              return $reader.ReadUInt16()
+            } finally { $reader.Dispose() }
+          }
+          $peFiles = [ordered]@{}
+          foreach ($file in @('HuGR Orchestra.exe', 'ffmpeg.dll')) {
+            $peFiles[$file] = Get-PeMachine (Join-Path $installedRoots[0] $file)
+            if ($peFiles[$file] -ne $machine) { throw "Installed file architecture differs from its artifact: $file" }
+          }
           $installReceipt = Join-Path $receipts 'install.json'
           @{
             sourceSHA = $env:PRODUCT_SHA; producerRun = $env:PRODUCER_RUN; installer = $package
             installerSha256 = $hash; signature = (Get-AuthenticodeSignature $installer).Status.ToString()
-            architecture = $env:INSTALLER_ARCH; peMachine = $installedMachine; peProductVersion = $installed.VersionInfo.ProductVersion
+            architecture = $env:INSTALLER_ARCH; peMachine = $peFiles['HuGR Orchestra.exe']; peFiles = $peFiles
+            peProductVersion = $installed.VersionInfo.ProductVersion
             version = $version; exitCode = $install.ExitCode; installedLocation = $installedRoots[0]
           } | ConvertTo-Json | Set-Content $installReceipt
           "INSTALLED_DESKTOP=$exe" >> $env:GITHUB_ENV
