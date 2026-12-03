@@ -73,12 +73,66 @@ function probeAsync(shell: string, mode: "-il" | "-l"): Promise<Probe> {
   })
 }
 
-export async function loadShellEnvAsync(shell: string, logger: ShellEnvLogger) {
+// The worker-owned probe must join its subprocess on timeout or cancellation before it can be released.
+function probeJoined(shell: string, mode: "-il" | "-l", signal: AbortSignal): Promise<Probe> {
+  signal.throwIfAborted()
+  return new Promise((resolve, reject) => {
+    const child = spawn(shell, [mode, "-c", "env -0"], { stdio: ["ignore", "pipe", "ignore"], windowsHide: true })
+    const chunks: Buffer[] = []
+    const state: { settled: boolean; stopping?: "timeout" | "abort"; escalation?: ReturnType<typeof setTimeout>; deadline?: ReturnType<typeof setTimeout> } = { settled: false }
+    const cleanup = () => {
+      clearTimeout(timer)
+      clearTimeout(state.escalation)
+      clearTimeout(state.deadline)
+      signal.removeEventListener("abort", abort)
+    }
+    const finish = (probe: Probe) => {
+      if (state.settled) return
+      state.settled = true
+      cleanup()
+      if (signal.aborted) return reject(signal.reason)
+      resolve(probe)
+    }
+    const kill = (name: NodeJS.Signals) => { try { child.kill(name) } catch {} }
+    const stop = (reason: "timeout" | "abort") => {
+      if (state.settled || state.stopping) return
+      state.stopping = reason
+      kill("SIGTERM")
+      state.escalation = setTimeout(() => {
+        kill("SIGKILL")
+        state.deadline = setTimeout(() => {
+          if (state.settled) return
+          state.settled = true
+          cleanup()
+          reject(new Error("shell-probe-termination-unknown"))
+        }, 5_000)
+      }, 1_000)
+    }
+    const abort = () => stop("abort")
+    const timer = setTimeout(() => stop("timeout"), TIMEOUT)
+    child.stdout?.on("data", (chunk: Buffer) => chunks.push(chunk))
+    child.on("error", () => {
+      if (child.pid === undefined) return finish({ type: "Unavailable" })
+      stop("abort")
+    })
+    child.on("close", (status) => {
+      if (state.stopping === "timeout") return finish({ type: "Timeout" })
+      if (state.stopping === "abort" || status !== 0) return finish({ type: "Unavailable" })
+      const env = parseShellEnv(Buffer.concat(chunks))
+      finish(Object.keys(env).length === 0 ? { type: "Unavailable" } : { type: "Loaded", value: env })
+    })
+    signal.addEventListener("abort", abort, { once: true })
+    if (signal.aborted) abort()
+  })
+}
+
+export async function loadShellEnvAsync(shell: string, logger: ShellEnvLogger, signal?: AbortSignal) {
+  signal?.throwIfAborted()
   if (isNushell(shell)) {
     logger.log(`[server] Skipping shell env probe for nushell: ${shell}`)
     return null
   }
-  const interactive = await probeAsync(shell, "-il")
+  const interactive = await (signal ? probeJoined(shell, "-il", signal) : probeAsync(shell, "-il"))
   if (interactive.type === "Loaded") {
     logger.log(`[server] Loaded shell environment with -il (${Object.keys(interactive.value).length} vars)`)
     return interactive.value
@@ -87,7 +141,7 @@ export async function loadShellEnvAsync(shell: string, logger: ShellEnvLogger) {
     logger.log(`[server] Interactive shell env probe timed out: ${shell}`)
     return null
   }
-  const login = await probeAsync(shell, "-l")
+  const login = await (signal ? probeJoined(shell, "-l", signal) : probeAsync(shell, "-l"))
   if (login.type === "Loaded") {
     logger.log(`[server] Loaded shell environment with -l (${Object.keys(login.value).length} vars)`)
     return login.value
