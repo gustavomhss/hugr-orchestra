@@ -11,13 +11,18 @@ on:
         description: Run only the Windows filesystem fixture
         type: boolean
         default: false
+      authoring_only:
+        description: Run only the isolated workflow authoring tests
+        type: boolean
+        default: false
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
   agents:
-    if: ${{ !inputs.windows_only }}
+    if: ${{ !inputs.windows_only && !inputs.authoring_only }}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     env:
@@ -58,11 +63,6 @@ jobs:
         working-directory: packages/app-shell
         run: |
           bun run test:e2e:local --retries=0 e2e/orchestra/workflow-review.spec.ts e2e/orchestra/workflow-unsaved.spec.ts
-      - name: Exercise the focused workflow authoring tests
-        working-directory: packages/app-shell
-        env:
-          ORCHESTRA_OMNI_CONTROL: declared
-        run: bun run ../../script/test-browser.ts ./test-browser/orchestra/workflow-authoring.test.ts
       - name: Preserve Playwright evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -97,3 +97,38 @@ jobs:
         env:
           ORCHESTRA_OMNI_CONTROL: declared
         run: bun run test test/tool-read-acquisition.test.ts
+  authoring:
+    if: inputs.authoring_only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      APP_SOURCE: ${{ inputs.app_source }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ inputs.app_source }}
+          persist-credentials: false
+      - name: Verify candidate and native source identity
+        run: |
+          [[ "$APP_SOURCE" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$APP_SOURCE"
+          test "$(git rev-parse HEAD:native/omni)" = dfebebf3c7b0d04275c2f8b674353eb3b4a5e41b
+      - uses: ./.github/actions/setup-bun
+      - name: Fetch the release qualification's native Omni build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47154655542
+          name: omni-test-Linux-X64
+          path: ${{ runner.temp }}/relay-omni
+      - name: Exercise the focused workflow authoring tests
+        working-directory: packages/app-shell
+        env:
+          ORCHESTRA_OMNI_CONTROL: declared
+        run: |
+          HUGR_OMNI_ADDON="$(find "$RUNNER_TEMP/relay-omni" \( -name '*.so' -o -name '*.node' \) -print -quit)"
+          HUGR_OMNI_SUPERVISOR="$(find "$RUNNER_TEMP/relay-omni" -name 'hugr-omni-supervisor' -print -quit)"
+          test -n "$HUGR_OMNI_ADDON" && test -n "$HUGR_OMNI_SUPERVISOR"
+          chmod +x "$HUGR_OMNI_SUPERVISOR"
+          export HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
+          bun run ../../script/test-browser.ts ./test-browser/orchestra/workflow-authoring.test.ts
