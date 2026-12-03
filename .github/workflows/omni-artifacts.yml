@@ -7,7 +7,7 @@ on:
         description: Native checks to run
         type: choice
         required: true
-        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty, functional, mac-pid]
+        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty, functional, mac-pid, x64-node-launch]
 
 permissions:
   contents: read
@@ -362,5 +362,44 @@ jobs:
           path: |
             native/omni/dist/omni/${{ matrix.target }}/proof.json
             native/omni/qa/out/macos-pid/
+          if-no-files-found: warn
+          retention-days: 30
+
+  x64-node-launch:
+    name: Windows x64 Node QA launches through the real Rust command
+    if: github.ref == 'refs/heads/omni-native-controls' && inputs.profile == 'x64-node-launch'
+    runs-on: windows-2022
+    timeout-minutes: 25
+    env:
+      HUGR_PROOF_HEAD: ${{ github.sha }}
+      HUGR_PROOF_ID: win32-x64-msvc
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          architecture: x64
+      - name: Stage the native addon and supervisor
+        run: |
+          node scripts/build-artifacts.mjs "$HUGR_PROOF_ID"
+          cargo build --locked --release -p omni-fixture
+      - name: Observe one pinned task in both TypeScript arms
+        run: |
+          HUGR_QA_SUPERVISOR="$(cygpath -aw "$PWD/dist/omni/$HUGR_PROOF_ID/hugr-omni-supervisor.exe")"
+          export HUGR_QA_SUPERVISOR
+          HUGR_QA_ADDON="$(cygpath -aw "$PWD/dist/omni/$HUGR_PROOF_ID/hugr_omni.node")"
+          export HUGR_QA_ADDON
+          cargo test --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" windows_node_runner_starts_from_a_canonical_checkout -- --nocapture
+      - name: Retain the task and runner records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: omni-win-x64-node-startup-${{ github.sha }}
+          path: |
+            native/omni/dist/omni/win32-x64-msvc/proof.json
+            native/omni/qa/out/windows-node-startup/q-node-*/*.json
+            native/omni/qa/out/windows-node-startup/q-node-*/*.log
           if-no-files-found: warn
           retention-days: 30
