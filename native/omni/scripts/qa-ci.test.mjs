@@ -107,6 +107,13 @@ test("partial or failed task observations and skipped Linux shells fail", () => 
   }
 });
 
+test("the echoed Python command and prompt do not satisfy the interruption marker", () => {
+  const python = plans.shells.find(({ name }) => name === "python-repl");
+  assert(python.interrupted);
+  const echoed = python.long.replaceAll("\r", "\r\n");
+  assert(!`${echoed}${python.longing}\r\n${python.prompt}`.includes(python.interrupted));
+});
+
 test("a missing or malformed end marker cannot qualify a partial stream", () => {
   for (const corrupt of [
     (rows) => rows.pop(),
