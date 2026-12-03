@@ -17,6 +17,7 @@ import { TestClock } from "effect/testing"
 import type { RelayAuthoring } from "@orchestra/schema/relay-authoring"
 import { AuthoringGraph } from "../src/authoring/graph"
 import { AuthoringStore } from "../src/authoring/store"
+import { SHIPPED } from "../src/authoring/shipped-profiles"
 
 // WP8: the authoring store against the G1 goldens (test/golden/generate/authoring.py): `checksum` cases and
 // `store-fixture`, which is what Python's Store reads back from test/fixtures/authoring.sqlite3.
@@ -569,8 +570,8 @@ describe("seeding", () => {
   })
 
   test("the embedded sprints are the shipped profile files", async () => {
-    expect([...AuthoringStore.SHIPPED.keys()]).toEqual([...AuthoringStore.PROFILES.keys()])
-    for (const [name, sprint] of AuthoringStore.SHIPPED)
+    expect([...SHIPPED.keys()]).toEqual([...AuthoringStore.PROFILES.keys()])
+    for (const [name, sprint] of SHIPPED)
       expect(sprint).toEqual(await Bun.file(path.join(AuthoringStore.PROFILES_DIRECTORY, name + ".sprint.json")).json())
   })
 
