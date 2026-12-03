@@ -2,6 +2,7 @@ import { Context, Duration, Effect, Fiber, Layer, Schema, Stream } from "effect"
 import type { PlatformError } from "effect/PlatformError"
 import { ChildProcess } from "effect/unstable/process"
 import { ChildProcessSpawner } from "effect/unstable/process/ChildProcessSpawner"
+import { ReportSignalExitCode } from "./child-process-common"
 import { CrossSpawnSpawner } from "./cross-spawn-spawner"
 import { makeGlobalNode } from "./effect/app-node"
 import { Flag } from "./flag/flag"
@@ -26,6 +27,8 @@ export interface RunOptions {
   /** Optional producer-owned hook; runs on raw chunks before capture limits. */
   readonly inspect?: (chunk: Uint8Array) => void
   readonly combineOutput?: boolean
+  /** Drain output after POSIX signal termination and report the shell status (128 + signal number). */
+  readonly reportSignalExitCode?: boolean
   readonly maxOutputBytes?: number
   readonly maxErrorBytes?: number
   /** Refuse incomplete output. Equal per-stream caps can be enforced by Omni's native collector. */
@@ -189,13 +192,16 @@ export const layerWith = (mode: typeof Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER)
           const handle = yield* spawner
             .spawn(command)
             .pipe(Effect.provideService(OmniSpawner.MemoryCap, options?.maxRssBytes))
+          const exit = options?.reportSignalExitCode
+            ? handle.exitCode.pipe(Effect.provideService(ReportSignalExitCode, true))
+            : handle.exitCode
           if (options?.combineOutput) {
             const [output, exitCode] = yield* Effect.all(
               [
                 collectStream(inspected(handle.all), options.maxOutputBytes, () => {
                   truncation.outputTruncated = true
                 }),
-                handle.exitCode,
+                exit,
               ],
               { concurrency: "unbounded" },
             )
@@ -218,7 +224,7 @@ export const layerWith = (mode: typeof Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER)
               collectStream(inspected(handle.stderr), options?.maxErrorBytes, () => {
                 truncation.stderrTruncated = true
               }),
-              handle.exitCode,
+              exit,
             ],
             { concurrency: "unbounded" },
           )
@@ -293,7 +299,8 @@ export const layerWith = (mode: typeof Flag.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER)
     }
 
     const run = Effect.fn("AppProcess.run")(function* (command: ChildProcess.Command, options?: RunOptions) {
-      if (omni && OmniSpawner.collectable(command, options)) return yield* collect(omni, command, options)
+      if (omni && !options?.reportSignalExitCode && OmniSpawner.collectable(command, options))
+        return yield* collect(omni, command, options)
       if (options?.stdin === undefined) return yield* runCommand(command, options)
       if (command._tag !== "StandardCommand") {
         return yield* new AppProcessError({
