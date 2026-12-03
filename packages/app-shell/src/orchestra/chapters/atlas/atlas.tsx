@@ -16,7 +16,7 @@ import { formatServerError, withServerReason } from "@/utils/server-errors"
 import "../kit.css"
 import "../../relay/relay.css"
 import "./atlas.css"
-import { AtlasAPIError, createAtlasAPI } from "./atlas-api"
+import { AtlasAPIError, createAtlasAPI, markAtlasR36 } from "./atlas-api"
 import { AtlasContext, type AtlasContextValue } from "./atlas-context"
 import { createAtlasController } from "./atlas-controller"
 import { createAtlasModel } from "./atlas-model"
@@ -91,7 +91,11 @@ export default function AtlasPage(props: ChapterPageProps) {
   })
   const model = createMemo(() => {
     const snapshot = controller.state.snapshot
-    return snapshot ? createAtlasModel(unwrap(snapshot)) : undefined
+    if (!snapshot) return
+    markAtlasR36("model-start")
+    const built = createAtlasModel(unwrap(snapshot))
+    markAtlasR36("model-end")
+    return built
   })
   const toaster = createToaster()
   const [frame, setFrame] = createStore({

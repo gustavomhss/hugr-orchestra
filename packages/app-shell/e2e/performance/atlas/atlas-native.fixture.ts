@@ -8,7 +8,11 @@ import type { Page, TestInfo } from "@playwright/test"
 import type { AtlasNativeReady } from "./atlas-native.runtime"
 
 /** Boots the real HttpApi in Bun; the browser does not intercept or fulfill any API request. */
-export async function startAtlasNative(testInfo: TestInfo, options: { diagnostics?: boolean; ownProfile?: boolean } = {}) {
+export async function startAtlasNative(testInfo: TestInfo, options: {
+  diagnostics?: boolean
+  ownProfile?: boolean
+  r36Diagnostics?: boolean
+} = {}) {
   assert.ok(process.env.CI === "true" && process.env.GITHUB_WORKSPACE, "Actions checkout required")
   const temporary = mkdtempSync(join(tmpdir(), "atlas-performance-"))
   const receiptPath = testInfo.outputPath("atlas-native-receipt.json")
@@ -42,6 +46,7 @@ export async function startAtlasNative(testInfo: TestInfo, options: { diagnostic
         ORCHESTRA_DISABLE_PROJECT_CONFIG: "1",
         ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: "1",
         ORCHESTRA_SERVER_PASSWORD: undefined,
+        ORCHESTRA_ATLAS_R36_DIAGNOSTICS: options.r36Diagnostics ? "1" : undefined,
       },
     },
   )

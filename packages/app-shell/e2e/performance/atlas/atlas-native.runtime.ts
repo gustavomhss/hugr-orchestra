@@ -249,6 +249,9 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
       ),
       { disableLogger: true },
     )
+    const snapshotDiagnostics = process.env.ORCHESTRA_ATLAS_R36_DIAGNOSTICS === "1"
+      ? (await import("./atlas-r36-server-diagnostics")).createAtlasR36ServerDiagnostics()
+      : undefined
     const ownObserver = ownProfile ? await import("./atlas-own-profile") : undefined
     let ownProfileRequested = false
     const requests: { method: string; path: string; status: number }[] = []
@@ -261,7 +264,9 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
         if (observe) ownProfileRequested = true
         const response = observe
           ? await observe.profileAtlasOwn(request, (input) => web.handler(input), join(dirname(receiptPath), "atlas-own-profile.json"), progress)
-          : await web.handler(request)
+          : snapshotDiagnostics
+            ? await snapshotDiagnostics.observe(request, (input) => web.handler(input))
+            : await web.handler(request)
         // The actual event route heartbeats every 15s; Bun's default 10s idle timer must not cut that stream.
         if (response.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() === "text/event-stream")
           listener.timeout(request, 0)
@@ -270,8 +275,12 @@ async function serveAtlas(directory: string, receiptPath: string, diagnostics = 
       },
     })
     close = async () => {
-      await server.stop(true)
-      await web.dispose()
+      try {
+        await server.stop(true)
+        await web.dispose()
+      } finally {
+        snapshotDiagnostics?.close()
+      }
     }
     const origin = `http://127.0.0.1:${server.port}`
     progress("http-ready")

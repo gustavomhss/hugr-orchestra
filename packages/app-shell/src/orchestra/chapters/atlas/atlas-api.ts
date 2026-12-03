@@ -16,6 +16,16 @@ export function isAtlasEmpty(value: unknown): value is { state: "empty" } {
   return typeof value === "object" && value !== null && "state" in value && value.state === "empty"
 }
 
+// The isolated R36 browser harness supplies this marker switch before app code loads.
+const diagnostics = typeof window !== "undefined" && "__orchestraAtlasR36" in window && window.__orchestraAtlasR36 === true
+
+export function markAtlasR36(phase:
+  | "snapshot-settled" | "review-settled" | "pair-settled"
+  | "publish-start" | "publish-end" | "model-start" | "model-end"
+) {
+  if (diagnostics) performance.mark(`atlas-r36:${phase}`)
+}
+
 export type AtlasTransport = ReturnType<typeof createAtlasAPI>
 
 type AtlasClient = Pick<ReturnType<typeof Orchestra.make>, "atlas">
@@ -34,6 +44,7 @@ export function createAtlasAPI(sdk: Pick<DirectorySDK, "directory">, orchestra?:
       if (error instanceof ClientError && missing(error)) throw new AtlasAPIError("unsupported", error)
       throw error
     })
+    if (name === "snapshot" || name === "review") markAtlasR36(`${name}-settled`)
     if (result.data === undefined) throw new AtlasAPIError("invalid")
     return result.data as AtlasOutput<K>
   }

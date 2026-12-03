@@ -2,7 +2,7 @@ import { batch, createSignal } from "solid-js"
 import { createStore, unwrap } from "solid-js/store"
 import { pathKey } from "@/utils/path-key"
 import { createWarm } from "../../warm"
-import { isAtlasEmpty, type AtlasTransport } from "./atlas-api"
+import { isAtlasEmpty, markAtlasR36, type AtlasTransport } from "./atlas-api"
 import type { AtlasInput, AtlasOutput, AtlasReview, AtlasSnapshot } from "./atlas-types"
 
 export type AtlasOwner = { server: string; directory: string; transport: AtlasTransport }
@@ -129,9 +129,11 @@ export function createAtlasController(
       run((transport, signal) => transport.snapshot(signal), read),
       run((transport, signal) => transport.review(signal), read),
     ])
+    markAtlasR36("pair-settled")
     // A previous owner/refresh may have resolved its snapshot before abort while its review was pending.
     // Never publish that old snapshot after a newer refresh (including a new owner selection) starts.
     if (life.disposed || state.unavailable || order !== life.sequence) return
+    markAtlasR36("publish-start")
     // A loading observer can select another owner. Notify it after the accepted reading is published.
     batch(() => {
       setState("loading", false)
@@ -159,6 +161,7 @@ export function createAtlasController(
         empty: false,
       })
     })
+    markAtlasR36("publish-end")
   }
   // The window-focus read: skipped while the last one is recent.
   const revalidate = async () => {
