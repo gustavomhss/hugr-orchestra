@@ -7,7 +7,7 @@ on:
         description: Native checks to run
         type: choice
         required: true
-        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty, functional, mac-pid, x64-node-launch]
+        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty, functional, mac-pid, x64-node-launch, x64-oracle-pin]
 
 permissions:
   contents: read
@@ -166,12 +166,13 @@ jobs:
 
   x64-oracle:
     name: Windows x64 two-task oracle diagnostic
-    if: github.ref == 'refs/heads/omni-native-controls' && inputs.profile == 'x64-oracle'
+    if: github.ref == 'refs/heads/omni-native-controls' && (inputs.profile == 'x64-oracle' || inputs.profile == 'x64-oracle-pin')
     runs-on: windows-2022
     timeout-minutes: 25
     env:
       HUGR_PROOF_HEAD: ${{ github.sha }}
       HUGR_PROOF_ID: win32-x64-msvc
+      HUGR_QA_WIN_CONSOLE_PIN: ${{ inputs.profile == 'x64-oracle-pin' && '1' || '0' }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
@@ -185,6 +186,9 @@ jobs:
           node scripts/build-artifacts.mjs "$HUGR_PROOF_ID"
           cargo build --locked --release --workspace --bins
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
+      - name: Assert exact identity selection including same-name and reused PIDs
+        if: inputs.profile == 'x64-oracle-pin'
+        run: cargo test --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" only_the_pinned_supervisor_console_identity_is_exempt -- --nocapture
       - name: Trace existing oracle decisions for git-status and git-log
         run: |
           supervisor="$PWD/dist/omni/$HUGR_PROOF_ID/hugr-omni-supervisor.exe"
