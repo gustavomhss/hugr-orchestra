@@ -239,8 +239,13 @@ impl Tree {
     /// Windows can release the remote PID pin once both terminal facts are already cached locally.
     #[cfg(windows)]
     pub(crate) fn release_stopped(&self) {
-        if self.confirmed_windows_stop() {
-            self.release_remote();
+        if !self.confirmed_windows_stop() || self.released.swap(true, Ordering::Relaxed) {
+            return;
+        }
+        // A stopped tree can wait for Drop. Keep the cleanup reserve for mandatory requests.
+        // Keep the local registration until then so duplicate wire IDs are still rejected.
+        if self.release_remote(Class::Normal).is_err() {
+            self.released.store(false, Ordering::Relaxed);
         }
     }
 
@@ -333,16 +338,9 @@ impl Tree {
         Error::supervisor_refused(op, &format!("tree {}", self.id), why)
     }
 
-    fn release_remote(&self) {
-        // The local registration remains until Drop, so duplicate wire tree IDs are still rejected.
-        #[cfg(windows)]
-        if self.released.swap(true, Ordering::Relaxed) {
-            return;
-        }
+    fn release_remote(&self, class: Class) -> Result<(), Error> {
         let id = self.id;
-        let _ = self
-            .sup
-            .tell(Want::Release, id, Class::Cleanup, |req| Msg::Release { req, id });
+        self.sup.tell(Want::Release, id, class, |req| Msg::Release { req, id })
     }
 }
 
@@ -353,7 +351,11 @@ impl Drop for Tree {
             return;
         }
         self.sup.forget(self.id);
-        self.release_remote();
+        #[cfg(windows)]
+        if *self.released.get_mut() {
+            return;
+        }
+        let _ = self.release_remote(Class::Cleanup);
     }
 }
 
