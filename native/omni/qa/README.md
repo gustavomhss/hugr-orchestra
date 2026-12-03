@@ -135,8 +135,9 @@ parity, and this x64 glibc workload proof does not qualify other native targets.
 
 Each QA-C `spawn_pty` / `spawnPty` starts a private 100×30 cursor model before reading the first output.
 The driver treats terminal requests as part of the interaction: it tracks a bounded set of cursor controls and
-answers a cursor-position request only while that position is known. It has no screen buffer and no shell-specific
-adapter. An explicit output-loss report fails the interaction immediately, even in an empty chunk. Unknown
+answers a cursor-position request only while that position is known. For the Windows Node REPL, it also observes
+fresh `> ` cells with a visible cursor in column 3 because ConPTY can position the cursor over the blank instead of
+emitting a space. An explicit output-loss report fails the interaction immediately, even in an empty chunk. Unknown
 character width or an unsupported cursor-affecting control prevents a fabricated response. The existing `Seen`
 matcher still receives the original decoded output and keeps its original markers.
 

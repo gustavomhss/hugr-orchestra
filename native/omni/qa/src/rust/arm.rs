@@ -12,6 +12,7 @@ use hugr_omni::{
 use super::Ctx;
 use super::stdlib::{self, StdProc};
 
+mod prompt;
 mod seen;
 mod terminal;
 

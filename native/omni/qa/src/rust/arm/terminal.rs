@@ -1,4 +1,4 @@
-//! A bounded cursor model for QA's fresh PTY. No screen, Unicode width inference or program-specific behavior.
+//! A bounded cursor model for QA's fresh PTY, with optional ConPTY prompt cells.
 //! Unsupported layout leaves position unknown permanently; only a subsequent CPR makes that a QA error.
 
 use std::future::Future;
@@ -6,8 +6,11 @@ use std::time::Instant;
 
 use hugr_omni::{Child, Output};
 
+use prompt::PromptScreen;
+
 use super::Seen;
 
+mod prompt;
 mod pump;
 #[cfg(test)]
 mod tests;
@@ -37,6 +40,7 @@ pub(super) struct Terminal {
     unknown: Option<&'static str>,
     ended: bool,
     failure: Option<String>,
+    prompt_screen: Option<Box<PromptScreen>>,
 }
 
 impl Terminal {
@@ -50,7 +54,24 @@ impl Terminal {
             unknown: None,
             ended: false,
             failure: None,
+            prompt_screen: None,
         }
+    }
+
+    pub(super) fn track_node_prompt(&mut self) {
+        self.prompt_screen = Some(Box::new(PromptScreen::new()));
+    }
+
+    pub(super) fn prompt_checkpoint(&self) -> Option<u64> {
+        self.prompt_screen.as_deref().map(PromptScreen::checkpoint)
+    }
+
+    pub(super) fn node_prompt(&self, after: u64) -> Result<bool, String> {
+        if let Some(why) = self.unknown {
+            return Err(format!("QA terminal cannot establish a rendered Node prompt: {why}"));
+        }
+        let screen = self.prompt_screen.as_deref().ok_or("QA terminal does not track prompt cells")?;
+        Ok(matches!(self.escape, Escape::Ground) && screen.matches(self.row, self.col, after))
     }
 
     pub(super) async fn more(
@@ -184,7 +205,7 @@ impl Terminal {
                 self.wrap = false;
             }
             '\n' => {
-                self.row = (self.row + 1).min(usize::from(ROWS));
+                self.line_feed();
                 self.wrap = false;
             }
             '\u{8}' => {
@@ -197,8 +218,11 @@ impl Terminal {
             }
             ' '..='~' => {
                 if self.wrap {
-                    self.row = (self.row + 1).min(usize::from(ROWS));
+                    self.line_feed();
                     self.col = 1;
+                }
+                if let Some(screen) = &mut self.prompt_screen {
+                    screen.put(self.row, self.col, c as u8);
                 }
                 self.wrap = self.col == usize::from(COLS);
                 if !self.wrap {
@@ -210,8 +234,22 @@ impl Terminal {
         Escape::Ground
     }
 
+    fn line_feed(&mut self) {
+        if self.row < usize::from(ROWS) {
+            self.row += 1;
+        } else if let Some(screen) = &mut self.prompt_screen {
+            screen.scroll();
+        }
+    }
+
     fn csi(&mut self, body: &str, final_byte: char) -> Result<Option<String>, String> {
         if final_byte == 'm' && body.bytes().all(|b| b.is_ascii_digit() || matches!(b, b';' | b':')) {
+            return Ok(None);
+        }
+        if self.prompt_screen.is_some()
+            && final_byte == 'q'
+            && matches!(body, " " | "0 " | "1 " | "2 " | "3 " | "4 " | "5 " | "6 ")
+        {
             return Ok(None);
         }
         let private = body.starts_with('?');
@@ -243,8 +281,18 @@ impl Terminal {
                 self.col
             )));
         }
-        if matches!(final_byte, 'h' | 'l') && matches!(body, "?1" | "?25" | "?2004") {
-            return Ok(None);
+        if matches!(final_byte, 'h' | 'l') && private {
+            if let Some(screen) = &mut self.prompt_screen
+                && params.iter().all(|p| matches!(p, 1 | 12 | 25 | 1004 | 2004 | 9001))
+            {
+                if params.contains(&25) {
+                    screen.visible = final_byte == 'h';
+                }
+                return Ok(None);
+            }
+            if matches!(body, "?1" | "?25" | "?2004") {
+                return Ok(None);
+            }
         }
         let n = params[0].clamp(1, u64::from(COLS.max(ROWS))) as usize;
         if !private && params.len() == 1 {
@@ -258,6 +306,8 @@ impl Terminal {
                 'J' | 'K' => {
                     if self.wrap || params[0] > if final_byte == 'J' { 3 } else { 2 } {
                         self.unknown("unsupported erase or erase at pending wrap");
+                    } else if let Some(screen) = &mut self.prompt_screen {
+                        screen.erase(self.row, self.col, final_byte, params[0]);
                     }
                     return Ok(None);
                 }

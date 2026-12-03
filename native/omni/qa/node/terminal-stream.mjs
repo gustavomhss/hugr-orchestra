@@ -17,6 +17,12 @@ export class TerminalStream {
     this.#items = child.output[Symbol.asyncIterator]();
   }
 
+  trackNodePrompt() { this.#terminal.trackNodePrompt(); }
+
+  promptCheckpoint() { return this.#terminal.promptCheckpoint(); }
+
+  nodePrompt(after) { return this.#terminal.nodePrompt(after); }
+
   #check() {
     if (this.#failure) throw this.#failure;
   }

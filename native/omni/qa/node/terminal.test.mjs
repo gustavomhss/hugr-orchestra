@@ -9,6 +9,27 @@ import { TerminalStream } from "./terminal-stream.mjs";
 const query = "\x1b[6n";
 const cpr = (row, col) => `\x1b[${row};${col}R`;
 
+test("the rendered Node prompt requires fresh cells and the active cursor", () => {
+  for (const falsePrompt of [">\x1b[1;2H", ">\x1b[2;3H", "> different text\x1b[1;3H",
+    "\x1b]0;> \x07\x1b[1;3H", "\x1b[?25l>\x1b[1;3H", ">\x1b[1;3H\x1b[2J"]) {
+    const terminal = new Terminal();
+    terminal.trackNodePrompt();
+    terminal.push(falsePrompt);
+    assert(!terminal.nodePrompt(0), JSON.stringify(falsePrompt));
+  }
+
+  const terminal = new Terminal();
+  terminal.trackNodePrompt();
+  const redraw = "\x1b[2J\x1b[3;1H\x1b[?25l>\x1b[K\r\n\x1b[K\r\n\x1b[3;3H\x1b[?25h";
+  for (const byte of redraw) terminal.push(byte);
+  assert(terminal.nodePrompt(0));
+  const after = terminal.promptCheckpoint();
+  terminal.push("\x1b[2;3H\x1b[3;3H");
+  assert(!terminal.nodePrompt(after));
+  terminal.push("\x1b[30;1H>\x1b[K\r\n\x1b[29;3H");
+  assert(terminal.nodePrompt(after));
+});
+
 test("the retained r13 PTY bytes yield the six observed CPR positions across chunk boundaries", () => {
   const raw = readFileSync(new URL("../../docs/evidence/qualification-2026-12-03/runs/93e4c37/pty-diagnostic/plain-cursor-response/output.bin", import.meta.url));
   assert.equal(createHash("sha256").update(raw).digest("hex"), "ebc6aa1308edd9073603fb11cadd6eb215cf35c669732f23cfb4ebfa642490c5");
