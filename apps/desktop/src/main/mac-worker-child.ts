@@ -32,7 +32,9 @@ export function makeMacWorkerChild(port: MessagePort): DesktopOmni.Spawned & { a
       if (state.closed) return done()
       const id = ++state.id
       pending.set(id, done)
-      send({ type: "write", id, data: Uint8Array.from(chunk) })
+      const data = Uint8Array.from(chunk)
+      send({ type: "write", id, data })
+      data.fill(0)
     },
     final(done) {
       if (state.closed) return done()
@@ -70,7 +72,8 @@ export function makeMacWorkerChild(port: MessagePort): DesktopOmni.Spawned & { a
   }))
   const disconnected = () => dispatch(() => {
     state.disconnected = true
-    if (state.closed) return
+    port.close()
+    if (state.closed) { stdout.end(); stderr.end(); return }
     state.closed = true
     state.exited = true
     finish()
@@ -138,12 +141,18 @@ export function relayMacWorkerChild(port: MessagePort, child: DesktopOmni.Spawne
         try { process.kill(child.pid, "SIGTERM") } catch { /* The caller's stop watchdog handles a failed signal. */ }
         return
       }
-      if (frame.type === "write") { child.stdin.write(Buffer.from(frame.data), () => send({ type: "stdin", id: frame.id })); return }
+      if (frame.type === "write") {
+        const data = Buffer.from(frame.data)
+        frame.data.fill(0)
+        child.stdin.write(data, () => { data.fill(0); send({ type: "stdin", id: frame.id }) })
+        return
+      }
       child.stdin.end(() => send({ type: "stdin", id: frame.id }))
     })
     const disconnected = () => {
       if (!state.connected) return
       state.connected = false
+      port.close()
       if (!state.closed) child.kill()
       child.stdout.resume()
       child.stderr.resume()
