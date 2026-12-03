@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r32-destination-guards-and-scoped-integration-review",
+  "status": "TECHNICAL_INTEGRATION_PREPARED_SCOPED_GATES_PASS_NOT_MERGED",
+  "repository": "gustavomhss/hugr-orchestra",
+  "candidate": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+  "candidateTree": "8600a8758d5e455952abb16957eff0209b18f8a5",
+  "destination": "dev",
+  "destinationSHA": "dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33",
+  "pr": {
+    "number": 1836,
+    "draft": true,
+    "state": "open",
+    "labels": [],
+    "merged": false,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1836"
+  },
+  "prSyntheticMerge": {
+    "sha": "74ba3b4aeb8f43d1d850a7985724fe982236da71",
+    "treeEqualsCandidate": true,
+    "parents": [
+      "dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33",
+      "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb"
+    ]
+  },
+  "sourceQualification": {
+    "fiveScopedGatesSource": "d7d488c435f9380b3fec263c9b40e8017e356726",
+    "newDeltaPaths": [
+      "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts"
+    ],
+    "newDeltaIsTestOnly": true,
+    "productBytesUnchangedFromFiveGateSource": true,
+    "newE2eTypes": {
+      "run": 47024272583,
+      "snapshot": "6ed2ac62e4ab75c27530301771782a348f27d0a0",
+      "onlyAddedPath": ".ci-run.json",
+      "mainJob": 143973216063,
+      "cleanupJob": 143974042826,
+      "passed": 1,
+      "failed": 0,
+      "conclusion": "success"
+    },
+    "noBlanketRerunRequiredForSingleSpecDelta": true
+  },
+  "guards": {
+    "run": 47024282011,
+    "job": 143973244087,
+    "conclusion": "success",
+    "base": "origin/dev",
+    "engineBlob": "24c89b6fdbce07d778d2d1520ff4680d51c8c0f3",
+    "engineUsesBaseCopyWithCwd": true,
+    "rules": 78,
+    "changedPaths": 747,
+    "gateFindings": 0,
+    "warnFindings": 100,
+    "errors": 0,
+    "warningsByRule": {
+      "binary-added": 72,
+      "dep-new-added": 2,
+      "large-file": 13,
+      "test-timeout-raised": 13
+    }
+  },
+  "ownSnapshotGuard": {
+    "run": 47024282018,
+    "job": 143973243906,
+    "workflowConclusion": "success",
+    "scopeDetection": "No Own-anchored path changed; nothing to guard.",
+    "installBuildGuardExecution": "SKIPPED",
+    "newOwnershipFunctionalQualification": false
+  },
+  "warningReview": [
+    {
+      "rule": "binary-added / large-file",
+      "counts": {
+        "binary-added": 72,
+        "large-file": 13
+      },
+      "scope": "Historical retained campaign evidence under docs/specs/atlas-2/execution/evidence. Current R32 source delta adds no binary archive.",
+      "disposition": "Advisory repository-storage findings remain visible. Preserve the evidence chain; no deletion, path relocation, ignore or approval label was applied."
+    },
+    {
+      "rule": "dep-new-added",
+      "count": 2,
+      "scope": "TypeScript catalog devDependency in Atlas boundary and the local @orchestra/atlas-boundary workspace devDependency in App.",
+      "evidence": [
+        "Boundary split-surface-declarations.ts imports TypeScript directly to parse and partition canonical declarations.",
+        "App names the exact existing local private boundary package as a test/build dependency.",
+        "Official lock producer verified all 58 manifests and frozen installation."
+      ],
+      "disposition": "Explain the two dependency purposes in PR text; no unreviewed external package substitution or version upgrade was introduced by resolution."
+    },
+    {
+      "rule": "test-timeout-raised",
+      "count": 13,
+      "scope": "Native preparation, indexing, capture, benchmark and C05 fixtures. The added Own profiler has an explicit diagnostic-only entry and the same 120-second cold read ceiling.",
+      "disposition": "Keep these warnings explicit. Long fixture lifetime is not a performance pass; retain zero retries and exact readiness/identity checks. Own latency investigation and performance budgets remain unresolved by this guard result.",
+      "newRelevantWarning": "packages/app-shell/e2e/orchestra/atlas-own-profile.spec.ts:12",
+      "nativeFindingScope": "1,500,000ms overall native fixture includes indexing/cleanup; action/navigation remain30,000ms and cold Own preparation120,000ms.",
+      "noPerformanceCriterionChange": true
+    }
+  ],
+  "acceptance": {
+    "global": "NOT_GRANTED",
+    "performance": "NOT_CERTIFIED",
+    "humanSessions": "0/5",
+    "destinationMerge": false,
+    "deploy": false
+  },
+  "reviewerRemoteMutations": false,
+  "localProductExecution": false,
+  "furtherNativePreparation": "Owned by root on snapshot06ab42b5824791fd04182856d4bebf8f7bd1c0d7; not reviewed or counted here."
+}

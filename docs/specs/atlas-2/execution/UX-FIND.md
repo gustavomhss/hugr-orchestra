@@ -1,6 +1,6 @@
 # AT2-UX-FIND — protocolo de avaliação humana
 
-**Estado: preparação técnica R31 em [registro próprio](UX-FIND.preparation-r31.md); coleta humana não iniciada, 0/5 pessoas.** Este documento operacionaliza o protocolo aceito em BASE. AT2-R1, B01–B08, metas e seis objetos permanecem. C06 segue a adaptação v2 já aprovada. As referências históricas abaixo a C05 não verificável descrevem o store ausente; a prova R31 declara uma projeção nova e não altera retroativamente R30. O ambiente efetivo dos participantes continua exigindo vínculo próprio. Nenhuma pessoa participou, nenhum convite foi enviado e nenhum resultado humano foi registrado.
+**Estado: preparação integrada R32 concluída no escopo técnico; coleta humana não iniciada, 0/5 pessoas e ambiente dos participantes não vinculado.** O [registro R31–R32](UX-FIND.preparation-r31.md) e o [resumo R32](evidence/r32-ux-preparation-summary.json) conservam 43 verificações aprovadas, oito PNGs de 1440 × 900 e o estímulo `PASS_FOR_T2_REFERENCE_IMAGE_ONLY`. T1 foi percorrida tecnicamente, mas C01 continua sem declaração de finalidade; a busca por Atlas retornou 5.908 objetos e exigiu 18 avanços de página com gabarito automatizado. Isso não demonstra sucesso humano. AT2-R1, B01–B08, seis objetos, enunciados e metas permanecem. C05 tem zero fatos somente na projeção nova comprovada; o histórico R30 continua `factCount:null`. Nenhuma pessoa participou, nenhum convite foi enviado e nenhum resultado humano foi registrado.
 
 ### Escopo da preparação nesta retomada
 
@@ -52,9 +52,9 @@ A inspeção de código, consolidada no candidato `0e5a82dfaf4359494a3432959be1c
 
 **Decisão técnica C06-2026-12-01:** `/root`, como coordenador da campanha, aprovou substituir somente o alvo C06 por `packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx`, com revisão independente de `/root/atlas_native_finish`. A decisão preserva finalidade, categoria, seis objetos, duas tarefas e as metas. O encadeamento pelo capítulo e workspace pode compor a evidência de localização; o gabarito identifica o componente final, sem aceitar a tela antiga apenas porque o nome do arquivo coincide.
 
-A decisão está registrada em `corpus.requiredReviews`, vinculada ao candidato e com horário UTC de registro explicitamente rotulado. A tabela acima permanece como inventário histórico de BASE; a lista de execução aplica a substituição a C06 e mantém C01–C05. `base-status.json` não foi alterado. A revisão técnica prévia satisfaz a exigência contratual para essa adaptação; não há uma etapa adicional de permissão pessoal do usuário. C05 e a vinculação à leitura real continuam pendentes, portanto a coleta permanece **não iniciada**.
+A decisão está registrada em `corpus.requiredReviews`, vinculada ao candidato e com horário UTC de registro explicitamente rotulado. A tabela acima permanece como inventário histórico de BASE; a lista de execução aplica a substituição a C06 e mantém C01–C05. `base-status.json` não foi alterado. A revisão técnica prévia satisfaz a exigência contratual para essa adaptação; não há uma etapa adicional de permissão pessoal do usuário. C05 foi confirmado tecnicamente na projeção nova do CI R32. A vinculação ao ambiente efetivo dos participantes continua pendente, e a coleta humana permanece **não iniciada**.
 
-### Vínculo de fonte atual de C06 — 8dd8561
+### Vínculo histórico de fonte de C06 — 8dd8561
 
 Na fonte `8dd8561e7d50468393e24488902496a30a4d6a2a`, a composição inclui
 `workspace-content.tsx` entre o workspace e o documento. A inspeção do código
@@ -66,12 +66,20 @@ fixado confirma este encadeamento:
 - [workspace-content.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/8dd8561e7d50468393e24488902496a30a4d6a2a/packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx) importa e monta `AtlasOwnershipDocument` no ramo `props.route.view === "ownership"`, condicionado também à resolução do escopo.
 - [ownership-document.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/8dd8561e7d50468393e24488902496a30a4d6a2a/packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx) continua sendo o alvo C06 aprovado.
 
-Esta nota atualiza o vínculo de fonte para a preparação da rodada e preserva a
-decisão histórica `C06-2026-12-01`, o alvo, o corpus e os critérios. A inspeção de
-código não demonstra que uma pessoa percorreu essa cadeia na interface; a
-vinculação ao manifesto e ao estímulo real e as cinco sessões continuam pendentes.
+Esta inspeção histórica preserva a decisão `C06-2026-12-01`, o alvo, o corpus
+e os critérios. Não demonstra que uma pessoa percorreu a cadeia na interface.
+O vínculo técnico mais recente está no R32 abaixo; o ambiente dos participantes
+e as cinco sessões continuam pendentes.
 
-### Condições do corpus que precisam ser conferidas
+### Evidência integrada atual — R32
+
+O [run 47024733630](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47024733630) passou com 1 teste, 0 falhas/skips/retries, na fonte `705de24d9f89a6c77afaf0287b4ec8a1f8679bdb` e snapshot `06ab42b5824791fd04182856d4bebf8f7bd1c0d7`. A diferença é somente `.ci-run.json`. O manifesto observado é `34d49c0dd9988547c0b8a818e65889412e4754251da40c717162218ae2c6e971`. C01–C06 e os blobs foram vinculados novamente a essa fonte integrada.
+
+T1 partiu do escopo raiz limpo, usou apenas Atlas na busca, exibiu o fallback de finalidade ausente e abriu a fonte C01. T2 percorreu cinco fontes HTTP completas e três relações nativas até C06. O [estímulo de viewport](evidence/r32-native-integrated/atlas-t2-stimulus-candidate.png) foi revisado com as pistas mascaradas; as sete outras imagens são material do facilitador. Cleanup nativo e da projeção foi concluído com preservação. [Recibo original](evidence/r32-native-integrated-ui-receipt-canonical.json), [revisão independente](evidence/r32-native-integrated-evidence-review.json) e [pacote exato](evidence/r32-native-integrated-evidence.tar.xz).
+
+O recebimento da prova e o passe visual não preenchem `evaluationBinding`: o localhost do CI foi encerrado e não está disponível aos participantes. O novo store não contém finalidade declarada para C01; manter essa lacuna. Mudanças posteriores de produto exigem novo vínculo e não herdam automaticamente manifesto, corpus ou aceite da fonte `705de24d`.
+
+### Condições do corpus no ambiente dos participantes
 
 - Confirmar os seis objetos no catálogo real do candidato, com IDs canônicos. Os dois `index.ts` devem permanecer distintos e o componente compartilhado deve conservar uma única identidade, mesmo se aparecer em mais de uma perspectiva.
 - Confirmar C05 sobre uma projeção legível e enumerada de fatos. Ausência de store, permissão, índice ou resposta não demonstra “zero fatos”. Registrar manifesto, consulta/escopo, cobertura e resultado; se C05 tiver fatos, revisar o caso antes da coleta, preservando a categoria contratada.
@@ -92,7 +100,7 @@ Antes da primeira pessoa, o responsável preenche `evaluationBinding` e congela 
 
 O recibo anterior de corpus de integração de BASE não substitui essa vinculação: ele tem outro conjunto de fontes e outro propósito. Capturas sintéticas e testes automatizados também não são sessões humanas nem evidência de que alguém encontrou um objeto.
 
-A preparação deve confirmar que as duas tarefas são executáveis no produto e com os dados aprovados, sem ensaiar com os participantes nem lhes mostrar as rotas. Registre a checagem como preparação do facilitador, não como sucesso da amostra.
+A preparação deve confirmar que as duas tarefas são executáveis no produto e com os dados aprovados, sem ensaiar com os participantes nem lhes mostrar as rotas. Registre a checagem como preparação do facilitador, não como sucesso da amostra. A prova R32 fica em `technicalPreparationEvidence` no template; `evaluationBinding` continua reservado ao ambiente efetivo da rodada.
 
 ## 4. Recrutamento e preparação de cada sessão
 
@@ -115,6 +123,8 @@ As frases abaixo são a concretização proposta das tarefas já fixadas, para r
 **Gabarito restrito ao facilitador:** C01. A pessoa precisa identificar o objeto canônico correspondente ao handler Atlas e uma fonte inspecionável que sustente sua função. No candidato inspecionado, o arquivo registra `AtlasHandler` e resolve `Location.Service` para abrir as operações no projeto. A existência de um resultado cujo nome contém “Atlas” não basta. Registre a fonte e o trecho efetivamente vistos; confira-os no manifesto/observação do corpus aprovado.
 
 Não forneça o nome `AtlasHandler`, o caminho, o nome do pacote ou uma dica para procurar “handler”. Pesquisa, mapa, listas, relações e inspeção de fonte da própria interface são recursos permitidos. A pessoa não precisa recitar um hash: o facilitador registra o vínculo da fonte que ela encontrou.
+
+**Observação técnica R32 — somente facilitador:** a busca por Atlas no escopo raiz retornou 5.908 objetos; o gabarito automatizado selecionou C01 após 18 avanços, na página 217–228. O inspector informou: “Esta leitura não retornou uma declaração de finalidade para o objeto.” A fonte foi lida e vinculada, mas a descoberta humana pela finalidade e o limite de 240 segundos continuam sem demonstração. Não orientar a pessoa a reproduzir esse percurso nem transformar a finalidade curada do protocolo em declaração do produto.
 
 ### T2 — partir da tela reconhecível
 
@@ -154,16 +164,18 @@ Só preencher `summary.result` depois de revisar as cinco sessões com as duas t
 
 Anexe os registros originais, evidências de tela/fonte, versão do corpus, manifesto, intervenções e revisão assinada ao recibo da rodada. O revisor registra decisão e limites. A atualização do status de execução deve apontar esse recibo; a existência destes arquivos, dos testes ou da tela não concede aceite ao gate.
 
-## 8. Checklist para liberar a coleta
+## 8. Preparação técnica concluída e condições da rodada
 
-- [x] C06 revisado tecnicamente antes da coleta, preservando seis casos e o gabarito da interface padrão v2; decisão do coordenador com revisão independente registrada.
-- [ ] C05 confirmado como objeto sem fatos sobre leitura enumerada; eventual troca aprovada antes das sessões.
-- [ ] Corpus real, declaração de finalidade, catálogo, manifesto e observações de fonte vinculados.
-- [ ] Candidato, ambiente, estímulo de T2, frases e ordem das tarefas aprovados e congelados.
+- [x] C06 revisado tecnicamente, preservando seis casos e o gabarito v2; decisão e revisão independente registradas.
+- [x] Fonte integrada R32: 43 verificações, oito PNGs de 1440 × 900, fontes/relações nativas e cleanup; C05 zero somente no novo store enumerado.
+- [x] T1 técnica a partir de estado amplo limpo; ausência de finalidade, 5.908 resultados e 18 avanços registrados sem inventar fatos ou sucesso humano.
+- [x] Estímulo T2 revisado como `PASS_FOR_T2_REFERENCE_IMAGE_ONLY`, com original e hash preservados.
+- [ ] Ambiente acessível aos participantes, candidato, catálogo, manifesto, projeção e C01–C06 vinculados nesse ambiente, incluindo a leitura de C05.
+- [ ] Finalidades ou seus fallbacks reais registrados; estímulo, frases e ordem congelados para o candidato efetivo.
 - [ ] Facilitador e revisor designados; cinco pessoas elegíveis e método de evidência definidos.
 - [ ] Registro da rodada criado a partir do template, mantendo `sessions: []` até a coleta.
 
-O item C06 registra apenas a revisão técnica realizada. **AT2-UX-FIND: pendente da confirmação de C05, vinculação do corpus e sessões humanas.**
+**AT2-UX-FIND permanece pendente: 0/5 humanos, ambiente não vinculado, aceite não concedido.** Os itens técnicos concluídos não alteram a meta de 4/5 em cada tarefa, até 240 segundos, com objeto/evidência corretos e sem orientação. Não há novo pedido de permissão nem gate externo adicional.
 
 ## 9. Proveniência da retomada
 
@@ -189,12 +201,13 @@ conforme a revisão do coordenador, preservando a proveniência da retomada e
 o escopo operacional acrescentados no commit recuperado. Os horários acima
 são dos registros históricos, não de sessões de participantes.
 
-C05, o vínculo ao candidato/catálogo/fontes e o estímulo efetivo permanecem
-pendentes. A lista original de BASE e as metas não mudam; `sessions: []`
-continua vazio. A restauração não constitui aceite humano nem resultado
-das cinco sessões.
+Naquela reconciliação, C05, o vínculo ao candidato/catálogo/fontes e o estímulo
+continuavam pendentes. A preparação técnica R32 acima atualiza essas observações
+para `705de24d/06ab42b5`, sem alterar o registro histórico. A lista original de
+BASE e as metas não mudam; `sessions: []` continua vazio. A restauração e a
+preparação posterior não constituem aceite humano nem resultado das cinco sessões.
 
-## 10. Fontes recuperadas no Mac e no GitHub
+## 10. Histórico da busca de fontes no Mac e no GitHub
 
 A busca direta de 2026-12-01 localizou o carrier Genesis, seus cinco stores
 donors e o índice derivado de 190 documentos no Mac. Também encontrou uma
@@ -205,14 +218,15 @@ Atlas e `dev` conservam somente os três logs operacionais conhecidos.
 A revisão de código confirmou que `Atlas.snapshot` lê a projeção do projeto;
 a configuração Genesis atende outra rota e não substitui essa raiz. Os stores
 Genesis têm uma linha seletora de Ownership cada, ancorada em `.`. O candidato
-atual reconstrói os documentos Genesis via manifests/CAS e não consome o campo
+inspecionado naquela busca reconstrói os documentos Genesis via manifests/CAS e não consome o campo
 extra do cache histórico. Assim, a descoberta não comprova C05, nem a presença
 dos 190 documentos na biblioteca padrão v2.
 
 [O recibo de busca e vínculo](evidence/mac-store-source-search.json) preserva
 contagens, hashes, gerações, revisões, escopo e limitações. Nenhum corpo de fato
 ou store foi copiado para o repositório ou CI; o app não foi reiniciado.
-Não é necessário solicitar novamente esses arquivos ao usuário. A preparação
-continua exigindo um vínculo válido à projeção real do projeto e ao estímulo de
-avaliação. C01–C06, os critérios aceitos e `sessions: []` permanecem intactos.
-
+A busca pelo store histórico foi encerrada; não solicitar novamente os mesmos
+arquivos ao usuário. A projeção vazia oficial usada em R31/R32 é nova e tem
+origem declarada, sem recuperar o histórico. A rodada humana continua exigindo
+um vínculo próprio ao ambiente, dados e estímulo efetivos. C01–C06, os critérios
+aceitos e `sessions: []` permanecem intactos.

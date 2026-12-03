@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-atlas-adjacency-freshness-review",
+  "source": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+  "patch": "atlas-r32-adjacency/raw-snapshot-relations.patch",
+  "patchSHA256": "baccb51d16ca95f106c91d205a5e2b4f80686a128b6041df180005552af964f7",
+  "verdict": "STATIC_PASS_CONDITIONAL_ON_CURRENT_IMMUTABLE_SNAPSHOT_PRODUCER",
+  "blockingFinding": null,
+  "sourceIdentity": "All 18 provided repository blobs and four complementary fixed-source blobs match Git blob hashes; Solid source examined at pinned v1.9.10.",
+  "producer": [
+    {
+      "source": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts:112-143",
+      "finding": "Accepted changed reading uses root setState({... snapshot:data ...}); same reading retains stored objects. No catalog/edge path writer is exposed or used."
+    },
+    {
+      "source": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts:129-143,220-242,253-265",
+      "finding": "Empty/unavailable/select paths replace snapshot at root; serialization WeakMap already relies on replacement-only immutable snapshots."
+    },
+    {
+      "source": "solidjs/solid@v1.9.10/packages/solid/store/src/store.ts:243-248,269-312",
+      "finding": "Root object update performs one-level merge into state; each root snapshot property is set to the supplied reference, not recursively reconciled."
+    },
+    {
+      "source": "solidjs/solid@v1.9.10/packages/solid/store/src/store.ts:95-119",
+      "finding": "unwrap of existing store proxy returns its raw target immediately; top-level props.nativeEdges read remains within a reactive memo."
+    },
+    {
+      "source": "packages/app-shell/src/orchestra/warm.ts:7-22",
+      "finding": "Warm entries may share references but only set/delete map entries; they do not edit snapshots or arrays."
+    }
+  ],
+  "consumerChain": [
+    "atlas.tsx:92 derives createAtlasModel from the snapshot reference; atlas-model.ts:245-246,716-717 retains R.",
+    "v2/model.ts:21,29,281-283 retains catalog; dependencies is a new filtered array, with no writes to native edge fields/order.",
+    "v2/workspace-content.tsx:329-334 passes current.catalog.edges; v2/explorer.tsx:643-647 forwards that same reference.",
+    "v2/exploration.ts:54-94 mutates fresh grouped/projected containers and sorts a new output array; its links.push does not mutate native array or edges."
+  ],
+  "exactDiffVerification": {
+    "onlyImportMemoAndInputExpressionChanged": true,
+    "xorFilterMapUnchanged": true,
+    "paginationRenderTailByteIdentical": true
+  },
+  "testsStaticReview": [
+    {
+      "test": 1,
+      "finding": "Explicit eight boundary relations, duplicate occurrences/provenance, order, direction, labels, relation IDs, pages and JSON input preservation are consistent with existing filter/render."
+    },
+    {
+      "test": 2,
+      "finding": "Explicit file/root/incomplete-prefix/absent/ancestor selections exercise unchanged XOR and page/details reset; expected counts/order are consistent."
+    },
+    {
+      "test": 3,
+      "finding": "Root setState({reading:{edges:newArray}}) models replacement; unchanged selected ID must invalidate adjacency. New duplicate/order/direction/label, [] versus undefined and return to earlier reference are covered."
+    }
+  ],
+  "limits": [
+    "Not runtime qualification: no local or remote product/test/build/generator execution, and no candidate adoption by this reviewer.",
+    "The optimization would lose field/index/length tracking if a future producer mutated the same raw array or reconciled edge objects in place. This review found no such writer on the examined current producer-to-component path.",
+    "readonly array typing is not a runtime deep-freeze guarantee; the pass relies on the established current immutable reading contract.",
+    "Existing controller test named another snapshot replaces it checks project value, not explicit edge-array reference identity. The replacement conclusion is from controller and pinned Solid source; the third DOM test directly covers component update on replacement.",
+    "No performance benefit or CDP outcome is inferred. Await root-controlled runtime gates and the independent profile decision."
+  ],
+  "complementaryReadback": "atlas-r32-own/adjacency-source-complement.json",
+  "localProductExecution": false,
+  "remoteMutation": false
+}

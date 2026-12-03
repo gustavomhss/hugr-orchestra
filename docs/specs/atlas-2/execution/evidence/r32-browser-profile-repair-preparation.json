@@ -1,0 +1,67 @@
+{
+  "sourceBase": "21d883d9e09202ae7f69154dc3a6b1cad43580b0",
+  "productBase": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+  "changes": [
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-browser-profile.spec.ts",
+      "operation": "delete",
+      "expectedBlob": "a387d70cf93308efece55dcad47f77ebf9a3532f"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-browser-profile.spec.ts",
+      "operation": "add",
+      "bytes": 23637,
+      "sha256": "f825a8b9716bbe7c3512866928e762e974dcff7aab26341a14f1e0b6209bdaf9",
+      "gitBlob": "069b55b7a6ac4d828e0269c2831aadda674c842a"
+    }
+  ],
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/performance/atlas/atlas-browser-profile.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/performance/playwright.config.ts",
+    "benchmarkRenderer": "current"
+  },
+  "observerExactCopiedFrom": "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts",
+  "observerSourceBlob": "79af5f493056de7e2e484a02d4907ffedaed0be8",
+  "observerBytes": 3627,
+  "observerSha256": "2d070b64db5cae31a7f0a7a4984daa185dbaa70f794abe4a79b2d472094b613a",
+  "scope": "diagnostic entry rename and instrumentation only; no global config/CI/parser/allowlist/product changes",
+  "localExecution": "NONE_STATIC_PREPARATION_ONLY",
+  "previousFailurePreserved": {
+    "run": 47028665980,
+    "samples": 0,
+    "profiles": 0,
+    "errors": 37,
+    "cause": "Playwright response.body inspector-cache eviction; phantom compiled server port 4096 also observed"
+  },
+  "plannedEvidence": {
+    "realRepeats": 3,
+    "navigationProfiles": 3,
+    "selectionProfiles": 36,
+    "selectionWarmups": 18,
+    "cleanupReceipts": 3,
+    "diagnosticOnly": true,
+    "qualification": "NO_P95_NO_GLOBAL_ACCEPTANCE"
+  },
+  "selfReview": {
+    "observerByteExact": true,
+    "singleNativePreparationPerRealRepeat": true,
+    "oneNavigationPerRepeat": true,
+    "rawProfilesAndTracesPreserved": true,
+    "noSkippingOrConfigChanges": true,
+    "sameOriginSnapshotDirectoryAndManifestBound": true,
+    "snapshotOriginalRequestNotRefetch": true,
+    "sourcemapsOnlyAdvertised": true,
+    "cleanupOnSuccessAndFailure": true,
+    "missingAndPartialPreserved": true,
+    "executedLocally": false
+  }
+}
