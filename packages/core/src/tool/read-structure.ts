@@ -154,8 +154,9 @@ export const render = Effect.fn("ReadStructure.render")(function* (input: {
     if (bytes + size > bodyBytes) break
     const ref = yield* input.references.prepare(input.owner, {
       ...base, kind: "span", representation: "source-span",
+      requested: { ...operation.requested, select: entry.select },
       start: entry.span.start, end: entry.span.end, position: entry.span.start,
-      limit: input.limit ?? ReadToolFileSystem.MAX_READ_LINES,
+      limit: operation.requested.limit ?? ReadToolFileSystem.MAX_READ_LINES,
     })
     candidates.push({ name: entry.name, line: entry.line, depth: entry.depth, ref })
     lines.push(JSON.stringify({ name, line: entry.line, ref }))
@@ -191,13 +192,17 @@ function sourceFragment(text: string, start: number, end: number, lines: number,
   let bytes = encoded ? Buffer.byteLength(JSON.stringify({ text: "" }), "utf8") : 0
   let length = 0
   let count = 0
-  for (const character of text.slice(start, end)) {
+  while (start + length < end) {
+    const position = start + length
+    // Keep CRLF together; Markdown and LSP also recognize standalone CR as a line ending.
+    const character = text[position] === "\r" && text[position + 1] === "\n" && position + 1 < end
+      ? "\r\n" : String.fromCodePoint(text.codePointAt(position)!)
     const size = encoded ? Buffer.byteLength(JSON.stringify(character), "utf8") - 2
       : Buffer.byteLength(character, "utf8")
     if (bytes + size > maximum) break
     bytes += size
     length += character.length
-    if (character === "\n" && ++count >= lines) break
+    if ((character === "\n" || character === "\r" || character === "\r\n") && ++count >= lines) break
   }
   return { content: text.slice(start, start + length), end: start + length }
 }

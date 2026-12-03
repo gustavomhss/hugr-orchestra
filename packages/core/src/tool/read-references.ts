@@ -53,6 +53,7 @@ export interface SpanOperation extends Base {
 }
 
 export interface OutlineEntry {
+  readonly select?: ReadSelect.Input
   readonly name: string
   readonly span: { readonly start: number; readonly end: number }
   readonly line: number

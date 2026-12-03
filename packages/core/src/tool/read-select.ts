@@ -5,7 +5,7 @@ import { Schema } from "effect"
 /** A closed, single-purpose selector. The read tool opts into strict input decoding. */
 export const Input = Schema.Union([
   Schema.Struct({ symbol: Schema.String.check(Schema.isMinLength(1)) }),
-  Schema.Struct({ heading: Schema.String.check(Schema.isMinLength(1)) }),
+  Schema.Struct({ heading: Schema.String }),
   Schema.Struct({ pointer: Schema.String }),
   Schema.Struct({ outline: Schema.Literal(true) }),
 ])

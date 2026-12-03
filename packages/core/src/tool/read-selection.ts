@@ -1,6 +1,6 @@
 export * as ReadSelection from "./read-selection"
 
-import { createScanner, parseTree, ScanError, SyntaxKind } from "jsonc-parser"
+import { createScanner, parseTree } from "jsonc-parser"
 import type { Node, ParseError } from "jsonc-parser"
 import { Lexer, Tokenizer } from "marked"
 import type { Token, TokensList } from "marked"
@@ -32,6 +32,25 @@ export type Result =
 export type Outline =
   | { readonly kind: "outline"; readonly candidates: readonly Candidate[]; readonly total: number }
   | Failure
+
+
+// jsonc-parser 3.3.1 publishes these scanner codes as ambient const enums, which
+// cannot be imported as values with verbatimModuleSyntax. Keep the private names
+// aligned with its public SyntaxKind/ScanError declarations; do not alter decoding.
+// https://github.com/microsoft/node-jsonc-parser/blob/v3.3.1/src/main.ts
+const ScanToken = {
+  openBrace: 1,
+  closeBrace: 2,
+  openBracket: 3,
+  closeBracket: 4,
+  lineComment: 12,
+  blockComment: 13,
+  lineBreak: 14,
+  trivia: 15,
+  unknown: 16,
+  eof: 17,
+} as const
+const NO_SCAN_ERROR = 0
 
 const MAX_BYTES = 4 * 1024 * 1024
 const MAX_DEPTH = 128
@@ -145,19 +164,19 @@ function json(text: string): Node | Failure {
   // Replacing it with one space preserves every node's source offset.
   const source = text.charCodeAt(0) === 0xfeff ? " " + text.slice(1) : text
   const scanner = createScanner(source, false)
-  const nesting: SyntaxKind[] = []
+  const nesting: number[] = []
   let tokens = 0
-  for (let token = scanner.scan(); token !== SyntaxKind.EOF; token = scanner.scan()) {
-    if (scanner.getTokenError() !== ScanError.None || token === SyntaxKind.Unknown ||
-      token === SyntaxKind.LineCommentTrivia || token === SyntaxKind.BlockCommentTrivia) {
+  for (let token = scanner.scan(); token !== ScanToken.eof; token = scanner.scan()) {
+    if (scanner.getTokenError() !== NO_SCAN_ERROR || token === ScanToken.unknown ||
+      token === ScanToken.lineComment || token === ScanToken.blockComment) {
       return failure("invalid", "Invalid JSON near character " + scanner.getTokenOffset() + ". JSON Pointer requires strict JSON; use a path/line read for other formats.")
     }
-    if (token === SyntaxKind.OpenBraceToken || token === SyntaxKind.OpenBracketToken) nesting.push(token)
-    if (token === SyntaxKind.CloseBraceToken || token === SyntaxKind.CloseBracketToken) {
-      const expected = token === SyntaxKind.CloseBraceToken ? SyntaxKind.OpenBraceToken : SyntaxKind.OpenBracketToken
+    if (token === ScanToken.openBrace || token === ScanToken.openBracket) nesting.push(token)
+    if (token === ScanToken.closeBrace || token === ScanToken.closeBracket) {
+      const expected = token === ScanToken.closeBrace ? ScanToken.openBrace : ScanToken.openBracket
       if (nesting.pop() !== expected) return failure("invalid", "Mismatched JSON delimiter. Fix the document or use a path/line read.")
     }
-    if (token !== SyntaxKind.Trivia && token !== SyntaxKind.LineBreakTrivia) tokens++
+    if (token !== ScanToken.trivia && token !== ScanToken.lineBreak) tokens++
     if (nesting.length > MAX_DEPTH || tokens > MAX_TOKENS) return failure("limit",
       "JSON exceeds the 128-level/100000-token selection limit. Use a bounded path/line read.")
   }
