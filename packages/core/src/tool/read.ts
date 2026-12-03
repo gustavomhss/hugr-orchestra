@@ -96,7 +96,7 @@ const layer = Layer.effectDiscard(
             const prepared = input.ref === undefined ? undefined
               : yield* references.resolve(input.ref, context.sessionID)
             const operation = prepared?.operation
-            const requestedPath = operation?.source.canonical ?? input.path!
+            const requestedPath = operation?.source.resource ?? input.path!
             const source = {
               type: "tool" as const,
               messageID: context.assistantMessageID,
@@ -176,7 +176,7 @@ const layer = Layer.effectDiscard(
             const content = type === "directory"
               ? yield* reader.list(absolute, page)
               : yield* reader.read(absolute, target.resource, page, maximum,
-                representation === "text-lines" || representation === "line-chunks" ? representation : undefined)
+                representation === "text-lines" || representation === "line-chunks" ? representation : undefined, operation?.revision.digest)
             const observed = ReadToolFileSystem.observation(content)
             const acquisition = observed?.acquisition ? {
               ...observed.acquisition,
@@ -242,6 +242,8 @@ const layer = Layer.effectDiscard(
               if (error instanceof ToolFailure) return error
               const refusal = ToolPermissionFailure.of(error)
               if (refusal) return refusal
+              if (input.ref !== undefined && error instanceof ReadToolFileSystem.PathKindError)
+                return new ToolFailure({ message: new ReadReferences.ReferenceError({ reason: "invalid-operation" }).message })
               const actionable =
                 error instanceof ReadToolFileSystem.BinaryFileError ||
                 error instanceof ReadToolFileSystem.MediaIngestLimitError ||
@@ -254,7 +256,9 @@ const layer = Layer.effectDiscard(
                 error instanceof ReadEvidence.RevisionError ||
                 error instanceof Image.DecodeError ||
                 error instanceof Image.SizeError
-              return new ToolFailure({ message: actionable ? error.message : "Unable to read " + (input.path ?? "reference") })
+              return new ToolFailure({ message: actionable ? error.message
+                : input.ref !== undefined ? new ReadReferences.ReferenceError({ reason: "unavailable" }).message
+                : "Unable to read " + input.path })
             }),
           ),
       }),

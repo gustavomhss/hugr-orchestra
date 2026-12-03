@@ -414,13 +414,13 @@ const registryLayer = Layer.effect(
                 ...(paths.length ? { outputPaths: paths } : {}) }
             }).pipe(
               // Only the final canonical outcome can advance the read guard. Errors, defects and interruption discard it.
-              Effect.onExit((outcome) => Effect.gen(function* () {
+              Effect.onExit((outcome) => Effect.uninterruptible(Effect.gen(function* () {
                 const succeeded = Exit.isSuccess(outcome) && outcome.value.result.type !== "error"
-                yield* reads.finish(observation, succeeded)
                 yield* references.finish(referenceInvocation, succeeded)
+                yield* reads.finish(observation, succeeded)
                 readObservation.closed = true
                 readObservation.candidate = undefined
-              })),
+              }))),
               Effect.provideService(FileReads.CurrentObservation, observation),
               Effect.provideService(ReadEvidence.Current, readObservation),
               Effect.provideService(ReadReferences.CurrentInvocation, referenceInvocation),

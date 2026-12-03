@@ -30,6 +30,11 @@ export interface RetainedArtifact {
   readonly length: number
 }
 
+/** Data-only ownership receipt, populated after exclusive creation and before the write can suspend. */
+export interface Retention {
+  artifact?: RetainedArtifact
+}
+
 export interface BoundInput {
   readonly sessionID: SessionSchema.ID
   readonly toolCallID: string
@@ -68,7 +73,7 @@ export interface Interface {
   readonly lean: (owner: LeanProfilePreferences.Owner) => Effect.Effect<Lean>
   readonly bound: (input: BoundInput) => Effect.Effect<BoundResult, Error>
   readonly cleanup: () => Effect.Effect<void>
-  readonly retain: (content: string) => Effect.Effect<RetainedArtifact, Error>
+  readonly retain: (content: string, retention?: Retention) => Effect.Effect<RetainedArtifact, Error>
   readonly load: (artifact: RetainedArtifact) => Effect.Effect<string, Error>
   readonly remove: (artifact: RetainedArtifact) => Effect.Effect<void, Error>
 }
@@ -181,7 +186,8 @@ const layer = Layer.effect(
     const retainedPath = (artifact: RetainedArtifact) =>
       path.dirname(artifact.path) === directory && /^tool_read_[a-f0-9]{32}$/.test(path.basename(artifact.path))
 
-    const retain = Effect.fn("ToolOutputStore.retain")(function* (content: string) {
+    const retain = Effect.fn("ToolOutputStore.retain")(function* (content: string, retention?: Retention) {
+      if (retention) retention.artifact = undefined
       const bytes = Buffer.from(content, "utf8")
       if (bytes.length > MAX_RETAINED_BYTES)
         return yield* new StorageError({ operation: "write", cause: new Error("Retained read exceeds its byte limit") })
@@ -197,11 +203,15 @@ const layer = Layer.effect(
       yield* Effect.scoped(Effect.uninterruptibleMask((restore) => Effect.gen(function* () {
         const file = yield* fs.open(artifact.path, { flag: "wx", mode: 0o600 })
         acquired.created = true
+        if (retention) retention.artifact = artifact
         yield* restore(file.writeAll(bytes))
       }))).pipe(
         Effect.mapError((cause) => new StorageError({ operation: "write", cause })),
         Effect.onExit((exit) => Exit.isFailure(exit) && acquired.created
-          ? fs.remove(artifact.path, { force: true }).pipe(Effect.ignore) : Effect.void),
+          ? fs.remove(artifact.path, { force: true }).pipe(
+              Effect.tap(() => Effect.sync(() => { if (retention) retention.artifact = undefined })),
+              Effect.ignore,
+            ) : Effect.void),
       )
       return artifact
     })

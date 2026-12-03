@@ -2,6 +2,7 @@ import path from "node:path"
 import { describe, expect } from "bun:test"
 import { Cause, Deferred, Effect, Exit, Fiber, Layer, Option } from "effect"
 import { adjust } from "effect/testing/TestClock"
+import { systemError } from "effect/PlatformError"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { Config } from "@orchestra/core/config"
@@ -56,6 +57,7 @@ describe("prepared read references", () => {
       const failed = yield* inside(current, refs.prepare(current, retained(artifact)))
       expect(yield* fs.exists(artifact.path)).toBe(true)
       yield* refs.finish(current, false)
+      yield* refs.cleanup()
       expect(yield* fs.exists(artifact.path)).toBe(false)
       expect(failure(yield* refs.resolve(failed, owner.sessionID).pipe(Effect.exit)).reason).toBe("unavailable")
       expect((yield* refs.resolve(first, owner.sessionID)).operation.kind).toBe("continue")
@@ -185,6 +187,7 @@ describe("prepared read references", () => {
       expect(failure(yield* inside(current, refs.retain(owner, "one byte too many")).pipe(Effect.exit)).reason).toBe("capacity")
       expect((yield* fs.readDirectory(path.join(root, ToolOutputStore.MANAGED_DIRECTORY))).length).toBe(2)
       yield* refs.finish(current, false)
+      yield* refs.cleanup()
       expect(yield* fs.readDirectory(path.join(root, ToolOutputStore.MANAGED_DIRECTORY))).toEqual([])
       const next = ReadReferences.invocation({ ...owner, callID: "after-discard" })
       const artifact = yield* inside(next, refs.retain(next, "space recovered"))
@@ -216,6 +219,55 @@ describe("prepared read references", () => {
       }), controls)
     }),
   )
+
+  it.live("commits references without running fallible cleanup after activation", () => {
+    const controls: Controls = {}
+    return withReferences(({ refs, fs }) => Effect.gen(function* () {
+      const current = ReadReferences.invocation(owner)
+      const kept = yield* inside(current, refs.retain(owner, "delivered"))
+      const unused = yield* inside(current, refs.retain(owner, "never referenced"))
+      const ref = yield* inside(current, refs.prepare(owner, retained(kept)))
+      controls.removeDefect = true
+      controls.removeCalls = 0
+      yield* refs.finish(current, true)
+      expect(controls.removeCalls).toBe(0)
+      expect((yield* refs.resolve(ref, owner.sessionID)).operation.kind).toBe("retained")
+      expect(yield* fs.exists(unused.path)).toBe(true)
+      controls.removeDefect = false
+      yield* refs.cleanup()
+      expect(yield* fs.exists(unused.path)).toBe(false)
+      expect(yield* fs.exists(kept.path)).toBe(true)
+    }), controls)
+  })
+
+  it.live("keeps failed partial writes charged until their owned files are actually removed", () => {
+    const controls: Controls = { failWrite: true, failRemove: true }
+    return withReferences(({ root, refs, fs }) => Effect.gen(function* () {
+      const text = "x".repeat(ToolOutputStore.MAX_RETAINED_BYTES)
+      for (let index = 0; index < 2; index++) {
+        const current = ReadReferences.invocation({ ...owner, callID: "failed-write-" + index })
+        expect(failure(yield* inside(current, refs.retain(current, text)).pipe(Effect.exit)).reason).toBe("artifact")
+        yield* refs.finish(current, false)
+      }
+      const entries = yield* fs.readDirectory(path.join(root, ToolOutputStore.MANAGED_DIRECTORY))
+      expect(entries).toHaveLength(2)
+      for (const entry of entries)
+        expect(Number((yield* fs.stat(path.join(root, ToolOutputStore.MANAGED_DIRECTORY, entry))).size)).toBe(1)
+      const blocked = ReadReferences.invocation({ ...owner, callID: "over-capacity" })
+      expect(failure(yield* inside(blocked, refs.retain(blocked, "cannot bypass reservation")).pipe(Effect.exit)).reason)
+        .toBe("capacity")
+      yield* refs.finish(blocked, false)
+      controls.failRemove = false
+      yield* refs.cleanup()
+      expect(yield* fs.readDirectory(path.join(root, ToolOutputStore.MANAGED_DIRECTORY))).toEqual([])
+      controls.failWrite = false
+      const recovered = ReadReferences.invocation({ ...owner, callID: "after-physical-cleanup" })
+      const artifact = yield* inside(recovered, refs.retain(recovered, "budget recovered"))
+      expect(yield* fs.exists(artifact.path)).toBe(true)
+      yield* refs.finish(recovered, false)
+      yield* refs.cleanup()
+    }), controls)
+  })
 
   it.live("shares immutable evidence without multiplying its metadata charge", () =>
     withReferences(({ refs }) => Effect.gen(function* () {
@@ -265,6 +317,10 @@ function failure<A>(exit: Exit.Exit<A, ReadReferences.ReferenceError>) {
 }
 
 type Controls = {
+  failWrite?: boolean
+  failRemove?: boolean
+  removeDefect?: boolean
+  removeCalls?: number
   grow?: { readonly path: string; readonly text: string }
   hold?: { readonly entered: Deferred.Deferred<void>; readonly release: Deferred.Deferred<void> }
 }
@@ -280,6 +336,17 @@ function withReferences<A, E, R>(
         const fs = yield* FSUtil.Service
         return FSUtil.Service.of({
           ...fs,
+          remove: (filename, options) => {
+            if (controls && path.basename(filename).startsWith("tool_read_")) {
+              controls.removeCalls = (controls.removeCalls ?? 0) + 1
+              if (controls.removeDefect) return Effect.die(new Error("injected cleanup defect"))
+              if (controls.failRemove) return Effect.fail(systemError({
+                _tag: "PermissionDenied", module: "FileSystem", method: "remove", pathOrDescriptor: filename,
+                cause: new Error("injected cleanup refusal"),
+              }))
+            }
+            return fs.remove(filename, options)
+          },
           open: (filename, options) => fs.open(filename, options).pipe(Effect.map((file) => Object.create(file, {
             readAlloc: {
               value: (size: Parameters<typeof file.readAlloc>[0]) => Effect.gen(function* () {
@@ -297,6 +364,13 @@ function withReferences<A, E, R>(
                 if (hold) {
                   yield* Deferred.succeed(hold.entered, undefined)
                   yield* Deferred.await(hold.release)
+                }
+                if (controls?.failWrite) {
+                  yield* file.writeAll(bytes.subarray(0, 1))
+                  return yield* Effect.fail(systemError({
+                    _tag: "Unknown", module: "FileSystem", method: "writeAll", pathOrDescriptor: filename,
+                    cause: new Error("injected partial write failure"),
+                  }))
                 }
                 return yield* file.writeAll(bytes)
               }),
