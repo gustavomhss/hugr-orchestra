@@ -2,6 +2,7 @@ import { createHash } from "node:crypto"
 import { readFileSync, statSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { id } from "@atlas/kernel"
+import { atlasReadDiagnostics, timeRead } from "./read-diagnostics.js"
 import type { AtlasReadArtifact, AtlasReadManifest, AtlasReadOperation, AtlasReadOperationIdentity } from "./types-read.js"
 
 export interface AtlasArtifactRead {
@@ -42,14 +43,18 @@ export function createReadSources(repoPath: string): AtlasReadSources {
 
 export function readArtifact(repoPath: string, path: string): AtlasArtifactRead {
   try {
-    if (!statSync(join(repoPath, path)).isFile()) {
+    if (!timeRead("artifact.stat", () => statSync(join(repoPath, path))).isFile()) {
+      if (atlasReadDiagnostics.hasSubscribers) atlasReadDiagnostics.publish({ stage: "artifact.capture", result: "unreadable" })
       return { artifact: { path, state: "unreadable", digest: null, bytes: null } }
     }
-    const bytes = readFileSync(join(repoPath, path))
+    const bytes = timeRead("artifact.readFile", () => readFileSync(join(repoPath, path)))
+    if (atlasReadDiagnostics.hasSubscribers) atlasReadDiagnostics.publish({ stage: "artifact.capture", result: "available", bytes: bytes.length })
     return { artifact: { path, state: "available", digest: artifactDigest(repoPath, path, bytes), bytes: bytes.length }, bytes }
   } catch (cause) {
     const missing = typeof cause === "object" && cause !== null && "code" in cause && cause.code === "ENOENT"
-    return { artifact: { path, state: missing ? "missing" : "unreadable", digest: null, bytes: null } }
+    const state = missing ? "missing" : "unreadable"
+    if (atlasReadDiagnostics.hasSubscribers) atlasReadDiagnostics.publish({ stage: "artifact.capture", result: state })
+    return { artifact: { path, state, digest: null, bytes: null } }
   }
 }
 
@@ -57,11 +62,13 @@ function artifactDigest(repoPath: string, path: string, bytes: Buffer): string {
   const key = JSON.stringify([resolve(repoPath), path])
   // Hash current bytes through the host's native crypto implementation, including on a cache hit. This SHA-256
   // is only a private discriminator: artifacts and manifests keep the original canonical kernel id below.
-  const fingerprint = createHash("sha256").update(bytes).digest("hex")
+  const fingerprint = timeRead("artifact.freshSha256", () => createHash("sha256").update(bytes).digest("hex"))
   const previous = artifactDigests.get(key)
-  const digest = previous?.fingerprint === fingerprint && previous.bytes === bytes.length
+  const hit = previous !== undefined && previous.fingerprint === fingerprint && previous.bytes === bytes.length
+  if (atlasReadDiagnostics.hasSubscribers) atlasReadDiagnostics.publish({ stage: "artifact.digestCache", result: hit ? "hit" : "miss" })
+  const digest = hit
     ? previous.digest
-    : String(id({ bytes: bytes.toString("hex") }))
+    : timeRead("artifact.canonicalDigest", () => String(id({ bytes: bytes.toString("hex") })))
   artifactDigests.delete(key)
   artifactDigests.set(key, { fingerprint, bytes: bytes.length, digest })
   if (artifactDigests.size > ARTIFACT_DIGEST_LIMIT) {
@@ -78,7 +85,7 @@ function artifactDigest(repoPath: string, path: string, bytes: Buffer): string {
  * Presentation and observation time never enter the semantic object supplied by callers.
  */
 export function readDigest(value: unknown): string {
-  return String(id({ canonicalization: "atlas-read-tuples-v1", value: tuples(value) }))
+  return timeRead("read.canonicalDigest", () => String(id({ canonicalization: "atlas-read-tuples-v1", value: tuples(value) })))
 }
 
 export function identifyReadManifest(value: Omit<AtlasReadManifest, "manifestId">): AtlasReadManifest {

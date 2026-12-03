@@ -4,6 +4,7 @@ import { deserializeSCIP, SymbolRole } from "@c4312/scip"
 import { build, nodeHashOfPath } from "@atlas/index"
 import type { ScipDocument } from "@atlas/index"
 import { rootedPath, SCIP_INDEX_DIR_REL, SCIP_INDEX_REL, SCIP_ROOTS_FILE } from "../scip.js"
+import { atlasReadDiagnostics, timeRead } from "./read-diagnostics.js"
 import { freezeRead, readDigest } from "./read-source.js"
 import type { AtlasReadSources } from "./read-source.js"
 import type { AtlasCatalogEdge, AtlasReadManifest } from "./types-read.js"
@@ -44,24 +45,29 @@ export function readCatalogIndex(
   sources: AtlasReadSources,
   mode: "summary" | "verification" = "verification",
 ): CatalogIndexRead | CatalogIndexVerificationRead {
-  const directory = dumpFiles(repoPath)
-  const single = sources.read(SCIP_INDEX_REL)
   const rootsPath = `${SCIP_INDEX_DIR_REL}/${SCIP_ROOTS_FILE}`
-  const roots = directory.files.length === 0 ? {} : readRoots(sources, rootsPath)
-  const dumps = [
-    ...(single.artifact.state === "missing" ? [] : [{ path: SCIP_INDEX_REL, root: "" }]),
-    ...directory.files.map((file) => ({ path: `${SCIP_INDEX_DIR_REL}/${file}`, root: roots?.[file] ?? "" })),
-  ]
-  const captured = dumps.map((dump) => ({ ...dump, read: sources.read(dump.path) }))
+  const { directory, roots, captured } = timeRead("catalog.capture", () => {
+    const directory = timeRead("catalog.enumerate", () => dumpFiles(repoPath))
+    const single = sources.read(SCIP_INDEX_REL)
+    const roots = directory.files.length === 0 ? {} : readRoots(sources, rootsPath)
+    const dumps = [
+      ...(single.artifact.state === "missing" ? [] : [{ path: SCIP_INDEX_REL, root: "" }]),
+      ...directory.files.map((file) => ({ path: `${SCIP_INDEX_DIR_REL}/${file}`, root: roots?.[file] ?? "" })),
+    ]
+    return { directory, roots, captured: dumps.map((dump) => ({ ...dump, read: sources.read(dump.path) })) }
+  })
   // Capture every current artifact before considering reuse. Roots, dump order/names and enumeration failures
   // participate independently; identical dump bytes under a different root do not describe the same catalog.
-  const key = readDigest({
+  const key = timeRead("catalog.key", () => readDigest({
     repository: resolve(repoPath),
     directoryUnreadable: directory.unreadable,
     artifacts: indexArtifacts(sources),
     dumps: captured.map((dump) => ({ path: dump.path, root: dump.root })),
-  })
-  if (mode === "summary" && catalog?.key === key) return catalog.value
+  }))
+  const cached = catalog
+  const hit = mode === "summary" && cached !== undefined && cached.key === key
+  if (atlasReadDiagnostics.hasSubscribers) atlasReadDiagnostics.publish({ stage: "catalog.cache", result: hit ? "hit" : mode === "verification" ? "verification" : "miss" })
+  if (hit) return cached.value
   catalog = undefined
   const documents: ScipDocument[] = []
   const extractors: NonNullable<AtlasReadManifest["index"]>["extractors"][number][] = []
@@ -69,13 +75,14 @@ export function readCatalogIndex(
   const failed: string[] = directory.unreadable ? [SCIP_INDEX_DIR_REL] : []
   if (roots === undefined) failed.push(rootsPath)
   for (const dump of captured) {
-    if (dump.read.bytes === undefined) {
+    const bytes = dump.read.bytes
+    if (bytes === undefined) {
       failed.push(dump.path)
       continue
     }
     if (roots === undefined) continue
     try {
-      const raw = deserializeSCIP(dump.read.bytes)
+      const raw = timeRead("catalog.deserialize", () => deserializeSCIP(bytes))
       extractors.push({
         artifact: dump.path,
         name: raw.metadata?.toolInfo?.name || null,
@@ -112,7 +119,7 @@ export function readCatalogIndex(
   // Kernel path hashing intentionally normalizes NFC. Two distinct native Git paths can share that hash;
   // their dependency endpoint is ambiguous, so never pick the last path and fabricate a correspondence.
   const pathOf = new Map([...pathsByHash].flatMap(([hash, paths]) => paths.length === 1 ? [[hash, paths[0]!] as const] : []))
-  const ledger = build({ path: ".", children: [] }, { documents }).edges
+  const ledger = timeRead("catalog.build", () => build({ path: ".", children: [] }, { documents })).edges
   const unmapped = ledger.filter((edge) => !pathOf.has(String(edge.from)) || (edge.to !== null && !pathOf.has(String(edge.to))))
   const edges = ledger.flatMap((edge): AtlasCatalogEdge[] => {
     const from = pathOf.get(String(edge.from))
@@ -129,8 +136,8 @@ export function readCatalogIndex(
   const artifacts = indexArtifacts(sources)
   const state = failed.length > 0
     ? extractors.length > 0 ? "partial" : "unreadable"
-    : dumps.length === 0 ? "missing" : "available"
-  const summary: CatalogIndexRead = freezeRead({
+    : captured.length === 0 ? "missing" : "available"
+  const summary: CatalogIndexRead = timeRead("catalog.freeze", () => freezeRead({
     source: { state, digest: readDigest({ artifacts, directoryUnreadable: directory.unreadable }), sourceRevision: null, artifacts, extractors },
     files,
     edges,
@@ -142,8 +149,8 @@ export function readCatalogIndex(
     failures: failed.length,
     dependents,
     dependentCount: Object.fromEntries(Object.entries(dependents).map(([path, values]) => [path, values.length])),
-    scip: dumps.length > 0,
-  })
+    scip: captured.length > 0,
+  }))
   if (state === "available" && summary.discardedDocuments === 0 && summary.identityConflicts === 0) {
     catalog = { key, value: summary }
   }
