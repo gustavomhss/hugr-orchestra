@@ -2,22 +2,23 @@ import { expect, test } from "bun:test"
 import path from "node:path"
 import os from "node:os"
 import http from "node:http"
-import { mkdtemp, mkdir, readFile, realpath, rm } from "node:fs/promises"
+import { chmod, mkdtemp, mkdir, readFile, realpath, rm } from "node:fs/promises"
 import { createHash } from "node:crypto"
-import { Effect, Fiber, Option, Stream } from "effect"
+import { Deferred, Effect, Fiber, Stream } from "effect"
 import { ChildProcess } from "effect/unstable/process"
-import { Orchestra } from "@orchestra/client"
 import type { LeanDashboard } from "@orchestra/schema/lean-dashboard"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { AppProcess } from "@orchestra/core/process"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
+import { prepareDistribution, verifyDistribution } from "../../../apps/cli/script/distribution-payload"
+import { prepareNpmDistribution } from "../../../apps/cli/script/distribution-npm"
+import { requireDistributionHost } from "../../../apps/cli/test/fixture/distribution-host"
 
 // The V2 CLI product end to end: apps/cli/script/build.ts builds the real binary, `serve` runs it with a password, a
-// loopback provider drives two bash turns (`go test -v .`) through the real session API, and the Lean dashboard route
-// reports what Lean saved. The Solid consumers then render that same server in a browser-conditioned child. The bundled
-// hugr-lean notices are checked against the pinned vendor archive.
+// loopback provider drives the npm-installed CLI through its native Bash process capture and Lean projection.
 const cli = path.resolve(import.meta.dir, "../../../apps/cli")
 const pinnedArchive = path.join(cli, "../../packages/core/vendor/hugr-lean-0.5.0-401b0d2e76ba.tgz")
+const agent = "lean-proof"
 const password = "lean-native-product-password"
 const authorization = `Basic ${Buffer.from(`orchestra:${password}`).toString("base64")}`
 const killDiagnostic = "Lean retained this interrupted command output: café 🔥"
@@ -27,6 +28,7 @@ if (process.env.LEAN_NATIVE_PRODUCT_URL === undefined) {
   test("production V2 CLI Lean persistence reaches the dashboard route and real Solid consumers", async () => {
     expectSpawn(import.meta.path)
     if (!process.env.CI && !process.env.GITHUB_RUN_ID) throw new Error("Package builds require CI")
+    requireDistributionHost()
     if (!Bun.which("go")) throw new Error("The Lean native proof needs a Go toolchain")
     await Effect.runPromise(Effect.scoped(proof()).pipe(Effect.provide(LayerNode.compile(AppProcess.node))))
   }, 900_000)
@@ -48,25 +50,9 @@ function proof() {
     expect(built.exitCode, built.stdout.toString() + built.stderr.toString()).toBe(0)
     const targets = (yield* Effect.promise(() => Array.fromAsync(new Bun.Glob("cli-*").scan({ cwd: path.join(cli, "dist"), onlyFiles: false }))))
     expect(targets).toHaveLength(1)
-    const bin = path.join(cli, "dist", targets[0]!, "bin")
-    const binary = path.join(bin, process.platform === "win32" ? "orchestra.exe" : "orchestra")
-
-    // 2. The bundled hugr-lean notices equal the pinned archive's materials, byte for byte.
-    const archive = new Uint8Array(yield* Effect.promise(() => Bun.file(pinnedArchive).arrayBuffer()))
-    const digest = createHash("sha256").update(archive).digest("hex")
-    expect(digest).toBe("0fef86eb7c39edcdf8e794625824d6efd9792c8cce8f55d617ce015c2a8d3482")
-    const manifest = yield* Effect.promise(() => Bun.file(path.join(bin, "licenses/hugr-lean/manifest.json")).json())
-    expect(manifest).toMatchObject({ version: "0.5.0", commit: "401b0d2e76badd5a3a2d96891bd50e1cb9ca14e6", sha256: digest })
-    const files = yield* Effect.promise(() => new Bun.Archive(archive).files())
-    const paths = manifest.materials.map((material: { path: string }) => material.path)
-    expect(paths).toContain("LICENSE")
-    expect(paths).toContain("NOTICE")
-    for (const material of manifest.materials) {
-      const original = new Uint8Array(yield* Effect.promise(() => files.get(`package/${material.path}`)!.arrayBuffer()))
-      const copied = new Uint8Array(yield* Effect.promise(() => Bun.file(path.join(bin, "licenses/hugr-lean", material.path)).arrayBuffer()))
-      expect(copied).toEqual(original)
-      expect(createHash("sha256").update(original).digest("hex")).toBe(material.sha256)
-    }
+    const target = targets[0]!.slice("cli-".length)
+    const dist = path.join(cli, "dist")
+    const native = process.platform !== "win32"
 
     // 3. A loopback provider that asks for `go test -v .` once per turn and records what the model received.
     const scratch = yield* Effect.acquireRelease(
@@ -74,24 +60,28 @@ function proof() {
       (dir) => Effect.promise(() => rm(dir, { recursive: true, force: true })),
     )
     const project = path.join(scratch, "project")
-    const collectorProject = path.join(scratch, "collector-project")
-    const native = process.platform !== "win32"
+    const shell = path.join(scratch, "configured-shell")
     const globalConfig = path.join(scratch, "global-config")
     const hits: { messages: { role: string; tool_call_id?: string; content: string }[] }[] = []
+    const requests: string[] = []
     const turn = { callID: "call_enabled", directory: project }
-    const provider = http.createServer(async (req, res) => {
+    const provider = http.createServer((req, res) => {
+      requests.push(req.url ?? "(missing route)")
       const bytes: Buffer[] = []
-      for await (const chunk of req) bytes.push(Buffer.from(chunk))
-      if (!req.url?.endsWith("/chat/completions")) return void res.writeHead(400).end("unexpected provider route")
-      const body = JSON.parse(Buffer.concat(bytes).toString("utf8"))
-      hits.push(body)
-      const complete = body.messages.some((message: { role: string; tool_call_id?: string }) => message.role === "tool" && message.tool_call_id === turn.callID)
-      const delta = complete ? { content: "done" } : { tool_calls: [{ index: 0, id: turn.callID, type: "function", function: {
-        name: "bash", arguments: JSON.stringify({ command: "go test -v .", workdir: turn.directory, timeout: 120000 }),
-      } }] }
-      res.writeHead(200, { "content-type": "text/event-stream" })
-      res.end([{ role: "assistant", ...delta }, {}].map((delta, index) => `data: ${JSON.stringify({ id: "completion", object: "chat.completion.chunk", created: 1,
-        model: "test-model", choices: [{ index: 0, delta, finish_reason: index ? (complete ? "stop" : "tool_calls") : null }] })}\n\n`).join("") + "data: [DONE]\n\n")
+      req.on("data", (chunk) => bytes.push(Buffer.from(chunk)))
+      req.on("end", () => {
+        if (!req.url?.endsWith("/chat/completions")) return void res.writeHead(400).end("unexpected provider route")
+        const body = JSON.parse(Buffer.concat(bytes).toString("utf8"))
+        hits.push(body)
+        const complete = body.messages.some((message: { role: string; tool_call_id?: string }) => message.role === "tool" && message.tool_call_id === turn.callID)
+        const invoke = !complete && body.tools?.some((tool: { function?: { name?: string } }) => tool.function?.name === "bash")
+        const delta = invoke ? { tool_calls: [{ index: 0, id: turn.callID, type: "function", function: {
+          name: "bash", arguments: JSON.stringify({ command: "go test -v .", workdir: turn.directory, timeout: 120000 }),
+        } }] } : { content: "done" }
+        res.writeHead(200, { "content-type": "text/event-stream" })
+        res.end([{ role: "assistant", ...delta }, {}].map((delta, index) => `data: ${JSON.stringify({ id: "completion", object: "chat.completion.chunk", created: 1,
+          model: "test-model", choices: [{ index: 0, delta, finish_reason: index ? (invoke ? "tool_calls" : "stop") : null }] })}\n\n`).join("") + "data: [DONE]\n\n")
+      })
     })
     yield* Effect.acquireRelease(
       Effect.promise(() => new Promise<void>((resolve) => provider.listen(0, "127.0.0.1", resolve))),
@@ -102,11 +92,13 @@ function proof() {
     yield* Effect.promise(async () => {
       await mkdir(project, { recursive: true })
       await mkdir(globalConfig, { recursive: true })
-      await Bun.write(path.join(globalConfig, "orchestra.json"), JSON.stringify({ trusted_projects: [project, ...(native ? [collectorProject] : [])] }))
+      await Bun.write(path.join(globalConfig, "orchestra.json"), JSON.stringify({ trusted_projects: [project] }))
       await Bun.write(path.join(project, "go.mod"), "module example.test\n\ngo 1.20\n")
       await Bun.write(path.join(project, "native_test.go"), `package example\nimport "testing"\n${Array.from({ length: 30 }, (_, i) => `func TestCase${i}(t *testing.T) {}`).join("\n")}\n`)
       await Bun.write(path.join(project, "orchestra.json"), JSON.stringify({ model: "test/test-model", autoupdate: false,
-        permission: { "*": "allow" }, agent: { maestro: { model: "test/test-model", permission: { "*": "allow" } } },
+        default_agent: agent, plugin: [], formatter: false,
+        ...(native ? { shell } : {}),
+        permission: { "*": "allow" }, agent: { [agent]: { mode: "primary", model: "test/test-model", permission: { "*": "allow" } } },
         tool_output: { max_lines: 2000, max_bytes: 50000, lean: { enabled: true } },
         provider: { test: { id: "test", name: "Test", env: [], npm: "@ai-sdk/openai-compatible", options: { apiKey: "synthetic-key", baseURL: `http://127.0.0.1:${address.port}/v1` },
           models: { "test-model": { id: "test-model", name: "Test", tool_call: true, limit: { context: 100000, output: 10000 }, cost: { input: 0, output: 0 } } } } } }))
@@ -117,36 +109,63 @@ function proof() {
       XDG_DATA_HOME: path.join(scratch, "data"), XDG_CACHE_HOME: path.join(scratch, "cache"), XDG_CONFIG_HOME: path.join(scratch, "config"), XDG_STATE_HOME: path.join(scratch, "state"),
       ORCHESTRA_CONFIG_DIR: globalConfig,
       ORCHESTRA_SERVER_PASSWORD: password, ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_DISABLE_MODELS_FETCH: "true",
+      ORCHESTRA_CREDENTIAL_KEY_FILE: path.join(scratch, "credential.key"),
       ORCHESTRA_DISABLE_AUTOUPDATE: "true", ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: "true",
-      ORCHESTRA_DISABLE_LSP_DOWNLOAD: "true", GOTOOLCHAIN: "local", GOPROXY: "off", GOSUMDB: "off", CGO_ENABLED: "0",
+      ...(process.platform === "darwin" ? { ORCHESTRA_LOG_LEVEL: "DEBUG", ORCHESTRA_PRINT_LOGS: "1" } : {}),
+      ORCHESTRA_DISABLE_LSP_DOWNLOAD: "true", GOTOOLCHAIN: "local", GOPROXY: "off", GOSUMDB: "off", CGO_ENABLED: "0", GOFLAGS: "-count=1",
       GOCACHE: path.join(scratch, "go-cache"), GOPATH: path.join(scratch, "go"), TMPDIR: path.join(scratch, "tmp"), TMP: path.join(scratch, "tmp"), TEMP: path.join(scratch, "tmp"),
       ...(process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {}), ...(process.env.PATHEXT ? { PATHEXT: process.env.PATHEXT } : {}),
-      // omni is on by default; the desktop hands its sidecar these paths, so the proof does too.
-      ...Object.fromEntries(["HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR"].flatMap((key) => process.env[key] ? [[key, process.env[key]!]] : [])) }
-    yield* Effect.promise(() => mkdir(env.TMPDIR!, { recursive: true }))
-    const shell = path.join(scratch, "lean-install/node_modules/.bin/hugr-lean-shell")
-    if (native) {
-      const install = yield* run("npm", ["install", "--prefix", path.join(scratch, "lean-install"),
-        "--ignore-scripts", "--offline", "--no-audit", "--no-fund", "--no-package-lock", pinnedArchive], scratch, env)
-      expect(install.exitCode, install.stdout.toString() + install.stderr.toString()).toBe(0)
-      yield* Effect.promise(() => prepareCollectorProject(project, collectorProject, shell))
     }
-    const server = yield* app.spawn(ChildProcess.make(binary, ["serve", "--port", "0", "--hostname", "127.0.0.1"], { cwd: project, env, extendEnv: false }))
-    const listening = yield* server.all.pipe(
-      Stream.decodeText, Stream.splitLines,
-      Stream.map((line) => line.match(/listening on (http:\/\/\S+)/)?.[1]),
-      Stream.filter((url): url is string => url !== undefined),
-      Stream.runHead,
-      Effect.timeout("120 seconds"),
-    )
-    const base = Option.getOrThrow(listening)
+    yield* Effect.promise(() => mkdir(env.TMPDIR!, { recursive: true }))
+    if (native) yield* Effect.promise(() => prepareShellFixture(project, shell))
+    const goWarmup = yield* run("go", ["test", "-v", "."], project, env)
+    expect(goWarmup.exitCode, goWarmup.stdout.toString() + goWarmup.stderr.toString()).toBe(0)
 
-    const call = async <T>(route: string, method = "GET", body?: unknown, directory = project): Promise<T> => {
+    const payload = path.join(scratch, "payload")
+    const npm = path.join(scratch, "npm")
+    const { version } = yield* Effect.promise(() => Bun.file(path.join(dist, targets[0]!, "package.json")).json())
+    yield* Effect.promise(async () => {
+      await prepareDistribution({ dist, out: payload, target, version })
+      await prepareNpmDistribution({ payloads: [payload], out: npm })
+    })
+    const pack = (name: string) => run("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], path.join(npm, name), env)
+    const packages = yield* Effect.all([pack("cli"), pack(targets[0]!)], { concurrency: 2 })
+    const tarballs = packages.map((packed) => {
+      expect(packed.exitCode, packed.stderr.toString()).toBe(0)
+      return path.join(scratch, JSON.parse(packed.stdout.toString())[0].filename)
+    })
+    const install = yield* run("npm", ["install", "--prefix", path.join(scratch, "install"),
+      "--ignore-scripts", "--offline", "--no-audit", "--no-fund", "--no-package-lock", ...tarballs], scratch, env)
+    expect(install.exitCode, install.stdout.toString() + install.stderr.toString()).toBe(0)
+    const modules = path.join(scratch, "install/node_modules")
+    const installedPlatform = path.join(modules, "@humanguardrail", targets[0]!)
+    yield* Effect.promise(async () => {
+      await verifyDistribution(installedPlatform, { version, target })
+      await verifyInstalledLean(path.join(installedPlatform, "bin"))
+    })
+    console.log(`Installed native CLI payload verified for ${target}`)
+    const launcher = path.join(modules, native ? ".bin/orchestra" : "@humanguardrail/cli/bin/orchestra.cjs")
+    const serve = ["serve", "--port", "0", "--hostname", "127.0.0.1"]
+    const server = yield* app.spawn(ChildProcess.make(native ? launcher : "node", native ? serve : [launcher, ...serve], {
+      cwd: project, env, extendEnv: false,
+    }))
+    const listening = yield* Deferred.make<string>()
+    const logs: string[] = []
+    yield* Effect.forkScoped(server.all.pipe(Stream.decodeText, Stream.splitLines, Stream.runForEach((line) => {
+      logs.push(line)
+      if (logs.length > 140) logs.shift()
+      const url = line.match(/listening on (http:\/\/\S+)/)?.[1]
+      return url ? Deferred.succeed(listening, url) : Effect.void
+    })))
+    const base = yield* Deferred.await(listening).pipe(Effect.timeout("120 seconds"))
+
+    const call = async <T>(route: string, method = "GET", body?: unknown, directory = project, timeout = 180_000): Promise<T> => {
       const target = new URL(route, base)
       target.searchParams.set("location[directory]", directory)
-      const response = await fetch(target, { method, signal: AbortSignal.timeout(120_000),
+      const response = await fetch(target, { method, signal: AbortSignal.timeout(timeout),
         headers: { "content-type": "application/json", authorization },
         body: body === undefined ? undefined : JSON.stringify(body) })
+        .catch((cause) => { throw new Error(`${method} ${route} after ${requests.length} provider requests and ${hits.length} complete bodies\n${logs.join("\n")}`, { cause }) })
       const text = await response.text()
       if (!response.ok) throw new Error(`${method} ${route}: ${response.status} ${text}`)
       return text ? JSON.parse(text) : (undefined as T)
@@ -156,11 +175,17 @@ function proof() {
       turn.callID = callID
       turn.directory = directory
       const session = (await call<{ data: { id: string; location: { directory: string } } }>("/api/session", "POST", {
-        agent: "maestro", model: { providerID: "test", id: "test-model" }, location: { directory },
+        agent, model: { providerID: "test", id: "test-model" }, location: { directory },
       }, directory)).data
       expect(session.location.directory).toBe(directory)
-      await call(`/api/session/${session.id}/prompt`, "POST", { prompt: { text: "Run native tests once." } }, directory)
-      await call(`/api/session/${session.id}/wait`, "POST", undefined, directory)
+      await call(`/api/session/${session.id}/prompt`, "POST", { prompt: { text: "Run native tests once." }, delivery: "steer", resume: true }, directory)
+      try {
+        await call(`/api/session/${session.id}/wait`, "POST", undefined, directory, process.platform === "darwin" ? 75_000 : 180_000)
+      } catch (cause) {
+        const events = await call(`/api/session/${session.id}/message`, "GET", undefined, directory, 5_000).catch(() => [])
+        console.error(`Session events at timeout: ${JSON.stringify(events).slice(0, 4_000)}`)
+        throw cause
+      }
       const received = hits.flatMap((hit) => hit.messages).filter((message) => message.role === "tool" && message.tool_call_id === callID)
       expect(received).toHaveLength(1)
       return received[0]!.content
@@ -170,6 +195,7 @@ function proof() {
     const reduced = yield* Effect.promise(() => go("call_enabled"))
     expect(reduced).not.toContain("=== RUN")
     expect(reduced).toContain("PASS")
+    expect(reduced).toContain("Command exited with code 0")
     const first = yield* Effect.promise(() => dashboard())
     expect(first.enabled).toBe(true)
     expect(first.scope.directory).toBe(project)
@@ -189,7 +215,8 @@ function proof() {
 
     // 7. Lean switched off: the next turn passes the full output through and adds a second call without savings.
     const raw = yield* Effect.promise(() => go("call_disabled"))
-    expect(raw.match(/=== RUN/g)).toHaveLength(30)
+    expect(raw.match(/=== RUN   TestCase\d+/g)).toHaveLength(30)
+    expect(first.savings.bytesSaved).toBe(Buffer.byteLength(raw) - Buffer.byteLength(reduced))
     const second = yield* Effect.promise(() => dashboard())
     expect(second.items.find((item) => item.id === "go")!.enabled).toBe(false)
     expect(second.savings.calls).toBe(2)
@@ -210,43 +237,62 @@ function proof() {
     expect(third.items.find((item) => item.id === "go")!.enabled).toBe(true)
 
     if (native) {
-      // The project disables Orchestra's projection, so every reduction must come from the configured shell.
-      expect((yield* Effect.promise(() => dashboard(collectorProject))).enabled).toBe(false)
-      const success = yield* Effect.promise(() => go("call_collector_success", collectorProject))
-      expect(success).not.toContain("=== RUN")
-      expect(success).toContain("PASS")
-      expect(success).toContain("Command exited with code 0")
-
-      yield* Effect.promise(() => Bun.write(path.join(collectorProject, "lean-outcome"), "failure"))
-      const failure = yield* Effect.promise(() => go("call_collector_failure", collectorProject))
+      yield* Effect.promise(() => call("/api/lean", "PATCH", { itemID: "go", enabled: true }))
+      const reenabled = yield* Effect.promise(() => dashboard())
+      expect(reenabled.items.find((item) => item.id === "go")?.enabled).toBe(true)
+      yield* Effect.promise(() => Bun.write(path.join(project, "lean-outcome"), "failure"))
+      const failure = yield* Effect.promise(() => go("call_collector_failure"))
       expect(failure).toContain(failDiagnostic)
       expect(failure.match(/=== RUN   TestCase\d+/g)).toHaveLength(30)
       expect(failure).toContain("Command exited with code 1")
 
-      yield* Effect.promise(() => Bun.write(path.join(collectorProject, "lean-outcome"), "kill"))
-      const group = yield* Effect.forkScoped(killCollectorGroup(collectorProject, shell, server.pid))
-      const interrupted = yield* Effect.promise(() => go("call_collector_killed", collectorProject))
-      console.log(`Lean native collector model-visible bytes: ${JSON.stringify({
-        success: Buffer.byteLength(success), failure: Buffer.byteLength(failure), interrupted: Buffer.byteLength(interrupted),
+      yield* Effect.promise(() => Bun.write(path.join(project, "lean-outcome"), "kill"))
+      const installedServer = path.join(installedPlatform, "bin/orchestra")
+      const group = yield* Effect.forkScoped(killShellGroup(project, shell, server.pid, installedServer))
+      const interrupted = yield* Effect.promise(() => go("call_collector_killed"))
+      console.log(`Installed CLI native shell model-visible bytes: ${JSON.stringify({
+        reduced: Buffer.byteLength(reduced), optedOut: Buffer.byteLength(raw), failure: Buffer.byteLength(failure), interrupted: Buffer.byteLength(interrupted),
       })}`)
       expect(interrupted).toContain(killDiagnostic)
       expect(interrupted.match(/=== RUN   TestCase\d+/g)).toHaveLength(30)
       expect(interrupted).toContain("Command exited with code 137")
       yield* Fiber.join(group)
+      const shellCalls = yield* Effect.promise(() => readFile(path.join(project, "lean-shell-args"), "utf8"))
+      expect(shellCalls).toBe("-c\ngo test -v .\n\n".repeat(4))
+      const settled = yield* Effect.promise(() => dashboard())
+      expect(settled.savings.calls).toBe(4)
+      expect(settled.savings.bytesSaved).toBe(first.savings.bytesSaved)
     }
   })
 }
 
-async function prepareCollectorProject(project: string, collectorProject: string, shell: string) {
-  await mkdir(collectorProject)
-  const config = await Bun.file(path.join(project, "orchestra.json")).json()
-  config.shell = shell
-  config.tool_output.lean.enabled = false
-  await Bun.write(path.join(collectorProject, "orchestra.json"), JSON.stringify(config))
-  await Bun.write(path.join(collectorProject, "go.mod"), Bun.file(path.join(project, "go.mod")))
-  await Bun.write(path.join(collectorProject, "native_test.go"), Bun.file(path.join(project, "native_test.go")))
-  await Bun.write(path.join(collectorProject, "lean-outcome"), "success")
-  await Bun.write(path.join(collectorProject, "outcome_test.go"), `package example
+async function verifyInstalledLean(bin: string) {
+  const archive = new Uint8Array(await Bun.file(pinnedArchive).arrayBuffer())
+  const digest = createHash("sha256").update(archive).digest("hex")
+  expect(digest).toBe("0fef86eb7c39edcdf8e794625824d6efd9792c8cce8f55d617ce015c2a8d3482")
+  const licenses = path.join(bin, "licenses/hugr-lean")
+  const manifest = await Bun.file(path.join(licenses, "manifest.json")).json()
+  expect(manifest).toMatchObject({ version: "0.5.0", commit: "401b0d2e76badd5a3a2d96891bd50e1cb9ca14e6", sha256: digest })
+  const files = await new Bun.Archive(archive).files()
+  const paths = manifest.materials.map((material: { path: string }) => material.path)
+  expect(paths).toContain("LICENSE")
+  expect(paths).toContain("NOTICE")
+  for (const material of manifest.materials) {
+    const original = new Uint8Array(await files.get(`package/${material.path}`)!.arrayBuffer())
+    const copied = new Uint8Array(await Bun.file(path.join(licenses, material.path)).arrayBuffer())
+    expect(copied).toEqual(original)
+    expect(createHash("sha256").update(original).digest("hex")).toBe(material.sha256)
+  }
+}
+
+async function prepareShellFixture(project: string, shell: string) {
+  await Bun.write(shell, `#!/bin/sh
+printf '%s\n' "$@" "" >> lean-shell-args
+/bin/sh "$@"
+`)
+  await chmod(shell, 0o700)
+  await Bun.write(path.join(project, "lean-outcome"), "success")
+  await Bun.write(path.join(project, "outcome_test.go"), `package example
 import ("fmt"; "os"; "testing"; "time")
 func TestOutcome(t *testing.T) {
   outcome, _ := os.ReadFile("lean-outcome")
@@ -261,7 +307,7 @@ func TestOutcome(t *testing.T) {
 `)
 }
 
-function killCollectorGroup(project: string, shell: string, serverPid: number) {
+function killShellGroup(project: string, shell: string, launcherPid: number, installedServer: string) {
   return Effect.gen(function* () {
     const app = yield* AppProcess.Service
     const marker = path.join(project, "lean-kill-ready")
@@ -275,7 +321,7 @@ function killCollectorGroup(project: string, shell: string, serverPid: number) {
       pid = yield* Effect.promise(readMarker)
     }
     const worker = Number(pid)
-    const result = yield* app.run(ChildProcess.make("ps", ["-e", "-o", "pid=,ppid=,pgid=,args="]))
+    const result = yield* app.run(ChildProcess.make("ps", ["-e", "-ww", "-o", "pid=", "-o", "ppid=", "-o", "pgid=", "-o", "command="]))
     expect(result.exitCode).toBe(0)
     const rows = result.stdout.toString().split("\n").flatMap((line) => {
       const match = line.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+(.*)$/)
@@ -283,13 +329,20 @@ function killCollectorGroup(project: string, shell: string, serverPid: number) {
     })
     const group = rows.find((row) => row.pid === worker)?.group
     const leader = rows.find((row) => row.pid === group && row.args.includes(shell))
-    const relay = rows.find((row) => row.parent === group && row.args.includes("dist/cli/shell-relay.js"))
-    if (!leader || !relay || group === undefined || group < 2 || relay.group === group ||
-      rows.some((row) => (row.pid === process.pid || row.pid === serverPid) && row.group === group)) {
+    let parent = leader?.parent
+    let foundServer = false
+    for (let remaining = rows.length; parent && parent !== launcherPid && remaining > 0; remaining--) {
+      const ancestor = rows.find((row) => row.pid === parent)
+      if (ancestor?.group !== group && ancestor?.args.startsWith(`${installedServer} serve `)) foundServer = true
+      parent = ancestor?.parent
+    }
+    if (!leader || group === undefined || group < 2 ||
+      !foundServer || parent !== launcherPid ||
+      rows.some((row) => (row.pid === process.pid || row.pid === launcherPid) && row.group === group)) {
       const members = rows.filter((row) => row.group === group || row.parent === group)
-      throw new Error(`No isolated collector group for worker ${worker}: ${JSON.stringify({ group, leader, relay, members })}`)
+      throw new Error(`No isolated shell group for worker ${worker}: ${JSON.stringify({ group, leader, members })}`)
     }
     process.kill(-group, "SIGKILL")
-    console.log(`Lean native collector sent SIGKILL to group ${group}, with relay ${relay.pid} in group ${relay.group}`)
+    console.log(`Installed CLI native shell proof sent SIGKILL to group ${group}`)
   }).pipe(Effect.timeoutOrElse({ duration: "30 seconds", orElse: () => Effect.die(new Error("The Go fixture did not publish its PID")) }))
 }
