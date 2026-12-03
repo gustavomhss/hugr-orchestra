@@ -74,6 +74,7 @@ export function createServerSession(
   }
   const requests = new Map<string, Promise<AppSession>>()
   const inflight = new Map<string, Promise<void>>()
+  const inflightPagination = new Map<string, Promise<void>>()
   const trailing = new Map<string, { predecessor: Promise<void>; task: Promise<void> }>()
   const lifetime = { disposed: false }
   const inflightTodo = new Map<string, Promise<void>>()
@@ -94,6 +95,7 @@ export function createServerSession(
     historyRecovery.dispose()
     generations.clear()
     inflight.clear()
+    inflightPagination.clear()
     trailing.clear()
     statusReads.clear()
     busyOwners.clear()
@@ -156,7 +158,11 @@ export function createServerSession(
     source: "canonical",
     request: (sessionID) => sessionApi.get({ sessionID }).then(normalizeSessionInfo),
     retain: remember,
-    busy: (sessionID) => messageLoads.has(sessionID) || inflight.has(sessionID) || inflightTodo.has(sessionID),
+    busy: (sessionID) =>
+      messageLoads.has(sessionID) ||
+      inflight.has(sessionID) ||
+      inflightPagination.has(sessionID) ||
+      inflightTodo.has(sessionID),
   })
 
   const peekLineage = (sessionID: string) => {
@@ -304,6 +310,7 @@ export function createServerSession(
       clearOptimistic(sessionID)
       requests.delete(sessionID)
       inflight.delete(sessionID)
+      inflightPagination.delete(sessionID)
       trailing.delete(sessionID)
       inflightTodo.delete(sessionID)
       messageLoads.delete(sessionID)
@@ -334,6 +341,7 @@ export function createServerSession(
       ...pinned.keys(),
       ...requests.keys(),
       ...inflight.keys(),
+      ...inflightPagination.keys(),
       ...inflightTodo.keys(),
       ...messageLoads.keys(),
       ...optimistic.keys(),
@@ -1074,9 +1082,20 @@ export function createServerSession(
       async loadMore(sessionID: string, count = historyMessagePageSize) {
         if (lifetime.disposed) return
         touch(sessionID)
-        const cursor = meta.cursor[sessionID]
-        if (meta.loading[sessionID] || meta.complete[sessionID] || !cursor) return
-        await ServerSessionRequests.runInflight(inflight, sessionID, () => loadMessages(sessionID, count, cursor, "prepend"))
+        if (meta.loading[sessionID] || meta.complete[sessionID] || !meta.cursor[sessionID]) return
+        const active = recovery.generation(sessionID)
+        await ServerSessionRequests.runInflight(inflightPagination, sessionID, async () => {
+          // The initial page may already be visible while its sync still waits for session metadata.
+          for (let pending = inflight.get(sessionID); pending; pending = inflight.get(sessionID)) {
+            await pending.catch(() => undefined)
+            if (lifetime.disposed || generations.get(sessionID) !== active) return
+          }
+          const cursor = meta.cursor[sessionID]
+          if (meta.loading[sessionID] || meta.complete[sessionID] || !cursor) return
+          await ServerSessionRequests.runInflight(inflight, sessionID, () =>
+            loadMessages(sessionID, count, cursor, "prepend"),
+          )
+        })
       },
     },
     evict(sessionID: string) {
