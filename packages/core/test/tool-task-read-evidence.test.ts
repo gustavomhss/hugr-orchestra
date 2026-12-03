@@ -1,6 +1,8 @@
 import { describe, expect } from "bun:test"
-import { Effect, Exit } from "effect"
+import { Deferred, Effect, Exit, Fiber } from "effect"
+import { EventV2 } from "@orchestra/core/event"
 import { ProjectV2 } from "@orchestra/core/project"
+import { SessionEvent } from "@orchestra/core/session/event"
 import { ReadReferences } from "../src/tool/read-references"
 import { testEffect } from "./lib/effect"
 import { settleTool } from "./lib/tool"
@@ -38,6 +40,28 @@ describe("Task's actual durable prompt and completed reply share only mentioned 
     expect(response.text).toContain(owned)
     expect((yield* refs.resolve(owned, f.parent.id)).operation.kind).toBe("retained")
     expect(JSON.stringify(f.harness.requests)).not.toContain("retained evidence child")
+  }))
+
+  it.effect("makes an admitted prompt's reference available while another admission listener is still running", () => Effect.gen(function* () {
+    const f = yield* setup
+    const events = yield* EventV2.Service
+    const refs = yield* ReadReferences.Service
+    const child = result(yield* settleTool(f.registry, yield* record(f.parent.id, "initial")))
+    const ref = yield* publish(refs, f.parent.id, "admission")
+    const observed = yield* Deferred.make<void>()
+    const release = yield* Deferred.make<void>()
+    const stop = yield* events.listen((event) => {
+      const data = event.data as { sessionID?: string; prompt?: { text?: string } }
+      return event.type === SessionEvent.PromptAdmitted.type && data.sessionID === child.sessionID && data.prompt?.text?.includes(ref)
+        ? Deferred.succeed(observed, undefined).pipe(Effect.andThen(Deferred.await(release))) : Effect.void
+    })
+    yield* Effect.addFinalizer(() => Deferred.succeed(release, undefined).pipe(Effect.andThen(stop)))
+    const call = yield* record(f.parent.id, "handoff-held-notification", { task_id: child.sessionID, prompt: "Inspect " + ref })
+    const task = yield* settleTool(f.registry, call).pipe(Effect.forkChild)
+    yield* Deferred.await(observed)
+    expect((yield* refs.resolve(ref, child.sessionID)).operation.kind).toBe("retained")
+    yield* Deferred.succeed(release, undefined)
+    expect(result(yield* Fiber.join(task)).sessionID).toBe(child.sessionID)
   }))
 })
 

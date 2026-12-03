@@ -128,6 +128,39 @@ describe("prepared read references", () => {
     })),
   )
 
+  it.live("waits only for the recipient's pending prompt admission, then discards a failed admission", () =>
+    withReferences(({ refs }) => Effect.gen(function* () {
+      const ref = yield* publish(refs, continuation())
+      const admission = ReadReferences.invocation({ ...owner, callID: "pending-prompt" }, "prompt-admission")
+      const recipient = "ses_pending_recipient"
+      yield* inside(admission, refs.share(ref, owner.sessionID, recipient))
+      const pending = yield* refs.resolve(ref, recipient).pipe(Effect.forkChild({ startImmediately: true }))
+      expect(pending.pollUnsafe()).toBeUndefined()
+      expect(failure(yield* refs.resolve(ref, "ses_unrelated").pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* refs.finish(admission, false)
+      expect(failure(yield* Fiber.await(pending)).reason).toBe("unavailable")
+    })),
+  )
+
+  it.live("publishes reply grants only on canonical success and preserves prior grants on failed retries", () =>
+    withReferences(({ refs }) => Effect.gen(function* () {
+      const ref = yield* publish(refs, continuation())
+      const recipient = "ses_reply_recipient"
+      const failed = ReadReferences.invocation({ sessionID: recipient, callID: "reply" })
+      yield* inside(failed, refs.share(ref, owner.sessionID, recipient))
+      expect(failure(yield* refs.resolve(ref, recipient).pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* refs.finish(failed, false)
+      expect(failure(yield* refs.resolve(ref, recipient).pipe(Effect.exit)).reason).toBe("unavailable")
+      const successful = ReadReferences.invocation({ sessionID: recipient, callID: "reply" })
+      yield* inside(successful, refs.share(ref, owner.sessionID, recipient))
+      yield* refs.finish(successful, true)
+      const retry = ReadReferences.invocation({ sessionID: recipient, callID: "reply" })
+      yield* inside(retry, refs.share(ref, owner.sessionID, recipient))
+      yield* refs.finish(retry, false)
+      expect((yield* refs.resolve(ref, recipient)).operation).toEqual(continuation())
+    })),
+  )
+
   it.live("evicts the oldest active reference when the bounded index fills", () =>
     withReferences(({ refs }) => Effect.gen(function* () {
       const first = yield* publish(refs, continuation())

@@ -1,7 +1,7 @@
 export * as ReadReferences from "./read-references"
 
 import { randomUUID } from "node:crypto"
-import { Clock, Context, Effect, Layer, Schema } from "effect"
+import { Clock, Context, Deferred, Effect, Layer, Schema } from "effect"
 import { makeLocationNode } from "../effect/app-node"
 import { ToolOutputStore } from "../tool-output-store"
 import type { ReadBaselines } from "./read-baselines"
@@ -105,9 +105,14 @@ export type Operation = SourceOperation | RetainedOperation | BaselineOperation
 
 export interface Invocation extends Owner {
   closed: boolean
+  readonly promptAdmission?: Deferred.Deferred<void>
 }
 
-export const invocation = (owner: Owner): Invocation => ({ ...owner, closed: false })
+export const invocation = (owner: Owner, phase?: "prompt-admission"): Invocation => ({
+  ...owner,
+  closed: false,
+  ...(phase ? { promptAdmission: Deferred.makeUnsafe<void>() } : {}),
+})
 
 export const CurrentInvocation = Context.Reference<Invocation | undefined>("@orchestra/ReadReferences/Invocation", {
   defaultValue: () => undefined,
@@ -140,7 +145,7 @@ export interface Resolved {
 export interface Interface {
   readonly retain: (owner: Owner, text: string) => Effect.Effect<ToolOutputStore.RetainedArtifact, ReferenceError>
   readonly prepare: (owner: Owner, operation: Operation) => Effect.Effect<string, ReferenceError>
-  /** Host-only handoff. ReadSharing verifies a direct same-Location Session relationship before calling. */
+  /** Stage a host-only handoff for this invocation. ReadSharing validates the Session relationship first. */
   readonly share: (ref: string, fromSessionID: string, toSessionID: string) => Effect.Effect<void, ReferenceError>
   /** Metadata only. Reauthorize the original source before loading content or executing the operation. */
   readonly resolve: (ref: string, sessionID: string) => Effect.Effect<Resolved, ReferenceError>
@@ -158,6 +163,7 @@ type Entry = {
   readonly ref: string
   readonly owner: Owner
   readonly recipients: Set<string>
+  readonly grants: Set<Grant>
   readonly operation: Operation
   readonly bytes: number
   readonly evidence?: Evidence
@@ -180,7 +186,9 @@ type Pending = {
   readonly candidates: Set<string>
   readonly references: Set<string>
   readonly artifacts: Set<string>
+  readonly grants: Set<Grant>
 }
+type Grant = { readonly entry: Entry; readonly recipient: string; readonly invocation: Invocation }
 
 const layer = Layer.effect(
   Service,
@@ -195,7 +203,7 @@ const layer = Layer.effect(
     const pending = (current: Invocation) => {
       const known = invocations.get(current)
       if (known) return known
-      const value: Pending = { candidates: new Set(), references: new Set(), artifacts: new Set() }
+      const value: Pending = { candidates: new Set(), references: new Set(), artifacts: new Set(), grants: new Set() }
       invocations.set(current, value)
       return value
     }
@@ -223,12 +231,13 @@ const layer = Layer.effect(
       const evidence = new Set<Evidence>()
       const bytes = Array.from(references.values()).reduce((bytes, entry) => {
         if (entry.evidence) evidence.add(entry.evidence)
-        return bytes + entry.bytes + Array.from(entry.recipients).reduce((size, id) => size + Buffer.byteLength(id, "utf8"), 0)
+        return bytes + entry.bytes + Array.from(entry.recipients).reduce((size, id) => size + Buffer.byteLength(id, "utf8"), 0) +
+          Array.from(entry.grants).reduce((size, grant) => size + Buffer.byteLength(grant.recipient, "utf8"), 0)
       }, 0)
       return bytes + Array.from(evidence).reduce((bytes, item) => bytes + item.bytes, 0)
     }
     const evict = () => {
-      const oldest = Array.from(references.values()).find((entry) => entry.active && entry.pins.size === 0)
+      const oldest = Array.from(references.values()).find((entry) => entry.active && entry.pins.size === 0 && entry.grants.size === 0)
       if (!oldest) return false
       forget(oldest.ref)
       return true
@@ -259,7 +268,7 @@ const layer = Layer.effect(
     const cleanup = Effect.fn("ReadReferences.cleanup")(function* () {
       const now = yield* Clock.currentTimeMillis
       for (const entry of references.values())
-        if (entry.active && entry.expiresAt <= now && entry.pins.size === 0) forget(entry.ref)
+        if (entry.active && entry.expiresAt <= now && entry.pins.size === 0 && entry.grants.size === 0) forget(entry.ref)
       yield* collect()
     })
     const artifactOf = (handle: ToolOutputStore.RetainedArtifact) => {
@@ -348,7 +357,7 @@ const layer = Layer.effect(
       if (current.closed) return yield* new ReferenceError({ reason: "inactive" })
       const ref = (operation.kind === "baseline" ? "readbase_" : "readref_") + randomUUID().replaceAll("-", "")
       references.set(ref, {
-        ref, owner: Object.freeze({ ...owner }), recipients: new Set(), operation: copied.operation, bytes: copied.bytes,
+        ref, owner: Object.freeze({ ...owner }), recipients: new Set(), grants: new Set(), operation: copied.operation, bytes: copied.bytes,
         evidence: copied.evidence, artifact: artifact?.key, pins: new Set(), active: false, expiresAt: 0,
       })
       pending(current).candidates.add(ref)
@@ -357,14 +366,25 @@ const layer = Layer.effect(
 
     const resolveEntry = Effect.fn("ReadReferences.resolveEntry")(function* (ref: string, sessionID: string, baseline: boolean) {
       if (!(baseline ? /^readbase_[a-f0-9]{32}$/ : /^readref_[a-f0-9]{32}$/).test(ref)) return yield* new ReferenceError({ reason: "malformed" })
-      const now = yield* Clock.currentTimeMillis
       const entry = references.get(ref)
-      if (!entry?.active || !accessible(entry, sessionID))
+      const current = yield* CurrentInvocation
+      if (!entry?.active || (current && (current.closed || current.sessionID !== sessionID)))
+        return yield* new ReferenceError({ reason: "unavailable" })
+      while (!accessible(entry, sessionID)) {
+        const admissions = Array.from(entry.grants).flatMap((grant) =>
+          grant.recipient === sessionID && grant.invocation.promptAdmission ? [grant.invocation.promptAdmission] : [])
+        if (admissions.length === 0) return yield* new ReferenceError({ reason: "unavailable" })
+        const remaining = entry.expiresAt - (yield* Clock.currentTimeMillis)
+        if (remaining <= 0) return yield* new ReferenceError({ reason: "unavailable" })
+        // An active child can see the committed inbox row before Task acknowledges admission.
+        yield* Effect.raceAll(admissions.map(Deferred.await)).pipe(
+          Effect.timeoutOrElse({ duration: remaining, orElse: () => new ReferenceError({ reason: "unavailable" }) }),
+        )
+      }
+      const now = yield* Clock.currentTimeMillis
+      if (current?.closed || references.get(ref) !== entry)
         return yield* new ReferenceError({ reason: "unavailable" })
       if (entry.expiresAt <= now) return yield* new ReferenceError({ reason: "expired" })
-      const current = yield* CurrentInvocation
-      if (current && (current.closed || current.sessionID !== sessionID))
-        return yield* new ReferenceError({ reason: "unavailable" })
       if (current) {
         entry.pins.add(current)
         pending(current).references.add(ref)
@@ -394,11 +414,13 @@ const layer = Layer.effect(
         return yield* new ReferenceError({ reason: "unavailable" })
       if (entry.expiresAt <= now) return yield* new ReferenceError({ reason: "expired" })
       if (accessible(entry, toSessionID)) return
-      if (entry.recipients.size >= MAX_RECIPIENTS ||
+      if (Array.from(entry.grants).some((grant) => grant.recipient === toSessionID && grant.invocation === current)) return
+      if (entry.recipients.size + entry.grants.size >= MAX_RECIPIENTS ||
         metadataUsage() + Buffer.byteLength(toSessionID, "utf8") > MAX_METADATA_BYTES)
         return yield* new ReferenceError({ reason: "capacity" })
-      // Records this recipient for the exact reference. Original TTL and source authorization stay unchanged.
-      entry.recipients.add(toSessionID)
+      const grant = { entry, recipient: toSessionID, invocation: current }
+      entry.grants.add(grant)
+      pending(current).grants.add(grant)
     })
 
     const resolve = (ref: string, sessionID: string) => resolveEntry(ref, sessionID, false)
@@ -425,8 +447,7 @@ const layer = Layer.effect(
         if (current.closed) return
         current.closed = true
         const state = invocations.get(current)
-        if (!state) return
-        for (const ref of state.candidates) {
+        for (const ref of state?.candidates ?? []) {
           const entry = references.get(ref)
           if (!entry) continue
           if (!succeeded) {
@@ -436,9 +457,14 @@ const layer = Layer.effect(
           entry.active = true
           entry.expiresAt = now + TTL_MILLIS
         }
-        for (const ref of state.references) references.get(ref)?.pins.delete(current)
-        for (const key of state.artifacts) artifacts.get(key)?.pins.delete(current)
+        for (const grant of state?.grants ?? []) {
+          grant.entry.grants.delete(grant)
+          if (succeeded && grant.entry.expiresAt > now) grant.entry.recipients.add(grant.recipient)
+        }
+        for (const ref of state?.references ?? []) references.get(ref)?.pins.delete(current)
+        for (const key of state?.artifacts ?? []) artifacts.get(key)?.pins.delete(current)
         invocations.delete(current)
+        if (current.promptAdmission) Deferred.doneUnsafe(current.promptAdmission, Effect.void)
         // Unreferenced content remains charged until cleanup or the next admission proves removal succeeded.
       })
     }))

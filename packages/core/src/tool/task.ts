@@ -4,7 +4,7 @@ import { createHash } from "node:crypto"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { ToolFailure } from "@orchestra/llm"
-import { Context, DateTime, Effect, Fiber, Layer, Option, Schema } from "effect"
+import { Context, DateTime, Effect, Exit, Fiber, Layer, Option, Schema } from "effect"
 import { AgentV2 } from "../agent"
 import { Catalog } from "../catalog"
 import { Config } from "../config"
@@ -208,17 +208,31 @@ const layer = Layer.effectDiscard(
             const brief = yield* database.db.transaction((tx) => BoardThread.taskBrief(tx, {
               id: `bno_${promptID}`, sessionID: child.id, body: input.prompt,
             }), { behavior: "immediate" }).pipe(Effect.orDie)
-            const admitted = yield* sessions.prompt({
+            const promptInput = {
               id: promptID,
               sessionID: child.id,
               prompt: admission.prompt ?? { text: input.prompt },
               delivery: recordedInput?.delivery ?? "queue",
-              resume: false,
-            })
-            yield* ReadSharing.transfer({
-              references: readReferences, sessions: store, location,
-              from: parent.id, to: child.id, text: admitted.prompt.text,
-            })
+              resume: false as const,
+            }
+            const admitted = yield* (ReadSharing.mentionsReference(promptInput.prompt.text)
+              ? Effect.gen(function* () {
+                  const handoff = ReadReferences.invocation({ sessionID: parent.id, callID: context.toolCallID }, "prompt-admission")
+                  const transfer = (text: string) => ReadSharing.transfer({
+                    references: readReferences, sessions: store, location, from: parent.id, to: child.id, text,
+                  }).pipe(Effect.provideService(ReadReferences.CurrentInvocation, handoff), Effect.asVoid)
+                  let staged = false
+                  // Register pending evidence inside the projection transaction. A listener can use the ref once this
+                  // call acknowledges the SQL commit, so observer delivery must not block that acknowledgement.
+                  return yield* EventV2.deferNotifications(sessions.prompt(promptInput, {
+                    beforeCommit: transfer(promptInput.prompt.text).pipe(Effect.tap(() => Effect.sync(() => { staged = true }))),
+                  })).pipe(
+                    // An exact retry can reconcile an existing input without running the new-admission callback.
+                    Effect.tap((stored) => staged ? Effect.void : transfer(stored.prompt.text)),
+                    Effect.onExit((exit) => readReferences.finish(handoff, Exit.isSuccess(exit))),
+                  )
+                })
+              : sessions.prompt(promptInput))
             const previous =
               admitted.promotedSeq === undefined
                 ? undefined

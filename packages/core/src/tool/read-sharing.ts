@@ -7,6 +7,9 @@ import type { SessionStore } from "../session/store"
 import { ReadReferences } from "./read-references"
 
 export const MAX_HANDOFF_REFERENCES = 32
+const referenceID = /\b(?:readref|readbase)_[a-f0-9]{32}\b/
+
+export const mentionsReference = (text: string) => referenceID.test(text)
 
 /** A grant is bound to a deliberate Task prompt/reply, never to all agents or all sessions in a project. */
 export const transfer = Effect.fn("ReadSharing.transfer")(function* (input: {
@@ -18,7 +21,7 @@ export const transfer = Effect.fn("ReadSharing.transfer")(function* (input: {
   text: string
 }) {
   const found = new Set<string>()
-  for (const match of input.text.matchAll(/\b(?:readref|readbase)_[a-f0-9]{32}\b/g)) {
+  for (const match of input.text.matchAll(new RegExp(referenceID, "g"))) {
     found.add(match[0])
     if (found.size > MAX_HANDOFF_REFERENCES) break
   }
