@@ -231,7 +231,8 @@ export default function FileTreeV2(props: {
       <For each={[...virtualRows().keys()]}>
         {(key) => {
           // A transition can remove this path before the retained row's DOM effects finish.
-          const current = createMemo((previous) => virtualRows().get(key) ?? previous, virtualRows().get(key)!)
+          const initial = virtualRows().get(key)!
+          const current = createMemo<typeof initial>((previous) => virtualRows().get(key) ?? previous, initial)
           const item = () => current().item
           const row = () => current().row
           return (
