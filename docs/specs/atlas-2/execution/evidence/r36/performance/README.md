@@ -27,3 +27,9 @@ A ordem do diagnóstico e as chamadas de produção localizaram o segundo digest
 A seleção foi **parcial**. O primeiro evento retornou intervalo 100–108 ms e o segundo 92–100 ms. Os respectivos tempos até o DOM útil observado foram 153,4 e 103,7 ms. O primeiro ficou inconclusivo pela ligação de semântica no dispatch. [A análise da população R35](../selection/) mostra por que essa observação não certifica o limite primário de bitmap. Nenhum tempo foi descontado nem usado como tempo de apresentação física.
 
 A coleta não muda RES-05, C05 ou o aceite humano. O relatório de seleção do Playwright conserva caminhos do checkout Linux de CI para vincular o seletor. O recibo de timings não contém corpos HTTP, DOM, diretórios privados ou tokens.
+
+### Cauda de renderização e separação dos relógios
+
+A revisão da população R35, no ZIP preservado de SHA-256 `794b600c90732162380429cd613ec9a640eeeaf4f9cc2adf1ebf42b96e985d8a`, encontrou 31 de 102 intervalos `responseEnd → DOM` acima de 800 ms. Por repetição, foram 9/34, 7/34 e 15/34. Em todas, os índices 0, 3, 4, 5 e 10 tiveram cauda longa. Houve 28 casos depois da primeira navegação, incluindo 13 depois do índice 10. O carregamento do documento principal havia terminado até 490,9 ms, antes de qualquer fim de resposta do snapshot observado, a partir de 1.955,2 ms. As diferenças de navegação e as correlações com o fim de rede são descritivas e não localizam trabalho no intervalo posterior.
+
+Na R36, o aquecimento do navegador teve 943,6 ms de cauda. As três linhas instrumentadas tiveram 284,8–331,8 ms, e o controle aos 285,2 ms. Esse padrão, com a ausência de uma causa exclusiva em modelo, codec ou review, não sustenta uma alteração adicional de renderização nesta rodada.
