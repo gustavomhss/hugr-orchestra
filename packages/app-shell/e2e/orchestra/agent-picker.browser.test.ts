@@ -229,15 +229,19 @@ for (const width of [390, 195]) {
     const dialog = page.locator("dialog.agents-dialog")
     await expect(dialog.getByLabel("Name")).toHaveValue("Agent 00000")
     expect(
-      await dialog.evaluate((element) => ({
-        overflow: element.scrollWidth > element.clientWidth,
-        pageOverflow: document.documentElement.scrollWidth > innerWidth,
-        columns: getComputedStyle(element.querySelector(".mx-fields")!).gridTemplateColumns.split(" ").length,
-        narrow: [...element.querySelectorAll("input, select, textarea")]
-          .filter((field) => field.getBoundingClientRect().width < 80)
-          .map((field) => ({ name: field.getAttribute("name"), width: field.getBoundingClientRect().width })),
-      })),
-    ).toEqual({ overflow: false, pageOverflow: false, columns: 1, narrow: [] })
+      await dialog.evaluate((element) => {
+        const fields = getComputedStyle(element.querySelector(".mx-fields")!)
+        return {
+          overflow: element.scrollWidth > element.clientWidth,
+          pageOverflow: document.documentElement.scrollWidth > innerWidth,
+          display: fields.display,
+          columns: fields.gridTemplateColumns.split(" ").length,
+          narrow: [...element.querySelectorAll("input, select, textarea")]
+            .filter((field) => field.getBoundingClientRect().width < 80)
+            .map((field) => ({ name: field.getAttribute("name"), width: field.getBoundingClientRect().width })),
+        }
+      }),
+    ).toEqual({ overflow: false, pageOverflow: false, display: "grid", columns: 1, narrow: [] })
     await info.attach(`agent-editor-${width}px-rtl`, {
       body: await page.screenshot(),
       contentType: "image/png",
@@ -280,12 +284,16 @@ test("native Chromium 200 percent zoom retains a usable 390px agent editor", asy
     const dialog = page.locator("dialog.agents-dialog")
     await expect(dialog.getByLabel("Name")).toHaveValue("Agent 00000")
     expect(
-      await dialog.evaluate((element) => ({
-        overflow: element.scrollWidth > element.clientWidth,
-        pageOverflow: document.documentElement.scrollWidth > innerWidth,
-        columns: getComputedStyle(element.querySelector(".mx-fields")!).gridTemplateColumns.split(" ").length,
-      })),
-    ).toEqual({ overflow: false, pageOverflow: false, columns: 1 })
+      await dialog.evaluate((element) => {
+        const fields = getComputedStyle(element.querySelector(".mx-fields")!)
+        return {
+          overflow: element.scrollWidth > element.clientWidth,
+          pageOverflow: document.documentElement.scrollWidth > innerWidth,
+          display: fields.display,
+          columns: fields.gridTemplateColumns.split(" ").length,
+        }
+      }),
+    ).toEqual({ overflow: false, pageOverflow: false, display: "grid", columns: 1 })
     await dialog.getByLabel("Description").fill("Edited at 200%")
     await info.attach("agent-editor-native-200-percent", {
       body: await page.screenshot(),

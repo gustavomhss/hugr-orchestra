@@ -17,6 +17,7 @@ import type { SubagentModelPolicy } from "../../src/components/subagent-model-ru
 import { pendingPolicy } from "../../src/components/draft-subagent-models"
 import { agentProvider } from "./chapter-agents.models"
 import "../../src/index.css"
+import "../../src/orchestra/chapters/kit.css"
 import "../../src/orchestra/chapters/agents.css"
 
 function Fixture() {
