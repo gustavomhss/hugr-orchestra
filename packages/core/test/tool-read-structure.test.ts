@@ -143,6 +143,7 @@ describe("structural read through canonical settlement", () => {
         { path: "guide.md", select: { heading: "A" }, offset: 1 },
         { ref: "readref_" + "0".repeat(32), select: { heading: "A" } },
         { path: "guide.md", select: { pointer: 0 } },
+        { path: "guide.md", selet: { heading: "A" } },
       ].entries()) {
         const settled = yield* settleTool(registry, call(input, "invalid-select-" + index))
         expect(settled.result.type).toBe("error")
@@ -189,7 +190,7 @@ describe("structural read through canonical settlement", () => {
       let position = prefix.length
       let complete = false
       for (let index = 0; index < 12; index++) {
-        const settled = yield* settleTool(registry, call(input, "section-part-" + index))
+        const settled: ToolRegistry.Settlement = yield* settleTool(registry, call(input, "section-part-" + index))
         const page = selection(settled)
         expect(page.start).toBe(position)
         expect(page.end).toBeGreaterThan(page.start)
@@ -200,7 +201,7 @@ describe("structural read through canonical settlement", () => {
         expect(receipt(settled).requested.select).toEqual({ heading: "Chosen" })
         parts.push(page.content)
         position = page.end
-        const next = receipt(settled).next
+        const next: ReturnType<typeof receipt>["next"] = receipt(settled).next
         if (!next) {
           complete = true
           break
@@ -210,6 +211,27 @@ describe("structural read through canonical settlement", () => {
       }
       expect(complete).toBe(true)
       expect(position).toBe(prefix.length + chosen.length)
+      expect(parts.join("")).toBe(chosen)
+    })),
+  )
+
+  it.live("counts CR-only source lines without crossing the selected section", () =>
+    withTools(({ root, registry }) => Effect.gen(function* () {
+      const chosen = "# Chosen\rfirst\rsecond\r"
+      yield* Effect.promise(() => Bun.write(path.join(root, "carriage.md"), chosen + "# After\rhidden\r"))
+      let input: { path: string; select: { heading: string }; limit: number } | { ref: string } = {
+        path: "carriage.md", select: { heading: "Chosen" }, limit: 1,
+      }
+      const parts: string[] = []
+      for (let index = 0; index < 5; index++) {
+        const settled: ToolRegistry.Settlement = yield* settleTool(registry, call(input, "carriage-" + index))
+        const page = selection(settled)
+        parts.push(page.content)
+        const next: ReturnType<typeof receipt>["next"] = receipt(settled).next
+        if (!next) break
+        input = { ref: next.ref }
+      }
+      expect(parts).toEqual(["# Chosen\r", "first\r", "second\r"])
       expect(parts.join("")).toBe(chosen)
     })),
   )
@@ -302,14 +324,14 @@ describe("structural read through canonical settlement", () => {
     withTools(({ root, registry, indexCalls }) => Effect.gen(function* () {
       const names = ["Alpha", "Beta", "Gamma", "Delta", "Epsilon"]
       yield* Effect.promise(() => Bun.write(path.join(root, "outline.md"),
-        names.map((name) => "# " + name + "\nbody\n").join("")))
+        names.map((name) => "# " + name + "\nbody one\nbody two\nbody three\n").join("")))
       let input: { path: string; select: { outline: true }; limit: number } | { ref: string } = {
         path: "outline.md", select: { outline: true }, limit: 2,
       }
       const found: string[] = []
       let complete = false
       for (let index = 0; index < 8; index++) {
-        const settled = yield* settleTool(registry, call(input, "outline-" + index))
+        const settled: ToolRegistry.Settlement = yield* settleTool(registry, call(input, "outline-" + index))
         const page = selection(settled)
         expect(page.representation).toBe("outline")
         expect(page.candidates?.length ?? 0).toBeGreaterThan(0)
@@ -317,7 +339,15 @@ describe("structural read through canonical settlement", () => {
         expect(receipt(settled).requested.select).toEqual({ outline: true })
         expect(receipt(settled).delivered.ranges).toEqual([])
         found.push(...(page.candidates ?? []).map((candidate) => candidate.name))
-        const next = receipt(settled).next
+        if (index === 1) {
+          const candidate = page.candidates?.[0]
+          if (!candidate) throw new Error("Expected a second-page outline candidate")
+          const selected = yield* settleTool(registry, call({ ref: candidate.ref }, "outline-candidate"))
+          expect(selection(selected).content).toBe("# Gamma\nbody one\n")
+          expect(receipt(selected).requested.select).toEqual({ heading: "Gamma" })
+          expect(receipt(selected).next).toBeDefined()
+        }
+        const next: ReturnType<typeof receipt>["next"] = receipt(settled).next
         if (!next) {
           complete = true
           break
@@ -340,7 +370,7 @@ function receipt(settled: ToolRegistry.Settlement) {
 }
 
 function nextRef(settled: ToolRegistry.Settlement) {
-  const next = receipt(settled).next
+  const next: ReturnType<typeof receipt>["next"] = receipt(settled).next
   if (!next) throw new Error("Expected a prepared selection continuation")
   expect(next.ref).toMatch(/^readref_[a-f0-9]{32}$/)
   expect(nativeText(settled)).toContain(JSON.stringify({ ref: next.ref }))
