@@ -123,13 +123,21 @@ const layer = Layer.effectDiscard(
               callID: context.toolCallID,
             }
             const target = yield* mutation.resolve({ path: requestedPath, kind: "directory" })
-            if (target.externalDirectory)
+            if (target.externalDirectory) {
+              // A retained rendering keeps the external permission boundary of the acquired source.
+              const directory = operation?.kind === "retained"
+                ? operation.source.kind === "directory" ? operation.source.canonical : path.dirname(operation.source.canonical)
+                : target.externalDirectory.directory
+              const resource = path.join(directory, "*").replaceAll("\\", "/")
               yield* permission.assert({
-                ...LocationMutation.externalDirectoryPermission(target.externalDirectory),
+                action: target.externalDirectory.action,
+                resources: [resource],
+                save: [resource],
                 sessionID: context.sessionID,
                 agent: context.agent,
                 source,
               })
+            }
             // Replays authorize the original resource before touching retained bytes.
             yield* permission.assert({
               action: name,
@@ -157,7 +165,9 @@ const layer = Layer.effectDiscard(
               // Git reads the committed lexical path, never the mutable working-tree symlink target.
               if (requestedSelect.git.path)
                 yield* permission.assert({
-                  action: name, resources: [path.posix.join(target.resource, requestedSelect.git.path)], save: ["*"],
+                  action: name,
+                  resources: [target.resource === "." ? requestedSelect.git.path : `${target.resource.replace(/\/$/, "")}/${requestedSelect.git.path}`],
+                  save: ["*"],
                   sessionID: context.sessionID, agent: context.agent, source,
                 })
             }
@@ -243,7 +253,11 @@ const layer = Layer.effectDiscard(
               })
               return presentation
             }
-            if (operation?.kind === "format" || (!operation && ReadFormatSelect.accepts(target.resource, input.select))) {
+            const explicitFormat = input.select && ReadFormatSelect.isSelection(input.select)
+            if (operation?.kind === "format" || (!operation && (explicitFormat ||
+              type === "file" && ReadFormatSelect.accepts(target.resource, input.select)))) {
+              if (requestedSelect && "git" in requestedSelect && type !== "directory")
+                return yield* new ToolFailure({ message: "Git selection requires a repository-root directory." })
               if (input.offset !== undefined)
                 return yield* new ToolFailure({ message: "Offset counts text lines or directory entries. Use explicit rows, cells or pages for this format." })
               const select = operation?.kind === "format" ? operation.select

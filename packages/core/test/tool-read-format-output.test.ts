@@ -70,6 +70,19 @@ const call = (input: unknown, id: string) => ({
 })
 
 describe("format reading through the canonical leaf and settlement", () => {
+  it.live("lists a directory with a document suffix through an ordinary path read", () =>
+    withTools(({ root, registry }) => Effect.gen(function* () {
+      const directory = path.join(root, "report.pdf")
+      yield* Effect.promise(async () => {
+        await fs.mkdir(directory)
+        await Bun.write(path.join(directory, "entry.txt"), "entry")
+      })
+      const result = yield* settleTool(registry, call({ path: "report.pdf" }, "directory-suffix"))
+      expect(nativeText(result)).toContain("entry.txt")
+      expect(receipt(result).representation).toBe("directory-entries")
+    })),
+  )
+
   it.live("keeps ordinary CSV literal and preserves line offsets beside explicit record selection", () =>
     withTools(({ root, registry }) => Effect.gen(function* () {
       const source = 'name,note\r\nAlice,"first\r\nsecond"\r\nBob,plain\r\n'

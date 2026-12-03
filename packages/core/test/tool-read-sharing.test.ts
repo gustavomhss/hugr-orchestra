@@ -1,4 +1,5 @@
 import path from "node:path"
+import fs from "node:fs/promises"
 import { describe, expect } from "bun:test"
 import { DateTime, Effect, Exit, Layer, Schema } from "effect"
 import { adjust } from "effect/testing/TestClock"
@@ -88,6 +89,30 @@ describe("explicit read evidence handoffs", () => {
       expect(pieces.length).toBeGreaterThan(1)
       expect(pieces.join("")).toBe(text)
     })),
+  )
+
+  it.live("checks the original external directory before loading a shared replay after a source kind change", () =>
+    withTools((f) => Effect.acquireUseRelease(Effect.promise(() => tmpdir()), (external) => Effect.gen(function* () {
+      const source = path.join(external.path, "source")
+      yield* Effect.promise(() => Bun.write(source, "retained row 😀\n".repeat(180)))
+      const first = yield* settleTool(f.registry, call({ path: source }, "first"))
+      const replay = Schema.decodeUnknownSync(Navigation)(first.output?.structured).read.replay!.ref
+      expect((yield* handoff(f, parent, child, replay)).shared).toEqual([replay])
+      const original = f.requests.find((request) => request.action === "external_directory")!.resources[0]!
+      yield* Effect.promise(async () => {
+        await fs.unlink(source)
+        await fs.mkdir(source)
+      })
+      f.controls.deniedExternal = original
+      const before = f.controls.loads
+      const refused = yield* settleTool(f.registry, call({ ref: replay }, "external-denial", child))
+      expect(refused.result.type).toBe("error")
+      expect(f.requests.at(-1)).toMatchObject({ action: "external_directory", sessionID: child, resources: [original] })
+      expect(f.controls.loads).toBe(before)
+      f.controls.deniedExternal = undefined
+      const restored = yield* settleTool(f.registry, call({ ref: replay }, "external-allow", child))
+      expect(Schema.decodeUnknownSync(Page)(restored.output?.structured).content).toContain("retained row")
+    }), (external) => Effect.promise(() => external[Symbol.asyncDispose]()))),
   )
 
   it.live("shares a baseline only by its distinct token and never grants unrelated handles or references", () =>
@@ -193,7 +218,7 @@ describe("explicit read evidence handoffs", () => {
   )
 })
 
-type Controls = { limits: { maxLines: number; maxBytes: number }; loads: number; denied?: string }
+type Controls = { limits: { maxLines: number; maxBytes: number }; loads: number; denied?: string; deniedExternal?: string }
 type Fixture = {
   root: string
   registry: ToolRegistry.Interface
@@ -240,8 +265,9 @@ function withTools<A, E, R>(body: (fixture: Fixture) => Effect.Effect<A, E, R>) 
         evaluate: () => Effect.die("unused"), authorize: () => Effect.die("unused"), askExplicit: () => Effect.die("unused"),
         assert: (input) => Effect.gen(function* () {
           requests.push(input)
-          if (input.action === "read" && input.sessionID === controls.denied)
-            return yield* new PermissionV2.BlockedError({ rules: [{ action: "read", resource: "*", effect: "deny" }] })
+          if ((input.action === "read" && input.sessionID === controls.denied) ||
+            (input.action === "external_directory" && input.resources[0] === controls.deniedExternal))
+            return yield* new PermissionV2.BlockedError({ rules: [{ action: input.action, resource: "*", effect: "deny" }] })
         }),
         ask: () => Effect.die("unused"), reply: () => Effect.die("unused"), cancelSession: () => Effect.void,
         get: () => Effect.die("unused"), forSession: () => Effect.die("unused"), list: () => Effect.die("unused"),
