@@ -156,7 +156,7 @@ for (const { item, name, omni, omniFiles, treeSitter } of prepared) {
     }
   })) : []
   const observed = new Map(before.map((input) => [input.path, input]))
-  const result = await Bun.build({ ...options, compile: {
+  const result = await Bun.build({ ...options, ...(item.os === "darwin" && item.arch === "x64" ? { bytecode: true } : {}), compile: {
     autoloadBunfig: false,
     autoloadDotenv: false,
     autoloadTsconfig: true,
