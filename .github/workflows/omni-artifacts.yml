@@ -1,4 +1,4 @@
-name: omni-conpty-k6-from-verified-test-packages
+name: omni-windows-arm64-node-handle-retention
 
 on:
   workflow_dispatch:
@@ -19,19 +19,14 @@ env:
 
 jobs:
   windows:
-    name: Unchanged K6 from verified Windows test package (${{ matrix.id }})
+    name: Diagnostic-only Windows Node handle retention (${{ matrix.id }})
     if: github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/omni-conpty-k6'
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 65
+    timeout-minutes: 23
     strategy:
       fail-fast: false
       matrix:
         include:
-          - id: win32-x64-msvc
-            os: windows-2022
-            arch: x64
-            triple: x86_64-pc-windows-msvc
-            tarball_sha256: a170aacab42b86a93b53fe78d766fab47c58f4ba09453ba34e1caee627d1f32e
           - id: win32-arm64-msvc
             os: windows-11-arm
             arch: arm64
@@ -45,7 +40,8 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: ${{ env.HUGR_PROOF_HEAD }}
+          ref: ${{ github.sha }}
+          fetch-depth: 5
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -60,7 +56,8 @@ jobs:
       - name: Stage bytes from the exact test tarball using its manifest
         id: package_identity
         run: |
-          test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git diff --name-only "$HUGR_PROOF_HEAD" HEAD -- .)" = "scripts/conpty-node-retention-probe.mjs"
           test "$(node -p process.arch)" = "$HUGR_NATIVE_CPU"
           node -e '
             const assert = require("node:assert/strict");
@@ -110,31 +107,13 @@ jobs:
           rustup toolchain install --no-self-update
           test "$(rustc -vV | sed -n 's/^host: //p')" = "$HUGR_RUST_HOST"
           cargo build --locked --release -p omni-fixture
-      - name: Exercise the existing Windows supervisor PTY suite
-        run: |
-          test_dir="${CARGO_TARGET_DIR:-target}/$HUGR_RUST_HOST/release"
-          mkdir -p "$test_dir"
-          cp dist/conpty-k6/package/{conpty.dll,OpenConsole.exe} "$test_dir/"
-          cargo test --locked --release -p omni-supervisor --features vendor-conpty --target "$HUGR_RUST_HOST" --test windows_pty
-      - name: Observe the console host image from the tarball
-        id: vendor_image
-        if: ${{ !cancelled() && steps.native_tools.outcome == 'success' }}
+      - name: Track five stopped pipe roots before and after JS references are released
         run: |
           package_dir="$PWD/dist/conpty-k6/package"
           HUGR_QA_SUPERVISOR="$(cygpath -aw "$package_dir/hugr-omni-supervisor.exe")"
           HUGR_QA_ADDON="$(cygpath -aw "$package_dir/hugr_omni.node")"
           export HUGR_QA_SUPERVISOR HUGR_QA_ADDON
-          node scripts/conpty-installed-probe.mjs "${CARGO_TARGET_DIR:-target}/release/omni-fixture.exe" qa/out/windows-conpty-image/receipt.json
-      - name: Run the original Rust and TypeScript K6 workloads
-        if: ${{ !cancelled() && steps.vendor_image.outcome == 'success' }}
-        run: |
-          cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
-          package_dir="$PWD/dist/conpty-k6/package"
-          HUGR_QA_SUPERVISOR="$(cygpath -aw "$package_dir/hugr-omni-supervisor.exe")"
-          HUGR_QA_ADDON="$(cygpath -aw "$package_dir/hugr_omni.node")"
-          export HUGR_QA_SUPERVISOR HUGR_QA_ADDON
-          mkdir -p qa/out
-          "${CARGO_TARGET_DIR:-target}/release/omni-qa.exe" --windows-k6-control | tee qa/out/windows-k6-control.log
+          node --expose-gc scripts/conpty-node-retention-probe.mjs "${CARGO_TARGET_DIR:-target}/release/omni-fixture.exe" qa/out/windows-node-retention/receipt.json
       - name: Recheck package bytes after the workloads
         if: ${{ !cancelled() && steps.package_identity.outcome == 'success' }}
         run: |
@@ -145,15 +124,13 @@ jobs:
               assert.equal(createHash("sha256").update(readFileSync("dist/conpty-k6/package/" + name)).digest("hex"), expected, name);
             }
           '
-      - name: Keep the exact package identity and K6 evidence
+      - name: Keep the exact package identity and retention evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: omni-conpty-k6-from-test-package-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
+          name: omni-win-arm64-node-handle-retention-${{ github.sha }}
           path: |
             native/omni/dist/conpty-k6/package-identity.json
-            native/omni/qa/out/windows-conpty-image/receipt.json
-            native/omni/qa/out/windows-k6-control.log
-            native/omni/qa/out/windows-k6-control/
+            native/omni/qa/out/windows-node-retention/receipt.json
           if-no-files-found: error
           retention-days: 30
