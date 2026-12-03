@@ -108,7 +108,7 @@ outer bounds of 45 and 12 minutes also cover builds and the initial pinned-workl
 or outer timeout prevents qualification and does not count as the expected negative-control failure.
 
 Build the release workspace binaries, Node addon and QA executable, then the staged `linux-x64-gnu` distribution,
-before calling the wrapper. Run the QA crate's formatting, clippy, Rust tests, Node runner tests and
+before calling the wrapper. Run the QA crate's formatting, clippy, Rust tests, Node runner and terminal controls and
 `node --test scripts/qa-ci.test.mjs` in that CI job. Provision Bash, zsh, pwsh, Node and Python 3: this lane requires
 all five applicable Linux shells/REPLs, without skips.
 
@@ -130,6 +130,25 @@ after its 50 warmups. The negative control must exit 1, retain valid oracle cont
 in each Omni QA-A..E invocation of both languages; an unrelated failure cannot stand in for those observations.
 K4 is explicitly not run here and retains its separate quiet release gate. Linux cannot establish K8 Windows
 parity, and this x64 glibc workload proof does not qualify other native targets.
+
+### Interactive terminal driver
+
+Each QA-C `spawn_pty` / `spawnPty` starts a private 100×30 cursor model before reading the first output.
+The driver treats terminal requests as part of the interaction: it tracks a bounded set of cursor controls and
+answers a cursor-position request only while that position is known. It has no screen buffer and no shell-specific
+adapter. An explicit output-loss report fails the interaction immediately, even in an empty chunk. Unknown
+character width or an unsupported cursor-affecting control prevents a fabricated response. The existing `Seen`
+matcher still receives the original decoded output and keeps its original markers.
+
+The same reader services queries while expecting output, writing commands and waiting for the root's exit.
+An exit command can itself cause another cursor request before the process exits. Waiting retains its original
+root-exit semantics; it does not additionally wait for a descendant to close the PTY. Query handling does not
+renew the existing absolute expect/wait deadline or retry a command write. Writes retain the task's original
+outer bound. Pipe tasks and the noninteractive PTY soak retain their existing paths.
+
+This harness behavior follows the [controlled r13 comparison](../docs/evidence/qualification-2026-12-03/README.md#direct-pty-comparison-and-cursor-response-intervention).
+That diagnostic is not a passing workload measurement. The frozen commands in `workloads/shells.json`,
+their computed-output assertions, Ctrl-C, exit checks and all original KPI thresholds remain the acceptance test.
 
 **Limits.** The measured part of a run (controls, runners, report; not the builds and the one-time fetch) has a
 budget: 6 minutes for `--quick` (the card's 5 plus a margin; 18 on Windows, where omni's `run()` tasks are checked

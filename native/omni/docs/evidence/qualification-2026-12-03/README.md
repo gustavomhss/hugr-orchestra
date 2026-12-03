@@ -6,7 +6,7 @@ package and all eight native optional packages. The previous [release evidence](
 retains its own source identities and results.
 
 The implementation is reviewed in [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843).
-Both failed runs are retained below. Passing lanes retain their limited results; the candidate has no global PASS.
+All three failed runs are retained below. Passing lanes retain their limited results; the candidate has no global PASS.
 
 ## Finite acceptance boundary
 
@@ -129,3 +129,60 @@ reported corrupted terminal characters. Bash, zsh, Node and Python interactive t
 compares direct OS PTY bytes with Omni PTY bytes, retaining shell/runtime identities and terminal requests.
 Any syscall trace or terminal-response intervention is diagnostic only. The shell workload, assertions,
 internal budgets and acceptance thresholds remain unchanged.
+
+## Third run: repeatable terminal diagnosis; K4 not reached
+
+Source `93e4c37fc05ca8456621738da76099919b83ebd5`, tree `7efd3ed98bd124d21ef17c3e973ae0a7b2fedc06`,
+Omni tree `d0fdc1fb172de0582c5a7d49daef23bcc6a876c5` ran once in
+[run 47113788879](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47113788879). Overall **FAIL**.
+The [run record](runs/93e4c37/run.json) and [retention manifest](runs/93e4c37/retained-files.json) preserve
+the source, jobs, original receipts and outputs, and the five official artifact identities.
+
+The three ARM64 glibc / x64 musl / ARM64 musl contract lanes and their installed SDK consumers passed again:
+13 runtime receipts, 38 suites, 491 contract-scenario executions, seven installed consumers, 35 shared cases,
+six Node Worker cases and six literal guide blocks. All 369 source identities and 138 suite-output hashes matched.
+The changed supervisor buffer was used in these lanes. Its new unit control and K4 are **NOT_RUN**: the x64
+release gate stopped at rustfmt on one multiline assertion in `chan/receive_tests.rs`. The exact formatting
+correction from CI is required before the next run; these passing contract lanes do not substitute for that control.
+
+The original full and negative QA phases completed all 20 invocations again. Both still failed only on
+`QA-C/pwsh`, in Rust and TS; the ten intended negative-control orphans were observed. Full Omni results retain
+zero orphans, hangs, crashes, final leftovers and K5 lost-byte counter, without claiming correct output for the
+failing shell. K3 p95 additional stop time was 13 ms Rust / 15 ms TS; K6 host and supervisor descriptor deltas
+were zero, and host RSS growth was 224 KiB / 2,648 KiB. No workload, timeout or acceptance threshold was relaxed.
+
+### Direct PTY comparison and cursor-response intervention
+
+The separate [diagnostic receipt](runs/93e4c37/pty-diagnostic/receipt.json) records **`qualifying:false`**.
+It compared the frozen PowerShell commands in 100×30 terminals, using direct OS PTY and staged Omni PTY.
+Both used the same generated environment allowlist and a fresh empty HOME for each probe. This controlled
+comparison is not a reproduction of the full inherited QA environment.
+
+| Transport | No response to cursor query | Cursor-response intervention |
+| --- | --- | --- |
+| Direct OS PTY | Failed before computed `QA42`; 12 unanswered CSI 6 n requests | Completed say → long command → Ctrl-C → exit 0; six requests answered |
+| Omni PTY | Failed before computed `QA42`; 12 unanswered CSI 6 n requests | Completed the same sequence; six requests answered |
+
+Both successful probes produced the **same 3,210 output bytes**, SHA-256
+`ebc6aa1308edd9073603fb11cadd6eb215cf35c669732f23cfb4ebfa642490c5`, and the same 118 input bytes.
+Their cursor responses were `1;1`, `1;5`, `5;1`, `5;5`, `10;1`, `10;5`. The last query arrived after the exit
+command had been written, so the harness must keep servicing terminal output while waiting for exit.
+All four captures were complete, no output loss was reported, and all observed process roots exited during cleanup.
+
+The actual process metadata identifies PowerShell 7.6.10, .NET 10.0.15 and PSReadLine 2.4.5. The raw trace
+reconstruction found only the intended 29 input bytes in each failing shell, followed by cursor-read timeouts;
+corrupted output was already present in the direct PTY capture. This supports a failure triggered by missing
+terminal responses, rather than attributing those bytes to Omni's output decoder. The public
+[.NET 10.0.15 source](https://github.com/dotnet/runtime/blob/v10.0.15/src/libraries/System.Console/src/System/ConsolePal.Unix.cs)
+has a suspicious failed-cursor-read transfer, but the exact assembly commit was unavailable through the
+public GitHub lookup. The comparison does not prove an exclusive internal runtime cause.
+
+The authorized correction is a private, bounded cursor model in both QA drivers, selected by PTY transport.
+It answers only when the cursor position is known, preserves the existing output markers and commands, and
+services queries during expect, write and wait under the existing deadlines. It changes no product terminal,
+API, protocol, workload or KPI. The next original full workload and negative control must qualify it.
+The [independent static review](reviews/terminal-driver.json) accepted the nine QA source/control files for CI,
+without P0/P1 blockers. Its 15 Rust and 21 JavaScript controls still require execution on the new candidate.
+The [derived analysis](runs/93e4c37/pty-analysis.json) identifies the raw captures and limits. Input/output
+binary captures are retained unchanged; the four syscall logs remain in the identified Actions artifact,
+with their byte counts and SHA-256 hashes retained in the manifest.

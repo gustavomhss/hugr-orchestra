@@ -65,7 +65,10 @@ fn fragmented_then_short_frames_keep_exact_bytes_and_one_descriptor() {
     let mut byte = [0];
     output.read_exact(&mut byte).unwrap();
     assert_eq!(&byte, b"!");
-    assert!(chan.take_fds(1).is_err(), "the first fragment's descriptor was duplicated");
+    assert!(
+        chan.take_fds(1).is_err(),
+        "the first fragment's descriptor was duplicated"
+    );
     assert_eq!(chan.next().unwrap(), Some(list));
     assert_eq!(chan.next().unwrap(), Some(release));
     assert!(!chan.has_frame());

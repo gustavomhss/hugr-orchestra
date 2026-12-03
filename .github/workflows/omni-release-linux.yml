@@ -280,7 +280,7 @@ jobs:
           cargo fmt --manifest-path qa/Cargo.toml -- --check
           cargo clippy --locked --manifest-path qa/Cargo.toml --target-dir target --all-targets -- -D warnings
           cargo test --locked --manifest-path qa/Cargo.toml --target-dir target
-          node --test qa/node/runner.test.mjs scripts/qa-ci.test.mjs
+          node --test qa/node/runner.test.mjs qa/node/terminal.test.mjs scripts/qa-ci.test.mjs
           python3 -m py_compile scripts/qa-pty-diagnose.py scripts/qa_pty_cursor.py
           node --check scripts/qa-pty-diagnose.mjs
       - name: Build the shipped supervisor and addon with ABI receipt
