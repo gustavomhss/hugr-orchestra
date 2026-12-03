@@ -63,6 +63,11 @@ jobs:
         working-directory: packages/app-shell
         run: |
           bun run test:e2e:local --retries=0 e2e/orchestra/workflow-review.spec.ts e2e/orchestra/workflow-unsaved.spec.ts
+      - name: Exercise the changed workflow lifetime fixtures
+        working-directory: packages/app-shell
+        run: |
+          bun run test:e2e:local --retries=0 e2e/orchestra/workflow-lifetime.spec.ts \
+            -g 'delete from workflow .*pending|query-known v3|conflict reload'
       - name: Preserve Playwright evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
