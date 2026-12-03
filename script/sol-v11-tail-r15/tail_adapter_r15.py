@@ -85,7 +85,8 @@ def post_task_guard(handoff, authority_module, qualified_member):
              "historicalGuardModified": False}
     return facade, proof
 
-def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_operator, c2, c2_package, getter):
+def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_operator, c2, c2_package, getter,
+            *, owner_reference=None, owner_resolver=None):
     need(handoff["currentSourceDirectory"] == CURRENT_SOURCE_DIRECTORY, "current source directory differs")
     for path, digest in PINS.items():
         need(sha(tail_files[path]) == digest, "historical module bytes differ: " + path)
@@ -145,6 +146,9 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
         "    getter_proof = _getter['adapter'].qualified(state, getter_raw, _getter['context'], _getter['entry'])\n"
         "    if kind != 'candidate':\n"
         "        wrapper = json.loads(raw_values['publicationResult'])\n"
+        "        _owner_reference.check_operation(links['ownerPreparation'], wrapper)\n"
+        "        if kind == 'continuation':\n"
+        "            _owner_reference.check_operation(links['ownerPreparation'], json.loads(raw_values['codeObservationResult']))\n"
         "        publication = wrapper['observation']['result']\n"
         "        original = wrapper['r14C2Publication']\n"
         "        _r14_c2.check_publication(original, publication, held_raw, raw_values['c2Qualification'],\n"
@@ -170,11 +174,31 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
         prep_text = prep_text.replace(old, new)
     prep_text = replace(prep_text, "expected_head > 7574", "expected_head > _r15_resume_boundary",
                         "restored current baseline")
+    prep_text = replace(prep_text, "    item = value[name]\n",
+        "    item = value[name]\n"
+        "    if name == 'ownerPreparation' and _owner_reference.is_reference(item):\n"
+        "        need(callable(_owner_resolver), 'Exact external owner preparation resolver required')\n"
+        "        return _owner_resolver(item)\n",
+        "bound owner preparation reference")
+    prep_text = replace(prep_text,
+        "    value = {'schema': 'sol-native-tail-prepared-r15', 'kind': kind, 'links': dict(links),",
+        "    compact_owner = _owner_reference.is_reference(links['ownerPreparation'])\n"
+        "    schema = _owner_reference.COMPACT_SCHEMA if compact_owner else _owner_reference.INLINE_SCHEMA\n"
+        "    value = {'schema': schema, 'kind': kind, 'links': dict(links),",
+        "select compact or original prepared representation")
+    prep_text = replace(prep_text, "             'r15Authority': owner['r15Authority'],",
+        "             **({} if compact_owner else {'r15Authority': owner['r15Authority']}),",
+        "derive authority solely from the referenced owner preparation")
+    prep_text = replace(prep_text,
+        "    need(prepared.get('schema') == 'sol-native-tail-prepared-r15', 'Tail preparation schema differs')",
+        "    _owner_reference.compact(prepared)",
+        "retain typed compact and legacy inline validation")
     prep_text = prep_text.replace("r13Provenance", "r15Provenance")
     prep = isolated("tail_prepare_r15_composed", prep_text,
         {"source": source, "_r14_c2": c2, "_r14_c2_package": c2_package, "_getter": getter,
          "_r14_historical_manifest": TAIL_MANIFEST_SHA256,
          "_r14_current_source_directory": CURRENT_SOURCE_DIRECTORY,
+         "_owner_reference": owner_reference, "_owner_resolver": owner_resolver,
          "_r15_resume_boundary": handoff["env"]["common"].BASELINE})
 
     runtime_text = tail_files["tail_runtime_r13.py"].decode()
@@ -209,6 +233,8 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
     runtime_text = replace(runtime_text,
         "    if custody is not None:\n        result['custody'] = custody\n",
         "    if custody is not None:\n        result['custody'] = custody\n"
+        "    if _owner_reference.compact(prepared):\n"
+        "        result['ownerPreparationReference'] = prepared['links']['ownerPreparation']\n"
         "    if interactive:\n"
         "        supplement = environment['_r14_c2_runtime']\n"
         "        result['r14C2Publication'] = supplement.published(environment, observation['result'])\n"
@@ -227,7 +253,7 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
     runtime_text = runtime_text.replace("r13Provenance", "r15Provenance")
     runtime = isolated("tail_runtime_r15_composed", runtime_text,
         {"prep": prep, "source": source, "_r14_c2": c2, "_r14_c2_package": c2_package, "_getter": getter,
-         "_r14_report_adapter": REPORT_ADAPTER})
+         "_owner_reference": owner_reference, "_r14_report_adapter": REPORT_ADAPTER})
     return {"source": source, "prep": prep, "runtime": runtime, "modules": modules,
             "composition": {name: {"originalSHA256": PINS[path], "composedSHA256": module.composedSourceSHA256}
                 for name, path, module in (("source", "tail_source_r13.py", source),

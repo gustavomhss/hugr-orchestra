@@ -27,7 +27,7 @@ jobs:
           source = Path("script/sol-v11-tail-r15").resolve()
           evidence = Path("r15-tail-evidence")
           evidence.mkdir()
-          expected = "e3cabcc1b70acb598825f13cb15c39b71fd5430d4a88ef8c2f34ec487b813f50"
+          expected = "5495377aac464b6f4b9abae971d07d85ea21a59df9c62fa1e48605080462d3d7"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -46,9 +46,9 @@ jobs:
           assert hashlib.sha256(raw).hexdigest() == expected, "Frozen source manifest differs"
           manifest = json.loads(raw)
           assert manifest["schema"] == "sol-native-tail-source-r15"
-          assert manifest["testCount"] == 35
-          assert len(manifest["files"]) == 7
-          assert len({r["path"] for r in manifest["files"]}) == 7
+          assert manifest["testCount"] == 37
+          assert len(manifest["files"]) == 8
+          assert len({r["path"] for r in manifest["files"]}) == 8
           rows = []
           for row in manifest["files"]:
               path = source / row["path"]
@@ -175,11 +175,11 @@ jobs:
               result = unittest.TextTestRunner(stream=stream, verbosity=2, resultclass=Result).run(suite)
           tests = list(result.observed.values())
           counts = dict(collections.Counter(row["status"] for row in tests))
-          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 35
-                    and counts == {"PASS": 35} and not result.skipped
+          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 37
+                    and counts == {"PASS": 37} and not result.skipped
                     and not result.expectedFailures and not result.unexpectedSuccesses)
           report = {
-              "schema": "sol-r13-unittest-results", "expectedTests": 35, "discoveredTests": discovered,
+              "schema": "sol-r13-unittest-results", "expectedTests": 37, "discoveredTests": discovered,
               "testsRun": result.testsRun, "successful": passed,
               "historicalTestsExecuted": 0, "currentIntegrationTests": discovered,
               "failures": [{"id": t.id(), "traceback": trace} for t, trace in result.failures],

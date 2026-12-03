@@ -133,6 +133,22 @@ def check_getter_publication(package, refs, evidence, state, publication, held_r
             "actualPredicatesReplayed": 2, "liveProbeExecutedByThisGuard": False}
 
 
+def check_owner_reference(package, operation, refs, evidence, authority_bundle):
+    """Resolve a compact Tail result with the ledger copy of the actual owner preparation."""
+    if "ownerPreparationReference" not in operation:
+        return None
+    V = package.historical.support.base
+    identity = evidence.require(refs["ownerPreparation"])
+    resolver = package.tailPackage["ownerReference"]
+    reference = resolver.checked(operation["ownerPreparationReference"])
+    V.need(reference["sha256"] == evidence.hash(identity),
+           "Compact Tail owner reference differs from the retained evidence ID")
+    _, owner = resolver.resolved(reference, evidence.raw[identity])
+    V.need(owner["r15Authority"] == authority_bundle,
+           "Compact Tail owner preparation binds another authority")
+    return reference
+
+
 def operation_composition(package, links, evidence, provenance, completion):
     """Bind the exact produced continuation result and pure source composition."""
     V, H = package.historical.support.base, package.handoff
@@ -146,6 +162,7 @@ def operation_composition(package, links, evidence, provenance, completion):
            and operation.get("r15Provenance") == provenance
            and operation.get("r15Composition") == library["composition"],
            "Actual continuation result differs from its separately qualified source composition")
+    owner_reference = check_owner_reference(package, operation, refs, evidence, bundle)
     encoded = lambda value: (json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n").encode()
     observation = operation["observation"]
     V.need(encoded(observation) == evidence.raw[evidence.require(links["completion"])]
@@ -163,6 +180,7 @@ def operation_composition(package, links, evidence, provenance, completion):
     check_runtime(V, runtime, held["r15CurrentGuard"]["runtime"], native_binary, context["coldGateSHA256"])
     return {"operationSHA256": evidence.hash(refs["tailOperation"]), "composition": library["composition"],
             "qualifiedRuntimeProcess": runtime, "nativeToolLinks": actual_links,
+            **({"ownerPreparationReference": owner_reference} if owner_reference is not None else {}),
             "nativeObservationBytesUnchanged": True, "liveGuardCalledByFinal": False}
 
 

@@ -151,6 +151,8 @@ def load_package(directory, expected, paths, dependencies):
     tail = ext["tail"]; tf = tail["files"]; td = tail["directory"]
     te = module("qualified_tail_entry_for_final_r15", tf["tail_r15.py"], td / "tail_r15.py")
     ta = module("qualified_tail_adapter_for_final_r15", tf["tail_adapter_r15.py"], td / "tail_adapter_r15.py")
+    owner_reference = module("qualified_tail_owner_reference_for_final_r15", tf["tail_owner_reference.py"],
+                             td / "tail_owner_reference.py")
     getter = ext["getterC2"]; gd = getter["directory"]
     gr = module("qualified_getter_entry_for_final_r15", getter["files"]["typeerror_getter_r15.py"],
                 gd / "typeerror_getter_r15.py")
@@ -168,7 +170,7 @@ def load_package(directory, expected, paths, dependencies):
     renew_evidence = module("qualified_credential_renewal_for_final_r15", renewal["files"]["renewal_evidence.py"],
                             renewal["directory"] / "renewal_evidence.py")
     tail_package = {"nativeEnv": env, "handoffModule": handoff, "nativeFiles": native["files"],
-        "adapter": ta, "tailFiles": ext["historicalTail"]["files"],
+        "adapter": ta, "ownerReference": owner_reference, "tailFiles": ext["historicalTail"]["files"],
         "tailDirectory": ext["historicalTail"]["directory"], "c2": tc,
         "c2Package": {"context": cp, "support": cs, "gate": cg, "qualifier": cq},
         "getter": {"context": context, "entry": gr, "adapter": ga}}

@@ -178,6 +178,37 @@ class CurrentTailIntegrationTests(unittest.TestCase):
             with self.subTest(variant=variant), self.assertRaises(ValueError):
                 self.build("candidate", changed)
 
+    def test_compact_preparation_reconstructs_exact_candidate_and_runtime_owner(self):
+        reference = self.package["ownerReference"]
+        owner_link = reference.descriptor(self.hf.owner_raw)
+        resolver = E.make_owner_resolver(self.package, raw=self.hf.owner_raw)
+        handoff, library = E.bridge(self.package, self.hf.bundle, self.hf.context, owner_resolver=resolver)
+        prep = library["prep"]
+        links = dict(self.links, ownerPreparation=owner_link)
+        domain = (self.hf.context, handoff, library["modules"], self.package["tailFiles"], MANIFEST_SHA, self.operator)
+        compact = prep.build("candidate", links, *domain)
+        self.assertEqual(compact["schema"], reference.COMPACT_SCHEMA)
+        self.assertNotIn("r15Authority", compact)
+        self.assertEqual(compact["state"], self.candidate["state"])
+        self.assertEqual(compact["r15Provenance"], self.candidate["r15Provenance"])
+        self.assertEqual(prep.validate(compact, *domain), compact)
+        wire = prep.encoded(compact)
+        self.assertLess(len(wire) + len(self.hf.owner_raw), len(prep.encoded(self.candidate)))
+        packet = prep.packet("c-attest", wire, self.hf.held["observation"]["parentHead"] + 100)
+        self.assertEqual(prep.unpack(packet, "preparation")[0], wire)
+        _, payload, _ = library["runtime"].build(packet, *domain)
+        self.assertEqual(payload["r15Authority"], self.hf.bundle)
+        self.assertEqual(payload["ownerPreparationSHA256"], owner_link["sha256"])
+        self.assertEqual(E.prepared_authority(compact, reference, resolver), self.hf.bundle)
+        forged_link = dict(owner_link, bytes=owner_link["bytes"] - 1)
+        with self.assertRaisesRegex(ValueError, "second owner preparation"):
+            prep.validate(dict(compact, links=dict(links, ownerPreparation=forged_link)), *domain)
+        with self.assertRaisesRegex(ValueError, "repeats owner authority"):
+            prep.validate(dict(compact, r15Authority=self.hf.bundle), *domain)
+        reference.check_operation(owner_link, {"ownerPreparationReference": owner_link})
+        with self.assertRaisesRegex(ValueError, "different owner bytes"):
+            reference.check_operation(owner_link, {"ownerPreparationReference": forged_link})
+
     def test_additive_card_requires_its_exact_separate_getter_qualification(self):
         getter = self.package["getter"]
         proof = {"sourceManifestSHA256": E.GETTER_MANIFEST, "sourceCommit": "c" * 40,

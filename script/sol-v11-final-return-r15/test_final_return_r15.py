@@ -301,6 +301,29 @@ class SourceAndContractTests(unittest.TestCase):
     def setUpClass(cls):
         cls.package = F.load()
 
+    def test_compact_tail_owner_reference_resolves_only_the_verified_ledger_bytes(self):
+        check = self.package.r15_tail_evidence.check_owner_reference
+        resolver = self.package.tailPackage["ownerReference"]
+        evidence = F.Evidence()
+        bundle = {"schema": "SYNTHETIC bound owner authority"}
+        owner = F.raw({"r15Authority": bundle})
+        refs = {"ownerPreparation": evidence.add("owner", owner)}
+        reference = resolver.descriptor(owner)
+        result = {"ownerPreparationReference": reference}
+        self.assertEqual(check(self.package, result, refs, evidence, bundle), reference)
+        self.assertIsNone(check(self.package, {}, {}, None, None))
+        for update in ({"bytes": reference["bytes"] + 1}, {"sha256": "1" * 64}, {"path": "/tmp/wrong-owner"}):
+            with self.subTest(update=update), self.assertRaises(ValueError):
+                check(self.package, {"ownerPreparationReference": dict(reference, **update)}, refs, evidence, bundle)
+        with self.assertRaisesRegex(ValueError, "binds another authority"):
+            check(self.package, result, refs, evidence, {})
+        with self.assertRaisesRegex(ValueError, "bytes, length or SHA256 differ"):
+            evidence.add("owner", F.raw({"r15Authority": {}}))
+            # The descriptor must survive a ledger digest match too, so simulate
+            # a corrupted raw snapshot underlying its original evidence row.
+            with mock.patch.object(evidence, "hash", return_value=reference["sha256"]):
+                check(self.package, result, refs, evidence, bundle)
+
     def test_historical_restorer_keeps_its_actual_file_expected_count_format(self):
         value = self.package.external["legacyRestorer"]
         self.assertEqual(value["manifest"]["schema"], "sol-v11-transport-restore-source-r13")

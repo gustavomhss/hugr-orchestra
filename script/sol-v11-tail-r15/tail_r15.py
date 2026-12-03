@@ -24,6 +24,7 @@ GETTER_MANIFEST = "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1
 GETTER_DIRECTORY = ROOT / "operator/c2-typeerror-source-r15"
 SCHEMA = "sol-native-tail-source-r15"
 SOURCE_DIRECTORY = ROOT / "operator/tail-source-r15"
+OWNER_REFERENCE_DIRECTORY = ROOT / "operator/tail-owner-sources-r15"
 
 def need(value, message):
     if not value:
@@ -88,6 +89,8 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
     need(sha(files["tail_c2_r14.py"]) == "167db7306614472930058607259dc0f042d332da0b77c7629a8cec9c80cc759d",
          "C2 integration bytes changed")
     c2 = load("tail_c2_r14", files["tail_c2_r14.py"], source_dir / "tail_c2_r14.py")
+    owner_reference = load("qualified_tail_owner_reference", files["tail_owner_reference.py"],
+                           source_dir / "tail_owner_reference.py")
     adapter = load("tail_adapter_r15", files["tail_adapter_r15.py"], source_dir / "tail_adapter_r15.py")
     gf, gm = base.verified_package(getter_directory, GETTER_MANIFEST, "sol-c2-typeerror-source-r15")
     need(gm["testCount"] == 6 and gm["entrypoint"] == "typeerror_getter_r15.py", "getter source qualification differs")
@@ -99,11 +102,11 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
             "tailDirectory": historical_dir, "nativeDirectory": native_bridge_dir,
             "nativeFiles": nf, "nativeEntry": native_entry, "nativeEnv": env,
             "handoffModule": handoff_module, "handoffTemplate": template,
-            "dependencies": dependencies, "c2": c2, "adapter": adapter,
+            "dependencies": dependencies, "c2": c2, "adapter": adapter, "ownerReference": owner_reference,
             "getter": {"entry": getter_entry, "context": getter_context, "adapter": getter_adapter},
             "c2Package": {"context": c2_context, "support": support, "gate": gate, "qualifier": qualifier}}
 
-def bridge(package, authority_bundle, context):
+def bridge(package, authority_bundle, context, *, owner_resolver=None):
     handoff = package["handoffModule"].tail_bridge(package["nativeEnv"], NATIVE_MANIFEST,
                                                   authority_bundle, context)
     required = {"files", "source", "modules", "prep", "runtime", "guard", "io", "env",
@@ -113,7 +116,8 @@ def bridge(package, authority_bundle, context):
         package["nativeFiles"]["handoff_bridge_r15.py"])
     handoff = dict(handoff, guard=facade)
     library = package["adapter"].compose(package["tailFiles"], package["tailDirectory"], handoff,
-        NATIVE_MANIFEST, handoff["operatorSHA256"], package["c2"], package["c2Package"], package["getter"])
+        NATIVE_MANIFEST, handoff["operatorSHA256"], package["c2"], package["c2Package"], package["getter"],
+        owner_reference=package["ownerReference"], owner_resolver=owner_resolver)
     library["composition"]["guard"] = guard_proof
     return handoff, library
 
@@ -163,6 +167,38 @@ def private_bound(base, path, expected):
     raw = base.regular(path, limit=PRIVATE_EVIDENCE_LIMIT)
     need(sha(raw) == expected, "Current private evidence bytes differ")
     return raw
+
+def make_owner_resolver(package, path=None, *, live=False, raw=None):
+    reference = package["ownerReference"]
+    base = package["base"]
+    retained = None
+    retained_reference = None
+
+    def resolve(link):
+        nonlocal retained, retained_reference
+        reference.checked(link)
+        if retained is not None:
+            need(link == retained_reference, "operation introduced a second owner preparation")
+            return retained
+        if live:
+            retained = reference.installed(OWNER_REFERENCE_DIRECTORY, link, base.regular)
+        elif raw is not None:
+            retained = reference.resolved(link, raw)
+        else:
+            need(path is not None, "--owner-reference-file is required for this compact preparation")
+            retained = reference.resolved(link, private_bound(base, path, link["sha256"]))
+        retained_reference = dict(link)
+        return retained
+
+    return resolve
+
+
+def prepared_authority(prepared, reference, resolve_owner):
+    if reference.compact(prepared):
+        _, owner = resolve_owner(prepared["links"]["ownerPreparation"])
+        return owner["r15Authority"]
+    return prepared["r15Authority"]
+
 
 def read_private_frame(base, files, stream, expected):
     """Isolate the original exact framing predicate; increase only its byte bounds."""
@@ -248,11 +284,14 @@ def parser():
         cli.add_argument("--" + name.replace("_", "-") + "-directory", type=Path, default=ROOT / "operator" / path)
     cli.add_argument("--c2-source-dir", type=Path, default=ROOT / "operator/c2-supplement-source-r14")
     cli.add_argument("--getter-source-dir", type=Path, default=GETTER_DIRECTORY)
+    cli.add_argument("--owner-reference-file", type=Path, help="Exact private owner preparation for offline replay")
     sub = cli.add_subparsers(dest="command", required=True)
     for name in ("prepare-candidate", "prepare-code", "prepare-continuation"):
         item = sub.add_parser(name)
         item.add_argument("--out", required=True, type=Path)
         if name == "prepare-candidate":
+            item.add_argument("--inline-owner-preparation", action="store_true",
+                help="Keep the legacy inline representation when it fits the artifact and frame limits")
             for field in ("owner-preparation", "first-dispatch", "held", "c2-qualification"):
                 item.add_argument("--" + field, required=True, type=Path)
                 item.add_argument("--" + field + "-sha256", required=True)
@@ -306,15 +345,18 @@ def main():
                    *global_arguments(args), "run", "--packet-sha256", args.packet_sha256]
         os.execv(command[0], command[1:])
         raise AssertionError("execv returned")
+    reference = package["ownerReference"]
     if args.command == "run":
+        need(args.owner_reference_file is None, "live operations use only the installed owner source")
         canonical_sources(args, package)
         packet, token = read_private_frame(base, files, sys.stdin.buffer, args.packet_sha256)
         raw = base64.b64decode(packet["preparation"]["base64"], validate=True)
         need(sha(raw) == packet["preparation"]["sha256"], "exact prepared bytes required")
         prepared = json.loads(raw)
-        authority = prepared["r15Authority"]
+        resolve_owner = make_owner_resolver(package, live=True)
+        authority = prepared_authority(prepared, reference, resolve_owner)
         context = package["handoffModule"].live_context(authority, package["nativeEnv"], NATIVE_MANIFEST)
-        handoff, library = bridge(package, authority, context)
+        handoff, library = bridge(package, authority, context, owner_resolver=resolve_owner)
         with runtime_path(package, authority, packet["phase"]) as process:
             result = library["runtime"].execute(packet, context, None, handoff, library["modules"], files,
                 args.source_manifest_sha256, operator_sha, owner_token=token,
@@ -326,18 +368,24 @@ def main():
             raise SystemExit("Retain the actual result; a refusal or uncertain operation never permits automatic retry")
         return
     if args.command == "prepare-candidate":
+        need(args.owner_reference_file is None, "candidate preparation already names the exact owner source")
         owner_raw = private_bound(base, args.owner_preparation, args.owner_preparation_sha256)
-        authority = json.loads(owner_raw)["r15Authority"]
+        owner_ref = reference.descriptor(owner_raw)
+        resolve_owner = make_owner_resolver(package, raw=owner_raw)
+        _, owner = resolve_owner(owner_ref)
+        authority = owner["r15Authority"]
         prepared = None
     else:
         path = args.prior_preparation if args.command in ("prepare-code", "prepare-continuation") else args.preparation
         expected = args.prior_preparation_sha256 if args.command in ("prepare-code", "prepare-continuation") else args.preparation_sha256
         prepared_raw = private_bound(base, path, expected)
         prepared = json.loads(prepared_raw)
-        authority = prepared["r15Authority"]
+        resolve_owner = make_owner_resolver(package, args.owner_reference_file)
+        if args.command != "packet":
+            authority = prepared_authority(prepared, reference, resolve_owner)
     # A packet is a pure framing operation. Its full prepared evidence is validated on every execution.
     if args.command == "packet":
-        need(prepared.get("schema") == "sol-native-tail-prepared-r15", "current TailR15 preparation required")
+        reference.compact(prepared)
         context = None
         phases = ("c-attest", "c-supplement", "c-gates", "c-official", "c-official-readback", "c-publish",
                   "code-admit", "code-observe", "continuation-admit", "continuation-observe")
@@ -360,7 +408,7 @@ def main():
         encoded = package["c2Package"]["support"].encoded
     else:
         context = package["handoffModule"].context_for_bundle(authority, package["nativeEnv"], NATIVE_MANIFEST)
-        handoff, library = bridge(package, authority, context)
+        handoff, library = bridge(package, authority, context, owner_resolver=resolve_owner)
         prep, modules, source, runtime = (library[key] for key in ("prep", "modules", "source", "runtime"))
         if prepared is not None:
             prep.validate(prepared, context, handoff, modules, files, args.source_manifest_sha256, operator_sha)
@@ -378,6 +426,7 @@ def main():
                 ], {"runtime": runtime, "bound": lambda path, digest: private_bound(base, path, digest)},
                     renames=(("r13Provenance", "r15Provenance"), ("-r13-provenance.json", "-r15-provenance.json")))
                 response = json.loads(private_bound(base, args.response, args.response_sha256))
+                reference.check_operation(prepared["links"]["ownerPreparation"], response)
                 getter_required = prepared["getterSourceQualification"] is not None
                 if response["phase"] == "c-publish":
                     original_raw, _ = prep.unpack(prepared["links"], "heldObservation")
@@ -405,12 +454,12 @@ def main():
             return
         kind = args.command.removeprefix("prepare-")
         if kind == "candidate":
-            links = {key: prep.descriptor(private_bound(base, path, digest) if key == "ownerPreparation" else
-                base.bound(path, digest)) for key, path, digest in (
-                ("ownerPreparation", args.owner_preparation, args.owner_preparation_sha256),
+            links = {key: prep.descriptor(base.bound(path, digest)) for key, path, digest in (
                 ("firstDispatch", args.first_dispatch, args.first_dispatch_sha256),
                 ("heldObservation", args.held, args.held_sha256),
                 ("c2Qualification", args.c2_qualification, args.c2_qualification_sha256))}
+            links = {"ownerPreparation": prep.descriptor(owner_raw) if args.inline_owner_preparation else owner_ref,
+                     **links}
             getter_path, getter_pin = args.getter_qualification_proof, args.getter_qualification_proof_sha256
             need((getter_path is None) == (getter_pin is None), "Paired getter qualification path and digest required")
             if getter_path is not None:
@@ -427,6 +476,7 @@ def main():
         encoded = prep.encoded
     args.out.mkdir(mode=0o700, exist_ok=True)
     raw = encoded(value)
+    need(len(raw) <= PRIVATE_EVIDENCE_LIMIT, "Tail preparation or packet exceeds the private evidence limit")
     basic["io"].output(args.out, name, raw)
     print(json.dumps({"phase": args.command, "path": str(args.out / name), "bytes": len(raw), "sha256": sha(raw),
                       "nativeInputSubmitted": False, "nativeVerdictCreated": False}))

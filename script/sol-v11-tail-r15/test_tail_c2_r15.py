@@ -321,6 +321,39 @@ class RuntimePathTests(unittest.TestCase):
             self.assertEqual(calls, [(False, None)])
             self.assertEqual(os.environ.get("PATH"), previous)
 
+class OwnerReferenceTests(unittest.TestCase):
+    def test_live_owner_reference_requires_one_physical_readonly_byte_exact_file(self):
+        module_dir = Path(__file__).resolve().parent
+        path = module_dir / "tail_owner_reference.py"
+        pinned = entry.load("synthetic_owner_reference_reader", path.read_bytes(), path)
+        base = entry.load("historical_tail_loader_for_owner_test", TAIL_FILES["tail_r13.py"],
+                          HISTORICAL / "tail_r13.py")
+        raw = b'{"r15Authority":{"synthetic":true}}\n'
+        reference = pinned.descriptor(raw)
+        package = {"base": base, "ownerReference": pinned}
+        with tempfile.TemporaryDirectory() as name:
+            directory = Path(name).resolve()
+            owner = directory / (reference["sha256"] + ".json")
+            owner.write_bytes(raw)
+            owner.chmod(0o400)
+            with patch.object(entry, "OWNER_REFERENCE_DIRECTORY", directory):
+                resolve = entry.make_owner_resolver(package, live=True)
+                self.assertEqual(resolve(reference), (raw, {"r15Authority": {"synthetic": True}}))
+                owner.chmod(0o600)
+                with self.assertRaisesRegex(ValueError, "readonly installed owner"):
+                    entry.make_owner_resolver(package, live=True)(reference)
+                owner.write_bytes(raw.replace(b"true", b"null"))
+                owner.chmod(0o400)
+                with self.assertRaisesRegex(ValueError, "owner bytes, length or SHA256 differ"):
+                    entry.make_owner_resolver(package, live=True)(reference)
+                owner.unlink()
+                other = directory / "other.json"
+                other.write_bytes(raw)
+                other.chmod(0o400)
+                owner.symlink_to(other)
+                with self.assertRaisesRegex(ValueError, "physical readonly"):
+                    entry.make_owner_resolver(package, live=True)(reference)
+
 class CurrentPrivateFrameTests(unittest.TestCase):
     def test_larger_current_private_packet_keeps_historical_readers_unchanged(self):
         # A concrete current-owner payload may exceed the old 32MiB envelope.

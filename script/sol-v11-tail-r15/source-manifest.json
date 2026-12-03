@@ -1,8 +1,8 @@
 {
   "schema": "sol-native-tail-source-r15",
-  "revision": 4,
+  "revision": 5,
   "entrypoint": "tail_r15.py",
-  "testCount": 35,
+  "testCount": 37,
   "testPattern": "test_*.py",
   "workflow": ".github/workflows/sol-v11-tail-r15.yml",
   "artifactName": "sol-v11-tail-r15-qualification",
@@ -26,8 +26,8 @@
     },
     {
       "path": "tail_adapter_r15.py",
-      "bytes": 16545,
-      "sha256": "dc9312400ca2c743bf85ea70f564349e4873807989944fce8494930d61e1de22"
+      "bytes": 18519,
+      "sha256": "6de750052f1118f8ed6e88a54be52aa3f9120548cb089e7ac31d4a82a6afaff9"
     },
     {
       "path": "tail_c2_r14.py",
@@ -35,19 +35,24 @@
       "sha256": "167db7306614472930058607259dc0f042d332da0b77c7629a8cec9c80cc759d"
     },
     {
+      "path": "tail_owner_reference.py",
+      "bytes": 3045,
+      "sha256": "1cb4cda8402c21ec54ebde5d0865a12e084e8cc58fedb9e7ec57a5da02fe4574"
+    },
+    {
       "path": "tail_r15.py",
-      "bytes": 28100,
-      "sha256": "b747a2cf9e7e49ccfe1866f4c534ea8d1a280c03d3143ff2ac5ae243855c3961"
+      "bytes": 30753,
+      "sha256": "e5c65fd535f5228f6038d8261246de963bb3fb5c4f3a441a13ada2d0f189d402"
     },
     {
       "path": "test_current_handoff_tail_r15.py",
-      "bytes": 27575,
-      "sha256": "d72f28354d68b95b16087eeb8a14381f127d719086d9be4644ad6b831bafc1c7"
+      "bytes": 29834,
+      "sha256": "e1321aa46e6e4265db75067066bdc1f5a68a75aabfb45bada6a0687f5025fd4a"
     },
     {
       "path": "test_tail_c2_r15.py",
-      "bytes": 19732,
-      "sha256": "bead9f31d1a22132ec989a4d55d15ff98d707fa192beb9e8d3ee171da6753a59"
+      "bytes": 21664,
+      "sha256": "b06373174c0f65c31fe0c9902de48c52a3692a32553b729a8290c24526fdaa2e"
     }
   ]
 }
