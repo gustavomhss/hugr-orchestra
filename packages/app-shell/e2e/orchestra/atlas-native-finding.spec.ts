@@ -18,6 +18,8 @@ const CHAIN = [
 ] as const
 const SCREEN = "orchestra:chapter:atlas"
 const UI_TIMEOUT_MS = 30_000
+// Bound only the cold native Ownership preparation read; this is not a UX or performance target.
+const OWN_PREPARATION_TIMEOUT_MS = 120_000
 
 test.describe.configure({ retries: 0 })
 test.use({ actionTimeout: UI_TIMEOUT_MS, navigationTimeout: UI_TIMEOUT_MS })
@@ -223,7 +225,7 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
 
     await test.step("Capture the real Ownership screen before revealing implementation sources", async () => {
       const [ownHTTP] = await Promise.all([
-        page.waitForResponse((response) => matches(response, "/api/atlas/own"), { timeout: UI_TIMEOUT_MS }),
+        page.waitForResponse((response) => matches(response, "/api/atlas/own"), { timeout: OWN_PREPARATION_TIMEOUT_MS }),
         page.locator('[data-atlas-v2="navigation"] [data-atlas-destination="ownership"]').click(),
       ])
       expect(ownHTTP.status()).toBe(200)
@@ -231,6 +233,9 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
       expect(new URL(ownHTTP.url()).searchParams.get("location[directory]")).toBe(binding.directory)
       expect(new URL(ownHTTP.url()).searchParams.get("scope")).toBe(binding.scopeA)
       const ownBytes = await ownHTTP.body()
+      receipt.ownershipPreparationRead = { request: ownHTTP.url(), status: ownHTTP.status(),
+        originalRequestTiming: ownHTTP.request().timing(), responseTimeoutMs: OWN_PREPARATION_TIMEOUT_MS,
+        purpose: "COLD_NATIVE_PREPARATION_ONLY", performanceAcceptance: "NOT_GRANTED" }
       const ownResult = Schema.decodeUnknownSync(Schema.Struct({ data: AtlasOwnResult }))(JSON.parse(ownBytes.toString("utf8"))).data
       expect(ownResult).toMatchObject({ state: "ok", scope: binding.scopeA, readRefusal: null })
       const own = page.locator('[data-atlas-v2="ownership-document"]')
