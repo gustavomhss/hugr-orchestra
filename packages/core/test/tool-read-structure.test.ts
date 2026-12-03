@@ -4,6 +4,7 @@ import path from "node:path"
 import { describe, expect } from "bun:test"
 import { Effect, Layer, Schema } from "effect"
 import { Config } from "@orchestra/core/config"
+import { ConfigToolOutput } from "@orchestra/core/config/tool-output"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { Global } from "@orchestra/core/global"
@@ -28,6 +29,7 @@ const SelectionPage = Schema.Struct({
   type: Schema.Literal("selection-page"),
   representation: Schema.Literals(["source-span", "outline", "candidates"]),
   content: Schema.String,
+  encoding: Schema.Literal("json-fragment").pipe(Schema.optional),
   start: Schema.Number,
   end: Schema.Number,
   total: Schema.Number,
@@ -37,6 +39,14 @@ const SelectionPage = Schema.Struct({
     depth: Schema.Number,
     ref: Schema.String,
   })).pipe(Schema.optional),
+})
+const RetainedPage = Schema.Struct({
+  type: Schema.Literal("retained-page"),
+  encoding: Schema.Literal("json-fragment"),
+  content: Schema.String,
+  position: Schema.Number,
+  end: Schema.Number,
+  total: Schema.Number,
 })
 const Receipt = Schema.Struct({
   representation: Schema.String,
@@ -49,10 +59,14 @@ const Receipt = Schema.Struct({
     complete: Schema.Boolean,
   }),
   next: Schema.Struct({ ref: Schema.String }).pipe(Schema.optional),
+  replay: Schema.Struct({ ref: Schema.String }).pipe(Schema.optional),
 })
+type Limits = { maxLines: number; maxBytes: number }
 type Controls = {
   denyRead?: boolean
   inspect?: ReadSymbols.Interface["inspect"]
+  limits?: Limits
+  shrinkAtBound?: { callID: string; limits: Limits }
 }
 
 const call = (input: unknown, id: string) => ({
@@ -236,6 +250,105 @@ describe("structural read through canonical settlement", () => {
     })),
   )
 
+  it.live("reconstructs a selected JSON literal across two-line Unicode byte cuts", () =>
+    withTools(({ root, registry }) => Effect.gen(function* () {
+      const token = JSON.stringify('😀é"\\\r\n'.repeat(90))
+      const prefix = '{"payload": '
+      const source = prefix + token + ', "outside":"DO NOT LEAK"}'
+      yield* Effect.promise(() => Bun.write(path.join(root, "small.json"), source))
+      let input: { path: string; select: { pointer: string }; limit: number } | { ref: string } = {
+        path: "small.json", select: { pointer: "/payload" }, limit: 1,
+      }
+      const parts: string[] = []
+      let position = prefix.length
+      let complete = false
+      for (let index = 0; index < 128; index++) {
+        const settled: ToolRegistry.Settlement = yield* settleTool(registry, call(input, "byte-cut-" + index))
+        const page = selection(settled)
+        const text = nativeText(settled)
+        expect(page.encoding).toBe("json-fragment")
+        expect(page.start).toBe(position)
+        expect(page.end).toBeGreaterThan(page.start)
+        expect(page.end).toBe(page.start + page.content.length)
+        expect(page.total).toBe(prefix.length + token.length)
+        expect(JSON.parse(text.split("\n").at(-1)!).text).toBe(page.content)
+        expect(Buffer.byteLength(text)).toBeLessThanOrEqual(512)
+        expect(text.split("\n").length).toBeLessThanOrEqual(2)
+        expect(settled.outputPaths ?? []).toEqual([])
+        expect(receipt(settled).requested.select).toEqual({ pointer: "/payload" })
+        expect(receipt(settled).delivered.verified).toBe(true)
+        expect(receipt(settled).delivered.ranges).toEqual([{
+          start: Buffer.byteLength(source.slice(0, page.start)),
+          end: Buffer.byteLength(source.slice(0, page.end)),
+        }])
+        parts.push(page.content)
+        position = page.end
+        const next: ReturnType<typeof receipt>["next"] = receipt(settled).next
+        if (!next) {
+          complete = true
+          break
+        }
+        input = { ref: next.ref }
+      }
+      expect(complete).toBe(true)
+      expect(parts.length).toBeGreaterThan(1)
+      expect(parts.join("")).toBe(token)
+      expect(position).toBe(prefix.length + token.length)
+    }), { limits: { maxLines: 2, maxBytes: 512 } }),
+  )
+
+  it.live("recovers the exact selected rendering after budget reduction and source mutation", () =>
+    withTools(({ root, registry }) => Effect.gen(function* () {
+      const target = path.join(root, "retained.md")
+      const chosen = "# Chosen\n" + '😀é"\\'.repeat(400) + "\r\ninside end\n"
+      const source = "# Before\noutside\n" + chosen + "# After\nDO NOT LEAK\n"
+      yield* Effect.promise(() => Bun.write(target, source))
+      const initial = yield* settleTool(registry, call({
+        path: "retained.md", select: { heading: "Chosen" },
+      }, "retain-selection"))
+      expect(selection(initial).content).toBe(chosen)
+      const initialReceipt = receipt(initial)
+      const replay = initialReceipt.replay
+      if (!replay) throw new Error("Expected retained recovery after the budget changed")
+      expect(initial.outputPaths?.length).toBe(1)
+      expect(initialReceipt.next).toBeUndefined()
+      yield* Effect.promise(() => Bun.write(target, "The source has changed completely.\n"))
+      let ref = replay.ref
+      let position = 0
+      let complete = false
+      const parts: string[] = []
+      for (let index = 0; index < 64; index++) {
+        const settled: ToolRegistry.Settlement = yield* settleTool(registry, call({ ref }, "retained-selection-" + index))
+        const page = Schema.decodeUnknownSync(RetainedPage)(settled.output?.structured)
+        const text = nativeText(settled)
+        expect(page.position).toBe(position)
+        expect(page.end).toBeGreaterThan(page.position)
+        expect(page.end).toBe(page.position + page.content.length)
+        expect(page.total).toBe(chosen.length)
+        expect(JSON.parse(text.split("\n").at(-1)!).text).toBe(page.content)
+        expect(Buffer.byteLength(text)).toBeLessThanOrEqual(768)
+        expect(text.split("\n").length).toBeLessThanOrEqual(2)
+        expect(settled.outputPaths ?? []).toEqual([])
+        expect(receipt(settled).representation).toBe("source-span")
+        expect(receipt(settled).requested.select).toEqual({ heading: "Chosen" })
+        expect(receipt(settled).revision).toEqual(initialReceipt.revision)
+        parts.push(page.content)
+        position = page.end
+        const next: ReturnType<typeof receipt>["next"] = receipt(settled).next
+        if (page.end === page.total) {
+          expect(next).toBeUndefined()
+          complete = true
+          break
+        }
+        if (!next) throw new Error("Expected retained continuation before the selected body ended")
+        ref = next.ref
+      }
+      expect(complete).toBe(true)
+      expect(parts.length).toBeGreaterThan(1)
+      expect(parts.join("")).toBe(chosen)
+    }), { shrinkAtBound: { callID: "retain-selection", limits: { maxLines: 2, maxBytes: 768 } } }),
+  )
+
   it.live("refuses a stale selected continuation before returning new source bytes or advancing the guard", () =>
     withTools(({ root, registry, reads }) => Effect.gen(function* () {
       const target = path.join(root, "stale.md")
@@ -399,6 +512,57 @@ function withTools<A, E, R>(
     (tmp) => {
       const requests: PermissionV2.AssertInput[] = []
       const indexCalls: { path: string; text: string }[] = []
+      const replacements: LayerNode.Replacements = [
+        [Global.node, Global.layerWith({ data: path.join(tmp.path, "state") })],
+        [Location.node, Layer.succeed(Location.Service,
+          Location.Service.of(location({ directory: AbsolutePath.make(tmp.path) })))],
+        [Config.node, Layer.succeed(Config.Service, Config.Service.of({
+          entries: () => Effect.sync(() => [new Config.Document({
+            type: "document",
+            info: new Config.Info({
+              ...(controls.limits ? { tool_output: new ConfigToolOutput.Info({
+                max_lines: controls.limits.maxLines, max_bytes: controls.limits.maxBytes,
+              }) } : {}),
+            }),
+          })]),
+        }))],
+        [ReadSymbols.node, Layer.succeed(ReadSymbols.Service, ReadSymbols.Service.of({
+          inspect: (file, text) => Effect.suspend(() => {
+            indexCalls.push({ path: file, text })
+            return controls.inspect ? controls.inspect(file, text)
+              : Effect.succeed({ candidates: [], complete: true, basis: "tree-sitter" as const })
+          }),
+        }))],
+        [PermissionV2.node, Layer.succeed(PermissionV2.Service, PermissionV2.Service.of({
+          evaluate: () => Effect.die("unused"),
+          authorize: () => Effect.die("unused"),
+          askExplicit: () => Effect.die("unused"),
+          assert: (input) => Effect.gen(function* () {
+            requests.push(input)
+            if (controls.denyRead && input.action === "read")
+              return yield* Effect.fail(new PermissionV2.BlockedError({
+                rules: [{ action: "read", resource: "*", effect: "deny" }],
+              }))
+          }),
+          ask: () => Effect.die("unused"),
+          reply: () => Effect.die("unused"),
+          cancelSession: () => Effect.void,
+          get: () => Effect.die("unused"),
+          forSession: () => Effect.die("unused"),
+          list: () => Effect.die("unused"),
+        }))],
+      ]
+      const outputs = Layer.effect(ToolOutputStore.Service, Effect.gen(function* () {
+        const real = yield* ToolOutputStore.Service
+        return ToolOutputStore.Service.of({
+          ...real,
+          bound: (input) => Effect.gen(function* () {
+            if (controls.shrinkAtBound?.callID === input.toolCallID)
+              controls.limits = controls.shrinkAtBound.limits
+            return yield* real.bound(input)
+          }),
+        })
+      })).pipe(Layer.provide(AppNodeBuilder.build(ToolOutputStore.node, replacements)))
       return Effect.gen(function* () {
         return yield* body({
           root: tmp.path,
@@ -417,39 +581,7 @@ function withTools<A, E, R>(
           LocationMutation.node,
           ReadTool.node,
         ]),
-        [
-          [Global.node, Global.layerWith({ data: path.join(tmp.path, "state") })],
-          [Location.node, Layer.succeed(Location.Service,
-            Location.Service.of(location({ directory: AbsolutePath.make(tmp.path) })))],
-          [Config.node, Layer.succeed(Config.Service, Config.Service.of({
-            entries: () => Effect.succeed([new Config.Document({ type: "document", info: new Config.Info({}) })]),
-          }))],
-          [ReadSymbols.node, Layer.succeed(ReadSymbols.Service, ReadSymbols.Service.of({
-            inspect: (file, text) => Effect.suspend(() => {
-              indexCalls.push({ path: file, text })
-              return controls.inspect ? controls.inspect(file, text)
-                : Effect.succeed({ candidates: [], complete: true, basis: "tree-sitter" as const })
-            }),
-          }))],
-          [PermissionV2.node, Layer.succeed(PermissionV2.Service, PermissionV2.Service.of({
-            evaluate: () => Effect.die("unused"),
-            authorize: () => Effect.die("unused"),
-            askExplicit: () => Effect.die("unused"),
-            assert: (input) => Effect.gen(function* () {
-              requests.push(input)
-              if (controls.denyRead && input.action === "read")
-                return yield* Effect.fail(new PermissionV2.BlockedError({
-                  rules: [{ action: "read", resource: "*", effect: "deny" }],
-                }))
-            }),
-            ask: () => Effect.die("unused"),
-            reply: () => Effect.die("unused"),
-            cancelSession: () => Effect.void,
-            get: () => Effect.die("unused"),
-            forSession: () => Effect.die("unused"),
-            list: () => Effect.die("unused"),
-          }))],
-        ],
+        [...replacements, [ToolOutputStore.node, outputs]],
       )))
     },
     (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
