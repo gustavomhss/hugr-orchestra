@@ -1,4 +1,5 @@
 import { Buffer } from "node:buffer"
+import { channel } from "node:diagnostics_channel"
 import { isDeepStrictEqual, types } from "node:util"
 import { AtlasGroup } from "@orchestra/protocol/groups/atlas"
 import { Location } from "@orchestra/schema/location"
@@ -30,10 +31,17 @@ const MAX_INPUT_WEIGHT = 128 * 1024 * 1024
 const MAX_INPUT_MEMBERS = 2_000_000
 const MAX_INPUT_DEPTH = 128
 const MAX_LEAF_PROOFS = 65_536
+// Shared with the bundled native reader and subscribed only by the isolated Actions fixture.
+const diagnostics = channel("orchestra.atlas.r36.snapshot")
 
 export type AtlasSnapshotResponseInput = (typeof endpoint)["~Success"]["Type"]
 type SnapshotContext = { readonly root: string; readonly accessContextId: string }
 type InputBudget = { weight: number; members: number }
+type TraversalDiagnostics = {
+  budget?: "depth-limit" | "member-limit"
+  proofHits: number
+  equalityProofHits: number
+}
 type LeafProof = {
   readonly weight: number
   readonly members: number
@@ -65,24 +73,50 @@ export function makeAtlasSnapshotResponse<E, R>(
   let entry: Entry | undefined
   let generation = 0
   return () => Effect.gen(function* () {
-    const input = yield* read()
+    const trace = diagnostics.hasSubscribers ? diagnostics : undefined
+    const traversal: TraversalDiagnostics | undefined = trace ? { proofHits: 0, equalityProofHits: 0 } : undefined
+    const reading = read()
+    const readStarted = trace ? performance.now() : 0
+    const input = yield* (trace ? reading.pipe(Effect.onExit((exit) => Effect.sync(() => {
+      trace.publish({ stage: "response.read", ms: performance.now() - readStarted, result: Exit.isFailure(exit) ? "failure" : "success" })
+    }))) : reading)
     const fresh = entry === undefined
     const memo: InputMemo = entry?.memo ?? { leaves: new WeakMap(), count: 0 }
-    if (!eligibleInput(input, memo)) {
+    const eligibilityStarted = trace ? performance.now() : 0
+    const rejection = inputRejection(input, memo, traversal)
+    trace?.publish({
+      stage: "response.eligibility", ms: performance.now() - eligibilityStarted, result: rejection ?? "eligible",
+      proofHits: traversal?.proofHits, proofs: memo.count, proofLimit: MAX_LEAF_PROOFS,
+    })
+    if (rejection) {
       entry = undefined
       generation++
+      trace?.publish({ stage: "response.cache", result: "input-rejected", generation })
       return input
     }
+    const identityStarted = trace ? performance.now() : 0
     const current = context(input.location)
     const binding = { root: current.root, accessContextId: current.accessContextId }
-    if (!eligibleIdentity(input, binding)) {
+    const eligible = eligibleIdentity(input, binding)
+    trace?.publish({ stage: "response.identity", ms: performance.now() - identityStarted, result: eligible ? "eligible" : "identity-rejected" })
+    if (!eligible) {
       entry = undefined
       generation++
+      trace?.publish({ stage: "response.cache", result: "identity-rejected", generation })
       return input
     }
-    if (entry && isDeepStrictEqual(binding, entry.context) && sameData(input, entry.input, entry.memo)) {
-      // A new response encodes the retained immutable string into a new body; consumers never receive cache bytes.
-      return HttpServerResponse.text(entry.text, responseOptions)
+    if (entry) {
+      const equalityStarted = trace ? performance.now() : 0
+      const matches = isDeepStrictEqual(binding, entry.context) && sameData(input, entry.input, entry.memo, traversal)
+      trace?.publish({
+        stage: "response.equality", ms: performance.now() - equalityStarted, result: matches ? "hit" : "miss",
+        equalityProofHits: traversal?.equalityProofHits,
+      })
+      if (matches) {
+        trace?.publish({ stage: "response.cache", result: "hit", generation })
+        // A new response encodes the retained immutable string into a new body; consumers never receive cache bytes.
+        return textResponse(entry.text, trace)
+      }
     }
     // Proofs may point only into their own captured entry. A replacement drops the old memo with that entry.
     const retained: InputMemo = fresh ? memo : { leaves: new WeakMap(), count: 0 }
@@ -90,6 +124,7 @@ export function makeAtlasSnapshotResponse<E, R>(
     const candidate = ++generation
     // Encode the same independent capture that could be admitted. Cloning after an Effectful encoder would allow
     // an external mutation during a yield to associate newly changed input with previously validated bytes.
+    const captureStarted = trace ? performance.now() : 0
     const captured = yield* Effect.try({
       try: () => freeze({
         location: new Location.Info(structuredClone({ ...input.location })),
@@ -97,30 +132,61 @@ export function makeAtlasSnapshotResponse<E, R>(
       }),
       catch: (cause) => cause,
     }).pipe(Effect.option)
-    if (Option.isNone(captured)) return input
+    trace?.publish({ stage: "response.cloneFreeze", ms: performance.now() - captureStarted, result: Option.isNone(captured) ? "failure" : "success" })
+    if (Option.isNone(captured)) {
+      trace?.publish({ stage: "response.cache", result: "clone-failed", generation })
+      return input
+    }
+    const serializeStarted = trace ? performance.now() : 0
     const text = yield* serialize(captured.value).pipe(Effect.option)
-    if (Option.isNone(text) || Buffer.byteLength(text.value, "utf8") > MAX_RESPONSE_BYTES) return input
+    trace?.publish({ stage: "response.serialize", ms: performance.now() - serializeStarted, result: Option.isNone(text) ? "failure" : "success" })
+    if (Option.isNone(text)) {
+      trace?.publish({ stage: "response.cache", result: "serialize-failed", generation })
+      return input
+    }
+    const bytes = Buffer.byteLength(text.value, "utf8")
+    if (bytes > MAX_RESPONSE_BYTES) {
+      trace?.publish({ stage: "response.cache", result: "wire-limit", bytes, generation })
+      return input
+    }
     if (candidate === generation) entry = { input: captured.value, context: binding, text: text.value, memo: retained }
-    return HttpServerResponse.text(text.value, responseOptions)
+    trace?.publish({ stage: "response.cache", result: candidate === generation ? "admitted" : "superseded", bytes, generation })
+    return textResponse(text.value, trace)
   }).pipe(
     // Read failures and interruption cannot leave an earlier successful response eligible for a later request.
-    Effect.onExit((exit) => Exit.isFailure(exit) ? Effect.sync(() => { entry = undefined; generation++ }) : Effect.void),
+    Effect.onExit((exit) => Exit.isFailure(exit) ? Effect.sync(() => {
+      entry = undefined
+      generation++
+      if (diagnostics.hasSubscribers) diagnostics.publish({ stage: "response.cache", result: "failure", generation })
+    }) : Effect.void),
   )
 }
 
-function eligibleInput(input: AtlasSnapshotResponseInput, memo: InputMemo): boolean {
-  if (typeof input !== "object" || input === null || types.isProxy(input) || Object.getPrototypeOf(input) !== Object.prototype) return false
+function textResponse(text: string, trace: typeof diagnostics | undefined) {
+  const started = trace ? performance.now() : 0
+  const response = HttpServerResponse.text(text, responseOptions)
+  trace?.publish({ stage: "response.body", ms: performance.now() - started, bytes: response.body.contentLength })
+  return response
+}
+
+function inputRejection(input: AtlasSnapshotResponseInput, memo: InputMemo, trace: TraversalDiagnostics | undefined) {
+  if (typeof input !== "object" || input === null || types.isProxy(input) || Object.getPrototypeOf(input) !== Object.prototype) return "input-shape"
   const keys = Reflect.ownKeys(input)
   if (keys.length !== 2 || !keys.every((key) => {
     const property = Object.getOwnPropertyDescriptor(input, key)
     return (key === "location" || key === "data") && property?.enumerable && "value" in property
-  })) return false
+  })) return "input-shape"
   const budget = { weight: MAX_INPUT_WEIGHT - 128, members: MAX_INPUT_MEMBERS - 2 }
-  if (!plainData(input.location, budget, memo, Location.Info.prototype) || !plainData(input.data, budget, memo)) return false
-  return input.data?.state === "ok"
-    && typeof input.location?.directory === "string"
-    && typeof input.location?.project?.id === "string"
-    && typeof input.location?.project?.directory === "string"
+  if (!plainData(input.location, budget, memo, trace, Location.Info.prototype) || !plainData(input.data, budget, memo, trace)) {
+    if (budget.weight < 0) return "weight-limit"
+    if (budget.members < 0) return "member-limit"
+    return trace?.budget ?? "non-plain"
+  }
+  if (input.data?.state !== "ok"
+    || typeof input.location?.directory !== "string"
+    || typeof input.location?.project?.id !== "string"
+    || typeof input.location?.project?.directory !== "string") return "input-state"
+  return undefined
 }
 
 function eligibleIdentity(input: AtlasSnapshotResponseInput, context: SnapshotContext): boolean {
@@ -153,8 +219,11 @@ function eligibleIdentity(input: AtlasSnapshotResponseInput, context: SnapshotCo
 }
 
 /** Only own data properties with ordinary prototypes can participate in a validation-equivalence proof. */
-function plainData(value: unknown, budget: InputBudget, memo: InputMemo, prototype: object = Object.prototype, parents = new WeakSet<object>(), depth = 0): boolean {
-  if (depth > MAX_INPUT_DEPTH) return false
+function plainData(value: unknown, budget: InputBudget, memo: InputMemo, trace: TraversalDiagnostics | undefined, prototype: object = Object.prototype, parents = new WeakSet<object>(), depth = 0): boolean {
+  if (depth > MAX_INPUT_DEPTH) {
+    if (trace) trace.budget = "depth-limit"
+    return false
+  }
   if (value === null || value === undefined || typeof value === "boolean") return consume(budget, 8)
   if (typeof value === "string") return consume(budget, 16 + value.length * 2)
   if (typeof value === "number") return Number.isFinite(value) && consume(budget, 8)
@@ -165,11 +234,19 @@ function plainData(value: unknown, budget: InputBudget, memo: InputMemo, prototy
   if (proof !== undefined) {
     // A repeated occurrence still pays its full logical cost, including when a DAG repeats the same leaf.
     budget.members -= proof.members
+    if (trace) {
+      trace.proofHits++
+      if (depth + proof.depth > MAX_INPUT_DEPTH) trace.budget = "depth-limit"
+    }
     return budget.members >= 0 && depth + proof.depth <= MAX_INPUT_DEPTH && consume(budget, proof.weight)
   }
   const weight = budget.weight
   const members = budget.members
-  if (!consume(budget, 64) || array && value.length > budget.members) return false
+  if (!consume(budget, 64)) return false
+  if (array && value.length > budget.members) {
+    if (trace) trace.budget = "member-limit"
+    return false
+  }
   const keys = Reflect.ownKeys(value)
   budget.members -= keys.length
   if (budget.members < 0) return false
@@ -185,7 +262,7 @@ function plainData(value: unknown, budget: InputBudget, memo: InputMemo, prototy
       && (!array || /^(0|[1-9][0-9]*)$/.test(key) && Number(key) < value.length)
       && property?.enumerable === true
       && "value" in property
-      && plainData(property.value, budget, memo, Object.prototype, parents, depth + 1)
+      && plainData(property.value, budget, memo, trace, Object.prototype, parents, depth + 1)
   })
   parents.delete(value)
   // The compact native index reuses frozen edges and primitive arrays. Shallow freezing a container of
@@ -204,16 +281,19 @@ function consume(budget: InputBudget, weight: number): boolean {
 
 // Eligibility has already excluded getters, symbols, cycles and non-data prototypes. Record property order
 // still matters: the canonical schema encoder and JSON.stringify preserve it in the response bytes.
-function sameData(left: unknown, right: unknown, memo: InputMemo): boolean {
+function sameData(left: unknown, right: unknown, memo: InputMemo, trace: TraversalDiagnostics | undefined): boolean {
   if (Object.is(left, right)) return true
   if (typeof left !== "object" || left === null || typeof right !== "object" || right === null) return false
   if (Object.getPrototypeOf(left) !== Object.getPrototypeOf(right)) return false
   const proof = memo.leaves.get(left)
-  if (proof?.equalTo === right) return true
+  if (proof?.equalTo === right) {
+    if (trace) trace.equalityProofHits++
+    return true
+  }
   const keys = Object.keys(left)
   const previous = Object.keys(right)
   const equal = keys.length === previous.length && keys.every((key, index) =>
-    key === previous[index] && sameData((left as Record<string, unknown>)[key], (right as Record<string, unknown>)[key], memo))
+    key === previous[index] && sameData((left as Record<string, unknown>)[key], (right as Record<string, unknown>)[key], memo, trace))
   if (equal && proof !== undefined) proof.equalTo = right
   return equal
 }
