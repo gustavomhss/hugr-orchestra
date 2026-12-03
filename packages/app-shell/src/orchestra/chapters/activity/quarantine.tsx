@@ -227,7 +227,7 @@ export function ActivityQuarantine(props: { query: string }) {
         <Show when={state.restoreFeedback}>
           {(feedback) => <p class="mx-note" role="status">{language.t(`orchestra.monitor.restoreReceipt.${feedback().outcome}`)}</p>}
         </Show>
-        <Show when={state.restoreSnapshot} fallback={scope()
+        <Show when={state.restoreSnapshot} fallback={scope() && !state.restoreFailed
           ? <div class="mx-empty" role="status"><strong>{language.t(state.restoreBusy ? "orchestra.monitor.quarantineLoading" : "orchestra.monitor.quarantineUnread")}</strong></div>
           : undefined}>
           {(snapshot) => <>
@@ -293,7 +293,9 @@ export function ActivityQuarantine(props: { query: string }) {
         <div class="mx-empty" role="status"><strong>{language.t("orchestra.monitor.quarantineSidecarUnavailable")}</strong></div>
       </Show>
       <Show when={state.failed}>
-        <p class="activity-error" role="alert">{language.t("orchestra.monitor.quarantineReadFailed")}</p>
+        <p class="activity-error" role="alert">{language.t(platform.os === "linux"
+          ? "orchestra.monitor.quarantineLinuxReadFailed"
+          : "orchestra.monitor.quarantineReadFailed")}</p>
       </Show>
       <Show when={state.emptyUnconfirmed}>
         <p class="mx-note" role="status">{language.t("orchestra.monitor.quarantineEmptyUnconfirmed")}</p>
@@ -310,7 +312,7 @@ export function ActivityQuarantine(props: { query: string }) {
           </details>
         </div>}
       </Show>
-      <Show when={state.snapshot} fallback={supported() && scope()
+      <Show when={state.snapshot} fallback={supported() && scope() && !state.failed
         ? <div class="mx-empty" role="status"><strong>{language.t(state.busy ? "orchestra.monitor.quarantineLoading" : "orchestra.monitor.quarantineUnread")}</strong></div>
         : undefined}>
         {(snapshot) => <>
