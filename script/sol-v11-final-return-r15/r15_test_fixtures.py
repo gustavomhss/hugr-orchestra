@@ -267,7 +267,7 @@ class HistoryFixture:
 
     @contextlib.contextmanager
     def oracles(self):
-        with self.value.oracles(), mock.patch.object(self.package.nativeEnv["common"], "SOURCE_HOST", self.value.host), \
+        with self.value.oracles(), mock.patch.object(self.package.nativeEnv["common"], "HISTORICAL_VALIDATION_HOST", self.value.host), \
              mock.patch.multiple(self.package.r15_history_evidence,
                 FIX_FIRST_SHA256=self.f.hash("synthetic-old-fix-first"), FIX_FIRST_EVENT="evt_synthetic_retained_fix_first"):
             yield

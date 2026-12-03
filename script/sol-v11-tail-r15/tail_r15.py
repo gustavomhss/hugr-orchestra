@@ -19,7 +19,7 @@ ROOT = Path("/home/runner/work/_temp/sol-native-recovery")
 TAIL_MANIFEST = "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
 TAIL_ENTRY = "15a55b5efbcf0be6a803c280c1905096b7ecb76690211ad04fbecb43f2f978c5"
 C2_MANIFEST = "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
-NATIVE_MANIFEST = "d4d4fd6b169009676d5e790d45503bd00360941634ebdfd1c8c457d322817a0d"
+NATIVE_MANIFEST = "cd68419bc93c6364e384e125dec0b408540d3a773cd3dbe605b0eefc5112d081"
 SCHEMA = "sol-native-tail-source-r15"
 SOURCE_DIRECTORY = ROOT / "operator/tail-source-r15"
 
@@ -59,7 +59,7 @@ def bootstrap(source_dir, expected, historical_dir, native_bridge_dir, c2_dir, *
          and dependencies["nativeSourceManifestSHA256"] == NATIVE_MANIFEST,
          "complete qualified dependency pins differ")
     nf, nm = base.verified_package(native_bridge_dir, NATIVE_MANIFEST, "sol-native-recovery-bridge-source-r15")
-    need(nm["entrypoint"] == "native_bridge_r15.py" and nm["testCount"] == 45,
+    need(nm["entrypoint"] == "native_bridge_r15.py" and nm["testCount"] == 48,
          "current native/Handoff source identity differs")
     native_entry = load("qualified_native_r15_entry", nf["native_bridge_r15.py"],
                         native_bridge_dir / "native_bridge_r15.py")
@@ -326,7 +326,8 @@ def main():
         if args.phase in ("code-observe", "continuation-observe"):
             need(args.expected_seq is None, "moving observation cannot fix a parent head")
         else:
-            need(type(args.expected_seq) is int and args.expected_seq > 7704, "actual later parent head required")
+            baseline = package["nativeEnv"]["common"].BASELINE
+            need(type(args.expected_seq) is int and args.expected_seq > baseline, "actual later parent head required")
             value["expectedSequence"] = args.expected_seq
         official = (args.official_run, args.official_job, args.official_attempt)
         if args.phase == "c-official-readback":

@@ -36,9 +36,11 @@ class CredentialEvidenceTests(unittest.TestCase):
             self.f.check()
 
     def test_source_execution_host_cannot_be_reused(self):
-        self.f.proof['executionHost'] = dict(c.SOURCE_HOST)
-        with self.assertRaisesRegex(ValueError, 'distinct actual execution host'):
-            self.f.check()
+        for retired in (46952562052, 47037069403):
+            with self.subTest(runID=retired):
+                self.f.proof['executionHost'] = dict(c.SOURCE_HOST, runID=retired)
+                with self.assertRaisesRegex(ValueError, 'distinct actual execution host'):
+                    self.f.check()
 
     def test_inventory_is_bound_to_restoration(self):
         self.f.bundle['inventory'] = raw_asset({**self.f.inventory, 'pendingInputs': 1})
@@ -451,6 +453,17 @@ class RuntimeBoundaryTests(unittest.TestCase):
             self.assertEqual(argv[argv.index(option) + 1], expected)
         self.assertEqual(c.POLICY['nativeAckMaxAgeSeconds'], 900)
         self.assertNotIn('--once', argv)
+        self.assertEqual(custody.verify_package(self.f.manifest_sha)['qualifiedWatcherSHA256'],
+                         custody.QUALIFIED_SHA)
+        for field, message in (
+            ('qualifiedWatcherSHA256', 'qualified watcher projection differs'),
+            ('predecessorColdEvidence', 'historical predecessor COLD evidence differs'),
+        ):
+            with self.subTest(field=field):
+                changed = c.encoded({**self.f.manifest, field: None})
+                files = {**self.f.files, 'source-manifest.json': changed}
+                with self.assertRaisesRegex(ValueError, message):
+                    c.package(files, c.sha(changed))
         with self.assertRaises(ValueError):
             custody.validate_host(dict(c.SOURCE_HOST))
 

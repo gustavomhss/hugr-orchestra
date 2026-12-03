@@ -54,8 +54,10 @@ def check(package, index, links, evidence, host, expected):
          and type(environment.get("run_attempt")) is int and environment["run_attempt"] == host["attempt"],
          "Current final index executor differs")
     history = package.r15_history_evidence.transport(package, links, evidence)
-    need(history["executionHost"] == proof["checkpointSourceHost"],
-         "Retained R13 executor differs from the actual source checkpoint")
+    need(history["executionHost"] == env["common"].HISTORICAL_VALIDATION_HOST
+         == proof["historicalLineage"]["historicalValidationProofHost"]
+         and history["executionHost"] != proof["checkpointSourceHost"],
+         "The R13 transport and 7756 source checkpoint must retain their own executors")
     return {"schema": "sol-final-current-and-historical-transport-r15", "executionHost": host,
             **expected, "currentRestoration": proof, "currentCold": cold, "historicalR13": history["proof"],
             "historicalCompositionSHA256": history["offlineCompositionSHA256"],

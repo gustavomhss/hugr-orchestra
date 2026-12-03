@@ -45,16 +45,16 @@ def fixture(contract=None):
     sessions = []
     for i in range(13):
         sid = c.SID if i == 0 else 'synthetic-session-' + str(i)
-        head = 7704 if i == 0 else i
+        head = c.PARENT_SEQUENCE if i == 0 else i
         sessions.append({'id': sid, 'head': head, 'eventCount': head + 1,
-            'headEventID': 'evt_2393990ae001d63LDrrOj1Lil9' if i == 0 else 'synthetic-event-' + str(i),
+            'headEventID': c.PARENT_EVENT_ID if i == 0 else 'synthetic-event-' + str(i),
             'headEventType': 'session.next.step.ended.2', 'headType': 'session.next.step.ended.2',
             'headRawDataSHA256': c.sha(('synthetic-data-' + str(i)).encode()),
             'rawEventsSHA256': c.sha(('synthetic-prefix-' + str(i)).encode()),
             'sealHash': c.sha(('synthetic-seal-' + str(i)).encode())})
     relevant = {row['id']: {key: row[key] for key in ('id', 'head', 'eventCount', 'headEventID',
                 'headEventType', 'rawEventsSHA256', 'sealHash')} for row in sessions}
-    inventory = {'kind': 'sol-r15-read-only-final-checkpoint-inventory',
+    inventory = {'kind': 'sol-read-only-final-checkpoint-inventory-7756',
         'checkpointSourceHost': c.SOURCE_HOST, 'nativeProofHost': c.SOURCE_HOST, 'executionHost': None,
         'journalMode': 'delete', 'digestAlgorithmSourceSHA256': c.DRIVER_R13_SHA256,
         'database': c.PAIR['orchestra.sqlite'], 'authoringDatabase': c.PAIR['authoring.sqlite3'],
@@ -66,12 +66,20 @@ def fixture(contract=None):
         'schemaSHA256': c.sha(b'synthetic-schema'), 'migrationJournalSHA256': c.sha(b'synthetic-migrations'),
         'pendingInputs': 0, 'enabledScheduledTasks': 0, 'runningScheduledTasks': 0}
     inventory_raw = c.encoded(inventory)
-    facts = {'schema': 'sol-native-boundary-facts-r15', 'executionHost': None,
+    facts = {'schema': 'sol-native-boundary-facts-7756', 'executionHost': None,
         'checkpointSourceHost': c.SOURCE_HOST, 'nativeProofHost': c.SOURCE_HOST,
         'sourceDatabaseInventorySHA256': c.sha(inventory_raw), 'parentSessionID': c.SID, 'projectID': c.PROJECT,
         'boundary': {'sessions': sessions, 'nativeInputsPending': 0}, 'nativeEvidence': [],
         'currentPolicy': {'rules': [{'permission': 'edit', 'pattern': '/synthetic/' + str(i), 'action': 'allow'} for i in range(13)]},
         'reviewCallsAfterValidation': [], 'reviewReceiptsAfterValidation': [],
+        'historicalValidationProofHost': c.OVERLAY_SOURCE_HOST,
+        'historicalCheckpointID': c.CHECKPOINT['checkpointID'],
+        'parentBoundary': dict(sessions[0], finish='stop'),
+        'sealedParentPrefixSHA256': c.PARENT_SEALED_PREFIX_SHA256,
+        'preservedPlanAndCurrent': copy.deepcopy(c.PLAN_AND_CURRENT),
+        'originalObserverVerdict': c.ORIGINAL_OBSERVER_VERDICT,
+        'originalObserverStderrSHA256': c.ORIGINAL_OBSERVER_STDERR_SHA256,
+        'currentExecutionAuthorityCreated': False,
         'databaseOpenedReadOnly': True, 'providerExecutionStarted': False, 'nativeInputSubmitted': False}
     facts_raw = c.encoded(facts)
     history = copy.deepcopy(c.PRESERVED)
@@ -170,7 +178,7 @@ class BoundaryAndProofTests(unittest.TestCase):
 
     def test_execution_host_cannot_be_any_historical_host(self):
         with fixture() as f:
-            for run in (46773168140, 46811122274, 46860061545, 46870857460, 46952562052):
+            for run in (46773168140, 46811122274, 46860061545, 46870857460, 46952562052, 47037069403):
                 with self.subTest(run=run), self.assertRaises(ValueError):
                     c.validate_host(dict(f.host, runID=run))
 
@@ -191,6 +199,10 @@ class BoundaryAndProofTests(unittest.TestCase):
             self.assertEqual(set(value['transportPins']), set(c.TRANSPORT_KEYS + c.SOURCE_KEYS))
             self.assertEqual(value['sourceBoundary'], c.project_boundary(f.facts))
             self.assertTrue(value['originalReviewAbsent'])
+            self.assertEqual(value['preservedPlanAndCurrent'], c.PLAN_AND_CURRENT)
+            self.assertEqual(value['sealedParentPrefixSHA256'], c.PARENT_SEALED_PREFIX_SHA256)
+            self.assertEqual(value['originalObserverStderrSHA256'], c.ORIGINAL_OBSERVER_STDERR_SHA256)
+            self.assertFalse(value['checkpoint']['sourceDeliberateStopAndFinalCustodyPassed'])
             self.assertFalse(value['historicalAuthorityPortable'])
 
     def test_raw_bundle_tamper_is_not_replaced_by_a_claimed_hash(self):
@@ -205,6 +217,11 @@ class BoundaryAndProofTests(unittest.TestCase):
             bad = copy.deepcopy(f.binding); bad['boundary']['sessions'][2]['head'] += 1
             with self.assertRaises(ValueError):
                 c.validate_facts(f.facts_raw, bad)
+            for key in ('originalObserverStderrSHA256', 'sealedParentPrefixSHA256', 'preservedPlanAndCurrent'):
+                raw = c.encoded(dict(f.facts, **{key: None}))
+                with (self.subTest(field=key), mock.patch.object(c, 'FACTS_SHA256', c.sha(raw)),
+                      self.assertRaises(ValueError)):
+                    c.validate_facts(raw, f.binding)
 
     def test_full_roster_omission_refused_even_with_recomputed_roster_hash(self):
         with fixture() as f:
@@ -394,32 +411,47 @@ def native_prefix_fixture():
                 CREATE TABLE scheduled_task(enabled INTEGER);
                 CREATE TABLE scheduled_task_run(state TEXT);
             """)
+            facts = copy.deepcopy(source.facts)
+            plan_records = {pin['seq']: pin for pin in facts['preservedPlanAndCurrent']}
             for row in binding['boundary']['sessions']:
                 values = []
                 for seq in range(row['head'] + 1):
                     end = seq == row['head']
-                    values.append((row['headEventID'] if end else row['id'] + '-event-' + str(seq), seq,
-                        row['headType'] if end else 'session.next.created.1', '{}', 'f' * 64, row['id']))
+                    parent = row['id'] == c.SID
+                    pin = plan_records.get(seq) if parent else None
+                    identity = row['headEventID'] if end else row['id'] + '-event-' + str(seq)
+                    kind = row['headType'] if end else 'session.next.created.1'
+                    data = '{"finish":"stop"}' if end and parent else '{}'
+                    if pin:
+                        pin['rawDataSHA256'] = c.sha(data.encode())
+                        identity = pin['id']
+                        kind = pin['type']
+                    values.append((identity, seq, kind, data, pin['sealHash'] if pin else 'f' * 64, row['id']))
                 db.executemany('INSERT INTO event VALUES(?,?,?,?,?,?)', values)
                 db.execute('INSERT INTO event_sequence VALUES(?,?)', (row['id'], row['head']))
                 digest = hashlib.sha256()
                 for value in values:
                     digest.update(json.dumps(list(value[:4]), ensure_ascii=False, separators=(',', ':')).encode() + b'\n')
                 row['rawEventsSHA256'] = digest.hexdigest()
-                row['headRawDataSHA256'] = c.sha(b'{}'); row['sealHash'] = 'f' * 64
+                row['headRawDataSHA256'] = c.sha(values[-1][3].encode()); row['sealHash'] = 'f' * 64
+                if row['id'] == c.SID:
+                    facts['parentBoundary']['sealHash'] = row['sealHash']
+                    prefix = b''.join(json.dumps(list(value[:5]), ensure_ascii=False, separators=(',', ':')).encode()
+                                      + b'\n' for value in values)
+                    facts['sealedParentPrefixSHA256'] = c.sha(prefix)
             db.execute('INSERT INTO session VALUES(?,?)', (c.SID, json.dumps(binding['currentPolicy']['rules'])))
             db.commit()
             h = types.SimpleNamespace(need=c.need, sha=c.sha, encoded=c.encoded, SID=c.SID)
-            with mock.patch.object(fs, 'native_inputs', return_value=(source.inventory, source.facts)):
+            with mock.patch.object(fs, 'native_inputs', return_value=(source.inventory, facts)):
                 yield h, db, binding
         finally:
             db.close()
 
 def append_synthetic_task(db):
     db.execute('INSERT INTO event VALUES(?,?,?,?,?,?)',
-        ('synthetic-current-task', 7705, 'session.next.tool.called.1', '{"tool":"Task","input":{"synthetic":true}}',
-         'a' * 64, c.SID))
-    db.execute('UPDATE event_sequence SET seq=7705 WHERE aggregate_id=?', (c.SID,))
+        ('synthetic-current-task', c.PARENT_SEQUENCE + 1, 'session.next.tool.called.1',
+         '{"tool":"Task","input":{"synthetic":true}}', 'a' * 64, c.SID))
+    db.execute('UPDATE event_sequence SET seq=? WHERE aggregate_id=?', (c.PARENT_SEQUENCE + 1, c.SID))
     db.commit()
 
 class NativeScopeTests(unittest.TestCase):
@@ -438,7 +470,7 @@ class NativeScopeTests(unittest.TestCase):
             value = fs.verify_native(h, db, binding, 'prefix', False, allow_current_task=True)
             self.assertEqual(value['scope'], 'post-dispatch-preserved-prefix-only')
             self.assertFalse(value['fullDatabaseBytesCompared'])
-            db.execute("UPDATE event SET data='changed' WHERE aggregate_id=? AND seq=0", (c.SID,))
+            db.execute("UPDATE event SET seal_hash='changed' WHERE aggregate_id=? AND seq=0", (c.SID,))
             with self.assertRaises(ValueError):
                 fs.verify_native(h, db, binding, 'prefix', False, allow_current_task=True)
 

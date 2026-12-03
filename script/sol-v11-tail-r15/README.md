@@ -2,7 +2,7 @@
 
 This separate source revision connects the newly qualified R15 Handoff authority to the unchanged held-candidate publication, Standard code review and same-Task continuation. It does not create a verdict, grant, Task or completion during import, preparation or qualification.
 
-R15 has its own current plan, CURRENT context, C6, VALID and Standard plan review on the new execution host. The closed host46952562052 and its prior plan/C6/VALID remain history. A current authority bundle must reconstruct the actual R15 chain and include the separate successful Linux qualification. An old card or a relabeled host is refused.
+The restored plan and CURRENT originate at checkpoint 7756 of executor 47037069403. The original observer refusal and that executor's plan admission remain in the archived evidence. The successor must produce fresh C6, VALID and Standard plan review. The authority bundle binds both executors and the successful Linux qualification, and carries the two current admission attempts. The earlier executor 46952562052 retains its own historical plan, C6 and VALID.
 
 ## Dependency and composition contract
 

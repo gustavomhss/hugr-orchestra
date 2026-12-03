@@ -1,8 +1,8 @@
 """R15 checkpoint restoration contract and isolated access to qualified source primitives.
 
-Checkpoint/source proof are historical 46952562052. executionHost is a distinct
-observed host. No old binding, COLD marker, review authority or physical receipt is
-relabeled. This module has no import-time filesystem, database or process action.
+The checkpoint and preserved plan/CURRENT originate from closed executor
+47037069403 at 7756. Earlier validation and filesystem evidence retains its own
+origin. This module has no import-time filesystem, database or process action.
 """
 import base64
 import contextlib
@@ -25,10 +25,30 @@ TRANSPORT = ROOT / 'operator/transport-r15'
 HISTORY = ROOT / 'operator/history-r15/source-46952562052'
 SID = 'ses_ddcdd167effe1eV28PIu3oGtEJ'
 PROJECT = '6d2de99a197af9c167f4291bc31321b4dd341c0c'
-SOURCE_HOST = json.loads('{"attempt":1,"branch":"sol-v10-transport","jobID":143717983196,"runID":46952562052,"workflowSource":"fbc3bee464dea4ff0d4fe027de49174882a92262"}')
+SOURCE_HOST = {'attempt': 1, 'branch': 'sol-v10-transport', 'jobID': 144015895933, 'runID': 47037069403,
+               'workflowSource': '6a3a5dad5f08d86f5e8cdc3df70fce67182f8b09'}
+OVERLAY_SOURCE_HOST = {'attempt': 1, 'branch': 'sol-v10-transport', 'jobID': 143717983196, 'runID': 46952562052,
+                       'workflowSource': 'fbc3bee464dea4ff0d4fe027de49174882a92262'}
+PARENT_SEQUENCE = 7756
+PARENT_EVENT_ID = 'evt_23a4a8bea001pDxmUd0tNgclcf'
+PARENT_SEALED_PREFIX_SHA256 = '0d93caeabbaea241e21663ecd18c788494594a8ed4f784dc2132ba7c8a489b40'
+PLAN_AND_CURRENT = [
+    {'id': 'evt_maestro_plan_revision_9e517a747f62e12068ed112c1c2557c50f6a764489e761ab145d2f05192e2be9',
+     'seq': 7734, 'sessionID': SID, 'type': 'maestro.plan_revision.recorded.3',
+     'rawDataSHA256': 'c459e4b11c85e43d4bfb23f88c968e9a42108c7b2d2aaa1b61d99114ac46e675',
+     'sealHash': '0b4e23e58bb5f19b33cd132f804fae658ae80ef41acd77e5aa388193149ed5f9'},
+    {'id': 'evt_maestro_context_463750744ba7486475415539200ba85cd03b7eceab1adaf301257f3f01b60051',
+     'seq': 7747, 'sessionID': SID, 'type': 'maestro.context.recorded.2',
+     'rawDataSHA256': '0320ec170bd37a131471e9967c551960058cd70828e75065f2007047893b43e5',
+     'sealHash': '53a18c87f0ea4fef2fc2718033bce2c3d989cc394bd6a29e138bbda20667467b'},
+]
+ORIGINAL_OBSERVER_VERDICT = 'refused-complete-native-plan-input-differs'
+ORIGINAL_OBSERVER_STDERR_SHA256 = '1b258125182048845e418a4936132b7b631415aca676b4644bb85d14d45466d8'
 HISTORICAL_LINEAGE = {
     'originalTransportSourceHost': {'runID': 46870857460, 'jobID': 143434617692, 'attempt': 2},
     'runtimeDeltaSourceHost': {'runID': 46811122274, 'jobID': 143221740085, 'attempt': 1},
+    'filesystemOverlaySourceHost': OVERLAY_SOURCE_HOST,
+    'historicalValidationProofHost': OVERLAY_SOURCE_HOST,
 }
 RESTORER_R13_MANIFEST = '14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab'
 HISTORICAL_BINDING_SHA256 = '592d492c81befabb10343553276b067f7112c5ddb0974d130cefa1f8bf0fce6e'
@@ -36,8 +56,10 @@ HELPER_R13_SHA256 = '5a9735da4d7bb74108d8cdb070a6a1739e8050929a6523b07bbbbed1df4
 DRIVER_R13_SHA256 = '0573956493444e4cc1a8fe1cce396d3043b2912be9d10ab64a02f5f6086bbdd4'
 EPOCH_HELPER_SHA256 = '7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454'
 CHECKPOINT_OPERATOR_SHA256 = '9bf491fe5ab0038ee3826abda6df2332a884d86adada1e303d947529388e6986'
-INVENTORY_SHA256 = '924bad04f275a00ddb44c65d3605050cef3406e6316f5c67e55981472542aff4'
-FACTS_SHA256 = '5155be9e262b86c51b4f6d8845c5464979019a75aacafcbca11acccb85bfde95'
+INVENTORY_SHA256 = '04e0cfc1fe663d1942c9bd8d31f40a44c6f2bb8338b4a6e88269d4b48f6ade2b'
+FACTS_SHA256 = '4cd8b9750357fd486b4aaffa969015cee88ae2014b2f40608f4ef35412a9db1c'
+OVERLAY_SOURCE_INVENTORY_SHA256 = '924bad04f275a00ddb44c65d3605050cef3406e6316f5c67e55981472542aff4'
+OVERLAY_SOURCE_FACTS_SHA256 = '5155be9e262b86c51b4f6d8845c5464979019a75aacafcbca11acccb85bfde95'
 OVERLAY_MANIFEST_SHA256 = '3cec5f5f889121e6131f8a4bff181cdafe4a90a7cab205d0b901f368012519e6'
 OVERLAY_ARCHIVE = {'bytes': 14565270, 'sha256': 'b3c1662e45bf6b49fc90fa79151eea06f49f6bae5bb078030012694d8c5579f9'}
 INDEX_SHA256 = '28fd4707aadd6cfaa12bdd564dd32df01ed198f9d4f5992143911de807a2e2fe'
@@ -51,17 +73,18 @@ INDEX_POLICY = {'schema': 'sol-pre-dispatch-index-stat-policy-r15',
     'scope': 'before-first-current-Task', 'writer': 'unknown', 'canonicalIndexWritePermitted': False,
     'comparatorSourceSHA256': EPOCH_HELPER_SHA256}
 PAIR = {
-    'orchestra.sqlite': {'bytes': 976039936, 'sha256': 'bf8187affe5c708b402c4a78069c2d2a86021f68d411a5775f3cd96709db50f6'},
-    'authoring.sqlite3': {'bytes': 651264, 'sha256': '94a5b84eb08aee31ece19418757ad006aa302d10df3c39b329535eb61abedfd7'},
+    'orchestra.sqlite': {'bytes': 977240064, 'sha256': 'fcb7ca93e2526a38def78c90ed85453826198120a46f7f150a1c86b885829fb7'},
+    'authoring.sqlite3': {'bytes': 651264, 'sha256': 'ed079f7feba2a521463ef9f7d280431907813e15862e76ccc3a29114e567fe10'},
 }
-CHECKPOINT = {'sourceKind': 'final-artifact', 'checkpointID': '8e4d215440234f2f9db06761c330fe5c',
-    'receiptSHA256': '8bf9ea241ed8b3b93d28be129752719ae011d56d3d7b6e4a64a1b0c150bc8808',
-    'ciphertextSHA256': 'c75eefa4fdb9b6a69f13cf0e47f79fc3e7fc3c67072114dce3c41955ae47c002',
-    'ciphertextBytes': 976931730,
-    'artifactZIP': {'artifactID': 15671011592, 'bytes': 976932498,
-                    'sha256': 'c5faea3502c4307110a330cffb1cf01ca5207b84169a31141b5cdba9dcdf3da3'},
+CHECKPOINT = {'sourceKind': 'final-artifact', 'checkpointID': 'd45fa3d57a29444688b5c46f6d12e781',
+    'receiptSHA256': 'a1da5a5997f3183b77e9a903ca411508b44879aa071d0b93f9418caaf5090512',
+    'ciphertextSHA256': '0127070f8ab34417647db5e2f92764f54203203a2798efe22aaf53cb1038339e',
+    'ciphertextBytes': 978132146,
+    'artifactZIP': {'artifactID': 15703963657, 'bytes': 978132914,
+                    'sha256': '747ba16779564dad9b2ee280cf47d3e15e5f13dca533b79f83a422ce028170e6'},
     'pairedFiles': PAIR,
-    'decryptedSourceReadbackSHA256': '67992943181bc5381c0436489d3ccbeae1ba18f335ac0e22b5cf1dba09e43dea',
+    'decryptedSourceReadbackSHA256': '45c6f3e908e31d8888f8631789f72996e174e8d370f84815852086c1f8e02788',
+    'sourceDeliberateStopAndFinalCustodyPassed': False,
     'credentialCount': 9, 'transportMode': 'private-copy-of-d327-verified-exact-database-bytes'}
 PRESERVED = json.loads('{"runtime":{"commit":"541ca9da4779a96a11eb6e0df36ec3c9aaf14127","tree":"5151455c82e888bcfdfd019fb46870326bf9de59"},"case":{"head":"3c199f8ba92a808da542b387ef869dacf73cf9a2","tree":"e31ac27d009ee9112a62ebce499f7f0b12225614"},"configuration":{"judge":{"backend":"orchestra","credentialID":"cred_2342217a90011cSCOUs58E33uJ","maxTokens":32768,"model":"grok-4.7","providerID":"xai","variant":null,"votes":1},"paths":["/home/runner/work/_temp/sol-native-recovery/operator/orchestra.json","/home/runner/work/_temp/sol-native-recovery/config/orchestra/orchestra.json"],"sha256":"a06c7f0f010baf6609b475724ae1e9e2840e0d02e2309a8cef7dcb53293a3ede"},"hostedReview":{"required":true,"worktree":"/home/runner/work/hugr-orchestra/hugr-orchestra","receiptDirectory":"/home/runner/work/_temp/sol-native-recovery/hosted-review-receipts","publicKey":{"path":"/home/runner/work/_temp/sol-native-recovery/operator/hosted-review-public-key","bytes":60,"sha256":"79b28c90f02cb1b765894195a412b85909e2cb430dce8a4287a7414d887f9a4a","mode":256},"envelopes":[{"path":"/home/runner/work/_temp/sol-native-recovery/hosted-review-receipts/3c199f8ba92a808da542b387ef869dacf73cf9a2.json","bytes":5149,"sha256":"338877dd830f05cc171ec48e3e03fcb457f5a177c36460c20f600c6f10c4b3d6","mode":256}],"env":{"ORCHESTRA_REVIEW_CI_REQUIRED":"1","ORCHESTRA_REVIEW_CI_WORKTREE":"/home/runner/work/hugr-orchestra/hugr-orchestra","ORCHESTRA_REVIEW_CI_DIRECTORY":"/home/runner/work/_temp/sol-native-recovery/hosted-review-receipts","ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE":"/dev/null","ORCHESTRA_REVIEW_CI_GUARD_BASE":"d9785b747627c52e97b7647e94872973fb840c80"}},"custodyRecipient":{"path":"/home/runner/work/_temp/sol-native-recovery/operator/recipient.agepub","bytes":63,"sha256":"647a4ae36611483d04f2a31234f7df31976ab9140b8896c036dd83fbc735295b","mode":256},"gitSymbolicRefs":[{"name":"refs/remotes/origin/HEAD","target":"refs/remotes/origin/sol-native-review-base"}],"runtimeObjects":{"bundles":[],"packs":[{"bytes":1014156,"destinationRelative":"operator/recovery-r11/runtime-objects/historical-snapshots.pack","manifest":{"bytes":6404,"destinationRelative":"operator/recovery-r11/runtime-objects/sourcepack-manifest.json","sha256":"cc0e5b391ec40b80e810a8ea468f02bfa4107bc420ac3142b582508683526042"},"packID":"ca7386d28c531bf37efaf386dd2af7b6129534a9","roster":{"bytes":32218,"destinationRelative":"operator/recovery-r11/runtime-objects/objects-roster.json","sha256":"2f1891a822e0506e8520e80bbda5d9defe86198262ae7aeb921063b3dfdeb4d1"},"sha256":"297a7526b5b629402ac92179d8005e7d93046ecb7844f873c86f80bb10556dd0"}],"provenanceSHA256":"cc0e5b391ec40b80e810a8ea468f02bfa4107bc420ac3142b582508683526042","requiredBlobs":[]},"historicalDiagnostic":{"attestationSHA256":"be75c4b810966d7ff16f25d94d292cb6cdb99381d5fb9ac757399c18d01ac296","commit":"23df6a9351df48396fb96b0ae2c57d8a04105ae7","diagnosticLogSHA256":"8213954c4b3d001fadae5f76e06a242988310d6eb09e61cd1860be67b56c37e5","diagnosticStatus":"FAIL","path":"/home/runner/work/_temp/sol-candidate-diagnostic.rvy_myfl","tree":"1597b52eefbd131ac840770edea43dd7d4ca7371"},"legacy":{"bindingSHA256":"fd29f4a2befd194a398821366110e6bf5743215fffc27846a6826da3d3dcdf09","cohortManifestSHA256":"9c52a321c0835e1dfec1a71f321b7bb7ba468a524c98ce94a10b60f2b9677690","supplementManifestSHA256":"410df9e9afdcbe8ffd3887dd08e606fbe9d62f205bccef780ec8c7973fe7c4a3","archive":{"bytes":813575105,"sha256":"7c3476e7cd0ac6d1acd1c0885c61cd0db8b6ad0e1b7612cc9f5351337975d982"},"encryptedArchive":{"cipherBytes":813773929,"cipherSHA256":"5e189ba4c18aa54924db9c76de13be396982726c1919a5f3ce861ea89d461d6f"},"sourceHost":{"attempt":1,"jobID":143221740085,"runID":46811122274},"historicalCohortSourceHost":{"attempt":1,"jobID":143091863607,"runID":46773168140}},"materializedSupplement":{"sourceManifestSHA256":"810376d65de43551cd53b766d513eb0e311674f6c0499d1d1bf3e118b2a5c888","manifestSHA256":"29b54a56cdc6fc99cc836b31a333a11b494c0e0391aa69707f4baddd849ca6c6","manifestBytes":564037,"readbackSHA256":"f1b2fe522e594eadbe93c7c9c59aaea6daea3e86a7b4eb2b4b042fe938883f31","archive":{"bytes":7740720,"sha256":"09c8dab3ed707f2bdbf018b62e0aa940d0e26c5112229ee319c7f73c17a099a8"},"entries":104},"preservedNativeIdentity":{"activePointerSHA256":"8aac8deb044df8af34b021442fd660d29e87f5322c76e521e94386e91b806d7d","contextHash":"e8fcf3f6f6f14514493b8f20098ad808b82ed22c9de5d480348af81f99176d5f","contextID":"evt_maestro_context_9fa217ea2c6e4f21188fb3f250145b053df8237da23566d51fa0430c52b8e8bc","historicalPointerSHA256":"f4df7364ef41d542ad36015518bcad2cf0559f775e60115933363c2bc43fdad1","indexBytes":2149336,"indexSHA256":"8172d4007c780cdce979334ff866d826cd723a8d2e3c08d45d6a7c0f9ae47992","intentBytes":23842,"intentSHA256":"d3cffe03e03c30a171fdfbdcd2c3ee740c334ac47eadcf02c279f44b2a13ff80","permissionPreparationSHA256":"ff027ffb0387492d813cc9c7f3e52e4279bae516f8c8c8d9167f5a41ac00ef84","planID":"evt_maestro_plan_revision_e53807abc04a6c7c7f4ef177f9dca01a7e6ab17ecf0bcc66d04846b87714dfea","publicKeyBytes":60,"publicKeySHA256":"79b28c90f02cb1b765894195a412b85909e2cb430dce8a4287a7414d887f9a4a","refsSHA256":"d7449c15a1a0656f252ce2f57627279023e4ae608defef42b23236b522af6b66","reviewCall":{"assistantMessageID":"msg_23774a4bb001BXYb9Wi7PN2Eg0","callID":"call-5449432c-3649-4444-ac5c-b79d1c099ac4-0","id":"evt_2377611df001BmHvU8i72dwYUK","rawDataSHA256":"f11c80e8c1fc4ba1a05e0c30d2f97596c76aef8a9994c4c425a05b6efb7a6d6d","seq":7572,"tool":"maestro_request_review","type":"session.next.tool.called.1"},"reviewLeadID":"ses_lucy_review_3e66a3c180f7ea42cbc604c41d5bbb3afb02befaa27b020119d1d60a6ee44eff","validationID":"evt_maestro_validation_4c78ef078fcf8073389be7a23bd04eff4c04062da95296aa4690474dfad1322c","workCardHash":"6a469778c160615ffaae6187a4f904577fc0e50ee0c6e060957fba6812c22f15","workCardID":"sol-native-scope-recovery-v11"}}')
 OVERLAY_ROWS = json.loads('[{"name":"payload/01-index.raw","path":"/home/runner/work/hugr-orchestra/hugr-orchestra/.git/index","bytes":2149336,"sha256":"28fd4707aadd6cfaa12bdd564dd32df01ed198f9d4f5992143911de807a2e2fe","mode":384,"role":"current-case-index"},{"name":"payload/02-validation-preparation-r5.json","path":"/home/runner/work/_temp/sol-native-recovery/operator/history-r15/source-46952562052/native-proof/validation-preparation-r5.json","bytes":11648012,"sha256":"559d54e39bbc1896068600403be8dda06d82e9b9a64470cf4db562771de6005c","mode":256,"role":"historical-native-proof"},{"name":"payload/03-validation-observation-unbound-r5.json","path":"/home/runner/work/_temp/sol-native-recovery/operator/history-r15/source-46952562052/native-proof/validation-observation-unbound-r5.json","bytes":626199,"sha256":"62f16afff8f4ddbbcaae2fdac0ae9d363ecfa7833ca7174c6b6bcb55121a9ec0","mode":256,"role":"historical-native-proof"},{"name":"payload/04-validation-attempt-r5.json","path":"/home/runner/work/_temp/sol-native-recovery/operator/history-r15/source-46952562052/native-proof/validation-attempt-r5.json","bytes":46114,"sha256":"02b7f87ad3c2327243574497627edf8fb9b3cb410ea013fb04dd2a1b164b3b40","mode":256,"role":"historical-native-proof"},{"name":"payload/05-refused-validation-observer-r5.stderr","path":"/home/runner/work/_temp/sol-native-recovery/operator/history-r15/source-46952562052/native-proof/refused-validation-observer-r5.stderr","bytes":1409,"sha256":"1782b8b9580a54d0cc21933773c33b17061f0c14b83614b0d54a534bd1f788be","mode":256,"role":"historical-native-proof"},{"name":"payload/06-strict-epoch-facts.json","path":"/home/runner/work/_temp/sol-native-recovery/operator/history-r15/source-46952562052/strict-epoch-facts.json","bytes":2551,"sha256":"6e2eff140c7e83c86772ee7988b0b59cfbe595b4da3691d1210fd3053effd07d","mode":256,"role":"historical-index-evidence"},{"name":"payload/07-index-epoch-receipt.json","path":"/home/runner/work/_temp/sol-native-recovery/operator/history-r15/source-46952562052/index-epoch-receipt.json","bytes":5034,"sha256":"64133e1e7d401621a1930958d6e545809629107aeed538bb77e611e47dc82af6","mode":256,"role":"historical-index-evidence"},{"name":"payload/08-binding.json","path":"/home/runner/work/_temp/sol-native-recovery/operator/history-r15/source-46952562052/transport-r13/binding.json","bytes":26367,"sha256":"592d492c81befabb10343553276b067f7112c5ddb0974d130cefa1f8bf0fce6e","mode":256,"role":"historical-transport"},{"name":"payload/09-map.json","path":"/home/runner/work/_temp/sol-native-recovery/operator/history-r15/source-46952562052/transport-r13/map.json","bytes":22182,"sha256":"9bc1a19f738199ee1c57aff4c003021f3b6b2fcd85e44236155489039c9e4bb4","mode":256,"role":"historical-transport"},{"name":"payload/10-restoration-readback.json","path":"/home/runner/work/_temp/sol-native-recovery/operator/history-r15/source-46952562052/transport-r13/restoration-readback.json","bytes":28199,"sha256":"5592c884b9218cdf3d66740444ffe3e06c4b1436486104dc9f7113bc1586e133","mode":256,"role":"historical-transport"}]')
@@ -137,7 +160,7 @@ def validate_host(host):
     need(isinstance(host, dict) and set(host) == {'runID', 'jobID', 'attempt', 'workflowSource', 'branch'},
          'Complete observed executionHost required')
     need(all(type(host[key]) is int and host[key] > 0 for key in ('runID', 'jobID', 'attempt'))
-         and host['runID'] not in (46773168140, 46811122274, 46860061545, 46870857460, 46952562052)
+         and host['runID'] not in (46773168140, 46811122274, 46860061545, 46870857460, 46952562052, 47037069403)
          and HEX40.fullmatch(host['workflowSource']) and host['branch'] == 'sol-v10-transport',
          'A distinct observed execution host is required')
     return host
@@ -171,7 +194,7 @@ def validate_binding(binding):
          and isinstance(boundary['sessions'], list) and len(boundary['sessions']) == 13
          and len({row['id'] for row in boundary['sessions']}) == 13, 'Complete thirteen-session source boundary required')
     parent = next((row for row in boundary['sessions'] if row['id'] == SID), None)
-    need(parent and parent['head'] == 7704 and parent['headEventID'] == 'evt_2393990ae001d63LDrrOj1Lil9'
+    need(parent and parent['head'] == PARENT_SEQUENCE and parent['headEventID'] == PARENT_EVENT_ID
          and parent['headType'] == 'session.next.step.ended.2', 'Captured idle parent boundary differs')
     need(isinstance(b['currentPolicy']['rules'], list) and len(b['currentPolicy']['rules']) == 13,
          'Existing thirteen-rule policy required')
@@ -203,10 +226,22 @@ def project_boundary(facts):
 def validate_facts(raw, binding):
     need(sha(raw) == FACTS_SHA256, 'Actual final native facts required')
     value = parse(raw)
-    need(value['schema'] == 'sol-native-boundary-facts-r15' and value['executionHost'] is None
+    need(value['schema'] == 'sol-native-boundary-facts-7756' and value['executionHost'] is None
          and value['checkpointSourceHost'] == value['nativeProofHost'] == SOURCE_HOST
+         and value['historicalValidationProofHost'] == OVERLAY_SOURCE_HOST
+         and value['historicalCheckpointID'] == CHECKPOINT['checkpointID']
          and value['sourceDatabaseInventorySHA256'] == INVENTORY_SHA256, 'Facts attribution differs')
     need(project_boundary(value) == binding['boundary'], 'Explicit source boundary projection differs')
+    parent = value['parentBoundary']
+    need(parent['id'] == SID and parent['head'] == PARENT_SEQUENCE
+         and parent['headEventID'] == PARENT_EVENT_ID and parent['finish'] == 'stop'
+         and value['sealedParentPrefixSHA256'] == PARENT_SEALED_PREFIX_SHA256,
+         'Exact sealed terminal source boundary required')
+    need(value['preservedPlanAndCurrent'] == PLAN_AND_CURRENT
+         and value['originalObserverVerdict'] == ORIGINAL_OBSERVER_VERDICT
+         and value['originalObserverStderrSHA256'] == ORIGINAL_OBSERVER_STDERR_SHA256
+         and value['currentExecutionAuthorityCreated'] is False,
+         'Exact archived plan, CURRENT and original observer refusal required')
     for name in ('currentPolicy', 'nativeEvidence', 'parentSessionID', 'projectID'):
         need(value[name] == binding[name], 'Source fact projection differs: ' + name)
     need(value['reviewCallsAfterValidation'] == value['reviewReceiptsAfterValidation'] == []
@@ -217,7 +252,7 @@ def validate_facts(raw, binding):
 def validate_inventory(raw, facts):
     need(sha(raw) == INVENTORY_SHA256, 'Actual final database inventory required')
     value = parse(raw)
-    need(value['kind'] == 'sol-r15-read-only-final-checkpoint-inventory'
+    need(value['kind'] == 'sol-read-only-final-checkpoint-inventory-7756'
          and value['checkpointSourceHost'] == value['nativeProofHost'] == SOURCE_HOST
          and value['executionHost'] is None and value['journalMode'] == 'delete'
          and value['digestAlgorithmSourceSHA256'] == DRIVER_R13_SHA256, 'Inventory provenance differs')
@@ -240,9 +275,9 @@ def validate_overlay(raw):
     need(sha(raw) == OVERLAY_MANIFEST_SHA256 and len(raw) == 8283, 'Exact private overlay manifest required')
     value = parse(raw)
     need(value['schema'] == 'sol-native-filesystem-overlay-r15'
-         and value['checkpointSourceHost'] == value['nativeProofHost'] == SOURCE_HOST
-         and value['executionHost'] is None and value['sourceDatabaseInventorySHA256'] == INVENTORY_SHA256
-         and value['nativeBoundaryFactsSHA256'] == FACTS_SHA256, 'Overlay provenance differs')
+         and value['checkpointSourceHost'] == value['nativeProofHost'] == OVERLAY_SOURCE_HOST
+         and value['executionHost'] is None and value['sourceDatabaseInventorySHA256'] == OVERLAY_SOURCE_INVENTORY_SHA256
+         and value['nativeBoundaryFactsSHA256'] == OVERLAY_SOURCE_FACTS_SHA256, 'Overlay provenance differs')
     need([{key: row[key] for key in ('name', 'path', 'bytes', 'sha256', 'mode', 'role')}
           for row in value['entries']] == OVERLAY_ROWS, 'Exact ten retained overlay members required')
     for row in value['entries']:
@@ -372,6 +407,10 @@ def validate_bundle(bundle, expected_source_host=None, expected_native_proof_hos
             'restoredCredentials': r['restoredCredentials'], 'indexPolicy': b['indexPolicy'],
             'sourceManifestSHA256': b['sourcePins']['sourceManifestSHA256'],
             'originalReviewAbsent': facts['reviewCallsAfterValidation'] == facts['reviewReceiptsAfterValidation'] == [],
+            'preservedPlanAndCurrent': facts['preservedPlanAndCurrent'],
+            'sealedParentPrefixSHA256': facts['sealedParentPrefixSHA256'],
+            'originalObserverVerdict': facts['originalObserverVerdict'],
+            'originalObserverStderrSHA256': facts['originalObserverStderrSHA256'],
             'historicalAuthorityPortable': False}
 
 def checked_package(directory, expected_sha, schema=None):

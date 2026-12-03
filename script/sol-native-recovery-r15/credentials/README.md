@@ -1,15 +1,19 @@
 # R15 credential initialization and custody
 
-This package consumes the final d327 checkpoint from the completed host
-46952562052 / 143717983196 / attempt 1. Its source checkpoint is
-8e4d215440234f2f9db06761c330fe5c. The execution host is a separately observed,
-distinct Actions host. This package creates no plan, CURRENT, VALID, review,
-owner grant, arm, Task, C, landing, or Atlas authority.
+This package consumes the final d327 checkpoint
+d45fa3d57a29444688b5c46f6d12e781 at parent sequence 7756 from the closed
+host 47037069403 / 144015895933 / attempt 1. The execution host is a
+separately observed, distinct Actions host. The restored plan and CURRENT
+retain their original provenance. This package creates no plan, CURRENT,
+VALID, review, owner grant, arm, Task, C, landing, or Atlas authority.
 
 The actual checkpoint inventory and restoration prove nine existing credential
 identities whose values were redacted to "{}" by d327. The earlier sealed rows
 and same-ID refresh remain historical evidence; encrypted credentials and the
 old native cipher key are not restored or relabeled as current credentials.
+The source manifest separately pins the predecessor's R15 COLD bundle,
+receipt, and gate as historical records. The successor requires its own
+COLD receipt, gate, and durable custody acknowledgment.
 
 ## Composition and boundaries
 
@@ -37,8 +41,10 @@ initialization. Each phase and native write has its own exclusive, durable
 attempt marker. An uncertain result stops for reconciliation without retry.
 
 Custody uses the original qualified watcher 319f3cfa and byte-exact wrapper
-sources. The R15 common/launcher adapter verifies the new restoration and
-baseline. Cadence remains 180 seconds, lifetime 18000 seconds, at most three
+sources. The source manifest projects the watcher digest from the pinned
+historical manifest so the same qualified package serves the owner and host.
+The R15 common/launcher adapter verifies the new restoration and baseline.
+Cadence remains 180 seconds, lifetime 18000 seconds, at most three
 consecutive failures, and ACK freshness at most 900 seconds. The first durable
 ACK is required before COLD. Launch does not claim that first ACK has arrived.
 Only the owner's own older captures are eligible for the unchanged two-capture
@@ -131,8 +137,9 @@ supply or generate native IDs.
    verifies every receipt and the actual qualification before saving one new
    exclusive JSON evidence bundle.
 8. The new native authority component loads this bundle and calls the current
-   capture/verification immediately before any admission. Historical R14
-   plan/C6/VALID/receipt bytes remain history; no host fields are rewritten.
+   capture/verification immediately before each admission. The restored
+   R15 plan and CURRENT retain their original host fields. The earlier R14
+   C6 and VALID receipts retain their historical provenance.
 
 ### CLI shapes
 

@@ -132,6 +132,10 @@ class HandoffR15Tests(unittest.TestCase):
     def test_complete_real_restorer_cold_native_and_handoff_reconstruction(self):
         self.assertEqual(self.bound['authority'], self.f.authority)
         self.assertNotEqual(self.f.authority['executionHost'], self.b.SOURCE_HOST)
+        self.assertEqual(self.f.authority['planCurrentOrigin'], self.b.SOURCE_HOST)
+        self.assertEqual(self.f.authority['c6ValidationReviewHost'], self.f.authority['executionHost'])
+        self.assertEqual(self.bound['planObservation']['eventPrefix'], self.bound['baselinePrefix'])
+        self.assertEqual(set(self.bound['attempts']), {'validation', 'review'})
         self.assertFalse(self.f.authority['historicalR14PlanC6ValidationReusedAsCurrent'])
         self.assertEqual(self.bound['records']['native-validation.json']['id'],
                          self.f.review['input']['validationRecordID'])
@@ -145,21 +149,31 @@ class HandoffR15Tests(unittest.TestCase):
     def test_original_refusal_cannot_be_replaced_with_an_asserted_approve(self):
         bad = copy.deepcopy(self.bundle)
         value = self.b.parsed(self.b.unpack(bad['authority']))
-        value['result']['review']['data']['verdict'] = 'FIX_FIRST'
-        bad['authority'] = self.b.asset(self.b.encoded(value))
-        with self.assertRaises(ValueError):
-            H.reconstruct(bad, self.env, self.manifest)
+        changes = (
+            {'result': dict(value['result'], review=dict(value['result']['review'],
+                data=dict(value['result']['review']['data'], verdict='FIX_FIRST')))},
+            {'archivedObserverStderrSHA256': '0' * 64},
+            {'planCurrentOrigin': value['executionHost']},
+        )
+        for update in changes:
+            bad['authority'] = self.b.asset(self.b.encoded(dict(value, **update)))
+            with self.subTest(update=list(update)), self.assertRaises(ValueError):
+                H.reconstruct(bad, self.env, self.manifest)
 
     def test_attempt_cannot_use_old_source_host_or_retry_authority(self):
         for field, wrong in (('executionHost', self.b.SOURCE_HOST), ('sourceManifestSHA256', self.b.NATIVE_MANIFEST),
                              ('automaticRetryAllowed', True), ('campaignSHA256', '0' * 64)):
             with self.subTest(field=field):
                 bad = copy.deepcopy(self.bundle)
-                attempt = self.b.parsed(self.b.unpack(bad['phaseAttempts']['plan']))
+                attempt = self.b.parsed(self.b.unpack(bad['phaseAttempts']['validation']))
                 attempt[field] = wrong
-                bad['phaseAttempts']['plan'] = self.b.asset(self.b.encoded(attempt))
+                bad['phaseAttempts']['validation'] = self.b.asset(self.b.encoded(attempt))
                 with self.assertRaises(ValueError):
                     H.reconstruct(bad, self.env, self.manifest)
+        bad = copy.deepcopy(self.bundle)
+        bad['phaseAttempts']['plan'] = bad['phaseAttempts']['validation']
+        with self.assertRaisesRegex(ValueError, 'Only current VALID and review attempts'):
+            H.reconstruct(bad, self.env, self.manifest)
 
     def test_current_state_requires_new_source_card_and_method(self):
         for key, wrong in (('r15SourceManifestSHA256', self.b.VALIDATION_MANIFEST),

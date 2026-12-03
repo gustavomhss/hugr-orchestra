@@ -15,6 +15,7 @@ import time
 import types
 import urllib.request
 
+import bridge_archived_plan_r15 as archived
 import bridge_common_r15 as b
 
 def definition(raw, name):
@@ -40,17 +41,21 @@ def compile_function(raw, name, namespace, edits=()):
 def contract(env):
     old = env['historicalContract']
     space = dict(vars(old))
-    space.update(BASELINE=b.BASELINE, CARD=b.CARD, METHOD=b.METHOD, NAMESPACE=b.NAMESPACE,
+    space.update(BASELINE=b.CATALOG_BASELINE, CARD=b.CARD, METHOD=b.METHOD, NAMESPACE=b.NAMESPACE,
                  HISTORICAL_PLAN=b.SOURCE_PLAN_ID, HISTORICAL_CONTEXT=b.SOURCE_CONTEXT_ID,
                  HISTORICAL_VALID=b.VALIDATION_RECORD_ID, C6_WRAPPER_SHA256=env['wrapperSHA256'])
     current = types.SimpleNamespace(**space)
     hashes = {}
-    for name, key in (('bind_plan', 'historical-r4/round_contract_r14.py'),
-                      ('bind_validation', 'round_contract_r14.py'),
+    for name, key in (('bind_validation', 'round_contract_r14.py'),
                       ('bind_review', 'round_contract_r14.py'),
                       ('observation_events', 'round_contract_r14.py')):
         function, hashes[name] = compile_function(env['nativeFiles'][key], name, space)
         setattr(current, name, function)
+    def bind_plan(prepared, observed):
+        return archived.c6_bindings(prepared, observed, env['campaign'])
+
+    current.bind_plan = bind_plan
+    hashes['bind_plan'] = b.sha(env['ownFiles']['bridge_archived_plan_r15.py'])
     # Functions compiled earlier resolve this single isolated namespace at call time.
     for name in ('bind_plan', 'bind_validation', 'bind_review', 'observation_events'):
         space[name] = getattr(current, name)
@@ -91,10 +96,12 @@ def engine(env, current_contract, prepare, guard):
         ("set(packet) == {'schema', 'mode', 'preparation', 'observation'}",
          "set(packet) == {'schema', 'mode', 'campaign', 'preparation', 'observation', 'launchEnvironment'}",
          'explicit current C6 packet'),
-        ("path = g.ROUND / 'c6'; directory(g.ROUND); directory(path)",
-         "g.c6_environment(packet, prepared, before, env)\n    path = g.ROUND / 'c6'; directory(g.ROUND); directory(path)",
+        ("c.need(env['io'].regular(g.ROUND / 'plan/prepared.json') == prepared_raw, 'Original plan preparation differs')",
+         "g.c6_environment(packet, prepared, before, env)",
          'validate actual launch environment before outputs'),
-        ("wrapper = env['sourceDirectory'] / 'run_c6_r14.sh'", "wrapper = env['sourceDirectory'] / 'run_c6_r15.sh'", 'current wrapper path'),
+        ("wrapper = env['sourceDirectory'] / 'run_c6_r14.sh'",
+         "g.stage_restored_plan(prepared_raw, observed_raw, prepared, env)\n    wrapper = env['sourceDirectory'] / 'run_c6_r15.sh'",
+         'materialize read-only plan and current C2 evidence before the one C6 attempt'),
         ("c.need(env['io'].regular(wrapper) == env['ownFiles']['run_c6_r14.sh'],", "c.need(env['io'].regular(wrapper) == env['ownFiles']['run_c6_r15.sh'],", 'current wrapper raw'),
         ("env['ownFiles']['historical-c6-manifest-v11.json']",
          "env['nativeFiles']['historical-c6-manifest-v11.json']", 'retained C6 manifest'),
@@ -112,7 +119,8 @@ def engine(env, current_contract, prepare, guard):
         ("'nativeInputSubmitted': False, 'canonicalIndexWritten': False}",
          "'nativeInputSubmitted': False, 'canonicalIndexWritten': False,\n"
          "        'campaign': prepared['campaign'], 'checkpointSourceHost': b.SOURCE_HOST,\n"
-         "        'historicalNativeProofHost': b.SOURCE_HOST, 'launchEnvironment': c.asset(c.encoded(launch_environment)),\n"
+         "        'historicalNativeProofHost': b.SOURCE_HOST, 'planCurrentOrigin': b.SOURCE_HOST,\n"
+         "        'launchEnvironment': c.asset(c.encoded(launch_environment)),\n"
          "        'launchEnvironmentHelperSHA256': b.C6_ENVIRONMENT_HELPER_SHA256}",
          'explicit current C6 host/environment and historical origins'),
     )

@@ -18,12 +18,21 @@ CID = 'cred_2342217a90011cSCOUs58E33uJ'
 LABEL = 'sol-native-tutubom-46773168140'
 RUNTIME = '541ca9da4779a96a11eb6e0df36ec3c9aaf14127'
 RUNTIME_TREE = '5151455c82e888bcfdfd019fb46870326bf9de59'
-SOURCE_HOST = {'runID': 46952562052, 'jobID': 143717983196, 'attempt': 1,
-               'workflowSource': 'fbc3bee464dea4ff0d4fe027de49174882a92262', 'branch': 'sol-v10-transport'}
-CHECKPOINT = {'checkpointID': '8e4d215440234f2f9db06761c330fe5c',
-              'receiptSHA256': '8bf9ea241ed8b3b93d28be129752719ae011d56d3d7b6e4a64a1b0c150bc8808',
-              'ciphertextSHA256': 'c75eefa4fdb9b6a69f13cf0e47f79fc3e7fc3c67072114dce3c41955ae47c002',
-              'ciphertextBytes': 976931730}
+SOURCE_HOST = {'runID': 47037069403, 'jobID': 144015895933, 'attempt': 1,
+               'workflowSource': '6a3a5dad5f08d86f5e8cdc3df70fce67182f8b09', 'branch': 'sol-v10-transport'}
+CHECKPOINT = {'checkpointID': 'd45fa3d57a29444688b5c46f6d12e781',
+              'receiptSHA256': 'a1da5a5997f3183b77e9a903ca411508b44879aa071d0b93f9418caaf5090512',
+              'ciphertextSHA256': '0127070f8ab34417647db5e2f92764f54203203a2798efe22aaf53cb1038339e',
+              'ciphertextBytes': 978132146}
+RETIRED_RUNS = frozenset((46773168140, 46811122274, 46860061545, 46870857460, 46952562052, SOURCE_HOST['runID']))
+PREDECESSOR_COLD = {
+    'executionHost': SOURCE_HOST,
+    'sourceManifestSHA256': 'c8ae82fc1df4b2f34abf39e6ed41aa310b0c9c8642a4009d9186e9f3a92b2229',
+    'gateSHA256': '3cd0cb05a0a237b71e66a1a8e43bc662573c11ef03127361b8b70e0fc5c313db',
+    'receiptSHA256': 'ef8047e61aa4c3ece4778a0927cf84a795a35ecea241250919553768e8a807f9',
+    'bundleSHA256': 'adbd4df1ef2c6970b0c782a0baf77ff35d45c9681d5a4c77c55469f0c4b0815a',
+    'historicalOnly': True,
+}
 HISTORY = {'coldSourceManifestSHA256': 'c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523',
            'coldReceiptSHA256': 'e9076df12a3579e8a5a6514c1b25cb18f93572c853570524827e3f7edfe71b76',
            'coldGateSHA256': 'e7d820e5f1110c7e3ff52e9d4db4ee3e8eb73c696fa7142f2fe90e100975cf56',
@@ -96,7 +105,7 @@ def actual_host(host):
          and all(type(host[k]) is int and host[k] > 0 for k in ('runID', 'jobID', 'attempt'))
          and isinstance(host['workflowSource'], str) and re.fullmatch('[a-f0-9]{40}', host['workflowSource'])
          and host['branch'] == 'sol-v10-transport'
-         and host['runID'] not in {46773168140, 46811122274, 46860061545, 46870857460, 46952562052},
+         and host['runID'] not in RETIRED_RUNS,
          'distinct actual execution host required')
 
 def native_source(original):
@@ -143,6 +152,12 @@ def package(files, expected):
         need(type(row['bytes']) is int and len(files[row['path']]) == row['bytes']
              and sha(files[row['path']]) == row['sha256'], 'source member differs')
     source_pins(files, expected)
+    historical = decode(files['historical/source-manifest.json'])
+    need(digest(manifest.get('qualifiedWatcherSHA256'))
+         and manifest['qualifiedWatcherSHA256'] == historical['qualifiedWatcherSHA256'],
+         'qualified watcher projection differs')
+    need(manifest.get('predecessorColdEvidence') == PREDECESSOR_COLD,
+         'historical predecessor COLD evidence differs')
     return manifest
 
 def source_qualification(bundle, files, manifest, qualifier, expected):

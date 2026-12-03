@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import PurePosixPath
 
+import bridge_archived_plan_r15 as archived
 import bridge_common_r15 as b
 
 def native_qualification(value, env):
@@ -65,7 +66,7 @@ def historical(bundle, env):
     plan = p.plan_of(validation)
     c6_raw = b.unpack(validation['sources']['c6']); c6 = b.parsed(c6_raw)
     state = validation['state']
-    b.need(validation['executionHost'] == plan['executionHost'] == c6['executionHost'] == b.SOURCE_HOST
+    b.need(validation['executionHost'] == plan['executionHost'] == c6['executionHost'] == b.HISTORICAL_VALIDATION_HOST
            and validation['sourceManifestSHA256'] == state['r14SourceManifestSHA256'] == b.VALIDATION_MANIFEST
            and plan['sourceManifestSHA256'] == b.PLAN_MANIFEST,
            'Native source/proof hosts or original operation generations changed')
@@ -76,7 +77,7 @@ def historical(bundle, env):
            and b.sha(bound['record']['data']['workCard'].encode()) == b.WORK_CARD_SHA256,
            'Exact current native VALID/card/terminal boundary required')
     b.need((state['hostRun'], state['hostJob'], state['hostAttempt']) ==
-           tuple(b.SOURCE_HOST[key] for key in ('runID', 'jobID', 'attempt')),
+           tuple(b.HISTORICAL_VALIDATION_HOST[key] for key in ('runID', 'jobID', 'attempt')),
            'Historical state was relabeled as the new execution host')
     value = {'validationRecordID': bound['record']['id'],
              'workCard': bound['record']['data']['workCard'],
@@ -94,7 +95,7 @@ def historical(bundle, env):
                       'validationEnvelope': proof, 'validationPreparationSHA256': b.sha(validation_raw),
                       'validationObservationSHA256': b.sha(observed_raw),
                       'c6ResponseSHA256': b.sha(c6_raw), 'historicalStateSHA256': b.sha(b.encoded(state)),
-                      'workCardSHA256': b.WORK_CARD_SHA256, 'nativeProofHost': dict(b.SOURCE_HOST),
+                      'workCardSHA256': b.WORK_CARD_SHA256, 'nativeProofHost': dict(b.HISTORICAL_VALIDATION_HOST),
                       'historicalFixFirstSHA256': b.FIX_FIRST_SHA256,
                       'historicalEvidenceRelabeled': False, 'planResubmitted': False,
                       'validationResubmitted': False, 'c6Reexecuted': False}}
@@ -117,81 +118,24 @@ def restoration(bundle, env):
 def campaign(campaign_raw, env):
     value = b.parsed(campaign_raw)
     b.need(isinstance(value, dict) and set(value) ==
-           {'schema', 'history', 'actualPlanInput', 'restoration', 'cold'}
-           and value['schema'] == 'sol-native-recovery-campaign-r15', 'Complete R15 campaign bundle required')
-    h = historical(b.parsed(b.unpack(value['history'])), env)
-    actual_raw = b.unpack(value['actualPlanInput'])
-    b.need(b.sha(actual_raw) == b.ACTUAL_PLAN_INPUT_SHA256, 'Use the exact observed native R14 input, not the refused expected input')
-    actual_input = b.parsed(actual_raw)
-    old_actual = b.unpack(h['c6']['reconciliation'])
-    actual_from_reconciliation = b.unpack(b.parsed(old_actual)['actualInput'])
-    b.need(actual_from_reconciliation == actual_raw, 'Observed six-byte plan correction differs from retained actual proof')
+           {'schema', 'history', 'archivedPlan', 'restoration', 'cold'}
+           and value['schema'] == 'sol-native-recovery-campaign-r15', 'Complete successor campaign bundle required')
+    history = historical(b.parsed(b.unpack(value['history'])), env)
     restored = restoration(b.parsed(b.unpack(value['restoration'])), env)
     pins = restored['transportPins']
     b.need(pins['sourceDatabaseInventorySHA256'] == b.SOURCE_INVENTORY_SHA256
            and pins['nativeBoundaryFactsSHA256'] == b.SOURCE_FACTS_SHA256,
-           'Exact final source inventory and native boundary facts required')
+           'Exact 7756 source inventory and native boundary facts required')
+    archived_plan = archived.bind_assets(b.parsed(b.unpack(value['archivedPlan'])),
+        restored, env['contract'].no_execution)
     cold = env['credentials'].validate_bundle(b.parsed(b.unpack(value['cold'])), restored,
         source_manifest_sha=env['dependencyPins']['credentials'], qualifier=env['qualifier'])
     b.need(cold['executionHost'] == restored['executionHost'] and b.digest(cold['gateSHA256']),
-           'Fresh native round requires the new host COLD proof')
-    return {'raw': campaign_raw, 'bundle': value, 'history': h, 'actualPlanInput': actual_input,
+           'Successor executor requires fresh COLD evidence')
+    return {'raw': campaign_raw, 'bundle': value, 'history': history, 'archivedPlan': archived_plan,
             'restoration': restored, 'cold': cold,
             'descriptor': {'bytes': len(campaign_raw), 'sha256': b.sha(campaign_raw)}}
 
-def amendment(bound, env):
-    host = bound['restoration']['executionHost']
-    cold = bound['cold']
-    return (
-        'Explicit current recovery round ' + b.METHOD + ' continues the same original SOL campaign after '
-        'the exact final checkpoint ' + b.CHECKPOINT_ID + ' from Actions46952562052/143717983196/1. '
-        'Keep all fifteen preceding constraints verbatim as historical provenance. Their unchanged product '
-        'scope, intent, runtime, case, workflow, permissions and quality requirements remain binding. Only '
-        'their prior current transport, catalog, plan/context, C6, validation, work-card and review identity '
-        'fields are superseded by the actual new R15 records described here. '
-        'The new execution host is actual Actions ' + str(host['runID']) + '/' + str(host['jobID']) + '/' +
-        str(host['attempt']) + ', workflow source ' + host['workflowSource'] + ', branch ' + host['branch'] + '. '
-        'Checkpoint source and historical native-proof host remain46952562052/143717983196/1. '
-        'Runtime remains541ca9da4779a96a11eb6e0df36ec3c9aaf14127; case HEAD3c199f8ba92a808da542b387ef869dacf73cf9a2, '
-        'tree e31ac27d009ee9112a62ebce499f7f0b12225614, base a20cdb9e3cdb60c1dba51cd525b1666c59d27a07, '
-        'original Session ' + b.SID + ' and project ' + b.PROJECT + ' are unchanged. '
-        'The exact previous native plan input has SHA256 ' + b.ACTUAL_PLAN_INPUT_SHA256 +
-        '; it already contains the observed six-byte Markdown separator difference. Do not reconstruct the '
-        'previous refused expected input or normalize any additional value. '
-        'The previous plan/CURRENT, C6 and VALID ' + b.VALIDATION_RECORD_ID + ', and card SHA256 ' +
-        b.WORK_CARD_SHA256 + ' remain genuine historical evidence from4695, not current new-host authority. '
-        'No Standard review, presentation, owner reply, grant or Task for that previous VALID is claimed. '
-        'Obtain one actual new successful maestro_workflows catalog after sequence7704, one complete new native '
-        'plan and matching grounded CURRENT context, then stop. Fresh source-pinned C6 must execute on this '
-        'new host against those real new catalog/plan/Session bindings. Only after actual C6 PASS may a new '
-        'R15 work card and VALID be created, followed by independent Standard review. No old C6 or VALID '
-        'is relabeled, resubmitted or used as the new result. '
-        'The restored prefix, source inventory ' + b.SOURCE_INVENTORY_SHA256 + ', boundary facts ' +
-        b.SOURCE_FACTS_SHA256 + ', original thirteen permission rules and their recorded event remain exact. '
-        'The original8172-to28fd index epoch remains historical. R15 restores28fd exactly at mode0600. '
-        'Before any Task, a readonly comparison may accept only the first24 bytes of each version2 index entry '
-        '(ctime,mtime,device,inode stat-cache fields). UID,GID,size,mode,OID,flags,paths,padding,extensions '
-        'and checksum validity remain exact; record the actual current SHA and physical readback. No operator '
-        'index write or reset is authorized and no writer is identified. After native Task dispatch, this '
-        'pre-Task comparator no longer applies: only the actual native index and H3 Task bindings govern. '
-        'New same-ID COLD source ' + env['dependencyPins']['credentials'] + ' produced gate ' + cold['gateSHA256'] +
-        ' on this new host; it is separate from old COLD/renewal13c1, submits no Session input, and does not '
-        'authorize execution. Current credential validity must be at least3600 seconds before each native admission. '
-        'Preserve the same fourteen Own units, six published workflow parameters, ordered writes only '
-        'packages/tui/src/util/error.ts and exact frozen packages/tui/test/util/error.test.ts, worker intent '
-        'd3cffe03e03c30a171fdfbdcd2c3ee740c334ac47eadcf02c279f44b2a13ff80 (23842bytes), taskIntent '
-        'ac88d63e1219a99227e19a72a947f2bd55e2f2995f21c9d7463080abc112cd26, frozen N and e599 diagnostic. '
-        'Do not resume, release, reset or replay any historical Task, arm, grant, ledger or failed review. '
-        'The unused v11 arm token/label/retryBudget3 metadata and published Sprint retry_budget0 remain unchanged. '
-        'The previously qualified C2 supplemental operator probe remains mandatory at the actual held candidate '
-        'and at both pre-signing/pre-publication gates; it does not replace B/N, e599, hosted C, native code '
-        'review, blocking judge, settlement, integration or Atlas. The complete FIX_FIRST7587 remains preserved. '
-        'C4 is OPEN/P2 outside these two product writes; no waiver, fix or reviewer disposition is claimed. '
-        'C22 stays deferred and C5P2 cleanup stays open. Retain the original six case checks and hosted digest '
-        'without rerunning or relabeling B/N. Only the future actual matching APPROVE, presentation, separately '
-        'delegated first normal owner reply and native grant can precede the same original Task. '
-        'No permission expansion, product-scope change or execution consent is created by this preparation.'
-    )
 
 def base_preparation(phase, native_input, bound, manifest, expected, sources, env):
     b.need(phase in b.PHASES and b.digest(manifest) and type(expected) is int and expected >= b.BASELINE,
@@ -203,21 +147,19 @@ def base_preparation(phase, native_input, bound, manifest, expected, sources, en
             'campaign': bound['descriptor'],
             'transportPins': dict(bound['restoration']['transportPins'], coldGateSHA256=bound['cold']['gateSHA256']),
             'expectedSequence': expected, 'input': native_input,
-            'request': b.asset(env['contract'].request(phase, native_input)), 'sources': sources,
+            **({'request': b.asset(env['contract'].request(phase, native_input))} if phase != 'plan' else {}),
+            'sources': sources,
             'nativeInputSubmitted': False, 'ownerConsentCreated': False,
             'executionAuthorityCreated': False, 'taskCreated': False}
 
 def prepare_plan(campaign_raw, manifest, env):
     bound = campaign(campaign_raw, env)
     env['campaign'] = bound
-    value = copy.deepcopy(bound['actualPlanInput'])
-    b.need(len(value['constraints']) == 15, 'Preserve the exact fifteen previous constraints')
-    value['methodVersion'] = b.METHOD
-    value['constraints'].append({'source': 'maestro', 'value': amendment(bound, env)})
-    # No other native input field is edited. The qualified binder compares the entire actual input.
-    result = base_preparation('plan', value, bound, manifest, b.BASELINE, {}, env)
+    result = base_preparation('plan', bound['archivedPlan']['actualInput'], bound, manifest, b.BASELINE, {}, env)
+    result['planCurrentOrigin'] = dict(b.SOURCE_HOST)
     result['c2Qualification'] = copy.deepcopy(bound['history']['plan']['c2Qualification'])
     return result
+
 
 def documentary_plan(plan, env):
     bound = env['campaign']
@@ -264,7 +206,7 @@ def check_launch(report, plan, env):
 def check_c6(report, plan, observed, modules, env):
     result = env['documents'].check_c6(report, plan, observed, modules)
     check_launch(report, plan, env)
-    b.need(report['campaign'] == plan['campaign']
+    b.need(report['campaign'] == plan['campaign'] and report['planCurrentOrigin'] == b.SOURCE_HOST
            and report['checkpointSourceHost'] == report['historicalNativeProofHost'] == b.SOURCE_HOST,
            'Fresh C6 source and historical evidence origins differ')
     return result
@@ -279,14 +221,17 @@ def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, e
     bindings, delivery, readable, c6_text = check_c6(report, plan, observed, env['nativeModules'], env)
     env['campaign'] = bound
     card = env['documents'].card_text(documentary_plan(plan, env), bindings, c6_text, report['c2Delivery'])
-    card += ('\n\n## R15 host transition and preserved previous authority\n\n'
-             'The R15 amendment above is the current host/planning authority. The previous source checkpoint '
-             + b.CHECKPOINT_ID + ' and its actual plan/C6/VALID/card remain immutable historical evidence. '
-             'Historical card SHA256 ' + b.WORK_CARD_SHA256 + '; original VALID ' + b.VALIDATION_RECORD_ID +
-             '. They do not authorize this host. The fresh C6 above ran on the actual new R15 execution host. '
-             'Current restoration proof SHA256 ' + b.sha(b.encoded(bound['restoration'])) +
-             '; current COLD gate ' + bound['cold']['gateSHA256'] + '. Current and historical hosts are distinct. '
-             'No prior native result is relabeled and no product or permission scope has changed.\n')
+    card += ('\n\n## Checkpoint 7756 and successor execution\n\n'
+             'The original plan and grounded CURRENT were recorded on Actions '
+             + '/'.join(str(b.SOURCE_HOST[key]) for key in ('runID', 'jobID', 'attempt')) +
+             ' before checkpoint ' + b.CHECKPOINT_ID + '. Their exact native records and catalog are preserved. '
+             'The original complete-input observer refusal remains recorded with its exact six-byte reconciliation '
+             + archived.PINS['receipt'] + '. The current host above produced fresh C6. '
+             'The live COLD gate ' + bound['cold']['gateSHA256'] +
+             ' and the exact successor restoration establish its execution identity. '
+             'VALID and independent Standard review must be produced on this executor. '
+             'The earlier R14 card ' + b.WORK_CARD_SHA256 + ' and VALID ' + b.VALIDATION_RECORD_ID +
+             ' are archival evidence. Product scope and native permission rules carry forward.\n')
     old = b.parsed(b.unpack(bound['history']['plan']['sources']['originalState']))
     state = copy.deepcopy(old)
     state.update(bindings)
@@ -300,6 +245,9 @@ def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, e
         historicalR14StateSHA256=b.sha(b.encoded(bound['history']['state'])),
         historicalR14WorkCardSHA256=b.WORK_CARD_SHA256,
         historicalR14ValidationRecordID=b.VALIDATION_RECORD_ID,
+        planCurrentOrigin=dict(b.SOURCE_HOST),
+        archivedPlanReceiptSHA256=archived.PINS['receipt'],
+        archivedObserverStderrSHA256=archived.PINS['observerStderr'],
         checkpointSourceHost=dict(b.SOURCE_HOST), historicalNativeProofHost=dict(b.SOURCE_HOST),
         r15SourceManifestSHA256=manifest, campaignSHA256=bound['descriptor']['sha256'],
         c2SupplementQualification=plan['c2Qualification'], c2ReviewerDelivery=report['c2Delivery'])
@@ -353,6 +301,9 @@ def validate_preparation(campaign_raw, value, manifest, env):
     return value
 
 def checked_observation(prepared, observed, env, *, terminal=True):
+    if prepared['phase'] == 'plan':
+        archived.c6_bindings(prepared, observed, env['campaign'])
+        return observed
     env['contract'].observation_events(prepared, observed, terminal=terminal)
     expected = {'schema': 'sol-native-recovery-observation-provenance-r15',
                 'executionHost': prepared['executionHost'], 'sourceManifestSHA256': prepared['sourceManifestSHA256'],
@@ -415,7 +366,10 @@ def authority(campaign_raw, prepared_raw, observed_raw, manifest, env):
             'workerIntent': env['contract'].INTENT_SHA, 'taskIntent': env['contract'].TASK_INTENT,
             'frozenN': env['contract'].FIXED_ASSETS['frozenN']},
         'historicalFixFirstSHA256': b.FIX_FIRST_SHA256,
-        'currentPlanC6ValidationHost': prepared['executionHost'],
+        'planCurrentOrigin': dict(b.SOURCE_HOST),
+        'c6ValidationReviewHost': prepared['executionHost'],
+        'archivedPlanReceiptSHA256': archived.PINS['receipt'],
+        'archivedObserverStderrSHA256': archived.PINS['observerStderr'],
         'historicalR14PlanC6ValidationReusedAsCurrent': False,
         'ownerConsentCreated': False, 'executionAuthorityCreated': False, 'taskCreated': False}
 

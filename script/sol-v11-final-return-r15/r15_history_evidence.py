@@ -121,7 +121,7 @@ def transport(package, links, evidence):
     V, F, S = package.historical.support.base, package.historical.frozen, package.historical.support
     refs = links["transport"]["historicalR13"]
     projected_links = dict(links, transport=refs)
-    host = package.nativeEnv["common"].SOURCE_HOST
+    host = package.nativeEnv["common"].HISTORICAL_VALIDATION_HOST
     expected = {key: evidence.hash(refs[name]) for key, name in
         (("bindingSHA256", "restorationBinding"), ("transportMapSHA256", "mapping"),
          ("restorationReadbackSHA256", "bootstrap"), ("coldGateSHA256", "coldGate"),
@@ -155,21 +155,59 @@ def campaign_history(package, bound, refs, evidence):
     for name, raw in wanted.items():
         V.need(evidence.raw[evidence.require(refs[name])] == raw, "Retained R14 raw history differs: " + name)
     V.need(h["proof"] == bound["authority"]["historyProof"]
-           and h["proof"]["nativeProofHost"] == b.SOURCE_HOST
+           and h["proof"]["nativeProofHost"] == b.HISTORICAL_VALIDATION_HOST
            and h["plan"]["sourceManifestSHA256"] == b.PLAN_MANIFEST
            and h["validation"]["sourceManifestSHA256"] == b.VALIDATION_MANIFEST
            and h["proof"]["nativeVerifierSourceManifestSHA256"] == b.NATIVE_MANIFEST
            and bound["authority"]["sourceManifestSHA256"] not in (b.PLAN_MANIFEST, b.VALIDATION_MANIFEST, b.NATIVE_MANIFEST),
            "Historical plan/C6/VALID/observer generations were attributed to the new round")
-    V.need(b.unpack(reconciliation["actualInput"]) == b.unpack(bound["campaign"]["bundle"]["actualPlanInput"]),
-           "Fresh plan did not start from the retained actual prior input")
     cold = b.parsed(b.unpack(bound["campaign"]["bundle"]["cold"]))
     for name, asset in (("historicalColdReceipt", "coldReceipt"), ("historicalColdGate", "coldGate"),
                         ("historicalRefreshReceipt", "refreshReceipt")):
         V.need(evidence.raw[evidence.require(refs[name])] == package.nativeEnv["credentials"].unpack(cold["history"][asset]),
                "Historical credential evidence was rewritten: " + name)
-    return {"historicalNativeProofHost": b.SOURCE_HOST, "originalPlanManifestSHA256": b.PLAN_MANIFEST,
+    return {"historicalNativeProofHost": b.HISTORICAL_VALIDATION_HOST, "originalPlanManifestSHA256": b.PLAN_MANIFEST,
             "c6ValidationManifestSHA256": b.VALIDATION_MANIFEST, "validationObserverManifestSHA256": b.NATIVE_MANIFEST,
             "sourceRawSHA256": {name: V.sha(raw) for name, raw in wanted.items()},
             "historyProof": h["proof"], "historicalEvidenceRelabeled": False,
             "oldPlanOrValidationReplayedOnCurrentHost": False}
+
+
+def archived_plan(package, bound):
+    """Cross-check the restored prefix and original refusal against the campaign retained in the return."""
+    V, b = package.historical.support.base, package.nativeEnv["common"]
+    campaign, authority = bound["campaign"], bound["authority"]
+    saved, restored = campaign["archivedPlan"], campaign["restoration"]
+    archive = b.parsed(b.unpack(campaign["bundle"]["archivedPlan"]))
+    raw_pins = {name: V.sha(b.unpack(asset)) for name, asset in archive.items()}
+    boundary, receipt = saved["boundary"], saved["receipt"]
+    V.need(authority["planCurrentOrigin"] == restored["checkpointSourceHost"]
+           == boundary["historicalExecutionHost"] == b.SOURCE_HOST
+           and authority["c6ValidationReviewHost"] == restored["executionHost"]
+           and restored["executionHost"] != b.SOURCE_HOST
+           and boundary["historicalClosedCheckpointID"] == restored["checkpoint"]["checkpointID"]
+           == b.CHECKPOINT_ID,
+           "Retain the original Plan and CURRENT at source checkpoint 7756 with separate successor execution")
+    V.need(boundary["terminalPrefix"] == bound["baselinePrefix"]
+           and boundary["terminalPrefix"]["throughSequence"] == b.BASELINE
+           and boundary["terminalPrefix"]["rawEventsSHA256"] == restored["sealedParentPrefixSHA256"],
+           "Archived Plan and CURRENT prefix differs from the installed checkpoint")
+    V.need(raw_pins["receipt"] == authority["archivedPlanReceiptSHA256"] == boundary["reconciliationSHA256"]
+           and raw_pins["observerStderr"] == authority["archivedObserverStderrSHA256"]
+           == restored["originalObserverStderrSHA256"] == saved["observerStderrSHA256"]
+           and receipt["originalObserverVerdict"] == restored["originalObserverVerdict"]
+           and boundary["originalFinalCustodyFailureRetained"] is True,
+           "Raw archived reconciliation, observer refusal or original custody result differs")
+    pins = restored["preservedPlanAndCurrent"]
+    diagnostic = {item["id"]: item for item in saved["diagnostic"]["events"]}
+    records = [bound["records"][name] for name in ("native-plan.json", "native-context.json")]
+    V.need(len(pins) == len(records), "Exact restored Plan and CURRENT roster required")
+    for record, pin in zip(records, pins):
+        row = diagnostic.get(record["id"])
+        V.need(row is not None and all(row[key] == record[key] == pin[key] for key in ("id", "seq", "type"))
+               and V.sha(row["rawData"].encode()) == pin["rawDataSHA256"],
+               "Archived Plan or CURRENT event differs from its source record attested at restore")
+    return {"planCurrentOrigin": authority["planCurrentOrigin"], "checkpointID": b.CHECKPOINT_ID,
+            "terminalPrefix": boundary["terminalPrefix"], "planAndCurrent": pins,
+            "sourceRawSHA256": raw_pins, "originalObserverVerdict": restored["originalObserverVerdict"],
+            "originalFinalCustodyFailureRetained": True}

@@ -5,7 +5,6 @@ import contextlib
 import copy
 import json
 from pathlib import Path
-import sys
 import types
 from unittest import mock
 
@@ -41,6 +40,26 @@ class BridgeFixture:
         cold_module = isolated('r15_cross_cold_fixture', cold_path.read_bytes(), cold_path,
                               {'credentials_r15': env['credentials'], 'credential_cold_r15': env['credentialsEntry']})
         self.cold_fixture = cold_module.CredentialFixture(); self.stack.callback(self.cold_fixture.close)
+        directory = env['directories']['handoff']
+        old_entry = entry.load('r15_fixture_historical_handoff_entry', env['handoffFiles']['handoff_r14.py'],
+                               directory / 'handoff_r14.py')
+        files, own = old_entry.bootstrap(directory, env['dependencyPins']['handoffR14'])
+        modules = own['handoff_source_r13'].load_qualified(files, directory)
+        fixture_source = files['synthetic_handoff_r14.py'].decode()
+        old = '        self.f = fixture_module.Fixture(self.modules, q)'
+        if fixture_source.count(old) != 1:
+            raise ValueError('Qualified historical fixture host anchor changed')
+        fixture_source = fixture_source.replace(old,
+            '        fixture_module.HOST = ' + repr(dict(b.HISTORICAL_VALIDATION_HOST)) + '\n' + old, 1)
+        imports = {name: own[name] for name in ('handoff_authority_r14', 'handoff_prepare_r13', 'handoff_source_r13')}
+        history_module = isolated('r15_cross_historical_fixture', fixture_source.encode(),
+                                  directory / 'synthetic_handoff_r14.py', imports)
+        self.historical = history_module.HandoffFixture(files, modules, env['dependencyPins']['handoffR14'],
+                                                        b.sha(files['handoff_r14.py']), own)
+        self.stack.callback(self.historical.close)
+        h = self.historical
+        self.raws = h.f.raws
+        self.actual_plan_raw = b.unpack(h.reconciliation_bundle['actualInput'])
         restore_path = env['directories']['restorer'] / 'test_restore_r15.py'
         restore_imports = {'restore_r15': env['restorationContract']}
         for name in ('filesystem_r15', 'driver_r15', 'prepare_binding_r15'):
@@ -65,7 +84,16 @@ class BridgeFixture:
             raise ValueError('One public synthetic restore credential roster required')
         restore_tests = isolated('r15_cross_restore_fixture', ast.unparse(restore_tree).encode(), restore_path, restore_imports)
         self.restore_tests = restore_tests
-        self.restore_fixture = self.stack.enter_context(restore_tests.fixture(contract=env['restorationContract']))
+        self.observer_stderr = b'ValueError: Complete native plan input differs (synthetic observer)\n'
+        restorer = env['restorationContract']
+        self.archive_assets = self.make_archived_plan(restorer)
+        diagnostic = b.parsed(b.unpack(self.archive_assets['diagnostic']))
+        archived_rows = {event['id']: event for event in diagnostic['events']}
+        record_pins = [dict(row, rawDataSHA256=b.sha(archived_rows[row['id']]['rawData'].encode()))
+                       for row in restorer.PLAN_AND_CURRENT]
+        self.stack.enter_context(mock.patch.multiple(restorer,
+            ORIGINAL_OBSERVER_STDERR_SHA256=b.sha(self.observer_stderr), PLAN_AND_CURRENT=record_pins))
+        self.restore_fixture = self.stack.enter_context(restore_tests.fixture(contract=restorer))
         self.restoration_bundle = copy.deepcopy(self.restore_fixture.bundle)
         self.restoration_proof = env['restore'].validate_bundle(self.restoration_bundle)
         self.stack.enter_context(mock.patch.dict(env['credentials'].CHECKPOINT,
@@ -76,33 +104,12 @@ class BridgeFixture:
         # Run the real cross-component validators; only fixed synthetic data oracles are scoped below.
         self.cold_proof = env['credentials'].validate_bundle(self.cold_bundle, self.restoration_proof,
             source_manifest_sha=env['dependencyPins']['credentials'], qualifier=env['qualifier'])
-        directory = env['directories']['handoff']
-        old_entry = entry.load('r15_fixture_historical_handoff_entry', env['handoffFiles']['handoff_r14.py'],
-                               directory / 'handoff_r14.py')
-        files, own = old_entry.bootstrap(directory, env['dependencyPins']['handoffR14'])
-        modules = own['handoff_source_r13'].load_qualified(files, directory)
-        fixture_source = files['synthetic_handoff_r14.py'].decode()
-        old = '        self.f = fixture_module.Fixture(self.modules, q)'
-        if fixture_source.count(old) != 1:
-            raise ValueError('Qualified historical fixture host anchor changed')
-        fixture_source = fixture_source.replace(old,
-            '        fixture_module.HOST = ' + repr(dict(b.SOURCE_HOST)) + '\n' + old, 1)
-        imports = {name: own[name] for name in ('handoff_authority_r14', 'handoff_prepare_r13', 'handoff_source_r13')}
-        history_module = isolated('r15_cross_historical_fixture', fixture_source.encode(),
-                                  directory / 'synthetic_handoff_r14.py', imports)
-        self.historical = history_module.HandoffFixture(files, modules, env['dependencyPins']['handoffR14'],
-                                                        b.sha(files['handoff_r14.py']), own)
-        self.stack.callback(self.historical.close)
-        h = self.historical
         env.update(historicalContract=h.c, historicalPrepare=h.p, validationEnvelope=h.envelope,
                    nativeModules=h.modules, modules=h.modules, qualifier=h.qualifier)
-        self.raws = h.f.raws
-        self.actual_plan_raw = b.unpack(h.reconciliation_bundle['actualInput'])
         synthetic_pins = {
             'VALIDATION_PREPARATION_SHA256': b.sha(b.encoded(h.f.validation)),
             'VALIDATION_RECORD_ID': h.validation_envelope_bundle and h.envelope.VALIDATION_ID,
             'WORK_CARD_SHA256': h.f.validation['state']['workCardHash'],
-            'ACTUAL_PLAN_INPUT_SHA256': b.sha(self.actual_plan_raw),
             'SOURCE_INVENTORY_SHA256': self.restoration_proof['transportPins']['sourceDatabaseInventorySHA256'],
             'SOURCE_FACTS_SHA256': self.restoration_proof['transportPins']['nativeBoundaryFactsSHA256'],
             'FIX_FIRST_SHA256': h.c.FIXED_ASSETS['fixFirst']}
@@ -114,13 +121,17 @@ class BridgeFixture:
             'validationPreparation': b.asset(b.encoded(h.f.validation)),
             'validationEnvelope': b.asset(b.encoded(h.validation_envelope_bundle)),
             'nativeQualification': h.qualification()}
+        self.stack.enter_context(mock.patch.dict(p.archived.PINS,
+            {name: asset['sha256'] for name, asset in self.archive_assets.items()}, clear=True))
         self.campaign_bundle = {'schema': 'sol-native-recovery-campaign-r15',
-            'history': b.asset(b.encoded(self.history_bundle)), 'actualPlanInput': b.asset(self.actual_plan_raw),
+            'history': b.asset(b.encoded(self.history_bundle)),
+            'archivedPlan': b.asset(b.encoded(self.archive_assets)),
             'restoration': b.asset(b.encoded(self.restoration_bundle)), 'cold': b.asset(b.encoded(self.cold_bundle))}
         self.campaign_raw = b.encoded(self.campaign_bundle)
         self.campaign = p.campaign(self.campaign_raw, env); env['campaign'] = self.campaign
         composition = isolated('r15_cross_composition', env['files']['bridge_composition_r15.py'],
-                              HERE / 'bridge_composition_r15.py', {'bridge_common_r15': b})
+                              HERE / 'bridge_composition_r15.py',
+                              {'bridge_common_r15': b, 'bridge_archived_plan_r15': p.archived})
         env['contract'] = self.c = composition.contract(env)
         env['documents'] = composition.documents(env, self.c)
         facade = types.SimpleNamespace(documentary_plan=lambda plan, actual_env: p.documentary_plan(plan, actual_env),
@@ -133,12 +144,16 @@ class BridgeFixture:
         # No production predicate is changed or mocked by this fixture adaptation.
         source = ast.parse(env['nativeFiles']['historical-r4/synthetic_round_fixture.py'].decode())
         selected = next(node for node in source.body if isinstance(node, ast.ClassDef) and node.name == 'Fixture')
-        names = {'make_plan_observation', 'make_c6', 'make_validation_observation', 'make_review_observation'}
+        names = {'make_c6', 'make_validation_observation', 'make_review_observation'}
+        sequences = {7597: self.catalog_seq, 7598: self.catalog_seq + 1, 7600: 7734, 7602: b.BASELINE}
+        sequences.update({seq: b.BASELINE + seq - 7602 for seq in range(7603, 7610)})
+
         class Shift(ast.NodeTransformer):
             def visit_Constant(self, node):
-                if type(node.value) is int and 7597 <= node.value <= 7609:
-                    return ast.copy_location(ast.Constant(node.value + b.BASELINE - 7596), node)
+                if type(node.value) is int and node.value in sequences:
+                    return ast.copy_location(ast.Constant(sequences[node.value]), node)
                 return node
+
         nodes = [Shift().visit(copy.deepcopy(node)) for node in selected.body
                  if isinstance(node, ast.FunctionDef) and node.name in names]
         template_c = types.SimpleNamespace(**vars(self.c))
@@ -155,8 +170,7 @@ class BridgeFixture:
             exec(compile(ast.fix_missing_locations(ast.Module(body=[node], type_ignores=[])),
                          '<qualified-public-fixture-generator>', 'exec'), space)
         self.template = types.SimpleNamespace(modules=env['nativeModules'], plan=self.plan, c2=self.plan['c2Qualification'])
-        self.plan_observation = space['make_plan_observation'](self.template)
-        self.add_attempt('plan', self.plan, self.plan_observation)
+        self.plan_observation = p.archived.observation(self.campaign['archivedPlan'])
         self.template.plan_observation = self.plan_observation
         self.c6 = space['make_c6'](self.template)
         self.complete_c6()
@@ -178,6 +192,67 @@ class BridgeFixture:
         self.authority = p.authority(self.campaign_raw, b.encoded(self.review),
                                     b.encoded(self.review_observation), self.manifest, env)
 
+    def make_archived_plan(self, restorer):
+        b = self.b
+        archived = self.p.archived
+        origin = dict(b.SOURCE_HOST)
+        self.catalog_seq = b.CATALOG_BASELINE + 1
+        actual = b.parsed(self.actual_plan_raw)
+        expected = b.parsed(b.unpack(self.historical.reconciliation_bundle['expectedInput']))
+        for value in (actual, expected):
+            value['methodVersion'] = b.METHOD
+            value['constraints'].append({'source': 'maestro', 'value': 'Synthetic archived work-card scope'})
+        self.actual_plan_raw = b.encoded(actual)
+        self.expected_plan_raw = b.encoded(expected)
+        catalog = self.event(self.catalog_seq, 'session.next.tool.called.1',
+            {'tool': 'maestro_workflows', 'callID': 'synthetic_catalog', 'input': {'workflow': actual['workflow']['documentID']}})
+        success = self.event(self.catalog_seq + 1, 'session.next.tool.success.1', {'callID': 'synthetic_catalog'})
+        call = self.event(7731, 'session.next.tool.called.1',
+            {'tool': 'maestro_record_plan_revision', 'input': actual}, archived.PLAN_CALL)
+        revision = self.event(7734, 'maestro.plan_revision.recorded.3',
+            dict(actual, id=b.SOURCE_PLAN_ID, sessionID=b.SID, revisionHash=b.SOURCE_PLAN_ID.rsplit('_', 1)[1]),
+            b.SOURCE_PLAN_ID)
+        current = self.event(7747, 'maestro.context.recorded.2',
+            {'id': b.SOURCE_CONTEXT_ID, 'projectID': b.PROJECT, 'sessionID': b.SID,
+             'planRevisionID': revision['id'], 'planRevisionHash': revision['data']['revisionHash'],
+             'status': 'CURRENT', 'mode': 'GROUNDED', 'directory': b.CASE,
+             'contextHash': b.SOURCE_CONTEXT_ID.rsplit('_', 1)[1]}, b.SOURCE_CONTEXT_ID)
+        terminal = self.event(b.BASELINE, 'session.next.step.ended.2', {'finish': 'stop'}, archived.TERMINAL)
+        selected = {event['seq']: event for event in (catalog, success, call, revision, current, terminal)}
+        events = [selected.get(seq) or self.event(seq, 'session.next.step.started.1', {})
+                  for seq in range(b.CATALOG_BASELINE + 1, b.BASELINE + 1)]
+        diagnostic = {'executionHost': origin, 'readOnly': True, 'nativeInputSubmittedByReadback': False,
+                      'afterSequence': b.CATALOG_BASELINE, 'parentHead': b.BASELINE,
+                      'events': [{'id': event['id'], 'type': event['type'], 'seq': event['seq'],
+                                  'rawData': b.encoded(event['data']).decode()} for event in events]}
+        request_digest = b.sha(b.encoded({'syntheticExpectedPlan': expected}))
+        preparation = {'executionHost': origin, 'request': {'sha256': request_digest}, 'input': expected}
+        admission = {'executionHost': origin, 'httpStatus': 200, 'state': 'admitted',
+                     'preparationSHA256': b.sha(b.encoded(preparation)), 'requestSHA256': request_digest,
+                     'inputSHA256': b.sha(self.expected_plan_raw)}
+        receipt = {'executionHost': origin, 'disposition': 'archived-plan-and-current-reconciled-for-evidence',
+                   'nativeInputResubmitted': False, 'nativeRecordsRewritten': False,
+                   'currentExecutionAuthorityCreated': False, 'originalObserverVerdict': restorer.ORIGINAL_OBSERVER_VERDICT,
+                   'originalExpectedInputSHA256': b.sha(self.expected_plan_raw),
+                   'actualNativeInputSHA256': b.sha(self.actual_plan_raw),
+                   'planBindings': {'sessionID': b.SID, 'projectID': b.PROJECT, 'runtimeRevision': b.RUNTIME,
+                       'hostRun': origin['runID'], 'hostJob': origin['jobID'], 'hostAttempt': origin['attempt'],
+                       'planRevisionID': revision['id'], 'revisionHash': revision['data']['revisionHash'],
+                       'contextRecordID': current['id'], 'contextHash': current['data']['contextHash'],
+                       'catalogAfterSeq': b.CATALOG_BASELINE, 'catalogCallEventID': catalog['id'],
+                       'catalogSuccessEventID': success['id'], 'nativePlanSequence': revision['seq'],
+                       'nativeContextSequence': current['seq'], 'observedPlanTurnHead': b.BASELINE,
+                       'reviewerReadableOutputDirectory': b.ROOT + '/data/orchestra/tool-output'}}
+        boundary = {'historicalExecutionHost': origin, 'historicalClosedCheckpointID': b.CHECKPOINT_ID,
+                    'originalFinalCustodyFailureRetained': True, 'reconciliationSHA256': b.sha(b.encoded(receipt)),
+                    'terminalPrefix': {'throughSequence': b.BASELINE, 'eventCount': b.BASELINE + 1,
+                        'lastEventID': terminal['id'], 'lastSealHash': b.sha(b'synthetic archived seal'),
+                        'rawEventsSHA256': restorer.PARENT_SEALED_PREFIX_SHA256}}
+        return {'observerStderr': b.asset(self.observer_stderr),
+                **{name: b.asset(b.encoded(value)) for name, value in
+                   (('preparation', preparation), ('admission', admission), ('diagnostic', diagnostic),
+                    ('receipt', receipt), ('boundary', boundary))}}
+
     @staticmethod
     def event(seq, kind, data, identity=None):
         return {'id': identity or 'evt_synthetic_r15_' + str(seq), 'seq': seq, 'type': kind, 'data': data}
@@ -192,8 +267,7 @@ class BridgeFixture:
         return {'schema': 'sol-native-recovery-guard-r15', 'executionHost': prepared['executionHost'],
             'checkpointSourceHost': dict(self.b.SOURCE_HOST), 'historicalNativeProofHost': dict(self.b.SOURCE_HOST),
             'sourceManifestSHA256': self.manifest, 'parentHead': prepared['expectedSequence'],
-            'baselinePrefix': {'throughSequence': self.b.BASELINE, 'eventCount': self.b.BASELINE + 1,
-                'lastEventID': 'evt_synthetic_source_stop', 'lastSealHash': 'a' * 64, 'rawEventsSHA256': 'b' * 64},
+            'baselinePrefix': copy.deepcopy(self.plan_observation['eventPrefix']),
             'credentialCurrent': copy.deepcopy(self.current_credential), 'currentRestoration': {'proof': self.restoration_proof},
             'active': {}, 'pendingInputs': 0, 'nativeInputSubmitted': False, 'executionAuthorityCreated': False}
 
@@ -228,7 +302,8 @@ class BridgeFixture:
             'environment': environment, 'environmentSHA256': b.sha(self.env['launch'].canonical(environment)),
             'keyFileRead': False, 'nativeInputSubmitted': False}
         report.update(campaign=self.plan['campaign'], checkpointSourceHost=dict(b.SOURCE_HOST),
-            historicalNativeProofHost=dict(b.SOURCE_HOST), launchEnvironment=b.asset(b.encoded(launch)),
+            historicalNativeProofHost=dict(b.SOURCE_HOST), planCurrentOrigin=dict(b.SOURCE_HOST),
+            launchEnvironment=b.asset(b.encoded(launch)),
             launchEnvironmentHelperSHA256=b.C6_ENVIRONMENT_HELPER_SHA256,
             before=self.guard_value(self.plan), after=self.guard_value(self.plan))
         attempt = b.parsed(b.unpack(report['attempt']))

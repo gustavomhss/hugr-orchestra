@@ -94,8 +94,6 @@ def prior_phases(db, prepared, env, plan_observation=None):
     if prepared['phase'] == 'plan':
         if plan_observation is None:
             return b.SOURCE_PLAN_ID
-        b.need(regular(ROUND / 'plan/prepared.json', mode=0o600) == b.encoded(prepared),
-               'Current admitted plan preparation changed')
         bound = c.bind_plan(prepared, plan_observation)
         check_observation_records(db, plan_observation)
         return bound['planRevisionID']
@@ -105,8 +103,9 @@ def prior_phases(db, prepared, env, plan_observation=None):
     observed = b.parsed(b.unpack(validation['sources']['planObservation']))
     bound = c.bind_plan(plan, observed)
     b.need(regular(ROUND / 'plan/prepared.json', mode=0o600) == b.encoded(plan)
+           and regular(ROUND / 'plan/source-readback.json', mode=0o600) == b.encoded(observed)
            and regular(ROUND / 'c6/response.json', mode=0o600) == b.unpack(validation['sources']['c6']),
-           'Actual new R15 plan/C6 files changed')
+           'Restored plan evidence or actual successor C6 changed')
     check_observation_records(db, observed)
     if prepared['phase'] == 'review':
         b.need(regular(ROUND / 'validation/prepared.json', mode=0o600) == b.encoded(validation),
@@ -139,8 +138,15 @@ def guard(prepared, context, env, *, expected=None, idle=False, admission=False,
             b.need(type(expected) is int and head == expected, 'Native head changed before this single phase')
         b.need(db.execute('SELECT project_id,parent_id,directory FROM session WHERE id=?', (b.SID,)).fetchone()
                == (b.PROJECT, None, b.CASE), 'Original native Session placement changed')
-        c.no_execution(events_after(db, b.BASELINE))
+        successor_events = events_after(db, b.BASELINE)
+        c.no_execution(successor_events)
+        b.need(not any(event['type'] == 'session.next.tool.called.1'
+                       and event['data'].get('tool') in ('maestro_record_plan_revision', 'maestro_record_context')
+                       for event in successor_events),
+               'Successor operations cannot call plan or context recording')
         baseline = prefix(db, b.BASELINE)
+        b.need(baseline == bound['archivedPlan']['boundary']['terminalPrefix'],
+               'Original plan and CURRENT prefix/seals differ on the successor')
         initial = db.execute('SELECT type,data FROM event WHERE aggregate_id=? AND seq=?',
                               (b.SID, b.BASELINE)).fetchone()
         b.need(initial and initial[0] == 'session.next.step.ended.2'
@@ -152,7 +158,10 @@ def guard(prepared, context, env, *, expected=None, idle=False, admission=False,
         if idle:
             latest = db.execute("SELECT id FROM event WHERE aggregate_id=? AND type LIKE 'maestro.plan_revision.recorded.%' ORDER BY seq DESC LIMIT 1",
                                 (b.SID,)).fetchone()
-            b.need(latest == (target,), 'Current native plan was superseded')
+            latest_context = db.execute("SELECT id FROM event WHERE aggregate_id=? AND type LIKE 'maestro.context.recorded.%' ORDER BY seq DESC LIMIT 1",
+                                        (b.SID,)).fetchone()
+            b.need(latest == (target,) and latest_context == (b.SOURCE_CONTEXT_ID,),
+                   'Restored native plan or grounded CURRENT was superseded')
         pending = db.execute('SELECT count(*) FROM session_input WHERE promoted_seq IS NULL').fetchone()[0]
         b.need(db.execute('SELECT count(*) FROM scheduled_task WHERE enabled=1').fetchone() == (0,)
                and db.execute("SELECT count(*) FROM scheduled_task_run WHERE state='running'").fetchone() == (0,),
@@ -190,6 +199,15 @@ def historical_evidence(prepared, env, current=False):
             'currentColdProof': bound['cold'], 'historicalEvidenceRelabeled': False,
             'currentPhase': prepared['phase'], 'currentHost': prepared['executionHost'],
             'oldPhysicalStagesRequired': False, 'oldC6UsedAsCurrent': False}
+
+def stage_restored_plan(prepared_raw, observed_raw, prepared, env):
+    engine = env['engine']
+    folder = ROUND / 'plan'
+    engine.directory(folder)
+    env['runtime'].output(env, folder, 'prepared.json', prepared_raw)
+    env['runtime'].output(env, folder, 'source-readback.json', observed_raw)
+    engine.c2_delivery(prepared, env['nativeModules'], create=True)
+
 
 def c6_environment(packet, prepared, current_guard, env):
     raw = b.unpack(packet['launchEnvironment'])

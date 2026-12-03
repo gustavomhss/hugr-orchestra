@@ -1,12 +1,12 @@
 {
   "canonicalSourceDirectory": "/home/runner/work/_temp/sol-native-recovery/operator/transport-r15",
-  "checkpointID": "8e4d215440234f2f9db06761c330fe5c",
+  "checkpointID": "d45fa3d57a29444688b5c46f6d12e781",
   "checkpointSourceHost": {
     "attempt": 1,
     "branch": "sol-v10-transport",
-    "jobID": 143717983196,
-    "runID": 46952562052,
-    "workflowSource": "fbc3bee464dea4ff0d4fe027de49174882a92262"
+    "jobID": 144015895933,
+    "runID": 47037069403,
+    "workflowSource": "6a3a5dad5f08d86f5e8cdc3df70fce67182f8b09"
   },
   "entrypoint": "driver_r15.py",
   "externalDependencies": {
@@ -31,9 +31,9 @@
       "sha256": "b4c5a874072f09747324c21b4df20ea9ccf7ff6584b204d4bbc5a01a73695839"
     },
     {
-      "bytes": 23573,
+      "bytes": 24956,
       "path": "filesystem_r15.py",
-      "sha256": "fa353fa98788ac831f156fbca2808a0ba64e75d4c01664d6827203621a441d83"
+      "sha256": "46792895667416fed5fc5bb14e68c2b6cde75e589f3fd0d5526f5ad4555655f7"
     },
     {
       "bytes": 39547,
@@ -66,9 +66,9 @@
       "sha256": "7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454"
     },
     {
-      "bytes": 10178,
+      "bytes": 10436,
       "path": "README.md",
-      "sha256": "b48cef907ccf9046997964362bfcfa605f6487db6104517bf9293441be31d3f5"
+      "sha256": "660ba0cca0952346f521ac291bd676cf1f6a853b236fa091f4afdc23fe595e54"
     },
     {
       "bytes": 5738,
@@ -76,32 +76,39 @@
       "sha256": "56a61827310ea0fff57f3488edda94c783ae9f7db4b370d434a7c297b980f0a3"
     },
     {
-      "bytes": 40946,
+      "bytes": 43782,
       "path": "restore_r15.py",
-      "sha256": "e6bcd27227549604516372a69e2d00b8dd054d23b07e35e4bdb76f8edc43f3e6"
+      "sha256": "c425f61c5238176e439c5b36eefe8feb2fe597f113f6a2dceb483000f669c7c5"
     },
     {
-      "bytes": 28338,
+      "bytes": 30627,
       "path": "test_restore_r15.py",
-      "sha256": "587f70d0f7f1656f0317ad7ab2796bdd46cc47d05dc435c3ea1d06cc45f17c09"
+      "sha256": "19eb9a59d0e10f2d78685d2802226a930ffd560d7faaa59e0c72e87df3daab23"
     }
   ],
-  "filesystemRoster": {
-    "members": 373,
-    "sha256": "eebb5d08e15bdf0d0d35caf4f8150514344837feccd92bbda4713f13a73c8f9d"
-  },
-  "historicalSuiteReexecution": false,
-  "nativeBoundaryFactsSHA256": "5155be9e262b86c51b4f6d8845c5464979019a75aacafcbca11acccb85bfde95",
-  "nativeProofHost": {
+  "filesystemOverlaySourceHost": {
     "attempt": 1,
     "branch": "sol-v10-transport",
     "jobID": 143717983196,
     "runID": 46952562052,
     "workflowSource": "fbc3bee464dea4ff0d4fe027de49174882a92262"
   },
-  "revision": 2,
+  "filesystemRoster": {
+    "members": 373,
+    "sha256": "eebb5d08e15bdf0d0d35caf4f8150514344837feccd92bbda4713f13a73c8f9d"
+  },
+  "historicalSuiteReexecution": false,
+  "nativeBoundaryFactsSHA256": "4cd8b9750357fd486b4aaffa969015cee88ae2014b2f40608f4ef35412a9db1c",
+  "nativeProofHost": {
+    "attempt": 1,
+    "branch": "sol-v10-transport",
+    "jobID": 144015895933,
+    "runID": 47037069403,
+    "workflowSource": "6a3a5dad5f08d86f5e8cdc3df70fce67182f8b09"
+  },
+  "revision": 3,
   "schema": "sol-native-restorer-source-r15",
-  "sourceDatabaseInventorySHA256": "924bad04f275a00ddb44c65d3605050cef3406e6316f5c67e55981472542aff4",
+  "sourceDatabaseInventorySHA256": "04e0cfc1fe663d1942c9bd8d31f40a44c6f2bb8338b4a6e88269d4b48f6ade2b",
   "testCount": 24,
   "testPattern": "test_restore_r15.py",
   "workflow": ".github/workflows/sol-native-recovery-r15.yml"

@@ -157,12 +157,14 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
                      ("sol-v11-tail-r13-operation", "sol-native-tail-operation-r15")):
         need(old in prep_text, "wrapper schema anchor absent")
         prep_text = prep_text.replace(old, new)
-    prep_text = replace(prep_text, "expected_head > 7574", "expected_head > 7704", "restored current baseline")
+    prep_text = replace(prep_text, "expected_head > 7574", "expected_head > _r15_resume_boundary",
+                        "restored current baseline")
     prep_text = prep_text.replace("r13Provenance", "r15Provenance")
     prep = isolated("tail_prepare_r15_composed", prep_text,
         {"source": source, "_r14_c2": c2, "_r14_c2_package": c2_package,
          "_r14_historical_manifest": TAIL_MANIFEST_SHA256,
-         "_r14_current_source_directory": CURRENT_SOURCE_DIRECTORY})
+         "_r14_current_source_directory": CURRENT_SOURCE_DIRECTORY,
+         "_r15_resume_boundary": handoff["env"]["common"].BASELINE})
 
     runtime_text = tail_files["tail_runtime_r13.py"].decode()
     runtime_text = replace(runtime_text, "import tail_prepare_r13 as prep\n", "", "isolated preparation dependency")

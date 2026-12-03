@@ -36,8 +36,8 @@ def packet_preparation(packet, env, manifest):
     prepared_raw = b.unpack(packet['preparation'])
     prepared = p.validate_preparation(campaign_raw, b.parsed(prepared_raw), manifest, env)
     b.need(prepared['campaign'] == bound['descriptor'], 'Current packet campaign differs')
-    if mode in ('c6-environment', 'c6'):
-        b.need(prepared['phase'] == 'plan', 'C6 only follows the new actual plan/CURRENT')
+    b.need((prepared['phase'] == 'plan') == (mode in ('c6-environment', 'c6')),
+           'The archived plan may be used only for fresh C6. It cannot submit native input.')
     return prepared_raw, prepared
 
 def provenance(prepared):
@@ -53,8 +53,6 @@ def environment(packet, prepared, context, env):
     env['contract'].bind_plan(prepared, observed)
     before = g.guard(prepared, context, env, expected=observed['parentHead'], idle=True,
                      plan_observation=observed)
-    b.need(g.regular(g.ROUND / 'plan/prepared.json', mode=0o600) == b.encoded(prepared),
-           'Actual admitted current plan preparation changed')
     current = before['credentialCurrent']['process']
     expected = {key: current[key] for key in env['launch'].IDENTITY}
     b.need(type(expected['startTimeTicks']) is int and expected['startTimeTicks'] > 0,

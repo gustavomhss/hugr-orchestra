@@ -1,27 +1,27 @@
 {
   "schema": "sol-native-tail-source-r15",
-  "revision": 2,
+  "revision": 3,
   "entrypoint": "tail_r15.py",
   "testCount": 32,
   "testPattern": "test_*.py",
   "workflow": ".github/workflows/sol-v11-tail-r15.yml",
   "artifactName": "sol-v11-tail-r15-qualification",
-  "qualificationScope": "32 new synthetic integration methods; no historical suite execution",
+  "qualificationScope": "32 current synthetic integration methods for successor checkpoint 7756; no historical suite execution",
   "externalDependencies": {
     "historicalTailManifestSHA256": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
     "c2SourceManifestSHA256": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
-    "nativeSourceManifestSHA256": "d4d4fd6b169009676d5e790d45503bd00360941634ebdfd1c8c457d322817a0d"
+    "nativeSourceManifestSHA256": "cd68419bc93c6364e384e125dec0b408540d3a773cd3dbe605b0eefc5112d081"
   },
   "files": [
     {
       "path": "README.md",
-      "bytes": 10164,
-      "sha256": "9a4b3ae09a80cb8fd2ca75ea76acc07e4810bc1f9155da27739f0da9068ed7b0"
+      "bytes": 10279,
+      "sha256": "463dced941241d4bc87bfe12895c1f8d4ba8f39853882dcf051c3ca8fca7ef0d"
     },
     {
       "path": "tail_adapter_r15.py",
-      "bytes": 14432,
-      "sha256": "790406fcd47ad497e0ce2f008f6cf172c2d9d9bc5f70a9ee1cb7ddd35d926018"
+      "bytes": 14540,
+      "sha256": "05484f21a6bff3d5df97fc9f377cf6dcbb61f8c3b2509c5c078f93efcdece6b4"
     },
     {
       "path": "tail_c2_r14.py",
@@ -30,13 +30,13 @@
     },
     {
       "path": "tail_r15.py",
-      "bytes": 24830,
-      "sha256": "b685fafc528bf9a04d373a2a9e621f55566abdaa93dfc626f064555c7431ea7d"
+      "bytes": 24897,
+      "sha256": "78537f7829a523ede1f73d59b3d3ff59cccf7ef556b63f1bb4e7b2bd78bf9303"
     },
     {
       "path": "test_current_handoff_tail_r15.py",
-      "bytes": 22380,
-      "sha256": "b6e7b253c2cf6f1fa24962c439f4a377429013feb25cd87be3b367f6a38ddb7f"
+      "bytes": 22519,
+      "sha256": "f21d3df97d807537e07a42977768bf3184b8cbd9ed61a8d62c4276a71cc40603"
     },
     {
       "path": "test_tail_c2_r15.py",

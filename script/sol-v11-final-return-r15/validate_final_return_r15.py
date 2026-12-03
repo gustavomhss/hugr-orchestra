@@ -142,6 +142,7 @@ def core_validator(package, expected):
             package, retained["links"], evidence, retained["executionHost"], retained["pins"], old_policies, old_operators)
         history["r14CampaignHistory"] = package.r15_history_evidence.campaign_history(
             package, bound, links["r15"], evidence)
+        history["archivedPlanAndCurrent"] = package.r15_history_evidence.archived_plan(package, bound)
         tail = package.r15_tail_evidence.check(package, links, evidence, observation, completion, host, expected,
             policies["tail"], operators["tail"], policies["nativeBridge"],
             package.handoffBridge["operatorSHA256"], proof)
@@ -204,6 +205,7 @@ def validate(package, root, index_raw, links_id, host, expected, previous_sha, p
         historicalFinalSourceManifestSHA256=old.sourceManifestSHA256,
         checkpointSourceHost=package.nativeEnv["common"].SOURCE_HOST,
         historicalNativeProofHost=package.nativeEnv["common"].SOURCE_HOST,
+        historicalValidationProofHost=package.nativeEnv["common"].HISTORICAL_VALIDATION_HOST,
         v11SourceHost=old.frozen.V11_HOST, runtimeDeltaSourceHost=old.frozen.DELTA_HOST,
         historicalEvidenceRelabeled=False, freshC6ReceiptVerified=True,
         c6ReexecutedByThisGuard=False, liveHostObservedByThisGuard=False)

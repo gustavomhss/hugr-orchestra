@@ -279,6 +279,24 @@ def native_inputs(h, binding):
     inventory = h.validate_inventory(h.regular(h.TRANSPORT / 'database-inventory.json')[0], facts)
     return inventory, facts
 
+def verify_plan_prefix(h, rows, facts):
+    parent = facts['parentBoundary']
+    h.need(rows and [row[1] for row in rows] == list(range(parent['head'] + 1))
+           and rows[-1][0] == parent['headEventID'] and rows[-1][2] == parent['headEventType']
+           and rows[-1][4] == parent['sealHash'] and json.loads(rows[-1][3]).get('finish') == parent['finish'],
+           'Original terminal plan boundary differs')
+    digest = hashlib.sha256()
+    for row in rows:
+        digest.update(json.dumps(list(row), ensure_ascii=False, separators=(',', ':')).encode() + b'\n')
+    h.need(digest.hexdigest() == facts['sealedParentPrefixSHA256'],
+           'Raw parent prefix with all seals differs')
+    for pin in facts['preservedPlanAndCurrent']:
+        row = rows[pin['seq']]
+        h.need((row[0], row[2], row[4], h.sha(row[3].encode())) ==
+               (pin['id'], pin['type'], pin['sealHash'], pin['rawDataSHA256']),
+               'Original plan or CURRENT record differs')
+
+
 def verify_native(h, db, binding, mode='prefix', idle=True, *, allow_current_task=False):
     h.need(mode in ('baseline', 'prefix') and type(idle) is bool and type(allow_current_task) is bool
            and (not allow_current_task or (mode == 'prefix' and idle is False)),
@@ -290,6 +308,9 @@ def verify_native(h, db, binding, mode='prefix', idle=True, *, allow_current_tas
         projected = dict(result, schema='sol-complete-native-baseline-r15',
             algorithmSourceSHA256='0573956493444e4cc1a8fe1cce396d3043b2912be9d10ab64a02f5f6086bbdd4')
         h.need(projected == h.baseline_projection(inventory), 'Complete baseline projection differs')
+        rows = db.execute('SELECT id,seq,type,data,seal_hash FROM event WHERE aggregate_id=? AND seq<=? ORDER BY seq',
+                          (h.SID, facts['parentBoundary']['head'])).fetchall()
+        verify_plan_prefix(h, rows, facts)
         return projected
     current = []
     for expected in binding['boundary']['sessions']:
@@ -304,6 +325,8 @@ def verify_native(h, db, binding, mode='prefix', idle=True, *, allow_current_tas
         h.need(last[0] == expected['headEventID'] and last[2] == expected['headType']
                and last[4] == expected['sealHash'] and h.sha(last[3].encode()) == expected['headRawDataSHA256']
                and digest.hexdigest() == expected['rawEventsSHA256'], 'Restored native event prefix changed')
+        if expected['id'] == h.SID:
+            verify_plan_prefix(h, rows, facts)
         tail = db.execute('SELECT id,seq,type,data FROM event WHERE aggregate_id=? ORDER BY seq DESC LIMIT 1',
                           (expected['id'],)).fetchone()
         sequence = db.execute('SELECT seq FROM event_sequence WHERE aggregate_id=?', (expected['id'],)).fetchone()
@@ -331,6 +354,7 @@ def verify_native(h, db, binding, mode='prefix', idle=True, *, allow_current_tas
             'sourceBoundarySHA256': h.sha(h.encoded(binding['boundary'])),
             'sourceDatabaseInventorySHA256': binding['sourceDatabaseInventorySHA256'],
             'verifiedSourcePrefixes': len(current), 'sessions': current, 'nativeInputsPending': pending,
+            'sealedParentPrefixSHA256': facts['sealedParentPrefixSHA256'],
             'enabledSchedules': enabled, 'runningSchedules': running, 'databaseOpenedReadOnly': True,
             'providerExecutionStarted': False, 'credentialRowsCompared': False, 'fullDatabaseBytesCompared': False}
 

@@ -24,7 +24,6 @@ PROJECT = '6d2de99a197af9c167f4291bc31321b4dd341c0c'
 REMOTE_ROOT = '/home/runner/work/_temp/sol-native-recovery'
 CASE_DIRECTORY = '/home/runner/work/hugr-orchestra/hugr-orchestra'
 KEY_PATH = Path('/Users/gustavoschneiter/.ssh/id_ed25519')
-RETIRED_RUNS = {46773168140, 46811122274, 46860061545, 46870857460, 46952562052}
 HEX64 = re.compile(r'[0-9a-f]{64}\Z')
 HEX40 = re.compile(r'[0-9a-f]{40}\Z')
 ID32 = re.compile(r'[0-9a-f]{32}\Z')

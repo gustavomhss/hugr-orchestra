@@ -189,6 +189,8 @@ class CurrentTailIntegrationTests(unittest.TestCase):
                 self.build("candidate", changed)
 
     def test_all_six_candidate_programs_compile_with_current_guard_and_supplement(self):
+        with self.assertRaises(ValueError):
+            self.P.packet("c-attest", self.P.encoded(self.candidate), self.fixture.b.BASELINE)
         for phase in ("c-attest", "c-supplement", "c-gates", "c-official", "c-official-readback", "c-publish"):
             official = {"runID": 111, "jobID": 222, "attempt": 1} if phase == "c-official-readback" else None
             packet = self.P.packet(phase, self.P.encoded(self.candidate),

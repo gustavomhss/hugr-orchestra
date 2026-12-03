@@ -14,10 +14,11 @@ def checked_bundle(package, links, evidence, host, pins):
     bundle = evidence.json(refs["authorityBundle"])
     V.need(bundle_raw == H.encoded(bundle), "Actual canonical current authority bundle required")
     bound = H.reconstruct(bundle, env, pin); current = bound["authority"]
-    V.need(current["executionHost"] == host and current["checkpointSourceHost"] == env["common"].SOURCE_HOST
-           and current["historicalNativeProofHost"] == env["common"].SOURCE_HOST
-           and current["executionHost"] != current["historicalNativeProofHost"],
-           "Fresh authority executor and historical proof host were conflated")
+    V.need(current["executionHost"] == current["c6ValidationReviewHost"] == host
+           and current["checkpointSourceHost"] == current["historicalNativeProofHost"]
+           == current["planCurrentOrigin"] == env["common"].SOURCE_HOST
+           and host != current["planCurrentOrigin"],
+           "The archived plan and CURRENT and the fresh execution must have distinct origins")
     V.need(current["sourceManifestSHA256"] == current["state"]["r15SourceManifestSHA256"] == pin
            and current["transportPins"] == {key: pins[key] for key in
            ("bindingSHA256", "transportMapSHA256", "restorationReadbackSHA256",
@@ -36,9 +37,11 @@ def checked_bundle(package, links, evidence, host, pins):
     V.need(review["data"]["verdict"] == "APPROVE"
            and review["id"] != package.r15_history_evidence.FIX_FIRST_EVENT
            and review["seq"] > env["common"].BASELINE
-           and current["historicalR14PlanC6ValidationReusedAsCurrent"] is False
-           and current["currentPlanC6ValidationHost"] == host,
-           "A new native plan/C6/VALID/APPROVE chain on this executor is required")
+           and bound["records"]["native-validation.json"]["seq"] > env["common"].BASELINE
+           and bound["records"]["native-validation.json"]["seq"] < review["seq"]
+           and bound["c6"]["executionHost"] == host
+           and current["historicalR14PlanC6ValidationReusedAsCurrent"] is False,
+           "The successor must produce fresh C6, VALID and APPROVE in the same execution")
     return bundle, bound
 
 
@@ -174,6 +177,8 @@ def check(package, links, evidence, observation, completion, host, pins, policie
             "currentReadbacks": readbacks, "authorityBundleSHA256": bundle_sha,
             "currentReviewSHA256": evidence.hash(refs["currentReview"]),
             "currentC6ReadbackSHA256": evidence.hash(refs["c6Readback"]),
+            "planCurrentOrigin": bound["authority"]["planCurrentOrigin"],
+            "c6ValidationReviewHost": bound["authority"]["c6ValidationReviewHost"],
             "historicalFixFirstRetainedSeparately": True,
             "historicalR14PlanC6ValidationReusedAsCurrent": False,
             "c4Disposition": "OPEN/P2; no disposition created by this adapter",

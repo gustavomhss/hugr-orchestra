@@ -124,6 +124,7 @@ def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_direct
     credential_modules = {}
     for name in ('credentials_r15', 'credential_runtime_r15', 'credential_cold_r15', 'custody_common_r11'):
         credential_modules[name] = load(name, credential_files[name + '.py'], directories['credentials'] / (name + '.py'))
+    load('bridge_archived_plan_r15', files['bridge_archived_plan_r15.py'], directory / 'bridge_archived_plan_r15.py')
     own = {}
     for name in ('bridge_contract_r15', 'bridge_guard_r15', 'bridge_composition_r15', 'bridge_runtime_r15'):
         own[name] = load(name, files[name + '.py'], directory / (name + '.py'))
@@ -186,10 +187,13 @@ def main():
         cli.add_argument('--' + name + '-directory', type=Path, required=True)
     commands = cli.add_subparsers(dest='command', required=True)
     build = commands.add_parser('campaign')
-    input_args(build, 'history', 'actual_plan_input', 'restoration', 'cold')
+    input_args(build, 'history', 'archived_plan', 'restoration', 'cold')
     build.add_argument('--out', type=Path, required=True)
-    plan = commands.add_parser('prepare-plan'); input_args(plan, 'campaign')
+    plan = commands.add_parser('prepare-restored-plan'); input_args(plan, 'campaign')
     plan.add_argument('--out', type=Path, required=True)
+    plan_observation = commands.add_parser('archived-plan-readback')
+    input_args(plan_observation, 'campaign')
+    plan_observation.add_argument('--out', type=Path, required=True)
     validation = commands.add_parser('prepare-validation')
     input_args(validation, 'campaign', 'plan_preparation', 'plan_observation', 'c6')
     validation.add_argument('--out', type=Path, required=True)
@@ -236,13 +240,15 @@ def main():
     if args.command == 'campaign':
         value = {'schema': 'sol-native-recovery-campaign-r15',
                  **{name: b.asset(bound(args, attribute)) for name, attribute in
-                    (('history', 'history'), ('actualPlanInput', 'actual_plan_input'),
+                    (('history', 'history'), ('archivedPlan', 'archived_plan'),
                      ('restoration', 'restoration'), ('cold', 'cold'))}}
         p.campaign(b.encoded(value), env)
     else:
         campaign_raw = bound(args, 'campaign')
-        if args.command == 'prepare-plan':
+        if args.command == 'prepare-restored-plan':
             value = p.prepare_plan(campaign_raw, args.source_manifest_sha256, env)
+        elif args.command == 'archived-plan-readback':
+            value = p.archived.observation(p.campaign(campaign_raw, env)['archivedPlan'])
         elif args.command == 'prepare-validation':
             value = p.prepare_validation(campaign_raw, bound(args, 'plan_preparation'),
                 bound(args, 'plan_observation'), bound(args, 'c6'), args.source_manifest_sha256, env)

@@ -1,18 +1,22 @@
-# R15 restoration of the closed 46952562052 checkpoint
+# Restore the closed R15 executor at checkpoint 7756
 
-This component restores the actual final checkpoint 8e4d215440234f2f9db06761c330fe5c.
-It submits no native input and creates no review or product verdict. The previous
-host ended at its finite limit; the retained parent ends at sequence 7704, with no
-review call or receipt after its recorded VALID. Those plan/C6/VALID records remain
-historical. Their card names the closed execution host, so the next host needs its
-own current plan, C6, VALID and review.
+The restorer installs checkpoint d45fa3d57a29444688b5c46f6d12e781 from Actions
+47037069403 / 144015895933 / 1. The source run reached a terminal stop at 7756.
+Its deliberate-stop and final-custody gate failed. The operator separately acquired,
+verified and decrypted the retained final artifact.
+
+The original plan at 7734, CURRENT at 7747 and refused observer outcome retain
+their closed-host provenance. A distinct executor receives the exact archived
+prefix and produces its own C6, VALID and independent Standard review. The
+restorer submits no native input and creates no execution or review authority.
 
 ## Identity and source graph
 
-checkpointSourceHost and nativeProofHost retain the complete observed
-46952562052 / 143717983196 / 1 identity. executionHost is a distinct observed host.
-originalTransportSourceHost 46870857460 and runtimeDeltaSourceHost 46811122274
-remain historical fields, not aliases for either new identity.
+The checkpointSourceHost and nativeProofHost identify the closed R15 executor.
+The executionHost identifies the observed successor. The original filesystem
+overlay and earlier validation keep their Actions 46952562052 / 143717983196 / 1
+provenance. The originalTransportSourceHost 46870857460 and runtimeDeltaSourceHost
+46811122274 retain their historical meanings.
 
 The external R2 package is verified in full at shared/restorer-r13, manifest
 14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab. Its nine members,
@@ -24,9 +28,9 @@ qualified/index_stat_epoch_r13.py, SHA
 7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454. R15 calls only its
 generic pure comparison and physical readonly file reader.
 
-The aggregate publication has one workflow and three component jobs. This
-component has 24 new unittest methods. It does not rerun the 42 historical R2 or
-66 historical observer methods or report those as new qualification.
+The aggregate publication has one workflow and three component jobs. The
+restorer qualification covers 24 cases, including the 7756 source boundary
+and exact archived plan/CURRENT records.
 
 ## Exact materialization
 
@@ -35,17 +39,18 @@ Its restore produced these exact private copies:
 
 | Image | Bytes | SHA256 |
 |---|---:|---|
-| orchestra.sqlite | 976039936 | bf8187affe5c708b402c4a78069c2d2a86021f68d411a5775f3cd96709db50f6 |
-| authoring.sqlite3 | 651264 | 94a5b84eb08aee31ece19418757ad006aa302d10df3c39b329535eb61abedfd7 |
+| orchestra.sqlite | 977240064 | fcb7ca93e2526a38def78c90ed85453826198120a46f7f150a1c86b885829fb7 |
+| authoring.sqlite3 | 651264 | ed079f7feba2a521463ef9f7d280431907813e15862e76ccc3a29114e567fe10 |
 
-The source inventory is 417093 bytes / 924bad04f275a00ddb44c65d3605050cef3406e6316f5c67e55981472542aff4.
-It covers 75 noncredential tables, 490 Session prefixes, all aggregate heads and
-nine literal credential placeholders. Native facts are 18506 bytes /
-5155be9e262b86c51b4f6d8845c5464979019a75aacafcbca11acccb85bfde95. The raw facts and
-inventory remain unchanged. project_boundary performs the explicit schema
-projection required by the historical native snapshot: it requires
-headEventType == headType, retains headType and adds the existing canonical
-prefix encoding. It does not change the raw event data.
+The source inventory is 417148 bytes / 04e0cfc1fe663d1942c9bd8d31f40a44c6f2bb8338b4a6e88269d4b48f6ade2b.
+It covers the noncredential tables, all Session prefixes and aggregate heads,
+and nine literal credential placeholders. The native facts are 19961 bytes /
+4cd8b9750357fd486b4aaffa969015cee88ae2014b2f40608f4ef35412a9db1c.
+They pin the raw plan/CURRENT events, their seals and the refused observer
+verdict and stderr digest. Every pre- and post-dispatch parent-prefix check
+verifies the complete sealed prefix through 7756. The project_boundary
+projection retains headType and records the canonical prefix encoding after
+checking headEventType matches headType.
 
 The filesystem combines the exact historical base archive and R13 supplement,
 then the retained 10-file overlay b3c1662e45bf6b49fc90fa79151eea06f49f6bae5bb078030012694d8c5579f9.
@@ -54,13 +59,12 @@ eebb5d08e15bdf0d0d35caf4f8150514344837feccd92bbda4713f13a73c8f9d. The proof enfo
 this complete roster, not just selected overlay members. The source preparation
 has executionHost:null and does not claim native execution or qualification.
 
-The source ACK establishes durable checkpoint ciphertext and receipt. It is not a
-filesystem snapshot. The overlay names actual retained local raw sources. It
-contains the observed index, validation preparation, unbound validation
-observation, original validation attempt, refused observer stderr, index
-comparison facts/receipt, and three original transport documents. Historical
-files are new readonly 0400 copies in operator/history-r15; their old physical
-inodes and modes are not relabeled as current observations.
+The final checkpoint supplies the paired SQLite files. The original filesystem
+overlay supplies the previously observed index, validation preparation, unbound
+validation observation, original validation attempt, refused validation observer
+stderr, index comparison facts and receipt, and three transport documents. The
+restorer makes new read-only 0400 copies of these historical files under
+operator/history-r15 and preserves their source descriptors.
 
 ## Index scope
 
@@ -92,7 +96,8 @@ returns an immutable per-instance helper facade plus the complete source files.
 Qualified old modules and globals are not mutated.
 
 - validate_bundle(bundle, expected_source_host=None, expected_native_proof_host=None)
-  validates nine raw assets and returns sol-transport-restoration-proof-r15.
+  validates nine raw assets and returns sol-transport-restoration-proof-r15
+  with the preserved plan/CURRENT, sealed prefix and original refusal pins.
 - project_boundary(facts) is the explicit pure boundary schema projection.
 - load_context(transport_directory, expected_pins) accepts three common transport
   pins or the full five, and always validates inventory/facts pins. It reads proof
@@ -130,10 +135,10 @@ historical binding, inventory and facts. Global arguments to driver_r15.py are:
 Before upload-ready, install these private sources at operator/transport-r15:
 
 - binding.json (new current binding)
-- database-inventory.json (924bad source raw)
-- native-boundary-facts.json (5155be source raw)
-- source-checkpoint-receipt.json (8bf9ea source raw)
-- source-checkpoint-restoration.json (d327 stdout, 437 bytes / 679929)
+- database-inventory.json (04e0cfc1 source bytes)
+- native-boundary-facts.json (4cd8b975 source bytes)
+- source-checkpoint-receipt.json (a1da5a59 source bytes)
+- source-checkpoint-restoration.json (d327 stdout, 437 bytes / 45c6f3e9)
 
 The incoming directory contains base.zip, supplement.zip, overlay.private.zip,
 orchestra.sqlite, authoring.sqlite3 and the original recipient.agepub (0400).

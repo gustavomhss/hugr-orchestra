@@ -1,8 +1,6 @@
 """New R15 interfaces and single-attempt controls; all evidence and infrastructure are synthetic."""
 import contextlib
 import copy
-import json
-import os
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -76,24 +74,48 @@ class NativeBridgeTests(unittest.TestCase):
         self.assertNotEqual(proof['executionHost'], self.b.SOURCE_HOST)
         self.assertFalse(self.f.authority['historicalR14PlanC6ValidationReusedAsCurrent'])
 
-    def test_plan_preserves_fifteen_constraints_and_exact_scope(self):
-        expected = json.loads(self.f.actual_plan_raw)
-        actual = copy.deepcopy(self.f.plan['input'])
-        amendment = actual['constraints'].pop()
-        actual['methodVersion'] = expected['methodVersion']
-        self.assertEqual(actual, expected)
-        self.assertEqual(amendment['source'], 'maestro')
-        for fragment in ('first24 bytes', 'UID,GID,size,mode,OID,flags', 'at least3600',
-                         'Fresh source-pinned C6', 'C4 is OPEN/P2'):
-            self.assertIn(fragment, amendment['value'])
-        self.assertEqual(self.f.plan['expectedSequence'], 7704)
+    def test_restored_plan_preserves_complete_native_input_and_has_no_request(self):
+        expected = self.b.parsed(self.f.actual_plan_raw)
+        self.assertEqual(self.f.plan['input'], expected)
+        self.assertEqual(self.f.plan['expectedSequence'], self.b.BASELINE)
+        self.assertEqual(self.f.plan['planCurrentOrigin'], self.b.SOURCE_HOST)
+        self.assertEqual(self.f.plan_observation['executionHost'], self.b.SOURCE_HOST)
+        self.assertEqual(self.f.validation['state']['planCurrentOrigin'], self.b.SOURCE_HOST)
+        self.assertEqual(self.f.authority['planCurrentOrigin'], self.b.SOURCE_HOST)
+        self.assertEqual(self.f.authority['c6ValidationReviewHost'], self.f.plan['executionHost'])
+        self.assertEqual(self.f.c6['executionHost'], self.f.plan['executionHost'])
+        self.assertNotIn('request', self.f.plan)
+        self.assertNotIn('plan', self.f.attempts)
         self.assertFalse(self.f.plan['executionAuthorityCreated'])
 
     def test_refused_expected_plan_is_not_current_input(self):
-        value = copy.deepcopy(self.f.campaign_bundle)
-        old = self.b.unpack(self.f.historical.reconciliation_bundle['expectedInput'])
-        value['actualPlanInput'] = self.b.asset(old)
-        self.rejected(lambda: self.p.prepare_plan(self.b.encoded(value), self.f.manifest, self.env))
+        assets = copy.deepcopy(self.f.archive_assets)
+        diagnostic = self.b.parsed(self.b.unpack(assets['diagnostic']))
+        event = next(event for event in diagnostic['events'] if event['seq'] == 7731)
+        data = self.b.parsed(event['rawData'].encode())
+        data['input'] = self.b.parsed(self.f.expected_plan_raw)
+        event['rawData'] = self.b.encoded(data).decode()
+        assets['diagnostic'] = self.b.asset(self.b.encoded(diagnostic))
+        campaign = dict(self.f.campaign_bundle, archivedPlan=self.b.asset(self.b.encoded(assets)))
+        self.rejected(lambda: self.p.prepare_plan(self.b.encoded(campaign), self.f.manifest, self.env))
+
+    def test_archive_refusal_and_provenance_cannot_be_rehashed_into_new_evidence(self):
+        for name in self.f.archive_assets:
+            with self.subTest(asset=name):
+                raw = self.b.unpack(self.f.archive_assets[name])
+                assets = dict(self.f.archive_assets, **{name: self.b.asset(raw + b' ')})
+                campaign = dict(self.f.campaign_bundle, archivedPlan=self.b.asset(self.b.encoded(assets)))
+                with self.assertRaisesRegex(ValueError, 'Archived source bytes differ'):
+                    self.p.campaign(self.b.encoded(campaign), self.env)
+
+    def test_closed_executor_cannot_be_the_fresh_qualification_host(self):
+        closed = dict(self.b.SOURCE_HOST)
+        for changed in (closed, dict(closed, attempt=closed['attempt'] + 1)):
+            forged = dict(self.f.restoration_proof, executionHost=changed)
+            with self.subTest(executor=changed), self.assertRaisesRegex(ValueError, 'must remain distinct'):
+                self.b.exact_hosts(forged)
+        forged_plan = dict(self.f.plan, executionHost=closed)
+        self.rejected(lambda: self.c.bind_plan(forged_plan, self.f.plan_observation))
 
     def test_history_current_host_relabel_is_rejected(self):
         value = copy.deepcopy(self.f.history_bundle)
@@ -123,16 +145,19 @@ class NativeBridgeTests(unittest.TestCase):
 
     def test_plan_catalog_and_grounded_current_are_real_bound_records(self):
         bound = self.c.bind_plan(self.f.plan, self.f.plan_observation)
-        self.assertGreater(bound['nativePlanSequence'], 7704)
-        for change in ('input', 'catalog', 'context'):
+        self.assertEqual(bound['catalogAfterSeq'], self.b.CATALOG_BASELINE)
+        self.assertEqual(bound['observedPlanTurnHead'], self.b.BASELINE)
+        self.assertEqual(bound['nativePlanSequence'], 7734)
+        self.assertEqual(bound['nativeContextSequence'], 7747)
+        self.assertEqual(bound['hostRun'], self.f.plan['executionHost']['runID'])
+        for seq, field, changed in ((7731, 'type', 'session.next.tool.failed.1'),
+                                    (7705, 'id', 'evt_changed_catalog'),
+                                    (7747, 'id', 'evt_changed_context')):
             observed = copy.deepcopy(self.f.plan_observation)
-            if change == 'input':
-                observed['events'][2]['data']['input']['goal']['value'] += ' changed'
-            elif change == 'catalog':
-                observed['events'][1]['type'] = 'session.next.tool.failed.1'
-            else:
-                observed['events'][4]['data']['headSHA'] = '0' * 40
-            self.rejected(lambda: self.c.bind_plan(self.f.plan, observed))
+            row = next(row for row in observed['events'] if row['seq'] == seq)
+            row[field] = changed
+            with self.subTest(seq=seq):
+                self.rejected(lambda: self.c.bind_plan(self.f.plan, observed))
 
     def test_validation_uses_actual_outer_identity_without_data_id(self):
         bound = self.c.bind_validation(self.f.validation, self.f.validation_observation,
@@ -184,7 +209,7 @@ class NativeBridgeTests(unittest.TestCase):
 
     def test_observation_requires_new_provenance_and_complete_prefix(self):
         for change in ('provenance', 'prefix', 'request', 'guard'):
-            observed = copy.deepcopy(self.f.plan_observation)
+            observed = copy.deepcopy(self.f.validation_observation)
             if change == 'provenance':
                 observed['r15Provenance']['executionHost'] = dict(self.b.SOURCE_HOST)
             elif change == 'prefix':
@@ -193,14 +218,17 @@ class NativeBridgeTests(unittest.TestCase):
                 observed['requestSHA256'] = '0' * 64
             else:
                 observed['guard']['credentialCurrent']['gateSHA256'] = '0' * 64
-            self.rejected(lambda: self.p.checked_observation(self.f.plan, observed, self.env))
+            self.rejected(lambda: self.p.checked_observation(self.f.validation, observed, self.env))
+        archived = copy.deepcopy(self.f.plan_observation)
+        archived['executionHost'] = self.f.plan['executionHost']
+        self.rejected(lambda: self.p.checked_observation(self.f.plan, archived, self.env))
 
     def test_no_execution_during_planning_or_validation(self):
-        for phase, prepared, source in (('plan', self.f.plan, self.f.plan_observation),
-                                       ('validation', self.f.validation, self.f.validation_observation)):
+        for source in (self.f.plan_observation, self.f.validation_observation):
             observed = copy.deepcopy(source)
             observed['events'][0]['data'].update(tool='Task')
-            self.rejected(lambda: self.c.observation_events(prepared, observed))
+            with self.assertRaisesRegex(ValueError, 'Unexpected presentation, owner, arm or Task call'):
+                self.c.no_execution(observed['events'])
 
     def test_credential_current_uses_legacy_restorer_and_same_actual_proof(self):
         current = self.f.cold_fixture.current()
@@ -223,9 +251,11 @@ class NativeBridgeTests(unittest.TestCase):
             current, now=self.f.cold_fixture.receipt['candidateExpiresAtEpoch'], require_valid=True,
             source_manifest_sha=self.env['dependencyPins']['credentials'], qualifier=self.env['qualifier']))
 
-    def packet(self, mode):
+    def packet(self, mode, prepared=None):
+        if prepared is None:
+            prepared = self.f.plan if mode in ('c6', 'c6-environment') else self.f.validation
         return {'schema': self.b.PACKET_SCHEMA, 'mode': mode, 'campaign': self.b.asset(self.f.campaign_raw),
-                'preparation': self.b.asset(self.b.encoded(self.f.plan))}
+                'preparation': self.b.asset(self.b.encoded(prepared))}
 
     @contextlib.contextmanager
     def engine_context(self):
@@ -235,8 +265,9 @@ class NativeBridgeTests(unittest.TestCase):
             stack.enter_context(mock.patch.object(self.g, 'database', return_value=contextlib.nullcontext(object())))
             stack.enter_context(mock.patch.object(self.g, 'events_after', return_value=[]))
             guard = stack.enter_context(mock.patch.object(self.g, 'guard',
-                return_value=self.f.guard_value(self.f.plan)))
-            stack.enter_context(mock.patch.object(self.env['engine'], 'c2_delivery', return_value={}))
+                return_value=self.f.guard_value(self.f.validation)))
+            stack.enter_context(mock.patch.object(self.env['engine'], 'c2_delivery',
+                return_value=self.f.validation['state']['c2ReviewerDelivery']))
             post = stack.enter_context(mock.patch.object(self.env['engine'], 'post', return_value={'httpStatus': 202}))
             yield target, guard, post, stack
 
@@ -246,13 +277,25 @@ class NativeBridgeTests(unittest.TestCase):
             self.assertEqual(result['state'], 'inspected')
             self.assertFalse(folder.exists()); post.assert_not_called()
 
+    def test_archived_plan_cannot_inspect_admit_or_observe_on_the_successor(self):
+        with self.engine_context() as (folder, guard, post, stack):
+            for mode in ('inspect', 'admit', 'observe'):
+                packet = self.packet(mode, self.f.plan)
+                if mode == 'admit':
+                    packet['inspection'] = self.b.asset(self.b.encoded({'state': 'inspected'}))
+                with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, 'only for fresh C6'):
+                    self.r.execute(packet, {}, self.env, self.f.manifest)
+            self.assertFalse(folder.exists())
+            guard.assert_not_called()
+            post.assert_not_called()
+
     def test_single_attempt_is_durable_before_one_post(self):
         with self.engine_context() as (folder, guard, post, stack):
             inspection = self.r.execute(self.packet('inspect'), {}, self.env, self.f.manifest)
             packet = self.packet('admit'); packet['inspection'] = self.b.asset(self.b.encoded(inspection))
             def response(raw, io):
-                self.assertTrue((folder / 'plan/attempt.json').is_file())
-                marker = self.b.parsed((folder / 'plan/attempt.json').read_bytes())
+                self.assertTrue((folder / 'validation/attempt.json').is_file())
+                marker = self.b.parsed((folder / 'validation/attempt.json').read_bytes())
                 self.assertEqual(marker['requestSHA256'], self.b.sha(raw))
                 return {'httpStatus': 202}
             post.side_effect = response
@@ -268,7 +311,7 @@ class NativeBridgeTests(unittest.TestCase):
             post.side_effect = TimeoutError('synthetic transport uncertainty')
             result = self.r.execute(packet, {}, self.env, self.f.manifest)
             self.assertEqual(result['state'], 'response-uncertain')
-            self.assertTrue((folder / 'plan/response.json').is_file())
+            self.assertTrue((folder / 'validation/response.json').is_file())
             self.rejected(lambda: self.r.execute(packet, {}, self.env, self.f.manifest))
             self.assertEqual(post.call_count, 1)
 
@@ -276,9 +319,9 @@ class NativeBridgeTests(unittest.TestCase):
         with self.engine_context() as (folder, guard, post, stack):
             inspection = self.r.execute(self.packet('inspect'), {}, self.env, self.f.manifest)
             packet = self.packet('admit'); packet['inspection'] = self.b.asset(self.b.encoded(inspection))
-            guard.side_effect = [self.f.guard_value(self.f.plan), ValueError('synthetic changed current context')]
+            guard.side_effect = [self.f.guard_value(self.f.validation), ValueError('synthetic changed current context')]
             self.rejected(lambda: self.r.execute(packet, {}, self.env, self.f.manifest))
-            self.assertFalse((folder / 'plan/attempt.json').exists()); post.assert_not_called()
+            self.assertFalse((folder / 'validation/attempt.json').exists()); post.assert_not_called()
 
     def test_c6_first_environment_check_precedes_outputs(self):
         packet = self.packet('c6')
@@ -301,19 +344,20 @@ class NativeBridgeTests(unittest.TestCase):
                       launchEnvironment=self.f.c6['launchEnvironment'])
         space = self.env['engine'].namespace
         launch = self.b.parsed(self.b.unpack(self.f.c6['launchEnvironment']))
-        def regular(path):
-            return self.b.encoded(self.f.plan) if str(path).endswith('/plan/prepared.json') else self.env['files']['run_c6_r15.sh']
         with tempfile.TemporaryDirectory() as directory, \
              mock.patch.object(self.g, 'ROUND', Path(directory) / 'new-round'), \
              mock.patch.object(self.g, 'guard', return_value=self.f.guard_value(self.f.plan)), \
              mock.patch.object(self.g, 'c6_environment', side_effect=[launch, ValueError('synthetic drift')]) as checked, \
-             mock.patch.object(self.env['io'], 'regular', side_effect=regular), \
+             mock.patch.object(self.g, 'stage_restored_plan') as stage, \
+             mock.patch.object(self.env['io'], 'regular', return_value=self.env['files']['run_c6_r15.sh']), \
              mock.patch.object(self.env['io'], 'output', return_value=None), \
              mock.patch.dict(space, {'directory': mock.Mock(), 'exclusive': mock.Mock()}), \
              mock.patch.object(space['subprocess'], 'run', side_effect=AssertionError('unexpected process')) as process:
             self.rejected(lambda: self.env['engine'].run_c6(packet, self.b.encoded(self.f.plan),
                                                            self.f.plan, {}, self.env))
             self.assertEqual(checked.call_count, 2)
+            stage.assert_called_once_with(self.b.encoded(self.f.plan), self.b.encoded(self.f.plan_observation),
+                                          self.f.plan, self.env)
             space['exclusive'].assert_not_called(); process.assert_not_called()
 
     def test_actual_process_projection_is_explicit_for_c6(self):
@@ -336,12 +380,12 @@ class NativeBridgeTests(unittest.TestCase):
             self.assertEqual((folder / 'evidence.json').stat().st_mode & 0o777, 0o600)
 
     def test_observer_composes_real_event_binding_without_post(self):
-        prepared = self.f.plan; source = self.f.plan_observation
+        prepared = self.f.validation; source = self.f.validation_observation
         class DB:
             def execute(inner, query, args=()):
                 result = source['parentHead'] if 'max(seq)' in query else 0
                 return types.SimpleNamespace(fetchone=lambda: (result,))
-        attempt = self.b.unpack(self.f.attempts['plan'])
+        attempt = self.b.unpack(self.f.attempts['validation'])
         q = self.env['nativeModules']['continuation_r11']
         with mock.patch.object(self.g, 'guard', return_value=self.f.guard_value(prepared)), \
              mock.patch.object(self.g, 'database', return_value=contextlib.nullcontext(DB())), \
@@ -352,7 +396,8 @@ class NativeBridgeTests(unittest.TestCase):
              mock.patch.object(self.env['engine'], 'post', side_effect=AssertionError('observer posted')) as post:
             result = self.r.observe(self.b.encoded(prepared), prepared, {}, self.env)
         self.p.checked_observation(prepared, result, self.env)
-        self.assertEqual(result['phaseBindings'], self.c.bind_plan(prepared, source))
+        self.assertEqual(result['phaseBindings'], self.c.bind_validation(prepared, source,
+                         self.env['nativeModules']['generate_native_finish_v11'].CHECKS))
         post.assert_not_called()
 
     def test_native_database_reader_is_query_only(self):

@@ -39,13 +39,13 @@ class CredentialFixture:
                       'time_created': (NOW - 100) * 1000, 'time_updated': (NOW - 10) * 1000,
                       'valueClass': 'placeholder', 'valueSHA256': c.sha(b'{}')}
                      for name in sorted([c.CID] + ['cred_synthetic_' + str(index) for index in range(8)])]
-        self.sessions = [{'id': 'ses_synthetic_parent', 'head': 7704, 'headEventID': 'evt_synthetic_terminal',
-                          'eventCount': 7705, 'rawEventsSHA256': '1' * 64,
+        self.sessions = [{'id': 'ses_synthetic_parent', 'head': 7756, 'headEventID': 'evt_synthetic_terminal',
+                          'eventCount': 7757, 'rawEventsSHA256': '1' * 64,
                           'encoding': 'canonical-json-array-id-seq-type-raw-data-lf',
                           'sealHash': '2' * 64, 'headRawDataSHA256': '3' * 64, 'headType': 'step.ended'}]
         self.database = {'journalMode': 'delete', 'schemaSHA256': '4' * 64,
                          'migrationJournalSHA256': '5' * 64,
-                         'nonCredentialTables': {'event': {'columns': ['id'], 'count': 7705, 'sha256': '6' * 64}},
+                         'nonCredentialTables': {'event': {'columns': ['id'], 'count': 7757, 'sha256': '6' * 64}},
                          'credentials': copy.deepcopy(self.rows), 'sessions': copy.deepcopy(self.sessions),
                          'pendingInputs': 0, 'enabledSchedules': 0, 'runningScheduledTasks': 0}
         self.inventory = {key: copy.deepcopy(self.database[key]) for key in
