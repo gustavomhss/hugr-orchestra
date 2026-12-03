@@ -6,7 +6,7 @@ const VERSION = "8.39.0"
 
 export default {
   id: "orval",
-  version: VERSION,
+  version: `${VERSION}+orchestra.cross-spawn.1`,
   license: "MIT",
   upstream: "orval-labs/orval",
   // Measured with script/toolkit-floors.ts (F5.4): esbuild's per-target binary, the only native file in the install.
