@@ -32,7 +32,7 @@ const archivePin = "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332a
 const executable = path.join(toolkit, "engines", "gitleaks", "8.30.1-win32-x64", "gitleaks.exe")
 const roots: ReturnType<typeof identity>[] = []
 const children: ReturnType<typeof identity>[] = []
-const dialogs: { title: string; decision: string; elapsedMs: number; image?: string; imageDiagnostic?: string; detail: string }[] = []
+const dialogs: { title: string; decision: string; elapsedMs: number; image?: string; ocrImage?: string; imageDiagnostic?: string; detail: string }[] = []
 const stopProvider = await fakeLLM(["selected", "kept"].map((target) => ({
   name: "process_control",
   args: { action: "start", argv: [BUN, "-e", "setInterval(() => {}, 1000)", "windows-monitor-" + target], mode: "pipe" },
