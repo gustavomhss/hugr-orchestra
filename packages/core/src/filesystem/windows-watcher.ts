@@ -3,7 +3,7 @@ export * as WindowsWatcher from "./windows-watcher"
 import path from "node:path"
 import { realpath } from "node:fs/promises"
 import type { AsyncSubscription, Options, SubscribeCallback } from "@parcel/watcher"
-import { Glob } from "../util/glob"
+import { matchGlob } from "../util/glob-match"
 
 // Parcel can free an OVERLAPPED before its pending completion (#262). Chokidar owns the
 // runtime watch handles and reconciles directory entries when Bun coalesces notifications.
@@ -26,7 +26,7 @@ export async function subscribe(directory: string, receive: SubscribeCallback, o
       if (location === ".." || location.startsWith(`..${path.sep}`) || path.isAbsolute(location)) return true
       if (location === "") return false
       const parts = location.replaceAll("\\", "/").toLowerCase().split("/")
-      return ignored.some((pattern) => parts.some((_, index) => Glob.match(pattern, parts.slice(0, index + 1).join("/"))))
+      return ignored.some((pattern) => parts.some((_, index) => matchGlob(pattern, parts.slice(0, index + 1).join("/"))))
     },
   })
   const failure = await new Promise<void>((resolve, reject) => {

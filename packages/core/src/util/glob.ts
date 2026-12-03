@@ -1,5 +1,5 @@
 import { glob, globSync, type GlobOptions } from "glob"
-import { minimatch } from "minimatch"
+import { matchGlob } from "./glob-match"
 
 export namespace Glob {
   export interface Options {
@@ -29,6 +29,6 @@ export namespace Glob {
   }
 
   export function match(pattern: string, filepath: string): boolean {
-    return minimatch(filepath, pattern, { dot: true })
+    return matchGlob(pattern, filepath)
   }
 }

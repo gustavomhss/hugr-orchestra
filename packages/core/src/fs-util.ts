@@ -4,7 +4,8 @@ import * as NFS from "fs/promises"
 import { lookup } from "mime-types"
 import { Context, Effect, FileSystem, Layer, Schema } from "effect"
 import { systemError, type PlatformError } from "effect/PlatformError"
-import { Glob } from "./util/glob"
+import type { Glob } from "./util/glob"
+import { matchGlob } from "./util/glob-match"
 import { PhysicalPath } from "./util/physical-path"
 import { serviceUse } from "./effect/service-use"
 import { makeGlobalNode } from "./effect/app-node"
@@ -187,7 +188,10 @@ export namespace FSUtil {
 
       const glob = Effect.fn("FileSystem.glob")(function* (pattern: string, options?: Glob.Options) {
         return yield* Effect.tryPromise({
-          try: () => Glob.scan(pattern, options),
+          try: async () => {
+            const { Glob } = await import("./util/glob")
+            return Glob.scan(pattern, options)
+          },
           catch: (cause) => new FileSystemError({ method: "glob", cause }),
         })
       })
@@ -256,7 +260,7 @@ export namespace FSUtil {
         up,
         globUp,
         glob,
-        globMatch: Glob.match,
+        globMatch: matchGlob,
       })
     }),
   )

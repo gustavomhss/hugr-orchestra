@@ -1,4 +1,4 @@
-import { Glob } from "../util/glob"
+import { matchGlob } from "../util/glob-match"
 
 const FOLDERS = new Set([
   "node_modules",
@@ -75,7 +75,7 @@ export const PATTERNS = [...FILES, ...FOLDERS, ...GENERATED.map((name) => `**/${
 
 export function match(filepath: string, opts?: { extra?: string[]; whitelist?: string[] }) {
   for (const pattern of opts?.whitelist || []) {
-    if (Glob.match(pattern, filepath)) return false
+    if (matchGlob(pattern, filepath)) return false
   }
 
   const parts = filepath.split(/[/\\]/)
@@ -84,7 +84,7 @@ export function match(filepath: string, opts?: { extra?: string[]; whitelist?: s
   }
 
   for (const pattern of [...FILES, ...(opts?.extra || [])]) {
-    if (Glob.match(pattern, filepath)) return true
+    if (matchGlob(pattern, filepath)) return true
   }
 
   return false

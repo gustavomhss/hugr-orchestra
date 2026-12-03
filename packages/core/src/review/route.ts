@@ -1,7 +1,7 @@
 export * as ReviewRoute from "./route"
 
 import path from "node:path"
-import { Glob } from "../util/glob"
+import { matchGlob } from "../util/glob-match"
 import { ReviewCatalog } from "./catalog"
 import { ReviewRouting } from "./routing"
 import type { ReviewSettings } from "./settings"
@@ -151,7 +151,7 @@ function fire(
   const signal = trigger.signal
   const lines = changes.reduce((sum, change) => sum + change.added.length + change.removed, 0)
   if (signal.kind === "path") {
-    const hit = changes.find((change) => signal.globs.some((glob) => Glob.match(glob, change.path)))
+    const hit = changes.find((change) => signal.globs.some((glob) => matchGlob(glob, change.path)))
     return hit && `path: ${hit.path}`
   }
   // A content-suggested overlay fires too: a trigger may only add rigor, and the lead never lowers the tier.
@@ -166,7 +166,7 @@ function fire(
   if (signal.kind === "only") {
     const only =
       changes.length > 0 &&
-      changes.every((change) => signal.globs.some((glob) => Glob.match(glob, change.path))) &&
+      changes.every((change) => signal.globs.some((glob) => matchGlob(glob, change.path))) &&
       (!signal.additionsOnly || changes.every((change) => change.removed === 0))
     return only ? `only: ${trigger.id}` : undefined
   }
@@ -187,7 +187,7 @@ function requireTier(choice: Choice, catalog: Catalog) {
 function routeOverlays(changes: readonly Change[], catalog: Catalog): ReviewRouting.Overlay[] {
   const lines = changes.flatMap((change) => change.added.map((added) => ({ path: change.path, line: added.line, text: added.text })))
   return catalog.overlays.flatMap((overlay): ReviewRouting.Overlay[] => {
-    const hit = changes.find((change) => overlay.paths.some((glob) => Glob.match(glob, change.path)))
+    const hit = changes.find((change) => overlay.paths.some((glob) => matchGlob(glob, change.path)))
     if (hit) return [{ id: overlay.id, source: "path", signal: hit.path }]
     const patterns = overlay.content.map((entry) => ({ id: entry.id, regex: new RegExp(entry.pattern) }))
     const line = lines.find((item) => patterns.some((pattern) => pattern.regex.test(item.text)))
@@ -203,7 +203,7 @@ function routeLanguages(files: readonly string[], signalFiles: readonly string[]
   return catalog.languages.flatMap((language): ReviewRouting.Language[] => {
     if (language.detection.absent.some((name) => names.includes(name))) return []
     const signal =
-      language.detection.manifests.flatMap((pattern) => names.filter((name) => Glob.match(pattern, name)))[0] ??
+      language.detection.manifests.flatMap((pattern) => names.filter((name) => matchGlob(pattern, name)))[0] ??
       signalFiles.find((file) => language.detection.extensions.includes(path.posix.extname(file)))
     return signal ? [{ id: language.id, source: "path", signal }] : []
   })
@@ -268,7 +268,7 @@ function routePacks(
       !detection.absent.some((name) => names.has(name)) &&
       ((detection.manifests.length === 0 && detection.extensions.length === 0 && (detection.paths?.length ?? 0) === 0) ||
         detection.manifests.some((name) => names.has(name)) ||
-        signalFiles.some((file) => detection.paths?.some((glob) => Glob.match(glob, file))) ||
+        signalFiles.some((file) => detection.paths?.some((glob) => matchGlob(glob, file))) ||
         signalFiles.some((file) => detection.extensions.includes(path.posix.extname(file))))
     if (!fits) return []
     if (pack.tiers.includes(run)) return [{ id: pack.id, source: "catalog", lane: pack.lane, status: "routed" }]
