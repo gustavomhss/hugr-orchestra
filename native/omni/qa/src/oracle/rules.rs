@@ -266,7 +266,10 @@ pub fn windows(snap: &[Proc], hist: &History, probe: &Probe, last: Option<(u64, 
         .saturating_sub(STAMP);
     let own = probe.since.saturating_sub(STAMP);
     let (mut proven, mut incomplete, mut batch) = (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
-    for p in snap.iter().filter(|p| p.created >= since && !hist.is_private_console(p)) {
+    for p in snap
+        .iter()
+        .filter(|p| p.created >= since && !hist.is_private_console(p))
+    {
         let mut cur = Id::of(p);
         let mut owner = Owner::Nobody;
         for _ in 0..=hist.seen.len() {

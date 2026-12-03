@@ -341,7 +341,11 @@ fn only_the_pinned_supervisor_console_identity_is_exempt() {
     };
     let mut hist = History::default();
     let base = [proc(5, 4, 0, 100, None), supervisor(7, 5, 0, 150)];
-    let fixture = Root { pid: 9, from: 210, to: 240 };
+    let fixture = Root {
+        pid: 9,
+        from: 210,
+        to: 240,
+    };
     let boot = [base.as_slice(), &[console(8, 160), proc(9, 7, 0, 220, None)]].concat();
     let ambiguous = [boot.as_slice(), &[console(10, 190)]].concat();
     hist.record(&ambiguous, 100, 245, WHO.host);

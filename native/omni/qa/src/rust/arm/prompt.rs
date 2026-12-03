@@ -36,17 +36,26 @@ impl Proc {
         };
         let until = Instant::now() + within;
         loop {
-            let terminal = proc.terminal.as_deref().ok_or("rendered Node prompts require a terminal")?;
+            let terminal = proc
+                .terminal
+                .as_deref()
+                .ok_or("rendered Node prompts require a terminal")?;
             if terminal.node_prompt(after)? {
                 return Ok(());
             }
             match proc.more(until).await {
                 Ok(true) => {}
                 Ok(false) => {
-                    return Err(format!("output ended before the rendered Node prompt: {:?}", proc.seen.tail()));
+                    return Err(format!(
+                        "output ended before the rendered Node prompt: {:?}",
+                        proc.seen.tail()
+                    ));
                 }
                 Err(error) => {
-                    return Err(format!("{error} waiting for the rendered Node prompt: {:?}", proc.seen.tail()));
+                    return Err(format!(
+                        "{error} waiting for the rendered Node prompt: {:?}",
+                        proc.seen.tail()
+                    ));
                 }
             }
         }

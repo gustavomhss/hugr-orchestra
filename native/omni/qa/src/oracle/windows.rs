@@ -93,7 +93,9 @@ pub fn verify_console(pid: u32, created: u64, within: Duration) -> Result<(), St
         within.min(super::TOOL_BOUND),
     )?;
     if out.trim() != "CONSOLE" {
-        return Err(format!("the private console image did not match pid {pid} and its creation time"));
+        return Err(format!(
+            "the private console image did not match pid {pid} and its creation time"
+        ));
     }
     Ok(())
 }

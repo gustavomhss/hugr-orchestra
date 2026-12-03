@@ -42,7 +42,10 @@ impl History {
         let [console] = children.as_slice() else {
             return Err(boot());
         };
-        if console.created == 0 || console.created > fixture.created || !console.name.eq_ignore_ascii_case("conhost.exe") {
+        if console.created == 0
+            || console.created > fixture.created
+            || !console.name.eq_ignore_ascii_case("conhost.exe")
+        {
             return Err(boot());
         }
         Ok((sup, Id::of(console)))

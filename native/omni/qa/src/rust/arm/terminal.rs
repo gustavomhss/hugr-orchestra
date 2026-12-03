@@ -70,7 +70,10 @@ impl Terminal {
         if let Some(why) = self.unknown {
             return Err(format!("QA terminal cannot establish a rendered Node prompt: {why}"));
         }
-        let screen = self.prompt_screen.as_deref().ok_or("QA terminal does not track prompt cells")?;
+        let screen = self
+            .prompt_screen
+            .as_deref()
+            .ok_or("QA terminal does not track prompt cells")?;
         Ok(matches!(self.escape, Escape::Ground) && screen.matches(self.row, self.col, after))
     }
 

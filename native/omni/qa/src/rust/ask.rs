@@ -71,7 +71,9 @@ impl Oracle {
 
     /// Ask the oracle to verify the private console while the pipe-only fixture is held.
     pub async fn pin_console(&self, fixture: Root) -> Result<(), String> {
-        self.ask(json!({ "kind": "pin-console", "fixture": fixture })).await.map(drop)
+        self.ask(json!({ "kind": "pin-console", "fixture": fixture }))
+            .await
+            .map(drop)
     }
 
     /// K6's figures for this process and its supervisor.
