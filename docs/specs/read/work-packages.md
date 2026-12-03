@@ -19,14 +19,14 @@ Acceptance: fixtures identify the original failures, pass after the correspondin
 
 Dependencies: T00.1–T00.2; not dependent on structural selection or new format adapters.
 
-- T01.1 A failed read cannot advance the full-file overwrite baseline. Bind a successful baseline to the bytes/version actually read; a second hash of a changed file must not silently become the observed baseline. Preserve existing permission and write ordering.
+- T01.1 A failed read cannot advance the full-file overwrite baseline. Bind a successful baseline to the bytes/version actually acquired; a second hash of a changed file must not silently become the observed baseline. Keep the candidate uncommitted through leaf normalization and canonical settlement, including bounding and required output retention. A late settlement failure preserves the prior baseline. Define and test the commit point within the existing lifecycle; preserve permission and write ordering.
 - T01.2 Report every omitted span, including truncation inside a single long line. Provide a bounded way to recover the omitted content without skipping the remainder of that line.
 - T01.3 Account for the final model representation, including JSON escaping and metadata. Preserve the registry as the sole generic output bound; ensure its recovery output can itself be read without an unrecoverable long-line trap.
 - T01.4 Preserve typed, actionable offset, malformed UTF-8 and path-kind errors. Keep permission denials and existing media errors correctly classified.
 - T01.5 Bound acquisition while a file grows after its initial stat. Keep Unicode byte/codepoint boundaries valid. State the guarantee for files beyond any overwrite-hash limit rather than implying full coverage.
 - T01.6 Update shipped guidance and change-scoped regression tests. Avoid a new public mode for these fixes.
 
-Acceptance: the original four failures have end-to-end regressions; failures leave the prior observed baseline intact; recovered fragments cover requested content without omissions or duplicates; the final answer never claims complete delivery after any cut. Include an actual scoped CI receipt.
+Acceptance: the original four failures have end-to-end regressions; include a late bound/retention failure after reader success, proving the prior baseline remains and no candidate receipt/ref activates. Failures leave the prior observed baseline intact; recovered fragments cover requested content without omissions or duplicates; the final answer never claims complete delivery after any cut. Include an actual scoped CI receipt.
 
 ## WP02 — Revision, coverage and prepared references
 
@@ -58,7 +58,7 @@ Acceptance: direct structural requests need one read call in unambiguous support
 
 Dependencies: WP02; integrate structural scopes after WP03.
 
-- T04.1 Make changes against a retained, explicit baseline available through the selected compact contract. Store enough baseline data for the claimed comparison.
+- T04.1 Make changes against a retained, explicit baseline available through the selected compact contract. Store enough baseline data for the claimed comparison. Every comparable read exposes its compact read ID to the model without a separate discovery call.
 - T04.2 Identify the exact scope of a delta. Equality of a selected range cannot be reported as whole-file equality. Cover deletion, insertion, unchanged selection, missing base and oversized diff.
 - T04.3 Integrate with the actual request-context assembler if automatic reuse is enabled. Prove that every required baseline fragment is present in the final next request after history selection and compaction; a tool/session cache is insufficient.
 - T04.4 Reset or rehydrate on compaction, context selection, agent transfer and missing evidence. Ordinary path reads retain normal content semantics.

@@ -23,7 +23,20 @@ Three independent review tracks examined model ergonomics, correctness and evalu
 | A smaller response can worsen the full task | Measure all calls, input and output tokens, retries, success and latency. | Paired model evaluation and raw results. |
 | A new interface could win because its baseline still has bugs | Compare against the same corrected engine and safety properties. | Versioned C0/C1/C2 definitions and fixtures. |
 
-## Contract questions to resolve before runtime implementation
+## Review of the committed package
+
+All three review tracks read the concrete package at commit `f10cbd1ca3752a413e3f5b375d2dc55bd75036c8` through immutable file URLs.
+
+| Track | Material findings | Incorporated disposition |
+|---|---|---|
+| Model ergonomics | A comparison ID was optional; a prepared budget could be mistaken for overriding current limits. | Comparable reads must publish a compact ID; current permission/output limits prevail, and any reduced delivery has accurate coverage/continuation. |
+| Correctness | Leaf success did not cover late settlement failure; overwrite fingerprints and delta baselines had ambiguous scope. | Invocation-scoped candidates commit only after canonical settlement, before exposing success; failure discards without rollback over another call. Source fingerprint and retained comparison scope are explicitly separate. |
+| Evaluation | C1 outline/delta access was unspecified; outline/delta were not explicit pilot tasks; expiry was not paired fairly for C0. | C1 is a declared experimental subset, with a reachability matrix; R02/R08 exercise discovery/changes; R09 uses equivalent recovery objects or is reported non-pairable. |
+| Evaluation details | Cold/warm could silently double the pilot; output-store source link was incorrect. | Distribution stays within the frozen repetition count; the source link now points to the verified file. |
+
+Review disposition: the plan is ready to begin WP00/WP01 with these targeted corrections incorporated. Exact advanced syntax remains an evaluated implementation choice. This is plan readiness, not implementation or production qualification.
+
+## Decisions to resolve during implementation
 
 - Choose the exact public candidate from the complete examples in design.md; count normalized provider schema and description tokens, not just top-level properties.
 - Confirm that outline, baseline comparison and format ranges are reachable without a mandatory discovery call on ordinary reads.
@@ -36,7 +49,7 @@ These are implementation decisions with explicit acceptance checks, not requests
 
 - Static source review: completed at the pinned baseline.
 - Independent design challenges: incorporated above.
-- Concrete document review: pending until the package has an immutable commit.
+- Concrete document review: completed on the immutable package above; targeted corrections incorporated in this revision.
 - Corrective implementation: NOT_STARTED.
 - Deterministic and integration CI: NOT_RUN.
 - Model comparison: NOT_RUN.

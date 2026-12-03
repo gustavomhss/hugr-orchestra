@@ -16,7 +16,7 @@ All observations refer to commit `dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33` on d
 |---|---|---|
 | Read tracking happens before the reader succeeds. | [read.ts](https://github.com/gustavomhss/hugr-orchestra/blob/dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33/packages/core/src/tool/read.ts#L89-L94), [file-reads.ts](https://github.com/gustavomhss/hugr-orchestra/blob/dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33/packages/core/src/tool/file-reads.ts) | A failed read must not advance the baseline used for full-file overwrite. |
 | A line can be clipped while the page reports no further page. | [read-filesystem.ts](https://github.com/gustavomhss/hugr-orchestra/blob/dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33/packages/core/src/tool/read-filesystem.ts) | Every omitted span has accurate incompleteness and a usable recovery route, including within a line. |
-| Raw text is bounded before generic structured-output serialization can expand and bound it again. | [read.ts](https://github.com/gustavomhss/hugr-orchestra/blob/dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33/packages/core/src/tool/read.ts), [tool-output-store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33/packages/core/src/tool/tool-output-store.ts) | Final model representation and recovery agree; escaping cannot create an unrecoverable result. |
+| Raw text is bounded before generic structured-output serialization can expand and bound it again. | [read.ts](https://github.com/gustavomhss/hugr-orchestra/blob/dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33/packages/core/src/tool/read.ts), [tool-output-store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33/packages/core/src/tool-output-store.ts) | Final model representation and recovery agree; escaping cannot create an unrecoverable result. |
 | Specific reader errors are collapsed into a generic failure. | [read.ts](https://github.com/gustavomhss/hugr-orchestra/blob/dadb67fa30c18a2cff1c6a7ac50ee1713aa50a33/packages/core/src/tool/read.ts#L104-L114) | Preserve actionable offset, encoding and path-kind failures. |
 
 Acquisition also needs a running cap when a small file grows after stat. A separately computed hash is not proof that the content delivered came from that same version. These checks belong with corrective work, before advanced interfaces.
@@ -61,7 +61,7 @@ read({ path, offset?, limit?, select? })
 read({ ref })
 ```
 
-Exactly one of path/ref is allowed. A ref is used alone: its operation, source revision, representation, position and budget are already fixed. Offset cannot be combined with select. Limit may cap a textual selected response without changing selection units. Unsupported combinations fail with a short valid example; there is no hidden precedence.
+Exactly one of path/ref is allowed. A ref is used alone and fixes the requested operation, expected source revision, representation, position and maximum requested budget. Current permission and output limits still apply and may reduce the effective budget. Any reduction must be reflected in final emitted coverage and, when data remains, in a prepared continuation. Offset cannot be combined with select. Limit may cap a textual selected response without changing selection units. Unsupported combinations fail with a short valid example; there is no hidden precedence.
 
 The initial select candidate is a closed union with exactly one variant:
 
@@ -117,7 +117,7 @@ A since request must match the receipt's source and inherit its scope. A receipt
 
 Known selections require no preliminary outline call. Ambiguous symbol/heading requests return a short candidate list with source ranges or ready references. Ordinary small text does not automatically run parsing, wait for LSP, show a menu, return a summary or replace content with a map.
 
-A successful response may carry a compact read ID and decision-relevant completeness. Rich receipt structure stays in machine/UI data. Partial output contains the necessary continuation call. Offer at most two optional actions only when they help the actual response; no fixed action catalogue.
+Every successful read with a retained baseline usable for comparison supplies a compact model-visible read ID; requesting an outline or inspecting UI metadata is not a prerequisite. The model-facing result includes decision-relevant completeness. Rich receipt structure stays in machine/UI data. Partial output contains the necessary continuation call. Offer at most two optional actions only when they help the actual response; no fixed action catalogue.
 
 Explicit outlines are paginated. A long file does not automatically receive its entire symbol graph. Related definitions, callers and dependencies can be supplied as bounded navigation using existing LSP/search; loading them recursively remains an orchestration decision.
 
@@ -144,9 +144,13 @@ An extra clear field or selector is allowed when evidence favors it. A new forma
 
 Moving an existing full-file hash to after the read does not solve version mismatch. A pre-read candidate confirmed after success fixes failed-read advancement, but two separate acquisitions can still observe different bytes, including an ABA change.
 
-For files within the existing tracking cap, a bounded ephemeral acquisition shared by hashing and rendering is the preferred corrective direction. Confirm only after the leaf's validations and media normalization succeed. A failure preserves the prior baseline. Apply the cap during acquisition, not only to the earlier stat.
+For files within the existing tracking cap, a bounded ephemeral acquisition shared by hashing and rendering is the preferred corrective direction. Acquisition creates an inert, invocation-scoped candidate; it does not update committed overwrite state or activate receipts/replay references. Confirm only after successful canonical tool settlement, including the required validation, media normalization, presentation, bounding and output retention. Any failure before that point preserves the prior baseline. Apply the cap during acquisition, not only to the earlier stat.
+
+Leaf success alone is insufficient: registry/output-store failure after an early confirmation would recreate failed-read advancement at a later boundary. An intermediate leaf-only fix may be documented as partial, but does not close R02. Define and test the commit point in the existing settlement lifecycle without adding a second executor or an arbitrary registry callback. Confirmation and reference activation are idempotent, tied to the invocation identity, and complete before exposing the settled result; do not promote a candidate asynchronously later. Failed or interrupted settlement discards only its own candidate, activates no candidate reference and must not restore old state over a newer confirmed read. This is a settled-result guarantee, not a claim that a later model request necessarily includes the content.
 
 This proves a narrower property than an atomic filesystem snapshot: the digest identifies the exact byte sequence used to produce the response. It does not prove that a concurrently written file existed in that whole state at a single instant. Larger files need an explicit policy; do not imply they acquired a stronger write guard.
+
+The overwrite guard's source fingerprint and the comparison baseline have different scopes. A whole-source fingerprint can protect a partial read against stale overwrite without asserting that the whole source was emitted or understood. A delta baseline covers only the declared retained scope and representation; a source fingerprint alone is insufficient evidence for a whole-file comparison.
 
 Full-file overwrite and localized patch conflict rules remain distinct. Explicit expected revisions cannot be silently replaced by newer implicit state. A read receipt does not authorize a write or guarantee that the agent understood an entire source.
 

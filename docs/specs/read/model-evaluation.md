@@ -21,7 +21,20 @@ Keep two baselines distinct:
 | C1 | C0 plus `ref` | Follow prepared operations supplied by the runtime. |
 | C2 | C1 plus direct typed selection | Direct known symbol/heading/pointer; complete discovery and changes entry points from the design candidate. |
 
+C1 is deliberately an experimental subset: its ref field supplies continuation/recovery, but does not advertise first-class outline or baseline-comparison operations. It can perform those tasks through the same auxiliary discovery or literal rereading as C0. It is not a complete production contract for the approved expansion.
+
 The final C2 spelling must be frozen in a manifest before running. If closure of discovery requires an additional small field, record it accurately rather than reporting a five-field candidate. C1/C2 must not claim an operation exists unless a model can reach it using their actual published contract.
+
+Freeze this reachability matrix in the manifest; never assume a prepared action exists without a published way to obtain it:
+
+| Capability | C0 published path | C1 published path | C2 published path |
+|---|---|---|---|
+| Structure/outline task | Auxiliary search and source ranges; no first-class outline selector. | Same as C0; no guaranteed outline ref is advertised. | Explicit select.outline, then a selection/range/ref from that result. |
+| Changes task | Retain a literal baseline in context and compare an ordinary reread, when the scenario permits. | Same as C0; no prepared delta operation is advertised. | Explicit select.since using a compact model-visible receipt ID. |
+| Continuation | Published next source range or equivalent recovery artifact/path. | Prepared continuation/recovery ref from the partial result. | Same prepared continuation/recovery. |
+| Known structural selection | Auxiliary search and source range. | Same path, or refs derived from equivalent discovery information. | Direct symbol/heading/JSON Pointer selector. |
+
+A future C1 extension with outline/change refs must define their guaranteed origin and count the cost of advertising them. A prepared change operation fixes its baseline revision/scope; its current target revision is acquired at execution. It must not be described as an ordinary continuation with both revisions already fixed. Any variant selected for production must still satisfy the full capability and reachability requirements; a smaller experimental subset cannot silently remove approved features.
 
 Use the same corrected engine, fixtures, source versions, permissions, content limits, text presentation and completeness semantics. Use the same parsing machinery when a path requires parsing. Give all variants the same auxiliary search tools and task information.
 
@@ -29,13 +42,13 @@ When discovery exposes an outline, C0 gets corresponding names and source ranges
 
 Use one tool named `read` in every episode. Do not reveal variant labels to the model. Alternate variant order. Do not teach the candidate through a special long task prompt. Include only its actual shipped tool definition and normal runtime guidance.
 
-Separate cold and warm conditions. Do not warm indexes, parser or retention caches for only one variant. Reset state between episodes unless the scenario explicitly tests reuse.
+Separate cold and warm conditions. Their prespecified distribution fits inside the three repetitions per cell; it does not silently double the model-episode budget. Do not warm indexes, parser or retention caches for only one variant. Reset state between episodes unless the scenario explicitly tests reuse. Additional deterministic parser timing is recorded separately from model episodes.
 
 ## Mandatory deterministic gate
 
 Run this before expensive model comparisons:
 
-- Failed reread after an external edit cannot confirm a new overwrite baseline.
+- Failed reread after an external edit cannot confirm a new overwrite baseline, including late validation/bounding/output-retention failures after the leaf produced content.
 - Confirmed baseline corresponds to the acquired source version, including controlled change/ABA cases.
 - All omissions, including within a Unicode line and after final generic bounding, remain visible and recoverable.
 - Invalid field combinations, offset units, malformed encoding and wrong path kind have explicit correct outcomes.
@@ -50,15 +63,17 @@ Zero known deterministic violations of integrity, authorization, version identit
 | ID | Task | Verifiable outcome |
 |---|---|---|
 | R01 | Read a small complete source file and answer a concrete question. | Exact answer; no required structural discovery or extra call. |
-| R02 | Find a target beyond the first page of a long file. | Reach the target without missing source spans or mixing versions. |
+| R02 | Inspect the structure of a long source and open a target identified by its role beyond the first page. | Obtain the required structure and target without omitted spans; record the actual discovery/continuation route. |
 | R03 | Recover a target inside a line longer than the output budget. | Omission identified; exact requested text recovered, valid Unicode. |
 | R04 | Open a known code symbol. | Correct literal definition and source identity. |
 | R05 | Open a symbol with same-name candidates or overloads. | Correct disambiguation, no silent first-match selection. |
 | R06 | Read the intended repeated Markdown heading and subsections. | Correct section and boundaries. |
 | R07 | Read JSON values with pointer escaping, arrays and null. | Null, missing value and invalid pointer distinguished. |
-| R08 | Continue while another actor changes the source. | Revision preserved or explicit failure/restart according to guarantee. |
-| R09 | Recover from an expired or unauthorized reference. | Useful authorized recovery; no access expansion. |
+| R08 | Read a baseline scope, apply a controlled external edit, identify its changes and navigate the result. | Exact changes for that scope, no mixed revision; retain baseline content in context so C0/C1 can compare literal reads. |
+| R09 | Recover when the same recovery object expires or loses authorization: artifact/path in C0, corresponding ref in C1/C2. | Equivalent authorized recovery possibilities and no access expansion. |
 | R10 | Reread content removed by context selection/compaction. | Enough actual content in the current request to complete the task. |
+
+R02 and R08 explicitly exercise the outline and comparison tasks without teaching candidate syntax in the task prompt. If R09 cannot use equivalent recovery objects/access for all variants, mark it non-pairable and report it only as capability qualification, outside aggregate efficiency comparisons; do not score C0 as failing merely because it has no ref field.
 
 Keep these tasks small and objectively scored from exact fixture contents. Include quote/backslash-heavy output in R03 and unavailable/cold structural services in appropriate deterministic fixtures. An LLM judge alone cannot establish correct source, revision or coverage.
 
