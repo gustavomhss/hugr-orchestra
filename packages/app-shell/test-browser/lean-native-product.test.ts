@@ -6,13 +6,13 @@ import { chmod, mkdtemp, mkdir, readFile, realpath, rm } from "node:fs/promises"
 import { createHash } from "node:crypto"
 import { Deferred, Effect, Fiber, Stream } from "effect"
 import { ChildProcess } from "effect/unstable/process"
-import { Orchestra } from "@orchestra/client"
 import type { LeanDashboard } from "@orchestra/schema/lean-dashboard"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { AppProcess } from "@orchestra/core/process"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
-import { prepareDistribution } from "../../../apps/cli/script/distribution-payload"
+import { prepareDistribution, verifyDistribution } from "../../../apps/cli/script/distribution-payload"
 import { prepareNpmDistribution } from "../../../apps/cli/script/distribution-npm"
+import { requireDistributionHost } from "../../../apps/cli/test/fixture/distribution-host"
 
 // The V2 CLI product end to end: apps/cli/script/build.ts builds the real binary, `serve` runs it with a password, a
 // loopback provider drives the npm-installed CLI through its native Bash process capture and Lean projection.
@@ -27,6 +27,7 @@ if (process.env.LEAN_NATIVE_PRODUCT_URL === undefined) {
   test("production V2 CLI Lean persistence reaches the dashboard route and real Solid consumers", async () => {
     expectSpawn(import.meta.path)
     if (!process.env.CI && !process.env.GITHUB_RUN_ID) throw new Error("Package builds require CI")
+    requireDistributionHost()
     if (!Bun.which("go")) throw new Error("The Lean native proof needs a Go toolchain")
     await Effect.runPromise(Effect.scoped(proof()).pipe(Effect.provide(LayerNode.compile(AppProcess.node))))
   }, 900_000)
@@ -50,25 +51,7 @@ function proof() {
     expect(targets).toHaveLength(1)
     const target = targets[0]!.slice("cli-".length)
     const dist = path.join(cli, "dist")
-    const bin = path.join(dist, targets[0]!, "bin")
     const native = process.platform !== "win32"
-
-    // 2. The bundled hugr-lean notices equal the pinned archive's materials, byte for byte.
-    const archive = new Uint8Array(yield* Effect.promise(() => Bun.file(pinnedArchive).arrayBuffer()))
-    const digest = createHash("sha256").update(archive).digest("hex")
-    expect(digest).toBe("0fef86eb7c39edcdf8e794625824d6efd9792c8cce8f55d617ce015c2a8d3482")
-    const manifest = yield* Effect.promise(() => Bun.file(path.join(bin, "licenses/hugr-lean/manifest.json")).json())
-    expect(manifest).toMatchObject({ version: "0.5.0", commit: "401b0d2e76badd5a3a2d96891bd50e1cb9ca14e6", sha256: digest })
-    const files = yield* Effect.promise(() => new Bun.Archive(archive).files())
-    const paths = manifest.materials.map((material: { path: string }) => material.path)
-    expect(paths).toContain("LICENSE")
-    expect(paths).toContain("NOTICE")
-    for (const material of manifest.materials) {
-      const original = new Uint8Array(yield* Effect.promise(() => files.get(`package/${material.path}`)!.arrayBuffer()))
-      const copied = new Uint8Array(yield* Effect.promise(() => Bun.file(path.join(bin, "licenses/hugr-lean", material.path)).arrayBuffer()))
-      expect(copied).toEqual(original)
-      expect(createHash("sha256").update(original).digest("hex")).toBe(material.sha256)
-    }
 
     // 3. A loopback provider that asks for `go test -v .` once per turn and records what the model received.
     const scratch = yield* Effect.acquireRelease(
@@ -125,14 +108,14 @@ function proof() {
       ...(process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {}), ...(process.env.PATHEXT ? { PATHEXT: process.env.PATHEXT } : {}),
     }
     yield* Effect.promise(() => mkdir(env.TMPDIR!, { recursive: true }))
-    if (native) yield* Effect.promise(() => prepareCollectorProject(project, shell))
+    if (native) yield* Effect.promise(() => prepareShellFixture(project, shell))
     const goWarmup = yield* run("go", ["test", "-v", "."], project, env)
     expect(goWarmup.exitCode, goWarmup.stdout.toString() + goWarmup.stderr.toString()).toBe(0)
 
     const payload = path.join(scratch, "payload")
     const npm = path.join(scratch, "npm")
+    const { version } = yield* Effect.promise(() => Bun.file(path.join(dist, targets[0]!, "package.json")).json())
     yield* Effect.promise(async () => {
-      const { version } = await Bun.file(path.join(dist, targets[0]!, "package.json")).json()
       await prepareDistribution({ dist, out: payload, target, version })
       await prepareNpmDistribution({ payloads: [payload], out: npm })
     })
@@ -145,8 +128,16 @@ function proof() {
     const install = yield* run("npm", ["install", "--prefix", path.join(scratch, "install"),
       "--ignore-scripts", "--offline", "--no-audit", "--no-fund", "--no-package-lock", ...tarballs], scratch, env)
     expect(install.exitCode, install.stdout.toString() + install.stderr.toString()).toBe(0)
-    const launcher = path.join(scratch, "install/node_modules/@humanguardrail/cli/bin/orchestra.cjs")
-    const server = yield* app.spawn(ChildProcess.make("node", [launcher, "serve", "--port", "0", "--hostname", "127.0.0.1"], {
+    const modules = path.join(scratch, "install/node_modules")
+    const installedPlatform = path.join(modules, "@humanguardrail", targets[0]!)
+    yield* Effect.promise(async () => {
+      await verifyDistribution(installedPlatform, { version, target })
+      await verifyInstalledLean(path.join(installedPlatform, "bin"))
+    })
+    console.log(`Installed native CLI payload verified for ${target}`)
+    const launcher = path.join(modules, native ? ".bin/orchestra" : "@humanguardrail/cli/bin/orchestra.cjs")
+    const serve = ["serve", "--port", "0", "--hostname", "127.0.0.1"]
+    const server = yield* app.spawn(ChildProcess.make(native ? launcher : "node", native ? serve : [launcher, ...serve], {
       cwd: project, env, extendEnv: false,
     }))
     const listening = yield* Deferred.make<string>()
@@ -231,6 +222,9 @@ function proof() {
     expect(third.items.find((item) => item.id === "go")!.enabled).toBe(true)
 
     if (native) {
+      yield* Effect.promise(() => call("/api/lean", "PATCH", { itemID: "go", enabled: true }))
+      const reenabled = yield* Effect.promise(() => dashboard())
+      expect(reenabled.items.find((item) => item.id === "go")?.enabled).toBe(true)
       yield* Effect.promise(() => Bun.write(path.join(project, "lean-outcome"), "failure"))
       const failure = yield* Effect.promise(() => go("call_collector_failure"))
       expect(failure).toContain(failDiagnostic)
@@ -256,7 +250,26 @@ function proof() {
   })
 }
 
-async function prepareCollectorProject(project: string, shell: string) {
+async function verifyInstalledLean(bin: string) {
+  const archive = new Uint8Array(await Bun.file(pinnedArchive).arrayBuffer())
+  const digest = createHash("sha256").update(archive).digest("hex")
+  expect(digest).toBe("0fef86eb7c39edcdf8e794625824d6efd9792c8cce8f55d617ce015c2a8d3482")
+  const licenses = path.join(bin, "licenses/hugr-lean")
+  const manifest = await Bun.file(path.join(licenses, "manifest.json")).json()
+  expect(manifest).toMatchObject({ version: "0.5.0", commit: "401b0d2e76badd5a3a2d96891bd50e1cb9ca14e6", sha256: digest })
+  const files = await new Bun.Archive(archive).files()
+  const paths = manifest.materials.map((material: { path: string }) => material.path)
+  expect(paths).toContain("LICENSE")
+  expect(paths).toContain("NOTICE")
+  for (const material of manifest.materials) {
+    const original = new Uint8Array(await files.get(`package/${material.path}`)!.arrayBuffer())
+    const copied = new Uint8Array(await Bun.file(path.join(licenses, material.path)).arrayBuffer())
+    expect(copied).toEqual(original)
+    expect(createHash("sha256").update(original).digest("hex")).toBe(material.sha256)
+  }
+}
+
+async function prepareShellFixture(project: string, shell: string) {
   await Bun.write(shell, `#!/bin/sh
 printf '%s\n' "$@" "" >> lean-shell-args
 /bin/sh "$@"
@@ -300,7 +313,12 @@ function killShellGroup(project: string, shell: string, serverPid: number) {
     })
     const group = rows.find((row) => row.pid === worker)?.group
     const leader = rows.find((row) => row.pid === group && row.args.includes(shell))
+    let parent = leader?.parent
+    for (let remaining = rows.length; parent && parent !== serverPid && remaining > 0; remaining--) {
+      parent = rows.find((row) => row.pid === parent)?.parent
+    }
     if (!leader || group === undefined || group < 2 ||
+      parent !== serverPid ||
       rows.some((row) => (row.pid === process.pid || row.pid === serverPid) && row.group === group)) {
       const members = rows.filter((row) => row.group === group || row.parent === group)
       throw new Error(`No isolated shell group for worker ${worker}: ${JSON.stringify({ group, leader, members })}`)
