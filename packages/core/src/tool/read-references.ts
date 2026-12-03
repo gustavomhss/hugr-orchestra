@@ -220,8 +220,9 @@ const layer = Layer.effect(
       // Reserve before the write can suspend; concurrent candidates count against the same cap.
       artifacts.set(artifact.key, artifact)
       pinArtifact(current, artifact)
+      const retention: ToolOutputStore.Retention = {}
       return yield* Effect.gen(function* () {
-        const handle = yield* store.retain(text).pipe(Effect.mapError(() => new ReferenceError({ reason: "artifact" })))
+        const handle = yield* store.retain(text, retention).pipe(Effect.mapError(() => new ReferenceError({ reason: "artifact" })))
         artifact.handle = handle
         artifact.pending = false
         paths.set(handle.path, artifact.key)
@@ -229,6 +230,9 @@ const layer = Layer.effect(
         return handle
       }).pipe(Effect.onExit((exit) => {
         if (exit._tag === "Success") return Effect.void
+        // A partial write or an interrupted successful handoff still owns its charged reservation.
+        artifact.handle ??= retention.artifact
+        if (artifact.handle) paths.set(artifact.handle.path, artifact.key)
         artifact.pending = false
         artifact.pins.delete(current)
         invocations.get(current)?.artifacts.delete(artifact.key)
@@ -320,24 +324,27 @@ const layer = Layer.effect(
     const finish = (current: Invocation, succeeded: boolean) => Effect.uninterruptible(Effect.gen(function* () {
       if (current.closed) return
       const now = yield* Clock.currentTimeMillis
-      if (current.closed) return
-      current.closed = true
-      const state = invocations.get(current)
-      if (!state) return
-      for (const ref of state.candidates) {
-        const entry = references.get(ref)
-        if (!entry) continue
-        if (!succeeded) {
-          forget(ref)
-          continue
+      // This is the final commit point. No filesystem work or asynchronous callback may follow activation.
+      yield* Effect.sync(() => {
+        if (current.closed) return
+        current.closed = true
+        const state = invocations.get(current)
+        if (!state) return
+        for (const ref of state.candidates) {
+          const entry = references.get(ref)
+          if (!entry) continue
+          if (!succeeded) {
+            forget(ref)
+            continue
+          }
+          entry.active = true
+          entry.expiresAt = now + TTL_MILLIS
         }
-        entry.active = true
-        entry.expiresAt = now + TTL_MILLIS
-      }
-      for (const ref of state.references) references.get(ref)?.pins.delete(current)
-      for (const key of state.artifacts) artifacts.get(key)?.pins.delete(current)
-      invocations.delete(current)
-      yield* collect()
+        for (const ref of state.references) references.get(ref)?.pins.delete(current)
+        for (const key of state.artifacts) artifacts.get(key)?.pins.delete(current)
+        invocations.delete(current)
+        // Unreferenced content remains charged until cleanup or the next admission proves removal succeeded.
+      })
     }))
 
     return Service.of({ retain, prepare, resolve, load, finish, cleanup })
