@@ -8,7 +8,9 @@
 // checks the rules that need no execution (each block names its language, each quickstart is at most 10 lines, the README
 // has one `ts quickstart` and one `rust quickstart`, the first `ts` or `rust` block of every file is TypeScript, a `sh`
 // block holds only simple commands, no unsupported fence form) and, unless `--static`, runs every `ts`, `rust` and `sh`
-// block (run.mjs). Not run: `text` blocks (sample output) and, until the release publishes the package, exactly the
+// block. Known service lifecycle recipes execute in service-ci's controlled manager window; this check requires
+// their exact source/package/file/block/command receipts and completed restoration. All other blocks use run.mjs.
+// Not run: `text` blocks (sample output) and, until the release publishes the package, exactly the
 // install line(s) of the Install block of the two READMEs (PRE_RELEASE_INSTALL), each printed as "not run (pre-release install)".
 //
 //   node scripts/readme-check/check.mjs [--root <where the docs are>] [--repo <the checkout they run against>]

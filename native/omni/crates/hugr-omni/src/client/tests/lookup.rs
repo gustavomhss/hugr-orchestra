@@ -68,7 +68,10 @@ fn package_hints_never_replace_explicit_choices_or_an_already_started_host() {
         package.lock().unwrap().clone(),
     );
     assert_eq!(selected, Some(custom));
-    assert_eq!(preferred(None, Some(env.clone().into_os_string()), Some(a.clone())), Some(env));
+    assert_eq!(
+        preferred(None, Some(env.clone().into_os_string()), Some(a.clone())),
+        Some(env)
+    );
     assert_eq!(preferred(None, Some("".into()), Some(a.clone())), Some(a));
     let started_without_hint = Mutex::new(None);
     package_default_in(&started_without_hint, b, true).unwrap();

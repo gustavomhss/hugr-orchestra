@@ -1,12 +1,12 @@
 // Execute the actual service documentation inside service-ci's existing ordinary-user manager window.
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { accessSync, chmodSync, chownSync, constants, lstatSync, mkdirSync, readFileSync,
+import { chmodSync, chownSync, lstatSync, mkdirSync, readFileSync,
   realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { cliHashes, digest, fileHash, serviceContext } from "./readme-check/service.mjs";
+import { cliHashes, digest, executable, fileHash, serviceContext } from "./readme-check/service.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STARTUP = [".bashrc", ".bash_profile", ".bash_login", ".profile"];
@@ -49,15 +49,6 @@ function restore(home, before) {
     } finally { rmSync(temporary, { force: true }); }
   }
   assert.deepEqual(summary(startup(home)), summary(before), "startup-file restoration is incomplete");
-}
-
-function executable(command, env) {
-  for (const dir of env.PATH.split(":")) {
-    if (!isAbsolute(dir)) continue;
-    const path = join(dir, command);
-    try { accessSync(path, constants.X_OK); return realpathSync(path); } catch { /* Try the next PATH entry. */ }
-  }
-  throw new Error(`documented command is unavailable: ${command}`);
 }
 
 function command(argv, env, cwd, records, timeout = 30_000) {
@@ -136,6 +127,7 @@ export function runServiceDocs({ project, proofRoot, environment, node, receiptP
     assert.equal(packageJson.name, expected.package.name);
     assert.equal(packageJson.version, expected.package.version);
     Object.assign(receipt, expected, { installedCli: cliHashes(cliDir), sourceCli: expected.cli,
+      installedContext: { cwd: realpathSync(project), executable: installedCli },
       blocks: expected.blocks.map(({ commands: argv, ...block }) => ({ ...block, status: "not_run", commands: [] })) });
     // The context's cli is an input identity; the receipt names installed and source identities separately.
     delete receipt.cli;
@@ -148,7 +140,7 @@ export function runServiceDocs({ project, proofRoot, environment, node, receiptP
       const state = join(proofRoot, `docs-${mode}-state`);
       assert(!present(state), "documentation state must start absent");
       const env = { ...environment, HUGR_OMNI_STATE_DIR: state, LC_ALL: "C", SYSTEMD_COLORS: "0" };
-      const cwd = mode === "installed" ? project : root;
+      const cwd = realpathSync(mode === "installed" ? project : root);
       const cli = mode === "installed" ? ["omni"] : ["node", "bindings/node/cli/main.cjs"];
       env.PATH = mode === "installed" ? join(project, "node_modules/.bin") + ":" + environment.PATH : dirname(node) + ":" + process.env.PATH;
       if (mode === "source") {

@@ -25,15 +25,26 @@ function pair() {
     package: { name: "hugr-omni", version: "0.1.0", manifestSha256: HASH, k9ReceiptSha256: HASH,
       tarballs: [{ name: "hugr-omni", sha256: HASH }, { name: "hugr-omni-linux-x64-gnu", sha256: HASH }], serviceSha256: HASH },
     cli: { "main.cjs": HASH, "sessions.cjs": HASH }, loaderSha256: HASH, nodeSha256: NODE,
+    execution: { sourceCwd: "/trusted/source", nodeExecutable: "/trusted/node", cargoExecutable: "/trusted/cargo" },
+    installedContext: { cwd: "/trusted/consumer", executable: "/trusted/consumer/node_modules/hugr-omni/cli/main.cjs" },
     blocks: [{ file: "README.md", line: 3, heading: "Service", mode: "installed", fileSha256: HASH,
-      blockSha256: HASH, commands: [["omni", "install"], ["omni", "sessions", "enable", "--shell", "bash"]] }],
+      blockSha256: HASH, commands: [["omni", "install"], ["omni", "sessions", "enable", "--shell", "bash"]] },
+    { file: "docs/guide/service.md", line: 10, heading: "Source checkout", mode: "source", fileSha256: HASH,
+      blockSha256: HASH, commands: sourceCode.split("\n").map((line) => line.split(" ")) }],
   };
+  const startup = { ".bashrc": { sha256: HASH, bytes: 1, mode: 0o644, uid: 1001, gid: 1001 },
+    ".bash_profile": null, ".bash_login": null, ".profile": null };
   const receipt = { schema: "hugr-omni-service-docs-v1", status: "pass", platform: "linux", arch: "x64",
     ...structuredClone(expected), installedCli: structuredClone(expected.cli), sourceCli: structuredClone(expected.cli),
     cleanup: { pass: true, errors: [], startupRestored: true, unitAbsent: true, managerActive: true },
+    startupBefore: structuredClone(startup), startupAfter: structuredClone(startup),
     sourceArtifact: { path: "/controlled/source/target/debug/hugr-omni-service", sha256: HASH },
     blocks: expected.blocks.map(({ commands, ...identity }) => ({ ...identity, status: "pass", commands: commands.map((argv) => ({
-      argv, exitCode: 0, signal: null, stdoutSha256: HASH, stderrSha256: HASH, executableSha256: HASH,
+      argv, exitCode: 0, signal: null, stdoutSha256: HASH, stderrSha256: HASH,
+      executableSha256: argv[0] === "node" ? NODE : HASH,
+      cwd: identity.mode === "installed" ? expected.installedContext.cwd : expected.execution.sourceCwd,
+      executable: identity.mode === "installed" ? expected.installedContext.executable
+        : argv[0] === "node" ? expected.execution.nodeExecutable : expected.execution.cargoExecutable,
     })) })),
   };
   return { expected, receipt };
@@ -64,9 +75,14 @@ for (const [name, mutate] of [
   ["command failure", (r) => { r.blocks[0].commands[0].exitCode = 1; }],
   ["command timeout", (r) => { r.blocks[0].commands[0].signal = "SIGKILL"; }],
   ["wrong executable", (r) => { r.blocks[0].commands[0].executableSha256 = NODE; }],
+  ["installed cwd", (r) => { r.blocks[0].commands[0].cwd = "/another/consumer"; }],
+  ["source cwd", (r) => { r.blocks[1].commands[1].cwd = "/another/source"; }],
+  ["executable path", (r) => { r.blocks[1].commands[1].executable = "/another/node"; }],
   ["installed CLI", (r) => { r.installedCli["sessions.cjs"] = "c".repeat(64); }],
   ["K9 tarball", (r) => { r.package.tarballs[0].sha256 = "c".repeat(64); }],
   ["startup not restored", (r) => { r.cleanup.startupRestored = false; }],
+  ["contradictory startup identity", (r) => { r.startupAfter[".bashrc"].sha256 = NODE; }],
+  ["missing startup snapshots", (r) => { delete r.startupBefore; delete r.startupAfter; }],
   ["unit not removed", (r) => { r.cleanup.unitAbsent = false; }],
   ["failed cleanup relabeled", (r) => { r.cleanup.errors.push("disable failed"); }],
   ["source artifact missing", (r) => { delete r.sourceArtifact; }],

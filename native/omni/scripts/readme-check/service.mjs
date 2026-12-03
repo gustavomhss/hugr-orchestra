@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync } from "node:fs";
+import { accessSync, constants, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { commands, extract } from "./blocks.mjs";
 
@@ -17,6 +17,15 @@ const SOURCE = [
 ];
 export const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 export const fileHash = (file) => digest(readFileSync(file));
+
+export function executable(command, env) {
+  for (const dir of env.PATH.split(":")) {
+    if (!isAbsolute(dir)) continue;
+    const path = join(dir, command);
+    try { accessSync(path, constants.X_OK); return realpathSync(path); } catch { /* Next PATH entry. */ }
+  }
+  throw new Error(`documented command is unavailable: ${command}`);
+}
 
 /** A closed list of lifecycle recipes, not a generic skip mechanism. Unknown/mixed CLI blocks fail closed. */
 export function serviceMode(block, root) {
@@ -71,6 +80,8 @@ export function serviceContext(root, receiptPath) {
   assert.deepEqual(k9.tarballs.map(({ name }) => name).sort(), ["hugr-omni", "hugr-omni-linux-x64-gnu"]);
   for (const { sha256 } of k9.tarballs) assert.match(sha256, /^[0-9a-f]{64}$/);
   return { source: sourceIdentity(root), blocks: serviceBlocks(root),
+    execution: { sourceCwd: realpathSync(root), nodeExecutable: realpathSync(process.execPath),
+      cargoExecutable: executable("cargo", { PATH: dirname(realpathSync(process.execPath)) + ":" + process.env.PATH }) },
     documents: Object.fromEntries(SERVICE_DOCS.map((file) => [file, fileHash(join(root, file))])),
     package: { name: manifest.name, version: manifest.version, manifestSha256: fileHash(manifestPath),
       k9ReceiptSha256: fileHash(k9Path), tarballs: k9.tarballs, serviceSha256: k9.sha256["hugr-omni-service"] },
@@ -88,9 +99,13 @@ export function validateServiceReceipt(receipt, expected) {
   assert.deepEqual(receipt.sourceCli, expected.cli, "source CLI changed after execution");
   assert.equal(receipt.loaderSha256, expected.loaderSha256, "loader changed after execution");
   assert.equal(receipt.nodeSha256, expected.nodeSha256, "Node differs from the qualified runtime");
+  assert.deepEqual(receipt.execution, expected.execution, "source execution paths differ from this job");
+  assert.deepEqual(receipt.installedContext, expected.installedContext, "installed execution paths differ from service acceptance");
   assert.equal(receipt.cleanup?.pass, true, "service-docs cleanup did not pass");
   assert.deepEqual(receipt.cleanup.errors, [], "service-docs restoration recorded errors");
   for (const key of ["startupRestored", "unitAbsent", "managerActive"]) assert.equal(receipt.cleanup[key], true, `${key} is unconfirmed`);
+  assert.deepEqual(Object.keys(receipt.startupBefore ?? {}).sort(), [".bash_login", ".bash_profile", ".bashrc", ".profile"], "startup snapshots are incomplete");
+  assert.deepEqual(receipt.startupAfter, receipt.startupBefore, "startup restoration contradicts the recorded file identities");
   assert.equal(receipt.platform, "linux");
   assert.equal(receipt.arch, "x64");
   assert.match(receipt.sourceArtifact?.sha256 ?? "", /^[0-9a-f]{64}$/, "source artifact identity is missing");
@@ -107,6 +122,11 @@ export function validateServiceReceipt(receipt, expected) {
       assert.equal(observed[at].exitCode, 0, `${block.file}:${block.line}: command failed`);
       assert.equal(observed[at].signal, null, `${block.file}:${block.line}: command was signalled`);
       assert.equal(observed[at].error, undefined, `${block.file}:${block.line}: command could not run`);
+      assert.equal(observed[at].cwd, block.mode === "installed" ? expected.installedContext.cwd : expected.execution.sourceCwd,
+        `${block.file}:${block.line}: command ran from another directory`);
+      const wantedExecutable = block.mode === "installed" ? expected.installedContext.executable
+        : command[0] === "node" ? expected.execution.nodeExecutable : expected.execution.cargoExecutable;
+      assert.equal(observed[at].executable, wantedExecutable, `${block.file}:${block.line}: command used another executable path`);
       assert.match(observed[at].stdoutSha256 ?? "", /^[0-9a-f]{64}$/);
       assert.match(observed[at].stderrSha256 ?? "", /^[0-9a-f]{64}$/);
       assert.match(observed[at].executableSha256 ?? "", /^[0-9a-f]{64}$/);
@@ -123,6 +143,19 @@ export function requireServiceReceipt(blocks, { root, repo, receiptPath }) {
   const receipt = JSON.parse(readFileSync(receiptPath, "utf8"));
   const expected = serviceContext(repo, receiptPath);
   if (process.env.HUGR_PROOF_HEAD) assert.equal(expected.source.head, process.env.HUGR_PROOF_HEAD, "docs must check the requested source");
+  // service-ci supplies these paths from its own consumer, independently of the docs writer, after restoring the manager.
+  const service = JSON.parse(readFileSync(join(dirname(receiptPath), "linux-x64-gnu-service.json"), "utf8"));
+  assert.equal(service.sourceHead, expected.source.head, "service acceptance source differs");
+  assert.equal(service.restoredManager, true);
+  assert.equal(service.restoredLinger, true);
+  assert.equal(service.sha256.service, expected.package.serviceSha256);
+  assert.equal(service.sha256.cli, expected.cli["main.cjs"]);
+  assert.equal(service.docs?.status, "pass", "service acceptance did not include documentation");
+  assert.equal(resolve(service.docs.receipt), resolve(receiptPath));
+  assert.equal(service.docs.sha256, fileHash(receiptPath), "docs receipt differs from the completed service acceptance");
+  expected.installedContext = service.docs.installedContext;
+  assert(expected.installedContext && isAbsolute(expected.installedContext.cwd) && isAbsolute(expected.installedContext.executable),
+    "service acceptance must identify its consumer and installed executable");
   validateServiceReceipt(receipt, expected);
   assert.equal(fileHash(receipt.sourceArtifact.path), receipt.sourceArtifact.sha256, "source service artifact changed after execution");
   for (const block of selected) {

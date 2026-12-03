@@ -270,7 +270,11 @@ pub(super) fn locate() -> Result<PathBuf, Error> {
     pick(None, &[module, raw, real])
 }
 
-pub(super) fn preferred(configured: Option<PathBuf>, env: Option<OsString>, package: Option<PathBuf>) -> Option<PathBuf> {
+pub(super) fn preferred(
+    configured: Option<PathBuf>,
+    env: Option<OsString>,
+    package: Option<PathBuf>,
+) -> Option<PathBuf> {
     configured
         .or_else(|| env.filter(|value| !value.is_empty()).map(PathBuf::from))
         .or(package)

@@ -135,7 +135,8 @@ try {
     const docs = runServiceDocs({ project: consumer, proofRoot, environment, node,
       receiptPath: process.env.HUGR_SERVICE_DOCS_RECEIPT });
     proof.docs = { status: docs.status, receipt: process.env.HUGR_SERVICE_DOCS_RECEIPT,
-      sha256: hash(process.env.HUGR_SERVICE_DOCS_RECEIPT) };
+      sha256: hash(process.env.HUGR_SERVICE_DOCS_RECEIPT),
+      installedContext: { cwd: realpathSync(consumer), executable: realpathSync(installedCli) } };
   }
 } catch (error) {
   failed = true;
