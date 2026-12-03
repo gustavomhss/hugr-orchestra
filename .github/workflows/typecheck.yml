@@ -100,7 +100,8 @@ jobs:
           PY
       - name: Reproduce the dark tab strip scenario
         working-directory: packages/app-shell
-        run: bun run test:e2e:local --retries=0 --repeat-each=5 e2e/orchestra/visual-adversarial.spec.ts -g 'dark: keyboard focus outlines'
+        run: |
+          bun run test:e2e:local --retries=0 --repeat-each=5 e2e/orchestra/visual-adversarial.spec.ts -g 'dark: keyboard focus outlines'
       - name: Preserve Playwright evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
