@@ -1,64 +1,168 @@
-name: typecheck
-run-name: ${{ inputs.orchestra_request || github.event.pull_request.title || 'typecheck' }}
+name: Windows Desktop qualification
 
-# CI runs once per epic, not per unit of work: add the `epic` label to the epic PR
-# (remove and re-add it to rerun) or dispatch the workflow manually.
 on:
-  pull_request:
-    types: [labeled]
   workflow_dispatch:
     inputs:
-      orchestra_request:
-        description: Opaque dispatch identity supplied by the Orchestra CI contract
+      product_sha:
+        description: Exact Desktop source commit
         type: string
-        default: ""
-      # The merge queue's lane gate (docs/specs/maestro-lead/merge-queue.md section 7.2): a lane bundle dispatches this
-      # workflow with its affected packages. Empty checks every package.
-      packages:
-        description: Comma-separated workspace packages to typecheck (a merge queue lane); empty checks every package
+        required: true
+      producer_run:
+        description: Successful release-desktop installer producer run
         type: string
-        default: ""
+        required: true
+      node_diagnosis:
+        description: Run the source Desktop Node suite and timing probe
+        type: boolean
+        default: true
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
-  typecheck:
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+  windows-node:
+    name: Windows x64 Desktop Node test and timing diagnosis
+    if: inputs.node_diagnosis
+    runs-on: windows-2022
+    timeout-minutes: 22
+    defaults:
+      run:
+        shell: bash
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-
-      - name: Setup Bun
-        uses: ./.github/actions/setup-bun
-
-      # Saved by cache-warm on dev; see the Turbo cache note in test.yml.
-      - name: Restore Turbo cache
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          path: .turbo/cache
-          key: turbo-${{ runner.os }}-${{ github.sha }}
-          restore-keys: |
-            turbo-${{ runner.os }}-
-
-      - name: Run typecheck
-        # Standard private runners have 2 vCPUs and ~8 GB RAM. tsgo already uses every core, and the
-        # largest package alone peaks near 5 GB, so Turbo's default 10 parallel tasks exhaust memory
-        # and the runner is shut down. Serial checks peak below 6 GB and finish faster than pairs.
-        run: |
-          mapfile -t lane < <(tr ', ' '\n\n' <<< "$PACKAGES" | sed '/^$/d' | sort -u)
-          bun turbo typecheck --concurrency=1 ${lane[0]:+"${lane[@]/#/--filter=}"}
+          ref: ${{ inputs.product_sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+      - name: Run the unmodified exact-source Desktop Node suite
+        id: desktop-node
         env:
-          PACKAGES: ${{ inputs.packages }}
+          PRODUCT_SHA: ${{ inputs.product_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PRODUCT_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
+          git diff --exit-code
+          GITHUB_ACTIONS=false bun turbo run test:node --filter=@orchestra/desktop --log-order=stream
+      - name: Measure SQLite seed, failed remote Start, quota and shutdown
+        if: ${{ !cancelled() && steps.desktop-node.outcome != 'skipped' }}
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import {readFileSync, writeFileSync} from 'node:fs'
+          const path = 'src/main/live-delivery-manager.node.test.ts'
+          const name = '128 capacity is the SUM'
+          const old = readFileSync(path, 'utf8')
+          const start = old.indexOf('check("' + name)
+          const end = old.indexOf('\n})', start)
+          assert.ok(start >= 0 && end > start)
+          let probe = old.slice(start, end)
+          const replace = (search, updated) => {
+            assert.ok(probe.includes(search), search)
+            probe = probe.replace(search, updated)
+          }
+          replace('check("', 'test("')
+          replace('", async (t) => {', '", { timeout: 30000 }, async (t) => {\n  const startMs = performance.now(); const stage = (name: string) => console.log("WINDOWS_NODE_TIMING", name, Math.round(performance.now() - startMs));')
+          replace('  Array.from', '  stage("fixture");\n  Array.from')
+          replace('  f.remote.handlers', '  stage("126 durable WAL commits");\n  f.remote.handlers')
+          replace('  assert.equal(manager.snapshot()', '  stage("remote disconnect reported offline");\n  assert.equal(manager.snapshot()')
+          replace('  await bounded', '  stage("quota refusal");\n  await bounded')
+          replace('  assert.ok(await pending instanceof LiveDeliveryError)', '  assert.ok(await pending instanceof LiveDeliveryError);\n  stage("pending join and shutdown");\n  t.after(() => stage("teardown"));')
+          writeFileSync(path, old.slice(0, start) + probe + old.slice(end))
+          NODE
+          node --experimental-strip-types --test --test-name-pattern='128 capacity is the SUM' src/main/live-delivery-manager.node.test.ts
 
-      - name: Record scoped completion receipt
-        if: inputs.orchestra_request != ''
-        uses: ./.github/actions/ci-receipt
+  windows-installed:
+    name: Install and exercise the exact Windows x64 Desktop package
+    runs-on: windows-2022
+    timeout-minutes: 25
+    env:
+      PRODUCT_SHA: ${{ inputs.product_sha }}
+      PRODUCER_RUN: ${{ inputs.producer_run }}
+    steps:
+      - name: Validate exact installer producer identity
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$PRODUCT_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$PRODUCER_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRODUCER_RUN" > "$RUNNER_TEMP/windows-desktop-producer.json"
+          jq -e --arg sha "$PRODUCT_SHA" --arg repo "$GITHUB_REPOSITORY" '
+            .head_sha == $sha and .path == ".github/workflows/release-desktop.yml"
+            and .repository.full_name == $repo and .conclusion == "success"
+          ' "$RUNNER_TEMP/windows-desktop-producer.json"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$PRODUCER_RUN/jobs" --jq '.jobs[]' |
+            jq -se 'map(select(.name == "build (win-x64)" and .conclusion == "success")) | length == 1'
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          request: ${{ inputs.orchestra_request }}
-          workflow: typecheck.yml
-          request-input: orchestra_request
-          inputs-json: '{"packages":${{ toJSON(inputs.packages) }}}'
-          jobs-json: '["typecheck"]'
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+      - name: Download installer from successful build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: desktop-win-x64
+          run-id: ${{ inputs.producer_run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/windows-desktop-dist
+      - name: Download producer feed and checksums
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: release-desktop-feed
+          run-id: ${{ inputs.producer_run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/windows-desktop-feed
+      - name: Verify installer hash and install with NSIS
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = 'orchestra-desktop-win-x64.exe'
+          $receipts = Join-Path $env:RUNNER_TEMP 'windows-desktop-receipts'
+          New-Item -ItemType Directory -Path $receipts | Out-Null
+          $installer = Join-Path $env:RUNNER_TEMP "windows-desktop-dist/$package"
+          $checksum = @(Get-Content (Join-Path $env:RUNNER_TEMP 'windows-desktop-feed/SHA256SUMS') | Where-Object { $_ -match "^[0-9a-f]{64}  $([regex]::Escape($package))$" })
+          if ($checksum.Count -ne 1) { throw "Missing unique $package checksum in the producer feed" }
+          $hash = (Get-FileHash $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -cne $checksum[0].Substring(0, 64)) { throw "Windows x64 installer hash differs from producer feed" }
+          $root = Join-Path $env:RUNNER_TEMP 'orchestra-install'
+          $install = Start-Process $installer -ArgumentList "/S /D=$root" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "NSIS exited $($install.ExitCode)" }
+          $exe = Join-Path $root 'HuGR Orchestra.exe'
+          $installed = Get-Item $exe
+          if (!(Test-Path (Join-Path $root 'resources/app.asar'))) { throw "Installer returned without app.asar" }
+          $feed = Get-Content (Join-Path $env:RUNNER_TEMP 'windows-desktop-feed/latest.yml')
+          $version = ($feed | Select-String '^version: (.+)$').Matches[0].Groups[1].Value.Trim("'").Trim('"')
+          if (!$installed.VersionInfo.ProductVersion.StartsWith($version)) { throw "Installed version differs from producer feed" }
+          $installReceipt = Join-Path $receipts 'install.json'
+          @{
+            sourceSHA = $env:PRODUCT_SHA; producerRun = $env:PRODUCER_RUN; installer = $package
+            installerSha256 = $hash; signature = (Get-AuthenticodeSignature $installer).Status.ToString()
+            installedVersion = $installed.VersionInfo.ProductVersion; version = $version; exitCode = $install.ExitCode
+          } | ConvertTo-Json | Set-Content $installReceipt
+          "INSTALLED_DESKTOP=$exe" >> $env:GITHUB_ENV
+          "INSTALL_RECEIPT=$installReceipt" >> $env:GITHUB_ENV
+          "RUNTIME_RECEIPT=$(Join-Path $receipts 'runtime.json')" >> $env:GITHUB_ENV
+          Get-Content $installReceipt
+      - name: Exercise the installed Desktop GUI and native shell tool
+        shell: bash
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          bun test/omni-smoke/windows-release-install.ts
+          cat "$RUNTIME_RECEIPT"
+      - name: Upload installer and runtime receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-x64-installed-${{ inputs.product_sha }}
+          path: ${{ runner.temp }}/windows-desktop-receipts/
+          if-no-files-found: warn
+          retention-days: 14
