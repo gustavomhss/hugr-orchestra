@@ -286,6 +286,8 @@ jobs:
           const endpoint = `http://127.0.0.1:${probe.port}`
           const port = probe.port
           await probe.stop(true)
+          const cliProfile = join(evidence, "cli-profile")
+          mkdirSync(cliProfile)
           const started = performance.now()
           const startedEpoch = Date.now()
           const desktop = Bun.spawn([build.executable, `--remote-debugging-port=${port}`, "--remote-debugging-address=127.0.0.1", "--lang=en-US"], {
@@ -295,6 +297,8 @@ jobs:
               TMPDIR: desktopTemp,
               ORCHESTRA_DISABLE_MODELS_FETCH: "1",
               ORCHESTRA_DESKTOP_STARTUP_TRACE: "1",
+              BUN_CPU_PROFILE: "1",
+              BUN_CPU_PROFILE_DIR: cliProfile,
               ...(verifyTree || migratedProfile ? { ORCHESTRA_DESKTOP_OMNI_SMOKE: reportPath } : {}),
               ...(verifyTree ? { ORCHESTRA_CONFIG_DIR: userConfig } : {}),
             }).filter(([key]) => key !== "HUGR_OMNI_ADDON" && key !== "HUGR_OMNI_SUPERVISOR")),
@@ -688,6 +692,14 @@ jobs:
             ${{ runner.temp }}/activity-monitor/monitor-mac-trees.png
             ${{ runner.temp }}/activity-monitor/monitor-mac-cache.png
             ${{ runner.temp }}/activity-monitor/monitor-mac-members.png
+          if-no-files-found: error
+          retention-days: 7
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mac-packaged-server-cpu-profile
+          path: ${{ runner.temp }}/activity-monitor/cli-profile/*.cpuprofile
           if-no-files-found: error
           retention-days: 7
 
