@@ -54,6 +54,7 @@ const RetainedPage = Schema.Struct({
 })
 type Limits = { maxLines: number; maxBytes: number }
 type Controls = {
+  aliasRoot?: boolean
   limits?: Limits
   denyRead?: boolean
   failBound?: string
@@ -97,6 +98,21 @@ describe("prepared read references through canonical settlement", () => {
       expect(read.next).toBeUndefined()
       expect(read.replay).toBeUndefined()
     })),
+  )
+
+  it.live("keeps internal reference authorization stable when the Location root is a symlink", () =>
+    withTools(({ root, registry, requests }) => Effect.gen(function* () {
+      yield* Effect.promise(() => Bun.write(path.join(root, "aliased.txt"), "first\nsecond"))
+      const initial = yield* settleTool(registry, call({ path: "aliased.txt", limit: 1 }, "alias-first"))
+      const resumed = yield* settleTool(registry, call({ ref: nextRef(initial) }, "alias-second"))
+      expect(resumed.result.type).toBe("text")
+      expect(nativeText(resumed)).toBe("second")
+      expect(receipt(resumed).source).toEqual(receipt(initial).source)
+      expect(requests.map((request) => ({ action: request.action, resources: request.resources }))).toEqual([
+        { action: "read", resources: ["aliased.txt"] },
+        { action: "read", resources: ["aliased.txt"] },
+      ])
+    }), { aliasRoot: true }),
   )
 
   it.live("rejects conflicting source forms before source authorization", () =>
@@ -352,7 +368,7 @@ function withTools<A, E, R>(
         [Global.node, Global.layerWith({ data: path.join(tmp.path, "state") })],
         [Location.node, Layer.succeed(
           Location.Service,
-          Location.Service.of(location({ directory: AbsolutePath.make(tmp.path) })),
+          Location.Service.of(location({ directory: AbsolutePath.make(controls.aliasRoot ? path.join(tmp.path, "alias") : tmp.path) })),
         )],
         [Config.node, Layer.succeed(Config.Service, Config.Service.of({
           entries: () => Effect.sync(() => [new Config.Document({
@@ -407,7 +423,10 @@ function withTools<A, E, R>(
           }),
         })
       })).pipe(Layer.provide(AppNodeBuilder.build(ToolOutputStore.node, replacements)))
-      return Effect.gen(function* () {
+      const alias = controls.aliasRoot
+        ? Effect.promise(() => fs.symlink(tmp.path, path.join(tmp.path, "alias"), "dir"))
+        : Effect.void
+      return alias.pipe(Effect.andThen(Effect.gen(function* () {
         return yield* body({
           root: tmp.path,
           registry: yield* ToolRegistry.Service,
@@ -426,7 +445,7 @@ function withTools<A, E, R>(
           ReadTool.node,
         ]),
         [...replacements, [ToolOutputStore.node, outputs]],
-      )))
+      )))))
     },
     (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
   )
