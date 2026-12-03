@@ -59,8 +59,8 @@
     },
     {
       "path": "native_bridge_r15.py",
-      "bytes": 14997,
-      "sha256": "e6d45842e64efd31ed200ef89913ed0b0d8f0d52af4ebc2a220ff5b245fadfb8"
+      "bytes": 16304,
+      "sha256": "dde63e7a2e61d4c44a5869e31c597190439d608ef91a4fc0534c07bfa13261f0"
     },
     {
       "path": "run_c6_r15.sh",
@@ -79,8 +79,8 @@
     },
     {
       "path": "test_native_bridge_r15.py",
-      "bytes": 21113,
-      "sha256": "46ed0305e1dda3c18b5442c7df54d649b7530d49132e50e4537df6567a604c4b"
+      "bytes": 23320,
+      "sha256": "bce9046814ec3c9c2cc1368002f0ffb59b1e1f0d090a291ea6a852e90d34d3bc"
     }
   ]
 }

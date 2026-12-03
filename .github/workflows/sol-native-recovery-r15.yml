@@ -32,7 +32,7 @@ jobs:
             pattern: test_credentials_r15.py
             tests: 33
           - component: native-bridge
-            manifest: 54ffb387b940bda5b4c75b339a599bad78d8414e2f111771f527516bf9a21325
+            manifest: d4d4fd6b169009676d5e790d45503bd00360941634ebdfd1c8c457d322817a0d
             schema: sol-native-recovery-bridge-source-r15
             entrypoint: native_bridge_r15.py
             pattern: test_*_r15.py
@@ -125,8 +125,9 @@ jobs:
                   self.started[test.id()] = time.monotonic()
                   super().startTest(test)
               def record(self, test, status):
+                  started = self.started.get(test.id())
                   self.outcomes.append({"id": test.id(), "status": status,
-                                        "durationSeconds": time.monotonic() - self.started[test.id()]})
+                                        "durationSeconds": time.monotonic() - started if started is not None else 0.0})
               def addSuccess(self, test):
                   super().addSuccess(test); self.record(test, "PASS")
               def addFailure(self, test, err):

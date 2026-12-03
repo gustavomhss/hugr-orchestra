@@ -35,24 +35,46 @@ def read(path, limit=64 * 1024 * 1024):
          getattr(path.lstat(), key) for key in fields), 'Source changed while reading')
     return raw
 
+def member_key(manifest, manifest_sha):
+    need(type(manifest) is dict and type(manifest.get('files')) is list and manifest['files'],
+         'Explicit source manifest and nonempty roster required')
+    if manifest_sha == '14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab':
+        need(manifest.get('schema') == 'sol-v11-transport-restore-source-r13'
+             and type(manifest.get('revision')) is int and manifest['revision'] == 2
+             and type(manifest.get('expectedTestCount')) is int and manifest['expectedTestCount'] == 42
+             and 'testCount' not in manifest and 'entrypoint' not in manifest
+             and len(manifest['files']) == 9, 'Exact historical R13 restorer manifest contract required')
+        key, entrypoint = 'file', 'driver_r13.py'
+    else:
+        need(type(manifest.get('testCount')) is int and manifest['testCount'] > 0
+             and type(manifest.get('entrypoint')) is str and manifest['entrypoint'],
+             'Current source entrypoint and actual test count required')
+        key, entrypoint = 'path', manifest['entrypoint']
+    rows = manifest['files']
+    need(all(type(row) is dict and type(row.get(key)) is str for row in rows),
+         'Source member spelling differs from its qualified manifest contract')
+    names = [row[key] for row in rows]
+    need(len(names) == len(set(names)) and entrypoint in names,
+         'Unique complete source roster and qualified entrypoint required')
+    return key
+
 def package(directory, manifest_sha):
     directory = Path(directory)
     raw = read(directory / 'source-manifest.json')
     need(re.fullmatch('[a-f0-9]{64}', manifest_sha or '') is not None and sha(raw) == manifest_sha,
          'Exact source manifest required')
     manifest = json.loads(raw)
-    rows = manifest['files']
-    need(type(manifest['testCount']) is int and manifest['testCount'] > 0
-         and len(rows) == len({row['path'] for row in rows}), 'Unique source roster and actual test count required')
+    key = member_key(manifest, manifest_sha)
     files = {}
-    for row in rows:
-        relative = PurePosixPath(row['path'])
-        need(not relative.is_absolute() and '..' not in relative.parts and str(relative) == row['path']
-             and row['path'] != 'source-manifest.json', 'Unsafe source member')
-        value = read(directory / row['path'])
+    for row in manifest['files']:
+        name = row[key]
+        relative = PurePosixPath(name)
+        need(not relative.is_absolute() and '..' not in relative.parts and str(relative) == name
+             and name != 'source-manifest.json', 'Unsafe source member')
+        value = read(directory / name)
         need(type(row['bytes']) is int and len(value) == row['bytes'] and sha(value) == row['sha256'],
-             'Qualified source member changed: ' + row['path'])
-        files[row['path']] = value
+             'Qualified source member changed: ' + name)
+        files[name] = value
     return raw, manifest, files
 
 def load(name, raw, path):
@@ -196,10 +218,10 @@ def main():
         need(sys.platform.startswith('linux')
              and args.source_dir == Path(b.ROOT) / 'operator/native-round-source-r15',
              'Run only from the actual installed R15 Linux source')
-        for directory, (_, manifest, _) in [(args.source_dir, (env['manifestRaw'], env['manifest'], env['files'])),
+        for directory, (_, manifest, verified_files) in [(args.source_dir, (env['manifestRaw'], env['manifest'], env['files'])),
                                            *[(env['directories'][key], value) for key, value in env['external'].items()]]:
             need(directory.is_relative_to(Path(b.ROOT) / 'operator'), 'Run requires installed owner source packages')
-            for path in [directory / 'source-manifest.json', *[directory / row['path'] for row in manifest['files']]]:
+            for path in [directory / 'source-manifest.json', *[directory / name for name in verified_files]]:
                 need(stat.S_IMODE(path.lstat().st_mode) == 0o400, 'Installed qualified sources must be readonly')
         raw = sys.stdin.buffer.read(LIMIT + 1)
         need(len(raw) <= LIMIT and sha(raw) == args.packet_sha256, 'Exact bounded R15 packet required')

@@ -10,6 +10,7 @@ import types
 import unittest
 from unittest import mock
 
+import native_bridge_r15 as source_entry
 from synthetic_bridge_r15 import bootstrap_for_tests, BridgeFixture
 
 class NativeBridgeTests(unittest.TestCase):
@@ -32,6 +33,38 @@ class NativeBridgeTests(unittest.TestCase):
             action()
 
     def test_real_restore_cold_native_composition(self):
+        layouts = (('nativeR6', 26, 'native_c2_round_r14.py', 'path'),
+                   ('historicalHandoff', 47, 'handoff_r13.py', 'path'),
+                   ('handoff', 46, 'handoff_r14.py', 'path'),
+                   ('legacyRestorer', 42, 'driver_r13.py', 'file'))
+        for name, count, entrypoint, spelling in layouts:
+            raw, manifest, files = self.env['external'][name]
+            pin_key = 'handoffR14' if name == 'handoff' else name
+            pin = self.env['dependencyPins'][pin_key]
+            with self.subTest(source=name):
+                original = copy.deepcopy(manifest)
+                self.assertEqual(source_entry.sha(raw), pin)
+                self.assertEqual(source_entry.member_key(manifest, pin), spelling)
+                self.assertEqual(manifest['expectedTestCount' if spelling == 'file' else 'testCount'], count)
+                self.assertEqual(set(files), {row[spelling] for row in manifest['files']})
+                self.assertIn(entrypoint, files)
+                self.assertEqual(manifest, original)
+        legacy_raw, legacy, files = self.env['external']['legacyRestorer']
+        legacy_pin = self.env['dependencyPins']['legacyRestorer']
+        for change in ('schema', 'revision', 'count', 'entry-alias', 'test-alias', 'path-alias'):
+            value = copy.deepcopy(legacy)
+            if change == 'schema': value['schema'] += '-unrecognized'
+            elif change == 'revision': value['revision'] = True
+            elif change == 'count': value['expectedTestCount'] = 41
+            elif change == 'entry-alias': value['entrypoint'] = 'driver_r13.py'
+            elif change == 'test-alias': value['testCount'] = 42
+            else: value['files'][0]['path'] = value['files'][0].pop('file')
+            with self.subTest(legacy_change=change):
+                self.rejected(lambda: source_entry.member_key(value, legacy_pin))
+        self.rejected(lambda: source_entry.member_key(legacy, '0' * 64))
+        current = copy.deepcopy(self.env['manifest'])
+        current['expectedTestCount'] = current.pop('testCount')
+        self.rejected(lambda: source_entry.member_key(current, self.f.manifest))
         proof = self.env['restore'].validate_bundle(self.f.restoration_bundle)
         self.assertEqual(proof, self.f.restoration_proof)
         cold = self.env['credentials'].validate_bundle(self.f.cold_bundle, proof,
