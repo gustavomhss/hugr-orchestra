@@ -38,6 +38,18 @@ def main():
     session.mkdir(mode=0o700)
     os.chown(profile, uid, gid)
     os.chown(session, uid, gid)
+    if stop_project := os.environ.get("QA_STOP_PROJECT"):
+        project = Path(stop_project)
+        if (
+            project.parent != Path("/tmp")
+            or not re.fullmatch(r"orch-qa-stop-[a-zA-Z0-9-]+", project.name)
+            or not project.is_dir()
+            or project.is_symlink()
+        ):
+            raise SystemExit("Expected the disposable Stop project under /tmp")
+        # A normal directory link makes the fixture selectable in the private HOME.
+        # The project itself stays accessible to the independent isolated workload UID.
+        (profile / project.name).symlink_to(project, target_is_directory=True)
     descriptor = 42
     if fd != descriptor:
         os.dup2(fd, descriptor)

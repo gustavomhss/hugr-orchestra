@@ -86,7 +86,6 @@ jobs:
             echo "QA_TOKEN=$token"
             echo "QA_RUNNER_UID=$(id -u)"
             echo "QA_RUNNER_GID=$(id -g)"
-            sed "s/^export //" "$RUNNER_TEMP/qa-fixtures.env"
           } >> "$GITHUB_ENV"
       - name: Provision the dedicated Stop isolation supervisor
         if: matrix.case == 'stop'
@@ -104,7 +103,7 @@ jobs:
         run: |
           case_name="$QA_CASE"
           if [ "$case_name" = stop ]; then case_name=stop_model; fi
-          dbus-run-session -- sudo --preserve-env=DBUS_SESSION_BUS_ADDRESS,QA_SOURCE,QA_PACKAGE,QA_CASE,QA_EVIDENCE,QA_TOKEN,QA_RUNNER_UID,QA_RUNNER_GID,QA_CUSTODY_RESTORE,QA_CUSTODY_EMPTY_ONE,QA_CUSTODY_EMPTY_TWO,QA_CUSTODY_DESTINATION,QA_STOP_PROJECT,ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES,LANG,OMP_THREAD_LIMIT,GITHUB_STEP_SUMMARY             xvfb-run -a -s "-screen 0 1600x1100x24 -nolisten tcp"             bash .github/provisioned-qa/run-window.sh "$case_name"
+          dbus-run-session -- sudo --preserve-env=DBUS_SESSION_BUS_ADDRESS,QA_SOURCE,QA_PACKAGE,QA_CASE,QA_EVIDENCE,QA_TOKEN,QA_RUNNER_UID,QA_RUNNER_GID,QA_STOP_PROJECT,ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES,LANG,OMP_THREAD_LIMIT,GITHUB_STEP_SUMMARY             xvfb-run -a -s "-screen 0 1600x1100x24 -nolisten tcp"             bash .github/provisioned-qa/run-window.sh "$case_name"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -149,6 +149,9 @@ def _row(path, state, name, action=None, timeout=17):
 
 def _read_plan(path, name):
     g.visible("Verify objects", name + "-verify", area=PANEL, click=True, timeout=14)
+    # The live Omni claim scan needs a quiet PID inventory. OCR spawns host processes.
+    time.sleep(20)
+
     def verification_state(_, screen):
         text = g.normalize(screen)
         if "liveobjectverificationfailed" in text:
@@ -197,6 +200,7 @@ def _dialog(action, expected, destination, approve, name):
             return None
         return body, cancel
 
+    time.sleep(6)
     png, (body, cancel) = _poll(name + "-native-confirmation", bind, timeout=16)
     def matches(dialog_text):
         visible_text = g.normalize(dialog_text)
@@ -229,6 +233,7 @@ def _dialog(action, expected, destination, approve, name):
 
     _, point = _poll(name + "-same-dialog-confirm-button", confirm_button, timeout=6)
     g.click_xy(*point)
+    time.sleep(6)
     return png
 
 
@@ -333,13 +338,14 @@ def _empty(paths, destination):
 
 
 def run():
-    names = ("QA_CUSTODY_RESTORE", "QA_CUSTODY_EMPTY_ONE", "QA_CUSTODY_EMPTY_TWO", "QA_CUSTODY_DESTINATION")
-    values = [os.environ.get(key, "") for key in names]
-    if not all(path.startswith("/") for path in values):
-        raise g.Blocked("Expected absolute administrator-provisioned custody fixture paths for the GUI checks")
-    original, first, second, destination = values
-    if len({original, first, second}) != 3:
-        raise g.Blocked("The round-trip and filtered batch require three distinct disposable objects")
+    token = os.environ["QA_TOKEN"]
+    if not re.fullmatch(r"[A-Za-z0-9]{1,18}", token):
+        raise g.Blocked("Expected a provisioned disposable runner token")
+    root = f"/var/lib/orch-qa-{token}"
+    original = f"{root}/worktrees/roundtrip/.turbo"
+    first = f"{root}/worktrees/batch/.turbo"
+    second = f"{root}/worktrees/batch/node_modules"
+    destination = f"{root}/quarantine"
 
     g.monitor(PLAN)
     _arm(original, destination, "roundtrip", check_cancel=True)

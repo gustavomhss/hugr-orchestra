@@ -27,13 +27,27 @@ def open_project():
             # This button is aligned with the heading and two lines of explanatory text.
             pick = (title[0], title[1] + 106)
     g.click_xy(*pick)
-    g.observe(["Open project", "Other Locations"], "stop-project-native-chooser", timeout=20)
-    g.key("ctrl+l")
-    g.observe(["Location"], "stop-project-location", timeout=5)
-    g.type_text(os.environ["QA_STOP_PROJECT"])
-    g.key("Return")
-    _, png, screen = g.observe(["What the agents", "actually shipped"], "stop-project-trusted", timeout=16)
+    g.visible("Other Locations", "stop-native-chooser-sidebar", timeout=20)
+    png, words, _ = g.capture("stop-native-chooser-ready")
+    other = g.locate(words, "Other Locations")
+    title = g.locate(words, "Open project")
+    if other is None or title is None:
+        raise g.Blocked(f"The native folder chooser bounds could not be identified ({png}).")
+    gtk_sidebar = (max(0, other[0] - 115), title[1] + 12, other[0] + 74, other[1] - 2)
+    g.visible("Home", "stop-chooser-home", area=gtk_sidebar, click=True)
+
     project_name = os.path.basename(os.environ["QA_STOP_PROJECT"])
+    files_area = (other[0] + 76, title[1] + 20, g.WIDTH, min(g.HEIGHT, title[1] + 760))
+    g.visible(project_name, "stop-chooser-project-row", area=files_area, timeout=16, click=True)
+
+    g.visible("Cancel", "stop-chooser-buttons", area=(title[0], other[1], g.WIDTH, g.HEIGHT))
+    png, words, _ = g.capture("stop-chooser-project-selected")
+    cancel = g.locate(words, "Cancel", area=(title[0], other[1], g.WIDTH, g.HEIGHT))
+    if cancel is None:
+        raise g.Blocked(f"The native chooser's action buttons could not be located ({png}).")
+    open_area = (cancel[0] + 25, cancel[1] - 16, g.WIDTH, cancel[1] + 16)
+    g.visible("Open", "stop-chooser-open-button", area=open_area, click=True)
+    _, png, screen = g.observe(["What the agents", "actually shipped"], "stop-project-trusted", timeout=16)
     if g.normalize(project_name) not in g.normalize(screen):
         raise g.Blocked(f"The trusted project was not the disposable fixture ({png}).")
     g.record(CASE, "Trust the disposable project from Home", "pass", project_name, png)
