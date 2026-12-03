@@ -279,14 +279,15 @@ export default function Agents(props: ChapterPageProps) {
     }
     queueMicrotask(() => elements.root?.querySelector<HTMLButtonElement>(".agent-leave button")?.focus())
   })
-  // Route changes keep the list mounted, including its search and scroll, and move focus to the destination.
+  // Returning from a profile reveals the retained roster. Restore focus after the compact layout updates.
   createEffect(on(selectedID, (id, previous) => {
-    queueMicrotask(() => {
-      if (id) return elements.root?.querySelector<HTMLElement>(".agent-hero h2")?.focus()
+    if (id || !previous) return
+    const frame = requestAnimationFrame(() => {
       const row = [...(elements.root?.querySelectorAll<HTMLAnchorElement>(".agent-row") ?? [])]
-        .find((item) => item.getAttribute("href") === `/orchestra/agents/${encodeURIComponent(previous ?? "")}`)
+        .find((item) => item.getAttribute("href") === `/orchestra/agents/${encodeURIComponent(previous)}`)
       ;(row ?? elements.root?.querySelector<HTMLInputElement>(".agents-search input"))?.focus()
     })
+    onCleanup(() => cancelAnimationFrame(frame))
   }, { defer: true }))
   const openChat = () => {
     if (requestLeave(startChat)) startChat()
@@ -426,6 +427,7 @@ export default function Agents(props: ChapterPageProps) {
                         {(agent) => (
                           <AgentScreen
                             agent={agent()}
+                            focusHeading={!!selectedID()}
                             agents={query.data ?? []}
                             directory={props.directory}
                             models={models(agent())}

@@ -44,6 +44,7 @@ type Tab = (typeof TABS)[number]
 // The page for one agent (`/orchestra/agents/<id>`): who it is, what it is told, what it can use and what it remembers.
 export function AgentScreen(props: {
   agent: Agent
+  focusHeading: boolean
   agents: readonly Agent[]
   directory: string
   models: readonly ModelGroup[]
@@ -73,7 +74,7 @@ export function AgentScreen(props: {
 }) {
   const language = useLanguage()
   const maestro = isMaestro(props.agent)
-  const view = { element: undefined as HTMLDivElement | undefined }
+  const view = { element: undefined as HTMLDivElement | undefined, heading: undefined as HTMLHeadingElement | undefined }
   const [state, setState] = createStore({
     tab: "overview" as Tab,
     capability: "tools" as Capability,
@@ -120,6 +121,10 @@ export function AgentScreen(props: {
       })
   }
   onMount(() => {
+    if (props.focusHeading) {
+      const frame = requestAnimationFrame(() => view.heading?.focus())
+      onCleanup(() => cancelAnimationFrame(frame))
+    }
     load()
     const beforeUnload = (event: BeforeUnloadEvent) => {
       if (!dirty() && !state.saving) return
@@ -228,7 +233,7 @@ export function AgentScreen(props: {
               )}
             </span>
           </div>
-          <h2 tabIndex={-1}>
+          <h2 ref={(element) => { view.heading = element }} tabIndex={-1}>
             <bdi>{maestro ? language.t("orchestra.nav.maestro") : props.agent.name}</bdi>
           </h2>
           <Show when={props.working !== undefined}>
