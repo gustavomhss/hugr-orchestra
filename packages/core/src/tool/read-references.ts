@@ -181,7 +181,8 @@ const layer = Layer.effect(
         const removed = artifact.handle
           ? yield* store.remove(artifact.handle).pipe(
               Effect.map(() => true), Effect.catch(() => Effect.succeed(false)),
-              Effect.ensuring(Effect.sync(() => { artifact.deleting = false })),
+              Effect.onExit((exit) => exit._tag === "Failure"
+                ? Effect.sync(() => { artifact.deleting = false }) : Effect.void),
             )
           : true
         if (removed) {
