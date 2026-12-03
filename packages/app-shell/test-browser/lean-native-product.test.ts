@@ -232,7 +232,8 @@ function proof() {
       expect(failure).toContain("Command exited with code 1")
 
       yield* Effect.promise(() => Bun.write(path.join(project, "lean-outcome"), "kill"))
-      const group = yield* Effect.forkScoped(killShellGroup(project, shell, server.pid))
+      const installedServer = path.join(installedPlatform, "bin/orchestra")
+      const group = yield* Effect.forkScoped(killShellGroup(project, shell, server.pid, installedServer))
       const interrupted = yield* Effect.promise(() => go("call_collector_killed"))
       console.log(`Installed CLI native shell model-visible bytes: ${JSON.stringify({
         reduced: Buffer.byteLength(reduced), optedOut: Buffer.byteLength(raw), failure: Buffer.byteLength(failure), interrupted: Buffer.byteLength(interrupted),
@@ -291,7 +292,7 @@ func TestOutcome(t *testing.T) {
 `)
 }
 
-function killShellGroup(project: string, shell: string, serverPid: number) {
+function killShellGroup(project: string, shell: string, launcherPid: number, installedServer: string) {
   return Effect.gen(function* () {
     const app = yield* AppProcess.Service
     const marker = path.join(project, "lean-kill-ready")
@@ -314,12 +315,15 @@ function killShellGroup(project: string, shell: string, serverPid: number) {
     const group = rows.find((row) => row.pid === worker)?.group
     const leader = rows.find((row) => row.pid === group && row.args.includes(shell))
     let parent = leader?.parent
-    for (let remaining = rows.length; parent && parent !== serverPid && remaining > 0; remaining--) {
-      parent = rows.find((row) => row.pid === parent)?.parent
+    let foundServer = false
+    for (let remaining = rows.length; parent && parent !== launcherPid && remaining > 0; remaining--) {
+      const ancestor = rows.find((row) => row.pid === parent)
+      if (ancestor?.group !== group && ancestor?.args.startsWith(`${installedServer} serve `)) foundServer = true
+      parent = ancestor?.parent
     }
     if (!leader || group === undefined || group < 2 ||
-      parent !== serverPid ||
-      rows.some((row) => (row.pid === process.pid || row.pid === serverPid) && row.group === group)) {
+      !foundServer || parent !== launcherPid ||
+      rows.some((row) => (row.pid === process.pid || row.pid === launcherPid) && row.group === group)) {
       const members = rows.filter((row) => row.group === group || row.parent === group)
       throw new Error(`No isolated shell group for worker ${worker}: ${JSON.stringify({ group, leader, members })}`)
     }
