@@ -24,7 +24,7 @@ import { Tool } from "@orchestra/core/tool/tool"
 import type { HttpClient } from "effect/unstable/http"
 import { ReadToolFileSystem } from "@orchestra/core/tool/read-filesystem"
 import { HttpRedirect } from "@orchestra/core/tool/http-redirect"
-import { WebFetchTool } from "@orchestra/core/tool/webfetch"
+import { WebFetchRuntime } from "@orchestra/core/tool/webfetch-runtime"
 import { Ripgrep } from "@orchestra/core/ripgrep"
 import { Research } from "@orchestra/schema/research"
 import { ResearchDispatchV2 } from "../governance/research"
@@ -178,12 +178,12 @@ export function tools(services: Services) {
           }
           if (input.kind === "url") {
             const assert = (url: string) =>
-              services.permission.assert({ action: WebFetchTool.name, resources: [url], save: ["*"], sessionID: context.sessionID, agent: context.agent, source })
+              services.permission.assert({ action: WebFetchRuntime.name, resources: [url], save: ["*"], sessionID: context.sessionID, agent: context.agent, source })
             yield* assert(input.url).pipe(
               Effect.mapError((error) => new Tool.Failure({ message: `Unable to fetch ${input.url}`, error })),
             )
             // A redirect to another origin asks the same permission again; a refused one names its target.
-            const fetched = yield* WebFetchTool.fetch(input.url, input.format, undefined, (url) => assert(url.href)).pipe(
+            const fetched = yield* WebFetchRuntime.fetch(input.url, input.format, undefined, (url) => assert(url.href)).pipe(
               Effect.mapError((error) =>
                 new Tool.Failure({ message: HttpRedirect.isRefusal(error) ? error.message : `Unable to fetch ${input.url}` })),
             )
@@ -198,8 +198,8 @@ export function tools(services: Services) {
               try: () => new TextDecoder("utf-8", { fatal: true }).decode(fetched.body),
               catch: () => new Tool.Failure({ message: "Research response is not lossless UTF-8 text" }),
             })
-            const converted = yield* Effect.try({
-              try: () => WebFetchTool.convert(text, fetched.contentType, input.format),
+            const converted = yield* Effect.tryPromise({
+              try: () => WebFetchRuntime.convertAsync(text, fetched.contentType, input.format),
               catch: () => new Tool.Failure({ message: `Unable to convert ${input.url} to ${input.format}` }),
             })
             const html = fetched.contentType.includes("text/html")

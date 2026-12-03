@@ -524,6 +524,7 @@
     "./tool/truncation-dir": "./src/tool/truncation-dir.ts",
     "./tool/upstream-arsenal": "./src/tool/upstream-arsenal.ts",
     "./tool/webfetch": "./src/tool/webfetch.ts",
+    "./tool/webfetch-runtime": "./src/tool/webfetch-runtime.ts",
     "./tool/websearch": "./src/tool/websearch.ts",
     "./tool/write": "./src/tool/write.ts",
     "./tui-config-files": "./src/tui-config-files.ts",

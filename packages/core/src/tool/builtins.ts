@@ -18,7 +18,7 @@ import { SkillTool } from "./skill"
 import { TaskTool } from "./task"
 import { TeamMessageTool } from "./team-message"
 import { TodoWriteTool } from "./todowrite"
-import { WebFetchTool } from "./webfetch"
+import { WebFetchRuntime } from "./webfetch-runtime"
 import { WebSearchTool } from "./websearch"
 import { WriteTool } from "./write"
 import { CapabilityTools } from "../capability/tools"
@@ -57,7 +57,7 @@ export const node = makeLocationNode({
     TaskTool.node,
     TeamMessageTool.node,
     TodoWriteTool.node,
-    WebFetchTool.node,
+    WebFetchRuntime.node,
     WebSearchTool.node,
     WriteTool.node,
   ],
