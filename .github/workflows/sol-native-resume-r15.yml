@@ -1,6 +1,7 @@
 name: SOL native R15 restored host
 # Closed-host checkpoint and native proofs remain historical. No native prompt is submitted here.
-# R15 requires a new current plan/C6/VALID/review; current COLD precedes serve.
+# Exact7756 Plan/CURRENT is preserved. Fresh C6/VALID/review and COLD belong to this executor.
+# Closed7911 is retained sibling evidence and never current authority.
 on:
   push:
     branches: [sol-v10-transport]
@@ -22,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 39852fa3c777b21ba4329cdcb8091fc8e8ca17b8
+          ref: 0b73f66f90b9577404092b9399252310a33bf28f
           persist-credentials: false
       - name: Check exact source graph and three actual qualification jobs
         run: |
@@ -32,16 +33,20 @@ jobs:
           from pathlib import Path
           prefix = "script/sol-native-recovery-r15/"
           packages = {
-              "restore": "a965c77b8a98dc5186f8034acef2a2a1a917a325e4c7ee7c46701f6b3bd39107",
-              "credentials": "3b8049ca564413caf1067e17f4fe8d87dfad15619a1999b73efe6c684759c3db",
-              "native-bridge": "643c477f3bed2923e826bd5e44e1c44f1eac8ef3ec2e6263d123f07d4c2627ac",
-              "shared/restorer-r13": "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab",
-              "shared/native-round-r14-r6": "348a3889409d8828c43f2e8bedf3818f7416791adfae9b0edf5a6930baadc972",
-              "shared/handoff-r13-r3": "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be",
-              "shared/handoff-r14-r5": "0872cf97567541edf7949dcd5c2db8287b31ef2ada2467b7e8737937b8760b97",
+              "script/sol-native-recovery-r15/restore": "aedac973dae314fb79fe9ea9f6cba10b746d36ab5555240503ca6c26204217fc",
+              "script/sol-native-recovery-r15/credentials": "e54f140d5e318797d856edbc5e3cf17da9f588757b21e239a461f28331a08ad8",
+              "script/sol-native-recovery-r15/native-bridge": "6a90997bc20c69e87f03ae5fa234fd15e6b96dfac0c8302fe27f2d6634e18025",
+              "script/sol-v11-tail-r15": "651a7a8988ac0f4b468978ced567259d85d98a0d3d94c3b8c42dd641fa5f5427",
+              "script/sol-v11-tail-r13-r2": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
+              "script/sol-c2-supplement-r14": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
+              "script/sol-c2-typeerror-r15": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",
+              "script/sol-native-recovery-r15/shared/restorer-r13": "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab",
+              "script/sol-native-recovery-r15/shared/native-round-r14-r6": "348a3889409d8828c43f2e8bedf3818f7416791adfae9b0edf5a6930baadc972",
+              "script/sol-native-recovery-r15/shared/handoff-r13-r3": "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be",
+              "script/sol-native-recovery-r15/shared/handoff-r14-r5": "0872cf97567541edf7949dcd5c2db8287b31ef2ada2467b7e8737937b8760b97",
           }
           for relative, digest in packages.items():
-              root = Path(prefix + relative).resolve(strict=True)
+              root = Path(relative).resolve(strict=True)
               raw = (root / "source-manifest.json").read_bytes()
               assert hashlib.sha256(raw).hexdigest() == digest
               members = json.loads(raw)["files"]
@@ -59,13 +64,13 @@ jobs:
               with urllib.request.urlopen(request, timeout=30) as response:
                   assert response.status == 200
                   return json.load(response)
-          run = api("actions/runs/47106778044")
-          assert run["id"] == 47106778044 and run["run_attempt"] == 1
-          assert run["head_sha"] == "39852fa3c777b21ba4329cdcb8091fc8e8ca17b8" and run["status"] == "completed" and run["conclusion"] == "success"
+          run = api("actions/runs/47175661818")
+          assert run["id"] == 47175661818 and run["run_attempt"] == 1
+          assert run["head_sha"] == "0b73f66f90b9577404092b9399252310a33bf28f" and run["status"] == "completed" and run["conclusion"] == "success"
           assert run["path"] == ".github/workflows/sol-native-recovery-r15.yml"
-          jobs = [(144254572968, "qualify-restore"),
-                  (144254572927, "qualify-credentials"),
-                  (144254572558, "qualify-native-bridge")]
+          jobs = [(144500673303, "qualify-restore"),
+                  (144500673184, "qualify-credentials"),
+                  (144500672535, "qualify-native-bridge")]
           assert len({value[0] for value in jobs}) == 3
           for job_id, name in jobs:
               job = api("actions/jobs/" + str(job_id))
@@ -91,10 +96,11 @@ jobs:
       SOL_CASE_TREE: e31ac27d009ee9112a62ebce499f7f0b12225614
       SOL_SESSION: ses_ddcdd167effe1eV28PIu3oGtEJ
       SOL_PROJECT: 6d2de99a197af9c167f4291bc31321b4dd341c0c
-      SOL_OPERATOR_SOURCE: 39852fa3c777b21ba4329cdcb8091fc8e8ca17b8
-      SOL_RESTORE_MANIFEST_SHA: a965c77b8a98dc5186f8034acef2a2a1a917a325e4c7ee7c46701f6b3bd39107
-      SOL_CREDENTIAL_MANIFEST_SHA: 3b8049ca564413caf1067e17f4fe8d87dfad15619a1999b73efe6c684759c3db
-      SOL_NATIVE_MANIFEST_SHA: 643c477f3bed2923e826bd5e44e1c44f1eac8ef3ec2e6263d123f07d4c2627ac
+      SOL_OPERATOR_SOURCE: 0b73f66f90b9577404092b9399252310a33bf28f
+      SOL_RESTORE_MANIFEST_SHA: aedac973dae314fb79fe9ea9f6cba10b746d36ab5555240503ca6c26204217fc
+      SOL_CREDENTIAL_MANIFEST_SHA: e54f140d5e318797d856edbc5e3cf17da9f588757b21e239a461f28331a08ad8
+      SOL_NATIVE_MANIFEST_SHA: 6a90997bc20c69e87f03ae5fa234fd15e6b96dfac0c8302fe27f2d6634e18025
+      SOL_TAIL_MANIFEST_SHA: 651a7a8988ac0f4b468978ced567259d85d98a0d3d94c3b8c42dd641fa5f5427
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -110,7 +116,7 @@ jobs:
           umask 077
           root="$RUNNER_TEMP/sol-native-recovery"
           mkdir -m 700 "$root"
-          mkdir -m 700 "$root/operator" "$root/operator/transport-r15" "$root/operator/transport-r15/incoming" "$root/operator/credentials-source-r15" "$root/operator/native-round-source-r15" "$root/operator/restore-primitives-r13" "$root/operator/native-c2-round-source-r14-r6" "$root/operator/handoff-source-r13" "$root/operator/handoff-source-r14-r5" "$root/config" "$root/data" "$root/state" "$root/cache" "$root/hosted-review-receipts" "$root/ssh" "$root/ssh/route"
+          mkdir -m 700 "$root/operator" "$root/operator/transport-r15" "$root/operator/transport-r15/incoming" "$root/operator/transport-r15/historical-execution-checkpoint-7911" "$root/operator/credentials-source-r15" "$root/operator/native-round-source-r15" "$root/operator/restore-primitives-r13" "$root/operator/native-c2-round-source-r14-r6" "$root/operator/handoff-source-r13" "$root/operator/handoff-source-r14-r5" "$root/config" "$root/data" "$root/state" "$root/cache" "$root/hosted-review-receipts" "$root/ssh" "$root/ssh/route"
           sudo apt-get -o Acquire::Retries=3 update -qq
           sudo apt-get -o Acquire::Retries=3 install -y -qq age bubblewrap socat openssh-server
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
@@ -124,6 +130,10 @@ jobs:
               ("script/sol-native-recovery-r15/restore", root / "operator/transport-r15", os.environ["SOL_RESTORE_MANIFEST_SHA"]),
               ("script/sol-native-recovery-r15/credentials", root / "operator/credentials-source-r15", os.environ["SOL_CREDENTIAL_MANIFEST_SHA"]),
               ("script/sol-native-recovery-r15/native-bridge", root / "operator/native-round-source-r15", os.environ["SOL_NATIVE_MANIFEST_SHA"]),
+              ("script/sol-v11-tail-r15", root / "operator/tail-source-r15", os.environ["SOL_TAIL_MANIFEST_SHA"]),
+              ("script/sol-v11-tail-r13-r2", root / "operator/tail-source-r13", "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"),
+              ("script/sol-c2-supplement-r14", root / "operator/c2-supplement-source-r14", "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"),
+              ("script/sol-c2-typeerror-r15", root / "operator/c2-typeerror-source-r15", "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82"),
               ("script/sol-native-recovery-r15/shared/restorer-r13", root / "operator/restore-primitives-r13", "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab"),
               ("script/sol-native-recovery-r15/shared/native-round-r14-r6", root / "operator/native-c2-round-source-r14-r6", "348a3889409d8828c43f2e8bedf3818f7416791adfae9b0edf5a6930baadc972"),
               ("script/sol-native-recovery-r15/shared/handoff-r13-r3", root / "operator/handoff-source-r13", "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be"),
@@ -161,6 +171,52 @@ jobs:
         with:
           install-flags: --frozen-lockfile
       - uses: ./.github/actions/omni-binaries
+
+      - name: Prepare independent ignored Omni build aliases before Serve
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - <<'PY' > "$RUNNER_TEMP/sol-native-recovery/operator/omni-alias-preparation.json"
+          """Detach only ignored build aliases before Serve; preserve selected binary bytes and inode."""
+          from pathlib import Path
+          import hashlib, json, os, socket, stat, subprocess, tempfile
+          ROOT=Path('/home/runner/work/_temp/sol-native-recovery')
+          CASE=Path('/home/runner/work/hugr-orchestra/hugr-orchestra')
+          assert not any((ROOT/name).exists() for name in ('orchestra.pid','runtime-ready'))
+          socket_probe=socket.socket();socket_probe.settimeout(2)
+          assert socket_probe.connect_ex(('127.0.0.1',1456)) != 0
+          socket_probe.close()
+          selected={CASE/'native/omni/target/release/libhugr_omni_node.so':'2b132276de5bdb77e2e96ec3c270b9e4f2d0b1de76e40628293c2ed33cf9fede',CASE/'native/omni/target/release/hugr-omni-supervisor':'4eb5f82e44f6536ef9ea07bdd038e5d9b4a3f842f9567d92f4648d20748c415e'}
+          def sha(path):
+              with path.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
+          proof=[]
+          for path,pin in selected.items():
+              assert path.resolve(strict=True)==path and path.is_file() and sha(path)==pin
+              before=path.stat();assert stat.S_ISREG(before.st_mode) and stat.S_IMODE(before.st_mode)==0o755 and before.st_uid==os.getuid()
+              aliases=[item for item in (CASE/'native/omni/target/release/deps').iterdir() if item.is_file() and not item.is_symlink() and (item.stat().st_dev,item.stat().st_ino)==(before.st_dev,before.st_ino)]
+              assert before.st_nlink == len(aliases)+1 and len(aliases)<=1
+              for alias in aliases:
+                  assert alias.resolve(strict=True)==alias and sha(alias)==pin
+                  for ignored in (path,alias):
+                      subprocess.run(['git','-C',str(CASE),'check-ignore','-q','--',str(ignored.relative_to(CASE))],env=dict(os.environ,GIT_OPTIONAL_LOCKS='0'),check=True)
+                  fd,temporary=tempfile.mkstemp(prefix='.independent-omni-',dir=alias.parent)
+                  try:
+                      with os.fdopen(fd,'wb') as target,path.open('rb') as source:
+                          import shutil
+                          shutil.copyfileobj(source,target,1024*1024);os.fchmod(target.fileno(),0o755);target.flush();os.fsync(target.fileno())
+                      assert sha(Path(temporary))==pin
+                      os.replace(temporary,alias)
+                      directory=os.open(alias.parent,os.O_RDONLY|os.O_DIRECTORY)
+                      try:os.fsync(directory)
+                      finally:os.close(directory)
+                  finally:
+                      if os.path.exists(temporary):os.unlink(temporary)
+                  assert alias.stat().st_nlink==1 and sha(alias)==pin
+              after=path.stat();assert (after.st_dev,after.st_ino,after.st_size)==(before.st_dev,before.st_ino,before.st_size) and after.st_nlink==1 and sha(path)==pin
+              proof.append({'selectedPath':str(path),'sha256':pin,'selectedInodePreserved':True,'detachedIgnoredAliases':[str(alias) for alias in aliases]})
+          print(json.dumps({'schema':'sol-omni-ignored-alias-preparation','proof':proof,'nativeInputSubmitted':False,'serveStarted':False}))
+          PY
 
       - name: Pin runtime and preserve the signed case placement
         shell: bash
