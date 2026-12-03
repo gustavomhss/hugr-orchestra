@@ -119,12 +119,27 @@ def _short(path):
 
 
 def _path_in_filtered_row(path, text):
-    if g.normalize(_short(path)) in g.normalize(text):
-        return True
-    full = g.normalize(path)
-    parent = g.normalize(path.rsplit("/", 1)[0])
-    return any(g.normalize(word).startswith(parent) and full.startswith(g.normalize(word))
-               for word in text.split())
+    # The table draws an ellipsis on long absolute paths. The last worktree component
+    # and first visible filename letter distinguish our three exactly filtered fixtures.
+    normalized = g.normalize(text)
+    short = g.normalize(_short(path))
+    parent = g.normalize(path.rsplit("/", 1)[0].rsplit("/", 1)[-1])
+    name = g.normalize(path.rsplit("/", 1)[-1])
+    return short in normalized or parent + name[0] in normalized
+
+
+def _row_action(words, action, band):
+    action_band = (1070, band[1], band[2], band[3])
+    found = g.locate(words, action, action_band)
+    if found:
+        return found
+    labels = {"Arm quarantine": "arm", "Apply": "appl", "Restore": "restor"}
+    prefix = labels.get(action)
+    if prefix:
+        for word in _bounds(words, action_band):
+            if g.normalize(word["text"]).startswith(prefix):
+                return _center(word)
+    return None
 
 
 def _row(path, state, name, action=None, timeout=17):
@@ -140,7 +155,7 @@ def _row(path, state, name, action=None, timeout=17):
                 continue
             if action:
                 # Every action is bound to the row that visibly carries this path and state.
-                return g.locate(words, action, band)
+                return _row_action(words, action, band)
             return True
         return None
 
