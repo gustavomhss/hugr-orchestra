@@ -1,0 +1,45 @@
+name: SOL R15 Archived Plan Reconciliation
+on:
+  push:
+    branches: [sol-v11-operators]
+    paths:
+      - .github/workflows/sol-r15-plan-reconciliation.yml
+      - script/sol-r15-plan-reconciliation/**
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Qualify exactly the archived reconciliation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -m 700 reconciliation-evidence
+          python3 -m unittest discover -s script/sol-r15-plan-reconciliation -v 2>&1 | tee reconciliation-evidence/tests.log
+          grep -Eq '^Ran 8 tests in ' reconciliation-evidence/tests.log
+          grep -x 'OK' reconciliation-evidence/tests.log
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path("script/sol-r15-plan-reconciliation")
+          roster = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.glob("*.py"))}
+          evidence = {"schema": "sol-r15-archived-plan-qualification-v1",
+                      "source": os.environ["GITHUB_SHA"], "run": int(os.environ["GITHUB_RUN_ID"]),
+                      "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+                      "sourceFiles": roster, "tests": 8, "actualNativeInputSubmitted": False}
+          Path("reconciliation-evidence/qualification.json").write_text(json.dumps(evidence, indent=2) + "\n")
+          PY
+      - name: Retain the actual qualification log
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-r15-archived-plan-qualification
+          path: reconciliation-evidence/
+          if-no-files-found: error
