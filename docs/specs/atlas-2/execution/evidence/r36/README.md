@@ -39,3 +39,24 @@ Instrumentação temporária e **opt-in apenas no CI**, saída JSON estruturada,
 - Aceite humano AT2-UX-FIND permanece 0/5 e não pode ser simulado. C05 permanece CLOSED.
 - PR #1836 permanece intocado/draft; sem merge/deploy.
 - Referência: [R35 next bottleneck](../r35/reviews/next-bottleneck.json) e [R35 performance](../r35/performance/README.md).
+
+## Retomada e ledger
+
+O handoff [95f9bff](https://github.com/gustavomhss/hugr-orchestra/blob/95f9bffce8ede2c5958e160e67da0c76331e5485/docs/specs/atlas-2/execution/HANDOFF-CODEX-R36.md) permanece o registro dos critérios. Este checkpoint é posterior às notas de preparação acima.
+
+| WP | Owner | Estado | Evidência e próxima ação |
+| --- | --- | --- | --- |
+| R36-A | QA UI | IN_PROGRESS | A regressão original falhou na asserção prevista no [baseline Linux](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191108603). O controller de R35 publicou `old-project` após a troca. Gate do R36 exato [47191108912](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191108912). |
+| R36-B | Backend | IN_PROGRESS | Captura, catálogo e resposta instrumentados em `165df28` e `77ecc21`. O [gerador Linux 47191864716](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191864716) produz o boundary usado pela coleta. |
+| R36-C | UI/performance | IN_PROGRESS | A spec curta correlaciona os GETs reais de três navegações aquecidas com o servidor, o SDK e o DOM. Seleção tem observações suplementares. |
+| R36-D | Integração | IN_PROGRESS | Resolução isolada `7754950fd5cf523824c581afa77915756bd62f2d`, com pais `0a86e51` e `d0ba856`. Revisão estática independente aprovou o delta do conflito. [Paridade do boundary](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191514115) e [Atlas quality](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191514565) em execução. |
+| R36-E | Coordenação e revisor independente | IN_PROGRESS | A coleta aguarda os bytes do boundary. |
+| R36-F | Backend e UI | NOT_STARTED | Escolha das intervenções no mapa e seleção após a coleta. |
+| R36-G | QA e revisor independente | NOT_STARTED | Gates da composição final e eventual coleta representativa. |
+| R36-H | Coordenação | IN_PROGRESS | Performance NOT_CERTIFIED, RES-05 OPEN, C05 CLOSED, AT2-UX-FIND 0/5 e autorização de merge pendente. |
+
+O conflito do #1836 se reproduziu contra `dev` em `d0ba856b5a3d6c467f1c5dc916cbd5906b746f25` nos mesmos três arquivos com o head histórico e com R36. O reader de Genesis e seu JS gerado ficaram idênticos aos blobs de `dev` de #1847/#1853. O manifesto de referência reteve uma única entrada Genesis, as inclusões de workspace Ownership e Impact e a retirada da entrada de impacto que ganhou consumidor. O total conferido por revisão estática foi 38 módulos, 115 exports sem consumidor e quatro módulos alcançados por tipos.
+
+O baseline negativo tem a fonte `a9abca82d6a5c41127776c3279641e7e83481e08` e mudou exclusivamente o teste de UI em relação a `6520c28`. O snapshot `3c07b1b55213157ee8119d96131d3631929e558e` acrescentou exclusivamente o request de CI. O log registra 0 pass e 1 fail na expectativa `not.toBe("old-project")`.
+
+Ownership fria segue a evidência histórica separada. O contrato RES-05 fixa metas quantitativas só para seleção, escopo em cache e primeiro mapa. O perfil R32 identificou a construção repetida do índice reverso de símbolos no mesmo read. O delta `4439818` reutiliza o índice da leitura na verificação e preserva o construtor independente. Sua [geração Linux](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47191866476) e a qualificação de runtime ainda estão em andamento.
