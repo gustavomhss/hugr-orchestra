@@ -90,7 +90,7 @@
         "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
       }
     ],
-    "approvalStatus": "C06_TECHNICALLY_APPROVED_C05_AND_RUNTIME_BINDING_PENDING",
+    "approvalStatus": "C06_TECHNICALLY_APPROVED_PARTICIPANT_BINDING_PENDING",
     "corpusReview": {
       "reviewedBy": null,
       "reviewedAt": null,
@@ -130,8 +130,10 @@
       },
       {
         "id": "C05-zero-facts",
-        "status": "PENDING_ENUMERATED_READ",
+        "status": "PARTICIPANT_ENUMERATED_READ_PENDING",
         "caseId": "C05",
+        "bindingScope": "Actual participant evaluation environment; fields below are not the CI preparation binding",
+        "technicalPreparationRef": "evidence/r32-ux-preparation-summary.json",
         "finding": "File existence or unavailable knowledge does not prove zero facts.",
         "manifestId": null,
         "projectionRef": null,
@@ -195,6 +197,60 @@
         "basis": "C06-2026-12-01 technical adaptation"
       }
     ]
+  },
+  "technicalPreparationEvidence": {
+    "round": "R32",
+    "qualification": "TECHNICAL_PREPARATION_ONLY",
+    "status": "TECHNICAL_T1_T2_PROOF_COLLECTED_STIMULUS_VISUALLY_ACCEPTABLE",
+    "summaryRef": "evidence/r32-ux-preparation-summary.json",
+    "reviewRef": "evidence/r32-native-integrated-evidence-review.json",
+    "canonicalReceiptRef": "evidence/r32-native-integrated-ui-receipt-canonical.json",
+    "archiveRef": "evidence/r32-native-integrated-evidence.tar.xz",
+    "sourceCommit": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+    "snapshotCommit": "06ab42b5824791fd04182856d4bebf8f7bd1c0d7",
+    "nativeRunId": 47024733630,
+    "integrityChecksPassed": 43,
+    "images": {
+      "count": 8,
+      "width": 1440,
+      "height": 900,
+      "t1": 2,
+      "t2Facilitator": 5,
+      "t2Stimulus": 1
+    },
+    "t1": {
+      "query": "Atlas",
+      "initialScope": ".",
+      "initialStateClean": true,
+      "resultCount": 5908,
+      "pageAdvances": 18,
+      "selectedResultPage": "217–228 de 5908",
+      "purposeDeclaration": "ABSENT_IN_NEW_EMPTY_EVALUATION_STORE",
+      "fallback": "Esta leitura não retornou uma declaração de finalidade para o objeto.",
+      "factsInvented": false,
+      "selectionMethod": "Facilitator oracle; no human discovery or time-to-success claim",
+      "humanPurposeFindability": "NOT_DEMONSTRATED"
+    },
+    "t2": {
+      "sources": 5,
+      "relations": 3,
+      "stimulusStatus": "PASS_FOR_T2_REFERENCE_IMAGE_ONLY",
+      "stimulusRef": "evidence/r32-native-integrated/atlas-t2-stimulus-candidate.png",
+      "stimulusSha256": "5fbe75862cd8e6f6b1f4c026f20375d746496171a9a9d321505501811c24ae26",
+      "facilitatorImagesAreParticipantStimuli": false
+    },
+    "c05": {
+      "qualification": "VERIFIED_ZERO_IN_NEW_EVALUATION_STORE_ONLY",
+      "factCountInNewStore": 0,
+      "historicalFactCount": null,
+      "historicalStoreRecovered": false
+    },
+    "participantEnvironmentBound": false,
+    "humanEvaluationReady": false,
+    "humanSessions": 0,
+    "humanAcceptance": "NOT_GRANTED",
+    "performanceAcceptance": "NOT_GRANTED",
+    "participantBindingPolicy": "evaluationBinding stays empty until the actual accessible participant environment is bound. CI localhost was stopped; do not transplant its manifest or assume equivalence for a later optimized source."
   },
   "evaluationBinding": {
     "candidate": {
@@ -287,7 +343,7 @@
         "expectedObjectId": null,
         "expectedSourceRefs": [],
         "successEvidence": "The implementation of the displayed default v2 document, with the screen-to-code association and source origin kept explicit.",
-        "blockedUntil": "C05 confirmed over a readable enumerated projection and the evaluation manifest/stimulus bound.",
+        "blockedUntil": "Bind C05, candidate, manifest, stimulus and accessible participant environment for the actual round; R32 technical evidence does not populate evaluationBinding.",
         "expectedImplementationPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx"
       }
     }
@@ -517,7 +573,10 @@
     "Approve corpus, task wording, environment and any changes before collecting results. Do not loosen the fixed targets after observation.",
     "Do not give this file or moderator-only paths to participants.",
     "Technical preparation and internal review do not add an external gate; the human sample remains exactly the five sessions already specified.",
-    "C06 technical adaptation is explicitly approved by /root with independent review; collection and human acceptance remain unperformed."
+    "C06 technical adaptation is explicitly approved by /root with independent review; collection and human acceptance remain unperformed.",
+    "R32 technicalPreparationEvidence is separate from the empty participant evaluationBinding and sessions array.",
+    "C01 has no declared purpose in the R32 new empty store. Preserve the observed fallback and fixed task wording; do not insert descriptions or hints to compensate.",
+    "The accepted T2 reference image is source-bound to 705de24d/06ab42b5; later source, data or environment changes require a fresh binding."
   ],
   "recoveryProvenance": {
     "kind": "recovered-uncommitted-draft",

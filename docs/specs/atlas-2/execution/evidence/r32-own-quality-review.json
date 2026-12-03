@@ -1,0 +1,82 @@
+{
+  "kind": "atlas-hierarchy-quality-review",
+  "runId": 47026202566,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47026202566",
+  "source": "3225dc243a44cfc52008a58000601f4ee1394cd6",
+  "snapshot": "52e8b119cf3823e07b4a2d5def8266703f81ef17",
+  "conclusion": "success",
+  "mainJob": {
+    "id": 143979620129,
+    "conclusion": "success"
+  },
+  "cleanupJob": {
+    "id": 143983009688,
+    "conclusion": "success",
+    "snapshotBranchDeleted": true
+  },
+  "typecheck": "passed",
+  "standaloneGuards": {
+    "count": 13,
+    "names": [
+      "godfile-guard",
+      "layer-guard",
+      "reference-model-guard",
+      "spec-conformance-guard",
+      "id-integrity",
+      "command-doc-guard",
+      "wiring-guard",
+      "adr-citation-guard",
+      "req-clause-guard",
+      "ears-coamend-guard",
+      "doc-transcript-guard",
+      "service-gate-guard",
+      "own-snapshot-guard"
+    ],
+    "outcome": "all completed, outer guard failures assertion empty"
+  },
+  "vitest": {
+    "filesPassed": 597,
+    "filesSkipped": 2,
+    "filesTotal": 599,
+    "testsPassed": 4602,
+    "testsSkipped": 17,
+    "testsTodo": 3,
+    "testsTotal": 4622,
+    "reportedDurationSeconds": 327.44
+  },
+  "outerBun": {
+    "passed": 1,
+    "failed": 0
+  },
+  "omni": {
+    "positiveControl": "passed",
+    "spawns": 21,
+    "delegated": 0
+  },
+  "limits": [
+    "Linux execution; skipped filesystem-case/normalization legs are not passes.",
+    "Suite-level dot output; isolated exact three-test mutation probe supplies individual test records separately.",
+    "Quality lane does not substitute for official generated-artifact adoption or consumer checks."
+  ],
+  "rawLog": {
+    "path": "atlas-r32-own/quality-workflow.log",
+    "bytes": 425407,
+    "sha256": "ee8b442ecb96455a5f8d47cde10a0820aba68a3715da6d63c174a6554777fc0b"
+  },
+  "compactLog": {
+    "path": "atlas-r32-own/quality-workflow.log.gz",
+    "bytes": 53194,
+    "sha256": "4d8e5da85446592eaa730e878cbbe04612f4d27aa7cf4716beeb486e8ebaa986",
+    "losslessVerified": true
+  },
+  "selectedLogLines": [
+    "2026-12-03T03:17:22.5626192Z id-integrity: OK \u2014 409 corpus files; 2246 ids uniquely defined, 0 duplicates (706 REQ, 1075 SCN, 186 INV, 142 PROP, 137 WP); 3147 strict links resolve (0 ratcheted); 1180 bare-path citations resolved but NOT existence-asserted; 2153 id citations + 142 <a id> anchors resolve (0 dangling); 0/706 REQ and 0/731 non-held-out SCN consumed by a WP.",
+    "2026-12-03T03:23:01.7895566Z (pass) hosted standalone Atlas quality lane [387890.80ms]",
+    "2026-12-03T03:23:01.7896197Z  80 expect() calls",
+    "2026-12-03T03:23:01.7896429Z Ran 1 test across 1 file. [388.76s]",
+    "2026-12-03T03:23:01.8173394Z  Test Files  597 passed | 2 skipped (599)",
+    "2026-12-03T03:23:01.8174098Z       Tests  4602 passed | 17 skipped | 3 todo (4622)",
+    "2026-12-03T03:23:01.8175110Z    Duration  327.44s (transform 12.69s, setup 0ms, import 125.24s, tests 686.83s, environment 65ms)",
+    "2026-12-03T03:23:01.8175890Z omni positive control [23a265d6633a046631e0383df7841db9]: pass (declared: 1 test(s) in test/atlas-quality.test.ts); 21 omni spawn(s), 0 delegated."
+  ]
+}
