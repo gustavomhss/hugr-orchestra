@@ -18,6 +18,8 @@ export async function operate(supplied: unknown, bytes: readonly Uint8Array[]): 
       if (!source || !bytes[0]) throw DocumentWork.failure("unsupported_schema")
       const pdf = await engine.open(bytes[0])
       try {
+        if ("source" in input && input.pages?.some((page) => page > source.getPageCount()))
+          return { status: "ok", files: [], metadata: { pageCount: source.getPageCount(), pages: [], ocr: false }, incomplete: [] }
         const selected = select(input.pages ?? ("source" in input ? [1] : source.getPageIndices().map((n) => n + 1)), source)
         if ("source" in input) {
           const files: typeof DocumentWork.File.Type[] = []

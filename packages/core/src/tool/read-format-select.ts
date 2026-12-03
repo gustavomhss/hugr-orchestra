@@ -24,7 +24,12 @@ export const Input = Schema.Union([
 ])
 export type Input = typeof Input.Type
 
-export function accepts(path: string, select?: Input | { readonly outline: true }) {
-  return select !== undefined && !("outline" in select) ||
-    /\.(xlsx|pdf)$/i.test(path) || select !== undefined && /\.(csv|tsv)$/i.test(path)
+export function isSelection(select: object): select is Input {
+  return "rows" in select || "cells" in select || "pages" in select || "log" in select || "git" in select
+}
+
+export function accepts(path: string, select?: object) {
+  if (select && isSelection(select)) return true
+  if (select && !("outline" in select)) return false
+  return /\.(xlsx|pdf)$/i.test(path) || select !== undefined && /\.(csv|tsv)$/i.test(path)
 }

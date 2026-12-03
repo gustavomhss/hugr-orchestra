@@ -1,6 +1,7 @@
 export * as ReadFormatGit from "./read-format-git"
 
 import path from "node:path"
+import { createHash } from "node:crypto"
 import { Effect } from "effect"
 import type { FSUtil } from "../fs-util"
 import type { GitCli } from "../git-cli"
@@ -28,7 +29,7 @@ export const read = Effect.fn("ReadFormatGit.read")(function* (
     },
   })
   if (!input.revision || input.revision.length > 256 || /[\0\r\n]/.test(input.revision) || input.revision.startsWith("-"))
-    return yield* new ReadFormats.FormatError({ reason: "invalid", detail: "Specify a Git commit, tree or blob object, or a ref that resolves to one." })
+    return yield* new ReadFormats.FormatError({ reason: "invalid", detail: "Specify a Git commit or a ref/tag that resolves to a commit; select its tree or file with a repository path." })
   // No inherited Git placement/config injection or lazy fetch. These plumbing commands never check out content.
   const env = {
     ...Object.fromEntries(Object.entries(ToolSafetySandbox.environment()).filter(([key, value]) =>
@@ -63,9 +64,10 @@ export const read = Effect.fn("ReadFormatGit.read")(function* (
     } })),
   )
   const type = (yield* query(["cat-file", "-t", revision])).toString("utf8").trim()
-  if (!["commit", "tree", "blob"].includes(type) || type === "blob" && input.path)
-    return yield* new ReadFormats.FormatError({ reason: "unsupported", detail: "A Git blob has no child path; select a commit/tree to read a repository path." })
-  const target = input.path ? revision + ":" + input.path : type === "commit" ? revision + "^{tree}" : revision
+  if (type !== "commit")
+    return yield* new ReadFormats.FormatError({ reason: "unsupported",
+      detail: "Git revision must resolve to a commit. Select a tree or blob by its path in that commit so file permissions remain bound to repository paths." })
+  const target = input.path ? revision + ":" + input.path : revision + "^{tree}"
   const object = yield* query(["rev-parse", "--verify", "--end-of-options", target]).pipe(
     Effect.flatMap((bytes) => Effect.try({ try: () => oid(bytes), catch: (error) => {
       if (error instanceof ReadFormats.FormatError) return error
@@ -76,6 +78,11 @@ export const read = Effect.fn("ReadFormatGit.read")(function* (
   if (kind !== "blob" && kind !== "tree")
     return yield* new ReadFormats.FormatError({ reason: "unsupported", detail: "Submodule commits are not traversed. Select a blob or tree in this repository." })
   const bytes = yield* query(["cat-file", kind, object], ReadFormats.MAX_SOURCE_BYTES)
+  // cat-file does not itself attest the content address; hash the same bounded buffer used for rendering.
+  const actual = createHash(object.length === 40 ? "sha1" : "sha256")
+    .update(kind + " " + bytes.length + "\0").update(bytes).digest("hex")
+  if (actual !== object)
+    return yield* new ReadFormats.FormatError({ reason: "unavailable", detail: "Git object content does not match its immutable identity." })
   const identity = { revision, object, kind, path: input.path ?? "" } as const
   if (kind === "blob") {
     const content = yield* ReadFormats.decode(bytes)

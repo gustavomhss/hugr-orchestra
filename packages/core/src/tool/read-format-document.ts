@@ -34,7 +34,7 @@ export const read = Effect.fn("ReadFormatDocument.read")(function* (
     const metadata = yield* Schema.decodeUnknownEffect(PageMetadata)(work.metadata).pipe(
       Effect.mapError(() => workerError("PDF", "outcome_unknown")),
     )
-    if (range.to !== undefined && range.to > metadata.pageCount)
+    if (range.from > metadata.pageCount || range.to !== undefined && range.to > metadata.pageCount)
       return yield* new ReadFormats.FormatError({ reason: "range", detail: "PDF page range exceeds " + metadata.pageCount + " pages." })
     if (selected && "outline" in selected)
       return {
