@@ -7,7 +7,7 @@ on:
         description: Native checks to run
         type: choice
         required: true
-        options: [repairs, diagnostics, x64-oracle, x64-path-env]
+        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty]
 
 permissions:
   contents: read
@@ -221,5 +221,26 @@ jobs:
         with:
           name: omni-win-node-path-control-${{ github.sha }}
           path: native/omni/qa/out/node-path-control.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  conpty:
+    name: Windows Server 2022 stock and Microsoft ConPTY diagnostic
+    if: github.ref == 'refs/heads/omni-native-controls' && inputs.profile == 'conpty'
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Compare handle counts with no clients and retain exact image identity
+        shell: pwsh
+        run: ./audit-controls/conpty-handle-control.ps1
+      - name: Retain the ConPTY diagnostic
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: omni-win-conpty-control-${{ github.sha }}
+          path: ${{ runner.temp }}/omni-conpty-handle-control.json
           if-no-files-found: warn
           retention-days: 30
