@@ -142,6 +142,150 @@ async function equivalent(server: ReturnType<typeof serve>, control: ReturnType<
 }
 
 describe("Atlas snapshot validated HTTP response", () => {
+  test("reuses frozen native leaves while observing mutable fields after context resolution", async () => {
+    const value = snapshot()
+    value.data.langs = Object.freeze({ ts: 2, py: 1 })
+    value.data.dependents = Object.freeze({ "a.ts": Object.freeze(["b.ts"]) })
+    const input = source(value)
+    const mutation = { enabled: false }
+    const server = serve(input, { context: (location) => {
+      if (mutation.enabled) value.data.catalog.nodes[0]!.label = "changed by context"
+      return { root: location.project.directory, accessContextId: `project:${location.project.id}:local-project-read` }
+    } })
+    const control = serve(input, { cached: false })
+    try {
+      const original = await equivalent(server, control)
+      expect(await equivalent(server, control)).toEqual(original)
+      expect(await equivalent(server, control)).toEqual(original)
+      mutation.enabled = true
+      // Finish the mutating handler before the independent canonical control observes the new value.
+      const changed = await server.request()
+      const body = await changed.text()
+      expect(changed.status).toBe(200)
+      expect(body).toBe(await (await control.request()).text())
+      expect(JSON.parse(body).data.catalog.nodes[0].label).toBe("changed by context")
+      expect(body).not.toBe(original.body)
+      expect((await equivalent(server, control)).body).toBe(body)
+      expect(server.calls).toEqual({ reads: 5, encodes: 2 })
+      expect(Object.isFrozen(value.data.catalog.nodes[0])).toBe(false)
+    } finally {
+      await Promise.all([server.dispose(), control.dispose()])
+    }
+  })
+
+  test("never treats a shallow-frozen container as an immutable leaf", async () => {
+    const value = snapshot()
+    Object.freeze(value.data.catalog.nodes)
+    const mutable = { value: "first" }
+    const data = Object.assign(value.data, { extra: Object.freeze({ mutable }) })
+    const input = source(value)
+    const server = serve(input)
+    const control = serve(input, { cached: false })
+    try {
+      const first = await equivalent(server, control)
+      await equivalent(server, control)
+      await equivalent(server, control)
+      value.data.catalog.nodes[0]!.label = "mutable child of a frozen array"
+      const changed = await equivalent(server, control)
+      expect(changed.body).not.toBe(first.body)
+      expect(JSON.parse(changed.body).data.catalog.nodes[0].label).toBe("mutable child of a frozen array")
+      await equivalent(server, control)
+      data.extra.mutable.value = "changed omitted child"
+      expect((await equivalent(server, control)).body).toBe(changed.body)
+      // Omitted fields still participate in the input-equivalence proof even when wire bytes are equal.
+      expect(server.calls).toEqual({ reads: 6, encodes: 3 })
+    } finally {
+      await Promise.all([server.dispose(), control.dispose()])
+    }
+  })
+
+  test("preserves property order and Object.is semantics when replacing frozen leaves", async () => {
+    const value = snapshot()
+    value.data.langs = Object.freeze({ ts: 0, py: 1 })
+    const input = source(value)
+    const server = serve(input)
+    const control = serve(input, { cached: false })
+    try {
+      const first = await equivalent(server, control)
+      await equivalent(server, control)
+      await equivalent(server, control)
+      value.data.langs = Object.freeze({ py: 1, ts: 0 })
+      const reordered = await equivalent(server, control)
+      expect(JSON.parse(reordered.body)).toEqual(JSON.parse(first.body))
+      expect(reordered.body).not.toBe(first.body)
+      await equivalent(server, control)
+      value.data.langs = Object.freeze({ py: 1, ts: -0 })
+      expect((await equivalent(server, control)).body).toBe(reordered.body)
+      expect(server.calls).toEqual({ reads: 6, encodes: 3 })
+    } finally {
+      await Promise.all([server.dispose(), control.dispose()])
+    }
+  })
+
+  test("charges a cached frozen leaf at its current depth before invoking context", async () => {
+    const value = snapshot()
+    const leaf = Object.freeze({ value: "leaf" })
+    const data = Object.assign(value.data, { extra: leaf as unknown })
+    const input = source(value)
+    const contexts = { calls: 0 }
+    const server = serve(input, { context: (location) => {
+      contexts.calls++
+      return { root: location.project.directory, accessContextId: `project:${location.project.id}:local-project-read` }
+    } })
+    const control = serve(input, { cached: false })
+    try {
+      const first = await equivalent(server, control)
+      await equivalent(server, control)
+      await equivalent(server, control)
+      // data is depth 0: the leaf's primitive is at 128, then at 129 after one more wrapper.
+      for (let index = 0; index < 126; index++) data.extra = { child: data.extra }
+      expect((await equivalent(server, control)).body).toBe(first.body)
+      await equivalent(server, control)
+      expect(server.calls.encodes).toBe(2)
+      expect(contexts.calls).toBe(5)
+      data.extra = { child: data.extra }
+      expect((await equivalent(server, control)).body).toBe(first.body)
+      expect(server.calls.encodes).toBe(2)
+      expect(contexts.calls).toBe(5)
+      data.extra = leaf
+      expect((await equivalent(server, control)).body).toBe(first.body)
+      expect(server.calls).toEqual({ reads: 7, encodes: 3 })
+    } finally {
+      await Promise.all([server.dispose(), control.dispose()])
+    }
+  })
+
+  test("charges every occurrence of a cached frozen leaf against member and weight budgets", async () => {
+    for (const limit of ["members", "weight"] as const) {
+      const value = snapshot()
+      const leaf = limit === "members"
+        ? Object.freeze(new Array<null>(100_000).fill(null))
+        : Object.freeze(["x".repeat(1024 * 1024)])
+      const data = Object.assign(value.data, { extra: leaf as unknown })
+      const input = source(value)
+      const contexts = { calls: 0 }
+      const server = serve(input, { context: (location) => {
+        contexts.calls++
+        return { root: location.project.directory, accessContextId: `project:${location.project.id}:local-project-read` }
+      } })
+      const control = serve(input, { cached: false })
+      try {
+        const first = await equivalent(server, control)
+        await equivalent(server, control)
+        await equivalent(server, control)
+        data.extra = Array.from({ length: limit === "members" ? 21 : 65 }, () => leaf)
+        expect((await equivalent(server, control)).body, limit).toBe(first.body)
+        expect(server.calls.encodes, limit).toBe(1)
+        expect(contexts.calls, limit).toBe(3)
+        data.extra = leaf
+        expect((await equivalent(server, control)).body, limit).toBe(first.body)
+        expect(server.calls, limit).toEqual({ reads: 5, encodes: 2 })
+      } finally {
+        await Promise.all([server.dispose(), control.dispose()])
+      }
+    }
+  })
+
   test("preserves canonical record property order before reusing response bytes", async () => {
     const original = snapshot()
     original.data.langs = { ts: 2, py: 1 }
@@ -323,6 +467,11 @@ describe("Atlas snapshot validated HTTP response", () => {
           enumerable: true, configurable: true, get: () => "getter label",
         })
       },
+      (value) => {
+        Object.defineProperty(value.data.catalog.nodes[0]!, "label", { enumerable: true, get: () => "frozen getter" })
+        Object.freeze(value.data.catalog.nodes[0]!)
+      },
+      (value) => { value.data.catalog.nodes[0] = Object.freeze(new Proxy(value.data.catalog.nodes[0]!, {})) },
     ]
     for (const variant of variants) {
       const input = source()

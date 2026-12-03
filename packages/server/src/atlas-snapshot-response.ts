@@ -29,14 +29,23 @@ const MAX_RESPONSE_BYTES = 64 * 1024 * 1024
 const MAX_INPUT_WEIGHT = 128 * 1024 * 1024
 const MAX_INPUT_MEMBERS = 2_000_000
 const MAX_INPUT_DEPTH = 128
+const MAX_LEAF_PROOFS = 65_536
 
 export type AtlasSnapshotResponseInput = (typeof endpoint)["~Success"]["Type"]
 type SnapshotContext = { readonly root: string; readonly accessContextId: string }
 type InputBudget = { weight: number; members: number }
+type LeafProof = {
+  readonly weight: number
+  readonly members: number
+  readonly depth: 0 | 1
+  equalTo?: object
+}
+type InputMemo = { readonly leaves: WeakMap<object, LeafProof>; count: number }
 type Entry = {
   readonly input: AtlasSnapshotResponseInput
   readonly context: SnapshotContext
   readonly text: string
+  readonly memo: InputMemo
 }
 
 export const encodeAtlasSnapshotResponse = (input: AtlasSnapshotResponseInput) =>
@@ -57,7 +66,9 @@ export function makeAtlasSnapshotResponse<E, R>(
   let generation = 0
   return () => Effect.gen(function* () {
     const input = yield* read()
-    if (!eligibleInput(input)) {
+    const fresh = entry === undefined
+    const memo: InputMemo = entry?.memo ?? { leaves: new WeakMap(), count: 0 }
+    if (!eligibleInput(input, memo)) {
       entry = undefined
       generation++
       return input
@@ -69,10 +80,12 @@ export function makeAtlasSnapshotResponse<E, R>(
       generation++
       return input
     }
-    if (entry && isDeepStrictEqual(binding, entry.context) && sameData(input, entry.input)) {
+    if (entry && isDeepStrictEqual(binding, entry.context) && sameData(input, entry.input, entry.memo)) {
       // A new response encodes the retained immutable string into a new body; consumers never receive cache bytes.
       return HttpServerResponse.text(entry.text, responseOptions)
     }
+    // Proofs may point only into their own captured entry. A replacement drops the old memo with that entry.
+    const retained: InputMemo = fresh ? memo : { leaves: new WeakMap(), count: 0 }
     entry = undefined
     const candidate = ++generation
     // Encode the same independent capture that could be admitted. Cloning after an Effectful encoder would allow
@@ -87,7 +100,7 @@ export function makeAtlasSnapshotResponse<E, R>(
     if (Option.isNone(captured)) return input
     const text = yield* serialize(captured.value).pipe(Effect.option)
     if (Option.isNone(text) || Buffer.byteLength(text.value, "utf8") > MAX_RESPONSE_BYTES) return input
-    if (candidate === generation) entry = { input: captured.value, context: binding, text: text.value }
+    if (candidate === generation) entry = { input: captured.value, context: binding, text: text.value, memo: retained }
     return HttpServerResponse.text(text.value, responseOptions)
   }).pipe(
     // Read failures and interruption cannot leave an earlier successful response eligible for a later request.
@@ -95,7 +108,7 @@ export function makeAtlasSnapshotResponse<E, R>(
   )
 }
 
-function eligibleInput(input: AtlasSnapshotResponseInput): boolean {
+function eligibleInput(input: AtlasSnapshotResponseInput, memo: InputMemo): boolean {
   if (typeof input !== "object" || input === null || types.isProxy(input) || Object.getPrototypeOf(input) !== Object.prototype) return false
   const keys = Reflect.ownKeys(input)
   if (keys.length !== 2 || !keys.every((key) => {
@@ -103,7 +116,7 @@ function eligibleInput(input: AtlasSnapshotResponseInput): boolean {
     return (key === "location" || key === "data") && property?.enumerable && "value" in property
   })) return false
   const budget = { weight: MAX_INPUT_WEIGHT - 128, members: MAX_INPUT_MEMBERS - 2 }
-  if (!plainData(input.location, budget, Location.Info.prototype) || !plainData(input.data, budget)) return false
+  if (!plainData(input.location, budget, memo, Location.Info.prototype) || !plainData(input.data, budget, memo)) return false
   return input.data?.state === "ok"
     && typeof input.location?.directory === "string"
     && typeof input.location?.project?.id === "string"
@@ -140,7 +153,7 @@ function eligibleIdentity(input: AtlasSnapshotResponseInput, context: SnapshotCo
 }
 
 /** Only own data properties with ordinary prototypes can participate in a validation-equivalence proof. */
-function plainData(value: unknown, budget: InputBudget, prototype: object = Object.prototype, parents = new WeakSet<object>(), depth = 0): boolean {
+function plainData(value: unknown, budget: InputBudget, memo: InputMemo, prototype: object = Object.prototype, parents = new WeakSet<object>(), depth = 0): boolean {
   if (depth > MAX_INPUT_DEPTH) return false
   if (value === null || value === undefined || typeof value === "boolean") return consume(budget, 8)
   if (typeof value === "string") return consume(budget, 16 + value.length * 2)
@@ -148,23 +161,39 @@ function plainData(value: unknown, budget: InputBudget, prototype: object = Obje
   if (typeof value !== "object" || types.isProxy(value) || parents.has(value)) return false
   const array = Array.isArray(value)
   if (Object.getPrototypeOf(value) !== (array ? Array.prototype : prototype)) return false
+  const proof = memo.leaves.get(value)
+  if (proof !== undefined) {
+    // A repeated occurrence still pays its full logical cost, including when a DAG repeats the same leaf.
+    budget.members -= proof.members
+    return budget.members >= 0 && depth + proof.depth <= MAX_INPUT_DEPTH && consume(budget, proof.weight)
+  }
+  const weight = budget.weight
+  const members = budget.members
   if (!consume(budget, 64) || array && value.length > budget.members) return false
   const keys = Reflect.ownKeys(value)
   budget.members -= keys.length
   if (budget.members < 0) return false
   if (array && keys.length !== value.length + 1) return false
   parents.add(value)
+  let leaf = true
   const valid = keys.every((key) => {
     if (array && key === "length") return true
     const property = Object.getOwnPropertyDescriptor(value, key)
+    if (property && "value" in property && typeof property.value === "object" && property.value !== null) leaf = false
     return typeof key === "string"
       && consume(budget, 16 + key.length * 2)
       && (!array || /^(0|[1-9][0-9]*)$/.test(key) && Number(key) < value.length)
       && property?.enumerable === true
       && "value" in property
-      && plainData(property.value, budget, Object.prototype, parents, depth + 1)
+      && plainData(property.value, budget, memo, Object.prototype, parents, depth + 1)
   })
   parents.delete(value)
+  // The compact native index reuses frozen edges and primitive arrays. Shallow freezing a container of
+  // objects is insufficient: only validated leaves with immutable own data properties can skip a later walk.
+  if (valid && leaf && memo.count < MAX_LEAF_PROOFS && Object.isFrozen(value)) {
+    memo.leaves.set(value, { weight: weight - budget.weight, members: members - budget.members, depth: keys.length > (array ? 1 : 0) ? 1 : 0 })
+    memo.count++
+  }
   return valid
 }
 
@@ -175,14 +204,18 @@ function consume(budget: InputBudget, weight: number): boolean {
 
 // Eligibility has already excluded getters, symbols, cycles and non-data prototypes. Record property order
 // still matters: the canonical schema encoder and JSON.stringify preserve it in the response bytes.
-function sameData(left: unknown, right: unknown): boolean {
+function sameData(left: unknown, right: unknown, memo: InputMemo): boolean {
   if (Object.is(left, right)) return true
   if (typeof left !== "object" || left === null || typeof right !== "object" || right === null) return false
   if (Object.getPrototypeOf(left) !== Object.getPrototypeOf(right)) return false
+  const proof = memo.leaves.get(left)
+  if (proof?.equalTo === right) return true
   const keys = Object.keys(left)
   const previous = Object.keys(right)
-  return keys.length === previous.length && keys.every((key, index) =>
-    key === previous[index] && sameData((left as Record<string, unknown>)[key], (right as Record<string, unknown>)[key]))
+  const equal = keys.length === previous.length && keys.every((key, index) =>
+    key === previous[index] && sameData((left as Record<string, unknown>)[key], (right as Record<string, unknown>)[key], memo))
+  if (equal && proof !== undefined) proof.equalTo = right
+  return equal
 }
 
 // Only the independent capture is frozen; no object owned by Location or the native reader is modified.
