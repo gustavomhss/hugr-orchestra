@@ -1,6 +1,6 @@
 # AT2-UX-FIND — protocolo de avaliação humana
 
-**Estado: revisão técnica de C06 registrada; coleta não iniciada.** Este documento operacionaliza o protocolo aceito em BASE. Não altera AT2-R1, o aceite B01–B08, as metas ou o registro dos seis objetos originais. A adaptação de C06 à implementação padrão v2 foi aprovada antes da coleta; ainda faltam a confirmação de C05 e os vínculos do corpus de avaliação. Nenhuma pessoa participou, nenhum convite foi enviado e nenhum resultado humano foi registrado por esta entrega.
+**Estado: preparação técnica R31 em [registro próprio](UX-FIND.preparation-r31.md); coleta humana não iniciada, 0/5 pessoas.** Este documento operacionaliza o protocolo aceito em BASE. AT2-R1, B01–B08, metas e seis objetos permanecem. C06 segue a adaptação v2 já aprovada. As referências históricas abaixo a C05 não verificável descrevem o store ausente; a prova R31 declara uma projeção nova e não altera retroativamente R30. O ambiente efetivo dos participantes continua exigindo vínculo próprio. Nenhuma pessoa participou, nenhum convite foi enviado e nenhum resultado humano foi registrado.
 
 ### Escopo da preparação nesta retomada
 
@@ -215,3 +215,4 @@ ou store foi copiado para o repositório ou CI; o app não foi reiniciado.
 Não é necessário solicitar novamente esses arquivos ao usuário. A preparação
 continua exigindo um vínculo válido à projeção real do projeto e ao estímulo de
 avaliação. C01–C06, os critérios aceitos e `sessions: []` permanecem intactos.
+

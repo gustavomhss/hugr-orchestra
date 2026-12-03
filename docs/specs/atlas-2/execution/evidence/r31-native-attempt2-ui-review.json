@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-native-new-store-ui-review",
+  "state": "PARTIAL_EVIDENCE_FAILED_PREPARATION",
+  "source": "5469a22126d9cdfae01660fb3ccda928e141fd57",
+  "sourceTree": "2746fd3d4c7ce5173d66943770d8d50ac915c1c5",
+  "snapshot": "2969f26f95dc0438e6050d0547dafc1cc589e04a",
+  "snapshotTree": "c9a8187b839243179da6d36b353375493ab10cd2",
+  "runId": 47011553078,
+  "mainJobId": 143930427228,
+  "terminalStatus": "completed",
+  "conclusion": "failure",
+  "completedAt": "2026-12-03T01:39:45Z",
+  "stats": {
+    "pass": 0,
+    "fail": 1
+  },
+  "receiptState": "blocked-or-partial",
+  "c05": {
+    "qualification": "VERIFIED_ZERO_IN_NEW_EVALUATION_STORE_ONLY",
+    "factCount": 0,
+    "scope": "new evaluation projection only",
+    "wholePreparationPassed": false
+  },
+  "newStore": {
+    "kind": "NEW_EVALUATION_STORE",
+    "knowledgeProfile": "NEW_EMPTY_EVALUATION_STORE",
+    "revision": "2969f26f95dc0438e6050d0547dafc1cc589e04a",
+    "tree": "c9a8187b839243179da6d36b353375493ab10cd2",
+    "originalStore": [
+      {
+        "path": "members",
+        "sha256": null
+      },
+      {
+        "path": "members/orch",
+        "sha256": null
+      },
+      {
+        "path": "members/orch/memory",
+        "sha256": null
+      },
+      {
+        "path": "members/orch/memory/logbook.jsonl",
+        "sha256": "dba1dbc2dbd3232efed9e217b3f6e42d4718a08702778429aecc5de638a0364f"
+      },
+      {
+        "path": "project",
+        "sha256": null
+      },
+      {
+        "path": "project/board.jsonl",
+        "sha256": "419ad67ce04d007da30d4e52b09b8ad3a8eeffce8027a337127ed0dbd0547525"
+      },
+      {
+        "path": "project/orientation.jsonl",
+        "sha256": "342608b17792d34508639a92f4b9b886bd56bc209f921d20d50cff51d5d9648d"
+      }
+    ],
+    "historicalStoreRecovered": false,
+    "historicalC05FactCount": null,
+    "beforeFactCount": null,
+    "producer": {
+      "publicImport": "@atlas/adapter-io",
+      "entry": "modules/atlas/packages/adapter-io/dist/src/index.js",
+      "sha256": "06a631b54cbd50d240a74ab624cd66af145d10972e4e7c041e22e84c40571cff"
+    },
+    "commands": [
+      "npm ci",
+      "npm run typecheck"
+    ],
+    "humanEvaluationReady": false,
+    "evaluationAdoption": "PENDING_REVIEW",
+    "cleanup": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyNewProjectionRemoved": true
+    },
+    "publication": {
+      "operation": "createDiskStore.commitProjection",
+      "result": {
+        "settled": true,
+        "out": "NEW_EVALUATION_STORE"
+      },
+      "files": [
+        "projection.1.json",
+        "projection.json"
+      ],
+      "bytes": 123,
+      "sha256": "ec91fbce71f9c253c1e9d551fb6af354d4c4b02eecccc871225234e3015c2388",
+      "originalUtf8": "{\"current\":[],\"cas\":[],\"gen\":1,\"identity\":\"atlas-identity-2026-08-02\",\"builtAt\":\"2969f26f95dc0438e6050d0547dafc1cc589e04a\"}"
+    }
+  },
+  "historicalStoreRecovered": false,
+  "historicalC05FactCount": null,
+  "humanSessions": 0,
+  "humanAcceptance": "NOT_GRANTED",
+  "humanEvaluationReady": false,
+  "native": {
+    "ready": {
+      "origin": "http://127.0.0.1:39833",
+      "directory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+      "manifestId": "3a3efaf989bf4cac2a8bc0ba821a16e96ece0f61e5ad050da95498bce5b35ee9",
+      "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+      "scopeAChild": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+      "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+      "scopeBChild": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+      "selections": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      ],
+      "catalogObjects": 23208,
+      "catalogEdges": 84559,
+      "indexedDocuments": 10676
+    },
+    "receipt": "atlas-native-receipt.json",
+    "cleanup": "completed"
+  },
+  "nativeEvaluationBinding": {
+    "hostRuntimeBound": true,
+    "environment": "isolated-actions-native-http",
+    "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+    "manifestId": "3a3efaf989bf4cac2a8bc0ba821a16e96ece0f61e5ad050da95498bce5b35ee9",
+    "participantEnvironmentBound": false
+  },
+  "cleanup": {
+    "native": "completed",
+    "evaluationStore": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyNewProjectionRemoved": true
+    }
+  },
+  "manifest": {
+    "manifestId": "3a3efaf989bf4cac2a8bc0ba821a16e96ece0f61e5ad050da95498bce5b35ee9",
+    "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+    "code": {
+      "revision": "2969f26f95dc0438e6050d0547dafc1cc589e04a",
+      "tree": "c9a8187b839243179da6d36b353375493ab10cd2",
+      "trackedDigest": "083322c0a902ae9b867563619439346d14ade86a62217f46216abdf05e32b28d",
+      "mode": "git-index",
+      "enumeration": "complete",
+      "workingTreeConsumed": false
+    },
+    "knowledgeProjection": {
+      "path": ".atlas/projection.json",
+      "state": "available",
+      "digest": "13ecfdff2a90da2e9b11febf5b9a0bcf1c8d5b5e6344f464aa84d8fce87b0d78",
+      "bytes": 123,
+      "generation": 1,
+      "sourceRevision": "2969f26f95dc0438e6050d0547dafc1cc589e04a"
+    },
+    "consistency": {
+      "state": "mixed",
+      "sources": [
+        "code",
+        "index",
+        "knowledge",
+        "ownership",
+        "memory",
+        "policy"
+      ],
+      "limitations": [
+        "independent-domain-reads-not-a-single-revision-proof",
+        "code-index-source-revision-unavailable",
+        "own-snapshot-missing",
+        "missing:.atlas/policy.json",
+        "missing:.atlas/staging.json",
+        "missing:OWN-SNAPSHOT.json",
+        "missing:TERRITORY-CATALOG.json"
+      ]
+    },
+    "indexSourceRevision": null
+  },
+  "snapshotEvidence": {
+    "bytes": 25446352,
+    "sha256": "0054aab30f8d3db8dd752d2ad07f9cd89858b0462b8ae24eb5b070694ced0c3d",
+    "objects": 23208,
+    "edges": 84559
+  },
+  "stages": {
+    "nativeRuntimeStarted": true,
+    "officialProjectionPublished": true,
+    "indexedDocuments": 10676,
+    "browserSnapshotVerified": true,
+    "corpusObjectsBound": 6,
+    "registrySourcesRead": 1,
+    "captures": 0,
+    "traversed": 0,
+    "stimulusProduced": false
+  },
+  "failure": {
+    "kind": "preparation-deadline-expired-before-successful-native-response",
+    "location": "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts:226",
+    "observedError": [
+      "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts:226:14\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts:224:5"
+    ],
+    "waitBudgetMs": 30000,
+    "request": "http://127.0.0.1:39833/api/atlas/own?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+    "method": "GET",
+    "startedDateTime": "2026-12-03T01:38:34.517Z",
+    "observedRequestTimeMs": 50402.381,
+    "originalNetworkTimings": {
+      "dns": -1,
+      "connect": -1,
+      "ssl": -1,
+      "send": 0,
+      "wait": 50401.189,
+      "receive": 1.192
+    },
+    "responseStatus": 200,
+    "responseBodyBytes": 7322,
+    "ownState": "ok",
+    "ownReadRefusal": null,
+    "ownScope": "packages/app-shell/src/orchestra/chapters/atlas",
+    "interpretation": "The correct native request completed successfully after 50.402381 seconds, beyond the preparation observer budget; no route, indexed-object or binding assertion failed. The slow response remains an actual observation, not a performance pass."
+  },
+  "types": {
+    "runId": 47011559139,
+    "snapshot": "25b8122cd3fffe510b508c4ff3e7e4baa6387263",
+    "mainJobId": 143930447458,
+    "terminalStatus": "completed",
+    "conclusion": "success",
+    "pass": 1,
+    "fail": 0,
+    "filteredOut": 2,
+    "log": {
+      "path": "/workspace/scratch/e5f14cf0a24f/r31-native-types.log",
+      "bytes": 71655,
+      "sha256": "458b551f0c1a8969573db013ee43a14f559eda3fc2fa0ac3b10bafd4bf1136f1"
+    }
+  },
+  "receipt": {
+    "path": "/workspace/scratch/e5f14cf0a24f/r31-native-attempt2-ui-receipt.json",
+    "bytes": 14022,
+    "sha256": "c42641732660f592440afd6f9c5b0f1e49233eb7923f95ef929e095177847c4c",
+    "origin": "exact compact JSON from the stdout marker plus final newline",
+    "marker": "ATLAS_NATIVE_EVALUATION_RECEIPT",
+    "occurrences": 1
+  },
+  "log": {
+    "path": "/workspace/scratch/e5f14cf0a24f/r31-native-attempt2-ui.log",
+    "bytes": 136359,
+    "sha256": "cc3db28c41fb86f2c315bb936cf0f27c8041438d495a531a7d831cd826ccc696"
+  },
+  "ownTraceEvidence": {
+    "networkRecord": {
+      "path": "/workspace/scratch/e5f14cf0a24f/r31-native-attempt2/own-network-original-line.json",
+      "bytes": 2365,
+      "sha256": "4be229c2e0dca733da67e127104d21b0c40413ab2b593e7b52f699747a7fbafa"
+    },
+    "responseBody": {
+      "path": "/workspace/scratch/e5f14cf0a24f/r31-native-attempt2/atlas-t2-native-own-from-trace.json",
+      "bytes": 7322,
+      "sha256": "0708eb60aa32f445639b30c979ae1c6f783573a20bf625b3ee8a59651301db16"
+    },
+    "network": {
+      "path": "/workspace/scratch/e5f14cf0a24f/r31-native-attempt2/0-trace.network",
+      "bytes": 198206,
+      "sha256": "b6d34aef4b0b1e3b83346ea7d88e86ff026fa605c332444fd91da5d2fa8430d7"
+    },
+    "trace": {
+      "path": "/workspace/scratch/e5f14cf0a24f/r31-native-attempt2/0-trace.trace",
+      "bytes": 152042,
+      "sha256": "37795392b315ad4038e7316c68b2692e8edd79bc825f5b12a075a794b8bac268"
+    }
+  },
+  "artifact": {
+    "id": 15675789539,
+    "name": "playwright-ubuntu-24.04-1",
+    "bytes": 17289742,
+    "sha256": "7354f222980d9b724c051b00d3a0c5681063dee41551bcd7488d5de71af54694",
+    "downloadedBy": "/root/atlas_r30_audit"
+  },
+  "checks": {
+    "originalPublicationHash": true,
+    "officialEmptyGeneration": true,
+    "sixObjects": true,
+    "nativeBindingMatches": true,
+    "sourceRevisionMatches": true,
+    "nativeCleanupCompleted": true,
+    "originalBytesPreserved": true,
+    "ownResponseCorrect": true,
+    "timeoutExceeded": true
+  },
+  "limits": [
+    "Whole UI preparation failed; the early C05 field does not establish final success.",
+    "No masked participant stimulus or new completed T2 traversal was produced.",
+    "Host binding is limited to the ephemeral Actions native HTTP runtime; participant environment remains unbound.",
+    "Historical fact count remains null; no recovered store is claimed.",
+    "Observed cold Ownership response time is retained; no performance acceptance is granted.",
+    "No human sessions or UX-FIND acceptance are granted.",
+    "Source index revision remains unknown and manifest consistency remains mixed as returned."
+  ]
+}

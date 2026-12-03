@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r31-recovered-continuation",
+  "dateInSaoPaulo": "2026-12-02",
+  "repository": "gustavomhss/hugr-orchestra",
+  "productSource": "d2a9be8849cc18f24cdfd6bcce18fd615c9348ed",
+  "previousFeatureHead": "9d03be5b295e4b94b9617ec0dde8ff8bea92b54f",
+  "preparationSource": "d99597a1e75590e980e0094c8f5314231ba3a0d0",
+  "preparationTree": "8b19a4f1872e8b79389c428d58265a88a9f21a36",
+  "sourceProof": {
+    "source": "d99597a1e75590e980e0094c8f5314231ba3a0d0",
+    "sourceTree": "8b19a4f1872e8b79389c428d58265a88a9f21a36",
+    "base": "9d03be5b295e4b94b9617ec0dde8ff8bea92b54f",
+    "status": "ahead",
+    "aheadBy": 6,
+    "behindBy": 0,
+    "commits": [
+      "d319e06241278ff0ccac79a66220a7886a6e7dc7",
+      "034690d8113eeed7cbd07761dce888d9e0b74b75",
+      "277a2db3c2a66b94dc321f4f09a65ba69fb105a6",
+      "5469a22126d9cdfae01660fb3ccda928e141fd57",
+      "d1fa9895ca21a8682c41dd530c70cbaaeea9c6bf",
+      "d99597a1e75590e980e0094c8f5314231ba3a0d0"
+    ],
+    "files": [
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-event-timing.spec.ts",
+        "status": "added",
+        "sha": "e410abca2e61596c542fbf3186aaf77a6dfdbf83"
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts",
+        "status": "added",
+        "sha": "a489089f5046d75502630fe531614c447b5e02e9"
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-event-timing.ts",
+        "status": "added",
+        "sha": "b41f5d804cf1d1fb41f526f6ae1bc177da5aafdf"
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-new-store.fixture.ts",
+        "status": "added",
+        "sha": "0c6fcdf40dbbbb759e558a79c6bdc7f1bd986704"
+      },
+      {
+        "path": "packages/script/test/atlas-c05-new-store.node-smoke.mjs",
+        "status": "added",
+        "sha": "85edcbfcd1bb89938f67b38eb73be54bd6d87cb5"
+      }
+    ],
+    "productRuntimeChanged": false,
+    "lastNativeExecution": {
+      "source": "d1fa9895ca21a8682c41dd530c70cbaaeea9c6bf",
+      "snapshot": "f0bfe31d5563f766a610e4f5401d2275ce796662",
+      "runId": 47014378424,
+      "conclusion": "failure",
+      "qualification": "BLOCKED_OR_PARTIAL"
+    },
+    "lastCodeChange": {
+      "commit": "d99597a1e75590e980e0094c8f5314231ba3a0d0",
+      "path": "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts",
+      "kind": "ONE_LOCATOR_LITERAL",
+      "oldSelector": "[data-atlas-experience=\"2\"]",
+      "newSelector": "[data-component=\"orchestra-atlas\"] [data-atlas-experience=\"2\"][data-manifest-id]",
+      "evidence": "Final trace contains outer frame and inner workspace; only inner workspace carries the required manifest.",
+      "equalityAssertionPreserved": true,
+      "firstOrNthUsed": false,
+      "nativeExecution": "PREPARED_NOT_RERUN"
+    },
+    "candidateTypesSnapshot": {
+      "sha": "60f8519d9b4ace1ea3989745cceaaabff47da039",
+      "status": "ahead",
+      "aheadBy": 1,
+      "behindBy": 0,
+      "commits": [
+        "60f8519d9b4ace1ea3989745cceaaabff47da039"
+      ],
+      "files": [
+        {
+          "path": ".ci-run.json",
+          "status": "added",
+          "sha": "a15ebbda6fe419f4dd8cb8c26cfada43959eb4a9"
+        }
+      ]
+    },
+    "note": "Six preparation commits add only five test/helper files. No runtime/product/protocol/workflow/generated file changed after R30. The final selector correction has no native collection result; only source-scoped observations of the earlier failed run are retained."
+  },
+  "qualification": {
+    "campaign": "IN_PROGRESS",
+    "globalAcceptance": "NOT_GRANTED",
+    "performance": "NOT_CERTIFIED",
+    "humanSessions": 0,
+    "requiredHumanSessions": 5,
+    "noLocalProductExecution": true,
+    "protocolChanged": false,
+    "budgetsChanged": false,
+    "humanCriteriaChanged": false
+  },
+  "r30": {
+    "record": "r30-performance-review.json",
+    "runId": 46995945971,
+    "snapshot": "e70e50ebcbf3c84318c2c12cfaba7e8638ff3d36",
+    "collection": "COMPLETE_REVIEWED",
+    "observed": 306,
+    "planned": 306,
+    "repeatEach": 3,
+    "failed": 0,
+    "retries": 0,
+    "performance": "NOT_CERTIFIED",
+    "cachedScopeUpperBoundTarget": "MET_NUMERICALLY",
+    "firstMapAndSelection": "NOT_CERTIFIED",
+    "minimumPostDomSelectionReceiptMs": 161.9,
+    "scope": "R30 values include harness costs. All source-bound historical results and the frozen protocol remain preserved."
+  },
+  "newEvaluationStore": {
+    "directPublicConsumer": {
+      "record": "r31-c05-review.json",
+      "receipt": "r31-c05-receipt.json",
+      "runId": 47008145365,
+      "source": "d319e06241278ff0ccac79a66220a7886a6e7dc7",
+      "snapshot": "254ec0c7acfcfbe16b531eee99407c1d1ace461e",
+      "status": "PASS_NEW_EVALUATION_STORE_ONLY",
+      "historicalStoreRecovered": false,
+      "historicalC05FactCount": null,
+      "newEvaluationC05FactCount": 0,
+      "hostRuntimeBound": false,
+      "cleanup": "PASS"
+    },
+    "nativeHttpUI": {
+      "state": "BLOCKED_OR_PARTIAL",
+      "conclusion": "failure",
+      "source": "d1fa9895ca21a8682c41dd530c70cbaaeea9c6bf",
+      "runId": 47014378424,
+      "snapshot": "f0bfe31d5563f766a610e4f5401d2275ce796662",
+      "record": "r31-native-final-evidence-review.json",
+      "receipt": "r31-native-final-ui-receipt-canonical.json",
+      "hostRuntimeBound": true,
+      "bindingScope": "OBSERVED_IN_ISOLATED_ACTIONS_NATIVE_HTTP",
+      "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+      "manifestId": "bd93f03a629501cb67559e5febce93a7a99c491c1174729acfcb5962d06eca9e",
+      "sixCorpusObjectsBound": true,
+      "c05Qualification": "VERIFIED_ZERO_IN_NEW_EVALUATION_STORE_ONLY",
+      "newEvaluationC05FactCount": 0,
+      "historicalC05FactCount": null,
+      "ownershipResponse": {
+        "state": "ok",
+        "status": 200,
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "readRefusal": null,
+        "elapsedMs": 37682.514,
+        "screenRendered": true
+      },
+      "cleanup": {
+        "native": {
+          "originalStorePreserved": true,
+          "trackedSourcesPreserved": true,
+          "onlyGeneratedIndexRemoved": true
+        },
+        "newStore": {
+          "originalStorePreserved": true,
+          "trackedSourcesPreserved": true,
+          "onlyNewProjectionRemoved": true
+        },
+        "processExit": {
+          "code": 0,
+          "signal": null,
+          "stdioCutoff": false
+        }
+      },
+      "incomplete": {
+        "plannedRawSourceCaptures": 5,
+        "actualRawSourceCaptures": 1,
+        "plannedFacilitatorCapturesCompleted": 0,
+        "traversedImplementationRelations": 0,
+        "ownershipToExploreTransitionExecuted": false,
+        "maskedStimulusCreated": false,
+        "humanEvaluationReady": false,
+        "humanSessions": 0,
+        "humanAcceptance": "NOT_GRANTED"
+      },
+      "failure": "Strict locator resolved outer frame and inner workspace; expected manifest is present in inner workspace, but the full preparation did not complete.",
+      "correctedCandidate": {
+        "source": "d99597a1e75590e980e0094c8f5314231ba3a0d0",
+        "nativeScenarioExecution": "PREPARED_NOT_RERUN",
+        "equalityAssertionPreserved": true,
+        "firstOrNthUsed": false
+      },
+      "participantEnvironmentBound": false,
+      "humanEvaluationReady": false
+    },
+    "participantEnvironmentBound": false,
+    "humanEvaluationReady": false,
+    "historicalSourceDiscovery": "CLOSED_BY_OWNER_CONFIRMATION"
+  },
+  "browserEventTiming": {
+    "record": "r31-timing-review.json",
+    "receipt": "r31-timing-receipt.json",
+    "source": "034690d8113eeed7cbd07761dce888d9e0b74b75",
+    "uiRunId": 47008819675,
+    "uiSnapshot": "5086226cfcfff25b7d56007ea4ab73faf62ad720",
+    "typesRunId": 47008849962,
+    "typesSnapshot": "e4d149fbe96cb72fee264bea971e2fc85d4c5074",
+    "status": "PASS_FOUR_SYNTHETIC_ACTION_BINDINGS_ONLY",
+    "samples": 4,
+    "observedDurationsMs": [
+      88,
+      72,
+      96,
+      104
+    ],
+    "p95": null,
+    "budgetVerdict": "NOT_EVALUATED",
+    "nativeCorpus": false,
+    "cleanup": "PASS",
+    "screenshotsReviewed": 4,
+    "limit": "This qualifies the instrument in four synthetic synchronous UI actions only. It does not establish native product latency, initial useful-map timing, physical display presentation, human success or global acceptance."
+  },
+  "initialNativeFailures": {
+    "record": "r31-native-initial-ui-review.json",
+    "receipt": "r31-native-initial-ui-receipt.json",
+    "nativeRunId": 47010672924,
+    "typesRunId": 47010680478,
+    "status": "PRESERVED_FAILURES",
+    "corrections": [
+      "Serialize request snapshots without a final newline, matching observed runner normalization; retain strict source-clean precondition.",
+      "Explicit UTF-8 directory inventory encoding, retaining the Node default behavior."
+    ]
+  },
+  "integration": {
+    "record": "r31-integration-preflight.json",
+    "observedDev": "0d18723b77b4464705d8619dd71d2aebfa40d157",
+    "status": "PENDING_FINAL_COMPOSITION_AND_DESTINATION_GATES",
+    "mergePerformed": false,
+    "deployPerformed": false,
+    "limitation": "Stack mergeability does not certify composition with the current dev. The historical isolated integration was not promoted."
+  },
+  "preservation": {
+    "r30": {
+      "record": "r30-performance-review.json",
+      "bundle": "r30-evidence.tar.xz",
+      "sha256": "5026c91eeacce4b5c9561931fb5d7cfc65e72622075cd6c5e752297726025eb4",
+      "originalMembersRestorable": 321
+    },
+    "eventTiming": {
+      "bundle": "r31-timing-evidence.tar.xz",
+      "bytes": 961508,
+      "sha256": "0ba6e2ca2b222a3ec42d5fb4aeef00b8381f454f9b276ee0ed79c3e29c1e7cb4",
+      "gitBlob": "e8dd7a03d7c72a94fc4723283fc74a46a79842d3",
+      "members": 10,
+      "exactReceiptAndFourUniquePNGs": true,
+      "wholeOriginalZip": false
+    },
+    "note": "Absolute scratch paths inside original reviews identify extraction provenance; durable evidence is the repository JSON files and selected exact archives linked here.",
+    "nativeAttempt2": {
+      "bundle": "r31-native-attempt2-evidence.tar.xz",
+      "bytes": 1875128,
+      "sha256": "01ab4789547d1ff6c92321ff2c35e7e18d127ae70c141af9e50774dc8e6e1765",
+      "gitBlob": "0cff179557d009d0700d74b19308a9709693252c",
+      "members": 27,
+      "fullReplayArchive": false,
+      "exactSelectedTraceAndHTTPBodies": true,
+      "includesInitialFailureLogs": true
+    },
+    "nativeFinalPartial": {
+      "bundle": "r31-native-final-evidence.tar.xz",
+      "bytes": 1864456,
+      "sha256": "8240a10d09da3fc7d9be77545af508c659353746527001dfaed82bd0643d8897",
+      "gitBlob": "1a68a6310598c1431202ce3e67613cd31b5d11a5",
+      "members": 23,
+      "fullReplayArchive": false,
+      "exactSelectedTraceAndHTTPBodies": true,
+      "includesPreviousFailureFiles": false,
+      "result": "BLOCKED_OR_PARTIAL"
+    }
+  },
+  "remainingWork": [
+    {
+      "kind": "performance",
+      "status": "NOT_CERTIFIED",
+      "item": "Representative product latency, including first useful map",
+      "condition": "Qualify the instrument against the original requirement, measure the fixed native corpus, resolve demonstrated violations; preserve 100/500/2000 ms, population and v1 evidence.",
+      "observedColdRead": "Investigate the observed 50.4s Ownership response separately; no root cause or product fix is asserted."
+    },
+    {
+      "kind": "ux-find",
+      "status": "FINAL_PREPARATION_COLLECTION_AND_FIVE_HUMANS_PENDING",
+      "item": "C05/C06 preparation, participant environment and the existing five-session round",
+      "completedSessions": 0,
+      "requiredSessions": 5,
+      "condition": "Bind the new evaluation profile and candidate in the actual participant environment, freeze a reviewed recognizable stimulus without paths/IDs/unit names, then obtain correct object+evidence within 240s without guidance from at least4/5 independently for each of two tasks.",
+      "nextTechnicalStep": "Run the corrected native preparation once on the declared candidate, complete the source/relationship journey and capture/review the stimulus; the current native result is partial. Then bind the actual participant environment and apply the existing five sessions."
+    },
+    {
+      "kind": "integration",
+      "status": "PENDING",
+      "item": "Final composition and landing into current dev",
+      "condition": "Reconcile the actual source/destination delta and qualify the resulting source against destination gates; no assumed reuse of stale integration success."
+    }
+  ],
+  "closedWork": [
+    "Session and source/evidence recovery.",
+    "R30 306-sample collection and exact selected evidence review/preservation.",
+    "Historical store search, closed by owner confirmation.",
+    "Reinterpretation of global WP labels: retain prior source-bound technical acceptances without treating all22 as unimplemented."
+  ],
+  "noAdditionalGates": [
+    "Supplemental frames experiment is not a new acceptance gate.",
+    "No full benchmark rerun for a documentation-only publication.",
+    "No global WP re-audit without a concrete regression or unmet requirement."
+  ],
+  "review": {
+    "staticCandidate": "Two independent source reviews; corrected stimulus selectors before CI.",
+    "currentSummary": "Independent factual check found no material contradiction in clock/acceptance/store/human distinctions.",
+    "publicationState": "SOURCE_SCOPED_EVIDENCE_COMPOSED_WITH_NATIVE_COLLECTION_PARTIAL",
+    "containingCommitGuards": "See final PR checks; this document does not assert a future CI result of its own containing commit.",
+    "rootVisualInspection": "Final automatic screenshot inspected: real Ownership rendered with paths/revision and empty knowledge/ownership fields. It is facilitator diagnostic evidence, not a blinded stimulus."
+  },
+  "observedColdOwnershipRead": {
+    "runId": 47011553078,
+    "source": "5469a22126d9cdfae01660fb3ccda928e141fd57",
+    "snapshot": "2969f26f95dc0438e6050d0547dafc1cc589e04a",
+    "overallAttempt": "BLOCKED_OR_PARTIAL",
+    "responseStatus": 200,
+    "responseBytes": 7322,
+    "elapsedMs": 50402.381,
+    "waitMs": 50401.189,
+    "receiveMs": 1.192,
+    "requestWaitTimeoutMs": 30000,
+    "record": "r31-native-attempt2-evidence-review.json",
+    "originalReceipt": "r31-native-attempt2-ui-receipt-canonical.json",
+    "budgetVerdict": "NOT_EVALUATED",
+    "observationCount": 1,
+    "latencyCause": "NOT_ESTABLISHED",
+    "timeoutCause": "Observed correct native response arrived after the preparation wait deadline.",
+    "nextPreparationOnlyChange": {
+      "responseTimeoutMs": 120000,
+      "overallTestTimeoutMs": 1500000,
+      "recordOriginalRequestTiming": true,
+      "productCodeChanged": false,
+      "performanceAcceptance": "NOT_GRANTED",
+      "actionTimeoutMs": 30000,
+      "navigationTimeoutMs": 30000,
+      "assertionTimeoutChanged": false,
+      "observedManifestAssertionTimeoutMs": 10000
+    },
+    "limits": [
+      "Single cold CI observation, not p95 or a general user-machine latency estimate.",
+      "A longer preparation deadline allows collection only; it does not fix or certify performance.",
+      "No planned masked stimulus or T2 follow-chain completed in this failed attempt.",
+      "Historical failure and late HTTP200 remain preserved without converting the run to PASS."
+    ],
+    "internalDecomposition": {
+      "available": false,
+      "serverTimingHeader": false,
+      "correlatedBackendSpans": false,
+      "limit": "Cannot attribute the HTTP wait to queueing, execution, I/O, index parsing or GC from these artifacts."
+    }
+  },
+  "candidateTypesGate": {
+    "source": "d99597a1e75590e980e0094c8f5314231ba3a0d0",
+    "runId": 47016848992,
+    "snapshot": "60f8519d9b4ace1ea3989745cceaaabff47da039",
+    "conclusion": "success",
+    "record": "r31-locator-types-review.json",
+    "scope": "Full app E2E type wrapper only; not native scenario execution or product performance.",
+    "mainJobId": 143948334351,
+    "cleanupJobId": 143949292758,
+    "pass": 1,
+    "fail": 0,
+    "filteredOut": 2
+  },
+  "additionalColdOwnershipObservation": {
+    "runId": 47014378424,
+    "elapsedMs": 37682.514,
+    "responseStatus": 200,
+    "sameOwnBodyAsPreviousAttempt": true,
+    "budgetVerdict": "NOT_EVALUATED",
+    "record": "r31-native-final-evidence-review.json",
+    "limit": "Second individual cold observation; no population p95, root cause or general machine-latency estimate is inferred."
+  }
+}

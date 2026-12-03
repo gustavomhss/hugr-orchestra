@@ -1,6 +1,6 @@
 # Ponto atual de retomada
 
-Consulte [CURRENT.md](CURRENT.md) para o candidato R30, resultados completos e a lista finita de encerramento. O texto abaixo é histórico preservado; o benchmark R30 já terminou e foi revisado.
+Consulte [CURRENT.md](CURRENT.md) para a continuação R31, os resultados R30 encerrados e as três frentes restantes. C05/C06 permanece incluído na preparação UX-FIND; humanos continuam 0/5. O texto abaixo é histórico preservado e não redefine o estado atual.
 
 ---
 
