@@ -128,9 +128,10 @@ export function createAtlasController(
       run((transport, signal) => transport.snapshot(signal), read),
       run((transport, signal) => transport.review(signal), read),
     ])
-    if (life.disposed) return
-    // A newer refresh owns the loading flag until it finishes.
-    if (order === life.sequence) setState("loading", false)
+    // A previous owner/refresh may have resolved its snapshot before abort while its review was pending.
+    // Never publish that old snapshot after a newer refresh (including a new owner selection) starts.
+    if (life.disposed || order !== life.sequence) return
+    setState("loading", false)
     if (data === undefined || order < life.accepted) return
     life.accepted = order
     life.readAt = now()
