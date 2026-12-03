@@ -1,8 +1,7 @@
 name: omni-desktop-smoke
 
 # Extension: original allTrees3 plus actual Electron main/utility kill and app.quit cells.
-# Hosted unsigned --dir packaging, by hand only (the omni-closeout pull_request trigger was removed: that base branch no
-# longer exists). No publishing/signing claims.
+# Hosted packaging and signed candidate evidence, by hand only.
 on:
   workflow_dispatch:
     inputs:
@@ -34,6 +33,18 @@ on:
         description: Run the packaged macOS Desktop global Lean proof
         type: boolean
         default: false
+      lean_signed_desktop_run:
+        description: Successful release-desktop run ID for the signed Lean proof
+        type: string
+        default: ''
+      lean_signed_sha:
+        description: Exact source SHA of the signed release candidate
+        type: string
+        default: ''
+      lean_signed_version:
+        description: Version of the frozen signed release candidate
+        type: string
+        default: ''
 
 concurrency:
   group: omni-desktop-smoke-${{ github.event.pull_request.number || github.ref }}
@@ -48,11 +59,11 @@ jobs:
   # Linux producer builds all three, as runtime-products.yml does, with the omni pairs and tree-sitter
   # bundles built on their own hosts, and hands them to the Windows build as ORCHESTRA_CLI_PREBUILT_DIR.
   guest-omni:
-    if: ${{ !inputs.lean_native_only && !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
+    if: ${{ !inputs.lean_signed_desktop_run && !inputs.lean_signed_sha && !inputs.lean_signed_version && !inputs.lean_native_only && !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
     uses: ./.github/workflows/omni-artifacts.yml
 
   guest-tree-sitter:
-    if: ${{ !inputs.lean_native_only && !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
+    if: ${{ !inputs.lean_signed_desktop_run && !inputs.lean_signed_sha && !inputs.lean_signed_version && !inputs.lean_native_only && !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
     uses: ./.github/workflows/tree-sitter-artifacts.yml
     with:
       targets: '["linux-arm64","win32-x64"]'
@@ -261,7 +272,7 @@ jobs:
 
   lean-native:
     name: packaged macOS Desktop global Lean
-    if: inputs.lean_native_only
+    if: inputs.lean_native_only && !inputs.lean_signed_desktop_run && !inputs.lean_signed_sha && !inputs.lean_signed_version
     runs-on: macos-15
     timeout-minutes: 30
     steps:
@@ -296,9 +307,93 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+  lean-native-signed:
+    name: signed Apple Silicon Desktop global Lean
+    if: inputs.lean_signed_desktop_run || inputs.lean_signed_sha || inputs.lean_signed_version
+    runs-on: macos-15
+    timeout-minutes: 25
+    permissions:
+      actions: read
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    env:
+      SIGNED_LEAN_RUN: ${{ inputs.lean_signed_desktop_run }}
+      SIGNED_LEAN_SHA: ${{ inputs.lean_signed_sha }}
+      SIGNED_LEAN_VERSION: ${{ inputs.lean_signed_version }}
+      DESKTOP_PR_HEAD: ${{ inputs.lean_signed_sha }}
+    steps:
+      - name: Bind the signed Desktop producer to the frozen candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$SIGNED_LEAN_RUN" =~ ^[1-9][0-9]*$ ]]
+          [[ "$SIGNED_LEAN_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SIGNED_LEAN_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          branch="release-$SIGNED_LEAN_VERSION"
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$branch" --jq .object.sha)" = "$SIGNED_LEAN_SHA" ]]
+          attempt="$(
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SIGNED_LEAN_RUN" |
+              jq -er --arg sha "$SIGNED_LEAN_SHA" --arg repo "$GITHUB_REPOSITORY" --arg branch "$branch" '
+                select(.head_sha == $sha and .head_repository.full_name == $repo and .head_branch == $branch
+                  and .path == ".github/workflows/release-desktop.yml" and .event == "workflow_dispatch"
+                  and .status == "completed" and .conclusion == "success") | .run_attempt'
+          )"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SIGNED_LEAN_RUN/attempts/$attempt/jobs?per_page=100" |
+            jq -e '[.jobs[] | select(.name == "build (mac-arm64)" and .conclusion == "success") | .steps[]
+              | select(.name == "Verify the macOS signature, Gatekeeper assessment and notarization"
+                and .conclusion == "success")] | length == 1' >/dev/null
+          printf 'SIGNED_LEAN_PRODUCER_ATTEMPT=%s\n' "$attempt" >> "$GITHUB_ENV"
+      - name: Check out the proof harness
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Retain the signed installer verifier
+        run: cp apps/desktop/test/omni-smoke/prepare-signed-lean.ts "$RUNNER_TEMP/prepare-signed-lean.ts"
+      - name: Check out the unmodified candidate source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ inputs.lean_signed_sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.15'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.lean_signed_desktop_run }}
+          name: desktop-mac-arm64
+          path: ${{ runner.temp }}/lean-signed-desktop
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.lean_signed_desktop_run }}
+          name: release-desktop-feed
+          path: ${{ runner.temp }}/lean-signed-feed
+      - name: Verify and install the original signed DMG on the runner
+        run: bun "$RUNNER_TEMP/prepare-signed-lean.ts"
+      - name: Run Lean on and off through the same signed Desktop
+        working-directory: apps/desktop
+        run: bun test/omni-smoke/lean-global.ts
+      - name: Preserve signed installer provenance and Lean receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lean-native-signed-desktop-${{ inputs.lean_signed_sha }}
+          path: |
+            apps/desktop/.omni-desktop-evidence/build.json
+            apps/desktop/.omni-desktop-evidence/lean-global.json
+          if-no-files-found: warn
+          retention-days: 14
+
   windows-monitor-reuse:
     name: reuse packaged Windows Activity Monitor
-    if: ${{ inputs.windows_monitor_reuse_run_id != '' }}
+    if: ${{ inputs.windows_monitor_reuse_run_id != '' && !inputs.lean_signed_desktop_run && !inputs.lean_signed_sha && !inputs.lean_signed_version }}
     runs-on: windows-2022
     timeout-minutes: 30
     permissions:
@@ -382,7 +477,7 @@ jobs:
 
   activity-monitor-core:
     name: Activity Monitor admission and custody tests
-    if: inputs.activity_monitor_demo
+    if: inputs.activity_monitor_demo && !inputs.lean_signed_desktop_run && !inputs.lean_signed_sha && !inputs.lean_signed_version
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -412,7 +507,7 @@ jobs:
 
   activity-monitor:
     name: Packaged Activity Monitor (Ubuntu 24.04)
-    if: inputs.activity_monitor_only || inputs.activity_monitor_demo
+    if: (inputs.activity_monitor_only || inputs.activity_monitor_demo) && !inputs.lean_signed_desktop_run && !inputs.lean_signed_sha && !inputs.lean_signed_version
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
