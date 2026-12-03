@@ -62,6 +62,11 @@ pub fn prepares_console(workload: &str, arm: &str) -> bool {
     cfg!(windows) && arm == "omni" && matches!(workload, "QA-A" | "QA-B" | "QA-C" | "QA-D" | "QA-E")
 }
 
+/// Windows K6 pins during its existing first pipe tree; QA-A–E pin before their workloads.
+pub fn requires_console(workload: &str, arm: &str) -> bool {
+    prepares_console(workload, arm) || (cfg!(windows) && workload == "K6" && arm == "omni")
+}
+
 /// One task to look for: its marker value, the roots it started, and when it started.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Probe {

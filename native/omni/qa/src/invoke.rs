@@ -14,6 +14,7 @@ use serde_json::{Value, json};
 use crate::oracle::{self, Ask, Found, Watch};
 use crate::record::Record;
 use crate::report::{Ended, Invocation};
+use crate::setup::SOAK_TASK_WITHIN;
 
 /// After a runner ended, how long its stdout may stay open (a leftover holding it) before the records are taken.
 const DRAIN: Duration = Duration::from_secs(5);
@@ -44,7 +45,12 @@ pub fn invoke(
         .map_err(|e| format!("{lang} runner: {e}"))?;
     let stdout = child.stdout.take().ok_or("no runner stdout")?;
     let stdin = Arc::new(Mutex::new(child.stdin.take().ok_or("no runner stdin")?));
-    let watch = Watch::start_runner(child.id(), start, oracle::prepares_console(workload, arm));
+    let watch = Watch::start_runner(child.id(), start, oracle::requires_console(workload, arm));
+    let pin_within = if workload == "K6" {
+        SOAK_TASK_WITHIN
+    } else {
+        oracle::CONSOLE_SETUP_WITHIN
+    };
     let records = Arc::new(Mutex::new(Vec::new()));
     let (done, drained) = mpsc::channel();
     let seen = records.clone();
@@ -56,7 +62,9 @@ pub fn invoke(
             match ask_of(&value) {
                 Some((ask, id)) => {
                     let within = if matches!(&ask, Ask::PinConsole { .. }) {
-                        oracle::CONSOLE_SETUP_WITHIN
+                        value["within_ms"]
+                            .as_u64()
+                            .map_or(pin_within, |ms| Duration::from_millis(ms).min(pin_within))
                     } else {
                         ASKED
                     };

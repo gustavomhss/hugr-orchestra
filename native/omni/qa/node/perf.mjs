@@ -66,8 +66,9 @@ export async function soak(runner) {
   const boundMs = ownBoundMs() - 20_000;
   const until = Date.now() + boundMs;
   let record;
-  const each = async (i) => {
-    const done = await before(one(i, ctx).then(() => true), Math.min(Date.now() + ONE_MS, until));
+  const each = async (i, pin = false) => {
+    const pinUntil = pin ? Math.min(Date.now() + ONE_MS, until) : undefined;
+    const done = await before(one(i, ctx, pinUntil).then(() => true), pinUntil ?? Math.min(Date.now() + ONE_MS, until));
     if (done === null) record ??= hung("K6", `soak-task-${i}`, ONE_MS);
     return done !== null;
   };
@@ -75,7 +76,10 @@ export async function soak(runner) {
   let after;
   let ms;
   soaking: {
-    for (let i = 0; i < setup.sizes.soakWarm; i++) if (!(await each(i))) break soaking;
+    for (let i = 0; i < setup.sizes.soakWarm; i++) {
+      // The existing second warmup holds a pipe tree before the first PTY is created.
+      if (!(await each(i, setup.os === "windows" && i === 1))) break soaking;
+    }
     before0 = await oracle.usage();
     const t0 = performance.now();
     for (let i = 0; i < setup.sizes.soak; i++) if (!(await each(i))) break soaking;
@@ -103,13 +107,18 @@ export async function soak(runner) {
 }
 
 /** Soak task `i`: a run, a tree spawned and stopped, or a run in a terminal, in turn. */
-async function one(i, ctx) {
+async function one(i, ctx, pinUntil) {
   if (i % 3 === 0) {
     const r = await run("omni", ctx.fixture(["out=x", "exit=0"]), ctx);
     if (r.how !== "exit" || r.code !== 0 || r.out.toString() !== "x") throw new Error(`unexpected result ${JSON.stringify(r)}`);
   } else if (i % 3 === 1) {
     const proc = spawn("omni", ctx.fixture(["tree=1", "hang"]), ctx);
-    await proc.expect("PID 1 ", 10_000);
+    await proc.expect("PID 1 ", ONE_MS);
+    if (pinUntil !== undefined) {
+      const { roots } = ctx.probe();
+      if (roots.length !== 1) throw new Error("the soak warmup did not record exactly one fixture identity");
+      await oracle.pinConsole(roots[0], Math.max(pinUntil - Date.now(), 0));
+    }
     await proc.stop(100);
   } else {
     const r = await runPty(ctx.fixture(["out=x", "exit=0"]));

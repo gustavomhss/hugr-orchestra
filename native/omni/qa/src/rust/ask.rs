@@ -70,8 +70,9 @@ impl Oracle {
     }
 
     /// Ask the oracle to verify the private console while the pipe-only fixture is held.
-    pub async fn pin_console(&self, fixture: Root) -> Result<(), String> {
-        self.ask(json!({ "kind": "pin-console", "fixture": fixture }))
+    pub async fn pin_console(&self, fixture: Root, within: Duration) -> Result<(), String> {
+        let within_ms = u64::try_from(within.as_millis()).unwrap_or(u64::MAX);
+        self.ask(json!({ "kind": "pin-console", "fixture": fixture, "within_ms": within_ms }))
             .await
             .map(drop)
     }

@@ -69,7 +69,7 @@ export const oracle = {
   /** K1 for a task that returned; `last`: no other task of its batch is running. */
   check: (probe, last, batchSince) => ask({ kind: "check", probe, last, batch_since: batchSince }),
   /** Verify the supervisor console while the pipe-only fixture is still held. */
-  pinConsole: (fixture) => ask({ kind: "pin-console", fixture }, CONSOLE_SETUP_MS),
+  pinConsole: (fixture, withinMs = CONSOLE_SETUP_MS) => ask({ kind: "pin-console", fixture, within_ms: withinMs }, withinMs),
   /** K6's figures for this process and its supervisor. */
   usage: () => ask({ kind: "usage" }),
   /** A batch starts (`true`) or has ended (`false`). */

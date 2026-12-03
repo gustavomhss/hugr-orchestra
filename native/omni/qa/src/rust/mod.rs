@@ -91,7 +91,10 @@ async fn prepare_console(runner: &Runner) -> Result<(), String> {
     };
     let within = Duration::from_secs(5);
     child.expect("READY\n", within).await?;
-    runner.oracle.pin_console(*fixture).await?;
+    runner
+        .oracle
+        .pin_console(*fixture, oracle::CONSOLE_SETUP_WITHIN)
+        .await?;
     child.write("release\n").await?;
     if child.wait(within).await? != Some(0) {
         return Err("the console handshake fixture did not exit successfully".into());
