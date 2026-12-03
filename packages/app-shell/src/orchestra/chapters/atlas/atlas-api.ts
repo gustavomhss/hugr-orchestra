@@ -44,7 +44,8 @@ export function createAtlasAPI(sdk: Pick<DirectorySDK, "directory">, orchestra?:
       if (error instanceof ClientError && missing(error)) throw new AtlasAPIError("unsupported", error)
       throw error
     })
-    if (name === "snapshot" || name === "review") markAtlasR36(`${name}-settled`)
+    if (name === "snapshot") markAtlasR36("snapshot-settled")
+    if (name === "review") markAtlasR36("review-settled")
     if (result.data === undefined) throw new AtlasAPIError("invalid")
     return result.data as AtlasOutput<K>
   }
