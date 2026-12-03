@@ -181,19 +181,6 @@ jobs:
         working-directory: apps/desktop
         run: bun test/omni-smoke/build.ts
 
-      - name: Preserve exact unsigned Windows app for hosted retries
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
-        run: tar -czf "$RUNNER_TEMP/windows-unsigned-app.tar.gz" -C apps/desktop/dist win-unpacked -C apps/desktop/.omni-desktop-evidence build.json
-
-      - name: Upload exact unsigned Windows app and build manifest
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: windows-unsigned-app-${{ github.sha }}
-          path: ${{ runner.temp }}/windows-unsigned-app.tar.gz
-          if-no-files-found: error
-          retention-days: 7
-
       - name: Lucy skills in packaged and installed CLI
         if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.lucy_skills_only }}
         working-directory: apps/desktop
@@ -234,6 +221,19 @@ jobs:
           echo "WINDOWS_MONITOR_BASE=$WINDOWS_MONITOR_BASE" >> "$GITHUB_ENV"
           unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
           bun test/omni-smoke/windows-monitor.ts
+
+      - name: Preserve exact unsigned Windows app for hosted retries
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
+        run: tar -czf "$RUNNER_TEMP/windows-unsigned-app.tar.gz" -C "$GITHUB_WORKSPACE" apps/desktop/dist/win-unpacked apps/desktop/.omni-desktop-evidence/build.json
+
+      - name: Upload exact unsigned Windows app and build manifest
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-unsigned-app-${{ github.sha }}
+          path: ${{ runner.temp }}/windows-unsigned-app.tar.gz
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Preserve actual proof, red cells and source/artifact pins
         if: always()
