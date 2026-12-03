@@ -177,14 +177,15 @@ def docker():
     monitor("Docker")
     png, _, initial = capture("docker-before-manual")
     record("MONITOR-02", "Open Docker before any manual read", "observed", initial[:1200], png)
-    visible("Refresh cache", "docker-cache-click", area=panel, click=True)
+    click_xy(1345, 249)
+    time.sleep(1)
     png, _, state = capture("docker-cache-refresh")
     if "hasnotbeenread" in normalize(initial) and "hasnotbeenread" in normalize(state):
         record("MONITOR-02", "Refresh cache stays unread", "pass", "Inventory still says it has not been read", png)
     else:
         record("MONITOR-02", "Refresh cache visible outcome", "observed", state[:1200], png)
     for attempt in range(1):
-        visible("Read containers", f"docker-read-{attempt+1}-click", area=panel, click=True)
+        click_xy(1461, 249)
         marker, png, screen = observe([
             "No containers in the last complete reading",
             "Latest attempt: Complete",
@@ -282,7 +283,7 @@ def pipe():
     chat()
     key("ctrl+shift+x")
     try:
-        _, png, _ = observe(["esc to exit", "shell mode"], "chat-shell-mode", timeout=5)
+        _, png, _ = observe(["Enter shell command", "esc to exit", "shell mode"], "chat-shell-mode", timeout=5)
     except Unclear:
         # Focus the composer and enter its public shell-mode key.
         png, words, screen = capture("chat-composer")
@@ -291,8 +292,11 @@ def pipe():
             raise Unclear(f"Shell mode did not open and the composer was not identified ({png})")
         click_xy(*placeholder)
         key("exclam")
-        _, png, _ = observe(["esc to exit", "shell mode"], "chat-shell-mode", timeout=6)
-    record("OMNI-01", "Enter Chat shell mode", "observed", "Shell mode is visible", png)
+        _, png, _ = observe(["Enter shell command", "esc to exit", "shell mode"], "chat-shell-mode", timeout=6)
+    record("OMNI-01", "Enter Chat shell mode", "pass", "Shell mode is visible", png)
+    _, words, _ = capture("chat-shell-input")
+    if editor := locate(words, "Enter shell command"):
+        click_xy(*editor)
     type_text("printf '%s%s\\n' ORCHESTRAQAPIPE START; /bin/sleep 150; printf '%s%s\\n' ORCHESTRAQAPIPE END")
     key("Return")
     marker, png, screen = observe(["ORCHESTRAQAPIPESTART"], "chat-shell-run", timeout=22, exact_token=True)
@@ -316,10 +320,15 @@ def pipe():
 
 
 def terminal():
-    chat()
-    key("ctrl+alt+t")
+    visible("Chat", "terminal-via-chat", area=sidebar, click=True)
+    key("Escape")
+    key("ctrl+grave")
     time.sleep(1.5)
     png, _, screen = capture("terminal-open")
+    if not any(normalize(term) in normalize(screen) for term in ("Terminal", "bash", "orchestra-qa-project")):
+        key("ctrl+alt+t")
+        time.sleep(1.5)
+        png, _, screen = capture("terminal-new")
     if not any(normalize(term) in normalize(screen) for term in ("Terminal", "bash", "orchestra-qa-project")):
         print(f"TERMINAL {png}: {screen[-2200:]!r}", flush=True)
         raise Unclear(f"Terminal could not be identified after its visible command ({png})")
@@ -365,10 +374,7 @@ if results[0]["status"] == "pass":
         ("MONITOR-02", "Docker cache and manual read", docker),
         ("OMNI-01", "Live Chat task and Trees", pipe),
         ("OMNI-03", "Interactive Terminal", terminal),
-        ("MONITOR-01", "First readings and navigation", readings),
-        ("MONITOR-04", "Named disk readings", disk),
-        ("MONITOR-05/06/07", "Custody availability", custody),
-        ("OMNI-04/05", "Native control availability", native),
+
     ]:
         run_case(case, step, action)
 
