@@ -19,6 +19,11 @@ const TARGETS = {
 };
 const DEFAULT_TARGET = "linux-x64-gnu";
 const CRITERION = { ratio: 1.25, additionalUs: 300, operator: "OR", metrics: ["pid_p50_us", "rt_p50_us"] };
+const CONPTY_FILES = {
+  conpty: "conpty.dll",
+  openConsole: "OpenConsole.exe",
+  conptyLicense: "LICENSE-Microsoft-ConPTY.txt",
+};
 
 /** Reject incomplete, malformed or failed runs before applying the existing QA K4 criterion to both metrics. */
 export function judge(records) {
@@ -86,6 +91,9 @@ export function stagedArtifact(root, target) {
     addon: join(directory, "hugr_omni.node"),
     supervisor: join(directory, "hugr-omni-supervisor" + target.suffix),
     service: join(directory, "hugr-omni-service" + target.suffix),
+    ...(target.host.os === "win32" ? Object.fromEntries(
+      Object.entries(CONPTY_FILES).map(([key, name]) => [key, join(directory, name)]),
+    ) : {}),
     ...(packedProof ? { packedProof: resolve(packedProof) } : {}),
   };
 }
@@ -106,6 +114,15 @@ export function verifyArtifact(proof, source, files, id = DEFAULT_TARGET, packed
   const required = [["hugr_omni.node", "addon"], ["hugr-omni-supervisor" + suffix, "supervisor"]];
   // Older Linux diagnostic receipts did not identify the service binary.
   if (files.service || packed || id !== DEFAULT_TARGET) required.push(["hugr-omni-service" + suffix, "service"]);
+  if (host.os === "win32") {
+    const vendor = proof.checks?.vendorConpty;
+    assert(vendor?.scope === "windows-distribution" && vendor.cpu === host.cpu, "artifact does not identify the packaged Microsoft ConPTY");
+    required.push(...Object.entries(CONPTY_FILES).map(([key, name]) => [name, key]));
+    if (packed) {
+      assert.deepEqual(packed.source, proof.source, "installed package source does not match the staged build");
+      assert.deepEqual(packed.vendorConpty, vendor, "installed ConPTY provenance does not match the staged build");
+    }
+  }
   for (const [name, key] of required) {
     assert.match(proof.sha256?.[name] ?? "", /^[a-f0-9]{64}$/, `${name} has no valid artifact hash`);
     assert.equal(files[key]?.sha256, proof.sha256[name], `${name} differs from the build-artifacts receipt`);

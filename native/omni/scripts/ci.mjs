@@ -111,7 +111,9 @@ const steps = [
 
 // K9: the npm package of this OS, built as it ships and installed clean with npm, Bun and Deno.
 function packageSteps() {
-  const verify = (rt) => ({ name: `K9 verify (${rt})`, release: true, cmd: ["node", "bindings/node/npm/verify.mjs", os === "linux" ? "dist/npm/tarballs" : "dist/tarballs", rt],
+  const macTarget = () => host().startsWith("aarch64") ? "darwin-arm64" : "darwin-x64";
+  const windowsTarget = () => host().startsWith("aarch64") ? "win32-arm64-msvc" : "win32-x64-msvc";
+  const verify = (rt) => ({ name: `K9 verify (${rt})`, release: true, cmd: ["node", "bindings/node/npm/verify.mjs", os === "darwin" ? "dist/tarballs" : "dist/npm/tarballs", rt],
     env: () => ({ HUGR_BUN: process.env.HUGR_BUN ?? "npx -y bun@1", HUGR_DENO: process.env.HUGR_DENO ?? "npx -y deno@2",
       ...(os === "linux" && rt === "node" ? { HUGR_SERVICE_PROOF: "1", HUGR_DOCS_PROOF: "1",
         HUGR_SERVICE_DOCS_RECEIPT: resolve("dist/npm/proofs/linux-x64-gnu-docs.json") } : {}) }) });
@@ -132,10 +134,10 @@ function packageSteps() {
     { name: "K4 real spawn and exit with shipped binaries (Rust and Node)", on: ["linux"], release: true, cmd: ["node", "scripts/k4-ci.mjs"] },
     { name: "K9 artifact mutation controls", on: ["linux"], release: true, cmd: ["node", "--test", "scripts/artifacts.node-smoke.mjs"], env: () => ({ HUGR_PROOF_REAL: "true" }) },
     { name: "K9 pack", on: ["linux"], release: true, cmd: ["node", "bindings/node/npm/pack.mjs", "dist/npm", "linux-x64-gnu"] },
-    // macOS and Windows: this machine's triple.
-    { name: "K9 build", on: ["darwin", "windows"], release: true, cmd: () => ["cargo", "build", "--release", "-p", "hugr-omni-node", "-p", "omni-supervisor", "-p", "omni-service", "--target", host()] },
-    { name: "K9 pack", on: ["darwin", "windows"], release: true,
-      cmd: () => ["node", "bindings/node/npm/pack.mjs", "dist", { darwin: host().startsWith("aarch64") ? "darwin-arm64" : "darwin-x64", windows: "win32-x64-msvc" }[os]] },
+    { name: "K9 build", on: ["darwin"], release: true, cmd: () => ["cargo", "build", "--release", "-p", "hugr-omni-node", "-p", "omni-supervisor", "-p", "omni-service", "--target", host()] },
+    { name: "K9 pack", on: ["darwin"], release: true, cmd: () => ["node", "bindings/node/npm/pack.mjs", "dist", macTarget()] },
+    { name: "K9 build", on: ["windows"], release: true, cmd: () => ["node", "scripts/build-artifacts.mjs", windowsTarget()] },
+    { name: "K9 pack", on: ["windows"], release: true, cmd: () => ["node", "bindings/node/npm/pack.mjs", "dist/npm", windowsTarget()] },
     ...["node", "bun", "deno"].map(verify),
   ];
 }

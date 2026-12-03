@@ -89,14 +89,21 @@ test("native target selection refuses an unknown target or a different OS or CPU
 
 test("Windows ARM64 proof binds installed executable hashes to the native build and exact source", () => {
   const source = { head: "1".repeat(40), tree: "2".repeat(40), omniTree: "3".repeat(40) };
-  const files = { addon: { sha256: "a".repeat(64) }, supervisor: { sha256: "b".repeat(64) }, service: { sha256: "c".repeat(64) } };
+  const files = { addon: { sha256: "a".repeat(64) }, supervisor: { sha256: "b".repeat(64) }, service: { sha256: "c".repeat(64) },
+    conpty: { sha256: "d".repeat(64) }, openConsole: { sha256: "e".repeat(64) }, conptyLicense: { sha256: "f".repeat(64) } };
   const proof = { id: "win32-arm64-msvc", host: { os: "win32", cpu: "arm64" },
     source: { headSHA: source.head, treeHash: source.tree, omniTreeHash: source.omniTree },
+    checks: { vendorConpty: { scope: "windows-distribution", cpu: "arm64", version: "1.25.261109001" } },
     sha256: { "hugr_omni.node": files.addon.sha256, "hugr-omni-supervisor.exe": files.supervisor.sha256,
-      "hugr-omni-service.exe": files.service.sha256 } };
-  const packed = { id: proof.id, identity: { ...proof.host, runtime: "node" }, sha256: { ...proof.sha256 } };
+      "hugr-omni-service.exe": files.service.sha256, "conpty.dll": files.conpty.sha256,
+      "OpenConsole.exe": files.openConsole.sha256, "LICENSE-Microsoft-ConPTY.txt": files.conptyLicense.sha256 } };
+  const packed = { id: proof.id, identity: { ...proof.host, runtime: "node" }, sha256: { ...proof.sha256 },
+    source: proof.source, vendorConpty: proof.checks.vendorConpty };
   assert.doesNotThrow(() => verifyArtifact(proof, source, files, proof.id, packed));
   assert.throws(() => verifyArtifact(proof, source, files, proof.id, null), /invalid installed package receipt/);
+  assert.throws(() => verifyArtifact(proof, source, files, proof.id, { ...packed, source: {} }), /installed package source/);
+  assert.throws(() => verifyArtifact(proof, source, files, proof.id, { ...packed, vendorConpty: {} }), /provenance/);
+  assert.throws(() => verifyArtifact(proof, source, { ...files, conpty: undefined }, proof.id, packed), /conpty\.dll differs/);
   packed.sha256["hugr-omni-service.exe"] = "e".repeat(64);
   assert.throws(() => verifyArtifact(proof, source, files, proof.id, packed), /installed package receipt/);
   assert.throws(() => verifyArtifact(proof, source, { ...files, service: undefined }, proof.id), /build-artifacts receipt/);
