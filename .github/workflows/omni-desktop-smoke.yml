@@ -314,7 +314,7 @@ jobs:
   lean-native-signed:
     name: ${{ inputs.lean_signed_intel_preflight && 'signed Intel Desktop global Lean preflight' || 'signed Apple Silicon Desktop global Lean' }}
     if: inputs.lean_signed_desktop_run || inputs.lean_signed_sha || inputs.lean_signed_version
-    runs-on: ${{ inputs.lean_signed_intel_preflight && 'macos-15-intel' || 'macos-15' }}
+    runs-on: ${{ inputs.lean_signed_intel_preflight && 'macos-15-intel' || 'macos-26' }}
     timeout-minutes: 25
     permissions:
       actions: read
