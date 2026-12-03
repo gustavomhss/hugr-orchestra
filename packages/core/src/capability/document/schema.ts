@@ -11,7 +11,8 @@ export const Read = Schema.Struct({ format: Schema.Literal("localpdf"), artifact
   pages: Schema.optional(pages), raster: Schema.optional(Schema.Boolean) }).annotate(strict)
 /** Private byte-worker request from the authorized filesystem reader; never an artifact capability. */
 export const SourceRead = Schema.Struct({ format: Schema.Literal("localpdf"), source: Schema.Literal(true),
-  pages: Schema.optional(pages), outline: Schema.optional(Schema.Literal(true)) }).annotate(strict)
+  pages: Schema.optional(pages), requestedEnd: Schema.optional(int(1, 100)),
+  outline: Schema.optional(Schema.Literal(true)) }).annotate(strict)
 export const Edit = Schema.Union([
   Schema.Struct({ format: Schema.Literal("localpdf"), operation: Schema.Literal("create"), title: Schema.optional(text),
     pages: Schema.Array(Schema.Struct({ width: finite(1, 14400), height: finite(1, 14400),

@@ -29,7 +29,7 @@ export const read = Effect.fn("ReadFormatDocument.read")(function* (
     const end = Math.min(range.to ?? range.from, range.from + 3)
     const work = yield* DocumentWork.run("pdf", { format: "localpdf", source: true,
       ...(selected && "outline" in selected ? { outline: true }
-        : { pages: Array.from({ length: end - range.from + 1 }, (_, i) => i + range.from) }),
+        : { pages: Array.from({ length: end - range.from + 1 }, (_, i) => i + range.from), requestedEnd: range.to }),
     }, [bytes]).pipe(Effect.mapError((error) => workerError("PDF", error.code)))
     const metadata = yield* Schema.decodeUnknownEffect(PageMetadata)(work.metadata).pipe(
       Effect.mapError(() => workerError("PDF", "outcome_unknown")),

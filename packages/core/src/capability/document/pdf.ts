@@ -9,6 +9,11 @@ export async function operate(supplied: unknown, bytes: readonly Uint8Array[]): 
   const { PDFDocument, StandardFonts, degrees, PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup } = await import("pdf-lib")
   const sources = await Promise.all(bytes.map((data) => PDFDocument.load(data, { updateMetadata: false })))
   await Promise.all(sources.map(requireBounded))
+  if ("source" in input && sources[0]) {
+    const pageCount = sources[0].getPageCount()
+    if ((input.requestedEnd ?? 0) > pageCount || input.pages?.some((page) => page > pageCount))
+      return { status: "ok", files: [], metadata: { pageCount, pages: [], ocr: false }, incomplete: [] }
+  }
   const outputBudget = { bytes: 0 }
   const { createEngine } = await import("clawpdf")
   const engine = await createEngine({ maxRenderPixels: DocumentWork.limits.pixels })
@@ -18,8 +23,6 @@ export async function operate(supplied: unknown, bytes: readonly Uint8Array[]): 
       if (!source || !bytes[0]) throw DocumentWork.failure("unsupported_schema")
       const pdf = await engine.open(bytes[0])
       try {
-        if ("source" in input && input.pages?.some((page) => page > source.getPageCount()))
-          return { status: "ok", files: [], metadata: { pageCount: source.getPageCount(), pages: [], ocr: false }, incomplete: [] }
         const selected = select(input.pages ?? ("source" in input ? [1] : source.getPageIndices().map((n) => n + 1)), source)
         if ("source" in input) {
           const files: typeof DocumentWork.File.Type[] = []

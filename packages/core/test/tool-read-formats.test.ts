@@ -5,6 +5,7 @@ import path from "node:path"
 import { Effect, Schema } from "effect"
 import { Workbook } from "exceljs"
 import { PDFDocument, StandardFonts } from "pdf-lib"
+import { DocumentWork } from "../src/capability/document/work"
 import { FSUtil } from "../src/fs-util"
 import { GitCli } from "../src/git-cli"
 import { LayerNode } from "../src/effect/layer-node"
@@ -145,6 +146,11 @@ describe("read format acquisition", () => {
     const outline = yield* f.read("book.pdf", { outline: true })
     expect(JSON.parse(outline.content)).toEqual({ pages: 3, extraction: "text", ocr: false })
     expect((yield* f.read("book.pdf", { pages: { from: 1, to: 4 } }).pipe(Effect.flip)).message).toContain("exceeds")
+    const invalidEnd = yield* DocumentWork.run("pdf", {
+      format: "localpdf", source: true, pages: [1, 2, 3], requestedEnd: 4,
+    }, [bytes])
+    expect(invalidEnd.metadata).toEqual({ pageCount: 3, pages: [], ocr: false })
+    expect(invalidEnd.files).toEqual([])
   }), 60000)
 
   it.live("PDF text beyond the old 16,000-character cap remains recoverable in one retained rendering", () => Effect.gen(function* () {
