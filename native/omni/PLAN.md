@@ -279,6 +279,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Invariantes:** SDK e protocolo do supervisor preservados; nenhum processo externo se torna `managed` por heurística; sem coleta de argumentos/ambiente/stdio; parar/desinstalar o observador preserva workloads.
 - **Qualidade:** no máximo 400 linhas por arquivo de código; respostas e clientes limitados; identidades obsoletas recusadas; install idempotente sem sobrescrever arquivos estranhos; processos e service manager reais nos testes Linux.
 - **DoD:** gate Linux do SDK e prova de pacote/serviço verdes no GitHub Actions, revisão independente sem P0/P1, evidência por plataforma documentada. macOS/Windows não executados não recebem status de qualificação.
+- **Evidência:** implementação e aceite Linux concluídos no candidato `654b7da`; gate nativo, 14 testes Rust do serviço, 31 testes CLI e prova real de instalação verdes. [Recibos e limites](docs/evidence/service-2026-12-02/README.md). K4 de produto, matriz completa e publicação continuam no plano de release.
 - **Não fazer:** publicar registries ou ativar serviço na máquina do stakeholder; interceptar todo exec; migrar cgroups arbitrários; adotar Jobs; instalar hooks de shell ou adapters de agentes; declarar o release standalone pronto sem qualificação nativa.
 
 ### Fase 0: validação

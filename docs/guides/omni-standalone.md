@@ -10,6 +10,10 @@ Linux has user-systemd installation and explicit identity-safe signalling. macOS
 service activation is unavailable. External processes remain `observed`; the service does not yet guarantee
 their tree cleanup or capture their output. Stopping or uninstalling the observer leaves them running.
 
+The [Linux service receipt](../../native/omni/docs/evidence/service-2026-12-02/README.md) identifies the tested
+candidate, tarballs and real systemd acceptance. It qualifies that service; the SDK examples below retain their
+separate execution status.
+
 The source-based SDK examples below are a separate path for applications that need to create and own managed
 process trees. Their pinned baseline predates the service and demonstrates only the SDK.
 
