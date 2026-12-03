@@ -79,6 +79,7 @@ export function createAtlasController(
     return abort
   }
   const cancel = () => {
+    read?.abort()
     requests.forEach((item) => item.abort())
     requests.clear()
   }
