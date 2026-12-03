@@ -386,9 +386,9 @@ function project(presentation: typeof Presentation.Encoded) {
         path: presentation.next.path, offset: presentation.next.offset,
       }) + ")"
   const baseline = presentation.baseline ? "Baseline " + ReadBaselines.label(presentation.baseline.scope) + ": " + presentation.baseline.id : ""
-  const notes = [presentation.notice, baseline, representation, continuation].filter(Boolean).join(" ")
+  const notes = [presentation.notice, representation, baseline, continuation].filter(Boolean).join(" ")
   const header = Buffer.byteLength(notes, "utf8") <= 255 ? notes
-    : [baseline, representation, continuation || presentation.notice].filter(Boolean).join(" ")
+    : [representation, baseline, continuation || presentation.notice].filter(Boolean).join(" ")
   const content = "entries" in body ? ReadEvidence.directoryText(body.entries)
     : encoded ? JSON.stringify({ text: body.content }) : body.content
   const text = header ? header + "\n" + content : content

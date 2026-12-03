@@ -73,13 +73,14 @@ const call = (input: unknown, id: string, owner = sessionID) => ({
 })
 
 describe("prepared read references through canonical settlement", () => {
-  it.live("keeps a complete ordinary read unchanged while attesting its acquired and delivered bytes", () =>
+  it.live("keeps ordinary source bytes literal alongside a baseline ID and exact delivery receipt", () =>
     withTools(({ root, registry }) => Effect.gen(function* () {
       const source = "\uFEFFalpha\r\nbeta 😀\n"
       const target = path.join(root, "plain.txt")
       yield* Effect.promise(() => Bun.write(target, source))
       const settled = yield* settleTool(registry, call({ path: "plain.txt" }, "plain"))
-      expect(nativeText(settled)).toBe(source)
+      expect(nativeText(settled)).toMatch(/^Baseline file: readbase_[a-f0-9]{32}\n/)
+      expect(nativeText(settled).slice(nativeText(settled).indexOf("\n") + 1)).toBe(source)
       expect(settled.outputPaths ?? []).toEqual([])
       const read = receipt(settled)
       expect(read.source).toEqual({

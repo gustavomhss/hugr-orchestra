@@ -43,6 +43,11 @@ export const capture = Effect.fn("ReadBaselines.capture")(function* (input: {
   if (source.source.kind !== "file" || source.revision.kind !== "sha256") return
   const comparison = input.comparison ?? represented(source, input.sourceText)
   if (!comparison) return
+  // The optional ID must not force an otherwise complete ordinary read into generic recovery.
+  const header = "Baseline " + label(comparison.scope) + ": readbase_" + "0".repeat(32) + "\n"
+  if (source.representation === "utf8" &&
+    (source.content.split("\n").length + 1 > input.maximum.maxLines ||
+      Buffer.byteLength(source.content + header, "utf8") > input.maximum.maxBytes)) return
   const artifact = yield* input.references.retain(input.owner, comparison.text)
   const id = yield* input.references.prepare(input.owner, {
     kind: "baseline", source: source.source, revision: source.revision,

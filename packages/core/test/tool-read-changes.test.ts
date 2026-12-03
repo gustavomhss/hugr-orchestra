@@ -65,7 +65,7 @@ describe("explicit retained read comparisons", () => {
       const base = baseline(first)
       expect(base.scope).toEqual({ kind: "file" })
       expect(nativeText(first)).toContain("Baseline file: " + base.id)
-      expect(nativeText(first)).toEndWith(before)
+      expect(nativeText(first).endsWith(before)).toBe(true)
       yield* Effect.promise(() => Bun.write(path.join(root, "source.txt"), after))
       const changed = yield* settleTool(registry, call({ path: "source.txt", select: { since: base.id } }, "diff"))
       expect(reconstruct(before, delta(changed))).toBe(after)
