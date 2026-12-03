@@ -57,7 +57,7 @@ jobs:
         id: package_identity
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git diff --name-only "$HUGR_PROOF_HEAD" HEAD -- .)" = "scripts/conpty-node-retention-probe.mjs"
+          test "$(git diff --relative --name-only "$HUGR_PROOF_HEAD" HEAD -- .)" = "scripts/conpty-node-retention-probe.mjs"
           test "$(node -p process.arch)" = "$HUGR_NATIVE_CPU"
           node -e '
             const assert = require("node:assert/strict");
