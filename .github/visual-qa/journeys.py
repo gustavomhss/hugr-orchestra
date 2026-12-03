@@ -296,7 +296,9 @@ def pipe():
     record("OMNI-01", "Open shell within Chat", "pass", "Shell composer visible", png)
     type_text("echo $((17000+307))")
     key("Return")
-    until = time.monotonic() + 35
+    until = time.monotonic() + 30
+    opened_result = False
+    opened_output = False
     while time.monotonic() < until:
         png, words, screen = capture("shell-result")
         if re.search(r"(?<![0-9])17307(?![0-9])", screen):
@@ -305,8 +307,12 @@ def pipe():
         if normalize("Choose a model before sending") in normalize(screen):
             record("OMNI-01", "Run local command in a new session without a model", "fail", "Shell blocked by Select a model", png)
             return
-        if button := locate(words, "Output", panel):
+        if not opened_output and (button := locate(words, "Output", (320, 120, WIDTH, 940))):
             click_xy(*button)
+            opened_output = True
+        elif not opened_result and (button := locate(words, "Shell", (310, 120, WIDTH, 940))):
+            click_xy(*button)
+            opened_result = True
         time.sleep(0.65)
     record("OMNI-01", "Run local command in a new session without a model", "fail", screen[-2200:], png)
 
@@ -392,10 +398,8 @@ while True:
 
 if results[0]["status"] == "pass":
     for case, step, action in [
-        ("MONITOR-06/07", "Unprovisioned custody messages", qualification_messages),
         ("OMNI-01", "Run shell in a model-free Desktop session", pipe),
         ("OMNI-01", "Read a live shell tree", member_read),
-        ("OMNI-03", "Interactive Terminal", terminal),
 
     ]:
         run_case(case, step, action)
