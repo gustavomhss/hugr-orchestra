@@ -69,7 +69,9 @@ impl Pool {
     fn close(&self) {
         // Tests dispose their own cache. A foreign PID also prevents an in-flight job from returning
         // to it on a failing test; production's static cache has no shutdown path or extra Drop lock.
-        self.cache.home.store(std::process::id().wrapping_add(1).max(1), Ordering::Release);
+        self.cache
+            .home
+            .store(std::process::id().wrapping_add(1).max(1), Ordering::Release);
         self.cache.lock().clear();
     }
 
@@ -110,7 +112,10 @@ fn repeated_handoff_reuses_the_thread_and_releases_file_and_capture_before_idle(
         assert_eq!(observed, byte);
         assert_eq!(*first.get_or_insert(worker), worker, "idle reader was not reused");
         pool.idle(1);
-        assert!(released.upgrade().is_none(), "the idle worker retained its previous capture");
+        assert!(
+            released.upgrade().is_none(),
+            "the idle worker retained its previous capture"
+        );
         assert_eq!(writer.write(b"x").unwrap_err().kind(), std::io::ErrorKind::BrokenPipe);
     }
     assert_eq!(pool.workers.len(), 1);
@@ -186,16 +191,15 @@ fn a_full_stale_channel_keeps_both_jobs_and_falls_back_without_waiting() {
     let dispatch = Arc::clone(&cache);
     let caller = thread::spawn(move || {
         dispatch
-            .dispatch(
-                Box::new(move || done.send(()).unwrap()),
-                |job| {
-                    job();
-                    Ok(())
-                },
-            )
+            .dispatch(Box::new(move || done.send(()).unwrap()), |job| {
+                job();
+                Ok(())
+            })
             .unwrap();
     });
-    completed.recv_timeout(LIMIT).expect("the new job waited behind the occupied channel");
+    completed
+        .recv_timeout(LIMIT)
+        .expect("the new job waited behind the occupied channel");
     assert_eq!(observed.load(Ordering::SeqCst), 0);
     occupied.try_recv().unwrap()();
     caller.join().unwrap();
@@ -233,7 +237,10 @@ fn creation_failure_releases_the_new_pipe_and_keeps_an_existing_reader_independe
         .unwrap_err();
     assert_eq!(error.code(), ErrorCode::Io);
     assert!(released.upgrade().is_none());
-    assert_eq!(failed_writer.write(b"x").unwrap_err().kind(), std::io::ErrorKind::BrokenPipe);
+    assert_eq!(
+        failed_writer.write(b"x").unwrap_err().kind(),
+        std::io::ErrorKind::BrokenPipe
+    );
     writer.write_all(b"a").unwrap();
     assert_eq!(completed.recv_timeout(LIMIT).unwrap(), b'a');
     pool.idle(1);
@@ -243,7 +250,9 @@ fn creation_failure_releases_the_new_pipe_and_keeps_an_existing_reader_independe
 #[test]
 fn a_foreign_pid_is_refused_before_an_inherited_mutex_or_channel_is_touched() {
     let cache = Arc::new(Cache::new());
-    cache.home.store(std::process::id().wrapping_add(1).max(1), Ordering::Release);
+    cache
+        .home
+        .store(std::process::id().wrapping_add(1).max(1), Ordering::Release);
     let locked = cache.lock();
     let inherited = Arc::clone(&cache);
     let (done, completed) = mpsc::channel();
