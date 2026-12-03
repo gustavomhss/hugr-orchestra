@@ -4,6 +4,7 @@ import { mkdtemp } from "fs/promises"
 import { tmpdir } from "os"
 import path from "path"
 import { NodeFileSystem } from "@effect/platform-node"
+import { Hash } from "@orchestra/core/util/hash"
 import { Effect, FileSystem, Layer } from "effect"
 
 // The daemon keeps its password under the state directory, so the test gives it a private one before it loads.
@@ -140,6 +141,11 @@ describe("daemon password file", () => {
 
   test("a startup waits for a paused rotation and then binds the newly published credential", async () => {
     await password([], "before")
+    const lockDir = path.join(Global.Path.state, "locks")
+    const lockFile = (key: string) => path.join(lockDir, `${Hash.fast(key)}.exclusive.sqlite`)
+    const unrelatedKey = "daemon-password-test-unrelated"
+    await Effect.runPromise(Flock.exclusive(unrelatedKey, { dir: lockDir }).pipe(Effect.scoped))
+    const unrelatedBefore = await fs.stat(lockFile(unrelatedKey))
     const entered = Promise.withResolvers<void>()
     const release = Promise.withResolvers<void>()
     const waited = Promise.withResolvers<void>()
@@ -148,34 +154,35 @@ describe("daemon password file", () => {
       entered.resolve()
       await release.promise
     })
-    await entered.promise
-    const lockDir = path.join(Global.Path.state, "locks")
-    const lockFiles = (await fs.readdir(lockDir)).filter((file) => file.endsWith(".exclusive.sqlite"))
-    expect(lockFiles).toHaveLength(1)
-    const old = new Date(Date.now() - 3_600_000)
-    await fs.utimes(path.join(lockDir, lockFiles[0]!), old, old)
-    const acquire = Flock.exclusive
-    // Observe the real SQLite lock's contention callback; do not replace its acquisition decision.
-    const observer = spyOn(Flock, "exclusive").mockImplementation((key, options = {}) => acquire(key, {
-      ...options, onWait: async (event) => {
-        waited.resolve()
-        await options.onWait?.(event)
-      },
-    }))
-    const starting = Effect.gen(function* () {
-      const daemon = yield* Daemon.Service
-      return yield* daemon.listenerPassword()
-    }).pipe(Effect.scoped, Effect.provide(Daemon.layer), Effect.provide(NodeFileSystem.layer), Effect.runPromise)
+    let starting: Promise<string> | undefined
+    let restoreObserver: (() => void) | undefined
     try {
-      await waited.promise
+      await Promise.race([entered.promise, rotating.then(() => { throw new Error("Rotation did not pause") })])
+      const old = new Date(Date.now() - 3_600_000)
+      await fs.utimes(lockFile("daemon-password"), old, old)
+      const acquire = Flock.exclusive
+      // Observe the real SQLite lock's contention callback; do not replace its acquisition decision.
+      const observer = spyOn(Flock, "exclusive").mockImplementation((key, options = {}) => acquire(key, {
+        ...options, onWait: async (event) => {
+          waited.resolve()
+          await options.onWait?.(event)
+        },
+      }))
+      restoreObserver = () => observer.mockRestore()
+      starting = Effect.gen(function* () {
+        const daemon = yield* Daemon.Service
+        return yield* daemon.listenerPassword()
+      }).pipe(Effect.scoped, Effect.provide(Daemon.layer), Effect.provide(NodeFileSystem.layer), Effect.runPromise)
+      await Promise.race([waited.promise, starting.then(() => { throw new Error("Startup did not wait for rotation") })])
       expect(await Bun.file(passwordFile).text()).toBe("before")
       release.resolve()
       expect(await rotating).toBe("after")
       expect(await starting).toBe("after")
+      expect((await fs.stat(lockFile(unrelatedKey))).mtimeMs).toBe(unrelatedBefore.mtimeMs)
     } finally {
       release.resolve()
       await Promise.allSettled([rotating, starting])
-      observer.mockRestore()
+      restoreObserver?.()
     }
   }, 15_000)
 

@@ -109,6 +109,8 @@ if (config.treeArgs) {
   return {
     root,
     directory,
+    host,
+    runtime,
     install,
     /**
      * An install whose installer outlives its own output: the child stops writing, the host drains every byte the
@@ -160,6 +162,47 @@ it.live(
       expect(yield* Effect.promise(() => readFile(path.join(f.directory, "package-lock.json"), "utf8"))).toBe("{}")
     }),
   120_000,
+)
+
+it.live(
+  "Modelina and Orval install the revised npm lock beside their previous completed cache",
+  () =>
+    Effect.gen(function* () {
+      const f = yield* fixture
+      if (process.env.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === "1") expectSpawn(import.meta.path)
+      const packs = [
+        ["modelina", "@asyncapi/modelina-cli", "5.10.1"],
+        ["orval", "orval", "8.39.0"],
+      ] as const
+      for (const [id, dependency, upstream] of packs) {
+        const old = path.join(f.root, "engines", id, `${upstream}-${f.host.target}`)
+        const oldLock = path.join(old, "package-lock.json")
+        yield* Effect.promise(async () => {
+          await mkdir(old, { recursive: true })
+          await writeFile(path.join(old, ".complete"), "")
+          await writeFile(oldLock, "previous lock")
+        })
+
+        const version = `${upstream}+orchestra.cross-spawn.1`
+        const revised = path.join(f.root, "engines", id, `${version}-${f.host.target}`)
+        const install = yield* BackendToolkit.ensure(id).pipe(
+          Effect.provideService(BackendToolkit.Root, f.root),
+          Effect.provideService(BackendToolkit.Target, f.host),
+          Effect.provideService(BackendToolkit.Runtimes, { ...BackendToolkitManifest.RUNTIMES, node: f.runtime }),
+        )
+        expect(path.dirname(install.executable)).toBe(revised)
+        expect(yield* PinnedArtifact.installed(revised)).toBe(true)
+        const installed = yield* Effect.promise(async () => ({
+          manifest: await Bun.file(path.join(revised, "package.json")).json(),
+          lock: await Bun.file(path.join(revised, "package-lock.json")).json(),
+          previous: await readFile(oldLock, "utf8"),
+        }))
+        expect(installed.manifest.dependencies[dependency]).toBe(upstream)
+        expect(installed.lock.packages["node_modules/cross-spawn"].version).toBe("7.1.2")
+        expect(installed.previous).toBe("previous lock")
+      }
+    }),
+  30_000,
 )
 
 it.live(

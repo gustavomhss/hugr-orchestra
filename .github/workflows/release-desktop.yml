@@ -366,6 +366,8 @@ jobs:
           # Builder only: it never reaches the packaged app.
           NODE_OPTIONS: --max-old-space-size=8192
           BUILDER_PLATFORM: ${{ matrix.builder }}
+          # The bundled NSIS decoder skips executables encoded with the ARM64 7z filter (electron-builder#9983).
+          ELECTRON_BUILDER_7Z_FILTER: ${{ matrix.target == 'aarch64-pc-windows-msvc' && 'BCJ' || '' }}
           # electron-builder notarizes with these; identity comes from CSC_NAME + CSC_KEYCHAIN (apple-signing), never
           # CSC_LINK, because prebuild signs the bundled CLI with codesign before electron-builder runs.
           APPLE_API_KEY_ID: ${{ steps.apple-notary.outputs.method == 'api' && secrets.APPLE_API_KEY_ID || '' }}

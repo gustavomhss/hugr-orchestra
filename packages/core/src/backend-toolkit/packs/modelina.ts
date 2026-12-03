@@ -8,7 +8,7 @@ const VERSION = "5.10.1"
 
 export default {
   id: "modelina",
-  version: VERSION,
+  version: `${VERSION}+orchestra.cross-spawn.1`,
   license: "Apache-2.0",
   upstream: "asyncapi/modelina",
   runtime: "node",
