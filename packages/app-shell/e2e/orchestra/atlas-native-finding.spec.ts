@@ -242,7 +242,7 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
       await expect(page).toHaveURL((url) => url.pathname === "/orchestra/atlas/ownership")
       await expect(own).toHaveAttribute("data-scope-id", binding.scopeA)
       await expect(own.locator(".atv-document-lead")).toBeVisible()
-      await expect(page.locator('[data-atlas-experience="2"]')).toHaveAttribute("data-manifest-id", binding.manifestId)
+      await expect(page.locator('[data-component="orchestra-atlas"] [data-atlas-experience="2"][data-manifest-id]')).toHaveAttribute("data-manifest-id", binding.manifestId)
       await capture("ownership-rendered-evaluation")
       const ownFile = testInfo.outputPath("atlas-t2-native-own.json")
       writeFileSync(ownFile, ownBytes)
