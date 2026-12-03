@@ -1,6 +1,7 @@
 export * as ReadToolFileSystem from "./read-filesystem"
 
 import path from "path"
+import { createHash } from "node:crypto"
 import { pathToFileURL } from "url"
 import { Context, Effect, Layer, Option, Schema } from "effect"
 import { FileSystem } from "../filesystem"
@@ -13,8 +14,8 @@ import { ToolSafety } from "../tool-safety"
 export const MAX_READ_LINES = 2_000
 export const MAX_READ_BYTES = 50 * 1024
 export const MAX_MEDIA_INGEST_BYTES = 20 * 1024 * 1024
+export const MAX_TRACKED_BYTES = 4 * 1024 * 1024
 const MAX_LINE_LENGTH = 2_000
-const MAX_LINE_SUFFIX = `... (line truncated to ${MAX_LINE_LENGTH} chars)`
 
 export class BinaryFileError extends Schema.TaggedErrorClass<BinaryFileError>()("ReadTool.BinaryFileError", {
   resource: Schema.String,
@@ -33,6 +34,18 @@ export class MediaIngestLimitError extends Schema.TaggedErrorClass<MediaIngestLi
 ) {
   override get message() {
     return `Media exceeds ${this.maximumBytes} byte ingestion limit: ${this.resource}`
+  }
+}
+
+export class ReadAcquisitionLimitError extends Schema.TaggedErrorClass<ReadAcquisitionLimitError>()(
+  "ReadTool.ReadAcquisitionLimitError",
+  {
+    resource: Schema.String,
+    maximumBytes: Schema.Number,
+  },
+) {
+  override get message() {
+    return `Read acquisition exceeds ${this.maximumBytes} bytes: ${this.resource}. A growing file or one oversized source line cannot be captured safely; no partial read was returned.`
   }
 }
 
@@ -67,6 +80,7 @@ export type ReadError =
   | FSUtil.Error
   | BinaryFileError
   | MediaIngestLimitError
+  | ReadAcquisitionLimitError
   | MalformedUtf8Error
   | OffsetOutOfRangeError
   | PathKindError
@@ -81,6 +95,7 @@ export type PageInput = typeof PageInput.Type
 export class TextPage extends Schema.Class<TextPage>("ReadTool.TextPage")({
   type: Schema.Literal("text-page"),
   content: Schema.String,
+  representation: Schema.Literal("line-chunks").pipe(Schema.optional),
   mime: Schema.String,
   offset: PositiveInt,
   truncated: Schema.Boolean,
@@ -104,6 +119,13 @@ export interface Interface {
 }
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/ReadToolFileSystem") {}
+
+const observations = new WeakMap<object, Readonly<{ digest?: string }>>()
+
+/** Internal acquisition evidence; absent on fabricated/copied outputs, never included in the public schema. */
+export function observation(content: FileSystem.Content | TextPage) {
+  return observations.get(content)
+}
 
 const extensions = new Set([
   ".zip",
@@ -183,25 +205,58 @@ export const read = Effect.fn("ReadTool.read")(function* (
       const file = yield* fs.open(real, { flag: "r" })
       const info = yield* file.stat
       if (info.type !== "File") return yield* Effect.fail(new PathKindError({ resource, expected: "a file" }))
+      // Hash and render one bounded acquisition. A second read of the path could observe another revision.
+      const captured = info.size <= MAX_TRACKED_BYTES
+        ? yield* Effect.gen(function* () {
+            const chunks: Uint8Array[] = []
+            let total = 0
+            while (true) {
+              const chunk = yield* file.readAlloc(Math.min(64 * 1024, MAX_TRACKED_BYTES + 1 - total))
+              if (Option.isNone(chunk)) break
+              total += chunk.value.length
+              if (total > MAX_TRACKED_BYTES)
+                return yield* Effect.fail(new ReadAcquisitionLimitError({ resource, maximumBytes: MAX_TRACKED_BYTES }))
+              chunks.push(chunk.value)
+            }
+            return Buffer.concat(chunks, total)
+          })
+        : undefined
+      const evidence = Object.freeze({
+        digest: captured === undefined ? undefined : createHash("sha256").update(captured).digest("hex"),
+      })
+      const attest = <T extends FileSystem.Content | TextPage>(content: T) => {
+        observations.set(content, evidence)
+        return content
+      }
+      let position = 0
+      const readChunk = (maximum: number) => captured === undefined
+        ? file.readAlloc(maximum)
+        : Effect.sync(() => {
+            if (position >= captured.length) return Option.none<Uint8Array>()
+            const chunk = captured.subarray(position, position + maximum)
+            position += chunk.length
+            return Option.some<Uint8Array>(chunk)
+          })
+      const size = captured?.length ?? Number(info.size)
       const first = Option.getOrElse(
-        yield* file.readAlloc(Math.min(64 * 1024, Number(info.size) || 4 * 1024)),
+        yield* readChunk(Math.min(64 * 1024, size || 4 * 1024)),
         () => new Uint8Array(),
       )
       const mime = imageMime(first)
       if (mime) {
-        if (info.size > MAX_MEDIA_INGEST_BYTES)
+        if (size > MAX_MEDIA_INGEST_BYTES)
           return yield* Effect.fail(new MediaIngestLimitError({ resource, maximumBytes: MAX_MEDIA_INGEST_BYTES }))
         const chunks = [first]
         let total = first.length
         while (total <= MAX_MEDIA_INGEST_BYTES) {
-          const chunk = yield* file.readAlloc(Math.min(64 * 1024, MAX_MEDIA_INGEST_BYTES + 1 - total))
+          const chunk = yield* readChunk(Math.min(64 * 1024, MAX_MEDIA_INGEST_BYTES + 1 - total))
           if (Option.isNone(chunk)) break
           chunks.push(chunk.value)
           total += chunk.value.length
         }
         if (total > MAX_MEDIA_INGEST_BYTES)
           return yield* Effect.fail(new MediaIngestLimitError({ resource, maximumBytes: MAX_MEDIA_INGEST_BYTES }))
-        return {
+        return attest({
           uri: pathToFileURL(real).href,
           name: path.basename(real),
           content: Buffer.concat(
@@ -210,7 +265,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
           ).toString("base64"),
           encoding: "base64" as const,
           mime,
-        }
+        })
       }
       if (startsWith(first, [0x25, 0x50, 0x44, 0x46]) || extensions.has(path.extname(resource).toLowerCase()))
         return yield* Effect.fail(new BinaryFileError({ resource }))
@@ -220,13 +275,14 @@ export const read = Effect.fn("ReadTool.read")(function* (
         return reason ? Effect.fail(new ToolSafety.Denied({ reason })) : Effect.void
       }
       yield* inspectChunk(first)
-      const paged = info.size > MAX_READ_BYTES || page.offset !== undefined || page.limit !== undefined
+      const paged = size > MAX_READ_BYTES || page.offset !== undefined || page.limit !== undefined
       if (!paged) {
         if (binary(resource, first)) return yield* Effect.fail(new BinaryFileError({ resource }))
-        const decoder = new TextDecoder("utf-8", { fatal: true })
+        // A BOM is source content too; preserving it keeps replay of the acquisition literal.
+        const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
         const text = [yield* decodeUtf8(resource, decoder, first)]
         while (true) {
-          const chunk = yield* file.readAlloc(64 * 1024)
+          const chunk = yield* readChunk(64 * 1024)
           if (Option.isNone(chunk)) break
           yield* inspectChunk(chunk.value)
           text.push(yield* decodeChunk(resource, decoder, chunk.value))
@@ -234,24 +290,24 @@ export const read = Effect.fn("ReadTool.read")(function* (
         text.push(yield* decodeUtf8(resource, decoder))
         const reason = inspector.finish()
         if (reason) return yield* new ToolSafety.Denied({ reason })
-        return {
+        return attest({
           uri: pathToFileURL(real).href,
           name: path.basename(real),
           content: text.join(""),
           encoding: "utf8" as const,
           mime: FSUtil.mimeType(real),
-        }
+        })
       }
       const offset = page.offset ?? 1
       const limit = Math.min(page.limit ?? MAX_READ_LINES, MAX_READ_LINES)
-      const lines: string[] = []
-      const decoder = new TextDecoder("utf-8", { fatal: true })
+      const lines: { line: number; text: string; raw: string }[] = []
+      const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
       let pending = ""
-      let discard = false
+      let pendingBytes = 0
       let line = 1
       let bytes = 0
       let next: number | undefined
-      const append = (input: string) => {
+      const append = (raw: string) => {
         if (line < offset) {
           line++
           return true
@@ -260,37 +316,17 @@ export const read = Effect.fn("ReadTool.read")(function* (
           next = line
           return false
         }
-        const text = input.length > MAX_LINE_LENGTH ? input.slice(0, MAX_LINE_LENGTH) + MAX_LINE_SUFFIX : input
+        const body = raw.endsWith("\n") ? raw.slice(0, -1) : raw
+        const text = body.endsWith("\r") ? body.slice(0, -1) : body
         const size = Buffer.byteLength(text, "utf-8") + (lines.length > 0 ? 1 : 0)
-        if (bytes + size > MAX_READ_BYTES) {
+        // One oversized first line is kept complete, then the registry retains/bounds its chunk representation.
+        if (lines.length > 0 && bytes + size > MAX_READ_BYTES) {
           next = line
           return false
         }
-        lines.push(text)
+        lines.push({ line, text, raw })
         bytes += size
         line++
-        return true
-      }
-      const consume = (input: string) => {
-        let text = input
-        while (true) {
-          const index = text.indexOf("\n")
-          if (index === -1) {
-            if (!discard) {
-              pending += text
-              if (pending.length > MAX_LINE_LENGTH) {
-                pending = pending.slice(0, MAX_LINE_LENGTH + 1)
-                discard = true
-              }
-            }
-            break
-          }
-          const current = pending + (discard ? "" : text.slice(0, index))
-          pending = ""
-          discard = false
-          text = text.slice(index + 1)
-          if (!append(current.endsWith("\r") ? current.slice(0, -1) : current)) return false
-        }
         return true
       }
       const consumeChunk = Effect.fnUntraced(function* (chunk: Uint8Array) {
@@ -304,37 +340,77 @@ export const read = Effect.fn("ReadTool.read")(function* (
           const end = newline === -1 ? chunk.length : newline + 1
           const segment = chunk.subarray(start, end)
           if (binary(resource, segment)) return yield* Effect.fail(new BinaryFileError({ resource }))
-          if (!consume(yield* decodeUtf8(resource, decoder, segment))) return false
+          const text = yield* decodeUtf8(resource, decoder, segment)
+          if (line >= offset) {
+            pendingBytes += segment.length
+            if (pendingBytes > MAX_TRACKED_BYTES)
+              return yield* Effect.fail(new ReadAcquisitionLimitError({ resource, maximumBytes: MAX_TRACKED_BYTES }))
+            pending += text
+          }
+          if (newline !== -1) {
+            if (!append(pending)) return false
+            pending = ""
+            pendingBytes = 0
+          }
           start = end
         }
         return true
       })
       let done = !(yield* consumeChunk(first))
       while (!done) {
-        const chunk = yield* file.readAlloc(64 * 1024)
+        const chunk = yield* readChunk(64 * 1024)
         if (Option.isNone(chunk)) break
         yield* inspectChunk(chunk.value)
         done = !(yield* consumeChunk(chunk.value))
       }
       if (!done) {
         const tail = yield* decodeUtf8(resource, decoder)
-        if (!discard) pending += tail
-        if (pending) append(pending.endsWith("\r") ? pending.slice(0, -1) : pending)
+        if (line >= offset) pending += tail
+        if (pending) append(pending)
       }
       if (lines.length === 0 && offset !== 1) return yield* Effect.fail(new OffsetOutOfRangeError({ offset }))
       const reason = inspector.finish()
       if (reason) return yield* new ToolSafety.Denied({ reason })
-      return new TextPage({
+      const chunked = lines.some((entry) => entry.text.length > MAX_LINE_LENGTH)
+      return attest(new TextPage({
         type: "text-page",
-        content: lines.join("\n"),
+        content: chunked ? lineChunks(lines) : lines.map((entry) => entry.text).join("\n"),
+        ...(chunked ? { representation: "line-chunks" as const } : {}),
         mime: FSUtil.mimeType(real),
         offset,
         truncated: next !== undefined,
         ...(next === undefined ? {} : { next }),
-      })
+      }))
     }),
   )
 })
+
+/**
+ * Lossless source-line fragments. Each JSONL record is itself shorter than the normal line threshold, including
+ * escaping and UTF-16 surrogate pairs, so the registry's managed artifact can be read with ordinary offset/limit.
+ * Concatenating each record's text reproduces the selected source bytes, including CRLF/LF and a final terminator.
+ */
+function lineChunks(lines: readonly { line: number; raw: string }[]) {
+  const records: string[] = []
+  for (const source of lines) {
+    let part = 1
+    let text = ""
+    let length = JSON.stringify({ line: source.line, part, text }).length
+    for (const char of source.raw) {
+      const size = JSON.stringify(char).length - 2
+      if (length + size >= MAX_LINE_LENGTH) {
+        records.push(JSON.stringify({ line: source.line, part, text }))
+        part++
+        text = ""
+        length = JSON.stringify({ line: source.line, part, text }).length
+      }
+      text += char
+      length += size
+    }
+    records.push(JSON.stringify({ line: source.line, part, text }))
+  }
+  return records.join("\n")
+}
 
 export const list = Effect.fn("ReadTool.list")(function* (fs: FSUtil.Interface, input: string, page: PageInput = {}) {
   const real = yield* fs.realPath(input)
