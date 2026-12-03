@@ -1,6 +1,6 @@
 {
-  "qualifiedSourceSha": "5c5de69ba3f5950690afb4e805fc6dfae99b6d54",
-  "deterministicRunURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47156183925",
+  "qualifiedSourceSha": "5f9f75ddcad96177551f5b3188a2047f9e24b512",
+  "deterministicRunURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47199282701",
   "scope": "180 paired core task episodes, 10 adapter task episodes, and 8 marginal read-definition accounting probes",
   "approvedMaximumUSD": 20,
   "extensions": [],
