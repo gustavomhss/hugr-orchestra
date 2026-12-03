@@ -49,7 +49,8 @@ pub async fn shells(runner: &mut Runner) -> Result<(), String> {
     if runner.arm != Arm::Omni {
         return Err("QA-C has no std arm: the stdlib has no terminal".into());
     }
-    for shell in load(&runner.setup.root)? {
+    let only_node = std::env::var("HUGR_QA_NODE_REPL_DIAGNOSTIC").as_deref() == Ok("1");
+    for shell in load(&runner.setup.root)?.into_iter().filter(|shell| !only_node || shell.name == "node-repl") {
         let ctx = runner.ctx();
         let name = shell.name.clone();
         let body = Box::pin({

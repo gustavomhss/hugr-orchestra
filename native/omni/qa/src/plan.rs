@@ -74,6 +74,9 @@ pub fn main(args: &[String]) -> ExitCode {
 }
 
 fn plan(args: &[String]) -> Result<bool, String> {
+    if matches!(args, [arg] if arg == "--diagnose-windows-node-repl") {
+        return diagnose_windows_node_repl();
+    }
     let mut mode = None;
     let mut langs: Vec<String> = LANGS.iter().map(|l| (*l).to_owned()).collect();
     let mut inject = false;
@@ -177,6 +180,48 @@ fn plan(args: &[String]) -> Result<bool, String> {
         load,
     };
     report::write(&root, &out, &run)
+}
+
+fn diagnose_windows_node_repl() -> Result<bool, String> {
+    if !cfg!(windows) || std::env::var("GITHUB_ACTIONS").as_deref() != Ok("true") {
+        return Err("Windows GitHub Actions required".into());
+    }
+    let root = std::env::current_dir().map_err(|e| e.to_string())?;
+    let me = std::env::current_exe().map_err(|e| e.to_string())?;
+    let stage = root.join("dist/omni").join(if cfg!(target_arch = "aarch64") { "win32-arm64-msvc" } else { "win32-x64-msvc" });
+    let supervisor = stage.join("hugr-omni-supervisor.exe");
+    let addon = stage.join("hugr_omni.node");
+    if [&supervisor, &addon, &stage.join("proof.json")].iter().any(|p| !p.is_file()) {
+        return Err(format!("missing staged build in {}", stage.display()));
+    }
+    let out = root.join("qa/out/windows-node-repl-task-control");
+    std::fs::create_dir_all(&out).map_err(|e| e.to_string())?;
+    let mut pass = true;
+    for lang in LANGS {
+        let setup = Setup { root: root.clone(), fixture: me.with_file_name("omni-fixture.exe"), cache: out.join("cache"),
+            mode: Mode::Quick, run: format!("q-{}i0", oracle::token()), inject: false };
+        let mut cmd = runner(lang, &me, &root, "QA-C", "omni");
+        cmd.envs(setup.to_env()).env("HUGR_QA_NODE_REPL_DIAGNOSTIC", "1")
+            .env("HUGR_OMNI_SUPERVISOR", &supervisor).env("HUGR_OMNI_ADDON", &addon);
+        let prefix = format!("{}-", setup.run);
+        let log = out.join(format!("{lang}.log"));
+        let run = invoke(lang, "QA-C", "omni", &mut cmd, &log, (cap("QA-C", setup.mode), &prefix))?;
+        let runner_error = match &run.ended {
+            report::Ended::Ok => None,
+            report::Ended::Error(why) | report::Ended::Crash(why) | report::Ended::Hung(why) | report::Ended::NotRun(why) => Some(why),
+        };
+        let accepted = runner_error.is_none() && run.left_running.is_empty()
+            && matches!(&run.leftovers, Ok(pids) if pids.is_empty()) && matches!(run.records.as_slice(), [task, end]
+                if task.kind == "task" && task.workload == "QA-C" && task.arm == "omni" && task.name == "node-repl"
+                && task.fail.is_none() && task.skip.is_none() && !task.hung && !task.unobserved && task.orphans == 0
+                && task.incomplete == 0 && task.lost == 0 && end.kind == "end");
+        let result = serde_json::json!({"qualifying": false, "lang": lang, "accepted": accepted, "records": run.records,
+            "runnerError": runner_error, "leftovers": run.leftovers, "leftRunning": run.left_running});
+        std::fs::write(out.join(format!("{lang}.json")), result.to_string()).map_err(|e| e.to_string())?;
+        println!("OMNI_WINDOWS_NODE_REPL_TASK={result}");
+        pass &= accepted;
+    }
+    Ok(pass)
 }
 
 fn runner(lang: &str, me: &Path, root: &Path, workload: &str, arm: &str) -> Command {
