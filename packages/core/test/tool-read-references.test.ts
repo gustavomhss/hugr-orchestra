@@ -107,7 +107,7 @@ describe("prepared read references through canonical settlement", () => {
       const initial = yield* settleTool(registry, call({ path: "aliased.txt", limit: 1 }, "alias-first"))
       const resumed = yield* settleTool(registry, call({ ref: nextRef(initial) }, "alias-second"))
       expect(resumed.result.type).toBe("text")
-      expect(nativeText(resumed)).toBe("second")
+      expect(nativeText(resumed)).toMatch(/^Baseline lines 2–2 \(positions\): readbase_[a-f0-9]{32}\nsecond$/)
       expect(receipt(resumed).source).toEqual(receipt(initial).source)
       expect(requests.map((request) => ({ action: request.action, resources: request.resources }))).toEqual([
         { action: "read", resources: ["aliased.txt"] },
