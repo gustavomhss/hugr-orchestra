@@ -1,0 +1,640 @@
+{
+  "schemaVersion": 1,
+  "kind": "r32-epic-pr-linux-only-trigger-preflight",
+  "reviewedAtUTC": "2026-12-03T04:07:07Z",
+  "result": "PASS_STATIC_TRIGGER_PREFLIGHT",
+  "scope": "Read-only proof for advancing Atlas foundation/closeout source through 1f93dc4 and its docs-only descendant 76a1c818. No label change, workflow dispatch, dev merge, or performance/campaign acceptance.",
+  "repository": "gustavomhss/hugr-orchestra",
+  "pullRequestAtRead": {
+    "number": 1784,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1784",
+    "baseRef": "atlas-contract-r1",
+    "baseSha": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+    "headRef": "atlas-foundation",
+    "headSha": "913672cd103d9667a55565236fc87d37ce1f2582",
+    "draft": true,
+    "merged": false,
+    "labels": [
+      "epic"
+    ]
+  },
+  "candidate": {
+    "sha": "1f93dc4e51a35ae1762467c1556c4547a5db6cc9",
+    "tree": "e8f880229c5a51110925298265877707cb518975"
+  },
+  "base": {
+    "sha": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+    "tree": "9a7a9470d19ed00467aa8fa1f91c7dac67785adf"
+  },
+  "ancestry": {
+    "mergeBase": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+    "status": "ahead",
+    "aheadBy": 103,
+    "behindBy": 0,
+    "baseIsMergeBase": true,
+    "compareReturnedFiles": 300,
+    "negativePathProofUsesCompareFileList": false,
+    "note": "The compare list contains 300 files and is not used to infer absent changes. Only ancestry metadata is used."
+  },
+  "equality": [
+    {
+      "path": "package.json",
+      "baseSha": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96",
+      "headSha": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96",
+      "baseMode": "100644",
+      "headMode": "100644",
+      "type": "blob",
+      "equal": true,
+      "proof": "Root tree entry identity"
+    },
+    {
+      "path": "flake.nix",
+      "baseSha": "fc4cca157e260229b2ffd776e29b29a1963ab688",
+      "headSha": "fc4cca157e260229b2ffd776e29b29a1963ab688",
+      "baseMode": "100644",
+      "headMode": "100644",
+      "type": "blob",
+      "equal": true,
+      "proof": "Root tree entry identity"
+    },
+    {
+      "path": "flake.lock",
+      "baseSha": "1c8e62bd825d36778e66b707912c537bcc944416",
+      "headSha": "1c8e62bd825d36778e66b707912c537bcc944416",
+      "baseMode": "100644",
+      "headMode": "100644",
+      "type": "blob",
+      "equal": true,
+      "proof": "Root tree entry identity"
+    },
+    {
+      "path": "nix",
+      "baseSha": "7bdbf6623c3c6151cb1483f2a3c8f32c23f128a5",
+      "headSha": "7bdbf6623c3c6151cb1483f2a3c8f32c23f128a5",
+      "baseMode": "040000",
+      "headMode": "040000",
+      "type": "tree",
+      "equal": true,
+      "proof": "Root tree entry identity"
+    },
+    {
+      "path": ".github",
+      "baseSha": "b275cae6fb75548a691e239f1fe7c87373d545f4",
+      "headSha": "b275cae6fb75548a691e239f1fe7c87373d545f4",
+      "baseMode": "040000",
+      "headMode": "040000",
+      "type": "tree",
+      "equal": true,
+      "proof": "Root tree entry identity"
+    },
+    {
+      "path": "native/omni",
+      "baseSha": "45807f26ee19e7b3e61dcc5053fb4b3c3b1af89b",
+      "headSha": "45807f26ee19e7b3e61dcc5053fb4b3c3b1af89b",
+      "baseMode": "040000",
+      "headMode": "040000",
+      "type": "tree",
+      "equal": true,
+      "proof": "The entire native tree a952176354ecfbd3e0d78f96728124ca109a560d is identical in both roots; this child therefore has identical contents."
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "baseSha": "cc33508d17701e3c5d68589c5cb6f976bde4329e",
+      "headSha": "cc33508d17701e3c5d68589c5cb6f976bde4329e",
+      "baseMode": "100644",
+      "headMode": "100644",
+      "type": "blob",
+      "equal": true,
+      "proof": "Resolved through each distinct apps/desktop tree; exact blob and mode equality."
+    },
+    {
+      "path": "apps/cli/script",
+      "baseSha": "aad8c5b64a4d1b6cda96f7e591b918889854aa2a",
+      "headSha": "aad8c5b64a4d1b6cda96f7e591b918889854aa2a",
+      "baseMode": "040000",
+      "headMode": "040000",
+      "type": "tree",
+      "equal": true,
+      "proof": "Resolved through each distinct apps/cli tree; entire script subtree identity."
+    },
+    {
+      "path": "apps/cli/src/omni-entry.ts",
+      "baseSha": "cdeb65f2db5d43315164c4134bedc964ef4b0b5a",
+      "headSha": "cdeb65f2db5d43315164c4134bedc964ef4b0b5a",
+      "baseMode": "100644",
+      "headMode": "100644",
+      "type": "blob",
+      "equal": true,
+      "proof": "Resolved through each distinct apps/cli/src tree; exact blob and mode equality."
+    },
+    {
+      "path": ".github/workflows/omni.yml",
+      "baseSha": "ff7eff3b088b8f3b2f962ad312744484e6600fba",
+      "headSha": "ff7eff3b088b8f3b2f962ad312744484e6600fba",
+      "baseMode": "100644",
+      "headMode": "100644",
+      "type": "blob",
+      "equal": true,
+      "proof": "The entire .github tree b275cae6fb75548a691e239f1fe7c87373d545f4 is identical in both roots."
+    },
+    {
+      "path": ".github/workflows/nix-toolchain.yml",
+      "baseSha": "25b7f84b1d29926d823512fe604be6ef99613ef6",
+      "headSha": "25b7f84b1d29926d823512fe604be6ef99613ef6",
+      "baseMode": "100644",
+      "headMode": "100644",
+      "type": "blob",
+      "equal": true,
+      "proof": "The entire .github tree b275cae6fb75548a691e239f1fe7c87373d545f4 is identical in both roots."
+    },
+    {
+      "path": ".github/workflows/omni-cli-smoke.yml",
+      "baseSha": "a4a26be757a4d7a46a677f515f429112b7608fce",
+      "headSha": "a4a26be757a4d7a46a677f515f429112b7608fce",
+      "baseMode": "100644",
+      "headMode": "100644",
+      "type": "blob",
+      "equal": true,
+      "proof": "The entire .github tree b275cae6fb75548a691e239f1fe7c87373d545f4 is identical in both roots."
+    }
+  ],
+  "documentaryDescendant": {
+    "sha": "76a1c818320a636cf68e8d7cbf4d226164d04cb5",
+    "tree": "6fae585b37a593ba5498832d0aa788e05b823bb1",
+    "parents": [
+      "1f93dc4e51a35ae1762467c1556c4547a5db6cc9"
+    ],
+    "changedRootEntries": [
+      {
+        "path": "docs",
+        "before": "233174ab9b3cd15ecfbc0c6339eb013446991a28",
+        "after": "06b7eb2841b2b9fa406b2ab728ec8e1bddd08bc7"
+      }
+    ],
+    "onlyDocsRootChanged": true,
+    "watchedPathsRemainIdentical": true
+  },
+  "multiOsPrEntryPoints": [
+    {
+      "workflow": "omni.yml",
+      "blob": "ff7eff3b088b8f3b2f962ad312744484e6600fba",
+      "event": "pull_request synchronize",
+      "labelCondition": "epic already present",
+      "runners": [
+        "ubuntu-24.04",
+        "windows-2022",
+        "macos-15"
+      ],
+      "watchedPaths": [
+        "native/omni/**",
+        ".github/workflows/omni.yml"
+      ],
+      "result": "PATH_FILTER_HAS_NO_CHANGED_MATCH"
+    },
+    {
+      "workflow": "nix-toolchain.yml",
+      "blob": "25b7f84b1d29926d823512fe604be6ef99613ef6",
+      "event": "pull_request synchronize",
+      "runners": "Matrix is derived in its Linux plan and may include macOS.",
+      "watchedPaths": [
+        "flake.nix",
+        "flake.lock",
+        "package.json",
+        "apps/desktop/package.json",
+        "nix/**",
+        ".github/workflows/nix-toolchain.yml"
+      ],
+      "result": "PATH_FILTER_HAS_NO_CHANGED_MATCH"
+    },
+    {
+      "workflow": "omni-cli-smoke.yml",
+      "blob": "a4a26be757a4d7a46a677f515f429112b7608fce",
+      "event": "pull_request default events include synchronize",
+      "runners": [
+        "ubuntu-24.04",
+        "windows-2022",
+        "macos-15"
+      ],
+      "watchedPaths": [
+        "apps/cli/script/**",
+        "apps/cli/src/omni-entry.ts",
+        "native/omni/**",
+        ".github/workflows/omni-cli-smoke.yml"
+      ],
+      "result": "PATH_FILTER_HAS_NO_CHANGED_MATCH",
+      "important": "This feature-head version is multi-OS even on pull requests. Do not reuse the later dev workflow's Linux-only PR matrix reasoning."
+    }
+  ],
+  "workflowInventory": {
+    "githubTree": "b275cae6fb75548a691e239f1fe7c87373d545f4",
+    "workflowsTree": "1854397030bea4cb55beedf27d5861a57cec2cec",
+    "count": 30,
+    "allWorkflowSourceBlobsMatchTree": true,
+    "workflowRunFollowons": 0,
+    "workflows": [
+      {
+        "path": ".github/workflows/artifact-native.yml",
+        "blob": "d18645ea4a9888998d188ea7012542b1bd310818",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/artifact-native.yml",
+        "eventNames": [
+          "push",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": "  push:\n    branches: [\"ci-artifact-*\"]",
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/atlas-genesis.yml",
+        "blob": "8566db0455c17b138b7e80ffe1668c8bb18709d0",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/atlas-genesis.yml",
+        "eventNames": [
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/atlas-guard.yml",
+        "blob": "97c2738c447c8cdb37389da612566e716654cc3b",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/atlas-guard.yml",
+        "eventNames": [
+          "pull_request"
+        ],
+        "pullRequestTrigger": "  pull_request:\n    types: [opened, synchronize, reopened]\n",
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "May run on synchronize; all jobs are Linux."
+      },
+      {
+        "path": ".github/workflows/atlas-worklist.yml",
+        "blob": "0d19e573c705b296d38de15e60224f4c182d4a1c",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/atlas-worklist.yml",
+        "eventNames": [
+          "push",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": "  push:\n    branches: [dev]",
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/cache-warm.yml",
+        "blob": "124a3884e60730f2cffaaa84e0a4942539f4442f",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/cache-warm.yml",
+        "eventNames": [
+          "push",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": "  push:\n    branches:\n      - dev",
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/codeql.yml",
+        "blob": "d8c1a08d61ccaea0c46416cea1e2acf6018c7fa3",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/codeql.yml",
+        "eventNames": [
+          "schedule",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/distribution-bundle.yml",
+        "blob": "36ef61283126b3365122466b16f3e53be634cfa5",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/distribution-bundle.yml",
+        "eventNames": [
+          "push",
+          "workflow_dispatch",
+          "workflow_call"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": "  push:\n    branches: [distribution-bundle]",
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/genesis-knowledge-recovery.yml",
+        "blob": "3cff8f52782b901be1b340fb09947b2823981c18",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/genesis-knowledge-recovery.yml",
+        "eventNames": [
+          "workflow_dispatch",
+          "pull_request",
+          "push"
+        ],
+        "pullRequestTrigger": "  pull_request:\n    branches: [\"dev\"]\n    types: [opened, synchronize, reopened]\n    paths:\n      - \".github/workflows/genesis-knowledge-recovery.yml\"\n      - \"modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/**\"",
+        "pushTrigger": "  push:\n    branches: [\"genesis-knowledge-resume\", \"genesis-knowledge-merge\"]\n    paths:\n      - \".github/workflows/genesis-knowledge-recovery.yml\"\n      - \"modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/native-package.json\"\n      - \"modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/l4-acceptance.json\"\n      - \"modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/verify-knowledge.py\"\n      - \"modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/verify-custody.py\"\n      - \"modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/own-20261128/operational-custody.json\"\n      - \"modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/own-20261128/consumed-runtime-release.json\"\n      - \"modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/judgments/l4-root/responses/j1-canonical-r2.json\"\n      - \"modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s4/runtime/own-20261128/prepare-full15.py\"\n",
+        "hasWorkflowRunTrigger": false,
+        "disposition": "PR base filter dev excludes atlas-contract-r1; push branches exclude atlas-foundation and closeout branch. Jobs are Linux in any event."
+      },
+      {
+        "path": ".github/workflows/guards.yml",
+        "blob": "e4d9f852f9d37078da17fac6ecb56e24cf51a74f",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/guards.yml",
+        "eventNames": [
+          "pull_request"
+        ],
+        "pullRequestTrigger": "  pull_request:\n    types: [opened, synchronize, reopened, labeled, unlabeled]\n",
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "May run on synchronize; all jobs are Linux."
+      },
+      {
+        "path": ".github/workflows/native.yml",
+        "blob": "32f6a5a5e1707b670ed599f5d6ef383685ea4bf6",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/native.yml",
+        "eventNames": [
+          "pull_request",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": "  pull_request:\n    types: [labeled]",
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "PR trigger accepts labeled only. Keeping the existing epic label during a head update does not create a label event."
+      },
+      {
+        "path": ".github/workflows/nix-distribution.yml",
+        "blob": "f46f9c6db20067a495eff609e2c544ceb5efe401",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/nix-distribution.yml",
+        "eventNames": [
+          "push",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": "  push:\n    branches: [nix-validation]\n    paths: [nix/distribution.md]",
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/nix-eval.yml",
+        "blob": "6217a77cf7df8151e7a58ce0793352bffb030d92",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/nix-eval.yml",
+        "eventNames": [
+          "pull_request",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": "  pull_request:\n    types: [labeled]",
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "PR trigger accepts labeled only. Keeping the existing epic label during a head update does not create a label event."
+      },
+      {
+        "path": ".github/workflows/nix-toolchain.yml",
+        "blob": "25b7f84b1d29926d823512fe604be6ef99613ef6",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/nix-toolchain.yml",
+        "eventNames": [
+          "push",
+          "pull_request",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": "  pull_request:\n    types: [opened, reopened, synchronize, labeled]\n    paths: [\"flake.nix\", \"flake.lock\", \"package.json\", \"apps/desktop/package.json\", \"nix/**\", \".github/workflows/nix-toolchain.yml\"]",
+        "pushTrigger": "  push:\n    branches: [nix-closure]\n    paths: [\"flake.nix\", \"flake.lock\", \"package.json\", \"apps/desktop/package.json\", \"nix/**\", \".github/workflows/nix-toolchain.yml\"]",
+        "hasWorkflowRunTrigger": false,
+        "disposition": "PR synchronization is supported, but every watched path is identical from PR base/merge-base to candidate."
+      },
+      {
+        "path": ".github/workflows/omni-artifacts-proof.yml",
+        "blob": "2d6a1d943df3537fc76597338b16e812ac7ba89f",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/omni-artifacts-proof.yml",
+        "eventNames": [
+          "pull_request"
+        ],
+        "pullRequestTrigger": "  pull_request:\n    types: [labeled]\n",
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "PR trigger accepts labeled only. Keeping the existing epic label during a head update does not create a label event."
+      },
+      {
+        "path": ".github/workflows/omni-artifacts.yml",
+        "blob": "ee359a3653af111a4f5c0f4697d175cc1b44192c",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/omni-artifacts.yml",
+        "eventNames": [
+          "workflow_call",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/omni-cli-smoke.yml",
+        "blob": "a4a26be757a4d7a46a677f515f429112b7608fce",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/omni-cli-smoke.yml",
+        "eventNames": [
+          "workflow_dispatch",
+          "pull_request"
+        ],
+        "pullRequestTrigger": "  pull_request:\n    paths:\n      - \"apps/cli/script/**\"\n      - \"apps/cli/src/omni-entry.ts\"\n      - \"native/omni/**\"\n      - \".github/workflows/omni-cli-smoke.yml\"\n",
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "PR synchronization is supported, but every watched path is identical from PR base/merge-base to candidate."
+      },
+      {
+        "path": ".github/workflows/omni-delivery-campaign.yml",
+        "blob": "2135e4899c1795a6d42bfd571b5b66f3a6705e36",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/omni-delivery-campaign.yml",
+        "eventNames": [
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/omni-desktop-smoke.yml",
+        "blob": "65f735319abf53fd9c56b348327b9ebe22275144",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/omni-desktop-smoke.yml",
+        "eventNames": [
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/omni-mirror.yml",
+        "blob": "b224f2ff544394bf914495b7efcfd27a7869af3e",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/omni-mirror.yml",
+        "eventNames": [
+          "push",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": "  push:\n    branches:\n      - dev\n    tags:\n      - \"omni-v*\"\n    paths:\n      - \"native/omni/**\"\n      - \".github/workflows/omni-mirror.yml\"\n      - \"script/omni-mirror.sh\"\n  # By hand, to publish dev's current split after a failed run.",
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/omni.yml",
+        "blob": "ff7eff3b088b8f3b2f962ad312744484e6600fba",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/omni.yml",
+        "eventNames": [
+          "push",
+          "pull_request",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": "  pull_request:\n    types: [opened, synchronize, reopened, labeled]\n    paths:\n      - \"native/omni/**\"\n      - \".github/workflows/omni.yml\"",
+        "pushTrigger": "  push:\n    branches:\n      - dev\n    paths:\n      - \"native/omni/**\"",
+        "hasWorkflowRunTrigger": false,
+        "disposition": "PR synchronization is supported, but every watched path is identical from PR base/merge-base to candidate."
+      },
+      {
+        "path": ".github/workflows/release-cli.yml",
+        "blob": "3bcf31782b5606a1bd6ae1a54a4cfb5bcbcec4ef",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/release-cli.yml",
+        "eventNames": [
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/release-desktop.yml",
+        "blob": "3e7284d3dab5668379adfe9a9e184f6d7006cb0e",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/release-desktop.yml",
+        "eventNames": [
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/release-promote.yml",
+        "blob": "e43994ff61b174edf217b531ac3fd5eb22e22679",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/release-promote.yml",
+        "eventNames": [
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/runtime-products.yml",
+        "blob": "addecfa96a6fea01ed9cf85cab4007ca546e66d2",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/runtime-products.yml",
+        "eventNames": [
+          "push",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": "  push:\n    branches: [runtime-validation]\n    paths: [.github/workflows/runtime-products.yml]",
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/storybook.yml",
+        "blob": "e920524176ee1af3a76ac6ee128d02ed79d7cf00",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/storybook.yml",
+        "eventNames": [
+          "pull_request",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": "  pull_request:\n    types: [labeled]",
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "PR trigger accepts labeled only. Keeping the existing epic label during a head update does not create a label event."
+      },
+      {
+        "path": ".github/workflows/test-ci.yml",
+        "blob": "34f571b51869b039d0504605960549032bc84877",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/test-ci.yml",
+        "eventNames": [
+          "push"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": "  push:\n    branches:\n      - \"ci-run-*\"\n",
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/test.yml",
+        "blob": "86f9c3f60fc4b52c98402782b142440be47128e9",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/test.yml",
+        "eventNames": [
+          "pull_request",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": "  pull_request:\n    types: [labeled]",
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "PR trigger accepts labeled only. Keeping the existing epic label during a head update does not create a label event."
+      },
+      {
+        "path": ".github/workflows/toolkit-arm.yml",
+        "blob": "4d77478cdf64a738d302ff53fc77d3223dcad1b5",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/toolkit-arm.yml",
+        "eventNames": [
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/tree-sitter-artifacts.yml",
+        "blob": "3740eb2ac709c4905fc76b1063907a05ac33e389",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/tree-sitter-artifacts.yml",
+        "eventNames": [
+          "workflow_call",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": null,
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "No applicable PR synchronize trigger; push branches/tags, explicit dispatch, reusable invocation or schedule do not match this branch update."
+      },
+      {
+        "path": ".github/workflows/typecheck.yml",
+        "blob": "3659bb5cffb928341ad392359202440746643bbf",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1f93dc4e51a35ae1762467c1556c4547a5db6cc9/.github/workflows/typecheck.yml",
+        "eventNames": [
+          "pull_request",
+          "workflow_dispatch"
+        ],
+        "pullRequestTrigger": "  pull_request:\n    types: [labeled]",
+        "pushTrigger": null,
+        "hasWorkflowRunTrigger": false,
+        "disposition": "PR trigger accepts labeled only. Keeping the existing epic label during a head update does not create a label event."
+      }
+    ]
+  },
+  "pathWalks": {
+    "baseApps": "466b4add1cf1f5515f129541cb316ee9f73742ff",
+    "headApps": "5ee7297b762b511f5c45d5cc7940214b73438308",
+    "baseDesktop": "5078ce0e4184e43fa8ec0593abae047543291540",
+    "headDesktop": "c7a21effa3e0071dbc8750164466fcd4e7633243",
+    "baseCli": "18f98e6052c0d5db4e1ddd61da1b86343e30f5de",
+    "headCli": "0f05117180b43726fb226c945287467fd27cbea5",
+    "baseCliSrc": "18f8e2b82eff0c744af3998143ea54064023ecc7",
+    "headCliSrc": "783e45c1edc32f33572076f97c157ae48670530e"
+  },
+  "unchangedLabels": true,
+  "outcome": "No Windows or macOS job is enabled by the planned branch push and PR synchronize under these exact workflow and path identities. Existing epic is preserved. The generally applicable PR guard workflows use Ubuntu.",
+  "limits": [
+    "Static event/filter/source review, not an assertion about future terminal workflow results.",
+    "Applies to the pinned base and candidate. The docs-only 76a root was checked independently; a later change to workflow files or watched inputs needs a new focal check.",
+    "Does not authorize dispatches, label changes, dev merge, deployment or campaign acceptance."
+  ],
+  "localProductExecution": false,
+  "remoteMutations": false
+}
+
