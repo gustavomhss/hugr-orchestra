@@ -59,7 +59,7 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           ref: ${{ inputs.source_sha }}
-          fetch-depth: 0
+          fetch-depth: 1
           filter: blob:none
           persist-credentials: false
       - name: Setup Bun
@@ -558,7 +558,10 @@ jobs:
                 async function call(method: "GET" | "POST", route: string, body?: object, signal = AbortSignal.timeout(10_000)) {
                   const response = await fetch(new URL(route, address), { method, headers, redirect: "error", signal,
                     body: body === undefined ? undefined : JSON.stringify(body) })
-                  assert.ok(response.ok, `${method} ${route} returned ${response.status}`)
+                  if (!response.ok) {
+                    const detail = (await response.text()).replaceAll(report.password, "[redacted]").slice(0, 800)
+                    throw new Error(`${method} ${route} returned ${response.status}: ${detail}`)
+                  }
                   return response.status === 204 ? undefined : await response.json()
                 }
                 const session = await call("POST", "/api/session", { location: { directory: project } })
@@ -647,7 +650,19 @@ jobs:
               assert.equal(credentialFileFallback, false, "Stock Keychain launch must not fall back to a credential file")
               console.log(`Packaged application archive is ${archiveBytes} bytes`)
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
-              if (memberProof?.error) console.error("Packaged Monitor live tree proof failed", memberProof.error)
+              if (memberProof?.error) {
+                console.error("Packaged Monitor live tree proof failed", memberProof.error)
+                const auth = await Bun.file(reportPath).json().catch(() => undefined)
+                const captures: string[] = []
+                for await (const path of desktopPaths("logs/*/server.log").scan({ cwd: profileRoot, absolute: true })) {
+                  const lines = (await Bun.file(path).text()).split("\n")
+                  const hits = lines.flatMap((line, index) =>
+                    /location services failed|unbound|built-in Location|TypeError|ReferenceError|service not found|failed to boot/i.test(line) ? [index] : [])
+                  captures.push(...hits.slice(-8).map((index) => lines.slice(index, index + 18).join("\n")))
+                }
+                const detail = [String(memberProof.error), ...captures].join("\n")
+                await Bun.write(join(evidence, "location-failure.log"), auth?.password ? detail.replaceAll(auth.password, "[redacted]") : detail)
+              }
               assert.ok(monitorReadyMs <= 5000, `Monitor click to live data exceeded 5 seconds (${monitorReadyMs} ms)`)
               assert.ok(authenticatedMs >= 0, "The owned server must record authenticated readiness")
               assert.ok(sidebarReadyMs <= 5000 && authenticatedMs <= 5000,
@@ -686,6 +701,7 @@ jobs:
           name: activity-monitor-mac-first-use-evidence
           path: |
             ${{ runner.temp }}/activity-monitor/mac-first-use.json
+            ${{ runner.temp }}/activity-monitor/location-failure.log
             ${{ runner.temp }}/activity-monitor/monitor-mac-trees.png
             ${{ runner.temp }}/activity-monitor/monitor-mac-cache.png
             ${{ runner.temp }}/activity-monitor/monitor-mac-members.png
