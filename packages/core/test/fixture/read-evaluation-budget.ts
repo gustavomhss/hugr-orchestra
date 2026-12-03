@@ -10,6 +10,24 @@ export type Charge = {
 }
 export type Ledger = { model: string; limit: number; charged: number; entries: Charge[] }
 
+export function allocation(priorReservedUSD = 0) {
+  if (!Number.isFinite(priorReservedUSD) || priorReservedUSD < 0 || priorReservedUSD >= ReadEvaluationConfig.settings.totalUSD)
+    throw new Error("Invalid historical evaluation reservation")
+  const ledgerCount = ReadEvaluationConfig.profiles.length * ReadEvaluationConfig.settings.repetitions
+  const availableUSD = ReadEvaluationConfig.settings.totalUSD - priorReservedUSD
+  return { ceilingUSD: ReadEvaluationConfig.settings.totalUSD, priorReservedUSD, availableUSD,
+    ledgerCount, shardUSD: availableUSD / ledgerCount }
+}
+
+export function accounting(priorReservedUSD: number, currentLedgerCharges: readonly number[]) {
+  const frozen = allocation(priorReservedUSD)
+  if (currentLedgerCharges.some((value) => !Number.isFinite(value) || value < 0))
+    throw new Error("Invalid current evaluation charge")
+  const currentCampaignChargedUSD = currentLedgerCharges.reduce((sum,value) => sum+value,0)
+  return { ...frozen, currentCampaignChargedUSD,
+    aggregateBudgetUseUSD: frozen.priorReservedUSD + currentCampaignChargedUSD }
+}
+
 export function upperBound(bytes: number, profile: ReadEvaluationConfig.Profile) {
   // A byte-level token ceiling plus fixed framing allowance is intentionally far above ordinary text token counts.
   return ((bytes + ReadEvaluationConfig.settings.framingTokenAllowance) * profile.inputPerMillion +
@@ -20,10 +38,13 @@ export function budget(
   profile: ReadEvaluationConfig.Profile,
   initial: Ledger,
   save: (ledger: Ledger) => Promise<void>,
+  maximum = ReadEvaluationConfig.settings.shardUSD,
 ) {
+  if (!Number.isFinite(maximum) || maximum <= 0 || maximum > ReadEvaluationConfig.settings.shardUSD + 1e-9)
+    throw new Error("Invalid evaluation budget ceiling")
   if (initial.model !== profile.id || !Number.isFinite(initial.limit) ||
-    initial.limit <= 0 || initial.limit > ReadEvaluationConfig.settings.shardUSD + 1e-9 ||
-    !Number.isFinite(initial.charged) || initial.charged < 0 || !Array.isArray(initial.entries))
+    initial.limit <= 0 || initial.limit > maximum + 1e-9 ||
+    !Number.isFinite(initial.charged) || initial.charged < 0 || initial.charged > initial.limit + 1e-9 || !Array.isArray(initial.entries))
     throw new Error("Invalid evaluation budget ledger")
   const ledger = structuredClone(initial)
   return {

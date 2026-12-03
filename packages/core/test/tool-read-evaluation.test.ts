@@ -77,6 +77,36 @@ describe("read model evaluation qualification", () => {
     await expect(budget.reserve("bytes", 100_000)).rejects.toThrow("input-byte-cap")
   })
 
+  test("resumption preserves prior liability once and rejects stale full-sized ledgers before admission", async () => {
+    const prior = 0.088575
+    const allocation = ReadEvaluationBudget.allocation(prior)
+    expect(allocation.availableUSD).toBeCloseTo(19.911425,12)
+    expect(allocation.ledgerCount).toBe(6)
+    expect(allocation.shardUSD * allocation.ledgerCount + prior).toBeCloseTo(20,12)
+    for (const invalid of [-1,20,21,Number.NaN,Number.POSITIVE_INFINITY])
+      expect(() => ReadEvaluationBudget.allocation(invalid)).toThrow("Invalid historical")
+    const profile = ReadEvaluationConfig.profiles[0]
+    const fresh = {model:profile.id,limit:allocation.shardUSD,charged:0,entries:[]}
+    const saves: ReadEvaluationBudget.Ledger[] = []
+    const budget = ReadEvaluationBudget.budget(profile,fresh,async (value) => {saves.push(structuredClone(value))},allocation.shardUSD)
+    const charge = await budget.reserve("new-campaign-http-0",1000)
+    await budget.settle(charge)
+    expect(saves[0].limit).toBe(allocation.shardUSD)
+    expect(charge.accounting).toBe("reserved-upper-bound")
+    const restored = ReadEvaluationBudget.budget(profile,saves[0],async () => {},allocation.shardUSD)
+    expect(restored.ledger.charged).toBe(charge.reserved)
+    expect(restored.ledger.entries).toHaveLength(1)
+    expect(() => ReadEvaluationBudget.budget(profile,
+      {...fresh,limit:ReadEvaluationConfig.settings.shardUSD},async () => {},allocation.shardUSD)).toThrow("Invalid evaluation budget ledger")
+    expect(() => ReadEvaluationBudget.budget(profile,
+      {...fresh,charged:allocation.shardUSD + 1},async () => {},allocation.shardUSD)).toThrow("Invalid evaluation budget ledger")
+    const totals = ReadEvaluationBudget.accounting(prior,[restored.ledger.charged,0.01])
+    expect(totals.currentCampaignChargedUSD).toBeCloseTo(charge.reserved+0.01,12)
+    expect(totals.aggregateBudgetUseUSD).toBeCloseTo(prior+charge.reserved+0.01,12)
+    expect(ReadEvaluationBudget.accounting(prior,[]).aggregateBudgetUseUSD).toBe(prior)
+    expect(ReadEvaluationBudget.accounting(prior,Array(6).fill(allocation.shardUSD)).aggregateBudgetUseUSD).toBeCloseTo(20,12)
+  })
+
   it.live("records actual normalized bodies and raw provider responses without authorization headers", () =>
     Effect.gen(function* () {
       const profile = ReadEvaluationConfig.profiles[0]

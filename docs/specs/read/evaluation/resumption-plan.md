@@ -1,6 +1,6 @@
 # Read evaluation credential resumption plan
 
-Status: **PROPOSED; no resumed calls launched**.
+Status: **IMPLEMENTED; scoped deterministic qualification pending; no resumed calls launched**.
 
 The first campaign, [47159375070](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47159375070), has an immutable [evidence record](evidence.md). Both common probes received HTTP 401 “API key expired.” No task episode was attempted. Its two raw attempts and **$0.088575** of conservative reservations remain part of the evaluation history.
 
@@ -18,7 +18,7 @@ New ledgers can start empty because their combined limits exclude the predecesso
 
 This quantity mixes metered charges and conservative reservations and must not be labeled observed provider billing.
 
-## Minimal changes for review
+## Implemented bookkeeping
 
 1. **`docs/specs/read/evaluation/run.json`**: add an explicit resumption record containing the predecessor run ID, evaluated source SHA, complete-artifact digest, each historical ledger amount and their $0.088575 total. Keep `approvedMaximumUSD: 20`. The existing qualified runtime and unchanged contract remain pinned.
 2. **`packages/core/test/fixture/read-evaluation-budget.ts`**: add a small allocation helper that rejects nonfinite, negative or excessive predecessor reservations and derives the remaining total and per-ledger limit. Budget admission must enforce that effective limit when validating restored ledgers as well as fresh ones; a stale full-sized ledger must fail before network access.
@@ -34,4 +34,4 @@ Once the owner has replaced the expired GitHub Actions secret, root can create a
 
 The continuation still contains **180 pending core episodes, 10 pending adapter episodes and 8 planned accounting probes**. The two earlier failed authentication attempts are additional preserved preflight attempts, not completed definition probes or model task failures. Both new prerequisite probe jobs must pass before task admission. Any further authentication failure again persists evidence and stops admission within the reduced allocation.
 
-This is a proposed bookkeeping change. The recorded campaign remains stopped; no resumed provider call has been made.
+The bookkeeping changes are implemented. The recorded campaign remains stopped; no resumed provider call has been made. Scoped deterministic qualification and credential replacement remain the next steps.

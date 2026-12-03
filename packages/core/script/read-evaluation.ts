@@ -15,6 +15,19 @@ import { ReadEvaluationIntegrity } from "../test/fixture/read-evaluation-integri
 import { ReadEvaluationDriver } from "../test/fixture/read-evaluation-driver"
 import { ReadEvaluationReport } from "../test/fixture/read-evaluation-report"
 
+type Resumption = {
+  reason: string
+  predecessorRunID: number
+  predecessorSourceSha: string
+  predecessorArtifactID: number
+  predecessorArtifactSHA256: string
+  priorReservedUSD: number
+  ledgers: { model: string; slug: string; repetition: number; sha256: string; reservedUSD: number }[]
+}
+type Run = {
+  qualifiedSourceSha: string; deterministicRunURL: string; approvedMaximumUSD: number; scope: string;
+  extensions: unknown[]; resumption?: Resumption
+}
 type FrozenAdapter = {
   scenario: Omit<ReadEvaluationCases.Scenario,"files">
   filesBase64: Record<string,string>
@@ -35,9 +48,8 @@ else if (mode === "report") await report()
 else throw new Error("Use freeze, timing, probe, episode or report")
 
 async function freeze(dry: boolean) {
-  const run = await Bun.file(path.join(repository, "docs/specs/read/evaluation/run.json")).json() as {
-    qualifiedSourceSha: string; deterministicRunURL: string; approvedMaximumUSD: number; scope: string; extensions: unknown[]
-  }
+  const run = await Bun.file(path.join(repository, "docs/specs/read/evaluation/run.json")).json() as Run
+  const allocation = await historicalAllocation(run.resumption)
   if (!dry && (!/^[a-f0-9]{40}$/.test(run.qualifiedSourceSha) || !run.deterministicRunURL.includes("/actions/runs/") ||
     run.approvedMaximumUSD !== ReadEvaluationConfig.settings.totalUSD || sourceSha === "UNPINNED"))
     throw new Error("Freeze requires a qualified product SHA, deterministic Actions receipt and the approved $20 ceiling")
@@ -103,7 +115,7 @@ async function freeze(dry: boolean) {
         }
       return {
         version: 1, frozenAt: new Date().toISOString(), sourceSha, ...run,
-        settings: ReadEvaluationConfig.settings, profiles: ReadEvaluationConfig.profiles,
+        settings: ReadEvaluationConfig.settings, allocation, profiles: ReadEvaluationConfig.profiles,
         system: ReadEvaluationConfig.system,
         definitions,
         definitionHashes: Object.fromEntries(ReadEvaluationSurface.variants.map((variant) =>
@@ -138,7 +150,7 @@ async function freeze(dry: boolean) {
           C0: "Experimental generous control; published aliases map only references actually supplied in that episode. Same scope, revision, permission, TTL, maximum and canonical settlement. Aliases must be used alone.",
           state: "Fresh Bun process, filesystem, session graph, retention and permissions per episode",
           cache: "rep0 cold; rep1/rep2 same unrelated TypeScript parser prewarm for every variant; provider cache placement none",
-          accounting: "Each actual HTTP attempt, including retries, reserves UTF-8 body bytes + 1024 framing tokens and max2048 output at pinned prices. Metered attempts settle to provider cost or labeled token-price calculation; absent usage retains its upper bound. Six independent $20/6 ledgers.",
+          accounting: "Each actual HTTP attempt, including retries, reserves UTF-8 body bytes + 1024 framing tokens and max2048 output at pinned prices. Metered attempts settle to provider cost or labeled token-price calculation; absent usage retains its upper bound. Six independent ledgers use the frozen allocation after historical reservations.",
           probes: "Four per model in repetition0 ledger: grep-only common control then C0/C1/C2 read+grep, identical prompt and tool_choice none. Difference in reported input tokens measures marginal read definition and wrapper.",
           scoring: "Exact hidden JSON answers plus observed successful source evidence. R09 must execute a canonical denied read before restoration. R10 drops all earlier messages and checks actual normalized body before fresh source acquisition.",
           output: "Full normalized provider bodies, sanitized raw SSE, usage, canonical tool results and failures stored; no auth headers or key values.",
@@ -148,7 +160,7 @@ async function freeze(dry: boolean) {
     })))
   await writeJSON(path.join(output, "manifest.json"), manifest)
   console.log("READ_EVAL_MANIFEST " + JSON.stringify({
-    sourceSha, qualifiedSourceSha: run.qualifiedSourceSha, hash: hash(JSON.stringify(manifest)),
+    sourceSha, qualifiedSourceSha: run.qualifiedSourceSha, hash: hash(JSON.stringify(manifest)), allocation,
     coreEpisodes: coreEpisodes.length, adapterEpisodes: adapterEpisodes.length, episodes: manifest.episodes.length, probes: manifest.probes.length,
     canonicalDefinitionBytes: manifest.definitionBytes, normalizedReadDefinitionBytes: manifest.normalizedReadDefinitionBytes, descriptionWords: manifest.descriptionWords, dry,
   }))
@@ -167,7 +179,7 @@ async function episode(slug: string, repetition: number, scenarioID: string, var
   const profile = ReadEvaluationConfig.profile(slug)
   if ((adapter?.hash ?? manifest.fixtures.find((item) => item.id === scenarioID)?.hash) !== ReadEvaluationDriver.fixtureHash(scenario))
     throw new Error("Frozen fixture changed")
-  const budget = await ledger(profile, repetition)
+  const budget = await ledger(profile, repetition, manifest.allocation.shardUSD)
   const id = [slug,repetition,scenarioID,variant].join("-")
   if (!manifest.episodes.some((item) => item.id === id)) throw new Error("Episode not in frozen matrix")
   const file = path.join(output, "episodes", id + ".json")
@@ -190,7 +202,7 @@ async function probe(slug: string, variantText: string) {
   if (!["common","C0","C1","C2"].includes(variantText)) throw new Error("Invalid definition probe")
   const variant = variantText as ReadEvaluationDriver.Probe["variant"]
   const profile = ReadEvaluationConfig.profile(slug)
-  const budget = await ledger(profile,0)
+  const budget = await ledger(profile,0,manifest.allocation.shardUSD)
   const id = slug + "-probe-" + variant
   const file = path.join(output,"probes",id + ".json")
   if (await Bun.file(file).exists()) throw new Error("Refusing to repeat a recorded definition probe")
@@ -280,6 +292,7 @@ async function timing(sample: string) {
 }
 
 async function report() {
+  const manifest = await frozen()
   const episodes: ReadEvaluationDriver.Episode[] = []
   for await (const file of new Bun.Glob("episodes/*.json").scan(output))
     episodes.push(await Bun.file(path.join(output,file)).json() as ReadEvaluationDriver.Episode)
@@ -304,14 +317,28 @@ async function report() {
     return { model: model.id, commonInputTokens: common, marginalReadInputTokens: counts,
       C2ToC0: typeof counts.C0 === "number" && counts.C0 > 0 && typeof counts.C2 === "number" ? counts.C2 / counts.C0 : null }
   })
+  const budgetUse = ReadEvaluationBudget.accounting(manifest.allocation.priorReservedUSD,ledgers.map((item) => item.charged))
+  const budgetLedgerErrors = ledgers.flatMap((item) => {
+    try {
+      const profile = ReadEvaluationConfig.profiles.find((profile) => profile.id === item.model)
+      if (!profile) throw new Error("Unknown ledger model")
+      ReadEvaluationBudget.budget(profile,item,async () => {},manifest.allocation.shardUSD)
+      return []
+    } catch (error) { return [error instanceof Error ? error.message : "Invalid evaluation ledger"] }
+  })
   const result = { ...summary, adapterQualification, accountingProbes: probes, marginalDefinitionAccounting: accounting,
-    budgetUSD: ReadEvaluationConfig.settings.totalUSD,
-    chargedUSD: ledgers.reduce((sum,item) => sum + item.charged,0), ledgerCount: ledgers.length }
+    budgetUSD: budgetUse.ceilingUSD, currentCampaignMaximumUSD: budgetUse.availableUSD,
+    effectiveShardMaximumUSD: budgetUse.shardUSD, historicalReservedUSD: budgetUse.priorReservedUSD,
+    currentCampaignChargedUSD: budgetUse.currentCampaignChargedUSD, aggregateBudgetUseUSD: budgetUse.aggregateBudgetUseUSD,
+    chargedUSD: budgetUse.aggregateBudgetUseUSD, ledgerCount: ledgers.length, budgetLedgerErrors,
+    predecessor: manifest.resumption ?? null,
+    budgetAccounting: "Budget use combines historical reservations and current metered or reserved charges; it is not necessarily observed provider billing." }
   await writeJSON(path.join(output,"summary.json"),result)
   console.log("READ_EVAL_SUMMARY " + JSON.stringify({ ...result, rows: undefined }))
   if (!result.complete || !adapterQualification.complete || result.accountingProbes.length !== 8 ||
     result.accountingProbes.some((probe) => probe.status !== "completed") ||
-    result.chargedUSD > result.budgetUSD + 1e-8 || result.receiptViolations.length ||
+    result.chargedUSD > result.budgetUSD + 1e-8 || result.budgetLedgerErrors.length ||
+    ledgers.length > manifest.allocation.ledgerCount || result.receiptViolations.length ||
     result.detectedPermissionLeaks.length || result.basicRegressions.length || adapterQualification.violations.length)
     process.exitCode = 1
 }
@@ -320,17 +347,50 @@ async function frozen() {
   const manifest = await Bun.file(path.join(output,"manifest.json")).json() as {
     sourceSha: string; definitionHashes: Record<string,string>;
     fixtures: { id: string; hash: string }[]; episodes: { id: string }[];
-    adapterFixtures: FrozenAdapter[]
+    adapterFixtures: FrozenAdapter[]; allocation: ReturnType<typeof ReadEvaluationBudget.allocation>; resumption?: Resumption
   }
   if (manifest.sourceSha !== sourceSha) throw new Error("Frozen manifest belongs to another source")
+  const allocation = ReadEvaluationBudget.allocation(manifest.resumption?.priorReservedUSD ?? 0)
+  if (JSON.stringify(manifest.allocation) !== JSON.stringify(allocation)) throw new Error("Frozen evaluation allocation changed")
   return manifest
 }
 
-async function ledger(profile: ReadEvaluationConfig.Profile,repetition: number) {
+async function ledger(profile: ReadEvaluationConfig.Profile,repetition: number,maximum: number) {
   const file = path.join(output,"ledgers",profile.slug + "-" + repetition + ".json")
   const initial: ReadEvaluationBudget.Ledger = await Bun.file(file).exists() ? await Bun.file(file).json()
-    : { model: profile.id, limit: ReadEvaluationConfig.settings.shardUSD, charged: 0, entries: [] }
-  return ReadEvaluationBudget.budget(profile,initial,(value) => writeJSON(file,value))
+    : { model: profile.id, limit: maximum, charged: 0, entries: [] }
+  return ReadEvaluationBudget.budget(profile,initial,(value) => writeJSON(file,value),maximum)
+}
+
+async function historicalAllocation(resumption?: Resumption) {
+  const allocation = ReadEvaluationBudget.allocation(resumption?.priorReservedUSD ?? 0)
+  if (!resumption) return allocation
+  if (!Number.isSafeInteger(resumption.predecessorRunID) || resumption.predecessorRunID <= 0 ||
+    !Number.isSafeInteger(resumption.predecessorArtifactID) || resumption.predecessorArtifactID <= 0 ||
+    !/^[a-f0-9]{40}$/.test(resumption.predecessorSourceSha) ||
+    !/^[a-f0-9]{64}$/.test(resumption.predecessorArtifactSHA256) || !resumption.ledgers.length)
+    throw new Error("Invalid evaluation predecessor")
+  const root = path.join(repository,"docs/specs/read/evaluation","run-" + resumption.predecessorRunID)
+  if (hash(new Uint8Array(await Bun.file(path.join(root,"complete.zip")).arrayBuffer())) !== resumption.predecessorArtifactSHA256)
+    throw new Error("Evaluation predecessor artifact changed")
+  const seen = new Set<string>()
+  let reserved = 0
+  for (const item of resumption.ledgers) {
+    const profile = ReadEvaluationConfig.profile(item.slug)
+    const id = item.slug + "-" + item.repetition
+    if (profile.id !== item.model || !Number.isInteger(item.repetition) || item.repetition < 0 ||
+      item.repetition >= ReadEvaluationConfig.settings.repetitions || seen.has(id)) throw new Error("Invalid predecessor ledger identity")
+    seen.add(id)
+    const text = await Bun.file(path.join(root,"ledgers",id + ".json")).text()
+    if (hash(text) !== item.sha256) throw new Error("Evaluation predecessor ledger changed")
+    const ledger = JSON.parse(text) as ReadEvaluationBudget.Ledger
+    ReadEvaluationBudget.budget(profile,ledger,async () => {})
+    if (!Number.isFinite(item.reservedUSD) || Math.abs(ledger.charged-item.reservedUSD) > 1e-9)
+      throw new Error("Evaluation predecessor reservation changed")
+    reserved += ledger.charged
+  }
+  if (Math.abs(reserved-allocation.priorReservedUSD) > 1e-9) throw new Error("Evaluation predecessor total changed")
+  return allocation
 }
 
 function liveKey() {

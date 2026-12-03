@@ -3,5 +3,29 @@
   "deterministicRunURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47156183925",
   "scope": "180 paired core task episodes, 10 adapter task episodes, and 8 marginal read-definition accounting probes",
   "approvedMaximumUSD": 20,
-  "extensions": []
+  "extensions": [],
+  "resumption": {
+    "reason": "Replace expired provider credential after authentication-only preflight; no task episode ran.",
+    "predecessorRunID": 47159375070,
+    "predecessorSourceSha": "759c4ad3c7820683bc45d7ca1df45764f2c47ebd",
+    "predecessorArtifactID": 15754666347,
+    "predecessorArtifactSHA256": "00ba9fb55f779fd628e3f6c154e536563adaba69f8d30adef4edc17a6f86f4d3",
+    "priorReservedUSD": 0.088575,
+    "ledgers": [
+      {
+        "model": "openai/gpt-5.5",
+        "slug": "gpt55",
+        "repetition": 0,
+        "sha256": "6980a0cb185a4ad2cfc0ececdafdabb3edad93c5f51f4b508cfdc3119fb90b1e",
+        "reservedUSD": 0.07552
+      },
+      {
+        "model": "anthropic/claude-haiku-4.5",
+        "slug": "haiku45",
+        "repetition": 0,
+        "sha256": "0fca46f11f1fc69453bb86308a4afd7ed109c168a4fdf678fc09236bc17988b8",
+        "reservedUSD": 0.013055
+      }
+    ]
+  }
 }
