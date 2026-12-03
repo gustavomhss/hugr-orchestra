@@ -7,7 +7,7 @@ on:
         description: Native checks to run
         type: choice
         required: true
-        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty, functional, mac-pid, x64-node-launch, x64-oracle-pin]
+        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty, functional, mac-pid, x64-node-launch, x64-oracle-pin, x64-repl]
 
 permissions:
   contents: read
@@ -405,5 +405,36 @@ jobs:
             native/omni/dist/omni/win32-x64-msvc/proof.json
             native/omni/qa/out/windows-node-startup/q-node-*/*.json
             native/omni/qa/out/windows-node-startup/q-node-*/*.log
+          if-no-files-found: warn
+          retention-days: 30
+
+  x64-repl:
+    name: Windows x64 Node REPL on the system and Omni ConPTY
+    if: github.ref == 'refs/heads/omni-native-controls' && inputs.profile == 'x64-repl'
+    runs-on: windows-2022
+    timeout-minutes: 15
+    env:
+      HUGR_PROOF_HEAD: ${{ github.sha }}
+      HUGR_PROOF_ID: win32-x64-msvc
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+          architecture: x64
+      - name: Stage the exact native addon and supervisor
+        run: node scripts/build-artifacts.mjs "$HUGR_PROOF_ID"
+      - name: Record the original REPL interaction on both transports
+        run: node audit-controls/windows-node-repl-pty.mjs qa/out/windows-node-repl-pty
+      - name: Retain the console traces and exact exit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: omni-win-x64-repl-control-${{ github.sha }}
+          path: |
+            native/omni/dist/omni/win32-x64-msvc/proof.json
+            native/omni/qa/out/windows-node-repl-pty/
           if-no-files-found: warn
           retention-days: 30
