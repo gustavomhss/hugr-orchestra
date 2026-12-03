@@ -19,6 +19,8 @@ mod tree_id;
 mod unix;
 #[cfg(windows)]
 mod windows;
+#[cfg(windows)]
+mod windows_release;
 
 use std::collections::VecDeque;
 use std::future::Future;

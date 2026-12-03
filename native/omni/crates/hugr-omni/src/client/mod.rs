@@ -25,6 +25,8 @@ mod unix;
 #[cfg(windows)]
 mod windows;
 
+#[cfg(windows)]
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::time::Duration;
 
@@ -159,6 +161,8 @@ pub(crate) struct Tree {
     id: u64,
     life: LifeTx,
     hold: Hold,
+    #[cfg(windows)]
+    released: AtomicBool,
     #[cfg(all(test, target_os = "linux"))]
     probe: inventory_probe::Probe,
 }
@@ -226,7 +230,24 @@ impl Tree {
         let stop = |req| Msg::Stop { req, id, grace_ms };
         match self.sup.ask(Want::Stop, id, Class::Cleanup, stop).await? {
             Answer::Stopped => Ok(()),
+            // An overlapping call can reach Windows after another caller released the stopped tree.
+            Answer::Ack(Ack::Unknown) if self.confirmed_windows_stop() => Ok(()),
             other => Err(self.refused("Stop", &other)),
+        }
+    }
+
+    /// Windows can release the remote PID pin once both terminal facts are already cached locally.
+    #[cfg(windows)]
+    pub(crate) fn release_stopped(&self) {
+        if self.confirmed_windows_stop() {
+            self.release_remote();
+        }
+    }
+
+    fn confirmed_windows_stop(&self) -> bool {
+        cfg!(windows) && {
+            let life = self.life.borrow();
+            life.gone && life.exit.is_some()
         }
     }
 
@@ -267,6 +288,8 @@ impl Tree {
             id,
             life,
             hold: Hold::new(held),
+            #[cfg(windows)]
+            released: AtomicBool::new(false),
             #[cfg(all(test, target_os = "linux"))]
             probe: inventory_probe::Probe::default(),
         }
@@ -309,6 +332,18 @@ impl Tree {
         };
         Error::supervisor_refused(op, &format!("tree {}", self.id), why)
     }
+
+    fn release_remote(&self) {
+        // The local registration remains until Drop, so duplicate wire tree IDs are still rejected.
+        #[cfg(windows)]
+        if self.released.swap(true, Ordering::Relaxed) {
+            return;
+        }
+        let id = self.id;
+        let _ = self
+            .sup
+            .tell(Want::Release, id, Class::Cleanup, |req| Msg::Release { req, id });
+    }
 }
 
 impl Drop for Tree {
@@ -318,10 +353,7 @@ impl Drop for Tree {
             return;
         }
         self.sup.forget(self.id);
-        let id = self.id;
-        let _ = self
-            .sup
-            .tell(Want::Release, id, Class::Cleanup, |req| Msg::Release { req, id });
+        self.release_remote();
     }
 }
 
