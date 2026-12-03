@@ -9,7 +9,6 @@ import path from "path"
 import { RelayForbiddenError } from "@orchestra/protocol/groups/relay-document"
 import { AuthoringGraph } from "@orchestra/relay/authoring/graph"
 import { AuthoringHook } from "@orchestra/relay/authoring/hook"
-import { AuthoringLint } from "@orchestra/relay/authoring/lint"
 import { AuthoringStore } from "@orchestra/relay/authoring/store"
 import type { RelayAuthoring } from "@orchestra/schema/relay-authoring"
 import { Effect, Layer, Struct } from "effect"
@@ -171,6 +170,7 @@ export const RelayDocumentHandler = HttpApiBuilder.group(Api, "server.relay.docu
             // A draft that does not compile is the usual case while editing: the refusal is the answer, not an error.
             const compiled = yield* AuthoringGraph.compile(ctx.payload, skills).pipe(Effect.result)
             const sprint = compiled._tag === "Success" ? compiled.success.sprint : null
+            const { AuthoringLint } = yield* Effect.promise(() => import("@orchestra/relay/authoring/lint"))
             return {
               sprint,
               refusal:
