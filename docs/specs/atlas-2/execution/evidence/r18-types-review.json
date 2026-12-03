@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r18-types-independent-review",
+  "reviewer": "/root/atlas_r18_review",
+  "observedAt": "2026-12-01T23:38:54.715Z",
+  "status": "PASS",
+  "source": "8d6f586bed4acb21a9f7abda479cfa8742dcdc16",
+  "sourceTree": "4f3f7b766618752a74c6ca56eea7cc0fda36278e",
+  "snapshot": "6c090c52e73d34c97f3622667d27c8780698bf1d",
+  "snapshotTree": "94843c11b8e9f7baaea7cfa9e66734df647f4e56",
+  "snapshotDirectParentVerified": true,
+  "snapshotChangedPaths": [
+    ".ci-run.json"
+  ],
+  "runId": 46771051234,
+  "jobId": 143084335693,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46771051234",
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "args": [
+      "./test-browser/lean-types.test.ts"
+    ],
+    "env": {}
+  },
+  "runHeadMatchesSnapshot": true,
+  "programs": [
+    {
+      "name": "actual app and every Lean browser test file typecheck in one program",
+      "result": "PASS"
+    },
+    {
+      "name": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+      "result": "PASS"
+    },
+    {
+      "name": "app e2e types, including the Lean visual capture spec",
+      "result": "PASS"
+    }
+  ],
+  "pass": 3,
+  "fail": 0,
+  "localTestsOrTypechecksExecuted": false,
+  "diagnosticDispatchedByReviewer": false,
+  "runStatus": "completed",
+  "runConclusion": "success",
+  "jobConclusion": "success",
+  "filtered": 0,
+  "terminalLogCharacters": 71199,
+  "terminalEvidenceLines": [
+    "2026-12-01T23:36:38.3906138Z (pass) actual app and every Lean browser test file typecheck in one program [33105.45ms]",
+    "2026-12-01T23:37:44.8116343Z (pass) combined Schema/Core/Client/Server/app/session-ui/ui types in CI [66421.04ms]",
+    "2026-12-01T23:37:45.9136927Z (pass) app e2e types, including the Lean visual capture spec [1101.60ms]",
+    "2026-12-01T23:37:46.0220635Z  3 pass",
+    "2026-12-01T23:37:46.0220937Z  0 fail"
+  ],
+  "terminalCheckoutSha": "6c090c52e73d34c97f3622667d27c8780698bf1d",
+  "checkoutEvidenceLine": "2026-12-01T23:34:38.0074161Z 6c090c52e73d34c97f3622667d27c8780698bf1d"
+}

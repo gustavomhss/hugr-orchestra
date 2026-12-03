@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto"
 import path from "node:path"
 import { generateDtsBundle } from "dts-bundle-generator"
+import { splitSurfaceDeclarations } from "./split-surface-declarations"
 
 const root = path.resolve(import.meta.dir, "../../../..")
 const output = path.resolve(import.meta.dir, "../src/generated")
@@ -65,7 +66,8 @@ for (const [name, file] of entries) {
       },
     ],
   })
-  if (!result.success || result.outputs.length !== 1)
+  const bundle = result.outputs[0]
+  if (!result.success || result.outputs.length !== 1 || !bundle)
     throw new Error(`Atlas boundary build failed: ${result.logs.join("\n")}`)
   const declarations = generateDtsBundle([{ filePath: entry, output: { exportReferencedTypes: false } }], {
     preferredConfigPath: path.join(import.meta.dir, "tsconfig.json"),
@@ -73,8 +75,9 @@ for (const [name, file] of entries) {
   if (declarations.length !== 1 || !declarations[0]?.trim())
     throw new Error("Atlas boundary declaration build was empty")
   const generated = [
-    { path: path.join(output, `${name}.js`), content: await result.outputs[0].text() },
-    { path: path.join(output, `${name}.d.ts`), content: declarations[0] },
+    { path: path.join(output, `${name}.js`), content: await bundle.text() },
+    ...(name === "surface" ? splitSurfaceDeclarations(declarations[0]) : [{ name: `${name}.d.ts`, content: declarations[0] }])
+      .map((file) => ({ path: path.join(output, file.name), content: file.content })),
   ]
   for (const file of generated) {
     if (!check) {

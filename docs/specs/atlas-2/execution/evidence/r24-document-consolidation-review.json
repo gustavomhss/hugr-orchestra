@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-document-consolidation-review",
+  "preparedAt": "2026-12-02T02:57:39.969265+00:00",
+  "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+  "status": "REVIEWED_FOR_THIS_DOCUMENTATION_PUBLICATION",
+  "independentDraftReviewSha256": "d2370f581d4a0106a54b25b99999ad4c1afe05b34be9dc0fe2dd6a2ac81f4af2",
+  "terminalDeltaReviewSha256": "9cd304f1705269b52db0f2509f197b039e4ed120b8e83e3e0805b03a70b5d9b1",
+  "publicationInventorySha256": "d7bcef693f423a02428a44d4f6a2d2db806fd56065bf7a79eca9c41904f0ba61",
+  "workPackageEntries": 22,
+  "workPackageFiles": 6,
+  "continuationRecords": 1,
+  "promotionFieldsChecked": 362,
+  "referencesBeforePromotion": {
+    "resolved": 2022,
+    "newUnresolved": 0,
+    "residueAliases": 32
+  },
+  "frozenProtocolAndHistoricalRecordsPreserved": true,
+  "R24Benchmark": "FINAL_INCOMPLETE_NOT_CERTIFIED_68_OF_306",
+  "campaign": "IN_PROGRESS_NOT_GRANTED",
+  "C05": "NOT_VERIFIABLE",
+  "humanSessions": "0/5",
+  "localProductTestsTypechecksOrBuilds": false,
+  "mergeOrDeployPerformed": false,
+  "publicationMeaning": "These state markers describe this evidence-only commit when published; actual GitHub commit/ref confirmation is recorded by the coordinator after the update succeeds."
+}

@@ -2,12 +2,13 @@ export * as TcpProxy from "./tcp-proxy"
 
 import path from "node:path"
 import which from "which"
-import { Cause, Deferred, Effect, Exit, Fiber, Queue, Stream } from "effect"
+import { Cause, Effect, Fiber, Queue, Stream } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { BackendToolkitDiagnostics } from "./backend-toolkit/diagnostics"
 import { LayerNode } from "./effect/layer-node"
 import { FSUtil } from "./fs-util"
 import { AppProcess } from "./process"
+import { TcpProxyStartup } from "./tcp-proxy-startup"
 import { ToolSafety } from "./tool-safety"
 
 const ROUTES = "ORCHESTRA_TCP_PROXY_ROUTES"
@@ -82,27 +83,7 @@ const broker = Effect.fn("TcpProxy.broker")(function* (snapshot: readonly number
   // Keep stdin open without bytes. Normal queue completion runs the sink's EOF action on both spawners.
   const input = yield* Queue.make<Uint8Array, Cause.Done>()
   const writer = yield* Stream.fromQueue(input).pipe(Stream.run(child.stdin), Effect.forkScoped)
-  yield* child.stderr.pipe(Stream.runDrain, Effect.ignore, Effect.forkScoped)
-  const ready = yield* Deferred.make<void, ToolSafety.Denied>()
-  const frame = Buffer.from("READY\n")
-  const received = { bytes: 0 }
-  yield* Effect.gen(function* () {
-    yield* Stream.runForEach(child.stdout, (chunk) => Effect.gen(function* () {
-      if (received.bytes === frame.length) return
-      if (chunk.length > frame.length - received.bytes ||
-        chunk.some((byte, index) => byte !== frame[received.bytes + index]))
-        return yield* new ToolSafety.Denied({ reason: "sandbox-tcp-proxy-listen-acquisition" })
-      received.bytes += chunk.length
-      if (received.bytes === frame.length) yield* Deferred.succeed(ready, undefined)
-    }))
-    if (received.bytes !== frame.length)
-      return yield* new ToolSafety.Denied({ reason: "sandbox-tcp-proxy-listen-acquisition" })
-  }).pipe(
-    Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-tcp-proxy-listen-acquisition" })),
-    Effect.onExit((exit) => Exit.isFailure(exit) ? Deferred.failCause(ready, exit.cause) : Effect.void),
-    Effect.ignore,
-    Effect.forkScoped,
-  )
+  const awaitReady = yield* TcpProxyStartup.observe(child)
   // LIFO: close stdin and confirm exit before interrupting pumps or releasing the spawner/directory.
   yield* Effect.addFinalizer(() => Effect.gen(function* () {
     yield* Queue.end(input)
@@ -115,13 +96,7 @@ const broker = Effect.fn("TcpProxy.broker")(function* (snapshot: readonly number
       ),
     }))
   }))
-  yield* Deferred.await(ready).pipe(
-    Effect.raceFirst(child.exitCode.pipe(Effect.andThen(
-      Effect.fail(new ToolSafety.Denied({ reason: "sandbox-tcp-proxy-listen-acquisition" })),
-    ))),
-    Effect.timeout("5 seconds"),
-    Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-tcp-proxy-listen-acquisition" })),
-  )
+  yield* awaitReady
   return reserved.sockets
 // Broker is a host resource even when its client is sandboxed; do not widen Sandbox's service requirements.
 }, Effect.provide(LayerNode.compile(AppProcess.node)))

@@ -1,0 +1,44 @@
+{
+  "ui": {
+    "id": 46806797591,
+    "headSha": "a28d0b3a357b00ecd777509bc9887c6952ac9766",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46806797591",
+    "createdAt": "2026-12-02T04:01:10Z",
+    "updatedAt": "2026-12-02T04:04:41Z",
+    "jobs": [
+      {
+        "id": 143206735222,
+        "conclusion": "success"
+      },
+      {
+        "id": 143207985276,
+        "name": "cleanup",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "types": {
+    "id": 46806788690,
+    "headSha": "2dce869159c490a0040b159e32bcbb79cabefd9c",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46806788690",
+    "createdAt": "2026-12-02T04:01:06Z",
+    "updatedAt": "2026-12-02T04:05:49Z",
+    "jobs": [
+      {
+        "id": 143206705661,
+        "conclusion": "success"
+      },
+      {
+        "id": 143207758488,
+        "name": "cleanup",
+        "conclusion": "success"
+      }
+    ]
+  }
+}

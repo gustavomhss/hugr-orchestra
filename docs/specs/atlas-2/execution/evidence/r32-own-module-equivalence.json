@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "kind": "r32-atlas-module-feature-integration-source-equivalence",
+  "before": [
+    {
+      "source": "e4701ac62504294d2515bfb17df8112aa031186c",
+      "atlasTree": "22629ab83000f978d3fda8ffbb5f44cbfc7b2d63"
+    },
+    {
+      "source": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+      "atlasTree": "22629ab83000f978d3fda8ffbb5f44cbfc7b2d63"
+    }
+  ],
+  "after": [
+    {
+      "ref": "1f93dc4e51a35ae1762467c1556c4547a5db6cc9",
+      "modulesTree": "79717edc78bd4b9c2069e6b36ad97cde4ba2116e",
+      "atlasTree": "5a764da50094290cdf955e97ad2a296fe310c94f"
+    },
+    {
+      "ref": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "modulesTree": "b2f3caaeaaa174493dac471350d627290a514297",
+      "atlasTree": "5a764da50094290cdf955e97ad2a296fe310c94f"
+    }
+  ],
+  "changes": [
+    {
+      "path": "modules/atlas/packages/index/src/build.ts",
+      "gitBlob": "0d6312f5dc90b4220c62fae2525c4c6d681a1b17"
+    },
+    {
+      "path": "modules/atlas/packages/index/test/build-hierarchies.test.ts",
+      "gitBlob": "eb974ff3e3e5d6edc562efb2785d54a8ffda3add"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/mine.js",
+      "gitBlob": "0f9a1c26dded4a8ab0aaad4b53669babd409b469"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.js",
+      "gitBlob": "135bbc9898f19d5ebd78f3b75d63fb231c1f65db"
+    }
+  ],
+  "proof": "Exact Git tree equality for all modules/atlas inputs and outputs, not merely matching versions or selected text.",
+  "scope": "The isolated feature contains the same complete Atlas module and official generated bundles as the qualified integrated source. Other repository subtrees differ; integration-specific types, native corpus manifests and performance measurements remain attached to their executed source.",
+  "sourceScopedCorrectness": {
+    "moduleQuality": 47026202566,
+    "producer": 47026207763,
+    "installedConsumer": 47027399774,
+    "mutationProof": 47028238950
+  },
+  "globalAcceptance": "NOT_GRANTED"
+}

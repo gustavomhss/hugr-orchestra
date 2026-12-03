@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+  "sourceTree": "dce327e30990c145b800b435782299935efb7bca",
+  "reusedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+  "reusedProductTree": "33f79f94dcdc609bf73924522458c2eea5abf400",
+  "changedPaths": [
+    "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts"
+  ],
+  "exactScopes": [
+    {
+      "path": "modules/atlas",
+      "r8Object": "8b8c74dbf590a40b955bb14342892bbb139d8156",
+      "r9Object": "8b8c74dbf590a40b955bb14342892bbb139d8156",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/schema",
+      "r8Object": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+      "r9Object": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/core",
+      "r8Object": "7eec5c343a3102548b8f8935acd7ea9a56adae5f",
+      "r9Object": "7eec5c343a3102548b8f8935acd7ea9a56adae5f",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/client",
+      "r8Object": "c8b810abea6fc283c26c6815691da1292faa2578",
+      "r9Object": "c8b810abea6fc283c26c6815691da1292faa2578",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/protocol",
+      "r8Object": "7dc23547373c7efe23eda3300812c8d2b2d5eac8",
+      "r9Object": "7dc23547373c7efe23eda3300812c8d2b2d5eac8",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/server",
+      "r8Object": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0",
+      "r9Object": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/src",
+      "r8Object": "914bdf72047c9cece527657e76be6c6d65f5d14a",
+      "r9Object": "914bdf72047c9cece527657e76be6c6d65f5d14a",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/test-browser",
+      "r8Object": "86aa580cfe9f7c35c23f717eb59f92a9b26e7394",
+      "r9Object": "86aa580cfe9f7c35c23f717eb59f92a9b26e7394",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/session-ui",
+      "r8Object": "f06b93bcc1ecfb903ecac739669e90bad878d43c",
+      "r9Object": "f06b93bcc1ecfb903ecac739669e90bad878d43c",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/ui",
+      "r8Object": "f2448a610dada0ef543f20b43abf4b1955167421",
+      "r9Object": "f2448a610dada0ef543f20b43abf4b1955167421",
+      "byteIdentical": true
+    },
+    {
+      "path": "bun.lock",
+      "r8Object": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+      "r9Object": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-budgets.spec.ts",
+      "r8Object": "af5c602cac8baf71d1cb9f31d07feba495b26b50",
+      "r9Object": "af5c602cac8baf71d1cb9f31d07feba495b26b50",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-paint.probe.ts",
+      "r8Object": "b72eb7ae1762b9f643a6aec6ef99fe7e6716f1b9",
+      "r9Object": "b72eb7ae1762b9f643a6aec6ef99fe7e6716f1b9",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+      "r8Object": "37fb35875bf6e4fa1d5f0b02f14d2c4026b3710a",
+      "r9Object": "37fb35875bf6e4fa1d5f0b02f14d2c4026b3710a",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-index.fixture.ts",
+      "r8Object": "1dffb28f396487863c6848a2d06cd998d268d8e3",
+      "r9Object": "1dffb28f396487863c6848a2d06cd998d268d8e3",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright.production.config.ts",
+      "r8Object": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+      "r9Object": "84dbab99cf1d6d28b2f1b3ba7e688809b0eb74d1",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.impact.ts",
+      "r8Object": "6a47e35e70eeccd63f37fae684ffb658989f1f08",
+      "r9Object": "6a47e35e70eeccd63f37fae684ffb658989f1f08",
+      "byteIdentical": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.workspace.ts",
+      "r8Object": "1a9693934ff2b59662eb44574282cc64d2736f3d",
+      "r9Object": "1a9693934ff2b59662eb44574282cc64d2736f3d",
+      "byteIdentical": true
+    }
+  ],
+  "budgetSourceIdentity": "All 137 copied source files are under unchanged production subtrees; the complete corpus, index builder, Paint probe, budget test and production config are byte-identical. R8 raw receipt remains the measured source, not relabelled R9.",
+  "budgetEvidence": "r8-budgets-review.json",
+  "combinedTypesEvidence": "r8-types-results.json",
+  "newQualification": [
+    "R9 full E2E type program",
+    "R9 full seven-test visual matrix"
+  ],
+  "historicalFailuresPreserved": [
+    "r5-qualification.json",
+    "r6-qualification.json",
+    "r8-qualification.json"
+  ],
+  "limitations": [
+    "No blanket qualification from Git identity alone: R9 changed E2E helper receives new compile and runtime evidence.",
+    "Whole-checkout and human UX-FIND remain unqualified."
+  ],
+  "budgetCorpusReverification": {
+    "files": 137,
+    "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+    "allSizesSha256AndGitBlobsEqual": true,
+    "reference": "r8-budgets-review.json#corpus.sourceFiles",
+    "inventorySha256": "ab62c63dd401a26050a79bd71551a5efd48d114d15d7a0b4d79ae45f792a8276",
+    "mismatches": []
+  }
+}

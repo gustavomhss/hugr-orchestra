@@ -340,7 +340,8 @@ export function packageLanes(name: Platform, host: string) {
   const linux = name === "linux"
   const maestroShards = packageShards(readTimings(), "modules/maestro/coordination", name)
   const claimed = ["core", "cli", "app", "server", "sdk-next", "client", "tui", "session-ui", "atlas-boundary", "relay", "desktop", ...(linux ? ["maestro"] : ["script", "maestro"])].map((entry) => `@orchestra/${entry}`)
-  // httpapi-codegen is a build-time generator whose tests pin POSIX paths, so it runs on Linux only.
+  // This matrix keeps the build-time generator on Linux; native Windows regressions were
+  // separately qualified in #1653 (docs/audits/evidence/g3-qualification-recovery-20261201.json).
   const excluded = name === "windows" ? [...claimed, "@orchestra/httpapi-codegen"] : claimed
   const filters = (packages: string[]) => packages.map((entry) => `--filter=@orchestra/${entry}`).join(" ")
   const lane = (part: string, label: string, selected: string, extra: object = {}) => ({

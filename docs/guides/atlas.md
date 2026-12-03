@@ -15,19 +15,17 @@ Atlas also renders the merge queue's pull request bodies and record commits. Abo
 
 ## The graph
 
-The Explore view draws what Atlas knows.
+Atlas 2's **Explore** workspace presents the structural catalogue as a map or list. Repository, directory and file objects retain canonical identities even when they have no facts. The map separates consumers, the current scope and dependencies; an arrow points toward what its origin depends on. Containment remains distinct from code dependency.
 
-- Each circle is a unit Atlas serves knowledge for: a folder under `packages/`, `docs/` or `harness/`, or the repository root.
-- Arrows come from the code index and point to what a unit depends on.
-- A unit whose code moved since its facts were checked is marked, so drift is visible before anyone asks.
-- The same snapshot is also shown as a Map and a List.
+Select an object to read its purpose, ownership, facts and sources. The relationship inspector preserves the original links behind an aggregate, while the impact view follows known consumers with revision-specific witnesses and explicit coverage. Missing extraction is visible rather than interpreted as an empty dependency graph.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../images/readme/atlas-graph-dark.png">
-  <img src="../images/readme/atlas-graph-light.png" alt="The Atlas graph run on Atlas's own repository: 29 units (15 code, 10 docs, 3 harness, 1 root) as circles such as kernel, knowledge, adapter-io, retrieval and memory, linked by dependency arrows; a legend for holds, code moved, depends on and depends on the selection; and Graph, Map and List views.">
-</picture>
+See [Explore with Atlas 2](atlas-exploration.md) for navigation and [Atlas impact](atlas-impact.md) for blast radius and comparisons.
 
-The picture is Atlas run on its own repository: 29 units, 596 facts, 74 dependency links.
+### Indexing TypeScript repositories
+
+Atlas runs its pinned TypeScript indexer with a private Node runtime managed by Orchestra. Orchestra downloads and verifies that runtime on first use, then reuses the cached installation; you do not need to install Node separately. Indexing reports if the host is unsupported or the runtime cannot be prepared. The indexer follows the repository's configuration and has ten minutes to finish once started.
+
+For TypeScript indexing, Atlas sets V8's old-space heap budget to 75% of the memory capacity or limit detected by Node at startup. This percentage is not based on currently free RAM, does not guarantee a reserve for other processes and does not cap resident memory (RSS). Python indexing uses Orchestra's bundled Bun.
 
 ## Versioned by git
 

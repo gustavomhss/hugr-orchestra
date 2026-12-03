@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest"
 import { join } from "node:path"
-import { mkdirSync, writeFileSync } from "node:fs"
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { makeFixRepo } from "./harness/fix-repo.js"
+import { makeFixScip } from "./harness/fix-scip.js"
 import { upsert, emptyStore } from "@atlas/knowledge"
 import type { PredicateSlot } from "@atlas/knowledge"
 import type { Tier } from "@atlas/contracts"
@@ -10,8 +11,10 @@ import { interviewOf, openQuestionsOf } from "../src/open-questions-source.js"
 
 describe("open-questions-source", () => {
   let repo: ReturnType<typeof makeFixRepo>
+  let scip: ReturnType<typeof makeFixScip> | undefined
   afterEach(() => {
     repo?.cleanup()
+    scip?.cleanup()
   })
 
   it("feeds deriveOpenQuestions from the store", () => {
@@ -43,5 +46,39 @@ describe("open-questions-source", () => {
     // interviewOf reads the same store by default: one batch, no review log yet, so nothing is drafted or deferred.
     const interview = interviewOf(repo.repoPath)
     expect([interview.batch.map((q) => q.id).sort(), interview.deferred]).toEqual([qs.map((q) => q.id).sort(), 0])
+  })
+
+  it("ranks live questions by indexed dependents and reads the graph again for the next interview", () => {
+    repo = makeFixRepo()
+    scip = makeFixScip()
+    mkdirSync(join(repo.repoPath, ".atlas"), { recursive: true })
+    const indexPath = join(repo.repoPath, ".atlas", "index.scip")
+    copyFileSync(scip.scipPath, indexPath)
+    expect(openQuestionsOf(repo.repoPath, new Set())).toEqual([])
+
+    const store = createDiskStore(join(repo.repoPath, ".atlas", "cas"))
+    let projection = emptyStore()
+    for (const file of ["src/app.ts", "src/util.ts"]) {
+      const claimNorm = `${file} keeps its invariant`
+      const contentHash = store.put({ kind: "advisory", tier: "T2", claimNorm, authoring: "ADVISORY" } as never) as string
+      projection = upsert(projection, {
+        nodeKey: file, contentHash, family: "advisory", claimNorm, primaryAnchor: file, slot: "invariant", tier: "T2",
+      }).store
+    }
+    store.persistProjection(projection)
+
+    // The shared SCIP fixture records app.ts depending on util.ts, so only util's rule has blast.
+    const ranked = openQuestionsOf(repo.repoPath, new Set())
+    expect(ranked.map((q) => [q.kind, q.subject, q.rank])).toEqual([
+      ["tier", "src/util.ts", 3],
+      ["tier", "src/app.ts", 0],
+    ])
+    expect(interviewOf(repo.repoPath).batch).toEqual(ranked)
+
+    rmSync(indexPath)
+    const next = interviewOf(repo.repoPath)
+    expect(next.batch.map((q) => q.id).sort()).toEqual(ranked.map((q) => q.id).sort())
+    expect(next.batch.map((q) => q.rank)).toEqual([0, 0])
+    expect(next.deferred).toBe(0)
   })
 })

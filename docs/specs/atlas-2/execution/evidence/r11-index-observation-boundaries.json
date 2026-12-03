@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "review": "whole-index-observation-boundaries",
+  "createdAt": "2026-12-01T15:35:30.193558+00:00",
+  "source": "bc8f361ff1af218f14afd7a15706f29bd085aa8c",
+  "runId": 46678755959,
+  "jobId": 142753893487,
+  "scope": "Static source inspection only; live progress supplied by root, no API polling or local tests.",
+  "files": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "gitBlob": "155dfeb67e0cbd4dcdd30503ceb605e4998d7e86",
+      "sha256": "b796c4e5ccfda5d3cdb56ea63addddb2cf8bd31ed81b132d955c6350e5eddb8e"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "gitBlob": "8d9ada40f301d94f70134a04185b71508293d532",
+      "sha256": "876b72368261c7074e6125864d302ddc31de89010acc5b70ed9e79b7af26a385"
+    },
+    {
+      "path": "packages/core/src/atlas.ts",
+      "gitBlob": "cc4c4cc3fb3c2a4b389229758f76f8146d366eb9",
+      "sha256": "8efc08841ef4319aa1fe73283f1ef04c30f173c875f5698255c160a761f33c12"
+    },
+    {
+      "path": "packages/core/src/npm.ts",
+      "gitBlob": "4ca07a184fd99dc6e6ce8b42dfa42d2f5979ca79",
+      "sha256": "984a3fdcfb1f4c56dc42ec742b9b7875542e873d820a780dcb45631c57a7f0a9"
+    },
+    {
+      "path": "packages/core/src/global.ts",
+      "gitBlob": "ba7790536b60c6075ff37854c4db14909b779183",
+      "sha256": "385f04e29c01cfa0bb6c98ba483e22b271066b263d6fac74a88a86cf078ac790"
+    },
+    {
+      "path": "packages/core/src/process.ts",
+      "gitBlob": "51e1d8a7ab5f64437765d17e4e89a70db76ce216",
+      "sha256": "c1d881190494615b831d00a78264a087825cd94386948fff5a227a5c9d919df1"
+    },
+    {
+      "path": "packages/core/src/omni-spawner.ts",
+      "gitBlob": "d0f99ba8b77501a2d1ca15a586b2253f3fb6c1e0",
+      "sha256": "c6bcd1239e33deab1b6e254090cd656ffc06312cc9081674c3f73cc16a5e589c"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+      "gitBlob": "d1cfd8a92f2c64b87c11fb194ff536ccae9a8b99",
+      "sha256": "e240fc0ae5451ba25ce61a97d6bb5a78a30d88025c3d39933a74194062535431"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/compose.ts",
+      "gitBlob": "810849c078065efb9e6411eb0fd0d783e4cf9585",
+      "sha256": "6c269b9a371f412ec7e650d91b03c1bd7b9368cfe364731c97a93c945c70dc16"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/indexer-report.ts",
+      "gitBlob": "9ae860ef37e2c41883fd233419be5af973fedfc1",
+      "sha256": "9fa2b8d1bf70448664c2bdbd539029659f3bd2cc5b27476542e92892b53ccfaf"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/scip.ts",
+      "gitBlob": "40d5a3b3f6b4bca14501fa919469dc607f57d69c",
+      "sha256": "dbd0afe1618939160bc70cf1aba5b29deccbdb4b48cbd4004a226a16a4157ce0"
+    },
+    {
+      "path": "tsconfig.json",
+      "gitBlob": "65fa6c7f31c11e2a1ff643ea263f97815c6bac5d",
+      "sha256": "3566d273bac7985b182fde3fc49e3d9a6b8d1451c122c31a4f87877faa9ae7aa"
+    }
+  ],
+  "phaseBoundary": {
+    "preparationCompleteProves": [
+      "Project resolved",
+      "Initial native health returned ok",
+      "Pinned TypeScript index plan checked and saved"
+    ],
+    "indexingStartDoesNotProve": [
+      "Npm resolution or installation complete",
+      "Indexer child spawned",
+      "Indexer child currently running",
+      "Post-process native health complete"
+    ]
+  },
+  "callPath": [
+    "fixture Bun runtime -> ProjectV2.resolve -> Atlas.open.health -> plan checks/save -> indexing-start",
+    "Atlas.open.index -> native health again -> choose scip-typescript plan",
+    "Npm.which(@sourcegraph/scip-typescript@0.4.0, scip-typescript) -> bin lookup; on miss Npm.add -> Flock + Arborist reify in current Bun process",
+    "AppProcess.run current process.execPath with [bin,index,--output,.atlas/index.scip], cwd=whole checkout, BUN_BE_BUN=1, stdin=ignore",
+    "AppProcess streaming collector (native collector ineligible due unequal caps/requireCompleteOutput unset) -> ChildProcessSpawner/Omni path when mode on",
+    "Native health again -> composeRuntime/readScipOrEmpty/walkFileTree/deriveGroundingAxes/reverify/reportIndexPlan -> return IndexResult",
+    "Runtime saves receipt.indexing -> indexing-complete -> assertions -> store audit/index artifact hash -> HTTP/snapshot/corpus"
+  ],
+  "execution": {
+    "binary": "<temporary>/cache/orchestra/packages/@sourcegraph/scip-typescript@0.4.0/node_modules/.bin/scip-typescript",
+    "interpreter": "current native fixture Bun process.execPath",
+    "args": [
+      "index",
+      "--output",
+      ".atlas/index.scip"
+    ],
+    "cwd": "actual GITHUB_WORKSPACE",
+    "rootTsconfigExists": true,
+    "inferTsconfigAdded": false,
+    "packageCache": "new fixture-isolated cache for each native host",
+    "installScripts": false,
+    "innerProcessTimeoutMs": 600000,
+    "innerTimeoutExcludes": [
+      "Npm.which/install",
+      "Pre-process native health",
+      "Post-process native health"
+    ],
+    "outerFixedFixtureLifetimeMs": 1500000,
+    "maxOutputBytes": 1000000,
+    "maxErrorBytes": 64000,
+    "maxRssBytesSpecifiedByAtlasIndex": false
+  },
+  "resultInterpretation": {
+    "installMissing": "IndexResult ran=false, exitCode/documents null, could-not-install message; underlying install error is collapsed by Npm.which.",
+    "processFailure": "AppProcess error becomes exitCode -1 and error.message, then still calls native health before returning.",
+    "nonzeroExit": "Actual code retained; only up to final300 characters of captured stderr retained in IndexResult.message.",
+    "capturedOutputLimit": "Collector retains first1000000 stdout bytes and first64000 stderr bytes; Atlas discards stdout and does not forward indexer stdout/stderr to fixture log.",
+    "success": "IndexResult requires ran true, exitCode0, documents>0, then additional store and HTTP checks.",
+    "outerDeadline": "Latest native receipt may remain preparing+indexPlan if call never returned; deadline/exit receipts hold last observed coarse phase. Missing indexing result does not locate an inner substage."
+  },
+  "memoryObservation": "Progress rssBytes/heapUsedBytes describe the native Bun fixture process, not its whole process tree. availableMemoryBytes reads Linux /proc/meminfo MemAvailable. Neither observation alone establishes a cancellation or OOM cause.",
+  "cause": "No new cause assigned."
+}

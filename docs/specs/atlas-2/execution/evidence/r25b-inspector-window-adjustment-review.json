@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "status": "APPLIED_STATIC_ONLY_NOT_RUNTIME_QUALIFIED",
+  "at": "2026-12-02T03:36:31.961193+00:00",
+  "baseSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "failurePreserved": {
+    "runId": 46802266411,
+    "snapshot": "a0b08f6019522885f5acfc2fd31749c1ad0fac69",
+    "jobId": 143191400404,
+    "conclusion": "FAILURE",
+    "nominalCases": {
+      "helperPass": 1,
+      "inspectorFail": 1,
+      "retries": 0
+    },
+    "failedPrecondition": {
+      "file": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+      "line": 70,
+      "expectedContained": "false",
+      "receivedContained": "true",
+      "observations": 14
+    },
+    "scope": "readyView completed; the failure was the scenario precondition, not a demonstration of product fallback behavior. No R25 result overwritten or promoted."
+  },
+  "observedEvidence": {
+    "trace": "/workspace/scratch/2d1e0de37a31/r25-ui-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-4ef7a-ktop-map-production-channel-chromium/trace.zip",
+    "traceSha256": "54d7b71e728c6f577441d7cf894b335680c2bd8b59f819ae4a7532dac0a4f2a1",
+    "entry": "0-trace.trace",
+    "entrySha256": "d0f561c115502c610a982e0de9f6cdf6c7684718efc17e091834cc37dbf4891e",
+    "snapshotName": "after@call@368",
+    "frame": "/workspace/scratch/2d1e0de37a31/r25-inspector-trace-evidence/inspector-frame-2.jpeg",
+    "frameSha256": "87a55349e65ba1bfc50480faf0fbdad64c40489f5bf13d9555749ca5a7958abc",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "detail": "standard",
+    "contained": true,
+    "cssVariables": {
+      "atvViewportHeight": 628,
+      "atvInspectorInset": 78,
+      "atvInspectorHeight": 475
+    }
+  },
+  "proposalBasis": {
+    "chosenViewport": {
+      "width": 1440,
+      "height": 800
+    },
+    "resizeViewport": {
+      "width": 1024,
+      "height": 800
+    },
+    "heightDelta": -100,
+    "projectedAtSameWidth": {
+      "availableMapHeight": 528,
+      "initialInspectorCap": 375,
+      "calculation": [
+        "628 - (900 - 800) = 528",
+        "475 - (900 - 800) = 375"
+      ],
+      "qualification": "Projection from recorded variables, conditional on unchanged upper vertical geometry at the same width. The smaller-window branch and useful reading must be observed in CI."
+    },
+    "whyMinimal": "Changes only the desktop window height; preserves corpus, selected object, standard detail, default route, node/card identities, input actions and original readiness requirements. The1024 step keeps the same height so it isolates the responsive width change.",
+    "alternativesNotSelected": [
+      "More details is a legitimate user action but changes card density and has no recorded guarantee of the target fallback.",
+      "Whole-checkout fixture is unnecessary for this focal layout regression and would repeat heavy preparation."
+    ],
+    "notClaimed": [
+      "No exact minimumHeight was stored in the trace.",
+      "No local replay or speculative CSS override was used to determine a passing viewport.",
+      "A900px capture does not certify the800px layout."
+    ]
+  },
+  "change": {
+    "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+    "beforeSha256": "908afbf398db98347cce403b22955e007e090bfea205ca7b0bf3d430334b16a0",
+    "afterSha256": "6fb5583f26940b4367a41af00909ed46a7ee6974e720d6e9460c4fc8159dbcc1",
+    "bytes": 11339,
+    "patch": "/workspace/scratch/2d1e0de37a31/r26-inspector-window-adjustment.patch",
+    "patchSha256": "e4bc8e3061fc3b60fa2edb4d119bba25b2a702588b11b7827d765f662f80844f",
+    "changedLines": "Two height900→800 replacements and one scenario comment.",
+    "staticExactness": "The new file exactly equals the R25 blob with only these three approved textual changes.",
+    "assertionsPreserved": [
+      "Original readyView including inspector>=0.5 and selected-card readiness",
+      "data-contained=false required",
+      "Finalidade heading fully in viewport",
+      "title/tabs/actions/close inside main and below bar",
+      "body/main overflow and actual outer scroll",
+      "larger reading space after sticky transition",
+      "Fatos reachable through explicit body scrolling with unchanged mainScroll",
+      "responsive bar/close/reselection/manifest/error/cleanup requirements"
+    ]
+  },
+  "retainedControls": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+      "sha256": "5fe04cccd8d25b8281773cd1299c1a0b8f98b41605ddf193f1f08a8b54bfe877",
+      "byteIdenticalToR25": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+      "sha256": "4f4aad54b7921b6d2e41fbaba08dd027d3cfb8f9e56eb9d3ee3fa7c8797dc550",
+      "byteIdenticalToR25": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "sha256": "e3aedb6e893d86a7e77a276b769ae7649166d5b9f8ae1a526074a46b933d5739",
+      "byteIdenticalToR25": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+      "sha256": "062e003ff15a02042d2704e7577b93dda98a5434de6f5b63ffbf18b30b19ef5e",
+      "byteIdenticalToR25": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "sha256": "5a2a0f33662095119433d2534e991ee85bd14e16ad389be47c2c7b25e5bd4de0",
+      "byteIdenticalToR25": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "sha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+      "byteIdenticalToR25": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "byteIdenticalToR25": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "byteIdenticalToR25": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+      "sha256": "6e1f9e32f5602f91b53bb2a976040b5a2c10e7c18e77dfd4a0c9ebd8efbd0f4d",
+      "byteIdenticalToR25": true
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright.production.config.ts",
+      "sha256": "3e56c9dff35df9188bfeabe79d5a1093f64ae5c582f0132d2f3486a8ea84a7d1",
+      "byteIdenticalToR25": true
+    },
+    {
+      "path": "packages/app-shell/playwright.config.ts",
+      "sha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+      "byteIdenticalToR25": true
+    },
+    {
+      "path": "script/test-ci-request.ts",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "byteIdenticalToR25": true
+    }
+  ],
+  "review": {
+    "parentApproved": true,
+    "independentChildConclusion": "Favor reducing height only, keep800 at1024width; runtime confirmation remains pending.",
+    "gitDiffCheckExitCode": 0,
+    "localTests": false,
+    "typecheck": false,
+    "build": false,
+    "commitOrPublish": false,
+    "runtime": "NOT_RUN"
+  },
+  "requestNote": "Root will publish follow-up and run only affected UI plus the E2E type program. Other unchanged product/program evidence remains source-bound toR25."
+}

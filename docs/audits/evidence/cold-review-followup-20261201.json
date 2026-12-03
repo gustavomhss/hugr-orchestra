@@ -1,0 +1,646 @@
+{
+  "schema_version": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "recorded_on": "2026-12-01",
+  "timezone": "America/Sao_Paulo",
+  "scope": "Continue the recovered 333ss session's cold review after PR #1791; six functional followups, qualified on Linux only.",
+  "pull_request": {
+    "number": 1797,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1797",
+    "base": "dev"
+  },
+  "baseline": {
+    "sha": "06e59f5b43a384b598f4a2efc514143f9981ab67",
+    "tree": "5621af213a1d25b67eb01ad388b49accff58072a"
+  },
+  "code_candidate": {
+    "sha": "c8cb5c2367bc1b233d99399f80f3f02b75a75bdc",
+    "tree": "0fa90a83e348fa8475110082bef5774e5f3c0cda"
+  },
+  "qualification_status": "complete_for_declared_linux_scope",
+  "findings": [
+    {
+      "key": "cli_ancestry",
+      "problem": "Unknown ancestry was cached as unrelated after a transient GET failure.",
+      "change": "Keep an unknown result retryable, propagate it across intermediate ancestors and cache only established membership.",
+      "red": [
+        "cli"
+      ],
+      "green": [
+        "cli"
+      ]
+    },
+    {
+      "key": "tui_auto_permission",
+      "problem": "A failed automatic reply silently lost its hidden pending request.",
+      "change": "Retain one decision and retry bounded-backoff delivery; stop on ACK, settled event, PermissionNotFound, SessionNotFound, disposal or cancellation.",
+      "red": [
+        "tui"
+      ],
+      "green": [
+        "tui"
+      ]
+    },
+    {
+      "key": "posix_file_identity",
+      "problem": "Path normalization treated literal backslashes and quotes as Windows/Git syntax; tree keys could collide.",
+      "change": "Normalize Windows paths only in Windows context, preserve POSIX names and trailing literal backslash roots, carry absolute paths for drag and use context-aware keys in both tree implementations.",
+      "red": [
+        "path"
+      ],
+      "green": [
+        "app"
+      ]
+    },
+    {
+      "key": "protected_desktop_startup",
+      "problem": "Protected health polling outlived its process generation and could contact a replacement listener.",
+      "change": "Use one generation-owned readiness task, cancel and join it on stop/replacement, propagate the same generation into credentials and confirmation requests, and preserve early-exit diagnostics.",
+      "red": [
+        "protected"
+      ],
+      "green": [
+        "desktop_lifecycle",
+        "desktop_generation"
+      ]
+    },
+    {
+      "key": "diagnostic_output_completeness",
+      "problem": "A public stream EOF caused by the Omni drain deadline was mistaken for complete physical stderr.",
+      "change": "Require natural-EOF provenance, matching observed byte count, no overflow, successful collector completion and sanitization before publishing text. Suppress text for missing provenance or any incomplete termination.",
+      "red": [
+        "desktop_diagnostics",
+        "core_diagnostics"
+      ],
+      "green": [
+        "core",
+        "desktop_diagnostics"
+      ]
+    },
+    {
+      "key": "relay_approval_routes",
+      "problem": "Declared routes alone did not constrain actual dynamic outputs or cross-graph cached routing writes.",
+      "change": "Preflight unknown maps, validate complete actual control packets before scheduling, retain static bridges and trusted retries, and isolate each installed wrapper's cache namespace.",
+      "red": [
+        "relay_static",
+        "relay_packets",
+        "relay_send",
+        "relay_cache"
+      ],
+      "green": [
+        "relay"
+      ],
+      "compatibility": "Reconstructing a guarded graph creates a new cache namespace. Runtime checks do not roll back effects already performed by the router and are not authenticated native-workflow authorization."
+    }
+  ],
+  "red_runs": {
+    "cli": {
+      "run_id": 46602010799,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602010799",
+      "snapshot_sha": "b67a8e3ad09c50e2ade33e5d37497d8b6e71d64f",
+      "pass": 1,
+      "fail": 1,
+      "note": "A transient 503 ancestry lookup became a cached negative; the child permission remained unanswered."
+    },
+    "tui": {
+      "run_id": 46610670293,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46610670293",
+      "snapshot_sha": "3c61549621be05e11404e09fc946c902c462bfa8",
+      "pass": 2,
+      "fail": 3,
+      "note": "Hydration/event 503 and lost ACK cases did not settle without another event."
+    },
+    "path": {
+      "run_id": 46610544968,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46610544968",
+      "snapshot_sha": "7a4f4ae13a28893ff14acbb5ea31470f514587fa",
+      "pass": 1,
+      "fail": 2,
+      "note": "Literal POSIX backslash and surrounding quotes did not survive the tab round trip."
+    },
+    "desktop_diagnostics": {
+      "run_id": 46610463301,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46610463301",
+      "snapshot_sha": "726d6a1d67b4238573765760f79757bc91a10459",
+      "pass": 0,
+      "fail": 1,
+      "note": "The root exited with code 17 while a descendant still owned stderr; drain-grace EOF published an incomplete diagnostic prefix."
+    },
+    "core_diagnostics": {
+      "run_id": 46611995534,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46611995534",
+      "snapshot_sha": "840c7833f105bd28c9519542ffa9fb0336383d2c",
+      "pass": 0,
+      "fail": 1,
+      "note": "The broker diagnostic consumer made the same incomplete-output assumption."
+    },
+    "protected": {
+      "run_id": 46612003044,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46612003044",
+      "snapshot_sha": "782d780a234887dfba7483b7c2b3c4039e80f1f5",
+      "pass": 1,
+      "fail": 1,
+      "note": "After stop, the old protected readiness loop contacted a replacement listener."
+    },
+    "relay_static": {
+      "run_id": 46610662134,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46610662134",
+      "snapshot_sha": "3371bf0d34a11dc0f918896906cf9da09392cd83",
+      "pass": 26,
+      "fail": 8,
+      "note": "Unbounded/empty conditional destination maps could enter approval nodes; existing positive controls stayed passing."
+    },
+    "relay_packets": {
+      "run_id": 46612010002,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46612010002",
+      "snapshot_sha": "1f82ad07638ccd8c274101f8f78ad09b4ab8cab0",
+      "pass": 6,
+      "fail": 3,
+      "note": "Snapshot over the first static-map fix still allowed actual Send/Command destinations to bypass approval."
+    },
+    "relay_send": {
+      "run_id": 46614726548,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46614726548",
+      "snapshot_sha": "8ed0f705f3bcc51aa7eac7b982933206e74b83a1",
+      "pass": 2,
+      "fail": 2,
+      "note": "A scalar StateGraph node could return Send directly; protected deploy executed before approval. The bridge controls passed."
+    },
+    "relay_cache": {
+      "run_id": 46615579471,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46615579471",
+      "snapshot_sha": "f0ca0b892197dd02f50737f3c7be164842b7b174",
+      "pass": 1,
+      "fail": 1,
+      "note": "A shared InMemoryCache reused another guarded graph's routing writes. Only deploy ran, without the safe router/bridge; separate-cache control passed."
+    }
+  },
+  "green_runs": {
+    "cli": {
+      "run_id": 46611982164,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46611982164",
+      "sha": "b9c2be6ec483ee3604283b86de82be9ae6be2a12",
+      "tree": "49924afe13330a3d4694de0c1ec4349fa0be8a03",
+      "branch": "ci-run-linux-333ss-cli-green",
+      "source": {
+        "sha": "5e9f7172b117950875a4adccd1c17bff8724995d",
+        "tree": "f2a054c5ce43796e9523c6c8dd86210716369417"
+      },
+      "request": {
+        "package": "cli",
+        "packageSelector": "packages/cli",
+        "directory": "apps/cli",
+        "runner": "bun",
+        "args": [
+          "./src/turn.test.ts",
+          "./src/turn-ancestry.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {
+          "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+        }
+      },
+      "pass": 14,
+      "fail": 0,
+      "skip": 0,
+      "assertions": 64,
+      "note": "turn.test.ts and ancestry regression; CLI implementation unchanged after this source."
+    },
+    "tui": {
+      "run_id": 46614322936,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46614322936",
+      "sha": "70c9b567423e6618b0297f7bb34804cf295db02e",
+      "tree": "b1cf885af9a2ba7de80d1862ee239b272e5810da",
+      "branch": "ci-run-linux-333ss-tui-final",
+      "source": {
+        "sha": "d58f851c7a3099eac362db8edf36a0adca9ac2be",
+        "tree": "d1d4770e83df54c22abc2b6905f31830ce6daa2a"
+      },
+      "request": {
+        "package": "tui",
+        "packageSelector": "packages/tui",
+        "directory": "packages/tui",
+        "runner": "bun",
+        "args": [
+          "./test/cli/cmd/tui/sync-auto-permission.test.tsx",
+          "./test/cli/cmd/tui/sync-live-hydration.test.tsx",
+          "./test/cli/cmd/tui/sync-recovery-boundaries.test.tsx",
+          "--timeout",
+          "120000"
+        ],
+        "env": {
+          "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+        }
+      },
+      "pass": 38,
+      "fail": 0,
+      "skip": 0,
+      "assertions": 236,
+      "note": "Mounted HTTP/SSE recovery, including SessionNotFound termination, lost ACK, scheduled cancellation and disposal."
+    },
+    "app": {
+      "run_id": 46613118415,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46613118415",
+      "sha": "ae4e1374a549ebdf165b55d9b6653470b00c0be3",
+      "tree": "3d27fc784dfcd2644ca955e2b566d066c25ad0d1",
+      "branch": "ci-run-linux-333ss-app-green",
+      "source": {
+        "sha": "6365d9d2437995db0b63966797d035e53bcea355",
+        "tree": "79bda02402d8f23901e04bfce9fe22ba28c007d1"
+      },
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./src/context/file/path.test.ts",
+          "./src/context/file/path-literals.test.ts",
+          "./src/context/file/read.test.ts",
+          "./src/components/file-tree-v2-model.test.ts",
+          "./src/components/file-tree.test.ts",
+          "./src/components/prompt-input/build-request-parts.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {
+          "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+        }
+      },
+      "pass": 79,
+      "fail": 0,
+      "skip": 0,
+      "assertions": 263,
+      "note": "Six files including physical POSIX names, both tree models, read/tab/drag identities and build-request-parts. A later non-null assertion corrected only test typing."
+    },
+    "core": {
+      "run_id": 46613125950,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46613125950",
+      "sha": "6db90b301563162be163ebb5294c4b0701f7a42d",
+      "tree": "dc25a9e0819540e872c6b63d1224e7ade82ae4ba",
+      "branch": "ci-run-linux-333ss-core-green",
+      "source": {
+        "sha": "6365d9d2437995db0b63966797d035e53bcea355",
+        "tree": "79bda02402d8f23901e04bfce9fe22ba28c007d1"
+      },
+      "request": {
+        "package": "core",
+        "packageSelector": "packages/core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/tcp-proxy-startup.test.ts",
+          "./test/tcp-proxy-completion.test.ts",
+          "./test/tcp-proxy.test.ts",
+          "./test/effect/omni-spawner-output.test.ts",
+          "./test/effect/omni-spawner.test.ts",
+          "./test/effect/omni-spawner-routing.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {
+          "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+        }
+      },
+      "pass": 35,
+      "fail": 0,
+      "skip": 1,
+      "assertions": 215,
+      "note": "Six Core files. The single skipped case is Darwin-specific; this Linux run does not qualify it."
+    },
+    "desktop_diagnostics": {
+      "run_id": 46613137064,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46613137064",
+      "sha": "2e29d6fc09624e5b3950c95bcf0a6f8fe6d37e99",
+      "tree": "3105435d357ab9906430758e8788b5a4aa56f3ec",
+      "branch": "ci-run-linux-333ss-desktop-green",
+      "source": {
+        "sha": "6365d9d2437995db0b63966797d035e53bcea355",
+        "tree": "79bda02402d8f23901e04bfce9fe22ba28c007d1"
+      },
+      "request": {
+        "package": "desktop",
+        "packageSelector": "packages/desktop",
+        "directory": "apps/desktop",
+        "runner": "bun",
+        "args": [
+          "./src/main/native-fixture-diagnostics.test.ts",
+          "./src/main/cold-desktop-repro.test.ts",
+          "./src/main/live-outbox-native.test.ts",
+          "./src/main/live-delivery-manager.native.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {
+          "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+        }
+      },
+      "pass": 12,
+      "fail": 0,
+      "skip": 0,
+      "assertions": 133,
+      "note": "Real Omni/Node diagnostic control plus existing complete-output, sanitization and native delivery cases."
+    },
+    "desktop_lifecycle": {
+      "run_id": 46614331962,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46614331962",
+      "sha": "55e4651fd9c019d6dc83033071dae4560d161203",
+      "tree": "574ec98a960fefe2e271586591766a4c228a093c",
+      "branch": "ci-run-linux-333ss-desktop-final",
+      "source": {
+        "sha": "d58f851c7a3099eac362db8edf36a0adca9ac2be",
+        "tree": "d1d4770e83df54c22abc2b6905f31830ce6daa2a"
+      },
+      "request": {
+        "package": "desktop",
+        "packageSelector": "packages/desktop",
+        "directory": "apps/desktop",
+        "runner": "bun",
+        "args": [
+          "./src/main/owned-serve-protected.test.ts",
+          "./src/main/owned-serve.test.ts",
+          "./src/main/owned-serve-omni.test.ts",
+          "--timeout",
+          "180000"
+        ],
+        "env": {
+          "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+        }
+      },
+      "pass": 22,
+      "fail": 0,
+      "skip": 0,
+      "assertions": 82,
+      "note": "Three files including protected polling, restart, timeout and the existing early-exit error contract."
+    },
+    "desktop_generation": {
+      "run_id": 46615482541,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46615482541",
+      "sha": "25491fda7cb60bda219aec033ead7490f63c670f",
+      "tree": "c8cf6c44c2a4c8ec4bb9b64fa5c6b28619cf7c14",
+      "branch": "ci-run-linux-333ss-protected-final",
+      "source": {
+        "sha": "10ee3891c333ff27a2ce0d04ddded2eb3c8d7cb4",
+        "tree": "6c7a0469374b8a09e1b3d9ffc0b8b280dd3af6ab"
+      },
+      "request": {
+        "package": "desktop",
+        "packageSelector": "packages/desktop",
+        "directory": "apps/desktop",
+        "runner": "bun",
+        "args": [
+          "./src/main/owned-serve-protected.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {
+          "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER": "1"
+        }
+      },
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "assertions": 17,
+      "note": "Requalified the generation-bound confirmation availability and stop/replacement boundary after the missing-signal repair. A later optional method call preserves the strict true assertion."
+    },
+    "relay": {
+      "run_id": 46616087216,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46616087216",
+      "sha": "299334e1411a042dfc0aec27f155fd92ef513804",
+      "tree": "09232bf5c8aac7d5ff69e54a2b777eca9fcc3694",
+      "branch": "ci-run-linux-333ss-relay-qualified",
+      "source": {
+        "sha": "c8cb5c2367bc1b233d99399f80f3f02b75a75bdc",
+        "tree": "0fa90a83e348fa8475110082bef5774e5f3c0cda"
+      },
+      "request": {
+        "package": "relay",
+        "packageSelector": "packages/relay",
+        "directory": "modules/relay",
+        "runner": "pytest",
+        "args": [
+          "tests/test_relay_approval_routes.py",
+          "tests/test_relay_dynamic_routes.py",
+          "tests/test_relay_approval_reuse.py",
+          "tests/test_relay_approval_fanout.py",
+          "tests/test_relay_routing_compatibility.py",
+          "tests/test_relay_approval_joins.py",
+          "tests/test_orchestra_relay_gates.py",
+          "tests/test_orchestra_relay_ledger.py",
+          "tests/test_docs.py",
+          "tests/test_relay_direct_send.py",
+          "tests/test_relay_cache_isolation.py",
+          "tests/test_relay_cache_compatibility.py",
+          "tests/test_333ss_docs_index.py"
+        ],
+        "env": {}
+      },
+      "pass": 106,
+      "fail": 0,
+      "skip": 0,
+      "note": "Thirteen selected files including direct Send, separate/shared cache, sync/async cache hits and fresh per-thread approval, existing gates/ledger/joins, structural docs and generated index. One docs-index test exists only in the hosted snapshot."
+    }
+  },
+  "prior_candidate_runs": [
+    {
+      "run_id": 46611988091,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46611988091",
+      "result": "37 pass / 0 fail",
+      "role": "TUI before the additional SessionNotFound terminal case; superseded by 38-pass run."
+    },
+    {
+      "run_id": 46613145546,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46613145546",
+      "result": "9 pass / 0 fail",
+      "role": "Initial Desktop lifecycle controls before preserving the explicit early-exit reason."
+    },
+    {
+      "run_id": 46614315173,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46614315173",
+      "result": "96 pass / 0 fail",
+      "role": "Relay before final independent direct-Send and cache findings; not a final approval."
+    }
+  ],
+  "typecheck": {
+    "method": "Temporary hosted-only test-ci harness invoking bun typecheck through AppProcess, serially; no harness committed as product.",
+    "initial": {
+      "run_id": 46614338567,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46614338567",
+      "snapshot_sha": "66835549a7458ad2572cf2305d4c13bb570619bb",
+      "package_results": {
+        "apps/cli": "PASS",
+        "packages/tui": "PASS",
+        "packages/core": "PASS",
+        "packages/app-shell": "FAIL",
+        "apps/desktop": "FAIL"
+      },
+      "failures": [
+        "Map.get returned string | undefined in a new App test expectation.",
+        "A Desktop StopQuery credential call omitted the newly required generation signal."
+      ]
+    },
+    "repair": {
+      "run_id": 46615314562,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46615314562",
+      "snapshot_sha": "58ae9b41408b290cd14c91732dc41a0b5561c83b",
+      "package_results": {
+        "packages/app-shell": "PASS",
+        "apps/desktop": "PASS"
+      },
+      "extra_desktop_controls": "FAIL: isAvailable is optional in the public type; repaired with an optional call while retaining the strict true assertion."
+    },
+    "extra_control_scope": [
+      "apps/desktop/src/main/cold-desktop-repro.test.ts",
+      "apps/desktop/src/main/native-fixture-diagnostics.fixture.ts",
+      "apps/desktop/src/main/owned-serve-protected.test.ts",
+      "apps/desktop/src/main/owned-serve-protected.fixture.ts"
+    ],
+    "scope_limit": "Desktop's ordinary config excludes tests and fixtures; a supplemental config explicitly includes the four changed files.",
+    "final_desktop": {
+      "run_id": 46616095555,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46616095555",
+      "sha": "9bc87e5e094c6235b2f8950f3f2758bf4fc19cff",
+      "tree": "8c4dc55ffb40f255a5984db9ada1c3dbdc3b764f",
+      "branch": "ci-run-linux-333ss-types-qualified",
+      "source": {
+        "sha": "c8cb5c2367bc1b233d99399f80f3f02b75a75bdc",
+        "tree": "0fa90a83e348fa8475110082bef5774e5f3c0cda"
+      },
+      "request": {
+        "package": "core",
+        "packageSelector": "packages/core",
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/333ss-typecheck.test.ts",
+          "--timeout",
+          "600000"
+        ],
+        "env": {}
+      },
+      "package": "apps/desktop",
+      "package_exit": 0,
+      "extra_control_config_exit": 0,
+      "result": "PASS"
+    },
+    "conclusion": "All five affected package commands returned zero in the recorded runs; the supplemental four-file Desktop test/fixture config also returned zero after its type correction."
+  },
+  "reviews": [
+    {
+      "scope": "CLI and TUI",
+      "reviewer": "recuperar_origem, independent of their implementation",
+      "result": "APPROVE with the additional SessionNotFound terminal handling subsequently implemented and reviewed."
+    },
+    {
+      "scope": "App file identity",
+      "reviewer": "cli_tui_fix, independent of App implementation",
+      "result": "APPROVE after POSIX root and V2 key fixes; root reviewed the later test-only non-null assertion."
+    },
+    {
+      "scope": "Desktop/Core",
+      "reviewer": "cli_tui_fix, independent of Desktop/Core implementation",
+      "result": "APPROVE after the explicit early-exit abort reason; root separately reviewed the subsequent generation-bound confirmation and test typing deltas."
+    },
+    {
+      "scope": "Relay",
+      "reviewer": "cli_tui_fix identified additional cases; root reviewed final code independently of relay_fix",
+      "result": "APPROVE for the declared scope at c8cb5c2367bc1b233d99399f80f3f02b75a75bdc after all four Relay RED controls and the 106-pass qualification.",
+      "limits": "Review is static source analysis plus separately linked hosted controls, not a GitHub account approval or a global security certification."
+    }
+  ],
+  "limits": [
+    "All newly dispatched runtime tests used Ubuntu 24.04; no new Windows or macOS run was requested.",
+    "The Darwin-specific Core case remains skipped on Linux.",
+    "Each green applies to its recorded snapshot and selected files. This receipt is not a new full-suite qualification of every package at the final documentation commit.",
+    "The App filesystem controls exercise production list/tree/tab/read logic through a filesystem-backed SDK seam, not a mounted browser DOM or live Server HTTP.",
+    "The original 65 findings retain their historical disposition; these six followups are tracked separately.",
+    "Historical Cassandra/broker and Desktop incident causes remain UNKNOWN. New diagnostic protections do not retrospectively establish those causes.",
+    "G3's historical Windows portability gap was already closed by PR #1653: full runs 46105251754 and 46105952997 passed all 142 tests on both Linux and Windows, including nominal PASS records for the three prior failures. See docs/audits/evidence/g3-qualification-recovery-20261201.json. These are recovered historical runs, not fresh Windows execution of all current dev.",
+    "The H1-H14/N1-N2 inventory established document coverage, not a new behavioral certification of this candidate."
+  ],
+  "continuity_receipt": "docs/audits/evidence/recovery-reconciliation-20261201.json",
+  "source_manifest": {
+    "algorithm": "sha256",
+    "source_commit": "c8cb5c2367bc1b233d99399f80f3f02b75a75bdc",
+    "files": {
+      "apps/cli/src/turn-ancestry.test.ts": "8a0092350055112ca48f71d5e0204b9e58bed469a0de28d900a6afa5dd68344e",
+      "apps/cli/src/turn.ts": "3db6fce82a7a71a34c7751bd6ba3301fe8923603ff3604ba636cec23c0d75825",
+      "apps/desktop/src/main/cold-desktop-repro.test.ts": "7966fed46074f8f44f90df362bd96057ec07b7f4208b8560705f84c8fff3213e",
+      "apps/desktop/src/main/native-fixture-diagnostics.fixture.ts": "7efac6e8818040e487bc91b75201b597ca683056b8b8c263d9d62f702a004cf7",
+      "apps/desktop/src/main/owned-serve-protected.fixture.ts": "da042fd01da09f7b45018434306635958d92ec2fc71443def8c82a701aca3e1e",
+      "apps/desktop/src/main/owned-serve-protected.test.ts": "7faec79bb94ebe0089bd759371440df1ef1018df60823505e7ca44562ce13087",
+      "apps/desktop/src/main/owned-serve.ts": "104dc76d9f305ee356addc9864aeff406eee802c9d0c54dfaa9a6fbae8eb3a3c",
+      "docs/guides/mcp-and-cli-failures.md": "18a47986c0ae790955ca6c34a5ebd37ad9b4a69f6ec1e058a9e9ce503d532591",
+      "docs/guides/session-requests.md": "19902502e32708623ed9054b099200d4c5f2628bf26fa2b0ef81b23d8b81a239",
+      "modules/relay/SPEC.md": "125cde67fdd6b598320a57b4e7dbebb61e90097507c4236465997fdb08150f83",
+      "modules/relay/docs/INDEX.md": "15a4207b405e4fc74db792b12e6d10c0c52107197819d5ba25b278a9fc151e76",
+      "modules/relay/docs/skills.json": "17c65233fed02e0ecf55a825138a3219d42ace6daa45556e8d1fadefc00decac",
+      "modules/relay/docs/skills/relay-langgraph/SKILL.md": "1290ae7ff4d97546c2e272df626ee9363f4def87e84c21a7ee9c75d3be5442e5",
+      "modules/relay/lib/orchestra_relay/README.md": "1b0b69305a61e85dc26e1b944059f655974fde969c01617e093ac8f0ae3bab46",
+      "modules/relay/lib/orchestra_relay/__init__.py": "e050ce0cf76e1307c071f0a8e72adf75e6e63b39ab3caa92f64d2803d48554f8",
+      "modules/relay/lib/orchestra_relay/_routing.py": "6a29895e07d4c6484d62f77e658750cbd039d6d6d40f05960132b8eb352a8145",
+      "modules/relay/tests/test_relay_approval_fanout.py": "34c33ebe452b944fc485ceecc73d89dee19b53ab8e83091f2a7a00a533d8d034",
+      "modules/relay/tests/test_relay_approval_reuse.py": "dcec6a295a25305a8c720438e39136876613615acf8ee87d03852fcc610ac7de",
+      "modules/relay/tests/test_relay_approval_routes.py": "cfdc91adf7d2e83db871e4cfd12f52d2e020a00ee93d2c4abfa594ea96e00dce",
+      "modules/relay/tests/test_relay_cache_compatibility.py": "42d3f50dbcc141776dc9ca05c8c36a3d9cec7443d1a14ce74c08efb455c60067",
+      "modules/relay/tests/test_relay_cache_isolation.py": "fd0c7fe7b954a4539eeef78587a9174d7be47df06c909202b17180c1cc3b6f41",
+      "modules/relay/tests/test_relay_direct_send.py": "7794101a42af024f02c9997559da8c1ea17844efea27c101ae977f2a9954ef71",
+      "modules/relay/tests/test_relay_dynamic_routes.py": "3ba91cfe71185146cc59adb852cd114b266c3df0d95397f996c537c402cf843b",
+      "modules/relay/tests/test_relay_routing_compatibility.py": "95ef5bb66fa32bb5d8b69107e0f192348b69613a0f66d3509b0df70da38286b2",
+      "packages/app-shell/src/components/file-tree-v2-model.test.ts": "2d76da08b9be5187a7afe5706f90c33fbbe367029c8690bc18343457eb5868d4",
+      "packages/app-shell/src/components/file-tree-v2-model.ts": "64f094464608a87334a517faaeaa1016a14024df9e5113ff7b71ec0dbe083911",
+      "packages/app-shell/src/components/file-tree-v2.tsx": "e0011739615adfd23f2370a939f387c409e193aafb53bd012cd94140803bc3ac",
+      "packages/app-shell/src/components/file-tree.tsx": "c59c82b2106dd7f99687f4a6de9446bbc1460b2c0e7c73bac7c9cf06244061a9",
+      "packages/app-shell/src/context/file.tsx": "4a33f7649c0cec56709aa0b867709e435f56932865cfa473387ef5610d49999f",
+      "packages/app-shell/src/context/file/path-literals.test.ts": "72956908be0be18233cb1f40c6b07f02a11bb6d85ff9dfae7a1358e84a05b9e2",
+      "packages/app-shell/src/context/file/path.test.ts": "e18cdbf517d748fe37a63ea1e1823fb218622a7cf6e9604d3b14f75de6935903",
+      "packages/app-shell/src/context/file/path.ts": "8c0d629f4c07a82e29186eb036de2275fe4dc934768ff572b80a84048ba577d7",
+      "packages/app-shell/src/context/file/read.ts": "e1a06806f3714d974532172c771894ab1f044afffbd56deb5061c76db86d6fd9",
+      "packages/core/src/omni-output.ts": "ef14da3d1f499b92d8693f05814aed2956bfee7d418fc5d710c0bcc23b44f0d9",
+      "packages/core/src/omni-spawner.ts": "6b5a7dd2bfb8e0c9218d2958fc35abf67c21abc8607617f06882a00fb82fc1fc",
+      "packages/core/src/tcp-proxy-startup.ts": "cc94838a56c162bdfb5cf990b3d5c83835653a731a673624365eb02a7984cdf9",
+      "packages/core/test/tcp-proxy-completion.test.ts": "029b8d3aa908483f8dccc7d3bbc6366d59ae155bbb706ef806eb71b3aa64bc06",
+      "packages/core/test/tcp-proxy-startup.test.ts": "0d470edb338cc53279f3ee7836ebe4c1ab086cac666792941fc3a152ffa18c1f",
+      "packages/tui/src/context/auto-permission.ts": "93afc7d6518893c5fb0c81c0c92374fc13107f91548282fe3a073f1a7e706f7c",
+      "packages/tui/src/context/sync.tsx": "38c1edbe9b631a812bbb645f6c2a9f53151b7ba6be80e1b422bf06125356a92c",
+      "packages/tui/test/cli/cmd/tui/sync-auto-permission.test.tsx": "338b68b2b03016c21e8674d2f85b5a26f8da35a8c02320aa2ef460c0e88abd01"
+    },
+    "purpose": "Freeze the 41 changed code, test and guide files before adding this receipt. The final publication adds only this receipt and the continuation section in remediation-plan.md; it does not change these files."
+  },
+  "guards": {
+    "source": "c8cb5c2367bc1b233d99399f80f3f02b75a75bdc",
+    "runs": [
+      {
+        "run_id": 46616022887,
+        "name": "guards",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46616022887",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 46616022840,
+        "name": "atlas-guard",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46616022840",
+        "conclusion": "success"
+      }
+    ],
+    "publication_limit": "The final documentation commit is checked again by the PR's automatic guards before merge; its results are visible on the PR rather than self-referenced in this file."
+  },
+  "relay_runtime": {
+    "python": "3.12",
+    "langgraph": "1.2.24",
+    "langchain_core": "1.8.5",
+    "langgraph_checkpoint": "4.3.2",
+    "scope": "Versions installed in the hosted Relay qualification logs."
+  },
+  "errata": [
+    {
+      "recorded_on": "2026-12-01",
+      "scope": "G3 evidence recovery",
+      "superseded_statement": "G3 Windows qualification remains incomplete: run 46104772911 had 139 pass / 3 fail; focused run 46104921677 had 77 pass but did not run the three failing default-headers/write assertions. The current planner excludes Windows httpapi-codegen, so a later full green does not close that gap.",
+      "correction": "The earlier recovery missed the full matrices after the 77-test focused run; the historical gap is qualified.",
+      "evidence_receipt": "docs/audits/evidence/g3-qualification-recovery-20261201.json",
+      "six_followup_qualifications_changed": false
+    }
+  ]
+}

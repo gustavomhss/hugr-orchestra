@@ -1,0 +1,671 @@
+import { createEffect, createMemo, createUniqueId, For, Show } from "solid-js"
+import { createStore } from "solid-js/store"
+import { useLanguage } from "../../../../context/language"
+import { Icon } from "../kit/chips"
+import { Btn } from "../kit/controls"
+import { ExplorerNodeCard } from "./explorer-node-card"
+import { ExplorerObjectInspector } from "./exploration-inspector"
+import { ExplorerObjectRelations, ExplorerPagination, ExplorerRelations } from "./exploration-relations"
+import { createExplorerMap } from "./exploration-map"
+import { EXPLORER_DETAIL_LEVELS, explorerPage, projectExplorerRelations, searchExplorerNodes } from "./exploration"
+import { NodeKind, nodeIcon, ReadContext, SourceLink } from "./read-context"
+import type { AtlasExplorerNode, AtlasExplorerProps } from "./types"
+import type { ExplorerDetailLevel, ExplorerIntegration, ExplorerLane } from "./exploration"
+import "./atlas-v2.css"
+import "./exploration.css"
+
+export { ExplorerNodeCard } from "./explorer-node-card"
+export type AtlasExplorerInput = AtlasExplorerProps & ExplorerIntegration
+
+export function AtlasExplorer(props: AtlasExplorerInput) {
+  const language = useLanguage()
+  const markerId = `atlas-arrow-${createUniqueId()}`
+  let relationOpener: HTMLElement | SVGElement | undefined
+  let relationButton: HTMLButtonElement | undefined
+  const [view, setView] = createStore({
+    filter: "",
+    presentation: "map" as "map" | "list",
+    detailLevel: "standard" as ExplorerDetailLevel,
+    relation: undefined as string | undefined,
+    pages: { consumers: 0, inside: 0, dependencies: 0 },
+    searchPage: 0,
+  })
+  const filter = () => props.filter ?? view.filter
+  const presentation = () => props.presentation ?? view.presentation
+  const detailLevel = () => props.detailLevel ?? view.detailLevel
+  const selectedRelation = () => (props.onSelectRelation ? props.relationSelection : view.relation)
+  const visible = createMemo(() => [...props.consumers, ...props.inside, ...props.dependencies])
+  const nodes = createMemo(
+    () => new Map([...(props.catalogNodes ?? []), props.scope, ...visible()].map((node) => [node.id, node])),
+  )
+  const projection = createMemo(() =>
+    projectExplorerRelations(props.scope.id, visible(), props.edges, props.catalogEdges),
+  )
+  const relations = () => projection().relations
+  const dependencyCount = () => relations().filter((edge) => edge.relation === "depends-on").length
+  const searching = () => !!filter().trim()
+  const search = createMemo(() => searchExplorerNodes(props.catalogNodes ?? visible(), props.scope.id, filter()))
+  const searchPage = createMemo(() => explorerPage(search(), view.searchPage, 12))
+  const searchIdentity = createMemo(() => `${props.scope.id}\0${filter()}`)
+  createEffect(() => {
+    searchIdentity()
+    setView("searchPage", 0)
+  })
+  const target = () => props.preparationTarget ?? props.scope
+  const boundaries = () =>
+    props.consumers.length
+      ? props.dependencies.length
+        ? "both"
+        : "consumers"
+      : props.dependencies.length
+        ? "dependencies"
+        : "none"
+  const map = createExplorerMap({
+    scope: () => props.scope.id,
+    revision: () => props.read.revision,
+    selection: () => props.selection?.node.id,
+    selectedRelation,
+    presentation,
+    detailLevel,
+    relations,
+    pages: () => view.pages,
+    onRestorePages: (pages) => setView("pages", pages),
+    onRestoreDetail: (level) => {
+      if (!props.onChangeDetailLevel) setView("detailLevel", level)
+    },
+    onClearSelection: props.onClearSelection,
+    viewportCache: props.viewportCache,
+  })
+
+  function changeFilter(value: string) {
+    if (!searching()) map.remember()
+    if (!value.trim()) map.restoreViewport()
+    props.onChangeFilter ? props.onChangeFilter(value) : setView("filter", value)
+  }
+
+  function changePresentation(value: "map" | "list") {
+    map.remember()
+    props.onChangePresentation ? props.onChangePresentation(value) : setView("presentation", value)
+  }
+
+  function changeDetail(level: ExplorerDetailLevel) {
+    map.preserveViewport()
+    props.onChangeDetailLevel ? props.onChangeDetailLevel(level) : setView("detailLevel", level)
+  }
+
+  function selectRelation(id: string | undefined, keyboard = false) {
+    if (id && !selectedRelation()) {
+      const element = document.activeElement
+      if (element instanceof HTMLElement || element instanceof SVGElement) relationOpener = element
+    }
+    props.onSelectRelation ? props.onSelectRelation(id) : setView("relation", id)
+    if (keyboard && id) map.focusInspector()
+  }
+
+  function closeRelation() {
+    selectRelation(undefined)
+    queueMicrotask(() => {
+      if (relationOpener?.isConnected) return relationOpener.focus({ preventScroll: true })
+      if (props.selection) return map.focusInspector()
+      relationButton?.focus({ preventScroll: true })
+    })
+  }
+
+  function selectNode(id: string) {
+    if (!props.onSelectRelation) setView("relation", undefined)
+    props.onSelect(id)
+  }
+
+  function drill(id: string) {
+    map.remember()
+    if (!props.onSelectRelation) setView("relation", undefined)
+    props.onDrill(id)
+  }
+
+  function relationLabel(id: string) {
+    const edge = relations().find((edge) => edge.id === id)
+    return edge
+      ? language.t("orchestra.atlas.exploration.relations.inspect", {
+          from: nodes().get(edge.from)?.title ?? edge.from,
+          to: nodes().get(edge.to)?.title ?? edge.to,
+        })
+      : language.t("orchestra.atlas.exploration.relations.title")
+  }
+
+  function lane(name: ExplorerLane, items: readonly AtlasExplorerNode[]) {
+    const page = () => explorerPage(items, view.pages[name])
+    const title = () =>
+      language.t(
+        name === "consumers"
+          ? "orchestra.atlas.v2.consumers"
+          : name === "inside"
+            ? "orchestra.atlas.v2.inside"
+            : "orchestra.atlas.v2.dependencies",
+      )
+    return (
+      <section class={`atv-lane atv-lane-${name}`} aria-label={title()}>
+        <Show when={name !== "inside"}>
+          <header class="atv-lane-heading">
+            <div>
+              <h2>{title()}</h2>
+              <span>{items.length}</span>
+            </div>
+            <p>
+              {language.t(
+                name === "consumers"
+                  ? "orchestra.atlas.v2.consumers.description"
+                  : "orchestra.atlas.v2.dependencies.description",
+              )}
+            </p>
+          </header>
+        </Show>
+        <div class="atv-lane-nodes" ref={(element) => map.registerLane(name, element)} onScroll={map.onScroll}>
+          <For
+            each={page().items}
+            fallback={
+              <p class="atv-lane-empty">
+                {language.t(
+                  name === "consumers"
+                    ? "orchestra.atlas.v2.noConsumers"
+                    : name === "inside"
+                      ? "orchestra.atlas.v2.noChildren"
+                      : "orchestra.atlas.v2.noDependencies",
+                )}
+              </p>
+            }
+          >
+            {(node) => (
+              <ExplorerNodeCard
+                node={node}
+                scopePath={props.scope.path || props.scope.id}
+                selected={props.selection?.node.id === node.id}
+                detailLevel={presentation() === "list" ? "detail" : detailLevel()}
+                owners={props.getDetail?.(node.id)?.owners}
+                onSelect={selectNode}
+                onDrill={drill}
+                onInspectKeyboard={map.focusInspector}
+                register={(element) => map.registerNode(name, node.id, element)}
+              />
+            )}
+          </For>
+        </div>
+        <Show when={name === "inside" && map.view.insideScroll.overflow}>
+          <div
+            class="atv-lane-scroll"
+            data-above={map.view.insideScroll.above}
+            data-below={map.view.insideScroll.below}
+          >
+            <Show when={map.view.insideScroll.above > 0}>
+              <button type="button" class="atv-lane-scroll-up" onClick={() => map.scrollInside(-1)}>
+                <Icon name="chev" />
+                {language.plural("orchestra.atlas.v2.map.above", map.view.insideScroll.above, {
+                  n: map.view.insideScroll.above,
+                })}
+              </button>
+            </Show>
+            <Show when={map.view.insideScroll.below > 0}>
+              <button type="button" class="atv-lane-scroll-down" onClick={() => map.scrollInside(1)}>
+                {language.plural("orchestra.atlas.v2.map.below", map.view.insideScroll.below, {
+                  n: map.view.insideScroll.below,
+                })}
+                <Icon name="chev" />
+              </button>
+            </Show>
+          </div>
+        </Show>
+        <Show when={page().last > 0}>
+          <ExplorerPagination
+            page={page()}
+            onChange={(next) => {
+              setView("pages", name, next)
+              map.startLane(name)
+            }}
+          />
+        </Show>
+      </section>
+    )
+  }
+
+  const searchResults = () => (
+    <div class="atv-explorer-search" data-atlas-v2="explorer-search">
+      <header>
+        <h2>
+          {language.plural("orchestra.atlas.exploration.search.results", search().length, { n: search().length })}
+        </h2>
+        <p>{language.t("orchestra.atlas.exploration.search.scope", { name: props.scope.title })}</p>
+      </header>
+      <div
+        class="atv-explorer-search-results"
+        onKeyDown={(event) => {
+          if (!(event.target instanceof HTMLElement) || !event.target.classList.contains("atv-node-select")) return
+          if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return
+          const buttons = [...event.currentTarget.querySelectorAll<HTMLButtonElement>(".atv-node-select")]
+          const current = buttons.indexOf(event.target as HTMLButtonElement)
+          const next =
+            event.key === "Home"
+              ? 0
+              : event.key === "End"
+                ? buttons.length - 1
+                : current + (event.key === "ArrowUp" ? -1 : 1)
+          if (!buttons[next]) return
+          event.preventDefault()
+          buttons[next].focus()
+        }}
+      >
+        <For
+          each={searchPage().items}
+          fallback={
+            <div class="atv-read-state">
+              <Icon name="search" />
+              <h2>{language.t("orchestra.atlas.v2.filter.empty")}</h2>
+              <p>{language.t("orchestra.atlas.exploration.search.emptyHint")}</p>
+            </div>
+          }
+        >
+          {(result) => (
+            <div class="atv-explorer-search-item">
+              <ExplorerNodeCard
+                node={result.node}
+                scopePath={props.scope.path}
+                selected={props.selection?.node.id === result.node.id}
+                detailLevel="detail"
+                owners={props.getDetail?.(result.node.id)?.owners}
+                onSelect={selectNode}
+                onDrill={drill}
+                onInspectKeyboard={map.focusInspector}
+              />
+              <Show when={result.matched === "purpose" && result.node.purpose}>
+                {(purpose) => (
+                  <div class="atv-explorer-search-proof">
+                    <span>{language.t("orchestra.atlas.v2.purpose")}</span>
+                    <SourceLink source={purpose().source} onOpen={props.onOpenSource} />
+                  </div>
+                )}
+              </Show>
+            </div>
+          )}
+        </For>
+      </div>
+      <Show when={searchPage().last > 0}>
+        <ExplorerPagination page={searchPage()} onChange={(page) => setView("searchPage", page)} />
+      </Show>
+    </div>
+  )
+
+  return (
+    <div
+      class="atlas-v2 atv-explorer"
+      data-atlas-v2="explorer"
+      data-detail-level={detailLevel()}
+      ref={map.registerRoot}
+      data-contained={map.view.contained ? "true" : "false"}
+      style={{
+        "--atv-viewport-height": `${Math.max(0, map.view.viewportHeight)}px`,
+        "--atv-inspector-inset":
+          map.view.inspectorInset === undefined ? undefined : `${map.view.inspectorInset}px`,
+        "--atv-inspector-height":
+          map.view.inspectorHeight === undefined ? undefined : `${map.view.inspectorHeight}px`,
+      }}
+    >
+      <header class="atv-page-head">
+        <div class="atv-page-heading">
+          <nav class="atv-breadcrumb" aria-label={language.t("orchestra.atlas.v2.breadcrumb")}>
+            <For each={props.breadcrumbs}>
+              {(node, index) => (
+                <>
+                  <Show when={index() > 0}>
+                    <Icon name="arrow" />
+                  </Show>
+                  <Show when={node.id !== props.scope.id} fallback={<span aria-current="page">{node.title}</span>}>
+                    <button type="button" onClick={() => drill(node.id)}>
+                      {node.title}
+                    </button>
+                  </Show>
+                </>
+              )}
+            </For>
+          </nav>
+          <div class="atv-title-line">
+            <span class="atv-page-icon">
+              <Icon name={nodeIcon(props.scope)} />
+            </span>
+            <div>
+              <h1 title={props.scope.path || props.scope.id}>{props.scope.title}</h1>
+            </div>
+          </div>
+          <Show when={props.scope.purpose}>{(purpose) => <p class="atv-page-description">{purpose().text}</p>}</Show>
+        </div>
+        <div class="atv-preparation" data-preparation-target={target().id}>
+          <span>
+            {language.t("orchestra.atlas.v2.prepare.target")}
+            <strong title={target().path}>{target().title}</strong>
+          </span>
+          <Btn
+            label={language.t("orchestra.atlas.v2.prepare")}
+            icon="stack"
+            disabled={!props.onPrepare}
+            tip={!props.onPrepare ? language.t("orchestra.atlas.v2.prepare.unavailable") : undefined}
+            ariaLabel={language.t("orchestra.atlas.v2.prepare.for", { name: target().title })}
+            onClick={() => props.onPrepare?.(target().id)}
+          />
+        </div>
+      </header>
+      <div class="atv-read-strip">
+        <ReadContext read={props.read} onOpenSource={props.onOpenSource} compact />
+        <Show when={props.impactOrigin}>
+          {(origin) => (
+            <div
+              class="atv-impact-origin"
+              data-impact-origin={origin().id}
+              title={language.t("orchestra.atlas.v2.impact.fixed")}
+            >
+              <Icon name="relations" />
+              <span>
+                {language.t("orchestra.atlas.v2.impact.origin")}
+                <button
+                  type="button"
+                  onClick={() => selectNode(origin().id)}
+                  aria-label={language.t("orchestra.atlas.v2.inspect", { name: origin().title })}
+                >
+                  {origin().title}
+                </button>
+              </span>
+            </div>
+          )}
+        </Show>
+      </div>
+      <div class="atv-workspace" classList={{ "has-inspector": !!props.selection || !!selectedRelation() }}>
+        <main class="atv-map-area" ref={map.registerMap}>
+          <div class="atv-map-toolbar">
+            <div class="atv-toolbar-start">
+              <Show when={props.onBack}>
+                <Btn
+                  icon="back"
+                  ariaLabel={language.t("orchestra.atlas.v2.backScope")}
+                  tip={language.t("orchestra.atlas.v2.backScope")}
+                  onClick={() => {
+                    map.remember()
+                    props.onBack?.()
+                  }}
+                />
+              </Show>
+              <div class="atv-segmented" role="group" aria-label={language.t("orchestra.atlas.v2.presentation")}>
+                <button type="button" aria-pressed={presentation() === "map"} onClick={() => changePresentation("map")}>
+                  <Icon name="graph" />
+                  {language.t("orchestra.atlas.v2.map")}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={presentation() === "list"}
+                  onClick={() => changePresentation("list")}
+                >
+                  <Icon name="list" />
+                  {language.t("orchestra.atlas.v2.list")}
+                </button>
+              </div>
+            </div>
+            <label class="atv-search">
+              <Icon name="search" />
+              <input
+                type="search"
+                aria-label={language.t("orchestra.atlas.v2.filter")}
+                placeholder={language.t("orchestra.atlas.v2.filter")}
+                value={filter()}
+                onInput={(event) => changeFilter(event.currentTarget.value)}
+              />
+              <Show when={filter()}>
+                <button
+                  type="button"
+                  aria-label={language.t("orchestra.atlas.v2.filter.clear")}
+                  onClick={() => changeFilter("")}
+                >
+                  <Icon name="close" />
+                </button>
+              </Show>
+            </label>
+          </div>
+          <Show when={!searching()}>
+            <div class="atv-explorer-controls">
+              <Show when={presentation() === "map"}>
+                <div
+                  class="atv-semantic-zoom"
+                  role="group"
+                  aria-label={language.t("orchestra.atlas.exploration.detail.label")}
+                >
+                  <button
+                    type="button"
+                    disabled={detailLevel() === "overview"}
+                    aria-label={language.t("orchestra.atlas.exploration.detail.less")}
+                    onClick={() =>
+                      changeDetail(
+                        EXPLORER_DETAIL_LEVELS[Math.max(0, EXPLORER_DETAIL_LEVELS.indexOf(detailLevel()) - 1)],
+                      )
+                    }
+                  >
+                    <Icon name="minus" />
+                  </button>
+                  <span aria-live="polite">
+                    {language.t(
+                      detailLevel() === "overview"
+                        ? "orchestra.atlas.exploration.detail.overview"
+                        : detailLevel() === "detail"
+                          ? "orchestra.atlas.exploration.detail.close"
+                          : "orchestra.atlas.exploration.detail.standard",
+                    )}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={detailLevel() === "detail"}
+                    aria-label={language.t("orchestra.atlas.exploration.detail.more")}
+                    onClick={() =>
+                      changeDetail(
+                        EXPLORER_DETAIL_LEVELS[Math.min(2, EXPLORER_DETAIL_LEVELS.indexOf(detailLevel()) + 1)],
+                      )
+                    }
+                  >
+                    <Icon name="plus" />
+                  </button>
+                </div>
+              </Show>
+              <button
+                type="button"
+                class="atv-explorer-relations-action"
+                ref={relationButton}
+                aria-pressed={!!selectedRelation()}
+                onClick={(event) => selectRelation(selectedRelation() ? undefined : "all", event.detail === 0)}
+              >
+                <Icon name="relations" />
+                {language.t("orchestra.atlas.exploration.relations.title")}
+                <span>{relations().length}</span>
+              </button>
+              <button
+                type="button"
+                class="atv-explorer-frame"
+                aria-label={language.t("orchestra.atlas.exploration.frame")}
+                title={language.t("orchestra.atlas.exploration.frame")}
+                onClick={map.resetViewport}
+              >
+                <Icon name="expand" />
+              </button>
+            </div>
+          </Show>
+          <Show
+            when={!props.loading && !props.error}
+            fallback={
+              <div class="atv-read-state" role={props.error ? "alert" : "status"}>
+                <Icon name={props.error ? "warning" : "clock"} />
+                <h2>{language.t(props.error ? "orchestra.atlas.v2.read.error" : "orchestra.atlas.v2.read.loading")}</h2>
+                <Show when={props.error}>
+                  <p>{props.error}</p>
+                  <Show when={props.onRetry}>
+                    <Btn
+                      label={language.t("orchestra.atlas.v2.retry")}
+                      icon="refresh"
+                      onClick={() => props.onRetry?.()}
+                    />
+                  </Show>
+                </Show>
+              </div>
+            }
+          >
+            <Show when={!searching()} fallback={searchResults()}>
+              <div class="atv-canvas-scroll" data-presentation={presentation()}>
+                <div
+                  class="atv-canvas"
+                  data-boundaries={boundaries()}
+                  ref={map.registerCanvas}
+                  role="group"
+                  aria-label={language.t("orchestra.atlas.v2.map.aria")}
+                  aria-description={language.t("orchestra.atlas.exploration.keyboard")}
+                  onKeyDown={map.onKeyDown}
+                >
+                  <Show when={presentation() === "map"}>
+                    <svg class="atv-connectors" aria-label={language.t("orchestra.atlas.exploration.relations.title")}>
+                      <defs>
+                        <marker
+                          id={markerId}
+                          viewBox="0 0 8 8"
+                          refX="7"
+                          refY="4"
+                          markerWidth="6"
+                          markerHeight="6"
+                          orient="auto-start-reverse"
+                        >
+                          <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="context-stroke" stroke-width="1.25" />
+                        </marker>
+                      </defs>
+                      <For each={map.view.paths}>
+                        {(edge) => (
+                          <g
+                            role="button"
+                            tabindex="0"
+                            aria-label={relationLabel(edge.id)}
+                            aria-pressed={selectedRelation() === edge.id}
+                            data-relation-id={edge.id}
+                            onClick={() => selectRelation(edge.id)}
+                            onKeyDown={(event) => {
+                              if (event.key !== "Enter" && event.key !== " ") return
+                              event.preventDefault()
+                              selectRelation(edge.id, true)
+                            }}
+                          >
+                            <path class="atv-relation-hit" d={edge.path} />
+                            <path
+                              class="atv-relation-line"
+                              d={edge.path}
+                              classList={{ selected: edge.selected }}
+                              marker-end={`url(#${markerId})`}
+                            />
+                          </g>
+                        )}
+                      </For>
+                    </svg>
+                  </Show>
+                  <Show when={props.consumers.length}>{lane("consumers", props.consumers)}</Show>
+                  <div class="atv-scope-boundary">
+                    <div class="atv-scope-caption" ref={map.registerScope}>
+                      <NodeKind node={props.scope} />
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          selectNode(props.scope.id)
+                          if (event.detail === 0) map.focusInspector()
+                        }}
+                        aria-label={language.t("orchestra.atlas.v2.inspect", { name: props.scope.title })}
+                      >
+                        {props.scope.title}
+                        <Icon name="eye" />
+                      </button>
+                      <span class="atv-scope-count">
+                        {language.plural("orchestra.atlas.v2.objects", props.inside.length, { n: props.inside.length })}
+                      </span>
+                    </div>
+                    {lane("inside", props.inside)}
+                  </div>
+                  <Show when={props.dependencies.length}>{lane("dependencies", props.dependencies)}</Show>
+                </div>
+              </div>
+              <footer class="atv-map-footer">
+                <p title={language.t("orchestra.atlas.v2.map.legend")}>
+                  <Icon name="relations" />
+                  {language.t("orchestra.atlas.v2.map.direction")}
+                </p>
+                <span class="atv-map-counts">
+                  <span>
+                    {language.t("orchestra.atlas.v2.consumers")} <b>{props.consumers.length}</b>
+                  </span>
+                  <span>
+                    {language.t("orchestra.atlas.v2.dependencies")} <b>{props.dependencies.length}</b>
+                  </span>
+                </span>
+                <Show when={projection().collapsed > 0}>
+                  <p>
+                    {language.plural("orchestra.atlas.exploration.relations.collapsed", projection().collapsed, {
+                      n: projection().collapsed,
+                    })}
+                  </p>
+                </Show>
+                <Show when={projection().omitted > 0}>
+                  <p>
+                    {language.plural("orchestra.atlas.exploration.relations.omitted", projection().omitted, {
+                      n: projection().omitted,
+                    })}
+                  </p>
+                </Show>
+                <Show when={presentation() === "map" && map.view.paths.length < dependencyCount()}>
+                  <p>
+                    {language.plural(
+                      "orchestra.atlas.exploration.relations.outsideView",
+                      dependencyCount() - map.view.paths.length,
+                      { n: dependencyCount() - map.view.paths.length },
+                    )}
+                  </p>
+                </Show>
+                <Show when={!dependencyCount() && props.read.coverage.classification !== "complete"}>
+                  <p>{language.t("orchestra.atlas.v2.emptyCoverage")}</p>
+                </Show>
+              </footer>
+            </Show>
+          </Show>
+        </main>
+        <Show
+          when={selectedRelation()}
+          fallback={
+            <Show when={props.selection}>
+              {(detail) => (
+                <ExplorerObjectInspector
+                  detail={detail()}
+                  preparationTarget={target().id}
+                  onClose={map.closeInspector}
+                  registerHeading={map.registerHeading}
+                  explorer={{ ...props, onSelect: selectNode, onDrill: drill }}
+                  relationships={
+                    <ExplorerObjectRelations
+                      node={detail().node}
+                      nativeEdges={props.catalogEdges}
+                      nodes={nodes()}
+                      onSelectRelation={(id) => selectRelation(id, true)}
+                    />
+                  }
+                />
+              )}
+            </Show>
+          }
+        >
+          <ExplorerRelations
+            relations={relations()}
+            nativeEdges={props.catalogEdges}
+            selectedId={selectedRelation()}
+            nodes={nodes()}
+            read={props.read}
+            onSelectRelation={(id) => selectRelation(id, true)}
+            onSelectObject={selectNode}
+            onOpenSource={props.onOpenSource}
+            onClose={closeRelation}
+            registerHeading={map.registerHeading}
+          />
+        </Show>
+      </div>
+    </div>
+  )
+}

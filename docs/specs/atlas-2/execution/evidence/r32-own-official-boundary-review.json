@@ -1,0 +1,212 @@
+{
+  "qualified": true,
+  "runID": 47026207763,
+  "artifactID": 15681132365,
+  "artifactBytes": 440178,
+  "archiveSHA256": "4a1e7d469059b0d575dfe5b1fc70488530b72796790ef4b1b46ba9d9b5fe9cdd",
+  "source": "3225dc243a44cfc52008a58000601f4ee1394cd6",
+  "sourceTree": "fac3954983842286f05c783ea8341bf7cc1ff1dc",
+  "snapshot": "954159c34e86f39b113534afaa922fa4f4eddaa1",
+  "snapshotDelta": "Only .ci-run.json, blob c1ec5aa9a3c32a5d6050adaafc4fdf402b9461ad",
+  "generatorSHA256": "916cdaf9b35d5b6b35d50a662f41400aa35621f5f147f763dc848e5e61a2f5a8",
+  "runtimes": {
+    "bunRuntime": "1.3.14",
+    "bunNodeCompatibility": "24.3.0",
+    "bunCLI": "1.3.14",
+    "nodeCLI": "v24.22.3"
+  },
+  "locks": [
+    {
+      "path": "bun.lock",
+      "sha256": "605e6c2e6fb54b9048c6ba927d7ff08af1bf2a35ee0f1ba55380d02acfbb3cbf",
+      "bytes": 498428
+    },
+    {
+      "path": "modules/atlas/package-lock.json",
+      "sha256": "a00c3d5efa83c17f1ed33964b5fff5af582b1160a143636ee2385e584e974e09",
+      "bytes": 93193
+    }
+  ],
+  "sourceBuild": {
+    "path": "modules/atlas/packages/index/src/build.ts",
+    "sha256": "ceafa48e3d0cf1572dac12a09868610151be8998024c0a5696fbf8bff14badc3",
+    "bytes": 19569
+  },
+  "generatedDiffIdentity": "749ea3e3ae18ccbdebcea52e15acef34dea281e075a2acbefd49c945a8d3c9ed",
+  "provenanceSHA256": "98e9e719ebf3b15ad26d555d2ec7e3bf1fc0b4e74615c8a31c726286fd6fc48d",
+  "cleanupJoined": true,
+  "all24ArtifactHashesMatch": true,
+  "firstSecondAndArtifactEqual": true,
+  "unchangedFiles": 22,
+  "changed": [
+    {
+      "path": "modules/atlas/boundary/src/generated/mine.js",
+      "bytes": 389453,
+      "sha256": "e950456ac2dc7cf98ce9d9e13d351bdf96c4b39797ac67c495e2437c4ebda8ec",
+      "gitBlob": "0f9a1c26dded4a8ab0aaad4b53669babd409b469",
+      "review": "Exact original bundle plus territoryHierarchy insertion and build call-site rewrite; no other byte changes",
+      "baseGitBlob": "5872277bf7aac4ca575ae34c9f1d668ccb44ae9e"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.js",
+      "bytes": 637829,
+      "sha256": "a4f807f4870f7c78486a07bda2f01a602befaf0f67ca30923186016fe1936d31",
+      "gitBlob": "135bbc9898f19d5ebd78f3b75d63fb231c1f65db",
+      "review": "Exact original bundle plus territoryHierarchy insertion and build call-site rewrite; no other byte changes",
+      "baseGitBlob": "de5948c0ca8c877d64bf917cceb592fc4728b9d9"
+    }
+  ],
+  "files": [
+    {
+      "path": "modules/atlas/boundary/src/generated/boundary.d.ts",
+      "bytes": 4454,
+      "sha256": "01441722ea7a0dcbb90f5f404f8566d8abb933597d20330bcbe7d98a85691db7",
+      "gitBlob": "dfe902e6ac336f1b2aac92ebf5015677b4c07f92"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/boundary.js",
+      "bytes": 32016,
+      "sha256": "434f6ed8c9270e7aaa28ccd0dc1a52211c07d6aa90b994474747f6c779166892",
+      "gitBlob": "4f75bdd2fbc7a8ed3dbac123977c04a17d9cbaa3"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/context.d.ts",
+      "bytes": 2463,
+      "sha256": "c3e29df2f450d9765a8226d6bb07d04c4ff9ce2a8a340b99d00ceaae6f342033",
+      "gitBlob": "3ca74ee7da9b2e1f4c5498130249e32f4aaeb454"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/context.js",
+      "bytes": 22375,
+      "sha256": "ae10c22a9e6f840bba24a6f20913018f17c5ee7ec305a50780eb6f3785caf730",
+      "gitBlob": "42f606d61f83e66ea99ee4ef4e41ec238e41d567"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/genesis-knowledge.d.ts",
+      "bytes": 993,
+      "sha256": "7c8b2ece16f29294dc2721cb3ba69aa8ac0375406a08a8b80d1bec75a0af4b12",
+      "gitBlob": "7963a23a45f0f9d7905f99c82bbe002c0e8701d4"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/genesis-knowledge.js",
+      "bytes": 15818,
+      "sha256": "bcc59e2a2d0b5e9ce00728f80fda64c71d64c4cdfc71d0530aa4062867f58585",
+      "gitBlob": "64a6806bfc9c3da525c59f6784c882c98fe1ac3a"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/materialize.d.ts",
+      "bytes": 14665,
+      "sha256": "83805bf94ef9a3d51f2a70f2ba1934f0266edc0c43ec2718a1f830e61353dca0",
+      "gitBlob": "ce07ef12646233714c000838ebe40a79aba0404e"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/materialize.js",
+      "bytes": 22099,
+      "sha256": "c6fd7805709908c6ff16cd783e8ae49795c2f4f40d4f5e3e1b89a9230fc2f941",
+      "gitBlob": "f93908cc6f224b8e598d8e4986b13f2fe58ff526"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/mine.d.ts",
+      "bytes": 968,
+      "sha256": "cba581e8fdac262c36211b6bd8b89abc4bd2c1e6a51fc1a9fe11c950957976c0",
+      "gitBlob": "501415204750e0ceae57587987f0e5f6e8dcf1c5"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/mine.js",
+      "bytes": 389453,
+      "sha256": "e950456ac2dc7cf98ce9d9e13d351bdf96c4b39797ac67c495e2437c4ebda8ec",
+      "gitBlob": "0f9a1c26dded4a8ab0aaad4b53669babd409b469",
+      "review": "Exact original bundle plus territoryHierarchy insertion and build call-site rewrite; no other byte changes",
+      "baseGitBlob": "5872277bf7aac4ca575ae34c9f1d668ccb44ae9e"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-header.d.ts",
+      "bytes": 9534,
+      "sha256": "398c4a17cd5bc8a321f774b766e5ec0582b86d97e1966f886741f662fe4e30e7",
+      "gitBlob": "a158e98765ffbcd8d98eccdccd75be18e92393e1"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-header.js",
+      "bytes": 60807,
+      "sha256": "269755032fc969fbbce56f2fab50807d871b754bbbd18293f967276fdd3c2806",
+      "gitBlob": "8c504320b6f88fc401224f741bed8f7a896e0b43"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-memory.d.ts",
+      "bytes": 24219,
+      "sha256": "895011c762657de54e5fed178bc25cd6ca222476691b02d7acb5bbcd35981579",
+      "gitBlob": "0d16e633246dd88f9a3189797eb47340c73dde0b"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-memory.js",
+      "bytes": 58545,
+      "sha256": "eaf610cd800ca7099f4e3317f5721235817670b1cef3c39df5b6ba7c87f47a0b",
+      "gitBlob": "2700e0c54fdd279ccdf5877b9f1b16eba796a4e3"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record-log.d.ts",
+      "bytes": 7449,
+      "sha256": "7574d436eccbac6541bf1a54faef865588730eb9a863d41fd8454ff22391cd30",
+      "gitBlob": "110a7aa147b4b82e3c53e7f889efcf713a8ec62d"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record-log.js",
+      "bytes": 37144,
+      "sha256": "1bd6b4263a0a93b53536c616690baba1d158a976591277807316dbf5550c3996",
+      "gitBlob": "3bc4e839c80af23e13c38699ed85646e2a8fee32"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record.d.ts",
+      "bytes": 10023,
+      "sha256": "2a821156647f4d2c16ab0ac8ab631d6ea0ead4dae9f5041fed907346eeabdeae",
+      "gitBlob": "bcfac54ce03a2f32efbe64451433893882a6aaf9"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record.js",
+      "bytes": 8443,
+      "sha256": "2e49147b9d0a590416d17981db8fc31b925ec3b753c68f2d8fb0acc250c5945b",
+      "gitBlob": "e9baec2ee018c444ff8eedd4f4f43b513bc8abb2"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-host.d.ts",
+      "bytes": 13625,
+      "sha256": "558e26ed93b2a0df10c3a4c64c983cc219ec9efec777837c22fa48968bc0e9cd",
+      "gitBlob": "95594bfb2b5c1bab1c4cd0b13508bbd034bbe192"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-impact.d.ts",
+      "bytes": 8126,
+      "sha256": "de4d7fd1081c30ba860f8c8cba1eeb296981bc92661c035f942a2e0345b2e3c5",
+      "gitBlob": "d0aca19373d017fd9bc63d4b15e7e6b405633cbc"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-read.d.ts",
+      "bytes": 7440,
+      "sha256": "d8d4cec25f5e96f6efadb2f7550c0742c58958818f91b969215e3b1ce9a4f9bd",
+      "gitBlob": "53c4957c9dc41c34f3c8a6ba1ff871fbcd25f93c"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-workspace.d.ts",
+      "bytes": 22420,
+      "sha256": "55b7e9b3047ace6433737644588d16b5a6c93e4d717ff5eb6d60f25e09b00ba9",
+      "gitBlob": "f699c67714ba162eca8d449778e536e1da6a8345"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.d.ts",
+      "bytes": 2448,
+      "sha256": "c013303cb6fe9a3eee9c29d6f2c740a078fb63ec8fecfbf14a31392ccbab6ff5",
+      "gitBlob": "a7f3e07dcd42a9b2e35a2fc65841c75c93c81a16"
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.js",
+      "bytes": 637829,
+      "sha256": "a4f807f4870f7c78486a07bda2f01a602befaf0f67ca30923186016fe1936d31",
+      "gitBlob": "135bbc9898f19d5ebd78f3b75d63fb231c1f65db",
+      "review": "Exact original bundle plus territoryHierarchy insertion and build call-site rewrite; no other byte changes",
+      "baseGitBlob": "de5948c0ca8c877d64bf917cceb592fc4728b9d9"
+    }
+  ],
+  "treeElementsFile": "atlas-r32-own/official-boundary-tree-elements.json",
+  "treeElementsSHA256": "694c7a7a05f19cc20c84d197a33eac0b678a1f6f9b29e86cf04d3d5695bbd664",
+  "limitation": "Artifact review only; no local generator/tests/product execution and no remote publication by this agent"
+}

@@ -12,6 +12,8 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END
 from langgraph.types import interrupt
 
+from ._routing import guard_routes
+
 __version__ = "0.1.0"
 VERIFY = Path(__file__).with_name("verify_ledger.py")
 
@@ -29,6 +31,7 @@ def gated(builder, gates, dev=False):
     """Insert an approval node before each gated node that asks for one, and a check node after it."""
     for node, gate in gates.items():
         _validate_gate(builder, node, {"check": gate} if isinstance(gate, str) else gate)
+    guard_routes(builder, gates, RelayError)
     root = project_root()
     ignore = root / ".gitignore"
     if ".relay/" not in (ignore.read_text(encoding="utf-8").splitlines() if ignore.exists() else []):
@@ -90,6 +93,15 @@ def _validate_gate(builder, node, gate):
             f'relay: node "{node}" has an incoming join, so relay cannot put its approval first.\n'
             f'       Fix: join at a separate node that has one static edge to "{node}".'
         )
+    # An unbounded branch may target any node, even if it also has a static predecessor.
+    for source, branches in builder.branches.items():
+        if any(not branch.ends for branch in branches.values()):
+            raise RelayError(
+                f'relay: conditional route from "{source}" has unknown destinations, '
+                f'so relay cannot put approval before "{node}".\n'
+                "       Fix: declare every destination with a nonempty path_map or Literal return type,\n"
+                f'       and route to a separate node that has one static edge to "{node}".'
+            )
     if any(node in (b.ends or {}).values() for branches in builder.branches.values() for b in branches.values()):
         raise RelayError(
             f'relay: node "{node}" is reached through a conditional edge, so relay cannot put its approval first.\n'

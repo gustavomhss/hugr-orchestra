@@ -1,0 +1,705 @@
+{
+  "schemaVersion": 1,
+  "kind": "r27-normal-terminal-independent-review",
+  "createdAt": "2026-12-02T10:13:44.845352+00:00",
+  "source": "8fce133ce7ffd9c2bf1fd5e28cc977d02c8e8436",
+  "snapshot": "553eb4cab1756b7a0d5fdb186f676a71465f22bc",
+  "runId": 46852824691,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46852824691",
+  "runAttempt": 1,
+  "runConclusion": "success",
+  "runUpdatedAt": "2026-12-02T10:07:47Z",
+  "jobs": [
+    {
+      "id": 143361653063,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143379343049,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "normalRunBinding": {
+    "snapshotParentIsInstalledSource": true,
+    "snapshotOnlyAddsRequest": true,
+    "requestIdenticalToR26": true,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-performance.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    },
+    "sourceTree": "1fc05a1cf49258671f0c35f0b37d8d734e63b538",
+    "snapshotTree": "d575429d30f56a55e6c57a2cab6189beb581cbb6",
+    "expectedTrackedFiles": 17584,
+    "protocolSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+    "allNineProtocolRunnerInputHashesUnchangedFromR26": true,
+    "cpuProfilingRequested": false
+  },
+  "archive": {
+    "path": "atlas-r27-performance.zip",
+    "bytes": 100471967,
+    "sha256": "8eed5f0555b631e7953d99da120ca8faa4af8f7ffc8edaa112af8e1385f37f80",
+    "apiSizeAndSha256Match": true,
+    "zipMembersReadWithCRCValidation": true,
+    "fileCount": 354,
+    "extractedBytes": 132135662,
+    "artifactId": 15591357926
+  },
+  "collection": {
+    "repeatIndices": [
+      0,
+      1,
+      2
+    ],
+    "missingRepeatIndices": [],
+    "duplicateRepeatIndices": [],
+    "plannedSamples": 306,
+    "attemptedSamples": 306,
+    "observedSamples": 306,
+    "failedOrIncompleteSamples": 0,
+    "notAttemptedSamples": 0,
+    "collectionComplete": true,
+    "sampleChecksWithIssues": 0,
+    "repeatChecksWithIssues": 0,
+    "terminalIntegrityIssues": [],
+    "terminalCompletenessGaps": [],
+    "runtimeAttachmentComplete": true
+  },
+  "pooledByOperation": {
+    "indexedFirstUsefulMap": {
+      "planned": 102,
+      "attempted": 102,
+      "observed": 102,
+      "failed": 0,
+      "notAttempted": 0,
+      "invalidObservedMetrics": 0,
+      "budgetP95ms": 2000,
+      "usefulBitmapReceiptP95ms": 4798.100000000093,
+      "percentile": "nearest-rank",
+      "rankOneBased": 97,
+      "domReadyObservationP95ms": 4640.599999999977,
+      "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+      "qualification": "NOT_CERTIFIED"
+    },
+    "cachedScope": {
+      "planned": 102,
+      "attempted": 102,
+      "observed": 102,
+      "failed": 0,
+      "notAttempted": 0,
+      "invalidObservedMetrics": 0,
+      "budgetP95ms": 500,
+      "usefulBitmapReceiptP95ms": 504.5,
+      "percentile": "nearest-rank",
+      "rankOneBased": 97,
+      "domReadyObservationP95ms": 282.30000000004657,
+      "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+      "qualification": "NOT_CERTIFIED"
+    },
+    "localSelection": {
+      "planned": 102,
+      "attempted": 102,
+      "observed": 102,
+      "failed": 0,
+      "notAttempted": 0,
+      "invalidObservedMetrics": 0,
+      "budgetP95ms": 100,
+      "usefulBitmapReceiptP95ms": 539,
+      "percentile": "nearest-rank",
+      "rankOneBased": 97,
+      "domReadyObservationP95ms": 332.0999999999767,
+      "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+      "qualification": "NOT_CERTIFIED"
+    }
+  },
+  "percentileMethod": "Nearest rank independently per operation; n=102 and one-based rank 97 in pooled values; n=34 and rank 33 in each repeat. No sample excluded, replaced or retried.",
+  "pairedPostDomReceiptDelta": {
+    "indexedFirstUsefulMap": {
+      "n": 102,
+      "minMs": 114.20000000006985,
+      "medianMs": 130.0,
+      "p95Ms": 194.80000000004657,
+      "maxMs": 227.79999999981374
+    },
+    "cachedScope": {
+      "n": 102,
+      "minMs": 123.0999999998603,
+      "medianMs": 153.70000000018626,
+      "p95Ms": 231.89999999990687,
+      "maxMs": 276.79999999981374
+    },
+    "localSelection": {
+      "n": 102,
+      "minMs": 146.30000000004657,
+      "medianMs": 202.5,
+      "p95Ms": 250.80000000004657,
+      "maxMs": 301.30000000004657
+    }
+  },
+  "pairedDeltaInterpretation": "The per-sample receipt minus DOM observation includes capture, revalidation and automation. It is not pure render/paint cost. Selection minimum observed delta is 146.3 ms in this run, already above its 100 ms target; reducing native backend work alone does not demonstrate that this instrumentation can certify the target. This is an observation of this run, not a theoretical floor or an attribution to a CPU component.",
+  "bitmapReview": {
+    "status": "ALL_22_EXACT_HASH_GROUPS_INDEPENDENTLY_REVIEWED",
+    "observations": 306,
+    "uniquePngByteHashes": 22,
+    "dimensions": [
+      1440,
+      900
+    ],
+    "pngSizesDigestsCRCAndDecodeValid": true,
+    "allExpectedScenarioContentVisible": true,
+    "reviewFile": "r27-performance-visual-review.json"
+  },
+  "repeats": [
+    {
+      "repeatEachIndex": 0,
+      "state": "collected",
+      "observedSamples": 102,
+      "summary": {
+        "indexedFirstUsefulMap": {
+          "planned": 34,
+          "attempted": 34,
+          "observed": 34,
+          "failed": 0,
+          "notAttempted": 0,
+          "invalidObservedMetrics": 0,
+          "budgetP95ms": 2000,
+          "usefulBitmapReceiptP95ms": 4773.899999999907,
+          "percentile": "nearest-rank",
+          "rankOneBased": 33,
+          "domReadyObservationP95ms": 4640.599999999977,
+          "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+          "qualification": "NOT_CERTIFIED"
+        },
+        "cachedScope": {
+          "planned": 34,
+          "attempted": 34,
+          "observed": 34,
+          "failed": 0,
+          "notAttempted": 0,
+          "invalidObservedMetrics": 0,
+          "budgetP95ms": 500,
+          "usefulBitmapReceiptP95ms": 504.5,
+          "percentile": "nearest-rank",
+          "rankOneBased": 33,
+          "domReadyObservationP95ms": 282,
+          "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+          "qualification": "NOT_CERTIFIED"
+        },
+        "localSelection": {
+          "planned": 34,
+          "attempted": 34,
+          "observed": 34,
+          "failed": 0,
+          "notAttempted": 0,
+          "invalidObservedMetrics": 0,
+          "budgetP95ms": 100,
+          "usefulBitmapReceiptP95ms": 539,
+          "percentile": "nearest-rank",
+          "rankOneBased": 33,
+          "domReadyObservationP95ms": 337.5999999999767,
+          "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+          "qualification": "NOT_CERTIFIED"
+        }
+      },
+      "binding": {
+        "directory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+        "revision": "553eb4cab1756b7a0d5fdb186f676a71465f22bc",
+        "tree": "d575429d30f56a55e6c57a2cab6189beb581cbb6"
+      },
+      "manifestId": "ac494bd36ce7e4a90dfe853fb3c2f1312353e7c14580357fb6843ef21795832e",
+      "coverage": {
+        "classification": "partial",
+        "universe": {
+          "scope": ".",
+          "revisions": [
+            "553eb4cab1756b7a0d5fdb186f676a71465f22bc"
+          ],
+          "granularity": "file",
+          "relations": [
+            "contains",
+            "depends-on"
+          ],
+          "enumerated": true,
+          "accessContextId": "project:6d2de99a197af9c167f4291bc31321b4dd341c0c:local-project-read"
+        },
+        "extraction": {
+          "trackedFiles": 17584,
+          "indexedFiles": 8739,
+          "unindexedFiles": 9824,
+          "unsupportedFiles": null,
+          "failedArtifacts": 0,
+          "unresolvedReferences": 8020,
+          "dynamicReferences": 0,
+          "unmappedReferences": 0,
+          "sourceRevisionKnown": false
+        },
+        "traversal": {
+          "direction": "none",
+          "maxDepth": null,
+          "reached": 21141,
+          "completed": true,
+          "reason": null
+        },
+        "presentation": {
+          "returned": 21141,
+          "aggregated": 0,
+          "omitted": 0,
+          "paginated": false
+        },
+        "reasons": [
+          "code-index-source-revision-unavailable",
+          "tracked-files-without-index-coverage",
+          "unresolved-dependency-edges"
+        ]
+      },
+      "indexing": {
+        "state": "ok",
+        "ran": true,
+        "tool": "scip-typescript",
+        "exitCode": 0,
+        "documents": 8739,
+        "message": null
+      },
+      "indexArtifact": {
+        "path": ".atlas/index.scip",
+        "sha256": "482a507e3cb90e0a673c03e7ef64f653ce85a9f41414d348cbc58d5607616a99",
+        "bytes": 424257251
+      },
+      "cleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "stdioCutoff": false,
+        "elapsedMs": 547064.5382999999
+      },
+      "sameClockAndIdentityChecksPassed": true,
+      "distinctNavigationTimeOrigins": 34,
+      "trustedInputCount": 68,
+      "inputTimeOrigins": 1,
+      "milestoneDurationsMs": {
+        "indexing": 320203.098376,
+        "httpBootstrap": 251.5834180000238,
+        "snapshot": 27729.452638000017,
+        "corpusAudit": 49.49296399997547,
+        "cleanup": 93.68442299996968
+      },
+      "C05Status": "NOT_VERIFIABLE",
+      "applicationErrors": [],
+      "integrityIssues": [],
+      "completenessGaps": []
+    },
+    {
+      "repeatEachIndex": 1,
+      "state": "collected",
+      "observedSamples": 102,
+      "summary": {
+        "indexedFirstUsefulMap": {
+          "planned": 34,
+          "attempted": 34,
+          "observed": 34,
+          "failed": 0,
+          "notAttempted": 0,
+          "invalidObservedMetrics": 0,
+          "budgetP95ms": 2000,
+          "usefulBitmapReceiptP95ms": 4312.699999999953,
+          "percentile": "nearest-rank",
+          "rankOneBased": 33,
+          "domReadyObservationP95ms": 4180.5,
+          "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+          "qualification": "NOT_CERTIFIED"
+        },
+        "cachedScope": {
+          "planned": 34,
+          "attempted": 34,
+          "observed": 34,
+          "failed": 0,
+          "notAttempted": 0,
+          "invalidObservedMetrics": 0,
+          "budgetP95ms": 500,
+          "usefulBitmapReceiptP95ms": 515.5,
+          "percentile": "nearest-rank",
+          "rankOneBased": 33,
+          "domReadyObservationP95ms": 368.5999999998603,
+          "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+          "qualification": "NOT_CERTIFIED"
+        },
+        "localSelection": {
+          "planned": 34,
+          "attempted": 34,
+          "observed": 34,
+          "failed": 0,
+          "notAttempted": 0,
+          "invalidObservedMetrics": 0,
+          "budgetP95ms": 100,
+          "usefulBitmapReceiptP95ms": 559.6999999999534,
+          "percentile": "nearest-rank",
+          "rankOneBased": 33,
+          "domReadyObservationP95ms": 349.9000000001397,
+          "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+          "qualification": "NOT_CERTIFIED"
+        }
+      },
+      "binding": {
+        "directory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+        "revision": "553eb4cab1756b7a0d5fdb186f676a71465f22bc",
+        "tree": "d575429d30f56a55e6c57a2cab6189beb581cbb6"
+      },
+      "manifestId": "ac494bd36ce7e4a90dfe853fb3c2f1312353e7c14580357fb6843ef21795832e",
+      "coverage": {
+        "classification": "partial",
+        "universe": {
+          "scope": ".",
+          "revisions": [
+            "553eb4cab1756b7a0d5fdb186f676a71465f22bc"
+          ],
+          "granularity": "file",
+          "relations": [
+            "contains",
+            "depends-on"
+          ],
+          "enumerated": true,
+          "accessContextId": "project:6d2de99a197af9c167f4291bc31321b4dd341c0c:local-project-read"
+        },
+        "extraction": {
+          "trackedFiles": 17584,
+          "indexedFiles": 8739,
+          "unindexedFiles": 9824,
+          "unsupportedFiles": null,
+          "failedArtifacts": 0,
+          "unresolvedReferences": 8020,
+          "dynamicReferences": 0,
+          "unmappedReferences": 0,
+          "sourceRevisionKnown": false
+        },
+        "traversal": {
+          "direction": "none",
+          "maxDepth": null,
+          "reached": 21141,
+          "completed": true,
+          "reason": null
+        },
+        "presentation": {
+          "returned": 21141,
+          "aggregated": 0,
+          "omitted": 0,
+          "paginated": false
+        },
+        "reasons": [
+          "code-index-source-revision-unavailable",
+          "tracked-files-without-index-coverage",
+          "unresolved-dependency-edges"
+        ]
+      },
+      "indexing": {
+        "state": "ok",
+        "ran": true,
+        "tool": "scip-typescript",
+        "exitCode": 0,
+        "documents": 8739,
+        "message": null
+      },
+      "indexArtifact": {
+        "path": ".atlas/index.scip",
+        "sha256": "482a507e3cb90e0a673c03e7ef64f653ce85a9f41414d348cbc58d5607616a99",
+        "bytes": 424257251
+      },
+      "cleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "stdioCutoff": false,
+        "elapsedMs": 565695.565508
+      },
+      "sameClockAndIdentityChecksPassed": true,
+      "distinctNavigationTimeOrigins": 34,
+      "trustedInputCount": 68,
+      "inputTimeOrigins": 1,
+      "milestoneDurationsMs": {
+        "indexing": 345134.72021,
+        "httpBootstrap": 243.67070000001695,
+        "snapshot": 25996.07573099999,
+        "corpusAudit": 89.22086900001159,
+        "cleanup": 82.06115600001067
+      },
+      "C05Status": "NOT_VERIFIABLE",
+      "applicationErrors": [],
+      "integrityIssues": [],
+      "completenessGaps": []
+    },
+    {
+      "repeatEachIndex": 2,
+      "state": "collected",
+      "observedSamples": 102,
+      "summary": {
+        "indexedFirstUsefulMap": {
+          "planned": 34,
+          "attempted": 34,
+          "observed": 34,
+          "failed": 0,
+          "notAttempted": 0,
+          "invalidObservedMetrics": 0,
+          "budgetP95ms": 2000,
+          "usefulBitmapReceiptP95ms": 5426.800000000047,
+          "percentile": "nearest-rank",
+          "rankOneBased": 33,
+          "domReadyObservationP95ms": 5218.600000000093,
+          "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+          "qualification": "NOT_CERTIFIED"
+        },
+        "cachedScope": {
+          "planned": 34,
+          "attempted": 34,
+          "observed": 34,
+          "failed": 0,
+          "notAttempted": 0,
+          "invalidObservedMetrics": 0,
+          "budgetP95ms": 500,
+          "usefulBitmapReceiptP95ms": 509.5,
+          "percentile": "nearest-rank",
+          "rankOneBased": 33,
+          "domReadyObservationP95ms": 283.80000000004657,
+          "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+          "qualification": "NOT_CERTIFIED"
+        },
+        "localSelection": {
+          "planned": 34,
+          "attempted": 34,
+          "observed": 34,
+          "failed": 0,
+          "notAttempted": 0,
+          "invalidObservedMetrics": 0,
+          "budgetP95ms": 100,
+          "usefulBitmapReceiptP95ms": 553.1000000000931,
+          "percentile": "nearest-rank",
+          "rankOneBased": 33,
+          "domReadyObservationP95ms": 327.5,
+          "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+          "qualification": "NOT_CERTIFIED"
+        }
+      },
+      "binding": {
+        "directory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+        "revision": "553eb4cab1756b7a0d5fdb186f676a71465f22bc",
+        "tree": "d575429d30f56a55e6c57a2cab6189beb581cbb6"
+      },
+      "manifestId": "ac494bd36ce7e4a90dfe853fb3c2f1312353e7c14580357fb6843ef21795832e",
+      "coverage": {
+        "classification": "partial",
+        "universe": {
+          "scope": ".",
+          "revisions": [
+            "553eb4cab1756b7a0d5fdb186f676a71465f22bc"
+          ],
+          "granularity": "file",
+          "relations": [
+            "contains",
+            "depends-on"
+          ],
+          "enumerated": true,
+          "accessContextId": "project:6d2de99a197af9c167f4291bc31321b4dd341c0c:local-project-read"
+        },
+        "extraction": {
+          "trackedFiles": 17584,
+          "indexedFiles": 8739,
+          "unindexedFiles": 9824,
+          "unsupportedFiles": null,
+          "failedArtifacts": 0,
+          "unresolvedReferences": 8020,
+          "dynamicReferences": 0,
+          "unmappedReferences": 0,
+          "sourceRevisionKnown": false
+        },
+        "traversal": {
+          "direction": "none",
+          "maxDepth": null,
+          "reached": 21141,
+          "completed": true,
+          "reason": null
+        },
+        "presentation": {
+          "returned": 21141,
+          "aggregated": 0,
+          "omitted": 0,
+          "paginated": false
+        },
+        "reasons": [
+          "code-index-source-revision-unavailable",
+          "tracked-files-without-index-coverage",
+          "unresolved-dependency-edges"
+        ]
+      },
+      "indexing": {
+        "state": "ok",
+        "ran": true,
+        "tool": "scip-typescript",
+        "exitCode": 0,
+        "documents": 8739,
+        "message": null
+      },
+      "indexArtifact": {
+        "path": ".atlas/index.scip",
+        "sha256": "482a507e3cb90e0a673c03e7ef64f653ce85a9f41414d348cbc58d5607616a99",
+        "bytes": 424257251
+      },
+      "cleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "stdioCutoff": false,
+        "elapsedMs": 546037.1214800001
+      },
+      "sameClockAndIdentityChecksPassed": true,
+      "distinctNavigationTimeOrigins": 34,
+      "trustedInputCount": 68,
+      "inputTimeOrigins": 1,
+      "milestoneDurationsMs": {
+        "indexing": 316602.77629400004,
+        "httpBootstrap": 220.90756099997088,
+        "snapshot": 25214.452602000034,
+        "corpusAudit": 16.542901999957394,
+        "cleanup": 86.58731199998874
+      },
+      "C05Status": "NOT_VERIFIABLE",
+      "applicationErrors": [],
+      "integrityIssues": [],
+      "completenessGaps": []
+    }
+  ],
+  "profile": {
+    "os": "linux",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "deviceScaleFactor": 1,
+    "theme": "light",
+    "applicationLocale": "pt-BR",
+    "browserLocale": "default fresh context; navigator.language/languages and Intl locale observed in each sample",
+    "renderer": "production",
+    "network": "loopback; no artificial throttle",
+    "workers": 1,
+    "retries": 0,
+    "runnerRepeats": 3,
+    "isolation": "Temporary Global/Database/credentials; project config, file watchers and remote model fetch disabled; no API response mocks",
+    "deadlines": "25 minutes per attempted repeat; existing Actions job deadline remains 45 minutes for all three repeats and setup. Deadline exhaustion is incomplete evidence, not a retry or target change.",
+    "browser": "147.0.7727.15",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "logicalCPUs": 4,
+    "memoryBytes": 16760320000,
+    "nativeEnvironment": "isolated Global/Database and credentials; project config, watchers and remote model fetch disabled",
+    "trace": null
+  },
+  "qualification": "NOT_CERTIFIED",
+  "reason": "Complete collection, but all three pooled useful-bitmap receipt upper bounds exceed their fixed targets. This does not prove pure paint or display latency exceeds those targets.",
+  "humanFindabilitySessionsAdded": 0,
+  "C05": "NOT_VERIFIABLE",
+  "limits": [
+    "No timing can be called pure paint, compositor presentation, physical display latency or INP.",
+    "The normal benchmark contains no CPU profile or Playwright trace ZIP; CPU attribution comes from the separate diagnostic run and must retain that separate source binding.",
+    "Successful collection and bitmap review do not imply performance-budget certification or human UX/FIND acceptance.",
+    "The first useful map is measured with a fresh browser context and already indexed, resident backend. Indexing/bootstrap are outside that metric.",
+    "R26 has no valid useful-bitmap observations, so these results support collection completion relative to R26 but no percentage speedup from its failed timeout.",
+    "Native indexedFiles and unindexedFiles are not disjoint complements of trackedFiles: indexed includes native-index files outside the tracked set; tracked-unindexed is a subset of Git files."
+  ],
+  "localProductOrTestExecution": false,
+  "repositoryModified": false,
+  "workflowDispatchedRerunOrCancelled": false,
+  "archiveUploadedOrPublished": false,
+  "evidenceFiles": [
+    {
+      "path": "atlas-r27-performance.zip",
+      "bytes": 100471967,
+      "sha256": "8eed5f0555b631e7953d99da120ca8faa4af8f7ffc8edaa112af8e1385f37f80"
+    },
+    {
+      "path": "r27-performance-artifact-inventory.json",
+      "bytes": 100321,
+      "sha256": "5bc72b6c9bf0c3d69e83e57cff6c30e0ac5eb711f5cbc75a1c7affe83cd2e1a0"
+    },
+    {
+      "path": "r27-performance-api-terminal.json",
+      "bytes": 20378,
+      "sha256": "5f665c5479aa74f365e306ce983b8584458c8ddd70a35e1a21dcbd6c2ba9b9ad"
+    },
+    {
+      "path": "r27-performance-artifact-api.json",
+      "bytes": 964,
+      "sha256": "a401b08165293157537f454a8dbc23c4356b9f132000b509ce111e1af6b30298"
+    },
+    {
+      "path": "r27-performance-snapshot-api.json",
+      "bytes": 742,
+      "sha256": "aafca29a0ed101e46c240918f3fa538b9f510114eb99ee5e82e2a1ce51a9026f"
+    },
+    {
+      "path": "r27-independent-source-baseline.json",
+      "bytes": 17050,
+      "sha256": "7c0aadc211388bcae778e79521dc54463496e6c7324d0c7e402466fca6fea366"
+    },
+    {
+      "path": "r27-performance-job.log",
+      "bytes": 323477,
+      "sha256": "2e2e3df142145da49ce370f487ac3c33f8821a1b348104108b70d5716c7a9e42"
+    },
+    {
+      "path": "r27-performance-cleanup.log",
+      "bytes": 2301,
+      "sha256": "6c7b9cebd16bafbe0ff91fc5159aa320f59ea302f25de027b956d87fe32ea93d"
+    },
+    {
+      "path": "audit_r27_performance.py",
+      "bytes": 40957,
+      "sha256": "51696561881d9bd1cbdbd874cf4c499ecc70df6e990f881c3a5b9d2d610f0f2a"
+    },
+    {
+      "path": "collect_r27_performance_artifact.py",
+      "bytes": 3954,
+      "sha256": "48d5abd0335feca298ae04ff17fd4baa36b4f192ce5047dcda457e9283356b39"
+    },
+    {
+      "path": "r27-performance-independent-audit.json",
+      "bytes": 1088344,
+      "sha256": "66d2e122d10e3bc551e96d3b2ffb5033162eec14619a0162f15e26845d1dd75b"
+    },
+    {
+      "path": "r27-performance-independent-bitmap-groups.json",
+      "bytes": 231736,
+      "sha256": "5ee79099fc1f65cf2c04c8168e89cecf67a621084765f4c8a74aceeb7e315db0"
+    },
+    {
+      "path": "r27-performance-png-pixel-integrity.json",
+      "bytes": 8982,
+      "sha256": "29dc8a462e2b9c01fa7c474b16851efd5d54ec15477cc211370bc65847619c77"
+    },
+    {
+      "path": "r27-performance-visual-review.json",
+      "bytes": 15164,
+      "sha256": "a9c91829dfafca813bdaaebbc1fb4f3c48c8b8f10161189bdb20fdcabbe0cb46"
+    }
+  ]
+}

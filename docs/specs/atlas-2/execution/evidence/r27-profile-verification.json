@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-snapshot-profile-artifact-verification",
+  "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+  "runId": 46854466868,
+  "testJobId": 143367309374,
+  "cleanupJobId": 143374166985,
+  "snapshot": "ddb34f4161b018403871a092f97b26b3c0bfd12b",
+  "expectedProductSource": "d3b5d74e507c366a19bbc9cf4ce2ca44ce7af626",
+  "artifact": {
+    "artifactId": 15591397624,
+    "runId": 46854466868,
+    "snapshot": "ddb34f4161b018403871a092f97b26b3c0bfd12b",
+    "archivePath": "/workspace/scratch/5df92a90bc75/atlas-r27-profile.zip",
+    "archiveBytes": 20068276,
+    "archiveSha256": "741029da07ce3adfc231570cc4cc10ac01be67b3b23a2c17bfc3b6bbb5968c15",
+    "officialSizeMatches": true,
+    "officialDigestMatches": true,
+    "crc": "PASS",
+    "members": 25,
+    "uncompressedBytes": 1514286400,
+    "extractedRoot": "/workspace/scratch/5df92a90bc75/r27-profile-artifacts"
+  },
+  "terminal": {
+    "test": "success",
+    "cleanup": "success",
+    "nativeExit": 0,
+    "nativeSignal": null
+  },
+  "request": {
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-snapshot-profile.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "sha": "ddb34f4161b018403871a092f97b26b3c0bfd12b"
+  },
+  "selection": {
+    "workers": 1,
+    "retries": 0,
+    "repeatEach": 1,
+    "sha256": "d98012a232b2b673ad32722211ae907b7ae43273770385a51c9d6ac5400347fc"
+  },
+  "manifestId": "7f25b889eeaa23b4ca2c02cae80c08a2a211b1ee5edfa95f09ff4ccc3c7c10ec",
+  "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+  "indexedDocuments": 8741,
+  "catalogObjects": 21143,
+  "catalogEdges": 69667,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/atlas/snapshot",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/atlas/snapshot",
+      "status": 200
+    }
+  ],
+  "profiles": [
+    {
+      "path": "/workspace/scratch/5df92a90bc75/r27-profile-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-2d484-fication-production-channel-chromium/atlas-snapshot-profile-0.json",
+      "file": "atlas-snapshot-profile-0.json",
+      "sha256": "92640bc6978faf33925b316745d9fff228bc42e48daebeab95d87d3fa10efa59",
+      "bytes": 415300218,
+      "sequence": 0,
+      "phase": "preparation-snapshot",
+      "profiledEnvelopeMs": 62657.668961999996,
+      "sampleIntervalMicroseconds": 1000,
+      "totalSamples": 45179,
+      "runtimeStackTracesType": "dict",
+      "attachmentCopyBytesMatch": true,
+      "topFunctions": [
+        "  9761    'Map#<nil>:4294967295'",
+        "  6876    'compress#EAEWGF:155'",
+        "  2899    'get#DVq7yp:155'",
+        "  2896    'createZeroMessage#BtkhNb:155'",
+        "  2677    'map#CPBdlN:42'",
+        "  1805    'createZeroField#AzbdEk:155'",
+        "  1717    '#Bo6nlB:155'",
+        "  1679    'decode#<nil>:4294967295'",
+        "  1495    'fromBig#AABsoI:155'",
+        "   989    'ReflectMessageImpl#ELs9m1:155'"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/5df92a90bc75/r27-profile-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-2d484-fication-production-channel-chromium/atlas-snapshot-profile-1.json",
+      "file": "atlas-snapshot-profile-1.json",
+      "sha256": "154a7fb37d3077b5da1e311133818dff91b0163f94f390c1cc5f214f44977684",
+      "bytes": 89232740,
+      "sequence": 1,
+      "phase": "subsequent-snapshot",
+      "profiledEnvelopeMs": 19071.14338600007,
+      "sampleIntervalMicroseconds": 1000,
+      "totalSamples": 6037,
+      "runtimeStackTracesType": "dict",
+      "attachmentCopyBytesMatch": true,
+      "topFunctions": [
+        "   674    '#A3dEaR:44'",
+        "   661    '#DOCoLX:3'",
+        "   598    '#ClGm0C:53'",
+        "   352    'go#CrQcmB:3'",
+        "   338    'onItem#BOyZJh:44'",
+        "   263    'update#<nil>:4294967295'",
+        "   261    '#EFgK6J:44'",
+        "   257    'compress#EAEWGF:155'",
+        "   241    'filter#DeKsZT:42'",
+        "   216    'some#C0CDqg:80'"
+      ]
+    }
+  ],
+  "nativeCleanup": {
+    "originalStorePreserved": true,
+    "trackedSourcesPreserved": true,
+    "onlyGeneratedIndexRemoved": true
+  },
+  "benchmarkSamples": 0,
+  "performanceMetrics": null,
+  "C05": {
+    "caseId": "C05",
+    "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+    "objectId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+    "present": true,
+    "kind": "file",
+    "indexed": true,
+    "observedProjectionRows": 0,
+    "factCount": null,
+    "factKeys": [],
+    "candidates": [],
+    "zeroFactState": "NOT_VERIFIABLE"
+  },
+  "receipts": [
+    {
+      "path": "/workspace/scratch/5df92a90bc75/r27-profile-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-2d484-fication-production-channel-chromium/atlas-snapshot-profile-receipt.json",
+      "sha256": "f4f0ab1916394aa98879239a548c7b00416552b54ebb530049f245ef27a50d28"
+    },
+    {
+      "path": "/workspace/scratch/5df92a90bc75/r27-profile-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-2d484-fication-production-channel-chromium/atlas-native-preparation-receipt.json",
+      "sha256": "14ab1fc10ce26db8f920c9228c3e287b5d5654ea32e2a4d25e1a7380cc686c94"
+    },
+    {
+      "path": "/workspace/scratch/5df92a90bc75/r27-profile-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-2d484-fication-production-channel-chromium/atlas-native-receipt.json",
+      "sha256": "9d55378e0fa7db2b008dd3772af4b985f1128ec005c7af02b187bd98cf091263"
+    },
+    {
+      "path": "/workspace/scratch/5df92a90bc75/r27-profile-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-2d484-fication-production-channel-chromium/atlas-native-process-exit.json",
+      "sha256": "29c76a2df7064d681bc1ea9fbb258b4d10b8c6505883378731db5f7726190c6a"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/workspace/scratch/5df92a90bc75/r27-profile.log",
+      "sha256": "a4c426b48ba2c2c8332fa5b77a244728608b4f7e59d609cbdf9c9d6f0b12bf3a"
+    },
+    {
+      "path": "/workspace/scratch/5df92a90bc75/r27-profile-cleanup.log",
+      "sha256": "6cc00def51a2eac0b3cddd11a06b8864eef7937333a2f7349bf5e97afaa3f618"
+    }
+  ],
+  "limitations": [
+    "Profiling overhead is included; envelopes are not normal benchmark samples.",
+    "Sampling covers the Bun thread, including background work, and excludes response-body drain and report write.",
+    "Raw profiles and attachment copies are retained unchanged.",
+    "No local product, test, build or typecheck execution."
+  ]
+}

@@ -9,6 +9,7 @@
   "actionsTransfers.ts",
   "actionsWorkflows.ts",
   "activity.ts",
+  "atlas.ts",
   "client-error.ts",
   "client.ts",
   "index.ts",

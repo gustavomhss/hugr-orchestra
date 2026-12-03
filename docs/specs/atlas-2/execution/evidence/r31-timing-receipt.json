@@ -1,0 +1,961 @@
+{
+  "schemaVersion": 1,
+  "completed": true,
+  "actionsCompleted": true,
+  "qualification": "FOUR_SYNTHETIC_ACTION_BINDINGS_OBSERVED",
+  "performanceQualification": "NOT_CERTIFIED",
+  "budgetVerdict": "NOT_EVALUATED",
+  "provenance": {
+    "kind": "synthetic-ui-fixture",
+    "productionStore": false,
+    "nativeEvidence": false,
+    "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+    "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+    "snapshotDigest": "5f019405db7ab8099670ecf3a84d6584312f889d1c1173eaf45cfbebc439d743"
+  },
+  "bundle": "production",
+  "cleanup": {
+    "complete": true,
+    "probesCreated": 4,
+    "fixtureCreated": true,
+    "records": [
+      {
+        "resource": "probe:select-route",
+        "status": "complete"
+      },
+      {
+        "resource": "probe:select-component",
+        "status": "complete"
+      },
+      {
+        "resource": "probe:enter-scope",
+        "status": "complete"
+      },
+      {
+        "resource": "probe:return-scope",
+        "status": "complete"
+      },
+      {
+        "resource": "page",
+        "status": "complete"
+      },
+      {
+        "resource": "fixture",
+        "status": "complete"
+      }
+    ]
+  },
+  "failures": [],
+  "samples": [
+    {
+      "action": "select-route",
+      "screenshot": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/select-route.png",
+      "timing": {
+        "state": "EVENT_AND_SYNCHRONOUS_SEMANTICS_BOUND",
+        "performanceQualification": "NOT_CERTIFIED",
+        "budgetVerdict": "NOT_EVALUATED",
+        "timeOrigin": 1796260163231.9,
+        "expected": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+        },
+        "before": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "selection": null,
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "presentation": "map",
+          "pressed": false,
+          "inspectorCount": 0,
+          "selectedTitle": "atlas-route.ts",
+          "inspectorTitle": "",
+          "inspectorPath": "",
+          "inspectorPathTitle": null,
+          "geometry": {
+            "map": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 279,
+                "y": 511.546875,
+                "width": 1118,
+                "height": 309.84375
+              }
+            },
+            "card": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 884.703125,
+                "y": 584.734375,
+                "width": 229.140625,
+                "height": 122.375
+              }
+            },
+            "inspector": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspectorHeading": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspectorPath": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            }
+          },
+          "fonts": "loaded",
+          "visibility": "visible",
+          "ready": false,
+          "observedAt": 1051
+        },
+        "captured": {
+          "timeStamp": 1089.8000000000466,
+          "isTrusted": true,
+          "actionContainsTarget": true
+        },
+        "dispatch": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "presentation": "map",
+          "pressed": true,
+          "inspectorCount": 1,
+          "selectedTitle": "atlas-route.ts",
+          "inspectorTitle": "atlas-route.ts",
+          "inspectorPath": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "inspectorPathTitle": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "geometry": {
+            "map": {
+              "visible": true,
+              "ratio": 0.99973864618725,
+              "bounds": {
+                "x": 279,
+                "y": 511.546875,
+                "width": 777.203125,
+                "height": 309.84375
+              }
+            },
+            "card": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 784.1875,
+                "y": 584.734375,
+                "width": 228.015625,
+                "height": 106
+              }
+            },
+            "inspector": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1073.203125,
+                "y": 415.359375,
+                "width": 324.796875,
+                "height": 446.03125
+              }
+            },
+            "inspectorHeading": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1090.203125,
+                "y": 491.359375,
+                "width": 290.796875,
+                "height": 26
+              }
+            },
+            "inspectorPath": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1090.203125,
+                "y": 522.359375,
+                "width": 290.796875,
+                "height": 54
+              }
+            }
+          },
+          "fonts": "loaded",
+          "visibility": "visible",
+          "ready": true,
+          "observedAt": 1109.7000000000698
+        },
+        "final": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "presentation": "map",
+          "pressed": true,
+          "inspectorCount": 1,
+          "selectedTitle": "atlas-route.ts",
+          "inspectorTitle": "atlas-route.ts",
+          "inspectorPath": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "inspectorPathTitle": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "geometry": {
+            "map": {
+              "visible": true,
+              "ratio": 0.99973864618725,
+              "bounds": {
+                "x": 279,
+                "y": 511.546875,
+                "width": 777.203125,
+                "height": 309.84375
+              }
+            },
+            "card": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 784.1875,
+                "y": 584.734375,
+                "width": 228.015625,
+                "height": 106
+              }
+            },
+            "inspector": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1073.203125,
+                "y": 415.359375,
+                "width": 324.796875,
+                "height": 446.03125
+              }
+            },
+            "inspectorHeading": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1090.203125,
+                "y": 491.359375,
+                "width": 290.796875,
+                "height": 26
+              }
+            },
+            "inspectorPath": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1090.203125,
+                "y": 522.359375,
+                "width": 290.796875,
+                "height": 54
+              }
+            }
+          },
+          "fonts": "loaded",
+          "visibility": "visible",
+          "ready": true,
+          "observedAt": 1412.7000000000698
+        },
+        "clicks": 1,
+        "invalidated": false,
+        "entries": [
+          {
+            "startTime": 1089.8000000000466,
+            "duration": 88,
+            "processingStart": 1091.8000000000466,
+            "processingEnd": 1109.8000000000466,
+            "interactionId": 9250,
+            "targetMatches": true,
+            "targetUnavailable": false,
+            "capturedTargetDisconnected": false
+          }
+        ],
+        "issues": [],
+        "durationThresholdMs": 16,
+        "roundingQuantumMs": 8,
+        "durationIntervalMs": {
+          "lower": 84,
+          "upper": 92
+        },
+        "interpretation": "Browser event-to-next-render-update interval; semantic state observed during its dispatch. No physical display, final asynchronous frame, native corpus or budget certification."
+      }
+    },
+    {
+      "action": "select-component",
+      "screenshot": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/select-component.png",
+      "timing": {
+        "state": "EVENT_AND_SYNCHRONOUS_SEMANTICS_BOUND",
+        "performanceQualification": "NOT_CERTIFIED",
+        "budgetVerdict": "NOT_EVALUATED",
+        "timeOrigin": 1796260163231.9,
+        "expected": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+        },
+        "before": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "presentation": "map",
+          "pressed": false,
+          "inspectorCount": 1,
+          "selectedTitle": "atlas.tsx",
+          "inspectorTitle": "atlas-route.ts",
+          "inspectorPath": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "inspectorPathTitle": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "geometry": {
+            "map": {
+              "visible": true,
+              "ratio": 0.99973864618725,
+              "bounds": {
+                "x": 279,
+                "y": 511.546875,
+                "width": 777.203125,
+                "height": 309.84375
+              }
+            },
+            "card": {
+              "visible": true,
+              "ratio": 0.9969356486210419,
+              "bounds": {
+                "x": 546.171875,
+                "y": 628.734375,
+                "width": 228.015625,
+                "height": 122.375
+              }
+            },
+            "inspector": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1073.203125,
+                "y": 415.359375,
+                "width": 324.796875,
+                "height": 446.03125
+              }
+            },
+            "inspectorHeading": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1090.203125,
+                "y": 491.359375,
+                "width": 290.796875,
+                "height": 26
+              }
+            },
+            "inspectorPath": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1090.203125,
+                "y": 522.359375,
+                "width": 290.796875,
+                "height": 54
+              }
+            }
+          },
+          "fonts": "loaded",
+          "visibility": "visible",
+          "ready": false,
+          "observedAt": 1480.1000000000931
+        },
+        "captured": {
+          "timeStamp": 1556.1000000000931,
+          "isTrusted": true,
+          "actionContainsTarget": true
+        },
+        "dispatch": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "presentation": "map",
+          "pressed": true,
+          "inspectorCount": 1,
+          "selectedTitle": "atlas.tsx",
+          "inspectorTitle": "atlas.tsx",
+          "inspectorPath": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "inspectorPathTitle": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "geometry": {
+            "map": {
+              "visible": true,
+              "ratio": 0.99973864618725,
+              "bounds": {
+                "x": 279,
+                "y": 511.546875,
+                "width": 777.203125,
+                "height": 309.84375
+              }
+            },
+            "card": {
+              "visible": true,
+              "ratio": 0.9969356486210419,
+              "bounds": {
+                "x": 546.171875,
+                "y": 628.734375,
+                "width": 228.015625,
+                "height": 122.375
+              }
+            },
+            "inspector": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1073.203125,
+                "y": 415.359375,
+                "width": 324.796875,
+                "height": 446.03125
+              }
+            },
+            "inspectorHeading": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1090.203125,
+                "y": 491.359375,
+                "width": 290.796875,
+                "height": 26
+              }
+            },
+            "inspectorPath": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1090.203125,
+                "y": 522.359375,
+                "width": 290.796875,
+                "height": 54
+              }
+            }
+          },
+          "fonts": "loaded",
+          "visibility": "visible",
+          "ready": true,
+          "observedAt": 1566.3000000000466
+        },
+        "final": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "presentation": "map",
+          "pressed": true,
+          "inspectorCount": 1,
+          "selectedTitle": "atlas.tsx",
+          "inspectorTitle": "atlas.tsx",
+          "inspectorPath": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "inspectorPathTitle": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "geometry": {
+            "map": {
+              "visible": true,
+              "ratio": 0.99973864618725,
+              "bounds": {
+                "x": 279,
+                "y": 511.546875,
+                "width": 777.203125,
+                "height": 309.84375
+              }
+            },
+            "card": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 546.171875,
+                "y": 625.734375,
+                "width": 228.015625,
+                "height": 122.375
+              }
+            },
+            "inspector": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1073.203125,
+                "y": 415.359375,
+                "width": 324.796875,
+                "height": 446.03125
+              }
+            },
+            "inspectorHeading": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1090.203125,
+                "y": 491.359375,
+                "width": 290.796875,
+                "height": 26
+              }
+            },
+            "inspectorPath": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1090.203125,
+                "y": 522.359375,
+                "width": 290.796875,
+                "height": 54
+              }
+            }
+          },
+          "fonts": "loaded",
+          "visibility": "visible",
+          "ready": true,
+          "observedAt": 1868.4000000000233
+        },
+        "clicks": 1,
+        "invalidated": false,
+        "entries": [
+          {
+            "startTime": 1556.1000000000931,
+            "duration": 72,
+            "processingStart": 1557.3000000000466,
+            "processingEnd": 1566.3000000000466,
+            "interactionId": 9257,
+            "targetMatches": true,
+            "targetUnavailable": false,
+            "capturedTargetDisconnected": false
+          }
+        ],
+        "issues": [],
+        "durationThresholdMs": 16,
+        "roundingQuantumMs": 8,
+        "durationIntervalMs": {
+          "lower": 68,
+          "upper": 76
+        },
+        "interpretation": "Browser event-to-next-render-update interval; semantic state observed during its dispatch. No physical display, final asynchronous frame, native corpus or budget certification."
+      }
+    },
+    {
+      "action": "enter-scope",
+      "screenshot": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/enter-scope.png",
+      "timing": {
+        "state": "EVENT_AND_SYNCHRONOUS_SEMANTICS_BOUND",
+        "performanceQualification": "NOT_CERTIFIED",
+        "budgetVerdict": "NOT_EVALUATED",
+        "timeOrigin": 1796260163231.9,
+        "expected": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+          "selection": null
+        },
+        "before": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "card": null,
+          "presentation": "map",
+          "pressed": false,
+          "inspectorCount": 1,
+          "selectedTitle": "",
+          "inspectorTitle": "atlas.tsx",
+          "inspectorPath": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "inspectorPathTitle": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "geometry": {
+            "map": {
+              "visible": true,
+              "ratio": 0.99973864618725,
+              "bounds": {
+                "x": 279,
+                "y": 511.546875,
+                "width": 777.203125,
+                "height": 309.84375
+              }
+            },
+            "card": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspector": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1073.203125,
+                "y": 415.359375,
+                "width": 324.796875,
+                "height": 446.03125
+              }
+            },
+            "inspectorHeading": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1090.203125,
+                "y": 491.359375,
+                "width": 290.796875,
+                "height": 26
+              }
+            },
+            "inspectorPath": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 1090.203125,
+                "y": 522.359375,
+                "width": 290.796875,
+                "height": 54
+              }
+            }
+          },
+          "fonts": "loaded",
+          "visibility": "visible",
+          "ready": false,
+          "observedAt": 1945.3000000000466
+        },
+        "captured": {
+          "timeStamp": 2024.4000000000233,
+          "isTrusted": true,
+          "actionContainsTarget": true
+        },
+        "dispatch": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+          "selection": null,
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+          "presentation": "map",
+          "pressed": false,
+          "inspectorCount": 0,
+          "selectedTitle": "",
+          "inspectorTitle": "",
+          "inspectorPath": "",
+          "inspectorPathTitle": null,
+          "geometry": {
+            "map": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 279,
+                "y": 483.15625,
+                "width": 1118,
+                "height": 338.234375
+              }
+            },
+            "card": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 313,
+                "y": 638.34375,
+                "width": 229.125,
+                "height": 72
+              }
+            },
+            "inspector": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspectorHeading": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspectorPath": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            }
+          },
+          "fonts": "loaded",
+          "visibility": "visible",
+          "ready": true,
+          "observedAt": 2040.1000000000931
+        },
+        "final": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+          "selection": null,
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+          "presentation": "map",
+          "pressed": false,
+          "inspectorCount": 0,
+          "selectedTitle": "",
+          "inspectorTitle": "",
+          "inspectorPath": "",
+          "inspectorPathTitle": null,
+          "geometry": {
+            "map": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 279,
+                "y": 483.15625,
+                "width": 1118,
+                "height": 338.234375
+              }
+            },
+            "card": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 313,
+                "y": 638.34375,
+                "width": 229.125,
+                "height": 72
+              }
+            },
+            "inspector": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspectorHeading": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspectorPath": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            }
+          },
+          "fonts": "loaded",
+          "visibility": "visible",
+          "ready": true,
+          "observedAt": 2309.3000000000466
+        },
+        "clicks": 1,
+        "invalidated": false,
+        "entries": [
+          {
+            "startTime": 2024.4000000000233,
+            "duration": 96,
+            "processingStart": 2025.8000000000466,
+            "processingEnd": 2040.1000000000931,
+            "interactionId": 9264,
+            "targetMatches": false,
+            "targetUnavailable": true,
+            "capturedTargetDisconnected": true
+          }
+        ],
+        "issues": [],
+        "durationThresholdMs": 16,
+        "roundingQuantumMs": 8,
+        "durationIntervalMs": {
+          "lower": 92,
+          "upper": 100
+        },
+        "interpretation": "Browser event-to-next-render-update interval; semantic state observed during its dispatch. No physical display, final asynchronous frame, native corpus or budget certification."
+      }
+    },
+    {
+      "action": "return-scope",
+      "screenshot": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/return-scope.png",
+      "timing": {
+        "state": "EVENT_AND_SYNCHRONOUS_SEMANTICS_BOUND",
+        "performanceQualification": "NOT_CERTIFIED",
+        "budgetVerdict": "NOT_EVALUATED",
+        "timeOrigin": 1796260163231.9,
+        "expected": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "selection": null
+        },
+        "before": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+          "selection": null,
+          "card": null,
+          "presentation": "map",
+          "pressed": false,
+          "inspectorCount": 0,
+          "selectedTitle": "",
+          "inspectorTitle": "",
+          "inspectorPath": "",
+          "inspectorPathTitle": null,
+          "geometry": {
+            "map": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 279,
+                "y": 483.15625,
+                "width": 1118,
+                "height": 338.234375
+              }
+            },
+            "card": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspector": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspectorHeading": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspectorPath": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            }
+          },
+          "fonts": "loaded",
+          "visibility": "visible",
+          "ready": false,
+          "observedAt": 2392.8000000000466
+        },
+        "captured": {
+          "timeStamp": 2420.8000000000466,
+          "isTrusted": true,
+          "actionContainsTarget": true
+        },
+        "dispatch": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "selection": null,
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "presentation": "map",
+          "pressed": false,
+          "inspectorCount": 0,
+          "selectedTitle": "",
+          "inspectorTitle": "",
+          "inspectorPath": "",
+          "inspectorPathTitle": null,
+          "geometry": {
+            "map": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 279,
+                "y": 511.546875,
+                "width": 1118,
+                "height": 309.84375
+              }
+            },
+            "card": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 884.703125,
+                "y": 584.734375,
+                "width": 229.140625,
+                "height": 122.375
+              }
+            },
+            "inspector": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspectorHeading": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspectorPath": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            }
+          },
+          "fonts": "loaded",
+          "visibility": "visible",
+          "ready": true,
+          "observedAt": 2435.20000000007
+        },
+        "final": {
+          "manifestId": "synthetic-ui-manifest-head",
+          "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+          "selection": null,
+          "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+          "presentation": "map",
+          "pressed": false,
+          "inspectorCount": 0,
+          "selectedTitle": "",
+          "inspectorTitle": "",
+          "inspectorPath": "",
+          "inspectorPathTitle": null,
+          "geometry": {
+            "map": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 279,
+                "y": 511.546875,
+                "width": 1118,
+                "height": 309.84375
+              }
+            },
+            "card": {
+              "visible": true,
+              "ratio": 1,
+              "bounds": {
+                "x": 884.703125,
+                "y": 584.734375,
+                "width": 229.140625,
+                "height": 122.375
+              }
+            },
+            "inspector": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspectorHeading": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            },
+            "inspectorPath": {
+              "visible": false,
+              "ratio": 0,
+              "bounds": null
+            }
+          },
+          "fonts": "loaded",
+          "visibility": "visible",
+          "ready": true,
+          "observedAt": 2703.70000000007
+        },
+        "clicks": 1,
+        "invalidated": false,
+        "entries": [
+          {
+            "startTime": 2420.8000000000466,
+            "duration": 104,
+            "processingStart": 2422.4000000000233,
+            "processingEnd": 2435.3000000000466,
+            "interactionId": 9271,
+            "targetMatches": false,
+            "targetUnavailable": true,
+            "capturedTargetDisconnected": true
+          }
+        ],
+        "issues": [],
+        "durationThresholdMs": 16,
+        "roundingQuantumMs": 8,
+        "durationIntervalMs": {
+          "lower": 100,
+          "upper": 108
+        },
+        "interpretation": "Browser event-to-next-render-update interval; semantic state observed during its dispatch. No physical display, final asynchronous frame, native corpus or budget certification."
+      }
+    }
+  ],
+  "pageErrors": [],
+  "unexpected": [],
+  "limitations": [
+    "Synthetic data and four actions do not represent native repository performance.",
+    "Event Timing observes the next render update, not physical presentation or asynchronous completion.",
+    "Missing entries are inconclusive, never zero-duration samples; the observer threshold is 16 ms.",
+    "Durations are rounded to 8 ms; intervals retain the 4 ms rounding margin.",
+    "DOM, CSS and geometry inspection during dispatch adds instrumentation cost; this is not an uninstrumented latency claim.",
+    "First-map navigation and the frozen v1 performance protocol are unchanged and not qualified here."
+  ]
+}

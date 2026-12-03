@@ -22,7 +22,12 @@ const NOW = "2026-10-18T10:00:00.000Z"
 const LATER = "2026-10-18T11:00:00.000Z"
 
 const current = (tier: string, authoring = "ADVISORY"): CurrentFact => ({
-  node: { nodeKey: "nk-a", family: "advisory", contentHash: "h-a", claims: ["a holds"] } as unknown as CurrentFact["node"],
+  node: {
+    nodeKey: "nk-a",
+    family: "advisory",
+    contentHash: "h-a",
+    claims: ["a holds"],
+  } as unknown as CurrentFact["node"],
   fact: {
     kind: "advisory",
     id: "nk-a",
@@ -36,7 +41,8 @@ const current = (tier: string, authoring = "ADVISORY"): CurrentFact => ({
   } as unknown as GroundedFact,
 })
 
-const propose = () => appendReview(tmp, { kind: "proposal", nodeKey: "nk-a", toTier: "T1", reason: "it holds", at: NOW, by: "lucy" }).id
+const propose = () =>
+  appendReview(tmp, { kind: "proposal", nodeKey: "nk-a", toTier: "T1", reason: "it holds", at: NOW, by: "lucy" }).id
 
 /** An emit door that records every fact it is handed and answers `outcome`. */
 function door(outcome: EmitOutcome = { emitted: true, id: "h-new" }) {
@@ -80,6 +86,35 @@ describe("decideProposal", () => {
     expect(d.seen.map((f) => (f as unknown as { tier: string }).tier)).toEqual(["T1"])
     expect(foldReview(readReview(tmp).records).openProposals).toHaveLength(0)
   })
+
+  it.each(["ratified", "rejected"] as const)(
+    "refuses a %s decision when the reviewed fact changed or disappeared",
+    (verdict) => {
+      const id = propose()
+      const d = door()
+      const before = readReview(tmp).records
+      for (const factOf of [() => current("T2"), () => undefined]) {
+        expect(
+          decideProposal(tmp, { ...input(id, verdict), expectedHash: "previous-reviewed-hash" }, d.emit, factOf),
+        ).toEqual({ ok: false, refusal: "governed", reason: "reviewed-fact-changed" })
+        expect(d.seen).toEqual([])
+        expect(readReview(tmp).records).toEqual(before)
+        expect(foldReview(readReview(tmp).records).openProposals.map((proposal) => proposal.id)).toEqual([id])
+      }
+    },
+  )
+
+  it.each(["ratified", "rejected"] as const)(
+    "accepts an unchanged reviewed fact for %s without bypassing its emit door",
+    (verdict) => {
+      const id = propose()
+      const d = door()
+      const out = decideProposal(tmp, { ...input(id, verdict), expectedHash: "h-a" }, d.emit, () => current("T2"))
+      expect(out.ok).toBe(true)
+      expect(d.seen).toHaveLength(verdict === "ratified" ? 1 : 0)
+      expect(foldReview(readReview(tmp).records).decisions.map((decision) => decision.verdict)).toEqual([verdict])
+    },
+  )
 
   it("a refused ratification writes no decision and keeps the proposal open", () => {
     const id = propose()
@@ -137,10 +172,19 @@ describe("decideProposal", () => {
 describe("emitOutcomeOf", () => {
   const guidance = { next: "n", invariant: "i" }
   it("reduces the door's verdict on the admitted and the refused path", () => {
-    expect(emitOutcomeOf({ ok: true, data: { emitted: true, id: "h1" }, guidance })).toEqual({ emitted: true, id: "h1" })
+    expect(emitOutcomeOf({ ok: true, data: { emitted: true, id: "h1" }, guidance })).toEqual({
+      emitted: true,
+      id: "h1",
+    })
     expect(emitOutcomeOf({ ok: true, data: { emitted: true }, guidance })).toEqual({ emitted: true })
-    expect(emitOutcomeOf({ ok: false, data: { emitted: false, rejected: "truth" }, guidance })).toEqual({ emitted: false, rejected: "truth" })
+    expect(emitOutcomeOf({ ok: false, data: { emitted: false, rejected: "truth" }, guidance })).toEqual({
+      emitted: false,
+      rejected: "truth",
+    })
     expect(emitOutcomeOf({ ok: false, rejected: "authz", guidance })).toEqual({ emitted: false, rejected: "authz" })
-    expect(emitOutcomeOf({ ok: false, guidance })).toEqual({ emitted: false, rejected: "the emit door refused without a reason" })
+    expect(emitOutcomeOf({ ok: false, guidance })).toEqual({
+      emitted: false,
+      rejected: "the emit door refused without a reason",
+    })
   })
 })

@@ -20,18 +20,22 @@ import { OWN_ARTIFACT_ROOT, OWN_COVERAGE_PATH, OWN_SNAPSHOT_PATH, parseOwnSnapsh
 import { createDurableMemory } from "../memory-store.js"
 import { createDurableOrientation } from "../orientation-store.js"
 import type { AtlasMemoryRecord, AtlasOrientationEvent, AtlasOwnSkill, AtlasOwnSnapshot, AtlasTerritory } from "./types-memory.js"
+import { readDigest } from "./read-source.js"
+import type { AtlasReadSources } from "./read-source.js"
 
 const SKILL_FILE = "SKILL.md"
 const SKILL_HEAD_BYTES = 4096
 const TERRITORY_CATALOG = "TERRITORY-CATALOG.json"
 
 /** The committed Own snapshot; null when `OWN-SNAPSHOT.json` is absent. */
-export function readOwn(repoPath: string): AtlasOwnSnapshot | null {
-  const content = readText(join(repoPath, OWN_SNAPSHOT_PATH))
+export function readOwn(repoPath: string, sources?: AtlasReadSources): AtlasOwnSnapshot | null {
+  const content = sources === undefined ? readText(join(repoPath, OWN_SNAPSHOT_PATH)) : sources.read(OWN_SNAPSHOT_PATH).bytes?.toString("utf8")
   if (content === undefined) return null
   const parsed = parseOwnSnapshot(content)
-  const coverageText = readText(join(repoPath, OWN_COVERAGE_PATH))
+  if (parsed === undefined) sources?.invalid(OWN_SNAPSHOT_PATH)
+  const coverageText = sources === undefined ? readText(join(repoPath, OWN_COVERAGE_PATH)) : sources.read(OWN_COVERAGE_PATH).bytes?.toString("utf8")
   const coverage = coverageText === undefined ? undefined : parseStaticOwnCoverage(coverageText)
+  if (coverageText !== undefined && coverage === undefined) sources?.invalid(OWN_COVERAGE_PATH)
   return {
     status: parsed === undefined ? "HOLD" : "READY",
     reason: parsed === undefined ? "snapshot-invalid" : null,
@@ -43,25 +47,44 @@ export function readOwn(repoPath: string): AtlasOwnSnapshot | null {
       coverage === undefined
         ? null
         : { snapshot: coverage.snapshot, sourceRevision: coverage.sourceRevision, units: coverage.units },
-    skills: readSkills(repoPath),
+    skills: readSkills(repoPath, sources),
   }
 }
 
 /** Memory records grouped by member, each group in fold order. */
 export function readMemory(repoPath: string): Readonly<Record<string, readonly AtlasMemoryRecord[]>> {
-  const records = [...createDurableMemory(repoPath).read().log.values()].flatMap((event) => {
+  return readMemoryState(repoPath).memory
+}
+
+/** The identity commits to the full consumed event set, including native IDs and rejected-line counts. */
+export function readMemoryState(repoPath: string) {
+  const read = createDurableMemory(repoPath).read()
+  const events = [...read.log.values()]
+  const records = events.flatMap((event) => {
     const record = memoryRecord(event.payload)
     return record === undefined ? [] : [{ ...display(record), eventId: String(event.id), seq: event.seq }]
   })
-  return records.reduce<Record<string, AtlasMemoryRecord[]>>(
-    (groups, record) => ({ ...groups, [record.member]: [...(groups[record.member] ?? []), record] }),
-    {},
-  )
+  return {
+    memory: records.reduce<Record<string, AtlasMemoryRecord[]>>(
+      (groups, record) => ({ ...groups, [record.member]: [...(groups[record.member] ?? []), record] }),
+      {},
+    ),
+    digest: readDigest({ events, rejected: read.rejected, unreadable: read.unreadable === true }),
+    eventIds: events.map((event) => String(event.id)),
+    rejected: read.rejected,
+    unreadable: read.unreadable === true,
+  }
 }
 
 /** `.atlas/project/orientation.jsonl` events in log order. */
 export function readOrientation(repoPath: string): readonly AtlasOrientationEvent[] {
-  return [...createDurableOrientation(repoPath).read().log.values()].map((event) => {
+  return readOrientationState(repoPath).orientation
+}
+
+export function readOrientationState(repoPath: string) {
+  const read = createDurableOrientation(repoPath).read()
+  const events = [...read.log.values()]
+  const orientation = events.map((event) => {
     const payload = isRecord(event.payload) ? event.payload : {}
     return {
       eventId: String(event.id),
@@ -71,21 +94,39 @@ export function readOrientation(repoPath: string): readonly AtlasOrientationEven
       supersedes: event.supersedes.map(String),
     }
   })
+  return {
+    orientation,
+    digest: readDigest({ events, rejected: read.rejected }),
+    eventIds: events.map((event) => String(event.id)),
+    rejected: read.rejected,
+    // The native reader's narrower public type omits this runtime diagnostic from readDurableLogs.
+    unreadable: "unreadable" in read && read.unreadable === true,
+  }
 }
 
 /** `TERRITORY-CATALOG.json` territories; [] when the file is absent or `parseTerritoryCatalog` refuses it. */
 export function readTerritories(repoPath: string): readonly AtlasTerritory[] {
-  const content = readText(join(repoPath, TERRITORY_CATALOG))
-  if (content === undefined) return []
+  return readTerritoryState(repoPath).territories
+}
+
+export function readTerritoryState(repoPath: string, sources?: AtlasReadSources) {
+  const empty = { territories: [] as readonly AtlasTerritory[], catalog: null }
+  const content = sources === undefined ? readText(join(repoPath, TERRITORY_CATALOG)) : sources.read(TERRITORY_CATALOG).bytes?.toString("utf8")
+  if (content === undefined) return empty
   try {
-    return parseTerritoryCatalog(JSON.parse(content) as unknown).territories.map((territory) => ({
-      name: territory.name,
-      owner: territory.owner,
-      tier: territory.tier,
-      globs: [...territory.globs],
-    }))
+    const catalog = parseTerritoryCatalog(JSON.parse(content) as unknown)
+    return {
+      catalog,
+      territories: catalog.territories.map((territory) => ({
+        name: territory.name,
+        owner: territory.owner,
+        tier: territory.tier,
+        globs: [...territory.globs],
+      })),
+    }
   } catch {
-    return []
+    sources?.invalid(TERRITORY_CATALOG)
+    return empty
   }
 }
 
@@ -112,14 +153,14 @@ function memoryRecord(payload: unknown): MemoryRecord | undefined {
   return isRecord(payload.entry) ? (payload as unknown as MemoryRecord) : undefined
 }
 
-function readSkills(repoPath: string): readonly AtlasOwnSkill[] {
+function readSkills(repoPath: string, sources?: AtlasReadSources): readonly AtlasOwnSkill[] {
   const root = join(repoPath, OWN_ARTIFACT_ROOT)
   return listTree(root)
     .filter((rel) => rel.split(sep).at(-1) === SKILL_FILE)
     .map((rel) => `${OWN_ARTIFACT_ROOT}/${rel.split(sep).join("/")}`)
     .sort()
     .flatMap((path) => {
-      const bytes = readBytes(join(repoPath, path))
+      const bytes = sources === undefined ? readBytes(join(repoPath, path)) : sources.read(path).bytes
       return bytes === undefined ? [] : [{ path, size: bytes.length, head: bytes.subarray(0, SKILL_HEAD_BYTES).toString("utf8") }]
     })
 }

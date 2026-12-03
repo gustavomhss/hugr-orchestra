@@ -6,6 +6,7 @@ import { fileURLToPath } from "url"
 
 const contract = compile(ClientApi, { groupNames, endpointNames, omitEndpoints })
 const splitGroups = new Set([
+  "atlas",
   "models",
   "research",
   "schedules",
@@ -28,6 +29,10 @@ await Effect.runPromise(
         emitPromise(contract, {
           splitGroups,
           outputTypes: {
+            "atlas.workspaceImpact": {
+              name: "AtlasWorkspaceImpactEncoded",
+              import: 'import type { AtlasWorkspaceImpactEncoded } from "../wire"',
+            },
             "sessions.events": {
               name: "SessionEventEncoded",
               import: 'import type { SessionEventEncoded } from "../wire"',

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "name": "types",
+  "status": "PASS",
+  "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+  "sourceTree": "e6116a03e52623260182b3da9274e538c504f1a3",
+  "snapshot": "1aab56a43db206d988b6de50dfa1209fcf065863",
+  "snapshotTree": "b7fe343473e3341300411ad4258ff457630c2b67",
+  "runId": 46607109461,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46607109461",
+  "jobId": 142502570000,
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "env": {},
+    "args": [
+      "./test-browser/lean-types.test.ts",
+      "--timeout",
+      "120000"
+    ]
+  },
+  "provenance": {
+    "parentVerified": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+    "onlyDelta": ".ci-run.json",
+    "requestBlob": "dadf4845843127a08966171b4e821b2b4bfb8fee"
+  },
+  "testsPassed": 3,
+  "testsFailed": 0,
+  "assertions": 1,
+  "durationSeconds": 149.32,
+  "actualResults": [
+    "2026-12-01T08:29:41.3009307Z (pass) actual app and every Lean browser test file typecheck in one program [48360.93ms]",
+    "2026-12-01T08:31:20.3081425Z (pass) combined Schema/Core/Client/Server/app/session-ui/ui types in CI [99007.17ms]",
+    "2026-12-01T08:31:21.9704207Z (pass) app e2e types, including the Lean visual capture spec [1662.22ms]"
+  ],
+  "diagnostics": [],
+  "scope": "App with every Lean browser file; explicit combined Schema/Core/Client/Server/app-shell/session-ui/ui compilation; all App E2E types. Both R5 and R6 aggregate FAIL receipts are preserved. This PASS is bound to R7, not to a later UI source.",
+  "log": {
+    "path": "r7-types.log",
+    "sha256": "7bdf4026c4b343122662cbf9cef1de4cd9af02f215f5563c48f100b93601617f",
+    "bytes": 72277
+  },
+  "linuxOnly": true,
+  "noLocalTests": true
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "round": "R20",
+  "status": "PASS_STATIC_ONLY",
+  "reviewer": "/root/atlas_genesis_route/genesis_contract",
+  "rootReview": true,
+  "baseline": "a4bbee38ee9fea785b22738d65672bf136e91aba",
+  "file": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+  "bytes": 14519,
+  "sha256": "f78be9c9e87de96cd826469922ad6781813a0f4078b964d5ab92304f1d8b1dba",
+  "findings": [
+    "Only the new browser spec is changed outside evidence documentation.",
+    "contextOptions.reducedMotion matches the existing migration pattern.",
+    "body.scrollIntoViewIfNeeded preserves actual page scroll; body and review must be completely in the viewport.",
+    "page.screenshot captures the actual viewport and the receipt records scrollTop.",
+    "toBeInViewport ratio is already used by the existing Atlas capture spec and journeys in the same E2E program.",
+    "No product, CSS, shim, compiler configuration, performance protocol, retry or deadline changed."
+  ],
+  "limits": [
+    "Static review does not replace the new type programs or browser run.",
+    "The new two PNGs must be inspected directly before visual approval.",
+    "Synthetic UI data does not certify the recovered Mac source or C05."
+  ],
+  "localTestsOrTypechecksExecuted": false
+}

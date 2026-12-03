@@ -1,0 +1,743 @@
+{
+  "schema": "atlas-macos-source-search/v1",
+  "observedAt": "2026-12-01T23:19:12.286Z",
+  "locality": "user-authorized-macos-device",
+  "access": {
+    "connector": "Remote Desktop Commander",
+    "deviceReportedOnline": true,
+    "filesystemReadConfirmed": true,
+    "mutationPerformedByThisSearch": false
+  },
+  "method": {
+    "initialDiscovery": "Shallow directory inventories followed by registered Git worktree paths",
+    "fileInspection": "Metadata, JSON schemas, counts and SHA-256 only; no fact body or claim text included",
+    "largeFileHandling": "Parsed and hashed on the source device; only selected metadata returned",
+    "repositoryInspection": "Git with --no-optional-locks; HEAD, branch and origin only",
+    "nativeAtlasCommandsExecuted": false,
+    "appRestarted": false,
+    "projectionRegenerated": false,
+    "localTestsOrTypechecksExecuted": false,
+    "storesOrFactPayloadsCopied": false,
+    "remotePublicationPerformed": false
+  },
+  "rootAliases": {
+    "orchestra": "Current configured Orchestra project checkout",
+    "genesis": "Configured per-user Atlas Genesis data root",
+    "legacy": "Standalone legacy Atlas checkout",
+    "recovery": "Atlas recovery receipts and retained artifacts",
+    "macProjects": "Parent directory of inspected project checkouts",
+    "installedApplication": "Installed Orchestra application bundle"
+  },
+  "sources": [
+    {
+      "rootAlias": "genesis",
+      "relativePath": "carrier",
+      "git": null,
+      "projection": {
+        "relativePath": ".atlas/projection.json",
+        "bytes": 560,
+        "sha256": "67422c61a0567f8cc700d7ba5dfd0bb46f8d6982af5c86dc80eef0e1e7bc8ba2",
+        "keys": [
+          "current",
+          "cas",
+          "gen",
+          "identity"
+        ],
+        "gen": 1,
+        "identity": "atlas-identity-2026-08-02",
+        "currentCount": 1,
+        "casCount": 1,
+        "currentMetadata": [
+          {
+            "key": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86",
+            "scope": "genesis-root",
+            "family": "advisory",
+            "slot": "ownership",
+            "primaryAnchor": ".",
+            "contentHash": "482da76a9bbb685e01d0900f348d221f6ee226f5b97dd26d3ec9e8c925b5e041",
+            "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+          }
+        ]
+      },
+      "knowledgeLogs": [
+        {
+          "relativePath": ".atlas/members/genesis-mac-recovery/knowledge/ea.jsonl",
+          "bytes": 717,
+          "sha256": "fc838d05739dac043a5ebe11a56fbbc1b535aaef6fe3cfe62b537f952e6fc287",
+          "recordCount": 1,
+          "schemaKeys": [
+            "seq",
+            "nodeKey",
+            "contentHash",
+            "fresh",
+            "supersedes",
+            "payload",
+            "id"
+          ],
+          "rowKeys": [
+            "nodeKey",
+            "family",
+            "contentHash",
+            "claims",
+            "primaryAnchor",
+            "slot",
+            "scope",
+            "tier"
+          ],
+          "rowMetadata": [
+            {
+              "scope": "genesis-root",
+              "family": "advisory",
+              "slot": "ownership",
+              "primaryAnchor": ".",
+              "contentHash": "482da76a9bbb685e01d0900f348d221f6ee226f5b97dd26d3ec9e8c925b5e041",
+              "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rootAlias": "genesis",
+      "relativePath": "donors/orchestra.s1",
+      "git": {
+        "head": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "branch": null,
+        "origin": null
+      },
+      "projection": {
+        "relativePath": ".atlas/projection.json",
+        "bytes": 622,
+        "sha256": "7992da06a524cfb8325d639b4277c0b0ca97a76df9db081fb610f36cebb71bb3",
+        "keys": [
+          "current",
+          "cas",
+          "gen",
+          "identity",
+          "builtAt"
+        ],
+        "gen": 1,
+        "builtAt": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "identity": "atlas-identity-2026-08-02",
+        "currentCount": 1,
+        "casCount": 1,
+        "currentMetadata": [
+          {
+            "key": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86",
+            "scope": "orchestra.s1",
+            "family": "advisory",
+            "slot": "ownership",
+            "primaryAnchor": ".",
+            "contentHash": "becd0bf9c4683c909bac1cbcffd1f1d7b602eae5cf5a2a9588095032e67cf8ef",
+            "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+          }
+        ]
+      },
+      "knowledgeLogs": [
+        {
+          "relativePath": ".atlas/members/genesis-mac-recovery/knowledge/ea.jsonl",
+          "bytes": 671,
+          "sha256": "e03a2e5f4eaa90e2b38a69922bff7a359ac8307701058b62f0a3854b732a10b9",
+          "recordCount": 1,
+          "schemaKeys": [
+            "seq",
+            "nodeKey",
+            "contentHash",
+            "fresh",
+            "supersedes",
+            "payload",
+            "id"
+          ],
+          "rowKeys": [
+            "nodeKey",
+            "family",
+            "contentHash",
+            "claims",
+            "primaryAnchor",
+            "slot",
+            "scope",
+            "tier"
+          ],
+          "rowMetadata": [
+            {
+              "scope": "orchestra.s1",
+              "family": "advisory",
+              "slot": "ownership",
+              "primaryAnchor": ".",
+              "contentHash": "becd0bf9c4683c909bac1cbcffd1f1d7b602eae5cf5a2a9588095032e67cf8ef",
+              "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rootAlias": "genesis",
+      "relativePath": "donors/orchestra.interfaces",
+      "git": {
+        "head": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "branch": null,
+        "origin": null
+      },
+      "projection": {
+        "relativePath": ".atlas/projection.json",
+        "bytes": 638,
+        "sha256": "cdae3dd8c2a5c50cae5d6d791a2b58db2dd9bdcc46ba2e6d17e17923ed70f383",
+        "keys": [
+          "current",
+          "cas",
+          "gen",
+          "identity",
+          "builtAt"
+        ],
+        "gen": 1,
+        "builtAt": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "identity": "atlas-identity-2026-08-02",
+        "currentCount": 1,
+        "casCount": 1,
+        "currentMetadata": [
+          {
+            "key": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86",
+            "scope": "orchestra.interfaces",
+            "family": "advisory",
+            "slot": "ownership",
+            "primaryAnchor": ".",
+            "contentHash": "ae66fb65c611d971b44f9928420aef2ef1c2c6ab86a9fbb34001e02e8c8c2e58",
+            "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+          }
+        ]
+      },
+      "knowledgeLogs": [
+        {
+          "relativePath": ".atlas/members/genesis-mac-recovery/knowledge/ea.jsonl",
+          "bytes": 687,
+          "sha256": "2456724bf26ea349317d2f1726524ae835d992c851973f4f2e8fc7fbfc00ff9b",
+          "recordCount": 1,
+          "schemaKeys": [
+            "seq",
+            "nodeKey",
+            "contentHash",
+            "fresh",
+            "supersedes",
+            "payload",
+            "id"
+          ],
+          "rowKeys": [
+            "nodeKey",
+            "family",
+            "contentHash",
+            "claims",
+            "primaryAnchor",
+            "slot",
+            "scope",
+            "tier"
+          ],
+          "rowMetadata": [
+            {
+              "scope": "orchestra.interfaces",
+              "family": "advisory",
+              "slot": "ownership",
+              "primaryAnchor": ".",
+              "contentHash": "ae66fb65c611d971b44f9928420aef2ef1c2c6ab86a9fbb34001e02e8c8c2e58",
+              "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rootAlias": "genesis",
+      "relativePath": "donors/orchestra.s3.agents",
+      "git": {
+        "head": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "branch": null,
+        "origin": null
+      },
+      "projection": {
+        "relativePath": ".atlas/projection.json",
+        "bytes": 636,
+        "sha256": "b161d41fe94a5dada5fd10bfcc736ce6a4afac247e1421f85fe1378b749864a0",
+        "keys": [
+          "current",
+          "cas",
+          "gen",
+          "identity",
+          "builtAt"
+        ],
+        "gen": 1,
+        "builtAt": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "identity": "atlas-identity-2026-08-02",
+        "currentCount": 1,
+        "casCount": 1,
+        "currentMetadata": [
+          {
+            "key": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86",
+            "scope": "orchestra.s3.agents",
+            "family": "advisory",
+            "slot": "ownership",
+            "primaryAnchor": ".",
+            "contentHash": "db0842ec08b00a4c69f1b8e52e485cdc23dc35fa60708bdfc58730a2b1ee2fd1",
+            "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+          }
+        ]
+      },
+      "knowledgeLogs": [
+        {
+          "relativePath": ".atlas/members/%2Froot/knowledge/ea.jsonl",
+          "bytes": 670,
+          "sha256": "8614d0191f68238f3f6f1e074fb68a762b30c424c19451e20db7e562acbc7085",
+          "recordCount": 1,
+          "schemaKeys": [
+            "seq",
+            "nodeKey",
+            "contentHash",
+            "fresh",
+            "supersedes",
+            "payload",
+            "id"
+          ],
+          "rowKeys": [
+            "nodeKey",
+            "family",
+            "contentHash",
+            "claims",
+            "primaryAnchor",
+            "slot",
+            "scope",
+            "tier"
+          ],
+          "rowMetadata": [
+            {
+              "scope": "orchestra.s3.agents",
+              "family": "advisory",
+              "slot": "ownership",
+              "primaryAnchor": ".",
+              "contentHash": "db0842ec08b00a4c69f1b8e52e485cdc23dc35fa60708bdfc58730a2b1ee2fd1",
+              "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rootAlias": "genesis",
+      "relativePath": "donors/atlas-continuity-rag-genesis",
+      "git": {
+        "head": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "branch": null,
+        "origin": null
+      },
+      "projection": {
+        "relativePath": ".atlas/projection.json",
+        "bytes": 654,
+        "sha256": "0ac10d13dd2daddb582a858a0227117b31bec22101a153851f0ae746f6da82c8",
+        "keys": [
+          "current",
+          "cas",
+          "gen",
+          "identity",
+          "builtAt"
+        ],
+        "gen": 1,
+        "builtAt": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "identity": "atlas-identity-2026-08-02",
+        "currentCount": 1,
+        "casCount": 1,
+        "currentMetadata": [
+          {
+            "key": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86",
+            "scope": "atlas-continuity-rag-genesis",
+            "family": "advisory",
+            "slot": "ownership",
+            "primaryAnchor": ".",
+            "contentHash": "80ac74236c270d95b98985d5ea6cff6560b131e3e68334ffb8ecf17fc835ad2b",
+            "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+          }
+        ]
+      },
+      "knowledgeLogs": [
+        {
+          "relativePath": ".atlas/members/genesis-mac-recovery/knowledge/ea.jsonl",
+          "bytes": 703,
+          "sha256": "301291a91b8342b2d6796cf084da1b74d0800cb5cea4ec33c16e681e886e4572",
+          "recordCount": 1,
+          "schemaKeys": [
+            "seq",
+            "nodeKey",
+            "contentHash",
+            "fresh",
+            "supersedes",
+            "payload",
+            "id"
+          ],
+          "rowKeys": [
+            "nodeKey",
+            "family",
+            "contentHash",
+            "claims",
+            "primaryAnchor",
+            "slot",
+            "scope",
+            "tier"
+          ],
+          "rowMetadata": [
+            {
+              "scope": "atlas-continuity-rag-genesis",
+              "family": "advisory",
+              "slot": "ownership",
+              "primaryAnchor": ".",
+              "contentHash": "80ac74236c270d95b98985d5ea6cff6560b131e3e68334ffb8ecf17fc835ad2b",
+              "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rootAlias": "genesis",
+      "relativePath": "donors/s5-isolated-20261129",
+      "git": {
+        "head": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "branch": null,
+        "origin": null
+      },
+      "projection": {
+        "relativePath": ".atlas/projection.json",
+        "bytes": 638,
+        "sha256": "28e642800f741282f32d625b5acc8fb466c9363637ac0637fd44b607a983e699",
+        "keys": [
+          "current",
+          "cas",
+          "gen",
+          "identity",
+          "builtAt"
+        ],
+        "gen": 1,
+        "builtAt": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+        "identity": "atlas-identity-2026-08-02",
+        "currentCount": 1,
+        "casCount": 1,
+        "currentMetadata": [
+          {
+            "key": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86",
+            "scope": "s5-isolated-20261129",
+            "family": "advisory",
+            "slot": "ownership",
+            "primaryAnchor": ".",
+            "contentHash": "591a4f96e850cfa88bb39a70282236d02d84957f0dd2360c806c9bce1a30f056",
+            "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+          }
+        ]
+      },
+      "knowledgeLogs": [
+        {
+          "relativePath": ".atlas/members/genesis-mac-recovery/knowledge/ea.jsonl",
+          "bytes": 687,
+          "sha256": "094363edf387eb976ee23c1c3e540ee1196549dce2922b497ce642600724ffd0",
+          "recordCount": 1,
+          "schemaKeys": [
+            "seq",
+            "nodeKey",
+            "contentHash",
+            "fresh",
+            "supersedes",
+            "payload",
+            "id"
+          ],
+          "rowKeys": [
+            "nodeKey",
+            "family",
+            "contentHash",
+            "claims",
+            "primaryAnchor",
+            "slot",
+            "scope",
+            "tier"
+          ],
+          "rowMetadata": [
+            {
+              "scope": "s5-isolated-20261129",
+              "family": "advisory",
+              "slot": "ownership",
+              "primaryAnchor": ".",
+              "contentHash": "591a4f96e850cfa88bb39a70282236d02d84957f0dd2360c806c9bce1a30f056",
+              "nodeKey": "eaa787d42a89d3d145951a0b1b84299067d2229528c0894ecdcce9f4c7da8a86"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "index": {
+    "rootAlias": "genesis",
+    "relativePath": "knowledge-4ae2d113b614db64c9c2c4bcd5ed40cd021ea7ca06aaf885b6fa315af5bee6cc.json",
+    "bytes": 6927887,
+    "sha256": "ebe793c4024bef3b1636263d25e24a1e477000e46a9ab294f464d0a1c2ce835d",
+    "kind": "knowledge",
+    "generation": "4ae2d113b614db64c9c2c4bcd5ed40cd021ea7ca06aaf885b6fa315af5bee6cc",
+    "documentCount": 190,
+    "documentsByScope": {
+      "orchestra.s1": 69,
+      "orchestra.interfaces": 13,
+      "orchestra.s3.agents": 11,
+      "atlas-continuity-rag-genesis": 15,
+      "s5-isolated-20261129": 82
+    },
+    "documentSchemaKeys": [
+      "scope",
+      "key",
+      "title",
+      "layer",
+      "manifest",
+      "artifact",
+      "result",
+      "body",
+      "authority",
+      "receipt",
+      "reviews",
+      "inputs",
+      "evidence",
+      "gaps",
+      "text"
+    ]
+  },
+  "orchestra": {
+    "rootAlias": "orchestra",
+    "relativePath": ".",
+    "git": {
+      "head": "e70717ac937f26d38dbf9235860597f86447fa09",
+      "branch": "snapshot-lucy-phase5-ready-20261109",
+      "origin": "git@github.com:gustavomhss/hugr-orchestra.git"
+    },
+    "rootStoreInventory": [
+      "members",
+      "project"
+    ]
+  },
+  "legacy": {
+    "rootAlias": "legacy",
+    "relativePath": ".",
+    "git": {
+      "head": "b319723d5c5c86a45ad362386d8c0583ed3a10f4",
+      "branch": "master",
+      "origin": "https://github.com/HuGR-Labs/atlas.git"
+    },
+    "projection": {
+      "relativePath": ".atlas/projection.json",
+      "bytes": 471428,
+      "sha256": "ea8ae4e7f0b211c1e52a280dce459d7354af59926feaf5c024cc45309dd3f555",
+      "keys": [
+        "current",
+        "cas",
+        "gen",
+        "identity",
+        "builtAt"
+      ],
+      "gen": 614,
+      "identity": "atlas-identity-2026-08-02",
+      "builtAt": "927f47e82a4f0c0d9564ca5c52a1b1980adadf0a",
+      "currentCount": 596,
+      "casCount": 596
+    },
+    "rootStoreInventory": [
+      "cas",
+      "index.scip",
+      "policy.json",
+      "projection.614.json",
+      "projection.json",
+      "staging.2626.json",
+      "staging.2627.json",
+      "staging.2628.json",
+      "staging.2629.json",
+      "staging.json"
+    ]
+  },
+  "configuration": {
+    "rootAlias": "genesis",
+    "relativePath": "desktop-genesis.json",
+    "bytes": 682,
+    "sha256": "c9fba222978232dc4cde361e8c4837cb8f3bb734c8833449f2ec1d89c9dc4585",
+    "keys": [
+      "project",
+      "generation",
+      "carrier",
+      "executable",
+      "request",
+      "knowledge"
+    ],
+    "generation": "4ae2d113b614db64c9c2c4bcd5ed40cd021ea7ca06aaf885b6fa315af5bee6cc",
+    "projectRootAlias": "orchestra",
+    "carrierRelativePath": "carrier",
+    "requestRelativePath": "generation-read.json",
+    "executableRelativePath": "bin/orchestra-genesis",
+    "knowledgePathRelative": "knowledge-4ae2d113b614db64c9c2c4bcd5ed40cd021ea7ca06aaf885b6fa315af5bee6cc.json",
+    "knowledgeKeys": [
+      "path",
+      "sha256"
+    ],
+    "knowledgeExpectedSha256": "ebe793c4024bef3b1636263d25e24a1e477000e46a9ab294f464d0a1c2ce835d",
+    "knowledgeHashMatchesObservedIndex": true
+  },
+  "configuredMounts": [
+    {
+      "scope": "orchestra.s1",
+      "candidate": "25ab7d6d6a120d6fab3bb018c5bcfe54124c642cfd9e2aa132e8649e8f55b9df",
+      "manifest": "0d16554eacd7cc2c1536aaeb160bb1c6f7098eb746375dbfb078f7b375396b7e",
+      "rootAlias": "genesis",
+      "relativePath": "donors/orchestra.s1"
+    },
+    {
+      "scope": "orchestra.interfaces",
+      "candidate": "6ee403a4074f5b8baf6518216d427592478def27d5ea416e314321d86715ae55",
+      "manifest": "fcb95836ba4fa7a909e5c31a79790ea85ed4fb0feb74319caa1719cd45fd277c",
+      "rootAlias": "genesis",
+      "relativePath": "donors/orchestra.interfaces"
+    },
+    {
+      "scope": "orchestra.s3.agents",
+      "candidate": "5f36c8886865ce931872d1e04d45017a3c18ad01fb6497cdef97228c5101261e",
+      "manifest": "f66aab3e1fff1f681978bcbbe8f5c3e736db3c7bef0223400c2cc07d1337bfc4",
+      "rootAlias": "genesis",
+      "relativePath": "donors/orchestra.s3.agents"
+    },
+    {
+      "scope": "atlas-continuity-rag-genesis",
+      "candidate": "610ba14cf6ec2ddfbc7fe7a74475272d4883a742726ee98c55ff4db0bbfd6661",
+      "manifest": "db82915bbb2bd398de8d680edcfec06d5d5f5dfac44aadbd2cfd67616d83331b",
+      "rootAlias": "genesis",
+      "relativePath": "donors/atlas-continuity-rag-genesis"
+    },
+    {
+      "scope": "s5-isolated-20261129",
+      "candidate": "ecc85522ee4296fcd29106466e24891d78aa46a6a90c9e03b6ad33b59c8c2578",
+      "manifest": "41a53ac9a9662f986602091914944732e6fd0c78adb7e3ed944bb204582bf921",
+      "rootAlias": "genesis",
+      "relativePath": "donors/s5-isolated-20261129"
+    }
+  ],
+  "installedApplication": {
+    "rootAlias": "installedApplication",
+    "metadataPath": "Contents/Info.plist",
+    "CFBundleShortVersionString": "0.3.8",
+    "readMethod": "plutil -extract CFBundleShortVersionString raw -o -",
+    "runningProcessConfigurationVerified": false
+  },
+  "historicalReceipt": {
+    "rootAlias": "recovery",
+    "relativePath": "knowledge-index.GO6eBr/desktop-knowledge-receipt.json",
+    "bytes": 1815,
+    "modifiedAt": "2026-11-30T06:11:30.409Z",
+    "verifiedAtRecorded": "2026-11-30T03:11:30-03:00",
+    "projectRootAlias": "orchestra",
+    "appVersionRecorded": "0.3.8",
+    "generation": "4ae2d113b614db64c9c2c4bcd5ed40cd021ea7ca06aaf885b6fa315af5bee6cc",
+    "indexSha256Recorded": "ebe793c4024bef3b1636263d25e24a1e477000e46a9ab294f464d0a1c2ce835d",
+    "indexHashMatchesFreshRead": true,
+    "recordedReadbackDocumentCount": 190,
+    "historicalClaimNotNewRuntimeExecution": true
+  },
+  "canonicalStoreInventory": {
+    "rootAlias": "orchestra",
+    "relativePath": ".atlas",
+    "knowledgeDirectoryFound": false,
+    "observedFiles": [
+      {
+        "relativePath": "project/board.jsonl",
+        "bytes": 57364,
+        "reportedLineCount": 96
+      },
+      {
+        "relativePath": "project/orientation.jsonl",
+        "bytes": 2592,
+        "reportedLineCount": 9
+      },
+      {
+        "relativePath": "members/orch/memory/logbook.jsonl"
+      }
+    ],
+    "nativeProjectionFound": false
+  },
+  "searchedAbsent": [
+    {
+      "rootAlias": "macProjects",
+      "relativePath": "_worktrees/ms-rn-atlas/.atlas",
+      "observed": "NOT_FOUND"
+    },
+    {
+      "rootAlias": "macProjects",
+      "relativePath": "orchestra-recovery/.atlas",
+      "observed": "NOT_FOUND"
+    }
+  ],
+  "interpretation": {
+    "realGenesisCorpusLocated": true,
+    "configuredGenesisDocumentCount": 190,
+    "carrierAndDonorStoresLocated": 6,
+    "carrierAndDonorCurrentRows": 6,
+    "selectorMetadata": {
+      "family": "advisory",
+      "slot": "ownership",
+      "primaryAnchor": ".",
+      "currentRowsPerStore": 1
+    },
+    "genesisDocumentsMustNotBeCountedAsNativeProjectFacts": true,
+    "standaloneLegacyProjectionLocated": true,
+    "standaloneLegacyCurrentRows": 596,
+    "standaloneLegacyBuiltAtMatchesHead": false,
+    "humanTrialPreparationSourceStatus": "NOT_AUTO_QUALIFIED",
+    "reason": "The configured Genesis document channel is separate from the canonical project store. Carrier and donors contain selector rows. The standalone legacy projection belongs to another repository and was built at a different revision.",
+    "nextReadOnlyDecision": "Independent code mapping must establish compatibility with the exact Atlas snapshot path and C01-C06/C05 criteria before selecting a source."
+  },
+  "limits": [
+    "No native generation-read, snapshot, verify, replay or migration was executed.",
+    "No proof was collected that the currently running process loaded the inspected on-disk configuration.",
+    "This was a focused search of identified project and recovery locations, not an exhaustive search of the device.",
+    "Presence, JSON parseability and matching hashes do not requalify provenance, semantic freshness, store completeness or human acceptance criteria.",
+    "The legacy projection has no members/knowledge directory in the observed root inventory; its 596 rows are not certified as a portable current store.",
+    "No bytes of fact bodies, claims or complete stores were transferred into the repository or CI."
+  ],
+  "sourceMappingReview": {
+    "reviewer": "/root/atlas_acceptance",
+    "source": "9f523863c063170e945119211398e6694cb45d40",
+    "status": "SOURCE_CHANNELS_DISTINGUISHED_C05_NOT_QUALIFIED",
+    "paths": [
+      "packages/server/src/handlers/atlas.ts",
+      "packages/core/src/atlas-genesis.ts",
+      "modules/atlas/packages/adapter-io/src/surface/read-store.ts",
+      "modules/atlas/packages/adapter-io/src/genesis-knowledge.ts",
+      "modules/atlas/scripts/genesis-generation.ts",
+      "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts"
+    ],
+    "findings": [
+      "Atlas.snapshot reads the project/Location root .atlas; Genesis config does not redirect this root.",
+      "Genesis has a separate generation-read path that verifies selected mounts and reconstructs documents from donor CAS. The current candidate does not consume the extra knowledge cache field in desktop-genesis.json.",
+      "Carrier and donors have selector rows anchored at dot; 190 derived Genesis documents are not 190 per-file project facts.",
+      "The legacy 596-row projection belongs to a different repository and builtAt differs from its HEAD.",
+      "The default v2 library uses model.facts/candidates; visibility of recovered Genesis documents in v2 was not demonstrated."
+    ],
+    "c05": "NOT_VERIFIABLE_FOR_CURRENT_CANDIDATE",
+    "mutationsNeededForThisReview": false,
+    "newHumanAcceptanceGateAdded": false
+  },
+  "githubSearch": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "branches": [
+      "atlas-foundation",
+      "atlas-contract-r1",
+      "atlas-genesis-index",
+      "atlas-genesis-navigation",
+      "atlas-runtime-fix",
+      "dev"
+    ],
+    "source": "9f523863c063170e945119211398e6694cb45d40",
+    "membersTree": "7297c0136b0456ea2d2f6d0f3f89311794b20ba2",
+    "projectTree": "c7eef0b578036f082b48d8cbdd38dbf858a73cce",
+    "sameTreesInAllObservedBranches": true,
+    "atlasHistoryCommitsInspected": 8,
+    "knowledgeLogsFound": 0,
+    "operationalLogFiles": 3,
+    "operationalLogBytes": 61864,
+    "r15r16ArtifactsContainKnowledgeStore": false,
+    "scopeLimit": "Focused search, not all branches or every historical artifact."
+  }
+}

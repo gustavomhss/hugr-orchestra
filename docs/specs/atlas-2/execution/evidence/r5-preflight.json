@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "status": "LOCAL_STATIC_GENERATION_ONLY_NOT_ACTIONS_TEST_EVIDENCE",
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "contractFiles": [
+    {
+      "path": "docs/specs/atlas-2/PLAN.md",
+      "sha256": "3ef34d4cbe90b0503321c3b727c681fdbabe6394c990805f7009bb4d417b71c3",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/atlas-2/CONTRACTS.md",
+      "sha256": "38135696f5145805cd84021e57b0b4029988cc2cdf707d443a9170555a54409b",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/atlas-2/acceptance.json",
+      "sha256": "195f0b226c716cddffe5741b8b0dc896851b8466aa8426f2cb138a64ba1d4a49",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/atlas-2/README.md",
+      "sha256": "2a856414ff26bf2587e458dd3e7156934448766aa7b4aebe343c840748f8f9cf",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/atlas-2/REVIEW.md",
+      "sha256": "9e3be3db4af15fb05bcf288b646229fe130c63ae2e9f07004ec86800b4dcd73f",
+      "unchanged": true
+    }
+  ],
+  "baseUnchanged": true,
+  "testsRunLocally": false,
+  "godfile": {
+    "sourceFiles": 6698,
+    "warnings": 354,
+    "errors": 0
+  },
+  "guards": {
+    "rules": 78,
+    "changedPaths": 316,
+    "gates": 0,
+    "warnings": 10,
+    "errors": 0,
+    "base": "origin/dev",
+    "approvals": []
+  },
+  "spawnImports": "PASS",
+  "schemaTypecheck": "PASS",
+  "clientTypecheck": "PASS",
+  "clientGeneration": "PASS",
+  "boundaryGeneration": "PASS",
+  "boundaryCheckGenerated": "PASS",
+  "boundaryTypecheck": "PASS",
+  "coreLocalTypecheck": "INCOMPLETE_SIGKILL_NO_RETRY",
+  "logs": {
+    "r5-godfile-final.log": {
+      "sha256": "d7dfea08f144238e0036368aab03ef14dc2cd930e27615adeadbf22cbdfc2796",
+      "bytes": 33185
+    },
+    "r5-local-guards-final.log": {
+      "sha256": "5e7ccd9936974a313ba7fc9e0a7b2e7d1bf2f980cc2b9005f7b91a61de203e3b",
+      "bytes": 1895
+    },
+    "r5-local-spawn-imports.log": {
+      "sha256": "5c4629528c5754aa3c65772da4ba1603d064317157791ceaaffc194b50075eaf",
+      "bytes": 97
+    },
+    "r5-schema-typecheck.log": {
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "bytes": 16
+    },
+    "r5-client-typecheck.log": {
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "bytes": 16
+    },
+    "r5-client-generation-split.log": {
+      "sha256": "669f6f21dd85b213958bef91fe6ac15f2851f309f5f3eda8197ee0a85a2643b8",
+      "bytes": 26
+    }
+  },
+  "note": "UI review may make final fixture/guide corrections; exact published tree and Actions snapshots are recorded separately.",
+  "serverLocalTypecheck": "INCOMPLETE_SIGKILL_NO_RETRY",
+  "coreAndServerLimit": "Local commands ended without code diagnostics; hosted types supplement the evidence. Full Server will be explicitly included in the corrected combined type gate."
+}

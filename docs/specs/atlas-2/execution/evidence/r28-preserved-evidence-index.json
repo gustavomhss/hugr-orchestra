@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r28-recovery-evidence-index",
+  "createdAt": "2026-12-02 17:15:34 UTC",
+  "status": "PRESERVED_SUBSET_REMOTE_CHECKPOINT",
+  "containingCommitIdentity": "The containing Git commit identifies publication; no self-referential commit hash is embedded.",
+  "archives": [
+    {
+      "kind": "normal",
+      "executedSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+      "measuredSnapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
+      "runId": 46907535052,
+      "artifactId": 15623473882,
+      "originalZip": {
+        "filename": "r28-normal.zip",
+        "bytes": 100448437,
+        "sha256": "43eefccc6aae168efbefd2f8951b03a45219afc5fb4ee3b1bfbc28804957178d"
+      },
+      "preserved": {
+        "repositoryPath": "docs/specs/atlas-2/execution/evidence/r28-normal.zip.xz",
+        "bytes": 6759728,
+        "sha256": "321beb702008fcbbddb65882feac8cc99604b6726c26cc6f04dd947d2ad431d1",
+        "gitBlob": "540343f916e8ba1349eec18fa8d2d3dc55821b5c",
+        "format": "XZ / LZMA2 preset6 / CRC64"
+      },
+      "verification": {
+        "originalApiDigestMatched": true,
+        "byteIdenticalDecompressionVerifiedBeforeExecutorLoss": true,
+        "scope": "Archive preservation only; does not certify performance."
+      },
+      "restoreCommand": "xz --decompress --stdout r28-normal.zip.xz > r28-normal.zip",
+      "officialArtifactMetadata": {
+        "id": 15623473882,
+        "name": "playwright-ubuntu-24.04-1",
+        "size_in_bytes": 100448437,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15623473882",
+        "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15623473882/zip",
+        "expired": false,
+        "created_at": "2026-12-02T15:28:36Z",
+        "expires_at": "2026-12-09T15:28:32Z",
+        "updated_at": "2026-12-02T15:28:36Z",
+        "digest": "sha256:43eefccc6aae168efbefd2f8951b03a45219afc5fb4ee3b1bfbc28804957178d",
+        "workflow_run": {
+          "id": 46907535052,
+          "repository_id": 1405035578,
+          "head_repository_id": 1405035578,
+          "head_branch": "ci-run-linux-atlasr28normal-mx68un6i",
+          "head_sha": "e8ff67da4367473cf54a6b74162a0a42ecef20c6"
+        }
+      }
+    },
+    {
+      "kind": "capture",
+      "executedSource": "35b571e4205c3d1a07c203d43b61467a7cffb0b3",
+      "measuredSnapshot": "bfcb5d8ba1b821aec9a9affbfc0c81dcbb027df7",
+      "runId": 46907049039,
+      "artifactId": 15624420030,
+      "originalZip": {
+        "filename": "capture-diagnostic.zip",
+        "bytes": 43472332,
+        "sha256": "0471dbea41ab66dc456f31224d4cf4ae19b80fa74626914a5f1bd5054c74aa65"
+      },
+      "preserved": {
+        "repositoryPath": "docs/specs/atlas-2/execution/evidence/r28-capture-diagnostic.zip.xz",
+        "bytes": 10360180,
+        "sha256": "a197f61ae5f416b04077c4b969df2ebc3ecc79086060ed7b2f2d1eca6945a65b",
+        "gitBlob": "40a3540bc4e4e00f47e53488733c11965e44b12d",
+        "format": "XZ / LZMA2 preset6 / CRC64"
+      },
+      "verification": {
+        "originalApiDigestMatched": true,
+        "byteIdenticalDecompressionVerifiedBeforeExecutorLoss": true,
+        "scope": "Archive preservation only; does not certify performance."
+      },
+      "restoreCommand": "xz --decompress --stdout r28-capture-diagnostic.zip.xz > capture-diagnostic.zip",
+      "officialArtifactMetadata": {
+        "id": 15624420030,
+        "name": "playwright-ubuntu-24.04-1",
+        "size_in_bytes": 43472332,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15624420030",
+        "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15624420030/zip",
+        "expired": false,
+        "created_at": "2026-12-02T15:14:09Z",
+        "expires_at": "2026-12-09T15:14:04Z",
+        "updated_at": "2026-12-02T15:14:09Z",
+        "digest": "sha256:0471dbea41ab66dc456f31224d4cf4ae19b80fa74626914a5f1bd5054c74aa65",
+        "workflow_run": {
+          "id": 46907049039,
+          "repository_id": 1405035578,
+          "head_repository_id": 1405035578,
+          "head_branch": "ci-run-linux-capturediag-mx68rhmj",
+          "head_sha": "bfcb5d8ba1b821aec9a9affbfc0c81dcbb027df7"
+        }
+      }
+    },
+    {
+      "kind": "cache",
+      "executedSource": "86e71ebfbd55bb7f1b7a5dc9690065cf82124fd1",
+      "measuredSnapshot": "d11d9fda8bb032ad656fc4dadba6ef88b3d251f0",
+      "runId": 46926471479,
+      "artifactId": 15632186294,
+      "originalZip": {
+        "filename": "cache-native.zip",
+        "bytes": 12316726,
+        "sha256": "b07bc3d2b05849e7e00157254f6d528b846c6b2462e500356124a0274bd9e6c4"
+      },
+      "preserved": {
+        "repositoryPath": "docs/specs/atlas-2/execution/evidence/r28-cache-native.zip.xz",
+        "bytes": 1950392,
+        "sha256": "d457f02b4cdf443a958ab06ddbfb771dbb4d55f66a111ab2fe09c85729755457",
+        "gitBlob": "ae65d9b9302a87ba94eb83ecbcb3030ed8929754",
+        "format": "XZ / LZMA2 preset6 / CRC64"
+      },
+      "verification": {
+        "originalApiDigestMatched": true,
+        "byteIdenticalDecompressionVerifiedBeforeExecutorLoss": true,
+        "scope": "Archive preservation only; does not certify performance."
+      },
+      "restoreCommand": "xz --decompress --stdout r28-cache-native.zip.xz > cache-native.zip",
+      "officialArtifactMetadata": {
+        "id": 15632186294,
+        "name": "playwright-ubuntu-24.04-1",
+        "size_in_bytes": 12316726,
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15632186294",
+        "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15632186294/zip",
+        "expired": false,
+        "created_at": "2026-12-02T16:44:43Z",
+        "expires_at": "2026-12-09T16:44:42Z",
+        "updated_at": "2026-12-02T16:44:43Z",
+        "digest": "sha256:b07bc3d2b05849e7e00157254f6d528b846c6b2462e500356124a0274bd9e6c4",
+        "workflow_run": {
+          "id": 46926471479,
+          "repository_id": 1405035578,
+          "head_repository_id": 1405035578,
+          "head_branch": "ci-run-linux-atlascachenative-86e71eb",
+          "head_sha": "d11d9fda8bb032ad656fc4dadba6ef88b3d251f0"
+        }
+      }
+    }
+  ],
+  "additionalPreservedObjects": [
+    {
+      "repositoryPath": "docs/specs/atlas-2/execution/evidence/frame-initial.zip",
+      "bytes": 3508901,
+      "sha256": "39ab89b63b3ec688b8c43983da754375b2af810c987bbc50dfb6036a4c9cc9fb",
+      "gitBlob": "7d530d3c199b85298bea4d4173b8872a6c167375",
+      "role": "Original failed initial frame-qualification artifact"
+    },
+    {
+      "repositoryPath": "docs/specs/atlas-2/execution/evidence/r28-performance-audit.json.gz",
+      "bytes": 46263,
+      "sha256": "cdf5dfb4bb3c91e4bf33c7bda7ce14cb77a5681cfc8686513b89601601783bf6",
+      "gitBlob": "fa9fd1e4ffaa27773e5e8c7e0070b59884ba45bf",
+      "role": "Completed R28 normal offline audit output"
+    },
+    {
+      "repositoryPath": "docs/specs/atlas-2/execution/evidence/r28-performance-bitmap-groups.json.gz",
+      "bytes": 5755,
+      "sha256": "f25fdec39d71a3b606d6c770082792ac854731f445f8a0771d8ff552137f89d1",
+      "gitBlob": "b243d5d37757dc9239e164c407963c19cd683eb0",
+      "role": "Completed R28 normal offline audit output"
+    }
+  ],
+  "frameInitialArtifact": {
+    "id": 15624183669,
+    "name": "playwright-ubuntu-24.04-1",
+    "size_in_bytes": 3508901,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15624183669",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15624183669/zip",
+    "expired": false,
+    "created_at": "2026-12-02T15:28:05Z",
+    "expires_at": "2026-12-09T15:28:04Z",
+    "updated_at": "2026-12-02T15:28:05Z",
+    "digest": "sha256:39ab89b63b3ec688b8c43983da754375b2af810c987bbc50dfb6036a4c9cc9fb",
+    "workflow_run": {
+      "id": 46914382399,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "ci-run-linux-atlasframequal-mx6a250h",
+      "head_sha": "d660b43ab196857b1bab7c16df6878130a401f0f"
+    }
+  },
+  "completeness": {
+    "normalOriginalZip": true,
+    "captureOriginalZip": true,
+    "cacheOriginalZip": true,
+    "initialFrameFailureOriginalZip": true,
+    "normalNumericalAuditAndBitmapGroupOutputs": true,
+    "completeSupportBundle": false,
+    "allLocalReviewReports": false,
+    "all47PreparedDocumentaryFiles": false
+  },
+  "interruption": {
+    "state": "ORIGINAL_WORKSPACE_UNAVAILABLE_BEFORE_FULL_DOCUMENTARY_PUBLICATION",
+    "scope": "Only the listed exact Git blobs and newly authored checkpoint/API/log records are published here. The final support tar.xz and its generated index were not completed. A later executor connection did not contain the original work directories. This index is a new remote recovery record, not a recreation of the unavailable local draft."
+  },
+  "noTransfer": [
+    "Normal evidence applies to 985/e8ff only.",
+    "Capture 35b is a separate R27-equivalent diagnostic.",
+    "Native cache 86e/d11 is a private-factory diagnostic; corrected types belong to 8909/3e8.",
+    "No artifact from the full native frame run 46920971834 was available at the retained final-state observation on 2026-12-02 at 17:15 UTC."
+  ],
+  "restoration": "Download the three .xz files and decompress them to the indicated original ZIP names. Verify the restored SHA256 and byte length against originalZip. frame-initial.zip is already the original ZIP; the two .json.gz files are gzip-compressed audit outputs. Original provider metadata and source/run identities are preserved in this index.",
+  "continuationRecord": "r28-recovery-checkpoint.json"
+}

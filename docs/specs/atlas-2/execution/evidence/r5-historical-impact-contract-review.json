@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-historical-impact-contract-review",
+  "reviewedAt": "2026-12-01T08:30:49.768823+00:00",
+  "reviewer": "/root/atlas_native_finish",
+  "status": "R5_BACKEND_CONTRIBUTION_QUALIFIED_INTEGRATED_ACCEPTANCE_PENDING",
+  "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+  "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+  "scope": "Documentary review of existing hosted R5 evidence and immutable source. No new test, repository edit or acceptance decision.",
+  "contract": {
+    "revision": "AT2-R1",
+    "baselineReopened": false,
+    "plan": {
+      "path": "docs/specs/atlas-2/PLAN.md",
+      "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+      "sha256": "3ef34d4cbe90b0503321c3b727c681fdbabe6394c990805f7009bb4d417b71c3",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/b06d7e8f1193fe64ad3770396bb225ecc4e39c24/docs/specs/atlas-2/PLAN.md"
+    },
+    "section6": "Four distinct layers require their own witnesses: admitted code relations; versioned facts and anchors; affected orientation composition and pack state; identifiable receipts for relevant versions actually delivered. Current preparation must not reconstruct the past. Structural reach is not runtime failure, changed anchors do not make facts automatically false, and context receipt does not prove correct model behavior.",
+    "section19": "Completion requires the contracted capabilities and applicable states to be integrated, twelve journeys and required gates on the final candidate, with no unresolved central-journey, cross-context or false-evidence defect. Unavailable is valid for a real source limitation, not a substitute for integrating a promised capability."
+  },
+  "evidence": {
+    "native": {
+      "receipt": "r5-native-quality.json",
+      "runId": 46602264328,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602264328",
+      "snapshot": "051e6bcd66dc9ad05d32cfa25f6a3aa11593ff2a",
+      "status": "PASS",
+      "tests": {
+        "passed": 4588,
+        "skipped": 17,
+        "todo": 3,
+        "total": 4608
+      },
+      "files": {
+        "passed": 596,
+        "skipped": 2,
+        "total": 598
+      },
+      "typecheck": "PASS",
+      "qualificationLimit": "Full native suite uses the dot reporter. Its aggregate PASS is not a separate named-case receipt. The 17 skipped tests, 3 todo tests and 2 skipped files are excluded; case-folding/Unicode-normalizing filesystem legs remain untested on this Linux filesystem."
+    },
+    "core": {
+      "receipt": "r5-core-history-results.json",
+      "runId": 46602532757,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602532757",
+      "snapshot": "30dc8fc1f96ffd761ea378f19e56426c3eb1aac8",
+      "status": "PASS",
+      "testsPassed": 31,
+      "testsFailed": 0,
+      "testFiles": 8,
+      "assertions": 234,
+      "namedExecutedEvidence": [
+        "verified native context prepares and admits its exact prompt once to a real Session without requesting execution",
+        "captured native memory links the selected origin and current records while old folds remain limited",
+        "two attempts preserve distinct checkpoint folds and contexts after later memory",
+        "only delivered receipts enter context evidence; shared preparations are captured once",
+        "foreign access binding and mismatched admission identities are rejected without becoming absence",
+        "missing or tampered preparation stays partial with exact invalid-byte evidence"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "layer": "code",
+      "contract": "Reached dependents need admitted relation types and a path within one compared revision.",
+      "demonstrated": "R5 retains isolated base/head reads and same-side structural witnesses; the native comparison tests include A→B only in base and B→C only in head without claiming A→B→C. Presentation and composition ancestors remain distinct from code consumers.",
+      "evidence": [
+        "native",
+        "modules/atlas/packages/adapter-io/test/workspace-impact.test.ts"
+      ],
+      "limits": [
+        "The conclusion is relative to declared extraction/traversal coverage; unknown or unresolved dependencies cannot become a complete negative result.",
+        "A structural witness does not prove runtime failure or universal extractor support."
+      ]
+    },
+    {
+      "layer": "knowledge",
+      "contract": "Included facts need the captured version, anchor, cause and revision.",
+      "demonstrated": "Frozen knowledge observations participate in the two-sided comparison. Fact witnesses and origin identity survive orientation/context propagation, rather than being replaced by current facts or a merged cross-revision path.",
+      "evidence": [
+        "native",
+        "modules/atlas/packages/adapter-io/test/workspace-impact.test.ts",
+        "modules/atlas/packages/adapter-io/test/workspace-impact-orientation.test.ts"
+      ],
+      "limits": [
+        "A changed source or reached dependent marks a fact for inspection; it does not reclassify that fact as false.",
+        "Own fact IDs without content versions remain explicitly limited."
+      ]
+    },
+    {
+      "layer": "orientation",
+      "contract": "Affected documents/packs need captured composition dependencies and their observed state.",
+      "demonstrated": "Historical Own snapshots, full committed SKILL bytes, source blobs and explicit drill/fact relations are captured from each immutable revision. Memory uses native durable readers and typed StructRefs. Every affected orientation has a same-side predecessor witness and layer-read coverage reference; all observed candidates remain available to correlate unaffected deliveries.",
+      "evidence": [
+        "native",
+        "modules/atlas/packages/adapter-io/test/workspace-impact-orientation.test.ts"
+      ],
+      "limits": [
+        "parsed, verified and hold remain separate descriptor states. Stale or tampered Own is held, and foreign-project or symlink sources do not become valid evidence.",
+        "Memory event/hash identity alone is insufficient to infer structural linkage; absent or opaque anchors and unreverified freshness remain explicit.",
+        "Drill pointers, availability metadata and prose do not prove that referenced content was delivered inline."
+      ]
+    },
+    {
+      "layer": "context",
+      "contract": "A session inclusion needs identifiable captured evidence of the relevant delivered version, not current reconstruction.",
+      "demonstrated": "The Core reader captures exact bounded operation/preparation bytes, validates project/access binding and deterministic Session/message identities, and includes only delivered receipts. Own correlates the complete captured SKILL byte digest. Memory validates the complete material digest, event/hash pairs and captured StructRef against its orientation witness.",
+      "evidence": [
+        "core",
+        "packages/core/test/atlas-impact-history.test.ts",
+        "packages/core/test/atlas-host-execution.test.ts",
+        "packages/core/test/atlas-host-memory.test.ts"
+      ],
+      "admissionDistinction": {
+        "own": "Real native Own composition reaches real SQLite-backed Session admission with the exact prompt and start:false. Reconciliation preserves one durable admission. This is not a claim that the model ran.",
+        "memory": "Native memory writes and preparation are real. The historical correlation case deliberately persists a controlled delivered receipt; it tests captured-material correlation and refusals, not an independent real SQLite admission of that memory prompt."
+      },
+      "limits": [
+        "Legacy origin folds without the full captured record remain readable but produce no structural context inclusion.",
+        "Unknown, blocked and materialized outcomes do not become delivered. A delivered receipt does not prove model execution or correct use.",
+        "Only local project/access-bound history is enumerated; no cross-file transaction or global/session-service history completeness is claimed."
+      ]
+    }
+  ],
+  "readSemantics": {
+    "layerStates": {
+      "available": "Applicable sources were enumerated and read within the declared scope. This is not universal extraction or runtime correctness.",
+      "absent": "Complete enumeration found no applicable record; it is not the default for old reports or read failures.",
+      "partial": "Rejected, missing, bounded or otherwise incomplete evidence remains visible.",
+      "unreadable": "The source/read could not supply usable evidence.",
+      "unavailable": "The reader or required evidence was not available; capability integration is assessed separately."
+    },
+    "historicalIdentity": "Base/head manifests keep their immutable source identities. hostManifest is separate and identifies consumed operation/preparation bytes plus access context; resultId includes this evidence. Current HEAD or current Session preparation is not used to recreate a past pack.",
+    "oldComparisons": "New history fields are optional only for old saved comparisons. Missing fields remain unknown/unavailable rather than verified empty.",
+    "bounds": "History reads are limited to 5,000 operations and 64 MiB of captured bytes. Caps, malformed data, unsafe sources and binding failures retain partiality."
+  },
+  "separateFollowup": {
+    "round": "R6",
+    "source": "db94622239185da85b1edf32bc2379ee6d793138",
+    "runtimeDelta": "Change-intent consumption now accepts Own, memory and session subjects. Paths come only through same-side viaInclusionId chains to code or a fact anchor; missing links/cycles do not infer paths. Evidence inspection retains subject identity and Diff remains code/fact only.",
+    "intentTest": {
+      "runId": 46605225417,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46605225417",
+      "snapshot": "22b45d4493a7ee7a12c103b4e1590030d0ff478c",
+      "jobId": 142496200152,
+      "status": "PASS",
+      "testsPassed": 5,
+      "testsFailed": 0,
+      "assertions": 24,
+      "verification": "GitHub run/jobs and actual pass/count lines read during this review."
+    },
+    "limit": "This separate source does not retroactively repair or qualify R5 types, visual behavior or final-candidate budgets."
+  },
+  "openQualification": {
+    "r5Types": {
+      "status": "FAIL_PRESERVED",
+      "receipt": "r5-types-results.json",
+      "runId": 46602727128,
+      "passed": 1,
+      "failed": 2,
+      "reason": "Narrow code/fact consumer, widened generated-client return typing and two memory test helper type errors. Corrections require their own candidate qualification."
+    },
+    "typesFollowup": {
+      "status": "PENDING_AT_REVIEW",
+      "round": "R7",
+      "source": "2f80ba6754e455fb69f48f90954559e22e7e5bcc",
+      "snapshot": "1aab56a43db206d988b6de50dfa1209fcf065863"
+    },
+    "r5Visual": {
+      "status": "PENDING_AT_REVIEW",
+      "runId": 46602731926,
+      "snapshot": "17681d1d81e1f87507974fd07f2f35f15139a140",
+      "note": "No final visual qualification was supplied or claimed by this review."
+    },
+    "budgets": "R5 passed its 137-source declared profile; runtime followups still need budgets on the final candidate. No result transfers automatically.",
+    "wholeCheckout": {
+      "status": "INCOMPLETE_SEPARATE",
+      "receipt": "r4-whole-checkout-results.json",
+      "source": "68db7c608257eb729f5e8d29a776049b50337115",
+      "snapshot": "d263dc0bbbd610d9f58b4104fc5b93b72ab0b19f",
+      "conclusion": "cancelled",
+      "cause": "UNKNOWN",
+      "samplesRecovered": 0,
+      "findabilityCorpusObservationRecovered": false
+    },
+    "uxFind": "Human formative protocol remains separate and unperformed in this evidence. No human sessions, C01–C06/C05 preparation result or human finding result is inferred from unit/integration tests.",
+    "integratedAcceptance": "NOT_GRANTED"
+  },
+  "inputs": [
+    {
+      "path": "r5-native-quality.json",
+      "sha256": "9d985668f722687b42ce9a56434ad019b4e80d731d853ccd8243f01bd5e25ff3"
+    },
+    {
+      "path": "r5-core-history-results.json",
+      "sha256": "de83ee8eb3b615304378c3ece861675eae213a2c1d9e6cc3a95f81c7d84d0e0e"
+    },
+    {
+      "path": "r5-types-results.json",
+      "sha256": "aad460c563cdaf64b2c464d24422a07a5d1eb2a5832dd776ac343c7562a0d56d"
+    },
+    {
+      "path": "r4-whole-checkout-results.json",
+      "sha256": "75119fa52df3529f5afcbeab8c2ae25e8597b5f2c368042019b2e31d27f12508"
+    }
+  ],
+  "actions": {
+    "repositoryReadOnly": true,
+    "localTests": false,
+    "newDispatch": false,
+    "outputOnly": "r5-historical-impact-contract-review.json"
+  }
+}

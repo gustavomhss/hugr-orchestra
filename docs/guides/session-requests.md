@@ -21,6 +21,8 @@ Archiving or deleting a session stops its active run and discards pending wakeup
 
 The TUI loads pending permissions and questions when it connects and when a Session is opened, including requests from its Session family in the same Location. Replies received during that load take precedence over the snapshot. Auto-approve mode also applies to restored permission requests; questions still require an answer.
 
+If an automatic permission reply loses its connection, the TUI retains the Allow once decision and retries it while the TUI remains open. A confirmed reply or settlement in another interface ends those retries. Closing the TUI cancels its pending reply and retry timer; reopening reads the server's remaining requests again.
+
 If a history read fails temporarily, reopening the Session retries it and retains messages already received live.
 
 After an event connection reconnects, the app and TUI refresh loaded Session history and running status without reopening the view. A refresh waits for an earlier history read to finish, then reads a new snapshot. Status events received during a snapshot read take precedence over that snapshot; deleted Sessions stay removed.

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "ATLAS_R31_FINAL_LOCATOR_TYPES_GUARD_REVIEW",
+  "state": "PASS_TYPES_ONLY",
+  "source": "d99597a1e75590e980e0094c8f5314231ba3a0d0",
+  "sourceTree": "8b19a4f1872e8b79389c428d58265a88a9f21a36",
+  "snapshot": "60f8519d9b4ace1ea3989745cceaaabff47da039",
+  "snapshotTree": "22ecc08493541c04874400ba0782c3ea25f747cd",
+  "runId": 47016848992,
+  "mainJobId": 143948334351,
+  "cleanupJobId": 143949292758,
+  "status": "completed",
+  "conclusion": "success",
+  "updatedAt": "2026-12-03T02:07:23Z",
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47016848992",
+  "stats": {
+    "pass": 1,
+    "fail": 0,
+    "filteredOut": 2,
+    "testFiles": 1,
+    "totalDurationSeconds": 25.71,
+    "selectedTestDurationMs": 25499.92
+  },
+  "selectedTest": "app e2e types, including the Lean visual capture spec",
+  "evidenceLines": [
+    "2026-12-03T02:07:11.6428993Z (pass) app e2e types, including the Lean visual capture spec [25499.92ms]",
+    "2026-12-03T02:07:11.7478582Z  1 pass",
+    "2026-12-03T02:07:11.7479078Z  2 filtered out",
+    "2026-12-03T02:07:11.7479359Z  0 fail",
+    "2026-12-03T02:07:11.7479644Z Ran 1 test across 1 file. [25.71s]"
+  ],
+  "log": {
+    "path": "/workspace/scratch/e5f14cf0a24f/r31-locator-types.log",
+    "bytes": 68828,
+    "sha256": "7eff03373261102546d272274b7d41c5abf6f02364040b6008218840e8b65026",
+    "origin": "GitHub Actions decoded main job log; preserved without text edits"
+  },
+  "locatorCorrection": {
+    "state": "PREPARED_NOT_RERUN",
+    "nativeExecuted": false,
+    "source": "d99597a1e75590e980e0094c8f5314231ba3a0d0",
+    "spec": "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts",
+    "selector": "[data-component=\"orchestra-atlas\"] [data-atlas-experience=\"2\"][data-manifest-id]",
+    "specSha256": "08d4f857da3dc080fe4a255f0b64f84647b3540dc7158f8a86a4e20e21a1d2cc",
+    "unchangedAssertion": "Exact data-manifest-id equality; no first()/nth() and no weakened assertion"
+  },
+  "lastExecutedNative": {
+    "source": "d1fa9895ca21a8682c41dd530c70cbaaeea9c6bf",
+    "snapshot": "f0bfe31d5563f766a610e4f5401d2275ce796662",
+    "runId": 47014378424,
+    "mainJobId": 143940047951,
+    "conclusion": "failure",
+    "state": "BLOCKED_OR_PARTIAL",
+    "failure": "Strict locator matched outer Atlas frame and inner workspace before masked stimulus capture and complete T2 traversal",
+    "reviewPath": "/workspace/scratch/e5f14cf0a24f/r31-native-final-ui-review.json"
+  },
+  "limits": [
+    "Only the selected existing E2E type test was executed in Linux CI.",
+    "The corrected locator has not been executed by a new native browser collection.",
+    "Types success does not grant native scenario, UX, human, performance, historical store, or release acceptance.",
+    "No native rerun, local product test, source mutation, or new validation gate was performed by this review."
+  ]
+}

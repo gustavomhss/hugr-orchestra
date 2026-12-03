@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r18-independent-static-review",
+  "reviewedAt": "2026-12-01T23:31:50.387232+00:00",
+  "reviewer": "/root/atlas_r18_review",
+  "baseline": "9f523863c063170e945119211398e6694cb45d40",
+  "decision": "PASS_STATIC_ONLY",
+  "blockers": [],
+  "changes": [
+    {
+      "path": "packages/core/src/atlas.ts",
+      "baselineSha256": "6a9408c57424bf50aaa58b8ac4883d85875a37e88a22cfe2148c6107ee33a00c",
+      "candidateSha256": "2dc1f5d5d39917abed65f2f904c7d78fe4c675fdcbd82f8328aaf6b9d985572f",
+      "exactReplacementOnly": true,
+      "from": "--max-old-space-size-percentage=50",
+      "to": "--max-old-space-size-percentage=75"
+    },
+    {
+      "path": "docs/guides/atlas.md",
+      "baselineSha256": "bc44055cc03508c0d7178d57e7ba2ed6d7ca7a2b2bf633e2fa25e6fab3f91d7a",
+      "candidateSha256": "76d0780a040075de9be5417af0076380644eb74440714f4c4b542a33d72b3cb6",
+      "exactReplacementOnly": true,
+      "from": "old-space heap budget to 50%",
+      "to": "old-space heap budget to 75%"
+    }
+  ],
+  "protectedArtifacts": [
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+      "byteIdenticalToBaseline": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+      "byteIdenticalToBaseline": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-index-diagnostic.spec.ts",
+      "sha256": "de1e9c5d521014fbb176829f368b8476a93f95a1b94fb1baf09831e8de834faf",
+      "byteIdenticalToBaseline": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "byteIdenticalToBaseline": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "sha256": "e7ed01d4491be532acc83b85dc7ebf63aa5042a8cd42673ea029973dccf2ec18",
+      "byteIdenticalToBaseline": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "byteIdenticalToBaseline": true
+    }
+  ],
+  "preserved": [
+    "Managed Node 22.23.2 acquisition and admission",
+    "TypeScript-only flag placement before bin and existing SCIP arguments",
+    "SCIP 0.4.0 and existing npm resolution",
+    "Python Bun invocation and environment",
+    "Ten-minute process timeout and stdout/stderr limits",
+    "Corpus and compiler configuration",
+    "Three diagnostic repeats, serial execution and zero retries",
+    "Ordinary performance sampling, budgets and time limits"
+  ],
+  "limits": [
+    "The candidate deliberately increases Node old-space policy from 50% to 75%; this is not a performance measurement-budget change.",
+    "The percentage uses detected capacity/constraint at process startup, not available/free memory.",
+    "There is no reservation for other processes or RSS cap; additional pressure and concurrent indexing remain risks.",
+    "Static review does not demonstrate index completion, memory safety for every host or performance/human acceptance.",
+    "R18 requires its planned Actions qualification before any success claim."
+  ],
+  "localTestsOrTypechecksExecuted": false,
+  "repositoryMutated": false
+}

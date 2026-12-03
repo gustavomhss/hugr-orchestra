@@ -1,3 +1,13 @@
+import { AtlasImpactInput, AtlasImpactResult } from "@orchestra/schema/atlas-impact"
+import { AtlasHostPrepareInput, AtlasHostPrepareResult, AtlasHostExecuteInput, AtlasHostExecuteResult, AtlasHostOperationResult, AtlasHostActivityResult } from "@orchestra/schema/atlas-host"
+import { AtlasQueryInput, AtlasQueryResult, AtlasQueryPlanInput, AtlasQueryPlanResult } from "@orchestra/schema/atlas-query"
+import {
+  AtlasWorkspaceLabel,
+  AtlasWorkspaceListResult,
+  AtlasWorkspaceReadResult,
+  AtlasWorkspaceSave,
+  AtlasWorkspaceWriteResult,
+} from "@orchestra/schema/atlas-workspace"
 import {
   AtlasAnswerInput,
   AtlasDecideInput,
@@ -37,6 +47,9 @@ import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/unstable/httpapi"
 import { ServiceUnavailableError } from "../errors"
 import { LocationQuery, locationQueryOpenApi } from "./location"
+
+// Preserve the exact wire schema before HttpApi wraps its encoded transport as generic JSON.
+export const AtlasWorkspaceImpactResponse = Location.response(AtlasImpactResult)
 
 // The Atlas screen over the requested Location's Atlas store: the legacy `/atlas/*` instance routes with the same wire
 // shapes (an absent value is `null`, never omitted). A repository with no `.atlas/` answers `{ state: "empty" }`.
@@ -261,7 +274,7 @@ export const AtlasGroup = HttpApiGroup.make("server.atlas")
           identifier: "v2.atlas.decide",
           summary: "Decide an Atlas tier proposal",
           description:
-            "Ratify a proposal, re-emitting the fact at its tier through the governed emit door, or reject it.",
+            "Ratify a proposal, re-emitting the fact at its tier through the governed emit door, or reject it. When expectedHash is supplied, refuse a changed current fact before writing. Legacy callers may omit the precondition.",
         }),
       ),
   )
@@ -394,3 +407,99 @@ export const AtlasGroup = HttpApiGroup.make("server.atlas")
       ),
   )
   .annotateMerge(OpenApi.annotations({ title: "atlas", description: "Atlas screen routes." }))
+
+  .add(
+    HttpApiEndpoint.get("atlas.workspaceList", "/api/atlas/workspace/artifacts", {
+      query: LocationQuery,
+      success: Location.response(AtlasWorkspaceListResult),
+      error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi).annotateMerge(OpenApi.annotations({
+      identifier: "v2.atlas.workspaceList", summary: "List saved Atlas workspace artifacts",
+    })),
+  )
+  .add(
+    HttpApiEndpoint.get("atlas.workspaceRead", "/api/atlas/workspace/artifacts/:id", {
+      params: { id: Schema.String }, query: LocationQuery,
+      success: Location.response(AtlasWorkspaceReadResult),
+      error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi).annotateMerge(OpenApi.annotations({
+      identifier: "v2.atlas.workspaceRead", summary: "Read an immutable Atlas workspace artifact",
+    })),
+  )
+  .add(
+    HttpApiEndpoint.post("atlas.workspaceSave", "/api/atlas/workspace/artifacts", {
+      query: LocationQuery, payload: AtlasWorkspaceSave,
+      success: Location.response(AtlasWorkspaceWriteResult),
+      error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi).annotateMerge(OpenApi.annotations({
+      identifier: "v2.atlas.workspaceSave", summary: "Save an immutable Atlas workspace artifact",
+    })),
+  )
+  .add(
+    HttpApiEndpoint.put("atlas.workspaceLabel", "/api/atlas/workspace/artifacts/:id/label", {
+      params: { id: Schema.String }, query: LocationQuery, payload: AtlasWorkspaceLabel,
+      success: Location.response(AtlasWorkspaceWriteResult),
+      error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi).annotateMerge(OpenApi.annotations({
+      identifier: "v2.atlas.workspaceLabel", summary: "Rename an Atlas artifact with an expected collection revision",
+    })),
+  )
+
+  .add(
+    HttpApiEndpoint.post("atlas.workspaceQueryPlan", "/api/atlas/workspace/query-plan", {
+      query: LocationQuery, payload: AtlasQueryPlanInput,
+      success: Location.response(AtlasQueryPlanResult), error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi).annotateMerge(OpenApi.annotations({
+      identifier: "v2.atlas.workspaceQueryPlan", summary: "Interpret an Atlas question as a reviewable operation",
+    })),
+  )
+  .add(
+    HttpApiEndpoint.post("atlas.workspaceQuery", "/api/atlas/workspace/query", {
+      query: LocationQuery, payload: AtlasQueryInput,
+      success: Location.response(AtlasQueryResult), error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi).annotateMerge(OpenApi.annotations({
+      identifier: "v2.atlas.workspaceQuery", summary: "Execute an explicit Atlas operation with consumed-source identity",
+    })),
+  )
+
+  .add(
+    HttpApiEndpoint.post("atlas.workspacePrepare", "/api/atlas/workspace/prepare", {
+      query: LocationQuery, payload: Schema.Struct({ request: AtlasHostPrepareInput }),
+      success: Location.response(AtlasHostPrepareResult), error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi).annotateMerge(OpenApi.annotations({
+      identifier: "v2.atlas.workspacePrepare", summary: "Prepare and validate an exact Atlas host operation",
+    })),
+  )
+  .add(
+    HttpApiEndpoint.post("atlas.workspaceExecute", "/api/atlas/workspace/execute", {
+      query: LocationQuery, payload: AtlasHostExecuteInput,
+      success: Location.response(AtlasHostExecuteResult), error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi).annotateMerge(OpenApi.annotations({
+      identifier: "v2.atlas.workspaceExecute", summary: "Execute or reconcile a prepared Atlas host operation",
+    })),
+  )
+  .add(
+    HttpApiEndpoint.get("atlas.workspaceOperation", "/api/atlas/workspace/operations/:id", {
+      params: { id: Schema.String }, query: LocationQuery,
+      success: Location.response(AtlasHostOperationResult), error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi).annotateMerge(OpenApi.annotations({
+      identifier: "v2.atlas.workspaceOperation", summary: "Read the original Atlas host intent, preview and durable receipt",
+    })),
+  )
+  .add(
+    HttpApiEndpoint.get("atlas.workspaceActivity", "/api/atlas/workspace/activity", {
+      query: LocationQuery,
+      success: Location.response(AtlasHostActivityResult), error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi).annotateMerge(OpenApi.annotations({
+      identifier: "v2.atlas.workspaceActivity", summary: "Read durable Atlas host operation receipts",
+    })),
+  )
+
+  .add(
+    HttpApiEndpoint.post("atlas.workspaceImpact", "/api/atlas/workspace/impact", {
+      query: LocationQuery, payload: AtlasImpactInput,
+      success: AtlasWorkspaceImpactResponse, error: ServiceUnavailableError,
+    }).annotateMerge(locationQueryOpenApi).annotateMerge(OpenApi.annotations({
+      identifier: "v2.atlas.workspaceImpact", summary: "Compare revision-bound Atlas impact and witnesses",
+    })),
+  )

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-boundary-independent-review",
+  "reviewer": "/root/atlas_genesis_route/genesis_contract",
+  "decision": "PASS_GENERATED_BUILD_AND_BUNDLED_READ_CONTRACT_ONLY",
+  "source": {
+    "commit": "21dbef930d32b47d55321a6aa214c7702801953d",
+    "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+    "parents": [
+      "4ec611bc265ddf7318682a467f450a4eef7c05c7"
+    ]
+  },
+  "snapshot": {
+    "commit": "dafe0209d646be431c500281fe510c55208647d7",
+    "tree": "fd00186413f2354789f0ed029778a11af25d8d49",
+    "parents": [
+      "21dbef930d32b47d55321a6aa214c7702801953d"
+    ]
+  },
+  "snapshotDelta": [
+    "A\t.ci-run.json"
+  ],
+  "request": {
+    "package": "atlas-boundary",
+    "directory": "modules/atlas/boundary",
+    "packageSelector": "atlas-boundary",
+    "runner": "bun",
+    "env": {},
+    "args": [
+      "./test/build.test.ts",
+      "./test/read-manifest.test.ts",
+      "--timeout",
+      "900000"
+    ]
+  },
+  "requestEqualsExecutedR22": true,
+  "controls": [
+    {
+      "path": "modules/atlas/boundary/test/build.test.ts",
+      "equalR22": true,
+      "gitBlob": "51ab63706024a31121b821de10fe3f09db4b1832",
+      "sha256": "bb1693a6212b05c0668b553960e74715f24e1ab62b1775277e0d997e2963968b"
+    },
+    {
+      "path": "modules/atlas/boundary/test/read-manifest.test.ts",
+      "equalR22": true,
+      "gitBlob": "07480a20debc279976cf4a4dcd9e8375f612d62f",
+      "sha256": "7821fe78b3e8f460192892b9264ab16f653231a0f7590898aaab0a964ab8f736"
+    }
+  ],
+  "runId": 46789404634,
+  "jobs": [
+    {
+      "id": 143147697667,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143149221690,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "log": {
+    "path": "r24-boundary-job.log",
+    "bytes": 71602,
+    "sha256": "38788b7ed03aea23a68e573edaea7264df5e82ea7fb16130741a8028f0ab7309"
+  },
+  "counts": {
+    "passed": 6,
+    "failed": 0,
+    "assertions": 203,
+    "files": 2
+  },
+  "nominalCasesObserved": [
+    "real generator reproduces committed bytes and rejects every generated-file mismatch or absence",
+    "bundled catalogue retains tracked files without facts and keeps a repeat read identity",
+    "knowledge, policy and native memory each invalidate the bundled read cache at the same HEAD",
+    "knowledge, Own bytes and then only a valid index change bundled identity at fixed HEAD without mutating prior reads",
+    "bundled operation identity separates analytical inputs while ignoring order, presentation and observation time",
+    "missing and unreadable bundled sources remain different gaps, never complete coverage"
+  ],
+  "coverage": [
+    "Real generator reproduces all 24 committed outputs and check mode passes; appended whitespace in every output and absence of every output each cause explicit rejection.",
+    "Bundled surface enumerates tracked files without facts and retains identity on stable repeat reads.",
+    "Knowledge, policy and native memory each invalidate at unchanged Git HEAD.",
+    "Own content and valid equal-size/equal-mtime SCIP replacement change identity/edges while previous reads remain immutable.",
+    "Operation identity includes analytic inputs but excludes presentation/order/observation time.",
+    "Missing and unreadable sources remain distinct and never become complete coverage."
+  ],
+  "limits": [
+    "Controlled contract stores and SCIP protobufs; not real-extractor correctness or live Mac corpus acceptance.",
+    "No normal benchmark collection, p95, full-corpus memory headroom, C05 or human acceptance.",
+    "Parent independently verifies all 24 promoted bytes and complete producer inputs; this review verifies source/request/test/runtime binding and six nominal outcomes.",
+    "Native lazy-review regression is qualified by its separate R23 suite, not manufactured from these six bundle cases.",
+    "No local test/product/typecheck, new CI, repository edit, promotion, merge or deployment."
+  ],
+  "errors": []
+}

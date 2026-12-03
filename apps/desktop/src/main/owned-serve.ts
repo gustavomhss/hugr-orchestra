@@ -84,6 +84,8 @@ export async function startOwnedServe(options: {
   if (options.expectedCliVersion !== undefined) env[DesktopExpectedCLIVersionEnv] = options.expectedCliVersion
   const state = {
     child: undefined as DesktopOmni.Spawned | undefined,
+    generation: undefined as AbortController | undefined,
+    activityTasks: new Set<Promise<void>>(),
     activity: undefined as Promise<ActivityCustody["signer"] | undefined> | undefined,
     activitySession: undefined as { readonly id: string } | undefined,
     stopCredential: undefined as Promise<{ pid: number; startTicks: string; socketIdentity: string } | undefined> | undefined,
@@ -101,7 +103,7 @@ export async function startOwnedServe(options: {
     options.write(stream, line)
   }
 
-  const issueStopCredential = async (input: { sidecarSessionID: string; pid: number; startTicks: string; previewDigest: string; expiresAt: number }, socketIdentity: string, current: () => boolean) => {
+  const issueStopCredential = async (input: { sidecarSessionID: string; pid: number; startTicks: string; previewDigest: string; expiresAt: number }, socketIdentity: string, current: () => boolean, signal: AbortSignal) => {
     const custody = options.custody
     if (!custody || !current() || await ActivityStopLocalTrust.socketIdentity(custody.socketPath) !== socketIdentity ||
       await ActivityStopLocalTrust.processBirth(input.pid) !== input.startTicks || !current()) return undefined
@@ -113,7 +115,7 @@ export async function startOwnedServe(options: {
     return (async () => {
       const reply = await new Promise<{ body: string; mac: string | undefined }>((resolve, reject) => {
         const req = request({ socketPath: custody.socketPath, path: endpoint, method: "POST", agent: false,
-          signal: AbortSignal.timeout(3000), headers: { "content-type": "application/json", "content-length": Buffer.byteLength(body),
+          signal: AbortSignal.any([signal, AbortSignal.timeout(3000)]), headers: { "content-type": "application/json", "content-length": Buffer.byteLength(body),
             [ActivityPrivateChannel.nonceHeader]: nonce, [ActivityPrivateChannel.macHeader]: mac } }, (response) => {
           if (response.statusCode !== 200) { response.destroy(); reject(new Error("Invalid response")); return }
           const chunks: Buffer[] = []
@@ -141,6 +143,9 @@ export async function startOwnedServe(options: {
   }
 
   const launch = () => {
+    state.generation?.abort()
+    const generation = new AbortController()
+    state.generation = generation
     const startedAt = Date.now()
     const args = [...options.command.slice(1), "serve", "--hostname", HOSTNAME, "--port", String(port)]
     if (options.privateActivityApproval) args.push(`--${ActivityPrivateChannel.option}`)
@@ -170,10 +175,11 @@ export async function startOwnedServe(options: {
         const session = state.activitySession
         const custody = options.custody!
         const humanID = options.privateActivityHumanID!
-        const current = () => state.child === child && state.activitySession === session && !state.stopping
+        const current = () => state.child === child && state.activitySession === session && !state.stopping && !generation.signal.aborted
         state.stopCredential = new Promise((resolve) => {
+          generation.signal.addEventListener("abort", () => { frame.fill(0); resolve(undefined) }, { once: true })
           child.once("spawn", () => {
-            void (async () => {
+            const task = (async () => {
               const pid = child.pid
               if (!pid || !current()) return undefined
               const [socketIdentity, startTicks] = await Promise.all([
@@ -181,27 +187,27 @@ export async function startOwnedServe(options: {
               ])
               if (!socketIdentity || !startTicks || !current()) return undefined
               const token = await issueStopCredential({ sidecarSessionID: session.id, pid, startTicks,
-                previewDigest: ActivityStopBootstrap.bootstrapDigest({ sidecarSessionID: session.id, humanID }), expiresAt: Date.now() + 60_000 }, socketIdentity, current)
+                previewDigest: ActivityStopBootstrap.bootstrapDigest({ sidecarSessionID: session.id, humanID }), expiresAt: Date.now() + 60_000 }, socketIdentity, current, generation.signal)
               if (!token || !current()) return undefined
               const wrapped = ActivityStopBootstrap.encode({ frame, socketPath: custody.socketPath, token })
               const bootstrap = ArtifactBootstrap.encode(wrapped, custody.artifactKey, custody.socketPath)
               child.stdin.end(bootstrap, () => { bootstrap.fill(0); wrapped.fill(0) })
               return { pid, startTicks, socketIdentity }
-            })().catch(() => undefined).then((result) => {
+            })().catch(() => undefined).then(async (result) => {
               if (!result && current()) {
                 const bootstrap = ArtifactBootstrap.encode(frame, custody.artifactKey, custody.socketPath)
                 child.stdin.end(bootstrap, () => { bootstrap.fill(0); frame.fill(0) })
               }
               else frame.fill(0)
               resolve(result)
-              if (result) void (async () => {
-                const signal = AbortSignal.timeout(READY_TIMEOUT)
-                await poll(() => healthy(url, password, signal), signal)
-                if (current() && await probeActivityApproval(signal) && current() &&
-                  await ActivityStopLocalTrust.socketIdentity(custody.socketPath) === result.socketIdentity &&
-                  await ActivityStopLocalTrust.processBirth(result.pid) === result.startTicks && current()) state.stopReady = true
-              })().catch(() => undefined)
-            })
+              if (!result || !current()) return
+              // Reuse this generation's readiness. A second health poll used to outlive stop and startup failure.
+              await readiness
+              if (current() && await probeActivityApproval(generation.signal) && current() &&
+                await ActivityStopLocalTrust.socketIdentity(custody.socketPath) === result.socketIdentity &&
+                await ActivityStopLocalTrust.processBirth(result.pid) === result.startTicks && current()) state.stopReady = true
+            }).catch(() => undefined).finally(() => { frame.fill(0); state.activityTasks.delete(task) })
+            state.activityTasks.add(task)
           })
           child.once("error", () => { frame.fill(0); resolve(undefined) })
         })
@@ -235,12 +241,14 @@ export async function startOwnedServe(options: {
         }
         options.logger.error("owned serve error", { message: error.message })
         reject(error instanceof Error ? error : new Error(String(error)))
+        generation.abort()
       })
     })
     void failed.catch(() => undefined)
     const exited = new Promise<void>((resolve) =>
       child.once("exit", (code, signal) => {
         resolve()
+        generation.abort(new Error("Owned serve exited before its health check passed"))
         if (state.child === child) {
           state.child = undefined
           state.activity = undefined
@@ -290,26 +298,33 @@ export async function startOwnedServe(options: {
       drained.closed = true
       decide()
     })
-    return { child, exited, failed }
+    const startup = new AbortController()
+    const signal = AbortSignal.any([generation.signal, startup.signal])
+    const deadline = setTimeout(() => startup.abort(new Error(`Owned serve not healthy within ${READY_TIMEOUT}ms`)), READY_TIMEOUT)
+    const expectedVersion = options.expectedCliVersion
+    const trace = process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1" ? options.logger : undefined
+    const check = process.platform === "darwin" && expectedVersion !== undefined
+      ? () => probeOwnedServeHealth(port, password, signal, expectedVersion, trace)
+      : () => healthy(url, password, signal, expectedVersion)
+    const readiness = Promise.race([
+      poll(check, signal),
+      exited.then(() => Promise.reject(new Error("Owned serve exited before its health check passed"))),
+      failed,
+    ]).finally(() => {
+      clearTimeout(deadline)
+      startup.abort()
+    }).catch((error: unknown) => {
+      generation.abort()
+      throw error
+    })
+    // Restarted generations have no renderer waiter, but their protected bootstrap owns the same readiness.
+    void readiness.catch(() => undefined)
+    return { child, readiness }
   }
 
   options.logger.log("owned serve starting", { command: options.command, url })
   const first = launch()
-  const startup = new AbortController()
-  const deadline = setTimeout(() => startup.abort(new Error(`Owned serve not healthy within ${READY_TIMEOUT}ms`)), READY_TIMEOUT)
-  const expectedVersion = options.expectedCliVersion
-  const trace = process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1" ? options.logger : undefined
-  const check = process.platform === "darwin" && expectedVersion !== undefined
-    ? () => probeOwnedServeHealth(port, password, startup.signal, expectedVersion, trace)
-    : () => healthy(url, password, startup.signal, expectedVersion)
-  const health = Promise.race([
-    poll(check, startup.signal),
-    first.exited.then(() => Promise.reject(new Error("Owned serve exited before its health check passed"))),
-    first.failed,
-  ]).finally(() => {
-    clearTimeout(deadline)
-    startup.abort()
-  }).catch((error: unknown) => {
+  const health = first.readiness.catch((error: unknown) => {
     // The renderer shows this message, so it carries what the server last said about why it did not come up.
     const reason = error instanceof Error ? error.message : String(error)
     throw new Error(recent.length ? `${reason}\n\nLast server output:\n${recent.join("\n")}` : reason)
@@ -319,26 +334,30 @@ export async function startOwnedServe(options: {
     state.stopping = true
     state.activity = undefined
     state.activitySession = undefined
-    startup.abort()
+    state.generation?.abort()
     clearTimeout(state.restart)
-    const child = state.child
-    // Wait for "close", not "exit": the omni child still drains its output and reaps its tree after the exit, and the app
-    // must not quit under that native work (on Windows it ends the process with a nonzero status). `state.child` is
-    // cleared on "exit", so the close promise is kept apart from it.
-    const closed = state.closed
-    if (!closed) return
-    if (!child) return void (await Promise.race([closed, delay(STOP_TIMEOUT)]))
-    const exited = closed.then(() => "exited" as const)
-    // SIGTERM goes to the server alone. Stopping its whole omni tree would also end the supervisor the server relies on
-    // to reap the shells and MCP servers its tools started, and they would outlive it. Windows has no SIGTERM, and its
-    // job object ends the tree.
-    if (child.pid === undefined || process.platform === "win32") child.kill("SIGTERM")
-    else process.kill(child.pid, "SIGTERM")
-    const outcome = await Promise.race([exited, delay(STOP_TIMEOUT).then(() => "timeout" as const)])
-    if (outcome === "exited") return options.onEvent?.("utility-stopped", {})
-    options.onEvent?.("utility-watchdog", {})
-    state.killed = true
-    child.kill("SIGKILL")
+    try {
+      const child = state.child
+      // Wait for "close", not "exit": the omni child still drains its output and reaps its tree after the exit, and the app
+      // must not quit under that native work (on Windows it ends the process with a nonzero status). `state.child` is
+      // cleared on "exit", so the close promise is kept apart from it.
+      const closed = state.closed
+      if (!closed) return
+      if (!child) return void (await Promise.race([closed, delay(STOP_TIMEOUT)]))
+      const exited = closed.then(() => "exited" as const)
+      // SIGTERM goes to the server alone. Stopping its whole omni tree would also end the supervisor the server relies on
+      // to reap the shells and MCP servers its tools started, and they would outlive it. Windows has no SIGTERM, and its
+      // job object ends the tree.
+      if (child.pid === undefined || process.platform === "win32") child.kill("SIGTERM")
+      else process.kill(child.pid, "SIGTERM")
+      const outcome = await Promise.race([exited, delay(STOP_TIMEOUT).then(() => "timeout" as const)])
+      if (outcome === "exited") return options.onEvent?.("utility-stopped", {})
+      options.onEvent?.("utility-watchdog", {})
+      state.killed = true
+      child.kill("SIGKILL")
+    } finally {
+      await Promise.all(state.activityTasks)
+    }
   }
 
   const probeActivityApproval = async (signal?: AbortSignal) => {
@@ -642,12 +661,14 @@ export async function startOwnedServe(options: {
   // Main-only seam. Keep it out of IPC/preload until a sidecar adapter can authenticate this proof domain.
   const openActivityStopQueryConfirmation = (): ActivityStopQueryConfirmationSession | undefined => {
     const child = state.child
+    const generation = state.generation
     const activity = state.activity
     const session = state.activitySession
     const credential = state.stopCredential
     const harness = options.activityStopQueryHarness === true && !options.custody && !options.custodyRequired
-    if (!child || !activity || !session || (!harness && (!credential || !state.stopReady)) || !options.privateActivityHumanID || !options.privateActivityOwnerID || state.stopping) return undefined
-    const current = () => state.child === child && state.activity === activity && state.activitySession === session && (harness || state.stopReady) && !state.stopping
+    if (!child || !generation || !activity || !session || (!harness && (!credential || !state.stopReady)) || !options.privateActivityHumanID || !options.privateActivityOwnerID || state.stopping) return undefined
+    const current = () => state.child === child && state.generation === generation && !generation.signal.aborted &&
+      state.activity === activity && state.activitySession === session && (harness || state.stopReady) && !state.stopping
     const trusted = async () => {
       if (harness) return current()
       const binding = await credential
@@ -656,7 +677,7 @@ export async function startOwnedServe(options: {
         await ActivityStopLocalTrust.processBirth(binding.pid) === binding.startTicks && current())
     }
     const post = async (endpoint: ActivityPrivateChannel.ArmPath, body: string, signal?: AbortSignal) => {
-      const deadline = AbortSignal.any([...(signal ? [signal] : []), AbortSignal.timeout(3000)])
+      const deadline = AbortSignal.any([generation.signal, ...(signal ? [signal] : []), AbortSignal.timeout(3000)])
       const valid = () => current() && !deadline.aborted
       return (async () => {
         const signer = await activity
@@ -724,7 +745,7 @@ export async function startOwnedServe(options: {
         if (!signer || (!harness && !binding) || !current() || input.preview.expiresAt <= Date.now()) return undefined
         const token = binding ? await issueStopCredential({ sidecarSessionID: session.id, pid: binding.pid, startTicks: binding.startTicks,
           previewDigest: ActivityStopBootstrap.approvalDigest({ sidecarSessionID: session.id, humanID: input.humanID, preview: input.preview }),
-          expiresAt: input.preview.expiresAt }, binding.socketIdentity, current) : undefined
+          expiresAt: input.preview.expiresAt }, binding.socketIdentity, current, generation.signal) : undefined
         if ((!harness && !token) || !current() || input.preview.expiresAt <= Date.now()) return undefined
         const nonce = ActivityPrivateChannel.nonce()
         const body = JSON.stringify({

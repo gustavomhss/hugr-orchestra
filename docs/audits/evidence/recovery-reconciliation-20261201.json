@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "recorded_on": "2026-12-01",
+  "timezone": "America/Sao_Paulo",
+  "scope": "Reconcile the original audit remediation and the historical Windows preparation checkpoint using existing integration and GitHub Actions evidence.",
+  "observed_dev": {
+    "sha": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+    "commits_after_qualified_source": 15,
+    "comparison_url": "https://github.com/gustavomhss/hugr-orchestra/compare/8e87cdbf1410ef3685fe8865b679401dc0f6a0b3...b93b5163afa98296b3682cbdac7159d5cd2df70c",
+    "full_suite_on_this_sha_established_by_this_receipt": false
+  },
+  "disposition": {
+    "documentary_reconciliation": "complete",
+    "original_findings_integrated": true,
+    "historical_cassandra_cause": "UNKNOWN",
+    "historical_desktop_causes": "UNKNOWN",
+    "historical_causal_requirement_satisfied": false,
+    "new_global_approval": false,
+    "current_product_failure_demonstrated_by_this_review": false,
+    "meaning": "Integration and later execution are established within the scopes below. The original failed qualification and its unmet causal requirement remain historical facts. This receipt does not retroactively approve that candidate or qualify all of current dev."
+  },
+  "original_findings": {
+    "ledger": "docs/audits/remediation-status.json",
+    "original_findings": 65,
+    "new_fixes_verified": 64,
+    "already_fixed_verified": 1,
+    "remaining": 0,
+    "scope_limit": "The original 65 findings only; supplemental candidates and unrelated later work are outside this count.",
+    "integration": [
+      {
+        "pull_request": 1634,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1634",
+        "head": "f401c59f810696a66f75f19d83fc0c1895a9b3dc",
+        "merge_commit": "df11bb70073db58c2eec90afea00b31a8d9390a7",
+        "merged_at": "2026-11-28T01:21:36Z",
+        "base": "dev",
+        "role": "Remaining audit integration reconciled with the intervening dev changes."
+      },
+      {
+        "pull_request": 1463,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1463",
+        "head": "70748123b828018e726281af90576eb0aaaabe0c",
+        "merge_commit": "4a30a195947001f24745cb13b55cff227ca2a630",
+        "merged_at": "2026-11-28T01:21:38Z",
+        "base": "dev",
+        "role": "Original audit remediation PR."
+      }
+    ]
+  },
+  "historical_qualification": {
+    "receipt": "docs/audits/evidence/independent-review-final-qualification.json",
+    "receipt_blob": "b9667ac31ceb7a66108bfd5ef0050cb2d17f548b",
+    "verdict_preserved": "INCOMPLETE",
+    "run_id": 43529329253,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/43529329253/attempts/1",
+    "attempt": 1,
+    "source": "1ff367925fb59b0985bab2f76fb4f30751603b14",
+    "checkout": "959e6f612320112a16c5ed56df61cc80079b7e59",
+    "tree": "f27d504e8f6aaf3da71589ca88441db0c459c980",
+    "cassandra_job_id": 132243525866,
+    "desktop_job_id": 132243533814,
+    "causal_limits": [
+      "Cassandra failed with ToolSafety.Denied: sandbox-tcp-proxy-listen-acquisition. The recorded reason did not distinguish timeout, early child exit, invalid READY or stream failure, and the missing child diagnostics cannot be reconstructed from that log.",
+      "The four Desktop failures were two blocked-redirect markers, a committed-paused marker and a case timeout. Those observations do not identify why the child process failed to reach the expected state.",
+      "Later diagnostic runs did not reproduce these failures. Their temporary instrumentation was restored; no permanent causal fix was established."
+    ],
+    "prior_diagnostics": [
+      {
+        "area": "Cassandra",
+        "run_id": 43532079002,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/43532079002",
+        "outcome": "12 pass, 1 skip, 0 fail; original incident not reproduced."
+      },
+      {
+        "area": "Desktop Windows",
+        "run_id": 43536328355,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/43536328355",
+        "outcome": "424 pass, 10 skip, 0 fail; original incidents not reproduced."
+      }
+    ]
+  },
+  "post_merge_qualification": {
+    "closure_reference": "https://github.com/gustavomhss/hugr-orchestra/pull/1742",
+    "source": "8e87cdbf1410ef3685fe8865b679401dc0f6a0b3",
+    "tree": "524ab741cb05d7a1fb24ff46fd4731d21ae867be",
+    "full_suite": {
+      "run_id": 46314541054,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46314541054/attempts/2",
+      "conclusion": "success",
+      "final_attempt": 2,
+      "run_updated_at": "2026-11-29T23:04:28Z",
+      "distinct_completed_successful_jobs": 107,
+      "note": "This is the final composed result after attempt 2, including successes retained from attempt 1. Attempt 1 was not wholly green. Five additional queued duplicate API objects are not counted as completed successes."
+    },
+    "typecheck": {
+      "run_id": 46323726822,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46323726822",
+      "attempt": 1,
+      "conclusion": "success",
+      "cache_limit": "31/31 Turbo tasks were cache hits; this is not a fresh compilation claim."
+    },
+    "current_dev_limit": "Observed dev is 15 commits newer. Some relevant leaf files are identical, but shared dependencies and other files changed; the whole runtime is not established as identical."
+  },
+  "desktop_windows": {
+    "evidence_kind": "Explicit nominal PASS lines in the job logs, with fresh test execution.",
+    "manager_job": {
+      "run_id": 46314541054,
+      "executed_attempt": 1,
+      "job_id": 141509175006,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46314541054/job/141509175006",
+      "lane": "Windows Desktop Bun 3/3",
+      "conclusion": "success",
+      "pass": 391,
+      "skip": 138,
+      "fail": 0,
+      "test_cache": "miss",
+      "execution_key": "3f8e4a6ae9035d66",
+      "consolidated_attempt_2_job_id": 141526793411,
+      "consolidation_note": "The attempt-2 object retains the original attempt-1 logs and times; it is not another execution.",
+      "cases": [
+        {
+          "name": "actual Core pending503 remains open, then abrupt Node restart retries same durable ID before stop",
+          "result": "pass",
+          "duration_ms": 1370.44
+        },
+        {
+          "name": "actual Core append307 cannot forward transcript/credentials or prematurely stop",
+          "result": "pass",
+          "duration_ms": 469.65
+        },
+        {
+          "name": "actual Core append308 cannot forward transcript/credentials or prematurely stop",
+          "result": "pass",
+          "duration_ms": 436.29
+        }
+      ]
+    },
+    "outbox_case": {
+      "name": "actual Node abrupt death after committed append preserves profile, IDs, digest and pending body",
+      "attempt_1": {
+        "job_id": 141509174584,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46314541054/job/141509174584",
+        "case_result": "pass",
+        "duration_ms": 385.59,
+        "job_conclusion": "cancelled",
+        "qualification_limit": "The individual PASS precedes cancellation. This job does not establish completed shard qualification."
+      },
+      "attempt_2": {
+        "job_id": 141526793465,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46314541054/job/141526793465",
+        "lane": "Windows Desktop Bun 1/3",
+        "case_result": "pass",
+        "duration_ms": 593.35,
+        "job_conclusion": "success",
+        "pass": 373,
+        "skip": 12,
+        "fail": 0,
+        "test_cache": "miss",
+        "execution_key": "cca9c104aa8cc8e1"
+      }
+    },
+    "runtime_observations": {
+      "historical_node": "24.22.2",
+      "post_merge_node": "24.22.3",
+      "bun_both": "1.3.14 (0d9b296a)",
+      "note": "Node version and shard composition differ. These are observed differences, not demonstrated causes of the historical failures."
+    }
+  },
+  "cassandra_linux": {
+    "case": "original, cassandra1, cassandra2 or cassandra3 ready binaries cannot satisfy cassandra4 cache identity",
+    "test_file": "packages/core/test/backend-toolkit-cassandra.test.ts",
+    "run_id": 46314541054,
+    "executed_attempt": 1,
+    "job_id": 141509168313,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46314541054/job/141509168313",
+    "lane": "unit (linux core 4/16)",
+    "job_conclusion": "success",
+    "started_at": "2026-11-29T22:03:03Z",
+    "completed_at": "2026-11-29T22:04:50Z",
+    "pass": 393,
+    "skip": 2,
+    "fail": 0,
+    "assertions": 3339,
+    "test_cache": "miss",
+    "execution_key": "809ca492588bc6a2",
+    "cached_tasks": 0,
+    "omni_spawns": 180,
+    "delegated_spawns": 0,
+    "file_start": "2026-11-29T22:03:49.9992428Z",
+    "next_file_start": "2026-11-29T22:04:20.1809662Z",
+    "nominal_case_pass_line_available": false,
+    "individual_case_duration_ms": null,
+    "evidence_kind": "Inference from active source plus real file execution and a successful shard, not a nominal individual PASS record.",
+    "source_checks": [
+      "At the executed source, this case uses it.live without skip, skipIf or a name filter. The it.live wrapper delegates to a normal Bun test and propagates failures.",
+      "The early return in the broker section applies only to win32. This Linux lane exercises TcpProxy.listen, TestOrchestraBroker, exit 0, counters [1, 0], and cancellation/deadline assertions."
+    ],
+    "log_limits": "The command used --only-failures and produced no nominal PASS line or individual-case JUnit result. The interval between file-start markers is for the entire Cassandra file, not the target case.",
+    "consolidated_attempt_2_job_id": 141526787100,
+    "consolidation_note": "The attempt-2 object has identical timestamps and an identical log to original attempt-1 job 141509168313; Cassandra was not re-executed in attempt 2."
+  },
+  "source_identity": {
+    "compared_refs": [
+      "1ff367925fb59b0985bab2f76fb4f30751603b14",
+      "8e87cdbf1410ef3685fe8865b679401dc0f6a0b3",
+      "b93b5163afa98296b3682cbdac7159d5cd2df70c"
+    ],
+    "unchanged_blobs": {
+      "packages/core/src/tcp-proxy.ts": "b07f1e36c85f3f9913a77f6eeccddd2cfb8e303c",
+      "packages/core/test/backend-toolkit-cassandra.test.ts": "a0aa5c53d74b10062ad26fe52c712487c0b4f9b0",
+      "apps/desktop/src/main/live-delivery-manager.native.test.ts": "4249ce68e8edadc48e75fa43b6665d2cd1563cfa",
+      "apps/desktop/src/main/live-delivery-manager.fixture.ts": "159a460c46d7c605575463d559fe4604c1424297",
+      "apps/desktop/src/main/live-outbox-native.test.ts": "a3a34313808e629668463a1cf9bb73671fdc2304",
+      "apps/desktop/src/main/live-outbox-crash.fixture.ts": "1b4cfb16b1d79ee2b3685597cfae2d09b8cbebd5",
+      "apps/desktop/src/main/live-delivery-manager.ts": "984e890ba7bc1dc170d114bff9c724ab9f95dbee",
+      "apps/desktop/src/main/live-outbox.ts": "4a1c32bff1f44ec4430924e5b05b34ba1b08a17d"
+    },
+    "limit": "Blob equality applies only to these files. It does not establish equality of their transitive dependencies, toolchain, runners, scheduling or environment."
+  },
+  "recovery_change_scope": {
+    "product_code_changes": false,
+    "new_product_test_dispatches": false,
+    "historical_receipts_modified": false,
+    "actions": [
+      "Add this dated reconciliation receipt with primary GitHub references.",
+      "Add a current reconciliation to remediation-plan.md and explicitly label its stale 63/65 and draft-PR passages as historical checkpoints."
+    ],
+    "validation_scope": "Document review, JSON syntax and whitespace checks; automatic documentation-PR guards are recorded by the PR. No new broad product qualification is claimed.",
+    "follow_up": "The historical cause remains unknown. A future recurrence can justify bounded diagnostic capture; this review establishes no present product defect requiring a speculative patch."
+  }
+}

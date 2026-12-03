@@ -74,7 +74,7 @@ const FileTreeNodeV2 = (
     "class",
     "classList",
   ])
-  const kind = () => local.kinds?.get(normalizeFileTreeV2Path(local.node.path))
+  const kind = () => local.kinds?.get(local.node.path)
 
   return (
     <Dynamic
@@ -92,7 +92,7 @@ const FileTreeNodeV2 = (
       onDragStart={(event: DragEvent) => {
         if (!local.draggable) return
         event.dataTransfer?.setData("text/plain", `file:${local.node.path}`)
-        event.dataTransfer?.setData("text/uri-list", pathToFileUrl(local.node.path))
+        event.dataTransfer?.setData("text/uri-list", pathToFileUrl(local.node.absolute))
         if (event.dataTransfer) event.dataTransfer.effectAllowed = "copy"
         withFileDragImage(event)
       }}
@@ -134,11 +134,12 @@ export default function FileTreeV2(props: {
   const file = useFile()
   const live = () => props.allowed === undefined
   const draggable = () => props.draggable ?? true
-  const active = () => normalizeFileTreeV2Path(props.active ?? "")
-  const model = createMemo(() => (live() ? undefined : buildFileTreeV2Model(props.allowed ?? [])))
+  const normalize = (path: string) => normalizeFileTreeV2Path(file.normalizeDir(path))
+  const active = () => normalize(props.active ?? "")
+  const model = createMemo(() => (live() ? undefined : buildFileTreeV2Model(props.allowed ?? [], normalize)))
   const expanded = (path: string) => file.tree.state(path)?.expanded ?? !live()
   const rows = createMemo(() => {
-    if (live()) return flattenLiveFileTreeV2((path) => file.tree.children(path), expanded)
+    if (live()) return flattenLiveFileTreeV2((path) => file.tree.children(path), expanded, normalize)
     return flattenFileTreeV2(model()!, expanded)
   })
   const [root, setRoot] = createSignal<HTMLDivElement>()
@@ -195,7 +196,7 @@ export default function FileTreeV2(props: {
     action?.({
       ...node,
       path: node.originalPath,
-      absolute: node.originalPath,
+      absolute: node.absolute,
     })
   }
 

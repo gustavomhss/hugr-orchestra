@@ -10,18 +10,21 @@
 // so a hash taken from the store can never name a path outside `.atlas/cas/`.
 
 import { readdirSync, readFileSync } from "node:fs"
-import { join } from "node:path"
+import { join, relative, sep } from "node:path"
 import type { CurrentNode } from "@atlas/knowledge"
 import { loadPolicy } from "../policy.js"
 import { mirrorPath } from "../sidecar.js"
 import type { WireProjection } from "../sidecar.js"
 import type { AtlasCasAudit, AtlasFact, AtlasReasoningResult, AtlasSnapshot } from "./types.js"
+import type { AtlasReadSources } from "./read-source.js"
 
 /** The two sidecar mirrors of one store, read once per snapshot. */
 export interface StoreFiles {
   readonly atlasDir: string
   readonly projection: WireProjection
   readonly staging: WireProjection
+  readonly sources?: AtlasReadSources
+  readonly repoPath?: string
 }
 
 /** A fact row before its git drift is known, with the full rev it was derived at ("" when unknown). */
@@ -64,12 +67,13 @@ const GENERATION = /^(projection|staging)(\.\d+)?\.json$/
 const CAS_NAME = /^[0-9a-f]{3,}$/
 
 /** Read the projection and staging mirrors of the store at `<repoPath>/.atlas`. */
-export function readStoreFiles(repoPath: string): StoreFiles {
+export function readStoreFiles(repoPath: string, sources?: AtlasReadSources): StoreFiles {
   const atlasDir = join(repoPath, ".atlas")
   return {
     atlasDir,
-    projection: readWire(mirrorPath(atlasDir, "projection")),
-    staging: readWire(mirrorPath(atlasDir, "staging")),
+    projection: readWire(mirrorPath(atlasDir, "projection"), repoPath, sources),
+    staging: readWire(mirrorPath(atlasDir, "staging"), repoPath, sources),
+    ...(sources === undefined ? {} : { sources, repoPath }),
   }
 }
 
@@ -81,7 +85,7 @@ export function pendingFacts(files: StoreFiles): {
   const answers = new Map(files.staging.current.map(([key, row]) => [key, row.answerRef]))
   const promoted = new Set(files.projection.current.map(([key]) => key))
   const entry = (key: string, row: CurrentNode, isPromoted: boolean, builtAt: string | undefined) =>
-    factRow(files.atlasDir, key, row, answers.get(key), isPromoted, row.derivedAt ?? builtAt ?? "")
+    factRow(files, key, row, answers.get(key), isPromoted, row.derivedAt ?? builtAt ?? "")
   return {
     facts: files.projection.current.map(([key, row]) => entry(key, row, true, files.projection.builtAt)),
     candidates: files.staging.current
@@ -117,20 +121,20 @@ export function readReasoning(files: StoreFiles, id: string): AtlasReasoningResu
   const ref = files.staging.current
     .map(([, row]) => row.answerRef)
     .find((answer): answer is string => typeof answer === "string" && answer.length > 0 && answer.slice(0, 12) === id)
-  const value = ref === undefined ? undefined : readCas(files.atlasDir, ref)
+  const value = ref === undefined ? undefined : readCas(files, ref)
   if (value === undefined) return { state: "missing", id }
   return { state: "ok", id, text: typeof value === "string" ? value : JSON.stringify(value) }
 }
 
 function factRow(
-  atlasDir: string,
+  files: StoreFiles,
   key: string,
   row: CurrentNode,
   answerRef: string | undefined,
   promoted: boolean,
   rev: string,
 ): PendingFact {
-  const obj = casFact(readCas(atlasDir, row.contentHash))
+  const obj = casFact(readCas(files, row.contentHash))
   const anchor = obj?.grounding?.entries?.[0]?.anchor
   return {
     rev,
@@ -179,20 +183,29 @@ function casNames(atlasDir: string): readonly string[] {
     .flatMap((dir) => listNames(join(root, dir)).filter((name) => !name.startsWith(".")))
 }
 
-function readCas(atlasDir: string, hash: string): unknown {
+function readCas(files: StoreFiles, hash: string): unknown {
   if (!CAS_NAME.test(hash)) return undefined
-  return readJson(join(atlasDir, "cas", hash.slice(0, 2), hash))
+  return readJson(join(files.atlasDir, "cas", hash.slice(0, 2), hash), files.repoPath, files.sources)
 }
 
 function casFact(value: unknown): CasFact | undefined {
   return typeof value === "object" && value !== null && !Array.isArray(value) ? (value as CasFact) : undefined
 }
 
-function readWire(path: string): WireProjection {
-  const raw = readJson(path)
-  if (typeof raw !== "object" || raw === null) return EMPTY_WIRE
+function readWire(path: string, repoPath?: string, sources?: AtlasReadSources): WireProjection {
+  const raw = readJson(path, repoPath, sources)
+  if (typeof raw !== "object" || raw === null) {
+    if (repoPath !== undefined) sources?.invalid(relative(repoPath, path).split(sep).join("/"))
+    return EMPTY_WIRE
+  }
   const wire = raw as WireProjection
-  if (!Array.isArray(wire.current) || !Array.isArray(wire.cas)) return EMPTY_WIRE
+  if (!Array.isArray(wire.current) || !Array.isArray(wire.cas)) {
+    if (repoPath !== undefined) sources?.invalid(relative(repoPath, path).split(sep).join("/"))
+    return EMPTY_WIRE
+  }
+  if (wire.current.some((entry) => !isEntry(entry)) && repoPath !== undefined) {
+    sources?.invalid(relative(repoPath, path).split(sep).join("/"))
+  }
   return { ...wire, current: wire.current.filter(isEntry) }
 }
 
@@ -205,10 +218,13 @@ function isEntry(entry: unknown): entry is readonly [string, CurrentNode] {
   return typeof fields.contentHash === "string" && Array.isArray(fields.claims)
 }
 
-function readJson(path: string): unknown {
+function readJson(path: string, repoPath?: string, sources?: AtlasReadSources): unknown {
+  const rel = repoPath === undefined ? undefined : relative(repoPath, path).split(sep).join("/")
   try {
-    return JSON.parse(readFileSync(path, "utf8")) as unknown
+    const bytes = sources !== undefined && rel !== undefined ? sources.read(rel).bytes : readFileSync(path)
+    return bytes === undefined ? undefined : JSON.parse(bytes.toString("utf8")) as unknown
   } catch {
+    if (rel !== undefined) sources?.invalid(rel)
     return undefined
   }
 }

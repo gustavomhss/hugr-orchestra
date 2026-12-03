@@ -1,0 +1,125 @@
+import { writeFile } from "node:fs/promises"
+import { expect, test } from "@playwright/test"
+import { atlasHref } from "../../src/orchestra/chapters/atlas/atlas-route"
+import {
+  ATLAS_CORPUS_ANCHOR,
+  ATLAS_CORPUS_OWNER,
+  ATLAS_CORPUS_SCOPE,
+  createAtlasCorpus,
+} from "./atlas-v2-corpus.fixture"
+import { captureAtlasLayoutExperiment } from "./atlas-v2-layout.fixture"
+
+// Separate B06 experiment so an ELK failure cannot interrupt B08's twelve product captures.
+test("Atlas BASE compares the current spatial layout with ELK @production-channel", async ({
+  browser,
+  baseURL,
+}, testInfo) => {
+  test.setTimeout(600_000)
+  if (!process.env.CI) throw new Error("Run this experiment through GitHub Actions test-ci, not locally")
+  expect(testInfo.config.metadata.bundle).toBe("production")
+  expect(baseURL).toBeTruthy()
+  const cleanup: (() => Promise<void>)[] = []
+  const outcome = { primaryFailed: false }
+  const errors: string[] = []
+  try {
+    const corpus = await createAtlasCorpus()
+    cleanup.push(() => corpus.dispose())
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      deviceScaleFactor: 1,
+      colorScheme: "light",
+      locale: "pt-BR",
+      reducedMotion: "reduce",
+    })
+    cleanup.unshift(() => context.close())
+    const page = await context.newPage()
+    page.setDefaultTimeout(10_000)
+    page.setDefaultNavigationTimeout(30_000)
+    page.on("pageerror", (error) => errors.push(error.message))
+    await corpus.setupPage(page, "light")
+    await page.goto(
+      new URL(
+        atlasHref("explore", "", {
+          experience: "2",
+          scope: ATLAS_CORPUS_SCOPE,
+          target: ATLAS_CORPUS_SCOPE,
+          impact: ATLAS_CORPUS_ANCHOR,
+        }),
+        baseURL,
+      ).href,
+    )
+    const workspace = page.locator('.atw-workspace[data-atlas-experience="2"]')
+    const explorer = workspace.locator('[data-atlas-v2="explorer"]')
+    await expect(workspace).toHaveAttribute("data-manifest-id", corpus.snapshot.readManifest.manifestId)
+    await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "light")
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR")
+    await expect(explorer.locator("[data-presentation]")).toHaveAttribute("data-presentation", "map")
+    await expect(explorer.locator("details[data-coverage]")).toHaveAttribute("data-coverage", "partial")
+    const select = explorer.locator(`article[data-node-id="${ATLAS_CORPUS_ANCHOR}"] button.atv-node-select`)
+    await expect(select).toBeEnabled()
+    await select.click()
+    const inspector = explorer.locator('[data-atlas-v2="inspector"]')
+    await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
+    await expect(select).toHaveAttribute("aria-pressed", "true")
+    await expect(inspector).toContainText(ATLAS_CORPUS_OWNER)
+    expect(new URL(page.url()).searchParams.get("scope")).toBe(ATLAS_CORPUS_SCOPE)
+    expect(new URL(page.url()).searchParams.get("object")).toBe(ATLAS_CORPUS_ANCHOR)
+    const experiment = await captureAtlasLayoutExperiment(page, testInfo, corpus.snapshot)
+    await expect(workspace).toHaveAttribute("data-manifest-id", corpus.snapshot.readManifest.manifestId)
+    await expect(inspector).toHaveAttribute("data-selected-id", ATLAS_CORPUS_ANCHOR)
+    expect(new URL(page.url()).searchParams.get("scope")).toBe(ATLAS_CORPUS_SCOPE)
+    expect(corpus.requests.some((request) => request.path === "/api/atlas/snapshot" && request.status === 200)).toBe(
+      true,
+    )
+    expect(
+      corpus.requests.filter(
+        (request) =>
+          request.status !== 200 && !(request.path === "/api/atlas/genesis/knowledge" && request.status === 501),
+      ),
+    ).toEqual([])
+    expect(errors).toEqual([])
+    const manifest = testInfo.outputPath("atlas-v2-layout-manifest.json")
+    await writeFile(
+      manifest,
+      JSON.stringify(
+        {
+          schemaVersion: 1,
+          contract: "AT2-R1",
+          purpose: "B06 bounded engine comparison, independent of B08 product captures",
+          status: "MEASURED_PENDING_REVIEW",
+          baseGate: "PENDING",
+          producedAt: new Date().toISOString(),
+          runtime: { node: process.version, browser: browser.version(), bundle: testInfo.config.metadata.bundle },
+          provenance: corpus.provenance,
+          readManifest: corpus.snapshot.readManifest,
+          catalogCoverage: corpus.snapshot.catalog.coverage,
+          experiment,
+          nativeHttpRequests: corpus.requests,
+          browserErrors: errors,
+        },
+        null,
+        2,
+      ) + "\n",
+    )
+    await testInfo.attach("Atlas B06 native corpus and bounded layout experiment", {
+      path: manifest,
+      contentType: "application/json",
+    })
+  } catch (error) {
+    outcome.primaryFailed = true
+    throw error
+  } finally {
+    const failures: unknown[] = []
+    // Close the browser before the native server/store, and try both even when the first close fails.
+    for (const close of cleanup) {
+      try {
+        await close()
+      } catch (error) {
+        failures.push(error)
+      }
+    }
+    if (failures.length && outcome.primaryFailed)
+      console.error("Atlas layout cleanup also failed; preserving the original test error", failures)
+    if (failures.length && !outcome.primaryFailed) throw new AggregateError(failures, "Atlas layout cleanup failed")
+  }
+})

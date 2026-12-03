@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-index-observability-static-review",
+  "status": "PASS_FOR_DIAGNOSTIC_SCOPE",
+  "baseSource": "bc8f361ff1af218f14afd7a15706f29bd085aa8c",
+  "reviewedFile": {
+    "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+    "sha256": "227a2ba23a82e736dc5b6aee9894ebb4e20d8546878ab2d97c84bd2009adb09a",
+    "gitBlob": "d465eb5c9219d32749a067b411e63aec85fc879f"
+  },
+  "observedR11Basis": {
+    "runId": 46678755959,
+    "jobId": 142753893487,
+    "lastPhase": "indexing-start",
+    "unknownSubstep": [
+      "pre-index health",
+      "package resolution/install",
+      "actual native process",
+      "post-index health"
+    ],
+    "rootCause": "UNKNOWN"
+  },
+  "checks": [
+    {
+      "item": "real service binding",
+      "result": "PASS",
+      "detail": "Npm.Service and AppProcess.Service are yielded in their original order and forwarded. Existing own service fields are spread; only which/run are observed."
+    },
+    {
+      "item": "exact original calls",
+      "result": "PASS",
+      "detail": "npm.which(...args) and processes.run(...args) each occur exactly once with the original tuple. No arguments, process command/environment/options, result buffers or error mapping are changed."
+    },
+    {
+      "item": "Effect result and failure preservation",
+      "result": "PASS",
+      "detail": "The original supplied Effect is yielded through onExit. Installed Effect4.0.0-beta.83 source shows onExit restores the original Exit after successful finalization. ignoreCause applies only to diagnostic sync effects, not to the original service effect."
+    },
+    {
+      "item": "safe diagnostic payload",
+      "result": "PASS",
+      "detail": "Entry/exit phase, monotonic diagnostic duration, success/failure category, resolved boolean, exit code, output byte counts and truncation booleans only. No argv, environment, raw stdout/stderr or package credentials are logged."
+    },
+    {
+      "item": "measurement unchanged",
+      "result": "PASS",
+      "detail": "Observers run during native preparation before READY and browser sampling. Fixed protocol, measured scenario, measurement implementation and production ports are byte-identical to R11."
+    },
+    {
+      "item": "scope and claims",
+      "result": "PASS",
+      "detail": "A package-resolution marker includes cache lookup/install/bin selection; it does not claim an exact network subphase. Missing completion markers cannot establish runner shutdown cause."
+    }
+  ],
+  "preservedInputs": [
+    {
+      "path": "packages/core/src/atlas.ts",
+      "sha256": "8efc08841ef4319aa1fe73283f1ef04c30f173c875f5698255c160a761f33c12",
+      "sameAsR11": true
+    },
+    {
+      "path": "packages/core/src/npm.ts",
+      "sha256": "984a3fdcfb1f4c56dc42ec742b9b7875542e873d820a780dcb45631c57a7f0a9",
+      "sameAsR11": true
+    },
+    {
+      "path": "packages/core/src/process.ts",
+      "sha256": "c1d881190494615b831d00a78264a087825cd94386948fff5a227a5c9d919df1",
+      "sameAsR11": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "sha256": "e7ed01d4491be532acc83b85dc7ebf63aa5042a8cd42673ea029973dccf2ec18",
+      "sameAsR11": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "sameAsR11": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "sameAsR11": true
+    }
+  ],
+  "localProductTestsRun": false,
+  "ciValidation": "PENDING_ROOT_COORDINATED_E2E_TYPES_AND_TARGETED_WHOLE_DIAGNOSTIC",
+  "qualification": "NOT_CERTIFIED",
+  "limitations": [
+    "This is source review of observability, not proof that the original runner shutdown has been fixed.",
+    "Source changes can locate the substep only if the runner preserves emitted logs.",
+    "Native process output contents remain available only through existing result/receipt paths; observations do not add a fake output stream."
+  ]
+}

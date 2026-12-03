@@ -10,7 +10,7 @@
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { exportOwnSnapshot, OWN_SNAPSHOT_PATH, parseOwnSnapshot } from "@atlas/retrieval"
-import type { OwnSnapshot, OwnSnapshotUnit } from "@atlas/retrieval"
+import type { OwnPackPlus, OwnSnapshot, OwnSnapshotUnit, OwnUnit } from "@atlas/retrieval"
 import type { OwnLeg } from "./own-source.js"
 import { headSha, runGit } from "./run-git.js"
 
@@ -23,27 +23,56 @@ export type OwnExport =
     }
   | { readonly ok: false; readonly reason: string }
 
-/** Build the reviewed snapshot for `units` (repository paths relative to `repoPath`). Writes nothing. */
-export function buildOwnExport(repoPath: string, own: OwnLeg, units: readonly string[]): OwnExport {
+/** Build the reviewed snapshot for `units` (repository paths relative to `repoPath`). Writes nothing.
+ * A host publication includes the actual advertised drill closure, bounded to its 999 skill-file limit. */
+export function buildOwnExport(
+  repoPath: string,
+  own: OwnLeg,
+  units: readonly string[],
+  options: { readonly includeDrill?: boolean } = {},
+): OwnExport {
   const head = headSha(repoPath)
   if (head === undefined) return { ok: false, reason: `'${repoPath}' has no readable HEAD commit` }
   const committed = committedSnapshot(repoPath)
   if (committed === "malformed") {
     return { ok: false, reason: `${OWN_SNAPSHOT_PATH} exists and does not parse; fix or remove it before exporting` }
   }
-  const named = [...new Set(units)].sort()
-  const rebuilt = named.map(
-    (unit): OwnSnapshotUnit => ({
-      unit: { level: "module", id: unit, grounding: treeAt(repoPath, head, unit) },
-      sourceBlobs: blobsAt(repoPath, head, unit),
-      pack: own(unit).pack,
-    }),
+  const packs = new Map<string, { unit: OwnUnit; pack: OwnPackPlus }>(
+    [...new Set(units)].sort().map((unit) => [
+      unit,
+      {
+        unit: { level: "module", id: unit, grounding: treeAt(repoPath, head, unit) },
+        pack: own(unit).pack,
+      },
+    ]),
   )
+  if (options.includeDrill) {
+    // Map iteration visits newly appended units too. Read each native pack once; never remove its drill pointers
+    // or claim that a static package is closed while an advertised auxiliary is missing.
+    if (packs.size > 999) return { ok: false, reason: "ownership drill closure exceeds 999 units" }
+    for (const entry of packs.values()) {
+      for (const unit of entry.pack.drill.finer) {
+        if (packs.has(unit.id)) continue
+        if (packs.size >= 999) return { ok: false, reason: "ownership drill closure exceeds 999 units" }
+        packs.set(unit.id, { unit, pack: own(unit.id).pack })
+      }
+    }
+  }
+  const named = [...packs.keys()].sort()
+  const rebuilt = named.map((name): OwnSnapshotUnit => {
+    const entry = packs.get(name)!
+    // A folded symbol's source is its containing file. Keep the native unit/grounding identity and anchor
+    // conservatively to the whole tracked file, rather than asking Git for a nonexistent `file::symbol` path.
+    const source = options.includeDrill ? name.split("::")[0]! : name
+    return { unit: entry.unit, sourceBlobs: blobsAt(repoPath, head, source), pack: entry.pack }
+  })
   const empty = rebuilt.filter((entry) => Object.keys(entry.sourceBlobs).length === 0).map((entry) => entry.unit.id)
   if (empty.length > 0) {
     return { ok: false, reason: `no tracked file at HEAD under: ${empty.join(", ")} — a unit is a repository path` }
   }
   const carried = (committed?.units ?? []).filter((entry) => !named.includes(entry.unit.id))
+  if (options.includeDrill && rebuilt.length + carried.length > 999)
+    return { ok: false, reason: "ownership export exceeds 999 units including carried units" }
   const all = [...rebuilt, ...carried].sort((a, b) => (a.unit.id < b.unit.id ? -1 : a.unit.id > b.unit.id ? 1 : 0))
   try {
     const snapshot = exportOwnSnapshot({ snapshot: `atlas-own-export:${head}`, sourceRevision: head, units: all })

@@ -245,7 +245,7 @@
           "entry": "src/activity-monitor.ts",
           "patterns": ["src/activity-*"]
         },
-        "atlas": { "kind": "platform", "entry": "src/atlas.ts", "patterns": ["src/atlas.ts"] },
+        "atlas": { "kind": "platform", "entry": "src/atlas.ts", "patterns": ["src/atlas.ts", "src/atlas-*.ts"] },
         "session": { "kind": "platform", "entry": "src/session.ts", "patterns": ["src/session/", "src/session.ts", "src/session-process.ts"] },
         "agent": { "kind": "platform", "entry": "src/agent.ts", "patterns": ["src/agent/", "src/agent.ts"] },
         "system-context": { "kind": "platform", "entry": "src/system-context/index.ts", "patterns": ["src/system-context/"] },

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "round": "R25",
+  "lane": "appUnit",
+  "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "sourceTree": "cc9c2bf8ed38edacf4d97b11efaf14de73880742",
+  "snapshot": "a0e44af8fb938a4ddb74235cc208c7b6d24c4ad9",
+  "binding": "r25-appUnit-binding.json",
+  "runId": 46802258629,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46802258629",
+  "jobId": 143191372773,
+  "cleanupJobId": 143192496118,
+  "status": "PASS",
+  "passed": 17,
+  "failed": 0,
+  "assertions": 58,
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "args": [
+      "./src/orchestra/chapters/atlas/v2/exploration.test.ts",
+      "./src/orchestra/chapters/atlas/v2/model.test.ts"
+    ],
+    "env": {}
+  },
+  "log": {
+    "file": "r25-appUnit-job.log",
+    "bytes": 72134,
+    "sha256": "1478b637d763acf9416aadeef184d84460862806c2865da9c9d0f9acdff23a36"
+  },
+  "scope": [
+    "13 existing exploration cases",
+    "4 existing workspace-model cases"
+  ],
+  "omni": "App unit bunfig does not preload Omni control; script/test-ci.ts report requires it only for packages whose bunfig preloads it. Pure unit result, no Omni claim.",
+  "runtime": "GITHUB_ACTIONS_LINUX",
+  "localExecution": false,
+  "performanceQualification": false
+}

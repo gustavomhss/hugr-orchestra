@@ -18,6 +18,8 @@ export const ATLAS_VIEWS = [
   "ownership",
   "how",
   "memory",
+  "facts",
+  "queries",
 ] as const
 export type AtlasViewId = (typeof ATLAS_VIEWS)[number]
 export type AtlasRoute = { view: AtlasViewId; param: string; query: Record<string, string> }

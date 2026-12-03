@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-inspection-post-completion-runner-archive",
+  "recordedAt": "2026-12-01T21:09:56.245259+00:00",
+  "status": "VALID_ARCHIVE_CLEANUP_ONLY_BENCHMARK_DIAGNOSTICS_ABSENT",
+  "archive": {
+    "name": "logs_126263201817 (1).zip",
+    "bytes": 13112,
+    "sha256": "6f8a8f56de048ee8418ca48dea390a9404178c702748eda336ce754b56d387fd",
+    "validZipStructure": true,
+    "outerEntryCount": 3,
+    "outerCrcFailedEntry": null,
+    "nestedCrcFailedEntry": null,
+    "entries": [
+      {
+        "name": "0_cleanup.txt",
+        "bytes": 6624,
+        "compressedBytes": 1909,
+        "sha256": "9859d6659eb6fafe1c0f70eb4b9a55399c83590d8fa0329eeb3c3cbc3bcc6470",
+        "lines": 102
+      },
+      {
+        "name": "runner-diagnostic-logs/142823739953-cleanup.zip",
+        "bytes": 10541,
+        "compressedBytes": 10447,
+        "sha256": "c531adacbf62fda37b6c4d513df0de5bce82c6951baa78e94187cbdd657bb035",
+        "nestedEntries": [
+          {
+            "name": "Runner_20261201-170103-utc.log",
+            "bytes": 13454,
+            "compressedBytes": 2149,
+            "sha256": "cc5de00b2504cd576dfa6880b23ad79a7b525a9a242dfcae0839f656dcf7e5eb",
+            "lines": 156
+          },
+          {
+            "name": "Worker_20261201-170106-utc.log",
+            "bytes": 67230,
+            "compressedBytes": 8098,
+            "sha256": "9395ea28ca0ba5269ccc50cf223fe55aac81e5cf76f2538e2757576876aa0420",
+            "lines": 1624
+          }
+        ]
+      },
+      {
+        "name": "cleanup/system.txt",
+        "bytes": 605,
+        "compressedBytes": 302,
+        "sha256": "3d51377c2671dfc958e2d4f5be176cb64c0c3774eea168930f2068b20c301d83",
+        "lines": 8
+      }
+    ]
+  },
+  "inspection": {
+    "allEntryBytesRead": true,
+    "nestedZipInspected": true,
+    "extractedToFilesystem": false,
+    "entryCountSafetyLimitPerZip": 100,
+    "uncompressedByteSafetyLimitPerZip": 10000000,
+    "localTestsExecuted": false,
+    "ciDispatched": false,
+    "apiOrBrowserUsed": false,
+    "repoEdited": false
+  },
+  "verifiedBinding": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "runId": 46684565340,
+    "runAttempt": 2,
+    "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+    "workflowRef": "gustavomhss/hugr-orchestra/.github/workflows/test-ci.yml@refs/heads/ci-run-linux-mx4vmnsr-8def97f",
+    "jobDisplayName": "cleanup",
+    "jobUuid": "a6e6100f-4130-5d5f-b1c5-f04a38d6eb06",
+    "checkRunId": 142823739953,
+    "runnerId": 1000086977,
+    "runnerName": "GitHub Actions 1000086977",
+    "runnerVersion": "2.338.2",
+    "runnerOs": "Linux X64",
+    "upstreamNeedsTestResult": "cancelled"
+  },
+  "bindingEvidence": [
+    {
+      "file": "Worker_20261201-170106-utc.log",
+      "lines": [
+        403,
+        404,
+        405
+      ],
+      "fact": "Cleanup job UUID, display name and job name."
+    },
+    {
+      "file": "Worker_20261201-170106-utc.log",
+      "lines": [
+        441,
+        445,
+        464,
+        465,
+        476,
+        477
+      ],
+      "fact": "Snapshot ref/SHA, run ID and attempt."
+    },
+    {
+      "file": "Worker_20261201-170106-utc.log",
+      "lines": [
+        1307,
+        1308
+      ],
+      "fact": "check_run_id is 142823739953."
+    },
+    {
+      "file": "Worker_20261201-170106-utc.log",
+      "lines": [
+        1339
+      ],
+      "fact": "needs.test.result is cancelled; this carries status only."
+    },
+    {
+      "file": "Runner_20261201-170103-utc.log",
+      "lines": [
+        87,
+        88,
+        90
+      ],
+      "fact": "Runner ID/name and pool."
+    },
+    {
+      "file": "cleanup/system.txt",
+      "lines": [
+        5,
+        7
+      ],
+      "fact": "Workflow ref and hosted cleanup runner name."
+    },
+    {
+      "file": "Worker_20261201-170106-utc.log",
+      "lines": [
+        1589
+      ],
+      "fact": "Cleanup step process 2027 exited 0 after 3.4999233 seconds."
+    }
+  ],
+  "cleanupLogIdentity": {
+    "path": "0_cleanup.txt",
+    "bytes": 6624,
+    "sha256": "9859d6659eb6fafe1c0f70eb4b9a55399c83590d8fa0329eeb3c3cbc3bcc6470",
+    "matchesPreviouslyRecoveredCleanupLog": true
+  },
+  "benchmarkAssessment": {
+    "targetJobId": 142783736996,
+    "targetJobIdLiteralOccurrences": 0,
+    "benchmarkRunnerLogPresent": false,
+    "benchmarkWorkerLogPresent": false,
+    "benchmarkStepLogPresent": false,
+    "earlySIGTERMCause": "UNKNOWN",
+    "nativeOSProcessCreation": "NOT_VERIFIED",
+    "newBenchmarkSamples": 0,
+    "newQualifiedRepetitions": 0,
+    "finalTimeoutAssessment": "Previously established by official GitHub job annotation; this archive does not independently establish the 45-minute annotation.",
+    "conclusion": "Archive binds to the correct run, attempt and snapshot, but all contained diagnostics belong to the separate cleanup job. It carries no evidence resolving the earlier benchmark SIGTERM."
+  },
+  "nextStepAssessment": {
+    "requestAnotherIdenticalAggregateArchive": false,
+    "preferredExistingEvidence": "Attempt benchmark-job-specific ordinary/runner/worker log retrieval only through an available supported official path; do not repeat the same aggregate archive request.",
+    "ifBenchmarkLogsRemainUnavailable": "Record that evidence is absent. Any further CI should have an explicit diagnostic question and independently retained process/runner evidence, preserving the frozen benchmark protocol and acceptance requirements.",
+    "prohibitedInferences": [
+      "Cleanup success proves benchmark runner health.",
+      "The missing benchmark archive proves OOM, quota, manual cancellation, or a provider defect.",
+      "The final timeout explains the earlier SIGTERM."
+    ]
+  }
+}

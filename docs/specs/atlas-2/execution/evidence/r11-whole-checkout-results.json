@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "round": "R11",
+  "qualification": "INCOMPLETE",
+  "source": "bc8f361ff1af218f14afd7a15706f29bd085aa8c",
+  "sourceTree": "182c8a7849932b72cfdc9e8eed8a0de2442bfef1",
+  "snapshot": "6c8b897fd10c6ee134dc8ead4f1498f926be346f",
+  "snapshotTree": "e3ae4fedeb19f74d2c67618b847734f9c41a619f",
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "args": [
+      "e2e/performance/atlas/atlas-performance.spec.ts"
+    ],
+    "config": "e2e/performance/playwright.config.ts",
+    "benchmarkRenderer": "current"
+  },
+  "runId": 46678755959,
+  "jobId": 142753893487,
+  "workflow": {
+    "status": "completed",
+    "conclusion": "failure"
+  },
+  "testJob": {
+    "name": "test (ubuntu-24.04)",
+    "status": "completed",
+    "conclusion": "failure",
+    "startedAt": "2026-12-01T15:24:51Z",
+    "completedAt": "2026-12-01T15:30:22Z"
+  },
+  "testStep": {
+    "name": "Run tests",
+    "status": "completed",
+    "conclusion": "failure",
+    "number": 21,
+    "started_at": "2026-12-01T15:26:18Z",
+    "completed_at": "2026-12-01T15:30:18Z"
+  },
+  "uploadStep": {
+    "name": "Upload Playwright evidence",
+    "status": "completed",
+    "conclusion": "skipped",
+    "number": 26,
+    "started_at": "2026-12-01T15:30:18Z",
+    "completed_at": "2026-12-01T15:30:18Z"
+  },
+  "cleanupJob": {
+    "id": 142757909184,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "logs": {
+    "file": "r11-whole-checkout.log",
+    "retrieved": true,
+    "phases": [
+      {
+        "schemaVersion": 1,
+        "phase": "preparation-start",
+        "at": "2026-12-01T15:27:02.774Z",
+        "elapsedMs": 0.24022999999999683,
+        "rssBytes": 116133888,
+        "heapUsedBytes": 1749632,
+        "availableMemoryBytes": 14997614592
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "preparation-complete",
+        "at": "2026-12-01T15:27:16.726Z",
+        "elapsedMs": 13951.989249,
+        "rssBytes": 1496354816,
+        "heapUsedBytes": 892286569,
+        "availableMemoryBytes": 13338161152
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "indexing-start",
+        "at": "2026-12-01T15:27:16.726Z",
+        "elapsedMs": 13952.121056,
+        "rssBytes": 1496485888,
+        "heapUsedBytes": 892286569,
+        "availableMemoryBytes": 13338161152,
+        "tool": "scip-typescript",
+        "version": "0.4.0"
+      }
+    ],
+    "terminalLines": [
+      "2026-12-01T15:30:18.4600031Z error: script \"test:e2e:local\" was terminated by signal SIGTERM (Polite quit request)",
+      "2026-12-01T15:30:18.5076802Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.",
+      "2026-12-01T15:30:18.5087245Z ##[error]Process completed with exit code 143.",
+      "2026-12-01T15:30:19.0086916Z Terminate orphan process: pid (4674) (MainThread)",
+      "2026-12-01T15:30:19.0509095Z Terminate orphan process: pid (4725) (bun)",
+      "2026-12-01T15:30:19.1210668Z Terminate orphan process: pid (4774) (hugr-omni-supervisor)"
+    ],
+    "signal": "SIGTERM",
+    "exitCode": 143,
+    "shutdownCause": "UNKNOWN",
+    "phaseScope": "indexing-start precedes the composite Atlas.open.index() operation, including health, Npm resolution/install, child execution and post-run health; it does not identify which inner stage ran.",
+    "bytes": 98243,
+    "sha256": "27b33021e44cca357ff7ca594487348791372bef950c52d2ac79ad9e20501ad9"
+  },
+  "artifacts": {
+    "count": 0
+  },
+  "performance": {
+    "samplesRecovered": 0,
+    "qualifiedRepetitions": 0,
+    "numericalVerdict": null,
+    "bitmapReview": "NOT_AVAILABLE",
+    "announcedTests": 3,
+    "announcedPositions": [
+      "1"
+    ],
+    "note": "No final or partial receipt was recovered; no completed index, ready or measurement milestone was retrieved."
+  },
+  "findabilityCorpusObservation": {
+    "available": false,
+    "C01_C06": null,
+    "C05ZeroFacts": null
+  },
+  "diagnosis": {
+    "cause": "UNKNOWN",
+    "observed": "Runner shutdown signal during first announced attempt, after native preparation-complete and indexing-start. The configured25min lifetime was not observed to expire.",
+    "localDeadlineReceiptRetrieved": false,
+    "nativeProcessExitReceiptRetrieved": false,
+    "partialReceiptRetrieved": false,
+    "measuredScenarioChanged": false
+  },
+  "actions": {
+    "localTests": false,
+    "agentCancelled": false,
+    "rerun": false
+  },
+  "finalObservedAt": "2026-12-01T15:40:25.932Z"
+}

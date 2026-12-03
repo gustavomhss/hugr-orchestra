@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "kind": "r26-terminal-independent-review",
+  "createdAt": "2026-12-02T09:52:34.678686+00:00",
+  "source": "82135595c8695df22dc422cc26e79ab479f4e9de",
+  "snapshot": "df2a6af558473f57ddf01acf6965ffdd3832cbc3",
+  "runId": 46814607912,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46814607912",
+  "jobId": 143232999758,
+  "runConclusion": "failure",
+  "cleanupJob": {
+    "id": 143237720558,
+    "conclusion": "success"
+  },
+  "reviewBasis": "Consolidates previously inspected terminal ZIP, trace network/frame events, error context and screenshot; receipt/inventory counts rechecked while monitoring R27. No full re-audit or local product execution.",
+  "artifact": {
+    "id": 15573703135,
+    "path": "atlas-r26-performance.zip",
+    "bytes": 3790785,
+    "sha256": "4e70132cef2fca1a21d8c2ce102b1915e20c7ea73c674832048d6501f68bebdb",
+    "fileCount": 42,
+    "extractedBytes": 5273194
+  },
+  "collection": {
+    "plannedSamples": 306,
+    "attemptedSamples": 1,
+    "observedSamples": 0,
+    "failedSamples": 1,
+    "notAttemptedSamples": 305,
+    "attemptedRepeatIndices": [
+      0
+    ],
+    "notRunRepeatIndices": [
+      1,
+      2
+    ],
+    "runnerRetries": 0,
+    "state": "blocked-or-partial",
+    "summaryOfAttemptedRepeat": {
+      "localSelection": {
+        "planned": 34,
+        "attempted": 0,
+        "observed": 0,
+        "failed": 0,
+        "notAttempted": 34,
+        "budgetP95ms": 100,
+        "usefulBitmapReceiptP95ms": null,
+        "percentile": "nearest-rank",
+        "numericalEvidence": "INCOMPLETE",
+        "bitmapReview": "PENDING",
+        "qualification": "NOT_CERTIFIED"
+      },
+      "cachedScope": {
+        "planned": 34,
+        "attempted": 0,
+        "observed": 0,
+        "failed": 0,
+        "notAttempted": 34,
+        "budgetP95ms": 500,
+        "usefulBitmapReceiptP95ms": null,
+        "percentile": "nearest-rank",
+        "numericalEvidence": "INCOMPLETE",
+        "bitmapReview": "PENDING",
+        "qualification": "NOT_CERTIFIED"
+      },
+      "indexedFirstUsefulMap": {
+        "planned": 34,
+        "attempted": 1,
+        "observed": 0,
+        "failed": 1,
+        "notAttempted": 33,
+        "budgetP95ms": 2000,
+        "usefulBitmapReceiptP95ms": null,
+        "percentile": "nearest-rank",
+        "numericalEvidence": "INCOMPLETE",
+        "bitmapReview": "PENDING",
+        "qualification": "NOT_CERTIFIED"
+      }
+    },
+    "p95Available": false
+  },
+  "failure": {
+    "locator": ".atw-workspace[data-atlas-experience=\"2\"]",
+    "attribute": "data-manifest-id",
+    "expectedManifestId": "d6b8a52f6f4f6c81c119ea18c578a460473b272582f9ca6ee6a972d1cceb51f3",
+    "timeoutMs": 10000,
+    "error": "expect(locator).toHaveAttribute(expected) failed\n\nLocator: locator('.atw-workspace[data-atlas-experience=\"2\"]')\nExpected: \"d6b8a52f6f4f6c81c119ea18c578a460473b272582f9ca6ee6a972d1cceb51f3\"\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveAttribute\" with timeout 10000ms\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]')\n",
+    "sourceLocation": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts:57"
+  },
+  "traceObservations": {
+    "traceEntry": "0-trace.trace",
+    "networkEntry": "0-trace.network",
+    "timesMs": {
+      "beforeGoto": 579315.236,
+      "navigationCommitted": 579359.231,
+      "assertionStarted": 579412.215,
+      "assertionTimedOut": 589415.661,
+      "matchingManifestFrameSnapshot": 589701.437
+    },
+    "matchingManifestSnapshotAfterTimeoutMs": 285.776,
+    "snapshotHTTP": {
+      "path": "/api/atlas/snapshot",
+      "status": 200,
+      "responseBodyBytes": 21181669,
+      "waitMs": 6986.086,
+      "receiveMs": 377.719,
+      "totalMs": 7363.805
+    },
+    "reviewHTTP": {
+      "path": "/api/atlas/review",
+      "status": 200,
+      "totalMs": 7160.06
+    },
+    "workspaceChunk": {
+      "status": 200,
+      "totalMs": 7305.341,
+      "waitMs": 7301.488
+    },
+    "vcsHTTP": {
+      "status": 200,
+      "totalMs": 7505.449
+    },
+    "pageErrorsObserved": false,
+    "consoleErrorsObserved": false,
+    "interpretation": "Expected Atlas experience-2 workspace and exact manifest are present in the post-timeout trace frame. The first readiness assertion expires before that render; the evidence does not show missing bootstrap or an incorrect selector. Concurrent long server waits are compatible with blocking native work but do not attribute CPU to a specific function."
+  },
+  "screenshotReview": {
+    "file": "r26-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/test-failed-1.png",
+    "observed": "Postfailure screenshot displays the Atlas 2 map under the expected source/scope. It is diagnostic evidence, not a measured useful-bitmap receipt.",
+    "usefulBitmapSamples": 0
+  },
+  "native": {
+    "binding": {
+      "directory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "revision": "df2a6af558473f57ddf01acf6965ffdd3832cbc3",
+      "tree": "d5d2490200b7b990b6c6f854fbbb128f403b3282"
+    },
+    "state": "completed",
+    "indexing": {
+      "state": "ok",
+      "ran": true,
+      "tool": "scip-typescript",
+      "exitCode": 0,
+      "documents": 8739,
+      "message": null
+    },
+    "indexArtifact": {
+      "path": ".atlas/index.scip",
+      "sha256": "bb6b255b7a502ba0a711d52882f1d4e2ebe59b3e26aa2eff9ffe6969d26b84b0",
+      "bytes": 424235473
+    },
+    "trackedFiles": 17582,
+    "indexedCatalogFiles": 8739,
+    "catalogNodeCount": 21139,
+    "facts": 0,
+    "coverage": "partial",
+    "cleanup": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true
+    },
+    "processExit": {
+      "code": 0,
+      "signal": null,
+      "stdioCutoff": false
+    },
+    "C05": "NOT_VERIFIABLE: knowledge projection is unavailable/unenumerated; facts=0 does not establish a verified zero-fact case."
+  },
+  "qualification": "NOT_CERTIFIED",
+  "humanFindabilitySessionsCompleted": 0,
+  "humanFindabilitySessionsRequired": 5,
+  "limits": [
+    "No useful-bitmap observations exist; no percentile or performance-budget certification is supported.",
+    "Trace timestamps and screenshot timing do not measure pure paint, compositor presentation, physical display latency or INP.",
+    "No sampling failure, absent repeat or late screenshot was discarded, replaced or converted into a successful observation.",
+    "No CPU hotspot, OOM, GC or timeout root-cause attribution is established by these network events alone.",
+    "This evidence supplies no human UX/FIND session or global acceptance."
+  ],
+  "evidenceFiles": [
+    {
+      "path": "atlas-r26-performance.zip",
+      "bytes": 3790785,
+      "sha256": "4e70132cef2fca1a21d8c2ce102b1915e20c7ea73c674832048d6501f68bebdb"
+    },
+    {
+      "path": "r26-performance-artifact-inventory.json",
+      "bytes": 10163,
+      "sha256": "26b616bb3b5f5b4e4063509c475d5d5075702d6b1b2e6dd87df701ace0e1eb31"
+    },
+    {
+      "path": "r26-performance-api-terminal.json",
+      "bytes": 21803,
+      "sha256": "d5f6aa0894956639d63a3b3dcc6ffb6f7b0a7a201882e147f3ceedf237424481"
+    },
+    {
+      "path": "r26-performance-job.log",
+      "bytes": 122484,
+      "sha256": "04f1d04827ebacfac61480a54433b5b0e066b5002d6aba23222150919575516b"
+    },
+    {
+      "path": "r26-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-receipt.json",
+      "bytes": 28070,
+      "sha256": "f78bcbe0e6eb1a54b89b883e6fd7cd3ad59899fb41e8941ff25d6f416fdc43be"
+    },
+    {
+      "path": "r26-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-partial-receipt.json",
+      "bytes": 7697,
+      "sha256": "d0148fa0d3f88dcc126cd4ce14cf383e579005b2e5f04e8dbe9cdcc50292c038"
+    },
+    {
+      "path": "r26-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-receipt.json",
+      "bytes": 18836,
+      "sha256": "4bff176b5642aaa347621a939b75e28258592589ba68edda4927d5ccb2b000b5"
+    },
+    {
+      "path": "r26-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-process-exit.json",
+      "bytes": 779,
+      "sha256": "8b9cd5379fbed5fc387be01b114910b20e61fe9b22cde0dd9def967daf53261f"
+    },
+    {
+      "path": "r26-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native.log",
+      "bytes": 8672,
+      "sha256": "f9407c32c71096d27e2d7b3c114bc67510a4670dda2899828c5712a76505679e"
+    },
+    {
+      "path": "r26-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/error-context.md",
+      "bytes": 8284,
+      "sha256": "769f09985e5bdb266757e257e77f8ddc6db634c5c7d9ada67201959d48351fcd"
+    },
+    {
+      "path": "r26-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/test-failed-1.png",
+      "bytes": 315190,
+      "sha256": "92b06215e85e47a9a2434fde783182f276448b584865feca26aae44e5caefd4c"
+    },
+    {
+      "path": "r26-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/trace.zip",
+      "bytes": 1238324,
+      "sha256": "509d98ee2243b826c30fe2b71f92cbc8093c28d025cf4d21694c88110cada9f4"
+    }
+  ],
+  "localProductOrTestExecution": false,
+  "repositoryModified": false
+}

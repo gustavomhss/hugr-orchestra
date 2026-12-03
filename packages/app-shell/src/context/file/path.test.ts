@@ -194,7 +194,7 @@ describe("encodeFilePath", () => {
 
     test("should handle Windows relative path with backslashes", () => {
       const windowsPath = "src\\components\\App.tsx"
-      const result = encodeFilePath(windowsPath)
+      const result = encodeFilePath(windowsPath, true)
 
       // Relative paths shouldn't get the leading slash
       expect(result).toBe("src/components/App.tsx")
@@ -239,12 +239,12 @@ describe("encodeFilePath", () => {
       expect(result).toMatch(/^\/[A-Za-z]:\//)
     })
 
-    test("should handle relative paths the same on all platforms", () => {
+    test("should use the declared platform for relative paths", () => {
       const unixRelative = "src/app.ts"
       const windowsRelative = "src\\app.ts"
 
       const unixResult = encodeFilePath(unixRelative)
-      const windowsResult = encodeFilePath(windowsRelative)
+      const windowsResult = encodeFilePath(windowsRelative, true)
 
       // Both should normalize to forward slashes
       expect(unixResult).toBe("src/app.ts")

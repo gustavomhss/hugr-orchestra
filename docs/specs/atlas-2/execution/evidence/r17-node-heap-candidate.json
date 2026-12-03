@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "round": "R17",
+  "kind": "atlas-index-node-heap-candidate",
+  "createdAt": "2026-12-01T22:59:15.652Z",
+  "base": "33826130088ca9f58aec071c25d3b461fb18f2ab",
+  "status": "FAILURE_NODE_HEAP_EXHAUSTION_CONFIRMED",
+  "qualification": "NOT_CERTIFIED",
+  "reason": "R16 directly captured a Node JavaScript heap-allocation fatal message and SIGABRT, with 9,836,560,384 bytes of minimum host available memory observed before the index call settled. Previous failure causes are not retroactively changed.",
+  "priorDiagnostic": "r16-index-failure-diagnostic-plan.json",
+  "changes": [
+    {
+      "path": "packages/core/src/atlas.ts",
+      "purpose": "Add the pinned Node runtime's documented --max-old-space-size-percentage=50 before the existing TypeScript bin; keep the native index plan unchanged."
+    },
+    {
+      "path": "docs/guides/atlas.md",
+      "purpose": "Document the old-space capacity budget accurately, without representing it as free RAM, a reservation or an RSS ceiling."
+    }
+  ],
+  "memoryPolicy": {
+    "newProductPolicy": true,
+    "runtime": "managed Node 22.23.2",
+    "argument": "--max-old-space-size-percentage=50",
+    "oldSpacePercentage": 50,
+    "appliesTo": "TypeScript indexer only",
+    "basis": "Finite constrained-memory limit detected by the pinned Node/libuv, otherwise total physical memory; calculated once at process startup.",
+    "notAnRssCeiling": true,
+    "notFreeMemory": true,
+    "notAReservation": true,
+    "rationale": "Use a proportional old-space budget for the confirmed heap barrier while retaining the same runner, corpus and time/performance criteria. The value is a candidate choice requiring measurement, not an existing Atlas desktop policy."
+  },
+  "primarySources": [
+    "https://nodejs.org/download/release/v22.23.2/docs/api/cli.html",
+    "https://github.com/nodejs/node/blob/v22.23.2/src/node_options.cc",
+    "https://github.com/nodejs/node/blob/v22.23.2/test/parallel/test-max-old-space-size-percentage.js",
+    "https://github.com/nodejs/node/blob/v22.23.2/deps/uv/src/unix/linux.c"
+  ],
+  "risks": [
+    "Old space is only part of process memory; RSS may be higher and memory may already be occupied by other processes.",
+    "The pinned percentage implementation does not clamp a finite quota above physical memory to physical memory and does not traverse cgroup ancestors for stricter limits.",
+    "The percentage option takes precedence over a fixed --max-old-space-size inherited through NODE_OPTIONS; the environment itself remains unchanged.",
+    "This Linux campaign does not establish functional behavior on other supported runtime platforms.",
+    "Sufficiency and native completion remain unknown until the comparable run."
+  ],
+  "preserved": [
+    "managed runtime acquisition, admission, pin and cache",
+    "SCIP TypeScript 0.4.0 and Npm.which acquisition",
+    "indexer plan arguments and compiler configuration",
+    "complete checkout and native store",
+    "Python Bun execution",
+    "ten-minute index process timeout and output limits",
+    "twenty-five-minute fixture and forty-five-minute job maximum",
+    "normal benchmark and frozen measurement protocol",
+    "three repeats, one worker, zero retries",
+    "performance budgets and accepted BASE"
+  ],
+  "independentReview": {
+    "reviewer": "/root/atlas_diagnostic_review",
+    "logReview": "PASS_DIAGNOSTIC_EVIDENCE",
+    "receiptReview": "PASS_DIAGNOSTIC_RECEIPTS",
+    "source": "r17-independent-review.json",
+    "receiptReviewer": "/root/atlas_r18_review"
+  },
+  "sequence": [
+    "All three existing App/product/E2E type programs on Actions Linux",
+    "Unchanged opt-in native diagnostic after types pass",
+    "Unchanged ordinary 306-sample benchmark only after native preparation completes"
+  ],
+  "types": {
+    "status": "PASS",
+    "runId": 46765588982,
+    "jobId": 143065297028,
+    "snapshot": "1e790865b2992ca7046722dbff7f487e9377e191",
+    "source": "9f523863c063170e945119211398e6694cb45d40",
+    "sourceTree": "c0c1fdeae3c800105b5eae65e6047cd76a483a0b",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46765588982",
+    "changedPathsFromSource": [
+      ".ci-run.json"
+    ],
+    "pass": 3,
+    "fail": 0,
+    "programs": [
+      "App and every Lean browser test file",
+      "Schema/Core/Client/Server/App/SessionUI/UI",
+      "Full App E2E"
+    ],
+    "independentReview": "atlas_acceptance: exact snapshot and direct parent verified; 3 PASS / 0 FAIL in full terminal log",
+    "localTestsExecuted": false
+  },
+  "diagnostic": {
+    "status": "FAILURE",
+    "benchmarkSamples": 0,
+    "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+    "runId": 46766673359,
+    "snapshot": "2e597ab96c1fa88a2de22fe49779a8a6cdf92072",
+    "source": "9f523863c063170e945119211398e6694cb45d40",
+    "tree": "34a2e70e82d08d17a76d4093b861e2380be3d1f2",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46766673359",
+    "branch": "ci-run-linux-atlasr17-mx5b4cf5",
+    "jobId": 143069103121,
+    "passedRepeats": 0,
+    "failedRepeats": 1,
+    "notRunRepeats": 2,
+    "cause": "NODE_JAVASCRIPT_HEAP_EXHAUSTION",
+    "indexDurationMs": 422017.380469,
+    "partialDocuments": 6644,
+    "indexExitCode": -1,
+    "indexComplete": false,
+    "signals": [
+      "SIGABRT"
+    ],
+    "heapFatalLines": [
+      "FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory"
+    ],
+    "output": {
+      "source": "stdout-and-stderr-unattributed",
+      "observedBytes": 4600,
+      "observedChunks": 237,
+      "captureFailures": 0,
+      "tailLimitBytes": 16384,
+      "retainedTailBytes": 4600,
+      "tailTruncated": false,
+      "matchScope": "retained-tail-only",
+      "heapFatalMatchCount": 1,
+      "heapFatalLines": [
+        "FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory"
+      ]
+    },
+    "observations": 212,
+    "validIndexerRssReadings": 210,
+    "maxIndexerRssBytes": 8600408064,
+    "minHostAvailableBytes": 6152613888,
+    "allObservedOomCountersZero": true,
+    "cleanup": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true
+    },
+    "fixtureExit": {
+      "code": 1,
+      "signal": null,
+      "stdioCutoff": false
+    },
+    "limits": [
+      "The exact heap limit was not measured; RSS is not heap usage.",
+      "This run failed before the unchanged 10-minute index deadline.",
+      "Earlier unexplained failures retain their own causes."
+    ]
+  },
+  "humanSessions": 0,
+  "staticValidation": {
+    "guards": {
+      "rules": 78,
+      "gates": 0,
+      "warnings": 15,
+      "errors": 0,
+      "note": "Four compressed diagnostic evidence archives account for binary-added warnings; previous dependency and timeout warnings are unchanged."
+    },
+    "localTestsExecuted": false
+  },
+  "source": "9f523863c063170e945119211398e6694cb45d40",
+  "sourceTree": "c0c1fdeae3c800105b5eae65e6047cd76a483a0b",
+  "updatedAt": "2026-12-01T23:31:23.679695Z",
+  "artifact": {
+    "id": 15549958341,
+    "bytes": 1078620,
+    "sha256": "6761c070ef7bf38dc2580e3f441ec5a22150b38366c558a4b131665480dcf7ad",
+    "hashVerified": true
+  },
+  "retainedEvidence": [
+    {
+      "path": "r17-resource-observations.json.gz",
+      "bytes": 44405,
+      "sha256": "64848caf425064dd2a42a32b75c73a40b2cd796065607f3b894eec20e5968a1e",
+      "rawBytes": 1916276,
+      "rawSha256": "856bf609a16ad04a253f10f181af4fdcae90dbb90eb9204121b4823cfc5f2afa"
+    },
+    {
+      "path": "r17-native-receipt.json",
+      "bytes": 5162,
+      "sha256": "a4516aefefbe6b9dfb6ca4ed1a5ef20578c82eb3d1a95ef35435f10f76f0515e"
+    },
+    {
+      "path": "r17-native-process-exit.json",
+      "bytes": 781,
+      "sha256": "79e525d618ee8ac9c96b37aec01fd8176f64dde05fdd292d15cba46b821281ef"
+    },
+    {
+      "path": "r17-index-diagnostic-receipt.json",
+      "bytes": 924,
+      "sha256": "76700ed190c09cb1becdc23070233150dad9d10129654409b8f8fdfc3ccb8ce0"
+    }
+  ]
+}

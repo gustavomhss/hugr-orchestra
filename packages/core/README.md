@@ -58,7 +58,7 @@ Tests run on GitHub Actions from the repository root: `bun run test:ci core test
 
 ### Domains
 - `activity-monitor` — platform — `src/activity-*` — packages/core
-- `atlas` — platform — `src/atlas.ts` — packages/core
+- `atlas` — platform — `src/atlas.ts`, `src/atlas-*.ts` — packages/core
 - `session` — platform — `src/session/`, `src/session.ts`, `src/session-process.ts` — packages/core
 - `agent` — platform — `src/agent/`, `src/agent.ts` — packages/core
 - `system-context` — platform — `src/system-context/` — packages/core

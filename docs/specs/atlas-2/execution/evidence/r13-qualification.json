@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "round": "R13",
+  "kind": "atlas-session-resume-and-native-index-diagnostic",
+  "recoveredSession": "Atualização Atlas 2.0",
+  "source": "f350f28e222757916ffd699db8eb52c6c82f6148",
+  "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+  "campaignStatus": "IN_PROGRESS",
+  "globalAcceptance": "NOT_GRANTED",
+  "types": {
+    "state": "PASS",
+    "source": "f350f28e222757916ffd699db8eb52c6c82f6148",
+    "snapshot": "252e4215dc40c98558704afdad203539b67dc02c",
+    "runId": 46749885453,
+    "jobId": 143009726448,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46749885453",
+    "changedPathsFromSource": [
+      ".ci-run.json"
+    ],
+    "tests": {
+      "pass": 1,
+      "fail": 0
+    },
+    "evidence": [
+      "2026-12-01T21:33:46.8974083Z (pass) app e2e types, including the Lean visual capture spec [34340.09ms]",
+      "2026-12-01T21:33:47.0735151Z  1 pass",
+      "2026-12-01T21:33:47.0735710Z  0 fail"
+    ]
+  },
+  "diagnostic": {
+    "state": "COMPLETED_FAILURE",
+    "snapshot": "14861a05aa4aa6c7c5f161d90f0236bc8c3b5070",
+    "branch": "ci-run-linux-atlasr13-mx58amxo",
+    "sourceTree": "172af9079fd35d790982829fd592c2f975319086",
+    "snapshotTree": "8710d1a3065a7f60717448e4cca6de820db7c4d0",
+    "changedPathsFromSource": [
+      ".ci-run.json"
+    ],
+    "runId": 46752894581,
+    "jobId": 143020519257,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46752894581",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-index-diagnostic.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    },
+    "benchmarkSamples": 0,
+    "qualifiedBenchmarkRepeats": 0,
+    "conclusion": "failure",
+    "updatedAt": "2026-12-01T21:54:19Z",
+    "artifactCount": 0,
+    "result": {
+      "observations": 80,
+      "indexProcessPid": 4340,
+      "fixturePid": 4227,
+      "indexProcessStart": "2026-12-01T21:51:24.582Z",
+      "lastObservation": "2026-12-01T21:54:02.762Z",
+      "indexProcessMaxRssBytes": 15509262336,
+      "minimumHostAvailableBytes": 176746496,
+      "lastCgroupCurrentBytes": 16051781632,
+      "lastCgroupMaximum": "max",
+      "observedHostAndCgroupOomKills": 0,
+      "terminalSignal": "SIGTERM",
+      "terminalExitCode": 143,
+      "runnerMessage": "The runner has received a shutdown signal.",
+      "interpretation": "Severe host memory pressure with direct RSS attribution to the observed indexer PID is established. The shutdown initiator, an OOM kill and the cause of prior attempts are not established.",
+      "nativeCompletion": false,
+      "storePreservationVerified": false
+    },
+    "observationArchive": {
+      "file": "r13-resource-observations.json.gz",
+      "bytes": 8508,
+      "sha256": "abce8789a1a6661639d2683e9adefb88dc07a1e6817efac52b5215dafa18f150",
+      "rawBytes": 249290,
+      "rawSha256": "4c6692989257e2c5d2fcca2b4056627a2c3bb56a12079d859a70b3e6dcd6c9cb",
+      "format": "gzip JSON; exact parsed structured diagnostic payloads and terminal log lines; not the complete job log"
+    }
+  },
+  "acceptanceReconciliation": {
+    "productHistoryAndImpact": "Already implemented and qualified in prior evidence; not a new implementation backlog",
+    "wholeCheckout": "NOT_CERTIFIED",
+    "humanFindability": {
+      "participants": 0,
+      "required": 5,
+      "state": "NOT_EVALUATED"
+    },
+    "c05": "The tracked checkout lacks .atlas/projection.json and .atlas/staging.json. Index success alone cannot establish zero facts; confirm native receipt and bind a real readable projection for human evaluation."
+  },
+  "independentStaticReview": {
+    "reviewer": "/root/atlas_diagnostic_review",
+    "source": "f350f28e222757916ffd699db8eb52c6c82f6148",
+    "conclusion": "No demonstrated code cause of the historical early SIGTERM; do not change product, corpus or bounds without causal evidence."
+  },
+  "preserved": [
+    "AT2-R1",
+    "accepted BASE",
+    "normal benchmark protocol, config, source and budgets",
+    "historical failures and unknown causes",
+    "five real participants required by UX-FIND"
+  ]
+}

@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-continuation-ci-qualification",
+  "round": "resume-r2",
+  "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+  "sourceTree": "59dff6156ab633887161e63185286a87330131b7",
+  "status": "7_PASS_1_PRODUCT_FAILURE_1_RUNNER_SHUTDOWN_INCOMPLETE",
+  "campaignAcceptance": "NOT_GRANTED",
+  "lanes": [
+    {
+      "name": "native-quality",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-quality.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      },
+      "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "sourceTree": "59dff6156ab633887161e63185286a87330131b7",
+      "requestBlob": "e010d6338c27867e96ad002d0839811124a0357a",
+      "snapshotTree": "6d2448dd4c7f1cca853edebc83880d2d91a228c9",
+      "branch": "ci-run-linux-atlas-4cf4064-native-quality",
+      "state": "DISPATCHED",
+      "snapshot": "faff9c117bc2bcf2094fcd832b5300c75044f2e6",
+      "runId": 46587042787,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
+      "status": "completed",
+      "conclusion": "success",
+      "jobId": 142435372060,
+      "tests": {
+        "passed": 4583,
+        "skipped": 17,
+        "todo": 3,
+        "total": 4603,
+        "filesPassed": 595,
+        "filesSkipped": 2
+      },
+      "outerTests": {
+        "passed": 1,
+        "failed": 0,
+        "assertions": 80
+      },
+      "notes": [
+        "Typecheck and all thirteen native guards passed.",
+        "Native drill closure regression is included in the published suite; dot reporter does not provide per-test named results."
+      ],
+      "logExcerpt": "r2-native-quality-log-excerpt.txt",
+      "runAttempt": 1,
+      "createdAt": "2026-12-01T05:59:48Z",
+      "updatedAt": "2026-12-01T06:06:53Z",
+      "qualification": "PASS"
+    },
+    {
+      "name": "boundary-generated",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-generated-artifact.test.ts",
+          "--timeout",
+          "900000"
+        ]
+      },
+      "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "sourceTree": "59dff6156ab633887161e63185286a87330131b7",
+      "requestBlob": "bf48f42ef1a37dde57ac40d9fbbaa83bd15487e3",
+      "snapshotTree": "e38232a4c48bbc8ace0c1c0bd59f2091a4c18bcf",
+      "branch": "ci-run-linux-atlas-4cf4064-boundary-generated",
+      "state": "DISPATCHED",
+      "snapshot": "3400b52103c47cacb7e56e1eb58d2f9f80375aff",
+      "runId": 46587045659,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
+      "status": "completed",
+      "conclusion": "success",
+      "jobId": 142435382346,
+      "tests": {
+        "passed": 1,
+        "failed": 0,
+        "assertions": 67
+      },
+      "artifactId": 15457806550,
+      "logExcerpt": "r2-boundary-generated-log-excerpt.txt",
+      "runAttempt": 1,
+      "createdAt": "2026-12-01T05:59:50Z",
+      "updatedAt": "2026-12-01T06:02:12Z",
+      "artifact": {
+        "archive": "r2-boundary-artifact.zip",
+        "archiveSha256": "2f280868dde3a9b241d4b29d689b60a2b7938fbb9fdbdd1a88b74c67bdbffa75",
+        "provenance": "r2-boundary-provenance.json",
+        "qualified": true,
+        "stage": "qualified",
+        "runMatches": true,
+        "snapshotMatches": true,
+        "artifactFileCount": 18,
+        "artifactHashesVerified": true,
+        "beforeEqualsFirstEqualsSecond": true,
+        "cleanupJoined": true
+      },
+      "qualification": "PASS"
+    },
+    {
+      "name": "core-host",
+      "request": {
+        "package": "core",
+        "directory": "packages/core",
+        "packageSelector": "packages/core",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test/atlas-host-publication.test.ts",
+          "./test/atlas-host-execution.test.ts",
+          "./test/atlas-query.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "sourceTree": "59dff6156ab633887161e63185286a87330131b7",
+      "requestBlob": "086689674115871d4206bb7bbb7f8974941d9f41",
+      "snapshotTree": "0037cf6766d230d6b775faeece126deef2bdd66e",
+      "branch": "ci-run-linux-atlas-4cf4064-core-host",
+      "state": "DISPATCHED",
+      "snapshot": "8f595cf9f9cd490795c90ebeb1ecc0842cff671f",
+      "runId": 46587049789,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587049789",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobId": 142435397928,
+      "tests": {
+        "passed": 13,
+        "failed": 1,
+        "assertions": 128
+      },
+      "notes": [
+        "Ownership native preparation and file preview succeeded; durable reread failed with Atlas preparation digest mismatch.",
+        "captureFiles spread included native parsed receipt outside the wire schema; schema decode removed it, changing the digest.",
+        "Minimal correction projects path/content/beforeDigest/afterDigest and adds a wire-shape assertion to the existing integration case; subsequent source and CI must qualify it."
+      ],
+      "logExcerpt": "r2-core-host-log-excerpt.txt",
+      "runAttempt": 1,
+      "createdAt": "2026-12-01T05:59:52Z",
+      "updatedAt": "2026-12-01T06:01:32Z",
+      "qualification": "FAIL"
+    },
+    {
+      "name": "appbrowser",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "./test-browser/atlas-proposal-decision.test.ts",
+          "./test-browser/atlas-dialog.test.ts",
+          "./test-browser/atlas-query-data.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "sourceTree": "59dff6156ab633887161e63185286a87330131b7",
+      "requestBlob": "b157de93780980d9810e52c9ae50f47de91264d0",
+      "snapshotTree": "da37e9020ce16f929632ae47c0090b83e7af308f",
+      "branch": "ci-run-linux-atlas-4cf4064-appbrowser",
+      "state": "DISPATCHED",
+      "snapshot": "8ce468c96c3647f37ab66febb73181d1c0971afe",
+      "runId": 46587052229,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "8ce468c96c3647f37ab66febb73181d1c0971afe",
+      "headMatches": true,
+      "jobId": 142435404499,
+      "tests": {
+        "passed": 17,
+        "failed": 0,
+        "files": 4,
+        "assertions": 77
+      },
+      "treeValidation": {
+        "method": "git show parent/tree and git diff --no-renames --name-only",
+        "parent": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+        "snapshotTree": "da37e9020ce16f929632ae47c0090b83e7af308f",
+        "onlyRequestDiff": true,
+        "differences": [
+          ".ci-run.json"
+        ]
+      },
+      "qualification": "PASS"
+    },
+    {
+      "name": "route-unit",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./src/orchestra/chapters/atlas/atlas-route.test.ts",
+          "./src/orchestra/chapters/atlas/v2/navigation-transition.test.ts",
+          "./src/orchestra/chapters/atlas/v2/state.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "sourceTree": "59dff6156ab633887161e63185286a87330131b7",
+      "requestBlob": "cbd5c98cde52ed9d70db007168296200063b62de",
+      "snapshotTree": "14e934ee24d0fcabe885bbb9848983481d83af5b",
+      "branch": "ci-run-linux-atlas-4cf4064-route-unit",
+      "state": "DISPATCHED",
+      "snapshot": "df2839335a49a8d81adc9ca1010b20f1bdef80dc",
+      "runId": 46587055416,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "df2839335a49a8d81adc9ca1010b20f1bdef80dc",
+      "headMatches": true,
+      "jobId": 142435414803,
+      "tests": {
+        "passed": 19,
+        "failed": 0,
+        "files": 3,
+        "assertions": 77
+      },
+      "treeValidation": {
+        "lane": "route-unit",
+        "sourceTree": "59dff6156ab633887161e63185286a87330131b7",
+        "snapshotTree": "14e934ee24d0fcabe885bbb9848983481d83af5b",
+        "differences": [
+          {
+            "path": ".ci-run.json",
+            "after": "cbd5c98cde52ed9d70db007168296200063b62de"
+          }
+        ],
+        "onlyRequestDiff": true
+      },
+      "qualification": "PASS"
+    },
+    {
+      "name": "visual",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "sourceTree": "59dff6156ab633887161e63185286a87330131b7",
+      "requestBlob": "62a33bf15cd93fbdf27fb66e4d887ba3a6cbdb8c",
+      "snapshotTree": "dcd00861bdf8a6733f13f960f6ff5aed82b4bf4a",
+      "branch": "ci-run-linux-atlas-4cf4064-visual",
+      "state": "DISPATCHED",
+      "snapshot": "dabc75eb5901cc33cf243a1a4bf48b3b33197dc1",
+      "runId": 46587162824,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587162824",
+      "status": "completed",
+      "conclusion": "success",
+      "tests": {
+        "passed": 7,
+        "failed": 0
+      },
+      "job": 142435741041,
+      "artifactId": 15458585281,
+      "archiveSha256": "b01cc610bca154f1b6ee520d78146bdb8badcce59100bfc18ccc8ef3c5a9ce0a",
+      "notes": [
+        "R2 six width/theme journeys and native reading passed; later active-perspective navigation is qualified separately.",
+        "No unexpected browser errors; the intentional rename-conflict console event is retained."
+      ],
+      "qualification": "PASS",
+      "review": "r2-visual-review.json"
+    },
+    {
+      "name": "migration",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-migration.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "sourceTree": "59dff6156ab633887161e63185286a87330131b7",
+      "requestBlob": "dc1684d4579e599174d7e78c2656a1fec89fa4ef",
+      "snapshotTree": "02a96bdbc6fec68d836a5ba935904262706fbc6a",
+      "branch": "ci-run-linux-atlas-4cf4064-migration",
+      "state": "DISPATCHED",
+      "snapshot": "e2b4e5c8d484ce0592fce584b4a1d7123751c5d3",
+      "runId": 46587165797,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587165797",
+      "status": "completed",
+      "conclusion": "success",
+      "tests": {
+        "passed": 1,
+        "failed": 0
+      },
+      "job": 142435749233,
+      "artifactId": 15457363066,
+      "archiveSha256": "c9c7c56bb4ed58220865f702afd9be5b21977e9f81a40dd11026e3cf740cdc7f",
+      "proof": "legacy-url-compatibility-recurrence",
+      "notes": [
+        "Real authored write changes 3→4 facts, generation6→8 and CAS3→4; legacy-URL redirect and history return preserve4/8/4, key/hash/claim.",
+        "Exactly one draft and one emit, both200; no unexpected page errors.",
+        "This run does not render UI1. Genuine previous-interface read remains R1 run46584007061."
+      ],
+      "qualification": "PASS"
+    },
+    {
+      "name": "budgets",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/orchestra/atlas-v2-budgets.spec.ts"
+        ],
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "sourceTree": "59dff6156ab633887161e63185286a87330131b7",
+      "requestBlob": "ebddabb9aacbfe3aa74378de062f350237424603",
+      "snapshotTree": "7b75087a99b37b968ab304cdb67798e2e9bdb155",
+      "branch": "ci-run-linux-atlas-4cf4064-budgets",
+      "state": "DISPATCHED",
+      "snapshot": "f75fb72b5b8ba78c5d4bf4f1bea5805324b63566",
+      "runId": 46587169292,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587169292",
+      "status": "completed",
+      "conclusion": "success",
+      "tests": {
+        "passed": 1,
+        "failed": 0
+      },
+      "independentReview": {
+        "source": "f75fb72b5b8ba78c5d4bf4f1bea5805324b63566",
+        "productSource": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+        "productTree": "59dff6156ab633887161e63185286a87330131b7",
+        "equivalentLocalSource": "d1330ff064fde4b750480435c3bbd227b3600272",
+        "run": 46587169292,
+        "job": 142435760750,
+        "artifact": 15457662540,
+        "artifactSha256": "9f83c4562367c2b6fbf054bca5d7ac44ad84c19fdb81b663bfad8cdeae1c5862",
+        "receiptSha256": "1a3c17dfa0940f3f91c01a6f6419f5721632bd9dcb30ef90a60bb39c37337b15",
+        "sourceFiles": 133,
+        "sourceBytes": 1148801,
+        "objects": 159,
+        "relations": 991,
+        "samples": 100,
+        "arithmetic": [
+          {
+            "kind": "initial",
+            "count": 20,
+            "min": 1233.352999999965,
+            "p95": 1418.0930000000349,
+            "max": 1436.626,
+            "budget": 2000,
+            "pass": true
+          },
+          {
+            "kind": "selection",
+            "count": 40,
+            "min": 25.233,
+            "p95": 32.747,
+            "max": 57.671,
+            "budget": 100,
+            "pass": true
+          },
+          {
+            "kind": "cachedScope",
+            "count": 40,
+            "min": 30.424,
+            "p95": 37.207,
+            "max": 46.244,
+            "budget": 500,
+            "pass": true
+          }
+        ],
+        "issues": [],
+        "sourceHashesMatchProduct": true,
+        "environment": {
+          "browser": "147.0.7727.15",
+          "cpus": 4,
+          "cpu": "Intel(R) Xeon(R) 6975P-C",
+          "ramBytes": 16464277504
+        },
+        "changedSourceFilesSinceR1": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+          "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation-transition.ts",
+          "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx"
+        ],
+        "methodFiles": [
+          {
+            "path": "packages/app-shell/e2e/orchestra/atlas-v2-paint.probe.ts",
+            "sha256": "c4409124dce26bc039d4770154178728d0fe02b67e98cd4ec9868514eee23d53"
+          },
+          {
+            "path": "packages/app-shell/e2e/orchestra/atlas-v2-budgets.spec.ts",
+            "sha256": "b84fe771fa06426b6bd57d5fb2c89c76b7d4ea3ef15115e0aa50b068b926eac8"
+          },
+          {
+            "path": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+            "sha256": "6e1f9e32f5602f91b53bb2a976040b5a2c10e7c18e77dfd4a0c9ebd8efbd0f4d"
+          }
+        ],
+        "runtimeStats": {
+          "startTime": "2026-12-01T06:03:00.598Z",
+          "duration": 108840.55900000001,
+          "expected": 1,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "stability": {
+          "schemaVersion": 1,
+          "result": "clean",
+          "admitted": true,
+          "executed": 1,
+          "skipped": 0,
+          "flaky": 0,
+          "retried": 0,
+          "attempts": 1,
+          "unapproved": [],
+          "cases": [
+            {
+              "id": "e2096d984ace438149a7-97f36f600d474407c3b5",
+              "file": "e2e/orchestra/atlas-v2-budgets.spec.ts",
+              "title": "Atlas 2 meets fixed interaction budgets on the indexed Atlas source tree @production-channel",
+              "critical": false,
+              "outcome": "expected",
+              "attempts": 1
+            }
+          ],
+          "sourceSha": "f75fb72b5b8ba78c5d4bf4f1bea5805324b63566",
+          "runId": 46587169292,
+          "runAttempt": 1,
+          "shard": "local"
+        },
+        "request": {
+          "request": {
+            "package": "app",
+            "directory": "packages/app-shell",
+            "packageSelector": "packages/app",
+            "runner": "playwright",
+            "args": [
+              "e2e/orchestra/atlas-v2-budgets.spec.ts"
+            ],
+            "env": {
+              "ORCHESTRA_CHANNEL": "prod"
+            },
+            "config": "e2e/playwright.production.config.ts"
+          },
+          "platform": "linux",
+          "arch": "x64",
+          "sha": "f75fb72b5b8ba78c5d4bf4f1bea5805324b63566"
+        },
+        "indexing": {
+          "state": "ok",
+          "ran": true,
+          "tool": "scip-typescript",
+          "exitCode": 0,
+          "documents": 133,
+          "message": null
+        },
+        "indexLimitations": [
+          "Only the copied corpus is indexed",
+          "Uncopied imports and third-party declarations are unresolved",
+          "A successful index run is not a whole-project coverage or source-revision attestation"
+        ]
+      },
+      "notes": [
+        "100/100 samples qualified against the actual133-source corpus and product hashes; applies to4cf before the later active-tab observer."
+      ],
+      "qualification": "PASS",
+      "review": "r2-budgets-review.json"
+    },
+    {
+      "name": "whole-checkout",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/performance/atlas/atlas-performance.spec.ts"
+        ],
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      },
+      "source": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "sourceTree": "59dff6156ab633887161e63185286a87330131b7",
+      "requestBlob": "69ddcdc4bd8b48a9c39142eac09874a5eaef1f33",
+      "snapshotTree": "d10d1ceb08e01916ffc68698eb945b3880d67d43",
+      "branch": "ci-run-linux-atlas-4cf4064-whole-checkout",
+      "state": "DISPATCHED",
+      "snapshot": "734abd371e2128ccddc617ae7a8951b915bc93ee",
+      "runId": 46587172624,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587172624",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobId": 142435771000,
+      "tests": null,
+      "notes": [
+        "Runner shutdown at2026-12-01T06:07:51Z interrupted the first repeat with SIGTERM/exit143.",
+        "Evidence upload was skipped; GitHub returned zero artifacts. No performance, source-preservation or C05 result is inferred.",
+        "Retry on the final f6d98e0 source is run46588673535."
+      ],
+      "runAttempt": 1,
+      "createdAt": "2026-12-01T06:00:45Z",
+      "updatedAt": "2026-12-01T06:00:48Z",
+      "qualification": "INCOMPLETE_RUNNER_SHUTDOWN",
+      "underlyingReason": "UNKNOWN",
+      "externalInfrastructureCauseEstablished": false
+    }
+  ],
+  "laterCorrections": [
+    {
+      "source": "c2dd4067ced88149ef344109ecf0d5c0af297f99",
+      "purpose": "Persist only the four schema-defined publication file fields; preserve content and before/after digests.",
+      "coreRun": 46587764063,
+      "coreSnapshot": "464f125d1184fdd93456737b7e8e566301687874",
+      "result": "14/14PASS;147assertions"
+    },
+    {
+      "source": "f6d98e09b589113ab4534feba07a364849d4637f",
+      "purpose": "Retain the active mobile perspective and scope its visual assertion to exploration, not the Operations nav.",
+      "visualRun": 46588667026,
+      "wholeCheckoutRun": 46588673535,
+      "state": "QUALIFICATION_IN_PROGRESS"
+    }
+  ],
+  "limits": [
+    "Native and boundary R2 evidence remains scoped to unchanged native code in later commits.",
+    "R2 FAIL and interrupted workflow remain failures; later passes are separate immutable runs.",
+    "Human UX-FIND has no collected sessions."
+  ]
+}

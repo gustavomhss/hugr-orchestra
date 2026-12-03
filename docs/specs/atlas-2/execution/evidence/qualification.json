@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "id": "BASE-QUALIFICATION",
+  "recordedAt": "2026-12-01T01:58:39.276911+00:00",
+  "status": "QUALIFIED_FOR_BASE_WITH_DECLARED_LIMITS",
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "currentProductCommit": "68242195f8f411e70b02247a550315c215c4e6b7",
+  "fullSuite": {
+    "runId": 46547155474,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46547155474",
+    "codeCommit": "44bf5d4a588e43aaa413bb4fc7b9e7f597d8f66b",
+    "status": "FAIL",
+    "historicalRun": true,
+    "limit": "Failures remain part of this run; later targeted passes do not rewrite its conclusion. The complete suite was requested once for this epic.",
+    "conclusion": "failure",
+    "updatedAt": "2026-12-01T01:31:24Z",
+    "jobCounts": {
+      "success": 91,
+      "failure": 7,
+      "total": 98
+    }
+  },
+  "failureRequalification": [
+    {
+      "cause": "New localization key contained a governed legacy-brand substring.",
+      "jobs": [142301028334, 142301031989],
+      "fixedIn": "270aba42b96295e46b47143cc329df74ae242d7e",
+      "requalifiedBy": 46550377094,
+      "status": "PASS_LINUX_AND_WINDOWS"
+    },
+    {
+      "cause": "Pinned cargo-machete acquisition returned HTTP 618 in an unchanged Core analyzer test.",
+      "jobs": [142301028338],
+      "codeFix": null,
+      "requalifiedBy": 46550377094,
+      "status": "PASS_LINUX_ACQUISITION_AND_ANALYSIS",
+      "limit": "The original log did not provide a response body or URL; no CDN/token root cause is asserted."
+    },
+    {
+      "cause": "Standalone Atlas TypeScript did not narrow the unique Genesis mount after the length check.",
+      "jobs": [142301119346],
+      "fixedIn": "270aba42b96295e46b47143cc329df74ae242d7e",
+      "status": "PASS_NATIVE_SUITE",
+      "requalifiedBy": 46552501126
+    },
+    {
+      "cause": "Shard planner assertion conflated the historical seven-file, 74-case receipt with current boundary discovery.",
+      "jobs": [142301034501, 142301042123],
+      "fixedIn": "ce8e530f8b12198c477a8f39c170823765190fe6",
+      "status": "PASS_SCRIPT_LINUX_AND_WINDOWS",
+      "change": "Assert each current file is scheduled exactly once while retaining the historical measured counts. No planner, timing budget or workflow change.",
+      "requalifiedBy": 46552501126
+    },
+    {
+      "cause": "Explorer exceeded the new-file 750-LOC repository gate at 795 LOC.",
+      "jobs": [142301035864],
+      "fixedIn": "ce8e530f8b12198c477a8f39c170823765190fe6",
+      "status": "PASS_APPLIED_GODFILE_IN_CI",
+      "change": "Extract the existing ExplorerNodeCard and relativePath together. Explorer now has 715 nonempty lines; thresholds and exclusions remain unchanged.",
+      "requalifiedBy": 46552501126
+    },
+    {
+      "cause": "Native reference ledger omitted the external Genesis consumer; old private read-index helper became unused after the production catalog reader replaced it.",
+      "runs": [46550245646],
+      "jobs": [142311695489],
+      "fixedIn": "ce8e530f8b12198c477a8f39c170823765190fe6",
+      "status": "PASS_NATIVE_GUARDS_AND_SUITE",
+      "change": "Declare the real external consumer, remove the dead helper and migrate its three cases to the production readCatalogIndex reader. No guard logic, budget or exclusion changes.",
+      "requalifiedBy": 46552501126
+    },
+    {
+      "cause": "Four Atlas validation imports crossed the app package root; baseline Core Genesis ownership was undeclared; baseline CLI bootstrap used a private permission import and retained the old stale ledger location.",
+      "runs": [46552501126],
+      "jobs": [142319526771],
+      "fixedIn": "68242195f8f411e70b02247a550315c215c4e6b7",
+      "status": "LOCAL_STATIC_GATE_PASS_AND_RUNTIME_IMPORTS_PASS_CI",
+      "change": "Use the existing public Atlas boundary surface with an explicit workspace devDependency. Reexport the existing PermissionSaved namespace from its cohesive public entry, retarget the CLI import, remove the stale exception and declare atlas-genesis under core.atlas. No behavior or gate limits changed."
+    }
+  ],
+  "coreRequalification": {
+    "runId": 46550377094,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46550377094",
+    "productCommit": "270aba42b96295e46b47143cc329df74ae242d7e",
+    "ciCommit": "f98d88a92927d09bda1a5a7657f0518dc4961630",
+    "status": "PASS",
+    "selectedFiles": [
+      "packages/core/test/rename-guard.test.ts",
+      "packages/core/test/review-toolkit/local-checks-analyze.test.ts"
+    ],
+    "jobs": [
+      {
+        "platform": "linux",
+        "jobId": 142311865386,
+        "pass": 9,
+        "skip": 1,
+        "fail": 0,
+        "expectations": 398,
+        "testFiles": 2,
+        "omniControl": {
+          "verdict": "pass",
+          "declaredTests": 2,
+          "spawns": 272,
+          "delegated": 0
+        }
+      },
+      {
+        "platform": "windows",
+        "jobId": 142311865735,
+        "pass": 7,
+        "skip": 3,
+        "fail": 0,
+        "expectations": 54,
+        "testFiles": 2,
+        "omniControl": {
+          "verdict": "not applicable",
+          "spawns": 0,
+          "delegated": 0,
+          "limit": "No declaring test ran on Windows; this is not proof of Omni execution."
+        }
+      }
+    ]
+  },
+  "nativeAndRepositoryRequalification": {
+    "runId": 46552501126,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46552501126",
+    "codeCommit": "ce8e530f8b12198c477a8f39c170823765190fe6",
+    "workflow": "test.yml",
+    "trigger": "workflow_dispatch",
+    "inputs": {
+      "packages": "@orchestra/atlas-boundary,@orchestra/script",
+      "cold": false,
+      "windows_e2e": false
+    },
+    "status": "FAIL",
+    "scope": "Existing native Atlas suite/guards, installed boundary on Linux/Windows, script tests and repository gates; unrelated unit packages are filtered.",
+    "nativeAtlas": {
+      "jobId": 142319675246,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46552501126/job/142319675246",
+      "status": "PASS",
+      "completedAt": "2026-12-01T01:30:19Z",
+      "typecheck": "PASS",
+      "guards": {
+        "passed": 13,
+        "failed": 0
+      },
+      "productSuite": {
+        "passedFiles": 592,
+        "skippedFiles": 2,
+        "passedTests": 4562,
+        "skippedTests": 17,
+        "todoTests": 3,
+        "failedTests": 0,
+        "durationSeconds": 424.92
+      },
+      "changedReaderCases": {
+        "surfaceReadManifest": 10,
+        "surfaceReadIndex": 3
+      },
+      "separateStages": {
+        "materializerPassed": 10,
+        "historicalSourceRootsPassed": 6,
+        "ownSnapshotGatePassed": 18,
+        "genesisScriptsPassed": 24
+      }
+    },
+    "installedBoundary": {
+      "status": "PASS_LINUX_AND_WINDOWS",
+      "linux": {
+        "jobId": 142319523036,
+        "pass": 81,
+        "fail": 0,
+        "expectations": 881,
+        "files": 9,
+        "durationSeconds": 94.48,
+        "cache": "miss"
+      },
+      "windows": [
+        {
+          "jobId": 142319528815,
+          "shard": "1/2",
+          "pass": 1,
+          "fail": 0,
+          "expectations": 46,
+          "files": 1,
+          "durationSeconds": 150.62,
+          "cache": "miss"
+        },
+        {
+          "jobId": 142319528793,
+          "shard": "2/2",
+          "pass": 80,
+          "fail": 0,
+          "expectations": 835,
+          "files": 8,
+          "durationSeconds": 124.36,
+          "cache": "miss"
+        }
+      ]
+    },
+    "script": {
+      "linux": {
+        "jobId": 142319525741,
+        "pass": 332,
+        "fail": 0,
+        "files": 31,
+        "durationSeconds": 36.95,
+        "cache": "miss",
+        "expectations": 1645
+      },
+      "windows": {
+        "jobId": 142319533110,
+        "status": "PASS",
+        "pass": 331,
+        "skip": 1,
+        "fail": 0,
+        "expectations": 1614,
+        "files": 31,
+        "durationSeconds": 251.65,
+        "cache": "miss",
+        "skippedCase": "restore rejects symlink payload, manifest and destination",
+        "limit": "The skipped case is not Windows coverage."
+      }
+    },
+    "repositoryGates": {
+      "jobId": 142319526771,
+      "status": "FAIL_ON_RECORDED_COMMIT",
+      "passed": [
+        "generated Atlas boundary",
+        "godfile tests",
+        "guard engine tests",
+        "applied godfile gate",
+        "spawn-import gate"
+      ],
+      "failed": "module-boundary gate",
+      "skipped": "ripgrep pins",
+      "failureFixedIn": "68242195f8f411e70b02247a550315c215c4e6b7",
+      "fixVerification": "LOCAL_APPLIED_MODULE_BOUNDARY_GATE_PASS",
+      "limit": "The workflow result remains failed. The corrected static gate was run locally against origin/dev; this is not a new CI gate result."
+    },
+    "completedAt": "2026-12-01T01:55:36Z",
+    "jobCounts": {
+      "success": 88,
+      "skipped": 1,
+      "failure": 1,
+      "total": 90
+    },
+    "filteredJobsAreNotTestProof": true
+  },
+  "postCaptureChanges": {
+    "capturedProductCommit": "270aba42b96295e46b47143cc329df74ae242d7e",
+    "currentProductCommit": "68242195f8f411e70b02247a550315c215c4e6b7",
+    "visualEvidence": "browser5-capture.json",
+    "uiRefactor": "ExplorerNodeCard and relativePath moved byte-for-byte to one sibling module; the remaining AtlasExplorer and ObjectInspector bodies were also byte-identical. Imports and the public reexport preserve consumers.",
+    "otherChanges": [
+      "Native external-consumer ledger declaration",
+      "Dead private reader removal and test migration",
+      "Reader filename comment",
+      "Planner inventory test assertion",
+      "Atlas validation imports retargeted to the same generated surface through its existing public package export; direct workspace devDependency and one-line lock update",
+      "Preexisting Core ownership and CLI cohesive-entry/ledger defects corrected without permission behavior changes"
+    ],
+    "limit": "The 14 accepted PNGs retain their original product and CI hashes. The mechanical extraction does not create new browser evidence."
+  },
+  "localStaticVerification": [
+    {
+      "check": "App-shell bun typecheck",
+      "status": "PASS"
+    },
+    {
+      "check": "Standalone Atlas bun typecheck",
+      "status": "PASS"
+    },
+    {
+      "check": "Script bun typecheck",
+      "status": "PASS"
+    },
+    {
+      "check": "Atlas boundary generation",
+      "status": "PASS_NO_GENERATED_DIFF"
+    },
+    {
+      "check": "Source-only native reference-model guard",
+      "status": "PASS",
+      "declaredModules": 37,
+      "deadValueExports": 114,
+      "typeReachable": 4
+    },
+    {
+      "check": "Repository godfile against origin/dev",
+      "status": "PASS",
+      "sources": 6567,
+      "warnings": 349,
+      "errors": 0
+    },
+    {
+      "check": "Repository guards against origin/dev",
+      "status": "PASS",
+      "rules": 78,
+      "changedPaths": 69,
+      "gateFindings": 0,
+      "warnings": 4,
+      "errors": 0,
+      "warningScope": "Fixed integrated capture/layout timeout declarations; no retry or threshold change."
+    },
+    {
+      "check": "App-shell bun typecheck after public imports",
+      "status": "PASS"
+    },
+    {
+      "check": "Applied module-boundary gate against b93 / origin/dev after public entry fixes",
+      "status": "PASS",
+      "files": 6465,
+      "crossPackageEdges": 6516,
+      "ledgeredViolations": 90,
+      "newViolations": 0,
+      "staleViolations": 0
+    },
+    {
+      "check": "Core generated module README",
+      "status": "PASS"
+    },
+    {
+      "check": "Repository guards after public entry fixes",
+      "status": "PASS",
+      "rules": 78,
+      "changedPaths": 79,
+      "gateFindings": 0,
+      "warnings": 5,
+      "errors": 0,
+      "warningScope": "Four existing integrated capture/layout timeouts and the declared workspace-only development dependency."
+    },
+    {
+      "check": "Core and CLI local bun typecheck after public entry export",
+      "status": "INTERRUPTED_SIGKILL",
+      "typescriptDiagnostics": null,
+      "limit": "Concurrent and isolated attempts were terminated without a TypeScript diagnostic. Resource exhaustion was not proven. The existing serial CI workflow qualifies this change instead."
+    }
+  ],
+  "earsBaselineReview": {
+    "kind": "READ_ONLY_SOURCE_INSPECTION",
+    "reviewer": "/root/atlas_audit",
+    "comparisonBase": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+    "requirementsFilesChanged": 0,
+    "finding": "Manual dispatch compares requirements with the dispatched SHA. The actual contract-base comparison also contains no changed EARS requirement clauses, so no additional coamend is required. This is not an executed guard result."
+  },
+  "limits": [
+    "Tests ran only in GitHub Actions; local checks listed here are static checks and generation.",
+    "A targeted requalification does not convert the historical complete-suite run into a green run.",
+    "B06/B08 acceptance and their performance/production limits remain in their own receipts.",
+    "No production merge, deployment, host-session delivery, publication or performance percentile certification."
+  ],
+  "currentImportRequalification": {
+    "publicAtlasBoundary": {
+      "runId": 46555882640,
+      "productCommit": "68242195f8f411e70b02247a550315c215c4e6b7",
+      "ciCommit": "befec0223bfc959ec6c44f1b314ddf6fc93d4fc6",
+      "status": "PASS",
+      "jobId": 142330678546,
+      "tests": {
+        "pass": 1,
+        "fail": 0,
+        "expectations": 26,
+        "files": 1,
+        "durationSeconds": 2.31
+      },
+      "omniControl": {
+        "status": "NOT_EMITTED",
+        "limit": "The app test configuration does not preload the Omni control. No Omni execution proof is attributed to this run.",
+        "applicability": "The existing test-ci.ts applies verdict validation only when preloadsControl(bunfig) is true. The app unit configuration does not satisfy that predicate; only its separate test-browser branch adds that preload."
+      }
+    },
+    "cliBootstrap": {
+      "runId": 46555902473,
+      "productCommit": "68242195f8f411e70b02247a550315c215c4e6b7",
+      "ciCommit": "cea8f616aed2a673818d5d40d2a620fc27fd4ba7",
+      "status": "PASS",
+      "platforms": ["linux", "windows"],
+      "linux": {
+        "jobId": 142330744991,
+        "status": "PASS",
+        "pass": 3,
+        "fail": 0,
+        "expectations": 16,
+        "durationSeconds": 11.39,
+        "omniControl": {
+          "status": "PASS",
+          "spawns": 3,
+          "delegated": 0,
+          "nonce": "410e73e66e4773a3a23991e3221e0e7e",
+          "nonceMatched": true,
+          "declaredTests": 3
+        }
+      },
+      "completedAt": "2026-12-01T01:51:14Z",
+      "windows": {
+        "jobId": 142330745166,
+        "status": "PASS",
+        "pass": 3,
+        "fail": 0,
+        "expectations": 15,
+        "durationSeconds": 22.15,
+        "omniControl": {
+          "status": "PASS",
+          "declaredTests": 3,
+          "spawns": 3,
+          "delegated": 0,
+          "nonce": "5eab30ec11317577a448efdb98f38f18",
+          "nonceMatched": true
+        }
+      },
+      "sourceBinding": "Both CI commits are direct children of currentProductCommit and add only .ci-run.json; typecheck ran directly on currentProductCommit."
+    },
+    "typecheck": {
+      "runId": 46556046679,
+      "productCommit": "68242195f8f411e70b02247a550315c215c4e6b7",
+      "status": "PASS",
+      "packages": ["@orchestra/core", "@orchestra/cli"],
+      "workflow": "typecheck.yml",
+      "concurrency": 1,
+      "jobId": 142331242354,
+      "completedAt": "2026-12-01T01:48:27Z",
+      "tasks": {
+        "successful": 2,
+        "total": 2,
+        "cached": 0
+      },
+      "durationSeconds": 44.984
+    }
+  },
+  "fullTypecheck": {
+    "runId": 46547155510,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46547155510",
+    "codeCommit": "44bf5d4a588e43aaa413bb4fc7b9e7f597d8f66b",
+    "status": "PASS",
+    "historicalRun": true,
+    "completedAt": "2026-12-01T00:46:40Z",
+    "limit": "This full run precedes the later query and public-import changes. Those have separate scoped checks; the historical result is not relabeled to the latest SHA."
+  },
+  "acceptance": {
+    "gate": "AT2-BASE-GATE",
+    "acceptedBy": "/root",
+    "acceptedAt": "2026-12-01T01:58:39.276911+00:00",
+    "productCommit": "68242195f8f411e70b02247a550315c215c4e6b7",
+    "scope": "Finite B01–B08 contract, implemented slice and declared qualification chain. Full Atlas 2.0 campaign is not complete.",
+    "visualEvidenceProduct": "270aba42b96295e46b47143cc329df74ae242d7e",
+    "fullSuiteHistory": "Two historical test workflow runs remain failed. Their found causes were corrected; runtime regressions were requalified in CI and the corrected module-boundary source gate passed locally. No green full-workflow result is claimed for the current product.",
+    "notRerun": "The unchanged native implementation and complete suite were not repeatedly executed after the import-only corrections. Current public import/bootstrap tests and Core/CLI typechecks were scoped to those changes."
+  }
+}

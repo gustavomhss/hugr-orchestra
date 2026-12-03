@@ -12,18 +12,20 @@ export type FileTreeV2Row = {
   level: number
 }
 
-export function normalizeFileTreeV2Path(value: string) {
-  return value
-    .replaceAll("\\", "/")
+export function normalizeFileTreeV2Path(value: string, windows = false) {
+  return (windows ? value.replaceAll("\\", "/") : value)
     .replace(/^\/+|\/+$/g, "")
     .replace(/\/{2,}/g, "/")
 }
 
-export function buildFileTreeV2Model(paths: readonly string[]): FileTreeV2Model {
+export function buildFileTreeV2Model(
+  paths: readonly string[],
+  normalize: (path: string) => string = normalizeFileTreeV2Path,
+): FileTreeV2Model {
   const nodes = new Map<string, FileTreeV2Node>()
 
   paths.forEach((value) => {
-    const file = normalizeFileTreeV2Path(value)
+    const file = normalize(value)
     if (!file) return
 
     const parts = file.split("/")
@@ -79,11 +81,12 @@ export function flattenFileTreeV2(model: FileTreeV2Model, expanded: (path: strin
 export function flattenLiveFileTreeV2(
   children: (path: string) => readonly FileNode[],
   expanded: (path: string) => boolean,
+  normalize: (path: string) => string = normalizeFileTreeV2Path,
 ) {
   const rows: FileTreeV2Row[] = []
   const stack = children("")
     .toReversed()
-    .map((node) => ({ node: toLiveNode(node), level: 0 }))
+    .map((node) => ({ node: toLiveNode(node, normalize), level: 0 }))
 
   while (stack.length > 0) {
     const row = stack.pop()!
@@ -91,17 +94,17 @@ export function flattenLiveFileTreeV2(
     if (row.node.type !== "directory" || !expanded(row.node.path)) continue
     const nested = children(row.node.originalPath)
     for (let index = nested.length - 1; index >= 0; index--) {
-      stack.push({ node: toLiveNode(nested[index]!), level: row.level + 1 })
+      stack.push({ node: toLiveNode(nested[index]!, normalize), level: row.level + 1 })
     }
   }
 
   return rows
 }
 
-function toLiveNode(node: FileNode): FileTreeV2Node {
+function toLiveNode(node: FileNode, normalize: (path: string) => string): FileTreeV2Node {
   return {
     ...node,
-    path: normalizeFileTreeV2Path(node.path),
+    path: normalize(node.path),
     originalPath: node.path,
   }
 }

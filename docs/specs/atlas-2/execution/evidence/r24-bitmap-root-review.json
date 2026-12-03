@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-bitmap-root-review",
+  "reviewedAt": "2026-12-02T02:39:22.708180+00:00",
+  "reviewer": "/root",
+  "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+  "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+  "status": "PARTIAL_OBSERVED_BITMAPS_USEFUL_SELECTION_WARMUP_VISIBILITY_FAILURE",
+  "observationsReviewedThroughExactHashGroups": 68,
+  "uniqueMeasuredBitmaps": 3,
+  "allObservedSamplesPreserved": true,
+  "groups": [
+    {
+      "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+      "bytes": 315196,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "path": "r24-bitmaps/79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c.png",
+      "representativeSourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-000.png",
+      "observationsRepresented": 51,
+      "visualReview": "PASS_USEFUL_FOR_RECORDED_OPERATION_ONLY",
+      "reviewer": "/root",
+      "method": "Full-size original PNG inspected through view_image; no generated substitute or image alteration.",
+      "observation": "Scope atlas is visible in breadcrumb and heading. The kit and v2 cards, dependency lanes and map are readable. Partial coverage remains explicit. No inspector is open."
+    },
+    {
+      "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+      "bytes": 313117,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "path": "r24-bitmaps/6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd.png",
+      "representativeSourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-000.png",
+      "observationsRepresented": 16,
+      "visualReview": "PASS_USEFUL_FOR_RECORDED_OPERATION_ONLY",
+      "reviewer": "/root",
+      "method": "Full-size original PNG inspected through view_image; no generated substitute or image alteration.",
+      "observation": "Scope v2 is visible in breadcrumb and heading. The activity-history.tsx/activity-receipts.tsx and other scoped cards and dependency lanes are readable. No inspector is open."
+    },
+    {
+      "sha256": "6316cd606cd3f5e618bce73e878f42743ce42b1bfb16f4011dcb10673e35422f",
+      "bytes": 313128,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "path": "r24-bitmaps/6316cd606cd3f5e618bce73e878f42743ce42b1bfb16f4011dcb10673e35422f.png",
+      "representativeSourcePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-016.png",
+      "observationsRepresented": 1,
+      "visualReview": "PASS_USEFUL_FOR_RECORDED_OPERATION_ONLY",
+      "reviewer": "/root",
+      "method": "Full-size original PNG inspected through view_image; no generated substitute or image alteration.",
+      "observation": "The same readable v2 scope and expected cards remain visible. A small edge/hover rendering difference does not hide useful map content. No inspector is open."
+    }
+  ],
+  "failureBitmap": {
+    "path": "r24-bitmaps/c0b5ff1cfde5b587fa596b3c25d8a922a78bbe204809a83bc6a3b543c3926b58.png",
+    "sha256": "c0b5ff1cfde5b587fa596b3c25d8a922a78bbe204809a83bc6a3b543c3926b58",
+    "bytes": 351225,
+    "dimensions": [
+      1440,
+      900
+    ],
+    "measuredSample": false,
+    "stage": "first local-selection warmup",
+    "observation": "atlas-api.ts is selected with a blue card border. Its right inspector extends below the viewport; the top is partly hidden under the fixed context bar. This is visible clipping, not a loading screen. The expected fixed viewport-ratio assertion failed.",
+    "cssCauseEstablishedByThisImage": false
+  },
+  "limits": [
+    "Only repeat0 has observations:34 indexedFirstUsefulMap and34 cachedScope. There are no measured localSelection samples.",
+    "Useful observed pixels do not certify the whole306-sample performance protocol or human findability.",
+    "Recorded receipt upper bounds include automation/assertions/capture and are not physical paint timestamps.",
+    "Original sample bitmap.review fields remain PENDING; this separate review does not rewrite raw receipts.",
+    "C05 stays NOT_VERIFIABLE."
+  ]
+}
