@@ -54,9 +54,15 @@ jobs:
         if: steps.playwright.outputs.cache-hit != 'true'
         working-directory: packages/app-shell
         run: bunx playwright install chromium
-      - name: Exercise the full workflow review spec
+      - name: Exercise workflow review and retained draft recovery
         working-directory: packages/app-shell
-        run: bun run test:e2e:local --retries=0 e2e/orchestra/workflow-review.spec.ts
+        run: |
+          bun run test:e2e:local --retries=0 e2e/orchestra/workflow-review.spec.ts e2e/orchestra/workflow-unsaved.spec.ts
+      - name: Exercise the focused workflow authoring tests
+        working-directory: packages/app-shell
+        env:
+          ORCHESTRA_OMNI_CONTROL: declared
+        run: bun run ../../script/test-browser.ts ./test-browser/orchestra/workflow-authoring.test.ts
       - name: Preserve Playwright evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
