@@ -191,6 +191,8 @@ def native_authority(package, links, evidence, observation, completion, host, op
         ("dispatch.get('operatorSourceSHA256') == FIRST_TASK_SOURCE_SHA", "dispatch.get('operatorSourceSHA256') == _current_operator"),
         ("state.get('workCardID') == 'sol-native-scope-recovery-v11'", "state.get('workCardID') == _current_state['workCardID']"),
         ("state.get('methodVersion') == 'sol-recovery-20261202-v11'", "state.get('methodVersion') == _current_state['methodVersion']"),
+        ("d.get('methodVersion') == pd['methodVersion'] == 'owner-execution-sol-native-scope-v1'",
+         "d.get('methodVersion') == pd['methodVersion'] == _current_state['methodVersion']"),
     ):
         source = unique(V, source, before, after)
     namespace = dict(vars(V), _current_operator=operator, _current_state=state)

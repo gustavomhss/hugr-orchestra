@@ -27,6 +27,18 @@ class CurrentAuthorityTests(unittest.TestCase):
         self.assertFalse(result["historicalR14PlanC6ValidationReusedAsCurrent"])
         self.assertEqual(result["nativeAuthority"]["taskID"], self.x.held["taskID"])
         self.assertEqual(set(result["currentReadbacks"]), {"firstDispatch", "heldObservation"})
+        wrong_dispatch = copy.deepcopy(self.x.dispatch)
+        wrong_dispatch["authority"]["decision"]["data"]["methodVersion"] = "owner-execution-sol-native-scope-v1"
+        dispatch_id = self.x.refs["firstDispatch"]
+        original_dispatch = self.x.evidence.raw[dispatch_id]
+        self.x.evidence.add(dispatch_id, self.x.b.encoded(wrong_dispatch))
+        try:
+            with self.assertRaisesRegex(ValueError, "Actual decision is not"):
+                self.package.r15_authority_evidence.native_authority(
+                    self.package, self.x.links, self.x.evidence, self.x.observation,
+                    self.x.completion, self.x.host, self.x.operator, bound["state"])
+        finally:
+            self.x.evidence.add(dispatch_id, original_dispatch)
         guard = self.x.held["r15CurrentGuard"]
         held_runtime = guard["runtime"]
         native_binary = bound["campaign"]["restoration"]["runtime"]["nativeBinary"]
