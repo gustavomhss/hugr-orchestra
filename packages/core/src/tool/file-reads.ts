@@ -10,7 +10,28 @@ const MAX_BYTES = 4 * 1024 * 1024
 const MAX_SESSIONS = 200
 const MAX_PATHS = 1_000
 
+export interface Observation {
+  readonly sessionID: string
+  readonly callID: string
+  candidate?: { readonly path: string; readonly digest?: string }
+  closed: boolean
+}
+
+/** One inert data cell per canonical invocation, never a callback or an execution grant. */
+export const CurrentObservation = Context.Reference<Observation | undefined>("@orchestra/FileReads/Observation", {
+  defaultValue: () => undefined,
+})
+
 export interface Interface {
+  /** Stages the native reader's digest without changing the Session's committed overwrite guard. */
+  readonly stage: (input: {
+    readonly sessionID: string
+    readonly callID: string
+    readonly path: string
+    readonly digest?: string
+  }) => Effect.Effect<void>
+  /** Consumes one invocation's candidate only after its canonical settled outcome is known. */
+  readonly finish: (observation: Observation, succeeded: boolean) => Effect.Effect<void>
   /** Remembers the bytes the file holds now as what this Session last saw or wrote. Never fails. */
   readonly record: (sessionID: string, path: string) => Effect.Effect<void>
   /** A check on the bytes found at write time, or undefined when this Session has not read or written the file. */
@@ -23,7 +44,8 @@ export interface Interface {
 export class Service extends Context.Service<Service, Interface>()("@orchestra/v2/FileReads") {}
 
 /**
- * Which file contents each Session has seen: by `read`, or by its own `edit`, `write` and `apply_patch`. `write` replaces
+ * Which source version each Session acquired in a successfully settled `read`, or wrote through its own mutations.
+ * A partial read's source digest is an overwrite guard, not evidence that the whole file reached the model. `write` replaces
  * a whole file, so it refuses when the file changed since then; a file the Session never read is overwritten as before.
  * Only a digest is kept, and both levels are bounded because Sessions come and go for the life of the process.
  */
@@ -58,6 +80,29 @@ const layer = Layer.effect(
     })
 
     return Service.of({
+      stage: (input) =>
+        Effect.gen(function* () {
+          const observation = yield* CurrentObservation
+          if (
+            !observation || observation.closed ||
+            observation.sessionID !== input.sessionID || observation.callID !== input.callID
+          ) return
+          observation.candidate = { path: input.path, digest: input.digest }
+        }),
+      finish: (observation, succeeded) =>
+        Effect.sync(() => {
+          if (observation.closed) return
+          observation.closed = true
+          const candidate = observation.candidate
+          observation.candidate = undefined
+          // Failure discards only this invocation's candidate; never restore an older baseline over another read.
+          if (!succeeded || !candidate) return
+          if (candidate.digest === undefined) {
+            forget(observation.sessionID, candidate.path)
+            return
+          }
+          remember(observation.sessionID, candidate.path, candidate.digest)
+        }),
       record: (sessionID, path) =>
         record(sessionID, path).pipe(Effect.catch(() => Effect.sync(() => forget(sessionID, path)))),
       unchanged: (sessionID, path) =>
