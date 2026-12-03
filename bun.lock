@@ -521,7 +521,7 @@
         "google-auth-library": "10.5.0",
         "gray-matter": "4.0.3",
         "htmlparser2": "8.0.2",
-        "hugr-lean": "file:./vendor/hugr-lean-0.5.0-401b0d2e76ba.tgz",
+        "hugr-lean": "file:./vendor/hugr-lean-0.6.0-aa1535d9d925.tgz",
         "hugr-omni": "workspace:*",
         "ignore": "7.0.5",
         "immer": "11.1.4",
@@ -2936,7 +2936,7 @@
 
     "https-proxy-agent": ["https-proxy-agent@7.0.6", "", { "dependencies": { "agent-base": "^7.1.2", "debug": "4" } }, "sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw=="],
 
-    "hugr-lean": ["hugr-lean@./vendor/hugr-lean-0.5.0-401b0d2e76ba.tgz", { "bin": { "hugr-lean": "dist/cli/index.js", "hugr-lean-shell": "dist/cli/shell.js" } }, "sha512-tYh3TWov001vQnqHYVIeONkaWyhctzeG0GWEkfnBD+kc7hAdAu/xbRryqDKDoyeOxh5zliaxwsporpq2tcNGcA=="],
+    "hugr-lean": ["hugr-lean@./vendor/hugr-lean-0.6.0-aa1535d9d925.tgz", { "bin": { "hugr-lean": "dist/cli/index.js", "hugr-lean-shell": "dist/cli/shell.js" } }, "sha512-z9RepgeFAhSJOXKKopDNVHeMGlViweEA0+hLVX9FXNH6nIXxMPJkmqSD4iNTazv7XjJvU2pkjoR/XQt8wEK9Mw=="],
 
     "hugr-omni": ["hugr-omni@workspace:native/omni/bindings/node"],
 

@@ -71,6 +71,13 @@ The installed CLI runs the native `bash` tool through the project's `shell` sett
 output through the process service. The bundled Lean engine applies the project's `tool_output.lean`
 preferences to the captured result. The Lean dashboard reports the savings from that projection.
 
+On macOS and Linux with Node.js 22.15 or newer, standalone HuGR Lean 0.6.0 can filter the native `bash`
+tool. Install `hugr-lean@0.6.0`, run `hugr-lean on` once, and start the Orchestra server normally from a
+new Bash or Zsh login shell. Set `"shell": "sh"` in the project's `orchestra.json` to resolve the shell
+through `PATH`. The default absolute `/bin/sh` bypasses this lookup. To use the standalone filter on its
+own, set `"tool_output": { "lean": { "enabled": false } }` and turn Lean off in any saved Orchestra
+profile that overrides the project setting.
+
 ## Limits
 
 - Omni is disabled for Linux musl and Windows ARM64; tree-sitter is not shipped for musl; no pinned ripgrep bundle
