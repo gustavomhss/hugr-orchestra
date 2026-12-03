@@ -1,288 +1,130 @@
 name: omni-artifacts
 
-# hugr-omni's shipped binaries for the eight platforms: each job runs native/omni/scripts/build-artifacts.mjs (the
-# script the mirror's release.yml also calls) on that platform's own OS and CPU and uploads `omni-<id>`, a directory
-# with hugr_omni.node and hugr-omni-supervisor[.exe]. With `pack`, it also packs the npm packages and proves a clean
-# install (bindings/node/npm/{pack,verify}.mjs), as release.yml does, and uploads `npm-<id>`. Called by other
-# workflows, or started by hand. omni-artifacts-proof.yml owns the PR label trigger.
-on:
-  workflow_call:
-    inputs:
-      pack:
-        description: "Also pack the npm packages and prove a clean install"
-        type: boolean
-        default: false
-      ref:
-        description: "Branch, tag or commit to build (default: the caller's ref)"
-        type: string
-        default: ""
-  workflow_dispatch:
-    inputs:
-      native_qualification:
-        description: "Qualify the four macOS and Windows targets. Requires pack and a full source SHA in ref."
-        type: boolean
-        default: false
-      pack:
-        description: "Also pack the npm packages and prove a clean install"
-        type: boolean
-        default: false
-      ref:
-        description: "Branch, tag or commit to build (default: the dispatched ref)"
-        type: string
-        default: ""
-
-# Alternate checkout refs must never receive cache publication authority.
-cache-mode: read
+on: workflow_dispatch
 
 permissions:
   contents: read
 
 jobs:
-  canonical-main:
-    name: Canonical main npm package for native qualification
-    if: inputs.native_qualification
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
+  arm64-environment-control:
+    name: Windows ARM64 environment control (diagnostic only)
+    if: github.ref == 'refs/heads/omni-arm64-control'
+    runs-on: windows-11-arm
+    timeout-minutes: 12
     env:
-      HUGR_PROOF_HEAD: ${{ inputs.ref }}
+      OMNI_CONTROL_SOURCE: ef927b0d4455219a1495f7df6720a9c0c1f4ea5f
     steps:
-      - name: Require an immutable native qualification source
-        env:
-          PACK: ${{ inputs.pack }}
-        shell: bash
-        run: |
-          if [[ "$PACK" != true || ! "$HUGR_PROOF_HEAD" =~ ^[0-9a-f]{40}$ ]]; then
-            echo '::error::Native qualification needs pack=true and a full lowercase Git SHA in ref.'
-            exit 1
-          fi
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: ${{ env.HUGR_PROOF_HEAD }}
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: "22"
-      - name: Pack and identify the shared main tarball
-        working-directory: native/omni
-        run: |
-          test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
-          node bindings/node/npm/pack.mjs dist/npm-main --main-only
-          sha256sum dist/npm-main/tarballs/*.tgz
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: omni-canonical-main-${{ env.HUGR_PROOF_HEAD }}
-          path: native/omni/dist/npm-main/tarballs/*.tgz
-          if-no-files-found: error
-          retention-days: 30
-
-  build:
-    name: omni ${{ matrix.id }}
-    needs: canonical-main
-    if: always() && !cancelled() && (!inputs.native_qualification || needs.canonical-main.result == 'success')
-    strategy:
-      fail-fast: false
-      matrix:
-        # build: zig (glibc 2.17 floor), alpine (musl, inside rust:alpine) or native; the triples are in
-        # build-artifacts.mjs. runtimes: what verify.mjs proves.
-        include: >-
-          ${{ fromJSON(format('[{0}{1}]',
-            '{"id":"darwin-arm64","os":"macos-15","build":"native","runtimes":"node bun deno"},
-             {"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"},
-             {"id":"win32-x64-msvc","os":"windows-2022","build":"native","runtimes":"node bun deno"},
-             {"id":"win32-arm64-msvc","os":"windows-11-arm","build":"native","runtimes":"node bun deno"}',
-            !inputs.native_qualification && ',
-             {"id":"linux-x64-gnu","os":"ubuntu-24.04","build":"zig","runtimes":"node bun deno"},
-             {"id":"linux-arm64-gnu","os":"ubuntu-24.04-arm","build":"zig","runtimes":"node bun deno"},
-             {"id":"linux-x64-musl","os":"ubuntu-24.04","build":"alpine","runtimes":"node bun"},
-             {"id":"linux-arm64-musl","os":"ubuntu-24.04-arm","build":"alpine","runtimes":"node bun"}' || '')) }}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: ${{ inputs.native_qualification && 150 || 40 }}
-    env:
-      CARGO_TERM_COLOR: always
-      HUGR_BUN: npx -y bun@${{ inputs.native_qualification && '1.4.5' || '1' }}
-      HUGR_DENO: npx -y deno@${{ inputs.native_qualification && '2.9.6' || '2' }}
-      HUGR_PROOF_HEAD: ${{ inputs.native_qualification && inputs.ref || '' }}
-      HUGR_PROOF_ID: ${{ matrix.id }}
-    defaults:
-      run:
-        shell: bash
-        working-directory: native/omni
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          ref: ${{ inputs.ref || '' }}
+          ref: ${{ env.OMNI_CONTROL_SOURCE }}
           persist-credentials: false
 
-      - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: "22"
-          architecture: ${{ inputs.native_qualification && (runner.arch == 'ARM64' && 'arm64' || 'x64') || '' }}
-
-      - name: Artifact gate controls
-        run: node --test scripts/artifacts.node-smoke.mjs
-
-      # An image without rustup (windows-11-arm may be one) gets it here; build-artifacts.mjs installs the toolchain.
-      - name: rustup (Windows images without it)
-        if: runner.os == 'Windows'
+      - name: Compare native std spawn with the retained Omni receipt
+        working-directory: native/omni
+        shell: pwsh
         run: |
-          if ! command -v rustup >/dev/null; then
-            host=$([ "$RUNNER_ARCH" = ARM64 ] && echo aarch64-pc-windows-msvc || echo x86_64-pc-windows-msvc)
-            curl -sSfL -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$host/rustup-init.exe"
-            "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
-            printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
-          fi
-
-      - name: Rust cache
-        if: matrix.build != 'alpine'
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: native/omni -> target
-          key: release-${{ matrix.id }}
-          save-if: false
-
-      - name: Setup zig
-        if: matrix.build == 'zig'
-        uses: mlugg/setup-zig@v2
-
-      - name: Install cargo-zigbuild
-        if: matrix.build == 'zig'
-        uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-zigbuild
-
-      - name: Identify the native checkout and prepare workload tools
-        id: native_tools
-        if: inputs.native_qualification
-        run: |
-          test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
-          case "$HUGR_PROOF_ID" in
-            darwin-arm64) host=aarch64-apple-darwin; cpu=arm64 ;;
-            darwin-x64) host=x86_64-apple-darwin; cpu=x64 ;;
-            win32-arm64-msvc) host=aarch64-pc-windows-msvc; cpu=arm64 ;;
-            win32-x64-msvc) host=x86_64-pc-windows-msvc; cpu=x64 ;;
-            *) exit 1 ;;
-          esac
-          test "$(node -p 'process.arch')" = "$cpu"
-          rustup set default-host "$host"
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD) -ne $env:OMNI_CONTROL_SOURCE) {
+            throw 'The control requires the exact source that failed the frozen contract.'
+          }
+          if ($env:RUNNER_ARCH -ne 'ARM64') { throw 'Expected a Windows ARM64 runner.' }
+          rustup set default-host aarch64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { throw 'Could not select the native Rust host.' }
           rustup toolchain install --no-self-update
-          test "$(rustc -vV | sed -n 's/^host: //p')" = "$host"
-          if [[ "$RUNNER_OS" = Windows ]]; then
-            command -v powershell.exe
-          else
-            command -v bash
-            command -v zsh
-            command -v python3
-            if ! command -v pwsh; then brew install --cask powershell; fi
-          fi
-          command -v pwsh
-          node -p 'JSON.stringify({ source: process.env.HUGR_PROOF_HEAD, target: process.env.HUGR_PROOF_ID, os: process.platform, cpu: process.arch, runtime: process.version, node: process.execPath, repository: process.env.GITHUB_REPOSITORY, run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT, job: process.env.GITHUB_JOB })'
-          k9_receipt="$(node -p 'require("node:path").resolve("dist/npm/proofs", process.env.HUGR_PROOF_ID + "-node.json")')"
-          printf 'HUGR_PROOF_K9_RECEIPT=%s\n' "$k9_receipt" >> "$GITHUB_ENV"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not install the pinned Rust toolchain.' }
+          $rust = @(rustc -vV)
+          if ($LASTEXITCODE -ne 0 -or $rust -notcontains 'host: aarch64-pc-windows-msvc') {
+            throw 'The selected Rust toolchain is not native ARM64.'
+          }
 
-      # The addon and the supervisor, with the checks of each build (glibc floor, musl linking, static C runtime).
-      - name: Build (${{ matrix.build }})
-        run: node scripts/build-artifacts.mjs ${{ matrix.id }}
+          $controlDirectory = Join-Path $env:RUNNER_TEMP 'omni-arm64-environment-control'
+          New-Item -ItemType Directory -Path $controlDirectory | Out-Null
+          $env:CARGO_TARGET_DIR = Join-Path $controlDirectory 'target'
+          cargo build --locked --release -p omni-fixture
+          if ($LASTEXITCODE -ne 0) { throw 'Could not build the exact Omni fixture.' }
+          $fixture = Join-Path $env:CARGO_TARGET_DIR 'release/omni-fixture.exe'
 
-      - name: Real artifact mutation controls
-        run: HUGR_PROOF_REAL=true node --test scripts/artifacts.node-smoke.mjs
+          $sourceFile = Join-Path $controlDirectory 'control.rs'
+          $control = Join-Path $controlDirectory 'control.exe'
+          @'
+          use std::{env, process::Command};
 
-      - name: Upload omni-${{ matrix.id }}
-        uses: actions/upload-artifact@v4
+          fn main() {
+              let fixture = env::args_os().nth(1).expect("fixture path required");
+              let system_root = env::var_os("SystemRoot").expect("SystemRoot required");
+              let output = Command::new(fixture)
+                  .arg("env")
+                  .env_clear()
+                  .env("SystemRoot", system_root)
+                  .env("OMNI_ONLY", "1")
+                  .output()
+                  .expect("the native std control could not start the fixture");
+              assert!(output.status.success(), "the native fixture returned nonzero");
+              let text = std::str::from_utf8(&output.stdout).expect("the fixture output was not UTF-8");
+              let marker = text.contains("\"OMNI_ONLY\":\"1\"");
+              let system_root = text.contains("\"SystemRoot\":");
+              assert!(marker && system_root, "the fixture is missing a controlled entry");
+              let architecture = if text.contains("\"PROCESSOR_ARCHITECTURE\":\"ARM64\"") {
+                  "ARM64"
+              } else if text.contains("\"PROCESSOR_ARCHITECTURE\":") {
+                  "unexpected-value"
+              } else {
+                  "absent"
+              };
+              println!(
+                  "{{\"omniOnly\":{marker},\"systemRootPresent\":{system_root},\"processorArchitecture\":\"{architecture}\"}}"
+              );
+          }
+          '@ | Set-Content -LiteralPath $sourceFile -Encoding utf8NoBOM
+          rustc --edition=2024 --target aarch64-pc-windows-msvc -C target-feature=+crt-static -o $control $sourceFile
+          if ($LASTEXITCODE -ne 0) { throw 'Could not compile the native std control.' }
+          function Read-PeMachine([string]$file) {
+            $bytes = [IO.File]::ReadAllBytes($file)
+            $offset = [BitConverter]::ToInt32($bytes, 0x3c)
+            if ([BitConverter]::ToUInt32($bytes, $offset) -ne 0x4550) { throw 'Expected PE image.' }
+            [BitConverter]::ToUInt16($bytes, $offset + 4)
+          }
+          if ((Read-PeMachine $fixture) -ne 0xaa64 -or (Read-PeMachine $control) -ne 0xaa64) {
+            throw 'Both the control and fixture must be native ARM64 PE images.'
+          }
+          $observation = & $control $fixture
+          if ($LASTEXITCODE -ne 0) { throw 'The native std control could not observe the fixture environment.' }
+          $observed = $observation | ConvertFrom-Json
+          $receipt = [ordered]@{
+            schema = 'hugr-omni-windows-arm64-environment-control-v1'
+            qualifying = $false
+            productionSource = $env:OMNI_CONTROL_SOURCE
+            repository = $env:GITHUB_REPOSITORY
+            run = $env:GITHUB_RUN_ID
+            attempt = $env:GITHUB_RUN_ATTEMPT
+            job = $env:GITHUB_JOB
+            imageOs = $env:ImageOS
+            imageVersion = $env:ImageVersion
+            windowsVersion = [System.Environment]::OSVersion.Version.ToString()
+            rust = $rust -join "`n"
+            controlPeMachine = '0xaa64'
+            fixturePeMachine = '0xaa64'
+            fixtureSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $fixture).Hash.ToLowerInvariant()
+            fixtureInvocations = 1
+            stdControl = $observed
+            previousOmni = [ordered]@{
+              run = '47209319607'
+              job = '144623379240'
+              scenario = 'C-ENV-01.windows'
+              processorArchitecture = 'ARM64'
+              contractResult = 'FAIL'
+            }
+            stdMatchesObservedOmniArchitecture = $observed.processorArchitecture -eq 'ARM64'
+          }
+          $receiptPath = Join-Path $env:RUNNER_TEMP 'omni-arm64-environment-control.json'
+          $receiptJson = $receipt | ConvertTo-Json -Depth 4
+          $receiptJson | Set-Content -LiteralPath $receiptPath -Encoding utf8NoBOM
+          Write-Output $receiptJson
+
+      - name: Retain the scoped diagnostic receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: omni-${{ matrix.id }}
-          path: native/omni/dist/omni/${{ matrix.id }}/
+          name: omni-arm64-environment-control-ef927b0
+          path: ${{ runner.temp }}/omni-arm64-environment-control.json
           if-no-files-found: error
-
-      # pack.mjs replaces its output directory: dist/npm, so dist/omni stays.
-      - name: Pack
-        if: inputs.pack
-        run: node bindings/node/npm/pack.mjs dist/npm ${{ matrix.id }}
-
-      - name: Keep the local native tarball and remove the host-specific main tarball
-        if: inputs.native_qualification
-        run: |
-          version="$(node -p 'require("./bindings/node/package.json").version')"
-          rm "dist/npm/tarballs/hugr-omni-$version.tgz"
-
-      - name: Download the canonical main tarball from this run
-        if: inputs.native_qualification
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: omni-canonical-main-${{ env.HUGR_PROOF_HEAD }}
-          path: native/omni/dist/npm/tarballs/
-
-      - name: Require the canonical main and matching native tarball
-        if: inputs.native_qualification
-        run: |
-          node -e '
-            const assert = require("node:assert/strict");
-            const { readdirSync } = require("node:fs");
-            const { name, version } = require("./bindings/node/package.json");
-            const nativeName = name + "-" + process.env.HUGR_PROOF_ID;
-            const expected = [name, nativeName].map((pkg) => pkg + "-" + version + ".tgz").sort();
-            assert.deepEqual(readdirSync("dist/npm/tarballs").sort(), expected);
-          '
-
-      - name: Clean install and run (${{ matrix.runtimes }})
-        if: inputs.pack && matrix.build != 'alpine'
-        run: for rt in ${{ matrix.runtimes }}; do node bindings/node/npm/verify.mjs dist/npm/tarballs $rt; done
-
-      # musl: the proof runs under Alpine (node:22-alpine), with npm and Bun's musl build; Deno has no musl build.
-      - name: Clean install and run on Alpine (${{ matrix.runtimes }})
-        if: inputs.pack && matrix.build == 'alpine'
-        run: |
-          echo 'Deno: N/A on musl; no supported musl runtime build (GUARANTEES.md platform tiers).'
-          docker run --rm -v "$PWD":/w -w /w -e HUGR_BUN -e HUGR_PROOF_ID node:22-alpine sh -euc '
-            apk add --no-cache git tar >/dev/null
-            for rt in ${{ matrix.runtimes }}; do node bindings/node/npm/verify.mjs dist/npm/tarballs $rt; done'
-
-      - name: Upload npm-${{ matrix.id }}
-        if: inputs.pack
-        uses: actions/upload-artifact@v4
-        with:
-          name: npm-${{ matrix.id }}
-          path: |
-            native/omni/dist/npm/tarballs/*.tgz
-            native/omni/dist/npm/proofs/*.json
-          if-no-files-found: error
-
-      - name: Build the locked QA host and fixtures
-        if: inputs.native_qualification
-        run: |
-          cargo build --locked --release --workspace --bins
-          cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
-
-      - name: Original K4 with the staged release binaries (Rust and Node)
-        id: k4
-        if: inputs.native_qualification
-        run: node scripts/k4-ci.mjs
-
-      - name: Full native workloads and real orphan control (Rust and Node)
-        if: inputs.native_qualification && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
-        run: node scripts/qa-ci.mjs
-
-      - name: Native source contracts, runtime idioms and hardening
-        if: inputs.native_qualification && !cancelled() && steps.native_tools.outcome == 'success'
-        run: |
-          HUGR_NATIVE_CPU="$(node -p 'process.arch')"
-          export HUGR_NATIVE_CPU
-          npx -y node@24 -e 'require("node:assert/strict").equal(process.arch, process.env.HUGR_NATIVE_CPU); console.log(process.version, process.arch, process.execPath)'
-          node scripts/ci.mjs --release --source-only
-
-      - name: Keep native qualification evidence including failures
-        if: always() && inputs.native_qualification
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: omni-native-qualification-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
-          path: |
-            native/omni/dist/omni/${{ matrix.id }}/
-            native/omni/dist/npm/tarballs/*.tgz
-            native/omni/dist/npm/proofs/*.json
-            native/omni/qa/out/k4-ci/
-            native/omni/qa/out/qa-ci/
-            native/omni/target/release/omni-qa*
-            native/omni/target/release/omni-fixture*
-          if-no-files-found: warn
           retention-days: 30
