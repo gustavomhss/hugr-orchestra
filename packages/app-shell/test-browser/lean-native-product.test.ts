@@ -314,7 +314,7 @@ function proof() {
       expect(globalOn).toContain("status-fixture.txt")
       expect(globalOn).toContain("Command exited with code 0")
       expect(failureOn).toContain("orchestra-fixture-unknown-option")
-      expect(failureOn).not.toContain("Command exited with code 0")
+      expect(failureOn).toMatch(/Command exited with code [1-9]\d*\./)
       expect(failureOn).toBe(failureOff)
       const external = yield* Effect.promise(() => dashboard(globalProject))
       expect(external.enabled).toBe(false)
