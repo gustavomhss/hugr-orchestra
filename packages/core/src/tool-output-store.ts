@@ -1,6 +1,7 @@
 export * as ToolOutputStore from "./tool-output-store"
 
 import path from "path"
+import { createHash, randomUUID } from "node:crypto"
 import { Context, Duration, Effect, Exit, Layer, Option, Schedule, Schema } from "effect"
 import type { LeanCoverage } from "@orchestra/schema/lean-coverage"
 import { Config } from "./config"
@@ -18,6 +19,15 @@ export const MAX_BYTES = 50 * 1024
 export const RETENTION = Duration.days(7)
 
 export const MANAGED_DIRECTORY = "tool-output"
+export const MAX_RETAINED_BYTES = 16 * 1024 * 1024
+
+/** An internal handle; possession never authorizes reading its original source. */
+export interface RetainedArtifact {
+  readonly path: string
+  readonly digest: string
+  readonly bytes: number
+  readonly length: number
+}
 
 export interface BoundInput {
   readonly sessionID: SessionSchema.ID
@@ -31,7 +41,7 @@ export interface BoundResult {
 }
 
 export class StorageError extends Schema.TaggedErrorClass<StorageError>()("ToolOutputStore.StorageError", {
-  operation: Schema.Literals(["encode", "write"]),
+  operation: Schema.Literals(["encode", "write", "read", "verify", "remove"]),
   cause: Schema.Defect(),
 }) {
   override get message() {
@@ -57,6 +67,9 @@ export interface Interface {
   readonly lean: (owner: LeanProfilePreferences.Owner) => Effect.Effect<Lean>
   readonly bound: (input: BoundInput) => Effect.Effect<BoundResult, Error>
   readonly cleanup: () => Effect.Effect<void>
+  readonly retain: (content: string) => Effect.Effect<RetainedArtifact, Error>
+  readonly load: (artifact: RetainedArtifact) => Effect.Effect<string, Error>
+  readonly remove: (artifact: RetainedArtifact) => Effect.Effect<void, Error>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/v2/ToolOutputStore") {}
@@ -162,6 +175,72 @@ const layer = Layer.effect(
       return file
     })
 
+    const retainedPath = (artifact: RetainedArtifact) =>
+      path.dirname(artifact.path) === directory && /^tool_read_[a-f0-9]{32}$/.test(path.basename(artifact.path))
+
+    const retain = Effect.fn("ToolOutputStore.retain")(function* (content: string) {
+      const bytes = Buffer.from(content, "utf8")
+      if (bytes.length > MAX_RETAINED_BYTES)
+        return yield* new StorageError({ operation: "write", cause: new Error("Retained read exceeds its byte limit") })
+      const artifact: RetainedArtifact = Object.freeze({
+        path: path.join(directory, "tool_read_" + randomUUID().replaceAll("-", "")),
+        digest: createHash("sha256").update(bytes).digest("hex"),
+        bytes: bytes.length,
+        length: content.length,
+      })
+      yield* fs.ensureDir(directory).pipe(Effect.mapError((cause) => new StorageError({ operation: "write", cause })))
+      // Cleanup begins only after exclusive creation succeeded; a failed wx never removes a planted entry.
+      yield* Effect.scoped(Effect.acquireUseRelease(
+        fs.open(artifact.path, { flag: "wx", mode: 0o600 }),
+        (file) => file.writeAll(bytes),
+        (_, exit) => Exit.isFailure(exit)
+          ? fs.remove(artifact.path, { force: true }).pipe(Effect.ignore) : Effect.void,
+      )).pipe(Effect.mapError((cause) => new StorageError({ operation: "write", cause })))
+      return artifact
+    })
+
+    const load = Effect.fn("ToolOutputStore.load")(function* (artifact: RetainedArtifact) {
+      if (!retainedPath(artifact) || !Number.isSafeInteger(artifact.bytes) || artifact.bytes < 0 ||
+        artifact.bytes > MAX_RETAINED_BYTES || !Number.isSafeInteger(artifact.length) || artifact.length < 0 ||
+        !/^[a-f0-9]{64}$/.test(artifact.digest))
+        return yield* new StorageError({ operation: "verify", cause: new Error("Invalid retained read handle") })
+      return yield* Effect.scoped(Effect.gen(function* () {
+        const file = yield* fs.open(artifact.path, { flag: "r" })
+        const stat = yield* file.stat
+        if (stat.type !== "File" || Number(stat.size) !== artifact.bytes)
+          return yield* new StorageError({ operation: "verify", cause: new Error("Retained read is unavailable or changed") })
+        const chunks: Uint8Array[] = []
+        let total = 0
+        while (true) {
+          const chunk = yield* file.readAlloc(Math.min(64 * 1024, artifact.bytes + 1 - total))
+          if (Option.isNone(chunk)) break
+          total += chunk.value.length
+          if (total > artifact.bytes)
+            return yield* new StorageError({ operation: "verify", cause: new Error("Retained read grew during acquisition") })
+          chunks.push(chunk.value)
+        }
+        const bytes = Buffer.concat(chunks, total)
+        if (total !== artifact.bytes || createHash("sha256").update(bytes).digest("hex") !== artifact.digest)
+          return yield* new StorageError({ operation: "verify", cause: new Error("Retained read is unavailable or changed") })
+        const content = yield* Effect.try({
+          try: () => new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes),
+          catch: (cause) => new StorageError({ operation: "verify", cause }),
+        })
+        if (content.length !== artifact.length)
+          return yield* new StorageError({ operation: "verify", cause: new Error("Retained read representation changed") })
+        return content
+      })).pipe(Effect.mapError((cause) => cause instanceof StorageError
+        ? cause : new StorageError({ operation: "read", cause })))
+    })
+
+    const remove = Effect.fn("ToolOutputStore.remove")(function* (artifact: RetainedArtifact) {
+      if (!retainedPath(artifact))
+        return yield* new StorageError({ operation: "remove", cause: new Error("Invalid retained read handle") })
+      yield* fs.remove(artifact.path, { force: true }).pipe(
+        Effect.mapError((cause) => new StorageError({ operation: "remove", cause })),
+      )
+    })
+
     const bound = Effect.fn("ToolOutputStore.bound")(function* (input: BoundInput) {
       const outputLimits = yield* limits()
       const media = input.output.content.filter((item) => item.type === "file")
@@ -215,7 +294,7 @@ const layer = Layer.effect(
       }
     })
 
-    return Service.of({ limits, lean, bound, cleanup })
+    return Service.of({ limits, lean, bound, cleanup, retain, load, remove })
   }),
 )
 
