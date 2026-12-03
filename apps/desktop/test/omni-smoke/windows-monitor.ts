@@ -274,13 +274,15 @@ try {
     "['Exit confirmed for all selected members.', 'Exit remains unconfirmed for one or more selected members. Read members again.'].includes(node.textContent.trim())); " +
     "return node ? { text: node.textContent.trim(), html: node.outerHTML.slice(0, 1200) } : undefined })()"), 5_000).catch(() => undefined)
   const stopReceiptText = stopReceipt?.text
+  const rendererConfirmed = stopReceiptText === "Exit confirmed for all selected members."
   const stopReceiptDiagnostic = stopReceiptText ? undefined : await captureReceiptDiagnostic("stop-receipt-result.png")
   if (!stopReceiptText) receiptFailures.push("Stop process effects passed, but the rendered Stop status was absent")
+  else if (!rendererConfirmed) receiptFailures.push("Stop process effects passed, but the rendered receipt did not confirm the selected members exited")
   evidence.stop = { cancellationSnapshot: stopCancellationSnapshot,
     verified: [
       { pid: selected.pid, startTime: children[0]!.startTime, state: "exited" },
       { pid: kept.pid, startTime: children[1]!.startTime, state: "alive" },
-    ], receipt: stopReceiptText ?? null, rendererConfirmed: stopReceiptText === "Exit confirmed for all selected members.",
+    ], receipt: stopReceiptText ?? null, rendererConfirmed,
     receiptObservation: stopReceipt ?? stopReceiptDiagnostic }
 
   stage = "verified pinned installer archive arrives in Quarantine"
