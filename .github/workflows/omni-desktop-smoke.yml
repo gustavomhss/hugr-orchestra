@@ -23,6 +23,10 @@ on:
         description: Exact candidate source commit recorded in the second package
         required: false
         type: string
+      comparison_file_key:
+        description: Isolate app timing from runner keychain ACLs with a disposable credential key per sample
+        type: boolean
+        default: false
       signed_desktop_run:
         description: Optional release-desktop run whose Intel job produced a notarized package of this commit
         required: false
@@ -162,6 +166,7 @@ jobs:
           REUSED_RUN: ${{ inputs.reuse_packaged_run }}
           COMPARISON_RUN: ${{ inputs.comparison_run }}
           COMPARISON_SHA: ${{ inputs.comparison_sha }}
+          COMPARISON_FILE_KEY: ${{ inputs.comparison_file_key }}
           SIGNED_RUN: ${{ inputs.signed_desktop_run }}
           EXPECT_BUNDLED_CLI: ${{ inputs.expect_bundled_cli }}
           EXPECT_LAZY_DRAFTS: ${{ inputs.expect_lazy_drafts }}
@@ -173,7 +178,8 @@ jobs:
           cat > .activity-mac-proof.ts <<'TS'
           import assert from "node:assert/strict"
           import { Database } from "bun:sqlite"
-          import { copyFileSync, existsSync, mkdirSync, realpathSync } from "node:fs"
+          import { randomBytes } from "node:crypto"
+          import { copyFileSync, existsSync, mkdirSync, realpathSync, writeFileSync } from "node:fs"
           import { homedir } from "node:os"
           import { basename, dirname, join } from "node:path"
 
@@ -249,6 +255,7 @@ jobs:
           } : { ORCHESTRA_TEST_ONBOARDING: "1" }
           let profile = ""
           let pinnedBytes = 0
+          const fixtureFileKey = process.env.RECORD_PAIRED_SAMPLE === "1" && process.env.COMPARISON_FILE_KEY === "true"
           if (migratedProfile) {
             const identifier = Bun.spawnSync(["/usr/bin/plutil", "-extract", "CFBundleIdentifier", "raw", "-o", "-", join(dirname(build.resources), "Info.plist")])
             assert.equal(identifier.exitCode, 0)
@@ -258,6 +265,11 @@ jobs:
             assert.equal(existsSync(profile), false, "The runner must not have launched this packaged Desktop")
             mkdirSync(profile, { recursive: true })
             await Bun.write(join(profile, "orchestra.settings"), JSON.stringify({ firstLaunchOnboardingComplete: true, oldLayoutEligible: false }))
+            if (fixtureFileKey) {
+              const directory = join(desktopTemp, "data", "orchestra")
+              mkdirSync(directory, { recursive: true, mode: 0o700 })
+              writeFileSync(join(directory, "credential.key"), randomBytes(32).toString("base64"), { mode: 0o600, flag: "wx" })
+            }
             const archive = join(desktopTemp, "historical.sqlite")
             const historical = new Database(archive)
             try {
@@ -637,7 +649,7 @@ jobs:
                 console.log("The first trusted Live recovery request opened the Mac outbox")
               }
               const versionMs = await verifyCli()
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, migratedProfile, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, migratedProfile, fixtureFileKey, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
               console.log(`Packaged application archive is ${archiveBytes} bytes`)
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
               if (memberProof?.error) console.error("Packaged Monitor live tree proof failed", memberProof.error)
@@ -708,7 +720,7 @@ jobs:
             echo '::endgroup::'
             rm -rf "$profile" "$arm_dir/desktop-tmp" "$arm_dir/HuGR Orchestra Beta.app"
           done
-          jq -s '[.[] | {source, pinnedBytes, sidebarReadyMs, authenticatedMs, monitorReadyMs, phaseMs, childStartupMs}]' \
+          jq -s '[.[] | {source, fixtureFileKey, pinnedBytes, sidebarReadyMs, authenticatedMs, monitorReadyMs, phaseMs, cliPreparationMs, childStartupMs}]' \
             comparison/{a1,b1,b2,a2}/mac-first-use.json | tee comparison/summary.json
           jq -e '[.[1], .[2]] | all(.sidebarReadyMs <= 5000 and .authenticatedMs <= 5000 and .monitorReadyMs <= 5000)' comparison/summary.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
