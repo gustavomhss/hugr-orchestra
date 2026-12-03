@@ -124,7 +124,8 @@ export async function captureOracle() {
     join(import.meta.dirname, "../../../../modules/maestro/coordination/playbooks"),
   )).map(([path, text]) => ({ path, text })))
   expect(playbooks.map((skill) => skill.name).toSorted()).toEqual(
-    PlaybookContent.files.map((file) => file.split("/").slice(0, -1).join("-")).toSorted(),
+    PlaybookContent.files.filter((file) => file.endsWith("/SKILL.md"))
+      .map((file) => file.split("/").slice(0, -1).join("-")).toSorted(),
   )
   return {
     trees, files, catalog, playbooks, digest: PackagedSkills.digest(trees),
