@@ -30,10 +30,23 @@ struct Command {
 const SLACK: Duration = Duration::from_secs(10);
 
 pub async fn agent_loop(runner: &mut Runner) -> Result<(), String> {
+    let total = u64::from(runner.setup.mode.commands());
+    run_commands(runner, total).await
+}
+
+pub async fn oracle_trace(runner: &mut Runner) -> Result<(), String> {
+    if std::env::var("GITHUB_ACTIONS").as_deref() != Ok("true")
+        || std::env::var("HUGR_QA_WIN_ORACLE_TRACE").as_deref() != Ok("1")
+    {
+        return Err("the Windows oracle diagnostic requires a GitHub Actions runner with tracing enabled".into());
+    }
+    run_commands(runner, 2).await
+}
+
+async fn run_commands(runner: &mut Runner, total: u64) -> Result<(), String> {
     let path = runner.setup.root.join("qa/workloads/agent.json");
     let text = std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
     let plan: Loop = serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
-    let total = u64::from(runner.setup.mode.commands());
     let timeout = Duration::from_millis(plan.timeout_ms);
     let indexes: Vec<u64> = (0..total).collect();
     for chunk in indexes.chunks(plan.concurrency.max(1)) {

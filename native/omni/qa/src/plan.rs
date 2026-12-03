@@ -74,11 +74,23 @@ pub fn main(args: &[String]) -> ExitCode {
 }
 
 fn plan(args: &[String]) -> Result<bool, String> {
-    let mut mode = None;
-    let mut langs: Vec<String> = LANGS.iter().map(|l| (*l).to_owned()).collect();
+    let oracle_trace = matches!(args, [arg] if arg == "--windows-oracle-control");
+    if oracle_trace
+        && !(cfg!(windows)
+            && std::env::var("GITHUB_ACTIONS").as_deref() == Ok("true")
+            && std::env::var("HUGR_QA_WIN_ORACLE_TRACE").as_deref() == Ok("1"))
+    {
+        return Err("the oracle diagnostic requires a GitHub Actions Windows runner with tracing enabled".into());
+    }
+    let mut mode = oracle_trace.then_some(Mode::Quick);
+    let mut langs: Vec<String> = if oracle_trace {
+        vec!["rust".into()]
+    } else {
+        LANGS.iter().map(|l| (*l).to_owned()).collect()
+    };
     let mut inject = false;
     let mut no_k4 = false;
-    let mut it = args.iter();
+    let mut it = if oracle_trace { [].iter() } else { args.iter() };
     while let Some(arg) = it.next() {
         match arg.as_str() {
             "--quick" => mode = Some(Mode::Quick),
@@ -125,6 +137,9 @@ fn plan(args: &[String]) -> Result<bool, String> {
     // An identity the controls could not take stops the run (exit 2): they could not vouch for the harness.
     let control = control::control(&setup).map_err(|e| format!("the controls: {e}"))?;
     eprintln!("qa/run: oracle control: {control:?}");
+    if oracle_trace {
+        return windows_oracle_control(&me, &release, &setup, control?);
+    }
     let out = std::env::var_os(PHASE_OUT).map_or_else(|| root.join("qa/out"), PathBuf::from);
     let logs = out.join("logs");
     std::fs::create_dir_all(&logs).map_err(|e| format!("{}: {e}", logs.display()))?;
@@ -177,6 +192,35 @@ fn plan(args: &[String]) -> Result<bool, String> {
         load,
     };
     report::write(&root, &out, &run)
+}
+
+fn windows_oracle_control(me: &Path, release: &Path, setup: &Setup, control: String) -> Result<bool, String> {
+    let out = setup.root.join("qa/out/windows-oracle-control");
+    std::fs::create_dir_all(&out).map_err(|e| format!("{}: {e}", out.display()))?;
+    let supervisor = std::env::var_os("HUGR_QA_SUPERVISOR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| release.join(exe("hugr-omni-supervisor")));
+    let mut cmd = runner("rust", me, &setup.root, "QA-E-ORACLE-TRACE", "omni");
+    cmd.envs(setup.to_env()).env("HUGR_OMNI_SUPERVISOR", &supervisor);
+    let log = out.join("runner.log");
+    let prefix = format!("{}-", setup.run);
+    let inv = invoke("rust", "QA-E", "omni", &mut cmd, &log, (Duration::from_secs(90), &prefix))?;
+    let complete = matches!(inv.ended, report::Ended::Ok)
+        && inv.records.iter().filter(|r| r.kind == "task").count() == 2;
+    let json = serde_json::json!({
+        "qualifying": false,
+        "diagnostic_complete": complete,
+        "oracle_control": control,
+        "supervisor": supervisor,
+        "runner_log": log,
+        "records": inv.records,
+        "leftovers": inv.leftovers,
+        "left_running": inv.left_running,
+    });
+    let path = out.join("diagnostic.json");
+    std::fs::write(&path, format!("{json:#}\n")).map_err(|e| format!("{}: {e}", path.display()))?;
+    println!("{json}");
+    Ok(complete)
 }
 
 fn runner(lang: &str, me: &Path, root: &Path, workload: &str, arm: &str) -> Command {

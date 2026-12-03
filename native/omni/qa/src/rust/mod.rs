@@ -56,6 +56,7 @@ pub fn main(args: &[String]) -> ExitCode {
             "QA-C" => term::shells(&mut runner).await,
             "QA-D" => misbehave::all(&mut runner).await,
             "QA-E" => agent::agent_loop(&mut runner).await,
+            "QA-E-ORACLE-TRACE" if cfg!(windows) && arm == Arm::Omni => agent::oracle_trace(&mut runner).await,
             "K4" => perf::spawn_overhead(&runner).await,
             "K6" => perf::soak(&mut runner).await,
             other => Err(format!("no workload {other}")),
