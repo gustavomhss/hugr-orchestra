@@ -242,6 +242,8 @@ jobs:
           }
           const desktopTemp = join(evidence, "desktop-tmp")
           mkdirSync(desktopTemp)
+          const cpuProfileDir = join(evidence, "cpu-profile")
+          mkdirSync(cpuProfileDir)
           const verifyTree = process.env.EXPECT_LIVE_TREE === "true"
           const reportPath = join(desktopTemp, "owned-server.json")
           const project = join(realpathSync(desktopTemp), "monitor-fixture-project")
@@ -313,8 +315,10 @@ jobs:
           await probe.stop(true)
           const started = performance.now()
           const startedEpoch = Date.now()
+          console.log("Bun CPU profiling is enabled for the packaged child; startup timing is diagnostic-only for this run")
           const desktop = Bun.spawn([build.executable, `--remote-debugging-port=${port}`, "--remote-debugging-address=127.0.0.1", "--lang=en-US"], {
             env: { ...process.env, ...profileEnv, TMPDIR: desktopTemp, ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_DESKTOP_STARTUP_TRACE: "1",
+              BUN_OPTIONS: `--cpu-prof --cpu-prof-dir=${cpuProfileDir}`,
               ...(verifyTree || migratedProfile ? { ORCHESTRA_DESKTOP_OMNI_SMOKE: reportPath } : {}),
               ...(verifyTree ? { ORCHESTRA_CONFIG_DIR: userConfig } : {}),
             },
@@ -694,6 +698,13 @@ jobs:
               await desktop.exited.finally(() => clearTimeout(force))
             }
             await desktop.exited
+            const cpuProfiles = [...new Bun.Glob("*.cpuprofile").scanSync({ cwd: cpuProfileDir, absolute: true })]
+            assert.ok(cpuProfiles.length > 0, "The packaged Bun server must emit a CPU profile on exit")
+            for (const path of cpuProfiles) {
+              const profile = await Bun.file(path).json()
+              assert.ok(Array.isArray(profile.nodes) && profile.nodes.length > 0, `CPU profile ${basename(path)} must contain sampled nodes`)
+              console.log("Captured packaged Bun CPU profile", basename(path), `${await Bun.file(path).size} bytes`, `${profile.nodes.length} nodes`)
+            }
           }
           TS
           bun .activity-mac-proof.ts
@@ -706,6 +717,13 @@ jobs:
             ${{ runner.temp }}/activity-monitor/monitor-mac-trees.png
             ${{ runner.temp }}/activity-monitor/monitor-mac-cache.png
             ${{ runner.temp }}/activity-monitor/monitor-mac-members.png
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: activity-monitor-mac-cpu-profile${{ inputs.repeat_stock && format('-{0}', matrix.sample) || '' }}
+          path: ${{ runner.temp }}/activity-monitor/cpu-profile/*.cpuprofile
           if-no-files-found: error
           retention-days: 7
 
