@@ -97,11 +97,14 @@ Orchestra's `omni-service.yml` runs two Ubuntu 24.04 jobs: the native fast gate 
 The consumer job builds the three binaries, rejects wrong CPU/empty mutations, packs npm tarballs, then runs K9
 with `HUGR_SERVICE_PROOF=1`. This additionally calls `scripts/service-ci.mjs` in GitHub Actions.
 
-The service proof creates a disposable unprivileged user and its real systemd user manager. From the installed
-package it checks independent process discovery, identity mismatch rejection, one identified signal, daemon
+The service proof runs as the existing unprivileged Actions user on a disposable runner, with a private temporary
+consumer/state directory and the account's real home for service registration. It first requires the Omni unit and
+plist to be absent. From the installed package it checks independent process discovery, identity mismatch rejection, one identified signal, daemon
 restart, idempotent install, and uninstall that preserves an independent process and existing state data. Its
-consumer directory contains spaces and literal `$`/`%` characters. Test-only linger setup is removed with the
-disposable user. The product installer does not enable linger.
+consumer directory contains spaces and literal `$`/`%` characters. If the harness starts the user manager, it first
+checks that the Actions process is outside that manager's cgroup. It restores the original manager/linger state
+and removes only its temporary consumer and product unit. It never creates accounts or changes existing file
+permissions. The product installer does not enable linger.
 
 Only completed assertions produce `dist/npm/proofs/linux-x64-gnu-service.json`. Build and K9 receipts accompany
 the tarballs; those files are CI artifacts, not published packages. The workflow provides no macOS/Windows service

@@ -14,13 +14,14 @@ function absolutePath(value, name) {
 }
 
 function systemdArgument(value) {
-  // systemd performs specifier and environment expansion even without a shell.
-  return `"${value.replaceAll('\\', '\\\\').replaceAll('"', '\\"').replaceAll('%', '%%').replaceAll('$', () => '$$')}"`
+  // ExecStart's ':' disables environment expansion; '%' specifiers still need escaping.
+  // https://www.freedesktop.org/software/systemd/man/255/systemd.service.html#ExecStart=
+  return `"${value.replaceAll('\\', '\\\\').replaceAll('"', '\\"').replaceAll('%', '%%')}"`
 }
 
 function systemdUnit({ binary, stateDir }) {
   const args = [absolutePath(binary, 'binary'), 'serve', '--state-dir', absolutePath(stateDir, 'stateDir')]
-  return `# ${SIGNATURE}\n[Unit]\nDescription=HuGR Omni user process observer\n\n[Service]\nType=simple\nExecStart=${args.map(systemdArgument).join(' ')}\nRestart=on-failure\nRestartSec=2\nUMask=0077\nNoNewPrivileges=yes\n\n[Install]\nWantedBy=default.target\n`
+  return `# ${SIGNATURE}\n[Unit]\nDescription=HuGR Omni user process observer\n\n[Service]\nType=simple\nExecStart=:${args.map(systemdArgument).join(' ')}\nRestart=on-failure\nRestartSec=2\nUMask=0077\nNoNewPrivileges=yes\n\n[Install]\nWantedBy=default.target\n`
 }
 
 function xml(value) {

@@ -12,6 +12,8 @@ const { promisify } = require("node:util");
 assert.equal(process.env.OMNI_SERVICE_CI, "1", "run via scripts/service-ci.mjs on Actions");
 const cli = process.env.OMNI_TEST_CLI;
 const binary = process.env.OMNI_TEST_SERVICE;
+const testRoot = process.env.OMNI_TEST_ROOT;
+assert(testRoot, "the acceptance fixtures need a private test root");
 const phases = [];
 const execute = promisify(execFile);
 
@@ -125,7 +127,7 @@ function waitForSocket(state) {
 }
 
 test("installed daemon discovers external processes and signals only the identified process", { timeout: 40_000 }, async () => {
-  const state = join(process.env.HOME, "daemon state");
+  const state = join(testRoot, "daemon state");
   const sentinel = await fixture();
   const target = await fixture();
   let service;
@@ -167,7 +169,7 @@ test("installed daemon discovers external processes and signals only the identif
 });
 
 test("real systemd user install and uninstall preserve independent processes and data", { timeout: 40_000 }, async () => {
-  const state = join(process.env.HOME, "installed state");
+  const state = join(testRoot, "installed state");
   mkdirSync(state, { mode: 0o700 });
   const kept = join(state, "user-note.txt");
   writeFileSync(kept, "keep this data\n");

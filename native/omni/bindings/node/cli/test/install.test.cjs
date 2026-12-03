@@ -65,8 +65,8 @@ async function listener(t, stateDir, pid) {
 }
 
 test('systemd renders literal paths and no shell or inherited environment', () => {
-  const unit = systemdUnit({ binary: '/opt/space "quote"/omni', stateDir: '/home/test/%h/$USER/back\\slash' })
-  assert.ok(unit.includes('ExecStart="/opt/space \\"quote\\"/omni" "serve" "--state-dir" "/home/test/%%h/$$USER/back\\\\slash"'))
+  const unit = systemdUnit({ binary: '/opt/space $% "quote"/omni', stateDir: '/home/test/%h/$USER/back\\slash' })
+  assert.ok(unit.includes('ExecStart=:"/opt/space $%% \\"quote\\"/omni" "serve" "--state-dir" "/home/test/%%h/$USER/back\\\\slash"'))
   assert.ok(unit.includes('Restart=on-failure\nRestartSec=2\nUMask=0077\n'))
   assert.ok(!unit.includes('Environment='))
   assert.ok(!unit.includes('/bin/sh'))
