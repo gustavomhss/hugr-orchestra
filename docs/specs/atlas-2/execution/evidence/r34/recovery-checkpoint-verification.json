@@ -1,0 +1,447 @@
+{
+  "schema": "atlas-r34-recovery-checkpoint-verification-v1",
+  "observedAtUTC": "2026-12-03T14:47:59.840842+00:00",
+  "scope": "Offline data/file verification for recovery checkpoint publication; no product, tests, build, typecheck, generator or captured code executed.",
+  "result": "PASS_FOR_CHECKPOINT_PRESERVATION_AND_LINKS_ONLY",
+  "qualifiedComposition": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+  "diagnosticSource": "02525d3cfdf4d4b6a7ebd1ab46160cf9a13f4c7d",
+  "postDiagnosticCandidate": {
+    "commit": "3cacd3d8c31f15797de957a522f9f14e84f7e30d",
+    "branch": "atlas-first-map",
+    "gatesStartedResultsNotAsserted": [
+      47130026918,
+      47130035870,
+      47130046718
+    ]
+  },
+  "diagnosticRun": 47120442714,
+  "snapshot": "da05126944a4f4a6cd1f19eebe0f24e20a2d37a0",
+  "archiveVerification": {
+    "parts": 2,
+    "bytes": 9295960,
+    "sha256": "afdfd2d8962c705a0baeb4bd358a15acc13f09962c39262a89bd821a1faee1ae",
+    "membersByteComparedWithOriginalZIP": 319,
+    "memberBytes": 26204772,
+    "originalZIPBytes": 22530727,
+    "originalZIPSHA256": "046a28c8aba588e5f30dd03b68fae996ddc6261b607d10f08c284c6af15c3dfa"
+  },
+  "compressedLogHashesChecked": [
+    "docs/specs/atlas-2/execution/evidence/r34/qualification/consumer-workflow.log.gz",
+    "docs/specs/atlas-2/execution/evidence/r34/qualification/core-workflow.log.gz",
+    "docs/specs/atlas-2/execution/evidence/r34/qualification/types-workflow.log.gz",
+    "docs/specs/atlas-2/execution/evidence/r34/navigation/e2e-types-workflow.log.gz",
+    "docs/specs/atlas-2/execution/evidence/r34/navigation/workflow.log.gz"
+  ],
+  "resourceAnalysisCompressedAndDecodedHashesChecked": true,
+  "independentAnalysisOriginalsVerified": [
+    "independent-audit.json.gz",
+    "audit-contract.json",
+    "github-execution-bindings.json",
+    "execution-ci-run.json",
+    "audit_navigation.py",
+    "runner-ci-run.compact.json",
+    "runner-request-baseline.diff",
+    "audit-reconciliation.json",
+    "ui-diagnosis.json"
+  ],
+  "originalAuditSummaryUnchanged": {
+    "checks": 2719,
+    "passed": 2716,
+    "failed": 3,
+    "dataAudit": "FAIL_OR_INCOMPLETE",
+    "performanceVerdict": "NOT_EVALUATED_DIAGNOSTIC_ONLY",
+    "visualReview": "SEPARATE"
+  },
+  "originalAuditReconciliation": "navigation/audit-reconciliation.json",
+  "historicalResume": {
+    "gitBlob": "5944eff3fb6edb9915fff6fcf9001df0157a9a44",
+    "bytes": 105677,
+    "sha256": "443bd97c6e6e759c6d715c4f730f0d281fe04624c3bfa6b3985363d9ff1e0292",
+    "literalSuffixPreserved": true
+  },
+  "currentLines": 72,
+  "relativeLinks": {
+    "checked": 61,
+    "missing": [],
+    "links": [
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "RESUME.md",
+        "resolved": "docs/specs/atlas-2/execution/RESUME.md",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "evidence/r34/integration-review.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/integration-review.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "evidence/r34/qualification/source-bindings.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/qualification/source-bindings.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "evidence/r34/README.md",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "evidence/r34/qualification/gates.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/qualification/gates.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "evidence/r34/navigation/README.md",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "evidence/r34/navigation/ui-diagnosis.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/ui-diagnosis.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "evidence/r34/navigation/independent-audit.json.gz",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/independent-audit.json.gz",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/CURRENT.md",
+        "target": "evidence/r34/navigation/audit-reconciliation.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/audit-reconciliation.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/RESUME.md",
+        "target": "evidence/r34/integration-review.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/integration-review.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/RESUME.md",
+        "target": "evidence/r34/README.md",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/RESUME.md",
+        "target": "evidence/r34/navigation/README.md",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/RESUME.md",
+        "target": "evidence/r34/navigation/ui-diagnosis.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/ui-diagnosis.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/RESUME.md",
+        "target": "evidence/r34/navigation/audit-reconciliation.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/audit-reconciliation.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "integration-review.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/integration-review.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/source-bindings.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/qualification/source-bindings.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/gates.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/qualification/gates.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/types-metadata.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/qualification/types-metadata.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/types-workflow.log.gz",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/qualification/types-workflow.log.gz",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/core-metadata.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/qualification/core-metadata.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/core-workflow.log.gz",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/qualification/core-workflow.log.gz",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/consumer-metadata.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/qualification/consumer-metadata.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "qualification/consumer-workflow.log.gz",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/qualification/consumer-workflow.log.gz",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "../r33/performance/README.md",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r33/performance/README.md",
+        "state": "UNCHANGED_R33_BASELINE"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "navigation/README.md",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "navigation/ui-diagnosis.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/ui-diagnosis.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "navigation/independent-audit.json.gz",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/independent-audit.json.gz",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "navigation/audit-reconciliation.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/audit-reconciliation.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "native-review/README.md",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/native-review/README.md",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "resource-analysis/README.md",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/README.md",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/README.md",
+        "target": "navigation/README.md",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/native-review/README.md",
+        "target": "review.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/native-review/review.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/native-review/README.md",
+        "target": "source-bindings.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/native-review/source-bindings.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/native-review/README.md",
+        "target": "analyze_native.py",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/native-review/analyze_native.py",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "source-manifest.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/source-manifest.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "source-bindings.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/source-bindings.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "harness-review.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/harness-review.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "github-evidence-metadata.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/github-evidence-metadata.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "independent-audit.json.gz",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/independent-audit.json.gz",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "audit-reconciliation.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/audit-reconciliation.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "e2e-types-metadata.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/e2e-types-metadata.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "e2e-types-workflow.log.gz",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/e2e-types-workflow.log.gz",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "request.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/request.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "github-evidence-metadata.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/github-evidence-metadata.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "workflow.log.gz",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/workflow.log.gz",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "preservation.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/preservation.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "bitmap-review.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/bitmap-review.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "first-map.png",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/first-map.png",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "independent-audit.json.gz",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/independent-audit.json.gz",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "audit-reconciliation.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/audit-reconciliation.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "analysis-preservation.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/analysis-preservation.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "audit-contract.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/audit-contract.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "audit_navigation.py",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/audit_navigation.py",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "github-execution-bindings.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/github-execution-bindings.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "runner-request-baseline.diff",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/runner-request-baseline.diff",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "ui-diagnosis.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/ui-diagnosis.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/navigation/README.md",
+        "target": "preserve_artifact.py",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/navigation/preserve_artifact.py",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/README.md",
+        "target": "resource-waits.json.gz",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/resource-waits.json.gz",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/README.md",
+        "target": "preservation.json",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/preservation.json",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/README.md",
+        "target": "resource-waits.py",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/resource-waits.py",
+        "state": "STAGED"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/evidence/r34/resource-analysis/README.md",
+        "target": "../../r33/performance/r33-performance-originals.tar.xz",
+        "resolved": "docs/specs/atlas-2/execution/evidence/r33/performance/r33-performance-originals.tar.xz",
+        "state": "UNCHANGED_R33_BASELINE"
+      }
+    ],
+    "scope": "All staged Markdown except the literal historical RESUME suffix; existing R33 links resolved in unchanged prior publication tree."
+  },
+  "states": {
+    "campaign": "IN_PROGRESS",
+    "acceptance": "NOT_GRANTED",
+    "performance": "NOT_CERTIFIED",
+    "humanSessions": "0/5",
+    "C05HistoricalSearch": "CLOSED",
+    "postDiagnosticProductCorrection": "NOT_QUALIFIED_IN_THIS_CHECKPOINT",
+    "finalHEADGuards": "NOT_ASSERTED",
+    "merge": "NOT_PERFORMED",
+    "deploy": "NOT_PERFORMED"
+  }
+}

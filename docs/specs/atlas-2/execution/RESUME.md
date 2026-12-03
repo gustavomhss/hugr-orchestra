@@ -1,3 +1,44 @@
+# Ponto atual de retomada — R34
+
+**Composição com dev qualificada; desempenho ainda aberto.** Campanha **IN_PROGRESS / NOT_GRANTED**, performance **NOT_CERTIFIED**, humanos **0/5**, busca histórica C05 **CLOSED**. Este bloco atualiza a retomada; todo o conteúdo anterior de RESUME, incluindo o checkpoint e histórico R33, está preservado literalmente após o separador.
+
+## Fonte e qualificação que não devem ser repetidas sem delta
+
+A fonte R34 é [1dd9750e2698020ba2c7b4c49f14a02303f8d4a0](https://github.com/gustavomhss/hugr-orchestra/commit/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0), branch `atlas-integration-r34`, tree `d9c777d6563917c870307b7b593bd1021d4a4b95`. Pais: R33 `57a18d59fdee108850c6b80fa0ed8a51e7c8072d` e dev `528d34c0873a1286f9d7b18ca2bebe6dd16982bb`. Reutiliza a árvore do merge sintético GitHub `18d0540e99dd787f99d3adc2ee3fd71cb9cf23a9`; não é merge em dev.
+
+O dev avançou 15 commits/148 caminhos desde `0802dd5`. A revisão independente confirmou os 148 caminhos exatos, sem extra ou ausência; somente `bun.lock` e `packages/core/package.json` têm alterações em ambos os lados. O merge preserva o export Atlas e os registros do lock, adotando o pin Lean 0.6.0 do dev. Os outros 146 caminhos correspondem aos blobs do dev. Modules/Atlas, app-shell/src, Client, Protocol e Server mantêm as árvores R33. [Revisão completa](evidence/r34/integration-review.json).
+
+Os três gates focais passaram em Linux Actions, com execução e cleanup verdes:
+
+| Gate | Run | Snapshot e resultado |
+| --- | --- | --- |
+| Tipos combinados | [47118003311](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47118003311) | `09d7ed18d5fa8ee66c168960c04dd986232dd8a4`; 1 pass, 0 fail; inclui E2E pelo script real do app. |
+| Host Core | [47118324815](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47118324815) | `5d2020f1f91d782eef268259bf23682ec7fd6a05`; 4 pass, 80 assertions, 25 spawns Omni, controle positivo aprovado. |
+| Consumidores | [47118334862](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47118334862) | `3596babc24cc28a94372d4940ed5f32dccc612ee`; 3 pass, 61 assertions; gerados instalados reproduzidos. |
+
+Cada snapshot tem `1dd9750` como único pai e somente `.ci-run.json` de delta. Frozen install, requests, resultados, jobs, logs comprimidos e hashes estão no [índice R34](evidence/r34/README.md). A composição não exige novo produtor Atlas, geração Client ou repetição da suíte nativa inteira sem outro delta. Os guards finais precisam apontar para o HEAD publicado; os guards R33 não são reatribuídos a R34.
+
+## Próximo objetivo: primeiro mapa
+
+**RES-05 continua aberto.** A medição representativa vigente é R33, run `47106624728`, fonte `8b1fe45`, snapshot `fd09a085ed49ef77597b3d1c33173d2858f7190b`, 306/306 observações. Primeiro mapa bitmap p95 **3.497,3 ms / meta 2.000 ms**; escopo 384,9 ms / meta 500; seleção bitmap 406,4 ms e Event Timing 92–100 ms / meta 100, com limite suplementar sem margem. Esses números não foram executados na composição R34 e não são certificação física.
+
+<!-- R34-FIRST-MAP-DIAGNOSTIC: BEGIN -->
+**Diagnóstico focal de UI concluído; candidato posterior ainda sem qualificação neste registro.** [Run 47120442714](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47120442714), fonte `02525d3`, snapshot `da05126944a4f4a6cd1f19eebe0f24e20a2d37a0`: três navegações passaram, sem falhas/skips/retries/flaky; execução e cleanup Linux aprovados. O novo spec é isolado em `atlas-profile-r34` e passou os tipos E2E no run `47120408410`.
+
+Os [originais e a análise](evidence/r34/navigation/README.md) preservam corpus idêntico entre repetições, três traces completos sem perda e três PNGs de bytes iguais, com um inspecionado diretamente. O intervalo resposta → observação DOM foi 690,7 / 665,3 / 669,0 ms. A [análise de UI](evidence/r34/navigation/ui-diagnosis.json) localiza trabalho de avaliação/montagem e comparação inicial do snapshot. O candidato [3cacd3d](https://github.com/gustavomhss/hugr-orchestra/commit/3cacd3d8c31f15797de957a522f9f14e84f7e30d), branch `atlas-first-map`, aplica o curto-circuito inicial, templates SVG por documento e regressão de glyphs/refresh. Retomar pelos gates `47130026918`/`47130035870`/`47130046718`, iniciados sem resultados afirmados aqui, e pela medição do candidato. Não repetir o diagnóstico por perda de contexto nem tratar três navegações como p95 ou ganho demonstrado.
+
+A auditoria original preserva três FAIL de baseline vazio, além de 2.716 PASS. O [suplemento de reconciliação](evidence/r34/navigation/audit-reconciliation.json) prova que os três hashes correspondem ao diff da compactação de `.ci-run.json` pelo runner, com request semanticamente igual e preservação dos sources no cleanup. Não reescrever os FAILs históricos nem alegar que a árvore de preparação estava sem modificações.
+<!-- R34-FIRST-MAP-DIAGNOSTIC: END -->
+
+Usar os dados R33: responseEnd p95 2.208,9 ms desde navegação, corpo de 21.543.120 bytes e responseEnd → DOM p95 1.349,0 ms, sem somar percentis. A latência fria de Ownership permanece separada. Não reabrir C05, alterar budgets/probe ou retomar patches de cache/fingerprint rejeitados sem evidência nova.
+
+O fechamento técnico segue RES-05/RES-07: revisão, correção da violação demonstrada, gates e registro do merge conforme autorização vigente. Composição qualificada não significa todos os resíduos encerrados. O gate humano externo permanece 0/5 e exige ambiente real vinculado; não é substituído por agentes e não suspende trabalho técnico executável. Não houve merge em dev ou deploy por este checkpoint.
+
+---
+
+## Histórico anterior preservado literalmente — checkpoint R33 `57a18d5`
+
+
 # Ponto atual de retomada
 
 Consulte [CURRENT.md](CURRENT.md) para a continuação **R33**. Campanha **IN_PROGRESS / NOT_GRANTED**, desempenho **NOT_CERTIFIED** e humanos **0/5**, com ambiente dos participantes ainda não vinculado. A busca histórica de C05 está **CLOSED** por confirmação do responsável. Não reiniciar essa busca nem interpretar os estados globais antigos como uma nova fila de implementação.

@@ -1,0 +1,182 @@
+{
+  "schema": "atlas-r34-navigation-diagnostic-preparation-v1",
+  "state": "PREPARED_STATIC_REVIEW_ONLY_NOT_EXECUTED",
+  "sourceBase": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+  "productBase": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+  "atlasQualifiedBase": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+  "historicalHarnessSource": "4e1905d3d6ed7b7f09ed30ed596c5226ea1befa7",
+  "promoteOnly": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-navigation-profile.spec.ts",
+      "bytes": 25574,
+      "sha256": "6d0a4302ed9cf208e786b685b31fbeae8eb7716b6e20ea490919f5911d5bc31d",
+      "gitBlob": "713986c317c729c243557f7a68f38133dfc5bb16"
+    },
+    {
+      "path": ".ci-run.json",
+      "bytes": 285,
+      "sha256": "b6d0933146f06eccc1d1890f380406cd3c6039096509a655b02fea52712b6497",
+      "gitBlob": "f4a628cf7283cfafca7a0cf66cf161d0b8e0ff59"
+    }
+  ],
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/performance/atlas/atlas-navigation-profile.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/performance/playwright.config.ts",
+    "benchmarkRenderer": "current"
+  },
+  "sourceBindings": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-browser-profile.spec.ts",
+      "ref": "4e1905d3d6ed7b7f09ed30ed596c5226ea1befa7",
+      "gitBlob": "069b55b7a6ac4d828e0269c2831aadda674c842a",
+      "localGitBlob": "069b55b7a6ac4d828e0269c2831aadda674c842a",
+      "verified": true,
+      "sha256": "f825a8b9716bbe7c3512866928e762e974dcff7aab26341a14f1e0b6209bdaf9",
+      "bytes": 23637
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "b777fa26edda43ab33f11d26fb2f264707aef414",
+      "localGitBlob": "b777fa26edda43ab33f11d26fb2f264707aef414",
+      "verified": true,
+      "sha256": "9769688eafa0282b79ad4d2e9f7e3d72d99a6c356c385ad51ebf372dee227371",
+      "bytes": 9563
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "ec5d1ba0ebfaad94279e33cde6f0942580431c49",
+      "localGitBlob": "ec5d1ba0ebfaad94279e33cde6f0942580431c49",
+      "verified": true,
+      "sha256": "d55f2334ed66dcf296a2ead0ee07ad83c8d147937f27e5daf7c8758fbe245361",
+      "bytes": 23131
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "751c35769018a066eefdd2ea7ef5a67279d9f27f",
+      "localGitBlob": "751c35769018a066eefdd2ea7ef5a67279d9f27f",
+      "verified": true,
+      "sha256": "321cce90ee798a1551af621806b708c2ef27eec60ed51070aadb731adb533540",
+      "bytes": 9435
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-event-timing.ts",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "b41f5d804cf1d1fb41f526f6ae1bc177da5aafdf",
+      "localGitBlob": "b41f5d804cf1d1fb41f526f6ae1bc177da5aafdf",
+      "verified": true,
+      "sha256": "b2f7f6de10f8b37f2fdaf574204f3492b33af25c6d16e3a9e85b6094ccb36871",
+      "bytes": 11614
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "a31d6b3f3bef3bea9f79198237b363e05b7e0636",
+      "localGitBlob": "a31d6b3f3bef3bea9f79198237b363e05b7e0636",
+      "verified": true,
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+      "bytes": 1289
+    },
+    {
+      "path": "AGENTS.md",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "localGitBlob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "verified": true,
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9",
+      "bytes": 16583
+    },
+    {
+      "path": "packages/app-shell/AGENTS.md",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03",
+      "localGitBlob": "a9ed3dc797d2756089a032e75bc0ab77256b3a03",
+      "verified": true,
+      "sha256": "085a84754d37145690b286ea7f37103be07511d361e34c807fe08af27d5df9a9",
+      "bytes": 5333
+    }
+  ],
+  "requiredReading": {
+    "repositoryInstructions": [
+      "AGENTS.md",
+      "packages/app-shell/AGENTS.md",
+      "packages/app-shell/e2e/AGENTS.md",
+      "packages/app-shell/e2e/performance/AGENTS.md"
+    ],
+    "noNestedInstructionAt": [
+      "packages/app-shell/e2e/orchestra/AGENTS.md",
+      "packages/app-shell/e2e/performance/atlas/AGENTS.md"
+    ],
+    "officialPlaywrightGuides": [
+      "https://playwright.dev/docs/best-practices",
+      "https://playwright.dev/docs/actionability",
+      "https://playwright.dev/docs/test-assertions",
+      "https://playwright.dev/docs/locators",
+      "https://playwright.dev/docs/network",
+      "https://playwright.dev/docs/browser-contexts"
+    ]
+  },
+  "expectedRun": {
+    "platform": "Linux GitHub Actions",
+    "productionChannel": true,
+    "workers": 1,
+    "retries": 0,
+    "repeatEach": 3,
+    "navigationsPerRepeat": 1,
+    "totalNavigations": 3,
+    "selections": 0,
+    "selectionWarmups": 0,
+    "unchangedNativeFixture": true,
+    "unchangedBitmapHelper": true,
+    "unchangedPerformanceConfig": true
+  },
+  "artifactRules": {
+    "rawStaging": "OS tmpdir, realpath checked outside GITHUB_WORKSPACE",
+    "compression": "lossless gzip; every payload records encoded and decoded bytes/SHA256",
+    "exportTiming": "after native.close attempt; also executes on failure",
+    "publishedOwnPayloadExtensions": [
+      ".gz"
+    ],
+    "otherUnchangedOutputs": [
+      ".png from existing bitmap helper",
+      ".json native and diagnostic receipts",
+      ".log native fixture log"
+    ],
+    "observerUnchangedFromR32": true,
+    "partialBody": "preserved in finally when original snapshot response headers arrived; marked unvalidated if readiness failed",
+    "trace": "partial stream bytes preserved, dataLoss/streamComplete explicit",
+    "cleanup": "native/context/CDP close attempted; gzip exports integrity-checked; stagingRemoved observed with existsSync"
+  },
+  "corpusRules": [
+    "Browser snapshot manifest and catalog match original native binding; code revision equals GITHUB_SHA.",
+    "Node/edge counts equal binding. Generated e2e output/report paths are rejected in native catalog.",
+    "Full body and readManifest, catalog counts and exact JSON catalog/node/edge hashes preserved without sorting or normalization.",
+    "Root compares native code/index/catalog corpus evidence across all three repeats before analysis; gzip extension alone is not a retrospective corpus certificate."
+  ],
+  "qualification": "DIAGNOSTIC_ONLY_NOT_A_PERFORMANCE_VERDICT",
+  "limits": [
+    "No local product/test/build/type/generator execution was performed.",
+    "No GitHub mutation or CI launch was performed by this agent.",
+    "The profiler changes workload behavior; do not compare these latencies to the unprofiled 306 samples.",
+    "Negative CPU timeDeltas are preserved; do not sum/clamp them as physical durations.",
+    "Three first maps identify code paths; they do not qualify a p95, physical paint, INP or human acceptance.",
+    "Source maps are best-effort only when advertised; failures are recorded, not invented.",
+    "No product patch is proposed: Icon template caching and speculative model caching were declined."
+  ],
+  "recommendedGates": [
+    "Existing E2E types command over the final diagnostic snapshot; e2e/tsconfig includes ./performance/atlas/**/*.ts.",
+    "Existing performance Playwright config and request, three repeats, exact new spec path."
+  ],
+  "sourceChangesOutsideSpec": []
+}

@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "kind": "r34-native-readonly-no-patch-review",
+  "decision": "NO_ADDITIONAL_NATIVE_PRODUCT_PATCH_RECOMMENDED",
+  "canonicalHead": "57a18d59fdee108850c6b80fa0ed8a51e7c8072d",
+  "composedBase": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+  "productQualifiedCommit": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+  "sourceBindingsFile": "source-bindings.json",
+  "sourceBindingsSha256": "b479c1ce99a4daf34cf3757361c8d28826a27496e939345c50115019413c3015",
+  "scope": "Native snapshot read, manifest construction and Server snapshot response. No new collection.",
+  "actions": {
+    "productFilesChanged": 0,
+    "newCaches": 0,
+    "githubMutations": 0,
+    "ciRunsStarted": 0,
+    "productTestsBuildsTypechecksExecutedLocally": 0,
+    "subagentsSpawned": 0,
+    "localExecution": "Only JSON/gzip/hash/stack-count data analysis."
+  },
+  "evidence": {
+    "snapshotProfile": {
+      "runId": 47101549099,
+      "snapshot": "3c49bfd0ffa27e88153e605279a42db67be55ac1",
+      "receiptSha256": "8d1441c2bb7a67167a5d3288b9488a5dd9b2ac466ebfbd1bef5b960f5fe85a9a",
+      "profiles": [
+        {
+          "sequence": 1,
+          "file": "atlas-snapshot-profile-1.json.gz",
+          "gzipSha256": "11010b9755bff2e9a9b2141244a9432997dfdfcabadbcbdf76b13293f8964e83",
+          "rawSha256": "1021658134adbf6c3039ac8d0a3844186c2ecbc5469c10cc5be1178325a09dff",
+          "gitBlob": "b6a2ba7fb6b6934e33cd73948abe36eae7d276cf",
+          "stacks": 198,
+          "handlerElapsedMs": 1069.391610999999
+        },
+        {
+          "sequence": 2,
+          "file": "atlas-snapshot-profile-2.json.gz",
+          "gzipSha256": "1fc4ccbab70e9dbffc56d168db7e4049c7a3538e7a5607c519b663a052fa00be",
+          "rawSha256": "cb73ef33b79869028854fbeb8780a7c480e97fe8882e47e56f917b0f4eabf881",
+          "gitBlob": "c32e05df0b020f762e3e482ab81569f1fa218e9b",
+          "stacks": 221,
+          "handlerElapsedMs": 1480.4680039999657
+        },
+        {
+          "sequence": 3,
+          "file": "atlas-snapshot-profile-3.json.gz",
+          "gzipSha256": "3297fa75ecdb8ea9be5b4c213eded327f412774971abcfac308d80713093ec63",
+          "rawSha256": "f32f68486495650e5752a678d9ced1414f7b3b0c11fc6d140cd8ed0d981b414b",
+          "gitBlob": "a8f9945b974475f094f4fcf504190ec9c3b83c47",
+          "stacks": 201,
+          "handlerElapsedMs": 1114.114763999998
+        }
+      ],
+      "rawStacks": 620,
+      "samplerMicroseconds": 5000,
+      "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED"
+    },
+    "latestBenchmark": {
+      "runId": 47106624728,
+      "snapshot": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "reviewSha256": "9d167ee37f683b3df5ff085c2fe1a29f2ec82d2f0ff78bea19b7a5e595b1b30f",
+      "gitBlob": "48732ddc8fcce8cdbc1635dcc1e1226cb52f6ea4",
+      "population": {
+        "planned": 306,
+        "attempted": 306,
+        "observed": 306,
+        "eventTimingPlanned": 204,
+        "eventTimingRecords": 204,
+        "eventTimingQualified": 204,
+        "eventTimingInconclusive": 0,
+        "bitmapReferences": 306,
+        "uniquePngs": 15
+      },
+      "bitmapFirstMapP95ms": 3497.3000000000466,
+      "snapshotTTFBp95ms": 1456.8000000000466,
+      "snapshotResponseEndP95ms": 2208.899999999907,
+      "responseEndToDomObservationP95ms": 1349.0
+    },
+    "byteIdentity": "Local receipt, all three compressed raw profiles and latest benchmark review match Git blobs listed at canonical head 57a18."
+  },
+  "profileDecomposition": {
+    "exclusiveOuterGroups": {
+      "other": {
+        "stacks": 16,
+        "percentOfRawStacks": 2.5806451612903225
+      },
+      "nativeCapturedSnapshot": {
+        "stacks": 432,
+        "percentOfRawStacks": 69.6774193548387
+      },
+      "inputEligibility": {
+        "stacks": 75,
+        "percentOfRawStacks": 12.096774193548388
+      },
+      "fullInputEquality": {
+        "stacks": 97,
+        "percentOfRawStacks": 15.64516129032258
+      }
+    },
+    "freshArtifactSha256": {
+      "total": {
+        "stacks": 122,
+        "percentOfRawStacks": 19.677419354838708
+      },
+      "chains": [
+        {
+          "frames": [
+            "update",
+            "artifactDigest",
+            "readArtifact",
+            "read",
+            "readCatalogIndex",
+            "capturedSnapshot"
+          ],
+          "stacks": 122
+        }
+      ]
+    },
+    "readDigestImmediateCallers": {
+      "readCatalogCode": {
+        "stacks": 15,
+        "percentOfRawStacks": 2.4193548387096775
+      },
+      "readCatalogCodeWitness": {
+        "stacks": 18,
+        "percentOfRawStacks": 2.903225806451613
+      },
+      "snapshotReadManifest": {
+        "stacks": 89,
+        "percentOfRawStacks": 14.35483870967742
+      },
+      "identifyReadManifest": {
+        "stacks": 6,
+        "percentOfRawStacks": 0.967741935483871
+      }
+    },
+    "readDigestPartsByImmediateCaller": {
+      "readCatalogCode": {
+        "other": 2,
+        "kernelHash": 13
+      },
+      "readCatalogCodeWitness": {
+        "kernelHash": 16,
+        "tuples": 2
+      },
+      "snapshotReadManifest": {
+        "kernelHash": 29,
+        "tuples": 27,
+        "canonicalization": 29,
+        "other": 4
+      },
+      "identifyReadManifest": {
+        "tuples": 6
+      }
+    },
+    "sameDataSelfFrames": {
+      "sameData": 71,
+      "": 20,
+      "every": 5,
+      "keys": 1
+    },
+    "eligibilitySelfFrames": {
+      "getOwnPropertyDescriptor": 25,
+      "plainData": 24,
+      "ownKeys": 13,
+      "every": 7,
+      "": 6
+    }
+  },
+  "findings": [
+    {
+      "id": "fresh-index-fingerprint",
+      "basis": "MEASURED_AND_SOURCE_VERIFIED",
+      "paths": [
+        "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+        "modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts"
+      ],
+      "finding": "122 stacks are update -> artifactDigest -> readArtifact -> read -> readCatalogIndex -> capturedSnapshot. The catalog reader performs no second SHA256. createReadSources already returns the same captured value for repeated path requests.",
+      "decision": "Preserve the fresh-byte SHA256 discriminator and canonical kernel digest. Do not add a metadata shortcut or another capture cache."
+    },
+    {
+      "id": "http-proof-walks",
+      "basis": "MEASURED_AND_SOURCE_VERIFIED",
+      "paths": [
+        "packages/server/src/atlas-snapshot-response.ts"
+      ],
+      "finding": "97 stacks are full equality and 75 eligibility. The generic context callback occurs after eligibility and before equality, so moving/fusing equality into the first traversal can observe a different input or entry generation. Existing order, prototypes, descriptors, budgets, -0/undefined, clones, yield behavior and failure fallback remain required.",
+      "decision": "Do not revive the rejected traversal fusion. One explicit keys self sample does not justify attributing the equality stage to Object.keys or adding a retained-key cache."
+    },
+    {
+      "id": "git-witness-canonical-digest",
+      "basis": "MEASURED_COST_WITH_INFERRED_OPPORTUNITY",
+      "paths": [
+        "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts"
+      ],
+      "finding": "readCatalogCode and readCatalogCodeWitness independently recapture Git stage text. The witness accounts for 18 readDigest stacks (2.90% of 620). Exact fresh-text equality could in principle reuse a prior canonical digest within a capture; the final Git read must remain.",
+      "decision": "No patch: this is a small inferred opportunity, not a demonstrated substantial latency reduction. No new retained cache is proposed."
+    },
+    {
+      "id": "manifest-canonicalization",
+      "basis": "MEASURED_COST_WITHOUT_SMALL_PROVEN_REPLACEMENT",
+      "paths": [
+        "modules/atlas/packages/adapter-io/src/surface/read-manifest.ts",
+        "modules/atlas/packages/adapter-io/src/surface/read-source.ts"
+      ],
+      "finding": "readDigest has 89 stacks with immediate caller snapshotReadManifest and 6 with identifyReadManifest. This establishes canonicalization/hash work, but does not isolate the observationDigest call from the other manifest digest calls. Full native observation values participate in identity.",
+      "decision": "Do not replace the canonicalization or skip hashing via unchanged HEAD/manifest/index metadata. A persistent subtree or result cache would need its own exact-content proof, retention bounds and measured benefit; none is justified for this small R34 change."
+    },
+    {
+      "id": "ancestor-memo-already-integrated",
+      "basis": "SOURCE_VERIFIED",
+      "paths": [
+        "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts"
+      ],
+      "finding": "The current source includes the qualified per-call ancestor memo. read-source, read-manifest, read-catalog-index and atlas-snapshot-response retain the profiled blobs; all seven inspected source/instruction blobs are identical on 57a18 and the composed R34 base 1dd975.",
+      "decision": "Keep the existing memo; do not duplicate it or imply the older profile measures its current stack proportion."
+    }
+  ],
+  "recommendation": {
+    "native": "Close this R34 native/server pass without a product patch or fresh native profiling.",
+    "coordination": "Do not hold or duplicate the parent composition/type gates for this investigation.",
+    "nextEvidence": "Use the already planned current-browser focal diagnosis to attribute work after the actual snapshot response and through current model/DOM/layout construction. Bind loaded sources and actual resource timestamps; do not reuse removed R32 proxy behavior as current attribution.",
+    "interpretation": "The latest benchmark still observes substantial time before response completion and after it. These per-row distributions are separate; their p95 values are not additive. They do not identify a safe large native optimization."
+  },
+  "limits": [
+    "The three warm native profiles precede the integrated ancestor memo and are not a current R34 end-to-end benchmark.",
+    "Reusing unchanged source blobs supports mechanism inspection, not transferring exact old stack percentages to the composed R34 runtime.",
+    "Stack shares are sampling observations, not wall-time shares, invocation counts or predicted p95 savings.",
+    "Nested digest and native groups overlap and must not be summed with their parent groups.",
+    "Resource Timing is diagnostic and its buffer completeness was not observed; it is not paint or physical presentation.",
+    "No overhead subtraction, corpus reduction, threshold change, synthetic data substitution or human acceptance.",
+    "Historical C05/store search remains closed."
+  ]
+}
