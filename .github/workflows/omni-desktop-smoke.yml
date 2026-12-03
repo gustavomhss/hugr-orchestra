@@ -27,6 +27,14 @@ on:
         description: Isolate app timing from runner keychain ACLs with a disposable credential key per sample
         type: boolean
         default: false
+      keychain_abba:
+        description: Diagnostic same-package ABBA with native Keychain on A and a disposable key on B
+        type: boolean
+        default: false
+      credential_startup_trace:
+        description: Enable credential startup phase receipts in an instrumented retained build
+        type: boolean
+        default: false
       signed_desktop_run:
         description: Optional release-desktop run whose Intel job produced a notarized package of this commit
         required: false
@@ -66,6 +74,33 @@ jobs:
       run:
         shell: bash
     steps:
+      - name: Require an exact retained package for Keychain ABBA
+        if: inputs.keychain_abba
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          REUSED_RUN: ${{ inputs.reuse_packaged_run }}
+          COMPARISON_RUN: ${{ inputs.comparison_run }}
+          SIGNED_RUN: ${{ inputs.signed_desktop_run }}
+          EXPECT_BUNDLED_CLI: ${{ inputs.expect_bundled_cli }}
+          EXPECT_LIVE_TREE: ${{ inputs.expect_live_tree }}
+          MIGRATED_PROFILE: ${{ inputs.migrated_profile }}
+          CREDENTIAL_STARTUP_TRACE: ${{ inputs.credential_startup_trace }}
+        run: |
+          set -euo pipefail
+          [[ "$REUSED_RUN" =~ ^[0-9]+$ && -z "$COMPARISON_RUN" && -z "$SIGNED_RUN" ]]
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$EXPECT_BUNDLED_CLI" == true && "$EXPECT_LIVE_TREE" == true && "$MIGRATED_PROFILE" == true ]]
+          [[ "$CREDENTIAL_STARTUP_TRACE" == true ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSED_RUN" |
+            jq -e '.status == "completed" and .path == ".github/workflows/omni-desktop-smoke.yml"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSED_RUN/jobs?per_page=100" |
+            jq -e '.jobs | any(.name == "Package current dev for Mac Intel" and
+              (.steps | any(.name == "Build actual macOS Desktop side by side" and .conclusion == "success")) and
+              (.steps | any(.name == "Archive app bundle and build provenance" and .conclusion == "success")) and
+              (.steps | any(.name == "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02" and .conclusion == "success")))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSED_RUN/artifacts?per_page=100" |
+            jq -e 'any(.artifacts[]; .name == "activity-monitor-mac-intel" and .expired == false)' >/dev/null
       - name: Checkout the requested source
         if: inputs.migrated_profile || (inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == '')
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -167,6 +202,8 @@ jobs:
           COMPARISON_RUN: ${{ inputs.comparison_run }}
           COMPARISON_SHA: ${{ inputs.comparison_sha }}
           COMPARISON_FILE_KEY: ${{ inputs.comparison_file_key }}
+          KEYCHAIN_ABBA: ${{ inputs.keychain_abba }}
+          CREDENTIAL_STARTUP_TRACE: ${{ inputs.credential_startup_trace }}
           SIGNED_RUN: ${{ inputs.signed_desktop_run }}
           EXPECT_BUNDLED_CLI: ${{ inputs.expect_bundled_cli }}
           EXPECT_LAZY_DRAFTS: ${{ inputs.expect_lazy_drafts }}
@@ -179,7 +216,7 @@ jobs:
           import assert from "node:assert/strict"
           import { Database } from "bun:sqlite"
           import { randomBytes } from "node:crypto"
-          import { copyFileSync, existsSync, mkdirSync, realpathSync, writeFileSync } from "node:fs"
+          import { copyFileSync, existsSync, mkdirSync, realpathSync, statSync, writeFileSync } from "node:fs"
           import { homedir } from "node:os"
           import { basename, dirname, join } from "node:path"
 
@@ -268,7 +305,9 @@ jobs:
             if (fixtureFileKey) {
               const directory = join(desktopTemp, "data", "orchestra")
               mkdirSync(directory, { recursive: true, mode: 0o700 })
-              writeFileSync(join(directory, "credential.key"), randomBytes(32).toString("base64"), { mode: 0o600, flag: "wx" })
+              const key = join(directory, "credential.key")
+              writeFileSync(key, randomBytes(32).toString("base64"), { mode: 0o600, flag: "wx" })
+              assert.equal(statSync(key).mode & 0o777, 0o600)
             }
             const archive = join(desktopTemp, "historical.sqlite")
             const historical = new Database(archive)
@@ -649,7 +688,7 @@ jobs:
                 console.log("The first trusted Live recovery request opened the Mac outbox")
               }
               const versionMs = await verifyCli()
-              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, migratedProfile, fixtureFileKey, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, keychainArm: process.env.KEYCHAIN_ARM, packageSha256: process.env.PACKAGE_SHA256, credentialStartupTrace: process.env.ORCHESTRA_CREDENTIAL_STARTUP_TRACE === "1", credentialMode: fixtureFileKey ? "disposable-file-key" : "system-keychain", migratedProfile, fixtureFileKey, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
               console.log(`Packaged application archive is ${archiveBytes} bytes`)
               console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
               if (memberProof?.error) console.error("Packaged Monitor live tree proof failed", memberProof.error)
@@ -686,6 +725,43 @@ jobs:
             await desktop.exited
           }
           TS
+          if [[ "$CREDENTIAL_STARTUP_TRACE" == true ]]; then
+            export ORCHESTRA_CREDENTIAL_STARTUP_TRACE=1
+          fi
+          if [[ "$KEYCHAIN_ABBA" == true ]]; then
+            [[ -n "$REUSED_RUN" && -z "$COMPARISON_RUN" && -z "$SIGNED_RUN" && "$MIGRATED_PROFILE" == true ]]
+            [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ && "$CREDENTIAL_STARTUP_TRACE" == true && "$ORCHESTRA_CREDENTIAL_STARTUP_TRACE" == 1 ]]
+            baseline="$PWD"
+            package_sha256="$(shasum -a 256 orchestra-mac-intel.zip | awk '{print $1}')"
+            sw_vers
+            sysctl -n hw.model hw.logicalcpu
+            for arm in a1 b1 b2 a2; do
+              arm_dir="$baseline/keychain-abba/$arm"
+              mkdir -p "$arm_dir"
+              ditto -x -k "$baseline/orchestra-mac-intel.zip" "$arm_dir"
+              cp "$baseline/build.json" "$arm_dir/"
+              app_id="$(plutil -extract CFBundleIdentifier raw -o - "$arm_dir/HuGR Orchestra Beta.app/Contents/Info.plist")"
+              [[ "$app_id" == ai.hugr.orchestra.beta ]]
+              profile="$HOME/Library/Application Support/$app_id"
+              [[ ! -e "$profile" ]]
+              fixture_file_key=false
+              if [[ "$arm" == b* ]]; then fixture_file_key=true; fi
+              echo "::group::Keychain ABBA $arm, $SOURCE_SHA, $REUSED_RUN, package $package_sha256, file key $fixture_file_key"
+              (
+                cd "$arm_dir"
+                SOURCE_SHA="$SOURCE_SHA" REUSED_RUN="$REUSED_RUN" RECORD_PAIRED_SAMPLE=1 COMPARISON_FILE_KEY="$fixture_file_key" KEYCHAIN_ARM="$arm" PACKAGE_SHA256="$package_sha256" bun "$baseline/.activity-mac-proof.ts"
+              )
+              echo '::endgroup::'
+              rm -rf "$profile" "$arm_dir/desktop-tmp" "$arm_dir/HuGR Orchestra Beta.app"
+            done
+            jq -s '[.[] | {source, keychainArm, packageSha256, credentialStartupTrace, credentialMode, migratedProfile, fixtureFileKey, pinnedBytes, sidebarReadyMs, authenticatedMs, monitorReadyMs, phaseMs, cliPreparationMs, childStartupMs, memberProof}]' \
+              keychain-abba/{a1,b1,b2,a2}/mac-first-use.json | tee keychain-abba/summary.json
+              jq -e 'length == 4 and .[0].fixtureFileKey == false and .[1].fixtureFileKey == true and .[2].fixtureFileKey == true and .[3].fixtureFileKey == false and
+                ([.[].packageSha256] | unique | length) == 1 and
+                all(.[]; .source == $sha and .credentialStartupTrace == true and .migratedProfile == true and .pinnedBytes >= 1380000000 and .memberProof.pid > 0)' \
+              --arg sha "$SOURCE_SHA" keychain-abba/summary.json >/dev/null
+            exit
+          fi
           if [[ -z "$COMPARISON_RUN" ]]; then
             bun .activity-mac-proof.ts
             exit
@@ -726,7 +802,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: activity-monitor-mac-first-use-evidence
+          name: activity-monitor-mac-first-use-evidence${{ inputs.keychain_abba && '-keychain-abba' || '' }}
           path: |
             ${{ runner.temp }}/activity-monitor/mac-first-use.json
             ${{ runner.temp }}/activity-monitor/monitor-mac-trees.png
@@ -734,6 +810,8 @@ jobs:
             ${{ runner.temp }}/activity-monitor/monitor-mac-members.png
             ${{ runner.temp }}/activity-monitor/comparison/**/*.json
             ${{ runner.temp }}/activity-monitor/comparison/**/*.png
+            ${{ runner.temp }}/activity-monitor/keychain-abba/**/*.json
+            ${{ runner.temp }}/activity-monitor/keychain-abba/**/*.png
           if-no-files-found: error
           retention-days: 7
 
