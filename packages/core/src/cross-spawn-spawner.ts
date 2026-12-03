@@ -23,7 +23,7 @@ import {
 import * as NodeChildProcess from "node:child_process"
 import { PassThrough } from "node:stream"
 import launch from "cross-spawn"
-import { toError, toPlatformError } from "./child-process-common"
+import { signalExitCode, toError, toPlatformError } from "./child-process-common"
 import { fds, pipeline, stdin, stdio } from "./cross-spawn-command"
 import { makeGlobalNode } from "./effect/app-node"
 import { filesystem, path } from "./effect/app-node-files"
@@ -308,13 +308,7 @@ const legacy = (options?: { windowsHide?: boolean }) => Effect.gen(function* () 
             isRunning: Effect.map(Deferred.isDone(signal), (done) => !done),
             exitCode: Effect.flatMap(Deferred.await(signal), ([code, signal]) => {
               if (Predicate.isNotNull(code)) return Effect.succeed(ExitCode(code))
-              return Effect.fail(
-                toPlatformError(
-                  "exitCode",
-                  new Error(`Process interrupted due to receipt of signal: '${signal}'`),
-                  command,
-                ),
-              )
+              return signalExitCode(signal, command)
             }),
             kill: (opts?: ChildProcess.KillOptions) => {
               const sig = opts?.killSignal ?? "SIGTERM"

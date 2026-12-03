@@ -1,12 +1,15 @@
 // What the legacy (cross-spawn) and the omni Effect spawners share: flattening a piped command, turning a failure into
 // a PlatformError that names the command, and reading the stdio options. No process is started from here.
 
+import { Context, Effect } from "effect"
+import { constants } from "node:os"
 import type * as Arr from "effect/Array"
 import * as Duration from "effect/Duration"
 import * as Sink from "effect/Sink"
 import * as Stream from "effect/Stream"
 import * as PlatformError from "effect/PlatformError"
 import type * as ChildProcess from "effect/unstable/process/ChildProcess"
+import { ExitCode } from "effect/unstable/process/ChildProcessSpawner"
 
 export const toError = (err: unknown): Error =>
   err instanceof globalThis.Error ? err : new globalThis.Error(String(err))
@@ -84,6 +87,20 @@ export const toPlatformError = (
     syscall: err.syscall,
     cause: err,
   })
+
+export const ReportSignalExitCode = Context.Reference<boolean>("@orchestra/ChildProcess/ReportSignalExitCode", {
+  defaultValue: () => false,
+})
+
+export function signalExitCode(signal: string | null, command: ChildProcess.Command) {
+  return Effect.flatMap(ReportSignalExitCode, (report) => {
+    const signals: Readonly<Record<string, number | undefined>> = constants.signals
+    const number = report && process.platform !== "win32" && signal !== null ? signals[signal] : undefined
+    return number === undefined
+      ? Effect.fail(toPlatformError("exitCode", new Error(`Process interrupted due to receipt of signal: '${signal}'`), command))
+      : Effect.succeed(ExitCode(128 + number))
+  })
+}
 
 /** The plain shape of a stdio option: "pipe" (also for "overlapped"), "inherit", "ignore", "stream" or "sink". */
 export function kind(cfg: unknown): string {

@@ -205,7 +205,7 @@ if ($statement.memberPid) {
   if (!$birth -or [Math]::Floor([decimal]$birth / 10) -ne [Math]::Floor([decimal]$statement.cimBirth / 10)) {
     throw "The selected process no longer has its captured Windows creation time"
   }
-  $required += Normalize-Ocr ('{0}:{1}' -f $statement.memberPid, $birth)
+  $memberIdentityPattern = '(?<![0-9])' + [regex]::Escape([string]$statement.memberPid) + '[^\p{L}\p{N}]{1,3}' + [regex]::Escape([string]$birth) + '(?![0-9])'
 }
 $deadline = [DateTime]::UtcNow.AddSeconds(15)
 
@@ -251,6 +251,10 @@ do {
     }
     $normalizedDetail = Normalize-Ocr $detail
     $missing = @($required | Where-Object { !$_ -or $normalizedDetail.IndexOf($_, [StringComparison]::OrdinalIgnoreCase) -lt 0 })
+    if ($statement.memberPid) {
+      $memberLines = @($detail -split "`r?`n" | Where-Object { [regex]::IsMatch($_, $memberIdentityPattern) })
+      if ($memberLines.Count -ne 1) { $missing += "Member PID and creation time: $($statement.memberPid):$birth" }
+    }
     if ($statement.generation) {
       $generationPattern = '(?<![A-Za-z0-9])Generation:\s*"?([0-9]+|[Il])"?(?![A-Za-z0-9])'
       $generationMatch = [regex]::Match($normalizedDetail, $generationPattern, [Text.RegularExpressions.RegexOptions]::IgnoreCase)
