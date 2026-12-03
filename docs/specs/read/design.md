@@ -1,6 +1,6 @@
 # Read evolution: capabilities with a small model interface
 
-Status: **advanced contract proposed; WP01 and the WP02 text/directory foundation qualified; model evaluation NOT_RUN**. Scope approved by the owner on 2026-12-03. The exact public spelling remains subject to the finite evaluation in [model-evaluation.md](model-evaluation.md).
+Status: **WP01, WP02 text/directory foundations and WP03 structural reading implemented; qualified within their declared deterministic scopes; model evaluation NOT_RUN**. Scope approved by the owner on 2026-12-03. The exact public spelling remains subject to the finite evaluation in [model-evaluation.md](model-evaluation.md).
 
 ## Goal
 
@@ -44,7 +44,11 @@ Acquisition also needs a running cap when a small file grows after stat. A separ
 
 ## Implemented foundation
 
-WP02 currently exposes `read({ path, offset?, limit? })` and `read({ ref })`, with exactly one source form. A ref is used alone. Completed ordinary text remains unchanged; partial results supply prepared continuations or retained recovery. Receipts are finalized after generic bounding and the context-pressure nudge. This is the text/directory foundation, not the complete structural candidate below. See [wp02-evidence.md](wp02-evidence.md) for source, limits, review and actual CI.
+The current runtime exposes `read({ path, offset?, limit?, select? })` and `read({ ref })`, with exactly one source form. A ref is used alone, and select cannot combine with offset. Select is a closed choice of symbol, heading, JSON Pointer or explicit outline. Completed ordinary text remains unchanged; structural parsers and language-server work run only after an explicit structural request. Ordinary paging, prepared continuations, retained replay and final coverage continue to use WP02's canonical settlement.
+
+WP03 connects literal structural spans and generated outline navigation to those receipts. `scope` identifies the entire selected UTF-16 source span; `delivered.complete` identifies completeness of this invocation's rendered page, so `more:true` can still require continuation. Generated outline/candidate labels do not claim literal source bytes. Ready candidate refs identify their actual selector when known and always retain exact source bounds.
+
+The broader candidate below remains a roadmap: `since`, page/cell adapters, cross-session evidence and the inspection UI are not implemented. The fifth field's actual-model task benefit and provider-token cost remain unmeasured. See [wp02-evidence.md](wp02-evidence.md) and [wp03-evidence.md](wp03-evidence.md) for pinned sources, limits and CI.
 
 ## Public interface candidate
 

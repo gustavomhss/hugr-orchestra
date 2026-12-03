@@ -141,12 +141,12 @@ Shared-evidence and UI work need explicit unauthorized replay, missing context, 
 
 | Evidence | Current value |
 |---|---|
-| Implementation source | WP01 corrected base: a241c1dc52b83cb0fad3eae2b3c66093ef1345a4. WP02 references/coverage: 300245fad4ec10a6b07588e7b3ab47f7ef2c4517. Complete C0/C1/C2 comparison builds not yet frozen. |
+| Implementation source | WP01 corrected base: a241c1dc52b83cb0fad3eae2b3c66093ef1345a4. WP02 references/coverage: 300245fad4ec10a6b07588e7b3ab47f7ef2c4517. WP03 structural source is pinned in wp03-evidence.md. Complete C0/C1/C2 comparison builds not yet frozen; select.since is not implemented. |
 | Model IDs and provider payloads | MODEL_SELECTION_PENDING |
-| Deterministic CI receipt | WP01 passed. WP02 text/directory/reference gate passed: 178 tests and full core typecheck; see wp02-evidence.md. Structural/delta/adapter invariants remain pending. |
+| Deterministic CI receipt | WP01 passed. WP02 text/directory/reference gate passed: 178 tests and full core typecheck; see wp02-evidence.md. WP03 structural invariants are recorded separately in wp03-evidence.md. Delta/adapter invariants remain pending. |
 | Pilot raw episodes | NOT_RUN |
 | Extended scenarios and reason | NOT_RUN |
 | Chosen candidate and measured rationale | PENDING |
-| Remaining limitations | WP01 and WP02 foundation runtime are qualified within their declared scopes. A four-field surface and approximately 177-word description are source checks, not measured model usability. Actual-model comparison, later capabilities and UI remain unqualified. |
+| Remaining limitations | WP01–WP03 runtime evidence is limited to each declared deterministic scope. The current five-field interface and sub-180-word description are source checks, not measured model usability. Provider schema/token accounting, actual-model comparison, separate parser/server latency, later capabilities and UI remain unqualified. |
 
 Evaluation is complete when the contract is correct, the finite pilot has run, differences and uncertainty are recorded, and a surface has been chosen. A documentation-only PR does not satisfy this gate.

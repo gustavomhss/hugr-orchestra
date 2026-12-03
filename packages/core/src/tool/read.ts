@@ -12,6 +12,9 @@ import { AbsolutePath } from "../schema"
 import { FileReads } from "./file-reads"
 import { ToolPermissionFailure } from "./permission-failure"
 import { ReadEvidence } from "./read-evidence"
+import { ReadSelect } from "./read-select"
+import { ReadStructure } from "./read-structure"
+import { ReadSymbols } from "./read-symbols"
 import { ReadReferences } from "./read-references"
 import { ReadToolFileSystem } from "./read-filesystem"
 import { ToolRegistry } from "./registry"
@@ -26,7 +29,10 @@ const Input = Schema.Struct({
     description: "The 1-based directory entry or text line offset; use only with path",
   }),
   limit: ReadToolFileSystem.PageInput.fields.limit.annotate({
-    description: "Maximum directory entries or text lines; use only with path",
+    description: "Maximum text lines, directory entries or outline entries; use only with path",
+  }),
+  select: ReadSelect.Input.pipe(Schema.optional).annotate({
+    description: "Select one symbol, exact Markdown heading, JSON Pointer, or outline. Requires path; do not combine with offset.",
   }),
   ref: Schema.String.pipe(Schema.optional).annotate({
     description: "Copy a supplied read reference. Use ref alone; it fixes source, revision, position and maximum budget.",
@@ -41,7 +47,7 @@ const ReplayPage = Schema.Struct({
   end: Schema.Number,
   total: Schema.Number,
 })
-const Output = Schema.Union([FileSystem.Content, ReadToolFileSystem.TextPage, ReadToolFileSystem.ListPage, ReplayPage])
+const Output = Schema.Union([FileSystem.Content, ReadToolFileSystem.TextPage, ReadToolFileSystem.ListPage, ReplayPage, ReadStructure.Page])
 const Navigation = Schema.Struct({
   ref: Schema.String.pipe(Schema.optional),
   path: Schema.String.pipe(Schema.optional),
@@ -65,22 +71,24 @@ const layer = Layer.effectDiscard(
     const reads = yield* FileReads.Service
     const references = yield* ReadReferences.Service
     const outputs = yield* ToolOutputStore.Service
+    const symbols = yield* ReadSymbols.Service
 
     yield* tools.register({
       [name]: Tool.make({
         description: [
-          "Read a file or list one directory.",
+          "Read a file, a structural selection, or one directory.",
           "",
-          "- Use path with optional offset/limit, or copy a supplied ref alone. References fix source, revision, representation and position; current permissions and output limits still apply. Expired or changed references require a fresh path read.",
-          "- Relative paths resolve from the working directory; external paths ask the owner first.",
-          "- Small UTF-8 files return whole. Offset/limit count 1-based text lines or directory entries, normally within 2000 lines and 50 KB.",
-          "- Follow supplied continuations. Long lines use labeled JSONL fragments; concatenate decoded text. Retained recovery returns JSON text fragments of the original rendering, even if the source changes.",
-          "- Source continuations verify acquired bytes up to 4 MB. Larger sources are explicitly unverified. A source line over 4 MB and impractical recovery budgets are refused.",
-          "- Directories list one level, directories first, with a trailing separator.",
-          "- JPEG, PNG, GIF and WebP images up to 20 MB return attachments. Other binary formats and non-UTF-8 text are refused.",
-          "- Read receipts describe settled output, not what remains in later model context.",
+          "- Use path with optional offset/limit. Small UTF-8 files return whole; ordinary reads never start a language server.",
+          "- For a known target, add select:{symbol:\"name\"}, {heading:\"Title\"}, or {pointer:\"/key/0\"}. Headings match exact inline text. JSON Pointer uses ~0/~1 escapes; an empty pointer selects the root.",
+          "- Request select:{outline:true} for bounded navigation. Ambiguities supply ready refs. Select requires a file up to 4 MB and cannot combine with offset.",
+          "- Copy supplied ref alone to continue or recover. References fix source and position, recheck permissions, and fail on changed source; retained recovery preserves old content.",
+          "- Offset counts 1-based text lines or directory entries. Limit bounds lines/entries; output normally fits 2000 lines and 50 KB. Follow labeled fragments and continuations.",
+          "- Relative paths use the working directory; external paths ask the owner. Directories list one level.",
+          "- JPEG, PNG, GIF and WebP up to 20 MB return attachments. Other binary formats and non-UTF-8 text are refused.",
+          "- Receipts describe settled output, not later context presence.",
         ].join("\n"),
         input: Input,
+        inputParseOptions: { onExcessProperty: "error" },
         output: Presentation,
         structured: Output,
         toStructuredOutput: ({ output }) => Schema.decodeUnknownSync(Output)(output.body),
@@ -88,9 +96,10 @@ const layer = Layer.effectDiscard(
         execute: (input, context) =>
           Effect.gen(function* () {
             if ((input.path === undefined) === (input.ref === undefined) ||
-              (input.ref !== undefined && (input.offset !== undefined || input.limit !== undefined)))
+              (input.ref !== undefined && (input.offset !== undefined || input.limit !== undefined || input.select !== undefined)) ||
+              (input.select !== undefined && input.offset !== undefined))
               return yield* Effect.fail(new ToolFailure({
-                message: 'Use read({"path":"...","offset":1,"limit":200}) or read({"ref":"..."}). A reference must be used alone.',
+                message: 'Use path with optional offset/limit or one select, or copy a supplied ref alone. Do not combine select with offset.',
               }))
             const owner = { sessionID: context.sessionID, callID: context.toolCallID }
             const prepared = input.ref === undefined ? undefined
@@ -167,6 +176,45 @@ const layer = Layer.effectDiscard(
             const type = yield* reader.inspect(absolute)
             if (operation && type !== operation.source.kind)
               return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
+            if (input.select !== undefined || operation?.kind === "span" || operation?.kind === "outline") {
+              if (type !== "file")
+                return yield* new ToolFailure({ message: "Structural selection requires a file. Use path alone to list a directory." })
+              const content = yield* reader.read(absolute, target.resource, {}, maximum, "utf8", operation?.revision.digest)
+              const observed = ReadToolFileSystem.observation(content)
+              if (!("encoding" in content) || content.encoding !== "utf8" || !observed?.acquisition)
+                return yield* new ReadToolFileSystem.BinaryFileError({ resource: target.resource })
+              if (observed.acquisition.source.canonical !== target.canonical)
+                return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
+              const selected = yield* ReadStructure.render({
+                path: target.resource,
+                acquisition: {
+                  ...observed.acquisition,
+                  source: { ...observed.acquisition.source, resource: target.resource },
+                },
+                select: input.select,
+                operation: operation?.kind === "span" || operation?.kind === "outline" ? operation : undefined,
+                limit: input.limit,
+                maximum, owner, references, symbols,
+              })
+              yield* reads.stage({ ...owner, path: target.canonical, digest: observed.digest })
+              const presentation: Presentation = {
+                body: selected.body,
+                notice: selected.notice,
+                ...(selected.next ? { next: { ref: selected.next } } : {}),
+              }
+              const projected = project(presentation)
+              yield* ReadEvidence.stage(owner, {
+                acquisition: selected.acquisition,
+                projectedText: projected.text,
+                bodyStart: projected.bodyStart,
+                encoded: selected.encoded,
+                view: { start: 0, end: selected.acquisition.content.length },
+                maximum,
+                nextOperation: selected.nextOperation,
+                next: selected.next,
+              })
+              return presentation
+            }
             const page = operation
               ? { offset: operation.offset, limit: operation.limit }
               : { offset: input.offset, limit: input.limit }
@@ -249,6 +297,7 @@ const layer = Layer.effectDiscard(
                 error instanceof ReadToolFileSystem.MediaIngestLimitError ||
                 error instanceof ReadToolFileSystem.ReadAcquisitionLimitError ||
                 error instanceof ReadToolFileSystem.ReadOutputBudgetError ||
+                error instanceof ReadToolFileSystem.ReadSelectionLimitError ||
                 error instanceof ReadToolFileSystem.MalformedUtf8Error ||
                 error instanceof ReadToolFileSystem.OffsetOutOfRangeError ||
                 error instanceof ReadToolFileSystem.PathKindError ||
@@ -280,6 +329,7 @@ function project(presentation: typeof Presentation.Encoded) {
       bodyStart: 0,
     }
   const retained = "type" in body && body.type === "retained-page"
+  const encoded = "encoding" in body && body.encoding === "json-fragment"
   const representation = !retained && "representation" in body && body.representation === "line-chunks"
     ? "JSONL source fragments: concatenate each record's decoded text in order." : ""
   const continuation = !presentation.next ? ""
@@ -293,7 +343,7 @@ function project(presentation: typeof Presentation.Encoded) {
     : [presentation.notice, representation,
       "Continue reading source at offset " + presentation.next?.offset + " using the same path."].filter(Boolean).join(" ")
   const content = "entries" in body ? ReadEvidence.directoryText(body.entries)
-    : retained ? JSON.stringify({ text: body.content }) : body.content
+    : encoded ? JSON.stringify({ text: body.content }) : body.content
   const text = header ? header + "\n" + content : content
   return { parts: [{ type: "text" as const, text }], text, bodyStart: header ? header.length + 1 : 0 }
 }
@@ -329,6 +379,6 @@ export const node = makeLocationNode({
   layer,
   deps: [
     ToolRegistry.node, ReadToolFileSystem.node, LocationMutation.node, Image.node,
-    PermissionV2.node, FileReads.node, ReadReferences.node, ToolOutputStore.node,
+    PermissionV2.node, FileReads.node, ReadReferences.node, ToolOutputStore.node, ReadSymbols.node,
   ],
 })

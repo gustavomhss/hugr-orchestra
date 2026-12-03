@@ -136,11 +136,9 @@ const BUILTIN_LEDGER = {
   "packages/tools/src/diff.ts": { values: 2, shipped: null, banner: true }, // atlas-diff is wired to NEITHER transport (see the barrel note)
 
   // ── @atlas/adapter-io — the outer ring, where a reader is most likely to assume "shipped". ────────────
-  "packages/adapter-io/src/poke-file.ts": { values: 3, shipped: null, banner: true }, // the third transport; nothing constructs it (task #36)
-  // Orchestra's packages/core/src/atlas-genesis.ts consumes both readers through the installed
-  // `@orchestra/atlas-boundary/genesis-knowledge` entry bundled by boundary/script/build.ts.
-  // Like surface-mine below, this is shipped host code outside the analyser's packages/*/src subtree.
+  // Orchestra Core calls both Genesis readers through the bundled `./genesis-knowledge` boundary.
   "packages/adapter-io/src/genesis-knowledge.ts": { values: 2, shipped: "boundary/script/build.ts", banner: false },
+  "packages/adapter-io/src/poke-file.ts": { values: 3, shipped: null, banner: true }, // the third transport; nothing constructs it (task #36)
   // Atlas 2 host adapters are real consumers outside this analyser's packages/*/src subtree. The installed
   // boundary ./surface entry exposes prepareWorkspaceOwn to Orchestra packages/core/src/atlas-host.ts and
   // compareWorkspaceImpact to packages/core/src/atlas-impact.ts. No internal no-op caller is manufactured.

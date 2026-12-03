@@ -4,6 +4,7 @@ import type { ToolOutput } from "@orchestra/llm"
 import { Context, Effect, Schema } from "effect"
 import type { ReadReferences } from "./read-references"
 import { ToolTextProjection } from "./text-projection"
+import { ReadSelect } from "./read-select"
 
 const Range = Schema.Struct({ start: Schema.Number, end: Schema.Number })
 const Source = Schema.Struct({
@@ -20,8 +21,13 @@ const Revision = Schema.Union([
 export const Snapshot = Schema.Struct({
   source: Source,
   revision: Revision,
-  representation: Schema.Literals(["utf8", "text-lines", "line-chunks", "directory-entries"]),
-  requested: Schema.Struct({ offset: Schema.Number, limit: Schema.Number.pipe(Schema.optional) }),
+  representation: Schema.Literals(["utf8", "text-lines", "line-chunks", "directory-entries", "source-span", "outline", "candidates"]),
+  requested: Schema.Struct({
+    offset: Schema.Number,
+    limit: Schema.Number.pipe(Schema.optional),
+    select: ReadSelect.Input.pipe(Schema.optional),
+  }),
+  scope: ReadSelect.Scope.pipe(Schema.optional),
   acquired: Schema.Struct({
     unit: Schema.Literals(["bytes", "entries"]),
     ranges: Schema.Array(Range),
@@ -48,7 +54,7 @@ export interface Candidate {
   /** Portion of the retained representation rendered by this invocation. */
   readonly view: { readonly start: number; readonly end: number }
   readonly maximum: { readonly maxLines: number; readonly maxBytes: number }
-  readonly nextOperation?: ReadReferences.ContinueOperation
+  readonly nextOperation?: ReadReferences.SourceOperation
   readonly next?: string
   replay?: string
 }
@@ -91,6 +97,7 @@ export function snapshot(acquisition: Acquisition): Snapshot {
     revision: acquisition.revision,
     representation: acquisition.representation,
     requested: acquisition.requested,
+    ...(acquisition.scope ? { scope: acquisition.scope } : {}),
     acquired: acquisition.acquired,
     units: acquisition.units,
     more: acquisition.more,
@@ -148,6 +155,7 @@ export function receipt(observation: Observation, output: ToolOutput) {
     revision: acquisition.revision,
     representation: acquisition.representation,
     requested: acquisition.requested,
+    ...(acquisition.scope ? { scope: acquisition.scope } : {}),
     acquired: acquisition.acquired,
     delivered: {
       verified: projection !== undefined,
