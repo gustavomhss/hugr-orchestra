@@ -138,7 +138,11 @@ impl Environment {
     fn ptrs(&self) -> Vec<*mut libc::c_char> {
         let start = self.bytes.as_ptr();
         let mut ptrs = Vec::with_capacity(self.offsets.len() + 1);
-        ptrs.extend(self.offsets.iter().map(|&offset| start.wrapping_add(offset).cast_mut().cast()));
+        ptrs.extend(
+            self.offsets
+                .iter()
+                .map(|&offset| start.wrapping_add(offset).cast_mut().cast()),
+        );
         ptrs.push(std::ptr::null_mut());
         ptrs
     }
