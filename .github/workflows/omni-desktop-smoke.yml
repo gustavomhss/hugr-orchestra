@@ -75,6 +75,14 @@ jobs:
         env:
           DESKTOP_PR_HEAD: ${{ inputs.source_sha }}
         run: bun test/omni-smoke/build.ts
+      - name: Upload CLI compiler graph evidence
+        if: inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mac-cli-compiler-graph
+          path: apps/cli/dist/compile-evidence-*.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Archive app bundle and build provenance
         if: inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == ''
         working-directory: apps/desktop
