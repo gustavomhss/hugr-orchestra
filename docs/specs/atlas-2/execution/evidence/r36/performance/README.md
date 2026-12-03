@@ -45,6 +45,7 @@ Na R36, o aquecimento do navegador teve 943,6 ms de cauda. As três linhas instr
 | Soma dos digests canônicos | 210,4 | 175,0 |
 | Elegibilidade | 151,1 | 77,4 |
 | Igualdade | 130,2 | 168,4 |
+| Elegibilidade e igualdade somadas dentro de cada amostra | 275,7 | 246,3 |
 | TTFB | 1.277,5 | 1.227,7 |
 | Navegação ao DOM útil observado | 2.169,5 | 2.075,0 |
 | Fim da resposta ao DOM útil observado | 297,5 | 394,2 |
