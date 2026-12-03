@@ -701,7 +701,7 @@ jobs:
           } finally {
             clearInterval(sampler)
             stopNativeSample = true
-            await nativeSample
+            await nativeSample.catch((error) => console.warn("Native startup sampling failed", error))
             if (desktop.exitCode === null) {
               desktop.kill()
               const force = setTimeout(() => {
