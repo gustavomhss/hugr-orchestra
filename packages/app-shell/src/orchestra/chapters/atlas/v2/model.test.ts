@@ -63,6 +63,27 @@ describe("Atlas workspace catalogue projections", () => {
     expect(model!.detail("unknown/entry.rs")?.node.purpose).toBeUndefined()
   })
 
+  test("counts files under the canonical parent without recounting a file in an ancestor cycle", () => {
+    const snapshot = fixture()
+    const file = snapshot.catalog.nodes.find((node) => node.id === "kernel/value.ts")!
+    const directory = snapshot.catalog.nodes.find((node) => node.id === "kernel")!
+    snapshot.catalog = {
+      ...snapshot.catalog,
+      nodes: [
+        ...snapshot.catalog.nodes,
+        { ...file, id: "kernel/peer.ts", path: "kernel/peer.ts" },
+        { ...file, id: "kernel/moved.ts", path: "kernel/moved.ts", parentId: "core" },
+        { ...file, id: "kernel/moved.ts", path: "kernel/moved.ts", parentId: "kernel" },
+        { ...file, id: "cycle.ts", path: "cycle.ts", parentId: "cycle-dir" },
+        { ...directory, id: "cycle-dir", path: "cycle-dir", parentId: "cycle.ts" },
+        { ...file, id: "orphan.ts", path: "orphan.ts", parentId: "missing" },
+      ],
+    }
+    const model = createWorkspaceModel(createAtlasModel(snapshot), translate)!
+    const ids = [".", "kernel", "core", "kernel/moved.ts", "cycle.ts", "cycle-dir", "orphan.ts"]
+    expect(ids.map((id) => model.nodes.get(id)?.fileCount)).toEqual([7, 4, 1, 2, 1, 1, 1])
+  })
+
   test("known consumer paths use only returned dependency edges and retain partial coverage outside the closure", () => {
     const snapshot = fixture()
     const model = createWorkspaceModel(createAtlasModel(snapshot), translate)!

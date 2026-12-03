@@ -24,19 +24,31 @@ export function createWorkspaceModel(model: AtlasModel, t: Translate) {
   const native = new Map(catalog.nodes.map((node) => [node.id, node]))
   const children = new Map<string, string[]>()
   const facts = new Map<string, AtlasFact[]>()
-  const files = new Map<string, number>()
-  const reverse = new Map<string, string[]>()
+  const fileOccurrences = new Map<string, number>()
+  const filesByParent = new Map<string, number>()
+  let reverse: Map<string, string[]> | undefined
   const dependencies = catalog.edges.filter((edge) => edge.relation === "depends-on")
   for (const node of catalog.nodes) {
     if (node.parentId !== null) append(children, node.parentId, node.id)
     if (node.kind !== "file") continue
-    for (const id of ancestry(node.id)) files.set(id, (files.get(id) ?? 0) + 1)
+    fileOccurrences.set(node.id, (fileOccurrences.get(node.id) ?? 0) + 1)
+    const parent = native.get(node.id)!.parentId
+    if (parent !== null) filesByParent.set(parent, (filesByParent.get(parent) ?? 0) + 1)
+  }
+  const files = new Map(fileOccurrences)
+  // Siblings share an ancestor chain. Propagate their total in one walk per parent.
+  for (const [parent, count] of filesByParent) {
+    for (const ancestor of ancestry(parent)) {
+      const occurrences = fileOccurrences.get(ancestor)
+      // In a malformed cycle, a file on its own ancestor chain was already counted above.
+      const own = occurrences !== undefined && native.get(ancestor)?.parentId === parent ? occurrences : 0
+      files.set(ancestor, (files.get(ancestor) ?? 0) + count - own)
+    }
   }
   for (const fact of [...model.facts, ...model.candidates]) {
     if (!native.has(fact.file)) continue
     for (const id of ancestry(fact.file)) append(facts, id, fact)
   }
-  for (const edge of dependencies) append(reverse, edge.to, edge.from)
   const nodes = new Map(catalog.nodes.map((node) => [node.id, present(node)]))
   const source = (node: AtlasExplorerNode): AtlasSourceReference => ({
     id: node.id,
@@ -226,14 +238,14 @@ export function createWorkspaceModel(model: AtlasModel, t: Translate) {
       .sort(sortNodes)
     const consumerMap = new Map<string, AtlasExplorerNode>()
     const dependencyMap = new Map<string, AtlasExplorerNode>()
-    for (const edge of dependencies) {
-      if (within(edge.from, id) && !within(edge.to, id)) {
-        const node = external(edge.to, id)
-        if (node) dependencyMap.set(node.id, node)
-      }
-      if (within(edge.to, id) && !within(edge.from, id)) {
-        const node = external(edge.from, id)
-        if (node) consumerMap.set(node.id, node)
+    if (id !== ".") {
+      const prefix = `${id}/`
+      for (const edge of dependencies) {
+        const fromInside = edge.from === id || edge.from.startsWith(prefix)
+        const toInside = edge.to === id || edge.to.startsWith(prefix)
+        if (fromInside === toInside) continue
+        const node = external(fromInside ? edge.to : edge.from, id)
+        if (node) (fromInside ? dependencyMap : consumerMap).set(node.id, node)
       }
     }
     const consumers = [...consumerMap.values()].sort(sortNodes)
@@ -256,6 +268,10 @@ export function createWorkspaceModel(model: AtlasModel, t: Translate) {
   }
 
   function consumers(id: string, maxDepth: number | null = null) {
+    if (reverse === undefined) {
+      reverse = new Map()
+      for (const edge of dependencies) append(reverse, edge.to, edge.from)
+    }
     const origins = catalog.nodes.filter((node) => node.kind === "file" && within(node.id, id)).map((node) => node.id)
     const seen = new Set(origins)
     const queue = origins.map((origin) => ({ id: origin, path: [origin], depth: 0 }))
