@@ -5,7 +5,9 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises"
 import path from "node:path"
 
 assert.equal(process.platform, "darwin")
-assert.equal(process.arch, "arm64")
+const target = process.env.SIGNED_LEAN_TARGET ?? "arm64"
+assert.ok(target === "arm64" || target === "x64")
+assert.equal(process.arch, target)
 assert.ok(process.env.CI === "true" && process.env.GITHUB_RUN_ID && process.env.RUNNER_TEMP)
 const version = process.env.SIGNED_LEAN_VERSION ?? ""
 const sourceSHA = process.env.SIGNED_LEAN_SHA ?? ""
@@ -32,16 +34,21 @@ async function sha256(file: string) {
 assert.equal(run("git", "rev-parse", "HEAD"), sourceSHA)
 assert.equal(run("git", "status", "--porcelain", "--untracked-files=no"), "", "signed proof needs the original candidate checkout")
 const sourceTree = run("git", "rev-parse", "HEAD^{tree}")
-const file = "orchestra-desktop-mac-arm64.dmg"
+const file = `orchestra-desktop-mac-${target}.dmg`
 const dmg = path.join(process.env.RUNNER_TEMP, "lean-signed-desktop", file)
-const checksums = await Bun.file(path.join(process.env.RUNNER_TEMP, "lean-signed-feed", "SHA256SUMS")).text()
-const expected = checksums.split("\n").flatMap((line) => {
-  const match = /^([0-9a-f]{64}) [ *]([^/]+)$/.exec(line)
-  return match?.[2] === file && match[1] ? [match[1]] : []
-})
-assert.equal(expected.length, 1, "candidate feed must identify exactly one Apple Silicon DMG")
 const installerSha256 = await sha256(dmg)
-assert.equal(installerSha256, expected[0], "DMG differs from the producer's final feed receipt")
+if (target === "arm64") {
+  const checksums = await Bun.file(path.join(process.env.RUNNER_TEMP, "lean-signed-feed", "SHA256SUMS")).text()
+  const expected = checksums.split("\n").flatMap((line) => {
+    const match = /^([0-9a-f]{64}) [ *]([^/]+)$/.exec(line)
+    return match?.[2] === file && match[1] ? [match[1]] : []
+  })
+  assert.equal(expected.length, 1, "candidate feed must identify exactly one Apple Silicon DMG")
+  assert.equal(installerSha256, expected[0], "DMG differs from the producer's final feed receipt")
+} else {
+  assert.match(process.env.SIGNED_LEAN_INTEL_ARTIFACT_ID ?? "", /^[1-9]\d*$/)
+  assert.match(process.env.SIGNED_LEAN_INTEL_ARTIFACT_DIGEST ?? "", /^sha256:[0-9a-f]{64}$/)
+}
 run("codesign", "--verify", "--verbose=2", dmg)
 run("xcrun", "stapler", "validate", dmg)
 
@@ -62,7 +69,7 @@ assert.equal(run("/usr/libexec/PlistBuddy", "-c", "Print :CFBundleShortVersionSt
 assert.equal(run("/usr/libexec/PlistBuddy", "-c", "Print :CFBundleExecutable", plist), "HuGR Orchestra")
 const executable = path.join(bundle, "MacOS", "HuGR Orchestra")
 const resources = path.join(bundle, "Resources")
-run("lipo", "-verify_arch", "arm64", executable)
+run("lipo", "-verify_arch", target === "x64" ? "x86_64" : "arm64", executable)
 run("codesign", "--verify", "--deep", "--strict", "--verbose=2", app)
 const signingIdentity = run("codesign", "-dv", "--verbose=4", app)
 assert.match(signingIdentity, /^Authority=Developer ID Application:/m)
@@ -77,7 +84,8 @@ const [executableSha256, archiveSha256, addonSha256, supervisorSha256] = await P
 const manifest = {
   sourceSHA, sourceTree, version, producerRun, producerAttempt, proofRun: process.env.GITHUB_RUN_ID, proofSHA: process.env.GITHUB_SHA,
   os: process.platform, arch: process.arch, executable, resources,
-  scope: "original signed and notarized Apple Silicon release DMG",
+  scope: target === "arm64" ? "original signed and notarized Apple Silicon release DMG" : "original signed Intel build preflight",
+  intelArtifact: target === "x64" ? { id: process.env.SIGNED_LEAN_INTEL_ARTIFACT_ID, digest: process.env.SIGNED_LEAN_INTEL_ARTIFACT_DIGEST } : undefined,
   installer: file, installerSha256, installerBytes: Bun.file(dmg).size,
   executableSha256, archiveSha256, addonSha256, supervisorSha256,
   developerID: /^Authority=(Developer ID Application: .+)$/m.exec(signingIdentity)?.[1],

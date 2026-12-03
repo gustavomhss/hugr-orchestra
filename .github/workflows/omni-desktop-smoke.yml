@@ -45,9 +45,13 @@ on:
         description: Version of the frozen signed release candidate
         type: string
         default: ''
+      lean_signed_intel_preflight:
+        description: Exercise the signed Intel installer while the full producer runs
+        type: boolean
+        default: false
 
 concurrency:
-  group: omni-desktop-smoke-${{ github.event.pull_request.number || github.ref }}
+  group: omni-desktop-smoke-${{ github.event.pull_request.number || github.ref }}${{ inputs.lean_signed_intel_preflight && '-intel-preflight' || '' }}
   cancel-in-progress: true
 
 permissions:
@@ -308,9 +312,9 @@ jobs:
           retention-days: 7
 
   lean-native-signed:
-    name: signed Apple Silicon Desktop global Lean
+    name: ${{ inputs.lean_signed_intel_preflight && 'signed Intel Desktop global Lean preflight' || 'signed Apple Silicon Desktop global Lean' }}
     if: inputs.lean_signed_desktop_run || inputs.lean_signed_sha || inputs.lean_signed_version
-    runs-on: macos-15
+    runs-on: ${{ inputs.lean_signed_intel_preflight && 'macos-15-intel' || 'macos-15' }}
     timeout-minutes: 25
     permissions:
       actions: read
@@ -322,6 +326,7 @@ jobs:
       SIGNED_LEAN_RUN: ${{ inputs.lean_signed_desktop_run }}
       SIGNED_LEAN_SHA: ${{ inputs.lean_signed_sha }}
       SIGNED_LEAN_VERSION: ${{ inputs.lean_signed_version }}
+      SIGNED_LEAN_TARGET: ${{ inputs.lean_signed_intel_preflight && 'x64' || 'arm64' }}
       DESKTOP_PR_HEAD: ${{ inputs.lean_signed_sha }}
     steps:
       - name: Bind the signed Desktop producer to the frozen candidate
@@ -336,13 +341,13 @@ jobs:
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$branch" --jq .object.sha)" = "$SIGNED_LEAN_SHA" ]]
           attempt="$(
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SIGNED_LEAN_RUN" |
-              jq -er --arg sha "$SIGNED_LEAN_SHA" --arg repo "$GITHUB_REPOSITORY" --arg branch "$branch" '
+              jq -er --arg sha "$SIGNED_LEAN_SHA" --arg repo "$GITHUB_REPOSITORY" --arg branch "$branch" --arg arch "$SIGNED_LEAN_TARGET" '
                 select(.head_sha == $sha and .head_repository.full_name == $repo and .head_branch == $branch
                   and .path == ".github/workflows/release-desktop.yml" and .event == "workflow_dispatch"
-                  and .status == "completed" and .conclusion == "success") | .run_attempt'
+                  and ($arch == "x64" or (.status == "completed" and .conclusion == "success"))) | .run_attempt'
           )"
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SIGNED_LEAN_RUN/attempts/$attempt/jobs?per_page=100" |
-            jq -e '[.jobs[] | select(.name == "build (mac-arm64)" and .conclusion == "success") | .steps[]
+            jq -e --arg job "build (mac-$SIGNED_LEAN_TARGET)" '[.jobs[] | select(.name == $job and .conclusion == "success") | .steps[]
               | select(.name == "Verify the macOS signature, Gatekeeper assessment and notarization"
                 and .conclusion == "success")] | length == 1' >/dev/null
           printf 'SIGNED_LEAN_PRODUCER_ATTEMPT=%s\n' "$attempt" >> "$GITHUB_ENV"
@@ -364,27 +369,46 @@ jobs:
         with:
           node-version: '24.15'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: '!inputs.lean_signed_intel_preflight'
         with:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.lean_signed_desktop_run }}
           name: desktop-mac-arm64
           path: ${{ runner.temp }}/lean-signed-desktop
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: '!inputs.lean_signed_intel_preflight'
         with:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.lean_signed_desktop_run }}
           name: release-desktop-feed
           path: ${{ runner.temp }}/lean-signed-feed
+      - name: Verify and extract the producer's original Intel artifact
+        if: inputs.lean_signed_intel_preflight
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SIGNED_LEAN_RUN/artifacts" | jq -cer '.artifacts[] | select(.name == "desktop-mac-x64" and .expired == false)')"
+          id="$(jq -er .id <<< "$artifact")"
+          digest="$(jq -er .digest <<< "$artifact")"
+          [[ "$id" =~ ^[1-9][0-9]*$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/lean-signed-intel.zip"
+          actual="$(shasum -a 256 "$RUNNER_TEMP/lean-signed-intel.zip" | awk '{print $1}')"
+          test "sha256:$actual" = "$digest"
+          unzip -q "$RUNNER_TEMP/lean-signed-intel.zip" -d "$RUNNER_TEMP/lean-signed-desktop"
+          printf 'SIGNED_LEAN_INTEL_ARTIFACT_ID=%s\nSIGNED_LEAN_INTEL_ARTIFACT_DIGEST=%s\n' "$id" "$digest" >> "$GITHUB_ENV"
       - name: Verify and install the original signed DMG on the runner
         run: bun "$RUNNER_TEMP/prepare-signed-lean.ts"
       - name: Run Lean on and off through the same signed Desktop
         working-directory: apps/desktop
         run: bun test/omni-smoke/lean-global.ts
       - name: Download the published signed 0.3.9 baseline
+        if: '!inputs.lean_signed_intel_preflight'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download desktop-v0.3.9 --repo "$GITHUB_REPOSITORY" --pattern 'orchestra-desktop-mac-arm64.dmg' --dir "$RUNNER_TEMP/lean-upgrade-baseline"
       - name: Rehearse the native macOS update with the original ZIP
+        if: '!inputs.lean_signed_intel_preflight'
         env:
           RELEASE_UPGRADE_VERSION: ${{ inputs.lean_signed_version }}
           RELEASE_UPGRADE_BASELINE_DMG: ${{ runner.temp }}/lean-upgrade-baseline/orchestra-desktop-mac-arm64.dmg
