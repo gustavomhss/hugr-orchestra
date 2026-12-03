@@ -30,6 +30,8 @@ An independent fixture oracle records every detected source, revision or coverag
 
 The workflow is manual or triggered only by `read-evaluation-run`. The lead first fills `run.json` with the qualified product SHA and Actions gate URL. The workflow requires that product source to be unchanged in the evaluated checkout. Live calls require both `RECORD=true` and the configured provider key; keys and authorization headers are never serialized.
 
+The eight existing accounting probes run first as two prerequisite jobs. A failed provider or schema probe records its sanitized response, error, usage and charge, then fails task admission. No task shard starts unless both models pass. Each model's repetition-zero shard restores its original probe ledger and continues charging that same allocation; the workflow does not reset or duplicate the budget. The report collects probe evidence even if all task shards were blocked, and prefers each completed shard's later ledger over the probe checkpoint.
+
 The workflow uses shell loops for fresh processes. Product grep/Git/document workers continue to use the existing process services and Omni. It records:
 
 - The frozen manifest and independent parser timing samples.

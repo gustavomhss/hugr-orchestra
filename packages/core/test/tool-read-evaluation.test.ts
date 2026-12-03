@@ -105,6 +105,39 @@ describe("read model evaluation qualification", () => {
       expect(ReadEvaluationTransport.usage(attempts[0].response!)).toEqual({ inputTokens: 12, outputTokens: 2, cost: 0.00012 })
     }))
 
+  test("persists a failed provider probe with its actual usage and charge before blocking task launch", async () => {
+    const before = process.env.RECORD
+    process.env.RECORD = "true"
+    try {
+      const profile = ReadEvaluationConfig.profiles[0]
+      const saved: ReadEvaluationDriver.Probe[] = []
+      const budget = ReadEvaluationBudget.budget(profile,{model:profile.id,limit:1,charged:0,entries:[]},async () => {})
+      const fake = Object.assign(async () => new Response(JSON.stringify({
+        error:{message:"fixture unsupported schema",code:400},
+        usage:{prompt_tokens:12,completion_tokens:0,cost:0.00006},
+      }),{status:400,headers:{"content-type":"application/json"}}),{preconnect:fetch.preconnect})
+      let episodeStarted = false
+      await expect(ReadEvaluationDriver.probe({
+        profile,variant:"C2",sourceSha:"fixture",secret:"fixture-key",budget,fetch:fake,
+        checkpoint:async (value) => {saved.push(structuredClone(value))},
+      }).then(() => {episodeStarted = true})).rejects.toThrow("Definition probe failed")
+      expect(episodeStarted).toBe(false)
+      expect(saved).toHaveLength(1)
+      expect(saved[0].status).toBe("error")
+      expect(saved[0].error).toBeDefined()
+      expect(saved[0].attempts).toHaveLength(1)
+      expect(saved[0].attempts[0]).toMatchObject({
+        sent:true,status:400,usage:{inputTokens:12,outputTokens:0,cost:0.00006},
+        charge:{accounting:"provider-cost",charged:0.00006},
+      })
+      expect(saved[0].attempts[0].response).toContain("fixture unsupported schema")
+      expect(budget.ledger.charged).toBeCloseTo(0.00006)
+    } finally {
+      if (before === undefined) delete process.env.RECORD
+      else process.env.RECORD = before
+    }
+  },30_000)
+
   test("scores exact JSON and does not accept an answer without actual source evidence", () => {
     expect(ReadEvaluationCases.score('{"answer":{"flag":false,"absent":false,"value":null}}',
       { value: null, absent: false, flag: false })).toBe(true)

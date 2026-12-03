@@ -94,6 +94,70 @@ export function request(
   })
 }
 
+export type Probe = {
+  id: string
+  model: string
+  variant: "common" | ReadEvaluationSurface.Variant
+  sourceSha: string
+  status: "running" | "completed" | "error"
+  prepared?: unknown
+  response?: unknown
+  inputTokens?: number
+  outputTokens?: number
+  attempts: ReadEvaluationTransport.Attempt[]
+  error?: string
+}
+
+/** A failed provider/schema preflight is persisted before its rejection can block the task campaign. */
+export async function probe(input: {
+  profile: ReadEvaluationConfig.Profile
+  variant: Probe["variant"]
+  sourceSha: string
+  definitionHash?: string
+  secret: string
+  budget: ReturnType<typeof ReadEvaluationBudget.budget>
+  fetch?: typeof globalThis.fetch
+  checkpoint: (probe: Probe) => Promise<void>
+}): Promise<Probe> {
+  if (process.env.RECORD !== "true" || !input.secret) throw new Error("Live evaluation requires RECORD=true and an API key")
+  const result: Probe = {
+    id: input.profile.slug + "-probe-" + input.variant, model: input.profile.id, variant: input.variant,
+    sourceSha: input.sourceSha, status: "running", attempts: [],
+  }
+  const captured = ReadEvaluationTransport.transport({
+    episode: result.id, profile: input.profile, budget: input.budget, attempts: result.attempts,
+    secret: input.secret, fetch: input.fetch,
+  })
+  try {
+    await Effect.runPromise(ReadEvaluationFixture.withFixture({}, ({ registry }) => Effect.gen(function* () {
+      const materialized = yield* registry.materialize()
+      const definitions = input.variant === "common" ? materialized.definitions.filter((item) => item.name === "grep")
+        : ReadEvaluationSurface.definitions(materialized.definitions,input.variant)
+      if (input.definitionHash && createHash("sha256").update(JSON.stringify(definitions)).digest("hex") !== input.definitionHash)
+        throw new Error("Frozen probe definition changed")
+      const prompt = LLM.updateRequest(request(input.profile,input.secret,definitions,[Message.user("Reply OK. Do not call a tool.")]),
+        { toolChoice: "none" })
+      const prepared = yield* LLMClient.prepare(prompt)
+      result.prepared = prepared.body
+      const response = yield* LLMClient.generate(prompt)
+      result.response = { message: response.message, events: response.events, usage: response.usage, finishReason: response.finishReason }
+      result.inputTokens = response.usage?.inputTokens
+      result.outputTokens = response.usage?.outputTokens
+      result.status = "completed"
+    })).pipe(
+      Effect.provide(LLMClient.layer.pipe(Layer.provide(RequestExecutor.fetchLayer))),
+      Effect.provideService(FetchHttpClient.Fetch,captured),
+      Effect.timeout(ReadEvaluationConfig.settings.maxMilliseconds),
+    ))
+  } catch (error) {
+    result.status = "error"
+    result.error = ReadEvaluationTransport.redact(error instanceof Error ? error.message : "probe-failure",input.secret).slice(0,2000)
+  }
+  await input.checkpoint(result)
+  if (result.status !== "completed") throw new Error("Definition probe failed: " + result.id + ": " + result.error)
+  return result
+}
+
 export async function run(input: {
   profile: ReadEvaluationConfig.Profile
   variant: ReadEvaluationSurface.Variant
