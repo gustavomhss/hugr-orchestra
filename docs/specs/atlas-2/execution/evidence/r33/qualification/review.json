@@ -110,5 +110,15 @@
     "snapshot": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
     "source": "8b1fe45b195789ccc5f75b68c389c3eec844e94a",
     "note": "Functional qualification and generator reproducibility do not demonstrate speedup. The separate full measurement remains source-bound."
+  },
+  "publicationGuards": {
+    "source": "5c8ff2ec506d66250024a397e81447be22143c2e",
+    "failedRunId": 47109758177,
+    "failedJobId": 144265046871,
+    "classification": "Evidence packaging finding; no product failure",
+    "rule": "agent-scratch",
+    "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
+    "fix": "Delete loose .log; preserve complete original bytes in .log.gz with explicit decoding and original hash mappings. No rule, ignore, label, test or product change.",
+    "retry": "pending"
   }
 }

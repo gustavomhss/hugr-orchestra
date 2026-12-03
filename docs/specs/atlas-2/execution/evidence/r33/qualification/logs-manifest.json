@@ -47,5 +47,12 @@
     "decodedConnectorTextSHA256": "7117ab3e098bcac83e7afe753b3b66a579603d28dd811d990d7e910481599cec",
     "bytes": 52946,
     "sha256": "7e3972c65c983c387c5423cf6dfe253acd63b9cec8f4cb6af38ffc7689e0ba34"
+  },
+  {
+    "file": "checkpoint-guard-attempt1.log.gz",
+    "decodedConnectorTextBytes": 200047,
+    "decodedConnectorTextSHA256": "8342689e64b26a26c5bca45585b5ddece7f8ca44f5fb0bdde3de77c525496416",
+    "bytes": 28262,
+    "sha256": "f6c700e6786ef1764b0f53d656534c390e2a28fea102679bbfb42827d3a9cfa4"
   }
 ]

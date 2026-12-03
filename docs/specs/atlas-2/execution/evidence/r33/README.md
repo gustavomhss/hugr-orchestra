@@ -31,3 +31,5 @@ Para reproduzir a análise offline do probe, copiar o diretório extraído `pack
 A fonte instalada do candidato é `8b1fe45`; a composição limpa é `537eada`, com quatro arquivos e qualificação funcional. O consumidor passou na tentativa 2, preservando a falha anterior de Setup Bun. O gate combinado cobre E2E; a verificação adicional passou e é redundante. No atlas-guard 537e, somente o detector executou; build/Own guard skipped não acrescentam prova funcional.
 
 O benchmark 47106624728 está IN_PROGRESS, snapshot `fd09a085ed49ef77597b3d1c33173d2858f7190b`, com 306 observações planejadas. Humanos 0/5, performance NOT_CERTIFIED e campanha IN_PROGRESS/NOT_GRANTED permanecem separados do gate técnico RES-07. A busca histórica de C05 está CLOSED. Nenhum resultado foi alterado nesta reconciliação de caminhos.
+
+O log nativo original usa `snapshot-profile/atlas-native.log.gz`. O manifesto distingue o hash dos bytes compactados e o hash original; todos os aliases de log são resolvidos após descompactar. O finding de publicação do arquivo solto foi preservado em `qualification/checkpoint-guard-attempt1.log.gz`.

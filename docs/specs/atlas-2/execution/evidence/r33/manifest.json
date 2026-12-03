@@ -115,7 +115,8 @@
     "rawTraceFiltering": false,
     "preparationBody": "Retained separately because its gzip bytes differ from the warm-read gzip bytes, although decompressed JSON bytes are equal.",
     "warmBodies": "Reads 1, 2 and 3 have identical gzip bytes; each recorded source path maps explicitly to the retained read-1 gzip.",
-    "scope": "Deduplication is within each run. Tiny equal metadata files in different runs are retained independently."
+    "scope": "Deduplication is within each run. Tiny equal metadata files in different runs are retained independently.",
+    "rawLogArchivalCompression": "The uncompressed native CI log is preserved as gzip to comply with repository evidence conventions; original compressed bodies/profiles remain byte-for-byte unchanged."
   },
   "snapshotBodyCaptures": [
     {
@@ -269,9 +270,9 @@
       "transform": "none; exact byte copy"
     },
     {
-      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
-      "bytes": 10347,
-      "sha256": "b1c4906371a391eb9fb29d62e95b9be96e90e09cdb00f4ce510f1baf46b80b0d",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log.gz",
+      "bytes": 2547,
+      "sha256": "43464cd541ab9b58a1140e1978e68a2f67837022fb5f40d8922992ff17c2f34e",
       "source": {
         "kind": "github-actions-artifact-member",
         "runId": 47101549099,
@@ -281,7 +282,10 @@
         "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log",
         "localOriginalPath": "snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log"
       },
-      "transform": "none; exact byte copy"
+      "transform": "Lossless gzip archival of the complete original CI log, with mtime=0; decompress to restore exact original bytes.",
+      "decodedBytes": 10347,
+      "decodedSha256": "b1c4906371a391eb9fb29d62e95b9be96e90e09cdb00f4ce510f1baf46b80b0d",
+      "contentEncoding": "gzip"
     },
     {
       "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-body-0.json.gz",
@@ -650,10 +654,14 @@
       "originalPath": "packages/app-shell/e2e/playwright-report/data/14f53873c84376910d5118df92585be46064f4d5.log",
       "bytes": 10347,
       "sha256": "b1c4906371a391eb9fb29d62e95b9be96e90e09cdb00f4ce510f1baf46b80b0d",
-      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log.gz",
       "disposition": "omitted-byte-identical-duplicate",
       "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log",
-      "equalityVerification": "full byte comparison and matching SHA256/length"
+      "equalityVerification": "full original byte comparison and matching SHA256/length; original bytes restore by gzip decompression of destination",
+      "destinationEncoding": "gzip",
+      "destinationStoredBytes": 2547,
+      "destinationStoredSha256": "43464cd541ab9b58a1140e1978e68a2f67837022fb5f40d8922992ff17c2f34e",
+      "restoration": "gzip decompression yields the original member bytes and SHA256 recorded in this mapping"
     },
     {
       "runId": 47101549099,
@@ -799,8 +807,12 @@
       "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log",
       "bytes": 10347,
       "sha256": "b1c4906371a391eb9fb29d62e95b9be96e90e09cdb00f4ce510f1baf46b80b0d",
-      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
-      "disposition": "preserved-exact-original"
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log.gz",
+      "disposition": "preserved-exact-original-via-lossless-gzip",
+      "destinationEncoding": "gzip",
+      "destinationStoredBytes": 2547,
+      "destinationStoredSha256": "43464cd541ab9b58a1140e1978e68a2f67837022fb5f40d8922992ff17c2f34e",
+      "restoration": "gzip decompression yields the original member bytes and SHA256 recorded in this mapping"
     },
     {
       "runId": 47101549099,
@@ -893,10 +905,14 @@
       "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-native-log-5cb18f05fa99b4b796b9a162fd526accbf69ae36.log",
       "bytes": 10347,
       "sha256": "b1c4906371a391eb9fb29d62e95b9be96e90e09cdb00f4ce510f1baf46b80b0d",
-      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log.gz",
       "disposition": "omitted-byte-identical-duplicate",
       "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log",
-      "equalityVerification": "full byte comparison and matching SHA256/length"
+      "equalityVerification": "full original byte comparison and matching SHA256/length; original bytes restore by gzip decompression of destination",
+      "destinationEncoding": "gzip",
+      "destinationStoredBytes": 2547,
+      "destinationStoredSha256": "43464cd541ab9b58a1140e1978e68a2f67837022fb5f40d8922992ff17c2f34e",
+      "restoration": "gzip decompression yields the original member bytes and SHA256 recorded in this mapping"
     },
     {
       "runId": 47101549099,
@@ -1206,10 +1222,14 @@
       "originalPath": "packages/app-shell/e2e/playwright-report/data/14f53873c84376910d5118df92585be46064f4d5.log",
       "bytes": 10347,
       "sha256": "b1c4906371a391eb9fb29d62e95b9be96e90e09cdb00f4ce510f1baf46b80b0d",
-      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log.gz",
       "disposition": "omitted-byte-identical-duplicate",
       "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log",
-      "equalityVerification": "full byte comparison and matching SHA256/length"
+      "equalityVerification": "full original byte comparison and matching SHA256/length; original bytes restore by gzip decompression of destination",
+      "destinationEncoding": "gzip",
+      "destinationStoredBytes": 2547,
+      "destinationStoredSha256": "43464cd541ab9b58a1140e1978e68a2f67837022fb5f40d8922992ff17c2f34e",
+      "restoration": "gzip decompression yields the original member bytes and SHA256 recorded in this mapping"
     },
     {
       "runId": 47101549099,
@@ -1338,10 +1358,14 @@
       "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/attachments/atlas-native-log-5cb18f05fa99b4b796b9a162fd526accbf69ae36.log",
       "bytes": 10347,
       "sha256": "b1c4906371a391eb9fb29d62e95b9be96e90e09cdb00f4ce510f1baf46b80b0d",
-      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log",
+      "destinationPath": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-native.log.gz",
       "disposition": "omitted-byte-identical-duplicate",
       "sameBytesAsOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-native.log",
-      "equalityVerification": "full byte comparison and matching SHA256/length"
+      "equalityVerification": "full original byte comparison and matching SHA256/length; original bytes restore by gzip decompression of destination",
+      "destinationEncoding": "gzip",
+      "destinationStoredBytes": 2547,
+      "destinationStoredSha256": "43464cd541ab9b58a1140e1978e68a2f67837022fb5f40d8922992ff17c2f34e",
+      "restoration": "gzip decompression yields the original member bytes and SHA256 recorded in this mapping"
     },
     {
       "runId": 47101549099,
@@ -1539,7 +1563,7 @@
   "summary": {
     "archiveMembersAccountedFor": 50,
     "preservedPayloadFiles": 29,
-    "preservedPayloadBytes": 4438309,
+    "preservedPayloadBytes": 4430509,
     "omittedExactDuplicateMembers": 26,
     "omittedPresentationWrappers": 2,
     "originalRawProfiles": 3,
