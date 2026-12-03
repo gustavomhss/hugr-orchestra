@@ -11,7 +11,7 @@ import { ExecutionHost } from "@orchestra/core/session/runner"
 import { LLMEvent, type Model } from "@orchestra/llm"
 import { Effect, Layer, Stream } from "effect"
 import { ClaudeCodeSDK } from "../../src/sdk"
-import { ClaudeCodeHost } from "../../src/v2/host"
+import { ClaudeCodeContribution } from "../../src/v2/contribution"
 import { ScriptedSDK } from "./scripted-sdk"
 
 const options: ScriptedSDK.Options[] = []
@@ -34,7 +34,7 @@ export const account = Layer.succeed(ClaudeCodeAccount.Service, ClaudeCodeAccoun
   startLogin: Effect.never,
   sendCode: () => Effect.succeed(false),
 }))
-export const claude = ClaudeCodeHost.make.pipe(Effect.provide(sdk), Effect.provide(account),
+export const claude = ClaudeCodeContribution.make.pipe(Effect.provide(sdk), Effect.provide(account),
   Effect.provideService(ClaudeCodeSDK.Environment, {}))
 export const custom = {
   id: "claude-code", stateKey: "eligibilityFixture",

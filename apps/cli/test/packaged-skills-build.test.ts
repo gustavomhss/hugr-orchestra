@@ -34,7 +34,7 @@ test("CLI build producer includes every canonical seat, entry and reference byte
       target: "bun",
       format: "esm",
       minify: true,
-      define: { ORCHESTRA_PACKAGED_SKILLS: JSON.stringify(trees) },
+      define: { ORCHESTRA_PACKAGED_SKILLS_JSON: JSON.stringify(JSON.stringify(trees)) },
     })
     expect(result.success, JSON.stringify(result.logs)).toBe(true)
     expect(result.outputs).toHaveLength(1)

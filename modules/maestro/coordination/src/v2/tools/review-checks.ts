@@ -4,11 +4,6 @@ import { Effect, Schema } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
 import type { PermissionV2 } from "@orchestra/core/permission"
 import { AppProcess } from "@orchestra/core/process"
-import { ReviewKubeconformPrepare, ReviewKyvernoPrepare } from "@orchestra/core/review-toolkit/index"
-import { ReviewAxeRuntime } from "@orchestra/core/review-toolkit/axe-runtime"
-import { ReviewOrtEval } from "@orchestra/core/review-toolkit/ort-eval"
-import { ReviewLocalTools } from "@orchestra/core/review-toolkit/local-tools"
-import { ToolSafetySandboxRuntime } from "@orchestra/core/tool-safety-sandbox-runtime"
 import { Tool } from "@orchestra/core/tool/tool"
 import type { MaestroToolGate } from "./gate"
 
@@ -39,21 +34,33 @@ export function tools(input: {
           agent: context.agent,
           source: { type: "tool", messageID: context.assistantMessageID, callID: context.toolCallID },
         }).pipe(Effect.mapError((error) => new Tool.Failure({ message: String(error) })))
+        const { ToolSafetySandboxRuntime } = yield* Effect.promise(() => import("@orchestra/core/tool-safety-sandbox-runtime"))
         const runtime = yield* ToolSafetySandboxRuntime.ready()
         if ("reason" in runtime) return JSON.stringify({ status: "not-run", reason: runtime.reason, tools: [] })
         const prepared = yield* Effect.forEach(requested, (tool) => Effect.gen(function* () {
           switch (tool) {
-            case "kubeconform": return { tool, ...yield* ReviewKubeconformPrepare.prepare() }
-            case "kyverno": return { tool, ...yield* ReviewKyvernoPrepare.prepare() }
+            case "kubeconform": {
+              const { ReviewKubeconformPrepare } = yield* Effect.promise(() => import("@orchestra/core/review-toolkit/index"))
+              return { tool, ...yield* ReviewKubeconformPrepare.prepare() }
+            }
+            case "kyverno": {
+              const { ReviewKyvernoPrepare } = yield* Effect.promise(() => import("@orchestra/core/review-toolkit/index"))
+              return { tool, ...yield* ReviewKyvernoPrepare.prepare() }
+            }
             case "ort": {
+              const { ReviewOrtEval } = yield* Effect.promise(() => import("@orchestra/core/review-toolkit/ort-eval"))
               const result = yield* ReviewOrtEval.prepare()
               return { tool, ok: result.status === "ready", ...result }
             }
             case "axe-core": {
+              const { ReviewAxeRuntime } = yield* Effect.promise(() => import("@orchestra/core/review-toolkit/axe-runtime"))
               const result = yield* ReviewAxeRuntime.prepare()
               return { tool, ok: result.status === "prepared", ...result }
             }
-            default: return { tool, ...yield* ReviewLocalTools.prepare(tool) }
+            default: {
+              const { ReviewLocalTools } = yield* Effect.promise(() => import("@orchestra/core/review-toolkit/local-tools"))
+              return { tool, ...yield* ReviewLocalTools.prepare(tool) }
+            }
           }
         }), { concurrency: 1 })
         return JSON.stringify({ status: prepared.every((result) => result.ok) ? "ready" : "not-run", tools: prepared })

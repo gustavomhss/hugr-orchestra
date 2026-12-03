@@ -2,7 +2,6 @@ import path from "node:path"
 import { Effect } from "effect"
 import { Config } from "@orchestra/core/config"
 import { AppProcess } from "@orchestra/core/process"
-import { CodeIndexExtract } from "@orchestra/core/research-toolkit/code-index/extract"
 import { CodeIndexQuery } from "@orchestra/core/research-toolkit/code-index/query"
 import { CodeIndex } from "@orchestra/core/research-toolkit/code-index/types"
 import { ResearchToolkit } from "@orchestra/core/research-toolkit/index"
@@ -20,6 +19,7 @@ export const SHOWN_LINES = 320
  */
 export function index(services: Services, worktree: string, input: CodeIndex.CodeQuery) {
   return Effect.gen(function* () {
+    const { CodeIndexExtract } = yield* Effect.promise(() => import("@orchestra/core/research-toolkit/code-index/extract"))
     const parts = yield* CodeIndexExtract.make
     const engine = yield* CodeIndexQuery.engine({
       storeRoot: yield* ResearchToolkit.Root,
@@ -45,6 +45,7 @@ export function warm(input: { config: Config.Interface; processes: AppProcess.In
   return Effect.gen(function* () {
     if (!input.seat || input.worktree === "/") return
     if (process.platform !== "darwin" && process.platform !== "linux") return
+    const { CodeIndexExtract } = yield* Effect.promise(() => import("@orchestra/core/research-toolkit/code-index/extract"))
     yield* ResearchToolkit.prewarm(input.worktree).pipe(
       Effect.provideService(ResearchToolkit.Index, yield* CodeIndexExtract.toolkit),
       Effect.provideService(ResearchToolkit.Caps, yield* caps(input.config)),

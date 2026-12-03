@@ -1,11 +1,8 @@
 import { NodeHttpServer, NodeRuntime, NodeServices } from "@effect/platform-node"
 import { ClaudeCodeAccount } from "@orchestra/core/claude-code-account"
 import { Credential } from "@orchestra/core/credential"
-import { Config } from "@orchestra/core/config"
-import { InstructionContext } from "@orchestra/core/instruction-context"
-import { MaestroArsenal } from "@orchestra/core/tool/maestro-arsenal"
-import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { Database } from "@orchestra/core/database/database"
+import { DesktopOwnedListenerHint } from "@orchestra/core/installation/version"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { Flag } from "@orchestra/core/flag/flag"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
@@ -16,9 +13,7 @@ import { HttpRouter, HttpServer } from "effect/unstable/http"
 import { createServer, type RequestListener } from "node:http"
 import { Readable } from "node:stream"
 import { ArtifactBootstrap } from "@orchestra/core/capability/artifact/bootstrap"
-import { CapabilityTools } from "@orchestra/core/capability/tools"
 import type { CapabilityArtifacts } from "@orchestra/core/capability/artifact/index"
-import { artifactCustodyClient } from "@orchestra/core/capability/artifact/custody-client"
 import { writeSync } from "node:fs"
 import path from "node:path"
 import { WebUi } from "@orchestra/server/web-ui"
@@ -42,6 +37,10 @@ export function runDesktopOwnedServe(port: number, trace?: (phase: string) => vo
     activityApprovalStdin: true,
     register: false,
     desktopStartupTrace: trace,
+    onListening: () => Effect.try({
+      try: () => { writeSync(1, `${DesktopOwnedListenerHint}\n`) },
+      catch: () => undefined,
+    }).pipe(Effect.ignore),
   }).pipe(
     Effect.provide(Daemon.layer),
     Effect.provide(NodeServices.layer),
@@ -190,6 +189,7 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       return ActivityFreezeService.make(database)
     }) : undefined
     if (artifactBootstrap) {
+      const { artifactCustodyClient } = yield* Effect.promise(() => import("@orchestra/core/capability/artifact/custody-client"))
       artifact.provider = artifactCustodyClient(artifactBootstrap.key, artifactBootstrap.socket)
       artifactBootstrap.key.fill(0)
       const { ArtifactWorktreeProvision } = yield* Effect.promise(() => import("@orchestra/core/capability/artifact/worktree-provision"))
@@ -268,8 +268,9 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       const allowedHosts = listenerHosts(input.hostname, input.allowedHosts)
       const bindHost = httpExtensions && input.hostname === "localhost" ? "127.0.0.1" : input.hostname
       const privateExtension = privateActivity?.extension
+      const host = yield* Effect.promise(() => hosts(artifact.provider, artifact.directories, artifact.registrations))
       input.desktopStartupTrace?.("http-build-start")
-      const listening = yield* listen(bindHost, input.port, password, hosts(artifact.provider, artifact.directories, artifact.registrations), root, allowedHosts, input.cors,
+      const listening = yield* listen(bindHost, input.port, password, host, root, allowedHosts, input.cors,
         privateExtension ? [...(httpExtensions ?? []), privateExtension] : httpExtensions, httpExtensions !== undefined, artifact.provider,
         databaseReplacements, input.desktopStartupTrace)
       input.desktopStartupTrace?.("listener-ready")
@@ -323,7 +324,7 @@ function listen(
   hostname: string,
   port: Option.Option<number>,
   password: string,
-  host: ReturnType<typeof hosts>,
+  host: Awaited<ReturnType<typeof hosts>>,
   root: string | undefined,
   allowedHosts: ReadonlyArray<string>,
   cors?: ReadonlyArray<string>,
@@ -345,7 +346,7 @@ function bind(
   hostname: string,
   port: number,
   password: string,
-  host: ReturnType<typeof hosts>,
+  host: Awaited<ReturnType<typeof hosts>>,
   root: string | undefined,
   allowedHosts: ReadonlyArray<string>,
   cors?: ReadonlyArray<string>,
@@ -415,9 +416,16 @@ export function serveTransport(installation: boolean) {
 }
 
 // The Dock tools exist only when the desktop that owns this child handed it a Dock channel.
-function hosts(artifact: CapabilityArtifacts.WorktreeProvider | undefined, protectedDirectories: ReadonlySet<string>,
+async function hosts(artifact: CapabilityArtifacts.WorktreeProvider | undefined, protectedDirectories: ReadonlySet<string>,
   registrations: readonly { directory: string; projectID: string; registrationID: string }[]) {
   if (!artifact) return ProductHost.contributions(AppDockSocket.fromEnv())
+  const [{ CapabilityTools }, { Config }, { InstructionContext }, { MaestroArsenal }, { ToolRegistry }] = await Promise.all([
+    import("@orchestra/core/capability/tools"),
+    import("@orchestra/core/config"),
+    import("@orchestra/core/instruction-context"),
+    import("@orchestra/core/tool/maestro-arsenal"),
+    import("@orchestra/core/tool/registry"),
+  ])
   const profiled = MaestroArsenal.protectedRegistryNodes(registrations, (input) => artifact.authorize!(input))
   return [...ProductHost.contributions(AppDockSocket.fromEnv()), { id: "artifact-custody",
     replacements: [[CapabilityTools.node, CapabilityTools.makeNode({ worktree: artifact })] as const,

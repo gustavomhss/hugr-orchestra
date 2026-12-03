@@ -31,8 +31,10 @@ async function main(args: string[]) {
 
   const desktopPort = process.platform === "darwin" && expectedVersion !== undefined ? desktopOwnedServePort(args) : undefined
   const trace = desktopPort !== undefined && process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1"
-    ? (phase: string, stamp = { ms: Math.round(performance.now()), epochMs: Date.now() }) =>
-      console.log("orchestra-desktop-startup " + JSON.stringify({ phase, ...stamp }))
+    ? (phase: string, stamp = { ms: Math.round(performance.now()), epochMs: Date.now() }) => {
+      const cpu = process.cpuUsage()
+      console.log("orchestra-desktop-startup " + JSON.stringify({ phase, ...stamp, cpuUserUs: cpu.user, cpuSystemUs: cpu.system }))
+    }
     : undefined
   if (trace) {
     delete process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE

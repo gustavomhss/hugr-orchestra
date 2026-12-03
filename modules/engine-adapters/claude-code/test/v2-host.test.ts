@@ -15,6 +15,7 @@ import { QuestionV2 } from "@orchestra/core/question"
 import { ClaudeHostOptions } from "../src/host/options"
 import { ClaudeCodeSDK } from "../src/sdk"
 import { ClaudeCodeHost, permission } from "../src/v2/host"
+import { ClaudeCodeContribution } from "../src/v2/contribution"
 import { frame, usage, user, ports, turnOf } from "./v2-host.fixture"
 
 // The V2 Claude Code host, driven through the SDK seam with scripted frames: no Claude Code process, no Claude API.
@@ -51,7 +52,7 @@ const sdk = Layer.succeed(
 
 const collect = (turn: ExecutionHost.Turn) =>
   Effect.runPromise(
-    ClaudeCodeHost.make.pipe(
+    ClaudeCodeContribution.make.pipe(
       Effect.provide(ClaudeCodeAccountFixture.layer),
       Effect.flatMap((host) => Stream.runCollect(host.stream(turn))),
       Effect.provide(sdk),
@@ -80,7 +81,7 @@ test("one SDK query is one turn: tool calls surface provider-executed and the ne
   })
   const run = (history: ReadonlyArray<unknown>) =>
     Effect.runPromise(
-      ClaudeCodeHost.make.pipe(
+      ClaudeCodeContribution.make.pipe(
         Effect.provide(ClaudeCodeAccountFixture.layer),
         Effect.flatMap((host) => Stream.runCollect(host.stream(turn(history)))),
         Effect.provide(sdk),
@@ -742,7 +743,7 @@ test("a subsequent turn drains background completion before starting its own que
   try {
     // One host serves both turns, as the layer's does: it is the host that remembers the query it kept up.
     await Effect.runPromise(
-      ClaudeCodeHost.make.pipe(
+      ClaudeCodeContribution.make.pipe(
         Effect.provide(ClaudeCodeAccountFixture.layer),
         Effect.flatMap((host) =>
           Effect.gen(function* () {

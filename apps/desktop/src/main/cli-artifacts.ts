@@ -23,14 +23,16 @@ export class OmniPairMissingError extends Error {
 }
 
 // Both files of the pair as regular files in one directory, or a named error.
-export function requireOmniPair(directory: string, target: string) {
-  return Promise.all(
+export async function requireOmniPair(directory: string, target: string) {
+  const results = await Promise.allSettled(
     omniCompanions(target).map(async (name) => {
       const path = join(directory, name)
       if (!(await lstat(path).catch(() => undefined))?.isFile()) throw new OmniPairMissingError(target, path)
       return path
     }),
   )
+  for (const result of results) if (result.status === "rejected") throw result.reason
+  return results.flatMap((result) => result.status === "fulfilled" ? [result.value] : [])
 }
 
 // A CLI loads maestro-arsenal's tree-sitter from tree-sitter/ beside its binary. The bundle keeps each target's copy in
@@ -112,19 +114,31 @@ export async function copyCliRipgrep(
 
 export async function requireMacOwnedCliLayout(directory: string, target: string) {
   const treeSitter = `tree-sitter-${target}`
-  const link = await readlink(join(directory, "tree-sitter")).catch(() => undefined)
-  if (link !== treeSitter || !(await lstat(join(directory, treeSitter))).isDirectory())
-    throw new Error("Packaged macOS CLI requires a relative link to its real tree-sitter directory")
-  requireTreeSitterBundle(join(directory, treeSitter), cliTreeSitterTarget(target))
-
   // Omni probes beside the CLI before Resources/omni. Reject anything that could shadow the actual packaged pair.
   const omni = join(directory, "..", "omni")
-  if (!(await lstat(omni)).isDirectory()) throw new Error("Packaged macOS Omni directory must be real")
-  await Promise.all(omniCompanions(target).map(async (name) => {
-    if (await optionalStat(join(directory, name)))
-      throw new Error(`Packaged macOS CLI has a shadowing Omni resource: ${name}`)
-  }))
-  await requireOmniPair(omni, target)
+  const results = await Promise.allSettled([
+    (async () => {
+      const [link, tree] = await Promise.allSettled([
+        readlink(join(directory, "tree-sitter")),
+        lstat(join(directory, treeSitter)),
+      ])
+      if (link.status === "rejected" || link.value !== treeSitter)
+        throw new Error("Packaged macOS CLI requires a relative link to its real tree-sitter directory")
+      if (tree.status === "rejected") throw tree.reason
+      if (!tree.value.isDirectory())
+        throw new Error("Packaged macOS CLI requires a relative link to its real tree-sitter directory")
+      requireTreeSitterBundle(join(directory, treeSitter), cliTreeSitterTarget(target))
+    })(),
+    lstat(omni).then((stat) => {
+      if (!stat.isDirectory()) throw new Error("Packaged macOS Omni directory must be real")
+    }),
+    ...omniCompanions(target).map(async (name) => {
+      if (await optionalStat(join(directory, name)))
+        throw new Error(`Packaged macOS CLI has a shadowing Omni resource: ${name}`)
+    }),
+    requireOmniPair(omni, target),
+  ])
+  for (const result of results) if (result.status === "rejected") throw result.reason
 }
 
 type MacOwnedCliPhase = "digest" | "layout" | "ripgrep"

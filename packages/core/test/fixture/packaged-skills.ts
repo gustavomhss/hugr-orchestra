@@ -34,7 +34,7 @@ export async function bundle(entry: string, payload: unknown, outfile: string) {
     target: "bun",
     format: "esm",
     minify: true,
-    define: { ORCHESTRA_PACKAGED_SKILLS: JSON.stringify(payload) },
+    define: { ORCHESTRA_PACKAGED_SKILLS_JSON: JSON.stringify(JSON.stringify(payload)) },
     plugins: [{
       name: "preserve-real-service-identities",
       setup(build) {

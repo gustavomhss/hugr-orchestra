@@ -11,7 +11,6 @@ import { FSUtil } from "./fs-util"
 import { Global } from "./global"
 import { InstallationVersion } from "./installation/version"
 import { Location } from "./location"
-import { PackagedSkills } from "./packaged-skills"
 import { Policy } from "./policy"
 import { AbsolutePath } from "./schema"
 import { ConfigAgent } from "./config/agent"
@@ -205,6 +204,7 @@ const makeLayer = (protectedDirectories: ReadonlySet<string> = new Set()) => Lay
     const fs = yield* FSUtil.Service
     const global = yield* Global.Service
     // Required admission must fail before recoverable plugin boot can swallow packaging defects.
+    const { PackagedSkills } = yield* Effect.promise(() => import("./packaged-skills"))
     const packagedSkills = yield* Effect.promise(() =>
       PackagedSkills.materialize({ cache: global.cache, version: InstallationVersion }),
     )

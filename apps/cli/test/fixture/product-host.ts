@@ -21,6 +21,7 @@ Object.assign(process.env, {
 type Services =
   | import("@orchestra/core/tool/registry").ToolRegistry.Service
   | import("@orchestra/maestro/v2/seats-service").MaestroSeats.Service
+  | import("@orchestra/core/session/runner").ExecutionHost.Service
 
 /** A Dock channel that never answers: the tools register, none runs. */
 const dock = { postMessage: () => {}, on: () => {} }
@@ -38,6 +39,7 @@ export async function productHost() {
   const { LayerNode } = await import("@orchestra/core/effect/layer-node")
   await import("@orchestra/core/permission/saved")
   const { SessionV2 } = await import("@orchestra/core/session")
+  const { ExecutionHost } = await import("@orchestra/core/session/runner")
   const { Effect } = await import("effect")
   const { EventV2 } = await import("@orchestra/core/event")
   const { Host } = await import("@orchestra/core/host")
@@ -58,6 +60,7 @@ export async function productHost() {
       ApplicationTools.node,
       Database.node,
       EventV2.node,
+      ExecutionHost.node,
       LocationServiceMap.node,
       SessionV2.node,
       SessionExecution.node,
@@ -75,7 +78,8 @@ export async function productHost() {
     return yield* Effect.gen(function* () {
       const registry = yield* ToolRegistry.Service
       const seats = yield* MaestroSeats.Service
-      return { tools: (yield* registry.materialize()).definitions.map((tool) => tool.name), seats: seats.ids }
+      const claude = (yield* ExecutionHost.Service).get("claude-code")
+      return { claude: claude && { id: claude.id, stateKey: claude.stateKey }, tools: (yield* registry.materialize()).definitions.map((tool) => tool.name), seats: seats.ids }
     }).pipe(Effect.provide(location))
   })
   const state = await Effect.runPromise(inspect.pipe(Effect.provide(services), Effect.scoped))
