@@ -2,7 +2,6 @@ export * as ReviewImpactCache from "./impact-cache"
 
 import { Context, Effect } from "effect"
 import { CodeIndexQuery } from "../research-toolkit/code-index/query"
-import { CodeIndexExtract } from "../research-toolkit/code-index/extract"
 import { ResearchToolkit } from "../research-toolkit"
 import { CodeIndexShard } from "../research-toolkit/code-index/shard"
 import type { CodeIndex } from "../research-toolkit/code-index/types"
@@ -14,6 +13,7 @@ export const MakeEngine = Context.Reference<typeof CodeIndexQuery.engine>("@orch
 
 /** Read-only graph access: deliberately omits extract, so a missing shard cannot start a build. */
 export const cached = Effect.gen(function* () {
+  const { CodeIndexExtract } = yield* Effect.promise(() => import("../research-toolkit/code-index/extract"))
   const parts = yield* CodeIndexExtract.make
   const make = yield* MakeEngine
   const engine = yield* make({
