@@ -31,6 +31,7 @@ const logbookEntry = Schema.decodeUnknownOption(
     tradeoffs: Schema.optional(Schema.String),
     risks: Schema.optional(Schema.String),
     openThreads: Schema.optional(Schema.String),
+    links: Schema.optional(Schema.Array(Schema.String)),
   }),
 )
 
@@ -99,9 +100,11 @@ export function AtlasMemoryWorkspace(
             {({ record, entry }) => (
               <details class="atk-record-origin">
                 <summary>{entry?.prId || record.at || record.eventId}</summary>
+                <Show when={record.at}>{(at) => <p><time dateTime={at()}>{at()}</time></p>}</Show>
                 <For each={[entry?.shipped || record.text, entry?.decisions, entry?.tradeoffs, entry?.risks, entry?.openThreads].filter(Boolean)}>
                   {(text) => <p style={{ "white-space": "pre-wrap" }}>{text}</p>}
                 </For>
+                <For each={entry?.links ?? record.refs}>{(link) => <p>{link}</p>}</For>
               </details>
             )}
           </For>
