@@ -114,6 +114,21 @@ function hierarchy(node: FileTree, axis: Axis, levels: readonly string[], depth:
   return { axis, level, key, subtreeHash: rollupHash(key, node, children), children, objects: [] }
 }
 
+/** Territory uses the same keys, bytes and named children as spatial; axis/level are not hash material.
+ *  Reuse this build's hashes while keeping each view's nodes and arrays independent. No state survives
+ *  this invocation: a later build still reads and folds its complete input, including edited bytes. */
+function territoryHierarchy(spatial: IndexNode, depth: number): IndexNode {
+  const level = TERRITORY_LEVELS[Math.min(depth, TERRITORY_LEVELS.length - 1)] ?? ""
+  return {
+    axis: "territory",
+    level,
+    key: spatial.key,
+    subtreeHash: spatial.subtreeHash,
+    children: spatial.children.map((child) => territoryHierarchy(child, depth + 1)),
+    objects: [],
+  }
+}
+
 /**
  * The ONE path→node-identity minting for a file (atlas-index:105). EXPORTED because it is the index's
  * source of truth for a file node's identity and consumers outside this package must REUSE it rather than
@@ -285,9 +300,10 @@ function dependencyAxis(edges: readonly DepEdge[]): IndexNode {
 /** INDEX-3 build: the three axis-views + the honest edge ledger, $0-LLM and idempotent. */
 export function build(tree: FileTree, scipOutput: ScipOutput): Axes {
   const edges = deriveEdges(scipOutput)
+  const spatial = hierarchy(tree, "spatial", SPATIAL_LEVELS, 0)
   return {
-    spatial: hierarchy(tree, "spatial", SPATIAL_LEVELS, 0),
-    territory: hierarchy(tree, "territory", TERRITORY_LEVELS, 0),
+    spatial,
+    territory: territoryHierarchy(spatial, 0),
     dependency: dependencyAxis(edges),
     edges,
   }
