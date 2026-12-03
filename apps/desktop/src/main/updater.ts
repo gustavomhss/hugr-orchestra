@@ -1,13 +1,16 @@
 import { app, autoUpdater, dialog } from "electron"
-import pkg from "electron-updater"
 import { MAC_SIGNED, UPDATER_ENABLED } from "./constants"
 import { confirmUpdaterQuit, createUpdaterController, prepareNativeUpdate, type UpdaterReadyRecord } from "./updater-controller"
 import { getLogger } from "./logging"
 import { getStore } from "./store"
 import { openExternalURL, setAppQuitting } from "./windows"
 import { nativeT } from "./native-translations"
+import { configureUpdater, createUpdaterBackendLoader, sharedSidecar } from "./updater-backend"
 
-const updater = pkg.autoUpdater
+// Preserve eager module evaluation on every path except the packaged Mac owned-server startup.
+const eager = app.isPackaged && process.platform === "darwin" && !sharedSidecar
+  ? undefined
+  : (await import("electron-updater")).default.autoUpdater
 const key = "ready"
 // electron-updater replaces only a signed macOS app, an NSIS install and an AppImage ($APPIMAGE is set inside one).
 // A deb, an rpm or an unsigned macOS build announces the update with its release page instead.
@@ -20,20 +23,22 @@ export function setupAutoUpdater() {
   const onNativeReady = () => { nativeReady = true }
   native?.on("update-downloaded", onNativeReady)
   app.once("will-quit", () => native?.off("update-downloaded", onNativeReady))
-  updater.logger = logger
-  updater.channel = "latest"
-  updater.allowPrerelease = false
-  // Only a newer release is offered: a build ahead of the feed (or a feed moved back) never offers an older one.
-  updater.allowDowngrade = false
-  updater.autoDownload = false
-  updater.autoInstallOnAppQuit = false
-  logger.log("auto updater configured", {
-    channel: updater.channel,
-    notify,
-    allowPrerelease: updater.allowPrerelease,
-    allowDowngrade: updater.allowDowngrade,
-    currentVersion: app.getVersion(),
-  })
+  const configure = (updater: NonNullable<typeof eager>) => {
+    // Only a newer release is offered: a build ahead of the feed (or a feed moved back) never offers an older one.
+    configureUpdater(updater, logger)
+    logger.log("auto updater configured", {
+      channel: updater.channel,
+      notify,
+      allowPrerelease: updater.allowPrerelease,
+      allowDowngrade: updater.allowDowngrade,
+      currentVersion: app.getVersion(),
+    })
+  }
+  if (eager) configure(eager)
+  const backend = createUpdaterBackendLoader(
+    async () => eager ?? (await import("electron-updater")).default.autoUpdater,
+    (updater) => { if (!eager) configure(updater) },
+  )
 
   const store = getStore("orchestra.updater")
   return createUpdaterController({
@@ -45,14 +50,16 @@ export function setupAutoUpdater() {
       : undefined,
     currentVersion: app.getVersion(),
     backend: {
-      checkForUpdates: () => updater.checkForUpdates(),
-      downloadUpdate: (onProgress) => {
+      checkForUpdates: async () => (await backend()).checkForUpdates(),
+      downloadUpdate: async (onProgress) => {
+        const updater = await backend()
         nativeReady = false
         const listener = (progress: { percent: number }) => onProgress(progress.percent)
         updater.on("download-progress", listener)
         return updater.downloadUpdate().finally(() => updater.off("download-progress", listener))
       },
       quitAndInstall: async () => {
+        const updater = await backend()
         // electron-updater 6.8.9 stages the proxy but does not start Squirrel when autoInstallOnAppQuit=false.
         // Prepare natively before invoking MacUpdater.quitAndInstall, which otherwise arms a late automatic quit.
         if (native && !nativeReady) await prepareNativeUpdate({

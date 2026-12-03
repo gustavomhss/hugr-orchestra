@@ -43,6 +43,7 @@ import type { LiveDeliveryOwner } from "./live-delivery-owner-contract"
 import type { LiveDeliveryConnection } from "./live-delivery-contract"
 import { createStartupFence, prioritizeOwnedStartup } from "./desktop-startup"
 import { rendererProtocol } from "./renderer-origin"
+import { sharedSidecar } from "./updater-backend"
 
 // These process names keep their inherited values: Electron names the macOS Keychain item that encrypts saved browser
 // data "<name> Safe Storage", so renaming them would sign the MCP Dock out of every site. Menus, window titles and
@@ -61,7 +62,7 @@ const APP_IDS: Record<string, string> = {
 // packaged app with it to get an isolated, onboarded profile. It only redirects state to a temp dir and an in-memory DB.
 const TEST_ONBOARDING = process.env.ORCHESTRA_TEST_ONBOARDING === "1"
 // Default: a desktop-owned `orchestra serve` V2 child; "1" uses the shared background daemon. See apps/desktop/README.md.
-const SIDECAR_MODE = sidecarMode(process.env.ORCHESTRA_SIDECAR)
+const SIDECAR_MODE = sidecarMode(sharedSidecar ? "shared" : undefined)
 const jsCallStackFeature = "DocumentPolicyIncludeJSCallStacksInCrashReports"
 
 // Electron requires the privileged scheme before app.ready. The window runtime
