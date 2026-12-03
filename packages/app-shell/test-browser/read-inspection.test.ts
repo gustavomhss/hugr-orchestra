@@ -5,12 +5,10 @@ import { createStore } from "solid-js/store"
 import { solidDom } from "./real-ui-solid"
 import type { Transcript } from "@orchestra/session-ui/transcript-model"
 
-const { ToolRegistry }: typeof import("@orchestra/session-ui/message-part") = await import(solidDom("@orchestra/session-ui/message-part", import.meta.dir))
+const { ToolRegistry, ContextToolGroup }: typeof import("@orchestra/session-ui/message-part") = await import(solidDom("@orchestra/session-ui/message-part", import.meta.dir))
 const { DataProvider }: typeof import("@orchestra/session-ui/context") = await import(solidDom("@orchestra/session-ui/context", import.meta.dir))
-const { ContextToolGroup }: typeof import("../../session-ui/src/components/message-part/assistant") =
-  await import(solidDom("../../session-ui/src/components/message-part/assistant", import.meta.dir))
-const { ReadInspectionCard }: typeof import("../../session-ui/src/components/read-inspection-card") =
-  await import(solidDom("../../session-ui/src/components/read-inspection-card", import.meta.dir))
+const { ReadInspectionCard }: typeof import("@orchestra/session-ui/read-inspection-card") =
+  await import(solidDom("@orchestra/session-ui/read-inspection-card", import.meta.dir))
 
 const ref = "readref_" + "a".repeat(32)
 const receipt = {
