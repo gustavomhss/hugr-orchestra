@@ -145,9 +145,16 @@ fn plan(args: &[String]) -> Result<bool, String> {
                     ..setup.clone()
                 };
                 let mut cmd = runner(lang, &me, &root, workload, arm);
+                // Private CI inputs select the exact staged distribution; ordinary QA keeps its source build.
+                let supervisor = std::env::var_os("HUGR_QA_SUPERVISOR")
+                    .map(PathBuf::from)
+                    .unwrap_or_else(|| release.join(exe("hugr-omni-supervisor")));
+                let addon = std::env::var_os("HUGR_QA_ADDON")
+                    .map(PathBuf::from)
+                    .unwrap_or_else(|| release.join(addon()));
                 cmd.envs(own.to_env())
-                    .env("HUGR_OMNI_SUPERVISOR", release.join(exe("hugr-omni-supervisor")))
-                    .env("HUGR_OMNI_ADDON", release.join(addon()));
+                    .env("HUGR_OMNI_SUPERVISOR", supervisor)
+                    .env("HUGR_OMNI_ADDON", addon);
                 let bound = cap(workload, mode).min(left);
                 let prefix = format!("{}-", own.run);
                 invocations.push(invoke(lang, workload, arm, &mut cmd, &log, (bound, &prefix))?);

@@ -8,6 +8,8 @@ The canonical source is Orchestra `native/omni`. The public `gustavomhss/hugr-om
 mirror. Follow [the mirror procedure](skills/omni-release/references/mirror.md); change and review source in
 Orchestra, then use the existing mirror workflow. [HANDOFF.md](HANDOFF.md) records current state, while
 [CHANGELOG.md](CHANGELOG.md) describes candidate behavior for users.
+The [publisher procedure](docs/release-publisher.md) fixes the intended publishing repository and the evidence
+needed for npm authority. That procedure is prepared; publisher authority and configuration remain **NOT_VERIFIED**.
 
 ## 1. Establish the candidate and registry state
 
@@ -139,6 +141,14 @@ approval already given for that exact release; preparation approval alone does n
 The publishing path must meet W21's trusted-publishing/no-long-lived-token requirement and use the verified npm
 publisher. The current qualification workflows establish neither that identity nor a publishing job. Keep that
 step open until its actual configuration and authority have been established.
+
+The manifests identify `gustavomhss/hugr-omni` as their repository. The prepared publisher route therefore runs
+from that mirror, through a future `publish.yml` written at the canonical path
+`native/omni/.github/workflows/publish.yml` and synchronized by the existing mirror workflow. The
+[publisher procedure](docs/release-publisher.md) records the exact identity, nine-package authority checklist,
+artifact checks and publication order. It adds no publishing workflow and does not claim an npm configuration.
+Staging is also a registry write: for an absent package, npm staging creates a public placeholder. It is not a
+preparation dry-run and requires the separately authorized publication step.
 
 After the exact release is approved:
 

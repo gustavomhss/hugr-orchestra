@@ -309,6 +309,18 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Estado:** implementação e qualificação Linux concluídas no candidato `dae640394db3a2b23fecaa3878b0d30c79687e2f`: gate completo, K4 Rust/Node, dez combinações de SDK instalado, quatro variantes Linux, serviço/sessões e documentação literal verdes. Revisão independente do cache sem P0/P1; seis controles passaram. [Evidência e pendências](docs/evidence/release-2026-12-03/README.md). Integração e comparação exata do mirror acompanhadas no [PR #1840](https://github.com/gustavomhss/hugr-orchestra/pull/1840); W14/W21 e publicação completa permanecem parciais.
 - **Não fazer:** enfraquecer KPIs, reexecutar teste até passar, apagar histórico, publicar só o main, reduzir silenciosamente a matriz, afirmar autorização npm por possuir o repo GitHub.
 
+#### QUALIFY · Contratos Linux e carga completa do candidato
+- **Quem:** lead com frentes paralelas de contratos, QA completo e reconciliação de publicação. **Depende:** RELEASE integrado pelo PR #1840.
+- **Escreve:** `.github/workflows/omni-release-linux.yml`, wrappers `scripts/contracts-ci*` e `scripts/qa-ci*`, seleção privada dos binários no harness QA, documentação de aceitação/publicação e recibos desta rodada.
+- **Completude:** executar os contratos e idiomas existentes em ARM64 glibc e x64/ARM64 musl, com Node 22/24, Bun e Deno onde aplicável, mais hardening Node/Bun; executar QA-A..E e K6 completos em Rust/TS no Linux x64 com supervisor/addon staged. Deno musl permanece N/A. K4 continua no gate separado, com seu critério original.
+- **Sucesso:** cobertura e contagens conferidas, K1/K2/K3/K5/K6/K7 julgados pelos limites existentes, controle real de órfão detectado, fonte/binários/runtimes identificados antes e depois; nenhuma execução parcial pode qualificar o candidato.
+- **Invariantes:** API/protocolo, cenários e critérios existentes preservados; oito opcionais na versão `0.1.0`; somente GitHub Actions Linux; nenhuma ativação do host, credencial coletada, publicação, staging npm ou tag de release.
+- **Qualidade:** código novo até 400 linhas por arquivo; budgets internos preservados, bound externo para falhas do harness, recibos de falha e resultados anteriores mantidos; Node 24 de contrato permanece distinto da instalação K9 Node 22; Rust QA é core ligado estaticamente, com supervisor staged.
+- **DoD:** suítes/contagens aplicáveis completas, controle negativo falha pelo órfão real, recibos originais retidos, revisão sem P0/P1, checks Linux verdes, merge e mirror idêntico. Esta rodada fecha a prova Linux descrita, sem promover macOS/Windows, publisher npm, conversas/design partners ou W21 completo.
+- **Decisão técnica do lead:** reutilizar harnesses e workloads existentes, sem criar workloads de produto. Dois overrides privados do QA selecionam addon/supervisor staged; o wrapper verifica os hashes do build receipt. Contratos usam os binários staged por aliases privados conferidos, sem alterar os cenários para aceitar o produto.
+- **Estado:** preparação em andamento a partir de `38ea5b85143e318f1a8009f2d178190070989a00`; resultados novos permanecem NOT_RUN até recibos completos. [Escopo e evidências da rodada](docs/evidence/qualification-2026-12-03/README.md). O aceite Q2 assinado em 2026-10-06 é histórico e não será reaberto nem reatribuído ao novo candidato.
+- **Não fazer:** aceitar carga truncada, ignorar falha de oráculo, elevar timeout interno, confundir source suite com consumidor instalado, usar staging npm como dry-run ou inferir autoridade OIDC por GitHub/`npm whoami`.
+
 ### Fase 0: validação
 
 #### H0 · Owner: decisões, conversas, aprovações
