@@ -4,9 +4,9 @@ This ledger records the original epic run, focused follow-ups, and actual baseli
 
 ## Status at this revision
 
-The original epic run [47144338687](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687) is still active. Its latest observed 100 jobs comprise **73 successful, 21 failed, 2 cancelled, 1 skipped, and 3 running**. Its final conclusion remains pending. An old focus/agent-picker retry is deferred because newer upstream work now directly addresses those failures; its qualification must be assessed on the integrated source.
+The original epic run [47144338687](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687) is complete with conclusion **failure**. Its 100 jobs comprise **74 successful, 21 failed, 4 cancelled, and 1 skipped**. No original job was rerun. The focus/agent-picker follow-up uses the independently qualified upstream correction described below; qualification of the combined read integration remains a separate claim.
 
-The read inspection DOM tests are green on Linux and Windows after the public export correction. The whole repository TypeScript check passed 31 of 31 tasks. The module-boundary checker still exits with the same three independently reproduced baseline violations; this is parity evidence, not a waived or green boundary gate. The final Git root, evaluator, and corrected Omni fixture tests and Core typechecks pass on both platforms in [47156183925](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47156183925); its cleanup is pending.
+The read inspection DOM tests are green on Linux and Windows after the public export correction. The whole repository TypeScript check passed 31 of 31 tasks. The module-boundary checker still exits with the same three independently reproduced baseline violations; this is parity evidence, not a waived or green boundary gate. The final Git root, evaluator, and corrected Omni fixture tests and Core typechecks pass on both platforms in [47156183925](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47156183925); cleanup also passed.
 
 ## Source provenance
 
@@ -19,7 +19,7 @@ The read inspection DOM tests are green on Linux and Windows after the public ex
 | Typecheck, evaluator, Lean, Omni, and boundary comparison | Product [443d007b85cac6e3cd3313f480f2d13f7a11a8a3](https://github.com/gustavomhss/hugr-orchestra/commit/443d007b85cac6e3cd3313f480f2d13f7a11a8a3); CI snapshot `be05b40dfd1b5d318cf85177ff1c3a12a99ae26f`; run [47153315141](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47153315141). |
 | Linux inspection follow-up | Same product `443d007b85cac6e3cd3313f480f2d13f7a11a8a3`; CI snapshot `9ec14102ab20d74b8dd1ea33bf3f87ad9f5770a4`; run [47153439016](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47153439016). |
 | Windows inspection follow-up | Product [08c01dd3ffd1ada0f4b92a5f5c401daa75f227d2](https://github.com/gustavomhss/hugr-orchestra/commit/08c01dd3ffd1ada0f4b92a5f5c401daa75f227d2), with the same inspection UI; CI snapshot `5a0b57a4d4bc853fe607dfc441057d54f846a06e`; run [47154070652](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47154070652). |
-| Final read portability follow-up | Product [5c5de69ba3f5950690afb4e805fc6dfae99b6d54](https://github.com/gustavomhss/hugr-orchestra/commit/5c5de69ba3f5950690afb4e805fc6dfae99b6d54); CI snapshot `f96c43006cd355f3824ab613bb0a1909c2869823`; run [47156183925](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47156183925). Each platform passed 59 tests and core typecheck; Windows recorded 2999 assertions and Linux 2998. Cleanup is pending. |
+| Final read portability follow-up | Product [5c5de69ba3f5950690afb4e805fc6dfae99b6d54](https://github.com/gustavomhss/hugr-orchestra/commit/5c5de69ba3f5950690afb4e805fc6dfae99b6d54); CI snapshot `f96c43006cd355f3824ab613bb0a1909c2869823`; run [47156183925](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47156183925). Each platform passed 59 tests and core typecheck; Windows recorded 2999 assertions and Linux 2998. Cleanup also passed. |
 | Executed workflow-authoring baseline | Product `b2437db1424a31351863ceda6c2920119cd4ab83`; CI snapshot `329ce73cd49edff932f5d33b11a6ff530c2fc2b9`, tree `0f58cc72813fc03502abc686c242f22ab88eb9a7`. The only added file is `.ci-run.json`; no runtime, test, or runner source changed. Run [47153124544](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47153124544). |
 
 ## Original epic attempt: failed and cancelled jobs
@@ -51,6 +51,8 @@ These are the original attempt's observations. A later focused passing run close
 | E2E Linux 9/9, [144389519898](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144389519898) | Several workflow-lifetime cases cannot open node details, child Test hook dialog stays open, and review-state persistence misses the Beta heading; step times out. | Baseline execution/retry unresolved. |
 | Windows app browser 1/3, [144390578760](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390578760) — cancelled | Dependency installation cannot initially resolve `@happy-dom/global-registrator@20.12.0`; install retry consumes the job budget before tests start. | No inspection test result from this job. Focused Windows inspection subsequently passes. |
 | Windows Maestro 2/14, [144390585557](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390585557) — cancelled | Unit tests had started and were still emitting governance/location activity when cancelled; no final suite result. | Incomplete qualification, not a passing or proven baseline lane. |
+| Windows Maestro 13/14, [144390592969](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390592969) — cancelled | Tests ran for approximately 106 seconds after setup, then the job was cancelled at approximately ten minutes elapsed. Last active file: `packages/maestro/test/lucy-history-boundaries.test.ts`, after the H05 graft-state history check passed. No failed assertion appears in the log. | Incomplete qualification; no final suite count or baseline proof. |
+| Windows Script, [144390591261](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338687/job/144390591261) — cancelled | Bun setup took 9 minutes 3 seconds. Turbo then selected `@orchestra/script` but emitted no test result before cancellation, approximately 15 minutes after the job began. No failed assertion appears in the log. | Incomplete qualification; no test count or baseline proof. |
 
 Ancillary run [47144338509](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338509) is `.github/workflows/typecheck.yml`, despite its display name being the PR title. Job [144388112020](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144338509/job/144388112020) failed on the same evaluator TS2345; it was not a PR-title validation failure.
 
@@ -138,7 +140,7 @@ At product `5c5de69ba3f5950690afb4e805fc6dfae99b6d54`, snapshot `f96c43006cd355f
 
 The exact files are `tool-read-formats.test.ts`, `tool-read-format-output.test.ts`, `tool-read-acquisition.test.ts`, `test-omni-control.test.ts`, and `tool-read-evaluation.test.ts`. They close the native Git-root, portable directory fixture, exact activity-mutation target, and evaluator-oracle fixture failures. Evaluator assertions also cover probe staging, natural grep evidence, independently reconstructed compact deltas, and the read-specific revocation/compaction lifecycle.
 
-Cleanup job `144439667852` is pending. This focused result does not close unrelated full-suite failures.
+Cleanup job [144439667852](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47156183925/job/144439667852) succeeded; the overall focused run is **successful**. This focused result does not close unrelated full-suite failures.
 
 ## Inspection UI after the boundary correction
 
@@ -168,7 +170,7 @@ An attempted single-job retry was rejected by GitHub with 403 because the origin
 
 Static comparisons found identical baseline/epic blobs for the inspected agent route, detail, roster, dialog, and CSS files; the affected workflow specs; the Cassandra test/startup helper; and the CLI lock-count fixture. Those comparisons narrow the investigation but **do not establish a baseline runtime failure**. Only the executed workflow-authoring and boundary reproductions above are labeled as such.
 
-The workflow E2E failures, Cassandra readiness timeout, native Windows Lean proof timeout, CLI lock-count failure, and cancelled Maestro lane remain unresolved or unclassified here. Agent focus and picker layout have a separately qualified upstream correction, recorded below. A successful focused read gate will not be represented as a successful full epic run.
+The workflow E2E failures, Cassandra readiness timeout, native Windows Lean proof timeout, CLI lock-count failure, and cancelled Maestro and Script lanes remain unresolved or unclassified here. Agent focus and picker layout have a separately qualified upstream correction, recorded below. A successful focused read gate will not be represented as a successful full epic run.
 
 ## Subsequent upstream changes
 
@@ -186,7 +188,5 @@ These upstream changes and their focused qualification do not retroactively turn
 
 ## Remaining qualification at this revision
 
-- Record the final original epic conclusion and any later failed/cancelled jobs.
-- Record final read-gate cleanup completion; its requested tests and typechecks have passed on both platforms.
 - Assess the incoming upstream fixes on the integrated source; preserve useful targeted results separately from original failures and obtain supported baseline reproduction when needed.
 - Link the final actual-model evidence from the evaluation ledger when available. Deterministic fixtures, DOM tests, and typechecks are separate forms of evidence.
