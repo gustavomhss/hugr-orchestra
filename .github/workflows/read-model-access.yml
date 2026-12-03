@@ -21,3 +21,21 @@ jobs:
           names = ["OPENAI_API_KEY", "ANTHROPIC_API_KEY", "OPENROUTER_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY"]
           print(json.dumps({"evaluation_provider_configuration": {name: bool(os.environ.get(name)) for name in names}}))
           PY
+      - name: Resolve supported evaluation models
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          key = os.environ.get("OPENROUTER_API_KEY")
+          if not key:
+              raise SystemExit("READ_EVAL_PROVIDER_UNAVAILABLE")
+          req = urllib.request.Request("https://openrouter.ai/api/v1/models", headers={"Authorization":"Bearer "+key})
+          with urllib.request.urlopen(req, timeout=20) as res:
+              models = json.load(res)["data"]
+          wanted = ["openai/gpt-5.5", "anthropic/claude-haiku-4.5"]
+          chosen = [{k:m.get(k) for k in ["id","name","created","context_length","pricing","supported_parameters","top_provider"]} for m in models if m.get("id") in wanted]
+          print(json.dumps({"evaluation_models":chosen}))
+          if len(chosen) != 2:
+              raise SystemExit("READ_EVAL_MODELS_UNAVAILABLE")
+          PY
