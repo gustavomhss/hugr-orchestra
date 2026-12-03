@@ -16,7 +16,7 @@ assert.equal(process.env.CI, "true")
 assert.ok(process.env.GITHUB_RUN_ID && /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA ?? ""))
 assert.ok(process.env.RUNNER_TEMP)
 const build = provenance()
-assert.equal(build.sourceSHA, process.env.GITHUB_SHA)
+assert.equal(build.sourceSHA, process.env.DESKTOP_PR_HEAD || process.env.GITHUB_SHA)
 assert.ok(/^[0-9a-f]{40}$/.test(process.env.WINDOWS_MONITOR_BASE ?? ""))
 const scratch = isolated("windows-monitor", {})
 const config = path.join(scratch.home, "config")
@@ -33,6 +33,7 @@ const executable = path.join(toolkit, "engines", "gitleaks", "8.30.1-win32-x64",
 const roots: ReturnType<typeof identity>[] = []
 const children: ReturnType<typeof identity>[] = []
 const dialogs: { title: string; decision: string; elapsedMs: number; image?: string; ocrImage?: string; imageDiagnostic?: string; detail: string }[] = []
+const receiptFailures: string[] = []
 const stopProvider = await fakeLLM(["selected", "kept"].map((target) => ({
   name: "process_control",
   args: { action: "start", argv: [BUN, "-e", "setInterval(() => {}, 1000)", "windows-monitor-" + target], mode: "pipe" },
@@ -190,6 +191,15 @@ try {
     assert.ok(!reply.exceptionDetails, reply.exceptionDetails?.text)
     return reply.result.value
   }
+  async function statusNodes() {
+    return evaluate<{ text: string; html: string; parent: string }[]>(
+      "[...document.querySelectorAll('[role=\"status\"]')].map(node => ({ text: node.textContent.trim(), html: node.outerHTML.slice(0, 1200), parent: node.parentElement?.outerHTML.slice(0, 1200) ?? '' }))")
+  }
+  async function captureReceiptDiagnostic(name: string) {
+    const screenshot = await page.send<{ data: string }>("Page.captureScreenshot", { format: "png" }).catch(() => undefined)
+    if (screenshot) await writeFile(path.join(output, name), Buffer.from(screenshot.data, "base64"))
+    return { statusNodes: await statusNodes(), panelText: await evaluate<string>(selector(panel) + "?.innerText.slice(0, 3000) || ''") }
+  }
   const selector = (value: string) => "document.querySelector(" + JSON.stringify(value) + ")"
   const panel = '#activity-panel[role="tabpanel"]'
   const memberRow = "[...document.querySelectorAll(" + JSON.stringify(panel + " tbody tr") + ")].find(row => row.querySelector('summary small')?.textContent.trim() === " + JSON.stringify("PID " + selected.pid) + ")"
@@ -259,14 +269,18 @@ try {
     assert.ok(current.some((row) => matches(row, children[1]!)), "unmatched Omni workload exited")
     return current.some((row) => matches(row, children[0]!)) ? undefined : true
   })
-  const receipt = await waitFor("native Stop receipt reaches the Trees panel", () => evaluate<string>(
-    "[...document.querySelectorAll(" + JSON.stringify(panel + ' [role="status"]') + ")]" +
-    ".map(node => node.textContent.trim()).find(text => text === 'Exit confirmed for all selected members.')"))
+  const stopReceipt = await waitFor("Stop outcome appears in rendered status", () => evaluate<{ text: string; html: string } | undefined>(
+    "(() => { const node = [...document.querySelectorAll('[role=\"status\"]')].find(node => " +
+    "['Exit confirmed for all selected members.', 'Exit remains unconfirmed for one or more selected members. Read members again.'].includes(node.textContent.trim())); " +
+    "return node ? { text: node.textContent.trim(), html: node.outerHTML.slice(0, 1200) } : undefined })()"), 5_000).catch(() => undefined)
+  const stopReceiptText = stopReceipt?.text === "Exit confirmed for all selected members." ? stopReceipt.text : undefined
+  const stopReceiptDiagnostic = stopReceiptText ? undefined : await captureReceiptDiagnostic("stop-receipt-result.png")
+  if (!stopReceiptText) receiptFailures.push("Stop process effects passed, but the rendered success receipt was absent or uncertain")
   evidence.stop = { cancellationSnapshot: stopCancellationSnapshot,
     verified: [
       { pid: selected.pid, startTime: children[0]!.startTime, state: "exited" },
       { pid: kept.pid, startTime: children[1]!.startTime, state: "alive" },
-    ], receipt }
+    ], receipt: stopReceiptText ?? null, receiptObservation: stopReceipt ?? stopReceiptDiagnostic }
 
   stage = "verified pinned installer archive arrives in Quarantine"
   await toolSession("backend", "archive", "atlas_memory_recall", 1)
@@ -301,19 +315,27 @@ try {
   assert.equal(await sha(executable), toolHash)
   assert.equal(await sha(sentinel), sentinelHash)
   await dialog("Empty quarantine", "Empty quarantine", emptyStatement, empty)
-  await text("Emptying verified for 1 entries.")
-  await text("No registered quarantine entries.")
-  await assert.rejects(lstat(archive), { code: "ENOENT" })
+  await waitFor("confirmed Empty removes the retained archive", async () =>
+    lstat(archive).then(() => undefined, (error: NodeJS.ErrnoException) => error.code === "ENOENT" ? true : Promise.reject(error)))
   assert.equal(await sha(executable), toolHash)
   assert.equal(await sha(sentinel), sentinelHash)
-  const emptyReceipt = await evaluate<string>("[...document.querySelectorAll(" + JSON.stringify(panel + ' [role="status"]') + ")]" +
-    ".map(node => node.textContent.trim()).find(text => /^Emptying verified/.test(text))")
-  assert.ok(emptyReceipt)
+  const emptyReceipt = await waitFor("Empty receipt appears in rendered status", () => evaluate<string>(
+    "[...document.querySelectorAll('[role=\"status\"]')].map(node => node.textContent.trim()).find(text => /^Emptying verified for 1 entries\\.$/.test(text))"), 5_000).catch(() => undefined)
+  const emptyListNotice = await waitFor("Quarantine tab reports no retained entries", () => evaluate<boolean>(
+    "document.body.innerText.includes('No registered quarantine entries.') || undefined"), 5_000).catch(() => undefined)
+  const emptyReceiptDiagnostic = emptyReceipt && emptyListNotice ? undefined : await captureReceiptDiagnostic("empty-receipt-result.png")
+  if (!emptyReceipt) receiptFailures.push("The retained archive was removed, but the rendered Empty success receipt was absent")
+  if (!emptyListNotice) receiptFailures.push("The retained archive was removed, but the Quarantine tab did not show its empty state")
   evidence.quarantine = { cancelled: emptyCancellationSnapshot,
     verifiedSha256: archivePin, confirmed: { archivePresent: false, installedExeSha256: toolHash,
-      retainedSentinel: { path: path.basename(sentinel), sha256: sentinelHash } }, receipt: emptyReceipt }
+      retainedSentinel: { path: path.basename(sentinel), sha256: sentinelHash } }, receipt: emptyReceipt ?? null,
+    emptyStateVisible: Boolean(emptyListNotice), receiptObservation: emptyReceiptDiagnostic }
   await writeFile(server.quit, JSON.stringify({ token: server.token, actionID: randomUUID() }), { flag: "wx" })
-  evidence.status = "pass"
+  evidence.status = receiptFailures.length ? "fail" : "pass"
+  if (receiptFailures.length) {
+    stage = "rendered Stop and Empty receipt verification after both mutation checks"
+    throw new Error(receiptFailures.join("; "))
+  }
 } catch (error) {
   primary = error
   evidence.status = "fail"
