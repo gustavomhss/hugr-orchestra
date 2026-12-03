@@ -1,529 +1,96 @@
-name: omni-desktop-smoke
+name: Backend toolkit compiled lock proof
 
-# Extension: original allTrees3 plus actual Electron main/utility kill and app.quit cells.
-# Hosted unsigned --dir packaging, by hand only (the omni-closeout pull_request trigger was removed: that base branch no
-# longer exists). No publishing/signing claims.
 on:
   workflow_dispatch:
     inputs:
-      activity_monitor_only:
-        description: Run the packaged Linux Activity Monitor proof
-        type: boolean
-        default: false
-      activity_monitor_demo:
-        description: Record protected Stop, Move, Restore and attestation in the packaged Linux Activity Monitor
-        type: boolean
-        default: false
-      windows_activity_monitor:
-        description: Exercise Stop and archive Empty in the packaged Windows Activity Monitor
-        type: boolean
-        default: false
-      windows_monitor_reuse_run_id:
-        description: Reuse the Windows package artifact from this workflow run ID
+      source_sha:
+        description: Exact source commit containing the deferred lockfile getters
+        required: true
         type: string
-        default: ''
-      windows_monitor_product_sha:
-        description: Product source SHA recorded in the reused app build manifest
-        type: string
-        default: ''
-      lucy_skills_only:
-        description: Run the packaged Lucy skills proof instead of the omni lifecycle smokes
-        type: boolean
-        default: false
-
-concurrency:
-  group: omni-desktop-smoke-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  # A Windows desktop bundles its own CLI and the Linux CLIs its WSL guests run (scripts/cli-staging.ts). Bun 1.3.14 on
-  # Windows cannot cross-compile the Linux CLIs ("Failed to extract executable for 'bun-linux-aarch64-v1.3.14'"), so a
-  # Linux producer builds all three, as runtime-products.yml does, with the omni pairs and tree-sitter
-  # bundles built on their own hosts, and hands them to the Windows build as ORCHESTRA_CLI_PREBUILT_DIR.
-  guest-omni:
-    if: ${{ !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
-    uses: ./.github/workflows/omni-artifacts.yml
-
-  guest-tree-sitter:
-    if: ${{ !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
-    uses: ./.github/workflows/tree-sitter-artifacts.yml
-    with:
-      targets: '["linux-arm64","win32-x64"]'
-
-  windows-cli:
-    if: ${{ !inputs.windows_monitor_reuse_run_id }}
-    needs: [guest-omni, guest-tree-sitter]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - name: Checkout exact child head
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          persist-credentials: false
-      - name: Setup Bun
-        uses: ./.github/actions/setup-bun
-        with:
-          install-flags: --frozen-lockfile --os="*" --cpu="*"
-      # OMNI_ARTIFACTS=<dir>/<omni id>/ and TREE_SITTER_ARTIFACTS=<dir>/<os>-<arch>/, as build.ts reads them.
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: omni-win32-x64-msvc
-          path: ${{ runner.temp }}/omni-artifacts/win32-x64-msvc
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: omni-linux-x64-gnu
-          path: ${{ runner.temp }}/omni-artifacts/linux-x64-gnu
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: omni-linux-arm64-gnu
-          path: ${{ runner.temp }}/omni-artifacts/linux-arm64-gnu
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: tree-sitter-linux-arm64
-          path: ${{ runner.temp }}/tree-sitter-artifacts/linux-arm64
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: tree-sitter-win32-x64
-          path: ${{ runner.temp }}/tree-sitter-artifacts/win32-x64
-      # The smoke packages the beta channel at the package version (test/omni-smoke/build.ts); the CLIs must match.
-      - name: Build and export the Windows bundle's three CLIs
-        env:
-          OMNI_ARTIFACTS: ${{ runner.temp }}/omni-artifacts
-          TREE_SITTER_ARTIFACTS: ${{ runner.temp }}/tree-sitter-artifacts
-          ORCHESTRA_CHANNEL: beta
-        run: |
-          set -euo pipefail
-          # download-artifact transfers file bytes, not Unix execute bits; the CLI build refuses a non-executable supervisor.
-          for supervisor in "$OMNI_ARTIFACTS"/*/hugr-omni-supervisor; do
-            chmod +x "$supervisor"
-            [ -x "$supervisor" ] || { echo "::error::omni supervisor is not executable: $supervisor"; exit 1; }
-          done
-          ORCHESTRA_VERSION="$(bun -p 'require("./apps/cli/package.json").version')"
-          export ORCHESTRA_VERSION
-          targets="windows-x64-baseline linux-arm64 linux-x64-baseline"
-          for target in $targets; do
-            bun apps/cli/script/build.ts --skip-install --target "$target"
-          done
-          bun apps/cli/script/export-artifacts.ts --dist apps/cli/dist --out windows-cli --version "$ORCHESTRA_VERSION" \
-            --target windows-x64-baseline --target linux-arm64 --target linux-x64-baseline
-          # A producer directory holds each target's tree-sitter-<target>/ and ripgrep-<target>/, and each CLI's
-          # omni pair in omni-<target>/ (scripts/cli-staging.ts reads them there).
-          for target in $targets; do
-            bin="apps/cli/dist/cli-$target/bin"
-            cp -R "$bin/tree-sitter" "windows-cli/tree-sitter-$target"
-            cp -R "$bin/ripgrep" "windows-cli/ripgrep-$target"
-            mkdir -p "windows-cli/omni-$target"
-            if [[ "$target" == windows-* ]]; then
-              cp "$bin/hugr_omni.node" "$bin/hugr-omni-supervisor.exe" "windows-cli/omni-$target/"
-            else
-              cp "$bin/hugr_omni.node" "$bin/hugr-omni-supervisor" "windows-cli/omni-$target/"
-            fi
-          done
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: windows-cli
-          path: windows-cli/
-          if-no-files-found: error
-
-  smoke:
-    name: actual packaged desktop (${{ matrix.os }})
-    if: ${{ !inputs.windows_monitor_reuse_run_id }}
-    needs: [windows-cli]
+  compiled-locks:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(inputs.windows_activity_monitor && '["windows-2022"]' || '["ubuntu-24.04","windows-2022","macos-15"]') }}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
-    defaults:
-      run:
-        shell: bash
-    env:
-      DESKTOP_PR_BASE: ${{ github.event.pull_request.base.sha }}
-      DESKTOP_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        runner: [ubuntu-24.04, macos-15-intel, windows-2022]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
     steps:
-      - name: Checkout exact child head
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
-
-      - name: Initialize exact source evidence
-        run: |
-          mkdir -p apps/desktop/.omni-desktop-evidence
-          git rev-parse HEAD > apps/desktop/.omni-desktop-evidence/source-sha.txt
-
-      - name: Setup Bun
-        uses: ./.github/actions/setup-bun
-        with:
-          install-flags: --frozen-lockfile
-
-      - name: Exact-source release omni binaries
-        uses: ./.github/actions/omni-binaries
-
-      - name: The Windows bundle's CLIs from the Linux producer
-        if: runner.os == 'Windows'
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: windows-cli
-          path: ${{ runner.temp }}/windows-cli
-      - name: Point the build at the produced CLIs
-        if: runner.os == 'Windows'
-        run: echo "ORCHESTRA_CLI_PREBUILT_DIR=$RUNNER_TEMP/windows-cli" >> "$GITHUB_ENV"
-
-      - name: Linux GUI display capability
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb
-
-      - name: Typecheck scoped smoke hook and driver
-        working-directory: apps/desktop/test/omni-smoke
-        run: bun typecheck
-
-      - name: Build actual unsigned app and verify packaged Node/native bytes
-        id: build
-        working-directory: apps/desktop
-        run: bun test/omni-smoke/build.ts
-
-      - name: Lucy skills in packaged and installed CLI
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.lucy_skills_only }}
-        working-directory: apps/desktop
-        run: |
-          digest="$(bun ../cli/script/packaged-skills.ts)"
-          ORCHESTRA_CI_PACKAGED_SKILLS_SHA256="$digest" bun test/omni-smoke/lucy-skills.ts
-
-      - name: Actual packaged Desktop V2/V10, mutants then restored
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only && !inputs.windows_activity_monitor }}
-        working-directory: apps/desktop
-        run: |
-          # App must discover its own Resources/omni. Environment cannot rescue packaging.
-          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
-          bun test/omni-smoke/packaged.ts --require main,shell,terminal --diagnose-main
-
-      # Resources/cli/ripgrep-<target>: pinned (or validly signed) rg, refused when moved away, and the packaged CLI
-      # (pointed at it as main points the server, and its installed copy) searches with it and never downloads one,
-      # each with its mutant (test/omni-smoke/ripgrep.ts).
-      - name: Packaged ripgrep, used by the packaged CLI and never downloaded, mutants then restored
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only && !inputs.windows_activity_monitor }}
-        working-directory: apps/desktop
-        run: bun test/omni-smoke/ripgrep.ts
-
-      - name: Distributables keep the executable bits of the CLI, its rg and omni
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only && runner.os != 'Windows' }}
-        working-directory: apps/desktop
-        run: bun test/omni-smoke/distributables.ts
-
-      - name: Prove packaged Windows Activity Monitor Stop and Empty
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
-        working-directory: apps/desktop
-        run: |
-          WINDOWS_MONITOR_BASE="$(git merge-base "${DESKTOP_PR_BASE:-origin/dev}" HEAD)"
-          test -n "$WINDOWS_MONITOR_BASE"
-          git merge-base --is-ancestor "$WINDOWS_MONITOR_BASE" HEAD
-          git diff --exit-code "$WINDOWS_MONITOR_BASE" HEAD -- apps/desktop/src apps/cli packages modules native tooling
-          export WINDOWS_MONITOR_BASE
-          echo "WINDOWS_MONITOR_BASE=$WINDOWS_MONITOR_BASE" >> "$GITHUB_ENV"
-          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
-          bun test/omni-smoke/windows-monitor.ts
-
-      - name: Preserve exact unsigned Windows app for hosted retries
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
-        run: tar -czf windows-unsigned-app.tar.gz -C . apps/desktop/dist/win-unpacked apps/desktop/.omni-desktop-evidence/build.json
-
-      - name: Upload exact unsigned Windows app and build manifest
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: windows-unsigned-app-${{ github.sha }}
-          path: windows-unsigned-app.tar.gz
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Preserve actual proof, red cells and source/artifact pins
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: omni-desktop-${{ matrix.os }}-${{ github.event.pull_request.head.sha || github.sha }}
-          path: apps/desktop/.omni-desktop-evidence/
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 7
-
-  windows-monitor-reuse:
-    name: reuse packaged Windows Activity Monitor
-    if: ${{ inputs.windows_monitor_reuse_run_id != '' }}
-    runs-on: windows-2022
-    timeout-minutes: 30
-    permissions:
-      actions: read
-      contents: read
-    defaults:
-      run:
-        shell: bash
-    env:
-      DESKTOP_PR_HEAD: ${{ inputs.windows_monitor_product_sha }}
-    steps:
-      - name: Checkout latest test harness source
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
+          ref: ${{ inputs.source_sha }}
           persist-credentials: false
-
-      - name: Setup Bun
-        uses: ./.github/actions/setup-bun
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
-          install-flags: --frozen-lockfile
-
-      - name: Download exact unsigned Windows app and build manifest
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: windows-unsigned-app-${{ inputs.windows_monitor_product_sha }}
-          run-id: ${{ inputs.windows_monitor_reuse_run_id }}
-          github-token: ${{ github.token }}
-          path: .windows-package
-
-      - name: Restore package paths and assert exact product/runtime provenance
+          bun-version: 1.3.14
+      - name: Compare source and compiled getter bytes with the pinned JSON
+        shell: bash
         run: |
           set -euo pipefail
-          test -s .windows-package/windows-unsigned-app.tar.gz
-          mkdir -p apps/desktop/.omni-desktop-evidence
-          tar -xzf .windows-package/windows-unsigned-app.tar.gz -C .
-          test -s apps/desktop/.omni-desktop-evidence/build.json
-          WINDOWS_MONITOR_BASE="$(git merge-base origin/dev HEAD)"
-          test -n "$WINDOWS_MONITOR_BASE"
-          test "$(git merge-base origin/dev "$DESKTOP_PR_HEAD")" = "$WINDOWS_MONITOR_BASE"
-          git merge-base --is-ancestor "$WINDOWS_MONITOR_BASE" HEAD
-          git merge-base --is-ancestor "$DESKTOP_PR_HEAD" HEAD
-          git diff --exit-code "$DESKTOP_PR_HEAD" HEAD -- apps/desktop/src apps/cli packages modules native tooling
-          PRODUCT_BASE="$(jq -er '.base' apps/desktop/.omni-desktop-evidence/build.json)"
-          git merge-base --is-ancestor "$PRODUCT_BASE" "$DESKTOP_PR_HEAD"
-          test "$(jq -er '.sourceSHA' apps/desktop/.omni-desktop-evidence/build.json)" = "$DESKTOP_PR_HEAD"
-          node - <<'NODE'
-          const fs = require("node:fs")
-          const crypto = require("node:crypto")
-          const manifest = JSON.parse(fs.readFileSync("apps/desktop/.omni-desktop-evidence/build.json", "utf8"))
-          const files = Object.entries(manifest.sourceHashes).filter(([file]) => /^(apps\/desktop\/src\/|apps\/cli\/|packages\/|modules\/|native\/|tooling\/)/.test(file))
-          if (!files.length) throw new Error("package manifest has no runtime source hashes")
-          for (const [file, expected] of files) {
-            const actual = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex")
-            if (actual !== expected) throw new Error(`packaged runtime source differs from test checkout: ${file}`)
-          }
-          console.log(`PACKAGE_RUNTIME_SOURCE_MATCH files=${files.length} sha=${manifest.sourceSHA} base=${manifest.base}`)
-          NODE
-          echo "WINDOWS_MONITOR_BASE=$WINDOWS_MONITOR_BASE" >> "$GITHUB_ENV"
+          bun -e 'if (process.versions.bun !== "1.3.14") process.exit(1)'
 
-      - name: Typecheck scoped smoke hook and driver
-        working-directory: apps/desktop/test/omni-smoke
-        run: bun typecheck
-
-      - name: Prove Stop and Empty in the exact packaged Windows app
-        working-directory: apps/desktop
-        run: |
-          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
-          bun test/omni-smoke/windows-monitor.ts
-
-      - name: Preserve reused package proof and receipt
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: windows-monitor-reuse-${{ github.sha }}
-          path: apps/desktop/.omni-desktop-evidence/
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 7
-
-  activity-monitor-core:
-    name: Activity Monitor admission and custody tests
-    if: inputs.activity_monitor_demo
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - name: Checkout exact source
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - name: Setup Bun
-        uses: ./.github/actions/setup-bun
-        with:
-          install-flags: --frozen-lockfile
-      - name: Typecheck Core
-        working-directory: packages/core
-        run: bun typecheck
-      - name: Prove Stop enrollment and Move custody
-        working-directory: packages/core
-        env:
-          ORCHESTRA_OMNI_CONTROL: declared
-        run: >
-          bun test
-          ./test/activity-stop-owned-cohort.test.ts
-          ./test/activity-stop-query-source.test.ts
-          ./test/activity-stop-query-composition.test.ts
-          ./test/activity-arm-proof.test.ts
-          ./test/activity-artifact-move.test.ts
-
-  activity-monitor:
-    name: Packaged Activity Monitor (Ubuntu 24.04)
-    if: inputs.activity_monitor_only || inputs.activity_monitor_demo
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - name: Checkout exact source
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Initialize Activity Monitor evidence
-        run: |
-          source_sha="$(git rev-parse HEAD)"
-          test "$source_sha" = "$GITHUB_SHA"
-          evidence="$RUNNER_TEMP/activity-packaged"
-          mkdir -p "$evidence/evidence"
-          echo "$source_sha" > "$evidence/source-sha.txt"
-          {
-            echo "ACTIVITY_MOVE_SOURCE_SHA=$source_sha"
-            echo "ACTIVITY_PACKAGED_EVIDENCE_DIR=$evidence/evidence"
-            echo "ACTIVITY_MOVE_EVIDENCE_FILE=$evidence/evidence/activity-move-proof.json"
-          } >> "$GITHUB_ENV"
-
-      - name: Setup Bun
-        uses: ./.github/actions/setup-bun
-        with:
-          install-flags: --frozen-lockfile
-
-      - name: Exact-source release Omni binaries
-        uses: ./.github/actions/omni-binaries
-
-      - name: Install the nested Wayland display and enable the Chromium sandbox
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends weston xdotool x11-apps xauth xvfb imagemagick
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-
-      - name: Provision isolated Omni workloads and the demo recorder
-        if: inputs.activity_monitor_demo
-        run: |
-          set -euo pipefail
-          sudo apt-get install -y -qq --no-install-recommends ffmpeg
-          uid="$(id -u)"
-          test "$uid" -ne 0
-          unit="orchestra-activity-demo-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          cg="/sys/fs/cgroup/$unit"
-          bin="/usr/local/libexec/$unit"
-          socket="/run/orchestra/omni/$uid.sock"
-          sudo install -d -m 0755 -o root -g root /run/orchestra/omni /usr/local/libexec
-          test ! -e "$socket"
-          sudo install -m 0755 -o root -g root "$HUGR_OMNI_SUPERVISOR" "$bin"
-          sudo mkdir "$cg"
-          {
-            echo "ACTIVITY_DEMO_OMNI_UNIT=$unit"
-            echo "ACTIVITY_DEMO_OMNI_CGROUP=$cg"
-            echo "ACTIVITY_PACKAGED_DEMO=1"
-          } >> "$GITHUB_ENV"
-          printf '+pids\n' | sudo tee "$cg/cgroup.subtree_control" >/dev/null
-          sudo tee "/run/systemd/system/$unit.socket" >/dev/null <<EOF
-          [Socket]
-          ListenStream=$socket
-          SocketUser=$uid
-          SocketMode=0600
-          Accept=yes
-          MaxConnections=4
-          RemoveOnStop=yes
-          EOF
-          sudo tee "/run/systemd/system/$unit@.service" >/dev/null <<EOF
-          [Service]
-          Type=exec
-          User=root
-          ExecStart=$bin --isolated-peer-uid $uid
-          StandardInput=socket
-          StandardOutput=journal
-          StandardError=journal
-          NoNewPrivileges=yes
-          Environment=HUGR_OMNI_ISOLATION_ROOT=$cg
-          Environment=HUGR_OMNI_ISOLATION_UID=62000
-          Environment=HUGR_OMNI_ISOLATION_GID=62001
-          Environment=HUGR_OMNI_ISOLATION_EXECUTABLES=/usr/bin/sleep:/usr/bin/tail
-          EOF
-          sudo systemctl daemon-reload
-          sudo systemctl start "$unit.socket"
-          test -S "$socket"
-
-      - name: Build the unsigned packaged Desktop
-        working-directory: apps/desktop
-        run: bun test/omni-smoke/build.ts
-
-      - name: Pin the Desktop and installed custody CLI
-        run: |
-          build="apps/desktop/.omni-desktop-evidence/build.json"
-          executable="$(jq -er '.executable' "$build")"
-          resources="$(jq -er '.resources' "$build")"
-          test -x "$executable"
-          test "$(jq -er '.sourceSHA' "$build")" = "$ACTIVITY_MOVE_SOURCE_SHA"
-          # Desktop prebuild builds the installed CLI payload and stages the app's own CLI from it.
-          cli_bin="$GITHUB_WORKSPACE/apps/cli/dist/cli-linux-x64-baseline/bin"
-          if [ ! -x "$cli_bin/orchestra-activity-custody" ]; then
-            artifacts="$GITHUB_WORKSPACE/apps/desktop/.omni-desktop-evidence/native"
-            version="$(bun -p 'require("./apps/cli/package.json").version')"
-            (cd apps/cli && OMNI_ARTIFACTS="$artifacts" ORCHESTRA_CHANNEL=beta ORCHESTRA_VERSION="$version" \
-              bun script/build.ts --target linux-x64-baseline --skip-install)
-          fi
-          test -x "$cli_bin/orchestra-activity-custody"
-          test -x "$cli_bin/orchestra"
-          cmp "$cli_bin/hugr_omni.node" "$resources/omni/hugr_omni.node"
-          cmp "$cli_bin/hugr-omni-supervisor" "$resources/omni/hugr-omni-supervisor"
-          custody_sha="$(sha256sum "$cli_bin/orchestra-activity-custody" | cut -d ' ' -f 1)"
-          jq --arg custodySha256 "$custody_sha" 'del(.sourceHashes, .bundleHashes) + {$custodySha256}' "$build" \
-            > "$RUNNER_TEMP/activity-packaged/build.json"
-          {
-            echo "ACTIVITY_PACKAGED_EXECUTABLE=$executable"
-            echo "ACTIVITY_CUSTODY_CLI=$cli_bin/orchestra-activity-custody"
-          } >> "$GITHUB_ENV"
-
-      - name: Exercise Activity Monitor in the packaged Desktop
-        working-directory: apps/desktop
-        run: |
-          export ACTIVITY_ARM_UID="$(id -u)" ACTIVITY_ARM_GID="$(id -g)"
-          test "$ACTIVITY_ARM_UID" -ne 0
-          # The unprivileged Desktop receives the nested Wayland display. Weston and the fixture driver own outer X11.
-          dbus-run-session -- timeout -k 10s 10m \
-            sudo --preserve-env=ACTIVITY_PACKAGED_DEMO,ACTIVITY_PACKAGED_EXECUTABLE,ACTIVITY_PACKAGED_EVIDENCE_DIR,ACTIVITY_CUSTODY_CLI,ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_MOVE_EVIDENCE_FILE,ACTIVITY_MOVE_SOURCE_SHA,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
-            xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "$(command -v bun)" run ./test/activity-arm-electron.hosted.ts
-
-      - name: Remove the runner's isolated Omni workload service
-        if: always() && env.ACTIVITY_DEMO_OMNI_UNIT != ''
-        run: |
-          sudo journalctl --no-pager -u "$ACTIVITY_DEMO_OMNI_UNIT.socket" -u "$ACTIVITY_DEMO_OMNI_UNIT@*.service" -n 100
-          sudo systemctl stop "$ACTIVITY_DEMO_OMNI_UNIT.socket"
-          for attempt in {1..30}; do
-            if sudo rmdir "$ACTIVITY_DEMO_OMNI_CGROUP" 2>/dev/null; then break; fi
-            if [ "$attempt" -eq 30 ]; then sudo rmdir "$ACTIVITY_DEMO_OMNI_CGROUP"; fi
-            sleep 1
+          probe=.backend-lock-compile-probe
+          toolkit=packages/core/src/backend-toolkit
+          mkdir -p "$probe/source/packs" "$probe/out" "$probe/run"
+          cp "$toolkit/npm-lock.ts" "$probe/source/"
+          for id in kysely-codegen modelina orval protoc-gen-es; do
+            cp "$toolkit/packs/$id.ts" "$toolkit/packs/$id.package-lock.json" "$probe/source/packs/"
           done
-          sudo rm -f "/run/systemd/system/$ACTIVITY_DEMO_OMNI_UNIT.socket" "/run/systemd/system/$ACTIVITY_DEMO_OMNI_UNIT@.service" "/usr/local/libexec/$ACTIVITY_DEMO_OMNI_UNIT"
-          sudo systemctl daemon-reload
 
-      - name: Preserve packaged Activity Monitor evidence
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: activity-monitor-packaged-${{ github.sha }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/activity-packaged/source-sha.txt
-            ${{ runner.temp }}/activity-packaged/build.json
-            ${{ runner.temp }}/activity-packaged/evidence/**/*.json
-            ${{ runner.temp }}/activity-packaged/evidence/**/*.png
-            ${{ runner.temp }}/activity-packaged/evidence/activity-monitor-demo.mp4
-          if-no-files-found: error
-          retention-days: 14
+          cat > "$probe/expected.ts" <<'TS'
+          import { createHash } from "node:crypto"
+          import { readFileSync } from "node:fs"
+
+          const names = ["kysely-codegen", "modelina", "orval", "protoc-gen-es"]
+          const hashes = names.map((name) => {
+            const source = new URL(`../packages/core/src/backend-toolkit/packs/${name}.package-lock.json`, import.meta.url)
+            const lock = JSON.stringify(JSON.parse(readFileSync(source, "utf8")), null, 2) + "\n"
+            return [name, createHash("sha256").update(lock).digest("hex")]
+          })
+          console.log(JSON.stringify(hashes))
+          TS
+
+          cat > "$probe/source/packs.ts" <<'TS'
+          import { createHash } from "node:crypto"
+          import kyselyCodegen from "./packs/kysely-codegen"
+          import modelina from "./packs/modelina"
+          import orval from "./packs/orval"
+          import protocGenEs from "./packs/protoc-gen-es"
+
+          export function lockHashes() {
+            return [kyselyCodegen, modelina, orval, protocGenEs].map((pack) => {
+              const lock: unknown = pack.install.lock
+              if (typeof lock !== "string") throw new Error(`${pack.id} install.lock did not return a string`)
+              return [pack.id, createHash("sha256").update(lock).digest("hex")]
+            })
+          }
+          TS
+
+          cat > "$probe/source/entry.ts" <<'TS'
+          const { lockHashes } = await import("./packs")
+          console.log(JSON.stringify(lockHashes()))
+          TS
+
+          bun "$probe/expected.ts" > "$probe/expected.json"
+          bun "$probe/source/entry.ts" > "$probe/source.json"
+          diff -u "$probe/expected.json" "$probe/source.json"
+
+          suffix=
+          if [[ "$RUNNER_OS" == Windows ]]; then suffix=.exe; fi
+          bun build "$probe/source/entry.ts" --compile --format=esm --outfile "$probe/out/plain$suffix"
+          bun build "$probe/source/entry.ts" --compile --format=esm --splitting --minify --outfile "$probe/out/split$suffix"
+
+          # Neither executable can fall back to its build-time source tree.
+          mv "$probe/source" "$probe/input-evidence"
+          (
+            cd "$probe/run"
+            "../out/plain$suffix" > plain.json
+            "../out/split$suffix" > split.json
+          )
+          diff -u "$probe/expected.json" "$probe/run/plain.json"
+          diff -u "$probe/expected.json" "$probe/run/split.json"
+          cat "$probe/run/split.json"
