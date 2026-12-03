@@ -17,12 +17,12 @@ import { location } from "./location"
 import { tmpdir } from "./tmpdir"
 import { toolIdentity } from "../lib/tool"
 
-export type Controls = { denied: boolean; parser: { path: string; milliseconds: number; basis: string; complete: boolean }[] }
+export type Controls = { denied: boolean; permissions: { action: string; resources: readonly string[]; blocked: boolean }[]; parser: { path: string; milliseconds: number; basis: string; complete: boolean }[] }
 export const sessionID = SessionV2.ID.make("ses_read_evaluation")
 
 /** Each episode owns its filesystem, permissions, retention and Session state. No user credentials/database are inherited. */
 export function withFixture<A, E, R>(
-  files: Readonly<Record<string, string>>,
+  files: Readonly<Record<string, string | Uint8Array>>,
   body: (input: {
     root: string
     registry: ToolRegistry.Interface
@@ -34,7 +34,7 @@ export function withFixture<A, E, R>(
   return Effect.acquireUseRelease(
     Effect.promise(() => tmpdir()),
     (tmp) => {
-      const controls: Controls = { denied: false, parser: [] }
+      const controls: Controls = { denied: false, parser: [], permissions: [] }
       const replacements: LayerNode.Replacements = [
         [Global.node, Global.layerWith({ data: path.join(tmp.path, "state") })],
         [Location.node, Layer.succeed(Location.Service, Location.Service.of(location({
@@ -59,9 +59,13 @@ export function withFixture<A, E, R>(
           evaluate: () => Effect.die("unused"),
           authorize: () => Effect.die("unused"),
           askExplicit: () => Effect.die("unused"),
-          assert: (input) => controls.denied || input.action === "external_directory"
-            ? Effect.fail(new PermissionV2.BlockedError({ rules: [{ action: "*", resource: "*", effect: "deny" }] }))
-            : Effect.void,
+          assert: (input) => Effect.suspend(() => {
+            const blocked = controls.denied || input.action === "external_directory"
+            controls.permissions.push({ action: input.action, resources: input.resources, blocked })
+            return blocked
+              ? Effect.fail(new PermissionV2.BlockedError({ rules: [{ action: "*", resource: "*", effect: "deny" }] }))
+              : Effect.void
+          }),
           ask: () => Effect.die("unused"),
           reply: () => Effect.die("unused"),
           cancelSession: () => Effect.void,

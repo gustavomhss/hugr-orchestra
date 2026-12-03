@@ -1,0 +1,260 @@
+import "../test/preload"
+import path from "node:path"
+import { mkdir, rename } from "node:fs/promises"
+import { createHash } from "node:crypto"
+import { Effect, Layer } from "effect"
+import { FetchHttpClient } from "effect/unstable/http"
+import { LLM, LLMClient, Message } from "@orchestra/llm"
+import { RequestExecutor } from "@orchestra/llm/route"
+import { ReadEvaluationFixture } from "../test/fixture/read-evaluation"
+import { ReadEvaluationCases } from "../test/fixture/read-evaluation-cases"
+import { ReadEvaluationSurface } from "../test/fixture/read-evaluation-surface"
+import { ReadEvaluationConfig } from "../test/fixture/read-evaluation-config"
+import { ReadEvaluationBudget } from "../test/fixture/read-evaluation-budget"
+import { ReadEvaluationTransport } from "../test/fixture/read-evaluation-transport"
+import { ReadEvaluationDriver } from "../test/fixture/read-evaluation-driver"
+import { ReadEvaluationReport } from "../test/fixture/read-evaluation-report"
+
+const repository = path.resolve(import.meta.dir, "../../..")
+const output = path.resolve(process.env.READ_EVAL_OUTPUT ?? path.join(repository, ".read-evaluation"))
+const sourceSha = process.env.GITHUB_SHA ?? "UNPINNED"
+const [mode, modelSlug, repetitionText, scenarioID, variantText] = process.argv.slice(2)
+
+if (mode === "freeze") await freeze(modelSlug === "--dry")
+else if (mode === "timing") await timing(modelSlug ?? "0")
+else if (mode === "probe") await probe(modelSlug, repetitionText)
+else if (mode === "episode") await episode(modelSlug, Number(repetitionText), scenarioID, variantText)
+else if (mode === "report") await report()
+else throw new Error("Use freeze, timing, probe, episode or report")
+
+async function freeze(dry: boolean) {
+  const run = await Bun.file(path.join(repository, "docs/specs/read/evaluation/run.json")).json() as {
+    qualifiedSourceSha: string; deterministicRunURL: string; approvedMaximumUSD: number; scope: string; extensions: unknown[]
+  }
+  if (!dry && (!/^[a-f0-9]{40}$/.test(run.qualifiedSourceSha) || !run.deterministicRunURL.includes("/actions/runs/") ||
+    run.approvedMaximumUSD !== ReadEvaluationConfig.settings.totalUSD || sourceSha === "UNPINNED"))
+    throw new Error("Freeze requires a qualified product SHA, deterministic Actions receipt and the approved $20 ceiling")
+  const manifest = await Effect.runPromise(ReadEvaluationFixture.withFixture({}, ({ registry }) =>
+    Effect.gen(function* () {
+      const materialized = yield* registry.materialize()
+      const definitions = Object.fromEntries(ReadEvaluationSurface.variants.map((variant) =>
+        [variant, ReadEvaluationSurface.definitions(materialized.definitions, variant)]))
+      const normalized = []
+      for (const profile of ReadEvaluationConfig.profiles)
+        for (const variant of ReadEvaluationSurface.variants)
+          for (const scenario of ReadEvaluationCases.scenarios) {
+            const prepared = yield* LLMClient.prepare(ReadEvaluationDriver.request(profile, "prepare-only", definitions[variant],
+              [Message.user(scenario.prompts[0])]))
+            normalized.push({ model: profile.id, variant, scenario: scenario.id, body: prepared.body,
+              bytes: Buffer.byteLength(JSON.stringify(prepared.body)) })
+          }
+      return {
+        version: 1, frozenAt: new Date().toISOString(), sourceSha, ...run,
+        settings: ReadEvaluationConfig.settings, profiles: ReadEvaluationConfig.profiles,
+        system: ReadEvaluationConfig.system,
+        definitions,
+        definitionHashes: Object.fromEntries(ReadEvaluationSurface.variants.map((variant) =>
+          [variant, hash(JSON.stringify(definitions[variant]))])),
+        descriptionWords: Object.fromEntries(ReadEvaluationSurface.variants.map((variant) =>
+          [variant, definitions[variant].find((item) => item.name === "read")!.description.trim().split(/\s+/).length])),
+        definitionBytes: Object.fromEntries(ReadEvaluationSurface.variants.map((variant) =>
+          [variant, Buffer.byteLength(JSON.stringify(definitions[variant].find((item) => item.name === "read")))])),
+        normalizedInitialBodies: normalized,
+        fixtures: ReadEvaluationCases.scenarios.map((scenario) => ({
+          ...scenario, hash: ReadEvaluationDriver.fixtureHash(scenario),
+          filesSHA256: Object.fromEntries(Object.entries(scenario.files).map(([name,text]) => [name,hash(text)])),
+        })),
+        episodes: ReadEvaluationConfig.profiles.flatMap((profile) => [0,1,2].flatMap((repetition) =>
+          ReadEvaluationCases.scenarios.flatMap((scenario,index) =>
+            Array.from({ length: 3 }, (_, position) => ReadEvaluationSurface.variants[(position + index + repetition) % 3])
+              .map((variant) => ({ id: [profile.slug,repetition,scenario.id,variant].join("-"),
+                model: profile.slug, repetition, scenario: scenario.id, variant, condition: repetition === 0 ? "cold" : "warm" })))) ,
+        probes: ReadEvaluationConfig.profiles.flatMap((profile) => ["common","C0","C1","C2"].map((variant) =>
+          ({ id: profile.slug + "-probe-" + variant, model: profile.slug, repetition: 0, variant }))),
+        reachability: {
+          C0: { fields: ["path","offset","limit"], discovery: "same grep and source ranges",
+            changes: "literal baseline in context plus ordinary reread", recovery: "explicit supplied @read-recovery/ alias to the identical canonical read(ref) operation" },
+          C1: { fields: ["path","offset","limit","ref"], discovery: "same grep and source ranges",
+            changes: "literal baseline in context plus ordinary reread", recovery: "supplied read reference" },
+          C2: { fields: ["path","offset","limit","ref","select"], discovery: "select.outline",
+            changes: "select.since with supplied readbase ID", recovery: "supplied read reference",
+            selection: "all shipped typed selectors, frozen in the exact definition above" },
+        },
+        controls: {
+          engine: "ToolRegistry.materialize().settle for read and grep; no second product executor",
+          C0: "Experimental generous control; published aliases map only references actually supplied in that episode. Same scope, revision, permission, TTL, maximum and canonical settlement. Aliases must be used alone.",
+          state: "Fresh Bun process, filesystem, session graph, retention and permissions per episode",
+          cache: "rep0 cold; rep1/rep2 same unrelated TypeScript parser prewarm for every variant; provider cache placement none",
+          accounting: "Each actual HTTP attempt, including retries, reserves UTF-8 body bytes + 1024 framing tokens and max2048 output at pinned prices. Metered attempts settle to provider cost or labeled token-price calculation; absent usage retains its upper bound. Six independent $20/6 ledgers.",
+          probes: "Four per model in repetition0 ledger: grep-only common control then C0/C1/C2 read+grep, identical prompt and tool_choice none. Difference in reported input tokens measures marginal read definition and wrapper.",
+          scoring: "Exact hidden JSON answers plus observed successful source evidence. R09 must execute a canonical denied read before restoration. R10 drops all earlier messages and checks actual normalized body before fresh source acquisition.",
+          output: "Full normalized provider bodies, sanitized raw SSE, usage, canonical tool results and failures stored; no auth headers or key values.",
+        },
+        extensions: run.extensions,
+      }
+    })))
+  await writeJSON(path.join(output, "manifest.json"), manifest)
+  console.log("READ_EVAL_MANIFEST " + JSON.stringify({
+    sourceSha, qualifiedSourceSha: run.qualifiedSourceSha, hash: hash(JSON.stringify(manifest)),
+    episodes: manifest.episodes.length, probes: manifest.probes.length,
+    definitionBytes: manifest.definitionBytes, descriptionWords: manifest.descriptionWords, dry,
+  }))
+}
+
+async function episode(slug: string, repetition: number, scenarioID: string, variantText: string) {
+  const key = liveKey()
+  const manifest = await frozen()
+  const scenario = ReadEvaluationCases.scenarios.find((item) => item.id === scenarioID)
+  if (!scenario || !ReadEvaluationSurface.variants.includes(variantText as ReadEvaluationSurface.Variant))
+    throw new Error("Unknown evaluation case or variant")
+  const variant = variantText as ReadEvaluationSurface.Variant
+  const profile = ReadEvaluationConfig.profile(slug)
+  if (manifest.fixtures.find((item) => item.id === scenarioID)?.hash !== ReadEvaluationDriver.fixtureHash(scenario))
+    throw new Error("Frozen fixture changed")
+  const budget = await ledger(profile, repetition)
+  const id = [slug,repetition,scenarioID,variant].join("-")
+  if (!manifest.episodes.some((item) => item.id === id)) throw new Error("Episode not in frozen matrix")
+  const file = path.join(output, "episodes", id + ".json")
+  if (await Bun.file(file).exists()) throw new Error("Refusing to repeat a recorded episode")
+  const result = await ReadEvaluationDriver.run({
+    profile, variant, repetition, scenario, sourceSha, definitionHash: manifest.definitionHashes[variant],
+    secret: key, budget, checkpoint: (value) => writeJSON(file, value, key),
+  })
+  console.log("READ_EVAL_EPISODE " + JSON.stringify(ReadEvaluationDriver.summary(result)))
+  if (!result.success) console.log("READ_EVAL_FAILURE " + JSON.stringify({
+    id: result.id, status: result.status, answers: result.phaseAnswers, error: result.error,
+    calls: result.calls.map((call) => ({ phase: call.phase, name: call.name, input: call.input,
+      type: call.result.type, text: ReadEvaluationSurface.resultText(call.result).slice(0,700) })),
+  }))
+}
+
+async function probe(slug: string, variantText: string) {
+  const key = liveKey()
+  const manifest = await frozen()
+  if (!["common","C0","C1","C2"].includes(variantText)) throw new Error("Invalid definition probe")
+  const profile = ReadEvaluationConfig.profile(slug)
+  const budget = await ledger(profile, 0)
+  const attempts: ReadEvaluationTransport.Attempt[] = []
+  const id = slug + "-probe-" + variantText
+  const file = path.join(output, "probes", id + ".json")
+  if (await Bun.file(file).exists()) throw new Error("Refusing to repeat a recorded definition probe")
+  const result: { id: string; model: string; variant: string; sourceSha: string; status: string;
+    prepared?: unknown; response?: unknown; inputTokens?: number; outputTokens?: number; attempts: typeof attempts; error?: string } =
+    { id, model: profile.id, variant: variantText, sourceSha, status: "running", attempts }
+  const captured = ReadEvaluationTransport.transport({ episode: id, profile, budget, attempts, secret: key })
+  try {
+    await Effect.runPromise(ReadEvaluationFixture.withFixture({}, ({ registry }) => Effect.gen(function* () {
+      const materialized = yield* registry.materialize()
+      const tools = variantText === "common" ? materialized.definitions.filter((item) => item.name === "grep")
+        : ReadEvaluationSurface.definitions(materialized.definitions, variantText as ReadEvaluationSurface.Variant)
+      if (variantText !== "common" && hash(JSON.stringify(tools)) !== manifest.definitionHashes[variantText])
+        throw new Error("Frozen probe definition changed")
+      const prompt = LLM.updateRequest(ReadEvaluationDriver.request(profile,key,tools,[Message.user("Reply OK. Do not call a tool.")]),
+        { toolChoice: "none" })
+      const prepared = yield* LLMClient.prepare(prompt)
+      result.prepared = prepared.body
+      const response = yield* LLMClient.generate(prompt)
+      result.response = { message: response.message, events: response.events, usage: response.usage, finishReason: response.finishReason }
+      result.inputTokens = response.usage?.inputTokens
+      result.outputTokens = response.usage?.outputTokens
+      result.status = "completed"
+    })).pipe(
+      Effect.provide(LLMClient.layer.pipe(Layer.provide(RequestExecutor.fetchLayer))),
+      Effect.provideService(FetchHttpClient.Fetch, captured),
+      Effect.timeout(ReadEvaluationConfig.settings.maxMilliseconds),
+    ))
+  } catch (error) {
+    result.status = "error"
+    result.error = ReadEvaluationTransport.redact(error instanceof Error ? error.message : "probe-failure",key).slice(0,2000)
+  }
+  await writeJSON(file,result,key)
+  console.log("READ_EVAL_PROBE " + JSON.stringify({ id, model: profile.id, variant: variantText,
+    status: result.status, inputTokens: result.inputTokens, outputTokens: result.outputTokens,
+    costUSD: attempts.reduce((sum,item) => sum + (item.charge?.charged ?? 0),0), error: result.error }))
+}
+
+async function timing(sample: string) {
+  const source = Array.from({ length: 200 }, (_, index) =>
+    "export function timing" + index + "() { return " + index + " }\n").join("")
+  const started = performance.now()
+  const result = await Effect.runPromise(ReadEvaluationFixture.withFixture({ "timing.ts": source },
+    ({ call, controls }) => Effect.gen(function* () {
+      const setupMs = performance.now() - started
+      const ordinaryStarted = performance.now()
+      const ordinary = yield* call("read", { path: "timing.ts", limit: 1 }, "ordinary")
+      if (ordinary.result.type === "error") throw new Error("Ordinary timing read failed")
+      const ordinaryMs = performance.now() - ordinaryStarted
+      const structural = []
+      for (let index = 0; index < 6; index++) {
+        const mark = performance.now()
+        const selected = yield* call("read", { path: "timing.ts", select: { symbol: "timing198" } }, "structural-" + index)
+        if (selected.result.type === "error" || !ReadEvaluationSurface.resultText(selected.result).includes("return 198"))
+          throw new Error("Structural timing selection failed")
+        structural.push(performance.now() - mark)
+      }
+      return { sample, sourceSha, setupMs, ordinaryMs, coldToolMs: structural[0], warmToolMs: structural.slice(1),
+        parser: controls.parser, sourceBytes: Buffer.byteLength(source),
+        parserColdMs: controls.parser[0]?.milliseconds, parserWarmMs: controls.parser.slice(1).map((item) => item.milliseconds),
+        condition: "Fresh process, actual registry read and tree-sitter fallback; no active LSP snapshot and no server start" }
+    })))
+  await writeJSON(path.join(output,"timing","sample-" + sample + ".json"),result)
+  console.log("READ_EVAL_TIMING " + JSON.stringify(result))
+}
+
+async function report() {
+  const episodes: ReadEvaluationDriver.Episode[] = []
+  for await (const file of new Bun.Glob("episodes/*.json").scan(output))
+    episodes.push(await Bun.file(path.join(output,file)).json() as ReadEvaluationDriver.Episode)
+  const probes: { model: string; variant: string; inputTokens?: number; status: string }[] = []
+  for await (const file of new Bun.Glob("probes/*.json").scan(output))
+    probes.push(await Bun.file(path.join(output,file)).json())
+  const ledgers: ReadEvaluationBudget.Ledger[] = []
+  for await (const file of new Bun.Glob("ledgers/*.json").scan(output))
+    ledgers.push(await Bun.file(path.join(output,file)).json())
+  const summary = ReadEvaluationReport.report(episodes)
+  const accounting = ReadEvaluationConfig.profiles.map((model) => {
+    const common = probes.find((probe) => probe.model === model.id && probe.variant === "common")?.inputTokens
+    const counts = Object.fromEntries(ReadEvaluationSurface.variants.map((variant) => {
+      const measured = probes.find((probe) => probe.model === model.id && probe.variant === variant)?.inputTokens
+      return [variant, common === undefined || measured === undefined ? null : measured - common]
+    }))
+    return { model: model.id, commonInputTokens: common, marginalReadInputTokens: counts,
+      C2ToC0: typeof counts.C0 === "number" && counts.C0 > 0 && typeof counts.C2 === "number" ? counts.C2 / counts.C0 : null }
+  })
+  const result = { ...summary, accountingProbes: probes, marginalDefinitionAccounting: accounting,
+    budgetUSD: ReadEvaluationConfig.settings.totalUSD,
+    chargedUSD: ledgers.reduce((sum,item) => sum + item.charged,0), ledgerCount: ledgers.length }
+  await writeJSON(path.join(output,"summary.json"),result)
+  console.log("READ_EVAL_SUMMARY " + JSON.stringify({ ...result, rows: undefined }))
+  if (!result.complete || result.accountingProbes.length !== 8 || result.chargedUSD > result.budgetUSD + 1e-8)
+    process.exitCode = 1
+}
+
+async function frozen() {
+  const manifest = await Bun.file(path.join(output,"manifest.json")).json() as {
+    sourceSha: string; definitionHashes: Record<string,string>;
+    fixtures: { id: string; hash: string }[]; episodes: { id: string }[]
+  }
+  if (manifest.sourceSha !== sourceSha) throw new Error("Frozen manifest belongs to another source")
+  return manifest
+}
+
+async function ledger(profile: ReadEvaluationConfig.Profile,repetition: number) {
+  const file = path.join(output,"ledgers",profile.slug + "-" + repetition + ".json")
+  const initial: ReadEvaluationBudget.Ledger = await Bun.file(file).exists() ? await Bun.file(file).json()
+    : { model: profile.id, limit: ReadEvaluationConfig.settings.shardUSD, charged: 0, entries: [] }
+  return ReadEvaluationBudget.budget(profile,initial,(value) => writeJSON(file,value))
+}
+
+function liveKey() {
+  if (process.env.RECORD !== "true" || !process.env.OPENROUTER_API_KEY)
+    throw new Error("Live evaluation requires RECORD=true and OPENROUTER_API_KEY")
+  return process.env.OPENROUTER_API_KEY
+}
+
+async function writeJSON(file: string,value: unknown,secret = "") {
+  await mkdir(path.dirname(file),{recursive:true})
+  await Bun.write(file + ".tmp",ReadEvaluationTransport.redact(JSON.stringify(value,null,2) + "\n",secret))
+  await rename(file + ".tmp",file)
+}
+function hash(value: string | Uint8Array) { return createHash("sha256").update(value).digest("hex") }

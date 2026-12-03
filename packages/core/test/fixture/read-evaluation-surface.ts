@@ -15,7 +15,7 @@ const ordinary = [
 export function definitions(input: readonly ToolDefinition[], variant: Variant) {
   return input.filter((item) => item.name === "read" || item.name === "grep").map((item) => {
     if (item.name !== "read" || variant === "C2") return item
-    const inputSchema = structuredClone(item.inputSchema)
+    const inputSchema: Record<string, unknown> = { ...structuredClone(item.inputSchema) }
     const properties = record(inputSchema.properties)
     if (!properties) throw new Error("Read definition has no properties")
     delete properties.select
@@ -69,10 +69,10 @@ export function surface(variant: Variant) {
       return { input }
     },
     project(result: ToolResultValue): ToolResultValue {
-      if (typeof result.value === "string") return { ...result, value: transform(result.value) }
       if (result.type === "content") return {
         type: "content", value: result.value.map((part) => part.type === "text" ? { ...part, text: transform(part.text) } : part),
       }
+      if (typeof result.value === "string") return { ...result, value: transform(result.value) }
       return result
     },
   }

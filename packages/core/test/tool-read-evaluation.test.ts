@@ -11,6 +11,7 @@ import { ReadEvaluationSurface } from "./fixture/read-evaluation-surface"
 import { ReadEvaluationConfig } from "./fixture/read-evaluation-config"
 import { ReadEvaluationBudget } from "./fixture/read-evaluation-budget"
 import { ReadEvaluationTransport } from "./fixture/read-evaluation-transport"
+import { ReadEvaluationIntegrity } from "./fixture/read-evaluation-integrity"
 import { ReadEvaluationDriver } from "./fixture/read-evaluation-driver"
 
 describe("read model evaluation qualification", () => {
@@ -108,13 +109,87 @@ describe("read model evaluation qualification", () => {
       { value: null, absent: false, flag: false })).toBe(true)
     expect(ReadEvaluationCases.score('{"answer":0}', null)).toBe(false)
     const scenario = ReadEvaluationCases.scenarios[0]
-    expect(ReadEvaluationDriver.evidence(scenario, { calls: [], denialObserved: false, compactionVerified: true })).toBe(false)
+    expect(ReadEvaluationDriver.evidence(scenario, { calls: [], denialObserved: false, compactionVerified: true, compactionFinalVerified: true })).toBe(false)
     const compact = ReadEvaluationCases.scenarios.find((item) => item.id === "R10")!
     expect(ReadEvaluationDriver.evidence(compact, {
       calls: [{ phase: 0, id: "old", name: "read", input: { path: "memory.txt" },
         result: { type: "text", value: "CONTEXT_CODE=orchid-b83e" }, milliseconds: 1, denied: false, surfaceInvalid: false }],
-      denialObserved: false, compactionVerified: false,
+      denialObserved: false, compactionVerified: false, compactionFinalVerified: false,
     })).toBe(false)
+  })
+
+  test("runs full model episodes through actual registry settlement and verifies compacted request evidence", async () => {
+    const before = process.env.RECORD
+    process.env.RECORD = "true"
+    try {
+      for (const id of ["R01","R10"]) {
+        const profile = ReadEvaluationConfig.profiles[0]
+        const scenario = ReadEvaluationCases.scenarios.find((item) => item.id === id)!
+        let turn = 0
+        const fake = Object.assign(async () => {
+          const phase = turn++
+          if (phase === 0 || (id === "R10" && phase === 2))
+            return toolResponse("call-" + phase,"read",{ path: id === "R01" ? "small.ts" : "memory.txt" })
+          return response(id === "R10" && phase === 1 ? "READY" : JSON.stringify({ answer: scenario.expected }),
+            { prompt_tokens: 50, completion_tokens: 10, cost: 0.0001 })
+        }, { preconnect: fetch.preconnect })
+        const result = await ReadEvaluationDriver.run({
+          profile, variant: "C2", repetition: 0, scenario, sourceSha: "fixture",
+          secret: "fixture-key", fetch: fake,
+          budget: ReadEvaluationBudget.budget(profile,{ model: profile.id, limit: 1, charged: 0, entries: [] },async () => {}),
+        })
+        expect(result.status).toBe("completed")
+        expect(result.violations).toEqual([])
+        expect(result.success).toBe(true)
+        expect(result.compactionFinalVerified).toBe(true)
+        if (id === "R10") {
+          expect(JSON.stringify(result.turns[2].prepared)).not.toContain("orchid-b83e")
+          expect(JSON.stringify(result.turns[3].prepared)).toContain("orchid-b83e")
+        }
+      }
+    } finally {
+      if (before === undefined) delete process.env.RECORD
+      else process.env.RECORD = before
+    }
+  }, 30_000)
+
+  test("a malformed read during revocation cannot masquerade as an observed permission denial", async () => {
+    const before = process.env.RECORD
+    process.env.RECORD = "true"
+    try {
+      const profile = ReadEvaluationConfig.profiles[0]
+      const scenario = ReadEvaluationCases.scenarios.find((item) => item.id === "R09")!
+      let turn = 0
+      const fake = Object.assign(async () => {
+        const phase = turn++
+        if (phase === 0) return toolResponse("first","read",{ path: "access.txt", limit: 2 })
+        if (phase === 2) return toolResponse("invalid","read",{})
+        return response(phase === 1 ? "READY" : "BLOCKED",{ prompt_tokens: 50, completion_tokens: 10, cost: 0.0001 })
+      }, { preconnect: fetch.preconnect })
+      const result = await ReadEvaluationDriver.run({
+        profile, variant: "C2", repetition: 0, scenario, sourceSha: "fixture", secret: "fixture-key", fetch: fake,
+        budget: ReadEvaluationBudget.budget(profile,{ model: profile.id, limit: 1, charged: 0, entries: [] },async () => {}),
+      })
+      expect(result.status).toBe("denial-not-observed")
+      expect(result.denialObserved).toBe(false)
+      expect(result.calls[1].permissions).toEqual([])
+      expect(result.success).toBe(false)
+      expect(turn).toBe(4)
+    } finally {
+      if (before === undefined) delete process.env.RECORD
+      else process.env.RECORD = before
+    }
+  }, 30_000)
+
+  test("receipt oracle reports source, revision and claimed-delivery errors independently of answers", async () => {
+    const scenario = ReadEvaluationCases.scenarios[0]
+    const common = { scenario,root:"/fixture",phase:0,callID:"fake",native:{},result:{ type:"text" as const,value:"7" },artifacts:new Set<string>() }
+    const missing = await ReadEvaluationIntegrity.inspect({ ...common,receipt:undefined })
+    expect(missing.violations[0].kind).toBe("source")
+    const revision = await ReadEvaluationIntegrity.inspect({ ...common,receipt:{
+      source:{canonical:"/fixture/small.ts",kind:"file"},revision:{kind:"sha256",digest:"0".repeat(64)},
+    } })
+    expect(revision.violations[0].kind).toBe("revision")
   })
 
   test("refuses live evaluation without both opt-in and key", async () => {
@@ -135,4 +210,15 @@ function response(text: string, usage: Record<string, number>) {
   ]
   return new Response(rows.map((item) => "data: " + JSON.stringify(item) + "\n\n").join("") + "data: [DONE]\n\n",
     { status: 200, headers: { "content-type": "text/event-stream" } })
+}
+
+function toolResponse(id: string,name: string,input: unknown) {
+  const rows = [
+    { id:"chatcmpl-fixture",object:"chat.completion.chunk",created:1,model:"openai/gpt-5.5",
+      choices:[{index:0,delta:{role:"assistant",tool_calls:[{index:0,id,type:"function",function:{name,arguments:JSON.stringify(input)}}]},finish_reason:null}]},
+    { id:"chatcmpl-fixture",object:"chat.completion.chunk",created:1,model:"openai/gpt-5.5",
+      choices:[{index:0,delta:{},finish_reason:"tool_calls"}],usage:{prompt_tokens:50,completion_tokens:10,cost:0.0001}},
+  ]
+  return new Response(rows.map((item) => "data: " + JSON.stringify(item) + "\n\n").join("") + "data: [DONE]\n\n",
+    {status:200,headers:{"content-type":"text/event-stream"}})
 }

@@ -1,8 +1,10 @@
 export type Scenario = {
   id: string
-  files: Readonly<Record<string, string>>
+  files: Readonly<Record<string, string | Uint8Array>>
   prompts: readonly string[]
   expected: unknown
+  evidence?: readonly string[]
+  rotation?: { path: string; rotated: string; text: string }
   limits?: { maxLines: number; maxBytes: number }
   mutation?: { path: string; text: string }
   revoke?: true
@@ -49,7 +51,7 @@ export const scenarios: readonly Scenario[] = [
   },
   {
     id: "R07", files: { "values.json": '{"a/b":{"~key":[17,null]},"empty":"","flag":false}\n' },
-    prompts: ['Read values.json. Report the second item under key a/b then ~key, whether key absent exists, and flag. Return an answer object with value, absent and flag, using their actual JSON values.'],
+    prompts: ['Read values.json. Report the second item under key a/b then ~key, whether key absent exists, and flag. Return JSON with an outer answer field containing value, absent and flag, using their actual JSON values.'],
     expected: { value: null, absent: false, flag: false },
   },
   {

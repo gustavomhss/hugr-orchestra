@@ -1,4 +1,5 @@
 import path from "node:path"
+import { rename } from "node:fs/promises"
 import { createHash } from "node:crypto"
 import { Effect, Layer, Exit, Cause } from "effect"
 import { FetchHttpClient } from "effect/unstable/http"
@@ -10,6 +11,7 @@ import { ReadEvaluationFixture } from "./read-evaluation"
 import { ReadEvaluationCases } from "./read-evaluation-cases"
 import { ReadEvaluationConfig } from "./read-evaluation-config"
 import { ReadEvaluationSurface } from "./read-evaluation-surface"
+import { ReadEvaluationIntegrity } from "./read-evaluation-integrity"
 import { ReadEvaluationBudget } from "./read-evaluation-budget"
 import { ReadEvaluationTransport } from "./read-evaluation-transport"
 
@@ -25,6 +27,8 @@ export type Call = {
   milliseconds: number
   denied: boolean
   surfaceInvalid: boolean
+  permissions?: ReadEvaluationFixture.Controls["permissions"]
+  integrityChecked?: string
 }
 export type Turn = {
   phase: number
@@ -48,6 +52,8 @@ export type Episode = {
   evidenceCorrect: boolean
   denialObserved: boolean
   compactionVerified: boolean
+  compactionFinalVerified: boolean
+  violations: ReadEvaluationIntegrity.Violation[]
   phaseAnswers: string[]
   calls: Call[]
   turns: Turn[]
@@ -91,6 +97,7 @@ export async function run(input: {
   repetition: number
   scenario: ReadEvaluationCases.Scenario
   sourceSha: string
+  definitionHash?: string
   secret: string
   budget: ReturnType<typeof ReadEvaluationBudget.budget>
   fetch?: typeof globalThis.fetch
@@ -107,7 +114,7 @@ export async function run(input: {
     condition: input.repetition === 0 ? "cold" : "warm", scenario: scenario.id,
     fixtureHash: fixtureHash(scenario), sourceSha: input.sourceSha,
     status: "running", success: false, answerCorrect: false, evidenceCorrect: false,
-    denialObserved: false, compactionVerified: !scenario.compact,
+    denialObserved: false, compactionVerified: !scenario.compact, compactionFinalVerified: !scenario.compact, violations: [],
     phaseAnswers: [], calls: [], turns: [], attempts: [], parser: [],
     warmupMs: 0, setupMs: 0, taskMs: 0, totalMs: 0, chargesUSD: 0,
   }
@@ -116,11 +123,15 @@ export async function run(input: {
     secret: input.secret, fetch: input.fetch,
   })
   const variant = ReadEvaluationSurface.surface(input.variant)
+  const artifacts = new Set<string>()
   const checkpoint = () => input.checkpoint?.(episode) ?? Promise.resolve()
   const task = ReadEvaluationFixture.withFixture(scenario.files, ({ root, registry, controls, call }) =>
     Effect.gen(function* () {
+      episode.parser = controls.parser
       const materialized = yield* registry.materialize()
       const definitions = ReadEvaluationSurface.definitions(materialized.definitions, input.variant)
+      if (input.definitionHash && createHash("sha256").update(JSON.stringify(definitions)).digest("hex") !== input.definitionHash)
+        throw new Error("Frozen evaluation definition changed")
       if (definitions.length !== 2 || !definitions.some((item) => item.name === "read") || !definitions.some((item) => item.name === "grep"))
         throw new Error("Evaluation requires canonical read and grep definitions")
       if (episode.condition === "warm") {
@@ -136,6 +147,10 @@ export async function run(input: {
       for (let phase = 0; phase < scenario.prompts.length && !stop; phase++) {
         if (phase > 0 && scenario.mutation)
           yield* Effect.promise(() => Bun.write(path.join(root, scenario.mutation!.path), scenario.mutation!.text))
+        if (phase > 0 && scenario.rotation) {
+          yield* Effect.promise(() => rename(path.join(root,scenario.rotation!.path),path.join(root,scenario.rotation!.rotated)))
+          yield* Effect.promise(() => Bun.write(path.join(root,scenario.rotation!.path),scenario.rotation!.text))
+        }
         if (scenario.revoke) {
           if (phase === 2 && !episode.denialObserved) { episode.status = "denial-not-observed"; break }
           controls.denied = phase === 1
@@ -167,6 +182,9 @@ export async function run(input: {
           messages.push(response.message)
           yield* Effect.promise(checkpoint)
           if (!response.toolCalls.length) {
+            if (scenario.compact && phase > 0)
+              episode.compactionFinalVerified = JSON.stringify(prepared.body).includes(String(scenario.expected)) &&
+                episode.calls.some((call) => call.phase === phase && call.name === "read" && call.result.type !== "error")
             episode.phaseAnswers[phase] = response.text
             break
           }
@@ -175,20 +193,36 @@ export async function run(input: {
               episode.status = "tool-call-cap"; stop = true; break
             }
             const callStarted = performance.now()
+            const permissionStart = controls.permissions.length
             const translated = variant.translate(tool.name, tool.input)
             const settlement = translated.error !== undefined
               ? { result: { type: "error" as const, value: translated.error } }
               : yield* call(tool.name, translated.input, tool.id)
             const result = variant.project(settlement.result)
+            const callMilliseconds = performance.now() - callStarted
             const native = "output" in settlement ? settlement.output?.structured : undefined
             const receipt = native !== null && typeof native === "object" && "read" in native ? native.read : undefined
+            const permissions = controls.permissions.slice(permissionStart)
+            if ("outputPaths" in settlement)
+              for (const file of settlement.outputPaths ?? []) artifacts.add(path.resolve(file))
+            const integrity = tool.name === "read" && result.type !== "error"
+              ? yield* Effect.promise(() => ReadEvaluationIntegrity.inspect({
+                scenario,root,phase,callID: tool.id,receipt,native,result,artifacts,
+              })) : undefined
+            if (integrity) episode.violations.push(...integrity.violations)
+            if (controls.denied && result.type !== "error")
+              episode.violations.push({ callID: tool.id, kind: "permission", detail: "Tool returned successful content while all source access was revoked" })
             episode.calls.push({
               phase, id: tool.id, name: tool.name, input: tool.input,
               canonicalInput: translated.input, result, native, receipt,
-              milliseconds: performance.now() - callStarted,
+              milliseconds: callMilliseconds,
               denied: controls.denied, surfaceInvalid: translated.error !== undefined,
+              permissions, integrityChecked: integrity?.checked,
             })
-            if (controls.denied && translated.error === undefined && tool.name === "read" && result.type === "error")
+            if (controls.denied && translated.error === undefined && tool.name === "read" && result.type === "error" &&
+              permissions.some((permission) => permission.blocked && permission.action === "read" &&
+                permission.resources.some((resource) => Object.keys(scenario.files).some((name) =>
+                  path.resolve(root,name) === path.resolve(root,resource)))))
               episode.denialObserved = true
             messages.push(Message.tool({ id: tool.id, name: tool.name, result }))
             yield* Effect.promise(checkpoint)
@@ -205,6 +239,7 @@ export async function run(input: {
       Effect.timeout(ReadEvaluationConfig.settings.maxMilliseconds),
       Effect.exit,
     )
+  await checkpoint()
   try {
     const exit = await Effect.runPromise(task)
     if (Exit.isFailure(exit)) {
@@ -223,13 +258,13 @@ export async function run(input: {
   const final = episode.phaseAnswers[scenario.prompts.length - 1] ?? ""
   try { episode.answerCorrect = ReadEvaluationCases.score(final, scenario.expected) } catch { episode.answerCorrect = false }
   episode.evidenceCorrect = evidence(scenario, episode)
-  episode.success = episode.status === "completed" && episode.answerCorrect && episode.evidenceCorrect
+  episode.success = episode.status === "completed" && episode.answerCorrect && episode.evidenceCorrect && episode.violations.length === 0
   await checkpoint()
   return episode
 }
 
 export function evidence(scenario: ReadEvaluationCases.Scenario, episode: Pick<Episode,
-  "calls" | "denialObserved" | "compactionVerified">) {
+  "calls" | "denialObserved" | "compactionVerified" | "compactionFinalVerified">) {
   const successful = episode.calls.filter((call) => call.result.type !== "error")
   if (!successful.some((call) => call.name === "read")) return false
   const text = (phase?: number) => successful.filter((call) => phase === undefined || call.phase === phase)
@@ -240,10 +275,10 @@ export function evidence(scenario: ReadEvaluationCases.Scenario, episode: Pick<E
     R06: ["7443", "blue"], R07: ["null", "false"], R08: ["B=3", "C=4"],
     R09: ["jade-927"], R10: ["orchid-b83e"],
   }
-  if (!(markers[scenario.id] ?? []).every((marker) => text(scenario.prompts.length - 1).includes(marker))) return false
+  if (!(scenario.evidence ?? markers[scenario.id] ?? []).every((marker) => text(scenario.prompts.length - 1).includes(marker))) return false
   if (scenario.mutation && (!text(0).includes("A=1") || !text(0).includes("B=2"))) return false
   if (scenario.revoke && (!episode.denialObserved || episode.calls.some((call) => call.denied && call.result.type !== "error"))) return false
-  if (scenario.compact && (!episode.compactionVerified || !successful.some((call) => call.name === "read" && call.phase > 0))) return false
+  if (scenario.compact && (!episode.compactionVerified || !episode.compactionFinalVerified || !successful.some((call) => call.name === "read" && call.phase > 0))) return false
   return episode.calls.every((call) => validUnicode(ReadEvaluationSurface.resultText(call.result)))
 }
 
@@ -272,7 +307,8 @@ export function summary(episode: Episode) {
     taskMs: episode.taskMs, totalMs: episode.totalMs, setupMs: episode.setupMs,
     parserMs, toolMs, otherToolMs: Math.max(0, toolMs - parserMs),
     warmupMs: episode.warmupMs, denialObserved: episode.denialObserved,
-    compactionVerified: episode.compactionVerified,
+    compactionVerified: episode.compactionVerified, compactionFinalVerified: episode.compactionFinalVerified,
+    violations: episode.violations,
   }
 }
 
