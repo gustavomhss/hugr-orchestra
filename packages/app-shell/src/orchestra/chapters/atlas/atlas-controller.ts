@@ -251,11 +251,13 @@ export function createAtlasController(
 }
 
 // Compare all snapshot content, including the compound read manifest when the backend supplies it. Each object is
-// serialized once: a read adopted into the store is compared next time by its remembered text. The store only
-// ever replaces these objects whole, so the remembered text cannot go stale.
+// serialized only when another reading exists, then reused by later comparisons. The store only ever
+// replaces these objects whole, so the remembered text cannot go stale.
 const serialized = new WeakMap<object, string | undefined>()
 
 function same(stored: unknown, next: unknown) {
+  // With no previous reading there is nothing to compare; serialize only when both readings exist.
+  if (stored === undefined || next === undefined) return stored === next
   return text(unwrap(stored)) === text(next)
 }
 
