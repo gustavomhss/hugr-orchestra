@@ -131,6 +131,14 @@ workload and criterion, scoped to the test package. Each receipt also retained t
 observation of one counted process, and the experiment supplies no full QA or K8 verdict.
 [x64 K6](native-controls/test-conpty-x64-k6.json) · [arm64 K6](native-controls/test-conpty-arm64-k6.json)
 
+An independent [ARM64 Node retention control](native-controls/windows-arm64-node-retention.json)
+used the same test-package addon and supervisor and only pipe children. Five already-stopped
+JavaScript `Child` references raised the settled count by five. The count returned to baseline
+after releasing the references and observing their finalization. The established supervisor
+design keeps an exited root's process handle until Release. The original K6 receipt contains
+aggregate counts, so it remains a failure and does not identify the original handle types.
+[Hosted retention control](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47229241059)
+
 The [archive manifest](native-controls/archive-manifest.json) records the Actions artifact digest and
 original member bytes for these receipts. The PR remains draft at the original source. Merge and publishing
 have not occurred.

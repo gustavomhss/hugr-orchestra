@@ -264,5 +264,12 @@
     "member": "qa/out/windows-node-repl-task-control/ts.json",
     "file": "windows-arm64-node-repl-qa-ts.json",
     "memberSha256": "0daa20a275b8d107f1ac1dd9565f28ead8c9642dbf8e4fb562dbb33b6eb27b05"
+  },
+  {
+    "artifact": 15785663558,
+    "zipSha256": "dbb2e9c39e181647cd73d62be6a0920a3fa8ad7c4ee8c7e4e95f47f61ec95040",
+    "member": "qa/out/windows-node-retention/receipt.json",
+    "file": "windows-arm64-node-retention.json",
+    "memberSha256": "98da3ee482f942ae22861d7272bd144153df75b588feeff66921e591811e5e7f"
   }
 ]
