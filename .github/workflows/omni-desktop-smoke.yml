@@ -47,6 +47,7 @@ jobs:
           LC_ALL: en_US.UTF-8
           OMP_THREAD_LIMIT: "1"
         run: |
+          export QA_PROJECT="$HOME/aaa-orchestra-qa-project"
           mkdir -p "$QA_EVIDENCE" "$QA_PROJECT"
           printf '%s\n' "Disposable QA project" > "$QA_PROJECT/README.txt"
           tar -C "$QA_PACKAGE" -xf "$QA_PACKAGE/orchestra-linux-x64.tar.gz"
