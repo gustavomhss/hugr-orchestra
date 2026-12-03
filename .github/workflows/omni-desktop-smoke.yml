@@ -1,529 +1,728 @@
 name: omni-desktop-smoke
 
-# Extension: original allTrees3 plus actual Electron main/utility kill and app.quit cells.
-# Hosted unsigned --dir packaging, by hand only (the omni-closeout pull_request trigger was removed: that base branch no
-# longer exists). No publishing/signing claims.
 on:
   workflow_dispatch:
     inputs:
-      activity_monitor_only:
-        description: Run the packaged Linux Activity Monitor proof
+      startup_ui_only:
+        description: Verify the Desktop entry with held initialization in Chromium only
         type: boolean
         default: false
-      activity_monitor_demo:
-        description: Record protected Stop, Move, Restore and attestation in the packaged Linux Activity Monitor
-        type: boolean
-        default: false
-      windows_activity_monitor:
-        description: Exercise Stop and archive Empty in the packaged Windows Activity Monitor
-        type: boolean
-        default: false
-      windows_monitor_reuse_run_id:
-        description: Reuse the Windows package artifact from this workflow run ID
+      source_sha:
+        description: Exact source commit for the Mac demonstration
+        required: true
         type: string
-        default: ''
-      windows_monitor_product_sha:
-        description: Product source SHA recorded in the reused app build manifest
+      reuse_packaged_run:
+        description: Optional earlier run that packaged the specified commit
+        required: false
         type: string
-        default: ''
-      lucy_skills_only:
-        description: Run the packaged Lucy skills proof instead of the omni lifecycle smokes
-        type: boolean
+      signed_desktop_run:
+        description: Optional release-desktop run whose Intel job produced a notarized package of this commit
+        required: false
+        type: string
+      expect_bundled_cli:
+        description: Require the owned server to start from the packaged Mac executable
         default: false
-
-concurrency:
-  group: omni-desktop-smoke-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+        type: boolean
+      expect_lazy_drafts:
+        description: Verify the Mac draft store opens on the first trusted request
+        default: false
+        type: boolean
+      expect_lazy_live:
+        description: Verify the Mac Live outbox opens on the first trusted Live request
+        default: false
+        type: boolean
+      expect_live_tree:
+        description: Read a real Session shell tree and its physical footprint in the Monitor
+        default: false
+        type: boolean
+      migrated_profile:
+        description: Launch with an existing migrated database and four historical pinned backups
+        default: false
+        type: boolean
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
-  # A Windows desktop bundles its own CLI and the Linux CLIs its WSL guests run (scripts/cli-staging.ts). Bun 1.3.14 on
-  # Windows cannot cross-compile the Linux CLIs ("Failed to extract executable for 'bun-linux-aarch64-v1.3.14'"), so a
-  # Linux producer builds all three, as runtime-products.yml does, with the omni pairs and tree-sitter
-  # bundles built on their own hosts, and hands them to the Windows build as ORCHESTRA_CLI_PREBUILT_DIR.
-  guest-omni:
-    if: ${{ !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
-    uses: ./.github/workflows/omni-artifacts.yml
-
-  guest-tree-sitter:
-    if: ${{ !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
-    uses: ./.github/workflows/tree-sitter-artifacts.yml
-    with:
-      targets: '["linux-arm64","win32-x64"]'
-
-  windows-cli:
-    if: ${{ !inputs.windows_monitor_reuse_run_id }}
-    needs: [guest-omni, guest-tree-sitter]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+  mac-preview:
+    if: ${{ !inputs.startup_ui_only }}
+    name: Package current dev for Mac Intel
+    runs-on: macos-15-intel
+    timeout-minutes: 35
     defaults:
       run:
         shell: bash
     steps:
-      - name: Checkout exact child head
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - name: Checkout the requested source
+        if: inputs.migrated_profile || (inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == '')
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ inputs.source_sha }}
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
       - name: Setup Bun
-        uses: ./.github/actions/setup-bun
-        with:
-          install-flags: --frozen-lockfile --os="*" --cpu="*"
-      # OMNI_ARTIFACTS=<dir>/<omni id>/ and TREE_SITTER_ARTIFACTS=<dir>/<os>-<arch>/, as build.ts reads them.
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: omni-win32-x64-msvc
-          path: ${{ runner.temp }}/omni-artifacts/win32-x64-msvc
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: omni-linux-x64-gnu
-          path: ${{ runner.temp }}/omni-artifacts/linux-x64-gnu
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: omni-linux-arm64-gnu
-          path: ${{ runner.temp }}/omni-artifacts/linux-arm64-gnu
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: tree-sitter-linux-arm64
-          path: ${{ runner.temp }}/tree-sitter-artifacts/linux-arm64
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: tree-sitter-win32-x64
-          path: ${{ runner.temp }}/tree-sitter-artifacts/win32-x64
-      # The smoke packages the beta channel at the package version (test/omni-smoke/build.ts); the CLIs must match.
-      - name: Build and export the Windows bundle's three CLIs
-        env:
-          OMNI_ARTIFACTS: ${{ runner.temp }}/omni-artifacts
-          TREE_SITTER_ARTIFACTS: ${{ runner.temp }}/tree-sitter-artifacts
-          ORCHESTRA_CHANNEL: beta
-        run: |
-          set -euo pipefail
-          # download-artifact transfers file bytes, not Unix execute bits; the CLI build refuses a non-executable supervisor.
-          for supervisor in "$OMNI_ARTIFACTS"/*/hugr-omni-supervisor; do
-            chmod +x "$supervisor"
-            [ -x "$supervisor" ] || { echo "::error::omni supervisor is not executable: $supervisor"; exit 1; }
-          done
-          ORCHESTRA_VERSION="$(bun -p 'require("./apps/cli/package.json").version')"
-          export ORCHESTRA_VERSION
-          targets="windows-x64-baseline linux-arm64 linux-x64-baseline"
-          for target in $targets; do
-            bun apps/cli/script/build.ts --skip-install --target "$target"
-          done
-          bun apps/cli/script/export-artifacts.ts --dist apps/cli/dist --out windows-cli --version "$ORCHESTRA_VERSION" \
-            --target windows-x64-baseline --target linux-arm64 --target linux-x64-baseline
-          # A producer directory holds each target's tree-sitter-<target>/ and ripgrep-<target>/, and each CLI's
-          # omni pair in omni-<target>/ (scripts/cli-staging.ts reads them there).
-          for target in $targets; do
-            bin="apps/cli/dist/cli-$target/bin"
-            cp -R "$bin/tree-sitter" "windows-cli/tree-sitter-$target"
-            cp -R "$bin/ripgrep" "windows-cli/ripgrep-$target"
-            mkdir -p "windows-cli/omni-$target"
-            if [[ "$target" == windows-* ]]; then
-              cp "$bin/hugr_omni.node" "$bin/hugr-omni-supervisor.exe" "windows-cli/omni-$target/"
-            else
-              cp "$bin/hugr_omni.node" "$bin/hugr-omni-supervisor" "windows-cli/omni-$target/"
-            fi
-          done
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: windows-cli
-          path: windows-cli/
-          if-no-files-found: error
-
-  smoke:
-    name: actual packaged desktop (${{ matrix.os }})
-    if: ${{ !inputs.windows_monitor_reuse_run_id }}
-    needs: [windows-cli]
-    strategy:
-      fail-fast: false
-      matrix:
-        os: ${{ fromJSON(inputs.windows_activity_monitor && '["windows-2022"]' || '["ubuntu-24.04","windows-2022","macos-15"]') }}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
-    defaults:
-      run:
-        shell: bash
-    env:
-      DESKTOP_PR_BASE: ${{ github.event.pull_request.base.sha }}
-      DESKTOP_PR_HEAD: ${{ github.event.pull_request.head.sha }}
-    steps:
-      - name: Checkout exact child head
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
-
-      - name: Initialize exact source evidence
-        run: |
-          mkdir -p apps/desktop/.omni-desktop-evidence
-          git rev-parse HEAD > apps/desktop/.omni-desktop-evidence/source-sha.txt
-
-      - name: Setup Bun
+        if: inputs.migrated_profile || (inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == '')
         uses: ./.github/actions/setup-bun
         with:
           install-flags: --frozen-lockfile
-
-      - name: Exact-source release omni binaries
+      - name: Prepare exact-source Omni
+        if: inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == ''
         uses: ./.github/actions/omni-binaries
-
-      - name: The Windows bundle's CLIs from the Linux producer
-        if: runner.os == 'Windows'
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: windows-cli
-          path: ${{ runner.temp }}/windows-cli
-      - name: Point the build at the produced CLIs
-        if: runner.os == 'Windows'
-        run: echo "ORCHESTRA_CLI_PREBUILT_DIR=$RUNNER_TEMP/windows-cli" >> "$GITHUB_ENV"
-
-      - name: Linux GUI display capability
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb
-
-      - name: Typecheck scoped smoke hook and driver
-        working-directory: apps/desktop/test/omni-smoke
-        run: bun typecheck
-
-      - name: Build actual unsigned app and verify packaged Node/native bytes
-        id: build
+      - name: Build actual macOS Desktop side by side
+        if: inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == ''
         working-directory: apps/desktop
+        env:
+          DESKTOP_PR_HEAD: ${{ inputs.source_sha }}
         run: bun test/omni-smoke/build.ts
-
-      - name: Lucy skills in packaged and installed CLI
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.lucy_skills_only }}
-        working-directory: apps/desktop
-        run: |
-          digest="$(bun ../cli/script/packaged-skills.ts)"
-          ORCHESTRA_CI_PACKAGED_SKILLS_SHA256="$digest" bun test/omni-smoke/lucy-skills.ts
-
-      - name: Actual packaged Desktop V2/V10, mutants then restored
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only && !inputs.windows_activity_monitor }}
-        working-directory: apps/desktop
-        run: |
-          # App must discover its own Resources/omni. Environment cannot rescue packaging.
-          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
-          bun test/omni-smoke/packaged.ts --require main,shell,terminal --diagnose-main
-
-      # Resources/cli/ripgrep-<target>: pinned (or validly signed) rg, refused when moved away, and the packaged CLI
-      # (pointed at it as main points the server, and its installed copy) searches with it and never downloads one,
-      # each with its mutant (test/omni-smoke/ripgrep.ts).
-      - name: Packaged ripgrep, used by the packaged CLI and never downloaded, mutants then restored
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only && !inputs.windows_activity_monitor }}
-        working-directory: apps/desktop
-        run: bun test/omni-smoke/ripgrep.ts
-
-      - name: Distributables keep the executable bits of the CLI, its rg and omni
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && !inputs.lucy_skills_only && runner.os != 'Windows' }}
-        working-directory: apps/desktop
-        run: bun test/omni-smoke/distributables.ts
-
-      - name: Prove packaged Windows Activity Monitor Stop and Empty
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
-        working-directory: apps/desktop
-        run: |
-          WINDOWS_MONITOR_BASE="$(git merge-base "${DESKTOP_PR_BASE:-origin/dev}" HEAD)"
-          test -n "$WINDOWS_MONITOR_BASE"
-          git merge-base --is-ancestor "$WINDOWS_MONITOR_BASE" HEAD
-          git diff --exit-code "$WINDOWS_MONITOR_BASE" HEAD -- apps/desktop/src apps/cli packages modules native tooling
-          export WINDOWS_MONITOR_BASE
-          echo "WINDOWS_MONITOR_BASE=$WINDOWS_MONITOR_BASE" >> "$GITHUB_ENV"
-          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
-          bun test/omni-smoke/windows-monitor.ts
-
-      - name: Preserve exact unsigned Windows app for hosted retries
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
-        run: tar -czf windows-unsigned-app.tar.gz -C . apps/desktop/dist/win-unpacked apps/desktop/.omni-desktop-evidence/build.json
-
-      - name: Upload exact unsigned Windows app and build manifest
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.windows_activity_monitor }}
+      - name: Upload CLI compiler graph evidence
+        if: inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: windows-unsigned-app-${{ github.sha }}
-          path: windows-unsigned-app.tar.gz
+          name: mac-cli-compiler-graph
+          path: apps/cli/dist/compile-evidence-*.json
           if-no-files-found: error
           retention-days: 7
-
-      - name: Preserve actual proof, red cells and source/artifact pins
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: omni-desktop-${{ matrix.os }}-${{ github.event.pull_request.head.sha || github.sha }}
-          path: apps/desktop/.omni-desktop-evidence/
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 7
-
-  windows-monitor-reuse:
-    name: reuse packaged Windows Activity Monitor
-    if: ${{ inputs.windows_monitor_reuse_run_id != '' }}
-    runs-on: windows-2022
-    timeout-minutes: 30
-    permissions:
-      actions: read
-      contents: read
-    defaults:
-      run:
-        shell: bash
-    env:
-      DESKTOP_PR_HEAD: ${{ inputs.windows_monitor_product_sha }}
-    steps:
-      - name: Checkout latest test harness source
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Setup Bun
-        uses: ./.github/actions/setup-bun
-        with:
-          install-flags: --frozen-lockfile
-
-      - name: Download exact unsigned Windows app and build manifest
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: windows-unsigned-app-${{ inputs.windows_monitor_product_sha }}
-          run-id: ${{ inputs.windows_monitor_reuse_run_id }}
-          github-token: ${{ github.token }}
-          path: .windows-package
-
-      - name: Restore package paths and assert exact product/runtime provenance
+      - name: Archive app bundle and build provenance
+        if: inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == ''
+        working-directory: apps/desktop
         run: |
           set -euo pipefail
-          test -s .windows-package/windows-unsigned-app.tar.gz
-          mkdir -p apps/desktop/.omni-desktop-evidence
-          tar -xzf .windows-package/windows-unsigned-app.tar.gz -C .
-          test -s apps/desktop/.omni-desktop-evidence/build.json
-          WINDOWS_MONITOR_BASE="$(git merge-base origin/dev HEAD)"
-          test -n "$WINDOWS_MONITOR_BASE"
-          test "$(git merge-base origin/dev "$DESKTOP_PR_HEAD")" = "$WINDOWS_MONITOR_BASE"
-          git merge-base --is-ancestor "$WINDOWS_MONITOR_BASE" HEAD
-          git merge-base --is-ancestor "$DESKTOP_PR_HEAD" HEAD
-          git diff --exit-code "$DESKTOP_PR_HEAD" HEAD -- apps/desktop/src apps/cli packages modules native tooling
-          PRODUCT_BASE="$(jq -er '.base' apps/desktop/.omni-desktop-evidence/build.json)"
-          git merge-base --is-ancestor "$PRODUCT_BASE" "$DESKTOP_PR_HEAD"
-          test "$(jq -er '.sourceSHA' apps/desktop/.omni-desktop-evidence/build.json)" = "$DESKTOP_PR_HEAD"
-          node - <<'NODE'
-          const fs = require("node:fs")
-          const crypto = require("node:crypto")
-          const manifest = JSON.parse(fs.readFileSync("apps/desktop/.omni-desktop-evidence/build.json", "utf8"))
-          const files = Object.entries(manifest.sourceHashes).filter(([file]) => /^(apps\/desktop\/src\/|apps\/cli\/|packages\/|modules\/|native\/|tooling\/)/.test(file))
-          if (!files.length) throw new Error("package manifest has no runtime source hashes")
-          for (const [file, expected] of files) {
-            const actual = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex")
-            if (actual !== expected) throw new Error(`packaged runtime source differs from test checkout: ${file}`)
-          }
-          console.log(`PACKAGE_RUNTIME_SOURCE_MATCH files=${files.length} sha=${manifest.sourceSHA} base=${manifest.base}`)
-          NODE
-          echo "WINDOWS_MONITOR_BASE=$WINDOWS_MONITOR_BASE" >> "$GITHUB_ENV"
-
-      - name: Typecheck scoped smoke hook and driver
-        working-directory: apps/desktop/test/omni-smoke
-        run: bun typecheck
-
-      - name: Prove Stop and Empty in the exact packaged Windows app
-        working-directory: apps/desktop
-        run: |
-          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
-          bun test/omni-smoke/windows-monitor.ts
-
-      - name: Preserve reused package proof and receipt
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          mkdir -p "$RUNNER_TEMP/activity-monitor"
+          ditto -c -k --sequesterRsrc --keepParent 'dist/mac/HuGR Orchestra Beta.app' "$RUNNER_TEMP/activity-monitor/orchestra-mac-intel.zip"
+          cp .omni-desktop-evidence/build.json "$RUNNER_TEMP/activity-monitor/"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: inputs.reuse_packaged_run == '' && inputs.signed_desktop_run == ''
         with:
-          name: windows-monitor-reuse-${{ github.sha }}
-          path: apps/desktop/.omni-desktop-evidence/
-          include-hidden-files: true
+          name: activity-monitor-mac-intel
+          path: ${{ runner.temp }}/activity-monitor/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        if: ${{ !inputs.migrated_profile && (inputs.reuse_packaged_run != '' || inputs.signed_desktop_run != '') }}
+        with:
+          bun-download-url: https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-darwin-x64-baseline.zip
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: inputs.reuse_packaged_run != ''
+        with:
+          name: activity-monitor-mac-intel
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.reuse_packaged_run }}
+          path: ${{ runner.temp }}/activity-monitor/
+      - name: Extract the previous package
+        if: inputs.reuse_packaged_run != ''
+        run: ditto -x -k "$RUNNER_TEMP/activity-monitor/orchestra-mac-intel.zip" "$RUNNER_TEMP/activity-monitor"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: inputs.signed_desktop_run != ''
+        with:
+          name: desktop-mac-x64
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.signed_desktop_run }}
+          path: ${{ runner.temp }}/activity-monitor/signed/
+      - name: Verify and extract the notarized Orchestra for runtime proof
+        if: inputs.signed_desktop_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          SIGNED_RUN: ${{ inputs.signed_desktop_run }}
+          REUSED_RUN: ${{ inputs.reuse_packaged_run }}
+        run: |
+          set -euo pipefail
+          [[ "$SIGNED_RUN" =~ ^[0-9]+$ && -z "$REUSED_RUN" ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SIGNED_RUN" |
+            jq -e --arg sha "$SOURCE_SHA" '.head_sha == $sha and .status == "completed" and .path == ".github/workflows/release-desktop.yml"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SIGNED_RUN/jobs?per_page=100" |
+            jq -e '.jobs | any(.name == "build (mac-x64)" and .conclusion == "success" and (.steps | any(.name == "Verify the macOS signature, Gatekeeper assessment and notarization" and .conclusion == "success")))' >/dev/null
+          cd "$RUNNER_TEMP/activity-monitor"
+          shopt -s nullglob
+          disks=(signed/*.dmg)
+          [[ "${#disks[@]}" = 1 ]]
+          xcrun stapler validate "${disks[0]}"
+          volume="$RUNNER_TEMP/orchestra-signed-volume"
+          mkdir -p "$volume"
+          hdiutil attach -readonly -nobrowse -mountpoint "$volume" "${disks[0]}"
+          trap 'hdiutil detach "$volume"' EXIT
+          app="$PWD/HuGR Orchestra.app"
+          ditto "$volume/HuGR Orchestra.app" "$app"
+          codesign --verify --deep --strict "$app"
+          spctl --assess --type execute "$app"
+          jq -n --arg sha "$SOURCE_SHA" --arg run "$SIGNED_RUN" --arg app "$app" '{sourceSHA:$sha,signedRun:$run,executable:($app + "/Contents/MacOS/HuGR Orchestra"),resources:($app + "/Contents/Resources")}' > build.json
+      - name: Measure startup and read the declared cache in packaged Desktop
+        timeout-minutes: 6
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          REUSED_RUN: ${{ inputs.reuse_packaged_run }}
+          SIGNED_RUN: ${{ inputs.signed_desktop_run }}
+          EXPECT_BUNDLED_CLI: ${{ inputs.expect_bundled_cli }}
+          EXPECT_LAZY_DRAFTS: ${{ inputs.expect_lazy_drafts }}
+          EXPECT_LAZY_LIVE: ${{ inputs.expect_lazy_live }}
+          EXPECT_LIVE_TREE: ${{ inputs.expect_live_tree }}
+          MIGRATED_PROFILE: ${{ inputs.migrated_profile }}
+        run: |
+          cd "$RUNNER_TEMP/activity-monitor"
+          cat > .activity-mac-proof.ts <<'TS'
+          import assert from "node:assert/strict"
+          import { Database } from "bun:sqlite"
+          import { copyFileSync, existsSync, mkdirSync, realpathSync } from "node:fs"
+          import { homedir } from "node:os"
+          import { basename, dirname, join } from "node:path"
+
+          const evidence = process.cwd()
+          const build = await Bun.file(join(evidence, "build.json")).json()
+          assert.equal(build.sourceSHA, process.env.SOURCE_SHA)
+          if (process.env.SIGNED_RUN) assert.equal(build.signedRun, process.env.SIGNED_RUN)
+          if (process.env.REUSED_RUN) {
+            assert.equal(build.run, process.env.REUSED_RUN)
+            const contents = join(evidence, "HuGR Orchestra Beta.app/Contents")
+            build.executable = join(contents, "MacOS/HuGR Orchestra Beta")
+            build.resources = join(contents, "Resources")
+          }
+          const archiveBytes = Bun.file(join(build.resources, "app.asar")).size
+          const versionManifest = await Bun.file(join(build.resources, "cli/manifest.json")).json()
+          const binary = versionManifest.artifacts.find((entry: { target: string }) => entry.target === "darwin-x64-baseline")
+          assert.ok(binary)
+          async function verifyCli() {
+            const cliPath = join(build.resources, "cli", basename(binary.file))
+            const clock = performance.now()
+            const version = Bun.spawn([cliPath, "--version"], { stdout: "pipe", stderr: "inherit" })
+            const [output, status] = await Promise.all([new Response(version.stdout).text(), version.exited])
+            const versionMs = Math.round(performance.now() - clock)
+            assert.equal(status, 0)
+            assert.equal(output, versionManifest.version + "\n")
+            const rejectedDatabase = join(evidence, "version-refused.db")
+            const rejected = Bun.spawn([cliPath, "serve"], {
+              env: { ...process.env, ORCHESTRA_DB: rejectedDatabase, ORCHESTRA_DESKTOP_EXPECTED_CLI_VERSION: "0.0.0-mismatch" },
+              stderr: "pipe", stdout: "ignore", timeout: 30_000,
+            })
+            const [refusal, rejectedCode] = await Promise.all([new Response(rejected.stderr).text(), rejected.exited])
+            assert.equal(rejectedCode, 1)
+            assert.match(refusal, /Owned CLI executable version differs from its manifest/)
+            assert.equal(existsSync(rejectedDatabase), false)
+            console.log("Packaged CLI refused a mismatched version before opening its database")
+            if (process.env.EXPECT_BUNDLED_CLI === "true") {
+              const file = join(evidence, "packaged-parser-proof.ts")
+              await Bun.write(file, "export function packagedParserProof() { return 1 }\n")
+              const parser = Bun.spawn([cliPath, "debug", "symbols", file], {
+                cwd: evidence, stdout: "pipe", stderr: "inherit", timeout: 90_000,
+              })
+              const [symbols, parseCode] = await Promise.all([new Response(parser.stdout).text(), parser.exited])
+              assert.equal(parseCode, 0)
+              const parsed = JSON.parse(symbols)
+              assert.equal(parsed.coverage.complete, true)
+              assert.ok(parsed.symbols.some((symbol: { name: string }) => symbol.name === "packagedParserProof"))
+              console.log("Bundled Mac CLI used the packaged tree-sitter binding")
+            }
+            return versionMs
+          }
+          const desktopTemp = join(evidence, "desktop-tmp")
+          mkdirSync(desktopTemp)
+          const verifyTree = process.env.EXPECT_LIVE_TREE === "true"
+          const reportPath = join(desktopTemp, "owned-server.json")
+          const project = join(realpathSync(desktopTemp), "monitor-fixture-project")
+          const userConfig = join(desktopTemp, "monitor-fixture-config")
+          if (verifyTree) {
+            mkdirSync(project)
+            mkdirSync(userConfig)
+            await Bun.write(join(userConfig, "orchestra.json"), JSON.stringify({ trusted_projects: [project] }))
+            await Bun.write(join(project, "orchestra.json"), JSON.stringify({ shell: "/bin/bash" }))
+          }
+          const migratedProfile = process.env.MIGRATED_PROFILE === "true"
+          const database = join(desktopTemp, "orchestra.db")
+          const profileEnv = migratedProfile ? {
+            ORCHESTRA_TEST_ONBOARDING: "0",
+            ORCHESTRA_DB: database,
+            ORCHESTRA_INHERIT_CREDENTIALS: "0",
+            XDG_DATA_HOME: join(desktopTemp, "data"),
+            XDG_CONFIG_HOME: join(desktopTemp, "config"),
+            XDG_CACHE_HOME: join(desktopTemp, "cache"),
+            XDG_STATE_HOME: join(desktopTemp, "state"),
+          } : { ORCHESTRA_TEST_ONBOARDING: "1" }
+          let profile = ""
+          let pinnedBytes = 0
+          if (migratedProfile) {
+            const identifier = Bun.spawnSync(["/usr/bin/plutil", "-extract", "CFBundleIdentifier", "raw", "-o", "-", join(dirname(build.resources), "Info.plist")])
+            assert.equal(identifier.exitCode, 0)
+            const appID = identifier.stdout.toString().trim()
+            assert.match(appID, /^ai\.hugr\.orchestra(\.beta)?$/)
+            profile = join(homedir(), "Library", "Application Support", appID)
+            assert.equal(existsSync(profile), false, "The runner must not have launched this packaged Desktop")
+            mkdirSync(profile, { recursive: true })
+            await Bun.write(join(profile, "orchestra.settings"), JSON.stringify({ firstLaunchOnboardingComplete: true, oldLayoutEligible: false }))
+            const archive = join(desktopTemp, "historical.sqlite")
+            const historical = new Database(archive)
+            try {
+              historical.run("CREATE TABLE historical_fixture (payload BLOB)")
+              historical.run("INSERT INTO historical_fixture VALUES (zeroblob(345000000))")
+              assert.equal(historical.query<{ quick_check: string }, []>("PRAGMA quick_check").get()?.quick_check, "ok")
+            } finally {
+              historical.close()
+            }
+            for (let index = 1; index <= 4; index++) copyFileSync(archive, join(desktopTemp, `orchestra.db.backup-fixture-${index}`))
+            // Bootstrap the actual schema, then exercise the product's migration from the legacy journal format.
+            const seed = Bun.spawn([process.execPath, "-e", `
+              import { Database as Sqlite } from "bun:sqlite"
+              import { Effect } from "effect"
+              import { Database } from "./src/database/database"
+              const file = Database.path()
+              const open = () => Effect.runPromise(Effect.service(Database.Service).pipe(Effect.provide(Database.layerFromPath(file))))
+              await open()
+              const conn = new Sqlite(file)
+              conn.exec("BEGIN; CREATE TABLE __drizzle_migrations (name TEXT NOT NULL); INSERT INTO __drizzle_migrations SELECT id FROM migration; DROP TABLE migration; COMMIT")
+              conn.close()
+              await open()
+            `], { cwd: join(process.env.GITHUB_WORKSPACE!, "packages/core"), env: { ...process.env, ...profileEnv, TMPDIR: desktopTemp }, stdout: "inherit", stderr: "inherit" })
+            assert.equal(await seed.exited, 0, "The exact source must migrate the persisted fixture")
+            const manifest = await Bun.file(database + ".migration-backups.json").json()
+            assert.equal(manifest.active, null)
+            assert.equal(manifest.legacyPins.length, 4)
+            pinnedBytes = manifest.legacyPins.reduce((total: number, backup: { bytes: number }) => total + backup.bytes, 0)
+            assert.ok(pinnedBytes >= 1_380_000_000)
+          }
+          const desktopPaths = (file: string) => new Bun.Glob(migratedProfile ? file : `orchestra-onboarding-*/desktop/${file}`)
+          const profileRoot = migratedProfile ? profile : desktopTemp
+
+          const probe = Bun.serve({ hostname: "127.0.0.1", port: 0, fetch: () => new Response() })
+          const endpoint = `http://127.0.0.1:${probe.port}`
+          const port = probe.port
+          await probe.stop(true)
+          const started = performance.now()
+          const startedEpoch = Date.now()
+          const desktop = Bun.spawn([build.executable, `--remote-debugging-port=${port}`, "--remote-debugging-address=127.0.0.1", "--lang=en-US"], {
+            env: Object.fromEntries(Object.entries({
+              ...process.env,
+              ...profileEnv,
+              TMPDIR: desktopTemp,
+              ORCHESTRA_DISABLE_MODELS_FETCH: "1",
+              ORCHESTRA_DESKTOP_STARTUP_TRACE: "1",
+              ...(verifyTree || migratedProfile ? { ORCHESTRA_DESKTOP_OMNI_SMOKE: reportPath } : {}),
+              ...(verifyTree ? { ORCHESTRA_CONFIG_DIR: userConfig } : {}),
+            }).filter(([key]) => key !== "HUGR_OMNI_ADDON" && key !== "HUGR_OMNI_SUPERVISOR")),
+            stdout: "inherit", stderr: "inherit",
+          })
+          async function desktopRss() {
+            const sample = Bun.spawn(["/bin/ps", "-axo", "pid=,ppid=,rss="], { stdout: "pipe", stderr: "ignore" })
+            const [output, code] = await Promise.all([new Response(sample.stdout).text(), sample.exited])
+            assert.equal(code, 0)
+            const processes = output.trim().split("\n").map((line) => line.trim().split(/\s+/).map(Number))
+            const pending = [desktop.pid]
+            let rssKiB = 0
+            while (pending.length > 0) {
+              const parent = pending.pop()
+              for (const [pid, ppid, rss] of processes) {
+                if (pid === parent) rssKiB += rss
+                if (ppid === parent) pending.push(pid)
+              }
+            }
+            return rssKiB
+          }
+          let peakStartupRssKiB = 0
+          let sampleWork: Promise<void> | undefined
+          const sampler = setInterval(() => {
+            if (sampleWork) return
+            sampleWork = desktopRss().then((rss) => { peakStartupRssKiB = Math.max(peakStartupRssKiB, rss) })
+              .finally(() => { sampleWork = undefined })
+            void sampleWork.catch((error) => console.error("Desktop RSS sample failed", error))
+          }, 500)
+          sampler.unref()
+          type Target = { type: string; url: string; webSocketDebuggerUrl?: string }
+          type Request = { requestId: string; request: { method: string; url: string } }
+          type Message = { id?: number; method?: string; params?: Request; result?: unknown; error?: { message: string } }
+
+          async function waitFor<T>(label: string, read: () => Promise<T | undefined>, duration = 60_000) {
+            const deadline = performance.now() + duration
+            do {
+              const value = await read()
+              if (value !== undefined) return value
+              await Bun.sleep(100)
+            } while (performance.now() < deadline && desktop.exitCode === null)
+            throw new Error(`Timed out waiting for ${label}`)
+          }
+
+          try {
+            const target = await waitFor("packaged renderer target", async () => {
+              const response = await fetch(`${endpoint}/json/list`, { signal: AbortSignal.timeout(1_000) }).catch(() => undefined)
+              if (!response?.ok) return
+              // DevTools can close its response while the Chromium listener is still coming up.
+              const targets: Target[] | undefined = await response.json().catch(() => undefined)
+              return targets?.find((target) => target.type === "page" && target.url.startsWith("oc://renderer/index.html") && target.webSocketDebuggerUrl)
+            }, 120_000)
+            const url = new URL(target.webSocketDebuggerUrl!)
+            assert.equal(url.protocol, "ws:")
+            assert.equal(url.hostname, "127.0.0.1")
+            assert.equal(url.port, String(port))
+            const socket = new WebSocket(url)
+            const opened = Promise.withResolvers<void>()
+            socket.addEventListener("open", () => opened.resolve(), { once: true })
+            socket.addEventListener("error", () => opened.reject(new Error("Renderer CDP socket failed")), { once: true })
+            const opening = setTimeout(() => opened.reject(new Error("Renderer CDP socket timed out")), 10_000)
+            await opened.promise.finally(() => clearTimeout(opening))
+            try {
+              const requests: (Request & { path: string })[] = []
+              const inspections: string[] = []
+              const pending = new Map<number, ReturnType<typeof Promise.withResolvers<unknown>>>()
+              let sequence = 0
+              socket.addEventListener("message", ({ data }) => {
+                const message = JSON.parse(String(data)) as Message
+                if (message.id !== undefined) {
+                  const request = pending.get(message.id)
+                  if (message.error) request?.reject(new Error(message.error.message))
+                  if (!message.error) request?.resolve(message.result)
+                }
+                if (message.method === "Network.requestWillBeSent" && message.params) {
+                  const path = new URL(message.params.request.url).pathname
+                  if (["GET", "POST"].includes(message.params.request.method) && path.startsWith("/api/activity/disk")) requests.push({ ...message.params, path })
+                  if (message.params.request.method !== "OPTIONS" && path.startsWith("/api/activity/") && path.endsWith("/inspection"))
+                    inspections.push(`${message.params.request.method} ${path}`)
+                }
+              })
+              async function send<T>(method: string, params: Record<string, unknown> = {}) {
+                const id = ++sequence
+                const reply = Promise.withResolvers<unknown>()
+                const timeout = setTimeout(() => reply.reject(new Error(`Timed out in CDP ${method}`)), 15_000)
+                pending.set(id, reply)
+                try {
+                  socket.send(JSON.stringify({ id, method, params }))
+                  return await reply.promise as T
+                } finally {
+                  pending.delete(id)
+                  clearTimeout(timeout)
+                }
+              }
+              async function evaluate<T>(expression: string) {
+                const reply = await send<{ result: { value?: T }; exceptionDetails?: unknown }>("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true })
+                assert.ok(!reply.exceptionDetails, "Renderer evaluation failed")
+                return reply.result.value
+              }
+              function clickable(label: string, selector: string, duration?: number) {
+                return waitFor(label, () => evaluate<{ x: number; y: number; expanded: string | null }>(`(() => {
+                  const button = ${selector};
+                  if (!(button instanceof HTMLButtonElement) || button.disabled || !button.getClientRects().length) return;
+                  button.scrollIntoView({ block: "nearest" });
+                  const bounds = button.getBoundingClientRect();
+                  const x = bounds.left + bounds.width / 2;
+                  const y = bounds.top + bounds.height / 2;
+                  if (!button.contains(document.elementFromPoint(x, y))) return;
+                  return { x, y, expanded: button.getAttribute("aria-expanded") };
+                })()`), duration)
+              }
+              async function click(label: string, selector: string) {
+                const { x, y } = await clickable(label, selector)
+                const clickedAt = performance.now()
+                const position = { x, y }
+                await send("Input.dispatchMouseEvent", { type: "mousePressed", ...position, button: "left", buttons: 1, clickCount: 1 })
+                await send("Input.dispatchMouseEvent", { type: "mouseReleased", ...position, button: "left", buttons: 0, clickCount: 1 })
+                return clickedAt
+              }
+              await send("Network.enable")
+              const extensions = `document.querySelector('nav#orchestra-navigation button[aria-controls="orchestra-advanced-navigation"]')`
+              const { expanded } = await clickable("interactive Desktop sidebar", extensions, 120_000)
+              const sidebarReadyMs = Math.round(performance.now() - started)
+              assert.equal(await evaluate<boolean>("window.isSecureContext && location.protocol === 'oc:'"), true,
+                "The packaged renderer must keep its secure registered scheme")
+              clearInterval(sampler)
+              await sampleWork
+              console.log(`Peak aggregate startup RSS ${Math.round(peakStartupRssKiB / 1024)} MiB`)
+              const mainLog = await waitFor("owned startup log", async () => {
+                for await (const path of desktopPaths("logs/*/main.log").scan({ cwd: profileRoot, absolute: true })) {
+                  const log = await Bun.file(path).text()
+                  if (log.includes("owned serve starting") && /^\[[^\]]+\] \[info\]\s+server ready\b/m.test(log)) return log
+                }
+              })
+              assert.doesNotMatch(mainLog, /v2 CLI command started/)
+              assert.match(mainLog, /^\[[^\]]+\] \[info\]\s+owned sidecar launch worker started\b/m)
+              if (migratedProfile) {
+                assert.match(mainLog, /onboardingTest: false/)
+                const owned = await waitFor("persisted database report", async () =>
+                  await Bun.file(reportPath).exists() ? await Bun.file(reportPath).json() : undefined)
+                assert.equal(owned.db, database)
+                assert.equal(await Bun.file(database + ".migration-backups.json").exists(), true)
+              }
+              if (process.env.EXPECT_BUNDLED_CLI === "true") {
+                const owned = mainLog.split(/\n(?=\[)/).find((entry) => /\[info\]\s+owned serve starting\b/.test(entry))
+                const packagedCli = join(build.resources, "cli", basename(binary.file))
+                assert.ok(owned?.includes(packagedCli) || owned?.includes(realpathSync(packagedCli)), "Owned server did not launch from the packaged CLI")
+                const cached = desktopPaths("cli")
+                for await (const path of cached.scan({ cwd: profileRoot, onlyFiles: false }))
+                  assert.fail(`Owned Mac startup created a CLI cache directory: ${path}`)
+              }
+              const phaseMs = Object.fromEntries(mainLog.split("\n").flatMap((line) => {
+                const match = /^\[([^\]]+)\] \[info\]\s+(app starting|native app ready|desktop startup priority elapsed|desktop feature imports started|owned sidecar acquisition started|owned sidecar launch worker started|desktop shell environment ready|owned sidecar environment ready|desktop shell environment started|owned Dock channel ready|sidecar connection started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready)\b/.exec(line)
+                return match ? [[match[2], Date.parse(match[1]) - startedEpoch]] : []
+              }))
+              console.log("Desktop startup phases (ms from launch)", JSON.stringify(phaseMs))
+              assert.ok(Number.isFinite(phaseMs["owned sidecar launch worker started"]), "Packaged startup must use the owned sidecar launch worker")
+              const featuresAt = phaseMs["desktop feature imports started"]
+              const priorityElapsedAt = phaseMs["desktop startup priority elapsed"]
+              if (featuresAt !== undefined)
+                assert.ok(phaseMs["owned serve starting"] <= featuresAt ||
+                  (priorityElapsedAt !== undefined && priorityElapsedAt <= featuresAt),
+                "Optional Desktop imports ran before the Mac server launch and before the startup priority elapsed")
+              const cliPreparationLine = /desktop CLI preparation milestones\s+(\{[^}\r\n]+\})/.exec(mainLog)
+              const cliPreparationMs = cliPreparationLine ? Object.fromEntries(
+                Object.entries(JSON.parse(cliPreparationLine[1]) as Record<string, number>).map(([phase, stamp]) => [phase, stamp - startedEpoch]),
+              ) : undefined
+              if (cliPreparationMs) console.log("Desktop CLI preparation (ms from launch)", JSON.stringify(cliPreparationMs))
+              const childStartupCpuUs: Record<string, { userUs: number; systemUs: number }> = {}
+              async function readChildPhases() {
+                const phases: Record<string, number> = {}
+                for await (const path of desktopPaths("logs/*/server.log").scan({ cwd: profileRoot, absolute: true })) {
+                  const log = await Bun.file(path).text()
+                  for (const match of log.matchAll(/orchestra-desktop-startup (\{[^}\r\n]+\})/g)) {
+                    const receipt = JSON.parse(match[1]) as { phase: string; epochMs: number; cpuUserUs?: number; cpuSystemUs?: number }
+                    phases[receipt.phase] = receipt.epochMs - startedEpoch
+                    if (typeof receipt.cpuUserUs === "number" && Number.isFinite(receipt.cpuUserUs) &&
+                        typeof receipt.cpuSystemUs === "number" && Number.isFinite(receipt.cpuSystemUs))
+                      childStartupCpuUs[receipt.phase] = { userUs: receipt.cpuUserUs, systemUs: receipt.cpuSystemUs }
+                  }
+                }
+                return phases
+              }
+              const childStartupMs = process.env.EXPECT_BUNDLED_CLI === "true"
+                ? await waitFor("owned CLI startup phases", async () => {
+                    const phases = await readChildPhases()
+                    return Number.isFinite(phases["bun-entry"]) && Number.isFinite(phases["listener-ready"]) ? phases : undefined
+                  }, 5_000)
+                : await readChildPhases()
+              console.log("Owned CLI startup phases (ms from launch)", JSON.stringify(childStartupMs))
+              console.log("Owned CLI cumulative CPU (microseconds by phase)", JSON.stringify(childStartupCpuUs))
+              const authenticatedMs = Number(phaseMs["owned sidecar authenticated"])
+              console.log("Packaged Mac used only its owned server launch for version and readiness")
+              if (expanded === "false") await click("Extensions toggle", extensions)
+              const monitorClickedAt = await click("Monitor", `document.querySelector('#orchestra-advanced-navigation button[aria-label="Monitor"]')`)
+              const hostCPU = await waitFor("real host CPU on first Monitor visit", () => evaluate<string>(`(() => {
+                const row = document.querySelector('.activity-cpu');
+                const value = row?.querySelector('strong')?.textContent.trim();
+                return value?.includes('%') ? value : undefined;
+              })()`), 25_000)
+              const monitorReadyMs = Math.round(performance.now() - monitorClickedAt)
+              const monitorRssKiB = await desktopRss()
+              console.log(`Packaged Monitor showed host CPU ${hostCPU} in ${monitorReadyMs} ms before any manual reading`)
+              const treesPicture = await send<{ data: string }>("Page.captureScreenshot", { format: "png", captureBeyondViewport: false })
+              await Bun.write(join(evidence, "monitor-mac-trees.png"), Buffer.from(treesPicture.data, "base64"))
+              assert.equal(requests.length, 0)
+              await click("Read cache usage", '[...document.querySelectorAll("#activity-panel button")].find((button) => button.textContent.trim() === "Read cache usage")')
+              const readingRequest = await waitFor("explicit disk request", async () => requests.find((entry) => entry.request.method === "POST"), 20_000).catch(async (error) => {
+                console.error("Disk request diagnosis", JSON.stringify({ requests: requests.map((entry) => `${entry.request.method} ${entry.path}`), panel: await evaluate<string>(`document.querySelector('#activity-panel')?.innerText?.slice(0, 1600)`) }))
+                throw error
+              })
+              console.log("Observed explicit disk request", readingRequest.path)
+              const response = await waitFor("disk response", () => send<{ body: string; base64Encoded: boolean }>("Network.getResponseBody", { requestId: readingRequest.requestId }).catch(() => undefined), 30_000)
+              const snapshot = JSON.parse(response.base64Encoded ? Buffer.from(response.body, "base64").toString() : response.body)
+              const cache = snapshot.roots?.find((root: { id: string }) => root.id === "cache")
+              console.log("Disk response", JSON.stringify(cache ?? snapshot).slice(0, 2400))
+              assert.ok(cache?.attempt && ["complete", "partial"].includes(cache.attempt.state))
+              const reading = cache.attempt
+              assert.ok(Number.isSafeInteger(reading.observedBytes) && reading.observedBytes >= 0)
+              assert.ok(Number.isSafeInteger(reading.entries) && reading.entries > 0)
+              if (reading.state === "complete") assert.equal(cache.logical.bytes, reading.observedBytes)
+              if (reading.state === "partial") {
+                assert.equal(cache.logical, undefined)
+                assert.ok(reading.issueCount > 0 && reading.issues.length > 0)
+              }
+              await waitFor("real cache reading rendered with its completeness", () => evaluate<boolean>(`(() => {
+                if (document.querySelector('[role="tab"][aria-selected="true"]')?.textContent.trim() !== "Cache") return;
+                const panel = document.querySelector('#activity-panel');
+                const table = panel?.querySelector('.activity-table');
+                const headings = [...table?.querySelectorAll('thead th') ?? []].map((heading) => heading.textContent.trim());
+                const cells = table?.querySelectorAll('tbody tr:first-child td');
+                const cell = cells?.[headings.indexOf("Logical")];
+                const logical = ${JSON.stringify(reading.state === "complete" ? `${reading.observedBytes} B` : "No complete reading")};
+                if (cell?.textContent.trim() !== logical) return;
+                const details = panel?.querySelector('.activity-disk-details > summary')?.textContent ?? "";
+                const observed = ${JSON.stringify(reading.state)} === "partial"
+                  ? cells?.[headings.indexOf("State")]?.textContent ?? ""
+                  : details;
+                return observed.includes(${JSON.stringify(`Observed bytes ${reading.observedBytes} B`)}) &&
+                  details.includes(${JSON.stringify(`Gaps ${reading.issueCount}.`)}) ? true : undefined;
+              })()`), 15_000).catch(async (error) => {
+                console.error("Renderer disk diagnosis", JSON.stringify({ selected: await evaluate<string>(`document.querySelector('[role="tab"][aria-selected="true"]')?.innerText`), panel: await evaluate<string>(`document.querySelector('#activity-panel')?.innerText?.slice(0, 2600)`) }))
+                throw error
+              })
+              assert.deepEqual(requests.map((entry) => `${entry.request.method} ${entry.path}`), ["POST /api/activity/disk/cache/read"])
+              const picture = await send<{ data: string }>("Page.captureScreenshot", { format: "png", captureBeyondViewport: false })
+              await Bun.write(join(evidence, "monitor-mac-cache.png"), Buffer.from(picture.data, "base64"))
+              const memberProof = verifyTree ? await readLiveTree().then(
+                (sample) => ({ sample, error: undefined }),
+                (error: Error) => ({ sample: undefined, error }),
+              ) : undefined
+              async function readLiveTree() {
+                const report = await waitFor<{ url: string; username: string; password: string }>("owned server report", async () => {
+                  if (existsSync(reportPath)) return await Bun.file(reportPath).json()
+                }, 15_000)
+                const address = new URL(report.url)
+                assert.ok(address.protocol === "http:" && ["localhost", "127.0.0.1"].includes(address.hostname))
+                const headers = { authorization: `Basic ${Buffer.from(`${report.username}:${report.password}`).toString("base64")}`,
+                  "content-type": "application/json" }
+                async function call(method: "GET" | "POST", route: string, body?: object, signal = AbortSignal.timeout(10_000)) {
+                  const response = await fetch(new URL(route, address), { method, headers, redirect: "error", signal,
+                    body: body === undefined ? undefined : JSON.stringify(body) })
+                  if (!response.ok) {
+                    const detail = (await response.text()).replaceAll(report.password, "[redacted]").slice(0, 800)
+                    throw new Error(`${method} ${route} returned ${response.status}: ${detail}`)
+                  }
+                  return response.status === 204 ? undefined : await response.json()
+                }
+                const session = await call("POST", "/api/session", { location: { directory: project } })
+                const sessionPath = `/api/session/${encodeURIComponent(session.data.id)}`
+                const fixture = new AbortController()
+                const running = call("POST", `${sessionPath}/shell`,
+                  { command: 'printf "%s" "$$" > .monitor-fixture.pid; exec /bin/sleep 90' }, fixture.signal)
+                  .then(() => ({ status: "finished" as const }), (error: Error) => ({ status: "failed" as const, error }))
+                const pidFile = join(project, ".monitor-fixture.pid")
+                try {
+                  const pid = await Promise.race([
+                    waitFor("real Session shell PID", async () => {
+                      if (!existsSync(pidFile)) return
+                      const value = Number(await Bun.file(pidFile).text())
+                      return Number.isSafeInteger(value) && value > 0 ? value : undefined
+                    }, 30_000),
+                    running.then((result) => { throw result.status === "failed" ? result.error : new Error("Session shell exited before observation") }),
+                  ])
+                  const record = await waitFor<{ pid: number; recordID: string; supervisorID: string }>("live Omni record", async () => {
+                    const snapshot = await call("GET", "/api/activity")
+                    return snapshot.records.find((entry: { pid: number; state: string; supervisorID?: string }) =>
+                      entry.pid === pid && entry.state === "alive" && entry.supervisorID)
+                  }, 10_000)
+                  await click("Trees tab", '[...document.querySelectorAll("[role=tab]")].find((tab) => tab.textContent.trim() === "Trees")')
+                  await evaluate(`(() => {
+                    const field = document.querySelector('[data-mx-page="activity"] input[type=search]');
+                    field.value = ${JSON.stringify(String(pid))};
+                    field.dispatchEvent(new Event("input", { bubbles: true }));
+                  })()`)
+                  assert.deepEqual(inspections, [], "Opening and filtering Trees must not inspect a process")
+                  const readAt = await click("Read members for the real Session shell", `(() => {
+                    const rows = document.querySelectorAll("#activity-panel tbody tr");
+                    if (rows.length !== 1) return;
+                    return [...rows[0].querySelectorAll("button")].find((button) => button.textContent.trim() === "Read members");
+                  })()`)
+                  const sample = await waitFor<{ text: string }>("live native footprint and matching member in Trees", () => evaluate(`(() => {
+                    const row = document.querySelector("#activity-panel tbody tr");
+                    const members = [...row?.querySelectorAll("details[open] .activity-members code") ?? []];
+                    const text = row?.querySelector(".activity-footprint")?.innerText ?? "";
+                    return members.some((member) => member.textContent.trim() === ${JSON.stringify(String(pid))})
+                      && /^[0-9]/.test(text.trim()) && !text.includes("Previous reading") ? { text } : undefined;
+                  })()`), 15_000)
+                  const path = `/api/activity/${encodeURIComponent(record.recordID)}/inspection`
+                  assert.deepEqual(inspections, [`GET ${path}`])
+                  const snapshot = await call("GET", "/api/activity")
+                  const reading = snapshot.records.find((entry: { recordID: string }) => entry.recordID === record.recordID)
+                  assert.equal(reading?.footprint?.source, "omni.darwin.phys-footprint")
+                  assert.ok(Number.isSafeInteger(reading.footprint.bytes) && reading.footprint.bytes > 0)
+                  const screenshot = await send<{ data: string }>("Page.captureScreenshot", { format: "png", captureBeyondViewport: false })
+                  await Bun.write(join(evidence, "monitor-mac-members.png"), Buffer.from(screenshot.data, "base64"))
+                  console.log(`Packaged Monitor read Session shell PID ${pid} and native footprint ${sample.text.replaceAll("\n", " ")}`)
+                  return { pid, recordID: record.recordID, bytes: reading.footprint.bytes, rendered: sample.text, elapsedMs: Math.round(performance.now() - readAt), inspections }
+                } finally {
+                  await call("POST", `${sessionPath}/interrupt`).catch(() => console.warn("Session fixture interrupt failed"))
+                  fixture.abort()
+                  await running
+                }
+              }
+              if (process.env.EXPECT_LAZY_DRAFTS === "true") {
+                const draft = desktopPaths("drafts.sqlite")
+                const drafts = () => [...draft.scanSync({ cwd: profileRoot })]
+                assert.deepEqual(await drafts(), [], "Opening Desktop and Monitor must not open the draft database")
+                const saved = await evaluate<string | null>(`(async () => {
+                  await window.api.draftSet("hosted-draft-proof", "persisted through real IPC");
+                  const result = await window.api.draftGet("hosted-draft-proof");
+                  await window.api.draftDelete("hosted-draft-proof");
+                  return result;
+                })()`)
+                assert.equal(saved, "persisted through real IPC")
+                assert.equal((await drafts()).length, 1)
+                console.log("The first trusted draft request opened the Mac draft store")
+              }
+              if (process.env.EXPECT_LAZY_LIVE === "true") {
+                const outbox = desktopPaths("live-outbox/outbox.sqlite")
+                const liveFiles = () => [...outbox.scanSync({ cwd: profileRoot })]
+                assert.deepEqual(liveFiles(), [], "Opening Desktop and Monitor must leave the Live outbox unopened")
+                const snapshot = await evaluate<{ state: string }>("window.api.getLiveRecoverySnapshot()")
+                assert.equal(snapshot?.state, "ready")
+                assert.equal(liveFiles().length, 1)
+                console.log("The first trusted Live recovery request opened the Mac outbox")
+              }
+              const versionMs = await verifyCli()
+              const credentialFileFallback = existsSync(join(desktopTemp, "data", "orchestra", "credential.key"))
+              console.log("Stock credential file fallback present", credentialFileFallback)
+              await Bun.write(join(evidence, "mac-first-use.json"), JSON.stringify({ source: build.sourceSHA, migratedProfile, pinnedBytes, archiveBytes, phaseMs, cliPreparationMs, childStartupMs, childStartupCpuUs, versionMs, sidebarReadyMs, authenticatedMs, monitorReadyMs, peakStartupRssKiB, monitorRssKiB, hostCPU, credentialFileFallback, separateVersionProbe: false, cacheBytes: reading.observedBytes, state: reading.state, entries: reading.entries, issueCount: reading.issueCount, memberProof: memberProof?.sample, requests: requests.map((entry) => `${entry.request.method} ${entry.path}`) }, null, 2))
+              assert.equal(credentialFileFallback, false, "Stock Keychain launch must not fall back to a credential file")
+              console.log(`Packaged application archive is ${archiveBytes} bytes`)
+              console.log(`Packaged Desktop sidebar ready in ${sidebarReadyMs} ms and cache returned ${reading.observedBytes} B (${reading.state}, ${reading.entries} entries, ${reading.issueCount} gaps)`)
+              if (memberProof?.error) {
+                console.error("Packaged Monitor live tree proof failed", memberProof.error)
+                const auth = await Bun.file(reportPath).json().catch(() => undefined)
+                const captures: string[] = []
+                for await (const path of desktopPaths("logs/*/server.log").scan({ cwd: profileRoot, absolute: true })) {
+                  const lines = (await Bun.file(path).text()).split("\n")
+                  const hits = lines.flatMap((line, index) =>
+                    /location services failed|unbound|built-in Location|TypeError|ReferenceError|service not found|failed to boot/i.test(line) ? [index] : [])
+                  captures.push(...hits.slice(-8).map((index) => lines.slice(index, index + 18).join("\n")))
+                }
+                const detail = [String(memberProof.error), ...captures].join("\n")
+                await Bun.write(join(evidence, "location-failure.log"), auth?.password ? detail.replaceAll(auth.password, "[redacted]") : detail)
+              }
+              assert.ok(monitorReadyMs <= 5000, `Monitor click to live data exceeded 5 seconds (${monitorReadyMs} ms)`)
+              assert.ok(authenticatedMs >= 0, "The owned server must record authenticated readiness")
+              assert.ok(sidebarReadyMs <= 5000 && authenticatedMs <= 5000,
+                `Cold launch exceeded 5 seconds (interactive Desktop ${sidebarReadyMs} ms, authenticated sidecar ${authenticatedMs} ms)`)
+              if (memberProof?.error) throw memberProof.error
+            } finally {
+              socket.close()
+            }
+          } catch (error) {
+            if (!existsSync(join(evidence, "mac-first-use.json"))) {
+              const mainLogs = desktopPaths("logs/*/main.log")
+              for await (const file of mainLogs.scan({ cwd: profileRoot, absolute: true })) {
+                const lines = (await Bun.file(file).text()).split("\n")
+                const milestones = lines.filter((line) =>
+                  /\]\s+(app starting|native app ready|desktop feature imports started|owned sidecar acquisition started|owned sidecar launch worker started|v2 CLI executable resolved|owned serve starting|owned sidecar authenticated|server ready|desktop startup failed|owned serve health check failed)\b/.test(line))
+                console.error("Desktop startup milestones before failure", milestones.join("\n"))
+              }
+            }
+            throw error
+          } finally {
+            clearInterval(sampler)
+            if (desktop.exitCode === null) {
+              desktop.kill()
+              const force = setTimeout(() => {
+                if (desktop.exitCode === null) desktop.kill("SIGKILL")
+              }, 4_000)
+              await desktop.exited.finally(() => clearTimeout(force))
+            }
+            await desktop.exited
+          }
+          TS
+          bun .activity-mac-proof.ts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: activity-monitor-mac-first-use-evidence
+          path: |
+            ${{ runner.temp }}/activity-monitor/mac-first-use.json
+            ${{ runner.temp }}/activity-monitor/location-failure.log
+            ${{ runner.temp }}/activity-monitor/monitor-mac-trees.png
+            ${{ runner.temp }}/activity-monitor/monitor-mac-cache.png
+            ${{ runner.temp }}/activity-monitor/monitor-mac-members.png
           if-no-files-found: error
           retention-days: 7
 
-  activity-monitor-core:
-    name: Activity Monitor admission and custody tests
-    if: inputs.activity_monitor_demo
+
+  startup-ui:
+    if: inputs.startup_ui_only
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - name: Checkout exact source
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ inputs.source_sha }}
           persist-credentials: false
-      - name: Setup Bun
-        uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/setup-bun
         with:
           install-flags: --frozen-lockfile
-      - name: Typecheck Core
-        working-directory: packages/core
-        run: bun typecheck
-      - name: Prove Stop enrollment and Move custody
-        working-directory: packages/core
-        env:
-          ORCHESTRA_OMNI_CONTROL: declared
-        run: >
-          bun test
-          ./test/activity-stop-owned-cohort.test.ts
-          ./test/activity-stop-query-source.test.ts
-          ./test/activity-stop-query-composition.test.ts
-          ./test/activity-arm-proof.test.ts
-          ./test/activity-artifact-move.test.ts
-
-  activity-monitor:
-    name: Packaged Activity Monitor (Ubuntu 24.04)
-    if: inputs.activity_monitor_only || inputs.activity_monitor_demo
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - name: Checkout exact source
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Initialize Activity Monitor evidence
+      - name: Verify startup feedback while initialization is held
+        working-directory: packages/app-shell
         run: |
-          source_sha="$(git rev-parse HEAD)"
-          test "$source_sha" = "$GITHUB_SHA"
-          evidence="$RUNNER_TEMP/activity-packaged"
-          mkdir -p "$evidence/evidence"
-          echo "$source_sha" > "$evidence/source-sha.txt"
-          {
-            echo "ACTIVITY_MOVE_SOURCE_SHA=$source_sha"
-            echo "ACTIVITY_PACKAGED_EVIDENCE_DIR=$evidence/evidence"
-            echo "ACTIVITY_MOVE_EVIDENCE_FILE=$evidence/evidence/activity-move-proof.json"
-          } >> "$GITHUB_ENV"
-
-      - name: Setup Bun
-        uses: ./.github/actions/setup-bun
-        with:
-          install-flags: --frozen-lockfile
-
-      - name: Exact-source release Omni binaries
-        uses: ./.github/actions/omni-binaries
-
-      - name: Install the nested Wayland display and enable the Chromium sandbox
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends weston xdotool x11-apps xauth xvfb imagemagick
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-
-      - name: Provision isolated Omni workloads and the demo recorder
-        if: inputs.activity_monitor_demo
-        run: |
-          set -euo pipefail
-          sudo apt-get install -y -qq --no-install-recommends ffmpeg
-          uid="$(id -u)"
-          test "$uid" -ne 0
-          unit="orchestra-activity-demo-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          cg="/sys/fs/cgroup/$unit"
-          bin="/usr/local/libexec/$unit"
-          socket="/run/orchestra/omni/$uid.sock"
-          sudo install -d -m 0755 -o root -g root /run/orchestra/omni /usr/local/libexec
-          test ! -e "$socket"
-          sudo install -m 0755 -o root -g root "$HUGR_OMNI_SUPERVISOR" "$bin"
-          sudo mkdir "$cg"
-          {
-            echo "ACTIVITY_DEMO_OMNI_UNIT=$unit"
-            echo "ACTIVITY_DEMO_OMNI_CGROUP=$cg"
-            echo "ACTIVITY_PACKAGED_DEMO=1"
-          } >> "$GITHUB_ENV"
-          printf '+pids\n' | sudo tee "$cg/cgroup.subtree_control" >/dev/null
-          sudo tee "/run/systemd/system/$unit.socket" >/dev/null <<EOF
-          [Socket]
-          ListenStream=$socket
-          SocketUser=$uid
-          SocketMode=0600
-          Accept=yes
-          MaxConnections=4
-          RemoveOnStop=yes
-          EOF
-          sudo tee "/run/systemd/system/$unit@.service" >/dev/null <<EOF
-          [Service]
-          Type=exec
-          User=root
-          ExecStart=$bin --isolated-peer-uid $uid
-          StandardInput=socket
-          StandardOutput=journal
-          StandardError=journal
-          NoNewPrivileges=yes
-          Environment=HUGR_OMNI_ISOLATION_ROOT=$cg
-          Environment=HUGR_OMNI_ISOLATION_UID=62000
-          Environment=HUGR_OMNI_ISOLATION_GID=62001
-          Environment=HUGR_OMNI_ISOLATION_EXECUTABLES=/usr/bin/sleep:/usr/bin/tail
-          EOF
-          sudo systemctl daemon-reload
-          sudo systemctl start "$unit.socket"
-          test -S "$socket"
-
-      - name: Build the unsigned packaged Desktop
-        working-directory: apps/desktop
-        run: bun test/omni-smoke/build.ts
-
-      - name: Pin the Desktop and installed custody CLI
-        run: |
-          build="apps/desktop/.omni-desktop-evidence/build.json"
-          executable="$(jq -er '.executable' "$build")"
-          resources="$(jq -er '.resources' "$build")"
-          test -x "$executable"
-          test "$(jq -er '.sourceSHA' "$build")" = "$ACTIVITY_MOVE_SOURCE_SHA"
-          # Desktop prebuild builds the installed CLI payload and stages the app's own CLI from it.
-          cli_bin="$GITHUB_WORKSPACE/apps/cli/dist/cli-linux-x64-baseline/bin"
-          if [ ! -x "$cli_bin/orchestra-activity-custody" ]; then
-            artifacts="$GITHUB_WORKSPACE/apps/desktop/.omni-desktop-evidence/native"
-            version="$(bun -p 'require("./apps/cli/package.json").version')"
-            (cd apps/cli && OMNI_ARTIFACTS="$artifacts" ORCHESTRA_CHANNEL=beta ORCHESTRA_VERSION="$version" \
-              bun script/build.ts --target linux-x64-baseline --skip-install)
-          fi
-          test -x "$cli_bin/orchestra-activity-custody"
-          test -x "$cli_bin/orchestra"
-          cmp "$cli_bin/hugr_omni.node" "$resources/omni/hugr_omni.node"
-          cmp "$cli_bin/hugr-omni-supervisor" "$resources/omni/hugr-omni-supervisor"
-          custody_sha="$(sha256sum "$cli_bin/orchestra-activity-custody" | cut -d ' ' -f 1)"
-          jq --arg custodySha256 "$custody_sha" 'del(.sourceHashes, .bundleHashes) + {$custodySha256}' "$build" \
-            > "$RUNNER_TEMP/activity-packaged/build.json"
-          {
-            echo "ACTIVITY_PACKAGED_EXECUTABLE=$executable"
-            echo "ACTIVITY_CUSTODY_CLI=$cli_bin/orchestra-activity-custody"
-          } >> "$GITHUB_ENV"
-
-      - name: Exercise Activity Monitor in the packaged Desktop
-        working-directory: apps/desktop
-        run: |
-          export ACTIVITY_ARM_UID="$(id -u)" ACTIVITY_ARM_GID="$(id -g)"
-          test "$ACTIVITY_ARM_UID" -ne 0
-          # The unprivileged Desktop receives the nested Wayland display. Weston and the fixture driver own outer X11.
-          dbus-run-session -- timeout -k 10s 10m \
-            sudo --preserve-env=ACTIVITY_PACKAGED_DEMO,ACTIVITY_PACKAGED_EXECUTABLE,ACTIVITY_PACKAGED_EVIDENCE_DIR,ACTIVITY_CUSTODY_CLI,ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_MOVE_EVIDENCE_FILE,ACTIVITY_MOVE_SOURCE_SHA,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
-            xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "$(command -v bun)" run ./test/activity-arm-electron.hosted.ts
-
-      - name: Remove the runner's isolated Omni workload service
-        if: always() && env.ACTIVITY_DEMO_OMNI_UNIT != ''
-        run: |
-          sudo journalctl --no-pager -u "$ACTIVITY_DEMO_OMNI_UNIT.socket" -u "$ACTIVITY_DEMO_OMNI_UNIT@*.service" -n 100
-          sudo systemctl stop "$ACTIVITY_DEMO_OMNI_UNIT.socket"
-          for attempt in {1..30}; do
-            if sudo rmdir "$ACTIVITY_DEMO_OMNI_CGROUP" 2>/dev/null; then break; fi
-            if [ "$attempt" -eq 30 ]; then sudo rmdir "$ACTIVITY_DEMO_OMNI_CGROUP"; fi
-            sleep 1
-          done
-          sudo rm -f "/run/systemd/system/$ACTIVITY_DEMO_OMNI_UNIT.socket" "/run/systemd/system/$ACTIVITY_DEMO_OMNI_UNIT@.service" "/usr/local/libexec/$ACTIVITY_DEMO_OMNI_UNIT"
-          sudo systemctl daemon-reload
-
-      - name: Preserve packaged Activity Monitor evidence
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: activity-monitor-packaged-${{ github.sha }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/activity-packaged/source-sha.txt
-            ${{ runner.temp }}/activity-packaged/build.json
-            ${{ runner.temp }}/activity-packaged/evidence/**/*.json
-            ${{ runner.temp }}/activity-packaged/evidence/**/*.png
-            ${{ runner.temp }}/activity-packaged/evidence/activity-monitor-demo.mp4
-          if-no-files-found: error
-          retention-days: 14
+          bunx playwright install --with-deps chromium
+          bunx playwright test e2e/orchestra/startup-branding.spec.ts --retries=0
