@@ -2,7 +2,7 @@ import { expect } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
 import { asc, sql } from "drizzle-orm"
-import { Cause, Effect, Exit, Layer } from "effect"
+import { Cause, Effect, Exit, Fiber, Layer } from "effect"
 import { Database } from "@orchestra/core/database/database"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
@@ -310,6 +310,20 @@ it.live("a Session commit check rolls back creation and admission while preservi
 
       const admitted = yield* sessions.prompt(input)
       expect(yield* sessions.prompt(input, options)).toEqual(admitted)
+
+      const interruptedID = SessionMessage.ID.create()
+      const confirmation = { admitted: undefined as SessionInput.Admitted | undefined }
+      const interrupted = yield* Effect.withFiber((fiber) => sessions.prompt({ ...input, id: interruptedID }, {
+        beforeCommit: Effect.sync(() => fiber.interruptUnsafe()),
+        afterCommit: (stored) => Effect.gen(function* () {
+          expect(yield* SessionInput.find(db, interruptedID)).toEqual(stored)
+          confirmation.admitted = stored
+        }),
+      })).pipe(Effect.forkChild)
+      const outcome = yield* Fiber.await(interrupted)
+      expect(Exit.isFailure(outcome) && Cause.hasInterrupts(outcome.cause)).toBe(true)
+      expect(confirmation.admitted?.id).toBe(interruptedID)
+      expect(yield* SessionInput.find(db, interruptedID)).toEqual(confirmation.admitted)
     }))
   }),
 )

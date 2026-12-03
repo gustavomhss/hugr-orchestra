@@ -4,7 +4,7 @@ import { createHash } from "node:crypto"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import { ToolFailure } from "@orchestra/llm"
-import { Context, DateTime, Effect, Exit, Fiber, Layer, Option, Schema } from "effect"
+import { Context, DateTime, Effect, Fiber, Layer, Option, Schema } from "effect"
 import { AgentV2 } from "../agent"
 import { Catalog } from "../catalog"
 import { Config } from "../config"
@@ -226,11 +226,12 @@ const layer = Layer.effectDiscard(
                   // call acknowledges the SQL commit, so observer delivery must not block that acknowledgement.
                   return yield* EventV2.deferNotifications(sessions.prompt(promptInput, {
                     beforeCommit: transfer(promptInput.prompt.text).pipe(Effect.tap(() => Effect.sync(() => { staged = true }))),
-                  })).pipe(
-                    // An exact retry can reconcile an existing input without running the new-admission callback.
-                    Effect.tap((stored) => staged ? Effect.void : transfer(stored.prompt.text)),
-                    Effect.onExit((exit) => readReferences.finish(handoff, Exit.isSuccess(exit))),
-                  )
+                    afterCommit: (stored) => Effect.gen(function* () {
+                      // Exact retries can reconcile an existing input without the new-admission callback.
+                      if (!staged) yield* transfer(stored.prompt.text)
+                      yield* readReferences.finish(handoff, true)
+                    }),
+                  })).pipe(Effect.ensuring(readReferences.finish(handoff, false)))
                 })
               : sessions.prompt(promptInput))
             const previous =

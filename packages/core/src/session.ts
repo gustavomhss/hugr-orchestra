@@ -131,6 +131,11 @@ export interface CommitOptions {
   readonly beforeCommit?: Effect.Effect<void>
 }
 
+interface PromptCommitOptions extends CommitOptions {
+  /** Confirm in-process admission state after commit or exact reconciliation, before returning or waking execution. */
+  readonly afterCommit?: (admitted: SessionInput.Admitted) => Effect.Effect<void>
+}
+
 /** Host-only placement for a new child at its parent's exact Location. */
 export interface CreateOptions extends CommitOptions {
   readonly inheritParentPlacement?: boolean
@@ -185,7 +190,7 @@ export interface Interface {
     prompt: PromptInput.Prompt
     delivery?: SessionInput.Delivery
     resume?: boolean
-  }, options?: CommitOptions) => Effect.Effect<SessionInput.Admitted, NotFoundError | BusyError | PromptConflictError | PromptBlockedError>
+  }, options?: PromptCommitOptions) => Effect.Effect<SessionInput.Admitted, NotFoundError | BusyError | PromptConflictError | PromptBlockedError>
   /** Copies the history before `messageID` (and before a staged revert) into a new Session. */
   readonly fork: (input: {
     sessionID: SessionSchema.ID
@@ -585,6 +590,7 @@ const layer = Layer.effect(
             }))
             if (!SessionInput.equivalent(admitted, expected))
               return yield* new PromptConflictError({ sessionID: input.sessionID, messageID })
+            if (options?.afterCommit) yield* options.afterCommit(admitted)
             if (input.resume !== false) yield* execution.wake(admitted.sessionID)
             return admitted
           }),
