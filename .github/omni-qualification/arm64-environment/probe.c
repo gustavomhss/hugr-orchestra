@@ -11,7 +11,7 @@
 #define SYSTEM_ROOT 0x02u
 #define ARCH_ARM64 0x04u
 #define ARCH_OTHER 0x08u
-#define DUPLICATE 0x10u
+#define OMNI_RAW_DUPLICATE 0x10u
 #define BLOCK_LIMIT 8192u
 #define COUNT_LIMIT 255u
 
@@ -27,7 +27,7 @@ static BOOL native_arm64(HANDLE process) {
 static WCHAR windows_path[MAX_PATH];
 
 static void mark(DWORD *flags, DWORD value, DWORD mask) {
-    if (*flags & mask) *flags |= DUPLICATE;
+    if (*flags & mask) *flags |= OMNI_RAW_DUPLICATE;
     *flags |= value;
 }
 
@@ -104,7 +104,7 @@ int wmain(int argc, WCHAR **argv) {
     CloseHandle(process.hProcess);
     const DWORD flags = result & 0xffu;
     if (!observed || (result & 0xffff0000u) != SIGNATURE
-        || (flags & (ONLY | SYSTEM_ROOT | DUPLICATE)) != (ONLY | SYSTEM_ROOT)) {
+        || (flags & (ONLY | SYSTEM_ROOT | OMNI_RAW_DUPLICATE)) != (ONLY | SYSTEM_ROOT)) {
         fprintf(stderr, "raw child did not return a valid observation: wait=%lu result=%lu\n", wait, result);
         return 2;
     }
