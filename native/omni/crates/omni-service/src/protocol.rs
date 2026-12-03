@@ -44,7 +44,7 @@ pub(crate) fn parse(bytes: &[u8]) -> Result<Operation, ApiError> {
     if request.v != VERSION {
         return Err(ApiError::new(
             "UNSUPPORTED_VERSION",
-            "This service accepts protocol version 1.",
+            "This service accepts protocol version 2.",
         ));
     }
     match request.op.as_str() {
@@ -126,7 +126,7 @@ pub(crate) fn encode<T: Serialize>(result: Result<T, ApiError>) -> Vec<u8> {
         ),
     };
     if encoded.is_err() {
-        return b"{\"v\":1,\"ok\":false,\"error\":{\"code\":\"RESPONSE_TOO_LARGE\",\"message\":\"Response exceeds 4 MiB; no complete result was sent.\"}}\n".to_vec();
+        return b"{\"v\":2,\"ok\":false,\"error\":{\"code\":\"RESPONSE_TOO_LARGE\",\"message\":\"Response exceeds 4 MiB; no complete result was sent.\"}}\n".to_vec();
     }
     out.0.push(b'\n');
     out.0
@@ -141,16 +141,16 @@ mod tests {
     #[test]
     fn rejects_unknown_fields_versions_and_ambiguous_signal_requests() {
         for input in [
-            r#"{"v":2,"op":"list"}"#,
-            r#"{"v":1,"op":"signal"}"#,
-            r#"{"v":1,"op":"signal","identity":{"pid":42,"birth":"x"},"signal":"stop"}"#,
-            r#"{"v":1,"op":"list","identity":{"pid":42,"birth":"x"}}"#,
-            r#"{"v":1,"op":"list","extra":true}"#,
-            r#"{"v":1,"op":"stop","identity":{"pid":42,"birth":"x"}}"#,
+            r#"{"v":1,"op":"list"}"#,
+            r#"{"v":2,"op":"signal"}"#,
+            r#"{"v":2,"op":"signal","identity":{"pid":42,"birth":"x"},"signal":"stop"}"#,
+            r#"{"v":2,"op":"list","identity":{"pid":42,"birth":"x"}}"#,
+            r#"{"v":2,"op":"list","extra":true}"#,
+            r#"{"v":2,"op":"stop","identity":{"pid":42,"birth":"x"}}"#,
         ] {
             assert!(parse(input.as_bytes()).is_err(), "{input}");
         }
-        assert!(matches!(parse(br#"{"v":1,"op":"list"}"#), Ok(Operation::List)));
+        assert!(matches!(parse(br#"{"v":2,"op":"list"}"#), Ok(Operation::List)));
     }
 
     #[test]
@@ -165,7 +165,7 @@ mod tests {
 
     #[test]
     fn defaults_to_term_and_retains_the_full_identity() {
-        let parsed = parse(br#"{"v":1,"op":"signal","identity":{"pid":42,"birth":"boot:123"}}"#).unwrap();
+        let parsed = parse(br#"{"v":2,"op":"signal","identity":{"pid":42,"birth":"boot:123"}}"#).unwrap();
         assert!(matches!(parsed, Operation::Signal(Identity { pid: 42, birth }, Signal::Term) if birth == "boot:123"));
     }
 }

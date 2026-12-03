@@ -29,7 +29,7 @@ struct Ready<'a> {
 pub(crate) fn run(path: &Path) -> Result<(), ApiError> {
     let endpoint = crate::paths::bind(path)
         .map_err(|error| ApiError::new("IO", format!("Cannot bind the private service endpoint: {error}")))?;
-    let collector = Arc::new(Collector::new());
+    let collector = Arc::new(Collector::with_state(path));
     let mut initial = State::default();
     initial.update(collector.scan());
     let state = Arc::new(Mutex::new(initial));

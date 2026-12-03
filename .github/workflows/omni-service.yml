@@ -9,6 +9,8 @@ on:
       - native/omni/bindings/node/package.json
       - native/omni/bindings/node/npm/**
       - native/omni/scripts/service-ci.mjs
+      - native/omni/scripts/session-ci.*
+      - native/omni/qa/session-*/**
       - native/omni/scripts/build-artifacts.mjs
       - native/omni/scripts/artifacts.node-smoke.mjs
       - native/omni/scripts/ci.mjs
@@ -108,9 +110,15 @@ jobs:
         run: node --test scripts/artifacts.node-smoke.mjs
       - name: Pack Linux consumer
         run: node bindings/node/npm/pack.mjs dist/npm linux-x64-gnu
-      - name: Clean npm installation and real service lifecycle
+      - name: Install the pinned public agent for qualification only
+        run: |
+          python3 -m venv "$RUNNER_TEMP/omni-mini-agent"
+          "$RUNNER_TEMP/omni-mini-agent/bin/python" -m pip install --disable-pip-version-check "mini-swe-agent @ git+https://github.com/SWE-agent/mini-swe-agent@04d809ceab9df28f9adaed044884180159172930"
+          echo "HUGR_SESSION_AGENT_PYTHON=$RUNNER_TEMP/omni-mini-agent/bin/python" >> "$GITHUB_ENV"
+      - name: Clean npm installation, service lifecycle and automatic sessions
         env:
           HUGR_SERVICE_PROOF: '1'
+          HUGR_SESSION_PROOF: '1'
         run: node bindings/node/npm/verify.mjs dist/npm/tarballs node
       - name: Keep artifacts and receipts
         if: always()

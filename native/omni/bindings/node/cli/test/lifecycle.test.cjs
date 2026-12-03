@@ -139,11 +139,11 @@ test("installed daemon discovers external processes and signals only the identif
     const list = await omni(state, ["ps"]);
     const retained = observed(list, sentinel);
     const disposable = observed(list, target);
-    const invalid = await request(state, { v: 1, op: "unknown-operation" });
+    const invalid = await request(state, { v: 2, op: "unknown-operation" });
     assert.equal(invalid.ok, false);
     assert.equal(typeof invalid.error.code, "string");
     const differentBirth = retained.birth + "-stale";
-    const stale = await request(state, { v: 1, op: "signal", identity: { pid: sentinel.pid, birth: differentBirth }, signal: "term" });
+    const stale = await request(state, { v: 2, op: "signal", identity: { pid: sentinel.pid, birth: differentBirth }, signal: "term" });
     assert.equal(stale.ok, false);
     alive(sentinel);
     assert.equal(disposable.capabilities.signal, "pidfd");

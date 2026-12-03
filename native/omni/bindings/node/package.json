@@ -18,7 +18,8 @@
   "files": [
     "index.js", "index.d.ts",
     "cli/main.cjs", "cli/paths.cjs", "cli/client.cjs",
-    "cli/resolve.cjs", "cli/install.cjs", "cli/units.cjs"
+    "cli/resolve.cjs", "cli/install.cjs", "cli/units.cjs",
+    "cli/sessions.cjs", "cli/shell.cjs", "cli/shell-files.cjs"
   ],
   "engines": {
     "node": ">=22"

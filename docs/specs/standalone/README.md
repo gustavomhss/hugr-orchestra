@@ -16,7 +16,7 @@ are recorded so they do not become implicit requirements of the first launch.
 
 | Order | Candidate and user | Smallest useful standalone | Why this position | Preparation |
 | --- | --- | --- | --- | --- |
-| 1 | Omni: developers using terminals, editors and agents | Install-once process discovery service plus the existing managed-process SDK | User approved agent-independent activation; implementation preserves explicit observed/managed boundaries and existing distribution | [Omni plan](omni.md), [usage guide](../../guides/omni-standalone.md) |
+| 1 | Omni: developers using terminals, editors and agents | Install-once discovery and automatic Linux Bash work sessions, plus the existing process SDK | Agent-independent onboarding; verified session ownership and explicit external observed coverage | [Omni plan](omni.md), [usage guide](../../guides/omni-standalone.md) |
 | 2 | Relay: authors of existing agent workflows | Python LangGraph adapter, integrity CLI and an explicitly separate shell gate/audit bundle | Useful independently of a new orchestration framework; remaining packaging and behavioral boundaries are identifiable | [Relay plan](relay.md) |
 | 3 | Arsenal/TechLead: authors and reviewers of multi-agent work plans | SDK and stdio MCP adapter for 15 existing pure plan/contract operations | Small deterministic benefit with no model account, database or process host | [Arsenal plan](arsenal.md) |
 | 4 | Continuity: authors of long-running agent hosts | Archive, selective context reduction and recall through explicit host ports | Strong complement to Lean, but requires a real cut through Core/Session/LLM dependencies | [Continuity plan](continuity-atlas.md#continuity-recoverable-context-for-long-agent-tasks) |
@@ -32,18 +32,19 @@ reconcile its existing TechLead origin before a second identity is selected.
 - The scope, exclusions, source references and finite tasks are documented for all six candidates.
 - Omni has a standalone service guide, a source-based SDK guide, and an explanation of its Orchestra integration.
 - The Linux Omni service has an installed-consumer/systemd proof with [retained receipts](../../../native/omni/docs/evidence/service-2026-12-02/README.md).
+- Automatic Linux Bash sessions passed the mechanism proof, 14 installed scenarios including an unmodified public agent, and native regression gates; [exact receipts](../../../native/omni/docs/evidence/session-2026-12-02/README.md) qualify new supported work sessions, not every process on the machine.
 - Each plan distinguishes inspected implementation from a newly installed and tested standalone artifact.
 - Follow-on waves have a recorded boundary; they are not dependencies of Omni's release candidate.
 
-The original documentation preparation is carried forward with the approved Omni service implementation.
-The service adds a dedicated Linux qualification workflow and a tested Linux candidate. The remaining candidates are still preparation only.
+The original documentation preparation is carried forward with the approved Omni service and automatic-session implementation.
+Their dedicated Linux workflows qualify the observer and the new session boundary separately. The remaining candidates are still preparation only.
 No registry upload, release tag, new public repository or direct mirror mutation is part of this work.
 
 ## Work packages and completion
 
 | Candidate | Finite tasks | Current state | Candidate completion |
 | --- | --- | --- | --- |
-| Omni | OMN-01 through OMN-07 | Linux service and Node K9 candidate proved; full SDK/release qualification remains partial | Identified main/native tarballs, matching source/version, applicable platform evidence and a reproducible external install |
+| Omni | OMN-01 through OMN-07; bounded SERVICE and SESSION deliveries | Linux observer, Node K9, session mechanism and all 14 installed session scenarios proved; full SDK/release qualification remains partial | Identified main/native tarballs, matching source/version, applicable platform evidence and a reproducible external install |
 | Relay | REL-01 through REL-08 | REL-01 source scope recorded; new qualification `NOT_RUN` | Identified wheel and shell bundle with separate integrity/acceptance semantics and external Linux receipts |
 | Arsenal | ARS-01 through ARS-07 | Extraction and qualification `NOT_RUN` | Exactly the selected SDK/MCP operations installed outside Orchestra, with one shared implementation |
 | Continuity | CON-01 through CON-05 | `NOT_STARTED`; qualification `NOT_RUN` | One external host and recoverable archive/recall behavior with preserved Orchestra adapter behavior |

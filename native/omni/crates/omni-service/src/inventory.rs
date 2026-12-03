@@ -17,11 +17,16 @@ pub(crate) struct Snapshot {
     pub processes: Vec<Process>,
     pub total: usize,
     pub unavailable: usize,
+    pub managed: usize,
+    pub sessions: usize,
+    pub ownership_error: Option<String>,
 }
 
 pub(crate) struct Collector {
     #[cfg(target_os = "linux")]
     boot: Option<String>,
+    #[cfg(target_os = "linux")]
+    state_dir: Option<std::path::PathBuf>,
     startup_error: Option<String>,
     signal_available: bool,
 }
@@ -36,6 +41,7 @@ impl Collector {
             };
             Self {
                 boot,
+                state_dir: None,
                 startup_error,
                 signal_available: crate::sys::linux::available(),
             }
@@ -46,6 +52,22 @@ impl Collector {
                 startup_error: None,
                 signal_available: false,
             }
+        }
+    }
+
+    pub(crate) fn with_state(path: &std::path::Path) -> Self {
+        let source = Self::new();
+        #[cfg(target_os = "linux")]
+        {
+            Self {
+                state_dir: Some(path.into()),
+                ..source
+            }
+        }
+        #[cfg(not(target_os = "linux"))]
+        {
+            let _ = path;
+            source
         }
     }
 
@@ -72,6 +94,8 @@ impl Collector {
         let mut pids: Vec<_> = system.processes().keys().copied().collect();
         pids.sort_unstable_by_key(|pid| pid.as_u32());
         let mut snapshot = Snapshot::default();
+        #[cfg(target_os = "linux")]
+        let ownership = session::Ownership::load(self.state_dir.as_deref(), &mut snapshot);
         let mut observed_self = false;
         for pid in pids {
             let Some(process) = system.process(pid) else { continue };
@@ -79,9 +103,21 @@ impl Collector {
                 continue;
             }
             match self.record(process) {
-                Ok(Some(process)) => {
+                Ok(Some(mut process)) => {
+                    #[cfg(target_os = "linux")]
+                    match ownership.classify(&mut process, self.boot.as_deref().unwrap_or("")) {
+                        Ok(true) => (),
+                        Ok(false) => continue,
+                        Err(_) => {
+                            snapshot.unavailable += 1;
+                            continue;
+                        }
+                    }
+                    #[cfg(not(target_os = "linux"))]
+                    let _ = &mut process;
                     observed_self |= process.pid == std::process::id();
                     snapshot.total += 1;
+                    snapshot.managed += usize::from(process.mode == "managed");
                     if snapshot.processes.len() < MAX_RECORDS {
                         snapshot.processes.push(process);
                     }
@@ -118,6 +154,7 @@ impl Collector {
                 name: native.name,
                 birth: identity.birth,
                 mode: "observed",
+                session_id: None,
                 capabilities: self.capabilities(native.pid),
             }))
         }
@@ -129,6 +166,7 @@ impl Collector {
                 name: process.name().to_string_lossy().chars().take(128).collect(),
                 birth: format!("observed-start-seconds:{}", process.start_time()),
                 mode: "observed",
+                session_id: None,
                 capabilities: self.capabilities(process.pid().as_u32()),
             }))
         }
@@ -197,7 +235,7 @@ impl State {
             .map(|instant| u64::try_from(instant.elapsed().as_millis()).unwrap_or(u64::MAX));
         let omitted = self.snapshot.total.saturating_sub(self.snapshot.processes.len());
         let partial = omitted > 0 || self.snapshot.unavailable > 0;
-        let error = self.failure.clone().or_else(|| partial.then(|| format!(
+        let error = self.failure.clone().or_else(|| self.snapshot.ownership_error.clone()).or_else(|| partial.then(|| format!(
             "Sample is partial: {omitted} records omitted at the {MAX_RECORDS}-record limit; {} identities unavailable.",
             self.snapshot.unavailable,
         )));
@@ -209,14 +247,16 @@ impl State {
                 platform: std::env::consts::OS,
             },
             coverage: Coverage {
-                mode: "observed",
+                mode: if self.snapshot.managed > 0 { "mixed" } else { "observed" },
                 scope: "current-user",
                 automatic: true,
-                managed: 0,
+                managed: self.snapshot.managed,
+                sessions: self.snapshot.sessions,
                 limitations: vec![
                     "Polling can miss short-lived processes.",
                     "Discovery does not acquire process ownership, exit status, standard streams or tree containment.",
                     "Only Linux supports identity-pinned individual signals; permission is rechecked at use.",
+                    "Managed ownership is per verified Linux work session; per-process treeStop remains unavailable.",
                 ],
             },
             sample: Sample {
@@ -229,8 +269,8 @@ impl State {
                 unavailable_count: self.snapshot.unavailable,
             },
             counts: Counts {
-                observed: self.snapshot.total,
-                managed: 0,
+                observed: self.snapshot.total.saturating_sub(self.snapshot.managed),
+                managed: self.snapshot.managed,
                 returned: self.snapshot.processes.len(),
                 omitted,
             },
@@ -291,3 +331,6 @@ fn wall_ms() -> Option<u64> {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(target_os = "linux")]
+mod session;

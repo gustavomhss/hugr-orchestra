@@ -5,7 +5,7 @@ const { query } = require("./client.cjs");
 const { resolveStateDir, resolveConfigHome } = require("./paths.cjs");
 const { serviceBinary } = require("./resolve.cjs");
 
-const HELP = `Omni — automatic local process discovery
+const HELP = `Omni — automatic discovery and Linux work sessions
 
 Usage: omni <command> [--state-dir /absolute/path] [--json]
 
@@ -15,21 +15,33 @@ Usage: omni <command> [--state-dir /absolute/path] [--json]
   ps                      List automatically discovered processes and identities
   doctor                  Check package, platform, and service health
   daemon                  Run the service in the foreground
-  signal <pid:birth>       Send TERM to one observed Linux process identity
+  sessions enable --shell bash
+                          Enable automatic sessions for new Bash terminals
+  sessions disable        Remove Bash integration; leave live sessions running
+  sessions status         Show startup configuration and native session health
+  sessions list           List verified managed sessions
+  sessions stop <id>       Stop one session and its remaining cgroup members
+  signal <pid:birth>       Send TERM to one Linux process identity
     --force               Send KILL instead (never a tree-wide operation)
 
-No command prefix or agent adapter is needed for discovery. External processes
-are observed, not contained; their output and exit codes are not captured.
+No command prefix or agent adapter is needed after enabling Bash sessions.
+Only supported new sessions own their descendants. Other processes remain
+observed; discovery does not capture their output or exit codes.
 Linux uses systemd user services. macOS launchd support is experimental.
 Windows service activation is unavailable. Node 22 or newer is required.
 `;
 
 function parseArgs(argv) {
-  const parsed = { command: undefined, json: false, force: false, help: false, stateDir: undefined, identity: undefined };
+  const parsed = { command: undefined, json: false, force: false, help: false, stateDir: undefined, identity: undefined, action: undefined, shell: undefined, sessionId: undefined };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--json") { parsed.json = true; continue; }
     if (arg === "--force") { parsed.force = true; continue; }
+    if (arg === "--shell") {
+      if (parsed.shell !== undefined || !argv[i + 1] || argv[i + 1].startsWith("-")) throw invalid("--shell requires one supported shell name.");
+      parsed.shell = argv[++i];
+      continue;
+    }
     if (arg === "--help" || arg === "-h") { parsed.help = true; continue; }
     if (arg === "--state-dir") {
       if (parsed.stateDir !== undefined || !argv[i + 1] || argv[i + 1].startsWith("--")) throw invalid("--state-dir requires one absolute path.");
@@ -38,13 +50,21 @@ function parseArgs(argv) {
     }
     if (arg.startsWith("-")) throw invalid(`Unknown option: ${arg}. Run omni --help.`);
     if (!parsed.command) { parsed.command = arg; continue; }
+    if (parsed.command === "sessions" && !parsed.action) { parsed.action = arg; continue; }
+    if (parsed.command === "sessions" && parsed.action === "stop" && !parsed.sessionId) { parsed.sessionId = arg; continue; }
     if (parsed.command === "signal" && !parsed.identity) { parsed.identity = arg; continue; }
     throw invalid(`Unexpected argument: ${arg}. Run omni --help.`);
   }
   if (!parsed.command) parsed.help = true;
-  if (parsed.command && !["install", "uninstall", "status", "ps", "doctor", "daemon", "signal"].includes(parsed.command)) throw invalid(`Unknown command: ${parsed.command}. Run omni --help.`);
+  if (parsed.command && !["install", "uninstall", "status", "ps", "doctor", "daemon", "signal", "sessions"].includes(parsed.command)) throw invalid(`Unknown command: ${parsed.command}. Run omni --help.`);
   if (parsed.force && parsed.command !== "signal") throw invalid("--force is only accepted by omni signal.");
   if (parsed.json && parsed.command === "daemon") throw invalid("omni daemon streams service output; use omni status --json in another terminal.");
+  if (parsed.shell !== undefined && (parsed.command !== "sessions" || !["enable", "disable", "status"].includes(parsed.action) || parsed.shell !== "bash")) throw invalid("--shell bash is accepted only by omni sessions enable, disable or status.");
+  if (parsed.command === "sessions" && !parsed.help) {
+    if (!["enable", "disable", "status", "list", "stop"].includes(parsed.action)) throw invalid("Use omni sessions enable|disable|status|list|stop.");
+    if (parsed.action === "enable" && parsed.shell !== "bash") throw invalid("Choose the supported startup integration explicitly: omni sessions enable --shell bash.");
+    if (parsed.action === "stop" && !/^[0-9a-f]{32}$/.test(parsed.sessionId ?? "")) throw invalid("omni sessions stop requires the full lowercase session ID from omni sessions list.");
+  }
   return parsed;
 }
 
@@ -53,6 +73,13 @@ async function main(argv = process.argv.slice(2)) {
   if (args.help) { process.stdout.write(HELP); return; }
   if (args.command === "doctor") return doctor(args);
   const stateDir = resolveStateDir({ override: args.stateDir });
+  if (args.command === "sessions") {
+    const { sessions } = require("./sessions.cjs");
+    const result = await sessions(args, { stateDir, run: managerCommand });
+    output(result.result, args.json, result.message);
+    if (result.exitCode) process.exitCode = result.exitCode;
+    return;
+  }
   if (args.command === "daemon") return foreground(stateDir);
   if (args.command === "install" || args.command === "uninstall") {
     const { install, uninstall } = require("./install.cjs");
@@ -75,7 +102,7 @@ async function main(argv = process.argv.slice(2)) {
   const result = await query(stateDir, { op: args.command === "ps" ? "list" : "status" });
   if (args.command === "ps") {
     if (!Array.isArray(result.processes)) throw invalid("Omni service returned an incompatible process list. Reinstall matching packages.");
-    output(result, args.json, `${coverage(result)}\n\nPID\tPARENT\tMODE\tSIGNAL\tNAME\tIDENTITY\n${result.processes.map((p) => `${p.pid}\t${p.parentPid ?? "-"}\t${p.mode}\t${p.capabilities?.signal ?? "none"}\t${safe(p.name ?? "?")}\t${p.pid}:${safe(p.birth)}`).join("\n")}`);
+    output(result, args.json, `${coverage(result)}\n\nPID\tPARENT\tMODE\tSESSION\tSIGNAL\tNAME\tIDENTITY\n${result.processes.map((p) => `${p.pid}\t${p.parentPid ?? "-"}\t${p.mode}\t${safe(p.sessionId ?? "-")}\t${p.capabilities?.signal ?? "none"}\t${safe(p.name ?? "?")}\t${p.pid}:${safe(p.birth)}`).join("\n")}`);
     if (!healthy(result)) process.exitCode = 1;
     return;
   }
@@ -102,6 +129,18 @@ async function doctor(args) {
     }
   }
   result.healthy = supported && result.checks.every((check) => check.ok);
+  if (process.platform === "linux" && result.stateDir) {
+    try {
+      result.sessions = await require("./shell.cjs").status({ stateDir: result.stateDir });
+      if (result.sessions.diagnostics.length) {
+        result.checks.push({ name: "bash integration", ok: false, message: result.sessions.diagnostics.join(" ") });
+        result.healthy = false;
+      } else result.checks.push({ name: "bash integration", ok: true, message: result.sessions.enabled ? "configured; run omni sessions status for runtime health" : "disabled" });
+    } catch (error) {
+      result.checks.push({ name: "bash integration", ok: false, message: error.message });
+      result.healthy = false;
+    }
+  }
   output(result, args.json, `Omni doctor: ${result.healthy ? "healthy" : "needs attention"}\n${result.checks.map((check) => `${check.ok ? "OK" : "FAIL"} ${check.name}${check.message ? `: ${safe(check.message)}` : ""}`).join("\n")}\n${result.qualification}`);
   if (!result.healthy) process.exitCode = 1;
 }
@@ -158,7 +197,7 @@ function healthy(status) {
 }
 
 function coverage(status) {
-  return `${status.counts?.observed ?? "?"} observed; ${status.counts?.managed ?? 0} managed. Automatic discovery covers this user's observable processes; external trees are not contained.`;
+  return `${status.counts?.observed ?? "?"} observed; ${status.counts?.managed ?? 0} managed in ${status.coverage?.sessions ?? 0} verified sessions. Only managed session cgroups have lifecycle ownership; other processes remain observed.`;
 }
 
 function parseIdentity(value) {

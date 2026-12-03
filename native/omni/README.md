@@ -11,19 +11,30 @@ Linux. Built for AI agents and developer tools.
 - Pseudo-terminals (openpty / ConPTY) that never hang on exit.
 - One native Rust core, thin packages per language, one shared conformance suite.
 
-## Standalone background service (preview)
+## Standalone service and work sessions (preview)
 
-The package also includes `omni`, a CLI for a local process discovery service. Run `omni install` once to activate
-it, then `omni status` or `omni ps`. Discovery works independently of the terminal, editor, or agent that starts a
-process; no per-command prefix or agent adapter is required.
+The package also includes `omni`. Activate the process observer and the Linux Bash integration once:
 
-The service reports externally discovered processes as **observed**. It does not yet adopt them into managed
-trees, capture their output, or clean up arbitrary descendants automatically. The existing SDK below retains
-its managed-child guarantees. Linux has explicit pidfd signalling and a systemd user installer; macOS discovery
-and LaunchAgent installation are experimental; Windows service activation is unavailable.
+```sh
+omni install
+omni sessions enable --shell bash
+```
 
-See the [service guide](docs/guide/service.md) for candidate/source installation, commands, privacy, and precise
-coverage. The service is pre-release too: this source change does not publish a package or activate a service.
+Open a new interactive Bash terminal, then run your programs and agents as usual. The session starts in a
+systemd user service, and its descendants inherit the same cgroup. When the root shell exits or crashes,
+systemd stops the remaining session processes. No per-command prefix, agent adapter or SDK import is required.
+`omni ps` distinguishes verified **managed** session members from other **observed** processes;
+`omni sessions list` lists the sessions, and `omni sessions stop <id>` stops one explicitly.
+
+The first managed boundary is a new interactive Bash work session on Linux with systemd >=254 and cgroup v2.
+A child agent exiting while its parent shell stays alive does not end that session. Existing processes and work
+launched outside it remain observed. Restarting the observer preserves running sessions; a terminal bridge
+disconnect is distinct from root exit and does not guarantee cleanup by itself.
+
+The existing SDK below retains its own managed-child guarantees. macOS discovery and LaunchAgent installation
+are experimental. Managed sessions currently require Linux; Windows service activation is unavailable. See the
+[service guide](docs/guide/service.md) for installation, disable, privacy, platform evidence and precise limits.
+This is pre-release source: the change does not publish a package or activate anything on your machine.
 
 ## Install
 

@@ -1,0 +1,1378 @@
+{
+  "schema": "hugr-omni-installed-session-v1",
+  "status": "pass",
+  "stage": "installed-product",
+  "sourceHead": "1a0139b2e87d38dec9f808deb6aa1ea4f3f38510",
+  "package": {
+    "id": "linux-x64-gnu",
+    "version": "0.1.0",
+    "tarballs": [
+      {
+        "name": "hugr-omni",
+        "sha256": "d1f0de1e4be9e2db8f2ffa621f1cafc6ddbaf1919fe399305036022c92855ddd"
+      },
+      {
+        "name": "hugr-omni-linux-x64-gnu",
+        "sha256": "8ca5a84bbed4eb3ad982d600838447b3ccdc9a3882bc525da00413daaa196915"
+      }
+    ],
+    "builtOnce": true,
+    "installedConsumer": true
+  },
+  "sha256": {
+    "service": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324",
+    "cli": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+    "addon": "17af76f2d71e06c4654bd686e2291746d6d44eb7f1c93b9e863ea20abd395f51",
+    "cliModules": {
+      "client.cjs": "3f22f2ae4c8f4b15bc5e64939251e16947e85c940ae4f9e0888eee4533fc4235",
+      "install.cjs": "66df7bf0db2035b53d5257c0e93addcf4b2d78bb71cd5739f28d470ed277884a",
+      "main.cjs": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d",
+      "paths.cjs": "4dbd14b66c5d9ec2588d74b529f05ba81ba1cf6981649ba529deccb54d589816",
+      "resolve.cjs": "3616b4511dea881f67ed93568015dcf3094820170985f1a3b4e1af5e60c7526f",
+      "sessions.cjs": "483e5118210f697cc37f156ef37f5d2f00eec4a0bf89c27f9edcf3736bf20c3b",
+      "shell-files.cjs": "0a9c886fe1dae25f4ac720687fab90fe6899bc8f1bf93d38831506ddd2ad23f0",
+      "shell.cjs": "c770f56a05990cf0d12991da73938ab0756ab065ca58f50678c594b7db41e201",
+      "units.cjs": "c97cfbcd20f1c4c7b62a9ec5f641b1391d7ae6026282cee568c8e4f46d582a17"
+    }
+  },
+  "cases": [
+    {
+      "name": "native-normal-observer",
+      "status": "pass",
+      "assertions": {
+        "observerCrashPreservedSession": true,
+        "observerRestartReverifiedSession": true,
+        "mismatchedActivationNeverManaged": true,
+        "mismatchedActivationStopRejected": true,
+        "rootTerminationVerified": true,
+        "ownedIdentitiesTerminated": true,
+        "cgroupEmptyOrRemoved": true,
+        "stoppedBridgeDidNotPreventCleanup": true,
+        "terminatedReceiptNeverManaged": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "sessions": [
+        {
+          "id": "41e5ba95e9594de1a5132a20ae719c03",
+          "properties": {
+            "Type": "exec",
+            "ExitType": "main",
+            "Restart": "no",
+            "TimeoutStopUSec": "2s",
+            "RemainAfterExit": "no",
+            "MainPID": "4593",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-41e5ba95e9594de1a5132a20ae719c03.service",
+            "Delegate": "no",
+            "KillMode": "control-group",
+            "SendSIGKILL": "yes",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "cead2b838e59406b8b0ea8097399e302"
+          },
+          "receipt": {
+            "v": 1,
+            "id": "41e5ba95e9594de1a5132a20ae719c03",
+            "unit": "hugr-omni-session-41e5ba95e9594de1a5132a20ae719c03.service",
+            "invocationId": "cead2b838e59406b8b0ea8097399e302",
+            "root": {
+              "pid": 4593,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:23789"
+            },
+            "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-41e5ba95e9594de1a5132a20ae719c03.service"
+          },
+          "identities": [
+            {
+              "pid": 4593,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:23789",
+              "parentPid": 1263,
+              "sessionId": 4593,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-41e5ba95e9594de1a5132a20ae719c03.service"
+            },
+            {
+              "role": "child",
+              "pid": 4595,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:23794",
+              "parentPid": 4593,
+              "sessionId": 4593,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-41e5ba95e9594de1a5132a20ae719c03.service"
+            },
+            {
+              "role": "double-fork",
+              "pid": 4597,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:23794",
+              "parentPid": 1263,
+              "sessionId": 4596,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-41e5ba95e9594de1a5132a20ae719c03.service"
+            }
+          ]
+        }
+      ],
+      "transport": {
+        "literalArgv": true,
+        "literalEnvironment": true,
+        "absentEnvironment": true,
+        "activationMetadataAbsent": true,
+        "literalCwd": true,
+        "umask": 63,
+        "createdFileMode": 384,
+        "terminal": false
+      },
+      "initialInventory": {
+        "counts": {
+          "managed": 3,
+          "observed": 13,
+          "omitted": 0,
+          "returned": 16
+        },
+        "coverage": {
+          "automatic": true,
+          "limitations": [
+            "Polling can miss short-lived processes.",
+            "Discovery does not acquire process ownership, exit status, standard streams or tree containment.",
+            "Only Linux supports identity-pinned individual signals; permission is rechecked at use.",
+            "Managed ownership is per verified Linux work session; per-process treeStop remains unavailable."
+          ],
+          "managed": 3,
+          "mode": "mixed",
+          "scope": "current-user",
+          "sessions": 1
+        },
+        "fixtureModes": [
+          "managed",
+          "managed",
+          "managed"
+        ]
+      },
+      "restartedInventory": {
+        "counts": {
+          "managed": 3,
+          "observed": 13,
+          "omitted": 0,
+          "returned": 16
+        },
+        "coverage": {
+          "automatic": true,
+          "limitations": [
+            "Polling can miss short-lived processes.",
+            "Discovery does not acquire process ownership, exit status, standard streams or tree containment.",
+            "Only Linux supports identity-pinned individual signals; permission is rechecked at use.",
+            "Managed ownership is per verified Linux work session; per-process treeStop remains unavailable."
+          ],
+          "managed": 3,
+          "mode": "mixed",
+          "scope": "current-user",
+          "sessions": 1
+        },
+        "fixtureModes": [
+          "managed",
+          "managed",
+          "managed"
+        ]
+      },
+      "staleInventory": {
+        "counts": {
+          "managed": 0,
+          "observed": 16,
+          "omitted": 0,
+          "returned": 16
+        },
+        "coverage": {
+          "automatic": true,
+          "limitations": [
+            "Polling can miss short-lived processes.",
+            "Discovery does not acquire process ownership, exit status, standard streams or tree containment.",
+            "Only Linux supports identity-pinned individual signals; permission is rechecked at use.",
+            "Managed ownership is per verified Linux work session; per-process treeStop remains unavailable."
+          ],
+          "managed": 0,
+          "mode": "observed",
+          "scope": "current-user",
+          "sessions": 0
+        },
+        "fixtureModes": [
+          "observed",
+          "observed",
+          "observed"
+        ]
+      },
+      "terminationProperties": {
+        "Type": "exec",
+        "ExitType": "main",
+        "Restart": "no",
+        "TimeoutStopUSec": "2s",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "timeout",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "Delegate": "no",
+        "KillMode": "control-group",
+        "SendSIGKILL": "yes",
+        "LoadState": "loaded",
+        "ActiveState": "failed",
+        "SubState": "failed",
+        "InvocationID": "cead2b838e59406b8b0ea8097399e302"
+      },
+      "statusOracle": "manager properties while the exact AddRef holder is stopped",
+      "bridgeReturnCode": 1,
+      "cleanup": "pass"
+    },
+    {
+      "name": "native-crash",
+      "status": "pass",
+      "assertions": {
+        "rootTerminationVerified": true,
+        "ownedIdentitiesTerminated": true,
+        "cgroupEmptyOrRemoved": true,
+        "stoppedBridgeDidNotPreventCleanup": true,
+        "rootCrashCleansWithObserverDead": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "sessions": [
+        {
+          "id": "220e8e85bd2444d9ab0f89452d9f7a40",
+          "properties": {
+            "Type": "exec",
+            "ExitType": "main",
+            "Restart": "no",
+            "TimeoutStopUSec": "2s",
+            "RemainAfterExit": "no",
+            "MainPID": "4730",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-220e8e85bd2444d9ab0f89452d9f7a40.service",
+            "Delegate": "no",
+            "KillMode": "control-group",
+            "SendSIGKILL": "yes",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "3f4f1773d3d741e581956d5ec6516f50"
+          },
+          "receipt": {
+            "v": 1,
+            "id": "220e8e85bd2444d9ab0f89452d9f7a40",
+            "unit": "hugr-omni-session-220e8e85bd2444d9ab0f89452d9f7a40.service",
+            "invocationId": "3f4f1773d3d741e581956d5ec6516f50",
+            "root": {
+              "pid": 4730,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24038"
+            },
+            "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-220e8e85bd2444d9ab0f89452d9f7a40.service"
+          },
+          "identities": [
+            {
+              "pid": 4730,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24038",
+              "parentPid": 1263,
+              "sessionId": 4730,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-220e8e85bd2444d9ab0f89452d9f7a40.service"
+            },
+            {
+              "role": "child",
+              "pid": 4732,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24043",
+              "parentPid": 4730,
+              "sessionId": 4730,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-220e8e85bd2444d9ab0f89452d9f7a40.service"
+            },
+            {
+              "role": "double-fork",
+              "pid": 4734,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24044",
+              "parentPid": 1263,
+              "sessionId": 4733,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-220e8e85bd2444d9ab0f89452d9f7a40.service"
+            }
+          ]
+        }
+      ],
+      "transport": {
+        "literalArgv": true,
+        "literalEnvironment": true,
+        "absentEnvironment": true,
+        "activationMetadataAbsent": true,
+        "literalCwd": true,
+        "umask": 63,
+        "createdFileMode": 384,
+        "terminal": false
+      },
+      "terminationProperties": {
+        "Type": "exec",
+        "ExitType": "main",
+        "Restart": "no",
+        "TimeoutStopUSec": "2s",
+        "RemainAfterExit": "no",
+        "MainPID": "0",
+        "Result": "signal",
+        "ExecMainCode": "2",
+        "ExecMainStatus": "9",
+        "ControlGroup": "",
+        "Delegate": "no",
+        "KillMode": "control-group",
+        "SendSIGKILL": "yes",
+        "LoadState": "loaded",
+        "ActiveState": "failed",
+        "SubState": "failed",
+        "InvocationID": "3f4f1773d3d741e581956d5ec6516f50"
+      },
+      "statusOracle": "manager properties while the exact AddRef holder is stopped",
+      "bridgeReturnCode": 255,
+      "cleanup": "pass"
+    },
+    {
+      "name": "native-explicit-stop",
+      "status": "pass",
+      "assertions": {
+        "explicitStopConfirmed": true,
+        "ownedIdentitiesTerminated": true,
+        "cgroupEmptyOrRemoved": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "sessions": [
+        {
+          "id": "84b5e9d33cb2434a87997d45502d3c51",
+          "properties": {
+            "Type": "exec",
+            "ExitType": "main",
+            "Restart": "no",
+            "TimeoutStopUSec": "2s",
+            "RemainAfterExit": "no",
+            "MainPID": "4780",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-84b5e9d33cb2434a87997d45502d3c51.service",
+            "Delegate": "no",
+            "KillMode": "control-group",
+            "SendSIGKILL": "yes",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "58f39ce11c4946d0844ef7481479e2fd"
+          },
+          "receipt": {
+            "v": 1,
+            "id": "84b5e9d33cb2434a87997d45502d3c51",
+            "unit": "hugr-omni-session-84b5e9d33cb2434a87997d45502d3c51.service",
+            "invocationId": "58f39ce11c4946d0844ef7481479e2fd",
+            "root": {
+              "pid": 4780,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24278"
+            },
+            "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-84b5e9d33cb2434a87997d45502d3c51.service"
+          },
+          "identities": [
+            {
+              "pid": 4780,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24278",
+              "parentPid": 1263,
+              "sessionId": 4780,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-84b5e9d33cb2434a87997d45502d3c51.service"
+            },
+            {
+              "role": "child",
+              "pid": 4782,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24283",
+              "parentPid": 4780,
+              "sessionId": 4780,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-84b5e9d33cb2434a87997d45502d3c51.service"
+            },
+            {
+              "role": "double-fork",
+              "pid": 4784,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24283",
+              "parentPid": 1263,
+              "sessionId": 4783,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-84b5e9d33cb2434a87997d45502d3c51.service"
+            }
+          ]
+        }
+      ],
+      "transport": {
+        "literalArgv": true,
+        "literalEnvironment": true,
+        "absentEnvironment": true,
+        "activationMetadataAbsent": true,
+        "literalCwd": true,
+        "umask": 63,
+        "createdFileMode": 384,
+        "terminal": false
+      },
+      "cleanup": "pass"
+    },
+    {
+      "name": "native-bridge-death",
+      "status": "pass",
+      "assertions": {
+        "bridgeDeathIsNotRootDeath": true,
+        "realPtyBridgeKilled": true,
+        "resistantRootSurvivedBridge": true,
+        "survivingSessionExplicitlyStopped": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "sessions": [
+        {
+          "id": "184272bcd30f42dfab1e2175caa6e1ad",
+          "properties": {
+            "Type": "exec",
+            "ExitType": "main",
+            "Restart": "no",
+            "TimeoutStopUSec": "2s",
+            "RemainAfterExit": "no",
+            "MainPID": "4911",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-184272bcd30f42dfab1e2175caa6e1ad.service",
+            "Delegate": "no",
+            "KillMode": "control-group",
+            "SendSIGKILL": "yes",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "f7273b3dcd7f43d6a6f63c335119fb05"
+          },
+          "receipt": {
+            "v": 1,
+            "id": "184272bcd30f42dfab1e2175caa6e1ad",
+            "unit": "hugr-omni-session-184272bcd30f42dfab1e2175caa6e1ad.service",
+            "invocationId": "f7273b3dcd7f43d6a6f63c335119fb05",
+            "root": {
+              "pid": 4911,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24501"
+            },
+            "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-184272bcd30f42dfab1e2175caa6e1ad.service"
+          },
+          "identities": [
+            {
+              "pid": 4911,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24501",
+              "parentPid": 1263,
+              "sessionId": 4911,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-184272bcd30f42dfab1e2175caa6e1ad.service"
+            },
+            {
+              "role": "child",
+              "pid": 4913,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24506",
+              "parentPid": 4911,
+              "sessionId": 4911,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-184272bcd30f42dfab1e2175caa6e1ad.service"
+            },
+            {
+              "role": "double-fork",
+              "pid": 4915,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24506",
+              "parentPid": 1263,
+              "sessionId": 4914,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-184272bcd30f42dfab1e2175caa6e1ad.service"
+            }
+          ]
+        }
+      ],
+      "transport": {
+        "literalArgv": true,
+        "literalEnvironment": true,
+        "absentEnvironment": true,
+        "activationMetadataAbsent": true,
+        "literalCwd": true,
+        "umask": 63,
+        "createdFileMode": 384,
+        "terminal": true
+      },
+      "cleanup": "pass"
+    },
+    {
+      "name": "shell-toggles",
+      "status": "pass",
+      "assertions": {
+        "enablePreflightBeforeWrites": true,
+        "enableIdempotent": true,
+        "disableIdempotent": true,
+        "unrelatedEditsPreserved": true,
+        "startupModesPreservedUnderRestrictiveUmask": true,
+        "modifiedOwnedBlockRefused": true,
+        "symlinkRefused": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "unavailableManager": {
+        "systemctlExitCode": 1,
+        "probeExitCode": 20,
+        "probe": {
+          "supported": false,
+          "inside": false,
+          "sessionId": null,
+          "reason": "A reachable systemd user manager version 254 or later is required."
+        }
+      },
+      "cleanup": "pass"
+    },
+    {
+      "name": "bash-nonlogin",
+      "status": "pass",
+      "assertions": {
+        "automaticRootEndedOwnedCgroup": true,
+        "automaticNonlogin": true,
+        "nestedSessionReused": true,
+        "missingReceiptDidNotRecurseOrGrantOwnership": true,
+        "ordinaryCommandNeededNoOmniPrefix": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "sessions": [
+        {
+          "id": "a28f229cfbd047d2ba4fb318ee5d2cc0",
+          "properties": {
+            "Type": "exec",
+            "ExitType": "main",
+            "Restart": "no",
+            "TimeoutStopUSec": "2s",
+            "RemainAfterExit": "no",
+            "MainPID": "5339",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-a28f229cfbd047d2ba4fb318ee5d2cc0.service",
+            "Delegate": "no",
+            "KillMode": "control-group",
+            "SendSIGKILL": "yes",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "5941443cf605498581b4be163933e965"
+          },
+          "receipt": {
+            "v": 1,
+            "id": "a28f229cfbd047d2ba4fb318ee5d2cc0",
+            "unit": "hugr-omni-session-a28f229cfbd047d2ba4fb318ee5d2cc0.service",
+            "invocationId": "5941443cf605498581b4be163933e965",
+            "root": {
+              "pid": 5339,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24812"
+            },
+            "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-a28f229cfbd047d2ba4fb318ee5d2cc0.service"
+          },
+          "identities": [
+            {
+              "pid": 5339,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24812",
+              "parentPid": 1263,
+              "sessionId": 5339,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-a28f229cfbd047d2ba4fb318ee5d2cc0.service"
+            }
+          ]
+        }
+      ],
+      "startup": {
+        "event": "report",
+        "label": "startup",
+        "process": {
+          "pid": 5345,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24815",
+          "parentPid": 5339,
+          "sessionId": 5339,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-a28f229cfbd047d2ba4fb318ee5d2cc0.service"
+        },
+        "root": {
+          "pid": 5339,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24812",
+          "parentPid": 1263,
+          "sessionId": 5339,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-a28f229cfbd047d2ba4fb318ee5d2cc0.service"
+        },
+        "sessionId": "a28f229cfbd047d2ba4fb318ee5d2cc0",
+        "cwd": "/home/runner/.omni-session-proof-I22GsC/cases/bash-nonlogin/work $% space",
+        "umask": 63,
+        "startupCount": 1,
+        "loginCount": 0,
+        "terminal": true,
+        "literalEnvironment": true,
+        "previousStatus": null,
+        "attemptMarkerExported": false
+      },
+      "descendants": [
+        {
+          "role": "child",
+          "pid": 5420,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24853",
+          "parentPid": 5419,
+          "sessionId": 5339,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-a28f229cfbd047d2ba4fb318ee5d2cc0.service"
+        },
+        {
+          "role": "double-fork",
+          "pid": 5422,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:24853",
+          "parentPid": 1263,
+          "sessionId": 5421,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-a28f229cfbd047d2ba4fb318ee5d2cc0.service"
+        }
+      ],
+      "cleanup": "pass"
+    },
+    {
+      "name": "bash-login",
+      "status": "pass",
+      "assertions": {
+        "automaticLogin": true,
+        "userStartupRunsOnce": true,
+        "systemLoginStartupBehaviorObserved": true,
+        "automaticRootEndedOwnedCgroup": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "sessions": [
+        {
+          "id": "b124739591f442a78b380aa06f7a7294",
+          "properties": {
+            "Type": "exec",
+            "ExitType": "main",
+            "Restart": "no",
+            "TimeoutStopUSec": "2s",
+            "RemainAfterExit": "no",
+            "MainPID": "5485",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-b124739591f442a78b380aa06f7a7294.service",
+            "Delegate": "no",
+            "KillMode": "control-group",
+            "SendSIGKILL": "yes",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "15404b70e6054436880e687779f32c99"
+          },
+          "receipt": {
+            "v": 1,
+            "id": "b124739591f442a78b380aa06f7a7294",
+            "unit": "hugr-omni-session-b124739591f442a78b380aa06f7a7294.service",
+            "invocationId": "15404b70e6054436880e687779f32c99",
+            "root": {
+              "pid": 5485,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25099"
+            },
+            "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-b124739591f442a78b380aa06f7a7294.service"
+          },
+          "identities": [
+            {
+              "pid": 5485,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25099",
+              "parentPid": 1263,
+              "sessionId": 5485,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-b124739591f442a78b380aa06f7a7294.service"
+            }
+          ]
+        }
+      ],
+      "startup": {
+        "event": "report",
+        "label": "startup",
+        "process": {
+          "pid": 5496,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25105",
+          "parentPid": 5485,
+          "sessionId": 5485,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-b124739591f442a78b380aa06f7a7294.service"
+        },
+        "root": {
+          "pid": 5485,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25099",
+          "parentPid": 1263,
+          "sessionId": 5485,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-b124739591f442a78b380aa06f7a7294.service"
+        },
+        "sessionId": "b124739591f442a78b380aa06f7a7294",
+        "cwd": "/home/runner/.omni-session-proof-I22GsC/cases/bash-login/work $% space",
+        "umask": 63,
+        "startupCount": 1,
+        "loginCount": 1,
+        "terminal": true,
+        "literalEnvironment": true,
+        "previousStatus": null,
+        "attemptMarkerExported": false
+      },
+      "systemLoginStartupPasses": 2,
+      "cleanup": "pass"
+    },
+    {
+      "name": "bash-forged-marker",
+      "status": "pass",
+      "assertions": {
+        "forgedSessionMarkerDidNotBypassEntry": true,
+        "samePidExportedAttemptMarkerDidNotBypassEntry": true,
+        "automaticRootEndedOwnedCgroup": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "sessions": [
+        {
+          "id": "56b99cbca2d843f6a977ecf22d475224",
+          "properties": {
+            "Type": "exec",
+            "ExitType": "main",
+            "Restart": "no",
+            "TimeoutStopUSec": "2s",
+            "RemainAfterExit": "no",
+            "MainPID": "5573",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-56b99cbca2d843f6a977ecf22d475224.service",
+            "Delegate": "no",
+            "KillMode": "control-group",
+            "SendSIGKILL": "yes",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "cb5c3334ff7d4f69848513975cadfedb"
+          },
+          "receipt": {
+            "v": 1,
+            "id": "56b99cbca2d843f6a977ecf22d475224",
+            "unit": "hugr-omni-session-56b99cbca2d843f6a977ecf22d475224.service",
+            "invocationId": "cb5c3334ff7d4f69848513975cadfedb",
+            "root": {
+              "pid": 5573,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25131"
+            },
+            "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-56b99cbca2d843f6a977ecf22d475224.service"
+          },
+          "identities": [
+            {
+              "pid": 5573,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25131",
+              "parentPid": 1263,
+              "sessionId": 5573,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-56b99cbca2d843f6a977ecf22d475224.service"
+            }
+          ]
+        }
+      ],
+      "startup": {
+        "event": "report",
+        "label": "startup",
+        "process": {
+          "pid": 5579,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25134",
+          "parentPid": 5573,
+          "sessionId": 5573,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-56b99cbca2d843f6a977ecf22d475224.service"
+        },
+        "root": {
+          "pid": 5573,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25131",
+          "parentPid": 1263,
+          "sessionId": 5573,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-56b99cbca2d843f6a977ecf22d475224.service"
+        },
+        "sessionId": "56b99cbca2d843f6a977ecf22d475224",
+        "cwd": "/home/runner/.omni-session-proof-I22GsC/cases/bash-forged-marker/work $% space",
+        "umask": 63,
+        "startupCount": 1,
+        "loginCount": 0,
+        "terminal": true,
+        "literalEnvironment": true,
+        "previousStatus": null,
+        "attemptMarkerExported": false
+      },
+      "cleanup": "pass"
+    },
+    {
+      "name": "bash-job-control",
+      "status": "pass",
+      "assertions": {
+        "automaticRootEndedOwnedCgroup": true,
+        "realControllingPty": true,
+        "ctrlZStoppedForeground": true,
+        "fgResumedSameIdentity": true,
+        "resizeForwarded": true,
+        "ctrlCInterruptedOnlyForeground": true,
+        "shellRecovered": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "sessions": [
+        {
+          "id": "b24ee3e283cc46f08e55ef677a8265e2",
+          "properties": {
+            "Type": "exec",
+            "ExitType": "main",
+            "Restart": "no",
+            "TimeoutStopUSec": "2s",
+            "RemainAfterExit": "no",
+            "MainPID": "5656",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-b24ee3e283cc46f08e55ef677a8265e2.service",
+            "Delegate": "no",
+            "KillMode": "control-group",
+            "SendSIGKILL": "yes",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "24156bf213ee46daa41ea0130c3e78db"
+          },
+          "receipt": {
+            "v": 1,
+            "id": "b24ee3e283cc46f08e55ef677a8265e2",
+            "unit": "hugr-omni-session-b24ee3e283cc46f08e55ef677a8265e2.service",
+            "invocationId": "24156bf213ee46daa41ea0130c3e78db",
+            "root": {
+              "pid": 5656,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25160"
+            },
+            "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-b24ee3e283cc46f08e55ef677a8265e2.service"
+          },
+          "identities": [
+            {
+              "pid": 5656,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25160",
+              "parentPid": 1263,
+              "sessionId": 5656,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-b24ee3e283cc46f08e55ef677a8265e2.service"
+            }
+          ]
+        }
+      ],
+      "startup": {
+        "event": "report",
+        "label": "startup",
+        "process": {
+          "pid": 5662,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25163",
+          "parentPid": 5656,
+          "sessionId": 5656,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-b24ee3e283cc46f08e55ef677a8265e2.service"
+        },
+        "root": {
+          "pid": 5656,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25160",
+          "parentPid": 1263,
+          "sessionId": 5656,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-b24ee3e283cc46f08e55ef677a8265e2.service"
+        },
+        "sessionId": "b24ee3e283cc46f08e55ef677a8265e2",
+        "cwd": "/home/runner/.omni-session-proof-I22GsC/cases/bash-job-control/work $% space",
+        "umask": 63,
+        "startupCount": 1,
+        "loginCount": 0,
+        "terminal": true,
+        "literalEnvironment": true,
+        "previousStatus": null,
+        "attemptMarkerExported": false
+      },
+      "cleanup": "pass"
+    },
+    {
+      "name": "bash-command-string",
+      "status": "pass",
+      "assertions": {
+        "commandStringNotIntercepted": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "cleanup": "pass"
+    },
+    {
+      "name": "bash-disable-live",
+      "status": "pass",
+      "assertions": {
+        "automaticRootEndedOwnedCgroup": true,
+        "disablePreservedActiveSession": true,
+        "disableAffectedNewShells": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "sessions": [
+        {
+          "id": "4e21e6a03857405daaedf78f70756a82",
+          "properties": {
+            "Type": "exec",
+            "ExitType": "main",
+            "Restart": "no",
+            "TimeoutStopUSec": "2s",
+            "RemainAfterExit": "no",
+            "MainPID": "5809",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-4e21e6a03857405daaedf78f70756a82.service",
+            "Delegate": "no",
+            "KillMode": "control-group",
+            "SendSIGKILL": "yes",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "1ee3ab145c364c0ab49b81ca31699941"
+          },
+          "receipt": {
+            "v": 1,
+            "id": "4e21e6a03857405daaedf78f70756a82",
+            "unit": "hugr-omni-session-4e21e6a03857405daaedf78f70756a82.service",
+            "invocationId": "1ee3ab145c364c0ab49b81ca31699941",
+            "root": {
+              "pid": 5809,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25220"
+            },
+            "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-4e21e6a03857405daaedf78f70756a82.service"
+          },
+          "identities": [
+            {
+              "pid": 5809,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25220",
+              "parentPid": 1263,
+              "sessionId": 5809,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-4e21e6a03857405daaedf78f70756a82.service"
+            }
+          ]
+        }
+      ],
+      "startup": {
+        "event": "report",
+        "label": "startup",
+        "process": {
+          "pid": 5815,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25223",
+          "parentPid": 5809,
+          "sessionId": 5809,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-4e21e6a03857405daaedf78f70756a82.service"
+        },
+        "root": {
+          "pid": 5809,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25220",
+          "parentPid": 1263,
+          "sessionId": 5809,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-4e21e6a03857405daaedf78f70756a82.service"
+        },
+        "sessionId": "4e21e6a03857405daaedf78f70756a82",
+        "cwd": "/home/runner/.omni-session-proof-I22GsC/cases/bash-disable-live/work $% space",
+        "umask": 63,
+        "startupCount": 1,
+        "loginCount": 0,
+        "terminal": true,
+        "literalEnvironment": true,
+        "previousStatus": null,
+        "attemptMarkerExported": false
+      },
+      "cleanup": "pass"
+    },
+    {
+      "name": "bash-manager-fallback",
+      "status": "pass",
+      "assertions": {
+        "missingManagerFallback": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "unavailableManager": {
+        "systemctlExitCode": 1,
+        "probeExitCode": 20,
+        "probe": {
+          "supported": false,
+          "inside": false,
+          "sessionId": null,
+          "reason": "A reachable systemd user manager version 254 or later is required."
+        }
+      },
+      "cleanup": "pass"
+    },
+    {
+      "name": "bash-binary-fallback",
+      "status": "pass",
+      "assertions": {
+        "missingBinaryFallback": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "cleanup": "pass"
+    },
+    {
+      "name": "public-agent",
+      "status": "pass",
+      "assertions": {
+        "automaticRootEndedOwnedCgroup": true,
+        "unmodifiedPublicAgentExecuted": true,
+        "ordinaryAgentCommandsNeededNoAdapter": true,
+        "agentExitPreservedRootSessionAndDescendants": true,
+        "rootExitCleanedRealAgentDescendants": true,
+        "externalSentinelPreserved": true,
+        "externalSentinelPreservedAfterHarnessCleanup": true
+      },
+      "sessions": [
+        {
+          "id": "9478968ce0c64a44a230d70321b0862a",
+          "properties": {
+            "Type": "exec",
+            "ExitType": "main",
+            "Restart": "no",
+            "TimeoutStopUSec": "2s",
+            "RemainAfterExit": "no",
+            "MainPID": "6015",
+            "Result": "success",
+            "ExecMainCode": "0",
+            "ExecMainStatus": "0",
+            "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-9478968ce0c64a44a230d70321b0862a.service",
+            "Delegate": "no",
+            "KillMode": "control-group",
+            "SendSIGKILL": "yes",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running",
+            "InvocationID": "95b6f57d800d4c5eaa1d15288c122c29"
+          },
+          "receipt": {
+            "v": 1,
+            "id": "9478968ce0c64a44a230d70321b0862a",
+            "unit": "hugr-omni-session-9478968ce0c64a44a230d70321b0862a.service",
+            "invocationId": "95b6f57d800d4c5eaa1d15288c122c29",
+            "root": {
+              "pid": 6015,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25303"
+            },
+            "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-9478968ce0c64a44a230d70321b0862a.service"
+          },
+          "identities": [
+            {
+              "pid": 6015,
+              "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25303",
+              "parentPid": 1263,
+              "sessionId": 6015,
+              "uids": [
+                1001,
+                1001,
+                1001,
+                1001
+              ],
+              "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-9478968ce0c64a44a230d70321b0862a.service"
+            }
+          ]
+        }
+      ],
+      "startup": {
+        "event": "report",
+        "label": "startup",
+        "process": {
+          "pid": 6021,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25306",
+          "parentPid": 6015,
+          "sessionId": 6015,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-9478968ce0c64a44a230d70321b0862a.service"
+        },
+        "root": {
+          "pid": 6015,
+          "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25303",
+          "parentPid": 1263,
+          "sessionId": 6015,
+          "uids": [
+            1001,
+            1001,
+            1001,
+            1001
+          ],
+          "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-9478968ce0c64a44a230d70321b0862a.service"
+        },
+        "sessionId": "9478968ce0c64a44a230d70321b0862a",
+        "cwd": "/home/runner/.omni-session-proof-I22GsC/cases/public-agent/work $% space",
+        "umask": 63,
+        "startupCount": 1,
+        "loginCount": 0,
+        "terminal": true,
+        "literalEnvironment": true,
+        "previousStatus": null,
+        "attemptMarkerExported": false
+      },
+      "agent": {
+        "upstream": "https://github.com/SWE-agent/mini-swe-agent",
+        "commit": "04d809ceab9df28f9adaed044884180159172930",
+        "version": "2.4.6",
+        "origin": {
+          "url": "https://github.com/SWE-agent/mini-swe-agent",
+          "vcs_info": {
+            "commit_id": "04d809ceab9df28f9adaed044884180159172930",
+            "requested_revision": "04d809ceab9df28f9adaed044884180159172930",
+            "vcs": "git"
+          }
+        },
+        "sourceSha256": {
+          "run/mini.py": "ae9c82013afbc8e0320dc1e55600eed9d9ee6dec5acbc59763ff984a0594f9a9",
+          "models/test_models.py": "44330685739f47e554b90fa73ccf019bc2e2b80e4c287c025f63ea4f5263b23e",
+          "environments/local.py": "01dd33ae6be897458611911cc0eee1389092ea9fc6788c7eb24773e7c6342b1c"
+        },
+        "sourceGitBlobSha": {
+          "run/mini.py": "ed1ecee4df04cf5b95ea7f65d7058bceb726c9f9",
+          "models/test_models.py": "ff989c175d60398d83e57d7ed91728398e72f532",
+          "environments/local.py": "2b12d33ec90c8db7bb8a36002ba09706be6e7f45"
+        },
+        "entryPoint": "mini",
+        "sourceModified": false,
+        "model": "native DeterministicModel",
+        "paidModelInvocation": false,
+        "exitStatus": "Submitted",
+        "deterministicCalls": 2,
+        "actionReturnCode": 0,
+        "descendants": [
+          {
+            "role": "child",
+            "pid": 6048,
+            "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25352",
+            "parentPid": 6047,
+            "sessionId": 6046,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-9478968ce0c64a44a230d70321b0862a.service"
+          },
+          {
+            "role": "double-fork",
+            "pid": 6050,
+            "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:25352",
+            "parentPid": 1263,
+            "sessionId": 6049,
+            "uids": [
+              1001,
+              1001,
+              1001,
+              1001
+            ],
+            "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/hugr-omni-session-9478968ce0c64a44a230d70321b0862a.service"
+          }
+        ],
+        "trajectorySha256": "a74538df2da44216144c086b240a94d307f238b357fceedb777839c37002bf9d",
+        "trajectoryArtifact": "linux-x64-gnu-session-agent-trajectory.json"
+      },
+      "cleanup": "pass"
+    }
+  ],
+  "cleanup": "pass",
+  "runtime": {
+    "kernel": "7.0.0-1020-azure",
+    "architecture": "x86_64",
+    "python": "3.12.3",
+    "uid": 1001,
+    "systemd": "systemd 255 (255.4-1ubuntu8.19)",
+    "bash": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+    "cgroupVersion": 2,
+    "managerInitiallyActive": true
+  },
+  "proofSourceSha256": {
+    "agent.py": "1f973650e012cad15334ce7150bd3bd87720e14b96e7a03289d3a631fa0ffc6f",
+    "context.py": "7c98ecd90fbc5faf8a1d5f3c20cfeec5f7dfc54d791d740281652c30ff844111",
+    "fixture.py": "2a268502b4a13f8a207c2d3f03191fbddc829b419b48c9f6072c2768941da673",
+    "lifecycle.py": "9f94e41afbae4651e2a1674927eac8491cf12652b8015ca5d006ecb92804c448",
+    "run.py": "8ad8b8e6496fe175867a409f54a9100c0398e134f266d036c4bd8067c774648e",
+    "shell.py": "580310a72568c1adfddc964bdac35914d0b40f2204224f88fc2a3bd24cebfa17",
+    "support.py": "46a6ac38abc4d52e35dfe8775e31f5dfe38bfa36b4c4d8395002bbcc8d270ba2",
+    "terminal.py": "0d697eaac24a3fa3fb83c1237890998dd9ab1c916221360a9662e0ec7edb12ce",
+    "terminal_cases.py": "bbc609bcad52f50e9f845fe653f66fb381dbab0fa45f16222fe26e7914f01176"
+  },
+  "sentinel": {
+    "pid": 4588,
+    "birth": "e3e86797-2080-4c78-ad57-5234da7514c5:23781",
+    "parentPid": 4584,
+    "sessionId": 2085,
+    "uids": [
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "cgroup": "/system.slice/hosted-compute-agent.service"
+  }
+}

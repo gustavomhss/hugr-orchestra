@@ -6,6 +6,8 @@ use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 
 use crate::model::{ApiError, Identity, Signal, SignalResult};
 
+pub(crate) mod session;
+
 #[derive(Debug)]
 pub(crate) struct NativeProcess {
     pub pid: u32,
