@@ -4,6 +4,8 @@ mod selective;
 mod wire;
 
 #[cfg(test)]
+mod frame_tests;
+#[cfg(test)]
 mod spawn_tests;
 #[cfg(test)]
 mod tests;
@@ -31,7 +33,7 @@ const OBSERVED_TREE: u8 = 0x88;
 /// Appends one frame for `msg` to `out`. Fails (and appends nothing) if the frame would be malformed:
 /// over `MAX_FRAME`, a slot not allowed for its field, or a signal outside 1..=127.
 pub fn encode(msg: &Msg, out: &mut Vec<u8>) -> Result<(), ProtoError> {
-    let mut w = Writer::default();
+    let mut w = Writer::new(msg);
     match msg {
         Msg::Spawn(s) => {
             if !matches!(s.stdin, Slot::Null | Slot::Pipe) || !matches!(s.stderr, Slot::Pipe | Slot::Merge) {
@@ -141,16 +143,7 @@ pub fn encode(msg: &Msg, out: &mut Vec<u8>) -> Result<(), ProtoError> {
         Msg::ControlFreezeResult { req, id, outcome } => selective::encode_freeze_result(&mut w, *req, *id, *outcome),
         Msg::Ack { req, id, result } => _ = w.u8(ACK).u64(*req).u64(*id).u8(ack(*result)),
     }
-    let body = w.finish();
-    if body.len() > MAX_FRAME {
-        return Err(ProtoError(format!(
-            "frame of {} bytes is over the 1 MiB limit",
-            body.len()
-        )));
-    }
-    out.extend_from_slice(&len(body.len())?.to_le_bytes());
-    out.extend_from_slice(&body);
-    Ok(())
+    w.finish(out)
 }
 
 /// Decodes one frame from the front of `buf`: `Ok(None)` = need more bytes; `Ok(Some((msg, used)))`.

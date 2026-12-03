@@ -6,7 +6,13 @@ Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A
 `gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
 atualizado exclusivamente pelo workflow canônico existente.
 
-- A evidência Linux de QUALIFY passou na fonte `30b009cae572990ed495694f2a442b30eadec45e`,
+- **Integração BLOCKED após r20:** head `d9df4447a6d07c7193a946df435b7216928590e0`,
+  [run `47150206972`](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47150206972), falhou K4 Rust
+  PID: 505,642 µs contra limite 470,969 µs, excedendo-o em 34,673 µs. RTT Rust passou em 1.089,017 µs contra
+  1.091,435 µs; ambos os Node passaram. Os binários iguais à r19 não anulam este FAIL. Pack, SDK instalado e
+  documentação executada x64 glibc, posteriores ao K4, foram NOT_RUN. A próxima fonte precisa completar os
+  gates originais; merge e comparação pós-merge do mirror permanecem suspensos.
+- A evidência histórica retida de QUALIFY passou na fonte `30b009cae572990ed495694f2a442b30eadec45e`,
   [run `47144708713`](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144708713): seis jobs verdes.
   O [relatório desta rodada](docs/evidence/qualification-2026-12-03/README.md) retém os recibos, auditorias
   independentes e tentativas anteriores. A versão candidata continua `0.1.0`, com oito opcionais nativos.
@@ -20,7 +26,7 @@ atualizado exclusivamente pelo workflow canônico existente.
   dois soaks de 1.000 tarefas. Houve zero defeitos Omni; os cinco terminais passaram em Rust e TypeScript.
   O negativo separado detectou exatamente dez órfãos injetados, sem outra falha Omni. A auditoria conferiu
   79 inputs de fonte, 48 outputs e as identidades antes/depois. Não extrapolar essa carga a outro CPU/libc/OS.
-- K4 original passou nas duas métricas Rust/Node, com 1.000 amostras e 30 warmups por braço, mantendo
+- Na r19, K4 original passou nas duas métricas Rust/Node, com 1.000 amostras e 30 warmups por braço, mantendo
   1,25× OU +300 µs para PID e exit observado. Os controles de sinais GNU/musl também passaram. Os FAIL e
   diagnósticos anteriores permanecem retidos; o roundtrip do supervisor de eco é uma regressão de transporte.
   Nenhum waiver foi concedido, e o trace separado não qualifica tempos.

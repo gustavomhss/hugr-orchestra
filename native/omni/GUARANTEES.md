@@ -2,13 +2,20 @@
 
 What hugr-omni promises on each OS, and the evidence for it. A row is **planned** until its scenario or KPI is green
 on that OS in CI; then it links the run. Historical `run 37509111310` refers to the hugr-omni mirror.
-The previous [Linux release run][r9] and the current [qualification run][qualified-run] retain separate source
+The previous [Linux release run][r9] and the retained [r19 qualification run][qualified-run] retain separate source
 identities. A promise without evidence on an OS is not made on that OS (INV-09).
 The promises themselves are `docs/api-contract.md`; the items are `docs/acceptance.md`.
 
 ## Current candidate evidence
 
-Source `30b009cae572990ed495694f2a442b30eadec45e`, version `0.1.0`, passed all six jobs in
+**Integration is BLOCKED after r20.** Head `d9df4447a6d07c7193a946df435b7216928590e0`,
+[run 47150206972](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47150206972), failed original
+Rust K4 time to PID: 505.642 µs against the 470.969 µs limit (34.673 µs over). Rust round trip passed at
+1089.017 µs against 1091.435 µs, and both Node metrics passed. Matching r19 binaries do not override this
+failure. The x64 glibc packaging, installed SDK and executed-documentation stages after K4 were NOT_RUN.
+The [qualification report][qualify] retains both outcomes; a later source must pass its own original gates.
+
+**Retained r19 PASS:** source `30b009cae572990ed495694f2a442b30eadec45e`, version `0.1.0`, passed all six jobs in
 [run 47144708713][qualified-run]. The [qualification report][qualify] binds the source contracts, installed
 consumers, full workloads and original K4 to their exact artifacts and runtimes.
 
@@ -85,7 +92,7 @@ publication remain separate gates. See [the qualification report][qualify].
 
 An OS column describes the design; its evidence applies only to the recorded CPU/libc/runtime. Clean package
 installation and the five installed SDK cases are distinct from the source contract suites. The current
-four-target Linux receipts below do not qualify the four non-Linux packages or reduce the eight-package contract.
+four-target r19 Linux receipts below do not qualify the four non-Linux packages or reduce the eight-package contract.
 The full workloads and K4 above remain limited to their recorded Linux x64 glibc artifacts.
 
 | Package | Column it inherits | Clean install + quickstart (K9) | Contract suite |

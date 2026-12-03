@@ -1,13 +1,14 @@
 # Linux contracts and full-workload qualification — 2026-12-03
 
-Status: **LINUX QUALIFICATION PASS for source `30b009ca`; integration is recorded in PR #1843**. This round starts from canonical Orchestra
+Status: **CURRENT HEAD BLOCKED — r20 K4 Rust PID FAIL; r19 PASS retained**. This round starts from canonical Orchestra
 `38ea5b85143e318f1a8009f2d178190070989a00`, after PR #1840. Version remains `0.1.0`, with the main npm
 package and all eight native optional packages. The previous [release evidence](../release-2026-12-03/README.md)
 retains its own source identities and results.
 
 The implementation is reviewed in [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843).
-The eight earlier failed workflow runs remain retained with their original verdicts. The ninth run passed all six
-Linux workflow jobs; its audited receipts are recorded below. This finite result does not complete the full release.
+The first eight failed workflow runs remain retained with their original verdicts. The ninth run passed all six
+Linux workflow jobs at `30b009ca`. The tenth run, at documentation/evidence head `d9df4447`, failed the original
+Rust PID K4 with identical production binaries. Both results are retained; integration is blocked.
 
 ## Finite acceptance boundary
 
@@ -527,3 +528,78 @@ The public registry observation still proves neither package ownership nor publi
 Publisher authority is **NOT_VERIFIED** and its workflow is **NOT_IMPLEMENTED**. The eight-native-target
 release, native macOS/Windows evidence, complete WP-H/W14/W21, registry publication and release tags remain
 separate. This increment does not close OMN-06 or promote Relay/Arsenal; the wider campaign stays open.
+
+
+## Tenth run: unchanged binaries fail Rust PID K4 on the final documentation head
+
+Source `d9df4447a6d07c7193a946df435b7216928590e0`, tree `639e4dd21d2c9c5ac0a9a7e8b99035beed58eee3`,
+Omni tree `486a8123f7b95f39258c607f062d127a62409ec3` ran once in
+[run 47150206972](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47150206972). Overall **FAIL**.
+This head added only seven documentation changes and the r19 evidence/review. All 12 staged production
+binaries across the four Linux variants remain byte-identical to r19. The r19 PASS is not discarded,
+but it cannot override the later original failure or authorize integration of this head.
+
+The [run record](runs/d9df4447/run.json), [retention manifest](runs/d9df4447/retained-files.json) and
+[release audit](runs/d9df4447/analysis/release-audit.json) preserve the six archive identities, original
+receipts, raw outputs and decoded logs: 246 original archive mappings, two logs and four derived analyses.
+Twenty-four binary/tarball/compressed-trace entries retain their archive hashes and expiry dates rather
+than a claim of permanent binary retention. Guards, atlas-guard and omni-cli-smoke passed; omni was skipped
+under the existing label gate. Five jobs in the release workflow passed; the x64 glibc release job failed.
+
+### Original K4: one metric fails, the others retain their actual margins
+
+The [original receipt](runs/d9df4447/k4/receipt.json) uses the same benchmark inputs, QA/fixture binaries,
+staged supervisor/addon and Node runtime as r19. It keeps 1,000 measured samples per arm, 30 warmups and
+zero retries. Its host is AMD EPYC 7763 with kernel `7.0.0-1020-azure`. Aggregate load/CPU records do not
+establish a complete explanation of scheduling or performance differences, and no host is selected or rejected.
+
+| Median, microseconds | Omni | stdlib | Original limit | Result |
+| --- | ---: | ---: | ---: | --- |
+| Rust until PID | 505.642 | 170.969 | 470.969 | FAIL by 34.673 |
+| Rust round trip | 1,089.017 | 791.435 | 1,091.435 | PASS by 2.418 |
+| Node until PID | 999.936 | 1,400.520 | 1,750.650 | PASS |
+| Node round trip | 1,613.838 | 1,957.217 | 2,446.52125 | PASS |
+
+The new signal controls and preceding source gates passed. The later mutation, pack, installed x64 glibc
+SDK and executed-documentation stages were **NOT_RUN** after the K4 failure. The earlier installed receipts
+keep source `30b009ca`; they are not relabeled as executions on this head.
+
+The [trace comparison](runs/d9df4447/analysis/trace-comparison.json) is diagnostic only. It confirms 230
+Omni and 230 stdlib fixtures per trace, with 12 signal-action calls per Omni child and six per stdlib child
+in both r19 and r20. The supervisor made 1,358 mmap / 1,352 munmap calls in r20, compared with 1,363 / 1,357
+in r19. After warmup, most spawns have four or five supervisor mappings between request receipt and clone;
+one six-mapping sample is not a universal cost. These traced timings do not qualify latency or identify a
+particular userspace allocator callsite by themselves.
+
+### Independent successful scopes
+
+The [three-variant audit](runs/d9df4447/analysis/contract-sdk-audit.json) confirms 373 source inputs per
+variant, 138 unique logs, 38 suites, 491 contract-scenario executions and seven installed consumers.
+Their 35 common SDK cases, six Node Worker controls and six literal Node guide blocks passed; Deno musl
+remains N/A. Their nine staged binaries match r19.
+
+The [full-QA audit](runs/d9df4447/analysis/full-qa-audit.json) checked 79 source inputs, 48 outputs,
+all before/after identities and the three staged x64 glibc binaries, which also match r19. Full mode
+completed all 20 invocations in 449.709 seconds: 1,302 Omni tasks, 1,292 stdlib tasks and two 1,000-task
+soaks. Omni had zero failed/skipped tasks, orphans, hangs, lost bytes, crashes, incomplete observations or
+final leftovers. All five interactive programs passed in Rust and TypeScript; PowerShell took 9,258 ms
+and 632 ms. K3 p95 beyond grace was 17 ms / 20 ms; host RSS growth was 244 KiB / 2,980 KiB and both host
+and supervisor descriptor deltas were zero.
+
+The separate negative phase completed in 143.034 seconds and failed for exactly ten injected orphans,
+with no unrelated Omni defect. Its two K3 surviving-tree observations are those same injected QA-B orphans.
+The wrapper and independent cleanup oracle passed. This full-workload PASS does not settle K4.
+
+### Bounded next correction
+
+The lead authorized a private encoder correction in QUALIFY after identifying repeated buffer growth and
+a full-frame copy on the synchronous request/Spawned path. Construct the unchanged four-byte prefix and
+body in one buffer, reserve a bounded initial capacity, and transfer the buffer when the destination is
+empty. A nonempty destination still receives an append; every error must leave its original bytes untouched.
+The Spawn capacity hint uses saturating length arithmetic and is not validation. `MAX_FRAME` continues to
+bound the body, excluding the prefix; decoder, API signatures and wire bytes remain unchanged.
+
+Independent literal-byte, append, error-atomicity and exact-boundary controls precede a new original Linux
+measurement. No scan, signal rule, reader scheduling, deadline, sample count, benchmark or acceptance threshold
+changes. The expected mechanism is fewer allocations/copies; its sufficiency for K4 is not established.
+No rerun, waiver, merge or direct mirror write is used to bypass this failure.

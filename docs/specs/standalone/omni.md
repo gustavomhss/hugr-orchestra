@@ -1,6 +1,12 @@
 # Omni standalone release preparation
 
-Status: Linux runtime evidence **PASS** at `30b009cae572990ed495694f2a442b30eadec45e`, candidate `0.1.0`,
+Status: **BLOCKED after r20 K4.** Head `d9df4447a6d07c7193a946df435b7216928590e0`,
+[run 47150206972](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47150206972), failed original
+Rust time to PID: 505.642 µs against the 470.969 µs limit. Rust round trip and both Node metrics passed.
+Matching r19 binaries do not override the failure. Integration is suspended; a later source requires its own
+complete original gates. The x64 glibc pack/installed SDK/executed-doc stages after K4 were NOT_RUN on r20.
+
+Historical Linux runtime evidence remains **PASS** at `30b009cae572990ed495694f2a442b30eadec45e`, candidate `0.1.0`,
 in [run 47144708713][Q1]. The [current qualification report][Q2] defines source-contract and installed SDK
 coverage on all four Linux targets, plus full QA and original K4 on Linux x64 glibc. The earlier
 `dae640394db3a2b23fecaa3878b0d30c79687e2f` release retains [its own report][R2] and [SDK receipts][R3].
@@ -62,7 +68,7 @@ cgroup escape or recreation is outside the containment guarantee.
 | `pending.txt` contains comments and no pending contract entries | [pending list][O6] | SOURCE_VERIFIED; does not itself prove a green run |
 | Guarantees distinguish four-target Linux source contracts and installed SDK evidence while retaining historical OS rows | [current GUARANTEES](../../../native/omni/GUARANTEES.md), [qualification report][Q2] | PASS at `30b009ca` for the recorded Linux scope; non-Linux remains open |
 | README labels the TypeScript distribution pre-release and not yet published | [README][O8], [release report][R2] | Public registry observation is retained separately; npm publisher is NOT_VERIFIED |
-| Existing packaging/build/verify scripts produce the main package and four Linux native packages | [packaging guide][O2], [current Linux run][Q1], [qualification report][Q2] | Build, pack, K9 and installed SDK PASS for four Linux variants; full release remains open |
+| Existing packaging/build/verify scripts produce the main package and four Linux native packages | [packaging guide][O2], [retained r19 run][Q1], [qualification report][Q2] | Build, pack, K9 and installed SDK PASS at `30b009ca` for four Linux variants; r20 integration blocked and full release open |
 
 ### Artifact inventory
 

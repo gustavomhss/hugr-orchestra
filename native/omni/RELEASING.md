@@ -56,7 +56,13 @@ the candidate. Completed assertions and retained receipts establish what passed.
 installed consumers, original K4 and full QA against exact candidate receipts. The
 [previous release report](docs/evidence/release-2026-12-03/README.md) retains its own baseline source and results.
 
-The current product receipts identify `30b009cae572990ed495694f2a442b30eadec45e` and run `47144708713`.
+**Integration is BLOCKED after r20:** head `d9df4447a6d07c7193a946df435b7216928590e0`,
+[run 47150206972](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47150206972), failed original
+Rust K4 time to PID (505.642 µs; limit 470.969 µs). Rust round trip and both Node metrics passed.
+Its x64 glibc packaging, installed SDK and executed-documentation stages after K4 were NOT_RUN. Retain this
+failure even though the measured binaries match r19; a later source needs its own complete original gates.
+
+The retained r19 PASS receipts identify `30b009cae572990ed495694f2a442b30eadec45e` and run `47144708713`.
 A documentation/evidence head requires its own applicable Linux checks; the earlier product run cannot
 override a later failure. Canonical integration and exact mirror identity are recorded in
 [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843), separately from the runtime receipts.

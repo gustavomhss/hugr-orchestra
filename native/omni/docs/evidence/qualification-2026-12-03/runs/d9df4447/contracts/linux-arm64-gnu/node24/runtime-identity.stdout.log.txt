@@ -1,0 +1,1 @@
+{"name":"node","os":"linux","cpu":"arm64","version":"24.23.0","execPath":"/home/runner/work/_temp/omni-ci-runtimes.ssdSep/node_modules/node/bin/node"}

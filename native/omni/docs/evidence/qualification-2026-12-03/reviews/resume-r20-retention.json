@@ -1,0 +1,832 @@
+{
+  "schema": "hugr-omni-r20-retention-review-v1",
+  "status": "pass",
+  "qualifiesProduct": false,
+  "qualificationStatus": "BLOCKED: original r20 Rust K4 time-to-PID failed",
+  "reviewer": "omni_qa_fixes independent retention and root narrative review",
+  "source": {
+    "head": "d9df4447a6d07c7193a946df435b7216928590e0",
+    "tree": "639e4dd21d2c9c5ac0a9a7e8b99035beed58eee3",
+    "omniTree": "486a8123f7b95f39258c607f062d127a62409ec3"
+  },
+  "runId": 47150206972,
+  "scope": {
+    "retainedRun": "native/omni/docs/evidence/qualification-2026-12-03/runs/d9df4447",
+    "narrativeReviewed": [
+      "Qualification README header and Tenth run section",
+      "PLAN QUALIFY r20 frame-encoding authorization card and Estado paragraph"
+    ],
+    "excluded": "The concurrent codec implementation and the other five updated documents are reviewed separately. This review does not approve product changes, substitute historical r19 evidence for current qualification, or authorize integration."
+  },
+  "documentSnapshot": {
+    "firstReadAt": "2026-12-03T16:44:50.306674+00:00",
+    "hashesCapturedFromTheBytesRead": true,
+    "unchangedAtFinalVerification": true,
+    "documents": [
+      {
+        "path": "native/omni/docs/evidence/qualification-2026-12-03/README.md",
+        "bytes": 47690,
+        "sha256": "ee548dba85a4014c641bdfa9b1868ba9f0f308d21158517093f1d9993691a952"
+      },
+      {
+        "path": "native/omni/PLAN.md",
+        "bytes": 106739,
+        "sha256": "68d2eb982c84f8c2072fe6e01a569fd7d454f98aca8b4ac2ad08fbab18b5ec06"
+      }
+    ]
+  },
+  "indices": [
+    {
+      "file": "run.json",
+      "bytes": 30066,
+      "sha256": "85812aae1c602b7d6776b04c4f90d360b3da586432d387774bdb4d26467c9d85"
+    },
+    {
+      "file": "retained-files.json",
+      "bytes": 81374,
+      "sha256": "692c0d6fcc8b7a17a55d1614fc37dcabb6fd8f040bec9bfae461c452fb59a54c"
+    }
+  ],
+  "method": [
+    "Read fresh GitHub Actions artifact, job and workflow metadata for the exact d9df4447 head; compare all retained metadata fields and confirm original run_attempt=1.",
+    "Recompute all six ZIP SHA-256 digests and byte lengths against official metadata. Inventory all 270 archive entries and require each (artifact ID, entry) pair to have exactly one retained or archive-only classification.",
+    "Read every original retained file and compare its complete bytes to its ZIP entry. Verify manifest byte lengths and SHA-256 digests, all shared destinations, and the exact retained file inventory.",
+    "Fetch both decoded workflow-job logs again and compare UTF-8 byte lengths and SHA-256 digests. Verify all four derived audits are exact copies of the completed scratch audits and match their indexed hashes.",
+    "Use git show against immutable d9df4447 blobs for all three variant input lists and the full-QA, original K4 and diagnostic source identities. Ignore the concurrently edited worktree for original measurement source verification.",
+    "Read r19 and r20 archived production binaries as bytes and compare all twelve files across four Linux variants. Compare original K4 QA, fixture, Node runtime, staged executable and benchmark-input identities before/after and against r19; the artifact proof is intentionally source-specific.",
+    "Reconcile original K4 raw JSONL records, medians, the unchanged OR acceptance formula, sample counts and verdict. Check full-QA phase output hashes, invocations, task counts, shell records, material KPIs and negative orphan locations against the retained original reports.",
+    "Independently decompress and parse both retained diagnostic traces, reassemble unfinished/resumed calls per TID, classify fixture parents, and recount signal actions, supervisor mapping totals and 200 post-warmup receive-to-clone windows.",
+    "Compare root narrative to the original receipts, the already completed and hash-bound contract/SDK audit, exact original CI ordering and decoded job log. Resolve all nine relative links in the reviewed text. Recheck document/index hashes immediately before writing this separate review.",
+    "Only Git reads, JSON/text parsing, ZIP/gzip inspection and hashing were executed locally. No product, build, compiler, formatter, test suite, rerun, push or source/document edit was performed."
+  ],
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "items": []
+  },
+  "retention": {
+    "originalArchiveMappings": 246,
+    "uniqueOriginalRetainedFiles": 245,
+    "sharedRetainedPaths": {
+      "build/linux-x64-gnu.json": [
+        {
+          "artifactId": 15749627775,
+          "archiveEntry": "dist/omni/linux-x64-gnu/proof.json",
+          "sha256": "d52a44762a12ec6748e5e22729ab1ad977a3474a1c7f564f49813cca2bf9f9ac"
+        },
+        {
+          "artifactId": 15747224619,
+          "archiveEntry": "dist/omni/linux-x64-gnu/proof.json",
+          "sha256": "d52a44762a12ec6748e5e22729ab1ad977a3474a1c7f564f49813cca2bf9f9ac"
+        }
+      ]
+    },
+    "decodedJobLogs": [
+      {
+        "jobId": 144409251669,
+        "origin": "GitHub decoded workflow-job log",
+        "file": "release-job.txt",
+        "bytes": 282321,
+        "sha256": "d786e48c46d8e93bfc88a3202f3303ac366e17768fcd92dcdedf0abc22f41dc3"
+      },
+      {
+        "jobId": 144409251282,
+        "origin": "GitHub decoded workflow-job log",
+        "file": "full-qa-job.txt",
+        "bytes": 151590,
+        "sha256": "f77589c41469590abaf2cb9f702e6572c10dfa2873301cf7a3796f1fa12fefe1"
+      }
+    ],
+    "derivedAnalyses": [
+      {
+        "file": "analysis/release-audit.json",
+        "bytes": 20209,
+        "sha256": "992a05098e85fb823b2dee24768f6c51ca190ec091e8c3a30558e1b362e7b0e7"
+      },
+      {
+        "file": "analysis/contract-sdk-audit.json",
+        "bytes": 249325,
+        "sha256": "eaf04407a4bccd84487a4f401d0ac3b9541566f9fda7a455f4ea71121b9e0398"
+      },
+      {
+        "file": "analysis/full-qa-audit.json",
+        "bytes": 207395,
+        "sha256": "f4340c07d33c4bcf01cf1723bea01e36ca1cd8e4dab9e5a60ae33c8154c5fd0e"
+      },
+      {
+        "file": "analysis/trace-comparison.json",
+        "bytes": 35054,
+        "sha256": "238afa723865ac38f2447a901dc021f68033278587fb6db625a56794df0b76fa"
+      }
+    ],
+    "archiveOnlyEntries": 24,
+    "totalArchiveEntries": 270,
+    "totalRetainedFilesIncludingIndices": 253,
+    "archiveChecks": [
+      {
+        "id": 15749655143,
+        "bytes": 4423997,
+        "sha256": "b2706c50e27c25a0203e3d977927e29162759f3b40393451b56c9b84338b0704",
+        "expiresAt": "2027-01-02T16:29:23Z",
+        "entries": 63
+      },
+      {
+        "id": 15749627775,
+        "bytes": 3918370,
+        "sha256": "92ac744f92a85a7e71e190e8e79eb1f9c6b3b93f96e1322c548775174960caaa",
+        "expiresAt": "2027-01-02T16:37:24Z",
+        "entries": 55
+      },
+      {
+        "id": 15749420237,
+        "bytes": 4387516,
+        "sha256": "bdfe3a93950a65c0f2705476924f47b4c2cecf83635cc690c6c3fe31102fadc1",
+        "expiresAt": "2027-01-02T16:29:22Z",
+        "entries": 63
+      },
+      {
+        "id": 15748449554,
+        "bytes": 781,
+        "sha256": "d2eacffad503b2d7f9f80ab4845bbf97450771e94e5daad2e0975e3fe45786c3",
+        "expiresAt": "2027-01-02T16:24:46Z",
+        "entries": 1
+      },
+      {
+        "id": 15748023532,
+        "bytes": 4079155,
+        "sha256": "2aacc024a877c242ed00e3a2a779cfffea02f7eec99a7eed0e4a277319e2d21e",
+        "expiresAt": "2027-01-02T16:29:03Z",
+        "entries": 73
+      },
+      {
+        "id": 15747224619,
+        "bytes": 3889507,
+        "sha256": "4693a8a31163819d81551029895f3c35bbfd0ee8c112e463fe1736ad374ca67f",
+        "expiresAt": "2027-01-02T16:32:22Z",
+        "entries": 15
+      }
+    ],
+    "metadataAndInventoryChecks": 1494,
+    "qualificationHeadDiffFromR19": {
+      "changedFiles": 268,
+      "documents": [
+        "docs/specs/standalone/README.md",
+        "docs/specs/standalone/omni.md",
+        "native/omni/GUARANTEES.md",
+        "native/omni/HANDOFF.md",
+        "native/omni/PLAN.md",
+        "native/omni/RELEASING.md",
+        "native/omni/docs/evidence/qualification-2026-12-03/README.md"
+      ],
+      "evidenceFiles": 261
+    },
+    "officialJobs": [
+      {
+        "id": 144409251282,
+        "conclusion": "success"
+      },
+      {
+        "id": 144409251588,
+        "conclusion": "success"
+      },
+      {
+        "id": 144409251669,
+        "conclusion": "failure"
+      },
+      {
+        "id": 144409251681,
+        "conclusion": "success"
+      },
+      {
+        "id": 144409251791,
+        "conclusion": "success"
+      },
+      {
+        "id": 144409252480,
+        "conclusion": "success"
+      }
+    ],
+    "officialWorkflows": [
+      {
+        "id": 47150208235,
+        "name": "guards",
+        "status": "completed",
+        "conclusion": "success",
+        "runAttempt": 1
+      },
+      {
+        "id": 47150207008,
+        "name": "atlas-guard",
+        "status": "completed",
+        "conclusion": "success",
+        "runAttempt": 1
+      },
+      {
+        "id": 47150207062,
+        "name": "omni-cli-smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "runAttempt": 1
+      },
+      {
+        "id": 47150207811,
+        "name": "omni",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 47150206972,
+        "name": "omni-release-linux",
+        "status": "completed",
+        "conclusion": "failure",
+        "runAttempt": 1
+      }
+    ]
+  },
+  "originalSourceAndBinaryVerification": {
+    "sourceInputsPerVariant": {
+      "linux-arm64-gnu": 373,
+      "linux-arm64-musl": 373,
+      "linux-x64-musl": 373
+    },
+    "receiptIdentityChecks": {
+      "full-qa/receipt.json": {
+        "sourceInputs": 79,
+        "identities": 85,
+        "phasesChecked": 2,
+        "identitiesUnchanged": true
+      },
+      "k4/receipt.json": {
+        "sourceInputs": 11,
+        "identities": 17,
+        "phasesChecked": 1,
+        "identitiesUnchanged": true
+      },
+      "k4/diagnostic/receipt.json": {
+        "sourceInputs": 12,
+        "identities": 24,
+        "phasesChecked": 1,
+        "identitiesUnchanged": true
+      }
+    },
+    "uniqueSourceBlobsHashed": 449,
+    "productionBinariesComparedToR19": [
+      {
+        "path": "dist/omni/linux-arm64-gnu/hugr-omni-service",
+        "bytes": 1383408,
+        "sha256": "521d1c136c4abdf3ae137b05a308cdd7ae4732aaf79c8b51105df9f829356101",
+        "byteIdenticalToR19": true
+      },
+      {
+        "path": "dist/omni/linux-arm64-gnu/hugr-omni-supervisor",
+        "bytes": 1120720,
+        "sha256": "11080fb2ead0bffa961d7263cd2dea7e999637aab3bc643aa4b1452370c0f3cd",
+        "byteIdenticalToR19": true
+      },
+      {
+        "path": "dist/omni/linux-arm64-gnu/hugr_omni.node",
+        "bytes": 2150080,
+        "sha256": "97d572172111cd6b73bedb6465cb6b1334a20db39d8f6d69437b6f00759b6f3a",
+        "byteIdenticalToR19": true
+      },
+      {
+        "path": "dist/omni/linux-arm64-musl/hugr-omni-service",
+        "bytes": 1383520,
+        "sha256": "290cf09ea7226026a2d2bb88578bd523a19b007a07efb8ec65dae265d2e06388",
+        "byteIdenticalToR19": true
+      },
+      {
+        "path": "dist/omni/linux-arm64-musl/hugr-omni-supervisor",
+        "bytes": 1120672,
+        "sha256": "1d692b4e85a04f0411347ef10407cc9086767819a661f79dbe7b63baabaf1bf2",
+        "byteIdenticalToR19": true
+      },
+      {
+        "path": "dist/omni/linux-arm64-musl/hugr_omni.node",
+        "bytes": 3136816,
+        "sha256": "e48cff7ea017dc1a4af77daa812b9fa67749e07df211b9a50a87f36795edc300",
+        "byteIdenticalToR19": true
+      },
+      {
+        "path": "dist/omni/linux-x64-gnu/hugr-omni-service",
+        "bytes": 1354168,
+        "sha256": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324",
+        "byteIdenticalToR19": true
+      },
+      {
+        "path": "dist/omni/linux-x64-gnu/hugr-omni-supervisor",
+        "bytes": 1063296,
+        "sha256": "5bb0ba1058b6c4d3bb29a1f096628a3eceb0e2312df9d16b2f37b75c540eae00",
+        "byteIdenticalToR19": true
+      },
+      {
+        "path": "dist/omni/linux-x64-gnu/hugr_omni.node",
+        "bytes": 2299032,
+        "sha256": "6d1d94952aaa281c25cdd64e0059c9ca53d8bcccce623761554f12d8376eae6c",
+        "byteIdenticalToR19": true
+      },
+      {
+        "path": "dist/omni/linux-x64-musl/hugr-omni-service",
+        "bytes": 1354016,
+        "sha256": "cf4720ebf67f6ac76572dd8c5fceae82f73be16158524772bf5a9550f26b4fef",
+        "byteIdenticalToR19": true
+      },
+      {
+        "path": "dist/omni/linux-x64-musl/hugr-omni-supervisor",
+        "bytes": 1063272,
+        "sha256": "a6bc708e427d54760b8370fb5fa80fd28f3acb7a0473d6a1a60725bd3e3857c9",
+        "byteIdenticalToR19": true
+      },
+      {
+        "path": "dist/omni/linux-x64-musl/hugr_omni.node",
+        "bytes": 3065472,
+        "sha256": "b1dc856c88c976052778f5874409b52bb660de24950e625f20baa12535f0a420",
+        "byteIdenticalToR19": true
+      }
+    ],
+    "sourceAndReceiptChecks": 1362,
+    "note": "The counts above were derived from r20 receipts. A new frame_tests.rs or subsequent candidate must derive its own source and scenario counts; these numbers are not assumed for r21."
+  },
+  "originalK4": {
+    "status": "fail",
+    "rows": [
+      {
+        "runner": "rust",
+        "metric": "pid_p50_us",
+        "omniUs": 505.64200000000005,
+        "stdUs": 170.96900000000002,
+        "limitUs": 470.96900000000005,
+        "marginUs": -34.673,
+        "pass": false
+      },
+      {
+        "runner": "rust",
+        "metric": "rt_p50_us",
+        "omniUs": 1089.017,
+        "stdUs": 791.435,
+        "limitUs": 1091.435,
+        "marginUs": 2.4179999999998927,
+        "pass": true
+      },
+      {
+        "runner": "node",
+        "metric": "pid_p50_us",
+        "omniUs": 999.9359999997068,
+        "stdUs": 1400.5200000001423,
+        "limitUs": 1750.650000000178,
+        "marginUs": 750.7140000004711,
+        "pass": true
+      },
+      {
+        "runner": "node",
+        "metric": "rt_p50_us",
+        "omniUs": 1613.837999999987,
+        "stdUs": 1957.2170000001279,
+        "limitUs": 2446.52125000016,
+        "marginUs": 832.6832500001728,
+        "pass": true
+      }
+    ],
+    "host": {
+      "cpus": [
+        {
+          "model": "AMD EPYC 7763 64-Core Processor",
+          "speedMHz": 0
+        },
+        {
+          "model": "AMD EPYC 7763 64-Core Processor",
+          "speedMHz": 0
+        },
+        {
+          "model": "AMD EPYC 7763 64-Core Processor",
+          "speedMHz": 0
+        },
+        {
+          "model": "AMD EPYC 7763 64-Core Processor",
+          "speedMHz": 0
+        }
+      ],
+      "kernel": "7.0.0-1020-azure"
+    },
+    "samplesPerArm": 1000,
+    "warmupsPerArm": 30,
+    "retries": 0,
+    "r19IdenticalSourceRuntimeIdentities": 16
+  },
+  "fullQa": [
+    {
+      "name": "full",
+      "elapsedMs": 449708.550492,
+      "invocations": 20,
+      "taskCounts": {
+        "omni": 1302,
+        "std": 1292
+      },
+      "omniKpis": {
+        "rust": {
+          "failed": [],
+          "k1_incomplete": 0,
+          "k1_left_running": [],
+          "k1_orphans": 0,
+          "k1_tasks": 0,
+          "k1_unobserved": 0,
+          "k2_hung": 0,
+          "k3_p95_over_grace_ms": 17,
+          "k3_stops": 16,
+          "k3_trees_survived": 0,
+          "k4_pid_p50_us": null,
+          "k4_round_trip_p50_us": null,
+          "k5_lost_bytes": 0,
+          "k6_host_fds_delta": 0,
+          "k6_rss_growth_kb": 244,
+          "k6_supervisor_fds_delta": 0,
+          "k7_crashes": 0,
+          "skipped": [],
+          "tasks": 651
+        },
+        "ts": {
+          "failed": [],
+          "k1_incomplete": 0,
+          "k1_left_running": [],
+          "k1_orphans": 0,
+          "k1_tasks": 0,
+          "k1_unobserved": 0,
+          "k2_hung": 0,
+          "k3_p95_over_grace_ms": 20,
+          "k3_stops": 16,
+          "k3_trees_survived": 0,
+          "k4_pid_p50_us": null,
+          "k4_round_trip_p50_us": null,
+          "k5_lost_bytes": 0,
+          "k6_host_fds_delta": 0,
+          "k6_rss_growth_kb": 2980,
+          "k6_supervisor_fds_delta": 0,
+          "k7_crashes": 0,
+          "skipped": [],
+          "tasks": 651
+        }
+      },
+      "shells": [
+        {
+          "lang": "rust",
+          "name": "bash",
+          "ms": 37
+        },
+        {
+          "lang": "rust",
+          "name": "zsh",
+          "ms": 4
+        },
+        {
+          "lang": "rust",
+          "name": "pwsh",
+          "ms": 9258
+        },
+        {
+          "lang": "rust",
+          "name": "node-repl",
+          "ms": 33
+        },
+        {
+          "lang": "rust",
+          "name": "python-repl",
+          "ms": 26
+        },
+        {
+          "lang": "ts",
+          "name": "bash",
+          "ms": 7
+        },
+        {
+          "lang": "ts",
+          "name": "zsh",
+          "ms": 6
+        },
+        {
+          "lang": "ts",
+          "name": "pwsh",
+          "ms": 632
+        },
+        {
+          "lang": "ts",
+          "name": "node-repl",
+          "ms": 35
+        },
+        {
+          "lang": "ts",
+          "name": "python-repl",
+          "ms": 25
+        }
+      ],
+      "orphanRecords": [],
+      "oracleControl": {
+        "detail": "counted the 2 descendants a killed std root left ([6833, 6834]) and killed those its evidence allows (left running, link unconfirmable: []); neither counted nor killed the sentinel (6831), a stranger whose parent had exited (6838), nor a decoy with the marker only in argv and under another name (6835) and its unmarked group-mate (6836)",
+        "ok": true
+      },
+      "outputsHashed": 24
+    },
+    {
+      "name": "negative",
+      "elapsedMs": 143033.66392099997,
+      "invocations": 20,
+      "taskCounts": {
+        "omni": 438,
+        "std": 424
+      },
+      "omniKpis": {
+        "rust": {
+          "failed": [],
+          "k1_incomplete": 0,
+          "k1_left_running": [],
+          "k1_orphans": 5,
+          "k1_tasks": 5,
+          "k1_unobserved": 0,
+          "k2_hung": 0,
+          "k3_p95_over_grace_ms": 18,
+          "k3_stops": 4,
+          "k3_trees_survived": 1,
+          "k4_pid_p50_us": null,
+          "k4_round_trip_p50_us": null,
+          "k5_lost_bytes": 0,
+          "k6_host_fds_delta": 0,
+          "k6_rss_growth_kb": 248,
+          "k6_supervisor_fds_delta": 0,
+          "k7_crashes": 0,
+          "skipped": [],
+          "tasks": 219
+        },
+        "ts": {
+          "failed": [],
+          "k1_incomplete": 0,
+          "k1_left_running": [],
+          "k1_orphans": 5,
+          "k1_tasks": 5,
+          "k1_unobserved": 0,
+          "k2_hung": 0,
+          "k3_p95_over_grace_ms": 20,
+          "k3_stops": 4,
+          "k3_trees_survived": 1,
+          "k4_pid_p50_us": null,
+          "k4_round_trip_p50_us": null,
+          "k5_lost_bytes": 0,
+          "k6_host_fds_delta": 0,
+          "k6_rss_growth_kb": 2780,
+          "k6_supervisor_fds_delta": 0,
+          "k7_crashes": 0,
+          "skipped": [],
+          "tasks": 219
+        }
+      },
+      "shells": [
+        {
+          "lang": "rust",
+          "name": "bash",
+          "ms": 4
+        },
+        {
+          "lang": "rust",
+          "name": "zsh",
+          "ms": 4
+        },
+        {
+          "lang": "rust",
+          "name": "pwsh",
+          "ms": 688
+        },
+        {
+          "lang": "rust",
+          "name": "node-repl",
+          "ms": 35
+        },
+        {
+          "lang": "rust",
+          "name": "python-repl",
+          "ms": 24
+        },
+        {
+          "lang": "ts",
+          "name": "bash",
+          "ms": 7
+        },
+        {
+          "lang": "ts",
+          "name": "zsh",
+          "ms": 5
+        },
+        {
+          "lang": "ts",
+          "name": "pwsh",
+          "ms": 676
+        },
+        {
+          "lang": "ts",
+          "name": "node-repl",
+          "ms": 34
+        },
+        {
+          "lang": "ts",
+          "name": "python-repl",
+          "ms": 26
+        }
+      ],
+      "orphanRecords": [
+        {
+          "lang": "rust",
+          "workload": "QA-A",
+          "name": "cargo-test",
+          "orphans": 1
+        },
+        {
+          "lang": "rust",
+          "workload": "QA-B",
+          "name": "vite-0",
+          "orphans": 1
+        },
+        {
+          "lang": "rust",
+          "workload": "QA-C",
+          "name": "bash",
+          "orphans": 1
+        },
+        {
+          "lang": "rust",
+          "workload": "QA-D",
+          "name": "daemon",
+          "orphans": 1
+        },
+        {
+          "lang": "rust",
+          "workload": "QA-E",
+          "name": "git-status",
+          "orphans": 1
+        },
+        {
+          "lang": "ts",
+          "workload": "QA-A",
+          "name": "cargo-test",
+          "orphans": 1
+        },
+        {
+          "lang": "ts",
+          "workload": "QA-B",
+          "name": "vite-0",
+          "orphans": 1
+        },
+        {
+          "lang": "ts",
+          "workload": "QA-C",
+          "name": "bash",
+          "orphans": 1
+        },
+        {
+          "lang": "ts",
+          "workload": "QA-D",
+          "name": "daemon",
+          "orphans": 1
+        },
+        {
+          "lang": "ts",
+          "workload": "QA-E",
+          "name": "git-status",
+          "orphans": 1
+        }
+      ],
+      "oracleControl": {
+        "detail": "counted the 2 descendants a killed std root left ([44623, 44624]) and killed those its evidence allows (left running, link unconfirmable: []); neither counted nor killed the sentinel (44621), a stranger whose parent had exited (44628), nor a decoy with the marker only in argv and under another name (44625) and its unmarked group-mate (44626)",
+        "ok": true
+      },
+      "outputsHashed": 24
+    }
+  ],
+  "contractAndInstalledSdk": {
+    "basis": "The independently completed r20 contract/SDK audit retained byte-identically and verified above; all its original archive entries also passed the complete byte comparison.",
+    "sourceFilesPerVariant": [
+      373,
+      373,
+      373
+    ],
+    "receipts": 16,
+    "runtimeIdentities": 13,
+    "suites": 38,
+    "contractScenarioExecutions": 491,
+    "rawLogReferences": 138,
+    "uniqueLogFiles": 138,
+    "installedConsumers": 7,
+    "commonSdkCases": 35,
+    "nodeWorkerControls": 6,
+    "literalNodeGuideBlocks": 6,
+    "denoMusl": "N/A",
+    "stagedBinariesComparedToR19": 9,
+    "currentHeadX64GlibcInstalledSdk": "NOT_RUN after original K4 failure"
+  },
+  "traceComparison": {
+    "method": "Independent read-only gzip parser reassembled unfinished/resumed calls by TID; clone-parent classification, per-child rt_sigaction counts, supervisor syscall totals and 200 post-warmup recvmsg-to-clone mapping windows. No diagnostic timing is used to qualify latency.",
+    "runs": [
+      {
+        "round": "r19",
+        "gzipSha256": "38d9144dd4ed3bb2bc4f7b7ac86000f4f8b9eda67004f2f59a3796933cc333e4",
+        "rawSha256": "2a902df1ac50fa910d1540829748fd21c27d49d9e76cd10d28479f70237004d5",
+        "eventCount": 144361,
+        "pending": 0,
+        "unmatchedResumed": 0,
+        "families": {
+          "omni": 230,
+          "std": 230
+        },
+        "fixtureSignalActions": {
+          "omni": {
+            "12": 230
+          },
+          "std": {
+            "6": 230
+          }
+        },
+        "supervisorMmap": 1363,
+        "supervisorMunmap": 1357,
+        "postWarmupSupervisorMmapBeforeClone": {
+          "4": 91,
+          "5": 102,
+          "6": 1,
+          "7": 6
+        }
+      },
+      {
+        "round": "r20",
+        "gzipSha256": "628048232e5774a8356ee8a6c6e2db9310b4a6852e753f89b55bd62f380461c5",
+        "rawSha256": "de6ffacab56b0be5bc89c0b26a45b90e41e3a7d5b3999af0785f2ba197dbeebd",
+        "eventCount": 131793,
+        "pending": 0,
+        "unmatchedResumed": 0,
+        "families": {
+          "omni": 230,
+          "std": 230
+        },
+        "fixtureSignalActions": {
+          "omni": {
+            "12": 230
+          },
+          "std": {
+            "6": 230
+          }
+        },
+        "supervisorMmap": 1358,
+        "supervisorMunmap": 1352,
+        "postWarmupSupervisorMmapBeforeClone": {
+          "4": 90,
+          "5": 101,
+          "6": 4,
+          "7": 5
+        }
+      }
+    ],
+    "issues": []
+  },
+  "canonicalGate": {
+    "enteredStages": 44,
+    "originalK4Stage": "failed",
+    "laterStagesNotRun": [
+      "K9 artifact mutation controls",
+      "K9 pack",
+      "K9 verify (node)",
+      "K9 verify (bun)",
+      "K9 verify (deno)",
+      "docs blocks (run, service commands require their exact receipt)",
+      "skill blocks (run)"
+    ],
+    "signalControlsPassingOccurrences": {
+      "a_pipe_root_leads_its_session_with_only_stdio_and_default_signals": 2,
+      "each_supervisor_captures_its_own_inherited_realtime_dispositions": 2,
+      "repeated_pipe_children_reset_realtime_signals_without_changing_the_supervisor": 2
+    },
+    "originalWorkflowLabelGateVerified": true
+  },
+  "narrativeAssessment": {
+    "currentHeadBlocked": true,
+    "historicalR19PassKeptSeparate": true,
+    "noHistoricalReceiptRelabeled": true,
+    "fullQaAndThreeVariantPassDoNotOverrideK4": true,
+    "measuredRustPidFailureUs": 34.673,
+    "measuredRustRttPassMarginUs": 2.418,
+    "archiveOnlyRetentionAndExpiryDisclosed": true,
+    "diagnosticTimingNotQualifying": true,
+    "mappingCountsDoNotAttributeAnAllocatorCallsite": true,
+    "originalEncoderBodyThenPrefixCopyConfirmedFromOriginalGitBlob": true,
+    "futureEncoderCorrectionDescribedAsAuthorizedButUnqualified": true,
+    "futureControlsAndFreshOriginalLinuxMeasurementRequired": true,
+    "relativeLinksChecked": 9,
+    "missingRelativeLinks": [],
+    "traceNuance": "The statement about a six-mapping sample is not a claim that all spawns have six mappings. Exact r20 post-warmup distribution: 90 samples with four, 101 with five, four with six and five with seven; r19: 91/102/1/6 respectively.",
+    "historyScope": "The README separates the failed first attempt (attempts/32895b6/attempt.json), failed r12-r18 records, successful r19 and failed r20. This review checks that separation; it does not redo older retention audits."
+  },
+  "limits": [
+    "PASS is the retention/narrative audit result only. The source d9df4447 remains unqualified because the unchanged original Rust K4 PID metric failed.",
+    "The 24 archive-only binary/tarball/trace entries are identified by exact entry hashes and official archive digests/expiry. This is not permanent repository retention of those bytes.",
+    "Physically archived production files were rehashed. QA/fixture/runtime executables not included in the archives are supported by the original CI recorded identities, not a new local execution or remeasurement.",
+    "ptrace affects timing. This review uses trace structure and counts only and does not infer untraced latency or sufficient performance improvement.",
+    "The current worktree contains an independent codec change under review. All original measurement source checks used immutable Git blobs; this report does not review that concurrent product change.",
+    "No merge, publisher authority, mirror identity, non-Linux execution or broader qualification claim follows from this review."
+  ],
+  "recordedAt": "2026-12-03T16:52:21.567335+00:00"
+}

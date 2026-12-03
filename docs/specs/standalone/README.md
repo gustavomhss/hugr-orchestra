@@ -33,7 +33,8 @@ reconcile its existing TechLead origin before a second identity is selected.
 - Omni has a standalone service guide, a source-based SDK guide, and an explanation of its Orchestra integration.
 - The Linux Omni service has an installed-consumer/systemd proof with [retained receipts](../../../native/omni/docs/evidence/service-2026-12-02/README.md).
 - The 14 installed Linux Bash session scenarios, including an unmodified public agent, passed at historical source `1a0139b2e87d38dec9f808deb6aa1ea4f3f38510`; [exact receipts](../../../native/omni/docs/evidence/session-2026-12-02/README.md) also preserve the separate mechanism proof and qualify new supported work sessions. The current SDK/release lane does not rerun those scenarios.
-- Omni's Linux runtime evidence passed at `30b009cae572990ed495694f2a442b30eadec45e`, run `47144708713`: source contracts and installed SDK on four targets, with full QA and original K4 on x64 glibc. The [qualification report](../../../native/omni/docs/evidence/qualification-2026-12-03/README.md) retains exact coverage, artifacts and limitations.
+- **Omni integration is BLOCKED after r20:** head `d9df4447a6d07c7193a946df435b7216928590e0`, [run 47150206972](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47150206972), failed original Rust K4 time to PID (505.642 µs against 470.969 µs). Rust round trip and both Node metrics passed. Its x64 glibc pack/installed SDK/executed-doc stages after K4 were NOT_RUN; identical r19 binaries do not override the failure.
+- Omni's historical Linux runtime evidence passed at `30b009cae572990ed495694f2a442b30eadec45e`, run `47144708713`: source contracts and installed SDK on four targets, with full QA and original K4 on x64 glibc. The [qualification report](../../../native/omni/docs/evidence/qualification-2026-12-03/README.md) retains exact coverage, artifacts and limitations.
 - Each plan distinguishes inspected implementation from a newly installed and tested standalone artifact.
 - Follow-on waves have a recorded boundary; they are not dependencies of Omni's release candidate.
 
@@ -45,7 +46,7 @@ No registry upload, release tag, new public repository or direct mirror mutation
 
 | Candidate | Finite tasks | Current state | Candidate completion |
 | --- | --- | --- | --- |
-| Omni | OMN-01 through OMN-07; bounded SERVICE, SESSION and QUALIFY deliveries | Linux observer and historical 14-session proof retained; four-target contracts/SDK and x64 glibc full QA/K4 passed at `30b009ca`; full eight-target release remains partial | Identified main/native tarballs, matching source/version, applicable platform evidence and a reproducible external install |
+| Omni | OMN-01 through OMN-07; bounded SERVICE, SESSION and QUALIFY deliveries | r20 K4 blocks integration; Linux observer, historical 14-session proof and four-target contracts/SDK plus x64 glibc full QA/K4 PASS at `30b009ca` retained; full eight-target release partial | Identified main/native tarballs, matching source/version, applicable platform evidence and a reproducible external install |
 | Relay | REL-01 through REL-08 | REL-01 source scope recorded; new qualification `NOT_RUN` | Identified wheel and shell bundle with separate integrity/acceptance semantics and external Linux receipts |
 | Arsenal | ARS-01 through ARS-07 | Extraction and qualification `NOT_RUN` | Exactly the selected SDK/MCP operations installed outside Orchestra, with one shared implementation |
 | Continuity | CON-01 through CON-05 | `NOT_STARTED`; qualification `NOT_RUN` | One external host and recoverable archive/recall behavior with preserved Orchestra adapter behavior |
