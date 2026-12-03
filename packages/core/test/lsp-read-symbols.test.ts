@@ -116,12 +116,12 @@ describe("read captures through warm language servers", () => {
       await requested
       await writeFile(file, "disk-after")
       const opening = client.notify.open({ path: file })
-      expect(await client.connection.sendRequest("orchestra/current", { uri: pathToFileURL(file).href })).toBe("hold:captured")
+      expect(await client.connection.sendRequest<string | null>("orchestra/current", { uri: pathToFileURL(file).href })).toBe("hold:captured")
       expect(await client.documentSymbolSnapshot({ path: file, text: "another" })).toBeUndefined()
       await client.connection.sendRequest("orchestra/release")
       expect(await reading).toMatchObject({ text: "hold:captured", symbols: [{ name: "hold:captured" }] })
       await opening
-      expect(await client.connection.sendRequest("orchestra/current", { uri: pathToFileURL(file).href })).toBe("disk-after")
+      expect(await client.connection.sendRequest<string | null>("orchestra/current", { uri: pathToFileURL(file).href })).toBe("disk-after")
     })
   })
 
@@ -143,7 +143,7 @@ describe("read captures through warm language servers", () => {
     expectSpawn(import.meta.path)
     await client(async (client, file) => {
       expect(await client.documentSymbolSnapshot({ path: file, text: "captured😀" })).toBeUndefined()
-      expect(await client.connection.sendRequest("orchestra/current", { uri: pathToFileURL(file).href })).toBeNull()
+      expect(await client.connection.sendRequest<string | null>("orchestra/current", { uri: pathToFileURL(file).href })).toBeNull()
     }, ["--utf8"])
   })
 })
