@@ -45,13 +45,16 @@ class CurrentTailIntegrationTests(unittest.TestCase):
         self.addCleanup(self.fixture.doCleanups)
         self.fixture.setUp()  # Fixture only; no historical test method is executed.
         h = self.fixture
+        held = copy.deepcopy(h.held)
+        held["taskCall"]["data"]["tool"] = "task"
+        held["taskBound"]["data"]["taskId"] = held["taskID"]
         self.package["nativeEnv"] = h.env
         self.package["handoffModule"] = self.H
         self.hfiles, self.hmodules = h.files, h.modules
         self.hf = types.SimpleNamespace(bundle=h.bundle, context=h.context, bound=h.bound, owner=h.owner,
-            owner_raw=h.owner_raw, dispatch=h.dispatch, held=h.held, operator=h.operator, manifest=h.manifest,
+            owner_raw=h.owner_raw, dispatch=h.dispatch, held=held, operator=h.operator, manifest=h.manifest,
             c=h.f.c, host=h.f.authority["executionHost"], modules=h.modules,
-            dispatch_raw=h.b.encoded(h.dispatch), held_raw=h.b.encoded(h.held))
+            dispatch_raw=h.b.encoded(h.dispatch), held_raw=h.b.encoded(held))
         self.qualification = F.FIXTURE.synthetic_qualification()
         self.stack.enter_context(patch.object(self.package["c2"], "C2_QUALIFICATION_SHA256", E.sha(self.qualification)))
         # Reuse the fixture's already built real factory and its declared synthetic

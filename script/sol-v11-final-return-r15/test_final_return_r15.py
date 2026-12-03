@@ -1,0 +1,250 @@
+"""Relevant new Final R15 seams. All generated evidence is explicitly synthetic."""
+import copy
+import json
+from pathlib import Path
+import sqlite3
+import subprocess
+import tempfile
+import unittest
+from unittest import mock
+
+import validate_final_return_r15 as M
+import r15_test_fixtures as F
+
+
+class CurrentAuthorityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.package = F.load()
+    def setUp(self):
+        self.x = F.CurrentFixture(self.package)
+        self.addCleanup(self.x.close)
+
+    def test_full_current_owner_six_field_task_and_h3_checks_are_real(self):
+        result, bound, owner, provenance = self.x.check()
+        self.assertEqual(bound["authority"], self.x.h.f.authority)
+        self.assertEqual(owner, self.x.owner)
+        self.assertEqual(provenance["executionHost"], self.x.host)
+        self.assertFalse(result["historicalR14PlanC6ValidationReusedAsCurrent"])
+        self.assertEqual(result["nativeAuthority"]["taskID"], self.x.held["taskID"])
+        self.assertEqual(set(result["currentReadbacks"]), {"firstDispatch", "heldObservation"})
+        guard = self.x.held["r15CurrentGuard"]
+        held_runtime = guard["runtime"]
+        native_binary = bound["campaign"]["restoration"]["runtime"]["nativeBinary"]
+        gate = guard["coldGateSHA256"]
+        runtime = {"process": held_runtime["process"], "nativeBinary": held_runtime["nativeBinary"],
+                   "coldGateSHA256": gate, "existingProcessOnly": True}
+        check_runtime = self.package.r15_tail_evidence.check_runtime
+        V = self.package.historical.support.base
+        check_runtime(V, runtime, held_runtime, native_binary, gate)
+        for key in ("pid", "startTimeTicks"):
+            with self.subTest(changed_process_field=key):
+                other_process = dict(runtime["process"], **{key: runtime["process"][key] + 1})
+                with self.assertRaisesRegex(ValueError, "existing native process/binary/gate attribution"):
+                    check_runtime(V, dict(runtime, process=other_process), held_runtime, native_binary, gate)
+
+    def test_old_executor_cannot_be_used_as_current(self):
+        with self.assertRaises(ValueError):
+            self.package.r15_authority_evidence.checked_bundle(self.package, self.x.links, self.x.evidence,
+                self.package.nativeEnv["common"].SOURCE_HOST, self.x.pins)
+
+    def test_actual_current_review_raw_cannot_be_replaced_by_history(self):
+        self.x.evidence.add(self.x.refs["currentReview"], self.x.bound["campaign"]["history"]["validationRaw"])
+        with self.assertRaises(ValueError):
+            self.x.check()
+
+    def test_actual_current_c6_raw_cannot_be_replaced_by_historical_c6(self):
+        self.x.evidence.add(self.x.refs["c6Readback"],
+            self.x.b.unpack(self.x.bound["campaign"]["history"]["c6"]["readback"]))
+        with self.assertRaises(ValueError):
+            self.x.check()
+
+    def test_actual_current_state_cannot_be_replaced_by_the_old_card(self):
+        self.x.evidence.add(self.x.refs["preparationState"], self.x.bound["campaign"]["history"]["state"])
+        with self.assertRaises(ValueError):
+            self.x.check()
+
+    def test_a_new_attempt_cannot_claim_an_original_r14_admission_source(self):
+        bad = copy.deepcopy(self.x.bundle)
+        value = self.x.b.parsed(self.x.b.unpack(bad["phaseAttempts"]["validation"]))
+        value["sourceManifestSHA256"] = self.package.nativeEnv["common"].VALIDATION_MANIFEST
+        bad["phaseAttempts"]["validation"] = self.x.b.asset(self.x.b.encoded(value))
+        self.x.evidence.add(self.x.refs["authorityBundle"], self.x.b.encoded(bad))
+        with self.assertRaises(ValueError):
+            self.x.check()
+
+    def test_post_task_boundary_cannot_reuse_the_old_host_cold_proof(self):
+        bad = copy.deepcopy(self.x.held)
+        bad["r15CurrentGuard"]["credential"]["current"]["executionHost"] = self.package.nativeEnv["common"].SOURCE_HOST
+        with self.assertRaises(ValueError):
+            self.package.r15_authority_evidence.phase_readback(self.package, bad, self.x.bound, self.x.pins)
+
+    def test_recorded_cipher_metadata_change_is_detected_without_reading_key_contents(self):
+        bad = copy.deepcopy(self.x.held)
+        bad["r15CurrentGuard"]["credential"]["current"]["cipherFile"]["mtimeNS"] += 1
+        with self.assertRaises(ValueError):
+            self.package.r15_authority_evidence.phase_readback(self.package, bad, self.x.bound, self.x.pins)
+
+    def test_post_task_boundary_cannot_exempt_a_fourth_path(self):
+        bad = copy.deepcopy(self.x.held)
+        bad["r15CurrentGuard"]["filesystem"]["excludedCurrentTaskPaths"].append("/synthetic/unapproved")
+        with self.assertRaises(ValueError):
+            self.package.r15_authority_evidence.phase_readback(self.package, bad, self.x.bound, self.x.pins)
+
+    def test_current_c6_physical_descriptors_must_match_the_new_native_state(self):
+        bad = copy.deepcopy(self.x.held)
+        bad["r15CurrentGuard"]["currentC6Files"]["readbackSHA256"] = "0" * 64
+        with self.assertRaises(ValueError):
+            self.package.r15_authority_evidence.phase_readback(self.package, bad, self.x.bound, self.x.pins)
+
+    def test_owner_record_cannot_authorize_an_extra_task_field(self):
+        bad = copy.deepcopy(self.x.held)
+        bad["taskCall"]["data"]["input"]["extra"] = True
+        self.x.evidence.add(self.x.refs["heldObservation"], self.x.b.encoded(bad))
+        with self.assertRaises(ValueError):
+            self.x.check()
+
+    def test_post_task_guard_cannot_assert_clean_case(self):
+        bad = copy.deepcopy(self.x.held)
+        bad["r15CurrentGuard"]["currentRestoration"]["preTaskCleanCaseClaimed"] = True
+        with self.assertRaises(ValueError):
+            self.package.r15_authority_evidence.phase_readback(self.package, bad, self.x.bound, self.x.pins)
+
+    def test_current_final_checker_does_not_call_live_or_mutating_primitives(self):
+        with mock.patch.object(Path, "read_bytes", side_effect=AssertionError("filesystem")), \
+             mock.patch.object(sqlite3, "connect", side_effect=AssertionError("database")), \
+             mock.patch.object(subprocess, "run", side_effect=AssertionError("process")), \
+             mock.patch.object(self.package.nativeEnv["guard"], "guard", side_effect=AssertionError("native guard")), \
+             mock.patch.object(self.package.nativeEnv["credentialRuntime"], "capture_current", side_effect=AssertionError("capture")):
+            result = self.x.check()[0]
+        self.assertFalse(result["nativeQualificationCreated"])
+
+    def test_current_campaign_retains_old_refusals_and_validation_without_relabeling(self):
+        value = self.package.r15_history_evidence.campaign_history(
+            self.package, self.x.bound, self.x.refs, self.x.evidence)
+        self.assertFalse(value["oldPlanOrValidationReplayedOnCurrentHost"])
+        self.assertNotEqual(value["originalPlanManifestSHA256"], self.x.bound["authority"]["sourceManifestSHA256"])
+
+    def test_old_refused_validation_observer_raw_cannot_be_rewritten(self):
+        self.x.evidence.add(self.x.refs["historicalValidationObserverFailure"], b"SYNTHETIC replacement failure\n")
+        with self.assertRaises(ValueError):
+            self.package.r15_history_evidence.campaign_history(self.package, self.x.bound, self.x.refs, self.x.evidence)
+
+    def test_new_transport_uses_all_actual_bundle_assets_and_the_current_helper(self):
+        history = {"executionHost": self.package.nativeEnv["common"].SOURCE_HOST,
+                   "proof": {"synthetic": "tested independently with the retained real checker"},
+                   "offlineCompositionSHA256": "a" * 64}
+        with mock.patch.object(self.package.r15_history_evidence, "transport", return_value=history):
+            result = self.package.r15_transport_evidence.check(self.package, self.x.index, self.x.links,
+                self.x.evidence, self.x.host, self.x.pins)
+        self.assertEqual(result["currentRestoration"], self.x.bound["campaign"]["restoration"])
+        self.assertEqual(result["currentCold"], self.x.bound["campaign"]["cold"])
+
+    def test_current_inventory_or_gate_cannot_be_swapped_with_historical_evidence(self):
+        for key in ("sourceInventory", "coldGate"):
+            with self.subTest(key=key):
+                identity = self.x.links["transport"][key]
+                original = self.x.evidence.raw[identity]
+                self.x.evidence.add(identity, {"synthetic": "wrong generation"})
+                try:
+                    with self.assertRaises(ValueError):
+                        self.package.r15_transport_evidence.check(self.package, self.x.index, self.x.links,
+                            self.x.evidence, self.x.host, self.x.pins)
+                finally:
+                    self.x.evidence.add(identity, original)
+
+
+class RetainedHistoryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.package = F.load()
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.x = F.HistoryFixture(self.package, Path(self.temp.name))
+
+    def test_original_transport_cold_and_failed_restore_are_history_without_an_invented_index(self):
+        with self.x.oracles():
+            proof = self.package.r15_history_evidence.transport(self.package, self.x.f.links, self.x.f.evidence())
+        self.assertEqual(proof["executionHost"], self.x.value.host)
+        self.assertFalse(proof["historicalIndexCreated"])
+        self.assertFalse(proof["currentFinalEnvironmentClaimed"])
+        self.assertTrue(proof["proof"]["coldProofCheckedOffline"])
+
+    def test_original_fix_first_remains_distinct_from_later_authority(self):
+        proof = self.x.historical_recovery()
+        self.assertEqual(proof["historicalVerdict"], "FIX_FIRST")
+        self.assertEqual(proof["historicalTerminalSequence"], 7596)
+        self.assertFalse(proof["historicalEvidenceRelabeled"])
+
+    def test_old_fix_first_cannot_be_reclassified_approve(self):
+        value = copy.deepcopy(self.x.f.values["recovery-observation"])
+        value["events"][-1]["data"]["verdict"] = "APPROVE"
+        self.x.f.add("recovery-observation", value)
+        with self.assertRaises(ValueError):
+            self.x.historical_recovery()
+
+    def test_old_view_and_epoch_predicates_remain_complete_as_historical_receipts(self):
+        with self.x.oracles():
+            retained = self.package.r15_history_evidence.transport(self.package, self.x.f.links, self.x.f.evidence())
+            result = self.package.r15_history_evidence.retained_adapters(self.package, retained["links"],
+                self.x.f.evidence(), self.x.value.host, self.x.value.pins,
+                {name: self.x.policy(name) for name in ("nativeRecoveryAdapter", "observationAdapter")},
+                self.x.value.operators)
+        self.assertEqual(set(result), {"nativeRecoveryAdapter", "observationEpoch"})
+        self.assertTrue(all(value["currentPhysicalHostClaimedByHistoricalReceipt"] is False for value in result.values()))
+
+    def test_old_physical_view_cannot_be_attached_as_current_on_new_handoff(self):
+        value = copy.deepcopy(self.x.f.values["dispatch"])
+        value["r13HistoricalReadonlyView"] = {"synthetic": "old physical view"}
+        self.x.f.add("dispatch", value)
+        with self.x.oracles():
+            retained = self.package.r15_history_evidence.transport(self.package, self.x.f.links, self.x.f.evidence())
+            with self.assertRaises(ValueError):
+                self.package.r15_history_evidence.retained_adapters(self.package, retained["links"],
+                    self.x.f.evidence(), self.x.value.host, self.x.value.pins,
+                    {name: self.x.policy(name) for name in ("nativeRecoveryAdapter", "observationAdapter")},
+                    self.x.value.operators)
+
+
+class SourceAndContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.package = F.load()
+
+    def test_historical_restorer_keeps_its_actual_file_expected_count_format(self):
+        value = self.package.external["legacyRestorer"]
+        self.assertEqual(value["manifest"]["schema"], "sol-v11-transport-restore-source-r13")
+        self.assertEqual(value["manifest"]["expectedTestCount"], 42)
+        self.assertNotIn("testCount", value["manifest"])
+        self.assertNotIn("entrypoint", value["manifest"])
+        self.assertIn("driver_r13.py", value["files"])
+
+    def test_exact_24_key_20_stage_contract_and_packer_remain_retained(self):
+        V = self.package.historical.support.base
+        contract = V.parse(self.package.historical.support.raw["original-contract.json"])
+        self.assertEqual(len(contract["topLevelKeys"]), 24)
+        self.assertEqual(len(contract["stages"]), 20)
+        self.assertEqual(V.PACKER_SHA, "ee5710ed864b39ed4c33d42836a612f0643b736dc4b3e8024794a8bb38a21e51")
+
+    def test_native_completion_signed_c_merge_atlas_and_audit_predicates_are_not_replaced(self):
+        V = self.package.historical.support.base
+        function = M.core_validator(self.package, {})
+        for name in ("check_completion", "check_candidate_and_merge", "check_atlas",
+                     "check_history", "check_audit", "check_scope_reconciliation", "audit_projection"):
+            with self.subTest(name=name):
+                self.assertIs(function.__globals__[name], getattr(V, name))
+
+    def test_current_qualifications_have_distinct_current_manifests_and_real_workflow_contracts(self):
+        self.assertEqual(set(M.CURRENT), {"restorer", "credentials", "nativeBridge", "tail", "finalValidator"})
+        for name in M.CURRENT:
+            policy, operator = M.current_policy(self.package, name)
+            self.assertEqual(policy["format"], "r13-handoff-results")
+            self.assertGreater(policy["tests"], 0)
+            self.assertEqual(len(operator), 64)
+        self.assertEqual(M.CURRENT["tail"][1], ".github/workflows/sol-v11-tail-r15.yml")
+        self.assertNotEqual(M.current_policy(self.package, "finalValidator")[0]["manifest"],
+                            self.package.historical.sourceManifestSHA256)
+
+
+if __name__ == "__main__":
+    unittest.main()

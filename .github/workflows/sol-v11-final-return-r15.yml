@@ -1,0 +1,199 @@
+name: SOL V11 Final Return R15 Qualification
+on:
+  push:
+    branches: [sol-v11-operators]
+    paths:
+      - script/sol-v11-final-return-r15/**
+      - .github/workflows/sol-v11-final-return-r15.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Verify frozen sources and compile only
+        run: |
+          python - <<'PY'
+          import ast, hashlib, json, os
+          from pathlib import Path
+          source = Path("script/sol-v11-final-return-r15").resolve()
+          evidence = Path("r15-final-return-evidence")
+          evidence.mkdir()
+          expected = "d1e5890d0db6667cc1534f6c999d267f268a1688d7f646e19ea2a0fdee5a7527"
+          metadata = {
+              "schema": "sol-github-qualification-context-r13",
+              "runID": int(os.environ["GITHUB_RUN_ID"]),
+              "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "headSHA": os.environ["GITHUB_SHA"],
+              "jobKey": os.environ["GITHUB_JOB"],
+              "workflow": ".github/workflows/sol-v11-final-return-r15.yml",
+              "workflowName": os.environ["GITHUB_WORKFLOW"],
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "sourceManifestSHA256": expected,
+          }
+          def save(name, value):
+              (evidence / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+          save("run-metadata.json", metadata)
+          raw = (source / "source-manifest.json").read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == expected, "Frozen source manifest differs"
+          manifest = json.loads(raw)
+          assert manifest["schema"] == "sol-native-final-return-source-r15"
+          assert manifest["testCount"] == 26
+          assert len(manifest["files"]) == 11
+          assert len({r["path"] for r in manifest["files"]}) == 11
+          rows = []
+          for row in manifest["files"]:
+              path = source / row["path"]
+              assert path.resolve() == path and path.is_relative_to(source) and path.is_file()
+              data = path.read_bytes()
+              assert len(data) == row["bytes"], row["path"]
+              assert hashlib.sha256(data).hexdigest() == row["sha256"], row["path"]
+              if path.suffix == ".py":
+                  ast.parse(data, filename=row["path"])
+                  compile(data, row["path"], "exec")
+              rows.append(dict(row))
+          save("source-roster.json", {
+              "schema": "sol-r13-source-roster",
+              "sourceManifestSHA256": expected,
+              "status": "PASS", "files": rows, "compiledPythonSources": True,
+              "sourceCommit": os.environ["GITHUB_SHA"], "runID": int(os.environ["GITHUB_RUN_ID"]),
+              "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "nativeOperationPerformed": False,
+          })
+          (evidence / "source-manifest.json").write_bytes(raw)
+          dependencies = manifest["externalDependencies"]
+          def dependency(label, directory, digest):
+              directory = Path(directory).resolve()
+              raw = (directory / "source-manifest.json").read_bytes()
+              assert hashlib.sha256(raw).hexdigest() == digest, (label, "exact dependency manifest required")
+              value = json.loads(raw); members = value["files"]
+              legacy = digest == "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab"
+              if legacy:
+                  assert value["schema"] == "sol-v11-transport-restore-source-r13"
+                  assert value["revision"] == 2 and value["expectedTestCount"] == 42 and len(members) == 9
+              field = "file" if legacy else "path"
+              assert members and len(members) == len({row[field] for row in members})
+              for row in members:
+                  path = directory / row[field]
+                  assert path.resolve() == path and path.is_relative_to(directory) and path.is_file()
+                  data = path.read_bytes()
+                  assert len(data) == row["bytes"] and hashlib.sha256(data).hexdigest() == row["sha256"], (label, row[field])
+                  if path.suffix == ".py":
+                      ast.parse(data, filename=str(path))
+                      compile(data, str(path), "exec")
+              return {"sourceManifestSHA256": digest, "directory": str(directory),
+                      "schema": value["schema"], "testCount": value.get("testCount", value.get("expectedTestCount")),
+                      "files": members, "historicalTestsExecuted": 0}, value
+          directories = {
+              "nativeBridge": "script/sol-native-recovery-r15/native-bridge",
+              "restorer": "script/sol-native-recovery-r15/restore",
+              "credentials": "script/sol-native-recovery-r15/credentials",
+              "nativeR6": "script/sol-native-recovery-r15/shared/native-round-r14-r6",
+              "historicalHandoff": "script/sol-native-recovery-r15/shared/handoff-r13-r3",
+              "handoffR14": "script/sol-native-recovery-r15/shared/handoff-r14-r5",
+              "legacyRestorer": "script/sol-native-recovery-r15/shared/restorer-r13",
+              "historicalFinal": "script/sol-v11-final-return-r13",
+              "historicalTail": "script/sol-v11-tail-r13-r2",
+              "c2": "script/sol-c2-supplement-r14",
+              "tail": "script/sol-v11-tail-r15",
+          }
+          assert set(dependencies) == set(directories)
+          records = {label: dependency(label, directory, dependencies[label])[0]
+                     for label, directory in directories.items()}
+          save("dependency-roster.json", {"schema": "sol-final-complete-dependency-rosters-r15",
+               "sourceManifestSHA256": expected, "sourceCommit": os.environ["GITHUB_SHA"],
+               "runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+               "status": "PASS", "packages": records, "nativeOperationPerformed": False,
+               "historicalTestsExecuted": 0})
+          print("Verified current members, every complete dependency and Python syntax; no native operation.")
+          PY
+      - name: Run synthetic qualification and retain every actual outcome
+        run: |
+          python - <<'PY'
+          import collections, json, os, sys, time, unittest
+          from pathlib import Path
+          source = Path("script/sol-v11-final-return-r15").resolve()
+          evidence = Path("r15-final-return-evidence").resolve()
+          sys.path.insert(0, str(source))
+          assert sys.platform.startswith("linux"), "Qualification is Linux-only"
+          class Result(unittest.TextTestResult):
+              def __init__(self, *args, **kwargs):
+                  super().__init__(*args, **kwargs)
+                  self.observed = {}
+                  self.started = {}
+              def startTest(self, test):
+                  super().startTest(test)
+                  self.started[test.id()] = time.perf_counter()
+                  self.observed[test.id()] = {"id": test.id(), "status": "RUNNING"}
+              def mark(self, test, status):
+                  row = self.observed.setdefault(test.id(), {"id": test.id(), "status": "RUNNING",
+                                                             "durationSeconds": 0.0})
+                  row["status"] = status
+              def addSuccess(self, test):
+                  super().addSuccess(test); self.mark(test, "PASS")
+              def addFailure(self, test, error):
+                  super().addFailure(test, error); self.mark(test, "FAIL")
+              def addError(self, test, error):
+                  super().addError(test, error); self.mark(test, "ERROR")
+              def addSkip(self, test, reason):
+                  super().addSkip(test, reason); self.mark(test, "SKIP")
+              def addExpectedFailure(self, test, error):
+                  super().addExpectedFailure(test, error); self.mark(test, "EXPECTED_FAILURE")
+              def addUnexpectedSuccess(self, test):
+                  super().addUnexpectedSuccess(test); self.mark(test, "UNEXPECTED_SUCCESS")
+              def addSubTest(self, test, subtest, error):
+                  super().addSubTest(test, subtest, error)
+                  if error is not None:
+                      self.mark(test, "FAIL" if issubclass(error[0], test.failureException) else "ERROR")
+              def stopTest(self, test):
+                  started = self.started.get(test.id())
+                  row = self.observed.setdefault(test.id(), {"id": test.id(), "status": "RUNNING"})
+                  row["durationSeconds"] = time.perf_counter() - started if started is not None else 0.0
+                  super().stopTest(test)
+          suite = unittest.defaultTestLoader.discover(str(source), pattern="test_final_return_r15.py", top_level_dir=str(source))
+          discovered = suite.countTestCases()
+          with (evidence / "tests.log").open("w") as stream:
+              result = unittest.TextTestRunner(stream=stream, verbosity=2, resultclass=Result).run(suite)
+          tests = list(result.observed.values())
+          counts = dict(collections.Counter(row["status"] for row in tests))
+          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 26
+                    and counts == {"PASS": 26} and not result.skipped
+                    and not result.expectedFailures and not result.unexpectedSuccesses)
+          report = {
+              "schema": "sol-r13-unittest-results", "expectedTests": 26, "discoveredTests": discovered,
+              "testsRun": result.testsRun, "successful": passed,
+              "historicalTestsExecuted": 0, "currentIntegrationTests": discovered,
+              "failures": [{"id": t.id(), "traceback": trace} for t, trace in result.failures],
+              "errors": [{"id": t.id(), "traceback": trace} for t, trace in result.errors],
+              "skipped": [{"id": t.id(), "reason": reason} for t, reason in result.skipped],
+              "expectedFailures": [{"id": t.id(), "traceback": trace} for t, trace in result.expectedFailures],
+              "unexpectedSuccesses": [t.id() for t in result.unexpectedSuccesses],
+              "nativeOperationPerformed": False,
+          }
+          (evidence / "test-results.json").write_text(json.dumps(report, indent=2) + "\n")
+          (evidence / "test-outcomes.json").write_text(json.dumps({
+              "schema": "sol-r13-unittest-outcomes", "tests": tests, "counts": counts,
+          }, indent=2) + "\n")
+          print((evidence / "tests.log").read_text())
+          print(json.dumps({"testsRun": result.testsRun, "successful": passed, "counts": counts}))
+          if not passed:
+              raise SystemExit(1)
+          PY
+      - name: Retain source roster, actual outcomes and complete logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-v11-final-return-r15-qualification
+          path: r15-final-return-evidence/
+          if-no-files-found: error
+          retention-days: 90

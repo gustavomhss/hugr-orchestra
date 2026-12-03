@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Offline FinalR15: retained FIX_FIRST, fresh actual authority and two candidate C2 gates.
+
+The original twenty-stage/24-key contract, native completion, signed candidate,
+merge, Atlas and independent-audit predicates remain byte-exact retained sources.
+This adapter creates no native input, consent, verdict, audit, signature or ZIP.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+import types
+
+ENTRY = "validate_final_return_r15.py"
+HERE = Path(__file__).resolve().parent
+HISTORICAL_DYNAMIC = {
+    "nativeRecoveryAdapter": "0cbd66843db8835dc0216b0e8d2a3e6755aaf82be680f365c7ad2e0f42c6f889",
+    "observationAdapter": "d1892b9f9310d32bb2bb816335a98f97d6c32fa0972792975b14272db66a6d8c",
+    "handoff": "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be",
+    "tail": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
+    "finalValidator": "0d904286c5bb60c3d0d3668a24a3df984ce46390c641a43498ce7902b3281e25",
+}
+CURRENT = {
+    "restorer": ("driver_r15.py", ".github/workflows/sol-native-recovery-r15.yml"),
+    "credentials": ("credential_cold_r15.py", ".github/workflows/sol-native-recovery-r15.yml"),
+    "nativeBridge": ("native_bridge_r15.py", ".github/workflows/sol-native-recovery-r15.yml"),
+    "tail": ("tail_r15.py", ".github/workflows/sol-v11-tail-r15.yml"),
+    "finalValidator": (ENTRY, ".github/workflows/sol-v11-final-return-r15.yml"),
+}
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def load_package(expected, paths, dependencies, directory=None):
+    directory = HERE if directory is None else Path(directory)
+    need(directory.is_absolute() and directory.resolve(strict=True) == directory,
+         "Physical source directory required")
+    manifest_raw = (directory / "source-manifest.json").read_bytes()
+    need(re.fullmatch("[a-f0-9]{64}", expected or "") and sha(manifest_raw) == expected,
+         "FinalR15 source manifest differs")
+    manifest = json.loads(manifest_raw)
+    found = [row for row in manifest["files"] if row.get("path") == "r15_source.py"]
+    need(len(found) == 1, "Exactly one source loader descriptor is required")
+    path = directory / "r15_source.py"
+    need(path.resolve(strict=True) == path, "Physical source loader required")
+    raw = path.read_bytes()
+    need(len(raw) == found[0]["bytes"] and sha(raw) == found[0]["sha256"],
+         "FinalR15 source loader bytes changed")
+    loader = types.ModuleType("verified_final_r15_source")
+    loader.__file__ = str(path)
+    exec(compile(raw, str(path), "exec"), loader.__dict__)
+    package = loader.load_package(directory, expected, paths, dependencies)
+    need(package.sourceBuffers[ENTRY] == loader.read(directory / ENTRY),
+         "Loaded FinalR15 entry bytes differ")
+    return package
+
+
+def current_policy(package, name):
+    entry, workflow = CURRENT[name]
+    if name == "finalValidator":
+        manifest, expected, files = package.sourceManifest, package.sourceManifestSHA256, package.sourceBuffers
+    else:
+        item = package.external[name]
+        manifest, expected, files = item["manifest"], item["manifestSHA256"], item["files"]
+    V = package.historical.support.base
+    V.need(type(manifest.get("testCount")) is int and manifest["testCount"] > 0 and entry in files,
+           "Qualified current source test contract/entry differs")
+    return {"manifest": expected, "tests": manifest["testCount"],
+            "modules": {path: V.sha(raw) for path, raw in files.items()},
+            "workflow": workflow, "format": "r13-handoff-results",
+            "rosterSchema": "sol-r13-source-roster"}, V.sha(files[entry])
+
+
+def source_qualifications(package, links, evidence, execution_sha, post_hold_sha):
+    old = package.historical
+    V, Q = old.support.base, old.qualifications
+    original = package.oldEntry
+    V.need(execution_sha == original.HISTORICAL_EXECUTION_SHA
+           and post_hold_sha == original.HISTORICAL_POST_HOLD_SHA,
+           "Original V11 source qualifications must remain byte-exact")
+    v11 = V.check_source_qualifications(links, evidence, execution_sha, post_hold_sha)
+    refs = links["r13"]["sourceQualifications"]
+    names = set(Q.STATIC_PACKAGES) | set(HISTORICAL_DYNAMIC)
+    V.need(set(refs) == names, "Retained R13 source qualification roster differs")
+    historical_policies = dict(Q.STATIC_PACKAGES)
+    historical_operators = {}
+    for name, expected in HISTORICAL_DYNAMIC.items():
+        historical_policies[name], historical_operators[name] = original.dynamic_policy(
+            V, Q, refs[name], evidence, name, expected, old.authority, old.native_adapter, old.index_epoch)
+    historical = {name: Q.check(V, refs[name], evidence, historical_policies[name], name)
+                  for name in sorted(names)}
+    current_refs = links["r15"]["sourceQualifications"]
+    V.need(set(current_refs) == set(CURRENT), "Current source qualification roster differs")
+    policies, operators, current = {}, {}, {}
+    for name in sorted(CURRENT):
+        policies[name], operators[name] = current_policy(package, name)
+        current[name] = Q.check(V, current_refs[name], evidence, policies[name], name)
+    return ({"historicalV11Dependencies": v11, "retainedR13ActualPackages": historical,
+             "r15ActualPackages": current}, policies, operators, historical_policies, historical_operators)
+
+
+def core_validator(package, expected):
+    old = package.historical
+    S, F, V = old.support, old.frozen, old.support.base
+    saved = {}
+
+    def transport(index, links, evidence, host, mapping_sha, helper_sha):
+        V.need(mapping_sha == expected["transportMapSHA256"]
+               and helper_sha == expected["restorationHelperSHA256"], "Core current transport arguments differ")
+        result = package.r15_transport_evidence.check(package, index, links, evidence, host, expected)
+        saved["transport"] = result
+        return result
+
+    def qualifications(links, evidence, execution_sha, post_hold_sha):
+        result, policies, operators, historical_policies, historical_operators = source_qualifications(
+            package, links, evidence, execution_sha, post_hold_sha)
+        saved.update(policies=policies, operators=operators, historicalPolicies=historical_policies,
+                     historicalOperators=historical_operators, sourceQualification=result)
+        return result
+
+    def authority(links, evidence, observation, completion, host):
+        policies, operators = saved["policies"], saved["operators"]
+        current, bound, owner, proof = package.r15_authority_evidence.check(
+            package, links, evidence, observation, completion, host, expected, policies, operators)
+        current_q = saved["sourceQualification"]["r15ActualPackages"]
+        for name, actual in (("nativeBridge", bound["qualification"]), ("credentials", bound["campaign"]["cold"]["qualification"])):
+            V.need(actual == current_q[name], "Actual current qualification differs from the bundle: " + name)
+        retained = package.r15_history_evidence.transport(package, links, evidence)
+        old_policies, old_operators = saved["historicalPolicies"], saved["historicalOperators"]
+        history = package.r15_history_evidence.historical_recovery(
+            package, retained["links"], evidence, retained["executionHost"], retained["pins"],
+            owner, old_policies["nativeRecoveryAdapter"])
+        history["retainedAdapters"] = package.r15_history_evidence.retained_adapters(
+            package, retained["links"], evidence, retained["executionHost"], retained["pins"], old_policies, old_operators)
+        history["r14CampaignHistory"] = package.r15_history_evidence.campaign_history(
+            package, bound, links["r15"], evidence)
+        tail = package.r15_tail_evidence.check(package, links, evidence, observation, completion, host, expected,
+            policies["tail"], operators["tail"], policies["nativeBridge"],
+            package.handoffBridge["operatorSHA256"], proof)
+        return {"currentR15Authority": current, "retainedPredecessorHistory": history, "currentR15Tail": tail,
+                "historicalEvidenceRelabeled": False, "nativeAuthorityCreated": False}
+
+    source = F.function_text(S.raw["validate_final_return_v11.py"], "validate")
+    before = 'links.get("schema") == "sol-final-return-crosslinks-v11"'
+    V.need(source.count(before) == 1, "Unique final crosslinks schema seam required")
+    source = source.replace(before, 'links.get("schema") == "sol-final-return-crosslinks-r15"', 1)
+    V.need(source.count('links["v11"]') == 4, "Exactly four current owner/Task stage references required")
+    source = source.replace('links["v11"]', 'links["r15"]')
+    before = 'evidence = Evidence(root, index["evidence"], contract["evidenceRecordFields"])'
+    V.need(source.count(before) == 1, "Unique bounded evidence snapshot seam required")
+    source = source.replace(before,
+        'evidence = _snapshot(root, index["evidence"], contract["evidenceRecordFields"], links_id)', 1)
+    namespace = dict(vars(V), check_transport=transport, check_source_qualifications=qualifications,
+        check_v11_authority=authority,
+        _snapshot=lambda root, rows, fields, links_id: package.r15_evidence.snapshot(
+            package, root, rows, fields, links_id))
+    exec(compile(source, "<final-r15-original-contract-with-explicit-current-hooks>", "exec"), namespace)
+    return namespace["validate"]
+
+
+EXPECTED_PINS = {"bindingSHA256", "transportMapSHA256", "restorationReadbackSHA256", "coldGateSHA256",
+                 "sourceDatabaseInventorySHA256", "nativeBoundaryFactsSHA256", "restorationHelperSHA256"}
+
+
+def validate(package, root, index_raw, links_id, host, expected, previous_sha, packer_sha, projection=False):
+    old = package.historical; V = old.support.base
+    V.need(set(expected) == EXPECTED_PINS and all(V.digest(value) for value in expected.values()),
+           "Seven explicit actual current proof digests required")
+    original = package.oldEntry
+    contract = V.parse(old.support.raw["original-contract.json"])
+    result = core_validator(package, expected)(root, index_raw, links_id, contract, host,
+        expected["transportMapSHA256"], expected["restorationHelperSHA256"], previous_sha,
+        original.HISTORICAL_EXECUTION_SHA, original.HISTORICAL_POST_HOLD_SHA, packer_sha, projection)
+    index = V.parse(index_raw)
+    evidence = package.r15_evidence.snapshot(package, root, index["evidence"], contract["evidenceRecordFields"], links_id)
+    links = evidence.json(links_id); refs = links["r15"]
+    stages = {row["stage"]: row for row in index["native_stages"]}
+    additional = {
+        "readiness": [refs["restorationBundle"], refs["coldBundle"], links["transport"]["mapping"],
+                      links["transport"]["bootstrap"], links["transport"]["coldGate"]],
+        "native_plan_review": [refs["authorityBundle"], refs["authorityExport"], refs["currentReview"],
+            refs["campaign"], refs["c6Readback"], refs["historicalFixFirst"], refs["historicalValidationPreparation"],
+            refs["historicalValidationEnvelope"], refs["historicalPlanReconciliation"],
+            refs["historicalPlanObserverFailure"], refs["historicalValidationObserverFailure"], refs["historicalR14C6"],
+            links["r13"]["recovery"]["observation"], links["r13"]["recovery"]["historicalInspectionFailure"],
+            links["r13"]["recovery"]["historicalMapsView"], links["r13"]["observationEpoch"]["receipt"],
+            links["r13"]["observationEpoch"]["historicalObservationFailure"]],
+        "native_presentation": [refs["ownerPreparation"]],
+        "worker_execution": [refs["heldObservation"]],
+        "relay_evaluations": [refs["heldObservation"], refs["tailProvenance"], refs["c2Publication"], refs["tailOperation"]],
+        "current_linux_ci": [refs["c2SourceQualification"], refs["c2Publication"]],
+    }
+    for name, values in additional.items():
+        V.need(set(values) <= set(stages[name]["evidence_refs"]), "Stage omits actual current/historical evidence: " + name)
+    result.update(schema="sol-final-return-validation-r15", sourceManifestSHA256=package.sourceManifestSHA256,
+        historicalFinalSourceManifestSHA256=old.sourceManifestSHA256,
+        checkpointSourceHost=package.nativeEnv["common"].SOURCE_HOST,
+        historicalNativeProofHost=package.nativeEnv["common"].SOURCE_HOST,
+        v11SourceHost=old.frozen.V11_HOST, runtimeDeltaSourceHost=old.frozen.DELTA_HOST,
+        historicalEvidenceRelabeled=False, freshC6ReceiptVerified=True,
+        c6ReexecutedByThisGuard=False, liveHostObservedByThisGuard=False)
+    result["currentAndHistoricalTransport"] = result.pop("historicalRestoration")
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-dir", type=Path, default=HERE)
+    parser.add_argument("--source-manifest-sha256", required=True)
+    parser.add_argument("--dependencies", type=Path, required=True)
+    parser.add_argument("--dependencies-sha256", required=True)
+    parser.add_argument("--staging", type=Path, required=True)
+    parser.add_argument("--index-sha256", required=True)
+    parser.add_argument("--crosslinks-id", required=True)
+    for name in ("run", "job", "attempt"):
+        parser.add_argument("--" + name, type=int, required=True)
+    for name in ("workflow-source", "branch", "binding-sha256", "mapping-sha256",
+                 "restoration-readback-sha256", "cold-gate-sha256", "restoration-helper-sha256",
+                 "source-inventory-sha256", "native-boundary-facts-sha256", "previous-return-sha256"):
+        parser.add_argument("--" + name, required=True)
+    parser.add_argument("--packer-source", type=Path, required=True)
+    parser.add_argument("--projection-only", action="store_true")
+    args = parser.parse_args()
+    dependency_raw = args.dependencies.read_bytes()
+    need(sha(dependency_raw) == args.dependencies_sha256, "Dependency configuration changed")
+    config = json.loads(dependency_raw)
+    need(set(config) == {"schema", "directories", "manifestSHA256"}
+         and config["schema"] == "sol-final-source-dependencies-r15", "Explicit dependency configuration required")
+    paths = {key: Path(value) for key, value in config["directories"].items()}
+    package = load_package(args.source_manifest_sha256, paths, config["manifestSHA256"], args.source_dir)
+    V = package.historical.support.base
+    V.need(V.file_bytes(Path(__file__).resolve()) == package.sourceBuffers[ENTRY], "Actual final entry changed")
+    root = args.staging
+    V.need(root.is_absolute() and root.resolve(strict=True) == root and root.is_dir(), "Physical staging required")
+    raw = V.file_bytes(root / "receipt-index.json")
+    V.need(V.digest(args.index_sha256) and V.sha(raw) == args.index_sha256, "Actual reviewed index bytes changed")
+    host = {"runID": args.run, "jobID": args.job, "attempt": args.attempt,
+            "workflowSource": args.workflow_source, "branch": args.branch}
+    expected = {"bindingSHA256": args.binding_sha256, "transportMapSHA256": args.mapping_sha256,
+        "restorationReadbackSHA256": args.restoration_readback_sha256, "coldGateSHA256": args.cold_gate_sha256,
+        "restorationHelperSHA256": args.restoration_helper_sha256,
+        "sourceDatabaseInventorySHA256": args.source_inventory_sha256,
+        "nativeBoundaryFactsSHA256": args.native_boundary_facts_sha256}
+    result = validate(package, root, raw, args.crosslinks_id, host, expected, args.previous_return_sha256,
+                      V.sha(V.file_bytes(args.packer_source)), args.projection_only)
+    V.need(V.file_bytes(root / "receipt-index.json") == raw, "Actual index changed during validation")
+    print(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (KeyError, TypeError, ValueError, OSError) as error:
+        print(json.dumps({"schema": "sol-final-return-validation-r15", "validation": "HOLD",
+            "error": str(error), "nativeQualificationCreated": False}), file=sys.stderr)
+        raise SystemExit(2)

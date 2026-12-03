@@ -1,6 +1,6 @@
 {
   "schema": "sol-native-tail-source-r15",
-  "revision": 1,
+  "revision": 2,
   "entrypoint": "tail_r15.py",
   "testCount": 32,
   "testPattern": "test_*.py",
@@ -35,8 +35,8 @@
     },
     {
       "path": "test_current_handoff_tail_r15.py",
-      "bytes": 22236,
-      "sha256": "e1e379993abe5a34a82c2ad032d3e28afd2f7ffde4179b43f117d712cfb68a20"
+      "bytes": 22380,
+      "sha256": "b6e7b253c2cf6f1fa24962c439f4a377429013feb25cd87be3b367f6a38ddb7f"
     },
     {
       "path": "test_tail_c2_r15.py",

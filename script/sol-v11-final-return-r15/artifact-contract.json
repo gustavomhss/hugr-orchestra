@@ -1,0 +1,14 @@
+{
+  "schema": "sol-native-final-return-contract-r15",
+  "topLevelKeys": 24,
+  "nativeStages": 20,
+  "originalContractSHA256": "b49280c75703cbf61596cdbd299712ccd0716f5956491a7a7eb60bf087b4ab0b",
+  "packerSHA256": "ee5710ed864b39ed4c33d42836a612f0643b736dc4b3e8024794a8bb38a21e51",
+  "currentQualificationComponents": [
+    "restorer",
+    "credentials",
+    "nativeBridge",
+    "tail",
+    "finalValidator"
+  ]
+}
