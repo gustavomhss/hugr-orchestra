@@ -15,6 +15,14 @@ on:
         description: Optional earlier run that packaged the specified commit
         required: false
         type: string
+      comparison_run:
+        description: Earlier unsigned candidate package run for a same-runner A/B comparison
+        required: false
+        type: string
+      comparison_sha:
+        description: Exact candidate source commit recorded in the second package
+        required: false
+        type: string
       signed_desktop_run:
         description: Optional release-desktop run whose Intel job produced a notarized package of this commit
         required: false
@@ -106,6 +114,13 @@ jobs:
         if: inputs.reuse_packaged_run != ''
         run: ditto -x -k "$RUNNER_TEMP/activity-monitor/orchestra-mac-intel.zip" "$RUNNER_TEMP/activity-monitor"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: inputs.comparison_run != ''
+        with:
+          name: activity-monitor-mac-intel
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.comparison_run }}
+          path: ${{ runner.temp }}/activity-monitor/candidate/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         if: inputs.signed_desktop_run != ''
         with:
           name: desktop-mac-x64
@@ -141,10 +156,12 @@ jobs:
           spctl --assess --type execute "$app"
           jq -n --arg sha "$SOURCE_SHA" --arg run "$SIGNED_RUN" --arg app "$app" '{sourceSHA:$sha,signedRun:$run,executable:($app + "/Contents/MacOS/HuGR Orchestra"),resources:($app + "/Contents/Resources")}' > build.json
       - name: Measure startup and read the declared cache in packaged Desktop
-        timeout-minutes: 6
+        timeout-minutes: 16
         env:
           SOURCE_SHA: ${{ inputs.source_sha }}
           REUSED_RUN: ${{ inputs.reuse_packaged_run }}
+          COMPARISON_RUN: ${{ inputs.comparison_run }}
+          COMPARISON_SHA: ${{ inputs.comparison_sha }}
           SIGNED_RUN: ${{ inputs.signed_desktop_run }}
           EXPECT_BUNDLED_CLI: ${{ inputs.expect_bundled_cli }}
           EXPECT_LAZY_DRAFTS: ${{ inputs.expect_lazy_drafts }}
@@ -626,9 +643,11 @@ jobs:
               if (memberProof?.error) console.error("Packaged Monitor live tree proof failed", memberProof.error)
               assert.ok(monitorReadyMs <= 5000, `Monitor click to live data exceeded 5 seconds (${monitorReadyMs} ms)`)
               assert.ok(authenticatedMs >= 0, "The owned server must record authenticated readiness")
-              assert.ok(sidebarReadyMs <= 5000 && authenticatedMs <= 5000,
-                `Cold launch exceeded 5 seconds (interactive Desktop ${sidebarReadyMs} ms, authenticated sidecar ${authenticatedMs} ms)`)
               if (memberProof?.error) throw memberProof.error
+              if (process.env.RECORD_PAIRED_SAMPLE !== "1") {
+                assert.ok(sidebarReadyMs <= 5000 && authenticatedMs <= 5000,
+                  `Cold launch exceeded 5 seconds (interactive Desktop ${sidebarReadyMs} ms, authenticated sidecar ${authenticatedMs} ms)`)
+              }
             } finally {
               socket.close()
             }
@@ -655,7 +674,43 @@ jobs:
             await desktop.exited
           }
           TS
-          bun .activity-mac-proof.ts
+          if [[ -z "$COMPARISON_RUN" ]]; then
+            bun .activity-mac-proof.ts
+            exit
+          fi
+          [[ -n "$REUSED_RUN" && -z "$SIGNED_RUN" && "$MIGRATED_PROFILE" == true ]]
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ && "$COMPARISON_SHA" =~ ^[a-f0-9]{40}$ && "$SOURCE_SHA" != "$COMPARISON_SHA" ]]
+          baseline="$PWD"
+          sw_vers
+          sysctl -n hw.model hw.logicalcpu
+          for arm in a1 b1 b2 a2; do
+            package_dir="$baseline"
+            source_sha="$SOURCE_SHA"
+            reused_run="$REUSED_RUN"
+            if [[ "$arm" == b* ]]; then
+              package_dir="$baseline/candidate"
+              source_sha="$COMPARISON_SHA"
+              reused_run="$COMPARISON_RUN"
+            fi
+            arm_dir="$baseline/comparison/$arm"
+            mkdir -p "$arm_dir"
+            ditto -x -k "$package_dir/orchestra-mac-intel.zip" "$arm_dir"
+            cp "$package_dir/build.json" "$arm_dir/"
+            app_id="$(plutil -extract CFBundleIdentifier raw -o - "$arm_dir/HuGR Orchestra Beta.app/Contents/Info.plist")"
+            [[ "$app_id" == ai.hugr.orchestra.beta ]]
+            profile="$HOME/Library/Application Support/$app_id"
+            [[ ! -e "$profile" ]]
+            echo "::group::$arm $source_sha from $reused_run"
+            (
+              cd "$arm_dir"
+              SOURCE_SHA="$source_sha" REUSED_RUN="$reused_run" RECORD_PAIRED_SAMPLE=1 bun "$baseline/.activity-mac-proof.ts"
+            )
+            echo '::endgroup::'
+            rm -rf "$profile" "$arm_dir/desktop-tmp" "$arm_dir/HuGR Orchestra Beta.app"
+          done
+          jq -s '[.[] | {source, pinnedBytes, sidebarReadyMs, authenticatedMs, monitorReadyMs, phaseMs, childStartupMs}]' \
+            comparison/{a1,b1,b2,a2}/mac-first-use.json | tee comparison/summary.json
+          jq -e '[.[1], .[2]] | all(.sidebarReadyMs <= 5000 and .authenticatedMs <= 5000)' comparison/summary.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -665,6 +720,8 @@ jobs:
             ${{ runner.temp }}/activity-monitor/monitor-mac-trees.png
             ${{ runner.temp }}/activity-monitor/monitor-mac-cache.png
             ${{ runner.temp }}/activity-monitor/monitor-mac-members.png
+            ${{ runner.temp }}/activity-monitor/comparison/**/*.json
+            ${{ runner.temp }}/activity-monitor/comparison/**/*.png
           if-no-files-found: error
           retention-days: 7
 
