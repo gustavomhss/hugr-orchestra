@@ -197,6 +197,36 @@ describe("atlas controller", () => {
     controller.dispose()
   })
 
+  test("a stale resolved snapshot is not published after switching owners while review is pending", async () => {
+    const staleReview = Promise.withResolvers<AtlasOutput<"review">>()
+    const newSnapshot = Promise.withResolvers<AtlasOutput<"snapshot">>()
+    const oldSnapshot = { ...atlasFixture(), project: "old-project" }
+    const freshSnapshot = { ...atlasFixture(), project: "new-project" }
+    const first = fake({
+      snapshot: async () => oldSnapshot,
+      review: () => staleReview.promise,
+    })
+    const second = fake({
+      snapshot: () => newSnapshot.promise,
+    })
+    const controller = createAtlasController(describeError, { warm: createAtlasWarm() })
+    const selectingOld = controller.select(owner(first.transport))
+    // Let the old snapshot settle but keep the matching review unresolved.
+    await Promise.resolve()
+    await Promise.resolve()
+    const selectingNew = controller.select({ server: "local", directory: "/other-repo", transport: second.transport })
+    staleReview.resolve(review)
+    await selectingOld
+    expect(controller.state.key).toContain("/other-repo")
+    expect(controller.state.snapshot?.project).not.toBe("old-project")
+    expect(controller.state.loading).toBe(true)
+    newSnapshot.resolve(freshSnapshot)
+    await selectingNew
+    expect(controller.state.snapshot?.project).toBe("new-project")
+    expect(controller.state.loading).toBe(false)
+    controller.dispose()
+  })
+
   test("a disposed controller asks nothing", async () => {
     const source = fake()
     const controller = createAtlasController(describeError, { warm: createAtlasWarm() })
