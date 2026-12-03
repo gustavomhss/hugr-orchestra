@@ -153,7 +153,7 @@ export function ReadInspectionCard(props: { value: unknown; status?: string; err
           </>
         )}
       </Show>
-      <Show when={props.output}>
+      <Show when={(state().kind === "receipt" || state().kind === "unavailable") && props.output}>
         <details>
           <summary>{i18n.t("ui.readInspection.output")}</summary>
           <pre tabIndex={0} role="region" aria-label={i18n.t("ui.readInspection.output")}><code>{props.output}</code></pre>

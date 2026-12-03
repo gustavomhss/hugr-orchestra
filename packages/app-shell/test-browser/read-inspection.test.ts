@@ -80,21 +80,25 @@ test("reactive failure, expiry and conflict replace success without claiming del
   const [state, setState] = createStore({ status: "running", error: undefined as string | undefined })
   const host = document.body.appendChild(document.createElement("div"))
   const dispose = render(() => createComponent(ReadInspectionCard, {
-    value: receipt, get status() { return state.status }, get error() { return state.error },
+    value: receipt, output: "previous emitted body", get status() { return state.status }, get error() { return state.error },
   }), host)
   try {
     expect(host.querySelector('[aria-busy="true"]')).not.toBeNull()
     expect(host.textContent).toContain("Waiting for the settled read result")
+    expect(host.querySelector("pre")).toBeNull()
     expect(host.textContent).not.toContain("Source revision")
     setState({ status: "completed", error: undefined })
     expect(host.textContent).toContain("Source revision")
+    expect(host.querySelector("pre")?.textContent).toBe("previous emitted body")
     setState({ status: "error", error: "Read reference expired. Restart with a path read." })
     expect(host.textContent).toContain("This reference expired.")
+    expect(host.querySelector("pre")).toBeNull()
     expect(host.textContent).not.toContain("Source revision")
     setState("error", "The source changed since this reference.")
     expect(host.textContent).toContain("The source changed.")
     setState("error", "Read denied by recipient permission.")
     expect(host.textContent).toContain("The read failed; no new delivery is confirmed.")
+    expect(host.querySelector("pre")).toBeNull()
   } finally { dispose(); host.remove() }
 })
 
