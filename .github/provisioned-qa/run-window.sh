@@ -43,5 +43,20 @@ fi
 
 env CI=true python3 "$workspace/.github/provisioned-qa/custody-launcher.py" "$QA_TOKEN" "$QA_RUNNER_UID" "$QA_RUNNER_GID" "$socket" "$desktop" >"$QA_EVIDENCE/desktop-launch.log" 2>&1 &
 app_pid=$!
-trap 'kill "$app_pid" "$display_pid" "$window_manager_pid" 2>/dev/null || true' EXIT
+finish() {
+  # Log only fixed runtime markers to diagnose this disposable runner setup.
+  # The journey verdict is recorded independently using the physical window.
+  {
+    if test -d "/proc/$app_pid"; then
+      ps -o uid=,comm= -p "$app_pid"
+    fi
+    systemctl show "orch-qa-custody-$QA_TOKEN" -p ActiveState -p SubState -p MainPID
+    stat -c 'custody socket uid=%u mode=%a type=%F' "/run/orch-qa-$QA_TOKEN/custody.sock"
+    cat /proc/sys/kernel/yama/ptrace_scope
+    find /tmp -maxdepth 8 -path '/tmp/orchqa-*/.config/*/logs/*/main.log' -print0 |
+      xargs -0 -r grep -o -E 'activity custody unavailable|sidecar connection started|sidecar connected|app starting' || true
+  } >"$QA_EVIDENCE/runner-environment.txt" 2>&1
+  kill "$app_pid" "$display_pid" "$window_manager_pid" 2>/dev/null || true
+}
+trap finish EXIT
 python3 -u "$workspace/.github/provisioned-qa/drive.py" "$case_name"

@@ -85,6 +85,9 @@ def _filter(tab, query, name):
             right = g.locate(words, action, (1020, anchor[1]+20, 1595, 1010))
             if right and right[0] >= 1200:
                 pos = (right[0] - 150, anchor[1])
+        if not pos and 480 <= anchor[0] <= 590 and 270 <= anchor[1] <= 330:
+            # In the maximized Desktop, the search field is visible at this offset from Docker.
+            pos = (anchor[0] + 710, anchor[1])
         if pos:
             FILTER_FIELDS[tab] = anchor, pos
             return pos, False
@@ -146,11 +149,20 @@ def _row(path, state, name, action=None, timeout=17):
 
 def _read_plan(path, name):
     g.visible("Verify objects", name + "-verify", area=PANEL, click=True, timeout=14)
-    time.sleep(1)
-    png, _, screen = g.capture(name + "-verify-before-filter")
-    if "liveobjectverificationfailed" in g.normalize(screen):
-        g.record("MONITOR-05", "Verify ignored directories on protected storage", "fail", screen[-2000:], png)
-        raise g.Blocked(f"Verify objects returned a read failure ({png})")
+    def verification_state(_, screen):
+        text = g.normalize(screen)
+        if "liveobjectverificationfailed" in text:
+            return "verification refused"
+        if "verifiedobjectsfromthelocaldesktopserver" not in text:
+            return None
+        if "thisreadingispartial" in text and "norowswerereturnedinthispartial" in text:
+            return "partial reading with zero rows"
+        return "verified"
+
+    png, verdict = _poll(name + "-verification", verification_state, timeout=35)
+    if verdict != "verified":
+        g.record("MONITOR-05", "Verify ignored directories on protected storage", "fail", verdict, png)
+        raise g.Blocked(f"Verify objects returned {verdict} ({png})")
     _filter(PLAN, _short(path), name + "-filter")
 
     def state(words, screen):

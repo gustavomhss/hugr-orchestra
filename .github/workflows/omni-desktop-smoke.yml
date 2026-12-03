@@ -9,6 +9,10 @@ on:
       package_run:
         type: string
         required: true
+      journey:
+        type: choice
+        options: [both, stop, custody]
+        default: both
 permissions:
   actions: read
   contents: read
@@ -20,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [stop, custody]
+        case: ${{ fromJSON(inputs.journey == 'both' && '["stop", "custody"]' || format('["{0}"]', inputs.journey)) }}
     env:
       QA_SOURCE: ${{ inputs.source_sha }}
       QA_CASE: ${{ matrix.case }}
