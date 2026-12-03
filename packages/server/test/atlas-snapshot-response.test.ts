@@ -222,10 +222,10 @@ describe("Atlas snapshot validated HTTP response", () => {
     }
   })
 
-  test("charges a cached frozen leaf at its current depth before invoking context", async () => {
+  test("charges a cached immutable subtree at its full depth before invoking context", async () => {
     const value = snapshot()
-    const leaf = Object.freeze({ value: "leaf" })
-    const data = Object.assign(value.data, { extra: leaf as unknown })
+    const subtree = Object.freeze({ nested: Object.freeze({ value: "leaf" }) })
+    const data = Object.assign(value.data, { extra: subtree as unknown })
     const input = source(value)
     const contexts = { calls: 0 }
     const server = serve(input, { context: (location) => {
@@ -237,8 +237,8 @@ describe("Atlas snapshot validated HTTP response", () => {
       const first = await equivalent(server, control)
       await equivalent(server, control)
       await equivalent(server, control)
-      // data is depth 0: the leaf's primitive is at 128, then at 129 after one more wrapper.
-      for (let index = 0; index < 126; index++) data.extra = { child: data.extra }
+      // data is depth 0: the subtree's primitive is at 128, then at 129 after one more wrapper.
+      for (let index = 0; index < 125; index++) data.extra = { child: data.extra }
       expect((await equivalent(server, control)).body).toBe(first.body)
       await equivalent(server, control)
       expect(server.calls.encodes).toBe(2)
@@ -247,7 +247,7 @@ describe("Atlas snapshot validated HTTP response", () => {
       expect((await equivalent(server, control)).body).toBe(first.body)
       expect(server.calls.encodes).toBe(2)
       expect(contexts.calls).toBe(5)
-      data.extra = leaf
+      data.extra = subtree
       expect((await equivalent(server, control)).body).toBe(first.body)
       expect(server.calls).toEqual({ reads: 7, encodes: 3 })
     } finally {
@@ -255,13 +255,14 @@ describe("Atlas snapshot validated HTTP response", () => {
     }
   })
 
-  test("charges every occurrence of a cached frozen leaf against member and weight budgets", async () => {
+  test("charges every occurrence of a cached immutable subtree against member and weight budgets", async () => {
     for (const limit of ["members", "weight"] as const) {
       const value = snapshot()
       const leaf = limit === "members"
         ? Object.freeze(new Array<null>(100_000).fill(null))
         : Object.freeze(["x".repeat(1024 * 1024)])
-      const data = Object.assign(value.data, { extra: leaf as unknown })
+      const subtree = Object.freeze({ first: leaf, second: leaf })
+      const data = Object.assign(value.data, { extra: subtree as unknown })
       const input = source(value)
       const contexts = { calls: 0 }
       const server = serve(input, { context: (location) => {
@@ -273,11 +274,12 @@ describe("Atlas snapshot validated HTTP response", () => {
         const first = await equivalent(server, control)
         await equivalent(server, control)
         await equivalent(server, control)
-        data.extra = Array.from({ length: limit === "members" ? 21 : 65 }, () => leaf)
+        // Each wrapper refers to the same leaf twice. Every occurrence contributes to the input budget.
+        data.extra = Array.from({ length: limit === "members" ? 11 : 33 }, () => subtree)
         expect((await equivalent(server, control)).body, limit).toBe(first.body)
         expect(server.calls.encodes, limit).toBe(1)
         expect(contexts.calls, limit).toBe(3)
-        data.extra = leaf
+        data.extra = subtree
         expect((await equivalent(server, control)).body, limit).toBe(first.body)
         expect(server.calls, limit).toEqual({ reads: 5, encodes: 2 })
       } finally {
