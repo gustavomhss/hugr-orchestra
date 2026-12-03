@@ -54,7 +54,7 @@ function proof() {
     const dist = path.join(cli, "dist")
     const native = process.platform !== "win32"
 
-    // 3. A loopback provider that asks for `go test -v .` once per turn and records what the model received.
+    // 3. A loopback provider that invokes the native tool once per turn and records what the model received.
     const scratch = yield* Effect.acquireRelease(
       Effect.promise(async () => realpath(await mkdtemp(path.join(os.tmpdir(), "lean-native-product-")))),
       (dir) => Effect.promise(() => rm(dir, { recursive: true, force: true })),
@@ -107,7 +107,7 @@ function proof() {
 
     // 4. The shipped binary, serving.
     const env: Record<string, string> = { PATH: process.env.PATH!, HOME: scratch, USERPROFILE: scratch, ORCHESTRA_TEST_HOME: scratch,
-      ...(native ? { SHELL: "/bin/bash", LC_ALL: "C" } : {}),
+      ...(native ? { SHELL: "/bin/bash", LC_ALL: "C", LEAN_PROOF_TOOLCHAIN_PATH: process.env.PATH! } : {}),
       XDG_DATA_HOME: path.join(scratch, "data"), XDG_CACHE_HOME: path.join(scratch, "cache"), XDG_CONFIG_HOME: path.join(scratch, "config"), XDG_STATE_HOME: path.join(scratch, "state"),
       ORCHESTRA_CONFIG_DIR: globalConfig,
       ORCHESTRA_SERVER_PASSWORD: password, ORCHESTRA_INHERIT_CREDENTIALS: "0", ORCHESTRA_DISABLE_MODELS_FETCH: "true",
@@ -152,6 +152,8 @@ function proof() {
     const leanCli = path.join(leanPrefix, "node_modules/.bin/hugr-lean")
     const activate = (verb: "on" | "off" | "status" | "--version") => run(leanCli, [verb], scratch, env)
     if (native) {
+      // System login profiles may reset PATH and drop the Node and Go versions set up by CI.
+      yield* Effect.promise(() => Bun.write(path.join(scratch, ".bash_profile"), 'export PATH="$LEAN_PROOF_TOOLCHAIN_PATH"\n'))
       const leanInstall = yield* run("npm", ["install", "--prefix", leanPrefix, "--ignore-scripts", "--offline", "--no-audit",
         "--no-fund", "--no-package-lock", pinnedArchive], scratch, env)
       expect(leanInstall.exitCode, leanInstall.stderr.toString()).toBe(0)
