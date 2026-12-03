@@ -286,7 +286,7 @@ export async function exercisePackagedMonitor(input: {
   }
 }
 
-function packagedRenderer(value: string) {
+export function packagedRenderer(value: string) {
   const url = URL.parse(value)
   return url?.protocol === "oc:" && url.hostname === "renderer" && url.pathname === "/index.html" &&
     (url.search === "" || url.search === "?splash")
@@ -296,7 +296,7 @@ function loopback(hostname: string) {
   return hostname === "127.0.0.1" || hostname === "localhost" || hostname === "[::1]"
 }
 
-async function waitFor<T>(description: string, read: () => Promise<T | undefined>, timeout = 30_000) {
+export async function waitFor<T>(description: string, read: () => Promise<T | undefined>, timeout = 30_000) {
   const deadline = Date.now() + timeout
   do {
     const result = await read()
@@ -306,7 +306,7 @@ async function waitFor<T>(description: string, read: () => Promise<T | undefined
   throw new Error(`Timed out waiting for ${description}`)
 }
 
-async function connect(url: URL) {
+export async function connect(url: URL) {
   const socket = new WebSocket(url)
   const pending = new Map<number, ReturnType<typeof Promise.withResolvers<unknown>>>()
   let sequence = 0
