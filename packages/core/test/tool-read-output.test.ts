@@ -12,6 +12,7 @@ import { PermissionV2 } from "@orchestra/core/permission"
 import { AbsolutePath, PositiveInt } from "@orchestra/core/schema"
 import { SessionV2 } from "@orchestra/core/session"
 import { ToolOutputStore } from "@orchestra/core/tool-output-store"
+import { FileReads } from "@orchestra/core/tool/file-reads"
 import { ReadTool } from "@orchestra/core/tool/read"
 import { ReadToolFileSystem } from "@orchestra/core/tool/read-filesystem"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
@@ -22,7 +23,7 @@ import { settleTool, toolIdentity } from "./lib/tool"
 
 const it = testEffect(Layer.empty)
 const sessionID = SessionV2.ID.make("ses_read_output")
-const fragments = "JSONL source fragments: concatenate each record's decoded text in order.\n"
+const fragments = "JSONL source fragments: concatenate each record's decoded text in order."
 const Fragment = Schema.Struct({ line: PositiveInt, part: PositiveInt, text: Schema.String })
 const Continuation = Schema.Struct({ path: Schema.String, offset: PositiveInt })
 
@@ -93,7 +94,7 @@ describe("read output recovery through canonical settlement", () => {
         expect(recovered).toBe(yield* Effect.promise(() => Bun.file(artifact).text()))
         const continuation = splitContinuation(recovered)
         expect(continuation.input).toEqual({ path: "long.txt", offset: 2 })
-        const acquired = decodeFragments(continuation.body, 1)
+        const acquired = decodeFragments(recovered, 1)
         expect(Buffer.from(acquired)).toEqual(Buffer.from(first))
 
         const resumed = yield* settleTool(registry, call(continuation.input, "long-resume"))
@@ -106,7 +107,7 @@ describe("read output recovery through canonical settlement", () => {
     ),
   )
 
-  it.live("honors a small configured line budget without losing the source continuation inside its artifact", () =>
+  it.live("pages the source within a small configured line budget and preserves visible continuation", () =>
     withTools(
       ({ root, registry, store }) =>
         Effect.gen(function* () {
@@ -115,27 +116,85 @@ describe("read output recovery through canonical settlement", () => {
           const source = lines.join("\n")
           yield* Effect.promise(() => Bun.write(path.join(root, "lines.txt"), source))
 
-          const settled = yield* settleTool(registry, call({ path: "lines.txt", limit: 12 }, "limited-source"))
-          expect(settled.output?.structured).toMatchObject({
-            type: "text-page", offset: 1, truncated: true, next: 13,
-          })
-          const artifact = managedArtifact(settled, root)
-          expectBudget(nativeText(settled), 6)
-
-          // Two content lines leave room for the artifact's own continuation within the six-line budget.
-          const recovered = yield* recoverArtifact(registry, artifact, 2, 6)
-          expect(recovered).toBe(yield* Effect.promise(() => Bun.file(artifact).text()))
-          const continuation = splitContinuation(recovered)
-          expect(continuation.body).toBe(lines.slice(0, 12).join("\n"))
-          expect(continuation.input).toEqual({ path: "lines.txt", offset: 13 })
-
-          const resumed = yield* settleTool(registry, call(continuation.input, "limited-resume"))
-          expect(resumed.outputPaths ?? []).toEqual([])
-          expect(resumed.output?.structured).toMatchObject({ offset: 13, truncated: false })
-          expectBudget(nativeText(resumed), 6)
-          expect(continuation.body + "\n" + nativeText(resumed)).toBe(source)
+          const recovered: string[] = []
+          let input: { path: string; offset?: number; limit?: number } = { path: "lines.txt", limit: 12 }
+          for (let index = 0; index < 17; index++) {
+            const settled = yield* settleTool(registry, call(input, "limited-source-" + index))
+            expect(settled.outputPaths ?? []).toEqual([])
+            const page = Schema.decodeUnknownSync(ReadToolFileSystem.TextPage)(settled.output?.structured)
+            const visible = nativeText(settled)
+            expectBudget(visible, 6)
+            if (!page.truncated) {
+              expect(visible).toBe(page.content)
+              recovered.push(visible)
+              break
+            }
+            const continuation = splitContinuation(visible)
+            expect(continuation.body).toBe(page.content)
+            expect(continuation.input).toEqual({ path: "lines.txt", offset: page.next })
+            expect(continuation.input.offset).toBeGreaterThan(input.offset ?? 1)
+            recovered.push(continuation.body)
+            input = continuation.input
+          }
+          expect(recovered.length).toBeGreaterThan(1)
+          expect(recovered.join("\n")).toBe(source)
         }),
       new Config.Info({ tool_output: new ConfigToolOutput.Info({ max_lines: 6 }) }),
+    ),
+  )
+
+  it.live("recovers Unicode fragments under a two-line 1000-byte budget without recursive artifacts", () =>
+    withTools(
+      ({ root, registry, store }) =>
+        Effect.gen(function* () {
+          expect(yield* store.limits()).toEqual({ maxLines: 2, maxBytes: 1_000 })
+          // This source line is below the old character threshold, but exceeds the effective byte budget.
+          const first = '😀é"\\'.repeat(250) + "\r\n"
+          const last = "tail"
+          expect(first.length).toBeLessThan(2_000)
+          expect(Buffer.byteLength(first)).toBeGreaterThan(1_000)
+          yield* Effect.promise(() => Bun.write(path.join(root, "small-budget.txt"), first + last))
+
+          const settled = yield* settleTool(registry, call({ path: "small-budget.txt", limit: 1 }, "small-budget"))
+          expect(settled.output?.structured).toMatchObject({
+            type: "text-page", representation: "line-chunks", offset: 1, truncated: true, next: 2,
+          })
+          const artifact = managedArtifact(settled, root)
+          expectBudget(nativeText(settled), 2, 1_000)
+
+          const recovered = yield* recoverArtifact(registry, artifact, 1, 2, 1_000)
+          expect(recovered).toBe(yield* Effect.promise(() => Bun.file(artifact).text()))
+          const continuation = splitContinuation(recovered)
+          expect(continuation.input).toEqual({ path: "small-budget.txt", offset: 2 })
+          const acquired = decodeFragments(recovered, 1)
+          expect(Buffer.from(acquired)).toEqual(Buffer.from(first))
+
+          const resumed = yield* settleTool(registry, call(continuation.input, "small-budget-resume"))
+          expect(resumed.outputPaths ?? []).toEqual([])
+          expectBudget(nativeText(resumed), 2, 1_000)
+          expect(Buffer.from(acquired + nativeText(resumed))).toEqual(Buffer.from(first + last))
+        }),
+      new Config.Info({ tool_output: new ConfigToolOutput.Info({ max_lines: 2, max_bytes: 1_000 }) }),
+    ),
+  )
+
+  it.live("refuses an impractical one-line recovery budget without committing a read baseline", () =>
+    withTools(
+      ({ root, registry, reads }) =>
+        Effect.gen(function* () {
+          const target = path.join(root, "impractical.txt")
+          yield* Effect.promise(() => Bun.write(target, "x".repeat(1_500)))
+          const settled = yield* settleTool(registry, call({ path: "impractical.txt", limit: 1 }, "impractical"))
+          expect(settled.result).toEqual({
+            type: "error",
+            value: new ReadToolFileSystem.ReadOutputBudgetError({
+              resource: "impractical.txt", maxLines: 1, maxBytes: 1_000,
+            }).message,
+          })
+          expect(settled.outputPaths ?? []).toEqual([])
+          expect(yield* reads.unchanged(sessionID, target)).toBeUndefined()
+        }),
+      new Config.Info({ tool_output: new ConfigToolOutput.Info({ max_lines: 1, max_bytes: 1_000 }) }),
     ),
   )
 })
@@ -148,9 +207,9 @@ function nativeText(settled: ToolRegistry.Settlement) {
   return result.value
 }
 
-function expectBudget(text: string, maxLines: number) {
+function expectBudget(text: string, maxLines: number, maxBytes = ToolOutputStore.MAX_BYTES) {
   expect(text.split("\n").length).toBeLessThanOrEqual(maxLines)
-  expect(Buffer.byteLength(text)).toBeLessThanOrEqual(ToolOutputStore.MAX_BYTES)
+  expect(Buffer.byteLength(text)).toBeLessThanOrEqual(maxBytes)
 }
 
 function managedArtifact(settled: ToolRegistry.Settlement, root: string) {
@@ -163,17 +222,21 @@ function managedArtifact(settled: ToolRegistry.Settlement, root: string) {
 }
 
 function splitContinuation(text: string) {
-  const match = /\n\nContinue reading source: read\((\{[^\n]+\})\)$/.exec(text)
-  if (!match?.[1]) throw new Error("Expected a visible, executable read continuation")
+  const boundary = text.indexOf("\n")
+  const header = boundary < 0 ? "" : text.slice(0, boundary)
+  const match = /(?:^| )Continue reading source: read\((\{[^\n]+\})\)$/.exec(header)
+  if (!match?.[1]) throw new Error("Expected a visible, executable read continuation in the metadata line")
   return {
-    body: text.slice(0, match.index),
+    body: text.slice(boundary + 1),
     input: Schema.decodeUnknownSync(Continuation)(JSON.parse(match[1])),
   }
 }
 
 function decodeFragments(text: string, sourceLine: number) {
-  expect(text.startsWith(fragments)).toBe(true)
-  return text.slice(fragments.length).split("\n").map((record, index) => {
+  const boundary = text.indexOf("\n")
+  expect(boundary).toBeGreaterThan(0)
+  expect(text.slice(0, boundary).startsWith(fragments)).toBe(true)
+  return text.slice(boundary + 1).split("\n").map((record, index) => {
     expect(record.length).toBeLessThan(2_000)
     const fragment = Schema.decodeUnknownSync(Fragment)(JSON.parse(record))
     expect(fragment.line).toBe(sourceLine)
@@ -187,6 +250,7 @@ function recoverArtifact(
   artifact: string,
   limit: number,
   maxLines = ToolOutputStore.MAX_LINES,
+  maxBytes = ToolOutputStore.MAX_BYTES,
 ) {
   return Effect.gen(function* () {
     const contents: string[] = []
@@ -201,7 +265,7 @@ function recoverArtifact(
       expect(page.offset).toBe(offset)
       expect(page.representation).toBeUndefined()
       const visible = nativeText(settled)
-      expectBudget(visible, maxLines)
+      expectBudget(visible, maxLines, maxBytes)
       if (!page.truncated) {
         expect(visible).toBe(page.content)
         contents.push(visible)
@@ -223,6 +287,7 @@ function withTools<A, E, R>(
     root: string
     registry: ToolRegistry.Interface
     store: ToolOutputStore.Interface
+    reads: FileReads.Interface
   }) => Effect.Effect<A, E, R>,
   info = new Config.Info({}),
 ) {
@@ -233,6 +298,7 @@ function withTools<A, E, R>(
         root: tmp.path,
         registry: yield* ToolRegistry.Service,
         store: yield* ToolOutputStore.Service,
+        reads: yield* FileReads.Service,
       })
     }).pipe(Effect.provide(AppNodeBuilder.build(
       // Acquisition, projection, settlement, retention and recovery all use the real services.
