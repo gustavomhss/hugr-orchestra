@@ -32,11 +32,11 @@ jobs:
             pattern: test_credentials_r15.py
             tests: 33
           - component: native-bridge
-            manifest: e934680a9b94cc8b78c48c4cd3fabb27ed66553ed759df7bd60426f3f85d36da
+            manifest: 1d13b7477a5a0560c1e9a2155e953ae7054e25455056f3bd55d4f73a9fcf0318
             schema: sol-native-recovery-bridge-source-r15
             entrypoint: native_bridge_r15.py
             pattern: test_*_r15.py
-            tests: 50
+            tests: 52
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       SOL_R15_SOURCE_DIR: script/sol-native-recovery-r15/${{ matrix.component }}

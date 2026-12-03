@@ -101,6 +101,29 @@ class NativeBridgeTests(unittest.TestCase):
         self.rejected(lambda: self.p.c6_source_qualification(b'plan', b'archive', b'other C6',
                                                             b'qualification', self.env))
 
+    def test_exact_automatic_compaction_preserves_native_stop(self):
+        events = [
+            {'seq': 50, 'type': 'session.next.step.ended.2', 'data': {'finish': 'stop', 'timestamp': 100}},
+            {'seq': 51, 'type': 'session.next.compaction.started.1',
+             'data': {'sessionID': self.b.SID, 'messageID': 'msg_example', 'reason': 'auto', 'timestamp': 101}},
+            {'seq': 52, 'type': 'session.next.compaction.ended.1',
+             'data': {'sessionID': self.b.SID, 'messageID': 'msg_example', 'reason': 'auto', 'timestamp': 102}},
+        ]
+        self.assertTrue(self.b.native_terminal(events))
+        self.assertFalse(self.b.native_terminal(events[:2]))
+        for key, value in (('messageID', 'msg_other'), ('reason', 'manual'), ('timestamp', 99)):
+            with self.subTest(key=key):
+                wrong = copy.deepcopy(events)
+                wrong[-1]['data'][key] = value
+                self.assertFalse(self.b.native_terminal(wrong))
+        wrong = copy.deepcopy(events)
+        wrong[-1]['seq'] = 53
+        self.assertFalse(self.b.native_terminal(wrong))
+
+    def test_prior_validation_qualification_refuses_another_observation(self):
+        self.rejected(lambda: self.p.validation_source_qualification(
+            b'prepared', b'other observation', b'qualification', self.env))
+
     def test_refused_expected_plan_is_not_current_input(self):
         assets = copy.deepcopy(self.f.archive_assets)
         diagnostic = self.b.parsed(self.b.unpack(assets['diagnostic']))

@@ -10,7 +10,7 @@
   "externalDependencies": {
     "historicalTailManifestSHA256": "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911",
     "c2SourceManifestSHA256": "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b",
-    "nativeSourceManifestSHA256": "e934680a9b94cc8b78c48c4cd3fabb27ed66553ed759df7bd60426f3f85d36da"
+    "nativeSourceManifestSHA256": "1d13b7477a5a0560c1e9a2155e953ae7054e25455056f3bd55d4f73a9fcf0318"
   },
   "files": [
     {
@@ -31,7 +31,7 @@
     {
       "path": "tail_r15.py",
       "bytes": 24897,
-      "sha256": "d779c82480fb5895f404bff43d66c615069ec0d7a922fe76885dee75beb304a2"
+      "sha256": "920a88a96e7c93815f6867828aee1d42dfd2e06fa4afdfed86e39755aeb99dfa"
     },
     {
       "path": "test_current_handoff_tail_r15.py",

@@ -201,6 +201,8 @@ def main():
     validation.add_argument('--out', type=Path, required=True)
     review = commands.add_parser('prepare-review')
     input_args(review, 'campaign', 'validation_preparation', 'validation_observation')
+    review.add_argument('--prior-validation-qualification', type=Path)
+    review.add_argument('--prior-validation-qualification-sha256')
     review.add_argument('--out', type=Path, required=True)
     packet = commands.add_parser('packet')
     input_args(packet, 'campaign', 'preparation')
@@ -259,8 +261,12 @@ def main():
                 prior_c6_qualification=bound(args, 'prior_c6_qualification')
                     if args.prior_c6_qualification is not None else None)
         elif args.command == 'prepare-review':
+            need((args.prior_validation_qualification is None) == (args.prior_validation_qualification_sha256 is None),
+                 'Exact prior validation qualification requires both path and digest')
             value = p.prepare_review(campaign_raw, bound(args, 'validation_preparation'),
-                bound(args, 'validation_observation'), args.source_manifest_sha256, env)
+                bound(args, 'validation_observation'), args.source_manifest_sha256, env,
+                prior_validation_qualification=bound(args, 'prior_validation_qualification')
+                    if args.prior_validation_qualification is not None else None)
         elif args.command == 'packet':
             value = {'schema': b.PACKET_SCHEMA, 'mode': args.mode, 'campaign': b.asset(campaign_raw),
                      'preparation': b.asset(bound(args, 'preparation'))}

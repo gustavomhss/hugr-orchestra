@@ -42,6 +42,7 @@ def contract(env):
     old = env['historicalContract']
     space = dict(vars(old))
     space.update(BASELINE=b.CATALOG_BASELINE, CARD=b.CARD, METHOD=b.METHOD, NAMESPACE=b.NAMESPACE,
+                 native_terminal=b.native_terminal,
                  HISTORICAL_PLAN=b.SOURCE_PLAN_ID, HISTORICAL_CONTEXT=b.SOURCE_CONTEXT_ID,
                  HISTORICAL_VALID=b.VALIDATION_RECORD_ID, C6_WRAPPER_SHA256=env['wrapperSHA256'])
     current = types.SimpleNamespace(**space)
@@ -49,7 +50,11 @@ def contract(env):
     for name, key in (('bind_validation', 'round_contract_r14.py'),
                       ('bind_review', 'round_contract_r14.py'),
                       ('observation_events', 'round_contract_r14.py')):
-        function, hashes[name] = compile_function(env['nativeFiles'][key], name, space)
+        edits = ()
+        if name == 'observation_events':
+            edits = (("events[-1]['type'] == 'session.next.step.ended.2'\n             and events[-1]['data'].get('finish') == 'stop'",
+                      "native_terminal(events)", 'allow the exact trailing native automatic compaction pair'),)
+        function, hashes[name] = compile_function(env['nativeFiles'][key], name, space, edits)
         setattr(current, name, function)
     def bind_plan(prepared, observed):
         return archived.c6_bindings(prepared, observed, env['campaign'])
@@ -84,7 +89,9 @@ def engine(env, current_contract, prepare, guard):
          "pending = db.execute('SELECT count(*) FROM session_input WHERE promoted_seq IS NULL').fetchone()[0]\n        event_prefix = g.prefix(db, current)", 'retain actual new event seals'),
         ("'parentHead': current, 'events': events, 'active': active, 'pendingInputs': pending,",
          "'parentHead': current, 'events': events, 'active': active, 'pendingInputs': pending, 'eventPrefix': event_prefix,",
-         'bind observed event prefix'),))
+         'bind observed event prefix'),
+        ("events[-1]['type'] == 'session.next.step.ended.2' and events[-1]['data'].get('finish') == 'stop'",
+         "b.native_terminal(events)", 'recognize a completed native automatic compaction after stop'),))
     original_delivery = values['c2_delivery']
     def delivery(plan, modules, *, create):
         return original_delivery(prepare.documentary_plan(plan, env), modules, create=create)

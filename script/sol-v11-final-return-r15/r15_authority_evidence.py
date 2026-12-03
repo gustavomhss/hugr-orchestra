@@ -19,7 +19,8 @@ def checked_bundle(package, links, evidence, host, pins):
            == current["planCurrentOrigin"] == env["common"].SOURCE_HOST
            and host != current["planCurrentOrigin"],
            "The archived plan and CURRENT and the fresh execution must have distinct origins")
-    V.need(current["sourceManifestSHA256"] == current["state"]["r15SourceManifestSHA256"] == pin
+    V.need(current["sourceManifestSHA256"] == pin
+           and current["state"]["r15SourceManifestSHA256"] == current["validationSourceManifestSHA256"]
            and current["transportPins"] == {key: pins[key] for key in
            ("bindingSHA256", "transportMapSHA256", "restorationReadbackSHA256",
             "sourceDatabaseInventorySHA256", "nativeBoundaryFactsSHA256", "coldGateSHA256")},

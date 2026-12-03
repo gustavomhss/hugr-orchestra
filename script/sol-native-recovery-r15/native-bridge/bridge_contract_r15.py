@@ -307,9 +307,38 @@ def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, e
     result.update(state=state, c2Qualification=plan['c2Qualification'])
     return result
 
-def prepare_review(campaign_raw, validation_raw, observed_raw, manifest, env):
+PRIOR_VALIDATION_MANIFEST = 'e934680a9b94cc8b78c48c4cd3fabb27ed66553ed759df7bd60426f3f85d36da'
+PRIOR_VALIDATION_JOB = {'runID': 47114359803, 'jobID': 144281243998, 'attempt': 1,
+                        'sourceCommit': 'e7e7628fcf02039cd8294ddf447d026f8fb2b1de', 'testsRun': 50}
+PRIOR_VALIDATION_ASSETS = (
+    '87f27fbab56ae7cc90063dd4e347a03ecab7f39c22ded0beaed963906b408f25',
+    'ff69d99cbba3ab4e9fd0062df57aca644f205d4a9d2ec0c3f970be42a8e41cc5',
+    '873cc724d0cb32569282f5840c91fffb32e80550348c30d643e7e3bcfd9fac39',
+)
+
+
+def validation_source_qualification(prepared_raw, observed_raw, qualification_raw, env):
+    b.need(qualification_raw is not None
+           and tuple(b.sha(raw) for raw in (prepared_raw, observed_raw, qualification_raw)) == PRIOR_VALIDATION_ASSETS,
+           'Only the exact already admitted and observed same-host VALID may cross source revisions')
+    raw = env['ownFiles']['prior-validation-source-manifest.json']
+    b.need(b.sha(raw) == PRIOR_VALIDATION_MANIFEST, 'Exact prior validation source manifest required')
+    modules = {row['path']: row['sha256'] for row in json.loads(raw)['files']}
+    return qualified_source(b.parsed(qualification_raw), env, raw, PRIOR_VALIDATION_MANIFEST,
+                            PRIOR_VALIDATION_JOB, b.WORKFLOW, modules, 'exactSameHostValidation')
+
+
+def prepare_review(campaign_raw, validation_raw, observed_raw, manifest, env, *, prior_validation_qualification=None):
     bound = campaign(campaign_raw, env)
-    validation = validate_preparation(campaign_raw, b.parsed(validation_raw), manifest, env)
+    state = b.parsed(validation_raw)
+    validation_manifest = state['sourceManifestSHA256']
+    earlier_qualification = None
+    if validation_manifest != manifest:
+        b.need(validation_manifest == PRIOR_VALIDATION_MANIFEST, 'Unexpected prior validation source')
+        earlier_qualification = validation_source_qualification(validation_raw, observed_raw, prior_validation_qualification, env)
+    else:
+        b.need(prior_validation_qualification is None, 'No previous source qualification for a current VALID')
+    validation = validate_preparation(campaign_raw, state, validation_manifest, env)
     b.need(validation['phase'] == 'validation', 'Actual new-host R15 validation preparation required')
     observed = b.parsed(observed_raw)
     checked_observation(validation, observed, env)
@@ -318,6 +347,9 @@ def prepare_review(campaign_raw, validation_raw, observed_raw, manifest, env):
              'reviewMethodVersion': 'review-v1', 'stage': 'plan', 'profile': 'plan', 'tier': 'standard'}
     result = base_preparation('review', value, bound, manifest, observed['parentHead'],
         {'validationPreparation': b.asset(validation_raw), 'validationObservation': b.asset(observed_raw)}, env)
+    if earlier_qualification is not None:
+        result['sources']['priorValidationQualification'] = b.asset(prior_validation_qualification)
+        result['priorValidationSourceQualification'] = earlier_qualification
     result.update(state=copy.deepcopy(validation['state']), c2Qualification=validation['c2Qualification'],
                   validationBindings=valid['bindings'],
                   activeReview={'schema': 'sol-native-c2-round-active-review-r15',
@@ -342,9 +374,12 @@ def validate_preparation(campaign_raw, value, manifest, env):
             ('planPreparation', 'planObservation', 'c6')), manifest, env,
             prior_c6_qualification=b.unpack(sources['priorC6Qualification']) if 'priorC6Qualification' in sources else None)
     else:
-        b.need(set(sources) == {'validationPreparation', 'validationObservation'}, 'Review source roster differs')
+        keys = {'validationPreparation', 'validationObservation'}
+        b.need(set(sources) in (keys, keys | {'priorValidationQualification'}), 'Review source roster differs')
         rebuilt = prepare_review(campaign_raw, b.unpack(sources['validationPreparation']),
-                                 b.unpack(sources['validationObservation']), manifest, env)
+                                 b.unpack(sources['validationObservation']), manifest, env,
+                                 prior_validation_qualification=b.unpack(sources['priorValidationQualification'])
+                                     if 'priorValidationQualification' in sources else None)
     b.need(rebuilt == value, 'Prepared phase differs from exact native evidence and current host bindings')
     b.no_authority_flags(value)
     return value
@@ -408,6 +443,9 @@ def authority(campaign_raw, prepared_raw, observed_raw, manifest, env):
         'c2Qualification': prepared['c2Qualification'], 'result': result,
         'readyForPresentation': result['state'] == 'actual-approve',
         'parentTerminalSequence': observed['parentHead'],
+        'parentNativeStopSequence': observed['events'][-3 if b.completed_terminal_compaction(observed['events']) else -1]['seq'],
+        'validationSourceManifestSHA256': validation['sourceManifestSHA256'],
+        'priorValidationSourceQualification': prepared.get('priorValidationSourceQualification'),
         'sources': {'campaign': b.asset(campaign_raw), 'reviewPreparation': b.asset(prepared_raw),
                     'reviewObservation': b.asset(observed_raw)},
         'rawInputSHA256': {'plan': b.sha(b.encoded(plan['input'])),

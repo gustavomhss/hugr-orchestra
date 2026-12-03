@@ -123,10 +123,12 @@ def checked_current_state(state, env, manifest_sha):
     c = env['contract']
     for key, wanted in (('sessionID', b.SID), ('projectID', b.PROJECT), ('runtimeRevision', b.RUNTIME),
                          ('workCardID', b.CARD), ('methodVersion', b.METHOD),
-                         ('r15SourceManifestSHA256', manifest_sha), ('catalogAfterSeq', b.CATALOG_BASELINE),
+                         ('catalogAfterSeq', b.CATALOG_BASELINE),
                          ('planRevisionID', b.SOURCE_PLAN_ID), ('contextRecordID', b.SOURCE_CONTEXT_ID),
                          ('planCurrentOrigin', b.SOURCE_HOST)):
         need(state.get(key) == wanted, 'Current R15 state differs: ' + key)
+    need(state.get('r15SourceManifestSHA256') in (manifest_sha, env['prepare'].PRIOR_VALIDATION_MANIFEST),
+         'Only a qualified current or retained same-host validation state is allowed')
     need(state.get('intentSHA256') == c.INTENT_SHA
          and state.get('frozenTestSHA256') == c.FIXED_ASSETS['frozenN'],
          'Exact original worker intent and frozen N required')
@@ -149,6 +151,8 @@ def reconstruct(bundle, env, manifest_sha):
          and value['historicalR14PlanC6ValidationReusedAsCurrent'] is False,
          'Fresh actual new-host Standard APPROVE is required')
     state = checked_current_state(value['state'], env, manifest_sha)
+    need(state['r15SourceManifestSHA256'] == value['validationSourceManifestSHA256'],
+         'The state must retain its actual validation admission source')
     host = value['executionHost']
     need(all(state[key] == host[name] for key, name in (
          ('hostRun', 'runID'), ('hostJob', 'jobID'), ('hostAttempt', 'attempt'))),
@@ -182,7 +186,7 @@ def reconstruct(bundle, env, manifest_sha):
         attempt_raw = b.unpack(bundle['phaseAttempts'][phase]); attempt = b.parsed(attempt_raw)
         need(attempt_raw == encoded(attempt) and attempt.get('schema') == 'sol-native-recovery-attempt-r15'
              and attempt.get('phase') == phase and attempt.get('state') == 'attempted'
-             and attempt.get('executionHost') == host and attempt.get('sourceManifestSHA256') == manifest_sha
+             and attempt.get('executionHost') == host and attempt.get('sourceManifestSHA256') == prepared['sourceManifestSHA256']
              and attempt.get('checkpointSourceHost') == attempt.get('historicalNativeProofHost') == b.SOURCE_HOST
              and attempt.get('campaignSHA256') == value['campaign']['sha256']
              and attempt.get('beforeSequence') == prepared['expectedSequence']
@@ -400,7 +404,7 @@ def guard(context, modules, files, payload, env, manifest_sha, *,
         restoration = {'proof': proof, 'postTaskProtectedCohort': filesystem,
                        'preTaskCleanCaseClaimed': False}
     else:
-        restoration = env['restore'].verify_current(context, native_mode='prefix', idle=require_idle)
+        restoration = g.verified_restoration(context, env, idle=require_idle)
         need(restoration['proof'] == proof, 'Current pre-Task restoration differs')
         case = restoration['currentState']
         filesystem = {'preTaskCurrentRestoration': restoration, 'excludedCurrentTaskPaths': []}
@@ -428,10 +432,7 @@ def guard(context, modules, files, payload, env, manifest_sha, *,
         if require_idle:
             need(pending == 0, 'Native input is pending')
         if require_terminal:
-            last = db.execute('SELECT type,data FROM event WHERE aggregate_id=? ORDER BY seq DESC LIMIT 1',
-                               (b.SID,)).fetchone()
-            need(last and last[0] == 'session.next.step.ended.2'
-                 and json.loads(last[1]).get('finish') == 'stop', 'Actual parent stop required')
+            need(b.native_terminal(g.parent_tail(db, head)), 'Actual parent stop required')
     q = modules['continuation_r11']; active = q.get_data('/api/session/active')
     if require_idle:
         need(active == {}, 'Native runtime is active')
@@ -537,6 +538,15 @@ def report_readback(state):
     return _r14_authority.report_readback(state, observed, payload['r15Authority'], _r13_files, _r13_modules)
 '''
 
+def presentation_terminal_source(source):
+    source = once(source, "    stop = events[-1]\n",
+                  "    stop = events[-3] if completed_terminal_compaction(events) else events[-1]\n",
+                  "presentation stops before its optional completed compaction")
+    return once(source, "'terminalSequence': stop['seq'],",
+                "'terminalSequence': stop['seq'], 'settledParentSequence': events[-1]['seq'],",
+                "preserve both actual native stop and settled frontier")
+
+
 def bootstrap_handoff(env, source_manifest_sha, *, handoff_directory=None):
     """Per-instance composition; no historical module globals or sys.modules are changed."""
     need(sha(env['manifestRaw']) == source_manifest_sha, 'Current qualified package must already be loaded')
@@ -581,6 +591,20 @@ def bootstrap_handoff(env, source_manifest_sha, *, handoff_directory=None):
     return modules['native_v11_common'].REMOTE_COMMON
 """)
     source = isolated_module('handoff_source_r13', rename_current(source_text), imports)
+    verifier = source.literal(files['qualified/verify-native-handoff-v11.py'].decode(), 'REMOTE')
+    source.presentation_terminal_readback = presentation_terminal_source(verifier)
+    old_handoff_function = source.qualified_handoff_function
+    def current_handoff_function(files):
+        return presentation_terminal_source(old_handoff_function(files))
+    source.qualified_handoff_function = current_handoff_function
+    old_owner_remote = source.adapted_owner_remote
+    def current_owner_remote(raw):
+        value = old_owner_remote(raw)
+        value = once(value, "report['terminalSequence'] == expected",
+                     "report['settledParentSequence'] == expected", "owner checks the settled native frontier")
+        return once(value, "'terminalSequence','renderedSHA256'", "'terminalSequence','settledParentSequence','renderedSHA256'",
+                    "owner preserves the exact observed stop and settled frontier")
+    source.adapted_owner_remote = current_owner_remote
     imports['handoff_source_r13'] = source
     modules = {}
     for name in source.ORDER:
@@ -621,6 +645,9 @@ def bootstrap_handoff(env, source_manifest_sha, *, handoff_directory=None):
     prep_text = once(prep_text, "expected_head > 7596", "expected_head > " + str(b.BASELINE),
                      'new source native boundary')
     prep_text = prep_text.replace('verified R14 presentation', 'verified R15 presentation')
+    prep_text = once(prep_text, "expected_head == handoff['terminalSequence']",
+                     "expected_head == handoff.get('settledParentSequence', handoff['terminalSequence'])",
+                     "owner preparation checks the settled presentation frontier")
     prep = isolated_module('handoff_prepare_r13', rename_current(prep_text), imports)
     prep.__dict__['_r15_provenance'] = provenance
     imports['handoff_prepare_r13'] = prep
@@ -640,10 +667,16 @@ def bootstrap_handoff(env, source_manifest_sha, *, handoff_directory=None):
     imports['handoff_guard_r13'] = guard_module
     old_runtime = files['handoff_runtime_r13.py'].decode()
     body = old_runtime[:old_runtime.index('PRELUDE = r')]
-    body += 'PRELUDE = ' + repr(PRELUDE) + '\n'
+    terminal_source = '\n'.join(definition(env['files']['bridge_common_r15.py'].decode(), name)
+                                for name in ('stopped', 'completed_terminal_compaction'))
+    body += 'PRELUDE = ' + repr(PRELUDE + '\nSID = ' + repr(b.SID) + '\n' + terminal_source) + '\n'
     body += 'PRESENTATION_INSPECT = ' + repr(source.literal(old_runtime, 'PRESENTATION_INSPECT')) + '\n'
     for name in ('host_payload', 'check_inspection', 'checked_fallback', 'build', 'stage_current_sources'):
-        body += '\n' + definition(old_runtime, name)
+        value = definition(old_runtime, name)
+        if name == 'build':
+            value = once(value, "source.literal(files['qualified/verify-native-handoff-v11.py'].decode(), 'REMOTE')",
+                         "source.presentation_terminal_readback", "presentation uses the qualified terminal predicate")
+        body += '\n' + value
     runtime = isolated_module('handoff_runtime_r13', rename_current(body), imports)
     runtime.execute = lambda packet, context, cold, modules, files, manifest_sha, operator_sha: execute(
         packet, context, environment, bridge)

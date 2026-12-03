@@ -99,3 +99,29 @@ def exact_hosts(restoration):
 def no_authority_flags(value):
     need(value.get('ownerConsentCreated') is False and value.get('executionAuthorityCreated') is False
          and value.get('taskCreated') is False, 'Bridge cannot create owner consent, grant or Task')
+
+
+def stopped(event):
+    return event['type'] == 'session.next.step.ended.2' and event['data'].get('finish') == 'stop'
+
+
+def completed_terminal_compaction(events):
+    if len(events) < 3:
+        return False
+    terminal, start, end = events[-3:]
+    if not (stopped(terminal)
+            and start['type'] == 'session.next.compaction.started.1'
+            and end['type'] == 'session.next.compaction.ended.1'
+            and start['seq'] == terminal['seq'] + 1 and end['seq'] == start['seq'] + 1):
+        return False
+    first, last = start['data'], end['data']
+    return (first.get('sessionID') == last.get('sessionID') == SID
+            and isinstance(first.get('messageID'), str) and bool(first['messageID'])
+            and first['messageID'] == last.get('messageID')
+            and first.get('reason') == last.get('reason') == 'auto'
+            and all(type(event['data'].get('timestamp')) is int for event in (terminal, start, end))
+            and terminal['data']['timestamp'] <= first['timestamp'] <= last['timestamp'])
+
+
+def native_terminal(events):
+    return bool(events and (stopped(events[-1]) or completed_terminal_compaction(events)))

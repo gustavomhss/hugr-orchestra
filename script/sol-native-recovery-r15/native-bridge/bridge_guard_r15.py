@@ -115,13 +115,27 @@ def prior_phases(db, prepared, env, plan_observation=None):
         check_observation_records(db, observed)
     return bound['planRevisionID']
 
+def parent_tail(db, head):
+    return events_after(db, max(head - 3, -1), through=head)
+
+
+def verified_restoration(context, env, *, idle):
+    # Keep the full restore checks. The caller verifies the extended terminal
+    # condition and the actual queue/runtime idle predicates independently.
+    if idle:
+        with database() as db:
+            head, = db.execute('SELECT seq FROM event_sequence WHERE aggregate_id=?', (b.SID,)).fetchone()
+            idle = not b.completed_terminal_compaction(parent_tail(db, head))
+    return env['restore'].verify_current(context, native_mode='prefix', idle=idle)
+
+
 def guard(prepared, context, env, *, expected=None, idle=False, admission=False, plan_observation=None):
     b.need(sys.platform.startswith('linux'), 'Actual Linux host required')
     bound = env['campaign']
     b.need(prepared['campaign'] == bound['descriptor']
            and prepared['executionHost'] == bound['restoration']['executionHost'],
            'Current phase/campaign execution host differs')
-    actual = env['restore'].verify_current(context, native_mode='prefix', idle=idle)
+    actual = verified_restoration(context, env, idle=idle)
     b.need(actual['proof'] == bound['restoration'], 'Actual current restoration differs from prepared proof')
     credential_current, credential_proof = current_credential(bound, env, require_valid=admission)
     b.need(credential_current['executionHost'] == prepared['executionHost']
@@ -167,10 +181,7 @@ def guard(prepared, context, env, *, expected=None, idle=False, admission=False,
                and db.execute("SELECT count(*) FROM scheduled_task_run WHERE state='running'").fetchone() == (0,),
                'Native scheduler is active')
         if idle:
-            last = db.execute('SELECT type,data FROM event WHERE aggregate_id=? ORDER BY seq DESC LIMIT 1',
-                               (b.SID,)).fetchone()
-            b.need(pending == 0 and last[0] == 'session.next.step.ended.2'
-                   and json.loads(last[1]).get('finish') == 'stop', 'Actual idle terminal boundary required')
+            b.need(pending == 0 and b.native_terminal(parent_tail(db, head)), 'Actual idle terminal boundary required')
     q = modules['continuation_r11']
     active = q.get_data('/api/session/active')
     if idle:
