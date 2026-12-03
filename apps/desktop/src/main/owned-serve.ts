@@ -19,7 +19,7 @@ import type { ActivityAttestationClient } from "./activity-attestation-ipc"
 import type { ActivityStopQueryConfirmationSession } from "./activity-stop-query-confirmation"
 import type { Readable } from "node:stream"
 import { ArtifactBootstrap } from "@orchestra/core/capability/artifact/bootstrap"
-import { DesktopExpectedCLIVersionEnv } from "@orchestra/core/installation/version"
+import { DesktopExpectedCLIVersionEnv, DesktopOwnedListenerHint } from "@orchestra/core/installation/version"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
 import { clearActivityCustodyEnvironment, type ActivityCustody } from "./activity-custody"
 import { DesktopOmni } from "./omni-process"
@@ -218,10 +218,16 @@ export async function startOwnedServe(options: {
     // An omni child learns its pid asynchronously, so the witness waits for the spawn event.
     child.once("spawn", () => options.onSpawn?.(child.pid))
     // Keep a bounded witness, independent of the diagnostic tail, even across output segments.
+    const listenerHint = new AbortController()
     const refusal = { newerDatabase: false, versionMismatch: false, stdout: "", stderr: "" }
     const newerDatabase = "newer Orchestra version"
     const versionMismatch = "Owned CLI executable version differs from its manifest"
     const record = (stream: "stdout" | "stderr", line: string) => {
+      if (stream === "stdout" && line === DesktopOwnedListenerHint && process.platform === "darwin" &&
+        options.expectedCliVersion !== undefined && state.child === child && !state.stopping && !generation.signal.aborted) {
+        listenerHint.abort()
+        return
+      }
       const text = line.replaceAll(password, "[redacted]")
       const witness = refusal[stream] + line
       refusal.newerDatabase ||= witness.includes(newerDatabase)
@@ -303,11 +309,10 @@ export async function startOwnedServe(options: {
     const deadline = setTimeout(() => startup.abort(new Error(`Owned serve not healthy within ${READY_TIMEOUT}ms`)), READY_TIMEOUT)
     const expectedVersion = options.expectedCliVersion
     const trace = process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1" ? options.logger : undefined
-    const check = process.platform === "darwin" && expectedVersion !== undefined
-      ? () => probeOwnedServeHealth(port, password, signal, expectedVersion, trace)
-      : () => healthy(url, password, signal, expectedVersion)
     const readiness = Promise.race([
-      poll(check, signal),
+      process.platform === "darwin" && expectedVersion !== undefined
+        ? pollOwnedServeHealth((attempt) => probeOwnedServeHealth(port, password, attempt, expectedVersion, trace), signal, listenerHint.signal)
+        : poll(() => healthy(url, password, signal, expectedVersion), signal),
       exited.then(() => Promise.reject(new Error("Owned serve exited before its health check passed"))),
       failed,
     ]).finally(() => {
@@ -961,6 +966,7 @@ export function probeOwnedServeHealth(port: number, password: string, signal: Ab
   let headersMs: number | undefined
   let status: number | undefined
   const elapsed = () => Math.round(performance.now() - started)
+  const closed = Promise.withResolvers<void>()
   return new Promise<string | undefined>((resolve) => {
     const req = request({
       hostname: HOSTNAME,
@@ -993,9 +999,13 @@ export function probeOwnedServeHealth(port: number, password: string, signal: Ab
     })
     if (trace) req.once("socket", (socket) => socket.once("connect", () => { connectMs = elapsed() }))
     req.once("error", () => resolve(undefined))
+    req.once("close", () => closed.resolve())
     req.end()
   })
-    .then((body): unknown => body === undefined ? undefined : JSON.parse(body))
+    .then(async (body): Promise<unknown> => {
+      await closed.promise
+      return body === undefined ? undefined : JSON.parse(body)
+    })
     .catch(() => undefined)
     .then((body) => matchesHealthVersion(body, expectedVersion))
     .finally(() => trace?.log("owned serve health probe", { connectMs, headersMs, elapsedMs: elapsed(), status }))
@@ -1005,6 +1015,20 @@ function matchesHealthVersion(health: unknown, expectedVersion: string) {
   if (!health || typeof health !== "object" || !("healthy" in health) || health.healthy !== true || !("version" in health)) return false
   if (health.version !== expectedVersion) throw new Error("Owned CLI reported a different health version than its manifest")
   return true
+}
+
+/** The one-shot hint only interrupts the old attempt; a fresh authenticated probe still decides readiness. */
+export async function pollOwnedServeHealth(check: (signal: AbortSignal) => Promise<boolean>, signal: AbortSignal, hint: AbortSignal) {
+  const beforeHint = AbortSignal.any([signal, hint])
+  while (!beforeHint.aborted) {
+    if (await check(beforeHint)) return
+    if (beforeHint.aborted) break
+    await delay(100, beforeHint).catch((error: unknown) => {
+      if (!hint.aborted || signal.aborted) throw error
+    })
+  }
+  signal.throwIfAborted()
+  return poll(() => check(signal), signal)
 }
 
 async function poll(check: () => Promise<boolean>, signal: AbortSignal) {
