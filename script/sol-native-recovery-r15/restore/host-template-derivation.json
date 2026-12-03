@@ -1,0 +1,25 @@
+{
+  "changes": [
+    "R15 source/control namespaces and typed actual qualification inputs",
+    "Seven complete frozen package installations from one observed operator commit",
+    "Three actual successful Linux job checks replace optional old suite reruns",
+    "Current COLD verify-gate packet and namespace",
+    "Current restoration entrypoint and redacted failure artifact",
+    "Explicit matching current COLD config/key paths and absent DBus; read the restorer-written canonical job marker"
+  ],
+  "currentTemplateSHA256": "b2004b16e7241eb3df920edbfa43375b269093c55990004adb67a81a53c48885",
+  "futureHostIdentityAssigned": false,
+  "historicalTemplateSHA256": "3660ee43abad394c6d2f8c0950f9b7ab484c5b15766edc1a71e520cc82b43ff8",
+  "schema": "sol-host-workflow-source-derivation-r15",
+  "unchanged": {
+    "case": "3c199f8ba92a808da542b387ef869dacf73cf9a2",
+    "checkpointOperator": "9bf491fe5ab0038ee3826abda6df2332a884d86adada1e303d947529388e6986",
+    "concurrencyCancelInProgress": false,
+    "custodyMaxAgeSeconds": 900,
+    "finiteLoop": 3240,
+    "loopSleepSeconds": 5,
+    "ownerAttachment": true,
+    "runtime": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127"
+  },
+  "workflowDispatched": false
+}

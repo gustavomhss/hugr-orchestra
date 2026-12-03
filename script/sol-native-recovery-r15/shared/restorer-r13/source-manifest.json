@@ -1,0 +1,117 @@
+{
+  "schema": "sol-v11-transport-restore-source-r13",
+  "revision": 2,
+  "qualificationScope": "Synthetic Actions Linux qualification of exact owner public-recipient input, durable redacted restore diagnostics, original preservation gates, complete native baseline and frozen COLD composition",
+  "expectedTestCount": 42,
+  "sourceHost": {
+    "runID": 46870857460,
+    "jobID": 143434617692,
+    "attempt": 2
+  },
+  "historicalDeltaHost": {
+    "runID": 46811122274,
+    "jobID": 143221740085,
+    "attempt": 1
+  },
+  "runtimeRevision": "541ca9da4779a96a11eb6e0df36ec3c9aaf14127",
+  "sourceDatabaseInventorySHA256": "85bf47eecb22e7f1e20640c2f692f706e48cc47ff9a7dffda4b0407d7b25f2f9",
+  "sourceNativeBoundaryFactsSHA256": "f353bf51c402460762a1349b2cc1ac19266b6335ad6f01ae9005c55ca29c25b5",
+  "materializationManifestSHA256": "29b54a56cdc6fc99cc836b31a333a11b494c0e0391aa69707f4baddd849ca6c6",
+  "materializerSourceManifestSHA256": "810376d65de43551cd53b766d513eb0e311674f6c0499d1d1bf3e118b2a5c888",
+  "dependencies": [
+    {
+      "directory": "script/sol-v11-credentials-r13",
+      "manifest": "source-manifest.json",
+      "sha256": "c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523",
+      "qualifiedSourceCommit": "8a459107b6e7577b6bbcdd9451129c64d7badd8c",
+      "purpose": "Frozen COLD gate and cross-package synthetic fixture oracle"
+    }
+  ],
+  "executionHostAssigned": false,
+  "nativeInputsCreated": false,
+  "nativeVerdictCreated": false,
+  "nativeReviewTerminal": false,
+  "privatePayloadsIncluded": false,
+  "hostWorkflowDispatched": false,
+  "qualificationReceipt": false,
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 15287,
+      "sha256": "2dfe9f6b3baf8ecff77ca4ccb83e47b39911871b115587468ecba816f5d6e405"
+    },
+    {
+      "file": "driver_r13.py",
+      "bytes": 34762,
+      "sha256": "0573956493444e4cc1a8fe1cce396d3043b2912be9d10ab64a02f5f6086bbdd4"
+    },
+    {
+      "file": "host_workflow_r13.template.yml",
+      "bytes": 34550,
+      "sha256": "3660ee43abad394c6d2f8c0950f9b7ab484c5b15766edc1a71e520cc82b43ff8"
+    },
+    {
+      "file": "prepare_binding_r13.py",
+      "bytes": 12232,
+      "sha256": "12d5f089ca57ec04f063903ff1799e923d0c1cc07c604a9a35f8c7e004c7a4cd"
+    },
+    {
+      "file": "qualified/sol-native-rehost-v10-qualified.py",
+      "bytes": 28937,
+      "sha256": "2935e9a7fb2c4cbfa6c446c133a08c0ef2b57b69e4a553074d5f3a34cf566823"
+    },
+    {
+      "file": "qualified/sol-native-transport-recovery-r11.py",
+      "bytes": 58140,
+      "sha256": "2e931071b34bb85145d1fb193827816906be5b0cb0ce0a574bab3713dabc1bd2"
+    },
+    {
+      "file": "render_host_workflow_r13.py",
+      "bytes": 2875,
+      "sha256": "b4d605090444922c75bed5ba68df3b9ca4e588e394dc3b24d6565681f8ea3971"
+    },
+    {
+      "file": "restore_helper_r13.py",
+      "bytes": 40493,
+      "sha256": "5a9735da4d7bb74108d8cdb070a6a1739e8050929a6523b07bbbbed1df47fff2"
+    },
+    {
+      "file": "test_restore_r13.py",
+      "bytes": 29800,
+      "sha256": "da1ed481db518fc283e52b2bcb7d1f945ff55e2f592a7ef2229f20e50a6f4436"
+    }
+  ],
+  "previousSourceManifestSHA256": "83927557edbc495c87ee73438b43a2577d15356133d648691a9be7d67662bdf5",
+  "previousQualification": {
+    "sourceCommit": "a576013fd4d78b3fa77a53ab1bd31b5df2133c76",
+    "runID": 46941056961,
+    "jobID": 143675376741,
+    "attempt": 1,
+    "testsPassed": 31,
+    "artifactID": 15638782860,
+    "artifactBytes": 1967,
+    "artifactSHA256": "d47420b1996943653d9f562e9952e4fb70509658849ffdc219e8b998a78b9a21"
+  },
+  "preservedFailedExecution": {
+    "runID": 46942025167,
+    "jobID": 143679129516,
+    "attempt": 1,
+    "workflowSource": "ba03f819d2686cf5fa3a5320248cf5bcdd860517",
+    "conclusion": "failure",
+    "stage": "restoration-before-baseline",
+    "exactExceptionStageObserved": false,
+    "sourceReadbackSHA256": "9b6d848d1d2f6795636aafeaa1f7c1d3d2204217648d10aa08c72528c023d18a",
+    "recipientGapReadbackSHA256": "3c10a8c383b28d3e722cc2792582106eafcf73d9bbe45e7b729f4fe58675ff04",
+    "firstWatcherLaunched": false,
+    "coldExecuted": false,
+    "nativeServeStarted": false,
+    "nativeInputSubmitted": false
+  },
+  "custodyRecipient": {
+    "bytes": 63,
+    "sha256": "647a4ae36611483d04f2a31234f7df31976ab9140b8896c036dd83fbc735295b",
+    "mode": 256,
+    "privateIdentityRead": false
+  },
+  "testsExecutedBySourceAuthor": false
+}

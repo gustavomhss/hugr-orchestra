@@ -1,0 +1,648 @@
+name: SOL native R15 restored host
+# Closed-host checkpoint and native proofs remain historical. No native prompt is submitted here.
+# R15 requires a new current plan/C6/VALID/review; current COLD precedes serve.
+on:
+  push:
+    branches: [sol-v10-transport]
+    paths: [.github/workflows/sol-native-resume-r15.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sol-native-resume-host
+  cancel-in-progress: false
+jobs:
+  source-guards:
+    name: Verify frozen R15 graph and completed Linux qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: __OPERATOR_SOURCE__
+          persist-credentials: false
+      - name: Check exact source graph and three actual qualification jobs
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, urllib.request
+          from pathlib import Path
+          prefix = "script/sol-native-recovery-r15/"
+          packages = {
+              "restore": "__RESTORE_MANIFEST_SHA__",
+              "credentials": "__CREDENTIAL_MANIFEST_SHA__",
+              "native-bridge": "__NATIVE_MANIFEST_SHA__",
+              "shared/restorer-r13": "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab",
+              "shared/native-round-r14-r6": "348a3889409d8828c43f2e8bedf3818f7416791adfae9b0edf5a6930baadc972",
+              "shared/handoff-r13-r3": "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be",
+              "shared/handoff-r14-r5": "0872cf97567541edf7949dcd5c2db8287b31ef2ada2467b7e8737937b8760b97",
+          }
+          for relative, digest in packages.items():
+              root = Path(prefix + relative).resolve(strict=True)
+              raw = (root / "source-manifest.json").read_bytes()
+              assert hashlib.sha256(raw).hexdigest() == digest
+              members = json.loads(raw)["files"]
+              names = [member.get("path", member.get("file")) for member in members]
+              assert len(names) == len(set(names)) and names
+              for member, name in zip(members, names):
+                  assert isinstance(name, str) and not Path(name).is_absolute() and ".." not in Path(name).parts
+                  path = root / name
+                  assert path.resolve(strict=True) == path
+                  raw = path.read_bytes()
+                  assert len(raw) == member["bytes"] and hashlib.sha256(raw).hexdigest() == member["sha256"]
+          def api(path):
+              request = urllib.request.Request("https://api.github.com/repos/gustavomhss/hugr-orchestra/" + path,
+                  headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  assert response.status == 200
+                  return json.load(response)
+          run = api("actions/runs/__QUALIFICATION_RUN__")
+          assert run["id"] == __QUALIFICATION_RUN__ and run["run_attempt"] == __QUALIFICATION_ATTEMPT__
+          assert run["head_sha"] == "__OPERATOR_SOURCE__" and run["status"] == "completed" and run["conclusion"] == "success"
+          assert run["path"] == ".github/workflows/sol-native-recovery-r15.yml"
+          jobs = [(__RESTORE_QUAL_JOB__, "qualify-restore"),
+                  (__CREDENTIAL_QUAL_JOB__, "qualify-credentials"),
+                  (__NATIVE_QUAL_JOB__, "qualify-native-bridge")]
+          assert len({value[0] for value in jobs}) == 3
+          for job_id, name in jobs:
+              job = api("actions/jobs/" + str(job_id))
+              assert job["id"] == job_id and job["name"] == name and job["run_id"] == run["id"]
+              assert job["run_attempt"] == run["run_attempt"] and job["head_sha"] == run["head_sha"]
+              assert job["status"] == "completed" and job["conclusion"] == "success"
+              assert any(str(label).lower() in ("linux", "ubuntu-latest", "ubuntu-24.04") for label in job["labels"])
+          print(json.dumps({"schema":"sol-r15-host-source-preflight","qualificationRunID":run["id"],
+              "sourceCommit":run["head_sha"],"jobs":[value[0] for value in jobs],"packages":packages,
+              "historicalSuitesReexecuted":False,"nativeInputSubmitted":False}))
+          PY
+
+  campaign:
+    needs: source-guards
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.actor == 'gustavomhss' && github.triggering_actor == 'gustavomhss' && contains(github.event.head_commit.message, '[start-native-host-r15]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      SOL_RUNTIME_SHA: 541ca9da4779a96a11eb6e0df36ec3c9aaf14127
+      SOL_CHECKPOINT_REVISION: d32765ac6e1884554709de78fe5308ae236ae257
+      SOL_CASE_SHA: 3c199f8ba92a808da542b387ef869dacf73cf9a2
+      SOL_BASE_SHA: a20cdb9e3cdb60c1dba51cd525b1666c59d27a07
+      SOL_CASE_TREE: e31ac27d009ee9112a62ebce499f7f0b12225614
+      SOL_SESSION: ses_ddcdd167effe1eV28PIu3oGtEJ
+      SOL_PROJECT: 6d2de99a197af9c167f4291bc31321b4dd341c0c
+      SOL_OPERATOR_SOURCE: __OPERATOR_SOURCE__
+      SOL_RESTORE_MANIFEST_SHA: __RESTORE_MANIFEST_SHA__
+      SOL_CREDENTIAL_MANIFEST_SHA: __CREDENTIAL_MANIFEST_SHA__
+      SOL_NATIVE_MANIFEST_SHA: __NATIVE_MANIFEST_SHA__
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 541ca9da4779a96a11eb6e0df36ec3c9aaf14127
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Prepare a new isolated Linux recovery host
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/sol-native-recovery"
+          mkdir -m 700 "$root"
+          mkdir -m 700 "$root/operator" "$root/operator/transport-r15" "$root/operator/transport-r15/incoming" "$root/operator/credentials-source-r15" "$root/operator/native-round-source-r15" "$root/operator/restore-primitives-r13" "$root/operator/native-c2-round-source-r14-r6" "$root/operator/handoff-source-r13" "$root/operator/handoff-source-r14-r5" "$root/config" "$root/data" "$root/state" "$root/cache" "$root/hosted-review-receipts" "$root/ssh" "$root/ssh/route"
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y -qq age bubblewrap socat openssh-server
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          test "$(git rev-parse HEAD)" = "$SOL_RUNTIME_SHA"
+          git fetch --no-tags origin "$SOL_OPERATOR_SOURCE"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "sol-native-recovery"
+          source = os.environ["SOL_OPERATOR_SOURCE"]
+          targets = [
+              ("script/sol-native-recovery-r15/restore", root / "operator/transport-r15", os.environ["SOL_RESTORE_MANIFEST_SHA"]),
+              ("script/sol-native-recovery-r15/credentials", root / "operator/credentials-source-r15", os.environ["SOL_CREDENTIAL_MANIFEST_SHA"]),
+              ("script/sol-native-recovery-r15/native-bridge", root / "operator/native-round-source-r15", os.environ["SOL_NATIVE_MANIFEST_SHA"]),
+              ("script/sol-native-recovery-r15/shared/restorer-r13", root / "operator/restore-primitives-r13", "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab"),
+              ("script/sol-native-recovery-r15/shared/native-round-r14-r6", root / "operator/native-c2-round-source-r14-r6", "348a3889409d8828c43f2e8bedf3818f7416791adfae9b0edf5a6930baadc972"),
+              ("script/sol-native-recovery-r15/shared/handoff-r13-r3", root / "operator/handoff-source-r13", "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be"),
+              ("script/sol-native-recovery-r15/shared/handoff-r14-r5", root / "operator/handoff-source-r14-r5", "0872cf97567541edf7949dcd5c2db8287b31ef2ada2467b7e8737937b8760b97"),
+          ]
+          for prefix, target, digest in targets:
+              raw = subprocess.check_output(["git", "show", source + ":" + prefix + "/source-manifest.json"])
+              if hashlib.sha256(raw).hexdigest() != digest:
+                  raise RuntimeError("Frozen source manifest differs")
+              manifest = json.loads(raw)
+              for member in manifest["files"]:
+                  name = member.get("file", member.get("path"))
+                  if not isinstance(name, str): raise RuntimeError("Source member name absent")
+                  relative = pathlib.PurePosixPath(name)
+                  if relative.is_absolute() or ".." in relative.parts:
+                      raise RuntimeError("Unsafe source member")
+                  data = subprocess.check_output(["git", "show", source + ":" + prefix + "/" + name])
+                  if len(data) != member["bytes"] or hashlib.sha256(data).hexdigest() != member["sha256"]:
+                      raise RuntimeError("Frozen source member differs")
+                  destination = target / name
+                  destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                  with destination.open("xb") as stream:
+                      stream.write(data)
+                  destination.chmod(0o400)
+              with (target / "source-manifest.json").open("xb") as stream:
+                  stream.write(raw)
+              (target / "source-manifest.json").chmod(0o400)
+          execution = {"runID": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+                       "workflowSource": os.environ["GITHUB_SHA"], "branch": os.environ["GITHUB_REF_NAME"]}
+          with (root / "operator/transport-r15/execution-source.json").open("x") as stream:
+              json.dump(execution, stream); stream.write("\n")
+          PY
+
+      - uses: ./.github/actions/setup-bun
+        with:
+          install-flags: --frozen-lockfile
+      - uses: ./.github/actions/omni-binaries
+
+      - name: Pin runtime and preserve the signed case placement
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/sol-native-recovery"
+          git worktree add --detach "$root/runtime" "$SOL_RUNTIME_SHA"
+          # The checkpoint operator may advance independently; the native runtime stays fixed and clean.
+          [[ "$SOL_CHECKPOINT_REVISION" =~ ^[a-f0-9]{40}$ ]]
+          git fetch --no-tags origin "$SOL_CHECKPOINT_REVISION"
+          test "$(git rev-parse "$SOL_CHECKPOINT_REVISION^{commit}")" = "$SOL_CHECKPOINT_REVISION"
+          git show "$SOL_CHECKPOINT_REVISION:script/sol-native-checkpoint.py" > "$root/operator/sol-native-checkpoint.py"
+          chmod 600 "$root/operator/sol-native-checkpoint.py"
+          test "$(git hash-object --no-filters -- "$root/operator/sol-native-checkpoint.py")" = "$(git rev-parse "$SOL_CHECKPOINT_REVISION:script/sol-native-checkpoint.py")"
+          printf '%s\n' "$SOL_CHECKPOINT_REVISION" > "$root/operator/checkpoint-operator-revision"
+          # Native verifier children retain a narrow environment without HUGR_OMNI_* overrides.
+          # Install this qualified pair in the isolated checkout's supported default location.
+          test "$(git rev-parse HEAD)" = "$SOL_RUNTIME_SHA"
+          test "$(git -C "$root/runtime" rev-parse HEAD)" = "$SOL_RUNTIME_SHA"
+          python3 - "$GITHUB_WORKSPACE" "$root/runtime" <<'PY'
+          import hashlib
+          import pathlib
+          import shutil
+          import stat
+          import sys
+          
+          source_root, runtime = map(pathlib.Path, sys.argv[1:])
+          source_directory = source_root / "native" / "omni" / "target" / "release"
+          destination_directory = runtime / "native" / "omni" / "target" / "release"
+          destination_directory.mkdir(parents=True, exist_ok=True)
+          for name in ("libhugr_omni_node.so", "hugr-omni-supervisor"):
+              source = source_directory / name
+              destination = destination_directory / name
+              if not stat.S_ISREG(source.lstat().st_mode):
+                  raise RuntimeError("A qualified Omni binary is not a regular file.")
+              source_mode = stat.S_IMODE(source.stat().st_mode)
+              source_hash = hashlib.sha256(source.read_bytes()).digest()
+              with source.open("rb") as original, destination.open("xb") as copied:
+                  shutil.copyfileobj(original, copied)
+              shutil.copystat(source, destination, follow_symlinks=False)
+              if (hashlib.sha256(destination.read_bytes()).digest() != source_hash
+                      or stat.S_IMODE(destination.stat().st_mode) != source_mode):
+                  raise RuntimeError("The isolated runtime's Omni copy differs from the qualified binary.")
+          PY
+          git fetch --no-tags origin "$SOL_CASE_SHA" "$SOL_BASE_SHA"
+          git update-ref refs/remotes/origin/sol-native-review-base "$SOL_BASE_SHA"
+          git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/sol-native-review-base
+          git switch --detach "$SOL_CASE_SHA"
+          git config --local --replace-all diff.orderFile /dev/null
+          test "$(pwd -P)" = /home/runner/work/hugr-orchestra/hugr-orchestra
+          test "$(git rev-parse HEAD)" = "$SOL_CASE_SHA"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$SOL_CASE_TREE"
+          test "$(git merge-base HEAD origin/HEAD)" = "$SOL_BASE_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          bun install --frozen-lockfile --no-progress > "$root/case-install.log" 2>&1
+          (cd "$root/runtime" && bun install --frozen-lockfile --no-progress) > "$root/runtime-install.log" 2>&1
+          test "$(git -C "$root/runtime" rev-parse HEAD)" = "$SOL_RUNTIME_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test -z "$(git -C "$root/runtime" status --porcelain --untracked-files=all)"
+
+      - name: Prepare and verify the native review analyzers
+        id: analyzers
+        shell: bash
+        env:
+          ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/sol-native-recovery"
+          export XDG_CONFIG_HOME="$root/config" XDG_DATA_HOME="$root/data" XDG_STATE_HOME="$root/state" XDG_CACHE_HOME="$root/cache"
+          export ORCHESTRA_INHERIT_CREDENTIALS=0
+          export SOL_ANALYZER_PREFLIGHT="$root/operator/review-analyzer-preflight.json"
+          cat > "$root/operator/prepare-review-analyzers.ts" <<'TYPESCRIPT'
+          // Proposed next-host preparation only. This file was not executed by its author.
+          // Execute with `bun -e "$(cat "$root/operator/prepare-review-analyzers.ts")"`
+          // from the qualified runtime's packages/core directory, after exporting the server's exact XDG paths.
+          import assert from "node:assert/strict"
+          import path from "node:path"
+          import { createHash } from "node:crypto"
+          import { readFile } from "node:fs/promises"
+          import { Effect } from "effect"
+          import { ChildProcess } from "effect/unstable/process"
+          import { LayerNode } from "./src/effect/layer-node.ts"
+          import { AppProcess } from "./src/process.ts"
+          import { BackendToolkit } from "./src/backend-toolkit/index.ts"
+          import { ReviewPackAstGrep } from "./src/review-toolkit/packs/ast-grep.ts"
+          import { ReviewPackGitleaks } from "./src/review-toolkit/packs/gitleaks.ts"
+
+          assert.equal(process.platform, "linux")
+          assert.equal(process.arch, "x64")
+          assert.ok(process.env.XDG_CACHE_HOME, "Export the exact runtime XDG_CACHE_HOME first")
+          assert.ok(process.env.SOL_ANALYZER_PREFLIGHT && path.isAbsolute(process.env.SOL_ANALYZER_PREFLIGHT), "Provide an absolute private preflight output path")
+          const expectedRoot = path.join(process.env.XDG_CACHE_HOME!, "orchestra", "backend-toolkit")
+          assert.equal(await Effect.runPromise(BackendToolkit.Root), expectedRoot, "Toolkit root differs from the server cache")
+          assert.equal(ReviewPackAstGrep.manifest.version, "0.45.3")
+          assert.equal(ReviewPackGitleaks.manifest.version, "8.30.1")
+
+          const packs = [
+            { id: "ast-grep", pack: ReviewPackAstGrep, version: "0.45.3", args: ["--version"] },
+            { id: "gitleaks", pack: ReviewPackGitleaks, version: "8.30.1", args: ["version"] },
+          ] as const
+
+          // This host-owned setup may acquire pinned artifacts. The review itself remains
+          // network-free and never installs tools. No native policy or unavailable waiver changes.
+          await Effect.runPromise(Effect.forEach(packs, ({ id }) => BackendToolkit.ensure(id), { concurrency: 2 }))
+
+          const evidence = []
+          for (const { id, pack, version, args } of packs) {
+            const states = await Effect.runPromise(BackendToolkit.status(id))
+            assert.equal(states.length, 1)
+            const state = states[0]
+            assert.equal(state.status, "ready", `${id}: ${JSON.stringify(state)}`)
+            if (state.status !== "ready") throw new Error(`${id} is not ready`)
+            assert.equal(state.version, version)
+            assert.equal(state.target, "linux-x64")
+            assert.equal(state.directory, path.join(expectedRoot, "engines", id, `${version}-linux-x64`))
+            assert.equal(state.executable, path.join(state.directory, id))
+            const located = await Effect.runPromise(pack.locate())
+            assert.ok("executable" in located, `${id}: native review locate() refused`)
+            if (!("executable" in located)) throw new Error(`${id}: ${located.absent}`)
+            assert.equal(located.executable, state.executable)
+            const output = await Effect.runPromise(Effect.gen(function* () {
+              const processes = yield* AppProcess.Service
+              const result = yield* processes.run(ChildProcess.make(state.executable, [...args]), { timeout: "10 seconds" }).pipe(
+                Effect.flatMap(AppProcess.requireSuccess),
+              )
+              return result.stdout.toString().trim()
+            }).pipe(Effect.provide(LayerNode.compile(LayerNode.group([AppProcess.node])))))
+            assert.ok(output.split(/\s+/).some((token) => token === version || token === `v${version}`), `${id}: unexpected version output`)
+            evidence.push({
+              id, version, target: state.target, status: state.status,
+              directory: state.directory, executable: state.executable,
+              executableSHA256: createHash("sha256").update(await readFile(state.executable)).digest("hex"),
+              nativeLocateMatches: true, versionOutput: output,
+              artifact: pack.manifest.targets["linux-x64"].artifact,
+            })
+          }
+          const report = { schema: "sol-review-analyzer-preflight-v1", runtimeRevision: process.env.SOL_RUNTIME_SHA, toolkitRoot: expectedRoot, evidence }
+          await Bun.write(process.env.SOL_ANALYZER_PREFLIGHT!, JSON.stringify(report) + "\n")
+          console.log(JSON.stringify(report))
+          TYPESCRIPT
+          cd "$root/runtime/packages/core"
+          if bun -e "$(cat "$root/operator/prepare-review-analyzers.ts")" > "$root/operator/review-analyzer-preflight.log" 2>&1; then
+            test -s "$root/operator/review-analyzer-preflight.json" || {
+              cat "$root/operator/review-analyzer-preflight.log" >&2
+              echo 'Analyzer preflight did not produce its verified readback.' >&2
+              exit 1
+            }
+          else
+            cat "$root/operator/review-analyzer-preflight.log" >&2
+            exit 1
+          fi
+          # The actual review locators have passed before any provider turn is admitted.
+
+      - name: Preserve native analyzer preparation evidence
+        if: always() && steps.analyzers.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-native-analyzer-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/sol-native-recovery/operator/review-analyzer-preflight.log
+            ${{ runner.temp }}/sol-native-recovery/operator/review-analyzer-preflight.json
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Start owner-key SSH attachment
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/sol-native-recovery"
+          probe="$root/ssh"
+          curl -fsSL --retry 2 -o "$probe/cloudflared" https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-linux-amd64
+          (cd "$probe" && echo '56f13335143ec0e22772963290683a84a04114a35ec64cbc794a4d39ff9bb8cf  cloudflared' | sha256sum -c -)
+          chmod 700 "$probe/cloudflared"
+          printf '%s\n' 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDU+CAIqds9gkCXziD6G/5WKWZOFNBQewpo/hDbj/t7B' > "$probe/authorized_keys"
+          ssh-keygen -lf "$probe/authorized_keys" | grep -F 'SHA256:grBP7UAeYUlzeyv9oe6TDk1OMADK0QrMOVfaIm9Zbwo'
+          ssh-keygen -q -t ed25519 -N '' -f "$probe/host"
+          [[ "$GITHUB_RUN_ID" =~ ^[1-9][0-9]*$ && "$GITHUB_RUN_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ && "$GITHUB_REF_NAME" == "sol-v10-transport" ]]
+          cat > "$probe/sshd_config" <<CONFIG
+          Port 22231
+          ListenAddress 127.0.0.1
+          HostKey $probe/host
+          PidFile $probe/sshd.pid
+          AuthorizedKeysFile $probe/authorized_keys
+          AuthenticationMethods publickey
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+          PermitRootLogin no
+          AllowUsers $(id -un)
+          AllowTcpForwarding local
+          PermitOpen 127.0.0.1:1456
+          AllowStreamLocalForwarding no
+          AllowAgentForwarding no
+          X11Forwarding no
+          PermitTunnel no
+          PermitUserRC no
+          SetEnv GITHUB_RUN_ID=$GITHUB_RUN_ID GITHUB_RUN_ATTEMPT=$GITHUB_RUN_ATTEMPT GITHUB_SHA=$GITHUB_SHA GITHUB_REF_NAME=$GITHUB_REF_NAME
+          UsePAM yes
+          Subsystem sftp internal-sftp
+          CONFIG
+          sudo install -d -m 755 /run/sshd
+          sudo /usr/sbin/sshd -t -f "$probe/sshd_config"
+          sudo /usr/sbin/sshd -f "$probe/sshd_config"
+          host=''
+          for route_attempt in 1 2 3; do
+            nohup "$probe/cloudflared" tunnel --no-autoupdate --protocol http2 --url ssh://127.0.0.1:22231 > "$probe/tunnel.log" 2>&1 < /dev/null &
+            route_pid=$!
+            printf '%s\n' "$route_pid" > "$probe/tunnel.pid"
+            for _ in $(seq 1 90); do
+              host=$(grep -Eo '[a-z0-9-]+\.trycloudflare\.com' "$probe/tunnel.log" | head -1 || true)
+              if [[ -n "$host" ]]; then break; fi
+              kill -0 "$route_pid" 2>/dev/null || break
+              sleep 1
+            done
+            if [[ -n "$host" ]]; then break; fi
+            if kill -0 "$route_pid" 2>/dev/null; then kill "$route_pid" 2>/dev/null || true; fi
+            wait "$route_pid" 2>/dev/null || true
+            cp "$probe/tunnel.log" "$probe/tunnel-attempt-$route_attempt.log"
+            tail -60 "$probe/tunnel.log" >&2
+            if [[ "$route_attempt" == 3 ]] || ! grep -Fq 'status 429' "$probe/tunnel.log"; then
+              echo 'Owner-key attachment did not become ready within its bounded startup attempts.' >&2
+              exit 1
+            fi
+            echo 'Quick tunnel provisioning was rate limited; waiting 120 seconds before the next bounded attempt.' >&2
+            sleep 120
+          done
+          [[ -n "$host" ]]
+          printf '%s ' "$host" > "$probe/route/known_hosts"
+          cat "$probe/host.pub" >> "$probe/route/known_hosts"
+          printf '%s\n' "$host" > "$probe/route/hostname"
+          id -un > "$probe/route/username"
+          printf '%s\n' "$SOL_RUNTIME_SHA" > "$probe/route/runtime-revision"
+          printf '%s\n' "$SOL_CASE_SHA" > "$probe/route/case-revision"
+          printf '%s\n' "$GITHUB_WORKSPACE" > "$probe/route/work-directory"
+          printf '%s\n' "$root" > "$probe/route/recovery-directory"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-native-resume-route-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sol-native-recovery/ssh/route/
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Restore the exact stopped source checkpoint and private filesystem
+        id: restore
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/sol-native-recovery"
+          for _ in $(seq 1 600); do
+            if [[ -f "$root/operator/transport-r15/upload-ready.json" ]]; then break; fi
+            kill -0 "$(cat "$root/ssh/tunnel.pid")" 2>/dev/null || { echo 'Owner attachment ended before private upload.' >&2; exit 1; }
+            sleep 2
+          done
+          test -f "$root/operator/transport-r15/upload-ready.json"
+          printf '%s' "$GH_TOKEN" > "$root/job-api.credential"
+          binding_sha=$(python3 - <<'PY'
+          import hashlib, json, os, pathlib, re
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "sol-native-recovery/operator/transport-r15"
+          marker = json.loads((root / "upload-ready.json").read_text())
+          assert set(marker) == {"schema", "bindingSHA256", "automaticNativeAdmission"}
+          assert marker["schema"] == "sol-r15-private-upload-ready" and marker["automaticNativeAdmission"] is False
+          digest = marker["bindingSHA256"]
+          assert re.fullmatch(r"[a-f0-9]{64}", digest)
+          assert hashlib.sha256((root / "binding.json").read_bytes()).hexdigest() == digest
+          print(digest)
+          PY
+          )
+          python3 "$root/operator/transport-r15/driver_r15.py" --source-directory "$root/operator/transport-r15" --source-manifest-sha256 "$SOL_RESTORE_MANIFEST_SHA" --legacy-source-directory "$root/operator/restore-primitives-r13" --binding-sha256 "$binding_sha" restore --incoming "$root/operator/transport-r15/incoming" --native-binary "$(command -v bun)"
+
+      - name: Retain redacted restoration diagnostics before cleanup
+        if: always() && steps.restore.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sol-r15-restoration-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sol-native-recovery/operator/transport-r15/failure-evidence-r15/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Persist the exact closed-host baseline before current credential initialization
+        id: baseline
+        uses: gustavomhss/hugr-orchestra/.github/actions/sol-native-checkpoint@d32765ac6e1884554709de78fe5308ae236ae257
+        with:
+          database: ${{ runner.temp }}/sol-native-recovery/orchestra.sqlite
+          authoring-database: ${{ runner.temp }}/sol-native-recovery/data/orchestra/relay/6d2de99a197af9c167f4291bc31321b4dd341c0c/authoring.sqlite3
+          recipient: ${{ steps.restore.outputs.recipient }}
+          session-id: ses_ddcdd167effe1eV28PIu3oGtEJ
+          technical-state: interrupted
+          artifact-name: sol-native-resume-${{ github.run_id }}-${{ github.run_attempt }}-baseline
+          retention-days: '30'
+
+      - name: Record actual baseline artifact acceptance
+        env:
+          BASELINE_ARTIFACT_ID: ${{ steps.baseline.outputs.artifact-id }}
+          BASELINE_ARTIFACT_DIGEST: ${{ steps.baseline.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/sol-native-recovery"
+          python3 "$root/operator/transport-r15/driver_r15.py" --source-directory "$root/operator/transport-r15" --source-manifest-sha256 "$SOL_RESTORE_MANIFEST_SHA" --legacy-source-directory "$root/operator/restore-primitives-r13" record-baseline
+
+      - name: Require the first new-host watcher acknowledgment before COLD
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/sol-native-recovery"
+          for _ in $(seq 1 180); do
+            if [[ -f "$root/checkpoint-ack.json" ]]; then
+              python3 "$root/operator/transport-r15/driver_r15.py" --source-directory "$root/operator/transport-r15" --source-manifest-sha256 "$SOL_RESTORE_MANIFEST_SHA" --legacy-source-directory "$root/operator/restore-primitives-r13" custody
+              exit 0
+            fi
+            kill -0 "$(cat "$root/ssh/tunnel.pid")" 2>/dev/null || { echo 'Owner attachment ended before first custody acknowledgment.' >&2; exit 1; }
+            sleep 5
+          done
+          echo 'No first durable acknowledgment arrived; serve remains absent.' >&2
+          exit 1
+
+      - name: Wait for the operator's native COLD completion and verify its exact gate
+        shell: bash
+        env:
+          BINDING_SHA: ${{ steps.restore.outputs.binding-sha256 }}
+          TRANSPORT_MAP_SHA: ${{ steps.restore.outputs.transport-map-sha256 }}
+          RESTORATION_READBACK_SHA: ${{ steps.restore.outputs.restoration-readback-sha256 }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/sol-native-recovery"
+          for _ in $(seq 1 180); do
+            python3 "$root/operator/transport-r15/driver_r15.py" --source-directory "$root/operator/transport-r15" --source-manifest-sha256 "$SOL_RESTORE_MANIFEST_SHA" --legacy-source-directory "$root/operator/restore-primitives-r13" custody
+            if [[ -f "$root/operator/credential-cold-r15/cold-bootstrap-complete-r15.json" && -f "$root/operator/transport-r15/credential-gate-packet.json" && -f "$root/operator/transport-r15/credential-gate-packet.sha256" ]]; then
+              python3 "$root/operator/credentials-source-r15/credential_cold_r15.py" verify-gate --source-directory "$root/operator/credentials-source-r15" --source-manifest-sha256 "$SOL_CREDENTIAL_MANIFEST_SHA" --restorer-source-directory "$root/operator/transport-r15" --legacy-restorer-source-directory "$root/operator/restore-primitives-r13" --packet "$root/operator/transport-r15/credential-gate-packet.json" --packet-sha256 "$(cat "$root/operator/transport-r15/credential-gate-packet.sha256")"
+              exit 0
+            fi
+            kill -0 "$(cat "$root/ssh/tunnel.pid")" 2>/dev/null || { echo 'Owner attachment ended before COLD completion.' >&2; exit 1; }
+            sleep 5
+          done
+          echo 'COLD completion was not observed within its bounded gate; serve remains absent.' >&2
+          exit 1
+
+      - name: Start authenticated runtime541 with the restored historical state
+        id: start
+        shell: bash
+        env:
+          ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: strict
+          BINDING_SHA: ${{ steps.restore.outputs.binding-sha256 }}
+          TRANSPORT_MAP_SHA: ${{ steps.restore.outputs.transport-map-sha256 }}
+          RESTORATION_READBACK_SHA: ${{ steps.restore.outputs.restoration-readback-sha256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          root="$RUNNER_TEMP/sol-native-recovery"
+          test -s "$root/baseline-accepted.json"
+          python3 "$root/operator/transport-r15/driver_r15.py" --source-directory "$root/operator/transport-r15" --source-manifest-sha256 "$SOL_RESTORE_MANIFEST_SHA" --legacy-source-directory "$root/operator/restore-primitives-r13" custody
+          python3 "$root/operator/credentials-source-r15/credential_cold_r15.py" verify-gate --source-directory "$root/operator/credentials-source-r15" --source-manifest-sha256 "$SOL_CREDENTIAL_MANIFEST_SHA" --restorer-source-directory "$root/operator/transport-r15" --legacy-restorer-source-directory "$root/operator/restore-primitives-r13" --packet "$root/operator/transport-r15/credential-gate-packet.json" --packet-sha256 "$(cat "$root/operator/transport-r15/credential-gate-packet.sha256")"
+          export ORCHESTRA_DB="$root/orchestra.sqlite" ORCHESTRA_INHERIT_CREDENTIALS=0
+          export ORCHESTRA_CONFIG_DIR="$root/config/orchestra" ORCHESTRA_CREDENTIAL_KEY_FILE="$root/data/orchestra/credential.key"
+          unset DBUS_SESSION_BUS_ADDRESS
+          export XDG_CONFIG_HOME="$root/config" XDG_DATA_HOME="$root/data" XDG_STATE_HOME="$root/state" XDG_CACHE_HOME="$root/cache"
+          export ORCHESTRA_REVIEW_CI_REQUIRED=1 ORCHESTRA_REVIEW_CI_WORKTREE="$GITHUB_WORKSPACE" ORCHESTRA_REVIEW_CI_DIRECTORY="$root/hosted-review-receipts"
+          export ORCHESTRA_REVIEW_CI_DIFF_ORDER_FILE=/dev/null
+          export ORCHESTRA_REVIEW_CI_GUARD_BASE=d9785b747627c52e97b7647e94872973fb840c80
+          ORCHESTRA_REVIEW_CI_JOB_ID=$(cat "$root/operator/actions-job-id")
+          ORCHESTRA_REVIEW_CI_PUBLIC_KEY=$(cat "$root/operator/hosted-review-public-key")
+          export ORCHESTRA_REVIEW_CI_JOB_ID ORCHESTRA_REVIEW_CI_PUBLIC_KEY
+          openssl rand -hex 32 > "$root/server-password"
+          ORCHESTRA_SERVER_PASSWORD=$(cat "$root/server-password")
+          export ORCHESTRA_SERVER_PASSWORD
+          cd "$root/runtime"
+          # Serve starts only after the actual COLD gate. Recovery admission is a separate owner operation.
+          nohup setsid bun run apps/cli/src/index.ts serve --hostname 127.0.0.1 --port 1456 > "$root/orchestra.log" 2>&1 < /dev/null &
+          echo "$!" > "$root/orchestra.pid"
+          for _ in $(seq 1 120); do
+            if python3 - <<'PYTHON'
+          import base64, os, urllib.request
+          try:
+              auth = base64.b64encode(('orchestra:' + os.environ['ORCHESTRA_SERVER_PASSWORD']).encode()).decode()
+              request = urllib.request.Request('http://127.0.0.1:1456/api/health', headers={'Authorization': 'Basic ' + auth})
+              with urllib.request.urlopen(request, timeout=2) as response:
+                  if response.status != 200: raise RuntimeError()
+          except Exception:
+              raise SystemExit(1)
+          PYTHON
+            then
+              printf '%s\n' 'Authenticated runtime ready; interrupted history retained, no recovery prompt admitted.' > "$root/runtime-ready"
+              exit 0
+            fi
+            kill -0 "$(cat "$root/orchestra.pid")" 2>/dev/null || { echo 'The isolated runtime exited during startup.' >&2; exit 1; }
+            sleep 1
+          done
+          echo 'The isolated runtime did not reach health before its bootstrap deadline.' >&2
+          exit 1
+
+      - name: Keep this new host attached within its own unchanged finite lifetime
+        id: operate
+        shell: bash
+        env:
+          BINDING_SHA: ${{ steps.restore.outputs.binding-sha256 }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/sol-native-recovery"
+          # The owner's Mac daemon performs periodic encrypted transfers and durable acknowledgements.
+          # This workflow's checkpoint action is a boundary operation, not an implicit scheduler.
+          for _ in $(seq 1 3240); do
+            kill -0 "$(cat "$root/orchestra.pid")" "$(cat "$root/ssh/tunnel.pid")" 2>/dev/null || {
+              echo 'The native host or attachment exited; this is an operational failure, not a review verdict.' >&2
+              exit 1
+            }
+            python3 "$root/operator/transport-r15/driver_r15.py" --source-directory "$root/operator/transport-r15" --source-manifest-sha256 "$SOL_RESTORE_MANIFEST_SHA" --legacy-source-directory "$root/operator/restore-primitives-r13" custody || {
+              echo 'Durable owner custody exceeded its 900-second freshness window; the isolated host will stop.' >&2
+              exit 1
+            }
+            if [[ -f "$root/operator/transport-r15/stop.json" ]]; then
+              python3 "$root/operator/transport-r15/driver_r15.py" --source-directory "$root/operator/transport-r15" --source-manifest-sha256 "$SOL_RESTORE_MANIFEST_SHA" --legacy-source-directory "$root/operator/restore-primitives-r13" --binding-sha256 "$BINDING_SHA" stop
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'The native host reached its lifetime limit; qualification remains uncompleted.' >&2
+          exit 1
+
+      - name: Stop only this isolated runtime before final capture
+        id: stop
+        if: always() && steps.restore.outcome == 'success'
+        env:
+          OPERATOR_OUTCOME: ${{ steps.operate.outcome }}
+          OPERATOR_STATE: ${{ steps.operate.outputs.state }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/sol-native-recovery"
+          if [[ -f "$root/orchestra.pid" ]]; then
+            pid=$(cat "$root/orchestra.pid")
+            [[ "$pid" =~ ^[1-9][0-9]*$ ]]
+            kill -TERM -- "-$pid" 2>/dev/null || true
+            for _ in $(seq 1 30); do
+              if ! kill -0 "$pid" 2>/dev/null; then break; fi
+              sleep 1
+            done
+            if kill -0 "$pid" 2>/dev/null; then kill -KILL -- "-$pid" 2>/dev/null || true; fi
+          fi
+          state=failed
+          if [[ "$OPERATOR_OUTCOME" = success && "$OPERATOR_STATE" = interrupted ]]; then state=interrupted; fi
+          printf 'state=%s\n' "$state" >> "$GITHUB_OUTPUT"
+
+      - name: Persist final observed state after runtime stop
+        id: final
+        if: always() && steps.restore.outcome == 'success' && steps.stop.outcome == 'success'
+        uses: gustavomhss/hugr-orchestra/.github/actions/sol-native-checkpoint@d32765ac6e1884554709de78fe5308ae236ae257
+        with:
+          database: ${{ runner.temp }}/sol-native-recovery/orchestra.sqlite
+          authoring-database: ${{ runner.temp }}/sol-native-recovery/data/orchestra/relay/6d2de99a197af9c167f4291bc31321b4dd341c0c/authoring.sqlite3
+          recipient: ${{ steps.restore.outputs.recipient }}
+          session-id: ses_ddcdd167effe1eV28PIu3oGtEJ
+          technical-state: ${{ steps.stop.outputs.state }}
+          artifact-name: sol-native-resume-${{ github.run_id }}-${{ github.run_attempt }}-final
+          retention-days: '30'
+
+      - name: Require both an evidenced deliberate stop and accepted final custody
+        if: always() && steps.restore.outcome == 'success'
+        env:
+          OPERATOR_OUTCOME: ${{ steps.operate.outcome }}
+          FINAL_ARTIFACT_ID: ${{ steps.final.outputs.artifact-id }}
+          FINAL_ARTIFACT_DIGEST: ${{ steps.final.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$OPERATOR_OUTCOME" = success && "$FINAL_ARTIFACT_ID" =~ ^[1-9][0-9]*$ && "$FINAL_ARTIFACT_DIGEST" =~ ^[a-f0-9]{64}$ ]] || {
+            echo 'Native host completion is operationally incomplete; no review approval is implied.' >&2
+            exit 1
+          }
+          echo 'The explicitly requested host pause has durable custody; native authority remains in its recorded events.'
+
+      - name: Close the owner attachment and remove temporary API credential
+        if: always()
+        shell: bash
+        run: |
+          root="$RUNNER_TEMP/sol-native-recovery"
+          rm -f "$root/job-api.credential"
+          if [[ -f "$root/ssh/tunnel.pid" ]]; then kill "$(cat "$root/ssh/tunnel.pid")" 2>/dev/null || true; fi
+          if [[ -f "$root/ssh/sshd.pid" ]]; then sudo kill "$(cat "$root/ssh/sshd.pid")" 2>/dev/null || true; fi
+

@@ -1,0 +1,127 @@
+"""Exact qualified function bodies in isolated R15 namespaces; no old module mutation."""
+import ast
+import base64
+import copy
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import stat
+import subprocess
+import time
+import types
+import urllib.request
+
+import bridge_common_r15 as b
+
+def definition(raw, name):
+    text = raw.decode()
+    parsed = ast.parse(text)
+    found = [node for node in parsed.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+             and node.name == name]
+    b.need(len(found) == 1 and not found[0].decorator_list, 'One undecorated qualified function required: ' + name)
+    node = found[0]
+    return '\n'.join(text.splitlines()[node.lineno - 1:node.end_lineno]) + '\n'
+
+def replace_once(source, old, new, label):
+    b.need(source.count(old) == 1, 'Qualified composition anchor differs: ' + label)
+    return source.replace(old, new, 1)
+
+def compile_function(raw, name, namespace, edits=()):
+    source = definition(raw, name)
+    for old, new, label in edits:
+        source = replace_once(source, old, new, label)
+    exec(compile(source, '<r15-qualified-composition:' + name + '>', 'exec'), namespace)
+    return namespace[name], b.sha(source.encode())
+
+def contract(env):
+    old = env['historicalContract']
+    space = dict(vars(old))
+    space.update(BASELINE=b.BASELINE, CARD=b.CARD, METHOD=b.METHOD, NAMESPACE=b.NAMESPACE,
+                 HISTORICAL_PLAN=b.SOURCE_PLAN_ID, HISTORICAL_CONTEXT=b.SOURCE_CONTEXT_ID,
+                 HISTORICAL_VALID=b.VALIDATION_RECORD_ID, C6_WRAPPER_SHA256=env['wrapperSHA256'])
+    current = types.SimpleNamespace(**space)
+    hashes = {}
+    for name, key in (('bind_plan', 'historical-r4/round_contract_r14.py'),
+                      ('bind_validation', 'round_contract_r14.py'),
+                      ('bind_review', 'round_contract_r14.py'),
+                      ('observation_events', 'round_contract_r14.py')):
+        function, hashes[name] = compile_function(env['nativeFiles'][key], name, space)
+        setattr(current, name, function)
+    # Functions compiled earlier resolve this single isolated namespace at call time.
+    for name in ('bind_plan', 'bind_validation', 'bind_review', 'observation_events'):
+        space[name] = getattr(current, name)
+    current.compositionSHA256 = hashes
+    return current
+
+def documents(env, current_contract):
+    raw = env['nativeFiles']['historical-r4/round_prepare_r14.py']
+    space = {'c': current_contract, 'copy': copy, 'json': json}
+    check_c6, c6_sha = compile_function(raw, 'check_c6', space)
+    card_text, card_sha = compile_function(raw, 'card_text', space, (
+        ('## Current R14 authority and C2 control', '## Current R15 authority and C2 control', 'current card title'),))
+    return types.SimpleNamespace(check_c6=check_c6, card_text=card_text,
+        compositionSHA256={'check_c6': c6_sha, 'card_text': card_sha})
+
+def engine(env, current_contract, prepare, guard):
+    raw = env['nativeFiles']['historical-r4/round_runtime_r14.py']
+    space = {'c': current_contract, 'prep': prepare, 'g': guard, 'base64': base64,
+             'datetime': datetime, 'json': json, 'os': os, 'Path': Path, 'stat': stat,
+             'subprocess': subprocess, 'urllib': urllib, 'b': b}
+    values, hashes = {}, {}
+    for name in ('directory', 'exclusive', 'post', 'c2_delivery'):
+        values[name], hashes[name] = compile_function(raw, name, space)
+    values['phase_observe'], hashes['phase_observe'] = compile_function(raw, 'phase_observe', space, (
+        ("pending = db.execute('SELECT count(*) FROM session_input WHERE promoted_seq IS NULL').fetchone()[0]",
+         "pending = db.execute('SELECT count(*) FROM session_input WHERE promoted_seq IS NULL').fetchone()[0]\n        event_prefix = g.prefix(db, current)", 'retain actual new event seals'),
+        ("'parentHead': current, 'events': events, 'active': active, 'pendingInputs': pending,",
+         "'parentHead': current, 'events': events, 'active': active, 'pendingInputs': pending, 'eventPrefix': event_prefix,",
+         'bind observed event prefix'),))
+    original_delivery = values['c2_delivery']
+    def delivery(plan, modules, *, create):
+        return original_delivery(prepare.documentary_plan(plan, env), modules, create=create)
+    space['c2_delivery'] = delivery
+    values['c2_delivery'] = delivery
+    # Current R15 C6 uses the original four drivers and the exact existing stage/readable validators.
+    # The two environment checks precede any output and then the exclusive attempt respectively.
+    c6_edits = (
+        ("set(packet) == {'schema', 'mode', 'preparation', 'observation'}",
+         "set(packet) == {'schema', 'mode', 'campaign', 'preparation', 'observation', 'launchEnvironment'}",
+         'explicit current C6 packet'),
+        ("path = g.ROUND / 'c6'; directory(g.ROUND); directory(path)",
+         "g.c6_environment(packet, prepared, before, env)\n    path = g.ROUND / 'c6'; directory(g.ROUND); directory(path)",
+         'validate actual launch environment before outputs'),
+        ("wrapper = env['sourceDirectory'] / 'run_c6_r14.sh'", "wrapper = env['sourceDirectory'] / 'run_c6_r15.sh'", 'current wrapper path'),
+        ("c.need(env['io'].regular(wrapper) == env['ownFiles']['run_c6_r14.sh'],", "c.need(env['io'].regular(wrapper) == env['ownFiles']['run_c6_r15.sh'],", 'current wrapper raw'),
+        ("env['ownFiles']['historical-c6-manifest-v11.json']",
+         "env['nativeFiles']['historical-c6-manifest-v11.json']", 'retained C6 manifest'),
+        ("c.sha(env['ownFiles']['run_c6_r14.sh'])",
+         "c.sha(env['ownFiles']['run_c6_r15.sh'])", 'current wrapper provenance'),
+        ("exclusive(path / 'attempt.json', c.encoded(attempt))",
+         "before = g.guard(prepared, context, env, expected=observed['parentHead'], idle=True, plan_observation=observed)\n"
+         "    launch_environment = g.c6_environment(packet, prepared, before, env)\n"
+         "    attempt['launchEnvironmentSHA256'] = c.sha(c.encoded(launch_environment))\n"
+         "    exclusive(path / 'attempt.json', c.encoded(attempt))",
+         'fresh guard and launch check immediately before one C6 attempt'),
+        ("timeout=900)",
+         "timeout=900, env=dict(os.environ, **launch_environment['environment']))",
+         'actual proven launch environment'),
+        ("'nativeInputSubmitted': False, 'canonicalIndexWritten': False}",
+         "'nativeInputSubmitted': False, 'canonicalIndexWritten': False,\n"
+         "        'campaign': prepared['campaign'], 'checkpointSourceHost': b.SOURCE_HOST,\n"
+         "        'historicalNativeProofHost': b.SOURCE_HOST, 'launchEnvironment': c.asset(c.encoded(launch_environment)),\n"
+         "        'launchEnvironmentHelperSHA256': b.C6_ENVIRONMENT_HELPER_SHA256}",
+         'explicit current C6 host/environment and historical origins'),
+    )
+    # Three literal wrapper references are intentionally replaced by location, not a global source rewrite.
+    c6_source = definition(raw, 'run_c6')
+    for old, new, label in c6_edits:
+        c6_source = replace_once(c6_source, old, new, label)
+    exec(compile(c6_source, '<r15-qualified-composition:run_c6>', 'exec'), space)
+    values['run_c6'] = space['run_c6']; hashes['run_c6'] = b.sha(c6_source.encode())
+    values['compositionSHA256'] = hashes
+    values['namespace'] = space
+    return types.SimpleNamespace(**values)

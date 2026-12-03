@@ -1,0 +1,20 @@
+{
+  "schema": "sol-native-recovery-bridge-artifact-contract-r15",
+  "workflow": ".github/workflows/sol-native-recovery-r15.yml",
+  "component": "native-bridge",
+  "entrypoint": "native_bridge_r15.py",
+  "testPattern": "test_*_r15.py",
+  "qualificationFormat": "r13-handoff-results",
+  "qualificationEvidenceKeys": [
+    "run",
+    "jobs",
+    "roster",
+    "runMetadata",
+    "results",
+    "log"
+  ],
+  "sourceManifestRequired": true,
+  "nativeExecutionPerformed": false,
+  "syntheticEvidenceOnly": true,
+  "oldResultsRelabeled": false
+}

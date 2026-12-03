@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Qualified R15 source loader and explicit fresh native planning/review CLI."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import sys
+import types
+
+sys.dont_write_bytecode = True
+
+LIMIT = 128 * 1024 * 1024
+
+def need(ok, reason):
+    if not ok:
+        raise ValueError('R15 source: ' + reason)
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def read(path, limit=64 * 1024 * 1024):
+    path = Path(path)
+    need(path.is_absolute() and path.resolve(strict=True) == path, 'Canonical physical file required')
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as stream:
+        before = os.fstat(stream.fileno())
+        need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before.st_uid == os.getuid()
+             and 0 <= before.st_size <= limit, 'Bounded owner file required')
+        raw = stream.read(limit + 1); after = os.fstat(stream.fileno())
+    fields = ('st_dev', 'st_ino', 'st_mode', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+    need(len(raw) == before.st_size and all(getattr(before, key) == getattr(after, key) ==
+         getattr(path.lstat(), key) for key in fields), 'Source changed while reading')
+    return raw
+
+def package(directory, manifest_sha):
+    directory = Path(directory)
+    raw = read(directory / 'source-manifest.json')
+    need(re.fullmatch('[a-f0-9]{64}', manifest_sha or '') is not None and sha(raw) == manifest_sha,
+         'Exact source manifest required')
+    manifest = json.loads(raw)
+    rows = manifest['files']
+    need(type(manifest['testCount']) is int and manifest['testCount'] > 0
+         and len(rows) == len({row['path'] for row in rows}), 'Unique source roster and actual test count required')
+    files = {}
+    for row in rows:
+        relative = PurePosixPath(row['path'])
+        need(not relative.is_absolute() and '..' not in relative.parts and str(relative) == row['path']
+             and row['path'] != 'source-manifest.json', 'Unsafe source member')
+        value = read(directory / row['path'])
+        need(type(row['bytes']) is int and len(value) == row['bytes'] and sha(value) == row['sha256'],
+             'Qualified source member changed: ' + row['path'])
+        files[row['path']] = value
+    return raw, manifest, files
+
+def load(name, raw, path):
+    module = types.ModuleType(name); module.__file__ = str(path); sys.modules[name] = module
+    try:
+        exec(compile(raw, str(path), 'exec'), module.__dict__)
+    except BaseException:
+        sys.modules.pop(name, None)
+        raise
+    return module
+
+def bootstrap(directory, manifest_sha, *, restorer_directory, credentials_directory, native_directory,
+              historical_handoff_directory, handoff_directory, legacy_directory):
+    directory = Path(directory)
+    raw, manifest, files = package(directory, manifest_sha)
+    need(manifest['schema'] == 'sol-native-recovery-bridge-source-r15'
+         and manifest['entrypoint'] == 'native_bridge_r15.py'
+         and read(Path(__file__).resolve()) == files['native_bridge_r15.py'], 'Running qualified R15 entrypoint differs')
+    pins = manifest['dependencies']
+    need(set(pins) == {'nativeR6', 'historicalHandoff', 'handoffR14', 'restorer', 'credentials', 'legacyRestorer'},
+         'Complete fixed external dependency graph required')
+    common = load('bridge_common_r15', files['bridge_common_r15.py'], directory / 'bridge_common_r15.py')
+    need(pins['nativeR6'] == common.NATIVE_MANIFEST and pins['historicalHandoff'] == common.HANDOFF_MANIFEST
+         and pins['handoffR14'] == '0872cf97567541edf7949dcd5c2db8287b31ef2ada2467b7e8737937b8760b97'
+         and pins['legacyRestorer'] == '14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab',
+         'Historical qualified generations changed')
+    directories = {'restorer': Path(restorer_directory), 'credentials': Path(credentials_directory),
+        'nativeR6': Path(native_directory), 'historicalHandoff': Path(historical_handoff_directory),
+        'handoff': Path(handoff_directory), 'legacyRestorer': Path(legacy_directory)}
+    external = {}
+    for key, target in directories.items():
+        pin_key = 'handoffR14' if key == 'handoff' else key
+        external[key] = package(target, pins[pin_key])
+    native_raw, native_manifest, native_files = external['nativeR6']
+    historical_entry = load('r15_verified_native_r6_entry', native_files['native_c2_round_r14.py'],
+                            directories['nativeR6'] / 'native_c2_round_r14.py')
+    historical_contract, historical_prepare, historical_runtime, old_env = historical_entry.bootstrap(
+        directories['nativeR6'], pins['nativeR6'], directories['historicalHandoff'])
+    need(sha(native_files['qualified_qualification_r13.py']) == common.QUALIFIER_SHA256
+         and sha(native_files['c6_launch_env_r14.py']) == common.C6_ENVIRONMENT_HELPER_SHA256,
+         'Qualification verifier or original launch primitive changed')
+    restoration_files = external['restorer'][2]
+    restoration_contract = load('restore_r15', restoration_files['restore_r15.py'],
+                                directories['restorer'] / 'restore_r15.py')
+    restored = restoration_contract.bootstrap(directories['restorer'], pins['restorer'], directories['legacyRestorer'])
+    credential_files = external['credentials'][2]
+    credential_modules = {}
+    for name in ('credentials_r15', 'credential_runtime_r15', 'credential_cold_r15', 'custody_common_r11'):
+        credential_modules[name] = load(name, credential_files[name + '.py'], directories['credentials'] / (name + '.py'))
+    own = {}
+    for name in ('bridge_contract_r15', 'bridge_guard_r15', 'bridge_composition_r15', 'bridge_runtime_r15'):
+        own[name] = load(name, files[name + '.py'], directory / (name + '.py'))
+    env = {'files': files, 'ownFiles': files, 'manifestRaw': raw, 'manifest': manifest,
+        'manifestSHA256': manifest_sha, 'sourceDirectory': directory,
+        'dependencyPins': dict(pins), 'directories': directories, 'external': external,
+        'nativeManifestRaw': native_raw, 'nativeFiles': native_files, 'handoffFiles': external['handoff'][2],
+        'historicalContract': historical_contract, 'historicalPrepare': historical_prepare,
+        'historicalRuntime': historical_runtime, 'nativeModules': old_env['modules'], 'modules': old_env['modules'],
+        'validationEnvelope': historical_prepare.validation_envelope, 'qualifier': old_env['qualifier'],
+        'launch': historical_runtime.launch, 'restore': restored['helper'],
+        'restorationContract': restoration_contract,
+        'credentials': credential_modules['credentials_r15'],
+        'credentialRuntime': credential_modules['credential_runtime_r15'],
+        'credentialsEntry': credential_modules['credential_cold_r15'],
+        'prepare': own['bridge_contract_r15'], 'guard': own['bridge_guard_r15'],
+        'runtime': own['bridge_runtime_r15'], 'common': common,
+        'wrapperSHA256': sha(files['run_c6_r15.sh'])}
+    composition = own['bridge_composition_r15']
+    env['contract'] = composition.contract(env)
+    env['documents'] = composition.documents(env, env['contract'])
+    p, g, runtime = env['prepare'], env['guard'], env['runtime']
+    facade = types.SimpleNamespace(
+        documentary_plan=lambda plan, actual_env: p.documentary_plan(plan, actual_env),
+        check_c6=lambda report, plan, observed, modules: p.check_c6(report, plan, observed, modules, env),
+        plan_of=p.plan_of)
+    env['engine'] = composition.engine(env, env['contract'], facade, g)
+    env['io'] = types.SimpleNamespace(regular=g.regular,
+        output=lambda target, name, value: runtime.output(env, target, name, value))
+    return env
+
+def bound(args, name):
+    raw = read(getattr(args, name), LIMIT)
+    expected = getattr(args, name + '_sha256')
+    need(re.fullmatch('[a-f0-9]{64}', expected or '') and sha(raw) == expected,
+         'Exact retained input required: ' + name)
+    return raw
+
+def save(path, raw):
+    path = Path(path)
+    need(path.is_absolute() and path.parent.resolve(strict=True) == path.parent, 'Canonical output parent required')
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'wb') as stream:
+        stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+    return {'path': str(path), 'bytes': len(raw), 'sha256': sha(raw)}
+
+def input_args(parser, *names):
+    for name in names:
+        parser.add_argument('--' + name.replace('_', '-'), type=Path, required=True)
+        parser.add_argument('--' + name.replace('_', '-') + '-sha256', required=True)
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--source-dir', type=Path, default=Path(__file__).resolve().parent)
+    cli.add_argument('--source-manifest-sha256', required=True)
+    for name in ('restorer', 'credentials', 'native', 'historical-handoff', 'handoff', 'legacy'):
+        cli.add_argument('--' + name + '-directory', type=Path, required=True)
+    commands = cli.add_subparsers(dest='command', required=True)
+    build = commands.add_parser('campaign')
+    input_args(build, 'history', 'actual_plan_input', 'restoration', 'cold')
+    build.add_argument('--out', type=Path, required=True)
+    plan = commands.add_parser('prepare-plan'); input_args(plan, 'campaign')
+    plan.add_argument('--out', type=Path, required=True)
+    validation = commands.add_parser('prepare-validation')
+    input_args(validation, 'campaign', 'plan_preparation', 'plan_observation', 'c6')
+    validation.add_argument('--out', type=Path, required=True)
+    review = commands.add_parser('prepare-review')
+    input_args(review, 'campaign', 'validation_preparation', 'validation_observation')
+    review.add_argument('--out', type=Path, required=True)
+    packet = commands.add_parser('packet')
+    input_args(packet, 'campaign', 'preparation')
+    packet.add_argument('--mode', choices=('inspect', 'admit', 'observe', 'c6-environment', 'c6'), required=True)
+    for name in ('inspection', 'observation', 'launch_environment'):
+        packet.add_argument('--' + name.replace('_', '-'), type=Path)
+        packet.add_argument('--' + name.replace('_', '-') + '-sha256')
+    packet.add_argument('--out', type=Path, required=True)
+    run = commands.add_parser('run')
+    run.add_argument('--packet-sha256', required=True); run.add_argument('--transport-directory', type=Path, required=True)
+    export = commands.add_parser('export')
+    input_args(export, 'campaign', 'review_preparation', 'review_observation')
+    export.add_argument('--out', type=Path, required=True)
+    args = cli.parse_args(); os.umask(0o077)
+    env = bootstrap(args.source_dir, args.source_manifest_sha256,
+        restorer_directory=args.restorer_directory, credentials_directory=args.credentials_directory,
+        native_directory=args.native_directory, historical_handoff_directory=args.historical_handoff_directory,
+        handoff_directory=args.handoff_directory, legacy_directory=args.legacy_directory)
+    b, p = env['common'], env['prepare']
+    if args.command == 'run':
+        need(sys.platform.startswith('linux')
+             and args.source_dir == Path(b.ROOT) / 'operator/native-round-source-r15',
+             'Run only from the actual installed R15 Linux source')
+        for directory, (_, manifest, _) in [(args.source_dir, (env['manifestRaw'], env['manifest'], env['files'])),
+                                           *[(env['directories'][key], value) for key, value in env['external'].items()]]:
+            need(directory.is_relative_to(Path(b.ROOT) / 'operator'), 'Run requires installed owner source packages')
+            for path in [directory / 'source-manifest.json', *[directory / row['path'] for row in manifest['files']]]:
+                need(stat.S_IMODE(path.lstat().st_mode) == 0o400, 'Installed qualified sources must be readonly')
+        raw = sys.stdin.buffer.read(LIMIT + 1)
+        need(len(raw) <= LIMIT and sha(raw) == args.packet_sha256, 'Exact bounded R15 packet required')
+        packet = b.parsed(raw)
+        prepared_raw, prepared = env['runtime'].packet_preparation(packet, env, args.source_manifest_sha256)
+        context = env['restore'].load_context(args.transport_directory, env['campaign']['restoration']['transportPins'])
+        result = env['runtime'].execute(packet, context, env, args.source_manifest_sha256)
+        print(b.encoded(result).decode(), end='')
+        if result.get('state') == 'response-uncertain':
+            raise SystemExit('Observe retained native state; never repeat an uncertain POST')
+        return
+    if args.command == 'campaign':
+        value = {'schema': 'sol-native-recovery-campaign-r15',
+                 **{name: b.asset(bound(args, attribute)) for name, attribute in
+                    (('history', 'history'), ('actualPlanInput', 'actual_plan_input'),
+                     ('restoration', 'restoration'), ('cold', 'cold'))}}
+        p.campaign(b.encoded(value), env)
+    else:
+        campaign_raw = bound(args, 'campaign')
+        if args.command == 'prepare-plan':
+            value = p.prepare_plan(campaign_raw, args.source_manifest_sha256, env)
+        elif args.command == 'prepare-validation':
+            value = p.prepare_validation(campaign_raw, bound(args, 'plan_preparation'),
+                bound(args, 'plan_observation'), bound(args, 'c6'), args.source_manifest_sha256, env)
+        elif args.command == 'prepare-review':
+            value = p.prepare_review(campaign_raw, bound(args, 'validation_preparation'),
+                bound(args, 'validation_observation'), args.source_manifest_sha256, env)
+        elif args.command == 'packet':
+            value = {'schema': b.PACKET_SCHEMA, 'mode': args.mode, 'campaign': b.asset(campaign_raw),
+                     'preparation': b.asset(bound(args, 'preparation'))}
+            for name, key in (('inspection', 'inspection'), ('observation', 'observation'),
+                              ('launch_environment', 'launchEnvironment')):
+                if getattr(args, name) is not None:
+                    value[key] = b.asset(bound(args, name))
+                else:
+                    need(getattr(args, name + '_sha256') is None, 'Digest supplied without matching raw path')
+            env['runtime'].packet_preparation(value, env, args.source_manifest_sha256)
+        else:
+            value = p.authority(campaign_raw, bound(args, 'review_preparation'),
+                                bound(args, 'review_observation'), args.source_manifest_sha256, env)
+    result = save(args.out, b.encoded(value))
+    print(json.dumps({'schema': 'sol-native-recovery-prepared-file-r15', **result,
+                      'nativeInputSubmitted': False, 'executionAuthorityCreated': False}))
+
+if __name__ == '__main__':
+    main()

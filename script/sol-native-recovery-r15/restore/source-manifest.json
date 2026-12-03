@@ -1,0 +1,108 @@
+{
+  "canonicalSourceDirectory": "/home/runner/work/_temp/sol-native-recovery/operator/transport-r15",
+  "checkpointID": "8e4d215440234f2f9db06761c330fe5c",
+  "checkpointSourceHost": {
+    "attempt": 1,
+    "branch": "sol-v10-transport",
+    "jobID": 143717983196,
+    "runID": 46952562052,
+    "workflowSource": "fbc3bee464dea4ff0d4fe027de49174882a92262"
+  },
+  "entrypoint": "driver_r15.py",
+  "externalDependencies": {
+    "historicalRestorer": {
+      "ciDirectory": "../shared/restorer-r13",
+      "manifestSHA256": "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab",
+      "runtimeDirectory": "/home/runner/work/_temp/sol-native-recovery/operator/restore-primitives-r13"
+    },
+    "indexComparator": {
+      "historicalQualificationAttempt": 1,
+      "historicalQualificationJobID": 143772871564,
+      "historicalQualificationRunID": 46967599235,
+      "historicalSourceCommit": "fa4d6651a92ebf59e4fde0f1a82e76e9e4b0b0c3",
+      "sourceSHA256": "7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454",
+      "vendoredPath": "qualified/index_stat_epoch_r13.py"
+    }
+  },
+  "files": [
+    {
+      "bytes": 15583,
+      "path": "driver_r15.py",
+      "sha256": "b4c5a874072f09747324c21b4df20ea9ccf7ff6584b204d4bbc5a01a73695839"
+    },
+    {
+      "bytes": 23573,
+      "path": "filesystem_r15.py",
+      "sha256": "fa353fa98788ac831f156fbca2808a0ba64e75d4c01664d6827203621a441d83"
+    },
+    {
+      "bytes": 39547,
+      "path": "host_workflow_r15.template.yml",
+      "sha256": "b2004b16e7241eb3df920edbfa43375b269093c55990004adb67a81a53c48885"
+    },
+    {
+      "bytes": 1207,
+      "path": "host-template-derivation.json",
+      "sha256": "90405c8039cbfa5ebb7ed33ce9233cbfa9d6c69191c55035ff71c2761ebdfcd1"
+    },
+    {
+      "bytes": 13022,
+      "path": "inventory_checkpoint_r15.py",
+      "sha256": "adca9d408edd25037d069509b2c33cee709c8376622ab381a4ffeb254cc2f0c6"
+    },
+    {
+      "bytes": 5294,
+      "path": "prepare_binding_r15.py",
+      "sha256": "aabdffb4e54cbf18aa1a43b53d2bc8fc2233a5175ddcc028ca0bec9e31694550"
+    },
+    {
+      "bytes": 4068,
+      "path": "prepare_filesystem_roster_r15.py",
+      "sha256": "ec09af61fc9e402d186dc69d04782a2ad84d22bb05a5c766cd264858ac66539a"
+    },
+    {
+      "bytes": 22470,
+      "path": "qualified/index_stat_epoch_r13.py",
+      "sha256": "7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454"
+    },
+    {
+      "bytes": 10178,
+      "path": "README.md",
+      "sha256": "b48cef907ccf9046997964362bfcfa605f6487db6104517bf9293441be31d3f5"
+    },
+    {
+      "bytes": 5738,
+      "path": "render_host_workflow_r15.py",
+      "sha256": "56a61827310ea0fff57f3488edda94c783ae9f7db4b370d434a7c297b980f0a3"
+    },
+    {
+      "bytes": 40946,
+      "path": "restore_r15.py",
+      "sha256": "e6bcd27227549604516372a69e2d00b8dd054d23b07e35e4bdb76f8edc43f3e6"
+    },
+    {
+      "bytes": 28338,
+      "path": "test_restore_r15.py",
+      "sha256": "587f70d0f7f1656f0317ad7ab2796bdd46cc47d05dc435c3ea1d06cc45f17c09"
+    }
+  ],
+  "filesystemRoster": {
+    "members": 373,
+    "sha256": "eebb5d08e15bdf0d0d35caf4f8150514344837feccd92bbda4713f13a73c8f9d"
+  },
+  "historicalSuiteReexecution": false,
+  "nativeBoundaryFactsSHA256": "5155be9e262b86c51b4f6d8845c5464979019a75aacafcbca11acccb85bfde95",
+  "nativeProofHost": {
+    "attempt": 1,
+    "branch": "sol-v10-transport",
+    "jobID": 143717983196,
+    "runID": 46952562052,
+    "workflowSource": "fbc3bee464dea4ff0d4fe027de49174882a92262"
+  },
+  "revision": 2,
+  "schema": "sol-native-restorer-source-r15",
+  "sourceDatabaseInventorySHA256": "924bad04f275a00ddb44c65d3605050cef3406e6316f5c67e55981472542aff4",
+  "testCount": 24,
+  "testPattern": "test_restore_r15.py",
+  "workflow": ".github/workflows/sol-native-recovery-r15.yml"
+}

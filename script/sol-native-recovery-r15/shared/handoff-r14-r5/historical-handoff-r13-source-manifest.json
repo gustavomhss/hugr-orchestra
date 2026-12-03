@@ -1,0 +1,218 @@
+{
+  "schema": "sol-v11-handoff-r13-source-package",
+  "revision": "proved-index-stat-epoch-r3",
+  "testCount": 47,
+  "entrypoint": "handoff_r13.py",
+  "operationPlatform": "Actions Linux",
+  "nativeOperationPerformedByQualification": false,
+  "sourceStateSHA256": "808f40a7993ee827f467626861e45ce38fef82c397265820c5efd68b76bf3f92",
+  "historicalHandoffManifestSHA256": "2f34a5f41f5a0d62a5bf3de55639c7fa4f10b49c6668332b7dacc2a7247a1c3a",
+  "externalDependencies": {
+    "coldSourceManifestSHA256": "c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523",
+    "nativeRecoveryAdapterManifestSHA256": "0cbd66843db8835dc0216b0e8d2a3e6755aaf82be680f365c7ad2e0f42c6f889",
+    "nativeObservationAdapterManifestSHA256": "d1892b9f9310d32bb2bb816335a98f97d6c32fa0972792975b14272db66a6d8c"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 23619,
+      "sha256": "6bff67bc914f5125a413f8955569669841f50bcc307ad58c4ac359e56dcf6b7b"
+    },
+    {
+      "path": "handoff_guard_r13.py",
+      "bytes": 18213,
+      "sha256": "4958ef9381ba80bf0e69a2b18e23c40e59cbec471c488206f4f550d03a3b8ad7"
+    },
+    {
+      "path": "handoff_io_r13.py",
+      "bytes": 3833,
+      "sha256": "d9500df8d7615fadc163ee597525c216c35f9057a3808cde06cc95195e30efb9"
+    },
+    {
+      "path": "handoff_prepare_r13.py",
+      "bytes": 15095,
+      "sha256": "f4e50ed95f7f533ba097d7ec0281c5201c469a99325e26a7fe068aa2cf364301"
+    },
+    {
+      "path": "handoff_r13.py",
+      "bytes": 11061,
+      "sha256": "71dbf96f1794bbfd294b8faa24c30b9baf00250e5dc5976dbae32fee3814d9af"
+    },
+    {
+      "path": "handoff_runtime_r13.py",
+      "bytes": 14084,
+      "sha256": "ddf5aec64b2d0d3d792ed7fbc5927dac155be66676b95dcfa46e7ea93ebd4d3b"
+    },
+    {
+      "path": "handoff_source_r13.py",
+      "bytes": 13617,
+      "sha256": "17129a60a0210bf0a13dc3b77cd6f51e332f3e27256244e7f9b31653ba6ecd00"
+    },
+    {
+      "path": "historical_readonly_view_r13.py",
+      "bytes": 8424,
+      "sha256": "9a17b0fe51da7b5a3606d8feb9bcae4ffbf0a009f4858c494b5d7f11f2e9ba68"
+    },
+    {
+      "path": "index_stat_epoch_r13.py",
+      "bytes": 22470,
+      "sha256": "7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454"
+    },
+    {
+      "path": "native-observation-adapter-manifest.json",
+      "bytes": 2603,
+      "sha256": "d1892b9f9310d32bb2bb816335a98f97d6c32fa0972792975b14272db66a6d8c"
+    },
+    {
+      "path": "native-recovery-adapter-manifest.json",
+      "bytes": 1804,
+      "sha256": "0cbd66843db8835dc0216b0e8d2a3e6755aaf82be680f365c7ad2e0f42c6f889"
+    },
+    {
+      "path": "qualified-oracles.json",
+      "bytes": 4098,
+      "sha256": "4111d7fc84829055d7f52c0f62a8d48cdd65bf85ddb8ee3c6c44cba76676f3e0"
+    },
+    {
+      "path": "qualified/admit-native-phase-v11.py",
+      "bytes": 13869,
+      "sha256": "af204178b1269910a8395c7b9e5308f0439ebbac9ea38f24187de3db630c2f4d"
+    },
+    {
+      "path": "qualified/c6_evidence_v5.py",
+      "bytes": 22354,
+      "sha256": "e9b1aeb0e4b6bb471c94d4ba5eec17dfaa8ab7c29b6e1556600acc8a8a4e52e3"
+    },
+    {
+      "path": "qualified/c6_readable_v11.py",
+      "bytes": 11590,
+      "sha256": "f04b565ff73a6ae36dd7bdd07fd9ff879a20ff653d6f896d5d8e73fdb85cac47"
+    },
+    {
+      "path": "qualified/continuation_r11.py",
+      "bytes": 47800,
+      "sha256": "f1e10a8007f87a0f1dae82509e00720fa113eaa45e8b46c9e0e45db6ed1e7ee6"
+    },
+    {
+      "path": "qualified/execution-manifest.json",
+      "bytes": 2732,
+      "sha256": "9e830fa73d45435d9e5ae9d3b1df985af0cbe0a7ba3daceb7b1c2cfc2756bb5c"
+    },
+    {
+      "path": "qualified/execution_remote_v11.py",
+      "bytes": 19945,
+      "sha256": "e34bfbcd09ea92bb564f102baa5bbd195e3f9afd8d185fbd4e128fe71954a19f"
+    },
+    {
+      "path": "qualified/execution_support_v11.py",
+      "bytes": 13696,
+      "sha256": "8a99e86f0681700352b4204a1796a23899ac3a4f0729cfcd5a85ad7b312d6a4f"
+    },
+    {
+      "path": "qualified/first_task_v11.py",
+      "bytes": 9863,
+      "sha256": "5f999cee14db3d45fd67d68867068a5a1f6e67e5635b0198687e55332c349753"
+    },
+    {
+      "path": "qualified/generate_native_finish_v11.py",
+      "bytes": 50372,
+      "sha256": "ffacc53fe415e4320a91205653207190b05ad8d44227d2ca90492783834d4faf"
+    },
+    {
+      "path": "qualified/held_candidate_v11.py",
+      "bytes": 47893,
+      "sha256": "0575832661834ca37c497c897f76f41e0f59933b129fbe1f0807f5d7406bffc2"
+    },
+    {
+      "path": "qualified/historical_evidence_v9.py",
+      "bytes": 6500,
+      "sha256": "3c0c1b3febcd4f72b6c9dd33388368d38420e2e4ddb3766f309830ceae8358ae"
+    },
+    {
+      "path": "qualified/native_recovery_contract_r13.py",
+      "bytes": 11342,
+      "sha256": "1926983315adc13ab57f560c82601070de4b440d935a2a3d2c2d43b0e19983f3"
+    },
+    {
+      "path": "qualified/native_v11_common.py",
+      "bytes": 19865,
+      "sha256": "ae8ce5db4d3ecef312cc4ea3e10897aa71c608d09027289380784988a328ab68"
+    },
+    {
+      "path": "qualified/owner_reply_v11.py",
+      "bytes": 18146,
+      "sha256": "27eab9b2db9d37edcd481ad288443baf414f0d4b28044f2cf47ecac67e055c87"
+    },
+    {
+      "path": "qualified/permissions_v11.py",
+      "bytes": 30198,
+      "sha256": "9e7d59ec237c846bd76237ea48690f9804af63e6dd0e44a55645dad7698667cd"
+    },
+    {
+      "path": "qualified/plan-manifest.json",
+      "bytes": 4210,
+      "sha256": "a01a188427629cff3599b773d08123b5a412f18cb31de0c8f1cea469b0ee5c71"
+    },
+    {
+      "path": "qualified/post-hold-manifest.json",
+      "bytes": 7501,
+      "sha256": "c2444b12922a425638cd49619f44b06eb56cb4287f3294a855716f85442644b3"
+    },
+    {
+      "path": "qualified/qualified_adapt_delta.py",
+      "bytes": 1895,
+      "sha256": "7d94f9eb1ffa20768c39b6a211c67333bd86b7cea7138e9fb41c028bda5abb8b"
+    },
+    {
+      "path": "qualified/readable_evidence_v5b.py",
+      "bytes": 32849,
+      "sha256": "1e124190a6b27247fca87b28946125b0f5541511859e7cd41e50de6e5f085faa"
+    },
+    {
+      "path": "qualified/runtime_authority_v5.py",
+      "bytes": 10297,
+      "sha256": "0dcb674ea7c3af2b54660f5c003be327a0462f9fa9e7b17884e69309cfb36716"
+    },
+    {
+      "path": "qualified/runtime_delta_v10.py",
+      "bytes": 201968,
+      "sha256": "28dee740d413800e30cb7d0c4a59252e47195a906c2c596528b9f660c34752f5"
+    },
+    {
+      "path": "qualified/v11_plan_support.py",
+      "bytes": 11081,
+      "sha256": "6124bf13f20c2adabfa28730272066c70c7dba8d4b567cb4c4c3b14f272de03a"
+    },
+    {
+      "path": "qualified/v11_post_support.py",
+      "bytes": 10899,
+      "sha256": "07ed696d8610215ed5bbe8e9e0848025d6135b000d3ac862e9b55ed4aae899ba"
+    },
+    {
+      "path": "qualified/verify-native-handoff-v11.py",
+      "bytes": 7774,
+      "sha256": "9b90a1ba3855cc830aa5613e7e0633e732d5c90df4e93691b867adc2dd593ac9"
+    },
+    {
+      "path": "synthetic_handoff_fixture.py",
+      "bytes": 15336,
+      "sha256": "5fe27efa35d1cbd83044410d0473a00e51ff272af03c5affe8ae1f52a4964f99"
+    },
+    {
+      "path": "test_handoff_r13.py",
+      "bytes": 36625,
+      "sha256": "fb744672a81a58dc1870e9bb22a54dc7a7b73f66dd6efaefa9099647ef1851fa"
+    },
+    {
+      "path": "test_historical_handoff_r13.py",
+      "bytes": 5505,
+      "sha256": "7ebd701de9592d1b3d4599fe5df92dc941392b49fbcac01b080e0076dd75a2de"
+    },
+    {
+      "path": "test_index_epoch_handoff_r13.py",
+      "bytes": 7490,
+      "sha256": "c87b1f43b24591c24487befc5aca001b69495cc6307742284c66d145426bd1b9"
+    }
+  ],
+  "historicalHandoffR2ManifestSHA256": "c29da3d34cbdd0f1fb0c8d8720f249f46a83dff5a1bf00c5184eddcb403ee43d"
+}
