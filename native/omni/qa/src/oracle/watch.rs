@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 use serde_json::Value;
 
 use super::rules::{self, Found, History, Who};
-use super::{Probe, Proc, Reaped, Victim, filetime_now, host_usage, reap, snapshot};
+use super::{Probe, Proc, Reaped, Root, Victim, filetime_now, host_usage, reap, snapshot};
 
 /// While a batch runs on Windows, a snapshot at least this often (the CIM query itself takes about as long), so that
 /// parent links are seen before parents exit.
@@ -90,7 +90,7 @@ fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>, tr
     let mut named = BTreeSet::new();
     let mut armed = false;
     let mut trace_checks = if trace { 2 } else { 0 };
-    let pin_console = trace && std::env::var("HUGR_QA_WIN_CONSOLE_PIN").as_deref() == Ok("1");
+    let pin_console = windows && trace && std::env::var("HUGR_QA_WIN_CONSOLE_PIN").as_deref() == Ok("1");
     // Windows: the first snapshot pins the host's identity, while the orchestrator still holds its handle.
     // The time is read before the snapshot, as for every later sample: `last_seen` is when the observation began.
     if windows {
@@ -154,7 +154,8 @@ fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>, tr
             let result = match (ask, &snap) {
                 (Ask::PinConsole { fixture }, Ok(snap)) if pin_console => {
                     hist.console_candidate(snap, fixture).and_then(|(sup, con)| {
-                        windows::verify_console(con.pid, con.created)?;
+                        #[cfg(windows)]
+                        super::windows::verify_console(con.pid, con.created)?;
                         if Instant::now() > until {
                             return Err("the console identity verification exceeded its deadline".into());
                         }

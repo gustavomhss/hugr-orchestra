@@ -74,6 +74,7 @@ pub fn kill_script(victims: &[Proc]) -> String {
 }
 
 /// Confirm the candidate's exact OS image while a handle pins its PID.
+#[cfg(windows)]
 pub fn verify_console(pid: u32, created: u64) -> Result<(), String> {
     let out = powershell(&format!(
         "$ErrorActionPreference='Stop'; $p = [Diagnostics.Process]::GetProcessById({pid}); \
