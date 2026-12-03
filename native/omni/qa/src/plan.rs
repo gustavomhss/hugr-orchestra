@@ -10,6 +10,9 @@ use crate::report::{Invocation, Run};
 use crate::setup::{Mode, Setup};
 use crate::{control, fetch, oracle, report};
 
+#[cfg(windows)]
+mod windows_k6;
+
 /// The languages of v0.1. Python joins in v0.2 as one more runner speaking the same protocol (`qa/README.md`).
 const LANGS: [&str; 2] = ["rust", "ts"];
 
@@ -63,7 +66,12 @@ const AFTER: Duration = Duration::from_secs(25);
 const PHASE_OUT: &str = "HUGR_QA_PHASE_OUT";
 
 pub fn main(args: &[String]) -> ExitCode {
-    match plan(args) {
+    let result = match args {
+        #[cfg(windows)]
+        [arg] if arg == "--windows-k6-control" => windows_k6::run(),
+        _ => plan(args),
+    };
+    match result {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => ExitCode::from(1),
         Err(e) => {
