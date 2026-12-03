@@ -98,6 +98,16 @@ describe("read inspection uses settled scope and final delivery", () => {
     expect(state.receipt.git?.object).toBe("e".repeat(40))
   })
 
+  test("keeps a bounded prefix of large acquired anchor lists and reports the omitted count", () => {
+    const anchors = Array.from({ length: 10_000 }, (_, index) => ({
+      kind: "cell", label: "B" + (index + 1), start: index, end: index + 1,
+    }))
+    const state = ReadInspection.inspect({ ...receipt, anchors })
+    if (state.kind !== "receipt") throw new Error("expected receipt")
+    expect(state.receipt.anchors).toEqual(anchors.slice(0, 64))
+    expect(state.receipt.omittedAnchors).toBe(9_936)
+  })
+
   test("bounds malformed cyclic metadata without executing values", () => {
     const circular: Record<string, unknown> = {}
     circular.self = circular

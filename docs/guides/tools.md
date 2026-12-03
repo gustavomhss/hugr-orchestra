@@ -6,7 +6,7 @@ Everything an agent can call: the built-in file, shell and web tools, Maestro's 
 
 | Tool | What it does |
 | --- | --- |
-| `read` | Native text, structural selections, recoverable pages, directory listings and images up to 20 MB. [Details](#read) |
+| `read` | Text, structural selections, scoped comparisons, bounded document formats, recoverable pages, directories and images. [Details](#read) |
 | `write`, `edit` | Write and change files; return the language server's diagnostics for the changed file |
 | `apply_patch` | Multi-file patches with tolerant hunk matching; validates every file before writing any |
 | `bash` | Commands with a timeout (2 minutes default, 10 at most) and a 1 MB output cap; background jobs through `process_get`, `process_wait`, `process_cancel` |
@@ -31,7 +31,7 @@ The redirect guard checks the addresses a target name resolves to before the nex
 
 ## `read`
 
-Read a file or list one directory with `read({ path, offset?, limit?, select? })`. Structural selection uses `select` without `offset`; ordinary reads require no extra argument. When a result supplies a prepared reference, copy `read({ ref })` exactly. A reference is used alone: it already fixes its source, revision, representation, position and maximum requested budget. Current permissions and output limits are checked again.
+Read a file or list one directory with `read({ path, offset?, limit?, select? })`. One typed selector uses `select` without `offset`; ordinary reads require no extra argument. When a result supplies a prepared reference, copy `read({ ref })` exactly. A reference is used alone: it already fixes its source, revision, representation, position and maximum requested budget. Current permissions and output limits are checked again.
 
 | Situation | Result |
 |---|---|
@@ -40,7 +40,7 @@ Read a file or list one directory with `read({ path, offset?, limit?, select? })
 | Long source line | Labeled JSONL records `{line, part, text}` preserve the selected source, including Unicode, BOM and original line endings. Concatenate the decoded text fields. |
 | Output exceeds the final budget | The usual managed output path remains available, and a prepared replay recovers the exact retained rendering. Replay emits one JSON object with a text field per response; decode and concatenate those fields in order. |
 | Directory | One level, directories first, with a trailing separator. Offset/limit count entries. Names containing control characters are quoted as one entry. |
-| Supported image | JPEG, PNG, GIF and WebP up to 20 MiB return as attachments. Other binary formats and malformed UTF-8 are refused. |
+| Supported image | JPEG, PNG, GIF and WebP up to 20 MiB return as attachments. PDF/XLSX use their document adapters; other unsupported binary formats and malformed UTF-8 are refused. |
 
 ### Structural selections
 
@@ -55,15 +55,46 @@ Known targets need no preliminary outline call. Duplicate headings, symbols or J
 
 Structural capture is bounded to 4 MiB of UTF-8, hashed from the same bytes used for selection. Markdown supports ATX/Setext headings and excludes headings inside code, HTML, quotes and list items. JSON Pointer requires strict JSON. Markdown/JSON parsing has explicit depth, token and candidate limits; unsupported or oversized input offers a line-read fallback.
 
-Symbols reuse already-running LSP clients that advertise text synchronization, synchronized to the captured text and checked for UTF-16 source coordinates, with a three-second request budget. Failed synchronization makes that document ineligible for snapshot reuse for the life of the client. Hierarchical document symbols provide definition ranges; legacy flat locations are treated as partial and sent through the parser fallback. They do not start a server. If no usable result is available, the existing Tree-sitter grammars load lazily for TypeScript/TSX/JavaScript, Python, Go and Rust, within their 2 MiB parser cap. Partial indexes can supply a labeled outline; they cannot prove a unique direct selection. First parser-load latency and actual-model task efficiency are not yet separately benchmarked.
+Symbols reuse already-running LSP clients that advertise text synchronization, synchronized to the captured text and checked for UTF-16 source coordinates, with a three-second request budget. Failed synchronization makes that document ineligible for snapshot reuse for the life of the client. Hierarchical document symbols provide definition ranges; legacy flat locations are treated as partial and sent through the parser fallback. They do not start a server. If no usable result is available, the existing Tree-sitter grammars load lazily for TypeScript/TSX/JavaScript, Python, Go and Rust, within their 2 MiB parser cap. Partial indexes can supply a labeled outline; they cannot prove a unique direct selection. The [read evaluation](../specs/read/model-evaluation.md) records parser timing and actual-model task qualification separately from deterministic correctness.
 
 Selected content preserves original bytes, including Unicode and CR/LF/CRLF. Limit counts logical source lines; a byte limit can split within a long line, and its supplied continuation remains inside the selected span. A two-line output budget uses a labeled JSON text fragment: decode and concatenate. A structural receipt's `scope` is the full selected UTF-16 span; `delivered.complete` concerns only the current rendered page and can be true while `more:true`. The recorded delivered byte ranges identify exactly which source content survived final bounding.
+
+### Explicit comparisons
+
+A comparable read supplies `Baseline file: readbase_…`, `Baseline acquired selection: readbase_…`, or an explicitly positional line-window baseline. Copy the actual ID into `read({path:"settings.md",select:{since:"readbase_…"}})`. The original path and retained scope must match; a whole-source hash alone does not create a whole-file comparison baseline.
+
+The result is a labeled UTF-16 replacement patch with `start`, `end`, `text` and `removed`. Apply it to the exact retained baseline scope. An unchanged scope has no patches. A structural scope is selected again; a deleted selection is reported as missing, while ambiguity still requires disambiguation. Positional windows compare the same numbered positions after edits, without claiming to follow a logical region. An empty acquired file is a valid empty baseline.
+
+A source continuation rejects a changed source; an explicit comparison intentionally acquires the current source and compares it with retained earlier content. Missing, expired or oversized baselines require a fresh read. If optional retention is unavailable, the ordinary read still returns its content without a comparison ID. A compact ID is also omitted when adding it would truncate an otherwise complete small UTF-8 result.
+
+Automatic omission or delta substitution is disabled. A baseline in a session store, another agent's result, or a receipt does not prove that the needed content survived selection or compaction into the next model request.
+
+### Formats and explicit ranges
+
+`offset` always counts text lines or directory entries. `limit` caps rendered text lines or entries; it never counts PDF pages, spreadsheet cells or tokens. Format ranges live in the selector, and a prepared continuation preserves the selected units and source revision.
+
+| Source | Example | Representation and bounds |
+|---|---|---|
+| CSV/TSV | `read({path:"data.csv",select:{rows:{from:1,to:100}}})` | One-based data rows exclude the header. Quoted delimiters and multiline fields are preserved as literal strings in normalized records; the header is separate. Up to 100 data rows per adapter page. |
+| XLSX preview | `read({path:"report.xlsx"})` | A labeled first-sheet preview of at most 20 rows × 5 columns. Formula text and cached values remain distinct; cached values may be stale. |
+| XLSX cells | `read({path:"report.xlsx",select:{cells:{sheet:"Revenue",range:"A1:C10"}}})` | Explicit bounded A1 rectangle. A sheet outline provides discovery and ready range references. No formula recalculation or macro execution. |
+| PDF | `read({path:"report.pdf",select:{pages:{from:7,to:8}}})` | Labeled extracted page text with page anchors. At most four selected pages per adapter acquisition; remaining pages have a continuation. No implicit OCR. |
+| Log tail | `read({path:"app.log",select:{log:{tail:100}}})` | Literal tail with original line boundaries. Continuation rejects rotation, truncation or edits. Time filtering is not inferred from unparsed timestamps. |
+| Immutable Git | `read({path:".",select:{git:{revision:"HEAD",path:"src/main.ts"}}})` | The path is a repository root. Resolve a commit/tag/ref once, then pin its commit and blob/tree identity. Read content without checkout, fetch or mutation; committed child paths have their own read authorization. |
+
+Use `select:{outline:true}` on CSV/TSV, XLSX or PDF for bounded discovery. A normal XLSX/PDF read starts with useful content. A normal CSV/log read keeps ordinary text semantics unless its format selector is supplied. Known cells and pages are directly reachable without enumerating prior ranges.
+
+Each format source is bounded to 4 MiB. XLSX supports at most 20 sheets and 10,000 bounded cells; selected columns stop at IV and rows at 10,000. PDF extraction supports at most 100 pages. Log tails are bounded to 2,000 lines. CSV cells, columns and strings have explicit acquisition limits. Unsupported or oversized input fails with a limitation rather than claiming the source is empty.
+
+A PDF page with no extractable text is labeled scanned-or-blank; it is not evidence of an empty document. Normalized CSV/XLSX, PDF extraction and generated navigation do not claim literal source-byte delivery. The receipt keeps page/cell/row anchors and separately records visible UTF-16 ranges in the normalized rendering.
+
+Git only accepts an identity resolvable to a commit, with an optional safe committed path; an arbitrary blob/tree object ID cannot bypass path authorization. Symlink blobs are read as link text, submodules are not traversed, and mutable worktree symlinks cannot redirect the committed path's permission check. Repository tree discovery and related-source navigation remain bounded and explicit.
 
 ### Continuation and coverage
 
 A source continuation and a retained replay have different guarantees. A continuation verifies the expected digest against the same acquisition used to render the next page; if the source or its kind changed, it refuses and supplies a fresh path-read action. A replay reads the previously retained representation and can therefore recover it after the source changes. It always reauthorizes the original source, including external-directory permission; an opaque reference grants no access.
 
-References are local to the current Location and Session. Another agent in that Session still needs permission. Cross-session sharing is not implemented. References expire after 15 minutes and may be evicted under bounded retention: at most 256 references, 32 MiB of retained bytes and 8 MiB of operation metadata per Location. A retained artifact is limited to 16 MiB to allow escaped renderings of bounded source content. Failed and unreferenced artifacts remain charged until cleanup proves their removal; cleanup runs on later reference admission or explicitly, with the existing output-store cleanup as a fallback. Expired, evicted, malformed or changed references fail explicitly.
+References are local to a Location and initially owned by their Session. Explicit IDs mentioned in an actually admitted Task prompt or settled Task reply can be handed between a direct parent and child in the same project and workspace. Each handoff accepts at most 32 IDs and each reference at most 32 recipients. The receiving agent must still pass its own current source permissions before content loads. A handoff does not grant all project sessions access, extend the original expiry, or prove that bytes reached the recipient's model context. Unavailable references do not invalidate the delegation; the recipient can restart with a path read. References expire after 15 minutes and may be evicted under bounded retention: at most 256 references, 32 MiB of retained bytes and 8 MiB of operation metadata per Location. A retained artifact is limited to 16 MiB to allow escaped renderings of bounded source content. Failed and unreferenced artifacts remain charged until cleanup proves their removal; cleanup runs on later reference admission or explicitly, with the existing output-store cleanup as a fallback. Expired, evicted, malformed or changed references fail explicitly.
 
 Files up to 4 MiB are acquired and hashed from the same bytes. This identifies the acquired sequence; it is not an atomic filesystem snapshot. Larger files remain streaming and untracked, and their path continuations explicitly say that they read current bytes. They do not receive a versioned source-continuation reference. A directory reference verifies the complete visible listing.
 
@@ -73,7 +104,13 @@ Successful native file reads confirm the whole-file overwrite guard only after c
 
 An individual source line over 4 MiB is refused. Recoverable pagination requires at least two lines and 512 bytes; a smaller complete ordinary file may still fit. Prepared replay respects both its original maximum and the current budget, including reductions, and can advance through a long line without another recursive artifact.
 
-Comparisons, format adapters and cross-session shared evidence remain later increments. Structural selection and prepared references have deterministic regression coverage; actual-model usability evaluation is recorded separately in the read specification.
+### Inspecting a read
+
+Expand the read result's inspection section to see its source and revision, requested scope, acquired and delivered ranges, rendering coordinates, extraction labels, baseline/comparison details, and continuation or replay calls. The inspection is available in both grouped context rows and standalone tool cards, including failed reads. Closed inspection rows do not construct the detailed receipt view.
+
+Loading, failure, unavailable data, expiry and revision conflict have separate states. Disjoint delivered spans remain disjoint; generated format text has rendering coverage rather than invented source-byte coverage. Copying a supplied continuation prepares a call for use; it does not run it or grant permission. The card describes a settled tool result and never claims the model understood or remembers it.
+
+Implementation, scoped CI, model evaluation and the remaining operational limits are recorded in the [read specification](../specs/read/README.md).
 
 ## Maestro's tools
 

@@ -142,3 +142,21 @@ test("a closed read does not inspect or mount its receipt until opened", () => {
     expect(host.querySelector('[data-component="read-inspection"]')).not.toBeNull()
   } finally { dispose(); host.remove() }
 })
+
+test("large acquired anchor lists retain useful evidence with an explicit omission count", () => {
+  const host = document.body.appendChild(document.createElement("div"))
+  const dispose = render(() => createComponent(ReadInspectionCard, {
+    value: {
+      ...receipt, representation: "sheet-cells",
+      anchors: Array.from({ length: 10_000 }, (_, index) => ({
+        kind: "cell", label: "B" + (index + 1), start: index, end: index + 1,
+      })),
+    }, status: "completed",
+  }), host)
+  try {
+    expect(host.querySelectorAll("dd li").length).toBe(64)
+    expect(host.textContent).toContain("B1")
+    expect(host.textContent).toContain("B64")
+    expect(host.textContent).toContain("Acquired anchors omitted from this card: 9936")
+  } finally { dispose(); host.remove() }
+})

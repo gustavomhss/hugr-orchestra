@@ -28,6 +28,7 @@ export interface Receipt {
     readonly afterLength: number
   }
   readonly anchors: readonly { readonly kind: string; readonly label: string; readonly start: number; readonly end: number }[]
+  readonly omittedAnchors: number
   readonly extraction?: string
   readonly rendering?: Range & { readonly unit: "utf16"; readonly total: number }
   readonly visibleRendering?: readonly Range[]
@@ -73,10 +74,11 @@ export function inspect(value: unknown, status?: string, error?: string): State 
         scope: preview(changed.scope), unchanged: changed.unchanged, missing: changed.missing,
         beforeLength: changed.beforeLength, afterLength: changed.afterLength,
       } : undefined
-  const anchors = Array.isArray(value.anchors) && value.anchors.length <= 4_096
-    ? value.anchors.filter((anchor): anchor is { kind: string; label: string; start: number; end: number } =>
+  const anchors = Array.isArray(value.anchors)
+    ? value.anchors.slice(0, 64).filter((anchor): anchor is { kind: string; label: string; start: number; end: number } =>
         range(anchor) && text(anchor.kind) && text(anchor.label))
     : []
+  const omittedAnchors = Array.isArray(value.anchors) ? Math.max(0, value.anchors.length - 64) : 0
   const git = record(value.git) && text(value.git.revision) && text(value.git.object) &&
     text(value.git.kind) && typeof value.git.path === "string"
     ? { revision: value.git.revision, object: value.git.object, kind: value.git.kind, path: value.git.path } : undefined
@@ -93,7 +95,7 @@ export function inspect(value: unknown, status?: string, error?: string): State 
       fragment: value.fragment, more: value.more,
       next: record(value.next) && token(value.next.ref, "readref_") ? value.next.ref : undefined,
       replay: record(value.replay) && token(value.replay.ref, "readref_") ? value.replay.ref : undefined,
-      baseline: base, changes, anchors,
+      baseline: base, changes, anchors, omittedAnchors,
       extraction: typeof value.extraction === "string" ? value.extraction : undefined,
       rendering: value.rendering === undefined ? undefined : {
         unit: "utf16", start: value.rendering.start, end: value.rendering.end, total: value.rendering.total,

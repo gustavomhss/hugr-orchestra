@@ -47,13 +47,16 @@ describe("explicit read evidence handoffs", () => {
       const text = "original row 😀 0123456789\n".repeat(80)
       yield* Effect.promise(() => Bun.write(path.join(f.root, "source.txt"), text))
       const first = yield* settleTool(f.registry, call({ path: "source.txt" }, "first"))
-      const replay = Schema.decodeUnknownSync(Navigation)(first.output?.structured).read.replay!.ref
+      const initial = Schema.decodeUnknownSync(Navigation)(first.output?.structured).read
+      const replay = initial.replay!.ref
+      const baseline = initial.baseline!.id
       expect(replay).toMatch(/^readref_/)
       const original = yield* f.refs.resolve(replay, parent)
       expect(Exit.isFailure(yield* f.refs.resolve(replay, child).pipe(Effect.exit))).toBe(true)
       const handed = yield* handoff(f, parent, child, "Read this exact evidence: " + replay)
       expect(handed).toEqual({ shared: [replay], unavailable: [], contextPresence: "unverified" })
       expect((yield* f.refs.resolve(replay, child)).expiresAt).toBe(original.expiresAt)
+      expect(Exit.isFailure(yield* f.refs.resolveBaseline(baseline, child).pipe(Effect.exit))).toBe(true)
       expect(Exit.isFailure(yield* f.refs.resolve(replay, outsider).pipe(Effect.exit))).toBe(true)
 
       f.controls.denied = child
@@ -72,7 +75,9 @@ describe("explicit read evidence handoffs", () => {
         const settled: ToolRegistry.Settlement = yield* settleTool(f.registry, call({ ref: next }, "replay-" + index, child))
         expect(settled.result.type).toBe("text")
         const page = Schema.decodeUnknownSync(Page)(settled.output?.structured)
-        pieces.push(Schema.decodeUnknownSync(Fragment)(page.content).text)
+        expect(Schema.decodeUnknownSync(Fragment)(String(settled.result.value).split("\n").at(-1)!).text).toBe(page.content)
+        pieces.push(page.content)
+        expect(Schema.decodeUnknownSync(Navigation)(settled.output?.structured).read.baseline).toBeUndefined()
         next = Schema.decodeUnknownSync(Navigation)(settled.output?.structured).read.next?.ref
       }
       expect(next).toBeUndefined()
