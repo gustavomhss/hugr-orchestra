@@ -1,4 +1,4 @@
 export * as WebFetchTool from "./webfetch"
 
-export * from "./webfetch-runtime"
-export * from "./webfetch-html"
+export { DEFAULT_TIMEOUT_SECONDS, Input, MAX_RESPONSE_BYTES, MAX_TIMEOUT_SECONDS, description, fetch, name, node } from "./webfetch-runtime"
+export { convert, convertHTMLToMarkdown, extractTextFromHTML } from "./webfetch-html"
