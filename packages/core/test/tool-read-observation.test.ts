@@ -257,6 +257,7 @@ function withTools<A, E, R>(
         ToolRegistry.toolsNode,
         LocationMutation.node,
         FileMutation.node,
+        FileReads.node,
         ReadTool.node,
         WriteTool.node,
       ]),
