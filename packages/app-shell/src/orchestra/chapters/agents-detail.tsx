@@ -106,6 +106,20 @@ export function AgentScreen(props: {
     if (tab === "memory") return memory()?.length
   }
 
+  let focusFrame: number | undefined
+  onCleanup(() => {
+    if (focusFrame !== undefined) cancelAnimationFrame(focusFrame)
+  })
+  const focusAfterLayout = (target: () => HTMLElement | null | undefined) => {
+    const trigger = document.activeElement
+    if (focusFrame !== undefined) cancelAnimationFrame(focusFrame)
+    // Tab changes can unmount the trigger. Respect any focus the user has already moved.
+    focusFrame = requestAnimationFrame(() => {
+      focusFrame = undefined
+      if (document.activeElement === trigger || document.activeElement === document.body) target()?.focus()
+    })
+  }
+
   const load = () => {
     setState({ phase: "loading", loadError: "" })
     props
@@ -121,9 +135,8 @@ export function AgentScreen(props: {
       })
   }
   onMount(() => {
-    if (props.focusHeading) {
-      const frame = requestAnimationFrame(() => view.heading?.focus())
-      onCleanup(() => cancelAnimationFrame(frame))
+    if (props.focusHeading && !view.element?.contains(document.activeElement)) {
+      focusAfterLayout(() => view.heading)
     }
     load()
     const beforeUnload = (event: BeforeUnloadEvent) => {
@@ -203,8 +216,8 @@ export function AgentScreen(props: {
     setState("visited", state.capability, true)
   })
   const selectCapability = (capability: Capability) => {
+    focusAfterLayout(() => view.element?.querySelector<HTMLButtonElement>(`#agent-capability-${capability}`))
     setState({ tab: "capabilities", capability })
-    queueMicrotask(() => view.element?.querySelector<HTMLButtonElement>(`#agent-capability-${capability}`)?.focus())
   }
 
   return (
@@ -308,10 +321,8 @@ export function AgentScreen(props: {
               fileReady={state.phase !== "loading" && !readOnly()}
               fileLoading={state.phase === "loading"}
               onConfigure={() => {
+                focusAfterLayout(() => view.element?.querySelector<HTMLButtonElement>("#agent-tab-configuration"))
                 setState("tab", "configuration")
-                queueMicrotask(() =>
-                  view.element?.querySelector<HTMLButtonElement>("#agent-tab-configuration")?.focus(),
-                )
               }}
               onCapability={selectCapability}
             />

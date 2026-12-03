@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
-import { card, nativeAgents, openAgent, openAgents, screen, setup } from "./chapter-agents.fixture"
+import { card, directory, nativeAgents, openAgent, openAgents, screen, setup } from "./chapter-agents.fixture"
 
 test.use({ viewport: { width: 1400, height: 900 }, serviceWorkers: "block" })
 test.describe.configure({ retries: 0 })
@@ -60,13 +60,28 @@ test("compact keyboard transitions focus the destination and restore the origina
   await page.setViewportSize({ width: 560, height: 760 })
   await page.emulateMedia({ reducedMotion: "reduce" })
   await setup(page, { scheme: "light", models: true, roster: nativeAgents })
+  const detail = Promise.withResolvers<void>()
+  const detailRequested = Promise.withResolvers<void>()
+  await page.route("**/api/agent/backend/detail?*", async (route) => {
+    detailRequested.resolve()
+    await detail.promise
+    await route.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      json: { location: { directory }, data: { tools: [], skills: [], engines: [] } },
+    })
+  })
   await openAgents(page)
   const row = card(page, "Backend specialist").getByRole("link")
   await row.focus()
   await page.keyboard.press("Enter")
   await expect(page).toHaveURL(/\/orchestra\/agents\/backend$/)
-  await expect(screen(page).getByRole("heading", { name: "Backend specialist", level: 2, exact: true })).toBeVisible()
-  await expect.poll(() => focusState(page)).toMatchObject({ inProfile: true, visible: true })
+  try {
+    await detailRequested.promise
+    const heading = screen(page).getByRole("heading", { name: "Backend specialist", level: 2, exact: true })
+    await expect(heading).toBeFocused()
+  } finally {
+    detail.resolve()
+  }
   const opened = await focusState(page)
   const back = screen(page).getByRole("button", { name: "Agents", exact: true })
   await back.focus()

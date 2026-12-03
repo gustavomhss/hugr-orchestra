@@ -436,7 +436,7 @@ export default function Agents(props: ChapterPageProps) {
                             status={availability(agent())}
                             working={workingAgents() ? working(agent()) : undefined}
                             modelName={modelName(agent())}
-                            detail={detail.data}
+                            detail={detail.isPending ? undefined : detail.data}
                             mcpServers={Object.keys(sync()[0].mcp)}
                             detailFailed={detail.isError}
                             onRetryDetail={() => void detail.refetch()}
