@@ -7,7 +7,7 @@ on:
         description: Native checks to run
         type: choice
         required: true
-        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty, functional, mac-pid, x64-node-launch, x64-oracle-pin, x64-repl]
+        options: [repairs, diagnostics, x64-oracle, x64-path-env, conpty, functional, mac-pid, x64-node-launch, x64-oracle-pin, x64-repl, unix-env]
 
 permissions:
   contents: read
@@ -438,3 +438,26 @@ jobs:
             native/omni/qa/out/windows-node-repl-pty/
           if-no-files-found: warn
           retention-days: 30
+
+  unix-env:
+    name: Unix environment semantics (${{ matrix.os }})
+    if: github.ref == 'refs/heads/omni-native-controls' && inputs.profile == 'unix-env'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15-intel]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Verify exact override ordering and inherited-environment behavior
+        run: |
+          cargo test --locked -p hugr-omni --lib spawn::tests
+          cargo build --locked --workspace --bins
+          cargo build --locked -p hugr-omni-node
+          node bindings/node/test/hardening.mjs
