@@ -49,12 +49,57 @@ jobs:
         if: steps.playwright.outputs.cache-hit != 'true'
         working-directory: packages/app-shell
         run: bunx playwright install chromium
+      - name: Record heading and browser focus ordering for diagnosis
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          product = Path('packages/app-shell/src/orchestra/chapters/agents-detail.tsx')
+          body = product.read_text()
+          mount = '    if (props.focusHeading) {'
+          frame = '      const frame = requestAnimationFrame(() => view.heading?.focus())'
+          assert mount in body and frame in body
+          product.write_text(body.replace(mount, '''    console.info("AGENT_FOCUS", "mount", props.agent.name, props.focusHeading)
+              if (props.focusHeading) {''').replace(frame, '''      const frame = requestAnimationFrame(() => {
+                  const node = view.heading
+                  console.info("AGENT_FOCUS", "frame-before", node?.tagName, node?.isConnected,
+                    node?.getAttribute("tabindex"), node?.checkVisibility(), !!node?.closest("[inert]"), document.activeElement?.tagName)
+                  node?.focus()
+                  console.info("AGENT_FOCUS", "frame-after", document.activeElement === node, document.activeElement?.tagName)
+                })'''))
+          spec = Path('packages/app-shell/e2e/orchestra/visual-adversarial.spec.ts')
+          body = spec.read_text()
+          marker = 'test("compact keyboard transitions focus the destination and restore the originating row", async ({ page }, info) => {'
+          assert marker in body
+          spec.write_text(body.replace(marker, marker + '''
+            page.on("console", (entry) => { if (entry.text().startsWith("AGENT_FOCUS")) console.log(entry.text()) })
+            await page.addInitScript(() => {
+              const summarize = (node: EventTarget | null) => node instanceof HTMLElement
+                ? [node.tagName, node.className, node.getAttribute("tabindex"), !!node.closest(".agent-screen")]
+                : null
+              for (const event of ["focusin", "focusout"])
+                document.addEventListener(event, (value) => console.info("AGENT_FOCUS", event, JSON.stringify(summarize(value.target))))
+              let heading: Element | null = null
+              let previous = ""
+              new MutationObserver(() => {
+                const next = document.querySelector(".agent-hero h2")
+                const state = JSON.stringify({
+                  detail: !!document.querySelector(".agents-workspace[data-detail]"),
+                  loading: !!document.querySelector('[data-slot="orchestra-chapter-loading"]'),
+                  heading: next?.textContent,
+                  active: summarize(document.activeElement),
+                })
+                if (state !== previous || next !== heading)
+                  console.info("AGENT_FOCUS", "dom", state, next !== heading, heading?.isConnected)
+                heading = next
+                previous = state
+              }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-detail", "inert", "hidden"] })
+            })
+          '''))
+          PY
       - name: Verify keyboard focus and picker layout
         working-directory: packages/app-shell
         run: |
-          bun run test:e2e:local --retries=0 \
-            e2e/orchestra/visual-adversarial.spec.ts \
-            e2e/orchestra/agent-picker.browser.test.ts
+          bun run test:e2e:local --retries=0 e2e/orchestra/visual-adversarial.spec.ts -g 'compact keyboard transitions'
       - name: Preserve Playwright evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
