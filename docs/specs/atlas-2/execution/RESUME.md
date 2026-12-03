@@ -1,3 +1,9 @@
+# Ponto atual de retomada
+
+Consulte [CURRENT.md](CURRENT.md) para o candidato R30, resultados completos e a lista finita de encerramento. O texto abaixo é histórico preservado; o benchmark R30 já terminou e foi revisado.
+
+---
+
 # R29 — sessão retomada, correção incorporada e leitura nativa em diagnóstico
 
 A sessão **Atualização Atlas 2.0** foi recuperada no draft [PR 1784](https://github.com/gustavomhss/hugr-orchestra/pull/1784). A correção [59ed33d](https://github.com/gustavomhss/hugr-orchestra/commit/59ed33de57910218c9c58f2a5b0926165fe31e98), tree `58d5ea5f7288cc04bf369f10f0a17432a16ddc65`, foi adotada em `atlas-foundation`: reuso da resolução de endpoints em cada projeção, estabilização do detalhe do objeto selecionado e eliminação de trabalho por relação descartada, com dois testes de regressão semântica. **O ganho de latência não foi estabelecido.**
@@ -1147,3 +1153,4 @@ uma versão posterior. Reabrir um item aceito exige regressão, contradição ou
 violação demonstrada de um critério AT2-R1. Quando os sete resíduos estiverem
 resolvidos, o restante deve ser apenas a evidência externa identificada,
 caso ela ainda não tenha sido produzida.
+

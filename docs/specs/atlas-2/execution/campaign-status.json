@@ -23,53 +23,45 @@
   "completionRule": "Twelve journeys, route/action inventory, integration contracts, visual review and required gates on the final candidate; preserve accepted BASE evidence.",
   "sourceBoundQualification": "evidence/continuation-qualification.json",
   "criteriaAudit": "evidence/r28-registry-reconciliation.json#/criteriaPreservation",
-  "currentPublishedCandidate": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+  "currentPublishedCandidate": "d2a9be8849cc18f24cdfd6bcce18fd615c9348ed",
   "remainingWork": [
     {
       "kind": "qualification",
-      "item": "Normal whole-checkout performance",
-      "status": "COMPLETE_COLLECTION_TARGETS_UNMET_NOT_CERTIFIED",
-      "record": "evidence/r28-recovery-checkpoint.json#/normalBenchmark",
-      "scope": "Pooled cached-scope receipt p95 494.9 ms meets the declared 500 ms numerical target. Repeat p95 variation and five of102 samples above500 ms are descriptive; the protocol has no zero-exceedance rule. Overall performance remains NOT_CERTIFIED because first-map and selection receipt p95 exceed their budgets. The receipt bound includes automation/assertion/capture overhead; DOM observation includes automation/assertion overhead. Neither isolates product paint, physical presentation or INP."
+      "item": "Representative product performance",
+      "status": "NOT_CERTIFIED",
+      "record": "CURRENT.md",
+      "scope": "Preserve the v1 results and 100/500/2000 ms targets. Qualify the correspondence between product timing and instrument before speculative optimization or another full collection."
     },
     {
-      "kind": "supplemental-diagnostic",
-      "item": "Full native frame experiment follow-up",
-      "acceptanceGate": false,
-      "status": "JOB_TIMEOUT_NO_ACCEPTED_FULL_NATIVE_RESULT",
-      "record": "evidence/r28-frame-timeout-followup.json",
-      "historicalProviderObservation": "evidence/r28-recovery-checkpoint.json#/nativeFrameExperiment",
-      "scope": "Supplemental experiment, not an added AT2 acceptance gate.306 was the planned population; accepted observed counts, native cleanup and p95 remain unavailable. Any repeat needs a concrete diagnostic purpose; no repeat is required merely to publish evidence."
+      "kind": "technical-preparation",
+      "item": "C05/C06 evaluation corpus binding",
+      "status": "C05_NOT_VERIFIABLE_IN_R30",
+      "record": "UX-FIND.md",
+      "sourceDiscoveryClosed": true,
+      "factCount": null,
+      "scope": "Owner confirmed historical source absent. New officially produced evaluation source must declare new provenance and pass readable/enumerated binding before human evaluation."
     },
     {
       "kind": "external",
-      "item": "C05 and AT2-UX-FIND five human sessions",
-      "status": "C05_NOT_VERIFIABLE_ZERO_HUMAN_SESSIONS",
+      "item": "AT2-UX-FIND formative evaluation",
+      "status": "PENDING",
       "completedSessions": 0,
       "requiredSessions": 5,
-      "sourceDiscovery": "evidence/mac-store-source-search.json",
-      "userUploadRequiredForRepeatedDiscovery": false,
-      "limit": "Real Genesis and legacy sources were located. They do not establish the readable, enumerated, compatible current-project projection and required zero-fact object. The existing UX-FIND kit and fixed tasks remain in force; agents cannot supply human outcomes."
+      "record": "UX-FIND.md",
+      "scope": "Two tasks, at least four of five people per task within 240 seconds without guidance, with correct object and evidence. Agents cannot supply human outcomes."
     },
     {
       "kind": "integration",
       "item": "Final destination merge",
       "status": "PENDING_NOT_PERFORMED",
-      "record": "evidence/r28-recovery-checkpoint.json#/integration",
-      "scope": "Isolated integration and source-scoped gates do not authorize or establish destination merge/deploy. Destination-base guards remain a landing requirement."
-    },
-    {
-      "kind": "preservation",
-      "item": "Complete support bundle",
-      "status": "PENDING",
-      "record": "evidence/r28-preserved-evidence-index.json",
-      "scope": "Six exact preserved blobs and published checkpoint/API/log records are available. The lost 47-file draft and complete support bundle are not claimed recovered; this registry candidate is new."
+      "record": "CURRENT.md",
+      "scope": "Compose with current dev and qualify destination gates; no merge/deploy performed."
     }
   ],
-  "candidateKind": "Measured R28 feature source; the containing documentary candidate has a different checkout corpus.",
-  "currentSourceTree": "ac260868f0f809146649031dfe790207e5cf8f68",
-  "technicalProfileStatus": "R28_SCOPED_GATES_AND_NORMAL_COLLECTION_COMPLETE_NOT_CERTIFIED",
-  "currentQualification": "evidence/r28-recovery-checkpoint.json",
+  "candidateKind": "Measured R30 product source with separately composed documentary evidence; the measured checkout remains pinned to e70e50e.",
+  "currentSourceTree": "d18d3dba97de1389cbb46b8dae220cf5fa3602ea",
+  "technicalProfileStatus": "R30_SCOPED_GATES_AND_FULL_COLLECTION_REVIEWED_NOT_CERTIFIED",
+  "currentQualification": "evidence/r30-performance-review.json",
   "completedWork": [
     {
       "item": "PLAN §6/§19 four-layer historical impact",
@@ -313,12 +305,12 @@
       "limit": "Only the linked source, executed scope and recorded limits apply; no campaign acceptance or result transfer."
     }
   ],
-  "technicalProfileScope": "R28 results remain bound to their executed source and snapshot. Normal source985 has a complete 306-observation collection and is NOT_CERTIFIED. Capture, integration, frame instrumentation and native-cache diagnostics have separate sources and limits. This documentary view does not grant any work-package criterion, replay historical journeys, or claim a fresh measurement of this containing tree. Reviewed editorial-only changes may retain evidence for the fixed agreed corpus and unchanged runtime under PLAN15/17/19; R28 remains NOT_CERTIFIED because of its recorded budget results, not because documents were published.",
+  "technicalProfileScope": "R30 collection is bound to d2a9be8 and snapshot e70e50e. All 306 observations and their useful images were reviewed. Scope meets its receipt target; selection and first map remain NOT_CERTIFIED. Historical source-scoped qualifications remain preserved, without claiming a fresh measurement of this containing documentary tree.",
   "updatedAt": "2026-12-02",
-  "currentCandidateStatus": "PUBLISHED_PRODUCT_SOURCE_WITH_SOURCE_SCOPED_RESULTS_NOT_CERTIFIED",
-  "latestDiagnostic": "evidence/r28-recovery-checkpoint.json#/nativeCacheDiagnostic",
+  "currentCandidateStatus": "R30_PRODUCT_SOURCE_AND_SELECTED_EXACT_EVIDENCE_COMPOSED_NOT_CAMPAIGN_ACCEPTANCE",
+  "latestDiagnostic": "evidence/r30-performance-review.json#/method",
   "previouslyQualifiedProductSource": "915147eca83465d7168913b249b9e9298235fc9b",
-  "sourceReuseAudit": "evidence/r28-registry-reconciliation.json#/sourceBindings",
+  "sourceReuseAudit": "evidence/r30-performance-review.json#/runtimeSourceProof",
   "integrationPreflight": "evidence/r28-recovery-checkpoint.json#/integration",
   "historicalCampaignCheckpoints": [
     {
@@ -857,75 +849,186 @@
         },
         "documentState": "PUBLISHED_SOURCE_BOUND_RECORD"
       }
+    },
+    {
+      "checkpoint": "R28-current-fields-before-R30-closeout",
+      "sourceRecord": "f32688674151b63dda0aa85588907dd2a8989480:docs/specs/atlas-2/execution/campaign-status.json",
+      "fields": {
+        "currentPublishedCandidate": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+        "currentSourceTree": "ac260868f0f809146649031dfe790207e5cf8f68",
+        "currentQualification": "evidence/r28-recovery-checkpoint.json",
+        "currentCandidateStatus": "PUBLISHED_PRODUCT_SOURCE_WITH_SOURCE_SCOPED_RESULTS_NOT_CERTIFIED",
+        "documentState": "NEW_R28_REGISTRY_RECONCILIATION_RECORD",
+        "productCodeSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+        "currentQualificationState": "SOURCE_SCOPED_RESULTS_RECORDED_NOT_CAMPAIGN_ACCEPTANCE",
+        "currentNormalBenchmark": {
+          "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+          "snapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
+          "runId": 46907535052,
+          "plannedSamples": 306,
+          "observedSamples": 306,
+          "repeats": 3,
+          "qualification": "NOT_CERTIFIED",
+          "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+          "record": "evidence/r28-recovery-checkpoint.json#/normalBenchmark",
+          "protocol": "evidence/performance-protocol.json",
+          "protocolChanged": false,
+          "budgetsChanged": false,
+          "scope": "Pooled cached-scope receipt p95 494.9 ms meets the declared 500 ms numerical target. Repeat p95 variation and five of102 samples above500 ms are descriptive; the protocol has no zero-exceedance rule. Overall performance remains NOT_CERTIFIED because first-map and selection receipt p95 exceed their budgets. The receipt bound includes automation/assertion/capture overhead; DOM observation includes automation/assertion overhead. Neither isolates product paint, physical presentation or INP. The containing documentary tree is not the measured checkout.",
+          "snapshotTree": "eaded8cb26a166e2caa1d99587a0f95891d3d4f4",
+          "sourceTrackedFiles": 17628,
+          "snapshotTrackedFiles": 17629,
+          "p95ms": {
+            "indexedFirstUsefulMap": {
+              "budget": 2000,
+              "bitmapReceipt": 4205.2,
+              "domObservation": 4015.9
+            },
+            "cachedScope": {
+              "budget": 500,
+              "bitmapReceipt": 494.9,
+              "domObservation": 257.4,
+              "repeatBitmapReceipt": [
+                513.6,
+                505.9,
+                442.6
+              ],
+              "samplesAbove500": 5
+            },
+            "localSelection": {
+              "budget": 100,
+              "bitmapReceipt": 536.8,
+              "domObservation": 326.7
+            }
+          },
+          "failedSamples": 0,
+          "missingSamples": 0,
+          "retries": 0,
+          "integrityGaps": 0
+        },
+        "remainingWork": [
+          {
+            "kind": "qualification",
+            "item": "Normal whole-checkout performance",
+            "status": "COMPLETE_COLLECTION_TARGETS_UNMET_NOT_CERTIFIED",
+            "record": "evidence/r28-recovery-checkpoint.json#/normalBenchmark",
+            "scope": "Pooled cached-scope receipt p95 494.9 ms meets the declared 500 ms numerical target. Repeat p95 variation and five of102 samples above500 ms are descriptive; the protocol has no zero-exceedance rule. Overall performance remains NOT_CERTIFIED because first-map and selection receipt p95 exceed their budgets. The receipt bound includes automation/assertion/capture overhead; DOM observation includes automation/assertion overhead. Neither isolates product paint, physical presentation or INP."
+          },
+          {
+            "kind": "supplemental-diagnostic",
+            "item": "Full native frame experiment follow-up",
+            "acceptanceGate": false,
+            "status": "JOB_TIMEOUT_NO_ACCEPTED_FULL_NATIVE_RESULT",
+            "record": "evidence/r28-frame-timeout-followup.json",
+            "historicalProviderObservation": "evidence/r28-recovery-checkpoint.json#/nativeFrameExperiment",
+            "scope": "Supplemental experiment, not an added AT2 acceptance gate.306 was the planned population; accepted observed counts, native cleanup and p95 remain unavailable. Any repeat needs a concrete diagnostic purpose; no repeat is required merely to publish evidence."
+          },
+          {
+            "kind": "external",
+            "item": "C05 and AT2-UX-FIND five human sessions",
+            "status": "C05_NOT_VERIFIABLE_ZERO_HUMAN_SESSIONS",
+            "completedSessions": 0,
+            "requiredSessions": 5,
+            "sourceDiscovery": "evidence/mac-store-source-search.json",
+            "userUploadRequiredForRepeatedDiscovery": false,
+            "limit": "Real Genesis and legacy sources were located. They do not establish the readable, enumerated, compatible current-project projection and required zero-fact object. The existing UX-FIND kit and fixed tasks remain in force; agents cannot supply human outcomes."
+          },
+          {
+            "kind": "integration",
+            "item": "Final destination merge",
+            "status": "PENDING_NOT_PERFORMED",
+            "record": "evidence/r28-recovery-checkpoint.json#/integration",
+            "scope": "Isolated integration and source-scoped gates do not authorize or establish destination merge/deploy. Destination-base guards remain a landing requirement."
+          },
+          {
+            "kind": "preservation",
+            "item": "Complete support bundle",
+            "status": "PENDING",
+            "record": "evidence/r28-preserved-evidence-index.json",
+            "scope": "Six exact preserved blobs and published checkpoint/API/log records are available. The lost 47-file draft and complete support bundle are not claimed recovered; this registry candidate is new."
+          }
+        ],
+        "technicalProfileStatus": "R28_SCOPED_GATES_AND_NORMAL_COLLECTION_COMPLETE_NOT_CERTIFIED",
+        "updatedAt": "2026-12-02",
+        "candidateKind": "Measured R28 feature source; the containing documentary candidate has a different checkout corpus.",
+        "technicalProfileScope": "R28 results remain bound to their executed source and snapshot. Normal source985 has a complete 306-observation collection and is NOT_CERTIFIED. Capture, integration, frame instrumentation and native-cache diagnostics have separate sources and limits. This documentary view does not grant any work-package criterion, replay historical journeys, or claim a fresh measurement of this containing tree. Reviewed editorial-only changes may retain evidence for the fixed agreed corpus and unchanged runtime under PLAN15/17/19; R28 remains NOT_CERTIFIED because of its recorded budget results, not because documents were published.",
+        "draftConsolidation": {
+          "status": "NEW_DOCUMENTARY_RECONCILIATION_RECORD",
+          "basis": "7db20fb07d19509c19d1ca9a2d76ec46085775bd",
+          "record": "evidence/r28-registry-reconciliation.json",
+          "scope": "Eight JSON registries and a RESUME preface reconciled to the published checkpoint; no recovery or publication claim for the lost 47-file draft or the complete support bundle.",
+          "publication": "The containing commit records this candidate; branch adoption and PR state are not asserted here.",
+          "remaining": "Unmet performance and external acceptance, full support-bundle restoration, and separately authorized destination integration remain open."
+        },
+        "evidencePublication": {
+          "basis": "7db20fb07d19509c19d1ca9a2d76ec46085775bd",
+          "checkpoint": "evidence/r28-recovery-checkpoint.json",
+          "preservationIndex": "evidence/r28-preserved-evidence-index.json",
+          "containingRecord": "evidence/r28-registry-reconciliation.json",
+          "complete47FileDraftPublished": false,
+          "completeSupportBundlePublished": false,
+          "branchAdoption": "NOT_ASSERTED_BY_THIS_RECORD"
+        },
+        "latestDiagnostic": "evidence/r28-recovery-checkpoint.json#/nativeCacheDiagnostic",
+        "sourceReuseAudit": "evidence/r28-registry-reconciliation.json#/sourceBindings"
+      }
     }
   ],
   "evidencePublication": {
-    "basis": "7db20fb07d19509c19d1ca9a2d76ec46085775bd",
-    "checkpoint": "evidence/r28-recovery-checkpoint.json",
-    "preservationIndex": "evidence/r28-preserved-evidence-index.json",
-    "containingRecord": "evidence/r28-registry-reconciliation.json",
-    "complete47FileDraftPublished": false,
-    "completeSupportBundlePublished": false,
-    "branchAdoption": "NOT_ASSERTED_BY_THIS_RECORD"
+    "checkpoint": "evidence/r30-performance-review.json",
+    "selectedExactBundle": "evidence/r30-evidence.tar.xz",
+    "originalMembersRestorable": 321,
+    "wholeOriginalZipPreserved": false,
+    "scope": "Selected exact canonical receipts, runner metadata and all 306 PNGs. Historical R28 publication fields remain in historicalCampaignCheckpoints."
   },
-  "documentState": "NEW_R28_REGISTRY_RECONCILIATION_RECORD",
-  "productCodeSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
-  "currentQualificationState": "SOURCE_SCOPED_RESULTS_RECORDED_NOT_CAMPAIGN_ACCEPTANCE",
+  "documentState": "CURRENT_R30_SUMMARY_WITH_HISTORICAL_FIELDS_PRESERVED",
+  "productCodeSource": "d2a9be8849cc18f24cdfd6bcce18fd615c9348ed",
+  "currentQualificationState": "R30_COLLECTION_COMPLETE_NOT_CERTIFIED",
   "integrationPreflightScope": "Isolated source5dc combines source985 and identified dev d590. Its scoped gates passed; it was not promoted to atlas-foundation, merged into the destination, or deployed. No performance result is transferred.",
   "draftConsolidation": {
-    "status": "NEW_DOCUMENTARY_RECONCILIATION_RECORD",
-    "basis": "7db20fb07d19509c19d1ca9a2d76ec46085775bd",
-    "record": "evidence/r28-registry-reconciliation.json",
-    "scope": "Eight JSON registries and a RESUME preface reconciled to the published checkpoint; no recovery or publication claim for the lost 47-file draft or the complete support bundle.",
-    "publication": "The containing commit records this candidate; branch adoption and PR state are not asserted here.",
-    "remaining": "Unmet performance and external acceptance, full support-bundle restoration, and separately authorized destination integration remain open."
+    "status": "R30_CURRENT_SUMMARY_PUBLISHED_WITH_PRIOR_FIELDS_PRESERVED",
+    "record": "CURRENT.md",
+    "scope": "Current source, evidence and finite remaining work are reconciled here. Historical lost-draft and support-bundle gaps remain in their checkpoint, not as additional campaign gates.",
+    "remaining": "Only the four entries in remainingWork define the current closure queue."
   },
   "globalAcceptance": "NOT_GRANTED",
   "campaignAcceptanceGranted": false,
   "currentNormalBenchmark": {
-    "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
-    "snapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
-    "runId": 46907535052,
+    "source": "d2a9be8849cc18f24cdfd6bcce18fd615c9348ed",
+    "snapshot": "e70e50ebcbf3c84318c2c12cfaba7e8638ff3d36",
+    "runId": 46995945971,
     "plannedSamples": 306,
     "observedSamples": 306,
     "repeats": 3,
     "qualification": "NOT_CERTIFIED",
     "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
-    "record": "evidence/r28-recovery-checkpoint.json#/normalBenchmark",
+    "record": "evidence/r30-performance-review.json",
     "protocol": "evidence/performance-protocol.json",
     "protocolChanged": false,
     "budgetsChanged": false,
-    "scope": "Pooled cached-scope receipt p95 494.9 ms meets the declared 500 ms numerical target. Repeat p95 variation and five of102 samples above500 ms are descriptive; the protocol has no zero-exceedance rule. Overall performance remains NOT_CERTIFIED because first-map and selection receipt p95 exceed their budgets. The receipt bound includes automation/assertion/capture overhead; DOM observation includes automation/assertion overhead. Neither isolates product paint, physical presentation or INP. The containing documentary tree is not the measured checkout.",
-    "snapshotTree": "eaded8cb26a166e2caa1d99587a0f95891d3d4f4",
-    "sourceTrackedFiles": 17628,
-    "snapshotTrackedFiles": 17629,
     "p95ms": {
-      "indexedFirstUsefulMap": {
-        "budget": 2000,
-        "bitmapReceipt": 4205.2,
-        "domObservation": 4015.9
+      "localSelection": {
+        "budget": 100,
+        "bitmapReceipt": 532,
+        "domObservation": 290.3
       },
       "cachedScope": {
         "budget": 500,
-        "bitmapReceipt": 494.9,
-        "domObservation": 257.4,
-        "repeatBitmapReceipt": [
-          513.6,
-          505.9,
-          442.6
-        ],
-        "samplesAbove500": 5
+        "bitmapReceipt": 452,
+        "domObservation": 238.8
       },
-      "localSelection": {
-        "budget": 100,
-        "bitmapReceipt": 536.8,
-        "domObservation": 326.7
+      "indexedFirstUsefulMap": {
+        "budget": 2000,
+        "bitmapReceipt": 3696.9,
+        "domObservation": 3534.1
       }
     },
     "failedSamples": 0,
     "missingSamples": 0,
     "retries": 0,
-    "integrityGaps": 0
+    "integrityGaps": 0,
+    "scope": "Cached scope meets its measured upper-bound target. First map and selection remain unqualified; receipt/DOM overhead prevents attribution to pure product paint. This documentary checkout is not the measured snapshot."
   },
-  "nativeFrameFollowup": "evidence/r28-frame-timeout-followup.json"
+  "nativeFrameFollowup": "evidence/r28-frame-timeout-followup.json",
+  "currentSummary": "CURRENT.md"
 }
