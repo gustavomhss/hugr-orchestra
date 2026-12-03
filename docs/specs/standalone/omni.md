@@ -1,7 +1,8 @@
 # Omni standalone release preparation
 
 Status: standalone service and automatic Linux Bash sessions implemented. Installed observer and Node K9
-baseline **PASS**; automatic-session mechanism **PASS**, installed-session qualification **PENDING**.
+baseline **PASS**; automatic-session mechanism, all 14 installed scenarios and native regression **PASS** at
+`1a0139b2e87d38dec9f808deb6aa1ea4f3f38510`.
 Full SDK/release qualification remains **PARTIAL**.
 Baseline: Orchestra `fc8ae331eb481432f70208beb061bcbb63d1776c`, inspected on 2026-12-02.
 
@@ -131,7 +132,7 @@ The automatic-session demonstration is separate:
 1. Enable Bash sessions once with `omni sessions enable --shell bash` and open a new supported terminal.
 2. Run ordinary commands or an unchanged agent; inspect `omni sessions list` and the managed rows in `omni ps`.
 3. Exit the session's Bash root and confirm its remaining descendants disappear while a process started outside stays alive.
-4. Disable onboarding with `omni sessions disable`; current sessions continue and later terminals remain outside the boundary.
+4. Disable onboarding with `omni sessions disable`; current sessions continue and new terminals no longer create sessions automatically. Processes launched inside a current session still inherit its membership.
 
 The separate SDK demonstration shows a useful managed lifecycle:
 

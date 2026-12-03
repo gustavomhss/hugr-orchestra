@@ -1,0 +1,113 @@
+{
+  "schema": "hugr-omni-session-gates-v1",
+  "sourceHead": "1a0139b2e87d38dec9f808deb6aa1ea4f3f38510",
+  "execution": "Linux GitHub Actions only",
+  "workflowRuns": [
+    {
+      "id": 47030843647,
+      "name": "omni-session",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47030843649,
+      "name": "omni",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47030843721,
+      "name": "atlas-guard",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47030843717,
+      "name": "guards",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47030843686,
+      "name": "omni-cli-smoke",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47030843690,
+      "name": "omni-service",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "native": {
+    "run": 47030843690,
+    "job": 143995022349,
+    "status": "pass",
+    "canonicalGate": "ci: green",
+    "cliTests": {
+      "passed": 55,
+      "failed": 0
+    },
+    "serviceRustTests": {
+      "passed": 22,
+      "failed": 0
+    },
+    "sdkContract": {
+      "node": {
+        "passed": 38,
+        "pending": 0,
+        "failed": 0
+      },
+      "bun": {
+        "passed": 38,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "sdkHardening": {
+      "node": {
+        "passed": 11,
+        "failed": 0
+      },
+      "bun": {
+        "passed": 11,
+        "failed": 0
+      }
+    },
+    "checks": [
+      "guards",
+      "rustfmt",
+      "Clippy",
+      "workspace build and test suite",
+      "TypeScript static surface",
+      "Node/Bun contract and hardening",
+      "service cross-compilation check for Windows MSVC and macOS arm64 on Linux"
+    ],
+    "limitation": "Cross-compilation does not qualify native runtime behavior. Existing ignored tests are not new guarantees."
+  },
+  "installed": {
+    "run": 47030843690,
+    "job": 143995022663,
+    "status": "pass",
+    "artifactControls": 6,
+    "serviceLifecycleTests": 2,
+    "sessionCases": 14,
+    "nodeK9": "pass",
+    "receipt": "product.json"
+  },
+  "review": {
+    "backend": "independent static review found no P0/P1 within ADR-0007",
+    "cli": "independent review and file preservation fixes completed",
+    "installedReceipt": "independent review verified cleanup before harness teardown and external preservation"
+  },
+  "exclusions": [
+    "local product execution/build/test",
+    "native macOS/Windows runners",
+    "user-machine activation",
+    "registry publication",
+    "release tags",
+    "complete eight-platform release qualification",
+    "product K4 qualification"
+  ]
+}

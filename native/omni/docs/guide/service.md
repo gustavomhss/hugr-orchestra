@@ -72,9 +72,10 @@ while a resistant child forces a stop timeout; in that case the launcher can ret
 has been killed. Root exit, unit result and confirmed cleanup are separate facts. This does not change exit
 codes of ordinary commands executed inside a still-running shell.
 
-The boundary covers new supported work sessions, not the entire machine. Existing processes, other users,
-unsupported shells, and GUI/IDE/cron work launched outside a managed session are outside it. A terminal embedded
-in an editor is covered only if it actually starts an eligible Bash with the normal startup files. This is
+The boundary covers new supported work sessions, not the entire machine. Existing processes, other users
+and GUI/IDE/cron work launched outside a managed session are outside it. Only Bash receives automatic onboarding;
+another shell started inside a managed session inherits its membership. A terminal embedded in an editor is
+covered only if it starts an eligible Bash with normal startup files or already inherits a managed session. This is
 lifecycle management for cooperative workloads, not a security sandbox against code deliberately moving itself
 to another cgroup it is authorized to use.
 
@@ -200,7 +201,7 @@ it from another terminal. The native `snapshot --json` command is a one-shot dia
 
 | Platform | Available boundary | Qualification |
 | --- | --- | --- |
-| Linux x64 glibc, user systemd >=254 and cgroup v2 | Observer, pidfd signalling, managed Bash sessions and explicit session stop | Mechanism PASS; installed session acceptance and exact receipts are recorded in the [session evidence](../evidence/session-2026-12-02/README.md). |
+| Linux x64 glibc, user systemd >=254 and cgroup v2 | Observer, pidfd signalling, managed Bash sessions and explicit session stop | Mechanism and all 14 installed scenarios PASS on systemd 255 / Bash 5.2.21; exact source, artifacts and regression gates are in the [session evidence](../evidence/session-2026-12-02/README.md). |
 | Linux without a working user manager | Native/foreground observation | No managed-session backend or alternate autostart is installed. |
 | Other Linux architectures/libcs | Source contains the platform-gated implementation | This session campaign does not qualify unexecuted native combinations. |
 | macOS | Experimental observation and LaunchAgent installation | No managed-session backend; native service qualification remains pending. |

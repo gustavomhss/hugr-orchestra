@@ -12,8 +12,9 @@ Automatic sessions require Linux, cgroup v2, a working systemd user manager vers
 supported Bash startup files. The session root is the Bash process: its exit or crash triggers cleanup of the
 remaining session members. Exiting one child agent while Bash remains open does not end the session.
 Observer restart preserves running sessions. External processes remain `observed`, with no managed tree
-cleanup or captured output. Existing processes, other shells and launches outside that terminal boundary do
-not become managed. macOS service support is experimental; Windows service activation is unavailable.
+cleanup or captured output. Existing processes and launches outside that terminal boundary do not become
+managed; another shell started inside a managed session inherits its membership. Automatic onboarding itself
+supports Bash. macOS service support is experimental; Windows service activation is unavailable.
 
 The [Linux service receipt](../../native/omni/docs/evidence/service-2026-12-02/README.md) identifies the tested
 candidate, tarballs and real systemd acceptance. The separate

@@ -2,8 +2,8 @@
 
 Status: accepted by the technical lead, 2026-12-02. The mechanism proof passed in Linux GitHub Actions at
 `ed4a445a09d840ce19da8e866484db4698029c99` ([run 47025230075](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47025230075));
-production implementation proceeds against the separate installed acceptance below. This extends ADR-0006;
-it does not relabel its observed processes.
+installed product acceptance and the native gate passed at `1a0139b2e87d38dec9f808deb6aa1ea4f3f38510`
+([receipts](../evidence/session-2026-12-02/README.md)). This extends ADR-0006; it does not relabel its external observed processes.
 
 ## Goal and first supported boundary
 
@@ -13,7 +13,8 @@ provider adapter or SDK import is required. The first supported boundary is a wo
 
 The session root is the unit's MainPID. If the root is Bash, a child agent exiting does not end Bash's session.
 When the root exits or crashes, the manager stops all remaining processes in that unit. Existing processes,
-other users, GUI/IDE/cron work started outside these sessions, and unsupported shells remain observed only.
+other users and work started outside these sessions retain their previous coverage. Only Bash receives
+automatic onboarding; another shell or program started inside a managed session inherits its membership.
 This is lifecycle ownership for cooperative workloads, not a sandbox against a process deliberately migrating
 itself to another authorized cgroup.
 Requests to an independent container/service daemon do not make that daemon's separately created workloads
@@ -53,7 +54,7 @@ exit code. An explicit stop confirms its postcondition even when the manager com
 
 ## One-time shell integration
 
-The planned onboarding is `omni sessions enable --shell bash`, with matching disable/status operations.
+The onboarding is `omni sessions enable --shell bash`, with matching disable/status operations.
 It records an absolute real Bash path and adds an owned early startup block, rather than changing chsh,
 global SHELL or an agent configuration. Bash login and non-login startup selection are handled explicitly.
 
