@@ -65,6 +65,14 @@ ripgrep and its license under `bin/ripgrep`. Release Omni inputs come from `OMNI
 checkout's Omni build. Source runs find ripgrep on `PATH`, in a previous download, or through the pinned download
 that Core provides.
 
+### Lean shell capture
+
+On Linux and macOS, the packaged CLI includes the pinned Lean collector in `bin/lean`. Start the
+server with `ORCHESTRA_LEAN_SHELL_CAPTURE=1 orchestra serve` to opt in. Capture is available for
+foreground `bash` calls through pipes with Node 22 or newer on `PATH` and an absolute configured shell
+path. The collector uses that shell with the original command and arguments. Orchestra applies the
+project's Lean preferences, records its savings and owns recovery.
+
 ## Limits
 
 - Omni is disabled for Linux musl and Windows ARM64; tree-sitter is not shipped for musl; no pinned ripgrep bundle

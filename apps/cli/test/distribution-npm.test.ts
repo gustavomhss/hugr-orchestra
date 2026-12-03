@@ -79,7 +79,8 @@ async function snapshot(path: string): Promise<unknown> {
 describe.skipIf(windows)(windows ? "BLOCKED: Windows npm lifecycle needs a Bun-compiled .exe fixture; no Windows qualification" : "synthetic npm distribution", () => {
   test("exact reuse retains full closure and dependency-free exact-version metadata", async () => {
     const directory = await root()
-    const value = await fixture(directory)
+    const collector = "lean/dist/cli/shell.js"
+    const value = await fixture(directory, versions[0], target, collector)
     const input = { payloads: [value.payload], out: value.out }
     const before = await readFile(join(value.payload, "package.json"))
     expect(await prepareNpmDistribution(input)).toEqual(await prepareNpmDistribution(input))
@@ -87,6 +88,8 @@ describe.skipIf(windows)(windows ? "BLOCKED: Windows npm lifecycle needs a Bun-c
     const manifest = await verifyDistribution(platform)
     const metadata = await Bun.file(join(platform, "package.json")).json()
     expect(metadata.files).toEqual([...manifest.files.map((file) => file.path), "distribution.json", "checksums.sha256"].sort())
+    expect(metadata.files).toContain(`bin/${collector}`)
+    expect(await readFile(join(platform, "bin", collector))).toEqual(await readFile(join(value.source, "bin", collector)))
     const wrapper = await Bun.file(join(value.out, "cli/package.json")).json()
     expect(wrapper.optionalDependencies).toEqual({ [`@humanguardrail/cli-${target}`]: versions[0] })
     expect(wrapper.bin).toEqual({ orchestra: "./bin/orchestra.cjs" })

@@ -51,6 +51,9 @@ export const Flag = {
   get ORCHESTRA_AGENT_TERMINAL() {
     return truthy("ORCHESTRA_AGENT_TERMINAL")
   },
+  get ORCHESTRA_LEAN_SHELL_CAPTURE() {
+    return truthy("ORCHESTRA_LEAN_SHELL_CAPTURE")
+  },
   // Shell integration (OSC 133 marks, OSC 7 cwd) for terminals started from the UI. Stays off because it replaces a
   // user's own bash DEBUG trap instead of chaining it.
   get ORCHESTRA_SHELL_INTEGRATION() {

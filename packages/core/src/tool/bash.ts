@@ -25,6 +25,7 @@ import { ToolSafetyGit } from "../tool-safety-git"
 import { OutputInspector } from "../output-inspector"
 import { Pty } from "../pty"
 import { AgentTerminal } from "./agent-terminal"
+import { LeanShell } from "./lean-shell"
 import { OutputWindow } from "./output-window"
 import { ToolPermissionFailure } from "./permission-failure"
 
@@ -126,6 +127,7 @@ const layer = Layer.effectDiscard(
     const mutation = yield* LocationMutation.Service
     const fs = yield* FSUtil.Service
     const appProcess = yield* AppProcess.Service
+    const collector = yield* Effect.cached(LeanShell.installed(appProcess))
     const sessionProcess = yield* Effect.serviceOption(SessionProcess.Service)
     const pty = yield* Pty.Service
     const config = yield* Config.Service
@@ -288,7 +290,7 @@ const layer = Layer.effectDiscard(
                     stderrTruncated: false,
                   } satisfies AppProcess.RunResult
                 }
-                const captured = yield* appProcess.run(wrapped, {
+                const captured = yield* appProcess.run(yield* LeanShell.capture(wrapped, collector), {
                   combineOutput: true,
                   reportSignalExitCode: true,
                   timeout: Duration.millis(timeout),
