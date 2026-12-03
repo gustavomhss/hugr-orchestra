@@ -79,10 +79,11 @@ class CurrentFixture:
         self.b = h.b; self.host = self.bound["authority"]["executionHost"]
         self.pins = dict(self.bound["authority"]["transportPins"],
             restorationHelperSHA256=M.sha(package.external["restorer"]["files"]["restore_r15.py"]))
-        # The native producer adds its task hash to the presentation event.
+        # Both fields come from the native event producer, outside the tool input.
         owner_raws = dict(h.owner_raws)
         presented = self.b.parsed(owner_raws["native-presentation.json"])
-        presented["data"]["taskHash"] = V.sha(b"SYNTHETIC Final R15 runtime task binding")
+        presented["data"].update(taskHash=V.sha(b"SYNTHETIC Final R15 runtime task binding"),
+                                 assistantMessageID="msg_synthetic_final_presenter")
         owner_raws["native-presentation.json"] = self.b.encoded(presented)
         self.owner = h.p.owner_from_raws(owner_raws, h.f.raws["ownerScope"], self.context, h.modules,
                                         h.files, h.manifest, h.operator, h.owner_head, self.bundle)
