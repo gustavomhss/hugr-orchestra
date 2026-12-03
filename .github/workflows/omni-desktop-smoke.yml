@@ -318,7 +318,7 @@ jobs:
           console.log("Bun CPU profiling is enabled for the packaged child; startup timing is diagnostic-only for this run")
           const desktop = Bun.spawn([build.executable, `--remote-debugging-port=${port}`, "--remote-debugging-address=127.0.0.1", "--lang=en-US"], {
             env: { ...process.env, ...profileEnv, TMPDIR: desktopTemp, ORCHESTRA_DISABLE_MODELS_FETCH: "1", ORCHESTRA_DESKTOP_STARTUP_TRACE: "1",
-              BUN_OPTIONS: `--cpu-prof --cpu-prof-dir=${cpuProfileDir}`,
+              BUN_OPTIONS: `--cpu-prof --cpu-prof-dir ${cpuProfileDir}`,
               ...(verifyTree || migratedProfile ? { ORCHESTRA_DESKTOP_OMNI_SMOKE: reportPath } : {}),
               ...(verifyTree ? { ORCHESTRA_CONFIG_DIR: userConfig } : {}),
             },
