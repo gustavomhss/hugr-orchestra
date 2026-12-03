@@ -54,7 +54,10 @@ jobs:
         run: |
           bun run test:e2e:local --retries=0 \
             e2e/orchestra/visual-adversarial.spec.ts \
-            e2e/orchestra/agent-picker.browser.test.ts
+            e2e/orchestra/agent-picker.browser.test.ts \
+            e2e/orchestra/agents-tools-design.spec.ts
+          bun run test:e2e:local --retries=0 --repeat-each=3 e2e/orchestra/visual-adversarial.spec.ts \
+            -g 'keyboard transitions|keyboard focus outlines|missing agent deep link'
       - name: Preserve Playwright evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
