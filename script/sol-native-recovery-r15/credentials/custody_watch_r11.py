@@ -11,6 +11,7 @@ import time
 import uuid
 import custody_common_r11 as c
 import custody_receive_r15
+import custody_scheduler_r15
 
 
 def main():
@@ -156,9 +157,7 @@ def main():
 
         custody_receive_r15.receive(module, args, receipt, report_timing)
         durable_record(args, receipt)
-        prune(args)
-    module.receive = receive
-    return module.main()
+    return custody_scheduler_r15.run(module, arguments(), receive, prune)
 
 
 if __name__ == '__main__':

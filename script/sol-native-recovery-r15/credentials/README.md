@@ -197,3 +197,5 @@ cipher identity, new-host probe evidence, new native authority or permission to
 replay a previous operation. The final d327 checkpoint's nine redactions are a
 new measured source baseline, not evidence that credentials remained sealed
 through encryption, transfer or restoration.
+
+The R15 wrapper uses an R15 wrapper-owned scheduler: after durable receipt verification it runs the unchanged retention checks synchronously during the existing idle interval. The next capture waits until retention finishes and the original interval elapses. Retention errors retain the pending receipt and use the original retry behavior. All ciphertext verification passes remain in place.

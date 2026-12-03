@@ -14,6 +14,7 @@ import credentials_r15 as c
 import credential_cold_r15 as entry
 import custody_common_r11 as custody
 import custody_receive_r15
+import custody_scheduler_r15
 import launch_custody_r15 as launcher
 from synthetic_credentials_r15 import CredentialFixture, HOST, NOW, raw_asset
 
@@ -139,6 +140,167 @@ class CustodyReceiveTests(unittest.TestCase):
         self.assertEqual(self.cipher.read_bytes(), b'concurrent owner bytes')
         self.assertEqual(self.commands, ['receipt', 'ciphertext'])
         self.assertEqual(list(self.args.directory.glob('.checkpoint-*')), [])
+
+
+class CustodySchedulerTests(unittest.TestCase):
+    def setUp(self):
+        self.reset_scheduler()
+
+    def reset_scheduler(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.args = types.SimpleNamespace(directory=Path(directory.name).resolve(), once=False,
+                                          interval_seconds=180, max_runtime_seconds=18000,
+                                          max_consecutive_failures=3)
+        self.now = 0.0
+        self.events = []
+        self.operations = []
+        self.capture_count = 0
+        self.module = types.SimpleNamespace(STOP_NAME='stop', OperatorError=type('OperatorError', (Exception,), {}))
+        self.module.private_file = self.private_file
+        self.module.capture = self.capture
+        self.module.emit = lambda *event: self.events.append((self.now, *event))
+
+    def private_file(self, path):
+        self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+
+    def capture(self, _args):
+        self.capture_count += 1
+        pending = {'capture': self.capture_count}
+        self.operations.append((self.now, 'capture', pending))
+        return pending
+
+    def run_scheduler(self, receive, prune):
+        def sleep(seconds):
+            self.operations.append((self.now, 'sleep', seconds))
+            self.now += seconds
+
+        with mock.patch.object(custody_scheduler_r15.time, 'monotonic', side_effect=lambda: self.now), \
+             mock.patch.object(custody_scheduler_r15.time, 'sleep', side_effect=sleep):
+            return custody_scheduler_r15.run(self.module, self.args, receive, prune)
+
+    def test_successful_prune_keeps_next_capture_on_receive_cadence(self):
+        for prune_duration in (0, 10, 200):
+            with self.subTest(pruneDuration=prune_duration):
+                self.reset_scheduler()
+                pending_ids = []
+
+                def receive(_args, pending):
+                    self.operations.append((self.now, 'receive', pending))
+                    pending_ids.append(pending)
+                    self.now += 5
+                    self.operations.append((self.now, 'receive-complete', pending))
+
+                def prune(_args):
+                    self.operations.append((self.now, 'prune-start', self.capture_count))
+                    self.now += prune_duration
+                    self.operations.append((self.now, 'prune-end', self.capture_count))
+                    if self.capture_count == 2:
+                        (self.args.directory / self.module.STOP_NAME).touch()
+
+                self.assertEqual(self.run_scheduler(receive, prune), 0)
+                captures = [operation[0] for operation in self.operations if operation[1] == 'capture']
+                self.assertEqual(captures, [0.0, max(185.0, 5.0 + float(prune_duration))])
+                self.assertEqual(self.capture_count, 2)
+                self.assertEqual(pending_ids, [{'capture': 1}, {'capture': 2}])
+                first_receive_complete = next(op for op in self.operations if op[1] == 'receive-complete')
+                first_prune_end = next(op for op in self.operations if op[1] == 'prune-end')
+                second_capture = [op for op in self.operations if op[1] == 'capture'][1]
+                self.assertGreaterEqual(second_capture[0], first_receive_complete[0] + 180)
+                self.assertLessEqual(first_prune_end[0], second_capture[0])
+
+    def test_prune_failure_preserves_pending_and_prior_failures_then_retries_after_failure(self):
+        receive_count = 0
+        prune_count = 0
+
+        def receive(_args, pending):
+            nonlocal receive_count
+            receive_count += 1
+            self.operations.append((self.now, 'receive', pending))
+            if receive_count == 1:
+                self.now += 2
+                raise self.module.OperatorError('receive_failed')
+            self.now += 3
+
+        def prune(_args):
+            nonlocal prune_count
+            prune_count += 1
+            self.operations.append((self.now, 'prune', prune_count))
+            if prune_count == 1:
+                self.now += 4
+                raise self.module.OperatorError('prune_failed')
+            (self.args.directory / self.module.STOP_NAME).touch()
+
+        self.assertEqual(self.run_scheduler(receive, prune), 0)
+        receives = [op for op in self.operations if op[1] == 'receive']
+        self.assertEqual([op[0] for op in receives], [0.0, 32.0, 69.0])
+        self.assertEqual([op[2] for op in receives], [{'capture': 1}] * 3)
+        self.assertEqual(self.capture_count, 1)
+        self.assertIn((39.0, 'prune_failed', {'capture': 1}), self.events)
+        self.assertIn((39.0, 'sleep', 1), self.operations)
+        self.assertIn((69.0, 'durable_acknowledged', {'capture': 1}), self.events)
+
+    def test_third_consecutive_failure_in_prune_stops_with_same_pending(self):
+        self.args.max_consecutive_failures = 3
+        receive_count = 0
+        pending_ids = []
+
+        def receive(_args, pending):
+            nonlocal receive_count
+            receive_count += 1
+            pending_ids.append(pending)
+            if receive_count < 3:
+                self.now += 2
+                raise self.module.OperatorError('receive_failed')
+            self.now += 3
+
+        def prune(_args):
+            self.now += 4
+            raise self.module.OperatorError('prune_failed')
+
+        self.assertEqual(self.run_scheduler(receive, prune), 2)
+        self.assertEqual(receive_count, 3)
+        self.assertEqual(self.capture_count, 1)
+        self.assertEqual(pending_ids, [{'capture': 1}] * 3)
+        self.assertTrue(all(pending is pending_ids[0] for pending in pending_ids))
+        self.assertIn((71.0, 'technical_stop_consecutive_failures', {'capture': 1}), self.events)
+
+    def test_once_waits_for_prune_before_acknowledgment_and_return(self):
+        self.args.once = True
+        order = []
+
+        def receive(_args, pending):
+            order.append(('receive', pending))
+
+        def prune(_args):
+            order.append(('prune-start', self.now))
+            self.now += 250
+            order.append(('prune-end', self.now))
+
+        self.assertEqual(self.run_scheduler(receive, prune), 0)
+        self.assertEqual(order, [('receive', {'capture': 1}), ('prune-start', 0.0), ('prune-end', 250.0)])
+        self.assertEqual([event[1] for event in self.events], ['started', 'captured', 'durable_acknowledged'])
+        self.assertEqual(self.capture_count, 1)
+
+    def test_runtime_limit_prevents_new_capture_after_overlong_prune(self):
+        self.args.max_runtime_seconds = 10
+        receives = []
+        prunes = []
+
+        def receive(_args, pending):
+            receives.append(pending)
+            self.now += 1
+
+        def prune(_args):
+            prunes.append(self.now)
+            self.now += 15
+
+        self.assertEqual(self.run_scheduler(receive, prune), 2)
+        self.assertEqual(receives, [{'capture': 1}])
+        self.assertEqual(prunes, [1.0])
+        self.assertEqual(self.capture_count, 1)
+        self.assertEqual([event[1] for event in self.events],
+                         ['started', 'captured', 'durable_acknowledged', 'technical_stop_runtime_limit'])
 
 
 class CredentialEvidenceTests(unittest.TestCase):
