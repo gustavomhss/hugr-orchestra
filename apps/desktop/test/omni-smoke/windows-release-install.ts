@@ -105,8 +105,9 @@ try {
     agent: "campaign", model: { providerID: "test", id: "test-model" }, location: { directory: scratch.project },
   })
   await api("/api/session/" + session.id + "/prompt", "POST", { prompt: { text: "Run the isolated git control." }, resume: true })
+  type ToolState = { status: string; content?: { type: string; text?: string }[]; structured?: { exit?: number } }
   const result = await until(90_000, "completed native Bash tool", async () => {
-    const messages = await api<{ data: { content?: { type: string; name?: string; state?: { status?: string; output?: string } }[] }[] }>(
+    const messages = await api<{ data: { content?: { type: string; name?: string; state?: ToolState }[] }[] }>(
       "/api/session/" + session.id + "/message?order=asc&limit=100",
     )
     const calls = messages.data.flatMap((message) => message.content ?? []).filter((part) => part.type === "tool" && part.name === "bash")
@@ -114,8 +115,10 @@ try {
     return calls[0]?.state?.status === "completed" ? calls[0].state : undefined
   })
   assert.equal(peer.seen.filter((event) => event === "tools").length, 1)
-  assert.match(result.output ?? "", new RegExp(marker.replace(".", "\\.")))
-  assert.match(result.output ?? "", /Command exited with code 0\./)
+  const output = result.content?.filter((part) => part.type === "text").map((part) => part.text).join("\n") ?? ""
+  assert.ok(output.includes(marker), "native Bash output is missing the isolated Git marker")
+  assert.match(output, /Command exited with code 0\./)
+  assert.equal(result.structured?.exit, 0)
   Object.assign(evidence, { status: "pass", command, nativeTool: "bash", nativeToolExit: 0, isolatedGitOutput: true })
 } catch (error) {
   Object.assign(evidence, { status: "fail", stage, error: error instanceof Error ? error.message : String(error) })
