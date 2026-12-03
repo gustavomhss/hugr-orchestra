@@ -91,7 +91,7 @@ test("Atlas 2 binds a new evaluation store to native Ownership preparation @prod
     checkpoint()
     newStore = await prepareNewEvaluationStore(process.env.GITHUB_WORKSPACE!)
     receipt.evaluationStore = newStore.receipt
-    native = await startAtlasNative(testInfo, { ownProfile: process.env.ATLAS_OWN_PROFILE === "1" })
+    native = await startAtlasNative(testInfo)
     const binding = native.ready
     receipt.native = { ready: binding, receipt: "atlas-native-receipt.json", cleanup: "PENDING" }
     await prepareAtlasPage(page, binding)

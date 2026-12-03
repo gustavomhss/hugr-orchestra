@@ -3,6 +3,7 @@ import { createHash } from "node:crypto"
 import { writeFileSync } from "node:fs"
 import type { CDPSession, Locator, Page, TestInfo } from "@playwright/test"
 import { expect } from "../benchmark"
+import type { observeAtlasEventTiming } from "./atlas-event-timing"
 
 export type AtlasOperation = "localSelection" | "cachedScope" | "indexedFirstUsefulMap"
 export interface AtlasExpectedView {
@@ -36,6 +37,8 @@ export interface AtlasSample {
   before?: Awaited<ReturnType<typeof inspectView>>
   after?: Awaited<ReturnType<typeof inspectView>>
   error?: string
+  eventTiming?: Awaited<ReturnType<Awaited<ReturnType<typeof observeAtlasEventTiming>>["finish"]>>
+  resources?: unknown[]
 }
 
 export const targets: Record<AtlasOperation, number> = {
@@ -225,3 +228,4 @@ export function summarizeAtlasSamples(samples: readonly AtlasSample[]) {
     }),
   )
 }
+
