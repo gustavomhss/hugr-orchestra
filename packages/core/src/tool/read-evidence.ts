@@ -5,6 +5,8 @@ import { Context, Effect, Schema } from "effect"
 import type { ReadReferences } from "./read-references"
 import { ToolTextProjection } from "./text-projection"
 import { ReadSelect } from "./read-select"
+import { ReadBaselines } from "./read-baselines"
+import { ReadChanges } from "./read-changes"
 
 const Range = Schema.Struct({ start: Schema.Number, end: Schema.Number })
 const Source = Schema.Struct({
@@ -21,13 +23,15 @@ const Revision = Schema.Union([
 export const Snapshot = Schema.Struct({
   source: Source,
   revision: Revision,
-  representation: Schema.Literals(["utf8", "text-lines", "line-chunks", "directory-entries", "source-span", "outline", "candidates"]),
+  representation: Schema.Literals(["utf8", "text-lines", "line-chunks", "directory-entries", "source-span", "outline", "candidates", "changes"]),
   requested: Schema.Struct({
     offset: Schema.Number,
     limit: Schema.Number.pipe(Schema.optional),
     select: ReadSelect.Input.pipe(Schema.optional),
   }),
   scope: ReadSelect.Scope.pipe(Schema.optional),
+  baseline: ReadBaselines.Receipt.pipe(Schema.optional),
+  changes: ReadChanges.Receipt.pipe(Schema.optional),
   acquired: Schema.Struct({
     unit: Schema.Literals(["bytes", "entries"]),
     ranges: Schema.Array(Range),
@@ -98,6 +102,8 @@ export function snapshot(acquisition: Acquisition): Snapshot {
     representation: acquisition.representation,
     requested: acquisition.requested,
     ...(acquisition.scope ? { scope: acquisition.scope } : {}),
+    ...(acquisition.baseline ? { baseline: acquisition.baseline } : {}),
+    ...(acquisition.changes ? { changes: acquisition.changes } : {}),
     acquired: acquisition.acquired,
     units: acquisition.units,
     more: acquisition.more,
@@ -156,6 +162,8 @@ export function receipt(observation: Observation, output: ToolOutput) {
     representation: acquisition.representation,
     requested: acquisition.requested,
     ...(acquisition.scope ? { scope: acquisition.scope } : {}),
+    ...(acquisition.baseline ? { baseline: acquisition.baseline } : {}),
+    ...(acquisition.changes ? { changes: acquisition.changes } : {}),
     acquired: acquisition.acquired,
     delivered: {
       verified: projection !== undefined,

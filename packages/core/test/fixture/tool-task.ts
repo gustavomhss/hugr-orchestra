@@ -35,6 +35,7 @@ import { SystemContext } from "@orchestra/core/system-context"
 import { TaskTool } from "@orchestra/core/tool/task"
 import { TaskGovernance } from "@orchestra/core/tool/task-governance"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
+import { ReadReferences } from "@orchestra/core/tool/read-references"
 import { Context, DateTime, Deferred, Effect, Layer, LayerMap, Schema, Stream } from "effect"
 import { eq } from "drizzle-orm"
 
@@ -187,7 +188,7 @@ const execution = Layer.effect(SessionExecution.Service, Effect.gen(function* ()
 export const taskLayer = (location: Location.Interface, resolve: ProjectV2.Interface["resolve"]) => AppNodeBuilder.build(LayerNode.group([
   Database.node, EventV2.node, AgentV2.node, Catalog.node, Integration.node, PermissionV2.node, PermissionSaved.node,
   SessionSubagentModels.node, SessionExecution.node, SessionV2.node, Credential.node, ModelExecution.node,
-  ToolRegistry.node, ToolRegistry.toolsNode, TaskTool.node, node,
+  ToolRegistry.node, ToolRegistry.toolsNode, ReadReferences.node, TaskTool.node, node,
 ]), [
   [Location.node, Layer.succeed(Location.Service, location)],
   [ProjectV2.node, Layer.succeed(ProjectV2.Service, ProjectV2.Service.of({

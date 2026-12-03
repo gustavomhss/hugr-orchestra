@@ -97,3 +97,48 @@ test("reactive failure, expiry and conflict replace success without claiming del
     expect(host.textContent).toContain("The read failed; no new delivery is confirmed.")
   } finally { dispose(); host.remove() }
 })
+
+test("transformed extraction shows acquired anchors separately from final visible rendering", () => {
+  const host = document.body.appendChild(document.createElement("div"))
+  const dispose = render(() => createComponent(ReadInspectionCard, {
+    value: {
+      ...receipt, representation: "pdf-text", delivered: { ...receipt.delivered, ranges: [] },
+      rendering: { unit: "utf16", start: 100, end: 250, total: 300 },
+      visibleRendering: [{ start: 100, end: 120 }, { start: 230, end: 250 }],
+      anchors: [{ kind: "page", label: "2", start: 0, end: 300 }],
+    }, status: "completed",
+  }), host)
+  try {
+    const field = (label: string) => Array.from(host.querySelectorAll("dt"))
+      .find((item) => item.textContent === label)?.nextElementSibling?.textContent
+    expect(field("Acquired rendering span (UTF-16)")).toBe("[100, 250) of 300 UTF-16 units")
+    expect(field("Rendering ranges emitted in this result")).toBe("utf16 · [100, 120), [230, 250)")
+    expect(field("Acquired rendering anchors (UTF-16)")).toContain("[0, 300)")
+    expect(field("Source ranges emitted in this result")).toBe("No literal source ranges attested")
+  } finally { dispose(); host.remove() }
+})
+
+test("a closed read does not inspect or mount its receipt until opened", () => {
+  const Read = ToolRegistry.render("read")!
+  let inspections = 0
+  const metadata = { get read() { inspections++; return receipt } }
+  const [state, setState] = createStore({ open: false })
+  const host = document.body.appendChild(document.createElement("div"))
+  const dispose = render(() => createComponent(DataProvider, {
+    directory: "/workspace", data: { session: [], session_status: {}, message: {}, part: {} },
+    get children() {
+      return createComponent(Read, {
+        tool: "read", input: { path: "source.ts" }, status: "completed", metadata,
+        get open() { return state.open }, onOpenChange: (open) => setState("open", open),
+      })
+    },
+  }), host)
+  try {
+    expect(inspections).toBe(0)
+    expect(host.querySelector('[data-slot="collapsible-arrow"]')).not.toBeNull()
+    expect(host.querySelector('[data-component="read-inspection"]')).toBeNull()
+    setState("open", true)
+    expect(inspections).toBeGreaterThan(0)
+    expect(host.querySelector('[data-component="read-inspection"]')).not.toBeNull()
+  } finally { dispose(); host.remove() }
+})

@@ -29,6 +29,8 @@ export interface Receipt {
   }
   readonly anchors: readonly { readonly kind: string; readonly label: string; readonly start: number; readonly end: number }[]
   readonly extraction?: string
+  readonly rendering?: Range & { readonly unit: "utf16"; readonly total: number }
+  readonly visibleRendering?: readonly Range[]
   readonly git?: { readonly revision: string; readonly object: string; readonly kind: string; readonly path: string }
 }
 
@@ -51,7 +53,12 @@ export function inspect(value: unknown, status?: string, error?: string): State 
     (value.requested.limit !== undefined && (!integer(value.requested.limit) || value.requested.limit < 1)) ||
     !coverage(value.acquired) || !coverage(value.delivered) || typeof value.delivered.verified !== "boolean" ||
     !range(value.fragment) || value.fragment.unit !== "utf16" || typeof value.more !== "boolean" ||
-    (value.scope !== undefined && (!range(value.scope) || value.scope.unit !== "utf16")))
+    (value.scope !== undefined && (!range(value.scope) || value.scope.unit !== "utf16")) ||
+    (value.rendering !== undefined && (!range(value.rendering) || value.rendering.unit !== "utf16" ||
+      !integer(value.rendering.total) || value.rendering.total < value.rendering.end)) ||
+    (value.visibleRendering !== undefined && (!range(value.rendering) || !Array.isArray(value.visibleRendering) ||
+      value.visibleRendering.length > 4_096 || !value.visibleRendering.every((item) => range(item) &&
+        item.start >= (value.rendering as Range).start && item.end <= (value.rendering as Range).end))))
     return { kind: "unavailable" }
 
   const base = record(value.baseline) && token(value.baseline.id, "readbase_")
@@ -89,6 +96,10 @@ export function inspect(value: unknown, status?: string, error?: string): State 
       replay: record(value.replay) && token(value.replay.ref, "readref_") ? value.replay.ref : undefined,
       baseline: base, changes, anchors,
       extraction: typeof value.extraction === "string" ? value.extraction : undefined,
+      rendering: value.rendering === undefined ? undefined : {
+        unit: "utf16", start: value.rendering.start, end: value.rendering.end, total: value.rendering.total,
+      },
+      visibleRendering: value.visibleRendering as readonly Range[] | undefined,
       git,
     },
   }

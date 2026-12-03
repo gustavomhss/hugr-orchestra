@@ -67,7 +67,7 @@ describe("read output recovery through canonical settlement", () => {
           ["page", { path: "escaped.txt", offset: 1, limit: 40 }],
         ] as const) {
           const settled = yield* settleTool(registry, call(input, id))
-          expect(nativeText(settled)).toBe(source)
+          expect(withoutBaseline(nativeText(settled))).toBe(source)
           expect(settled.outputPaths ?? []).toEqual([])
           expect(settled.output?.structured).toMatchObject({ content: source })
           expect(settled.output?.structured).toMatchObject(
@@ -129,8 +129,8 @@ describe("read output recovery through canonical settlement", () => {
             const visible = nativeText(settled)
             expectBudget(visible, 6)
             if (!page.truncated) {
-              expect(visible).toBe(page.content)
-              recovered.push(visible)
+              expect(withoutBaseline(visible)).toBe(page.content)
+              recovered.push(withoutBaseline(visible))
               break
             }
             const next = page.next
@@ -234,6 +234,13 @@ function managedArtifact(settled: ToolRegistry.Settlement, root: string) {
   return artifact
 }
 
+function withoutBaseline(text: string) {
+  if (!text.startsWith("Baseline ")) return text
+  const boundary = text.indexOf("\n")
+  expect(text.slice(0, boundary)).toMatch(/^Baseline (file|lines \d+–\d+ \(positions\)): readbase_[a-f0-9]{32}$/)
+  return text.slice(boundary + 1)
+}
+
 function splitContinuation(text: string) {
   const boundary = text.indexOf("\n")
   const header = boundary < 0 ? "" : text.slice(0, boundary)
@@ -287,8 +294,8 @@ function recoverArtifact(
       const visible = nativeText(settled)
       expectBudget(visible, maxLines, maxBytes)
       if (!page.truncated) {
-        expect(visible).toBe(page.content)
-        contents.push(visible)
+        expect(withoutBaseline(visible)).toBe(page.content)
+        contents.push(withoutBaseline(visible))
         return contents.join("\n")
       }
       const next = page.next

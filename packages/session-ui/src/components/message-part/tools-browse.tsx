@@ -46,6 +46,8 @@ ToolRegistry.register({
             args,
           }}
           allowOpenWhilePending
+          hasContent
+          defer={props.deferContent}
         >
           <ReadInspectionCard value={props.metadata.read} status={props.status} output={props.output} />
         </BasicTool>

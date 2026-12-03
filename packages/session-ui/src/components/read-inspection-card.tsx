@@ -42,11 +42,15 @@ export function ReadInspectionCard(props: { value: unknown; status?: string; err
     const succeeded = await writeClipboard("read(" + JSON.stringify({ ref }) + ")")
     setCopy({ ref: succeeded ? ref : "", failed: !succeeded })
   }
-  const coverage = (ranges: readonly { readonly start: number; readonly end: number }[], unit: string) => (
+  const coverage = (
+    ranges: readonly { readonly start: number; readonly end: number }[],
+    unit: string,
+    empty: "ui.readInspection.none" | "ui.readInspection.noRendering" = "ui.readInspection.none",
+  ) => (
     <>
       <span dir="ltr">{ranges.length
         ? i18n.t("ui.readInspection.rangeUnit", { unit, ranges: ReadInspection.ranges(ranges.slice(0, 20)) })
-        : i18n.t("ui.readInspection.none")}</span>
+        : i18n.t(empty)}</span>
       <Show when={ranges.length > 20}>
         <details>
           <summary>{i18n.t("ui.readInspection.rangeRemainder", { count: ranges.length - 20 })}</summary>
@@ -87,6 +91,16 @@ export function ReadInspectionCard(props: { value: unknown; status?: string; err
               <dd>{coverage(read().delivered.ranges, read().delivered.unit)}</dd>
               <dt>{i18n.t("ui.readInspection.fragment")}</dt>
               <dd><code dir="ltr">{ReadInspection.ranges([read().fragment])}</code></dd>
+              <Show when={read().rendering}>{(rendering) => <>
+                <dt>{i18n.t("ui.readInspection.rendering")}</dt>
+                <dd><code dir="ltr">{i18n.t("ui.readInspection.renderingExtent", {
+                  ranges: ReadInspection.ranges([rendering()]), total: rendering().total,
+                })}</code></dd>
+              </>}</Show>
+              <Show when={read().visibleRendering}>{(visible) => <>
+                <dt>{i18n.t("ui.readInspection.visibleRendering")}</dt>
+                <dd>{coverage(visible(), "utf16", "ui.readInspection.noRendering")}</dd>
+              </>}</Show>
               <Show when={read().baseline}>{(base) => <>
                 <dt>{i18n.t("ui.readInspection.baseline")}</dt>
                 <dd><code>{base().id}</code><br /><code>{base().scope}</code></dd>

@@ -44,6 +44,9 @@ describe("read inspection uses settled scope and final delivery", () => {
       { ...receipt, scope: { unit: "bytes", start: 0, end: 4 } },
       { ...receipt, fragment: { unit: "utf16", start: 0, end: Infinity } },
       { ...receipt, requested: { offset: 0 } },
+      { ...receipt, rendering: { unit: "utf16", start: 50, end: 60, total: 59 } },
+      { ...receipt, visibleRendering: [{ start: 0, end: 10 }] },
+      { ...receipt, rendering: { unit: "utf16", start: 50, end: 60, total: 90 }, visibleRendering: [{ start: 49, end: 60 }] },
     ]) expect(ReadInspection.inspect(value, "completed")).toEqual({ kind: "unavailable" })
   })
 
@@ -81,12 +84,16 @@ describe("read inspection uses settled scope and final delivery", () => {
     const state = ReadInspection.inspect({
       ...receipt, representation: "pdf-text", delivered: { ...receipt.delivered, ranges: [] },
       anchors: [{ kind: "page", label: "2", start: 0, end: 300 }],
+      rendering: { unit: "utf16", start: 100, end: 250, total: 300 },
+      visibleRendering: [{ start: 100, end: 120 }, { start: 230, end: 250 }],
       extraction: "Extracted text; page 2; no OCR",
       git: { revision: "d".repeat(40), object: "e".repeat(40), kind: "blob", path: "docs/source.pdf" },
     })
     if (state.kind !== "receipt") throw new Error("expected receipt")
     expect(state.receipt.anchors).toEqual([{ kind: "page", label: "2", start: 0, end: 300 }])
     expect(state.receipt.delivered.ranges).toEqual([])
+    expect(state.receipt.rendering).toEqual({ unit: "utf16", start: 100, end: 250, total: 300 })
+    expect(state.receipt.visibleRendering).toEqual([{ start: 100, end: 120 }, { start: 230, end: 250 }])
     expect(state.receipt.extraction).toContain("no OCR")
     expect(state.receipt.git?.object).toBe("e".repeat(40))
   })
