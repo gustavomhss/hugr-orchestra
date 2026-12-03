@@ -13,4 +13,10 @@ test("the disk cache cap is 256 MiB and is applied as a Chromium switch", async 
   expect(call).toBeGreaterThan(-1)
   expect(yieldRead).toBeGreaterThan(call)
   expect(ready).toBeGreaterThan(call)
+
+  const mac = await Bun.file(new URL("./mac-bootstrap.ts", import.meta.url)).text()
+  const macCall = mac.indexOf("applyDiskCacheCap(app.commandLine)")
+  expect(macCall).toBeGreaterThan(-1)
+  expect(mac.indexOf('import("./index")')).toBeGreaterThan(macCall)
+  expect(mac.indexOf("app.whenReady()")).toBeGreaterThan(macCall)
 })

@@ -1,17 +1,13 @@
-import { randomUUID } from "node:crypto"
-import { mkdirSync, rmSync } from "node:fs"
-import * as http from "node:http"
-import { homedir, tmpdir } from "node:os"
+import { mkdirSync } from "node:fs"
 import { join } from "node:path"
 import { getCACertificates, setDefaultCACertificates } from "node:tls"
 import type { Event } from "electron"
-import { app, BrowserWindow, dialog, ipcMain, protocol } from "electron"
+import { app, BrowserWindow, dialog, ipcMain } from "electron"
 
 import { Cause, Deferred, Effect, Exit, Fiber } from "effect"
 
 import type { ServerReadyData } from "../preload/types"
 import { checkAppExists, resolveAppPath } from "./apps"
-import { CHANNEL } from "./constants"
 import { forwardInitializationFailure } from "./initialization"
 import { cleanupOldLogs, exportDebugLogs, initCrashReporter, initLogging, startNetLog, write as writeLog } from "./logging"
 import {
@@ -21,7 +17,6 @@ import {
   isOldLayoutEligible,
 } from "./onboarding"
 import {
-  applyDesktopEnv,
   getDefaultServerUrl,
   loadDesktopShellEnv,
   setDefaultServerUrl,
@@ -34,68 +29,40 @@ import type { startOwnedServe } from "./owned-serve"
 import { startDockChannel } from "./dock-channel"
 import { nativeT, setNativeTranslations } from "./native-translations"
 import { applyDiskCacheCap } from "./disk-cache"
-import { startupFailureDialog } from "./startup-failure"
 import { OmniBoot } from "./omni-boot"
 import { OmniSmoke } from "./omni-smoke"
 import { createDeepLinkDelivery } from "./deep-links"
 import type { LiveDeliveryOwner } from "./live-delivery-owner-contract"
 import type { LiveDeliveryConnection } from "./live-delivery-contract"
 import { createStartupFence, hasActivityCustody, prioritizeOwnedStartup, sidecarMode } from "./desktop-startup"
-import { rendererProtocol } from "./renderer-origin"
+import {
+  configureDesktopChromium,
+  ensureLoopbackNoProxy,
+  registerDesktopScheme,
+  setDesktopIdentity,
+  showDesktopStartupFailure,
+  useEnvProxy,
+} from "./desktop-bootstrap"
+import type { PreparedMacDesktop } from "./mac-bootstrap"
+import { desktopEnv } from "./sidecar-env"
 
-// These process names keep their inherited values: Electron names the macOS Keychain item that encrypts saved browser
-// data "<name> Safe Storage", so renaming them would sign the MCP Dock out of every site. Menus, window titles and
-// dialogs name "HuGR Orchestra" through the desktop.menu.* translations instead.
-const APP_NAMES: Record<string, string> = {
-  dev: "HuGR Orchestra Dev",
-  beta: "HuGR Orchestra Beta",
-  prod: "HuGR Orchestra",
-}
-const APP_IDS: Record<string, string> = {
-  dev: "ai.hugr.orchestra.dev",
-  beta: "ai.hugr.orchestra.beta",
-  prod: "ai.hugr.orchestra",
-}
-// Deliberately honored in packaged builds: the hosted packaged omni smoke (test/omni-smoke/fixtures.ts) launches the
-// packaged app with it to get an isolated, onboarded profile. It only redirects state to a temp dir and an in-memory DB.
-const TEST_ONBOARDING = process.env.ORCHESTRA_TEST_ONBOARDING === "1"
 // Default: a desktop-owned `orchestra serve` V2 child; "1" uses the shared background daemon. See apps/desktop/README.md.
 const SIDECAR_MODE = sidecarMode(process.env.ORCHESTRA_SIDECAR)
-const jsCallStackFeature = "DocumentPolicyIncludeJSCallStacksInCrashReports"
-
-// Electron requires the privileged scheme before app.ready. The window runtime
-// registers the handler later, once the app and owned-server acquisition are ready.
-protocol.registerSchemesAsPrivileged([
-  {
-    scheme: rendererProtocol,
-    privileges: {
-      secure: true,
-      standard: true,
-      supportFetchAPI: true,
-      stream: true,
-    },
-  },
-])
-
 let logger: ReturnType<typeof initLogging>
 let server: { stop: () => Promise<void> } | null = null
 // Every caller of killSidecar awaits the same stop, so none returns while the server still holds its port and database.
 let stopping: Promise<void> | undefined
-const startup = { windowsRestored: false, windows: undefined as typeof import("./windows") | undefined }
+const startup = {
+  windowsRestored: false,
+  windows: undefined as typeof import("./windows") | undefined,
+  closing: false,
+  failureCleanup: undefined as (() => Promise<void>) | undefined,
+}
 
 const deepLinks = createDeepLinkDelivery(process.argv, (target, urls) => {
   const win = BrowserWindow.getAllWindows().find((window) => window.webContents.id === target)
   if (win && !win.isDestroyed()) startup.windows?.sendDeepLinks(win, urls)
 })
-
-function useEnvProxy() {
-  try {
-    // Electron 41.2 runs Node 24.14.1; latest @types/node@24 is 24.12.2.
-    ;(http as any).setGlobalProxyFromEnv()
-  } catch (error) {
-    logger.warn("failed to load proxy environment", error)
-  }
-}
 
 function useSystemCertificates() {
   try {
@@ -122,68 +89,10 @@ async function killSidecar() {
   return stopping
 }
 
-function ensureLoopbackNoProxy() {
-  const loopback = ["127.0.0.1", "localhost", "::1"]
-  const upsert = (key: string) => {
-    const items = (process.env[key] ?? "")
-      .split(",")
-      .map((value: string) => value.trim())
-      .filter((value: string) => Boolean(value))
-
-    for (const host of loopback) {
-      if (items.some((value: string) => value.toLowerCase() === host)) continue
-      items.push(host)
-    }
-
-    process.env[key] = items.join(",")
-  }
-
-  upsert("NO_PROXY")
-  upsert("no_proxy")
-}
-
-const main = Effect.gen(function* () {
-  // on macOS apps run in `/` which can cause issues with ripgrep
-  try {
-    process.chdir(homedir())
-  } catch {}
-
-  process.env.ORCHESTRA_DISABLE_EMBEDDED_WEB_UI = "true"
-
-  const appId = app.isPackaged ? APP_IDS[CHANNEL] : "ai.hugr.orchestra.dev"
-  const onboardingTestRoot = ((): string | undefined => {
-    if (!TEST_ONBOARDING) return
-
-    const root = join(tmpdir(), `orchestra-onboarding-${randomUUID()}`)
-    rmSync(root, { recursive: true, force: true })
-    ;["data", "config", "cache", "state", "desktop", "session"].forEach((dir) =>
-      mkdirSync(join(root, dir), { recursive: true }),
-    )
-    process.env.ORCHESTRA_DB = ":memory:"
-    process.env.ORCHESTRA_INHERIT_CREDENTIALS = "0"
-    process.env.XDG_DATA_HOME = join(root, "data")
-    process.env.XDG_CONFIG_HOME = join(root, "config")
-    process.env.XDG_CACHE_HOME = join(root, "cache")
-    process.env.XDG_STATE_HOME = join(root, "state")
-    return root
-  })()
-  app.setName(app.isPackaged ? APP_NAMES[CHANNEL] : "HuGR Orchestra Dev")
-  app.setAppUserModelId(appId)
-  app.setPath(
-    "userData",
-    onboardingTestRoot ? join(onboardingTestRoot, "desktop") : join(app.getPath("appData"), appId),
-  )
-  if (onboardingTestRoot) {
-    app.setPath("appData", join(onboardingTestRoot, "config"))
-    app.setPath("sessionData", join(onboardingTestRoot, "session"))
-  }
+const main = (prepared?: PreparedMacDesktop) => Effect.gen(function* () {
+  const onboardingTestRoot = prepared ? prepared.onboardingTestRoot : setDesktopIdentity()
   initializeOldLayoutEligibility(app.getPath("userData"))
-  logger = initLogging()
-  logger.log("app starting", {
-    version: app.getVersion(),
-    packaged: app.isPackaged,
-    onboardingTest: Boolean(onboardingTestRoot),
-  })
+  logger = prepared?.logger ?? initLogging(Boolean(onboardingTestRoot))
   OmniBoot.setup()
   const custodyRequired = hasActivityCustody(process.env)
   const custody = custodyRequired ? yield* Effect.promise(async () => {
@@ -192,15 +101,16 @@ const main = Effect.gen(function* () {
       !app.commandLine.hasSwitch("no-sandbox") && process.env.ELECTRON_DISABLE_SANDBOX !== "1" &&
       (!app.commandLine.hasSwitch("ozone-platform") || app.commandLine.getSwitchValue("ozone-platform") === "wayland"))
   }) : undefined
+  if (prepared?.isQuitting()) return
   if (custodyRequired && !custody) logger.warn("activity custody unavailable")
   if (custody) {
     app.commandLine.appendSwitch("ozone-platform", "wayland")
     process.env.GDK_BACKEND = "wayland"
   }
   // Crashpad can capture this process's memory when an Activity custody key is present.
-  if (!custody) initCrashReporter()
+  if (!custody && !prepared?.logger) initCrashReporter()
 
-  applyDiskCacheCap(app.commandLine)
+  if (!prepared) applyDiskCacheCap(app.commandLine)
   const wslServers = process.platform === "win32" ? yield* Effect.promise(async () => {
     const [{ readWslExpectedVersion }, { createWslServersController }, { spawnWslSidecar }] = await Promise.all([
       import("./cli-version"), import("./wsl/servers"), import("./wsl/sidecar"),
@@ -222,7 +132,9 @@ const main = Effect.gen(function* () {
     )
   }) : undefined
   const stopSidecars = async () => {
-    await killSidecar().finally(() => Promise.all([wslServers?.stopAll(), shutdown.dock?.close()]))
+    await killSidecar().finally(() => Promise.all([
+      wslServers?.stopAll(), shutdown.dock?.close(), prepared?.closeWorker(),
+    ]))
   }
   const shutdown = {
     runtimeStop: undefined as (() => Promise<void>) | undefined,
@@ -232,6 +144,14 @@ const main = Effect.gen(function* () {
     startup: createStartupFence(),
     dock: undefined as Awaited<ReturnType<typeof startDockChannel>> | undefined,
     done: false,
+  }
+  const closeStartup = () => Promise.all([
+    shutdown.startup.close().catch((error: unknown) => logger.error("desktop startup cleanup failed", error)),
+    server ? undefined : prepared?.closeWorker().catch((error: unknown) => logger.error("Mac startup cleanup failed", error)),
+  ])
+  if (prepared) startup.failureCleanup = async () => {
+    await closeStartup()
+    await stopSidecars()
   }
   // Every quit path lets the windows save unsaved work (at most 3 s) before the sidecars stop.
   const relaunch = () => {
@@ -243,32 +163,27 @@ const main = Effect.gen(function* () {
   const earlyMacOwned = app.isPackaged && process.platform === "darwin" && SIDECAR_MODE === "owned"
   if (!earlyMacOwned) useSystemCertificates()
 
-  ensureLoopbackNoProxy()
-  useEnvProxy()
-  app.commandLine.appendSwitch("proxy-bypass-list", "<-loopback>")
-  const features = app.commandLine.getSwitchValue("enable-features")
-  // The live seat's system audio is display-media loopback; on macOS Chromium serves it only through the Core Audio
-  // tap feature, and without it the loopback track ends as soon as it starts.
-  const ownFeatures = `${jsCallStackFeature},MacCatapLoopbackAudioForScreenShare`
-  app.commandLine.appendSwitch("enable-features", features ? `${ownFeatures},${features}` : ownFeatures)
-  if (!app.isPackaged && !app.commandLine.hasSwitch("remote-debugging-port"))
-    app.commandLine.appendSwitch("remote-debugging-port", "9222")
-
-  if (!app.requestSingleInstanceLock()) {
-    app.quit()
-    return
+  if (!prepared?.worker) {
+    ensureLoopbackNoProxy()
+    useEnvProxy(logger)
   }
-
-  applyDesktopEnv(app.getPath("userData"))
+  if (!prepared) {
+    configureDesktopChromium()
+    if (!app.requestSingleInstanceLock()) {
+      app.quit()
+      return
+    }
+  }
+  if (!prepared?.worker) Object.assign(process.env, desktopEnv(app.getPath("userData")))
   const traceDesktopStartup = process.platform === "darwin" && process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1"
-  const useMacWorker = earlyMacOwned && !custodyRequired
+  const useMacWorker = Boolean(prepared?.worker)
   if (!useMacWorker && traceDesktopStartup) logger.log("desktop shell environment started")
   const shellEnvReady = useMacWorker ? Promise.resolve(null) : loadDesktopShellEnv(app.getPath("userData")).then((environment) => {
     if (traceDesktopStartup) logger.log("desktop shell environment ready")
     return environment
   })
 
-  app.on("second-instance", (_event: Event, argv: string[]) => {
+  const secondInstance = (argv: string[]) => {
     const urls = argv.filter((arg: string) => arg.startsWith("orchestra://"))
     if (urls.length) {
       logger.log("deep link received via second-instance", { urls })
@@ -282,12 +197,16 @@ const main = Effect.gen(function* () {
     // queued deep link) lands somewhere. Before startup restores its windows,
     // startup will open them itself.
     if (startup.windowsRestored) windows.restoreMainWindows()
-  })
+  }
 
-  app.on("open-url", (event: Event, url: string) => {
-    event.preventDefault()
+  const openURL = (url: string) => {
     logger.log("deep link received via open-url", { url })
     emitDeepLinks([url])
+  }
+  app.on("second-instance", (_event: Event, argv: string[]) => secondInstance(argv))
+  app.on("open-url", (event: Event, url: string) => {
+    event.preventDefault()
+    openURL(url)
   })
   app.on("browser-window-created", (_event, win) => {
     const id = win.webContents.id
@@ -304,8 +223,8 @@ const main = Effect.gen(function* () {
     if (shutdown.promise) return
     const completed = Promise.withResolvers<void>()
     shutdown.promise = completed.promise
-    const acquisitions = shutdown.startup.close()
-      .catch((error: unknown) => logger.error("desktop startup cleanup failed", error))
+    startup.closing = true
+    const acquisitions = closeStartup()
     const flushWindows = () => startup.windows?.flushWindows() ?? Promise.resolve()
     const stopping = shutdown.live?.shutdown(flushWindows) ?? Promise.resolve().then(flushWindows)
     void stopping
@@ -367,6 +286,11 @@ const main = Effect.gen(function* () {
     workspace?: typeof import("./linux-workspace-rpc")
   } = {}
   app.once("before-quit", () => dockReady.resolve())
+  // The lightweight entry keeps ownership until the runtime can handle quit and deep links.
+  for (const link of prepared?.handoff() ?? []) {
+    if (link.type === "second-instance") secondInstance(link.argv)
+    else openURL(link.url)
+  }
 
   function acquireOwnedSidecar() {
     logger.log("owned sidecar acquisition started")
@@ -375,7 +299,7 @@ const main = Effect.gen(function* () {
     // directory of the app's own boots fast and watches nothing.
     const cwd = join(app.getPath("userData"), "global")
     return shutdown.startup.acquire(async (signal) => {
-      mkdirSync(cwd, { recursive: true })
+      if (!useMacWorker) mkdirSync(cwd, { recursive: true })
       const dockChannel = shutdown.startup.acquire(() => startDockChannel({
           onMessage: (message, reply) => {
             void dockReady.promise.then(() => {
@@ -390,17 +314,10 @@ const main = Effect.gen(function* () {
           if (traceDesktopStartup) logger.log("owned Dock channel ready")
         }, (channel) => channel.close())
       void dockChannel.catch(() => undefined)
-      const worker = useMacWorker ? await import("./mac-owned-worker").then(({ startMacOwnedWorker }) => {
-        const launched = startMacOwnedWorker({
-          resourcesPath: process.resourcesPath,
-          userDataPath: app.getPath("userData"),
-          version: app.getVersion(),
-          cwd,
-        }, logger, signal)
-        logger.log("owned sidecar launch worker started")
-        return launched
-      }) : undefined
+      const cancelWorker = () => prepared?.cancelWorker(signal.reason)
+      if (useMacWorker) signal.addEventListener("abort", cancelWorker, { once: true })
       try {
+        const worker = prepared?.worker ? await prepared.worker : undefined
         const normalPreparation = async () => {
           const environmentReady = earlyMacOwned
             ? sidecarLaunchEnv(app.getPath("userData"), shellEnvReady)
@@ -487,8 +404,10 @@ const main = Effect.gen(function* () {
           stop: () => sidecar.listener.stop().finally(() => worker?.close()),
         } }
       } catch (error) {
-        await worker?.close()
+        await prepared?.closeWorker()
         throw error
+      } finally {
+        signal.removeEventListener("abort", cancelWorker)
       }
     }, (resource) => { server = { stop: () => resource.listener.stop() } }, (resource) => {
       // A late acquisition skips the normal health await below. Observe before stop aborts that startup.
@@ -497,7 +416,7 @@ const main = Effect.gen(function* () {
     })
   }
 
-  const nativeReady = app.whenReady().then(() => logger.log("native app ready"))
+  const nativeReady = prepared?.nativeReady ?? app.whenReady().then(() => logger.log("native app ready"))
   // Give the verified Mac CLI, login shell and Dock callbacks a chance to finish before evaluating Desktop modules.
   // Once the child has started, its authenticated HTTP startup overlaps the remaining Electron work.
   const earlyOwned = earlyMacOwned ? acquireOwnedSidecar() : undefined
@@ -651,7 +570,7 @@ const main = Effect.gen(function* () {
     logger.log("sidecar connection started", { mode: SIDECAR_MODE })
 
     ensureLoopbackNoProxy()
-    useEnvProxy()
+    useEnvProxy(logger)
 
     if (SIDECAR_MODE === "shared") {
       logger.log("starting shared background sidecar")
@@ -759,15 +678,23 @@ const main = Effect.gen(function* () {
   yield* Fiber.await(loadingTask)
 })
 
-// A failure before any window exists would otherwise leave a process with nothing on screen.
-Effect.runFork(main).addObserver((exit) => {
-  if (Exit.isSuccess(exit)) return
-  const reason = Cause.pretty(exit.cause)
-  writeLog("main", "desktop startup failed", { reason }, "error")
-  // A window is already up: the initialization deferred carries the failure to the renderer.
-  // Quitting here races that screen and throws away a server the boot task can still restart.
-  if (startup.windows && BrowserWindow.getAllWindows().some(startup.windows.isMainWindow)) return
-  const failure = startupFailureDialog(reason, join(app.getPath("userData"), "logs"))
-  dialog.showErrorBox(failure.title, failure.message)
-  app.exit(1)
-})
+export function startDesktop(prepared?: PreparedMacDesktop) {
+  if (!prepared) registerDesktopScheme()
+  Effect.runFork(main(prepared)).addObserver((exit) => {
+    if (Exit.isSuccess(exit)) return
+    const reason = Cause.pretty(exit.cause)
+    writeLog("main", "desktop startup failed", { reason }, "error")
+    // A window is already up: the initialization deferred carries the failure to the renderer.
+    if (startup.windows && BrowserWindow.getAllWindows().some(startup.windows.isMainWindow)) return
+    if (startup.closing || prepared?.isQuitting()) return
+    // app.exit bypasses before-quit, so a fatal startup error must join the early Worker first.
+    const cleanup = startup.failureCleanup?.() ?? prepared?.closeWorker()
+    void Promise.resolve(cleanup).catch((error: unknown) => {
+      writeLog("main", "desktop startup cleanup failed", { error }, "error")
+    }).then(() => {
+      if (!startup.closing && !prepared?.isQuitting()) return showDesktopStartupFailure(reason)
+    })
+  })
+}
+
+if (process.platform !== "darwin") startDesktop()

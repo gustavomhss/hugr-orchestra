@@ -20,7 +20,7 @@ let netLogPath: string | undefined
 let logger: MainLogger
 export const getLogger = () => logger
 
-export function initLogging() {
+export function initLogging(onboardingTest?: boolean) {
   initRunDirectory()
   log.transports.file.maxSize = 5 * 1024 * 1024
   log.transports.file.resolvePathFn = (_vars, message) =>
@@ -38,7 +38,10 @@ export function initLogging() {
     })
   })
   initConsoleTransport()
-  return (logger = log)
+  logger = log
+  if (onboardingTest !== undefined)
+    logger.log("app starting", { version: app.getVersion(), packaged: app.isPackaged, onboardingTest })
+  return logger
 }
 
 export function initCrashReporter() {

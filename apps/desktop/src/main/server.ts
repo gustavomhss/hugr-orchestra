@@ -1,6 +1,5 @@
 import { access } from "node:fs/promises"
-import { dirname, join, resolve, sep } from "node:path"
-import { fileURLToPath } from "node:url"
+import { join, sep } from "node:path"
 import { app } from "electron"
 import { MAC_SIGNED } from "./constants"
 import { getLogger } from "./logging"
@@ -21,10 +20,6 @@ export function setDefaultServerUrl(url: string | null) {
   }
 
   getStore().delete(DEFAULT_SERVER_URL_KEY)
-}
-
-export function applyDesktopEnv(userDataPath: string) {
-  Object.assign(process.env, desktopEnv(userDataPath))
 }
 
 let loginShellEnv: Record<string, string> | null = null
@@ -51,9 +46,9 @@ export function loadDesktopShellEnv(userDataPath: string) {
 
 /** The per-launch environment of the desktop-owned `orchestra serve`. */
 export async function sidecarLaunchEnv(userDataPath: string, shellReady?: Promise<unknown>) {
-  const outDir = dirname(fileURLToPath(import.meta.url))
+  const appPath = app.getAppPath()
   const claudeExecutable = join(
-    app.isPackaged ? process.resourcesPath : resolve(outDir, "../../resources"),
+    app.isPackaged ? process.resourcesPath : join(appPath, "resources"),
     "claude-code",
     process.platform === "win32" ? "claude.exe" : "claude",
   )
@@ -68,7 +63,7 @@ export async function sidecarLaunchEnv(userDataPath: string, shellReady?: Promis
       resources: process.resourcesPath,
     })
   return sidecarEnvironment({ env: process.env, shell: loginShellEnv, userDataPath,
-    resourcesPath: process.resourcesPath, outDir, packaged: app.isPackaged, signed: MAC_SIGNED, claudeExecutable })
+    resourcesPath: process.resourcesPath, outDir: join(appPath, "out", "main"), packaged: app.isPackaged, signed: MAC_SIGNED, claudeExecutable })
 }
 
 export function createSidecarEnv(): Record<string, string> {

@@ -45,7 +45,7 @@ export default defineConfig({
     build: {
       rollupOptions: {
         input: {
-          index: "src/main/index.ts",
+          index: mac ? "src/main/mac-bootstrap.ts" : "src/main/index.ts",
           "cli-digest-worker": "src/main/cli-digest-worker.ts",
           ...(mac ? { [macWorker]: `src/main/${macWorker}.ts` } : {}),
         },
