@@ -138,5 +138,131 @@
     "member": "qa/out/macos-python-pty/receipt.json",
     "file": "macos-arm64-python-pty-repair.json",
     "memberSha256": "1978d2f6d9fe5fc80daa411158722ba52469cb03a5c4249b1c0155bea054713e"
+  },
+  {
+    "artifact": 15783549039,
+    "zipSha256": "c95a29ba5bb3dbc1c01ed91013be37b7be866d24bd736cceceb6b57e42d26682",
+    "member": "dist/omni/win32-x64-msvc/proof.json",
+    "file": "test-conpty-win32-x64-msvc-stage.json",
+    "memberSha256": "bfb0caf13c530a7e20d7df341922a82c93493dd3b228065fcaf83cba9b1085e0"
+  },
+  {
+    "artifact": 15783549039,
+    "zipSha256": "c95a29ba5bb3dbc1c01ed91013be37b7be866d24bd736cceceb6b57e42d26682",
+    "member": "dist/npm/proofs/win32-x64-msvc-node.json",
+    "file": "test-conpty-win32-x64-msvc-node.json",
+    "memberSha256": "e9663966b623284c87dd72a7a56a3f8cb69a46b23430902f02b3677445d2cbc1"
+  },
+  {
+    "artifact": 15783549039,
+    "zipSha256": "c95a29ba5bb3dbc1c01ed91013be37b7be866d24bd736cceceb6b57e42d26682",
+    "member": "dist/npm/proofs/win32-x64-msvc-bun.json",
+    "file": "test-conpty-win32-x64-msvc-bun.json",
+    "memberSha256": "dbf521e35eb2cc47912b1b3a12870536169c4d96adf5c8084766659781521930"
+  },
+  {
+    "artifact": 15783549039,
+    "zipSha256": "c95a29ba5bb3dbc1c01ed91013be37b7be866d24bd736cceceb6b57e42d26682",
+    "member": "dist/npm/proofs/win32-x64-msvc-deno.json",
+    "file": "test-conpty-win32-x64-msvc-deno.json",
+    "memberSha256": "436ac2b68176ff2f3aa34c9f7ecab4b1eb8736b08b066bbd3d44d09a688eb364"
+  },
+  {
+    "artifact": 15784443500,
+    "zipSha256": "897695f2d5fce69c59fe2d157f097140590e7951a271529b634cd68bf430b681",
+    "member": "dist/omni/win32-arm64-msvc/proof.json",
+    "file": "test-conpty-win32-arm64-msvc-stage.json",
+    "memberSha256": "9cc4025ae00e3e2e42dda1a64557c2ff6e7b2086cc737e029b9565b8faba50f2"
+  },
+  {
+    "artifact": 15784443500,
+    "zipSha256": "897695f2d5fce69c59fe2d157f097140590e7951a271529b634cd68bf430b681",
+    "member": "dist/npm/proofs/win32-arm64-msvc-node.json",
+    "file": "test-conpty-win32-arm64-msvc-node.json",
+    "memberSha256": "53666b90972ab9603f164bc935dca5f5321a758656898a60d285313d308b77e2"
+  },
+  {
+    "artifact": 15784443500,
+    "zipSha256": "897695f2d5fce69c59fe2d157f097140590e7951a271529b634cd68bf430b681",
+    "member": "dist/npm/proofs/win32-arm64-msvc-bun.json",
+    "file": "test-conpty-win32-arm64-msvc-bun.json",
+    "memberSha256": "e71fc8cb8e050f567fb9f12272ccc281e1e177281abf3d9a4310229809bb16f5"
+  },
+  {
+    "artifact": 15784443500,
+    "zipSha256": "897695f2d5fce69c59fe2d157f097140590e7951a271529b634cd68bf430b681",
+    "member": "dist/npm/proofs/win32-arm64-msvc-deno.json",
+    "file": "test-conpty-win32-arm64-msvc-deno.json",
+    "memberSha256": "f6f3fa26ce2beca427bfd1c2a6d990f8766560c777e1a762f923fcc66f61e888"
+  },
+  {
+    "artifact": 15785511765,
+    "zipSha256": "cbcb4e8be980a51ee208d53ad2a797f0f78413d93b2f9b897c47ecdd13675d55",
+    "member": "dist/conpty-k6/package-identity.json",
+    "file": "test-conpty-x64-observed-identity.json",
+    "memberSha256": "a2115c06ec6dae835e4d15cab969f3985b46959a857060ed9ceff17370e41605"
+  },
+  {
+    "artifact": 15785511765,
+    "zipSha256": "cbcb4e8be980a51ee208d53ad2a797f0f78413d93b2f9b897c47ecdd13675d55",
+    "member": "qa/out/windows-conpty-image/receipt.json",
+    "file": "test-conpty-x64-loaded-image.json",
+    "memberSha256": "96591306c568c4b899cc2fc82af1128d8248dfaa8d8cf4b5cd6284e1a7b02a5d"
+  },
+  {
+    "artifact": 15785511765,
+    "zipSha256": "cbcb4e8be980a51ee208d53ad2a797f0f78413d93b2f9b897c47ecdd13675d55",
+    "member": "qa/out/windows-k6-control/receipt.json",
+    "file": "test-conpty-x64-k6.json",
+    "memberSha256": "46575c92a700da2f4b9c77f069f2b0124c2ff598ea889a020005f6ac0ee9413c"
+  },
+  {
+    "artifact": 15783709235,
+    "zipSha256": "cfc17b31a0a8f148377735299fc7938ea8284d068f600700cbe53d799d906e48",
+    "member": "dist/conpty-k6/package-identity.json",
+    "file": "test-conpty-arm64-observed-identity.json",
+    "memberSha256": "3bf13522abba563c92a4a27577fbd6564c684ef7bb47fe8d329c28452a823dff"
+  },
+  {
+    "artifact": 15783709235,
+    "zipSha256": "cfc17b31a0a8f148377735299fc7938ea8284d068f600700cbe53d799d906e48",
+    "member": "qa/out/windows-conpty-image/receipt.json",
+    "file": "test-conpty-arm64-loaded-image.json",
+    "memberSha256": "4e06c2eeebc07e16eb3487e4e7af9906da58dc5c624cc8d536515f152db0ba00"
+  },
+  {
+    "artifact": 15783709235,
+    "zipSha256": "cfc17b31a0a8f148377735299fc7938ea8284d068f600700cbe53d799d906e48",
+    "member": "qa/out/windows-k6-control/receipt.json",
+    "file": "test-conpty-arm64-k6.json",
+    "memberSha256": "c917e926802e93d3ccbcc4f185f7d61848ee8d6dea08e737d4d2f55a201d7180"
+  },
+  {
+    "artifact": 15786010663,
+    "zipSha256": "90bcb734a9716de69075e1434593ab4c5b3c9df77971ac4a9dd82480dfaabc67",
+    "member": "qa/out/windows-node-repl-task-control/rust.json",
+    "file": "windows-x64-node-repl-qa-rust.json",
+    "memberSha256": "8798a4a43d6e39d65542f882757b15ed4a5655fcf4c5fcc9017f9e2d83537a66"
+  },
+  {
+    "artifact": 15786010663,
+    "zipSha256": "90bcb734a9716de69075e1434593ab4c5b3c9df77971ac4a9dd82480dfaabc67",
+    "member": "qa/out/windows-node-repl-task-control/ts.json",
+    "file": "windows-x64-node-repl-qa-ts.json",
+    "memberSha256": "4c33a1e1020fc0f51b1147ea351e4be2ca2bb2542bb8a694f233317f23d4c980"
+  },
+  {
+    "artifact": 15785066320,
+    "zipSha256": "eb0e4e08a118964a7540b3f1f5b8c80b6f793671f47ee6400623ce47d2c95f72",
+    "member": "qa/out/windows-node-repl-task-control/rust.json",
+    "file": "windows-arm64-node-repl-qa-rust.json",
+    "memberSha256": "af30b059b04b129d47bb0b585dfc57c50ed9ab315f7171c2caf104e9b0a3699f"
+  },
+  {
+    "artifact": 15785066320,
+    "zipSha256": "eb0e4e08a118964a7540b3f1f5b8c80b6f793671f47ee6400623ce47d2c95f72",
+    "member": "qa/out/windows-node-repl-task-control/ts.json",
+    "file": "windows-arm64-node-repl-qa-ts.json",
+    "memberSha256": "0daa20a275b8d107f1ac1dd9565f28ead8c9642dbf8e4fb562dbb33b6eb27b05"
   }
 ]

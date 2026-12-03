@@ -1,0 +1,191 @@
+{
+  "fixture": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-fixture.exe",
+  "githubAttempt": "1",
+  "githubRun": "47227116762",
+  "invocationBoundSeconds": 900,
+  "invocations": [
+    {
+      "command": {
+        "args": [
+          "runner",
+          "K6",
+          "omni"
+        ],
+        "cwd": null,
+        "program": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-qa.exe"
+      },
+      "k6": {
+        "Ok": {
+          "hostHandleDelta": 0,
+          "hostRssDeltaKiB": -28,
+          "supervisorHandleDelta": 0
+        }
+      },
+      "lang": "rust",
+      "originalK1": {
+        "finalLeftovers": {
+          "Ok": []
+        },
+        "leftRunning": [],
+        "records": [
+          {
+            "incomplete": 0,
+            "orphans": 1,
+            "task": "soak",
+            "unobserved": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "after": {
+            "host": {
+              "fds": 146,
+              "rss_kb": 11560
+            },
+            "supervisor": {
+              "fds": 76,
+              "rss_kb": 7360
+            }
+          },
+          "arm": "omni",
+          "before": {
+            "host": {
+              "fds": 146,
+              "rss_kb": 11588
+            },
+            "supervisor": {
+              "fds": 76,
+              "rss_kb": 7356
+            }
+          },
+          "hung": false,
+          "incomplete": 0,
+          "kind": "k6",
+          "lost": 0,
+          "ms": 19535,
+          "name": "soak",
+          "orphans": 1,
+          "samples": 1000,
+          "unobserved": false,
+          "workload": "K6"
+        },
+        {
+          "arm": "",
+          "hung": false,
+          "incomplete": 0,
+          "kind": "end",
+          "lost": 0,
+          "ms": 0,
+          "name": "",
+          "orphans": 0,
+          "unobserved": false,
+          "workload": ""
+        }
+      ],
+      "seconds": 26.6163617,
+      "stderr": "\\\\?\\D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\windows-k6-control\\rust.stderr.log"
+    },
+    {
+      "command": {
+        "args": [
+          "qa/node/qa.mjs",
+          "K6",
+          "omni"
+        ],
+        "cwd": "\\\\?\\D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni",
+        "program": "node"
+      },
+      "k6": {
+        "Err": "K6 exceeded limits: host handles +0, supervisor handles +5, host RSS +3724 KiB"
+      },
+      "lang": "ts",
+      "originalK1": {
+        "finalLeftovers": {
+          "Ok": []
+        },
+        "leftRunning": [],
+        "records": [
+          {
+            "incomplete": 0,
+            "orphans": 1,
+            "task": "soak",
+            "unobserved": false
+          }
+        ]
+      },
+      "records": [
+        {
+          "after": {
+            "host": {
+              "fds": 205,
+              "rss_kb": 46036
+            },
+            "supervisor": {
+              "fds": 85,
+              "rss_kb": 7348
+            }
+          },
+          "arm": "omni",
+          "before": {
+            "host": {
+              "fds": 205,
+              "rss_kb": 42312
+            },
+            "supervisor": {
+              "fds": 80,
+              "rss_kb": 7324
+            }
+          },
+          "hung": false,
+          "incomplete": 0,
+          "kind": "k6",
+          "lost": 0,
+          "ms": 20273,
+          "name": "soak",
+          "orphans": 1,
+          "samples": 1000,
+          "unobserved": false,
+          "workload": "K6"
+        },
+        {
+          "arm": "",
+          "hung": false,
+          "incomplete": 0,
+          "kind": "end",
+          "lost": 0,
+          "ms": 0,
+          "name": "",
+          "orphans": 0,
+          "unobserved": false,
+          "workload": ""
+        }
+      ],
+      "seconds": 29.5382128,
+      "stderr": "\\\\?\\D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\windows-k6-control\\ts.stderr.log"
+    }
+  ],
+  "k6": "fail",
+  "k8": "not-measured",
+  "machine": {
+    "arch": "arm64",
+    "execPath": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\arm64\\node.exe",
+    "node": "v22.23.5",
+    "platform": "win32",
+    "release": "10.0.26200"
+  },
+  "mode": "full",
+  "package": {
+    "addon": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\conpty-k6\\package\\hugr_omni.node",
+    "conpty": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\conpty-k6\\package\\conpty.dll",
+    "openConsole": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\conpty-k6\\package\\OpenConsole.exe",
+    "supervisor": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\conpty-k6\\package\\hugr-omni-supervisor.exe"
+  },
+  "program": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-qa.exe",
+  "qualifying": false,
+  "samples": 1000,
+  "schema": "hugr-omni-windows-conpty-k6-control-v1",
+  "scope": "Windows packaged ConPTY K6, Rust and TypeScript",
+  "source": "684aae1c75e4561465c33244b69009b96115ea8d",
+  "warmups": 50
+}

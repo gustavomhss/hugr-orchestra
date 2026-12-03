@@ -95,8 +95,9 @@ the original Rust and TypeScript K6 with unchanged resources, counts and limits.
 The Windows x64 [Node REPL control](native-controls/windows-x64-node-repl.json) reproduced the
 20 s literal prompt timeout on both system and Omni ConPTY. Both rendered an active `> ` prompt
 with the cursor at column 3, interrupted running JavaScript and exited naturally with code 0.
-The raw transcripts were identical. The proposed QA observer looks at rendered terminal cells and
-keeps the same interaction and deadline.
+The raw transcripts were identical. The QA observer checks the rendered cells with the same interaction and deadline. With the
+exact console-identity protection, the real Node task completed in Rust and TypeScript on both
+Windows runners with zero counted orphans and no reported output loss. [Scoped QA-C proof](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47227566012)
 
 The macOS [phase trace](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47220997024) paired
 requests with exact child PIDs. One of 160 steady-state sampled requests overlapped a sweep, on Intel.
@@ -105,6 +106,30 @@ core markers was larger than that call. On the same-host C controls the reduced 
 saved just 10 µs in the paired Intel median and 1 µs in the arm64 median across 48 pairs per target.
 The current signal reset remains unchanged. [Intel data](native-controls/macos-x64-spawn-attributes.csv) ·
 [Arm64 data](native-controls/macos-arm64-spawn-attributes.csv)
+
+## Windows test-package result
+
+Both test packages passed clean installs on Node, Bun and Deno at
+`684aae1c75e4561465c33244b69009b96115ea8d`. The run stopped before K6 while staging the addon
+from the tarball under its build name. The resumed run reused both artifact ZIPs and the exact
+tarballs. It read the package manifest, matched the six binary/license hashes to the build and all
+three installs, rechecked them after measurement, and observed the signed packaged
+`OpenConsole.exe` while its probe had the PTY open.
+[Package identities](native-controls/test-conpty-package-identities.json) ·
+[Original build and install run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47225168677) ·
+[Resumed K6](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47227116762)
+
+| Windows test package | Runtime | Host handle delta | Supervisor handle delta | Host RSS change | K6 |
+| --- | --- | ---: | ---: | ---: | --- |
+| Server 2022 x64 | Rust | 0 | 0 | −72 KiB | PASS |
+| Server 2022 x64 | TypeScript | 0 | −2 | +2,080 KiB | PASS |
+| Windows 11 arm64 | Rust | 0 | 0 | −28 KiB | PASS |
+| Windows 11 arm64 | TypeScript | 0 | +5 | +3,724 KiB | FAIL |
+
+Each invocation completed all 1,000 tasks after its original 50 warmups. This is the original K6
+workload and criterion, scoped to the test package. Each receipt also retained the original K1
+observation of one counted process, and the experiment supplies no full QA or K8 verdict.
+[x64 K6](native-controls/test-conpty-x64-k6.json) · [arm64 K6](native-controls/test-conpty-arm64-k6.json)
 
 The [archive manifest](native-controls/archive-manifest.json) records the Actions artifact digest and
 original member bytes for these receipts. The PR remains draft at the original source. Merge and publishing
