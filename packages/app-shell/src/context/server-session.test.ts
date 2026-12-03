@@ -850,6 +850,38 @@ describe("server session", () => {
     }
   })
 
+  test("coalesces pagination while session metadata is pending and survives its failure", async () => {
+    const sessionID = "ses_child"
+    const metadata = Promise.withResolvers<Awaited<ReturnType<SessionApi["get"]>>>()
+    const unavailable = new Error("session metadata unavailable")
+    const client = messageClient(page([v2User("message-2", 2)], "older"), page([v2User("message-1")]))
+    const store = createServerSession(
+      { ...client.sessionApi, get: () => metadata.promise },
+      client.messageApi,
+      { todo: async () => [] },
+    )
+    const initial = store.sync(sessionID).catch((error: unknown) => error)
+    try {
+      await client.requested(1)
+      // The in-memory page settles this turn while the metadata promise remains pending.
+      await Bun.sleep(0)
+      expect(store.history.loaded(sessionID)).toBe(true)
+      expect(store.history.more(sessionID)).toBe(true)
+
+      const pagination = Promise.all([store.history.loadMore(sessionID, 7), store.history.loadMore(sessionID, 7)])
+      expect(client.requests).toHaveLength(1)
+      metadata.reject(unavailable)
+      const [initialFailure] = await Promise.all([initial, pagination])
+
+      expect(initialFailure).toBe(unavailable)
+      expect(client.requests.slice(1)).toEqual([{ sessionID, limit: 7, cursor: "older" }])
+      expect(ids(store)).toEqual(["message-1", "message-2"])
+    } finally {
+      metadata.reject(unavailable)
+      await initial
+    }
+  })
+
   test("preserves a part update for a message being loaded from history", async () => {
     const pending = deferredPage()
     const live = textPart("message-1", { text: "live" })
