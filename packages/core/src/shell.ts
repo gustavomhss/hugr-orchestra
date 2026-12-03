@@ -160,7 +160,7 @@ export async function hostSh(searchPath: string | undefined, workspaces: readonl
     const directory = await realpath(entry).catch(() => undefined)
     if (!directory) continue
     if (inWorkspace(directory)) return "/bin/sh"
-    const shell = Bun.which("sh", { PATH: directory })
+    const shell = Bun.which(path.join(directory, "sh"))
     if (!shell) continue
     const executable = await realpath(shell).catch(() => undefined)
     if (executable && inWorkspace(executable)) return "/bin/sh"

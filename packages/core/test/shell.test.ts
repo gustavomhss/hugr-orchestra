@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { symlink, writeFile } from "node:fs/promises"
+import { mkdir, symlink, writeFile } from "node:fs/promises"
 import path from "path"
 import { Shell } from "@orchestra/core/shell"
 import { FSUtil } from "@orchestra/core/fs-util"
@@ -34,8 +34,13 @@ describe("shell", () => {
     const workspaceAlias = path.join(host.path, "workspace")
     await symlink(workspace.path, workspaceAlias)
     await symlink(localShell, path.join(host.path, "sh"))
+    const colonPath = path.join(host.path, "host:shells")
+    const colonAlias = path.join(host.path, "host-shells")
+    await mkdir(colonPath)
+    await symlink(colonPath, colonAlias)
+    await symlink(localShell, path.join(colonPath, "sh"))
     expect(await Shell.hostSh(fallback.path, [workspace.path])).toBe(hostShell)
-    for (const unsafe of ["", ".", "bin", workspace.path, workspaceAlias, host.path]) {
+    for (const unsafe of ["", ".", "bin", workspace.path, workspaceAlias, host.path, colonAlias]) {
       expect(await Shell.hostSh([fallback.path, unsafe].join(path.delimiter), [workspace.path])).toBe("/bin/sh")
     }
     expect(await Shell.hostSh(undefined, [workspace.path])).toBe("/bin/sh")
