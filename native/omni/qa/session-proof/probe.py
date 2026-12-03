@@ -17,7 +17,7 @@ import uuid
 
 from fixture import LITERAL_ARGUMENT, LITERAL_ENVIRONMENT
 from support import (Pinned, cleanup_unit, finish_bridge, group_populated, identity,
-                     marker, properties, run, wait_group_empty)
+                     marker, properties, run, termination_summary, wait_group_empty)
 
 
 def environment():
@@ -26,6 +26,7 @@ def environment():
         raise AssertionError("The session proof requires an ordinary unprivileged user")
     return {"HOME": str(Path.home().resolve()), "USER": os.environ.get("USER", "runner"),
             "LOGNAME": os.environ.get("LOGNAME", "runner"), "PATH": "/usr/bin:/bin",
+            "LC_ALL": "C", "SYSTEMD_COLORS": "0", "SYSTEMD_LOG_TARGET": "console",
             "XDG_RUNTIME_DIR": f"/run/user/{uid}",
             "DBUS_SESSION_BUS_ADDRESS": f"unix:path=/run/user/{uid}/bus"}
 
@@ -85,7 +86,7 @@ def case(name, mode, root, fixture, env, sentinel, outcomes):
     control = str(cwd / "control.sock")
     local_env = {**env, "OMNI_PROOF_LITERAL": LITERAL_ENVIRONMENT, "OMNI_PROOF_CWD": str(cwd)}
     kill_mode = "process" if mode == "negative" else "control-group"
-    command = ["/usr/bin/systemd-run", "--user", "--no-ask-password", "--quiet", "--wait",
+    command = ["/usr/bin/systemd-run", "--user", "--no-ask-password", "--wait",
                "--collect", "--pipe", "--service-type=exec", "--expand-environment=no",
                "--unit=" + unit, "--description=Omni session ownership proof",
                "--working-directory=" + str(cwd), "--property=ExitType=main",
@@ -120,10 +121,16 @@ def case(name, mode, root, fixture, env, sentinel, outcomes):
         pins[0].wait()
         _, stderr = bridge.communicate(timeout=15)
         outcome["bridgeReturnCode"] = bridge.returncode
-        if mode == "crash" and bridge.returncode == 0:
-            raise AssertionError("The crashed root was reported as successful")
-        if mode != "crash" and bridge.returncode != 0:
-            raise AssertionError("The normal root failed: " + stderr.decode(errors="replace"))
+        final = termination_summary(stderr)
+        outcome["terminationProperties"] = final
+        expected = {"normal": (os.CLD_EXITED, 0, "timeout", 1),
+                    "crash": (os.CLD_KILLED, int(signal.SIGKILL), "signal", 255),
+                    "negative": (os.CLD_EXITED, 0, "success", 0)}[mode]
+        observed = (final["ExecMainCode"], final["ExecMainStatus"], final["Result"],
+                    bridge.returncode)
+        if observed != expected:
+            raise AssertionError(f"Root/unit/bridge termination differs: {observed} != {expected}")
+        outcome["rootTerminationVerified"] = True
         if mode == "negative":
             if any(pinned.exited() for pinned in pins[1:]) or not group_populated(group):
                 raise AssertionError("Broken KillMode=process was not detected by live descendants")
@@ -191,6 +198,10 @@ def main():
         for name, mode in (("normal-exit", "normal"), ("root-crash", "crash"),
                            ("broken-kill-mode", "negative")):
             case(name, mode, root, fixture, env, sentinel, receipt["cases"])
+            if sentinel.exited() or identity(sentinel.identity["pid"])["birth"] != sentinel.identity["birth"]:
+                receipt["cases"][-1]["status"] = "failed"
+                raise AssertionError("The independent sentinel did not survive harness cleanup")
+            receipt["cases"][-1]["independentSentinelSurvivedHarnessCleanup"] = True
         receipt["status"] = "pass"
     except Exception as error:
         receipt["error"] = str(error)

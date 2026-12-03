@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import select
 import signal
 import subprocess
@@ -13,6 +14,7 @@ PROPERTIES = (
     "LoadState", "ActiveState", "SubState", "MainPID", "InvocationID", "ControlGroup",
     "Type", "ExitType", "KillMode", "SendSIGKILL", "TimeoutStopUSec", "Restart",
     "RemainAfterExit", "Delegate",
+    "Result", "ExecMainCode", "ExecMainStatus",
 )
 
 
@@ -33,6 +35,31 @@ def properties(unit, environment):
     if not fields.get("LoadState"):
         raise RuntimeError("The user manager returned no LoadState")
     return fields
+
+
+def termination_summary(stderr):
+    """Read the manager status retained by systemd-run --wait, without a GC race.
+
+    systemd v255 src/run/run.c pins the unit with AddRef, maps Result/ExecMainCode/
+    ExecMainStatus in run_context_update, and emits these fields before releasing it.
+    https://github.com/systemd/systemd/blob/v255/src/run/run.c
+    """
+    text = stderr.decode(errors="strict")
+    results = re.findall(r"^Finished with result: ([a-z-]+)$", text, re.MULTILINE)
+    main = re.findall(r"^Main processes terminated with: code=([a-z]+)/status=([A-Z0-9]+)$",
+                      text, re.MULTILINE)
+    if len(results) != 1 or len(main) != 1:
+        raise AssertionError("Missing or ambiguous systemd-run termination summary: " + text)
+    code, status = main[0]
+    if code == "exited" and status.isdecimal():
+        native_code, native_status = os.CLD_EXITED, int(status)
+    elif code == "killed" and status == "KILL":
+        native_code, native_status = os.CLD_KILLED, int(signal.SIGKILL)
+    else:
+        raise AssertionError("Unexpected root termination: " + code + "/" + status)
+    return {"source": "systemd-run --wait manager summary", "Result": results[0],
+            "ExecMainCode": native_code, "ExecMainStatus": native_status,
+            "rawMainStatus": "code=" + code + "/status=" + status}
 
 
 def identity(pid):

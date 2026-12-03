@@ -41,6 +41,12 @@ remain unchanged. No new Rust or Node dependency is approved or required.
 | Managed session is explicitly stopped | The operation addresses the verified unit activation, not an arbitrary process subtree. |
 | External process remains alive | It is preserved, including during observer and session shutdown. |
 
+The session launcher's exit status is the systemd unit result, including cleanup. If a root exits with status
+zero but a resistant descendant requires the stop timeout and forced kill, systemd-run may return nonzero.
+Acceptance records the root's exit code, the unit result and the empty cgroup independently. Do not mask a
+timeout with SuccessExitStatus, remove the grace period, or claim that the launcher always preserves the root's
+exit code. An explicit stop confirms its postcondition even when the manager command reports an error.
+
 ## One-time shell integration
 
 The planned onboarding is `omni sessions enable --shell bash`, with matching disable/status operations.
