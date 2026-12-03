@@ -293,7 +293,7 @@ describe("ReadToolFileSystem", () => {
       const file = path.join(directory, "untracked.txt")
       yield* files.writeFileString(file, "one\n" + "x".repeat(ReadToolFileSystem.MAX_TRACKED_BYTES))
 
-      const result = yield* ReadToolFileSystem.read(fs, file, "untracked.txt", { limit: 1 })
+      const result = yield* ReadToolFileSystem.read(fs, file, "untracked.txt")
 
       expect(result).toMatchObject({ type: "text-page", content: "one", truncated: true, next: 2 })
       expect(ReadToolFileSystem.observation(result)).toEqual({ digest: undefined })

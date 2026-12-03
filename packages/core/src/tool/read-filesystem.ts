@@ -343,6 +343,11 @@ export const read = Effect.fn("ReadTool.read")(function* (
           const text = yield* decodeUtf8(resource, decoder, segment)
           if (line >= offset) {
             pendingBytes += segment.length
+            // A later line that cannot fit belongs to the next page; do not ingest its unneeded tail.
+            if (lines.length > 0 && bytes + pendingBytes > MAX_READ_BYTES + 2) {
+              next = line
+              return false
+            }
             if (pendingBytes > MAX_TRACKED_BYTES)
               return yield* Effect.fail(new ReadAcquisitionLimitError({ resource, maximumBytes: MAX_TRACKED_BYTES }))
             pending += text
