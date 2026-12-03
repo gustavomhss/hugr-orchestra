@@ -89,11 +89,11 @@ test("MUSL-GUEST actual native musl compile and real curl/npm lifecycle with ful
   expect(producer.source.omniTreeHash).toBe(await successful(["git", "rev-parse", "HEAD:native/omni"], { ...box, cwd: "/proof/source" }))
   expect(producer.checks.existingMuslGuest.cpu).toBe(input.cpu)
   expect(producer.checks.existingMuslGuest.library).toBe(nativeLibc.library)
-  for (const [file, digest] of Object.entries(producer.sha256)) {
-    expect(["hugr_omni.node", "hugr-omni-supervisor"]).toContain(file)
-    expect(sha256(await readFile(`/proof/omni-artifacts/${producer.id}/${file}`))).toBe(digest)
+  const producerFiles = ["hugr-omni-service", "hugr-omni-supervisor", "hugr_omni.node"]
+  expect(Object.keys(producer.sha256).sort()).toEqual(producerFiles)
+  for (const file of producerFiles) {
+    expect(sha256(await readFile(`/proof/omni-artifacts/${producer.id}/${file}`))).toBe(producer.sha256[file])
   }
-  expect(Object.keys(producer.sha256).sort()).toEqual(["hugr-omni-supervisor", "hugr_omni.node"])
   const python = join(await realpath(dirname(Bun.resolveSync("tree-sitter-python/package.json", resolve(cli, "../../modules/maestro/arsenal")))),
     "prebuilds", `linux-${process.arch}`, "tree-sitter-python.node")
   expect(requireElfLibc(python, "glibc").machine).toBe(NATIVE_MACHINES[`linux-${process.arch}`])
