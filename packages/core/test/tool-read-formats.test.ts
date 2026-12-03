@@ -24,7 +24,7 @@ const fixture = Effect.gen(function* () {
   const read = (name: string, select?: ReadFormats.Select, expected?: string) =>
     ReadFormats.read(fs, git, { path: path.join(root, name), resource: name, select, expected })
   const readGit = (request: ReadFormats.Request) => Effect.gen(function* () {
-    const placement = yield* ReadFormats.gitPlacement(fs, yield* fs.realPath(request.path))
+    const placement = yield* ReadFormats.gitPlacement(fs, request.path)
     return yield* ReadFormats.read(fs, git, { ...request, gitPlacement: placement })
   })
   return { fs, git, root, read, readGit }
@@ -293,7 +293,7 @@ describe("read format acquisition", () => {
     yield* run(["clone", "--shared", "--", main, shared])
     const select = { git: { revision: "HEAD", path: "answer.txt" } }
     const result = yield* f.readGit({ path: linked, resource: "linked", select })
-    const commonDir = yield* f.fs.realPath(path.join(main, ".git"))
+    const commonDir = FSUtil.normalizePath(yield* f.fs.realPath(path.join(main, ".git")))
     expect(result.source.gitCommonDir).toBe(commonDir)
     expect(result.content).toBe("linked fixture answer\n")
     const refused = yield* f.readGit({ path: shared, resource: "shared", select }).pipe(Effect.flip)

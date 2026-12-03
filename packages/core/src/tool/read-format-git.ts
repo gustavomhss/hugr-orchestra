@@ -5,7 +5,7 @@ import { createHash } from "node:crypto"
 import { constants, type BigIntStats } from "node:fs"
 import { lstat, open } from "node:fs/promises"
 import { Effect } from "effect"
-import type { FSUtil } from "../fs-util"
+import { FSUtil } from "../fs-util"
 import type { GitCli } from "../git-cli"
 import { ToolSafetySandbox } from "../tool-safety-sandbox"
 import { ReadFormats } from "./read-formats"
@@ -51,12 +51,15 @@ function commands(git: GitCli.Interface, placement: Placement) {
 }
 
 const samePath = (left: string, right: string) => path.relative(left, right) === ""
+// Git for Windows can expand 8.3 aliases that a filesystem realpath still returns.
+const physicalPath = (fs: FSUtil.Interface, file: string) => fs.realPath(file).pipe(Effect.map(FSUtil.normalizePath))
 const placementError = () => new ReadFormats.FormatError({ reason: "invalid", detail: "Git repository storage is not in the authorized repository or a registered linked worktree." })
 const rootError = () => new ReadFormats.FormatError({ reason: "invalid", detail: "The Git path must identify the repository root, not a nested directory." })
 const fullOID = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i
 
 /** Identify candidate storage without letting Git open metadata before the leaf authorizes it. */
-export const discover = Effect.fn("ReadFormatGit.discover")(function* (fs: FSUtil.Interface, repository: string) {
+export const discover = Effect.fn("ReadFormatGit.discover")(function* (fs: FSUtil.Interface, requestedRepository: string) {
+  const repository = yield* physicalPath(fs, requestedRepository)
   const dotGit = path.join(repository, ".git")
   const entry = yield* metadataEntry(dotGit)
   if (!entry) {
@@ -69,7 +72,7 @@ export const discover = Effect.fn("ReadFormatGit.discover")(function* (fs: FSUti
     return { repository, gitDir: dotGit, commonDir: dotGit, objectDir: path.join(dotGit, "objects"), linked: false }
   if (!entry.isFile()) return yield* placementError()
   const outward = yield* worktreeTarget(dotGit)
-  const gitDir = yield* fs.realPath(path.resolve(repository, outward))
+  const gitDir = yield* physicalPath(fs, path.resolve(repository, outward))
   const worktrees = path.dirname(gitDir)
   const commonDir = path.dirname(worktrees)
   if (!samePath(worktrees, path.join(commonDir, "worktrees"))) return yield* placementError()
@@ -95,7 +98,7 @@ const confirmPlacement = Effect.fnUntraced(function* (fs: FSUtil.Interface, plac
   if (paths.length !== 4 || paths[3] !== "" || !paths.slice(0, 3).every(path.isAbsolute))
     return yield* placementError()
   const [gitDir, commonDir, objectDir] = yield* Effect.all([
-    fs.realPath(paths[0]!), fs.realPath(paths[1]!), fs.realPath(paths[2]!),
+    physicalPath(fs, paths[0]!), physicalPath(fs, paths[1]!), physicalPath(fs, paths[2]!),
   ])
   if (!samePath(gitDir, placement.gitDir) || !samePath(commonDir, placement.commonDir) || !samePath(objectDir, placement.objectDir))
     return yield* placementError()
@@ -213,7 +216,7 @@ const resolveRevision = Effect.fnUntraced(function* (query: ReturnType<typeof co
 const validatePlacement = Effect.fnUntraced(function* (placementFS: FSUtil.Interface, placement: Placement) {
   const directories = [placement.repository, placement.gitDir, placement.commonDir, placement.objectDir]
   const checked = yield* Effect.forEach(directories, (directory) => Effect.gen(function* () {
-    return samePath(directory, yield* placementFS.realPath(directory)) && (yield* placementFS.isDir(directory))
+    return samePath(directory, yield* physicalPath(placementFS, directory)) && (yield* placementFS.isDir(directory))
   }))
   if (checked.some((valid) => !valid)) return yield* placementError()
   if (placement.linked) {
@@ -221,9 +224,9 @@ const validatePlacement = Effect.fnUntraced(function* (placementFS: FSUtil.Inter
     const outward = yield* worktreeTarget(dotGit)
     const inward = yield* marker(path.join(placement.gitDir, "gitdir"))
     const common = yield* marker(path.join(placement.gitDir, "commondir"))
-    if (!samePath(placement.gitDir, yield* placementFS.realPath(path.resolve(placement.repository, outward))) ||
-      !samePath(dotGit, yield* placementFS.realPath(path.resolve(placement.gitDir, inward))) ||
-      !samePath(placement.commonDir, yield* placementFS.realPath(path.resolve(placement.gitDir, common))))
+    if (!samePath(placement.gitDir, yield* physicalPath(placementFS, path.resolve(placement.repository, outward))) ||
+      !samePath(dotGit, yield* physicalPath(placementFS, path.resolve(placement.gitDir, inward))) ||
+      !samePath(placement.commonDir, yield* physicalPath(placementFS, path.resolve(placement.gitDir, common))))
       return yield* placementError()
   }
   if (!placement.linked && (yield* metadataEntry(path.join(placement.gitDir, "commondir"))))

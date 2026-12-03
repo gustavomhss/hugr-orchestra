@@ -83,7 +83,7 @@ export const read = Effect.fn("ReadFormats.read")(function* (
   const selected = input.select
   if (selected && "git" in selected) {
     const placement = input.gitPlacement
-    if (!placement || path.relative(canonical, placement.repository) !== "")
+    if (!placement || path.relative(FSUtil.normalizePath(canonical), placement.repository) !== "")
       return yield* new FormatError({ reason: "invalid", detail: "Git reading requires authorized repository storage." })
     const { ReadFormatGit } = yield* Effect.promise(() => import("./read-format-git"))
     const result = yield* ReadFormatGit.read(fs, git, placement, selected.git)
