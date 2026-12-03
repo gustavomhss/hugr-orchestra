@@ -26,9 +26,9 @@
   },
   "files": [
     {
-      "bytes": 15583,
+      "bytes": 15900,
       "path": "driver_r15.py",
-      "sha256": "b4c5a874072f09747324c21b4df20ea9ccf7ff6584b204d4bbc5a01a73695839"
+      "sha256": "1a3eb69b217fbff4bcd6ddd3645938442794cfae9a3bfe0a55b1388e31be8847"
     },
     {
       "bytes": 24956,
@@ -66,9 +66,9 @@
       "sha256": "7b9a9481b409bd84f97a239eaaf1a067e082bf3a7cf7e8d2c3b6081df122e454"
     },
     {
-      "bytes": 10436,
+      "bytes": 11384,
       "path": "README.md",
-      "sha256": "660ba0cca0952346f521ac291bd676cf1f6a853b236fa091f4afdc23fe595e54"
+      "sha256": "bdc99741bd5a96da32c52a231588d02aa725547d0a177204050c3d6e3686f3af"
     },
     {
       "bytes": 5738,
@@ -76,14 +76,14 @@
       "sha256": "56a61827310ea0fff57f3488edda94c783ae9f7db4b370d434a7c297b980f0a3"
     },
     {
-      "bytes": 43782,
+      "bytes": 57412,
       "path": "restore_r15.py",
-      "sha256": "c425f61c5238176e439c5b36eefe8feb2fe597f113f6a2dceb483000f669c7c5"
+      "sha256": "2da5134424b59199437240c684364f8ce0243e39145945af480f88dd309e3c8f"
     },
     {
-      "bytes": 30627,
+      "bytes": 35166,
       "path": "test_restore_r15.py",
-      "sha256": "19eb9a59d0e10f2d78685d2802226a930ffd560d7faaa59e0c72e87df3daab23"
+      "sha256": "136af672685b774cc550cba0b36ba6b13cb514c77a68a65fb360931452140bb1"
     }
   ],
   "filesystemOverlaySourceHost": {
@@ -97,6 +97,79 @@
     "members": 373,
     "sha256": "eebb5d08e15bdf0d0d35caf4f8150514344837feccd92bbda4713f13a73c8f9d"
   },
+  "historicalExecutionCheckpoint": {
+    "checkpoint": {
+      "artifactZIP": {
+        "artifactID": 15755320814,
+        "bytes": 1040931732,
+        "sha256": "95366f643179ebea12cf849281018d802e77ef0f7eb3a6fdc99b329524d3209a"
+      },
+      "checkpointID": "6249583c4c1245118bc9277594d6fcb8",
+      "ciphertextBytes": 1040930963,
+      "ciphertextSHA256": "258941d83137bf1aa3fd07f6cfc7ff2d0cf34fb87a0dfab74991f2c799dc9542",
+      "credentialCount": 9,
+      "decryptedSourceReadbackSHA256": "6c1bca17bc311c783746fd2d37ddaeb4230986c934a52882412bb0116721c9ae",
+      "pairedFiles": {
+        "authoring.sqlite3": {
+          "bytes": 651264,
+          "sha256": "ed079f7feba2a521463ef9f7d280431907813e15862e76ccc3a29114e567fe10"
+        },
+        "orchestra.sqlite": {
+          "bytes": 1040023552,
+          "sha256": "e6d1f1fbb8e46e8cbb71a8cdb458b2cfeb700a296f544155fc9f16c6a3464864"
+        }
+      },
+      "receiptSHA256": "31bc9371c0cb852c3749ed190752fdd8fedb44ff60b8a6abd94e6143e370f2b0",
+      "sourceDeliberateStopAndFinalCustodyPassed": false,
+      "sourceKind": "final-artifact",
+      "transportMode": "private-copy-of-qualified-stream-verified-d327-database-bytes"
+    },
+    "checkpointSourceHost": {
+      "attempt": 1,
+      "branch": "sol-v10-transport",
+      "jobID": 144259511930,
+      "runID": 47108146458,
+      "workflowSource": "09a08c5117aa7d38f77421ea154aa46afe97d308"
+    },
+    "historicalOnly": true,
+    "nativeBoundaryFactsSHA256": "313dcf15ca624ff4269a294107aab4ab54d335abbbc38d54c1125c1b77314570",
+    "sourceDatabaseInventorySHA256": "f186b24bafe00aa15b90e630f5a453878fcdd7d1ed7e60becc1455f600f52f0f",
+    "streamingProvenanceSHA256": "f5ade97048e0ae696124456b942d7495d6ed846f56d187d29f84e0d0e3df0408",
+    "terminalPrefix": {
+      "eventCount": 7912,
+      "lastEventID": "evt_23cdcc97a001c89PGVaLHB61FV",
+      "lastSealHash": "bef1bded348685f44379efb2d2e6061d3d379e353aa092caec15d9aa50e54de2",
+      "rawEventsSHA256": "8ffc3f09068d0f230c9b143cf9cdca3f1b4496d8e4e921f43d314423606babfe",
+      "throughSequence": 7911
+    }
+  },
+  "historicalExecutionFiles": {
+    "database-inventory.json": {
+      "bytes": 437229,
+      "mode": 256,
+      "sha256": "f186b24bafe00aa15b90e630f5a453878fcdd7d1ed7e60becc1455f600f52f0f"
+    },
+    "native-boundary-facts.json": {
+      "bytes": 227211,
+      "mode": 256,
+      "sha256": "313dcf15ca624ff4269a294107aab4ab54d335abbbc38d54c1125c1b77314570"
+    },
+    "source-checkpoint-receipt.json": {
+      "bytes": 357,
+      "mode": 256,
+      "sha256": "31bc9371c0cb852c3749ed190752fdd8fedb44ff60b8a6abd94e6143e370f2b0"
+    },
+    "source-checkpoint-restoration.json": {
+      "bytes": 438,
+      "mode": 256,
+      "sha256": "6c1bca17bc311c783746fd2d37ddaeb4230986c934a52882412bb0116721c9ae"
+    },
+    "streaming-provenance.private.json": {
+      "bytes": 895,
+      "mode": 256,
+      "sha256": "f5ade97048e0ae696124456b942d7495d6ed846f56d187d29f84e0d0e3df0408"
+    }
+  },
   "historicalSuiteReexecution": false,
   "nativeBoundaryFactsSHA256": "4cd8b9750357fd486b4aaffa969015cee88ae2014b2f40608f4ef35412a9db1c",
   "nativeProofHost": {
@@ -106,10 +179,18 @@
     "runID": 47037069403,
     "workflowSource": "6a3a5dad5f08d86f5e8cdc3df70fce67182f8b09"
   },
-  "revision": 3,
+  "revision": 4,
   "schema": "sol-native-restorer-source-r15",
+  "sharedSealedAncestor": {
+    "eventCount": 7757,
+    "lastEventID": "evt_23a4a8bea001pDxmUd0tNgclcf",
+    "lastSealHash": "b0514de0c885fedb88ce789f95d300458d46d327ac5e5a7d9a68bb38cf6d5e24",
+    "rawEventsSHA256": "0d93caeabbaea241e21663ecd18c788494594a8ed4f784dc2132ba7c8a489b40",
+    "throughSequence": 7756
+  },
   "sourceDatabaseInventorySHA256": "04e0cfc1fe663d1942c9bd8d31f40a44c6f2bb8338b4a6e88269d4b48f6ade2b",
-  "testCount": 24,
+  "sourceParentSequence": 7756,
+  "testCount": 25,
   "testPattern": "test_restore_r15.py",
   "workflow": ".github/workflows/sol-native-recovery-r15.yml"
 }

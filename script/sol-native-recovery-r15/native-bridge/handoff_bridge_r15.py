@@ -37,6 +37,10 @@ POST_EXCLUSIONS = sorted([b.CASE + '/.git/index', *(b.CASE + '/' + p for p in WR
 PHASES = ('presentation-inspect', 'presentation-apply', 'presentation-verify',
           'owner-inspect', 'owner-apply', 'dispatch-observe',
           'fallback-inspect', 'fallback-apply', 'held-observe')
+INLINE_PACKET_SCHEMA = 'sol-native-handoff-operation-r15'
+REFERENCE_PACKET_SCHEMA = 'sol-native-handoff-operation-preparation-ref-r15'
+PREPARATION_REFERENCE_SCHEMA = 'sol-native-handoff-preparation-reference-r15'
+PREPARATION_DIRECTORY = Path(b.ROOT) / 'operator/handoff-preparations-r15'
 
 def need(ok, message):
     if not ok:
@@ -47,6 +51,55 @@ def sha(raw):
 
 def encoded(value):
     return b.encoded(value)
+
+def preparation_reference(raw):
+    need(type(raw) is bytes and 0 < len(raw) <= b.PRIVATE_LIMIT, 'Bounded preparation bytes required')
+    return {'schema': PREPARATION_REFERENCE_SCHEMA, 'bytes': len(raw), 'sha256': sha(raw)}
+
+def checked_preparation_reference(value):
+    need(type(value) is dict and set(value) == {'schema', 'bytes', 'sha256'}
+         and value['schema'] == PREPARATION_REFERENCE_SCHEMA
+         and type(value['bytes']) is int and 0 < value['bytes'] <= b.PRIVATE_LIMIT
+         and b.digest(value['sha256']), 'Exact bounded preparation reference required')
+    return value
+
+def compact_packet(phase, raw, expected_head=None, inspection_raw=None, dispatch_raw=None):
+    need(phase in PHASES, 'Unknown handoff phase')
+    packet = {'schema': REFERENCE_PACKET_SCHEMA, 'phase': phase, 'preparation': preparation_reference(raw)}
+    if expected_head is not None:
+        need(type(expected_head) is int and expected_head > b.BASELINE, 'Actual observed parent head required')
+        packet['expectedSequence'] = expected_head
+    for name, item in (('inspection', inspection_raw), ('firstDispatch', dispatch_raw)):
+        if item is not None:
+            packet[name] = {'sha256': sha(item), 'base64': base64.b64encode(item).decode('ascii')}
+    need(len(encoded(packet)) <= b.PRIVATE_LIMIT, 'Bounded compact packet required')
+    return packet
+
+def packet_preparation(packet, prep, raw=None):
+    if packet.get('schema') == INLINE_PACKET_SCHEMA:
+        need(raw is None, 'Inline packet cannot claim an external preparation')
+        return prep.unpack(packet, 'preparation')
+    need(packet.get('schema') == REFERENCE_PACKET_SCHEMA
+         and packet.get('phase') in PHASES
+         and set(packet) <= {'schema', 'phase', 'preparation', 'expectedSequence', 'inspection', 'firstDispatch'},
+         'Exact preparation reference packet required')
+    reference = checked_preparation_reference(packet['preparation'])
+    need(raw is not None and reference == preparation_reference(raw), 'Preparation bytes, length or SHA256 differ')
+    return raw, b.parsed(raw)
+
+def installed_preparation(packet, guard):
+    if packet.get('schema') != REFERENCE_PACKET_SCHEMA:
+        return None
+    reference = checked_preparation_reference(packet['preparation'])
+    path = PREPARATION_DIRECTORY / (reference['sha256'] + '.json')
+    return guard.regular(path, limit=reference['bytes'], mode=0o400)
+
+def check_owner_preparation_reference(result, owner_raw):
+    if 'handoffPreparationReference' not in result:
+        return None
+    reference = checked_preparation_reference(result['handoffPreparationReference'])
+    need(reference == preparation_reference(owner_raw), 'Handoff result references different owner preparation bytes')
+    return reference
 
 def definition(source, name):
     nodes = [node for node in ast.parse(source).body
@@ -125,23 +178,21 @@ def checked_current_state(state, env, manifest_sha):
                          ('methodVersion', b.METHOD),
                          ('catalogAfterSeq', b.CATALOG_BASELINE),
                          ('planRevisionID', b.SOURCE_PLAN_ID), ('contextRecordID', b.SOURCE_CONTEXT_ID),
-                         ('planCurrentOrigin', b.SOURCE_HOST)):
+                         ('planCurrentOrigin', b.PLAN_SOURCE_HOST)):
         need(state.get(key) == wanted, 'Current R15 state differs: ' + key)
     p = env['prepare']; card = state.get('workCardID')
     validation_manifest = state.get('r15SourceManifestSHA256')
-    need(card in (b.CARD, p.additive.CARD), 'Exact original or additive R15 work card required')
+    need(card in (b.CARD, p.additive.CARD, p.additive.SUCCESSOR_CARD), 'Exact qualified R15 work card required')
     need(state.get('nativeArtifactDirectory') == str(phase_directory(dict(phase='validation', state=state), env)),
          'The work card must retain its own native validation directory')
     if card == b.CARD:
         need(validation_manifest in (manifest_sha, p.PRIOR_VALIDATION_MANIFEST)
-             and 'priorNativeRound' not in state and 'additiveC2' not in state,
+             and not {'priorNativeRound', 'additiveC2', 'closedExecutorRound'}.intersection(state),
              'The original card must use its own qualified validation source')
     else:
         prior = state.get('priorNativeRound', {})
         qualification = state.get('additiveC2', {}).get('qualification', {})
         need(validation_manifest == manifest_sha
-             and tuple(state.get(key) for key in ('hostRun', 'hostJob', 'hostAttempt'))
-             == tuple(p.additive.HOST[key] for key in ('runID', 'jobID', 'attempt'))
              and prior.get('validationRecordID') == p.additive.VALIDATION_ID
              and prior.get('validationSequence') == p.additive.VALIDATION_SEQUENCE
              and prior.get('reviewTerminalSequence') == p.additive.HEAD
@@ -149,7 +200,24 @@ def checked_current_state(state, env, manifest_sha):
              and prior.get('recorderRefusalSHA256') == p.additive.PINS['recorderRefusal']
              and qualification.get('sourceManifestSHA256') == env['manifest'].get('additiveC2ManifestSHA256')
              and b.digest(qualification.get('sourceManifestSHA256')),
-             'The additive card must preserve its exact prior refusal and qualified source on the same executor')
+             'The additive card must preserve its exact prior refusal and qualified source')
+        identity = tuple(state.get(key) for key in ('hostRun', 'hostJob', 'hostAttempt'))
+        prior_identity = tuple(p.additive.HOST[key] for key in ('runID', 'jobID', 'attempt'))
+        if card == p.additive.CARD:
+            need(identity == prior_identity and 'closedExecutorRound' not in state,
+                 'The historical additive card belongs to its original executor')
+        else:
+            closed = state.get('closedExecutorRound', {})
+            need(identity[0] not in (b.SOURCE_HOST['runID'], b.HISTORICAL_EXECUTION_HOST['runID'])
+                 and 'credentialRenewal' not in state
+                 and closed.get('executionHost') == b.HISTORICAL_EXECUTION_HOST
+                 and closed.get('historicalOnly') is True
+                 and closed.get('terminalPrefix', {}).get('throughSequence') == b.HISTORICAL_EXECUTION_BASELINE
+                 and state.get('historicalExecutionCheckpoint', {}).get('checkpointSourceHost')
+                    == b.HISTORICAL_EXECUTION_HOST
+                 and state.get('historicalExecutionCheckpoint', {}).get('historicalOnly') is True
+                 and state.get('sharedSealedAncestor', {}).get('throughSequence') == b.BASELINE,
+                 'The successor card must retain the closed executor as a separate historical branch')
     need(state.get('intentSHA256') == c.INTENT_SHA
          and state.get('frozenTestSHA256') == c.FIXED_ASSETS['frozenN'],
          'Exact original worker intent and frozen N required')
@@ -174,6 +242,12 @@ def reconstruct(bundle, env, manifest_sha):
     qualified = source_qualification(bundle['qualification'], env, manifest_sha)
     authority_raw = b.unpack(bundle['authority']); value = b.parsed(authority_raw)
     need(authority_raw == encoded(value), 'Canonical actual authority export required')
+    campaign_raw = b.unpack(value['sources']['campaign'])
+    native_env = env.get('handoffCampaignEnvironment', env)
+    campaign = native_env['prepare'].campaign(campaign_raw, native_env)
+    need(campaign['descriptor'] == value['campaign'], 'Qualified campaign differs from the authority export')
+    # The qualified plan binder closes over the native factory environment.
+    native_env['campaign'] = env['campaign'] = campaign
     env['prepare'].check_authority(value, manifest_sha, env)
     need(value['readyForPresentation'] is True and value['result']['state'] == 'actual-approve'
          and value['result']['review']['data']['verdict'] == 'APPROVE'
@@ -186,14 +260,21 @@ def reconstruct(bundle, env, manifest_sha):
     need(all(state[key] == host[name] for key, name in (
          ('hostRun', 'runID'), ('hostJob', 'jobID'), ('hostAttempt', 'attempt'))),
          'Current state and execution host differ')
-    campaign_raw = b.unpack(value['sources']['campaign'])
-    campaign = env['prepare'].campaign(campaign_raw, env)
     archived = campaign['archivedPlan']
-    need(value['checkpointSourceHost'] == value['historicalNativeProofHost'] == value['planCurrentOrigin']
-         == state['planCurrentOrigin'] == b.SOURCE_HOST
-         and value['c6ValidationReviewHost'] == host and host != b.SOURCE_HOST
+    need(value['checkpointSourceHost'] == value['historicalNativeProofHost'] == b.SOURCE_HOST
+         and value['planCurrentOrigin'] == state['planCurrentOrigin'] == b.PLAN_SOURCE_HOST
+         and value['c6ValidationReviewHost'] == host and host not in (b.SOURCE_HOST, b.HISTORICAL_EXECUTION_HOST)
          and value['archivedObserverStderrSHA256'] == archived['observerStderrSHA256'],
          'Archived plan provenance and current C6/VALID/review executor must match their sources')
+    additive = env['prepare'].additive
+    proof = campaign['restoration']
+    need(state['workCardID'] == additive.SUCCESSOR_CARD
+         and b.checkpoint_lineage(value) == b.checkpoint_lineage(state) == b.checkpoint_lineage(proof)
+         and value['closedExecutorRound'] == state['closedExecutorRound'] == proof['closedExecutorRound']
+         and proof['activeSourceCheckpoint'] == proof['checkpoint']
+         and proof['historicalExecutionCheckpoint']['terminalPrefix'] == proof['closedExecutorRound']['terminalPrefix']
+         and proof['historicalExecutionCheckpoint']['historicalOnly'] is True,
+         'Current Handoff requires the restored active branch and the exact sealed historical sibling')
     review_raw = b.unpack(value['sources']['reviewPreparation'])
     review_observed_raw = b.unpack(value['sources']['reviewObservation'])
     review = b.parsed(review_raw); review_observed = b.parsed(review_observed_raw)
@@ -202,7 +283,7 @@ def reconstruct(bundle, env, manifest_sha):
     validation = b.parsed(validation_raw); validation_observed = b.parsed(validation_observed_raw)
     need(validation['state'] == review['state'] == state
          and validation['input']['workCardID'] == review['activeReview']['workCardID'] == state['workCardID']
-         and ('additiveRound' in validation['sources']) == (state['workCardID'] == env['prepare'].additive.CARD),
+         and ('additiveRound' in validation['sources']) == (state['workCardID'] in (additive.CARD, additive.SUCCESSOR_CARD)),
          'Current Handoff must bind exactly the approved work card and its validation lineage')
     plan_raw = b.unpack(validation['sources']['planPreparation'])
     plan_observed_raw = b.unpack(validation['sources']['planObservation'])
@@ -212,7 +293,9 @@ def reconstruct(bundle, env, manifest_sha):
     preparation_raws = {'validation': validation_raw, 'review': review_raw}
     observations = {'validation': validation_observed, 'review': review_observed}
     need(set(bundle['phaseAttempts']) == set(CURRENT_PHASES), 'Only current VALID and review attempts are required')
-    baseline = plan_observed['eventPrefix']
+    baseline = proof['terminalPrefix']
+    need(baseline == proof['sharedSealedAncestor'] == plan_observed['eventPrefix'],
+         'The current restored prefix must end at the exact common sealed ancestor')
     attempts = {}
     for phase in CURRENT_PHASES:
         prepared = preparations[phase]; observed = observations[phase]
@@ -241,6 +324,9 @@ def reconstruct(bundle, env, manifest_sha):
         'native-context.json': c.one([e for e in plan_observed['events'] if e['id'] == state['contextRecordID']],
                                     'one restored CURRENT record'),
         'native-validation.json': valid['record'], 'native-review.json': value['result']['review']}
+    need(records['native-validation.json']['id'] != proof['closedExecutorRound']['validation']['id']
+         and records['native-review.json']['id'] != proof['closedExecutorRound']['approvedReview']['id'],
+         'Archived VALID or Standard APPROVE cannot supply current Handoff authority')
     original_sources = campaign['history']['plan']['sources']
     current_raws = {'preparation-state.json': encoded(state),
         'work-card.txt': validation['input']['workCard'].encode(),
@@ -278,6 +364,7 @@ def validate(bundle, env, manifest_sha):
         'historyProof': value['historyProof'], 'restorationProof': value['restorationProof'],
         'coldProof': value['coldProof'],
         'planCurrentOrigin': value['planCurrentOrigin'], 'c6ValidationReviewHost': value['c6ValidationReviewHost'],
+        **b.checkpoint_lineage(value), 'closedExecutorRound': value['closedExecutorRound'],
         'archivedPlanReceiptSHA256': value['archivedPlanReceiptSHA256'],
         'archivedObserverStderrSHA256': value['archivedObserverStderrSHA256'],
         'phaseAttemptSHA256': {phase: bundle['phaseAttempts'][phase]['sha256'] for phase in CURRENT_PHASES},
@@ -361,7 +448,7 @@ def native_preservation(db, context, payload, bound, env, modules):
          'The restored plan has no current admission')
     g.check_observation_records(db, bound['planObservation'])
     if 'additiveRound' in bound['validation']['sources']:
-        g.verify_additive_history(db, bound['validation'])
+        g.verify_additive_history(bound['validation'], bound['campaign']['restoration'])
     for phase in CURRENT_PHASES:
         prepared = bound['preparations'][phase]
         folder = phase_directory(prepared, env)
@@ -608,6 +695,7 @@ def bootstrap_handoff(env, source_manifest_sha, *, handoff_directory=None):
     files = selected
     operator_sha = sha(env['files']['handoff_bridge_r15.py'])
     environment = dict(env)
+    environment['handoffCampaignEnvironment'] = env
     authority = types.SimpleNamespace(
         NAMESPACE=NAMESPACE, CURRENT_SOURCE_DIRECTORY=CURRENT_SOURCE_DIRECTORY,
         ROUND_DIRECTORY=ROUND_DIRECTORY, ACTIVE_REVIEW_PATH=ACTIVE_REVIEW_PATH, BUNDLE_SCHEMA=BUNDLE_SCHEMA,
@@ -747,8 +835,19 @@ def bootstrap_handoff(env, source_manifest_sha, *, handoff_directory=None):
         if name == 'build':
             value = once(value, "source.literal(files['qualified/verify-native-handoff-v11.py'].decode(), 'REMOTE')",
                          "source.presentation_terminal_readback", "presentation uses the qualified terminal predicate")
+            value = once(value, 'def build(packet, context, modules, files, manifest_sha, operator_sha):',
+                         'def build(packet, context, modules, files, manifest_sha, operator_sha, *, preparation_raw=None):',
+                         'pure preparation reference input')
+            value = once(value, "packet.get('schema') == 'sol-native-handoff-operation-r14'",
+                         "packet.get('schema') in (_inline_packet_schema, _reference_packet_schema)",
+                         'current preparation reference packet schema')
+            value = once(value, "prep.unpack(packet, 'preparation')",
+                         "_packet_preparation(packet, prep, preparation_raw)",
+                         'validate preparation without base64 in the transport packet')
         body += '\n' + value
     runtime = isolated_module('handoff_runtime_r13', rename_current(body), imports)
+    runtime.__dict__.update(_packet_preparation=packet_preparation, _inline_packet_schema=INLINE_PACKET_SCHEMA,
+                            _reference_packet_schema=REFERENCE_PACKET_SCHEMA)
     runtime.execute = lambda packet, context, cold, modules, files, manifest_sha, operator_sha: execute(
         packet, context, environment, bridge)
     bridge = {'files': files, 'source': source, 'modules': modules, 'prep': prep, 'runtime': runtime,
@@ -758,6 +857,7 @@ def bootstrap_handoff(env, source_manifest_sha, *, handoff_directory=None):
         'compositionSHA256': {'source': source.__r15_composition_sha256__,
                              'prepare': prep.__r15_composition_sha256__,
                              'runtime': runtime.__r15_composition_sha256__},
+        'checkOwnerPreparationReference': check_owner_preparation_reference,
         'context': lambda bundle: context_for_bundle(bundle, environment, source_manifest_sha),
         'report_readback': lambda state, observed, bundle: report_readback(
             state, observed, bundle, environment, source_manifest_sha)}
@@ -768,7 +868,8 @@ def execute(packet, context, env, bridge):
     need(sys.platform.startswith('linux'), 'Actual Actions Linux required')
     runtime, prep, modules, files = (bridge[key] for key in ('runtime', 'prep', 'modules', 'files'))
     manifest, operator = bridge['manifestSHA256'], bridge['operatorSHA256']
-    program, payload, provenance = runtime.build(packet, context, modules, files, manifest, operator)
+    program, payload, provenance = runtime.build(packet, context, modules, files, manifest, operator,
+                                                 preparation_raw=installed_preparation(packet, env['guard']))
     bound = reconstruct(payload['r15Authority'], env, manifest)
     allow_create = packet['phase'] in ('presentation-inspect', 'owner-inspect')
     # No namespace write occurs until the full current guard passes.
@@ -801,6 +902,8 @@ def execute(packet, context, env, bridge):
         r15AuthoritySHA256=sha(bound['authorityRaw']),
         r15AuthorityBundleSHA256=sha(encoded(payload['r15Authority'])),
         r15SourceFiles=staged, r15CurrentGuard=after)
+    if packet['schema'] == REFERENCE_PACKET_SCHEMA:
+        value['handoffPreparationReference'] = packet['preparation']
     if isinstance(value.get('report'), dict):
         value['report'].update(r15Provenance=proof, operatorSourceSHA256=operator,
             r15AuthoritySHA256=sha(bound['authorityRaw']),
@@ -926,14 +1029,18 @@ def main():
         dispatch = raw('dispatch') if args.dispatch is not None else None
         need((args.inspection is None) == (args.inspection_sha256 is None)
              and (args.dispatch is None) == (args.dispatch_sha256 is None), 'Paired raw path and digest required')
-        value = p.packet(args.phase, raw('preparation'), args.expected_sequence, inspection, dispatch)
-        _, prepared = p.unpack(value, 'preparation')
+        preparation_raw = raw('preparation')
+        value = compact_packet(args.phase, preparation_raw, args.expected_sequence, inspection, dispatch)
+        _, prepared = packet_preparation(value, p, preparation_raw)
         bundle = prepared_bundle(prepared, args.phase)
         runtime_context = bridge['context'](bundle)
         # Data-only composition validates the complete packet before retention.
-        bridge['runtime'].build(value, runtime_context, modules, files, manifest, operator)
+        bridge['runtime'].build(value, runtime_context, modules, files, manifest, operator,
+                                preparation_raw=preparation_raw)
     else:
-        packet = b.parsed(raw('packet')); _, prepared = p.unpack(packet, 'preparation')
+        packet = b.parsed(raw('packet'))
+        preparation_raw = installed_preparation(packet, env['guard'])
+        _, prepared = packet_preparation(packet, p, preparation_raw)
         bundle = prepared_bundle(prepared, packet['phase'])
         context = live_context(bundle, env, manifest)
         value = execute(packet, context, bridge['env'], bridge)

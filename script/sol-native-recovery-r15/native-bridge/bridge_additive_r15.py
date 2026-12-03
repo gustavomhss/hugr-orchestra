@@ -7,11 +7,16 @@ import bridge_common_r15 as b
 
 SCHEMA = 'sol-native-r15-additive-validation-evidence-v1'
 CARD = 'sol-native-scope-recovery-r15-c2-additive'
+SUCCESSOR_CARD = 'sol-native-scope-recovery-r15-c2-7756-restart'
+SUCCESSOR_SCHEMA = 'sol-native-r15-rehost-additive-evidence-v1'
+CLOSED_AUTHORITY = {'bytes': 72497654, 'sha256': '6d2f82f246e91e502ff5432d10a8e07152b5c794180f947ea3ae54afaaa5de02'}
+CLOSED_VALIDATION = 'evt_maestro_validation_e73b8ca80fd5845de0f95a5e365dd7365bc6bf2f4e787532922373960e5752d8'
+CLOSED_APPROVE = 'evt_maestro_review_d41f0f8199ef30fd4e6dbe864158cd12cb4d690bbfbe4a90616fcf684d7b124b'
+ORIGINAL_REFUSAL_DATA_SHA256 = 'bc9582a03680502d11caaebfceb845d37d9bc5ee2ca62973929a946429590006'
 HEAD = 7799
 VALIDATION_SEQUENCE = 7768
 VALIDATION_ID = 'evt_maestro_validation_3148b3cee3518b88f4600ef8ab1cddae75b5e4845068fa74e7418dfa2586cf1c'
-HOST = {'attempt': 1, 'branch': 'sol-v10-transport', 'jobID': 144259511930, 'runID': 47108146458,
-        'workflowSource': '09a08c5117aa7d38f77421ea154aa46afe97d308'}
+HOST = b.HISTORICAL_EXECUTION_HOST
 WORKFLOW = '.github/workflows/sol-c2-typeerror-r15.yml'
 ENTRYPOINT = 'typeerror_getter_r15.py'
 PINS = {
@@ -86,8 +91,8 @@ def phase_directory(prepared):
     if phase == 'plan':
         return phase
     card = prepared['state']['workCardID']
-    b.need(card in (b.CARD, CARD), 'Known original or additive work card required')
-    return phase + '-c2-additive' if card == CARD else phase
+    b.need(card in (b.CARD, CARD, SUCCESSOR_CARD), 'Known original or additive work card required')
+    return phase + '-c2-additive' if card in (CARD, SUCCESSOR_CARD) else phase
 
 
 def check_qualification(value, env, qualified_source):
@@ -134,6 +139,17 @@ def check_qualification(value, env, qualified_source):
     return {'qualification': proof,
             'reviewerFiles': [dict(path=output + name, bytes=len(data), sha256=b.sha(data)) for name, data in
                               ((ENTRYPOINT, source), ('qualification-results.json', readback))]}
+
+
+def successor_round(raw, closed, env, qualified_source):
+    evidence = b.parsed(raw)
+    b.need(evidence.get('schema') == SUCCESSOR_SCHEMA
+           and set(evidence) == {'schema', 'previousAuthoritySHA256', 'qualification'}
+           and evidence['previousAuthoritySHA256'] == CLOSED_AUTHORITY['sha256'],
+           'Exact closed authority lineage and fresh portable additive C2 evidence required')
+    proof = check_qualification(evidence['qualification'], env, qualified_source)
+    b.need(proof == closed['additiveC2'], 'The fresh card must keep the exact qualified additive C2 proof')
+    return {'closedExecutorRound': closed, 'priorNativeRound': closed['priorNativeRound'], 'additiveC2': proof}
 
 
 def stage_reviewer_files(validation, env, *, create):

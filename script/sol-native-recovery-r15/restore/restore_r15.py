@@ -2,7 +2,8 @@
 
 The checkpoint and preserved plan/CURRENT originate from closed executor
 47037069403 at 7756. Earlier validation and filesystem evidence retains its own
-origin. This module has no import-time filesystem, database or process action.
+origin. The active 7756 and archived 7911 executions share a sealed ancestor.
+This module has no import-time filesystem, database or process action.
 """
 import base64
 import contextlib
@@ -22,6 +23,7 @@ ROOT = Path('/home/runner/work/_temp/sol-native-recovery')
 CASE = Path('/home/runner/work/hugr-orchestra/hugr-orchestra')
 RUNTIME = ROOT / 'runtime'
 TRANSPORT = ROOT / 'operator/transport-r15'
+HISTORICAL_EXECUTION_DIRECTORY = TRANSPORT / 'historical-execution-checkpoint-7911'
 HISTORY = ROOT / 'operator/history-r15/source-46952562052'
 SID = 'ses_ddcdd167effe1eV28PIu3oGtEJ'
 PROJECT = '6d2de99a197af9c167f4291bc31321b4dd341c0c'
@@ -32,6 +34,122 @@ OVERLAY_SOURCE_HOST = {'attempt': 1, 'branch': 'sol-v10-transport', 'jobID': 143
 PARENT_SEQUENCE = 7756
 PARENT_EVENT_ID = 'evt_23a4a8bea001pDxmUd0tNgclcf'
 PARENT_SEALED_PREFIX_SHA256 = '0d93caeabbaea241e21663ecd18c788494594a8ed4f784dc2132ba7c8a489b40'
+HISTORICAL_EXECUTION_HOST = {'attempt': 1,
+ 'branch': 'sol-v10-transport',
+ 'jobID': 144259511930,
+ 'runID': 47108146458,
+ 'workflowSource': '09a08c5117aa7d38f77421ea154aa46afe97d308'}
+SHARED_SEALED_ANCESTOR = {'eventCount': 7757,
+ 'lastEventID': 'evt_23a4a8bea001pDxmUd0tNgclcf',
+ 'lastSealHash': 'b0514de0c885fedb88ce789f95d300458d46d327ac5e5a7d9a68bb38cf6d5e24',
+ 'rawEventsSHA256': '0d93caeabbaea241e21663ecd18c788494594a8ed4f784dc2132ba7c8a489b40',
+ 'throughSequence': 7756}
+HISTORICAL_EXECUTION = {'checkpointSourceHost': {'attempt': 1,
+                          'branch': 'sol-v10-transport',
+                          'jobID': 144259511930,
+                          'runID': 47108146458,
+                          'workflowSource': '09a08c5117aa7d38f77421ea154aa46afe97d308'},
+ 'checkpoint': {'artifactZIP': {'artifactID': 15755320814,
+                                'bytes': 1040931732,
+                                'sha256': '95366f643179ebea12cf849281018d802e77ef0f7eb3a6fdc99b329524d3209a'},
+                'checkpointID': '6249583c4c1245118bc9277594d6fcb8',
+                'ciphertextBytes': 1040930963,
+                'ciphertextSHA256': '258941d83137bf1aa3fd07f6cfc7ff2d0cf34fb87a0dfab74991f2c799dc9542',
+                'decryptedSourceReadbackSHA256': '6c1bca17bc311c783746fd2d37ddaeb4230986c934a52882412bb0116721c9ae',
+                'pairedFiles': {'authoring.sqlite3': {'bytes': 651264,
+                                                      'sha256': 'ed079f7feba2a521463ef9f7d280431907813e15862e76ccc3a29114e567fe10'},
+                                'orchestra.sqlite': {'bytes': 1040023552,
+                                                     'sha256': 'e6d1f1fbb8e46e8cbb71a8cdb458b2cfeb700a296f544155fc9f16c6a3464864'}},
+                'receiptSHA256': '31bc9371c0cb852c3749ed190752fdd8fedb44ff60b8a6abd94e6143e370f2b0',
+                'sourceDeliberateStopAndFinalCustodyPassed': False,
+                'sourceKind': 'final-artifact',
+                'credentialCount': 9,
+                'transportMode': 'private-copy-of-qualified-stream-verified-d327-database-bytes'},
+ 'terminalPrefix': {'eventCount': 7912,
+                    'lastEventID': 'evt_23cdcc97a001c89PGVaLHB61FV',
+                    'lastSealHash': 'bef1bded348685f44379efb2d2e6061d3d379e353aa092caec15d9aa50e54de2',
+                    'rawEventsSHA256': '8ffc3f09068d0f230c9b143cf9cdca3f1b4496d8e4e921f43d314423606babfe',
+                    'throughSequence': 7911},
+ 'sourceDatabaseInventorySHA256': 'f186b24bafe00aa15b90e630f5a453878fcdd7d1ed7e60becc1455f600f52f0f',
+ 'nativeBoundaryFactsSHA256': '313dcf15ca624ff4269a294107aab4ab54d335abbbc38d54c1125c1b77314570',
+ 'streamingProvenanceSHA256': 'f5ade97048e0ae696124456b942d7495d6ed846f56d187d29f84e0d0e3df0408',
+ 'historicalOnly': True}
+HISTORICAL_FILES = {'database-inventory.json': {'bytes': 437229,
+                             'sha256': 'f186b24bafe00aa15b90e630f5a453878fcdd7d1ed7e60becc1455f600f52f0f',
+                             'mode': 256},
+ 'native-boundary-facts.json': {'bytes': 227211,
+                                'sha256': '313dcf15ca624ff4269a294107aab4ab54d335abbbc38d54c1125c1b77314570',
+                                'mode': 256},
+ 'streaming-provenance.private.json': {'bytes': 895,
+                                       'sha256': 'f5ade97048e0ae696124456b942d7495d6ed846f56d187d29f84e0d0e3df0408',
+                                       'mode': 256},
+ 'source-checkpoint-receipt.json': {'bytes': 357,
+                                    'sha256': '31bc9371c0cb852c3749ed190752fdd8fedb44ff60b8a6abd94e6143e370f2b0',
+                                    'mode': 256},
+ 'source-checkpoint-restoration.json': {'bytes': 438,
+                                        'sha256': '6c1bca17bc311c783746fd2d37ddaeb4230986c934a52882412bb0116721c9ae',
+                                        'mode': 256}}
+ARCHIVED_MILESTONES = {'validation': {'id': 'evt_maestro_validation_e73b8ca80fd5845de0f95a5e365dd7365bc6bf2f4e787532922373960e5752d8',
+                'rawDataSHA256': '78ba07181797d9fcab08186e8fb4c4ee06ed1d1f14559c8e4e015f5e057c692a',
+                'sealHash': '61e78cd37645df662a3ae9678d07ae3e9c29e75e71c9ae2a30c02c0674e1ef01',
+                'seq': 7811,
+                'sessionID': 'ses_ddcdd167effe1eV28PIu3oGtEJ',
+                'type': 'maestro.validation.recorded.3'},
+ 'review': {'id': 'evt_maestro_review_d41f0f8199ef30fd4e6dbe864158cd12cb4d690bbfbe4a90616fcf684d7b124b',
+            'rawDataSHA256': '105732a7ccb81c7c48740753794c3aeae051947b883415fd593c282a9ecd8945',
+            'sealHash': 'a88ee4785aeae3ec7964d4ec4a663319f9670a23b260fae5f9f21ea87a71898b',
+            'seq': 7832,
+            'sessionID': 'ses_ddcdd167effe1eV28PIu3oGtEJ',
+            'type': 'maestro.review.received.2'}}
+CLOSED_EXECUTOR_STATE = {'additiveC2': {'qualification': {'attempt': 1,
+                                  'jobID': 144367153602,
+                                  'kind': 'source-qualification-only',
+                                  'runID': 47138500006,
+                                  'sourceCommit': '24d3d0a375ccc55aae6b47674e58c45c5f0f84aa',
+                                  'sourceManifestSHA256': 'd65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82',
+                                  'testsRun': 6},
+                'reviewerFiles': [{'bytes': 29941,
+                                   'path': '/home/runner/work/_temp/sol-native-recovery/data/orchestra/tool-output/sol-c2-typeerror-r15-d65770b50b297506-typeerror_getter_r15.py',
+                                   'sha256': '542ce415ce585dfb82b5cd06ea473d1b6cb7ba56ff3444fc51b35297c7e108fc'},
+                                  {'bytes': 98495,
+                                   'path': '/home/runner/work/_temp/sol-native-recovery/data/orchestra/tool-output/sol-c2-typeerror-r15-d65770b50b297506-qualification-results.json',
+                                   'sha256': '3159f4631e3ad0d928a12bb7e9905fe5692e1d4a797a4562295e35e3ddc7742d'}]},
+ 'authority': {'bytes': 72497654,
+               'sha256': '6d2f82f246e91e502ff5432d10a8e07152b5c794180f947ea3ae54afaaa5de02'},
+ 'priorNativeRound': {'evidenceSHA256': 'ac9b7af940a26711cf82921b79afabde453d0b92b28156105a60421b944db231',
+                      'findings': [{'id': 'C1',
+                                    'line': 60,
+                                    'path': '/home/runner/work/_temp/sol-native-recovery/data/orchestra/tool-output/sol-c2-r14-ac7e0e1484331ada-784c28453279d9fe.source.oracle.ts',
+                                    'severity': 'P1'},
+                                   {'id': 'C2',
+                                    'line': 15,
+                                    'path': 'docs/handoffs/sol-native-review/runtime-authority.json',
+                                    'severity': 'P2'},
+                                   {'id': 'C18',
+                                    'line': 15,
+                                    'path': 'docs/handoffs/sol-native-review/runtime-authority.json',
+                                    'severity': 'P3'},
+                                   {'id': 'C19',
+                                    'line': 15,
+                                    'path': 'docs/handoffs/sol-native-review/runtime-authority.json',
+                                    'severity': 'P3'}],
+                      'recorderRefusalEventID': 'evt_23c6d2952001GSxJ51l3IFBpAA',
+                      'recorderRefusalSHA256': 'a7c091bb58a9c3d0ca97b1625076620380453d29bc08258d49a2d261aa7e7575',
+                      'recorderRefusalSequence': 728,
+                      'reviewOutcome': 'terminal-without-review-receipt',
+                      'reviewTerminalPrefix': {'eventCount': 7800,
+                                               'lastEventID': 'evt_23c6e34e2001SqfnDhV7FI9s5E',
+                                               'lastSealHash': 'f72c7246f90348f3ccb6d924da5339d7a732699559f29038d2523eb46009ef07',
+                                               'rawEventsSHA256': '8b763f072275d59173632c6238487a91bd26ee027945af4408aa802dee07f534',
+                                               'throughSequence': 7799},
+                      'reviewTerminalSequence': 7799,
+                      'reviewerSessionID': 'ses_lucy_review_37c410e0789c313b0d77606aa64373038584b708ef309e1985d2d600845a7070',
+                      'validationRecordID': 'evt_maestro_validation_3148b3cee3518b88f4600ef8ab1cddae75b5e4845068fa74e7418dfa2586cf1c',
+                      'validationSequence': 7768}}
+ARCHIVED_FROZEN_RECEIPTS = {'archivedAuthorityExportSHA256': '6d2f82f246e91e502ff5432d10a8e07152b5c794180f947ea3ae54afaaa5de02',
+ 'archivedAuthorityBundleSHA256': '135eedc4592c3e7f72fbbd9d3ebb42d802dce2322f6efb0f061b163ebe3ae52e',
+ 'recorderRefusalSHA256': 'a7c091bb58a9c3d0ca97b1625076620380453d29bc08258d49a2d261aa7e7575'}
+HISTORICAL_STREAMING_SOURCE_MANIFEST_SHA256 = '5bf9be7a200a8015cb0e3db8726b2375fa1cd17c00586b51d9873d25a274060d'
 PLAN_AND_CURRENT = [
     {'id': 'evt_maestro_plan_revision_9e517a747f62e12068ed112c1c2557c50f6a764489e761ab145d2f05192e2be9',
      'seq': 7734, 'sessionID': SID, 'type': 'maestro.plan_revision.recorded.3',
@@ -49,6 +167,7 @@ HISTORICAL_LINEAGE = {
     'runtimeDeltaSourceHost': {'runID': 46811122274, 'jobID': 143221740085, 'attempt': 1},
     'filesystemOverlaySourceHost': OVERLAY_SOURCE_HOST,
     'historicalValidationProofHost': OVERLAY_SOURCE_HOST,
+    'historicalExecutionCheckpointHost': HISTORICAL_EXECUTION_HOST,
 }
 RESTORER_R13_MANIFEST = '14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab'
 HISTORICAL_BINDING_SHA256 = '592d492c81befabb10343553276b067f7112c5ddb0974d130cefa1f8bf0fce6e'
@@ -156,11 +275,65 @@ def read_exact(path, oracle, limit=32 * 1024 * 1024):
     need(all(info[key] == oracle[key] for key in ('sha256', 'bytes', 'mode') if key in oracle), 'Pinned file differs')
     return raw
 
+def closed_executor_round():
+    return {'executionHost': copy.deepcopy(HISTORICAL_EXECUTION_HOST),
+            'validation': copy.deepcopy(ARCHIVED_MILESTONES['validation']),
+            'approvedReview': copy.deepcopy(ARCHIVED_MILESTONES['review']),
+            'terminalPrefix': copy.deepcopy(HISTORICAL_EXECUTION['terminalPrefix']),
+            **copy.deepcopy(CLOSED_EXECUTOR_STATE), **ARCHIVED_FROZEN_RECEIPTS,
+            'historicalOnly': True}
+
+
+def verify_historical_execution_files(directory):
+    info = directory.lstat()
+    need(directory.resolve(strict=True) == directory and stat.S_ISDIR(info.st_mode)
+         and info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o700
+         and {item.name for item in directory.iterdir()} == set(HISTORICAL_FILES),
+         'Exact private historical execution evidence directory required')
+    records = {name: parse(read_exact(directory / name, oracle, oracle['bytes']))
+               for name, oracle in HISTORICAL_FILES.items()}
+    inventory = records['database-inventory.json']
+    facts = records['native-boundary-facts.json']
+    receipt = records['source-checkpoint-receipt.json']
+    readback = records['source-checkpoint-restoration.json']
+    checkpoint = HISTORICAL_EXECUTION['checkpoint']
+    stream = records['streaming-provenance.private.json']
+    need(facts['schema'] == 'sol-native-boundary-facts-7911'
+         and inventory['kind'] == 'sol-read-only-final-checkpoint-inventory-7911'
+         and facts['checkpointSourceHost'] == facts['nativeProofHost'] ==
+             inventory['checkpointSourceHost'] == inventory['nativeProofHost'] == HISTORICAL_EXECUTION_HOST
+         and facts['executionHost'] is None and inventory['executionHost'] is None
+         and facts['planCurrentOrigin'] == SOURCE_HOST
+         and facts['sourceDatabaseInventorySHA256'] == HISTORICAL_EXECUTION['sourceDatabaseInventorySHA256']
+         and facts['sealedParentPrefixes']['7756'] == SHARED_SEALED_ANCESTOR
+         and facts['sealedParentPrefixes']['7911'] == HISTORICAL_EXECUTION['terminalPrefix'],
+         'Historical executor and shared sealed ancestor differ')
+    need(facts['sourceCheckpoint'] ==
+             {key: value for key, value in checkpoint.items() if key not in ('sourceKind', 'credentialCount', 'transportMode')}
+         and facts['streamedRestore'] == {'sourceManifestSHA256': HISTORICAL_STREAMING_SOURCE_MANIFEST_SHA256,
+             'provenanceSHA256': HISTORICAL_EXECUTION['streamingProvenanceSHA256'], 'provenance': stream}
+         and receipt['checkpointID'] == readback['checkpointID'] == stream['sourceCheckpointID'] == checkpoint['checkpointID']
+         and receipt['ciphertextSHA256'] == readback['ciphertextSHA256'] == checkpoint['ciphertextSHA256']
+         and stream['pairedFiles'] == checkpoint['pairedFiles'] and stream['originalAgeTimeoutSeconds'] == 120
+         and readback['restored'] is True and readback['providerExecutionStarted'] is False,
+         'Exact historical checkpoint and streaming readback differ')
+    records = {row['role']: {key: value for key, value in row.items() if key != 'role'}
+               for row in facts['preservedNativeMilestones']}
+    need([records['plan'], records['current']] == PLAN_AND_CURRENT
+         and all(records[role] == pin for role, pin in ARCHIVED_MILESTONES.items())
+         and facts['closedExecutorState'] == CLOSED_EXECUTOR_STATE
+         and facts['archivedAuthorityDisposition'] == 'actual-approve-on-closed-executor'
+         and facts['historicalAuthorityPortable'] is False
+         and facts['currentExecutionAuthorityCreated'] is False,
+         'Historical VALID, APPROVE and refusal must retain their original scope')
+    return copy.deepcopy(HISTORICAL_EXECUTION)
+
+
 def validate_host(host):
     need(isinstance(host, dict) and set(host) == {'runID', 'jobID', 'attempt', 'workflowSource', 'branch'},
          'Complete observed executionHost required')
     need(all(type(host[key]) is int and host[key] > 0 for key in ('runID', 'jobID', 'attempt'))
-         and host['runID'] not in (46773168140, 46811122274, 46860061545, 46870857460, 46952562052, 47037069403)
+         and host['runID'] not in (46773168140, 46811122274, 46860061545, 46870857460, 46952562052, 47037069403, HISTORICAL_EXECUTION_HOST['runID'])
          and HEX40.fullmatch(host['workflowSource']) and host['branch'] == 'sol-v10-transport',
          'A distinct observed execution host is required')
     return host
@@ -235,6 +408,7 @@ def validate_facts(raw, binding):
     parent = value['parentBoundary']
     need(parent['id'] == SID and parent['head'] == PARENT_SEQUENCE
          and parent['headEventID'] == PARENT_EVENT_ID and parent['finish'] == 'stop'
+         and parent['sealHash'] == SHARED_SEALED_ANCESTOR['lastSealHash']
          and value['sealedParentPrefixSHA256'] == PARENT_SEALED_PREFIX_SHA256,
          'Exact sealed terminal source boundary required')
     need(value['preservedPlanAndCurrent'] == PLAN_AND_CURRENT
@@ -399,6 +573,12 @@ def validate_bundle(bundle, expected_source_host=None, expected_native_proof_hos
     return {'schema': 'sol-transport-restoration-proof-r15', 'executionHost': b['executionHost'],
             'checkpointSourceHost': b['checkpointSourceHost'], 'nativeProofHost': b['nativeProofHost'],
             'historicalLineage': b['historicalLineage'], 'transportPins': pins, 'checkpoint': b['pairedCheckpoint'],
+            'activeSourceCheckpoint': copy.deepcopy(b['pairedCheckpoint']),
+            'historicalExecutionCheckpoint': copy.deepcopy(HISTORICAL_EXECUTION),
+            'sharedSealedAncestor': copy.deepcopy(SHARED_SEALED_ANCESTOR),
+            'terminalPrefix': copy.deepcopy(SHARED_SEALED_ANCESTOR), 'planCurrentOrigin': copy.deepcopy(SOURCE_HOST),
+            'closedExecutorRound': closed_executor_round(), 'archivedReviewObserved': True,
+            'archivedPlanPrefixSHA256': PARENT_SEALED_PREFIX_SHA256,
             'sourceBoundary': b['boundary'], 'currentPolicy': b['currentPolicy'], 'nativeEvidence': b['nativeEvidence'],
             'case': b['currentCase'], 'runtime': dict(b['runtime'], nativeBinary=m['nativeBinary']),
             'filesystem': {'manifestSHA256': sha(raws['filesystemManifest']),
@@ -464,6 +644,7 @@ class Facade:
     def load_context(self, directory, expected_pins):
         directory = Path(directory)
         need(directory == TRANSPORT, 'Canonical R15 transport namespace required')
+        verify_historical_execution_files(HISTORICAL_EXECUTION_DIRECTORY)
         raw = {name: regular(directory / path)[0] for name, path in BUNDLE_PATHS.items()}
         bundle = {'schema': 'sol-transport-restoration-bundle-r15', 'assets': {name: asset(value) for name, value in raw.items()}}
         proof = validate_bundle(bundle); self.validate_binding(parse(raw['binding']))

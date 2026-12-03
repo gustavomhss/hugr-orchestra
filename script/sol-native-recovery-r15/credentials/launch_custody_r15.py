@@ -11,6 +11,8 @@ import subprocess
 import sys
 import time
 
+sys.dont_write_bytecode = True
+
 import credentials_r15 as c
 import credential_cold_r15 as entry
 import custody_common_r11 as common

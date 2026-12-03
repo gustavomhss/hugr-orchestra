@@ -27,7 +27,7 @@ jobs:
           source = Path("script/sol-v11-tail-r15").resolve()
           evidence = Path("r15-tail-evidence")
           evidence.mkdir()
-          expected = "8a8a2ed9739c0a93e43d83c9767837777401fcc5c5ff611212c236111cee9167"
+          expected = "0ca9dbd4df50f2c00ede4f55b6b7f49a1d461873628a494cd711521883e0c01e"
           metadata = {
               "schema": "sol-github-qualification-context-r13",
               "runID": int(os.environ["GITHUB_RUN_ID"]),
@@ -46,7 +46,7 @@ jobs:
           assert hashlib.sha256(raw).hexdigest() == expected, "Frozen source manifest differs"
           manifest = json.loads(raw)
           assert manifest["schema"] == "sol-native-tail-source-r15"
-          assert manifest["testCount"] == 38
+          assert manifest["testCount"] == 39
           assert len(manifest["files"]) == 8
           assert len({r["path"] for r in manifest["files"]}) == 8
           rows = []
@@ -74,7 +74,7 @@ jobs:
           assert set(dependencies) == required
           assert dependencies["historicalTailManifestSHA256"] == "6396c53180cb95ba0a26b377f8730894525af8efaaddd5f20d24222769811911"
           assert dependencies["c2SourceManifestSHA256"] == "ac7e0e1484331ada662a5aacb5dacfef635035a36b46726d4ed806d21ad5c77b"
-          assert dependencies["nativeSourceManifestSHA256"] == "45d1a4f5c8d3bcba1b56ccb44e1c0d3d5921234274964e61ed11829a6195614a"
+          assert dependencies["nativeSourceManifestSHA256"] == "2e26d80802f869f845f04122abeff899fc80e06a88618404de22bd17b3228aac"
           def dependency(label, directory, digest):
               directory = Path(directory).resolve()
               raw = (directory / "source-manifest.json").read_bytes()
@@ -107,7 +107,7 @@ jobs:
           assert len(historical["files"]) == 50 and historical["testCount"] == 34
           assert len(c2["files"]) == 18 and c2["testCount"] == 12
           assert native["schema"] == "sol-native-recovery-bridge-source-r15"
-          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 62
+          assert native["entrypoint"] == "native_bridge_r15.py" and native["testCount"] == 67
           directories = {"restorer": "restore", "credentials": "credentials", "nativeR6": "shared/native-round-r14-r6",
               "historicalHandoff": "shared/handoff-r13-r3", "handoffR14": "shared/handoff-r14-r5",
               "legacyRestorer": "shared/restorer-r13"}
@@ -175,11 +175,11 @@ jobs:
               result = unittest.TextTestRunner(stream=stream, verbosity=2, resultclass=Result).run(suite)
           tests = list(result.observed.values())
           counts = dict(collections.Counter(row["status"] for row in tests))
-          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 38
-                    and counts == {"PASS": 38} and not result.skipped
+          passed = (result.wasSuccessful() and discovered == result.testsRun == len(tests) == 39
+                    and counts == {"PASS": 39} and not result.skipped
                     and not result.expectedFailures and not result.unexpectedSuccesses)
           report = {
-              "schema": "sol-r13-unittest-results", "expectedTests": 38, "discoveredTests": discovered,
+              "schema": "sol-r13-unittest-results", "expectedTests": 39, "discoveredTests": discovered,
               "testsRun": result.testsRun, "successful": passed,
               "historicalTestsExecuted": 0, "currentIntegrationTests": discovered,
               "failures": [{"id": t.id(), "traceback": trace} for t, trace in result.failures],

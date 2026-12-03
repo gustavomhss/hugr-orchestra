@@ -70,7 +70,10 @@ def contract(env):
 def documents(env, current_contract):
     raw = env['nativeFiles']['historical-r4/round_prepare_r14.py']
     space = {'c': current_contract, 'copy': copy, 'json': json}
-    check_c6, c6_sha = compile_function(raw, 'check_c6', space)
+    check_c6, c6_sha = compile_function(raw, 'check_c6', space, (
+        ("report.get('parentHead') == observed['parentHead']",
+         "report.get('parentHead') == plan['expectedSequence']", 'live C6 head is separate from archived plan head'),
+    ))
     card_text, card_sha = compile_function(raw, 'card_text', space, (
         ('## Current R14 authority and C2 control', '## Current R15 authority and C2 control', 'current card title'),))
     return types.SimpleNamespace(check_c6=check_c6, card_text=card_text,
@@ -128,7 +131,8 @@ def engine(env, current_contract, prepare, guard):
         ("'nativeInputSubmitted': False, 'canonicalIndexWritten': False}",
          "'nativeInputSubmitted': False, 'canonicalIndexWritten': False,\n"
          "        'campaign': prepared['campaign'], 'checkpointSourceHost': b.SOURCE_HOST,\n"
-         "        'historicalNativeProofHost': b.SOURCE_HOST, 'planCurrentOrigin': b.SOURCE_HOST,\n"
+         "        'historicalNativeProofHost': b.SOURCE_HOST, 'planCurrentOrigin': b.PLAN_SOURCE_HOST,\n"
+         "        **b.checkpoint_lineage(prepared),\n"
          "        'launchEnvironment': c.asset(c.encoded(launch_environment)),\n"
          "        'launchEnvironmentHelperSHA256': b.C6_ENVIRONMENT_HELPER_SHA256}",
          'explicit current C6 host/environment and historical origins'),
@@ -137,6 +141,9 @@ def engine(env, current_contract, prepare, guard):
     c6_source = definition(raw, 'run_c6')
     for old, new, label in c6_edits:
         c6_source = replace_once(c6_source, old, new, label)
+    historical_live_head = "observed['parentHead']"
+    b.need(c6_source.count(historical_live_head) == 6, 'Exact C6 live head references differ')
+    c6_source = c6_source.replace(historical_live_head, "prepared['expectedSequence']")
     exec(compile(c6_source, '<r15-qualified-composition:run_c6>', 'exec'), space)
     values['run_c6'] = space['run_c6']; hashes['run_c6'] = b.sha(c6_source.encode())
     values['compositionSHA256'] = hashes

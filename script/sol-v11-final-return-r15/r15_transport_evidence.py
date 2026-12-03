@@ -13,7 +13,8 @@ def check(package, index, links, evidence, host, expected):
     need = V.need
     need(proof["executionHost"] == current["executionHost"] == cold["executionHost"] == host
          and proof["checkpointSourceHost"] == proof["nativeProofHost"] == env["common"].SOURCE_HOST
-         and host != proof["nativeProofHost"], "Current executor and predecessor must remain distinct")
+         and host not in (proof["nativeProofHost"], proof["historicalExecutionCheckpoint"]["checkpointSourceHost"]),
+         "Current executor must differ from both archived executors")
     need(expected == dict(proof["transportPins"], coldGateSHA256=cold["gateSHA256"],
         restorationHelperSHA256=V.sha(package.external["restorer"]["files"]["restore_r15.py"])),
         "All seven current transport/helper/COLD digests must match actual source and evidence")
@@ -57,7 +58,7 @@ def check(package, index, links, evidence, host, expected):
     need(history["executionHost"] == env["common"].HISTORICAL_VALIDATION_HOST
          == proof["historicalLineage"]["historicalValidationProofHost"]
          and history["executionHost"] != proof["checkpointSourceHost"],
-         "The R13 transport and 7756 source checkpoint must retain their own executors")
+         "The R13 transport and current source checkpoint must retain their own executors")
     return {"schema": "sol-final-current-and-historical-transport-r15", "executionHost": host,
             **expected, "currentRestoration": proof, "currentCold": cold, "historicalR13": history["proof"],
             "historicalCompositionSHA256": history["offlineCompositionSHA256"],

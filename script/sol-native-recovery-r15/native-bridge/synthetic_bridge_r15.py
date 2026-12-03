@@ -91,8 +91,24 @@ class BridgeFixture:
         archived_rows = {event['id']: event for event in diagnostic['events']}
         record_pins = [dict(row, rawDataSHA256=b.sha(archived_rows[row['id']]['rawData'].encode()))
                        for row in restorer.PLAN_AND_CURRENT]
+        self.getter_bundle, getter_pin = self.make_getter_qualification()
+        self.stack.enter_context(mock.patch.dict(env['manifest'], {'additiveC2ManifestSHA256': getter_pin}))
+        getter = p.additive.check_qualification(self.getter_bundle, env, p.qualified_source)
+        prior = {'reviewerSessionID': 'ses_synthetic_refused_review',
+                 'recorderRefusalEventID': 'evt_synthetic_recorder_refusal', 'recorderRefusalSequence': 728,
+                 'recorderRefusalSHA256': p.additive.PINS['recorderRefusal'],
+                 'validationRecordID': p.additive.VALIDATION_ID, 'validationSequence': p.additive.VALIDATION_SEQUENCE,
+                 'reviewTerminalSequence': p.additive.HEAD, 'reviewOutcome': 'terminal-without-review-receipt',
+                 'evidenceSHA256': 'a' * 64, 'findings': [],
+                 'reviewTerminalPrefix': {'throughSequence': p.additive.HEAD, 'eventCount': p.additive.HEAD + 1,
+                    'lastEventID': 'evt_synthetic_refused_terminal', 'lastSealHash': 'a' * 64,
+                    'rawEventsSHA256': 'b' * 64}}
+        closed_state = {'authority': dict(p.additive.CLOSED_AUTHORITY), 'additiveC2': getter, 'priorNativeRound': prior}
+        self.additive_evidence = {'schema': p.additive.SUCCESSOR_SCHEMA,
+            'previousAuthoritySHA256': closed_state['authority']['sha256'], 'qualification': self.getter_bundle}
         self.stack.enter_context(mock.patch.multiple(restorer,
-            ORIGINAL_OBSERVER_STDERR_SHA256=b.sha(self.observer_stderr), PLAN_AND_CURRENT=record_pins))
+            ORIGINAL_OBSERVER_STDERR_SHA256=b.sha(self.observer_stderr), PLAN_AND_CURRENT=record_pins,
+            CLOSED_EXECUTOR_STATE=closed_state))
         self.restore_fixture = self.stack.enter_context(restore_tests.fixture(contract=restorer))
         self.restoration_bundle = copy.deepcopy(self.restore_fixture.bundle)
         self.restoration_proof = env['restore'].validate_bundle(self.restoration_bundle)
@@ -110,8 +126,6 @@ class BridgeFixture:
             'VALIDATION_PREPARATION_SHA256': b.sha(b.encoded(h.f.validation)),
             'VALIDATION_RECORD_ID': h.validation_envelope_bundle and h.envelope.VALIDATION_ID,
             'WORK_CARD_SHA256': h.f.validation['state']['workCardHash'],
-            'SOURCE_INVENTORY_SHA256': self.restoration_proof['transportPins']['sourceDatabaseInventorySHA256'],
-            'SOURCE_FACTS_SHA256': self.restoration_proof['transportPins']['nativeBoundaryFactsSHA256'],
             'FIX_FIRST_SHA256': h.c.FIXED_ASSETS['fixFirst']}
         for name, value in synthetic_pins.items():
             self.stack.enter_context(mock.patch.object(b, name, value))
@@ -175,7 +189,8 @@ class BridgeFixture:
         self.c6 = space['make_c6'](self.template)
         self.complete_c6()
         self.validation = p.prepare_validation(self.campaign_raw, b.encoded(self.plan),
-            b.encoded(self.plan_observation), b.encoded(self.c6), self.manifest, env)
+            b.encoded(self.plan_observation), b.encoded(self.c6), self.manifest, env,
+            additive_round_raw=b.encoded(self.additive_evidence))
         self.template.validation = self.validation
         self.validation_observation = space['make_validation_observation'](self.template)
         record = self.validation_observation['events'][1]
@@ -192,10 +207,44 @@ class BridgeFixture:
         self.authority = p.authority(self.campaign_raw, b.encoded(self.review),
                                     b.encoded(self.review_observation), self.manifest, env)
 
+    def make_getter_qualification(self):
+        b, module = self.b, self.p.additive
+        source = b'def synthetic_fixture(): pass\n'
+        source_manifest = {'entrypoint': module.ENTRYPOINT, 'testCount': 6, 'qualificationWorkflow': module.WORKFLOW,
+            'frozenSourceManifestSHA256': 'f' * 64,
+            'files': [{'path': module.ENTRYPOINT, 'bytes': len(source), 'sha256': b.sha(source)}]}
+        manifest_raw = b.encoded(source_manifest); pin = b.sha(manifest_raw)
+        metadata = {'schema': 'sol-github-qualification-context-r13', 'runID': 91500, 'jobID': 91501,
+                    'attempt': 1, 'headSHA': 'c' * 40, 'workflow': module.WORKFLOW}
+        outcome = {'schema': 'sol-c2-typeerror-qualification-results-r15', 'sourceManifestSHA256': pin,
+            'frozenSourceManifestSHA256': source_manifest['frozenSourceManifestSHA256'], 'executionContext': metadata,
+            'outcome': 'PASS', 'historicalBNExecuted': False, 'liveCandidateClaimed': False,
+            'controls': {name: {'oracle': expected[0], 'expectedReturnCode': expected[1], 'subjectSHA256': '1' * 64,
+                'evidence': {kind: b.asset(b'synthetic bytes') for kind in ('observation', 'attempt', 'stdout', 'stderr')}}
+                for name, expected in module.CONTROLS.items()}}
+        readback = b.encoded(outcome)
+        run = {'id': 91500, 'run_attempt': 1, 'path': module.WORKFLOW, 'head_sha': metadata['headSHA'],
+               'head_branch': 'sol-v11-operators', 'repository': {'full_name': 'gustavomhss/hugr-orchestra'},
+               'status': 'completed', 'conclusion': 'success'}
+        jobs = {'jobs': [dict(id=91501, run_id=91500, run_attempt=1, head_sha=metadata['headSHA'],
+                             status='completed', conclusion='success', labels=['ubuntu-24.04'])]}
+        roster = {'schema': 'sol-r13-source-roster', 'status': 'PASS', 'sourceManifestSHA256': pin,
+                  'files': source_manifest['files']}
+        results = {'schema': 'sol-r13-unittest-results', 'expectedTests': 6, 'discoveredTests': 6, 'testsRun': 6,
+                   'successful': True, **{key: [] for key in
+                    ('failures', 'errors', 'skipped', 'expectedFailures', 'unexpectedSuccesses')}}
+        evidence = {name: b.asset(b.encoded(value)) for name, value in
+            (('run', run), ('jobs', jobs), ('roster', roster), ('results', results),
+             ('runMetadata', dict(metadata, qualificationResultsSHA256=b.sha(readback))))}
+        evidence['log'] = b.asset(b'Ran 6 tests in 0.001s\n\nOK\n')
+        return {'manifest': b.asset(manifest_raw), 'source': b.asset(source),
+                'qualification': {'jobID': 91501, 'evidence': evidence},
+                'reviewerReadback': b.asset(readback)}, pin
+
     def make_archived_plan(self, restorer):
         b = self.b
         archived = self.p.archived
-        origin = dict(b.SOURCE_HOST)
+        origin = dict(b.PLAN_SOURCE_HOST)
         self.catalog_seq = b.CATALOG_BASELINE + 1
         actual = b.parsed(self.actual_plan_raw)
         expected = b.parsed(b.unpack(self.historical.reconciliation_bundle['expectedInput']))
@@ -221,12 +270,12 @@ class BridgeFixture:
                               planRevisionHash=native_plan['revisionHash'],
                               contextHash=b.SOURCE_CONTEXT_ID.rsplit('_', 1)[1])
         current = self.event(7747, 'maestro.context.recorded.2', native_context, b.SOURCE_CONTEXT_ID)
-        terminal = self.event(b.BASELINE, 'session.next.step.ended.2', {'finish': 'stop'}, archived.TERMINAL)
+        terminal = self.event(b.PLAN_BASELINE, 'session.next.step.ended.2', {'finish': 'stop'}, archived.TERMINAL)
         selected = {event['seq']: event for event in (catalog, success, call, revision, current, terminal)}
         events = [selected.get(seq) or self.event(seq, 'session.next.step.started.1', {})
-                  for seq in range(b.CATALOG_BASELINE + 1, b.BASELINE + 1)]
+                  for seq in range(b.CATALOG_BASELINE + 1, b.PLAN_BASELINE + 1)]
         diagnostic = {'executionHost': origin, 'readOnly': True, 'nativeInputSubmittedByReadback': False,
-                      'afterSequence': b.CATALOG_BASELINE, 'parentHead': b.BASELINE,
+                      'afterSequence': b.CATALOG_BASELINE, 'parentHead': b.PLAN_BASELINE,
                       'events': [{'id': event['id'], 'type': event['type'], 'seq': event['seq'],
                                   'rawData': b.encoded(event['data']).decode()} for event in events]}
         request_digest = b.sha(b.encoded({'syntheticExpectedPlan': expected}))
@@ -245,13 +294,11 @@ class BridgeFixture:
                        'contextRecordID': current['id'], 'contextHash': current['data']['contextHash'],
                        'catalogAfterSeq': b.CATALOG_BASELINE, 'catalogCallEventID': catalog['id'],
                        'catalogSuccessEventID': success['id'], 'nativePlanSequence': revision['seq'],
-                       'nativeContextSequence': current['seq'], 'observedPlanTurnHead': b.BASELINE,
+                       'nativeContextSequence': current['seq'], 'observedPlanTurnHead': b.PLAN_BASELINE,
                        'reviewerReadableOutputDirectory': b.ROOT + '/data/orchestra/tool-output'}}
-        boundary = {'historicalExecutionHost': origin, 'historicalClosedCheckpointID': b.CHECKPOINT_ID,
+        boundary = {'historicalExecutionHost': origin, 'historicalClosedCheckpointID': b.PLAN_CHECKPOINT_ID,
                     'originalFinalCustodyFailureRetained': True, 'reconciliationSHA256': b.sha(b.encoded(receipt)),
-                    'terminalPrefix': {'throughSequence': b.BASELINE, 'eventCount': b.BASELINE + 1,
-                        'lastEventID': terminal['id'], 'lastSealHash': b.sha(b'synthetic archived seal'),
-                        'rawEventsSHA256': restorer.PARENT_SEALED_PREFIX_SHA256}}
+                    'terminalPrefix': copy.deepcopy(restorer.SHARED_SEALED_ANCESTOR)}
         return {'observerStderr': b.asset(self.observer_stderr),
                 **{name: b.asset(b.encoded(value)) for name, value in
                    (('preparation', preparation), ('admission', admission), ('diagnostic', diagnostic),
@@ -271,7 +318,8 @@ class BridgeFixture:
         return {'schema': 'sol-native-recovery-guard-r15', 'executionHost': prepared['executionHost'],
             'checkpointSourceHost': dict(self.b.SOURCE_HOST), 'historicalNativeProofHost': dict(self.b.SOURCE_HOST),
             'sourceManifestSHA256': self.manifest, 'parentHead': prepared['expectedSequence'],
-            'baselinePrefix': copy.deepcopy(self.plan_observation['eventPrefix']),
+            **self.b.checkpoint_lineage(prepared),
+            'baselinePrefix': copy.deepcopy(self.restoration_proof['terminalPrefix']),
             'credentialCurrent': copy.deepcopy(self.current_credential), 'currentRestoration': {'proof': self.restoration_proof},
             'active': {}, 'pendingInputs': 0, 'nativeInputSubmitted': False, 'executionAuthorityCreated': False}
 
@@ -281,6 +329,7 @@ class BridgeFixture:
             'executionHost': prepared['executionHost'], 'sourceManifestSHA256': self.manifest,
             'checkpointSourceHost': dict(b.SOURCE_HOST), 'historicalNativeProofHost': dict(b.SOURCE_HOST),
             'campaignSHA256': prepared['campaign']['sha256'], 'beforeSequence': prepared['expectedSequence'],
+            **b.checkpoint_lineage(prepared),
             'preparationSHA256': b.sha(b.encoded(prepared)), 'requestSHA256': prepared['request']['sha256'],
             'inputSHA256': b.sha(b.encoded(prepared['input'])), 'inspectionSHA256': 'c' * 64,
             'baselinePrefix': before['baselinePrefix'], 'before': before,
@@ -306,10 +355,10 @@ class BridgeFixture:
             'environment': environment, 'environmentSHA256': b.sha(self.env['launch'].canonical(environment)),
             'keyFileRead': False, 'nativeInputSubmitted': False}
         report.update(campaign=self.plan['campaign'], checkpointSourceHost=dict(b.SOURCE_HOST),
-            historicalNativeProofHost=dict(b.SOURCE_HOST), planCurrentOrigin=dict(b.SOURCE_HOST),
+            historicalNativeProofHost=dict(b.SOURCE_HOST), planCurrentOrigin=dict(b.PLAN_SOURCE_HOST),
             launchEnvironment=b.asset(b.encoded(launch)),
             launchEnvironmentHelperSHA256=b.C6_ENVIRONMENT_HELPER_SHA256,
-            before=self.guard_value(self.plan), after=self.guard_value(self.plan))
+            before=self.guard_value(self.plan), after=self.guard_value(self.plan), **b.checkpoint_lineage(self.plan))
         attempt = b.parsed(b.unpack(report['attempt']))
         attempt['launchEnvironmentSHA256'] = report['launchEnvironment']['sha256']
         report['attempt'] = b.asset(b.encoded(attempt))

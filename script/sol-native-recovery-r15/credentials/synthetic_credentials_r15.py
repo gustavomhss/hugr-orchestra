@@ -60,9 +60,23 @@ class CredentialFixture:
         pins = {'bindingSHA256': '9' * 64, 'transportMapSHA256': 'a' * 64,
                 'restorationReadbackSHA256': 'b' * 64,
                 'sourceDatabaseInventorySHA256': c.sha(self.inventory_raw), 'nativeBoundaryFactsSHA256': 'c' * 64}
+        archive_prefix = {'throughSequence': 7911, 'rawEventsSHA256': c.HISTORICAL_PREFIX_SHA256}
+        historical_checkpoint = {'checkpointSourceHost': copy.deepcopy(c.HISTORICAL_EXECUTION_HOST),
+            'checkpoint': {'checkpointID': c.HISTORICAL_CHECKPOINT_ID},
+            'sourceDatabaseInventorySHA256': c.HISTORICAL_INVENTORY_SHA256,
+            'nativeBoundaryFactsSHA256': c.HISTORICAL_FACTS_SHA256,
+            'terminalPrefix': archive_prefix, 'historicalOnly': True}
         self.proof = {'schema': 'sol-transport-restoration-proof-r15', 'checkpointSourceHost': dict(c.SOURCE_HOST),
                       'nativeProofHost': dict(c.SOURCE_HOST), 'executionHost': dict(HOST), 'transportPins': pins,
-                      'checkpoint': checkpoint, 'sourceBoundary': {'sessions': copy.deepcopy(self.sessions), 'nativeInputsPending': 0},
+                      'checkpoint': checkpoint, 'activeSourceCheckpoint': copy.deepcopy(checkpoint),
+                      'historicalExecutionCheckpoint': historical_checkpoint,
+                      'sharedSealedAncestor': copy.deepcopy(c.SHARED_SEALED_ANCESTOR),
+                      'terminalPrefix': copy.deepcopy(c.SHARED_SEALED_ANCESTOR),
+                      'sealedParentPrefixSHA256': c.SHARED_SEALED_ANCESTOR['rawEventsSHA256'],
+                      'closedExecutorRound': {'executionHost': copy.deepcopy(c.HISTORICAL_EXECUTION_HOST),
+                                              'terminalPrefix': copy.deepcopy(archive_prefix), 'historicalOnly': True},
+                      'originalReviewAbsent': True, 'archivedReviewObserved': True, 'historicalAuthorityPortable': False,
+                      'sourceBoundary': {'sessions': copy.deepcopy(self.sessions), 'nativeInputsPending': 0},
                       'currentPolicy': {'synthetic': True}, 'nativeEvidence': [], 'case': {'synthetic': True},
                       'runtime': {'commit': c.RUNTIME, 'tree': c.RUNTIME_TREE}, 'filesystem': {'synthetic': True},
                       'restoredCredentials': {'count': 9, 'nonPlaceholderValues': 0, 'activeCredentialID': c.CID}}

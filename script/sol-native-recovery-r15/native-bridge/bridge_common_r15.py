@@ -16,10 +16,14 @@ WORKFLOW = '.github/workflows/sol-native-recovery-r15.yml'
 HISTORICAL_VALIDATION_HOST = {'runID': 46952562052, 'jobID': 143717983196, 'attempt': 1,
                'workflowSource': 'fbc3bee464dea4ff0d4fe027de49174882a92262',
                'branch': 'sol-v10-transport'}
-SOURCE_HOST = {'runID': 47037069403, 'jobID': 144015895933, 'attempt': 1,
+PLAN_SOURCE_HOST = {'runID': 47037069403, 'jobID': 144015895933, 'attempt': 1,
                'workflowSource': '6a3a5dad5f08d86f5e8cdc3df70fce67182f8b09',
                'branch': 'sol-v10-transport'}
-CHECKPOINT_ID = 'd45fa3d57a29444688b5c46f6d12e781'
+PLAN_CHECKPOINT_ID = 'd45fa3d57a29444688b5c46f6d12e781'
+SOURCE_HOST = PLAN_SOURCE_HOST
+HISTORICAL_EXECUTION_HOST = {'runID': 47108146458, 'jobID': 144259511930, 'attempt': 1,
+               'workflowSource': '09a08c5117aa7d38f77421ea154aa46afe97d308',
+               'branch': 'sol-v10-transport'}
 NATIVE_MANIFEST = '348a3889409d8828c43f2e8bedf3818f7416791adfae9b0edf5a6930baadc972'
 HANDOFF_MANIFEST = '5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be'
 PLAN_MANIFEST = '0cff74ae4b890bfe81d6316c960fe02c762f339497eb0966e7b92cfab1fc17e1'
@@ -34,14 +38,15 @@ TERMINAL_SEQUENCE = 7704
 WORK_CARD_SHA256 = 'c007efd9c66affb5246fcc4b143fc4c2b1ec6d70f9a1aee8c339ea47d5786e35'
 FIX_FIRST_SHA256 = '60ff5e60bec97d12e2100299eaad9e92fdfadb04ef078508d058a4d49b02a823'
 CATALOG_BASELINE = 7704
-BASELINE = 7756
+PLAN_BASELINE = 7756
+BASELINE = PLAN_BASELINE
+HISTORICAL_EXECUTION_BASELINE = 7911
+LINEAGE_FIELDS = ('activeSourceCheckpoint', 'historicalExecutionCheckpoint', 'sharedSealedAncestor')
 CARD = 'sol-native-scope-recovery-r15'
 METHOD = 'sol-recovery-r15'
 SOURCE_PLAN_ID = 'evt_maestro_plan_revision_9e517a747f62e12068ed112c1c2557c50f6a764489e761ab145d2f05192e2be9'
 SOURCE_CONTEXT_ID = 'evt_maestro_context_463750744ba7486475415539200ba85cd03b7eceab1adaf301257f3f01b60051'
 ACTUAL_PLAN_INPUT_SHA256 = 'b3c48be260d309a0c7996a4934e999b740148898b7079a986c3d13a3b2e9becc'
-SOURCE_INVENTORY_SHA256 = '04e0cfc1fe663d1942c9bd8d31f40a44c6f2bb8338b4a6e88269d4b48f6ade2b'
-SOURCE_FACTS_SHA256 = '4cd8b9750357fd486b4aaffa969015cee88ae2014b2f40608f4ef35412a9db1c'
 C6_ENVIRONMENT_HELPER_SHA256 = '2b35ee6ea5b667c15d06cc0e2047ea0fc8cc0630974822a6cf2de2e9f612d904'
 PHASES = ('plan', 'validation', 'review')
 PREPARATION_SCHEMA = 'sol-native-recovery-preparation-r15'
@@ -92,9 +97,14 @@ def exact_hosts(restoration):
     host(restoration['executionHost'])
     need(restoration.get('checkpointSourceHost') == SOURCE_HOST
          and restoration.get('nativeProofHost') == SOURCE_HOST
-         and restoration['executionHost']['runID'] != SOURCE_HOST['runID'],
+         and restoration['executionHost']['runID'] not in (SOURCE_HOST['runID'], HISTORICAL_EXECUTION_HOST['runID']),
          'Checkpoint/native-proof origin and new execution host must remain distinct')
     return restoration['executionHost']
+
+def checkpoint_lineage(value):
+    need(all(key in value for key in LINEAGE_FIELDS), 'Complete checkpoint lineage required')
+    return {key: value[key] for key in LINEAGE_FIELDS}
+
 
 def no_authority_flags(value):
     need(value.get('ownerConsentCreated') is False and value.get('executionAuthorityCreated') is False

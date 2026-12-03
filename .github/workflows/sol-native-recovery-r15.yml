@@ -19,12 +19,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - component: restore
+            manifest: aedac973dae314fb79fe9ea9f6cba10b746d36ab5555240503ca6c26204217fc
+            schema: sol-native-restorer-source-r15
+            entrypoint: driver_r15.py
+            pattern: test_*_r15.py
+            tests: 25
+          - component: credentials
+            manifest: ac957f6a192ff9823bfd74a015e8eb3ed66190e6a23847830ca51ca9d16e0309
+            schema: sol-native-credentials-source-r15
+            entrypoint: credential_cold_r15.py
+            pattern: test_*_r15.py
+            tests: 33
           - component: native-bridge
-            manifest: 45d1a4f5c8d3bcba1b56ccb44e1c0d3d5921234274964e61ed11829a6195614a
+            manifest: 2e26d80802f869f845f04122abeff899fc80e06a88618404de22bd17b3228aac
             schema: sol-native-recovery-bridge-source-r15
             entrypoint: native_bridge_r15.py
             pattern: test_*_r15.py
-            tests: 62
+            tests: 67
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       SOL_R15_SOURCE_DIR: script/sol-native-recovery-r15/${{ matrix.component }}

@@ -6,7 +6,9 @@ synthetic. Frozen predicates are composed without executing a native/provider ca
 import ast
 import contextlib
 import copy
+import io
 import json
+import os
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -132,9 +134,18 @@ class HandoffR15Tests(unittest.TestCase):
     def test_complete_real_restorer_cold_native_and_handoff_reconstruction(self):
         self.assertEqual(self.bound['authority'], self.f.authority)
         self.assertNotEqual(self.f.authority['executionHost'], self.b.SOURCE_HOST)
-        self.assertEqual(self.f.authority['planCurrentOrigin'], self.b.SOURCE_HOST)
+        self.assertEqual(self.f.authority['planCurrentOrigin'], self.b.PLAN_SOURCE_HOST)
         self.assertEqual(self.f.authority['c6ValidationReviewHost'], self.f.authority['executionHost'])
-        self.assertEqual(self.bound['planObservation']['eventPrefix'], self.bound['baselinePrefix'])
+        self.assertEqual(self.bound['planObservation']['eventPrefix']['throughSequence'], self.b.PLAN_BASELINE)
+        self.assertEqual(self.bound['baselinePrefix']['throughSequence'], self.b.BASELINE)
+        current = self.bound['state']
+        self.assertEqual(current['sharedSealedAncestor'], self.bound['baselinePrefix'])
+        sibling = current['historicalExecutionCheckpoint']
+        self.assertEqual(sibling['checkpointSourceHost'], self.b.HISTORICAL_EXECUTION_HOST)
+        self.assertNotEqual(sibling['checkpoint'], current['activeSourceCheckpoint'])
+        self.assertGreater(sibling['terminalPrefix']['throughSequence'], self.b.BASELINE)
+        self.assertEqual(self.bound['state']['closedExecutorRound'], self.bound['campaign']['restoration']['closedExecutorRound'])
+        self.assertTrue(self.bound['state']['closedExecutorRound']['historicalOnly'])
         self.assertEqual(set(self.bound['attempts']), {'validation', 'review'})
         self.assertFalse(self.f.authority['historicalR14PlanC6ValidationReusedAsCurrent'])
         self.assertEqual(self.bound['records']['native-validation.json']['id'],
@@ -154,6 +165,7 @@ class HandoffR15Tests(unittest.TestCase):
                 data=dict(value['result']['review']['data'], verdict='FIX_FIRST')))},
             {'archivedObserverStderrSHA256': '0' * 64},
             {'planCurrentOrigin': value['executionHost']},
+            {'activeSourceCheckpoint': value['historicalExecutionCheckpoint']['checkpoint']},
         )
         for update in changes:
             bad['authority'] = self.b.asset(self.b.encoded(dict(value, **update)))
@@ -193,6 +205,7 @@ class HandoffR15Tests(unittest.TestCase):
         state = dict(original['state'], workCardID=additive.CARD,
             nativeArtifactDirectory=H.ROUND_DIRECTORY + '/validation-c2-additive', priorNativeRound=prior,
             additiveC2={'qualification': {'sourceManifestSHA256': source_pin}})
+        state.pop('closedExecutorRound', None)
         pointer = dict(original['activeReview'], workCardID=additive.CARD)
         approved = dict(original, state=state, activeReview=pointer)
         actual = H.ROUND_DIRECTORY + '/review-c2-additive/active-review.json'
@@ -207,7 +220,7 @@ class HandoffR15Tests(unittest.TestCase):
                 H.checked_current_state(dict(state, priorNativeRound=dict(prior, recorderRefusalSHA256='0' * 64)),
                                         self.env, self.manifest)
             with self.assertRaisesRegex(ValueError, 'native validation directory'):
-                H.checked_current_state(dict(state, nativeArtifactDirectory=original['state']['nativeArtifactDirectory']),
+                H.checked_current_state(dict(state, nativeArtifactDirectory=H.ROUND_DIRECTORY + '/validation'),
                                         self.env, self.manifest)
             with self.assertRaisesRegex(ValueError, 'exact prior refusal'):
                 H.checked_current_state(dict(state, r15SourceManifestSHA256=self.env['prepare'].PRIOR_VALIDATION_MANIFEST),
@@ -290,10 +303,89 @@ class HandoffR15Tests(unittest.TestCase):
                 compile(code, '<current-R15-composition-only>', 'exec')
                 self.assertEqual(payload['r15Authority'], self.bundle)
                 self.assertEqual(proof['adapterManifestSHA256'], self.manifest)
+                compact = H.compact_packet(phase, raw, expected, inspection,
+                    self.b.encoded(self.dispatch) if phase == 'held-observe' else None)
+                self.assertNotIn('base64', compact['preparation'])
+                self.assertEqual(compact['preparation'], H.preparation_reference(raw))
+                build = self.bridge['runtime'].build
+                domain = (self.context, self.modules, self.files, self.manifest, self.operator)
+                self.assertEqual(build(compact, *domain, preparation_raw=raw), (code, payload, proof))
+                with self.assertRaisesRegex(ValueError, 'bytes, length or SHA256 differ'):
+                    build(compact, *domain, preparation_raw=raw + b' ')
                 self.assertNotIn("root / 'operator/active-review.json'", code)
                 if phase.startswith('owner-') or phase == 'presentation-apply':
                     self.assertIn(H.NAMESPACE, code)
                     self.assertNotIn('tutubom-delegated-owner-v11-attempt.json', code)
+
+    def test_fresh_cli_writes_presentation_directory_then_compact_packet_file(self):
+        import native_bridge_r15 as entry
+
+        with tempfile.TemporaryDirectory() as folder, mock.patch.dict(self.env):
+            root = Path(folder).resolve()
+            bundle_raw = H.encoded(self.bundle)
+            bundle_path = root / 'authority.json'
+            bundle_path.write_bytes(bundle_raw)
+            output = root / 'presentation'
+            output.mkdir()
+            flags = ['handoff_bridge_r15.py', '--source-dir', str(Path(H.__file__).resolve().parent),
+                     '--source-manifest-sha256', self.manifest]
+            for flag, name in (('restorer', 'restorer'), ('credentials', 'credentials'), ('native', 'nativeR6'),
+                               ('historical-handoff', 'historicalHandoff'), ('handoff', 'handoff'),
+                               ('legacy', 'legacyRestorer')):
+                flags.extend(('--' + flag + '-directory', str(self.env['directories'][name])))
+            def invoke(*args):
+                with mock.patch.object(sys, 'argv', flags + list(args)), \
+                     mock.patch.object(entry, 'bootstrap', return_value=self.env), \
+                     contextlib.redirect_stdout(io.StringIO()) as stdout:
+                    mask = os.umask(0o077)
+                    try:
+                        H.main()
+                    finally:
+                        os.umask(mask)
+                return json.loads(stdout.getvalue())
+            self.env.pop('campaign', None)
+            head = self.f.authority['parentTerminalSequence']
+            prepared = output / 'presentation-prepared.json'
+            result = invoke('prepare-presentation', '--authority-bundle', str(bundle_path),
+                            '--authority-bundle-sha256', H.sha(bundle_raw),
+                            '--expected-sequence', str(head), '--out', str(output))
+            self.assertEqual(result['path'], str(prepared))
+            self.assertEqual(self.env['campaign']['descriptor'], self.f.authority['campaign'])
+            packet_file = root / 'packet.json'
+            result = invoke('packet', '--phase', 'presentation-inspect', '--preparation', str(prepared),
+                            '--preparation-sha256', result['sha256'], '--expected-sequence', str(head),
+                            '--out', str(packet_file))
+            self.assertEqual(result['path'], str(packet_file))
+            packet = json.loads(packet_file.read_bytes())
+            self.assertEqual(packet, H.compact_packet('presentation-inspect', prepared.read_bytes(), head))
+
+    def test_live_preparation_reference_requires_the_physical_readonly_exact_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            packet = H.compact_packet('owner-inspect', self.owner_raw, self.owner_head)
+            reference = packet['preparation']
+            path = root / (reference['sha256'] + '.json')
+            path.write_bytes(self.owner_raw)
+            with mock.patch.object(H, 'PREPARATION_DIRECTORY', root):
+                path.chmod(0o600)
+                with self.assertRaises(ValueError):
+                    H.installed_preparation(packet, self.env['guard'])
+                path.chmod(0o400)
+                raw = H.installed_preparation(packet, self.env['guard'])
+                self.assertEqual(H.packet_preparation(packet, self.p, raw), (self.owner_raw, self.owner))
+                path.chmod(0o600)
+                path.write_bytes(self.owner_raw[1:] + self.owner_raw[:1])
+                path.chmod(0o400)
+                with self.assertRaisesRegex(ValueError, 'bytes, length or SHA256 differ'):
+                    H.packet_preparation(packet, self.p, H.installed_preparation(packet, self.env['guard']))
+                elsewhere = path.with_name('other.json')
+                path.rename(elsewhere)
+                path.symlink_to(elsewhere)
+                with self.assertRaises(ValueError):
+                    H.installed_preparation(packet, self.env['guard'])
+                with self.assertRaisesRegex(ValueError, 'Exact bounded preparation reference'):
+                    H.installed_preparation(dict(packet, preparation=dict(reference, path=str(elsewhere))),
+                                            self.env['guard'])
 
     def test_original_six_field_task_dispatch_and_h3_predicates_remain_real(self):
         state = dict(self.bound['state'], validationRecordID=self.f.review['input']['validationRecordID'])
@@ -375,9 +467,9 @@ class HandoffR15Tests(unittest.TestCase):
             self.f.current_credential, now=self.f.current_credential['observedAtEpoch'], require_valid=False,
             source_manifest_sha=self.env['dependencyPins']['credentials'], qualifier=self.env['qualifier'])
         g.current_credential = lambda *a, **k: (self.f.current_credential, credential)
-        values = {H.ACTIVE_REVIEW_PATH: self.bound['currentRaws']['active-review.json']}
+        values = {H.active_review_path(self.bound['state'], self.env): self.bound['currentRaws']['active-review.json']}
         for name in ('preparation-state.json', 'work-card.txt'):
-            values[H.ROUND_DIRECTORY + '/validation/' + name] = self.bound['currentRaws'][name]
+            values[self.bound['state']['nativeArtifactDirectory'] + '/' + name] = self.bound['currentRaws'][name]
         for name, value in dict(self.bound['currentRaws'], **{'r15-authority-bundle.json': self.b.encoded(self.bundle)}).items():
             values[H.CURRENT_SOURCE_DIRECTORY + '/' + name] = value
         g.regular = lambda path, **k: values[str(path)]

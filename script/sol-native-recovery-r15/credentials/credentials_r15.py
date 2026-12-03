@@ -20,17 +20,41 @@ RUNTIME = '541ca9da4779a96a11eb6e0df36ec3c9aaf14127'
 RUNTIME_TREE = '5151455c82e888bcfdfd019fb46870326bf9de59'
 SOURCE_HOST = {'runID': 47037069403, 'jobID': 144015895933, 'attempt': 1,
                'workflowSource': '6a3a5dad5f08d86f5e8cdc3df70fce67182f8b09', 'branch': 'sol-v10-transport'}
+HISTORICAL_EXECUTION_HOST = {'runID': 47108146458, 'jobID': 144259511930, 'attempt': 1,
+                             'workflowSource': '09a08c5117aa7d38f77421ea154aa46afe97d308', 'branch': 'sol-v10-transport'}
+SHARED_SEALED_ANCESTOR = {
+    'throughSequence': 7756, 'eventCount': 7757, 'lastEventID': 'evt_23a4a8bea001pDxmUd0tNgclcf',
+    'lastSealHash': 'b0514de0c885fedb88ce789f95d300458d46d327ac5e5a7d9a68bb38cf6d5e24',
+    'rawEventsSHA256': '0d93caeabbaea241e21663ecd18c788494594a8ed4f784dc2132ba7c8a489b40',
+}
+HISTORICAL_CHECKPOINT_ID = '6249583c4c1245118bc9277594d6fcb8'
+HISTORICAL_INVENTORY_SHA256 = 'f186b24bafe00aa15b90e630f5a453878fcdd7d1ed7e60becc1455f600f52f0f'
+HISTORICAL_FACTS_SHA256 = '313dcf15ca624ff4269a294107aab4ab54d335abbbc38d54c1125c1b77314570'
+HISTORICAL_PREFIX_SHA256 = '8ffc3f09068d0f230c9b143cf9cdca3f1b4496d8e4e921f43d314423606babfe'
 CHECKPOINT = {'checkpointID': 'd45fa3d57a29444688b5c46f6d12e781',
               'receiptSHA256': 'a1da5a5997f3183b77e9a903ca411508b44879aa071d0b93f9418caaf5090512',
               'ciphertextSHA256': '0127070f8ab34417647db5e2f92764f54203203a2798efe22aaf53cb1038339e',
               'ciphertextBytes': 978132146}
-RETIRED_RUNS = frozenset((46773168140, 46811122274, 46860061545, 46870857460, 46952562052, SOURCE_HOST['runID']))
+RETIRED_RUNS = frozenset((46773168140, 46811122274, 46860061545, 46870857460, 46952562052,
+                         SOURCE_HOST['runID'], HISTORICAL_EXECUTION_HOST['runID']))
 PREDECESSOR_COLD = {
     'executionHost': SOURCE_HOST,
     'sourceManifestSHA256': 'c8ae82fc1df4b2f34abf39e6ed41aa310b0c9c8642a4009d9186e9f3a92b2229',
     'gateSHA256': '3cd0cb05a0a237b71e66a1a8e43bc662573c11ef03127361b8b70e0fc5c313db',
     'receiptSHA256': 'ef8047e61aa4c3ece4778a0927cf84a795a35ecea241250919553768e8a807f9',
     'bundleSHA256': 'adbd4df1ef2c6970b0c782a0baf77ff35d45c9681d5a4c77c55469f0c4b0815a',
+    'historicalOnly': True,
+}
+HISTORICAL_EXECUTION_COLD = {
+    'executionHost': HISTORICAL_EXECUTION_HOST,
+    'sourceManifestSHA256': '3b8049ca564413caf1067e17f4fe8d87dfad15619a1999b73efe6c684759c3db',
+    'gateSHA256': '2128efd417cfb82cc25298bb819cc62053a18fe4867bdaf4788f3e62939b9d57',
+    'receiptSHA256': '0a77e9f4a9b63f4c4f354d9bbdca7ead7702d9e4384c81aba1f5b78b824f14a0',
+    'bundleSHA256': '568a20101d4e8718c03cdab3e1a7e91ddf65e2bc80fcb4e31e0d8ef08128ec04',
+    'sameIDRenewal': {
+        'sourceManifestSHA256': '7937df78f081c1dc676321d288a2539c7cf8af7ed24ae06166e5b7b754aa231f',
+        'receiptSHA256': '62ae3c842a41a6e95b98cbbf11e90fabdfbcc7f0fd06f64d74b97298ef374b01',
+        'qualificationSHA256': 'e5822ba139417be3749c1a88a4a2fad298b9cf80de9706522d2485cca8d5e38c'},
     'historicalOnly': True,
 }
 HISTORY = {'coldSourceManifestSHA256': 'c670edc45951d1099190d8b9ca2c2026f118c6a4e80f03b98132fcc4645cd523',
@@ -156,8 +180,9 @@ def package(files, expected):
     need(digest(manifest.get('qualifiedWatcherSHA256'))
          and manifest['qualifiedWatcherSHA256'] == historical['qualifiedWatcherSHA256'],
          'qualified watcher projection differs')
-    need(manifest.get('predecessorColdEvidence') == PREDECESSOR_COLD,
-         'historical predecessor COLD evidence differs')
+    need(manifest.get('predecessorColdEvidence') == PREDECESSOR_COLD
+         and manifest.get('historicalExecutionColdEvidence') == HISTORICAL_EXECUTION_COLD,
+         'historical COLD lineage differs')
     return manifest
 
 def source_qualification(bundle, files, manifest, qualifier, expected):
@@ -196,7 +221,23 @@ def restoration(value):
          and value.get('checkpointSourceHost') == SOURCE_HOST and value.get('nativeProofHost') == SOURCE_HOST,
          'checkpoint source and native proof hosts differ')
     actual_host(value['executionHost'])
-    need(all(value['checkpoint'].get(key) == pin for key, pin in CHECKPOINT.items()), 'actual final checkpoint differs')
+    active = value['activeSourceCheckpoint']
+    closed = value['historicalExecutionCheckpoint']
+    archived_round = value['closedExecutorRound']
+    need(value['checkpoint'] == active and all(active.get(key) == pin for key, pin in CHECKPOINT.items())
+         and value['terminalPrefix'] == value['sharedSealedAncestor'] == SHARED_SEALED_ANCESTOR
+         and value['sealedParentPrefixSHA256'] == SHARED_SEALED_ANCESTOR['rawEventsSHA256']
+         and value['originalReviewAbsent'] is True, 'active 7756 checkpoint differs')
+    need(closed['checkpointSourceHost'] == archived_round['executionHost'] == HISTORICAL_EXECUTION_HOST
+         and closed['checkpoint']['checkpointID'] == HISTORICAL_CHECKPOINT_ID
+         and closed['sourceDatabaseInventorySHA256'] == HISTORICAL_INVENTORY_SHA256
+         and closed['nativeBoundaryFactsSHA256'] == HISTORICAL_FACTS_SHA256
+         and closed['terminalPrefix'] == archived_round['terminalPrefix']
+         and closed['terminalPrefix']['throughSequence'] == 7911
+         and closed['terminalPrefix']['rawEventsSHA256'] == HISTORICAL_PREFIX_SHA256
+         and closed['historicalOnly'] is True and archived_round['historicalOnly'] is True
+         and value['archivedReviewObserved'] is True and value['historicalAuthorityPortable'] is False,
+         'closed sibling execution and its COLD remain historical')
     pins = value['transportPins']
     need({'bindingSHA256', 'transportMapSHA256', 'restorationReadbackSHA256',
           'sourceDatabaseInventorySHA256', 'nativeBoundaryFactsSHA256'} <= set(pins)

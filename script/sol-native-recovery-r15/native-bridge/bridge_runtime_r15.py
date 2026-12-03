@@ -44,14 +44,15 @@ def provenance(prepared):
     return {'schema': 'sol-native-recovery-observation-provenance-r15',
             'executionHost': prepared['executionHost'], 'sourceManifestSHA256': prepared['sourceManifestSHA256'],
             'checkpointSourceHost': dict(b.SOURCE_HOST), 'historicalNativeProofHost': dict(b.SOURCE_HOST),
-            'campaign': prepared['campaign'], 'oldPlanC6ValidationRelabeled': False,
+            'campaign': prepared['campaign'], **b.checkpoint_lineage(prepared),
+            'oldPlanC6ValidationRelabeled': False,
             'nativeInputSubmittedByObserver': False}
 
 def environment(packet, prepared, context, env):
     observed = b.parsed(b.unpack(packet['observation']))
     p.checked_observation(prepared, observed, env)
     env['contract'].bind_plan(prepared, observed)
-    before = g.guard(prepared, context, env, expected=observed['parentHead'], idle=True,
+    before = g.guard(prepared, context, env, expected=prepared['expectedSequence'], idle=True,
                      plan_observation=observed)
     current = before['credentialCurrent']['process']
     expected = {key: current[key] for key in env['launch'].IDENTITY}
@@ -91,6 +92,7 @@ def execute(packet, context, env, manifest):
         'phase': prepared['phase'], 'executionHost': prepared['executionHost'],
         'sourceManifestSHA256': manifest, 'campaign': prepared['campaign'],
         'checkpointSourceHost': dict(b.SOURCE_HOST), 'historicalNativeProofHost': dict(b.SOURCE_HOST),
+        **b.checkpoint_lineage(prepared),
         'preparationSHA256': b.sha(prepared_raw), 'requestSHA256': prepared['request']['sha256'],
         'beforeSequence': prepared['expectedSequence'], 'before': before, 'evidence': evidence,
         'nativeInputSubmitted': False, 'ownerConsentCreated': False,
@@ -105,7 +107,7 @@ def execute(packet, context, env, manifest):
     supplied_raw = b.unpack(packet['inspection']); supplied = b.parsed(supplied_raw)
     for name in ('schema', 'state', 'phase', 'executionHost', 'sourceManifestSHA256', 'campaign',
                  'checkpointSourceHost', 'historicalNativeProofHost', 'preparationSHA256', 'requestSHA256',
-                 'beforeSequence', 'nativeInputSubmitted'):
+                 'beforeSequence', 'nativeInputSubmitted', *b.LINEAGE_FIELDS):
         b.need(supplied.get(name) == inspection[name], 'Matching exact current inspection required')
     b.need(supplied['before']['baselinePrefix'] == before['baselinePrefix'], 'Source native prefix changed after inspection')
     env['engine'].directory(g.ROUND); env['engine'].directory(folder)
@@ -130,6 +132,7 @@ def execute(packet, context, env, manifest):
         'executionHost': prepared['executionHost'], 'sourceManifestSHA256': manifest,
         'checkpointSourceHost': dict(b.SOURCE_HOST), 'historicalNativeProofHost': dict(b.SOURCE_HOST),
         'campaignSHA256': prepared['campaign']['sha256'], 'beforeSequence': prepared['expectedSequence'],
+        **b.checkpoint_lineage(prepared),
         'preparationSHA256': b.sha(prepared_raw), 'requestSHA256': b.sha(request_raw),
         'inputSHA256': b.sha(b.encoded(prepared['input'])), 'inspectionSHA256': b.sha(supplied_raw),
         'attemptedAt': g.now(), 'baselinePrefix': before['baselinePrefix'], 'before': before,

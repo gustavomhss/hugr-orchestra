@@ -25,7 +25,7 @@ class CurrentAuthorityTests(unittest.TestCase):
         self.assertEqual(owner, self.x.owner)
         self.assertEqual(provenance["executionHost"], self.x.host)
         self.assertEqual(result["c6ValidationReviewHost"], self.x.host)
-        self.assertEqual(result["planCurrentOrigin"], self.x.b.SOURCE_HOST)
+        self.assertEqual(result["planCurrentOrigin"], self.x.b.PLAN_SOURCE_HOST)
         self.assertNotEqual(result["c6ValidationReviewHost"], result["planCurrentOrigin"])
         self.assertFalse(result["historicalR14PlanC6ValidationReusedAsCurrent"])
         self.assertEqual(result["nativeAuthority"]["taskID"], self.x.held["taskID"])
@@ -77,6 +77,21 @@ class CurrentAuthorityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.package.r15_authority_evidence.checked_bundle(self.package, self.x.links, self.x.evidence,
                 self.package.nativeEnv["common"].SOURCE_HOST, self.x.pins)
+
+    def test_compact_handoff_readbacks_bind_only_exact_ledger_owner_bytes(self):
+        evidence, refs = self.x.evidence, self.x.refs
+        owner_raw = evidence.raw[refs["ownerPreparation"]]
+        reference = self.package.handoff.preparation_reference(owner_raw)
+        records = {"firstDispatch": self.x.dispatch, "heldObservation": self.x.held}
+        for field, record in records.items():
+            evidence.add(refs[field], self.x.b.encoded(dict(record, handoffPreparationReference=reference)))
+        result, *_ = self.x.check()
+        for field in records:
+            self.assertEqual(result["currentReadbacks"][field]["handoffPreparationReference"], reference)
+        wrong = dict(reference, bytes=reference["bytes"] + 1)
+        evidence.add(refs["heldObservation"], self.x.b.encoded(dict(self.x.held, handoffPreparationReference=wrong)))
+        with self.assertRaisesRegex(ValueError, "references different owner preparation bytes"):
+            self.x.check()
 
     def test_actual_current_review_raw_cannot_be_replaced_by_history(self):
         self.x.evidence.add(self.x.refs["currentReview"], self.x.bound["campaign"]["history"]["validationRaw"])
@@ -204,8 +219,11 @@ class CurrentAuthorityTests(unittest.TestCase):
         self.assertEqual(value["historicalNativeProofHost"], self.x.b.HISTORICAL_VALIDATION_HOST)
         self.assertNotEqual(value["originalPlanManifestSHA256"], self.x.bound["authority"]["sourceManifestSHA256"])
         archived = self.package.r15_history_evidence.archived_plan(self.package, self.x.bound)
-        self.assertEqual(archived["planCurrentOrigin"], self.x.b.SOURCE_HOST)
-        self.assertEqual(archived["terminalPrefix"]["throughSequence"], self.x.b.BASELINE)
+        self.assertEqual(archived["planCurrentOrigin"], self.x.b.PLAN_SOURCE_HOST)
+        self.assertEqual(archived["terminalPrefix"]["throughSequence"], self.x.b.PLAN_BASELINE)
+        self.assertEqual(archived["sharedSealedAncestor"], archived["terminalPrefix"])
+        self.assertEqual(archived["historicalExecutionCheckpoint"]["checkpointSourceHost"],
+                         self.x.b.HISTORICAL_EXECUTION_HOST)
         self.assertEqual(archived["sourceRawSHA256"]["observerStderr"],
                          self.x.bound["authority"]["archivedObserverStderrSHA256"])
         self.assertTrue(archived["originalFinalCustodyFailureRetained"])
@@ -244,6 +262,11 @@ class CurrentAuthorityTests(unittest.TestCase):
         pins[1]["rawDataSHA256"] = "0" * 64
         wrong_restore = dict(campaign["restoration"], preservedPlanAndCurrent=pins)
         with self.assertRaisesRegex(ValueError, "source record attested at restore"):
+            check(self.package, dict(bound, campaign=dict(campaign, restoration=wrong_restore)))
+        sibling = copy.deepcopy(campaign["restoration"]["historicalExecutionCheckpoint"])
+        sibling["terminalPrefix"] = bound["baselinePrefix"]
+        wrong_restore = dict(campaign["restoration"], historicalExecutionCheckpoint=sibling)
+        with self.assertRaisesRegex(ValueError, "historical sibling"):
             check(self.package, dict(bound, campaign=dict(campaign, restoration=wrong_restore)))
 
     def test_current_inventory_or_gate_cannot_be_swapped_with_historical_evidence(self):

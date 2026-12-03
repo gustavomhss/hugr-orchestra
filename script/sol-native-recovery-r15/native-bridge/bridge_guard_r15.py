@@ -163,7 +163,7 @@ def prior_phases(db, prepared, env, plan_observation=None):
            'Restored plan evidence or actual successor C6 changed')
     check_observation_records(db, observed)
     if 'additiveRound' in validation['sources']:
-        verify_additive_history(db, validation)
+        verify_additive_history(validation, env['campaign']['restoration'])
     if prepared['phase'] == 'review':
         b.need(regular(ROUND / p.phase_dir(validation) / 'prepared.json', mode=0o600) == b.encoded(validation),
                'Actual new validation preparation changed')
@@ -172,24 +172,16 @@ def prior_phases(db, prepared, env, plan_observation=None):
         check_observation_records(db, observed)
     return bound['planRevisionID']
 
-def verify_additive_history(db, validation):
-    prior = p.additive.prior_round(b.parsed(b.unpack(validation['sources']['additiveRound'])))
-    for phase in ('validation', 'review'):
-        folder = ROUND / phase
-        b.need(regular(folder / 'prepared.json', mode=0o600) == prior[phase + 'Preparation']
-               and regular(folder / 'attempt.json', mode=0o600) == prior[phase + 'Attempt'],
-               'Preserved original phase material changed: ' + phase)
-        check_observation_records(db, b.parsed(prior[phase + 'Observation']))
-    refusal = json.loads(prior['recorderRefusal'])
-    for identity, seq, kind, data in refusal['reviewer']:
-        actual = db.execute('SELECT seq,type,data FROM event WHERE aggregate_id=? AND id=?',
-                            (refusal['reviewerSession'], identity)).fetchone()
-        b.need(actual is not None and actual[:2] == (seq, kind) and json.loads(actual[2]) == data,
-               'Actual refusal in the previous Lucy Session changed')
-    b.need(not any(row['type'].startswith('maestro.review.received.')
-                   and row['data'].get('validationRecordID') == p.additive.VALIDATION_ID
-                   for row in events_after(db, p.additive.VALIDATION_SEQUENCE)),
-           'A receipt appeared for the prior VALID; reconcile before the new round')
+def verify_additive_history(validation, restored):
+    state = validation['state']
+    closed = restored['closedExecutorRound']
+    b.need(b.checkpoint_lineage(state) == b.checkpoint_lineage(restored)
+           and state['closedExecutorRound'] == closed
+           and state['priorNativeRound'] == closed['priorNativeRound']
+           and state['additiveC2'] == closed['additiveC2']
+           and closed['executionHost'] == b.HISTORICAL_EXECUTION_HOST
+           and closed['historicalOnly'] is True,
+           'Exact archived sibling executor and retained refusal required')
 
 
 def parent_tail(db, head):
@@ -210,7 +202,8 @@ def guard(prepared, context, env, *, expected=None, idle=False, admission=False,
     b.need(sys.platform.startswith('linux'), 'Actual Linux host required')
     bound = env['campaign']
     b.need(prepared['campaign'] == bound['descriptor']
-           and prepared['executionHost'] == bound['restoration']['executionHost'],
+           and prepared['executionHost'] == bound['restoration']['executionHost']
+           and b.checkpoint_lineage(prepared) == b.checkpoint_lineage(bound['restoration']),
            'Current phase/campaign execution host differs')
     actual = verified_restoration(context, env, idle=idle)
     b.need(actual['proof'] == bound['restoration'], 'Actual current restoration differs from prepared proof')
@@ -237,12 +230,10 @@ def guard(prepared, context, env, *, expected=None, idle=False, admission=False,
                        for event in successor_events),
                'Successor operations cannot call plan or context recording')
         baseline = prefix(db, b.BASELINE)
-        b.need(baseline == bound['archivedPlan']['boundary']['terminalPrefix'],
-               'Original plan and CURRENT prefix/seals differ on the successor')
-        initial = db.execute('SELECT type,data FROM event WHERE aggregate_id=? AND seq=?',
-                              (b.SID, b.BASELINE)).fetchone()
-        b.need(initial and initial[0] == 'session.next.step.ended.2'
-               and json.loads(initial[1]).get('finish') == 'stop', 'Actual final source boundary differs')
+        b.need(baseline == bound['restoration']['sharedSealedAncestor']
+               == bound['archivedPlan']['boundary']['terminalPrefix'],
+               'Preserved checkpoint or original plan and CURRENT prefix/seals differ')
+        b.need(b.native_terminal(parent_tail(db, b.BASELINE)), 'Actual final source boundary differs')
         # These rows are actual immutable source history, not filesystem-stage claims from the ended host.
         for record in bound['history']['observation']['events']:
             native_record(db, record)
@@ -273,6 +264,7 @@ def guard(prepared, context, env, *, expected=None, idle=False, admission=False,
     return {'schema': 'sol-native-recovery-guard-r15', 'observedAt': now(),
             'executionHost': prepared['executionHost'], 'checkpointSourceHost': dict(b.SOURCE_HOST),
             'historicalNativeProofHost': dict(b.SOURCE_HOST),
+            **b.checkpoint_lineage(prepared),
             'sourceManifestSHA256': prepared['sourceManifestSHA256'],
             'parentHead': head, 'baselinePrefix': baseline,
             'currentRestoration': actual, 'credentialCurrent': credential_current,

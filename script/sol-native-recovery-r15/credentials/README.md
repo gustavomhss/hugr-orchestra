@@ -4,16 +4,18 @@ This package consumes the final d327 checkpoint
 d45fa3d57a29444688b5c46f6d12e781 at parent sequence 7756 from the closed
 host 47037069403 / 144015895933 / attempt 1. The execution host is a
 separately observed, distinct Actions host. The restored plan and CURRENT
-retain their original provenance. This package creates no plan, CURRENT,
-VALID, review, owner grant, arm, Task, C, landing, or Atlas authority.
+retain their original provenance. The isolated successor uses the active
+7756 database. The closed 7911 executor is retained as a separate historical
+execution with the same sealed ancestor.
 
 The actual checkpoint inventory and restoration prove nine existing credential
 identities whose values were redacted to "{}" by d327. The earlier sealed rows
 and same-ID refresh remain historical evidence; encrypted credentials and the
 old native cipher key are not restored or relabeled as current credentials.
-The source manifest separately pins the predecessor's R15 COLD bundle,
-receipt, and gate as historical records. The successor requires its own
-COLD receipt, gate, and durable custody acknowledgment.
+The source manifest pins the 7756 active source's historical COLD evidence
+and separately pins the 7911 executor's historical COLD and same-ID renewal.
+The successor requires its own COLD receipt, gate and fresh durable custody
+acknowledgment from its own watcher.
 
 ## Composition and boundaries
 

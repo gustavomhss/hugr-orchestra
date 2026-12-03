@@ -25,16 +25,17 @@ def bind_assets(bundle, restoration, no_execution):
     values = {name: json.loads(data) for name, data in raw.items() if name != 'observerStderr'}
     prep, admission, diagnostic, receipt, boundary = (
         values[name] for name in ('preparation', 'admission', 'diagnostic', 'receipt', 'boundary'))
-    b.need(all(value['executionHost'] == b.SOURCE_HOST for value in (prep, admission, diagnostic, receipt))
-           and boundary['historicalExecutionHost'] == b.SOURCE_HOST
-           and boundary['historicalClosedCheckpointID'] == b.CHECKPOINT_ID,
+    b.need(all(value['executionHost'] == b.PLAN_SOURCE_HOST for value in (prep, admission, diagnostic, receipt))
+           and boundary['historicalExecutionHost'] == b.PLAN_SOURCE_HOST
+           and boundary['historicalClosedCheckpointID'] == b.PLAN_CHECKPOINT_ID,
            'Archived plan and checkpoint must identify the same closed executor')
     b.need(receipt['disposition'] == 'archived-plan-and-current-reconciled-for-evidence'
            and receipt['nativeInputResubmitted'] is False and receipt['nativeRecordsRewritten'] is False
            and receipt['currentExecutionAuthorityCreated'] is False
            and receipt['originalObserverVerdict'] == restoration['originalObserverVerdict']
            and restoration['originalObserverStderrSHA256'] == PINS['observerStderr']
-           and restoration['sealedParentPrefixSHA256'] == PREFIX_SHA256
+           and restoration['archivedPlanPrefixSHA256'] == PREFIX_SHA256
+           and boundary['terminalPrefix'] == restoration['sharedSealedAncestor']
            and boundary['originalFinalCustodyFailureRetained'] is True
            and boundary['reconciliationSHA256'] == PINS['receipt'],
            'Reconciliation must preserve both original refusals and create no authority')
@@ -46,8 +47,8 @@ def bind_assets(bundle, restoration, no_execution):
     rows = diagnostic['events']
     b.need(diagnostic['readOnly'] is True and diagnostic['nativeInputSubmittedByReadback'] is False
            and diagnostic['afterSequence'] == b.CATALOG_BASELINE
-           and diagnostic['parentHead'] == b.BASELINE
-           and [event['seq'] for event in rows] == list(range(b.CATALOG_BASELINE + 1, b.BASELINE + 1)),
+           and diagnostic['parentHead'] == b.PLAN_BASELINE
+           and [event['seq'] for event in rows] == list(range(b.CATALOG_BASELINE + 1, b.PLAN_BASELINE + 1)),
            'Complete archived plan event window required')
     by_seq = {event['seq']: event for event in rows}
     actual = json.loads(by_seq[7731]['rawData'])['input']
@@ -67,15 +68,15 @@ def bind_assets(bundle, restoration, no_execution):
 
 def observation(archive):
     return {'schema': 'sol-restored-native-plan-evidence-7756',
-            'executionHost': dict(b.SOURCE_HOST), 'checkpointID': b.CHECKPOINT_ID,
-            'parentHead': b.BASELINE, 'eventPrefix': archive['boundary']['terminalPrefix'],
+            'executionHost': dict(b.PLAN_SOURCE_HOST), 'checkpointID': b.PLAN_CHECKPOINT_ID,
+            'parentHead': b.PLAN_BASELINE, 'eventPrefix': archive['boundary']['terminalPrefix'],
             'events': archive['events'], 'nativeInputSubmitted': False,
             'reconciliationSHA256': PINS['receipt'], 'observerStderrSHA256': PINS['observerStderr'],
             'executionAuthorityCreated': False}
 
 
 def c6_bindings(prepared, observed, bound):
-    b.need(prepared['phase'] == 'plan' and prepared['planCurrentOrigin'] == b.SOURCE_HOST
+    b.need(prepared['phase'] == 'plan' and prepared['planCurrentOrigin'] == b.PLAN_SOURCE_HOST
            and prepared['input'] == bound['archivedPlan']['actualInput']
            and observed == observation(bound['archivedPlan'])
            and prepared['executionHost'] == bound['restoration']['executionHost'],

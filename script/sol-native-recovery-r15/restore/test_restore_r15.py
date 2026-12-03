@@ -51,7 +51,8 @@ def fixture(contract=None):
             'headEventType': 'session.next.step.ended.2', 'headType': 'session.next.step.ended.2',
             'headRawDataSHA256': c.sha(('synthetic-data-' + str(i)).encode()),
             'rawEventsSHA256': c.sha(('synthetic-prefix-' + str(i)).encode()),
-            'sealHash': c.sha(('synthetic-seal-' + str(i)).encode())})
+            'sealHash': c.SHARED_SEALED_ANCESTOR['lastSealHash'] if i == 0
+                        else c.sha(('synthetic-seal-' + str(i)).encode())})
     relevant = {row['id']: {key: row[key] for key in ('id', 'head', 'eventCount', 'headEventID',
                 'headEventType', 'rawEventsSHA256', 'sealHash')} for row in sessions}
     inventory = {'kind': 'sol-read-only-final-checkpoint-inventory-7756',
@@ -178,7 +179,7 @@ class BoundaryAndProofTests(unittest.TestCase):
 
     def test_execution_host_cannot_be_any_historical_host(self):
         with fixture() as f:
-            for run in (46773168140, 46811122274, 46860061545, 46870857460, 46952562052, 47037069403):
+            for run in (46773168140, 46811122274, 46860061545, 46870857460, 46952562052, 47037069403, 47108146458):
                 with self.subTest(run=run), self.assertRaises(ValueError):
                     c.validate_host(dict(f.host, runID=run))
 
@@ -199,11 +200,70 @@ class BoundaryAndProofTests(unittest.TestCase):
             self.assertEqual(set(value['transportPins']), set(c.TRANSPORT_KEYS + c.SOURCE_KEYS))
             self.assertEqual(value['sourceBoundary'], c.project_boundary(f.facts))
             self.assertTrue(value['originalReviewAbsent'])
+            self.assertTrue(value['archivedReviewObserved'])
+            self.assertEqual(value['activeSourceCheckpoint'], value['checkpoint'])
+            self.assertEqual(value['sharedSealedAncestor'], value['terminalPrefix'])
+            self.assertEqual(value['sharedSealedAncestor']['throughSequence'], 7756)
+            self.assertEqual(value['historicalExecutionCheckpoint'], c.HISTORICAL_EXECUTION)
+            self.assertEqual(value['historicalExecutionCheckpoint']['terminalPrefix']['throughSequence'], 7911)
+            self.assertEqual(value['closedExecutorRound']['executionHost'], c.HISTORICAL_EXECUTION_HOST)
+            self.assertTrue(value['closedExecutorRound']['historicalOnly'])
             self.assertEqual(value['preservedPlanAndCurrent'], c.PLAN_AND_CURRENT)
             self.assertEqual(value['sealedParentPrefixSHA256'], c.PARENT_SEALED_PREFIX_SHA256)
             self.assertEqual(value['originalObserverStderrSHA256'], c.ORIGINAL_OBSERVER_STDERR_SHA256)
             self.assertFalse(value['checkpoint']['sourceDeliberateStopAndFinalCustodyPassed'])
             self.assertFalse(value['historicalAuthorityPortable'])
+
+    def test_closed_checkpoint_evidence_requires_all_readonly_files_and_the_common_prefix(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            directory = Path(scratch).resolve() / 'historical-execution-checkpoint-7911'
+            directory.mkdir(mode=0o700)
+            closed = copy.deepcopy(c.HISTORICAL_EXECUTION)
+            checkpoint = closed['checkpoint']
+            host = c.HISTORICAL_EXECUTION_HOST
+            inventory = {'kind': 'sol-read-only-final-checkpoint-inventory-7911', 'executionHost': None,
+                         'checkpointSourceHost': host, 'nativeProofHost': host}
+            stream = {'sourceCheckpointID': checkpoint['checkpointID'], 'pairedFiles': checkpoint['pairedFiles'],
+                      'originalAgeTimeoutSeconds': 120}
+            receipt = {'checkpointID': checkpoint['checkpointID'], 'ciphertextSHA256': checkpoint['ciphertextSHA256']}
+            source = dict(receipt, restored=True, providerExecutionStarted=False)
+            records = {
+                'database-inventory.json': inventory, 'streaming-provenance.private.json': stream,
+                'source-checkpoint-receipt.json': receipt, 'source-checkpoint-restoration.json': source,
+            }
+            closed.update(sourceDatabaseInventorySHA256=c.sha(c.encoded(inventory)),
+                          streamingProvenanceSHA256=c.sha(c.encoded(stream)))
+            facts = {'schema': 'sol-native-boundary-facts-7911', 'executionHost': None,
+                     'checkpointSourceHost': host, 'nativeProofHost': host, 'planCurrentOrigin': c.SOURCE_HOST,
+                     'sourceDatabaseInventorySHA256': closed['sourceDatabaseInventorySHA256'],
+                     'sourceCheckpoint': {name: item for name, item in checkpoint.items()
+                                          if name not in ('sourceKind', 'credentialCount', 'transportMode')},
+                     'sealedParentPrefixes': {'7756': c.SHARED_SEALED_ANCESTOR, '7911': closed['terminalPrefix']},
+                     'streamedRestore': {'sourceManifestSHA256': c.HISTORICAL_STREAMING_SOURCE_MANIFEST_SHA256,
+                         'provenanceSHA256': closed['streamingProvenanceSHA256'], 'provenance': stream},
+                     'preservedNativeMilestones': [dict(c.PLAN_AND_CURRENT[0], role='plan'),
+                         dict(c.PLAN_AND_CURRENT[1], role='current'),
+                         *(dict(item, role=role) for role, item in c.ARCHIVED_MILESTONES.items())],
+                     'closedExecutorState': c.CLOSED_EXECUTOR_STATE,
+                     'archivedAuthorityDisposition': 'actual-approve-on-closed-executor',
+                     'historicalAuthorityPortable': False, 'currentExecutionAuthorityCreated': False}
+            records['native-boundary-facts.json'] = facts
+            pins = {}
+            for name, value in records.items():
+                data = c.encoded(value)
+                path = directory / name
+                path.write_bytes(data)
+                path.chmod(0o400)
+                pins[name] = {'bytes': len(data), 'sha256': c.sha(data), 'mode': 0o400}
+            with mock.patch.multiple(c, HISTORICAL_EXECUTION=closed, HISTORICAL_FILES=pins):
+                self.assertEqual(c.verify_historical_execution_files(directory), closed)
+                path = directory / 'streaming-provenance.private.json'
+                path.chmod(0o600)
+                with self.assertRaisesRegex(ValueError, 'Pinned file differs'):
+                    c.verify_historical_execution_files(directory)
+                path.unlink()
+                with self.assertRaisesRegex(ValueError, 'historical execution evidence directory'):
+                    c.verify_historical_execution_files(directory)
 
     def test_raw_bundle_tamper_is_not_replaced_by_a_claimed_hash(self):
         with fixture() as f:

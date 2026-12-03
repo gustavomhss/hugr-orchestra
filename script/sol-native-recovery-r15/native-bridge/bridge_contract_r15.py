@@ -110,8 +110,33 @@ def restoration(bundle, env):
     b.need(proof.get('schema') == 'sol-transport-restoration-proof-r15',
            'Qualified R15 restoration proof required')
     b.exact_hosts(proof)
-    b.need(proof['checkpoint']['checkpointID'] == b.CHECKPOINT_ID,
-           'Exact final source checkpoint required')
+    ancestor = proof['sharedSealedAncestor']
+    b.need(proof['checkpoint']['checkpointID'] == env['restorationContract'].CHECKPOINT['checkpointID']
+           and proof['activeSourceCheckpoint'] == proof['checkpoint']
+           and proof['terminalPrefix'] == ancestor
+           and ancestor['throughSequence'] == b.BASELINE
+           and ancestor['rawEventsSHA256'] == proof['sealedParentPrefixSHA256'] == archived.PREFIX_SHA256,
+           'Exact active 7756 checkpoint and shared sealed ancestor required')
+    historical = proof['historicalExecutionCheckpoint']
+    closed = proof['closedExecutorRound']
+    b.need(type(historical) is dict and set(historical) ==
+           {'checkpointSourceHost', 'checkpoint', 'terminalPrefix', 'sourceDatabaseInventorySHA256',
+            'nativeBoundaryFactsSHA256', 'streamingProvenanceSHA256', 'historicalOnly'}
+           and historical['checkpointSourceHost'] == closed['executionHost'] == b.HISTORICAL_EXECUTION_HOST
+           and historical['checkpoint']['checkpointID'] != proof['checkpoint']['checkpointID']
+           and historical['terminalPrefix'] == closed['terminalPrefix']
+           and historical['terminalPrefix']['throughSequence'] == b.HISTORICAL_EXECUTION_BASELINE
+           and all(b.digest(historical[key]) for key in ('sourceDatabaseInventorySHA256',
+               'nativeBoundaryFactsSHA256', 'streamingProvenanceSHA256'))
+           and historical['historicalOnly'] is True
+           and proof['originalReviewAbsent'] is True and proof['archivedReviewObserved'] is True
+           and proof['historicalAuthorityPortable'] is False
+           and closed['authority'] == additive.CLOSED_AUTHORITY
+           and closed['historicalOnly'] is True
+           and closed['validation']['id'] == additive.CLOSED_VALIDATION
+           and closed['approvedReview']['id'] == additive.CLOSED_APPROVE
+           and closed['approvedReview']['seq'] == 7832,
+           'Closed executor authority is eligible only as exact archival evidence')
     pins = proof.get('transportPins')
     b.need(isinstance(pins, dict) and set(pins) ==
            {'bindingSHA256', 'transportMapSHA256', 'restorationReadbackSHA256',
@@ -128,9 +153,10 @@ def campaign(campaign_raw, env):
     history = historical(b.parsed(b.unpack(value['history'])), env)
     restored = restoration(b.parsed(b.unpack(value['restoration'])), env)
     pins = restored['transportPins']
-    b.need(pins['sourceDatabaseInventorySHA256'] == b.SOURCE_INVENTORY_SHA256
-           and pins['nativeBoundaryFactsSHA256'] == b.SOURCE_FACTS_SHA256,
-           'Exact 7756 source inventory and native boundary facts required')
+    restore_contract = env['restorationContract']
+    b.need(pins['sourceDatabaseInventorySHA256'] == restore_contract.INVENTORY_SHA256
+           and pins['nativeBoundaryFactsSHA256'] == restore_contract.FACTS_SHA256,
+           'Exact active 7756 inventory and native boundary facts required')
     archived_plan = archived.bind_assets(b.parsed(b.unpack(value['archivedPlan'])),
         restored, env['contract'].no_execution)
     cold = env['credentials'].validate_bundle(b.parsed(b.unpack(value['cold'])), restored,
@@ -150,6 +176,7 @@ def base_preparation(phase, native_input, bound, manifest, expected, sources, en
             'checkpointSourceHost': dict(b.SOURCE_HOST), 'historicalNativeProofHost': dict(b.SOURCE_HOST),
             'sourceManifestSHA256': manifest, 'qualifiedDependencies': dict(env['dependencyPins']),
             'campaign': bound['descriptor'],
+            **b.checkpoint_lineage(bound['restoration']),
             'transportPins': dict(bound['restoration']['transportPins'], coldGateSHA256=bound['cold']['gateSHA256']),
             'expectedSequence': expected, 'input': native_input,
             **({'request': b.asset(env['contract'].request(phase, native_input))} if phase != 'plan' else {}),
@@ -161,7 +188,7 @@ def prepare_plan(campaign_raw, manifest, env):
     bound = campaign(campaign_raw, env)
     env['campaign'] = bound
     result = base_preparation('plan', bound['archivedPlan']['actualInput'], bound, manifest, b.BASELINE, {}, env)
-    result['planCurrentOrigin'] = dict(b.SOURCE_HOST)
+    result['planCurrentOrigin'] = dict(b.PLAN_SOURCE_HOST)
     result['c2Qualification'] = copy.deepcopy(bound['history']['plan']['c2Qualification'])
     return result
 
@@ -216,9 +243,14 @@ def check_launch(report, plan, env):
 def check_c6(report, plan, observed, modules, env):
     result = env['documents'].check_c6(report, plan, observed, modules)
     check_launch(report, plan, env)
-    b.need(report['campaign'] == plan['campaign'] and report['planCurrentOrigin'] == b.SOURCE_HOST
-           and report['checkpointSourceHost'] == report['historicalNativeProofHost'] == b.SOURCE_HOST,
-           'Fresh C6 source and historical evidence origins differ')
+    b.need(report['campaign'] == plan['campaign'] and report['planCurrentOrigin'] == b.PLAN_SOURCE_HOST
+           and report['checkpointSourceHost'] == report['historicalNativeProofHost'] == b.SOURCE_HOST
+           and b.checkpoint_lineage(report) == b.checkpoint_lineage(plan)
+           and all(guard['parentHead'] == plan['expectedSequence']
+                   and guard['baselinePrefix'] == plan['sharedSealedAncestor']
+                   and b.checkpoint_lineage(guard) == b.checkpoint_lineage(plan)
+                   for guard in (report['before'], report['after'])),
+           'Fresh C6 source, current parent and historical evidence origins differ')
     return result
 
 PRIOR_C6_MANIFEST = '643c477f3bed2923e826bd5e44e1c44f1eac8ef3ec2e6263d123f07d4c2627ac'
@@ -306,12 +338,10 @@ def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, e
     bound = campaign(campaign_raw, env)
     env['campaign'] = bound
     plan = b.parsed(plan_raw)
-    prior_proof = None
-    if plan['sourceManifestSHA256'] != manifest:
-        b.need(plan['sourceManifestSHA256'] == PRIOR_C6_MANIFEST, 'Unexpected previous C6 issuer')
-        prior_proof = c6_source_qualification(plan_raw, observed_raw, c6_raw, prior_c6_qualification, env)
-    else:
-        b.need(prior_c6_qualification is None, 'Current C6 must not claim the earlier source qualification')
+    b.need(plan['sourceManifestSHA256'] == manifest and prior_c6_qualification is None,
+           'Fresh 7756 restart VALID requires C6 produced by this executor and qualified source')
+    b.need(additive_round_raw is not None and credential_renewal_raw is None,
+           'Fresh 7756 restart VALID requires qualified additive C2 and fresh COLD')
     plan = validate_preparation(campaign_raw, plan, plan['sourceManifestSHA256'], env)
     b.need(plan['phase'] == 'plan', 'Current R15 plan preparation required')
     observed = b.parsed(observed_raw); report = b.parsed(c6_raw)
@@ -319,33 +349,33 @@ def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, e
     bindings, delivery, readable, c6_text = check_c6(report, plan, observed, env['nativeModules'], env)
     env['campaign'] = bound
     card = env['documents'].card_text(documentary_plan(plan, env), bindings, c6_text, report['c2Delivery'])
-    card += ('\n\n## Checkpoint 7756 and successor execution\n\n'
+    card += ('\n\n## Original Plan/CURRENT and fresh execution from checkpoint 7756\n\n'
              'The original plan and grounded CURRENT were recorded on Actions '
-             + '/'.join(str(b.SOURCE_HOST[key]) for key in ('runID', 'jobID', 'attempt')) +
-             ' before checkpoint ' + b.CHECKPOINT_ID + '. Their exact native records and catalog are preserved. '
+             + '/'.join(str(b.PLAN_SOURCE_HOST[key]) for key in ('runID', 'jobID', 'attempt')) +
+             ' before checkpoint ' + b.PLAN_CHECKPOINT_ID + '. Their exact native records and catalog are preserved. '
              'The original complete-input observer refusal remains recorded with its exact six-byte reconciliation '
              + archived.PINS['receipt'] + '. The current host above produced fresh C6. '
              'The live COLD gate ' + bound['cold']['gateSHA256'] +
-             ' and the exact successor restoration establish its execution identity. '
+             ' and the exact active 7756 restoration establish its execution identity. '
              'VALID and independent Standard review must be produced on this executor. '
              'The earlier R14 card ' + b.WORK_CARD_SHA256 + ' and VALID ' + b.VALIDATION_RECORD_ID +
              ' are archival evidence. Product scope and native permission rules carry forward.\n')
-    work_card_id = b.CARD
-    expected_sequence = observed['parentHead']
-    addition = {}
-    if additive_round_raw is not None:
-        addition = additive_round(additive_round_raw, campaign_raw, plan_raw, observed_raw, c6_raw, bound, env)
-        retained = addition['priorNativeRound']
-        c2 = addition['additiveC2']
-        work_card_id = additive.CARD
-        expected_sequence = retained['reviewTerminalSequence']
-        old_label = 'Work card: ' + b.CARD + '.'
-        b.need(card.count(old_label) == 1, 'Exactly one current work-card label required')
-        card = card.replace(old_label, 'Work card: ' + work_card_id + '.', 1)
-        card += ('\n\n## Additive C2 evidence for independent Standard review\n\n'
+    expected_sequence = report['parentHead']
+    addition = additive.successor_round(additive_round_raw, bound['restoration']['closedExecutorRound'], env, qualified_source)
+    retained = addition['priorNativeRound']
+    c2 = addition['additiveC2']
+    review = addition['closedExecutorRound']['approvedReview']
+    work_card_id = additive.SUCCESSOR_CARD
+    old_label = 'Work card: ' + b.CARD + '.'
+    b.need(card.count(old_label) == 1, 'Exactly one current work-card label required')
+    card = card.replace(old_label, 'Work card: ' + work_card_id + '.', 1)
+    card += ('\n\nThe separate archived executor reached 7911 and shares the sealed 7756 ancestor. '
+             'Its VALID and Standard APPROVE ' + review['id'] + ' at sequence ' + str(review['seq']) +
+             ' remain historical evidence. This restart requires fresh VALID and an independent Standard review.\n')
+    card += ('\n\n## Additive C2 evidence for independent Standard review\n\n'
                  'The original plan, grounded CURRENT, Linux C6, frozen C2 source and original six checks are retained. '
                  'Earlier native VALID ' + retained['validationRecordID'] + ' preceded a terminal Standard review '
-                 'without a receipt at parent sequence ' + str(expected_sequence) + '. Its recorder refusal (SHA-256 '
+                 'without a receipt at parent sequence ' + str(retained['reviewTerminalSequence']) + '. Its recorder refusal (SHA-256 '
                  + retained['recorderRefusalSHA256'] + ') reported C1/P1 on the original non-Error sentinel oracle '
                  'and refused the external finding path. All submitted findings remain in that frozen evidence. '
                  'The exact six original check lines and the signed hosted-plan pin remain binding.\n\n'
@@ -358,12 +388,12 @@ def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, e
                  'Additive Linux qualification run ' + str(c2['qualification']['runID']) + ', job '
                  + str(c2['qualification']['jobID']) + ', source '
                  + c2['qualification']['sourceManifestSHA256'] + '. Reviewer-readable evidence:\n')
-        card += ''.join('- ' + row['path'] + ' ; SHA256 ' + row['sha256'] + ' ; ' + str(row['bytes']) + ' bytes.\n'
-                        for row in c2['reviewerFiles'])
+    card += ''.join('- ' + row['path'] + ' ; SHA256 ' + row['sha256'] + ' ; ' + str(row['bytes']) + ' bytes.\n'
+                    for row in c2['reviewerFiles'])
     old = historical_v11_state(bound['history']['plan'], env)
     state = copy.deepcopy(old)
     state.update(bindings)
-    artifact_dir = '/validation-c2-additive' if addition else '/validation'
+    artifact_dir = '/validation-c2-additive'
     state.update(workCardID=work_card_id, workCardHash=b.sha(card.encode()), methodVersion=b.METHOD,
         nativeArtifactDirectory=b.NAMESPACE + artifact_dir, c6EvidenceDelivery=delivery,
         c6ReadableEvidence=readable,
@@ -374,27 +404,20 @@ def prepare_validation(campaign_raw, plan_raw, observed_raw, c6_raw, manifest, e
         historicalR14StateSHA256=b.sha(b.encoded(bound['history']['state'])),
         historicalR14WorkCardSHA256=b.WORK_CARD_SHA256,
         historicalR14ValidationRecordID=b.VALIDATION_RECORD_ID,
-        planCurrentOrigin=dict(b.SOURCE_HOST),
+        planCurrentOrigin=dict(b.PLAN_SOURCE_HOST),
         archivedPlanReceiptSHA256=archived.PINS['receipt'],
         archivedObserverStderrSHA256=archived.PINS['observerStderr'],
         checkpointSourceHost=dict(b.SOURCE_HOST), historicalNativeProofHost=dict(b.SOURCE_HOST),
         r15SourceManifestSHA256=manifest, campaignSHA256=bound['descriptor']['sha256'],
         c2SupplementQualification=plan['c2Qualification'], c2ReviewerDelivery=report['c2Delivery'])
+    state.update(b.checkpoint_lineage(bound['restoration']))
     state.update(addition)
     value = {'planRevisionID': bindings['planRevisionID'], 'contextRecordID': bindings['contextRecordID'],
              'contextHash': bindings['contextHash'], 'projectID': b.PROJECT, 'workCardID': work_card_id,
              'workCard': card, 'routedMemberID': 'backend', 'validatorVersion': b.METHOD,
              'checks': copy.deepcopy(env['nativeModules']['generate_native_finish_v11'].CHECKS)}
     sources = {'planPreparation': b.asset(plan_raw), 'planObservation': b.asset(observed_raw), 'c6': b.asset(c6_raw)}
-    if prior_proof is not None:
-        state['c6SourceQualification'] = prior_proof
-        sources['priorC6Qualification'] = b.asset(prior_c6_qualification)
-    if addition:
-        sources['additiveRound'] = b.asset(additive_round_raw)
-    if credential_renewal_raw is not None:
-        b.need(addition, 'Only the additive VALID may bind a separate same-host credential renewal')
-        state['credentialRenewal'] = credential_renewal_descriptor(b.parsed(credential_renewal_raw), env)
-        sources['renewalProof'] = b.asset(credential_renewal_raw)
+    sources['additiveRound'] = b.asset(additive_round_raw)
     result = base_preparation('validation', value, bound, manifest, expected_sequence, sources, env)
     result.update(state=state, c2Qualification=plan['c2Qualification'])
     return result
@@ -424,24 +447,19 @@ def prepare_review(campaign_raw, validation_raw, observed_raw, manifest, env, *,
     bound = campaign(campaign_raw, env)
     state = b.parsed(validation_raw)
     validation_manifest = state['sourceManifestSHA256']
-    earlier_qualification = None
-    if validation_manifest != manifest:
-        b.need(validation_manifest == PRIOR_VALIDATION_MANIFEST, 'Unexpected prior validation source')
-        earlier_qualification = validation_source_qualification(validation_raw, observed_raw, prior_validation_qualification, env)
-    else:
-        b.need(prior_validation_qualification is None, 'No previous source qualification for a current VALID')
+    b.need(validation_manifest == manifest and prior_validation_qualification is None,
+           'Fresh 7756 restart review requires VALID produced by this executor and qualified source')
     validation = validate_preparation(campaign_raw, state, validation_manifest, env)
     b.need(validation['phase'] == 'validation', 'Actual new-host R15 validation preparation required')
     observed = b.parsed(observed_raw)
     checked_observation(validation, observed, env)
     valid = env['contract'].bind_validation(validation, observed, env['nativeModules']['generate_native_finish_v11'].CHECKS)
+    b.need(valid['record']['id'] != additive.CLOSED_VALIDATION,
+           'Archived VALID cannot be used for a fresh Standard review')
     value = {'validationRecordID': valid['record']['id'], 'workCard': valid['record']['data']['workCard'],
              'reviewMethodVersion': 'review-v1', 'stage': 'plan', 'profile': 'plan', 'tier': 'standard'}
     result = base_preparation('review', value, bound, manifest, observed['parentHead'],
         {'validationPreparation': b.asset(validation_raw), 'validationObservation': b.asset(observed_raw)}, env)
-    if earlier_qualification is not None:
-        result['sources']['priorValidationQualification'] = b.asset(prior_validation_qualification)
-        result['priorValidationSourceQualification'] = earlier_qualification
     result.update(state=copy.deepcopy(validation['state']), c2Qualification=validation['c2Qualification'],
                   validationBindings=valid['bindings'],
                   activeReview={'schema': 'sol-native-c2-round-active-review-r15',
@@ -487,7 +505,8 @@ def checked_observation(prepared, observed, env, *, terminal=True):
     expected = {'schema': 'sol-native-recovery-observation-provenance-r15',
                 'executionHost': prepared['executionHost'], 'sourceManifestSHA256': prepared['sourceManifestSHA256'],
                 'checkpointSourceHost': dict(b.SOURCE_HOST), 'historicalNativeProofHost': dict(b.SOURCE_HOST),
-                'campaign': prepared['campaign'], 'oldPlanC6ValidationRelabeled': False,
+                'campaign': prepared['campaign'], **b.checkpoint_lineage(prepared),
+                'oldPlanC6ValidationRelabeled': False,
                 'nativeInputSubmittedByObserver': False}
     b.need(observed.get('r15Provenance') == expected
            and observed['nativeInputSubmitted'] is False
@@ -498,7 +517,8 @@ def checked_observation(prepared, observed, env, *, terminal=True):
     b.need(guard['schema'] == 'sol-native-recovery-guard-r15'
            and guard['executionHost'] == prepared['executionHost']
            and guard['sourceManifestSHA256'] == prepared['sourceManifestSHA256']
-           and guard['baselinePrefix']['throughSequence'] == b.BASELINE
+           and guard['baselinePrefix'] == prepared['sharedSealedAncestor']
+           and b.checkpoint_lineage(guard) == b.checkpoint_lineage(prepared)
            and guard['credentialCurrent']['gateSHA256'] == prepared['transportPins']['coldGateSHA256'],
            'Current observer guard differs')
     renewal = prepared['state'].get('credentialRenewal')
@@ -525,6 +545,8 @@ def authority(campaign_raw, prepared_raw, observed_raw, manifest, env):
     observed = b.parsed(observed_raw)
     checked_observation(prepared, observed, env)
     result = env['contract'].bind_review(prepared, observed)
+    b.need(result['review'] is None or result['review']['id'] != additive.CLOSED_APPROVE,
+           'Archived APPROVE cannot establish successor authority')
     bound = campaign(campaign_raw, env)
     validation_raw = b.unpack(prepared['sources']['validationPreparation'])
     validation = b.parsed(validation_raw)
@@ -556,7 +578,9 @@ def authority(campaign_raw, prepared_raw, observed_raw, manifest, env):
             'workerIntent': env['contract'].INTENT_SHA, 'taskIntent': env['contract'].TASK_INTENT,
             'frozenN': env['contract'].FIXED_ASSETS['frozenN']},
         'historicalFixFirstSHA256': b.FIX_FIRST_SHA256,
-        'planCurrentOrigin': dict(b.SOURCE_HOST),
+        'planCurrentOrigin': dict(b.PLAN_SOURCE_HOST),
+        **b.checkpoint_lineage(bound['restoration']),
+        'closedExecutorRound': bound['restoration']['closedExecutorRound'],
         'c6ValidationReviewHost': prepared['executionHost'],
         'archivedPlanReceiptSHA256': archived.PINS['receipt'],
         'archivedObserverStderrSHA256': archived.PINS['observerStderr'],

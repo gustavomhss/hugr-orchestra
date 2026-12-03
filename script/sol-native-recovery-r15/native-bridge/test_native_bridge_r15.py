@@ -1,8 +1,11 @@
 """New R15 interfaces and single-attempt controls; all evidence and infrastructure are synthetic."""
 import contextlib
 import copy
+import io
+import json
 from pathlib import Path
 import sqlite3
+import sys
 import tempfile
 import types
 import unittest
@@ -78,10 +81,10 @@ class NativeBridgeTests(unittest.TestCase):
         expected = self.b.parsed(self.f.actual_plan_raw)
         self.assertEqual(self.f.plan['input'], expected)
         self.assertEqual(self.f.plan['expectedSequence'], self.b.BASELINE)
-        self.assertEqual(self.f.plan['planCurrentOrigin'], self.b.SOURCE_HOST)
-        self.assertEqual(self.f.plan_observation['executionHost'], self.b.SOURCE_HOST)
-        self.assertEqual(self.f.validation['state']['planCurrentOrigin'], self.b.SOURCE_HOST)
-        self.assertEqual(self.f.authority['planCurrentOrigin'], self.b.SOURCE_HOST)
+        self.assertEqual(self.f.plan['planCurrentOrigin'], self.b.PLAN_SOURCE_HOST)
+        self.assertEqual(self.f.plan_observation['executionHost'], self.b.PLAN_SOURCE_HOST)
+        self.assertEqual(self.f.validation['state']['planCurrentOrigin'], self.b.PLAN_SOURCE_HOST)
+        self.assertEqual(self.f.authority['planCurrentOrigin'], self.b.PLAN_SOURCE_HOST)
         self.assertEqual(self.f.authority['c6ValidationReviewHost'], self.f.plan['executionHost'])
         self.assertEqual(self.f.c6['executionHost'], self.f.plan['executionHost'])
         self.assertNotIn('request', self.f.plan)
@@ -145,13 +148,46 @@ class NativeBridgeTests(unittest.TestCase):
                     self.p.campaign(self.b.encoded(campaign), self.env)
 
     def test_closed_executor_cannot_be_the_fresh_qualification_host(self):
-        closed = dict(self.b.SOURCE_HOST)
-        for changed in (closed, dict(closed, attempt=closed['attempt'] + 1)):
-            forged = dict(self.f.restoration_proof, executionHost=changed)
-            with self.subTest(executor=changed), self.assertRaisesRegex(ValueError, 'must remain distinct'):
-                self.b.exact_hosts(forged)
-        forged_plan = dict(self.f.plan, executionHost=closed)
-        self.rejected(lambda: self.c.bind_plan(forged_plan, self.f.plan_observation))
+        for closed in (self.b.SOURCE_HOST, self.b.HISTORICAL_EXECUTION_HOST):
+            for changed in (closed, dict(closed, attempt=closed['attempt'] + 1)):
+                forged = dict(self.f.restoration_proof, executionHost=changed)
+                with self.subTest(executor=changed), self.assertRaisesRegex(ValueError, 'must remain distinct'):
+                    self.b.exact_hosts(forged)
+            forged_plan = dict(self.f.plan, executionHost=closed)
+            self.rejected(lambda: self.c.bind_plan(forged_plan, self.f.plan_observation))
+
+    def test_restart_keeps_the_active_ancestor_separate_from_the_archived_review(self):
+        b, f = self.b, self.f
+        restored = f.restoration_proof
+        self.assertEqual(restored['activeSourceCheckpoint'], restored['checkpoint'])
+        self.assertEqual(restored['sharedSealedAncestor'], f.plan_observation['eventPrefix'])
+        self.assertEqual(restored['sharedSealedAncestor']['throughSequence'], 7756)
+        historical = restored['historicalExecutionCheckpoint']
+        self.assertEqual(historical['checkpointSourceHost'], b.HISTORICAL_EXECUTION_HOST)
+        self.assertEqual(historical['terminalPrefix']['throughSequence'], 7911)
+        self.assertEqual(f.c6['before']['parentHead'], b.BASELINE)
+        for value in (f.plan, f.c6, f.validation, f.validation['state'], f.review, f.authority):
+            self.assertEqual(b.checkpoint_lineage(value), b.checkpoint_lineage(restored))
+            self.assertEqual(value.get('executionHost', f.plan['executionHost']), f.plan['executionHost'])
+        self.assertLess(f.validation_observation['parentHead'], historical['terminalPrefix']['throughSequence'])
+        self.g.verify_additive_history(f.validation, restored)
+        changed = copy.deepcopy(f.validation)
+        changed['state']['priorNativeRound']['recorderRefusalSHA256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'Exact archived sibling'):
+            self.g.verify_additive_history(changed, restored)
+
+    def test_qualified_restore_lineage_cannot_promote_the_archived_branch(self):
+        f = self.f
+        wrong_ancestor = dict(f.restoration_proof, sharedSealedAncestor=
+                              f.restoration_proof['historicalExecutionCheckpoint']['terminalPrefix'])
+        active_host = copy.deepcopy(f.restoration_proof)
+        active_host['historicalExecutionCheckpoint']['checkpointSourceHost'] = self.b.SOURCE_HOST
+        portable = dict(f.restoration_proof, historicalAuthorityPortable=True)
+        for forged in (wrong_ancestor, active_host, portable):
+            with self.subTest(proof=forged['sharedSealedAncestor']['throughSequence']), mock.patch.object(
+                    self.env['restore'], 'validate_bundle', return_value=forged):
+                with self.assertRaisesRegex(ValueError, 'shared sealed ancestor|only as exact archival'):
+                    self.p.restoration(f.restoration_bundle, self.env)
 
     def test_history_current_host_relabel_is_rejected(self):
         value = copy.deepcopy(self.f.history_bundle)
@@ -182,7 +218,7 @@ class NativeBridgeTests(unittest.TestCase):
     def test_plan_catalog_and_grounded_current_are_real_bound_records(self):
         bound = self.c.bind_plan(self.f.plan, self.f.plan_observation)
         self.assertEqual(bound['catalogAfterSeq'], self.b.CATALOG_BASELINE)
-        self.assertEqual(bound['observedPlanTurnHead'], self.b.BASELINE)
+        self.assertEqual(bound['observedPlanTurnHead'], self.b.PLAN_BASELINE)
         self.assertEqual(bound['nativePlanSequence'], 7734)
         self.assertEqual(bound['nativeContextSequence'], 7747)
         self.assertEqual(bound['hostRun'], self.f.plan['executionHost']['runID'])
@@ -379,6 +415,7 @@ class NativeBridgeTests(unittest.TestCase):
                 return_value=self.f.guard_value(self.f.validation)))
             stack.enter_context(mock.patch.object(self.env['engine'], 'c2_delivery',
                 return_value=self.f.validation['state']['c2ReviewerDelivery']))
+            stack.enter_context(mock.patch.object(self.p.additive, 'stage_reviewer_files'))
             post = stack.enter_context(mock.patch.object(self.env['engine'], 'post', return_value={'httpStatus': 202}))
             yield target, guard, post, stack
 
@@ -405,8 +442,8 @@ class NativeBridgeTests(unittest.TestCase):
             inspection = self.r.execute(self.packet('inspect'), {}, self.env, self.f.manifest)
             packet = self.packet('admit'); packet['inspection'] = self.b.asset(self.b.encoded(inspection))
             def response(raw, io):
-                self.assertTrue((folder / 'validation/attempt.json').is_file())
-                marker = self.b.parsed((folder / 'validation/attempt.json').read_bytes())
+                self.assertTrue((folder / self.p.phase_dir(self.f.validation) / 'attempt.json').is_file())
+                marker = self.b.parsed((folder / self.p.phase_dir(self.f.validation) / 'attempt.json').read_bytes())
                 self.assertEqual(marker['requestSHA256'], self.b.sha(raw))
                 return {'httpStatus': 202}
             post.side_effect = response
@@ -422,7 +459,7 @@ class NativeBridgeTests(unittest.TestCase):
             post.side_effect = TimeoutError('synthetic transport uncertainty')
             result = self.r.execute(packet, {}, self.env, self.f.manifest)
             self.assertEqual(result['state'], 'response-uncertain')
-            self.assertTrue((folder / 'validation/response.json').is_file())
+            self.assertTrue((folder / self.p.phase_dir(self.f.validation) / 'response.json').is_file())
             self.rejected(lambda: self.r.execute(packet, {}, self.env, self.f.manifest))
             self.assertEqual(post.call_count, 1)
 
@@ -432,7 +469,7 @@ class NativeBridgeTests(unittest.TestCase):
             packet = self.packet('admit'); packet['inspection'] = self.b.asset(self.b.encoded(inspection))
             guard.side_effect = [self.f.guard_value(self.f.validation), ValueError('synthetic changed current context')]
             self.rejected(lambda: self.r.execute(packet, {}, self.env, self.f.manifest))
-            self.assertFalse((folder / 'validation/attempt.json').exists()); post.assert_not_called()
+            self.assertFalse((folder / self.p.phase_dir(self.f.validation) / 'attempt.json').exists()); post.assert_not_called()
 
     def test_c6_first_environment_check_precedes_outputs(self):
         packet = self.packet('c6')
@@ -513,62 +550,7 @@ class NativeBridgeTests(unittest.TestCase):
 
     @contextlib.contextmanager
     def additive_payload(self):
-        b, f, module = self.b, self.f, self.p.additive
-        old_review = copy.deepcopy(f.review_observation)
-        failed_review = old_review['events'][1]
-        failed_review.update(type='session.next.tool.success.1', data={'synthetic': True})
-        reviewer = 'ses_synthetic_refused_review'
-        prior_valid = f.validation_observation['events'][1]
-        call = {'tool': 'maestro_record_review', 'sessionID': reviewer, 'callID': 'old_call',
-                'input': {'validationRecordID': prior_valid['id'],
-                    'findings': [{'id': 'C1', 'severity': 'P1', 'line': 60,
-                                  'path': b.ROOT + '/data/orchestra/tool-output/synthetic.source.oracle.ts'}]}}
-        refusal = {'host': f.plan['executionHost'], 'reviewerSession': reviewer,
-            'parent': [[row['id'], row['seq'], row['type'], row['data']] for row in old_review['events']],
-            'reviewer': [['evt_synthetic_refused_call', 24, 'session.next.tool.called.1', call],
-                         ['evt_synthetic_refused_error', 25, 'session.next.tool.failed.1',
-                          {'sessionID': reviewer, 'callID': 'old_call',
-                           'error': {'message': 'MaestroReviewRejected: malformed-finding'}}]]}
-        prior = {'validationPreparation': b.asset(b.encoded(f.validation)),
-            'validationObservation': b.asset(b.encoded(f.validation_observation)), 'validationAttempt': f.attempts['validation'],
-            'reviewPreparation': b.asset(b.encoded(f.review)), 'reviewObservation': b.asset(b.encoded(old_review)),
-            'reviewAttempt': f.attempts['review'], 'recorderRefusal': b.asset(b.encoded(refusal))}
-        source = b'def synthetic_fixture(): pass\n'
-        source_manifest = {'entrypoint': module.ENTRYPOINT, 'testCount': 6, 'qualificationWorkflow': module.WORKFLOW,
-            'frozenSourceManifestSHA256': 'f' * 64,
-            'files': [{'path': module.ENTRYPOINT, 'bytes': len(source), 'sha256': b.sha(source)}]}
-        manifest_raw = b.encoded(source_manifest); pin = b.sha(manifest_raw)
-        metadata = {'schema': 'sol-github-qualification-context-r13', 'runID': 91500, 'jobID': 91501,
-                    'attempt': 1, 'headSHA': 'c' * 40, 'workflow': module.WORKFLOW}
-        outcome = {'schema': 'sol-c2-typeerror-qualification-results-r15', 'sourceManifestSHA256': pin,
-            'frozenSourceManifestSHA256': source_manifest['frozenSourceManifestSHA256'], 'executionContext': metadata,
-            'outcome': 'PASS', 'historicalBNExecuted': False, 'liveCandidateClaimed': False,
-            'controls': {name: {'oracle': expected[0], 'expectedReturnCode': expected[1], 'subjectSHA256': '1' * 64,
-                'evidence': {kind: b.asset(b'synthetic bytes') for kind in ('observation', 'attempt', 'stdout', 'stderr')}}
-                for name, expected in module.CONTROLS.items()}}
-        readback = b.encoded(outcome)
-        run = {'id': 91500, 'run_attempt': 1, 'path': module.WORKFLOW, 'head_sha': metadata['headSHA'],
-               'head_branch': 'sol-v11-operators', 'repository': {'full_name': 'gustavomhss/hugr-orchestra'},
-               'status': 'completed', 'conclusion': 'success'}
-        jobs = {'jobs': [dict(id=91501, run_id=91500, run_attempt=1, head_sha=metadata['headSHA'],
-                             status='completed', conclusion='success', labels=['ubuntu-24.04'])]}
-        roster = {'schema': 'sol-r13-source-roster', 'status': 'PASS', 'sourceManifestSHA256': pin,
-                  'files': source_manifest['files']}
-        results = {'schema': 'sol-r13-unittest-results', 'expectedTests': 6, 'discoveredTests': 6, 'testsRun': 6,
-                   'successful': True, **{key: [] for key in
-                    ('failures', 'errors', 'skipped', 'expectedFailures', 'unexpectedSuccesses')}}
-        evidence = {name: b.asset(b.encoded(value)) for name, value in
-            (('run', run), ('jobs', jobs), ('roster', roster), ('results', results),
-             ('runMetadata', dict(metadata, qualificationResultsSHA256=b.sha(readback))))}
-        evidence['log'] = b.asset(b'Ran 6 tests in 0.001s\n\nOK\n')
-        value = {'schema': module.SCHEMA, 'prior': prior,
-            'qualification': {'manifest': b.asset(manifest_raw), 'source': b.asset(source),
-                'qualification': {'jobID': 91501, 'evidence': evidence}, 'reviewerReadback': b.asset(readback)}}
-        with mock.patch.multiple(module, HOST=f.plan['executionHost'], VALIDATION_ID=prior_valid['id'],
-                VALIDATION_SEQUENCE=prior_valid['seq'], HEAD=old_review['parentHead'],
-                PINS={key: asset['sha256'] for key, asset in prior.items()}), \
-             mock.patch.dict(self.env['manifest'], {'additiveC2ManifestSHA256': pin}):
-            yield value
+        yield copy.deepcopy(self.f.additive_evidence)
 
     def prepare_additive(self, value, renewal=None):
         b, f = self.b, self.f
@@ -576,19 +558,12 @@ class NativeBridgeTests(unittest.TestCase):
                     b.encoded(f.c6), f.manifest, self.env, additive_round_raw=b.encoded(value),
                     credential_renewal_raw=b.encoded(renewal) if renewal is not None else None)
 
-    def test_additive_preparation_reconstructs_exact_renewal_descriptor(self):
-        b, f = self.b, self.f
+    def test_fresh_additive_preparation_refuses_closed_executor_renewal(self):
         renewal = dict(sourceManifestSHA256='1' * 64, receiptSHA256='2' * 64, qualificationSHA256='3' * 64)
         with self.additive_payload() as additive, mock.patch.dict(
                 self.env['manifest'], {'credentialRenewalManifestSHA256': renewal['sourceManifestSHA256']}):
-            prepared = self.prepare_additive(additive, renewal)
-            self.assertEqual(prepared['state']['credentialRenewal'], renewal)
-            self.assertEqual(b.unpack(prepared['sources']['renewalProof']), b.encoded(renewal))
-            self.assertNotIn('renewalProof', f.validation['sources'])
-            self.assertEqual(self.p.validate_preparation(f.campaign_raw, prepared, f.manifest, self.env), prepared)
-            tampered = copy.deepcopy(prepared)
-            tampered['state']['credentialRenewal']['receiptSHA256'] = '4' * 64
-            self.rejected(lambda: self.p.validate_preparation(f.campaign_raw, tampered, f.manifest, self.env))
+            with self.assertRaisesRegex(ValueError, 'fresh COLD'):
+                self.prepare_additive(additive, renewal)
 
     def test_current_observer_cross_checks_renewal_without_changing_legacy_evidence(self):
         b, f = self.b, self.f
@@ -610,27 +585,28 @@ class NativeBridgeTests(unittest.TestCase):
         with self.additive_payload() as packet:
             value = self.prepare_additive(packet)
             self.assertEqual(self.p.validate_preparation(self.f.campaign_raw, value, self.f.manifest, self.env), value)
-            self.assertEqual(value['expectedSequence'], self.p.additive.HEAD)
-            self.assertEqual(value['state']['workCardID'], self.p.additive.CARD)
+            self.assertEqual(value['expectedSequence'], self.b.BASELINE)
+            self.assertEqual(value['state']['workCardID'], self.p.additive.SUCCESSOR_CARD)
             self.assertEqual(value['input']['checks'], self.f.validation['input']['checks'])
             for key in ('planRevisionID', 'contextRecordID', 'contextHash'):
                 self.assertEqual(value['input'][key], self.f.validation['input'][key])
             for key in ('c6', 'planPreparation', 'planObservation'):
                 self.assertEqual(value['sources'][key], self.f.validation['sources'][key])
-            self.assertEqual(self.p.phase_dir(self.f.validation), 'validation')
+            self.assertEqual(self.p.phase_dir(self.f.validation), 'validation-c2-additive')
             self.assertEqual(self.p.phase_dir(value), 'validation-c2-additive')
             self.assertEqual(self.p.phase_dir(dict(value, phase='review')), 'review-c2-additive')
             self.assertEqual(value['state']['priorNativeRound']['reviewOutcome'], 'terminal-without-review-receipt')
             self.assertEqual(value['state']['additiveC2']['qualification']['testsRun'], 6)
 
-    def test_additive_requires_exact_frozen_attempts_and_refusal(self):
+    def test_additive_requires_exact_closed_approval_lineage(self):
         with self.additive_payload() as packet:
-            for key in ('validationAttempt', 'reviewAttempt', 'recorderRefusal'):
-                changed = copy.deepcopy(packet)
-                asset = changed['prior'][key]
-                changed['prior'][key] = self.b.asset(self.b.unpack(asset) + b' ')
-                with self.subTest(asset=key), self.assertRaisesRegex(ValueError, 'recorder refusal bytes differ'):
-                    self.prepare_additive(changed)
+            packet['previousAuthoritySHA256'] = '0' * 64
+            with self.assertRaisesRegex(ValueError, 'Exact closed authority lineage'):
+                self.prepare_additive(packet)
+        validation = copy.deepcopy(self.f.validation)
+        validation['state']['closedExecutorRound']['approvedReview']['id'] = 'evt_another_review'
+        self.rejected(lambda: self.p.validate_preparation(
+            self.f.campaign_raw, validation, self.f.manifest, self.env))
 
     def test_additive_c2_receipt_requires_qualification_result_bytes(self):
         with self.additive_payload() as packet:
@@ -647,7 +623,8 @@ class NativeBridgeTests(unittest.TestCase):
                 self.env['engine'].directory(folder)
                 self.env['engine'].directory(original_folder)
                 original = original_folder / 'attempt.json'
-                original.write_bytes(self.b.unpack(raw['prior']['validationAttempt']))
+                prior = b'historical archive evidence must stay byte-exact'
+                original.write_bytes(prior)
                 guard.return_value = self.f.guard_value(value)
                 stage = stack.enter_context(mock.patch.object(self.p.additive, 'stage_reviewer_files'))
                 inspection = self.r.execute(self.packet('inspect', value), {}, self.env, self.f.manifest)
@@ -655,11 +632,61 @@ class NativeBridgeTests(unittest.TestCase):
                 packet['inspection'] = self.b.asset(self.b.encoded(inspection))
                 accepted = self.r.execute(packet, {}, self.env, self.f.manifest)
                 self.assertEqual(accepted['state'], 'admitted')
-                self.assertEqual(original.read_bytes(), self.b.unpack(raw['prior']['validationAttempt']))
+                self.assertEqual(original.read_bytes(), prior)
                 self.assertTrue((folder / 'validation-c2-additive/attempt.json').is_file())
                 stage.assert_called_once_with(value, self.env, create=True)
                 self.rejected(lambda: self.r.execute(packet, {}, self.env, self.f.manifest))
                 post.assert_called_once()
+
+    def test_public_cli_prepares_fresh_valid_review_and_handoff_authority(self):
+        b, f = self.b, self.f
+        original = self.env.pop('campaign')
+        self.addCleanup(self.env.update, campaign=original)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            paths = {}
+            inputs = {'campaign': f.campaign_raw, 'plan-preparation': b.encoded(f.plan),
+                'plan-observation': b.encoded(f.plan_observation), 'c6': b.encoded(f.c6),
+                'additive-round': b.encoded(f.additive_evidence),
+                'validation-observation': b.encoded(f.validation_observation),
+                'review-observation': b.encoded(f.review_observation)}
+            for name, raw in inputs.items():
+                path = root / (name + '.json')
+                path.write_bytes(raw)
+                paths[name] = (path, b.sha(raw))
+
+            def invoke(command, label, names):
+                output = root / (label + '.json')
+                args = ['native_bridge_r15.py', '--source-manifest-sha256', f.manifest]
+                for flag in ('restorer', 'credentials', 'native', 'historical-handoff', 'handoff', 'legacy'):
+                    args.extend(['--' + flag + '-directory', str(root)])
+                args.extend([command, '--out', str(output)])
+                for name in names:
+                    path, expected = paths[name]
+                    args.extend(['--' + name, str(path), '--' + name + '-sha256', expected])
+                with mock.patch.object(source_entry, 'bootstrap', return_value=self.env), \
+                     mock.patch.object(sys, 'argv', args), contextlib.redirect_stdout(io.StringIO()) as stream:
+                    source_entry.main()
+                raw = output.read_bytes()
+                receipt = json.loads(stream.getvalue())
+                self.assertEqual(receipt['sha256'], b.sha(raw))
+                self.assertFalse(receipt['nativeInputSubmitted'])
+                paths[label] = output, receipt['sha256']
+                return raw
+
+            validation = invoke('prepare-validation', 'validation-preparation',
+                ('campaign', 'plan-preparation', 'plan-observation', 'c6', 'additive-round'))
+            self.assertEqual(b.parsed(validation), f.validation)
+            review = invoke('prepare-review', 'review-preparation',
+                ('campaign', 'validation-preparation', 'validation-observation'))
+            self.assertEqual(b.parsed(review), f.review)
+            authority = invoke('export', 'authority',
+                ('campaign', 'review-preparation', 'review-observation'))
+            self.assertEqual(b.parsed(authority), f.authority)
+            self.assertLess(len(authority), b.PRIVATE_LIMIT)
+            packet = b.encoded(self.packet('inspect', f.validation))
+            self.assertLess(len(packet), b.PRIVATE_LIMIT)
+            self.assertNotEqual(f.authority['result']['review']['id'], self.p.additive.CLOSED_APPROVE)
 
     def test_native_database_reader_is_query_only(self):
         with tempfile.TemporaryDirectory() as directory:

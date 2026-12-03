@@ -108,6 +108,9 @@ class CurrentFixture:
         add("ownerPreparation", self.b.encoded(self.owner))
         add("firstDispatch", self.b.encoded(self.dispatch))
         add("heldObservation", self.b.encoded(self.held))
+        getter = h.f.getter_bundle
+        add("getterQualification", self.b.encoded({"readback": getter["reviewerReadback"],
+            **{name: getter["qualification"]["evidence"][name] for name in ("run", "jobs")}}))
         self.links = {"r15": refs, "transport": {}}
         restored = self.b.parsed(E.raw[refs["restorationBundle"]])
         cold = self.b.parsed(E.raw[refs["coldBundle"]])

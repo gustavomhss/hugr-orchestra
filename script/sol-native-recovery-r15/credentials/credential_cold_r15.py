@@ -12,9 +12,9 @@ import subprocess
 import sys
 import types
 
-import credentials_r15 as c
-
 sys.dont_write_bytecode = True
+
+import credentials_r15 as c
 SSH = Path('/Users/gustavoschneiter/Documents/HuGR/orchestra-sol-native-return/operator-state/sol-ratified-ssh')
 TRANSPORT = Path(c.ROOT) / 'operator/transport-r15'
 need = c.need

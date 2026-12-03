@@ -34,11 +34,12 @@ def checked_bundle(package, links, evidence, host, pins):
     refs = links["r15"]; pin = package.external["nativeBridge"]["manifestSHA256"]
     bundle = retained_bundle(package, refs, evidence)
     bound = H.reconstruct(bundle, env, pin); current = bound["authority"]
+    common = env["common"]
     V.need(current["executionHost"] == current["c6ValidationReviewHost"] == host
-           and current["checkpointSourceHost"] == current["historicalNativeProofHost"]
-           == current["planCurrentOrigin"] == env["common"].SOURCE_HOST
-           and host != current["planCurrentOrigin"],
-           "The archived plan and CURRENT and the fresh execution must have distinct origins")
+           and current["checkpointSourceHost"] == current["historicalNativeProofHost"] == common.SOURCE_HOST
+           and current["planCurrentOrigin"] == common.PLAN_SOURCE_HOST
+           and host not in (common.SOURCE_HOST, common.HISTORICAL_EXECUTION_HOST),
+           "The current executor must differ from both the active source and archived executor")
     V.need(current["sourceManifestSHA256"] == pin
            and current["state"]["r15SourceManifestSHA256"] == current["validationSourceManifestSHA256"]
            and current["transportPins"] == {key: pins[key] for key in
@@ -177,7 +178,9 @@ def check(package, links, evidence, observation, completion, host, pins, policie
            and operator == V.sha(package.external["nativeBridge"]["files"]["handoff_bridge_r15.py"]),
            "Current Handoff composition source differs from its actual qualification")
     ctx = package.handoff.context_for_bundle(bundle, package.nativeEnv, manifest)
-    owner = evidence.json(refs["ownerPreparation"])
+    owner_id = evidence.require(refs["ownerPreparation"])
+    owner = evidence.json(owner_id)
+    owner_raw = evidence.raw[owner_id]
     V.need(owner.get("r15Authority") == bundle, "Owner replaced the reconstructed R15 authority")
     package.handoffPrep.validate_owner(owner, ctx, package.handoffModules, package.handoffFiles, manifest, operator)
     summary = package.handoff.validate(bundle, package.nativeEnv, manifest)
@@ -193,6 +196,7 @@ def check(package, links, evidence, observation, completion, host, pins, policie
     readbacks = {}
     for name in ("firstDispatch", "heldObservation"):
         item = evidence.json(refs[name])
+        owner_reference = package.handoff.check_owner_preparation_reference(item, owner_raw)
         V.need(item.get("r15AuthorityBundleSHA256") == bundle_sha
                and item.get("r15AuthoritySHA256") == authority_sha,
                "Current dispatch/H3 binds another authority")
@@ -202,6 +206,8 @@ def check(package, links, evidence, observation, completion, host, pins, policie
                    and item["report"].get("r15CurrentGuard") == item["r15CurrentGuard"],
                    "Current report differs from its enclosing operation")
         readbacks[name] = phase_readback(package, item, bound, pins, renewal=renewal)
+        if owner_reference is not None:
+            readbacks[name]["handoffPreparationReference"] = owner_reference
     dispatch_raw = evidence.raw[evidence.require(refs["firstDispatch"])]
     held_raw = evidence.raw[evidence.require(refs["heldObservation"])]
     dispatch = package.handoffSource.checked_dispatch(package.handoffModules, package.handoffFiles,
@@ -244,6 +250,8 @@ def check(package, links, evidence, observation, completion, host, pins, policie
             "currentC6ReadbackSHA256": evidence.hash(refs["c6Readback"]),
             "planCurrentOrigin": bound["authority"]["planCurrentOrigin"],
             "c6ValidationReviewHost": bound["authority"]["c6ValidationReviewHost"],
+            **env["common"].checkpoint_lineage(bound["authority"]),
+            "closedExecutorRound": bound["authority"]["closedExecutorRound"],
             **({"credentialRenewal": dict(renewal["descriptor"],
                                           sourceQualification=renewal["sourceQualification"])}
                if renewal is not None else {}),

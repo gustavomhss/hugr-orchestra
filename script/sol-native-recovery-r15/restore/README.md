@@ -10,10 +10,19 @@ their closed-host provenance. A distinct executor receives the exact archived
 prefix and produces its own C6, VALID and independent Standard review. The
 restorer submits no native input and creates no execution or review authority.
 
+A separate closed executor reached 7911, after its accepted VALID and Standard
+APPROVE and the earlier recorder refusal. It shares the sealed parent prefix
+through 7756 with the active checkpoint. Its larger SQLite pair and native
+decisions remain archived. The new host installs the original 7756 pair into
+a fresh execution namespace.
+
 ## Identity and source graph
 
 The checkpointSourceHost and nativeProofHost identify the closed R15 executor.
-The executionHost identifies the observed successor. The original filesystem
+The executionHost identifies the observed successor. The closed 7911 executor
+is identified in historicalExecutionCheckpoint and closedExecutorRound. The
+restoration proof exposes activeSourceCheckpoint, historicalExecutionCheckpoint
+and sharedSealedAncestor. The original filesystem
 overlay and earlier validation keep their Actions 46952562052 / 143717983196 / 1
 provenance. The originalTransportSourceHost 46870857460 and runtimeDeltaSourceHost
 46811122274 retain their historical meanings.
@@ -29,8 +38,8 @@ qualified/index_stat_epoch_r13.py, SHA
 generic pure comparison and physical readonly file reader.
 
 The aggregate publication has one workflow and three component jobs. The
-restorer qualification covers 24 cases, including the 7756 source boundary
-and exact archived plan/CURRENT records.
+restorer qualification covers 25 cases, including both source identities,
+the shared sealed prefix and separate readonly historical evidence.
 
 ## Exact materialization
 
@@ -139,6 +148,16 @@ Before upload-ready, install these private sources at operator/transport-r15:
 - native-boundary-facts.json (4cd8b975 source bytes)
 - source-checkpoint-receipt.json (a1da5a59 source bytes)
 - source-checkpoint-restoration.json (d327 stdout, 437 bytes / 45c6f3e9)
+
+Stage these retained 7911 files separately under the physical owner
+directory operator/transport-r15/historical-execution-checkpoint-7911 (0700).
+The driver authenticates their exact 0400 bytes before restoration.
+
+- database-inventory.json
+- native-boundary-facts.json
+- streaming-provenance.private.json
+- source-checkpoint-receipt.json
+- source-checkpoint-restoration.json
 
 The incoming directory contains base.zip, supplement.zip, overlay.private.zip,
 orchestra.sqlite, authoring.sqlite3 and the original recipient.agepub (0400).

@@ -1,7 +1,7 @@
 {
   "schema": "sol-native-recovery-bridge-source-r15",
   "entrypoint": "native_bridge_r15.py",
-  "testCount": 62,
+  "testCount": 67,
   "testPattern": "test_*_r15.py",
   "workflow": ".github/workflows/sol-native-recovery-r15.yml",
   "sourceDirectory": "script/sol-native-recovery-r15/native-bridge",
@@ -10,8 +10,8 @@
     "nativeR6": "348a3889409d8828c43f2e8bedf3818f7416791adfae9b0edf5a6930baadc972",
     "historicalHandoff": "5de7ab92cf0f59a8b438c0e0778d7b1d4cbb207ab55a477e5827ad0e11fe76be",
     "handoffR14": "0872cf97567541edf7949dcd5c2db8287b31ef2ada2467b7e8737937b8760b97",
-    "restorer": "a965c77b8a98dc5186f8034acef2a2a1a917a325e4c7ee7c46701f6b3bd39107",
-    "credentials": "3b8049ca564413caf1067e17f4fe8d87dfad15619a1999b73efe6c684759c3db",
+    "restorer": "aedac973dae314fb79fe9ea9f6cba10b746d36ab5555240503ca6c26204217fc",
+    "credentials": "ac957f6a192ff9823bfd74a015e8eb3ed66190e6a23847830ca51ca9d16e0309",
     "legacyRestorer": "14e47f72cdf524f3c1ec6a38881bc4b9c9a8b692ad5e56d77e5ccf9d7ff042ab"
   },
   "historicalResultsRelabeled": false,
@@ -29,43 +29,43 @@
     },
     {
       "path": "bridge_additive_r15.py",
-      "bytes": 9924,
-      "sha256": "da40afdf846a7d873e9d508f901a247503fd3e78f70b150470bc463e7fce8687"
+      "bytes": 11089,
+      "sha256": "ff5b4c0f645e881afe0d01670af679b08baa5226e7c33beaaf3a0c89f8b576ee"
     },
     {
       "path": "bridge_archived_plan_r15.py",
-      "bytes": 5511,
-      "sha256": "63c8c62143ee60522036bf9b7528eb8b04c16ae4840b4a73620106f898139133"
+      "bytes": 5637,
+      "sha256": "b3f57b5357b6a119fe2541a651f4f805834f55a24dab1b36db9a0b00fb72e430"
     },
     {
       "path": "bridge_common_r15.py",
-      "bytes": 6607,
-      "sha256": "bc3fe46b096a3349993e406584b503017a2549074bcad0724c42b1dd2dc80502"
+      "bytes": 7069,
+      "sha256": "47e620a7b71c4d4060a6bae7eb8d9bceb0fe1e2e7f9919e68e75cdbdaa7902c1"
     },
     {
       "path": "bridge_composition_r15.py",
-      "bytes": 8562,
-      "sha256": "2485579aa542f89df6dd0b511fa441a3f73f1cab40a6748eabc515d10c9dfa4f"
+      "bytes": 9047,
+      "sha256": "bb6bef4cd0dbb3fbe9ea582044c26935877fd26e68493c2d0b8e530ce25986f1"
     },
     {
       "path": "bridge_contract_r15.py",
-      "bytes": 37687,
-      "sha256": "c85ca052d4a1f63ee1532d78fc4a1ad05b6244a200b5af771287baf66c67e114"
+      "bytes": 39960,
+      "sha256": "48e0de6214e600d9a1fbefb14e358de367d79786cbf57c08a1f71935550c0c73"
     },
     {
       "path": "bridge_guard_r15.py",
-      "bytes": 18305,
-      "sha256": "ecfd4309d082ff5b327fc29e3499cafb5b26cd231b33d8b3269c104902a6f7da"
+      "bytes": 17572,
+      "sha256": "b6d05acaf52a3475de0ba517a72df77871364ad72d1e3b6f5cee1ecdaf9ff448"
     },
     {
       "path": "bridge_runtime_r15.py",
-      "bytes": 8946,
-      "sha256": "ed20201d8dd1e57787d2f7dac969c74e64e6565b76a9b00fd07ff5516854aea5"
+      "bytes": 9101,
+      "sha256": "275dbacf95c5ed47a7cb38feb113376a1cfa0eb29d640eef16e0eceadd527d0d"
     },
     {
       "path": "handoff_bridge_r15.py",
-      "bytes": 62821,
-      "sha256": "c4a6c659c225c689040f2fc24748f6c7eddbdfadfade60e4d04cc21e2a72d007"
+      "bytes": 70270,
+      "sha256": "160dfc4225cd295ee6ed205618e592262ca05d72150e048e2c5f0374dd601613"
     },
     {
       "path": "native_bridge_r15.py",
@@ -89,18 +89,18 @@
     },
     {
       "path": "synthetic_bridge_r15.py",
-      "bytes": 23892,
-      "sha256": "59b6d06988de4fc644f7c5b7f1a746aa9fa6199d4938b8708fc0c2bb5ff14ed7"
+      "bytes": 27903,
+      "sha256": "422e3b159683b5f1dd5d8228303a634fab5baa2a8fcf08fb6e916dbf21033f49"
     },
     {
       "path": "test_handoff_bridge_r15.py",
-      "bytes": 30487,
-      "sha256": "3685ecd3fd476fd4fe4538d4fc3bdd86c0b8036c0ffa2a58e34e19662d925d70"
+      "bytes": 36535,
+      "sha256": "4790e18d99b3053b3c9a1aa018e1c986be4e3c29d18c03463d2d13467820d3c8"
     },
     {
       "path": "test_native_bridge_r15.py",
-      "bytes": 45829,
-      "sha256": "29b97c28672ebe481efa0384b156bebedbafef3944548f5b25b391b40b206fb4"
+      "bytes": 46309,
+      "sha256": "5f5b625548a32265c688a8dac10d5fefbef0cc4b55bac9d46222b62d1c38fa72"
     }
   ],
   "additiveC2ManifestSHA256": "d65770b50b2975067a2a8d4a634a70e5a96a47b0d4163d70534cc67016ba1c82",

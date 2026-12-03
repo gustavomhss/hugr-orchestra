@@ -57,6 +57,23 @@ class CurrentTailIntegrationTests(unittest.TestCase):
             dispatch_raw=h.b.encoded(h.dispatch), held_raw=h.b.encoded(held))
         self.qualification = F.FIXTURE.synthetic_qualification()
         self.stack.enter_context(patch.object(self.package["c2"], "C2_QUALIFICATION_SHA256", E.sha(self.qualification)))
+        getter = h.f.getter_bundle
+        self.getter_packet = {"readback": getter["reviewerReadback"],
+                              **{name: getter["qualification"]["evidence"][name] for name in ("run", "jobs")}}
+        self.getter_raw = h.b.encoded(self.getter_packet)
+        qualified = h.bound["state"]["additiveC2"]["qualification"]
+        self.getter_proof = {key: qualified[key] for key in
+                             ("sourceManifestSHA256", "sourceCommit", "runID", "jobID", "attempt")}
+        self.getter_proof.update(readbackSHA256=getter["reviewerReadback"]["sha256"],
+                                 controlCount=qualified["testsRun"])
+        # The native synthetic fixture has placeholder subprocess stdout. Keep
+        # the Tail work-card binding real and stub only that external proof parser.
+        def synthetic_probe_source(_context, packet):
+            if packet != self.getter_packet:
+                raise ValueError("Synthetic portable getter qualification differs")
+            return self.getter_proof
+        self.stack.enter_context(patch.object(self.package["getter"]["entry"], "bound_qualification",
+                                            side_effect=synthetic_probe_source))
         # Reuse the fixture's already built real factory and its declared synthetic
         # byte oracles. No authority reconstruction, H3 predicate or COLD validator is mocked.
         self.stack.enter_context(patch.object(self.H, "bootstrap_handoff", return_value=h.bridge))
@@ -65,7 +82,8 @@ class CurrentTailIntegrationTests(unittest.TestCase):
         self.operator = E.sha(self.package["files"]["tail_r15.py"])
         self.links = {name: self.P.descriptor(raw) for name, raw in (
             ("ownerPreparation", self.hf.owner_raw), ("firstDispatch", self.hf.dispatch_raw),
-            ("heldObservation", self.hf.held_raw), ("c2Qualification", self.qualification))}
+            ("heldObservation", self.hf.held_raw), ("c2Qualification", self.qualification),
+            ("getterQualification", self.getter_raw))}
         self.candidate = self.build("candidate", self.links)
 
     def build(self, kind, links):
@@ -79,6 +97,7 @@ class CurrentTailIntegrationTests(unittest.TestCase):
                 operationSourceSHA256="d" * 64, phase=phase)}
         if supplement is not None:
             value["r14C2Publication"] = supplement
+            value["getterAddendumPublication"] = {"syntheticGetterPublicationSpy": True}
         return self.P.encoded(value)
 
     def later_preparations(self):
@@ -134,7 +153,7 @@ class CurrentTailIntegrationTests(unittest.TestCase):
         self.assertEqual(self.package["dependencies"]["historicalTailManifestSHA256"], A.TAIL_MANIFEST_SHA256)
         self.assertEqual(self.package["dependencies"]["c2SourceManifestSHA256"], C2.C2_MANIFEST_SHA256)
         self.assertEqual(self.handoff["activeReviewPath"],
-            "/home/runner/work/_temp/sol-native-recovery/operator/native-c2-round-r15/review/active-review.json")
+            self.H.active_review_path(self.hf.bound["state"], self.fixture.env))
         self.assertEqual(self.package["dependencies"]["nativeSourceManifestSHA256"], E.NATIVE_MANIFEST)
         legacy = self.package["nativeEnv"]["external"]["legacyRestorer"][1]
         self.assertEqual(legacy["expectedTestCount"], 42)
@@ -149,6 +168,10 @@ class CurrentTailIntegrationTests(unittest.TestCase):
                                                self.hf.manifest, self.hf.operator)
         self.assertEqual(proof, self.hf.owner["r15Provenance"])
         self.assertEqual(proof["sourceStateSHA256"], self.hf.bound["authority"]["stateSHA256"])
+        authority = proof["r15Authority"]
+        self.assertEqual(authority["sharedSealedAncestor"], self.hf.bound["baselinePrefix"])
+        self.assertEqual(authority["historicalExecutionCheckpoint"]["checkpointSourceHost"],
+                         self.fixture.b.HISTORICAL_EXECUTION_HOST)
         self.assertNotEqual(proof["sourceStateSHA256"], proof["historicalV11StateSHA256"])
         self.assertEqual(before, {name: self.handoff["modules"][name].__r15_composition_sha256__ for name in before})
         self.assertEqual(self.handoff["modules"]["held_candidate_v11"].CARD, "sol-native-scope-recovery-v11")
@@ -159,7 +182,7 @@ class CurrentTailIntegrationTests(unittest.TestCase):
         self.assertEqual(self.candidate["r15Provenance"]["handoffManifestSHA256"], self.hf.manifest)
         self.assertEqual(self.candidate["r15Provenance"]["historicalTailManifestSHA256"], E.TAIL_MANIFEST)
         self.assertEqual(self.candidate["r15Provenance"]["c2SourceManifestSHA256"], E.C2_MANIFEST)
-        self.assertEqual(self.candidate["state"]["workCardID"], self.fixture.b.CARD)
+        self.assertEqual(self.candidate["state"]["workCardID"], self.fixture.env["prepare"].additive.SUCCESSOR_CARD)
         self.assertEqual(self.candidate["state"]["intentSHA256"], self.hf.c.INTENT_SHA)
         self.assertFalse(self.candidate["nativeAuthorityCreated"])
         self.assertIn("OPEN/P2", self.candidate["r15Provenance"]["c4Disposition"])
@@ -201,6 +224,19 @@ class CurrentTailIntegrationTests(unittest.TestCase):
         self.assertEqual(env["campaign"]["descriptor"], authority["campaign"])
         self.assertEqual(copied["campaign"]["descriptor"], authority["campaign"])
 
+    def test_compact_handoff_observations_use_the_same_owner_bytes_before_candidate(self):
+        reference = self.H.preparation_reference(self.hf.owner_raw)
+        links = dict(self.links)
+        records = {"firstDispatch": self.hf.dispatch, "heldObservation": self.hf.held}
+        for name, record in records.items():
+            links[name] = self.P.descriptor(self.P.encoded(dict(record, handoffPreparationReference=reference)))
+        self.assertEqual(self.build("candidate", links)["state"], self.candidate["state"])
+        wrong = dict(reference, sha256="a" * 64)
+        links["heldObservation"] = self.P.descriptor(self.P.encoded(
+            dict(self.hf.held, handoffPreparationReference=wrong)))
+        with self.assertRaisesRegex(ValueError, "references different owner preparation bytes"):
+            self.build("candidate", links)
+
     def test_compact_preparation_reconstructs_exact_candidate_and_runtime_owner(self):
         reference = self.package["ownerReference"]
         owner_link = reference.descriptor(self.hf.owner_raw)
@@ -233,34 +269,23 @@ class CurrentTailIntegrationTests(unittest.TestCase):
             reference.check_operation(owner_link, {"ownerPreparationReference": forged_link})
 
     def test_additive_card_requires_its_exact_separate_getter_qualification(self):
-        getter = self.package["getter"]
-        proof = {"sourceManifestSHA256": E.GETTER_MANIFEST, "sourceCommit": "c" * 40,
-                 "runID": 1101, "jobID": 1201, "attempt": 1, "readbackSHA256": "e" * 64,
-                 "controlCount": 6}
-        native = {key: value for key, value in proof.items() if key not in ("readbackSHA256", "controlCount")}
-        native["testsRun"] = 6
-        descriptor = {"path": "/synthetic/operator-oracle-qualification-results.json",
-                      "bytes": 100, "sha256": proof["readbackSHA256"]}
-        additive = {"qualification": native, "reviewerFiles": [descriptor]}
-        original = self.P.original_chain
-
-        def with_additive(*args):
-            owner, dispatch, held, state = original(*args)
-            return owner, dispatch, held, dict(state, additiveC2=additive)
-
-        links = dict(self.links, getterQualification=self.P.descriptor(b'{"synthetic":true}'))
-        with patch.object(self.P, "original_chain", side_effect=with_additive), \
-             patch.object(getter["entry"], "bound_qualification", return_value=proof):
-            with self.assertRaisesRegex(ValueError, "qualification and work card"):
-                self.build("candidate", self.links)
-            prepared = self.build("candidate", links)
-            self.assertEqual(prepared["getterSourceQualification"], proof)
-            self.assertEqual(prepared["r14C2SourceQualification"], self.candidate["r14C2SourceQualification"])
-            for item, key, wrong in ((descriptor, "sha256", "0" * 64), (native, "jobID", 1300)):
-                with patch.dict(item, {key: wrong}), self.assertRaisesRegex(ValueError, "work card qualification"):
-                    self.build("candidate", links)
+        missing = dict(self.links)
+        missing.pop("getterQualification")
         with self.assertRaisesRegex(ValueError, "qualification and work card"):
-            self.build("candidate", links)
+            self.build("candidate", missing)
+        wrong_packet = dict(self.links, getterQualification=self.P.descriptor(b'{"synthetic":false}'))
+        with self.assertRaisesRegex(ValueError, "portable getter qualification differs"):
+            self.build("candidate", wrong_packet)
+        self.assertEqual(self.candidate["getterSourceQualification"], self.getter_proof)
+        original = self.P.original_chain
+        def changed_state(*args):
+            owner, dispatch, held, state = original(*args)
+            addition = state["additiveC2"]
+            changed = dict(addition, qualification=dict(addition["qualification"], jobID=1300))
+            return owner, dispatch, held, dict(state, additiveC2=changed)
+        with patch.object(self.P, "original_chain", side_effect=changed_state), \
+             self.assertRaisesRegex(ValueError, "work card qualification"):
+            self.build("candidate", self.links)
 
     def test_getter_publication_replays_both_original_h3_inputs(self):
         getter = self.package["getter"]
@@ -332,9 +357,15 @@ class CurrentTailIntegrationTests(unittest.TestCase):
                 self.assertEqual(proof["handoffManifestSHA256"], self.hf.manifest)
 
     def test_code_and_continuation_call_the_separate_gate_and_compile_current_boundaries(self):
-        with patch.object(self.package["c2"], "check_publication", return_value={"syntheticExternalGateSpy": True}) as gate:
+        with patch.object(self.package["c2"], "check_publication", return_value={"syntheticExternalGateSpy": True}) as gate, \
+             patch.object(self.package["getter"]["adapter"], "check_publication",
+                          return_value={"syntheticGetterPublicationSpy": True}) as getter_gate:
             code, continuation, supplement, publication = self.later_preparations()
             self.assertEqual(gate.call_count, 2)
+            self.assertEqual(getter_gate.call_count, 2)
+            for call in getter_gate.call_args_list:
+                self.assertEqual(call.args[:5], (
+                    {"syntheticGetterPublicationSpy": True}, publication, self.hf.held_raw, self.getter_raw, supplement))
             for call in gate.call_args_list:
                 self.assertEqual(call.args[:4], (supplement, publication, self.hf.held_raw, self.qualification))
             for phase in ("code-admit", "code-observe", "continuation-admit", "continuation-observe"):
@@ -347,7 +378,7 @@ class CurrentTailIntegrationTests(unittest.TestCase):
                     compile(program, "<synthetic-current-native-tail>", "exec")
                     self.assertEqual(payload["r15Authority"], self.hf.bundle)
                     self.assertEqual(payload["r15OperationPhase"], phase)
-                    self.assertEqual(payload["state"]["workCardID"], self.fixture.b.CARD)
+                    self.assertEqual(payload["state"]["workCardID"], self.hf.bound["state"]["workCardID"])
                     self.assertNotIn("pointer_path = operator/'active-review.json'", program)
                     if phase == "code-admit":
                         self.assertIn("pointer_path = pathlib.Path(payload['r15ActiveReviewPath'])", program)
@@ -407,9 +438,9 @@ class CurrentTailIntegrationTests(unittest.TestCase):
             requirements.append(kwargs["require_valid"])
             return h.f.current_credential, credential
         g.current_credential = current
-        values = {H.ACTIVE_REVIEW_PATH: h.bound["currentRaws"]["active-review.json"]}
+        values = {self.handoff["activeReviewPath"]: h.bound["currentRaws"]["active-review.json"]}
         for name in ("preparation-state.json", "work-card.txt"):
-            values[H.ROUND_DIRECTORY + "/validation/" + name] = h.bound["currentRaws"][name]
+            values[h.bound["state"]["nativeArtifactDirectory"] + "/" + name] = h.bound["currentRaws"][name]
         for name, value in dict(h.bound["currentRaws"], **{"r15-authority-bundle.json": h.b.encoded(h.bundle)}).items():
             values[H.CURRENT_SOURCE_DIRECTORY + "/" + name] = value
         g.regular = lambda path, **options: values[str(path)]

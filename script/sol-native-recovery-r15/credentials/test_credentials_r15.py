@@ -36,7 +36,7 @@ class CredentialEvidenceTests(unittest.TestCase):
             self.f.check()
 
     def test_source_execution_host_cannot_be_reused(self):
-        for retired in (46952562052, 47037069403):
+        for retired in (46952562052, 47037069403, 47108146458):
             with self.subTest(runID=retired):
                 self.f.proof['executionHost'] = dict(c.SOURCE_HOST, runID=retired)
                 with self.assertRaisesRegex(ValueError, 'distinct actual execution host'):
@@ -50,6 +50,15 @@ class CredentialEvidenceTests(unittest.TestCase):
     def test_checkpoint_and_native_proof_hosts_cannot_be_relabelled(self):
         self.f.proof['nativeProofHost'] = dict(HOST)
         with self.assertRaisesRegex(ValueError, 'native proof hosts'):
+            self.f.check()
+        self.f.proof['nativeProofHost'] = dict(c.SOURCE_HOST)
+        archive = self.f.proof['historicalExecutionCheckpoint']
+        archive['checkpointSourceHost'] = dict(c.SOURCE_HOST)
+        with self.assertRaisesRegex(ValueError, 'closed sibling execution'):
+            self.f.check()
+        archive['checkpointSourceHost'] = dict(c.HISTORICAL_EXECUTION_HOST)
+        self.f.proof['historicalAuthorityPortable'] = True
+        with self.assertRaisesRegex(ValueError, 'closed sibling execution'):
             self.f.check()
 
     def test_initializer_cannot_reuse_existing_cipher(self):

@@ -90,6 +90,7 @@ def restore(c, h, b, incoming, native_binary):
     mark('actual-job-readback')
     job = verify_job(h, b['executionHost'])
     mark('source-facts-and-inventory')
+    c.verify_historical_execution_files(c.HISTORICAL_EXECUTION_DIRECTORY)
     raw = {name: h.regular(h.TRANSPORT / c.BUNDLE_PATHS[name])[0] for name in
            ('inventory', 'facts', 'checkpointReceipt', 'sourceRestoration')}
     facts = c.validate_facts(raw['facts'], b); inventory = c.validate_inventory(raw['inventory'], facts)
@@ -151,7 +152,9 @@ def restore(c, h, b, incoming, native_binary):
     pins = {'bindingSHA256': c.sha(c.encoded(b)), 'transportMapSHA256': c.sha(c.encoded(mapping)),
             'restorationReadbackSHA256': c.sha(c.encoded(restored))}
     context = h.load_context(h.TRANSPORT, pins)
-    h.need(context['proof']['originalReviewAbsent'] is True, 'Historical review absence differs')
+    h.need(context['proof']['originalReviewAbsent'] is True and context['proof']['archivedReviewObserved'] is True
+           and context['proof']['closedExecutorRound']['historicalOnly'] is True,
+           'Active lineage and archived review must remain separate')
     h.need(not os.path.lexists(h.ROOT / 'orchestra.pid') and not os.path.lexists(h.ROOT / 'runtime-ready'),
            'Runtime started before restoration receipt')
     marker = dict(pins, schema='sol-restore-verified-r15', checkpointSourceHost=c.SOURCE_HOST,
@@ -169,6 +172,7 @@ def restore(c, h, b, incoming, native_binary):
     return marker
 
 def export_bundle(c, h, output):
+    c.verify_historical_execution_files(c.HISTORICAL_EXECUTION_DIRECTORY)
     raw = {name: h.regular(h.TRANSPORT / path)[0] for name, path in c.BUNDLE_PATHS.items()}
     value = {'schema': 'sol-transport-restoration-bundle-r15',
              'assets': {name: c.asset(data) for name, data in raw.items()}}

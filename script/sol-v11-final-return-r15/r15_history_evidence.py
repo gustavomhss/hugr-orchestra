@@ -176,22 +176,37 @@ def campaign_history(package, bound, refs, evidence):
 def archived_plan(package, bound):
     """Cross-check the restored prefix and original refusal against the campaign retained in the return."""
     V, b = package.historical.support.base, package.nativeEnv["common"]
+    checkpoint = package.nativeEnv["restorationContract"].CHECKPOINT
     campaign, authority = bound["campaign"], bound["authority"]
     saved, restored = campaign["archivedPlan"], campaign["restoration"]
     archive = b.parsed(b.unpack(campaign["bundle"]["archivedPlan"]))
     raw_pins = {name: V.sha(b.unpack(asset)) for name, asset in archive.items()}
     boundary, receipt = saved["boundary"], saved["receipt"]
-    V.need(authority["planCurrentOrigin"] == restored["checkpointSourceHost"]
-           == boundary["historicalExecutionHost"] == b.SOURCE_HOST
+    V.need(authority["planCurrentOrigin"] == boundary["historicalExecutionHost"] == b.PLAN_SOURCE_HOST
+           and restored["checkpointSourceHost"] == b.SOURCE_HOST
            and authority["c6ValidationReviewHost"] == restored["executionHost"]
-           and restored["executionHost"] != b.SOURCE_HOST
-           and boundary["historicalClosedCheckpointID"] == restored["checkpoint"]["checkpointID"]
-           == b.CHECKPOINT_ID,
+           and restored["executionHost"] not in (b.SOURCE_HOST, b.HISTORICAL_EXECUTION_HOST)
+           and boundary["historicalClosedCheckpointID"] == b.PLAN_CHECKPOINT_ID
+           and restored["checkpoint"]["checkpointID"] == checkpoint["checkpointID"],
            "Retain the original Plan and CURRENT at source checkpoint 7756 with separate successor execution")
-    V.need(boundary["terminalPrefix"] == bound["baselinePrefix"]
-           and boundary["terminalPrefix"]["throughSequence"] == b.BASELINE
-           and boundary["terminalPrefix"]["rawEventsSHA256"] == restored["sealedParentPrefixSHA256"],
-           "Archived Plan and CURRENT prefix differs from the installed checkpoint")
+    plan_prefix = boundary["terminalPrefix"]
+    closed = restored["closedExecutorRound"]
+    historical = restored["historicalExecutionCheckpoint"]
+    lineage = b.checkpoint_lineage(restored)
+    V.need(plan_prefix["throughSequence"] == b.PLAN_BASELINE
+           and plan_prefix["rawEventsSHA256"] == restored["archivedPlanPrefixSHA256"]
+           == restored["sealedParentPrefixSHA256"],
+           "The restored history must preserve the exact archived Plan and CURRENT prefix")
+    V.need(b.checkpoint_lineage(authority) == b.checkpoint_lineage(authority["state"]) == lineage
+           and restored["activeSourceCheckpoint"] == restored["checkpoint"]
+           and plan_prefix == restored["sharedSealedAncestor"] == restored["terminalPrefix"] == bound["baselinePrefix"]
+           and closed == authority["closedExecutorRound"] == authority["state"]["closedExecutorRound"]
+           and closed["executionHost"] == historical["checkpointSourceHost"] == b.HISTORICAL_EXECUTION_HOST
+           and closed["terminalPrefix"] == historical["terminalPrefix"]
+           and historical["terminalPrefix"]["throughSequence"] == b.HISTORICAL_EXECUTION_BASELINE
+           and closed["historicalOnly"] is True and historical["historicalOnly"] is True
+           and restored["historicalAuthorityPortable"] is False,
+           "The historical sibling must preserve its own checkpoint and approval outside the active prefix")
     V.need(raw_pins["receipt"] == authority["archivedPlanReceiptSHA256"] == boundary["reconciliationSHA256"]
            and raw_pins["observerStderr"] == authority["archivedObserverStderrSHA256"]
            == restored["originalObserverStderrSHA256"] == saved["observerStderrSHA256"]
@@ -207,7 +222,8 @@ def archived_plan(package, bound):
         V.need(row is not None and all(row[key] == record[key] == pin[key] for key in ("id", "seq", "type"))
                and V.sha(row["rawData"].encode()) == pin["rawDataSHA256"],
                "Archived Plan or CURRENT event differs from its source record attested at restore")
-    return {"planCurrentOrigin": authority["planCurrentOrigin"], "checkpointID": b.CHECKPOINT_ID,
-            "terminalPrefix": boundary["terminalPrefix"], "planAndCurrent": pins,
+    return {"planCurrentOrigin": authority["planCurrentOrigin"], "checkpointID": b.PLAN_CHECKPOINT_ID,
+            "terminalPrefix": plan_prefix, "planAndCurrent": pins,
+            **lineage, "closedExecutorRound": closed,
             "sourceRawSHA256": raw_pins, "originalObserverVerdict": restored["originalObserverVerdict"],
             "originalFinalCustodyFailureRetained": True}

@@ -140,6 +140,8 @@ def compose(tail_files, tail_directory, handoff, handoff_manifest, handoff_opera
     prep_text = replace(prep_text,
         "    owner, dispatch, held, state = original_chain(owner_raw, dispatch_raw, held_raw, context, handoff)\n",
         "    owner, dispatch, held, state = original_chain(owner_raw, dispatch_raw, held_raw, context, handoff)\n"
+        "    handoff['checkOwnerPreparationReference'](dispatch, owner_raw)\n"
+        "    handoff['checkOwnerPreparationReference'](held, owner_raw)\n"
         "    c2_proof = _r14_c2.qualified(_r14_c2_package['context'], _r14_c2_package['support'],\n"
         "        _r14_c2_package['gate'], raw_values['c2Qualification'])\n"
         "    getter_raw = raw_values.get('getterQualification')\n"
