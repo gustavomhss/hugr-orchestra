@@ -1,119 +1,213 @@
 # Use Omni as a local service
 
-The standalone service discovers your running processes automatically. Activate it once, then keep using your
-terminal, editor, scripts and agents normally. You do not need an agent adapter, a shell hook, or an `omni`
-prefix on each command.
+Omni has a background process observer and an optional integration for managed Linux work sessions. After
+one-time setup, open a terminal and run your programs and agents normally. Commands inside a supported session
+inherit its ownership at creation; the agent needs no Omni-specific prompt, adapter or command prefix.
 
-This is a pre-release capability. The package has not been published by this change. Use a candidate artifact
-whose source and CI results are recorded, or build the matching source checkout. The service is separate from
-the existing process SDK: observation does not transfer ownership of processes to Omni.
+This is a pre-release capability. The source change does not publish a package. Use a candidate artifact whose
+source and CI results are recorded, or build the matching source checkout. The existing process SDK remains a
+separate integration with its own output capture, timeouts and process-tree contract.
 
 ## Activate once
 
-After installing the candidate package, run:
+After installing the candidate package in a stable location, run:
 
 ```sh
 omni install
+omni sessions enable --shell bash
+```
+
+Open a **new interactive Bash terminal**. Keep using ordinary commands, including your usual agent command.
+The currently open shell and processes that were already running are not moved into a session.
+
+Inspect the result:
+
+```sh
+omni sessions status
+omni sessions list
 omni status
 omni ps
 ```
 
-`install` registers a service for your current user, starts it, and waits for a healthy response. It uses systemd
-user services on Linux and a LaunchAgent on macOS. There is no npm lifecycle script, sudo request, change to
-shell startup files, or agent-specific setup. The service starts again at login. Linux installation does not
-enable linger; logging out follows the system's normal user-service policy.
+`install` registers the observer for your current user, starts it, and waits for a healthy response. It uses
+systemd user services on Linux and a LaunchAgent on macOS. The observer starts again at login and samples the
+current user's processes about once a second. It collects names and process metadata, not arguments, environment
+values or output. It also discovers processes launched outside managed sessions.
 
-Your commands continue to execute normally. The daemon samples processes about once a second, including
-processes already running before it started. `ps` displays their identities and available capabilities.
-It collects names and process metadata, not command arguments, environment variables, or output.
+`sessions enable --shell bash` enables the Linux session integration. It preflights the backend, records the
+absolute real Bash and native launcher paths, and prepends an owned block to `.bashrc` and the effective login
+profile. The login profile is the first existing `.bash_profile`, `.bash_login` or `.profile`; `.bash_profile`
+is created only when none exists. Repeating enable is idempotent. Existing content, POSIX modes and file groups
+are preserved. Foreign or insecure configuration, files with special permission bits, and changed owned blocks
+are refused.
 
-On Linux, a working user systemd manager and login session are required. In containers or sessions without one,
-use the foreground mode or resolve the manager diagnostic; installation does not silently fall back to another
-startup mechanism. The daemon can be launched directly on a supported Unix system without systemd.
+Neither command requires sudo, changes your login shell, changes global `SHELL`, enables linger or configures an
+agent. The npm package has no lifecycle installation script. Logout still follows your system's user-service
+policy. The integration requires Linux, cgroup v2, systemd 254 or later, an already working user systemd manager,
+and Bash. In a container or login without that manager, the diagnostic is explicit; no alternate manager is
+installed automatically.
 
-## Understand the coverage
+## What a managed session owns
 
-| Report | Meaning in this version |
+One transient systemd user service owns one session root and its descendants. The root is the program recorded
+as the unit's `MainPID`; for automatic terminal entry, it is Bash. Forked children inherit the cgroup. Ordinary
+`setsid`, double-fork and reparenting do not move them out of the session.
+
+When that root exits normally or is killed, systemd stops the remaining session members. It sends TERM and
+escalates to KILL after a two-second grace period. The observer's sampling interval does not control this cleanup.
+Session attribution combines a private receipt, the live unit activation and actual kernel cgroup membership.
+Executable names, parent PIDs and environment markers do not establish ownership.
+
+| Event | Behavior |
 | --- | --- |
-| `observed` | A process of the current user was found in the last successful sample. |
-| `managed: 0` | The global service has no adoption or verified supervisor-registration backend yet. It does not claim lifecycle ownership of discovered processes. |
-| `signal: pidfd` | On Linux, an explicit signal can be requested for this native identity; authorization and identity are rechecked when used. |
-| `signal: none` | External signalling is unavailable for this record/platform. |
-| `treeStop: false` | The service cannot guarantee stopping this external process's descendants. |
-| `stdio: false` | The service does not capture that process's input or output. |
-| Incomplete, stale or failed sample | Coverage is degraded. `status`/`doctor` report it, and a failed list does not become a successful empty inventory. |
+| Root Bash exits or crashes | Remaining members of that session are stopped. |
+| An agent child exits while the root Bash remains alive | The session remains alive. This version does not create an independent lifetime for every command. |
+| Observer crashes, stops or restarts | Running sessions remain owned by systemd. A restarted observer verifies their receipts again. |
+| Terminal bridge disconnects | Distinct from root exit. A root that survives or ignores HUP can keep running. Disconnection alone is not a cleanup guarantee. |
+| `omni sessions stop <id>` | Revalidates the unit activation and confirms that the owned cgroup has become empty or disappeared. |
+| An external process is running | It is preserved during session cleanup and observer shutdown. |
 
-Processes belonging to other users or hidden by OS permissions are outside the scope. Polling can miss a process
-that begins and ends between samples. Parent IDs describe a relationship at observation time; they do not
-authorize cleanup. The daemon does not kill processes automatically when a parent disappears.
+The native launcher's exit status includes the systemd unit's cleanup result. A root can exit with status zero
+while a resistant child forces a stop timeout; in that case the launcher can return nonzero even after the child
+has been killed. Root exit, unit result and confirmed cleanup are separate facts. This does not change exit
+codes of ordinary commands executed inside a still-running shell.
 
-The SDK still supplies managed process trees for applications that call `run()` or `spawn()`. Its private
-supervisor, output capture, timeouts, and host-death cleanup continue independently. The service does not
-retroactively attach to those private supervisor channels or infer ownership from executable names.
+The boundary covers new supported work sessions, not the entire machine. Existing processes, other users
+and GUI/IDE/cron work launched outside a managed session are outside it. Only Bash receives automatic onboarding;
+another shell started inside a managed session inherits its membership. A terminal embedded in an editor is
+covered only if it starts an eligible Bash with normal startup files or already inherits a managed session. This is
+lifecycle management for cooperative workloads, not a security sandbox against code deliberately moving itself
+to another cgroup it is authorized to use.
+
+Work requested through an independent daemon, such as a container engine or another service manager, may be
+created outside this cgroup. Owning the client command does not acquire ownership of that daemon's workloads.
+
+## Bash startup and context
+
+Automatic entry requires an interactive Bash, real terminals on stdin/stdout/stderr, and no command string.
+`bash -c ...`, scripts and noninteractive shells are not rewritten into new work sessions. A nested Bash inside
+a verified session continues in that same session. A forged environment marker cannot declare a session managed.
+
+The early startup block runs before existing user startup content. After entry, the inner Bash verifies that it
+is already inside the session and continues that content once. System-wide startup such as `/etc/profile` may
+run again during login-shell re-entry; administrators should keep system-wide login initialization idempotent.
+If a new higher-priority login profile appears later, `sessions status` reports the configuration drift.
+
+The launcher preserves the caller's cwd, umask, literal arguments and supported environment values. The root
+helper clears the manager's extra environment and restores only the caller's approved keys, so an absent caller
+variable stays absent. Systemd activation metadata such as `INVOCATION_ID`, `NOTIFY_SOCKET`, `JOURNAL_STREAM`
+and socket-activation variables are excluded. Invalid environment names, exported Bash function variables and
+non-UTF-8 transport values are diagnosed before entry rather than silently changed.
+`OMNI_SESSION_ID` is regenerated as an informational hint; membership and the receipt remain authoritative.
+
+If the native binary is missing or the manager is unavailable during the hook's preflight, it emits a diagnostic
+and lets the original shell continue. An uncertain candidate Omni cgroup cannot trigger another entry, preventing
+recursive launches without pretending that ownership was verified. There is a narrow failure interval after
+preflight: once the shell has successfully exec'd the launcher, a subsequent manager failure can end that startup.
+Omni does not reopen a shell on every nonzero session result, since that can be a legitimate program exit.
+
+## Read the coverage accurately
+
+| Report | Meaning |
+| --- | --- |
+| Process `mode: observed` | Found in the current user's last successful process sample; lifecycle ownership is not established. |
+| Process `mode: managed`, with `sessionId` | Its native identity and cgroup match a currently verified managed session. |
+| `counts.observed` / `counts.managed` | Separate totals for observed-only and managed processes. Returned rows can be bounded independently. |
+| `coverage.sessions` | Number of verified active managed sessions in the sample. |
+| `signal: pidfd` | On Linux, an explicit signal can address that individual native identity after revalidation. |
+| `signal: none` | Individual external signalling is unavailable for that record/platform. |
+| `treeStop: false` | There is no arbitrary per-process subtree-stop operation. Use the explicit session operation for its whole unit. |
+| `stdio: false` | The observer does not capture the process's input or output. Interactive I/O stays with the terminal. |
+| Incomplete, stale or failed sample | Coverage is degraded; a failed manager or receipt check does not become a healthy empty inventory. |
+
+Processes hidden by OS permissions are outside the sample. Polling can miss a short-lived process, even though
+its lifetime inside a session remains governed by systemd. Parent IDs describe an observed relationship and
+never authorize cleanup. A completed session's stale record is not sufficient to classify another process as
+managed. A unit with a different activation identity is not the session named by the receipt.
+
+The SDK continues to supply managed process trees for applications that call `run()` or `spawn()`. The observer
+does not attach to private SDK supervisor channels or infer SDK ownership from executable names.
 
 ## Commands
 
 | Command | Purpose |
 | --- | --- |
-| `omni install` | Register and activate the background service; repeating it is idempotent. |
-| `omni status` | Check the live daemon, inventory freshness, counts and limitations. |
-| `omni ps` | List the current sample, including the opaque `pid:birth` identity. |
-| `omni doctor` | Check the service binary, state location, live IPC and sample health. |
-| `omni daemon` | Run in the foreground, using the SDK's process lifetime for the daemon itself. |
-| `omni signal <pid:birth>` | Explicitly send TERM to one observed Linux identity. |
-| `omni signal <pid:birth> --force` | Explicitly send KILL to that individual identity. |
-| `omni uninstall` | Remove the registered observer while preserving observed processes and the private state directory. |
+| `omni install` | Register and activate the observer; repeating it is idempotent. |
+| `omni sessions enable --shell bash` | Enable automatic entry for new eligible Bash sessions. |
+| `omni sessions status` | Check the integration configuration and current backend/session state. |
+| `omni sessions list` | List verified managed sessions independently of the observer's lifetime. |
+| `omni sessions stop <id>` | Stop the verified session and confirm the cleanup postcondition. |
+| `omni sessions disable` | Remove intact owned startup blocks, preserving unrelated edits and active sessions. |
+| `omni status` | Check the observer, inventory freshness, counts and limitations. |
+| `omni ps` | List the current sample, process modes and opaque `pid:birth` identities. |
+| `omni doctor` | Check package, state location, live IPC and sample health. |
+| `omni daemon` | Run the observer in the foreground. |
+| `omni signal <pid:birth>` | Explicitly send TERM to one Linux process identity. |
+| `omni signal <pid:birth> --force` | Explicitly send KILL to that identity. |
+| `omni uninstall` | Remove the observer while preserving workloads and the private state directory. |
 
-All commands except the foreground daemon accept `--json`. Errors return a nonzero exit status. `status`, `ps`
-and `doctor` also return nonzero for degraded coverage. `--help` works without loading a native addon.
+Commands other than `daemon` accept `--json`. Errors return a nonzero exit status; degraded coverage is not
+reported as healthy. `--help` works without loading a native addon. Match the CLI and service versions: the
+session-capable service uses IPC v2. After upgrading, run `omni install` to restart the matching observer.
 
-Copy the full identity from `ps` when signalling. A bare PID is refused. The Linux backend pins a pidfd and checks
-the native start identity and user before sending; there is no numeric-PID fallback. Success acknowledges the
-kernel accepted the signal. It does not confirm exit, stop a tree, or turn an observed process into a managed one.
+Copy the full process identity from `ps` when signalling; a bare PID is refused. The Linux backend pins a pidfd
+and rechecks birth and user identity without a numeric-PID fallback. Success means the kernel accepted the
+signal, not that exit is confirmed. Signalling a managed root can cause systemd to clean its session as a
+consequence of root exit. Use `sessions stop` when you need an explicit, confirmed whole-session operation.
+Run that stop command from outside its target session to receive the confirmation: a caller inside the session
+is itself among the processes being stopped.
+
+To remove automatic entry, run `omni sessions disable`. It removes only exact owned blocks and preserves other
+startup edits; an owned block that someone modified is reported rather than guessed at. Existing sessions keep
+running. To remove the observer too, then run `omni uninstall`. Neither operation silently stops your work.
 
 ## State and privacy
 
-The default directory is `$XDG_STATE_HOME/hugr-omni` on Linux, or `~/.local/state/hugr-omni` when that variable
-is unset. macOS uses `~/Library/Application Support/hugr-omni`. `--state-dir /absolute/path` or
-`HUGR_OMNI_STATE_DIR` selects another location. Use the same directory for installation and subsequent commands.
+The default directory is `$XDG_STATE_HOME/hugr-omni` on Linux, or `~/.local/state/hugr-omni` when unset. macOS uses
+`~/Library/Application Support/hugr-omni`. `--state-dir /absolute/path` or `HUGR_OMNI_STATE_DIR` selects another
+location; use the same directory for installation, integration and subsequent commands.
 
-The directory is private to your user (`0700`); the IPC socket and files are private (`0600`). Existing insecure
-paths are refused. A Unix socket has a short platform-defined path limit; if your home/state path is too long,
-choose a shorter private absolute path. The service stores no process history. Its installation manifest records
-the owned service-manager file so uninstall can refuse to remove a file another application has replaced.
+State directories are private (`0700`), and sockets/records are private (`0600`). Existing insecure paths and
+unexpected symlinks are refused. Unix sockets have short path limits; choose a shorter private absolute path
+if your home/state location is too long. The observer stores no process history. A session receipt contains its
+random ID, unit, activation identity, root native identity and cgroup, without argv, environment values or cwd.
 
-Installation uses the current package's absolute native executable path. Keep that installation in a stable
-location. After upgrading or moving it, rerun `omni install`; if it was removed first, use `doctor` to identify
-the missing executable and restore or uninstall the recorded service. Existing foreign service files are not
-overwritten. Uninstall keeps the private directory and refuses unexpected ownership or content changes.
+The shell-integration manifest records its owned blocks and executable paths. The observer's installation
+manifest records its service-manager file. Neither authorizes overwriting a file that another application has
+replaced. Keep the package installation stable; if you move or upgrade it, inspect `doctor` and `sessions status`
+and refresh the relevant installation. Disable the recorded integration before removing its executable files.
+
+Environment values are transferred to the user manager for launching the session, as with a normal user service;
+they are not placed in launch command arguments, observer inventory or session receipts. The observer does not
+record terminal contents. Same-UID software is outside the isolation claim, including access permitted by normal
+OS rules to that user's processes and service manager.
 
 ## Source checkout
 
-Use the canonical `native/omni` directory in Orchestra, or a matching published mirror revision containing the
-service. The build uses the repository's pinned Rust toolchain:
+Use Orchestra's canonical `native/omni` directory or a matching published mirror revision. The build uses the
+repository's pinned Rust toolchain:
 
 ```sh
 cargo build --locked --release -p omni-service -p omni-supervisor -p hugr-omni-node
-node bindings/node/cli/main.cjs doctor
 node bindings/node/cli/main.cjs install
-node bindings/node/cli/main.cjs ps
+node bindings/node/cli/main.cjs sessions enable --shell bash
 ```
 
-The first `doctor` invocation should report that the service is not yet running. After a successful install it
-must report a fresh complete sample. To try discovery without installing a login service, use
-`node bindings/node/cli/main.cjs daemon` and inspect it from another terminal. A direct native diagnostic is
-`target/release/hugr-omni-service snapshot --json`.
+Contributors run builds and tests through the repository's Linux Actions workflow, not on the stakeholder's
+machine. To use discovery alone without a login service, run `node bindings/node/cli/main.cjs daemon` and inspect
+it from another terminal. The native `snapshot --json` command is a one-shot diagnostic, not automatic adoption.
 
 ## Platform qualification
 
-| Platform | Service implementation | Qualification for this change |
+| Platform | Available boundary | Qualification |
 | --- | --- | --- |
-| Linux x64 glibc, user systemd | Discovery, private IPC, explicit pidfd signal, install/uninstall | Installed candidate PASS; [source, hashes, CI results and limits](../evidence/service-2026-12-02/README.md). |
-| Linux without user systemd | Native daemon/foreground discovery; installation reports the missing manager | No alternate autostart is installed. |
-| macOS | Discovery and LaunchAgent installation; external signal unavailable | Experimental; native runtime qualification is pending. Linux proofs do not qualify it. |
-| Windows | Service activation unavailable; existing SDK remains available | No Windows service qualification is claimed. |
+| Linux x64 glibc, user systemd >=254 and cgroup v2 | Observer, pidfd signalling, managed Bash sessions and explicit session stop | Mechanism and all 14 installed scenarios PASS on systemd 255 / Bash 5.2.21; exact source, artifacts and regression gates are in the [session evidence](../evidence/session-2026-12-02/README.md). |
+| Linux without a working user manager | Native/foreground observation | No managed-session backend or alternate autostart is installed. |
+| Other Linux architectures/libcs | Source contains the platform-gated implementation | This session campaign does not qualify unexecuted native combinations. |
+| macOS | Experimental observation and LaunchAgent installation | No managed-session backend; native service qualification remains pending. |
+| Windows | Existing SDK | Observer activation and managed sessions unavailable. |
 
-The existing SDK's platform matrix is independent. Shipping a native file or compiling a target does not qualify
-its service behavior. [ADR-0006](../adr/0006-standalone-service.md) records the boundary and the next containment
-milestone; [service-protocol.md](../service-protocol.md) defines IPC. Universal interception and automatic cleanup
-of arbitrary externally launched process trees remain outside the implemented service guarantee.
+The [earlier observer evidence](../evidence/service-2026-12-02/README.md) records its installed Linux baseline.
+The SDK's platform matrix is independent. Shipping a native binary or cross-compiling it on Linux does not
+qualify its service behavior on another platform. [ADR-0007](../adr/0007-managed-session.md) defines the session
+boundary and failure semantics; [service-protocol.md](../service-protocol.md) defines the separate service IPC.

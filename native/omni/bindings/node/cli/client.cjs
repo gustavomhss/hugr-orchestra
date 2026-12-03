@@ -9,7 +9,7 @@ async function query(stateDir, request, timeoutMs = 3000) {
   const path = join(stateDir, "service.sock");
   await privatePath(stateDir, false);
   await privatePath(path, true);
-  const payload = `${JSON.stringify({ v: 1, ...request })}\n`;
+  const payload = `${JSON.stringify({ v: 2, ...request })}\n`;
   if (Buffer.byteLength(payload) > 8192) throw failure("INVALID_ARGUMENT", "Omni service request exceeds 8 KiB.");
   return new Promise((resolve, reject) => {
     const socket = createConnection(path);
@@ -43,7 +43,7 @@ async function query(stateDir, request, timeoutMs = 3000) {
       } catch {
         return finish(failure("PROTOCOL", "Omni service returned invalid JSON."));
       }
-      if (!reply || reply.v !== 1 || typeof reply.ok !== "boolean") return finish(failure("PROTOCOL", "Omni service version is incompatible. Reinstall its matching package."));
+      if (!reply || reply.v !== 2 || typeof reply.ok !== "boolean") return finish(failure("PROTOCOL", "Omni service version is incompatible. Reinstall its matching package."));
       if (!reply.ok) {
         if (typeof reply.error?.code !== "string" || typeof reply.error?.message !== "string") return finish(failure("PROTOCOL", "Omni service returned an invalid error."));
         const error = failure(reply.error.code, reply.error.message);

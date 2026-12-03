@@ -1,0 +1,200 @@
+import { afterEach, expect, test } from "bun:test"
+import type { AtlasTransport } from "@/orchestra/chapters/atlas/atlas-api"
+import type { AtlasOutput, AtlasSnapshot } from "@/orchestra/chapters/atlas/atlas-types"
+import { solidDom } from "./solid-dom"
+
+const { createRoot, createMemo }: typeof import("solid-js") = await import("solid-js")
+const { unwrap }: typeof import("solid-js/store") = await import("solid-js/store")
+const { createAtlasController, createAtlasWarm }: typeof import(
+  "@/orchestra/chapters/atlas/atlas-controller"
+) = await import(solidDom("@/orchestra/chapters/atlas/atlas-controller", import.meta.dir))
+const { AtlasAPIError }: typeof import("@/orchestra/chapters/atlas/atlas-api") = await import(
+  solidDom("@/orchestra/chapters/atlas/atlas-api", import.meta.dir)
+)
+const { createAtlasModel }: typeof import("@/orchestra/chapters/atlas/atlas-model") = await import(
+  solidDom("@/orchestra/chapters/atlas/atlas-model", import.meta.dir)
+)
+const { createWorkspaceModel }: typeof import("@/orchestra/chapters/atlas/v2/model") = await import(
+  solidDom("@/orchestra/chapters/atlas/v2/model", import.meta.dir)
+)
+const { atlasFixture }: typeof import("@/orchestra/chapters/atlas/atlas-model.fixture") = await import(
+  solidDom("@/orchestra/chapters/atlas/atlas-model.fixture", import.meta.dir)
+)
+
+const mounted: (() => void)[] = []
+afterEach(() => mounted.splice(0).forEach((dispose) => dispose()))
+
+type Catalog = NonNullable<AtlasSnapshot["catalog"]>
+type Manifest = NonNullable<AtlasSnapshot["readManifest"]>
+type Reading = AtlasSnapshot & { catalog: Catalog; readManifest: Manifest }
+
+function reading(label: string, destination: string): Reading {
+  const readManifest: Manifest = {
+    schemaVersion: 1,
+    canonicalization: "atlas-read-tuples-v1",
+    manifestId: "same-manifest",
+    projectId: "model-handoff",
+    code: {
+      revision: "same-code", tree: "same-tree", trackedDigest: "same-tracked", mode: "git-index",
+      enumeration: "complete", workingTreeConsumed: false,
+    },
+    observationDigest: "same-observation",
+    consistency: { state: "mixed", sources: ["code", "index"], limitations: ["index-unattested"] },
+  }
+  const node = (id: string, parentId: string | null, kind: Catalog["nodes"][number]["kind"], title = id) => ({
+    id, kind, path: id, parentId, label: title, tracked: true, indexed: kind === "file",
+    dependencyId: null, territoryIndex: null,
+  })
+  const nodes: Catalog["nodes"] = [
+    node(".", null, "repo"),
+    node("scope", ".", "directory"),
+    node("dep", ".", "directory"),
+    node("scope/item.ts", "scope", "file", label),
+    node("dep/old.ts", "dep", "file"),
+    node("dep/new.ts", "dep", "file"),
+  ]
+  const catalog: Catalog = {
+    schemaVersion: 1, manifestId: readManifest.manifestId, rootId: ".", nodes,
+    edges: [
+      ...nodes.flatMap((entry) => entry.parentId === null ? [] : [{
+        from: entry.parentId, to: entry.id, relation: "contains" as const, source: "git-index" as const,
+      }]),
+      { from: "scope/item.ts", to: destination, relation: "depends-on", source: "code-index" },
+    ],
+    coverage: {
+      classification: "partial",
+      universe: {
+        scope: ".", revisions: ["same-code"], granularity: "file", relations: ["contains", "depends-on"],
+        enumerated: true, accessContextId: readManifest.manifestId,
+      },
+      extraction: {
+        trackedFiles: 3, indexedFiles: 3, unindexedFiles: 0, unsupportedFiles: 0, failedArtifacts: 0,
+        unresolvedReferences: 0, dynamicReferences: 0, unmappedReferences: 0, sourceRevisionKnown: false,
+      },
+      traversal: { direction: "none", maxDepth: null, reached: nodes.length, completed: true, reason: null },
+      presentation: { returned: nodes.length, aggregated: 0, omitted: 0, paginated: false },
+      reasons: ["index-unattested"],
+    },
+  }
+  return { ...atlasFixture(), head: "same-code", readManifest, catalog }
+}
+
+function mount() {
+  return createRoot((dispose) => {
+    let next: AtlasOutput<"snapshot"> | Error = { state: "empty" } as AtlasOutput<"snapshot">
+    // Only the two reads are exercised. Unexpected writes have no stub and fail loudly.
+    const transport = {
+      snapshot: async () => {
+        if (next instanceof Error) throw next
+        return next
+      },
+      review: async () => ({
+        state: "ok", unreadable: false, held: [], proposals: [], memoryProposals: [],
+        interview: { batch: [], deferred: 0 },
+      } as AtlasOutput<"review">),
+    } as AtlasTransport
+    const controller = createAtlasController(
+      (error) => error instanceof AtlasAPIError
+        ? { message: "unavailable", unavailable: error.reason === "unsupported" }
+        : { message: error instanceof Error ? error.message : "unknown" },
+      { warm: createAtlasWarm() },
+    )
+    // This harness isolates AtlasPage's handoff. Controller, store and both models are real;
+    // no graph, equality or projection implementation is duplicated here.
+    const model = createMemo(() => {
+      const snapshot = controller.state.snapshot
+      return snapshot ? createAtlasModel(unwrap(snapshot)) : undefined
+    })
+    const workspace = createMemo(() => {
+      const current = model()
+      return current ? createWorkspaceModel(current, (key: string) => key) : undefined
+    })
+    const selection = createMemo(() => workspace()?.detail("scope/item.ts"))
+    mounted.push(() => {
+      controller.dispose()
+      dispose()
+    })
+    return {
+      controller, model, workspace, selection,
+      reply(value: AtlasOutput<"snapshot"> | Error) { next = value },
+      select(directory = "/model-handoff") {
+        return controller.select({ server: "local", directory, transport })
+      },
+    }
+  })
+}
+
+test("whole-snapshot handoff preserves identical reads, replaces the same selected ID, clears empty/unavailable and never mutates inputs", async () => {
+  const view = mount()
+  expect(view.model()).toBeUndefined()
+  expect(view.workspace()).toBeUndefined()
+
+  const first = reading("Original label", "dep/old.ts")
+  const firstBytes = JSON.stringify(first)
+  view.reply(first)
+  await view.select()
+  const firstModel = view.model()
+  const firstWorkspace = view.workspace()
+  const firstSelection = view.selection()
+  expect(firstModel?.R).toBe(first)
+  expect(firstWorkspace?.catalog.edges).toBe(first.catalog.edges)
+  expect(firstSelection?.node).toMatchObject({ id: "scope/item.ts", title: "Original label" })
+  expect(unwrap(view.controller.state.snapshot)).toBe(first)
+  expect(view.controller.state.snapshot).not.toBe(first)
+
+  const identical = structuredClone(first)
+  const identicalBytes = JSON.stringify(identical)
+  view.reply(identical)
+  await view.controller.refresh()
+  expect(unwrap(view.controller.state.snapshot)).toBe(first)
+  expect(view.model()).toBe(firstModel)
+  expect(view.workspace()).toBe(firstWorkspace)
+  expect(view.selection()).toBe(firstSelection)
+
+  const next = reading("Fresh label", "dep/new.ts")
+  const nextBytes = JSON.stringify(next)
+  expect(next.head).toBe(first.head)
+  expect(next.readManifest.manifestId).toBe(first.readManifest.manifestId)
+  expect(next.catalog.edges).not.toBe(first.catalog.edges)
+  view.reply(next)
+  await view.controller.refresh()
+  expect(view.model()).not.toBe(firstModel)
+  expect(view.workspace()).not.toBe(firstWorkspace)
+  expect(view.model()?.R).toBe(next)
+  expect(view.workspace()?.catalog.edges).toBe(next.catalog.edges)
+  expect(view.workspace()?.catalog.edges.at(-1)?.to).toBe("dep/new.ts")
+  expect(view.selection()?.node).toMatchObject({ id: "scope/item.ts", title: "Fresh label" })
+  expect(firstSelection?.node.title).toBe("Original label")
+  expect(firstModel?.R.catalog?.edges.at(-1)?.to).toBe("dep/old.ts")
+  view.workspace()?.spatial("scope")
+
+  view.reply({ state: "empty" } as AtlasOutput<"snapshot">)
+  await view.controller.refresh()
+  expect(view.controller.state.empty).toBe(true)
+  expect(view.model()).toBeUndefined()
+  expect(view.workspace()).toBeUndefined()
+  expect(view.selection()).toBeUndefined()
+
+  view.reply(first)
+  await view.controller.refresh()
+  expect(view.controller.state.empty).toBe(false)
+  expect(view.model()?.R).toBe(first)
+  expect(view.selection()?.node.title).toBe("Original label")
+
+  view.reply(new AtlasAPIError("unsupported"))
+  await view.select("/unavailable-owner")
+  expect(view.controller.state.unavailable).toBe(true)
+  expect(view.controller.state.empty).toBe(false)
+  expect(view.model()).toBeUndefined()
+  expect(view.workspace()).toBeUndefined()
+  expect(view.selection()).toBeUndefined()
+
+  view.reply(next)
+  await view.select("/replacement-owner")
+  expect(view.controller.state.unavailable).toBe(false)
+  expect(view.model()?.R).toBe(next)
+  expect(view.selection()?.node).toMatchObject({ id: "scope/item.ts", title: "Fresh label" })
+  expect(JSON.stringify(first)).toBe(firstBytes)
+  expect(JSON.stringify(identical)).toBe(identicalBytes)
+  expect(JSON.stringify(next)).toBe(nextBytes)
+})

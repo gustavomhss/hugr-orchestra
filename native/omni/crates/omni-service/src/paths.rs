@@ -30,7 +30,7 @@ fn private(metadata: &fs::Metadata, mode: u32) -> io::Result<()> {
     Ok(())
 }
 
-fn directory(path: &Path) -> io::Result<File> {
+pub(crate) fn directory(path: &Path) -> io::Result<File> {
     if !path.is_absolute()
         || path
             .components()

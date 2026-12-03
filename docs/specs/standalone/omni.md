@@ -1,11 +1,16 @@
 # Omni standalone release preparation
 
-Status: standalone service implemented; installed Linux service and Node K9 candidate **PASS**. Full SDK/release qualification remains **PARTIAL**.
+Status: standalone service and automatic Linux Bash sessions implemented. Installed observer and Node K9
+baseline **PASS**; automatic-session mechanism, all 14 installed scenarios and native regression **PASS** at
+`1a0139b2e87d38dec9f808deb6aa1ea4f3f38510`.
+Full SDK/release qualification remains **PARTIAL**.
 Baseline: Orchestra `fc8ae331eb481432f70208beb061bcbb63d1776c`, inspected on 2026-12-02.
 
 The new [Linux service receipt](../../../native/omni/docs/evidence/service-2026-12-02/README.md) records source
 `654b7da4206fd9fbb5e1ef6bd11defec353ec0f3`, exact artifact hashes, file manifests and the real systemd proof.
 It supplements the original baseline inspection; it does not requalify the entire distribution matrix.
+The [automatic-session receipt](../../../native/omni/docs/evidence/session-2026-12-02/README.md) separately
+identifies the Linux ownership proof and installed-session qualification status.
 
 ## Product and entry point
 
@@ -17,8 +22,11 @@ or graphical application is required.
 
 Use [the standalone guide](../../guides/omni-standalone.md) and the
 [native service guide](../../../native/omni/docs/guide/service.md) for the entry points and coverage.
-The SDK and its private supervisor keep their existing guarantees. The daemon labels external processes
-`observed`; it does not infer managed ownership, collect stdio, or promise automatic external tree cleanup.
+The SDK and its private supervisor keep their existing guarantees. After `omni sessions enable --shell bash`,
+new supported interactive Bash terminals enter a systemd user service before user startup commands run.
+Ordinary descendants inherit the cgroup without agent cooperation. The daemon labels verified members
+`managed` and external processes `observed`; it does not infer ownership from ancestry or collect stdio.
+Existing processes and launches outside the enabled Bash boundary retain observed-only coverage.
 
 This supersedes the initial SDK-only preparation scope. The service adds daemon discovery, private IPC, Linux
 identity-safe individual signalling, reversible systemd/launchd installation and a CLI. It does not add Python
@@ -26,9 +34,12 @@ bindings, a crates.io promise, a universal exec interceptor, or a security sandb
 experimental; Windows service activation is unavailable. Linux CI cannot qualify either platform.
 
 The implementation plan and technical decisions live in
-[ADR-0006](../../../native/omni/docs/adr/0006-standalone-service.md) and the SERVICE card in the native PLAN.
-The next ownership backend must establish actual containment; installing an observer alone cannot fulfill
-the longer-term goal of managed lifecycle for every externally launched process.
+[ADR-0006](../../../native/omni/docs/adr/0006-standalone-service.md),
+[ADR-0007](../../../native/omni/docs/adr/0007-managed-session.md) and the SERVICE/SESSION cards in the native PLAN.
+The session root is Bash, not each child agent. Root exit or crash cleans its remaining cgroup members;
+observer exit does not. This first ownership boundary requires Linux cgroup v2 and systemd >=254 and is not
+a machine-wide exec interceptor. Terminal disconnect is distinct from root death, and deliberate same-user
+cgroup escape or recreation is outside the containment guarantee.
 
 ## Existing implementation and distribution
 
@@ -98,6 +109,8 @@ remaining current-contract evidence; OMN-06 produces the reviewable release cand
 publication action. A candidate is complete at OMN-06; a published release is complete only after OMN-07.
 
 The service's finite SERVICE work package has a narrower acceptance boundary than OMN-01 through OMN-07.
+The subsequent SESSION package adds automatic Bash onboarding and a separately evidenced ownership boundary;
+it does not close the broader release matrix or authorize registry publication.
 Its Linux installed proof does not close the product K4 metric: the fast gate's client/echo-supervisor
 roundtrip test is a different measurement from real spawn-to-PID against the standard library. WP-H has
 implemented integration evidence, but its full native-platform and release requirements still need reconciliation.
@@ -107,12 +120,19 @@ dedicated Linux workflow. It does not change the package version, publish a tag,
 
 ## Small public demonstration
 
-The service demonstration is:
+The observer demonstration is:
 
 1. Install the identified candidate package and run `omni install` once.
 2. Start a process normally from an unrelated terminal, without an Omni prefix or SDK import.
 3. Run `omni ps` and see its `observed` status and native identity; inspect `omni doctor` coverage.
 4. Uninstall the observer and confirm the independent process remains running.
+
+The automatic-session demonstration is separate:
+
+1. Enable Bash sessions once with `omni sessions enable --shell bash` and open a new supported terminal.
+2. Run ordinary commands or an unchanged agent; inspect `omni sessions list` and the managed rows in `omni ps`.
+3. Exit the session's Bash root and confirm its remaining descendants disappear while a process started outside stays alive.
+4. Disable onboarding with `omni sessions disable`; current sessions continue and new terminals no longer create sessions automatically. Processes launched inside a current session still inherit its membership.
 
 The separate SDK demonstration shows a useful managed lifecycle:
 
@@ -121,10 +141,10 @@ The separate SDK demonstration shows a useful managed lifecycle:
 3. Start a small long-lived process with `spawn()`, observe readiness, and call `stop()` in `finally`.
 4. Show one process-tree cleanup case with source and receipts for the platform being demonstrated.
 
-Use the existing contract, rather than promising that every arbitrary descendant is inescapable. On Unix,
-deliberate session escape is a declared limit; supervisor death differs from host death. Omni owns processes
-created through its API/integration. The new service observes accessible same-user processes but does not own
-every process already on a user's computer [O7].
+Keep the SDK and automatic-session contracts separate. The SDK's Unix session/escape limits remain in its
+existing guarantees [O7]. The Linux session cgroup contains ordinary `setsid`, double-fork and reparented
+descendants; it is not security isolation against deliberate migration or delegation to an independent daemon.
+Neither path promises ownership of every process already on a user's computer.
 
 ## Sources
 

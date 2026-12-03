@@ -1,18 +1,25 @@
 # Use Omni standalone
 
-Omni now has a standalone service entry point as well as its process SDK. Activate the service once with
-`omni install`; then use your terminal, editor and agents normally. `omni ps` discovers processes automatically,
-and `omni status`/`omni doctor` expose the coverage and health. No adapter or command prefix is required.
+Omni now has a standalone service entry point, automatic Linux work sessions and its process SDK. Run
+`omni install` and `omni sessions enable --shell bash` once, then open a new interactive Bash terminal.
+Programs and agents started in that terminal inherit its managed session. `omni ps` discovers accessible
+processes and distinguishes `managed` members from external `observed` processes. No agent adapter or
+per-command prefix is required.
 
 The service is a pre-release implementation, not a published release. Follow the
 [native service guide](../../native/omni/docs/guide/service.md) for candidate/source installation and removal.
-Linux has user-systemd installation and explicit identity-safe signalling. macOS is experimental; Windows
-service activation is unavailable. External processes remain `observed`; the service does not yet guarantee
-their tree cleanup or capture their output. Stopping or uninstalling the observer leaves them running.
+Automatic sessions require Linux, cgroup v2, a working systemd user manager version 254 or newer and the
+supported Bash startup files. The session root is the Bash process: its exit or crash triggers cleanup of the
+remaining session members. Exiting one child agent while Bash remains open does not end the session.
+Observer restart preserves running sessions. External processes remain `observed`, with no managed tree
+cleanup or captured output. Existing processes and launches outside that terminal boundary do not become
+managed; another shell started inside a managed session inherits its membership. Automatic onboarding itself
+supports Bash. macOS service support is experimental; Windows service activation is unavailable.
 
 The [Linux service receipt](../../native/omni/docs/evidence/service-2026-12-02/README.md) identifies the tested
-candidate, tarballs and real systemd acceptance. It qualifies that service; the SDK examples below retain their
-separate execution status.
+candidate, tarballs and real systemd acceptance. The separate
+[automatic-session evidence](../../native/omni/docs/evidence/session-2026-12-02/README.md) records the ownership
+mechanism and installed-product qualification status. The SDK examples below retain their separate execution status.
 
 The source-based SDK examples below are a separate path for applications that need to create and own managed
 process trees. Their pinned baseline predates the service and demonstrates only the SDK.

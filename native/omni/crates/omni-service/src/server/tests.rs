@@ -6,7 +6,7 @@ use super::*;
 #[test]
 fn frames_one_request_and_rejects_oversize_and_unterminated_input() {
     let (mut reader, mut writer) = UnixStream::pair().unwrap();
-    writer.write_all(b"{\"v\":1,\"op\":\"status\"}\n").unwrap();
+    writer.write_all(b"{\"v\":2,\"op\":\"status\"}\n").unwrap();
     assert!(matches!(
         protocol::parse(&read_request(&mut reader).unwrap()),
         Ok(Operation::Status)

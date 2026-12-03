@@ -1,0 +1,191 @@
+{
+  "schema": "hugr-omni-session-artifacts-v1",
+  "source": {
+    "headSHA": "1a0139b2e87d38dec9f808deb6aa1ea4f3f38510",
+    "treeHash": "bcdf577acddf17e94ccb32100207446a3a1b6190",
+    "omniTreeHash": "a81e2a96d0bbf69dd0b23b6ad215e97c660364a3"
+  },
+  "workflowRun": 47030843690,
+  "job": 143995022663,
+  "artifact": {
+    "id": 15683502289,
+    "name": "omni-service-linux-177ed65a2d1e309f8301d3fc7d58a4a7717de876",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47030843690/artifacts/15683502289",
+    "sha256": "0b632c6880583a543dc25f55c06fd9d70e36a4d5663790e707899584fbe5fa3e",
+    "bytes": 4066739,
+    "retentionDays": 7
+  },
+  "tarballs": [
+    {
+      "name": "hugr-omni",
+      "version": "0.1.0",
+      "file": "hugr-omni-0.1.0.tgz",
+      "sha256": "d1f0de1e4be9e2db8f2ffa621f1cafc6ddbaf1919fe399305036022c92855ddd",
+      "bytes": 33532,
+      "files": [
+        {
+          "path": "package/LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "package/LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "package/cli/client.cjs",
+          "mode": "0644",
+          "bytes": 3659,
+          "sha256": "3f22f2ae4c8f4b15bc5e64939251e16947e85c940ae4f9e0888eee4533fc4235"
+        },
+        {
+          "path": "package/cli/install.cjs",
+          "mode": "0644",
+          "bytes": 14474,
+          "sha256": "66df7bf0db2035b53d5257c0e93addcf4b2d78bb71cd5739f28d470ed277884a"
+        },
+        {
+          "path": "package/cli/main.cjs",
+          "mode": "0755",
+          "bytes": 13570,
+          "sha256": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d"
+        },
+        {
+          "path": "package/cli/paths.cjs",
+          "mode": "0644",
+          "bytes": 1405,
+          "sha256": "4dbd14b66c5d9ec2588d74b529f05ba81ba1cf6981649ba529deccb54d589816"
+        },
+        {
+          "path": "package/cli/resolve.cjs",
+          "mode": "0644",
+          "bytes": 2091,
+          "sha256": "3616b4511dea881f67ed93568015dcf3094820170985f1a3b4e1af5e60c7526f"
+        },
+        {
+          "path": "package/cli/sessions.cjs",
+          "mode": "0644",
+          "bytes": 6575,
+          "sha256": "483e5118210f697cc37f156ef37f5d2f00eec4a0bf89c27f9edcf3736bf20c3b"
+        },
+        {
+          "path": "package/cli/shell-files.cjs",
+          "mode": "0644",
+          "bytes": 7283,
+          "sha256": "0a9c886fe1dae25f4ac720687fab90fe6899bc8f1bf93d38831506ddd2ad23f0"
+        },
+        {
+          "path": "package/cli/shell.cjs",
+          "mode": "0644",
+          "bytes": 12580,
+          "sha256": "c770f56a05990cf0d12991da73938ab0756ab065ca58f50678c594b7db41e201"
+        },
+        {
+          "path": "package/cli/units.cjs",
+          "mode": "0644",
+          "bytes": 2246,
+          "sha256": "c97cfbcd20f1c4c7b62a9ec5f641b1391d7ae6026282cee568c8e4f46d582a17"
+        },
+        {
+          "path": "package/index.js",
+          "mode": "0644",
+          "bytes": 19861,
+          "sha256": "b2cfe5f48abebd3a79cc5ca136ff3ad315c44e8228023f9e7e4e0ab8f2b82f4c"
+        },
+        {
+          "path": "package/package.json",
+          "mode": "0644",
+          "bytes": 1410,
+          "sha256": "c845c2b367fa4ca203b4c2682d79ec56b37a2cbad00104512bd4c5b2c8dbd2de"
+        },
+        {
+          "path": "package/README.md",
+          "mode": "0644",
+          "bytes": 3666,
+          "sha256": "886349ba8c1b111fde230d65a0817a9b1e09e7d543c74022a248a631b75db491"
+        },
+        {
+          "path": "package/index.d.ts",
+          "mode": "0644",
+          "bytes": 10695,
+          "sha256": "f1d2a3738da6ed976d8584716349a59f050877f35f6cc0e094beff1a402ad7cc"
+        }
+      ]
+    },
+    {
+      "name": "hugr-omni-linux-x64-gnu",
+      "version": "0.1.0",
+      "file": "hugr-omni-linux-x64-gnu-0.1.0.tgz",
+      "sha256": "8ca5a84bbed4eb3ad982d600838447b3ccdc9a3882bc525da00413daaa196915",
+      "bytes": 2012489,
+      "files": [
+        {
+          "path": "package/hugr-omni-service",
+          "mode": "0755",
+          "bytes": 1354168,
+          "sha256": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+        },
+        {
+          "path": "package/hugr-omni-supervisor",
+          "mode": "0755",
+          "bytes": 1062048,
+          "sha256": "abfb9fb6e1d33a0d011e89f4089174446de2a9c4bea7705e7b3cbd5bb1c372eb"
+        },
+        {
+          "path": "package/LICENSE-APACHE",
+          "mode": "0644",
+          "bytes": 11358,
+          "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+        },
+        {
+          "path": "package/LICENSE-MIT",
+          "mode": "0644",
+          "bytes": 1080,
+          "sha256": "b929c9d704b174f957c690c9651eba9a5e789d9cd6fee0492a5e3876ed657d81"
+        },
+        {
+          "path": "package/package.json",
+          "mode": "0644",
+          "bytes": 772,
+          "sha256": "1d0ff1b1e078ed45400aee1f75c31fb305b7d4b040dcb5f8d6cc612356252be8"
+        },
+        {
+          "path": "package/hugr-omni.node",
+          "mode": "0755",
+          "bytes": 2283312,
+          "sha256": "17af76f2d71e06c4654bd686e2291746d6d44eb7f1c93b9e863ea20abd395f51"
+        }
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "file": "build.json",
+      "archivePath": "omni/linux-x64-gnu/proof.json",
+      "sha256": "57afe6e58fd872287ef3507741812b7ff1891ada771d39feaecc9951a53cf454"
+    },
+    {
+      "file": "node.json",
+      "archivePath": "npm/proofs/linux-x64-gnu-node.json",
+      "sha256": "23061a0b17b3a9451ff0a40858c627978ac9f55a044c77a9bb64935f3ab7afdc"
+    },
+    {
+      "file": "service.json",
+      "archivePath": "npm/proofs/linux-x64-gnu-service.json",
+      "sha256": "ec4ed6ef55d21d5a2418286700aaeac4f8e0c449b630096636a97b2020f9e7c7"
+    },
+    {
+      "file": "product.json",
+      "archivePath": "npm/proofs/linux-x64-gnu-session.json",
+      "sha256": "908f17716123770a3ed6a6395d4135cd5e472298ac6a8e172c707be43c964d89"
+    },
+    {
+      "file": "agent-trajectory.json",
+      "archivePath": "npm/proofs/linux-x64-gnu-session-agent-trajectory.json",
+      "sha256": "a74538df2da44216144c086b240a94d307f238b357fceedb777839c37002bf9d"
+    }
+  ]
+}

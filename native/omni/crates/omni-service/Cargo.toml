@@ -1,6 +1,6 @@
 [package]
 name = "omni-service"
-description = "Per-user process discovery for hugr-omni; external processes remain observed."
+description = "Per-user observation and managed Linux work sessions for hugr-omni."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

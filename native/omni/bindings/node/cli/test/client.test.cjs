@@ -30,22 +30,22 @@ async function endpoint(t, respond) {
   return directory;
 }
 
-test("IPC client uses v1 and accepts a reply split across writes", async (t) => {
+test("IPC client uses v2 and accepts a reply split across writes", async (t) => {
   const directory = await endpoint(t, (socket, data) => {
-    assert.deepEqual(JSON.parse(data), { v: 1, op: "status" });
-    socket.write('{"v":1,"ok":true,');
+    assert.deepEqual(JSON.parse(data), { v: 2, op: "status" });
+    socket.write('{"v":2,"ok":true,');
     socket.end('"result":{"healthy":true}}\n');
   });
   assert.deepEqual(await query(directory, { op: "status" }), { healthy: true });
 });
 
 test("IPC client surfaces refusal without converting it to an empty successful inventory", async (t) => {
-  const directory = await endpoint(t, (socket) => socket.end(`${JSON.stringify({ v: 1, ok: false, error: { code: "SCAN_FAILED", message: "Inventory unavailable" } })}\n`));
+  const directory = await endpoint(t, (socket) => socket.end(`${JSON.stringify({ v: 2, ok: false, error: { code: "SCAN_FAILED", message: "Inventory unavailable" } })}\n`));
   await assert.rejects(query(directory, { op: "list" }), { code: "SCAN_FAILED", message: "Inventory unavailable" });
 });
 
 test("IPC client rejects incompatible versions, malformed JSON, multiple replies, and truncated replies", async (t) => {
-  for (const frame of ['{"v":2,"ok":true,"result":{}}\n', "not-json\n", '{"v":1,"ok":true,"result":{}}\n{}\n', '{"v":1']) {
+  for (const frame of ['{"v":1,"ok":true,"result":{}}\n', "not-json\n", '{"v":2,"ok":true,"result":{}}\n{}\n', '{"v":2']) {
     const directory = await endpoint(t, (socket) => socket.end(frame));
     await assert.rejects(query(directory, { op: "status" }), { code: "PROTOCOL" });
   }
@@ -58,8 +58,8 @@ test("IPC client bounds a silent connected peer with a total deadline", async (t
 
 test("IPC client waits for EOF and rejects an additional reply written later", async (t) => {
   const directory = await endpoint(t, (socket) => {
-    socket.write('{"v":1,"ok":true,"result":{}}\n');
-    setImmediate(() => socket.end('{"v":1,"ok":true,"result":{}}\n'));
+    socket.write('{"v":2,"ok":true,"result":{}}\n');
+    setImmediate(() => socket.end('{"v":2,"ok":true,"result":{}}\n'));
   });
   await assert.rejects(query(directory, { op: "status" }), { code: "PROTOCOL" });
 });
