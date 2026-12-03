@@ -1,0 +1,270 @@
+{
+  "kind": "original-qualified-candidate-k4-with-separate-diagnostic",
+  "scope": "Linux x64 release K4 only; installed SDK and other platforms are qualified separately.",
+  "source": {
+    "head": "dae640394db3a2b23fecaa3878b0d30c79687e2f",
+    "tree": "0d8973c7329434111dd90792e671291e6c3d6c46",
+    "omniTree": "a7bc7f4cb9aa00c72d7ef8b746d1cc28100f58e8",
+    "prefix": "native/omni"
+  },
+  "github": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "runId": "47049325812",
+    "runAttempt": "1",
+    "job": "release",
+    "sha": "bb6ee01c4545198cd0c666f865d165666b7c5098"
+  },
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47049325812",
+  "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47049325812/job/144056946243",
+  "artifact": {
+    "id": 15692541102,
+    "sha256": "e50b30f830def13054b1f53efbb322058ec97e8ef70dfb4f30e98613175fa8c1",
+    "bytes": 6241907
+  },
+  "qualification": {
+    "status": "pass",
+    "criterion": {
+      "ratio": 1.25,
+      "additionalUs": 300,
+      "operator": "OR",
+      "metrics": [
+        "pid_p50_us",
+        "rt_p50_us"
+      ]
+    },
+    "samplesPerArm": 1000,
+    "warmupPerArm": 30,
+    "hosts": {
+      "rust": "QA executable with the core statically linked; staged npm supervisor",
+      "node": "staged npm addon/supervisor via the checkout JS binding; clean installation qualified separately"
+    },
+    "scheduling": {
+      "sequential": true,
+      "retries": 0,
+      "quietness": "CPU/load recorded; no numerical quiet-load threshold is defined by the existing K4 contract"
+    },
+    "metricsRecomputedFromRawAggregateRecords": {
+      "rust": {
+        "pid_p50_us": {
+          "omniUs": 371.342,
+          "stdUs": 99.176,
+          "limitUs": 399.176,
+          "marginUs": 27.834000000000003,
+          "ratioBranchPass": false,
+          "additionalBranchPass": true,
+          "pass": true
+        },
+        "rt_p50_us": {
+          "omniUs": 750.0160000000001,
+          "stdUs": 473.63,
+          "limitUs": 773.63,
+          "marginUs": 23.61399999999992,
+          "ratioBranchPass": false,
+          "additionalBranchPass": true,
+          "pass": true
+        }
+      },
+      "node": {
+        "pid_p50_us": {
+          "omniUs": 816.850999999815,
+          "stdUs": 1083.7540000002264,
+          "limitUs": 1383.7540000002264,
+          "marginUs": 566.9030000004113,
+          "ratioBranchPass": true,
+          "additionalBranchPass": true,
+          "pass": true
+        },
+        "rt_p50_us": {
+          "omniUs": 1222.3019999996723,
+          "stdUs": 1430.3930000000094,
+          "limitUs": 1787.9912500000116,
+          "marginUs": 565.6892500003394,
+          "ratioBranchPass": true,
+          "additionalBranchPass": true,
+          "pass": true
+        }
+      }
+    },
+    "recordValidation": "Each runner exited 0 with empty stderr, exactly one Omni record, one std record and one final end marker; measured values are finite and no failure, skipped, incomplete, hung or unobserved result is accepted.",
+    "measuredSourceAndCriterionUnchangedFromFailedR7": true,
+    "rawDataScope": "The existing QA emits p50 aggregate records and sample counts, not individual sample durations; the unchanged acceptance predicate was independently recomputed from those exact records."
+  },
+  "identityAudit": {
+    "status": "consistent",
+    "sourceMatchesGitCommitAndTrees": true,
+    "qualificationIdentityBeforeEqualsAfter": true,
+    "diagnosticIdentityBeforeEqualsAfter": true,
+    "diagnosticSourceBeforeEqualsAfter": true,
+    "qualificationInputsMatchDiagnostic": true,
+    "sourceFilesIndependentlyHashedFromGit": [
+      "scripts/k4-ci.mjs",
+      "qa/Cargo.toml",
+      "qa/Cargo.lock",
+      "qa/src/rust/perf.rs",
+      "qa/src/setup.rs",
+      "qa/src/record.rs",
+      "qa/src/report/kpis.rs",
+      "qa/node/perf.mjs",
+      "qa/node/qa.mjs",
+      "qa/node/runner.mjs",
+      "bindings/node/index.js",
+      "scripts/k4-diagnose.mjs"
+    ],
+    "stagedBinariesEqualPackagedBytes": {
+      "hugr_omni.node": "a601bb832d6403840b7daabc3ae6a3753b105f705f772677d06cd486a036eaa1",
+      "hugr-omni-supervisor": "abfb9fb6e1d33a0d011e89f4089174446de2a9c4bea7705e7b3cbd5bb1c372eb",
+      "hugr-omni-service": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+    },
+    "packagedAddonName": "hugr-omni.node; the staged artifact is named hugr_omni.node and has identical bytes",
+    "artifactProofMatchesRecordedIdentityAndEmbeddedProof": true,
+    "independentRehashLimit": "QA executable, fixture, Node and strace binaries are not in this artifact. QA, fixture and Node hashes agree before/after and across qualification/diagnostic; strace agrees before/after diagnosis only. These bytes cannot be independently rehashed from this ZIP.",
+    "workflowContext": "github.sha identifies the Actions workflow context; source.head identifies the explicitly checked-out candidate. Artifact proof and measured source hashes agree with source.head.",
+    "offlineAudit": {
+      "sha256": "5ce5bf1b351f70164999b2e09459ccea917fd31a09c37f88c1ab745990bbb514",
+      "scriptSha256": "12d0b7ada5e7f8877c061334b0d4ced34c9befcb3c06420f8f613ada3cc7955f",
+      "method": "Static JSON, archive, Git blob, SHA256 and syscall-record analysis; no product, QA, test, build or formatter was executed locally."
+    }
+  },
+  "diagnostic": {
+    "status": "diagnostic-only",
+    "outcome": "completed",
+    "qualifying": false,
+    "samplesPerArm": 200,
+    "warmupPerArm": 30,
+    "trace": {
+      "raw": {
+        "file": "rust.strace.log",
+        "bytes": 16783186,
+        "sha256": "dc870ea5079765de607539b440599d683a9a3f1856ea4520ddbd58b2f2ed61b2"
+      },
+      "gzip": {
+        "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/k4-ci/diagnostic/rust.strace.log.gz",
+        "bytes": 2157510,
+        "sha256": "a693d7793f4e29b6168745ac0d368b71e83311b4f14612542fab55a5f9447f5f"
+      },
+      "rawRetained": false
+    },
+    "mechanism": {
+      "kind": "derived-reader-reuse-observation",
+      "qualifying": false,
+      "traceSha256": "dc870ea5079765de607539b440599d683a9a3f1856ea4520ddbd58b2f2ed61b2",
+      "traceBytes": 16783186,
+      "traceLines": 217790,
+      "reconstructedSyscalls": 160645,
+      "unfinishedRemaining": 0,
+      "qaHostPid": 25039,
+      "supervisorPid": 25052,
+      "omniSpawnsIncludingWarmup": 230,
+      "stdSpawnsIncludingWarmup": 230,
+      "namedReaderThreads": 2,
+      "readers": [
+        {
+          "tid": 25054,
+          "creatorTid": 25046,
+          "cloneLine": 666,
+          "cloneThread": true,
+          "readCalls": 230,
+          "eofReads": 230,
+          "closeCalls": 230
+        },
+        {
+          "tid": 25055,
+          "creatorTid": 25046,
+          "cloneLine": 701,
+          "cloneThread": true,
+          "readCalls": 230,
+          "eofReads": 230,
+          "closeCalls": 230
+        }
+      ],
+      "spawnsAfterFirstWithoutNewReaderThread": 229,
+      "interpretation": "The same two host reader TIDs perform 460 EOF reads in total across 230 Omni spawns; both are created during the first spawn, with no new named reader threads for the remaining 229.",
+      "limits": "Line order, identities and syscall counts only; no ptrace duration qualifies K4 or establishes a causal native speedup across different runners. This is not a separate cleanup or absence oracle."
+    },
+    "qualificationReceiptUntouched": true,
+    "traceAndAllRecordedOutputsIndependentlyHashed": true,
+    "privacy": "No -v; read/write/IPC arguments are raw pointers and sizes, never decoded buffers; exec environment stays summarized",
+    "timingLimit": "The trace confirms reuse of two reader threads. No traced duration is judged against K4 or used to estimate a native latency gain.",
+    "runnerComparison": {
+      "priorSource": "bdadcdcf82b004fe5e7c70632da3453107a7e2b1",
+      "priorCpu": "AMD EPYC 7763 64-Core Processor",
+      "priorKernel": "7.0.0-1020-azure",
+      "candidateCpu": "Intel(R) Xeon(R) 6975P-C",
+      "candidateKernel": "7.0.0-1018-aws",
+      "causalSpeedupClaim": false,
+      "reason": "The prior failure and this qualification ran on different CPU/kernel runner instances. Their native timings do not isolate the effect of the reader cache."
+    }
+  },
+  "files": {
+    "receipt.json": {
+      "bytes": 16718,
+      "sha256": "f77bbad34ec1e52f58158948f311524cff490d48f5cd102c4c4c2785a693a08f",
+      "retainedInRepository": true,
+      "originalBytes": true
+    },
+    "rust.stdout.jsonl": {
+      "bytes": 518,
+      "sha256": "451cf4b1187ea2043f28096f4c95e8db0ff38b1d0b3496bc087bd9b498fee7ac",
+      "retainedInRepository": true,
+      "originalBytes": true
+    },
+    "node.stdout.jsonl": {
+      "bytes": 294,
+      "sha256": "5cfb2e3c980c3a5883c258a5ea1c446a11ada288a7cb46de34e388b9503ce805",
+      "retainedInRepository": true,
+      "originalBytes": true
+    },
+    "diagnostic/receipt.json": {
+      "bytes": 19805,
+      "sha256": "e176432b59cfebc5b3292702a1e2eba946329c9afcffed0d2284db6bad1b0a3a",
+      "retainedInRepository": true,
+      "originalBytes": true
+    },
+    "diagnostic/rust.stdout.jsonl": {
+      "bytes": 521,
+      "sha256": "886d13d5524b447eafbe10dff10582a0376cfcf5dcb603fc68ec89c3dc91b080",
+      "retainedInRepository": true,
+      "originalBytes": true
+    },
+    "rust.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedInRepository": false
+    },
+    "node.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedInRepository": false
+    },
+    "diagnostic/rust.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedInRepository": false
+    },
+    "diagnostic/rust.strace.log": {
+      "bytes": 16783186,
+      "sha256": "dc870ea5079765de607539b440599d683a9a3f1856ea4520ddbd58b2f2ed61b2",
+      "retainedInRepository": false
+    },
+    "diagnostic/rust.strace.log.gz": {
+      "bytes": 2157510,
+      "sha256": "a693d7793f4e29b6168745ac0d368b71e83311b4f14612542fab55a5f9447f5f",
+      "retainedInRepository": false
+    },
+    "diagnostic/strace.help.txt": {
+      "bytes": 9459,
+      "sha256": "c5724e4ace42e85e70c048563c972a23473aaefc0a49bf30cad630ef0f3841ff",
+      "retainedInRepository": false
+    },
+    "diagnostic/strace.version.txt": {
+      "bytes": 326,
+      "sha256": "9cbcd41c9492f2188db6a3fae935c7211b826b655fed03b41259cfdd22725da4",
+      "retainedInRepository": false
+    }
+  },
+  "repositoryRetention": {
+    "originals": "The five qualification/diagnostic receipts and stdout files marked retainedInRepository are copied byte-for-byte from artifact 15692541102.",
+    "excluded": "No stderr log, trace, gzip, ZIP, runtime or product binary is committed here. Original stderr, compressed trace and tracer metadata remain in the Actions artifact; the raw trace was reconstructed and its recorded hash verified offline.",
+    "provenance": "This provenance is derived audit metadata. It does not add a performance claim beyond the original K4 receipt."
+  }
+}

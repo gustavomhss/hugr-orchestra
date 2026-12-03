@@ -1,11 +1,11 @@
 name: omni-mirror
 
 # Publishes the commit's Omni tree to its read-only GitHub mirror, github.com/gustavomhss/hugr-omni
-# (packages/omni/skills/omni-release/references/mirror.md).
+# (native/omni/skills/omni-release/references/mirror.md).
 # - A push to dev that touches packages/omni or native/omni: script/omni-mirror.sh replays first-parent tree changes
 #   onto the mirror's main (one mirror commit each, deterministic, with an Orchestra-Commit trailer) and
 #   pushes fast-forward only, never forced. A mirror that has a commit Orchestra does not turns the job red. The gate is
-#   not run again here: omni.yml runs it on the same push on three OSes.
+#   not run again here. Qualification belongs to the reviewed canonical candidate's CI; the mirror job only syncs.
 # - A tag omni-v<version>: the mirror's tag v<version> points at the mirror commit made from the tagged commit, once
 #   the dev run above has pushed it. An existing tag is never moved.
 # Authenticates with the deploy key in the OMNI_MIRROR_DEPLOY_KEY secret (write access on the mirror only).

@@ -8,7 +8,11 @@
 // checks the rules that need no execution (each block names its language, each quickstart is at most 10 lines, the README
 // has one `ts quickstart` and one `rust quickstart`, the first `ts` or `rust` block of every file is TypeScript, a `sh`
 // block holds only simple commands, no unsupported fence form) and, unless `--static`, runs every `ts`, `rust` and `sh`
-// block (run.mjs). Not run: `text` blocks (sample output) and, until the release publishes the package, exactly the
+// block applicable to this OS. The closed Linux/systemd Bash recipes execute in service-ci's controlled Linux manager
+// window; this check requires their exact source/package/file/block/command receipts and completed restoration on Linux.
+// On macOS/Windows only those recipes are explicitly N/A, never counted as run. All other blocks use run.mjs on every OS.
+// Release qualification requires the Linux execution receipts as well as the portable blocks on all three OSes.
+// Not run: `text` blocks (sample output) and, until the release publishes the package, exactly the
 // install line(s) of the Install block of the two READMEs (PRE_RELEASE_INSTALL), each printed as "not run (pre-release install)".
 //
 //   node scripts/readme-check/check.mjs [--root <where the docs are>] [--repo <the checkout they run against>]
@@ -20,7 +24,7 @@
 // and the repository built: `cargo build --workspace --bins` and `cargo build -p hugr-omni-node`.
 // Only the two READMEs above and docs/guide are checked: the other READMEs (qa/, bindings/node/npm/) are maintainers' build notes whose
 // commands are the CI's own. An unknown flag, or a flag without its value, is refused.
-// Exit: 0 every block ran · 1 a rule or a block failed (each names file:line) · 2 an input or a tool is missing, or a bad argument.
+// Exit: 0 every applicable block ran · 1 a rule or a block failed (each names file:line) · 2 a missing input/tool or bad argument.
 
 import { readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -28,6 +32,7 @@ import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { commands, extract, isPreReleaseInstall, isRun, validate } from "./blocks.mjs";
 import { Unrunnable, runBlocks } from "./run.mjs";
+import { LINUX_SERVICE_REASON, planServiceBlocks, requireServiceReceipt, serviceMode } from "./service.mjs";
 
 const here = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -106,27 +111,44 @@ function main() {
   }
   if (blocks.length === 0) throw new Unrunnable(`${docs.join(", ")}: no code block found (the extraction came back EMPTY)`);
   violations.push(...validate(blocks, docs, "README.md", repositoryUrl(repo)));
+  for (const block of blocks) {
+    try { serviceMode(block, root); } catch (error) { violations.push(error.message); }
+  }
   const toRun = blocks.filter(isRun);
   const skipped = blocks.filter(isPreReleaseInstall).flatMap((b) => commands(b.code).map((c) => c.line));
-  const executed = violations.length === 0 && !staticOnly;
-  if (executed) {
-    violations.push(...runBlocks(toRun, { repo, timeoutMs, cache: process.env.HUGR_README_CHECK_CACHE ?? join(tmpdir(), "hugr-omni-readme-check-ts5") }));
+  let executed = false;
+  let service = [];
+  let notApplicable = [];
+  if (violations.length === 0 && !staticOnly) {
+    let plan;
+    try {
+      plan = planServiceBlocks(toRun, { root, platform: process.platform });
+      notApplicable = plan.notApplicable;
+      service = requireServiceReceipt(plan.required, { root, repo, receiptPath: process.env.HUGR_SERVICE_DOCS_RECEIPT });
+    } catch (error) { violations.push(`service documentation: ${error.message}`); }
+    if (violations.length === 0) {
+      executed = true;
+      violations.push(...runBlocks(plan.portable,
+        { repo, timeoutMs, cache: process.env.HUGR_README_CHECK_CACHE ?? join(tmpdir(), "hugr-omni-readme-check-ts5") }));
+    }
   }
-  const count = (lang) => toRun.filter((b) => b.lang === lang).length;
-  const ran = executed ? `ts ${count("ts")}, rust ${count("rust")}, sh ${count("sh")}` : "none (static rules only)";
+  const count = (lang) => toRun.filter((b) => b.lang === lang && !notApplicable.includes(b)).length;
+  const ran = executed ? `ts ${count("ts")}, rust ${count("rust")}, sh ${count("sh")}`
+    : staticOnly ? "none (static rules only)" : "none (validation failed)";
   const text = blocks.filter((b) => b.lang === "text").length;
   const toml = blocks.filter((b) => b.lang === "toml").length;
-  const note = `${blocks.length} blocks in ${docs.length} files; ran: ${ran}; not run: text ${text}, toml ${toml} (the rust blocks' dependencies), pre-release install lines ${skipped.length}`;
-  return { violations, note, skipped };
+  const note = `${blocks.length} blocks in ${docs.length} files; ran: ${ran}; service blocks with verified execution receipts ${service.length}; N/A Linux/systemd Bash recipes ${notApplicable.length}; not run: text ${text}, toml ${toml} (the rust blocks' dependencies), pre-release install lines ${skipped.length}`;
+  return { violations, note, skipped, notApplicable };
 }
 
 try {
-  const { violations, note, skipped } = main();
+  const { violations, note, skipped, notApplicable } = main();
   const show = violations.length > 0 ? console.error : console.log;
   if (violations.length > 0) {
     for (const v of violations) console.error(`readme-check: FAIL ${v}`);
     console.error(`readme-check: ${violations.length} failure(s); ${note}`);
   } else console.log(`readme-check: OK, ${note}`);
+  for (const block of notApplicable) show(`readme-check: N/A ${block.file}:${block.line}: ${LINUX_SERVICE_REASON}`);
   for (const line of skipped) show(`readme-check: not run (pre-release install): ${line}`);
   if (violations.length > 0) process.exit(1);
 } catch (e) {

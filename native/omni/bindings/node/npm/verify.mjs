@@ -227,18 +227,35 @@ try {
   const proofs = resolve(tarballs, "..", "proofs");
   mkdirSync(proofs, { recursive: true });
   writeFileSync(join(proofs, `${id}-${runtime}.json`), JSON.stringify({
-    id, identity, runtimeBinary, binaries, crtImports,
+    id, identity, runtimeBinary, runtimeSha256: createHash("sha256").update(readFileSync(execPath)).digest("hex"), binaries, crtImports,
+    mainFiles: Object.fromEntries(["index.js", "index.d.ts", "package.json"].map((name) => [name, createHash("sha256").update(readFileSync(join(dirname(main), name))).digest("hex")])),
     sha256: Object.fromEntries([["hugr_omni.node", addon], [basename(supervisor), supervisor], [basename(service), service]].map(([name, file]) => [name, createHash("sha256").update(readFileSync(file)).digest("hex")])),
     tarballs: entries.filter((e) => names.includes(e.json.name)).map((e) => ({ name: e.json.name, sha256: createHash("sha256").update(readFileSync(e.file)).digest("hex") })),
     installSeconds: installed.seconds, quickstartSeconds: hello.seconds, quickstart: hello.out,
   }, null, 2));
+
+  if (process.env.HUGR_SDK_PROOF === "1") {
+    assert.equal(process.platform, "linux", "installed SDK proof currently has Linux-only independent oracles");
+    const runner = resolve(dirname(fileURLToPath(import.meta.url)), "../../../scripts/sdk-ci.mjs");
+    try {
+      const result = await promisify(execFile)(process.execPath,
+        [runner, project, runtime, execPath, join(proofs, `${id}-${runtime}.json`), join(proofs, `${id}-${runtime}-sdk.json`)],
+        { cwd: project, env, timeout: 240_000, maxBuffer: 4 * 1024 * 1024 });
+      process.stdout.write(result.stdout);
+      process.stderr.write(result.stderr);
+    } catch (error) {
+      if (error.stdout) process.stdout.write(error.stdout);
+      if (error.stderr) process.stderr.write(error.stderr);
+      throw error;
+    }
+  }
 
   if (process.env.HUGR_SERVICE_PROOF === "1") {
     assert(runtime === "node" && process.platform === "linux", "service installation proof requires Linux and Node");
     const runner = resolve(dirname(fileURLToPath(import.meta.url)), "../../../scripts/service-ci.mjs");
     try {
       const result = await promisify(execFile)(process.execPath, [runner, project, join(proofs, `${id}-service.json`)], {
-        cwd: project, env, timeout: 180_000, maxBuffer: 4 * 1024 * 1024,
+        cwd: project, env, timeout: process.env.HUGR_DOCS_PROOF === "1" ? 1_200_000 : 180_000, maxBuffer: 4 * 1024 * 1024,
       });
       process.stdout.write(result.stdout);
       process.stderr.write(result.stderr);

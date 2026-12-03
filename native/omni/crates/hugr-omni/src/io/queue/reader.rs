@@ -1,11 +1,12 @@
 //! The blocking reader threads: one per source, each feeding `Shared` (see `queue`).
 
+mod cache;
+
 use std::fs::File;
 use std::io::{ErrorKind, Read};
 use std::sync::{Arc, mpsc};
-use std::thread;
 
-use super::{CHUNK, STACK, Shared};
+use super::{CHUNK, Shared};
 use crate::error::Error;
 use crate::io::Pipe;
 
@@ -14,14 +15,10 @@ use crate::io::Pipe;
 pub(in crate::io) fn read(shared: &Arc<Shared>, slot: usize, source: Pipe, pty: bool) -> Result<(), Error> {
     let shared = Arc::clone(shared);
     let (running, started) = mpsc::sync_channel(1);
-    thread::Builder::new()
-        .name("hugr-omni-out".into())
-        .stack_size(STACK)
-        .spawn(move || {
-            let _ = running.send(());
-            pump(&shared, slot, File::from(source), pty);
-        })
-        .map_err(|e| Error::io_thread("an output reader", &e))?;
+    cache::start(move || {
+        let _ = running.send(());
+        pump(&shared, slot, File::from(source), pty);
+    })?;
     if pty {
         let _ = started.recv();
     }

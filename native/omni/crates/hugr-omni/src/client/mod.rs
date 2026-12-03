@@ -146,6 +146,11 @@ pub(crate) fn configure_supervisor(path: std::path::PathBuf) -> Result<(), Error
     start::configure(path, CURRENT.started())
 }
 
+/// A binding's installed package may suggest a default, without changing any explicit choice or started host.
+pub(crate) fn default_supervisor(path: std::path::PathBuf) -> Result<(), Error> {
+    CURRENT.package_default(path)
+}
+
 /// One tree of one supervisor generation. Dropping it sends `Release` without blocking; the supervisor
 /// keeps its cleanup duty (the tree is still stopped on host death).
 #[derive(Debug)]

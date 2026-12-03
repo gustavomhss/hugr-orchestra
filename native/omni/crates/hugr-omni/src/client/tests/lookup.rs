@@ -8,12 +8,26 @@ use std::sync::Mutex;
 use crate::client::start::configure_in;
 use crate::error::ErrorCode;
 
-#[cfg(unix)]
 fn dir(name: &str) -> PathBuf {
     let d = std::env::temp_dir().join(format!("omni-wph-{}-{name}", std::process::id()));
     let _ = std::fs::remove_dir_all(&d);
     std::fs::create_dir_all(&d).unwrap();
     d
+}
+
+#[cfg(windows)]
+#[test]
+fn a_windows_module_directory_is_not_a_supervisor_candidate() {
+    use crate::client::start::{EXE, pick, trusted};
+    let d = dir("windows-module");
+    std::fs::write(d.join(EXE), b"not a supervisor").unwrap();
+    // A planted sibling exists, but the implicit module candidate must still be absent.
+    let module = trusted(&d).then_some(d.clone());
+    assert!(pick(None, &[module]).is_err());
+    // Explicit selection is still available to a caller (the installed binding supplies its package's own path).
+    let explicit = pick(Some(d.join(EXE).into_os_string()), &[]).unwrap();
+    assert_eq!(explicit, d.join(EXE));
+    std::fs::remove_dir_all(d).unwrap();
 }
 
 #[test]
@@ -30,6 +44,40 @@ fn a_configured_supervisor_is_set_before_the_start_and_never_changed_after_it() 
     assert_eq!(slot.lock().unwrap().clone(), Some(b));
     let empty = configure_in(&slot, PathBuf::new(), false).unwrap_err();
     assert_eq!(empty.code(), ErrorCode::InvalidArgument, "{empty}");
+}
+
+#[test]
+fn package_hints_never_replace_explicit_choices_or_an_already_started_host() {
+    use crate::client::start::{package_default_in, preferred};
+    let package = Mutex::new(None);
+    let configured = Mutex::new(None);
+    let (a, b, custom, env) = (
+        PathBuf::from("/package/a/sup"),
+        PathBuf::from("/package/b/sup"),
+        PathBuf::from("/custom/sup"),
+        PathBuf::from("/env/sup"),
+    );
+    package_default_in(&package, a.clone(), false).unwrap();
+    configure_in(&configured, custom.clone(), false).unwrap();
+    package_default_in(&package, b.clone(), false).unwrap();
+    package_default_in(&package, b.clone(), true).unwrap();
+    assert_eq!(*package.lock().unwrap(), Some(a.clone()));
+    let selected = preferred(
+        configured.lock().unwrap().clone(),
+        Some(env.clone().into_os_string()),
+        package.lock().unwrap().clone(),
+    );
+    assert_eq!(selected, Some(custom));
+    assert_eq!(
+        preferred(None, Some(env.clone().into_os_string()), Some(a.clone())),
+        Some(env)
+    );
+    assert_eq!(preferred(None, Some("".into()), Some(a.clone())), Some(a));
+    let started_without_hint = Mutex::new(None);
+    package_default_in(&started_without_hint, b, true).unwrap();
+    assert_eq!(*started_without_hint.lock().unwrap(), None);
+    let empty = package_default_in(&package, PathBuf::new(), false).unwrap_err();
+    assert_eq!(empty.code(), ErrorCode::InvalidArgument);
 }
 
 #[cfg(unix)]

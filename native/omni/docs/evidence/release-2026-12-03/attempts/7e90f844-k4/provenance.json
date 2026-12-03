@@ -1,0 +1,20 @@
+{
+  "kind": "original-failed-qualification",
+  "sourceHead": "7e90f8440a7b9e09e452fa8d2916165a3a78d8d8",
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47042727766",
+  "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47042727766/job/144034859214",
+  "artifactId": 15689612953,
+  "artifactSha256": "1811bceeb2770d62ad753f4b322ceb41500f82424f1871ca5241b5f2b1c40379",
+  "qualificationStatus": "fail",
+  "files": {
+    "node.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "node.stdout.jsonl": "43ad8abdce61a26d2f7d384c3d1f84d17cc9c493caeba7390e03ad5c0e15a4ec",
+    "receipt.json": "24d0571d0bd8df0b7423bc3c8425f649020887a8c5028c091080a9f6e74f0c57",
+    "rust.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rust.stdout.jsonl": "cf778421ade955806b1a4e94087ae761b231376adfee55b8a0f40d572671ae8c"
+  },
+  "repositoryRetention": {
+    "receiptAndStdout": "Retained byte-for-byte in this directory.",
+    "stderr": "Both stderr files are empty (SHA-256 recorded above). They remain in the original Actions artifact; repository guards prohibit committing .log tool output."
+  }
+}

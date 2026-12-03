@@ -1,0 +1,79 @@
+// Validation controls for the release gate, using synthetic protocol records. The benchmark stays in qa/.
+import assert from "node:assert/strict";
+import test from "node:test";
+import { judge, parseRecords, verifyArtifact } from "./k4-ci.mjs";
+
+const record = (arm, pid, rt = pid) => ({ kind: "k4", workload: "K4", name: "spawn-exit", arm,
+  pid_p50_us: pid, rt_p50_us: rt, samples: 1000 });
+const pair = (omni = 400, std = 100) => [record("omni", omni), record("std", std), { kind: "end" }];
+
+test("the declared OR criterion admits either exact boundary and rejects a value above both", () => {
+  assert.equal(judge(pair(400, 100)).pass, true); // +300 us, more than 1.25x.
+  assert.equal(judge(pair(2500, 2000)).pass, true); // 1.25x, more than +300 us.
+  assert.equal(judge(pair(400.001, 100)).pass, false);
+  assert.equal(judge(pair(2500.001, 2000)).pass, false);
+});
+
+test("both time-to-PID and exit must meet their targets", () => {
+  const records = [record("omni", 400, 500), record("std", 100, 100), { kind: "end" }];
+  const result = judge(records);
+  assert.equal(result.metrics.pid_p50_us.pass, true);
+  assert.equal(result.metrics.rt_p50_us.pass, false);
+  assert.equal(result.pass, false);
+});
+
+test("the pair, full sample count and exactly one final end marker are mandatory", () => {
+  for (const records of [[], pair().slice(0, 2), [...pair(), { kind: "end" }],
+    [pair()[0], pair()[0], { kind: "end" }], [{ kind: "end" }, ...pair().slice(0, 2)]]) {
+    assert.throws(() => judge(records));
+  }
+  for (const samples of [undefined, 200, 999, 1001, "1000"]) {
+    const records = pair();
+    records[0].samples = samples;
+    assert.throws(() => judge(records));
+  }
+});
+
+test("neither malformed data nor a failure or skipped measurement can qualify", () => {
+  for (const key of ["pid_p50_us", "rt_p50_us"]) {
+    for (const value of [NaN, Infinity, -Infinity, -1, null, "100", undefined]) {
+      const records = pair();
+      records[0][key] = value;
+      assert.throws(() => judge(records));
+    }
+  }
+  for (const change of [{ kind: "task" }, { arm: "other" }, { workload: "K6" }, { name: "echo" },
+    { hung: true }, { unobserved: true }, { fail: "failed" }, { skip: "not measured" },
+    { orphans: 1 }, { incomplete: 1 }, { lost: 1 }, { rt_p50_us: 1 }]) {
+    const records = pair();
+    Object.assign(records[0], change);
+    assert.throws(() => judge(records));
+  }
+  assert.throws(() => judge([null, pair()[1], { kind: "end" }]));
+  assert.throws(() => parseRecords("not JSON\n"));
+});
+
+test("the Rust default fields and the Node minimal records preserve the same result", () => {
+  const records = pair();
+  for (const value of records) Object.assign(value, { ms: 0, hung: false, orphans: 0, incomplete: 0, lost: 0, unobserved: false });
+  Object.assign(records[2], { workload: "", name: "", arm: "" });
+  const wire = records.map((value) => JSON.stringify(value)).join("\n") + "\n";
+  assert.deepEqual(judge(parseRecords(wire)), judge(pair()));
+});
+
+test("K4 refuses distribution artifacts from another source or with different binary bytes", () => {
+  const source = { head: "1".repeat(40), tree: "2".repeat(40), omniTree: "3".repeat(40) };
+  const files = { addon: { sha256: "a".repeat(64) }, supervisor: { sha256: "b".repeat(64) } };
+  const proof = { id: "linux-x64-gnu", host: { os: "linux", cpu: "x64" },
+    source: { headSHA: source.head, treeHash: source.tree, omniTreeHash: source.omniTree },
+    sha256: { "hugr_omni.node": files.addon.sha256, "hugr-omni-supervisor": files.supervisor.sha256 } };
+  assert.doesNotThrow(() => verifyArtifact(proof, source, files));
+  for (const key of ["headSHA", "treeHash", "omniTreeHash"]) {
+    assert.throws(() => verifyArtifact({ ...proof, source: { ...proof.source, [key]: "4".repeat(40) } }, source, files));
+  }
+  for (const key of ["addon", "supervisor"]) {
+    assert.throws(() => verifyArtifact(proof, source, { ...files, [key]: { sha256: "c".repeat(64) } }));
+  }
+  assert.throws(() => verifyArtifact({ ...proof, sha256: {} }, source, files));
+  assert.throws(() => verifyArtifact({ ...proof, id: "linux-arm64-gnu" }, source, files));
+});

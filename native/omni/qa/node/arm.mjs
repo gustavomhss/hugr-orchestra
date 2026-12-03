@@ -54,7 +54,10 @@ export async function runPty(spec) {
   return omniRun({ ...spec, pty: true });
 }
 
-const howOf = { exit: "exit", signal: "signal", killed: "killed", timeout: "timeout", aborted: "aborted" };
+const howOf = {
+  exit: "exit", signal: "signal", killed: "killed",
+  timeout: "timeout", aborted: "aborted", memory_exceeded: "memory_exceeded",
+};
 
 async function omniRun(spec) {
   const abort = new AbortController();
@@ -72,6 +75,7 @@ async function omniRun(spec) {
   if (spec.pty) options.pty = true;
   try {
     const result = await omni.run(spec.program, spec.args, options);
+    if (!Object.hasOwn(howOf, result.reason)) throw new Error(`unrecognized Omni reason: ${JSON.stringify(result.reason)}`);
     return ran(howOf[result.reason], result);
   } catch (e) {
     if (e.code === "ABORTED" && e.result) return ran("aborted", e.result);

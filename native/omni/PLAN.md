@@ -293,6 +293,22 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Estado:** implementação e aceite PASS no Actions Linux, candidato `1a0139b`, run `47030843690`: 14 cenários instalados com agente público sem adaptação, 55 testes CLI, 22 Rust do serviço, contrato SDK 38 Node/38 Bun. Prova independente do mecanismo PASS em `ed4a445`, run `47025230075`. Revisões independentes sem P0/P1 no escopo aprovado. Entrega pelo PR #1837; [recibos e artefatos](docs/evidence/session-2026-12-02/README.md), decisões e limites em [ADR-0007](docs/adr/0007-managed-session.md). Release completo/registro continuam separados.
 - **Não fazer:** instalar no host do stakeholder, publicar registries/tags, adicionar adapters por agente, exigir prefixo por comando, prometer cleanup por agente filho quando a shell raiz permanece viva.
 
+### Qualificação do candidato (2026-12-03)
+
+#### RELEASE · Pacotes Linux, SDK instalado e requisitos de publicação
+- **Quem:** lead com frentes paralelas de distribuição, prova instalada e K4/WP-H. **Depende:** SERVICE e SESSION integrados.
+- **Escreve:** gate Linux de release, wrappers dos benchmarks existentes, QA de consumidor instalado, lookup interno do supervisor, cache privado de leitores em `crates/hugr-omni/src/io/queue/reader*`, documentação de distribuição e recibos.
+- **Completude:** `ci.mjs --release` mede K4 real Rust/Node; quatro pacotes Linux instalados em CPU/libc nativos; Node/Bun/Deno conforme a matriz; comandos finitos, erros tipados, timeout, streaming/stop e PTY; exemplos literais do guia no Node; observação pública dos nove nomes npm; estado WP-H por requisito.
+- **Sucesso:** um consumidor externo usa `hugr-omni` sem fallback para o checkout, com resultado e cleanup conferidos pelo OS; fonte, binários, runtimes e tarballs têm identidade retida. As lacunas restantes do release são enumeradas sem transformar evidência histórica em nova.
+- **Invariantes:** API e protocolo congelados; oito opcionais e versão única `0.1.0`; K4 mantém 1,25× OU +300 µs, nas duas métricas; somente GitHub Actions Linux; sem execução local nem ativação do host; nenhum publish/tag nesta preparação.
+- **Qualidade:** arquivos de código até 400 linhas; processos resistentes e oráculos independentes; receipts de falha retidos; Windows perde o candidato de módulo implícito sem quebrar a resolução explícita do pacote npm; simulação Linux não qualifica Windows.
+- **DoD:** gates Linux aplicáveis verdes, revisão independente sem P0/P1, recibos do candidato arquivados, mirror igual ao subtree e lista concreta de pendências de publicação. O card não encerra o release completo W21 sem a matriz e autorização exigidas.
+- **Decisão técnica do lead:** o hint privado do pacote instalado tem slot separado de `CONFIGURED`, após ambiente explícito e antes do módulo; registro é serializado com o primeiro start. `configureDefault` é apenas a ponte N-API interna; não há novo campo público ou mensagem no protocolo. Workers não podem sobrescrever o supervisor explícito do processo.
+- **Correção de desempenho autorizada pelo lead:** o diagnóstico de `bdadcdcf` identificou 460 novas threads de leitura para 230 spawns; nas 229 transições, os dois leitores anteriores já tinham lido EOF, fechado o descritor e chamado `exit` antes do próximo clone. Testar reutilização privada de no máximo dois leitores ociosos, sem limitar leitores ativos, sem fila global de trabalho e sem alterar o supervisor. Cada tarefa libera `File` e `Shared` antes de o leitor ficar ocioso; PTY mantém a confirmação de leitor iniciado antes de `Go`; `Drop`, orçamento de saída, perda contabilizada e backpressure permanecem iguais. O cache verifica o PID de origem antes de tocar seu mutex e recupera a tarefa se um canal ocioso fechou. Sem dependência, API ou protocolo novos. O trace é diagnóstico (200 amostras por braço + 30 warmups), não prova de ganho: somente uma nova medição oficial sem tracer, com o critério e 1000 amostras por braço originais, pode qualificar K4.
+- **Aplicabilidade documental (lead):** C-DOC-01 mantém os exemplos portáveis nos três OS. Somente as receitas fechadas de sessões Bash com Linux/systemd exigem execução literal e recibo forte no Linux; macOS/Windows as registram como N/A, sem incluí-las como executadas. Não existe flag de skip, redução do gate Linux ou substituição de prova nativa por simulação.
+- **Estado:** implementação e qualificação Linux concluídas no candidato `dae640394db3a2b23fecaa3878b0d30c79687e2f`: gate completo, K4 Rust/Node, dez combinações de SDK instalado, quatro variantes Linux, serviço/sessões e documentação literal verdes. Revisão independente do cache sem P0/P1; seis controles passaram. [Evidência e pendências](docs/evidence/release-2026-12-03/README.md). Integração e comparação exata do mirror acompanhadas no [PR #1840](https://github.com/gustavomhss/hugr-orchestra/pull/1840); W14/W21 e publicação completa permanecem parciais.
+- **Não fazer:** enfraquecer KPIs, reexecutar teste até passar, apagar histórico, publicar só o main, reduzir silenciosamente a matriz, afirmar autorização npm por possuir o repo GitHub.
+
 ### Fase 0: validação
 
 #### H0 · Owner: decisões, conversas, aprovações
@@ -568,14 +584,14 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **DoD:** QA-A, QA-B (Flask com reloader) e QA-E em Python locais com K1 = K2 = 0; o Codex revisa GIL e FFI.
 - **Não fazer:** mexer em `pyproject.toml`.
 
-#### W14 · Empacotamento (npm, PyPI, crates.io)
-- **Agente:** Sonnet · **Depende:** W00, ADR-0004 · **Escreve:** `bindings/node/{package.json,npm/**}`, `bindings/python/pyproject.toml`, `crates/hugr-omni/examples/**` (os jobs de CI vão para o `.gitlab-ci.yml`, que é do lead: o WP entrega os comandos)
-- **Completude:** C-PKG-01 — no v0.1, só npm (Node/Bun/Deno), e cada pacote de plataforma leva o `hugr-omni-supervisor` (musl estático no Linux); PyPI e crates.io entram no v0.2.
-- **Sucesso:** K9 = 100%: instalação limpa nos 5 alvos × npm/bun/deno (v0.1), hello em < 30 s. Snippets prontos no ADR-0004.
-- **Invariantes:** nenhum `postinstall` que compile ou baixe; nenhuma sdist que compile de surpresa.
-- **Qualidade:** mensagem clara para plataforma não suportada; metadados completos nos 3 registries.
-- **DoD:** `npm pack`, wheel e `cargo publish --dry-run` instalados em runner limpo (no CI completo do B4).
-- **Não fazer:** publicar.
+#### W14 · Empacotamento npm (v0.1)
+- **Quem:** lead e agentes de distribuição · **Depende:** W00, ADR-0004 e contrato atual de oito alvos · **Escreve:** `bindings/node/{package.json,npm/**}`, comandos para o CI canônico.
+- **Completude:** C-PKG-01: main e oito nativos; cada nativo leva addon, supervisor e service; executáveis Linux musl estáticos. PyPI e crates.io entram no v0.2.
+- **Sucesso:** K9 = 100% nos oito alvos e runtimes aplicáveis (Node/Bun/Deno; Deno N/A no musl), instalação e quickstart em menos de 30 s cada.
+- **Invariantes:** nenhum postinstall que compile ou baixe; versão única; selecionar um alvo para qualificação não muda os oito opcionais do main.
+- **Qualidade:** erro claro em plataforma não suportada, metadados npm completos e receipts de identidade, ABI, hashes e modos executáveis.
+- **DoD:** nove tarballs verificados, instalação limpa nos OS/CPUs nativos em CI autorizado. Qualificações ausentes permanecem abertas; o card histórico de cinco pacotes não prova a matriz atual.
+- **Não fazer:** publicar; executar runners não autorizados.
 
 #### W18 · Docs + checks de paridade e garantias
 - **Agente:** Sonnet · **Depende:** B4 · **Escreve:** `README.md`, `*/README.md`, `docs/guide/**`, `scripts/{readme-check,surface-check,guarantees-check}/**` (CI: comandos entregues ao lead para o `.gitlab-ci.yml`)
@@ -605,13 +621,13 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** dar dicas além do README.
 
 #### W21 · Release v0.1
-- **Quem:** o lead prepara, **você aprova a publicação** · **Depende:** B5 verde, KPIs no alvo, trusted publishing, REL-02 · **Escreve:** `.github/workflows/release.yml`, `CHANGELOG.md`, `RELEASING.md`
-- **Completude:** C-REL-01.
-- **Sucesso:** uma tag publica as 3 linguagens na mesma versão; smoke pós-publicação verde nos 5 alvos.
-- **Invariantes:** nenhum token de longa duração; release reproduzível a partir da tag.
-- **Qualidade:** CHANGELOG escrito para usuários.
-- **DoD:** passe de risco do lead (o que é mock, o que depende de humano, qual o pior caso) e QA full com todos os KPIs no alvo; sua aprovação antes do push da tag.
-- **Não fazer:** publicar sem sua aprovação na hora.
+- **Quem:** o lead prepara, **você aprova a publicação** · **Depende:** B5 verde, KPIs no alvo, WP-H, trusted publishing e REL-02 · **Escreve:** `.github/workflows/release.yml`, `CHANGELOG.md`, `RELEASING.md`.
+- **Completude:** C-REL-01: candidato completo, fonte canônica e mirror conferidos, autoridade do publisher verificada e recibos por pacote/runtime.
+- **Sucesso:** nove tarballs na mesma versão qualificados na matriz de oito alvos; após aprovação, oito pacotes nativos publicados antes do main, smoke de registry e tag canônica `omni-v*` espelhada. Python e Rust publicados ficam no v0.2.
+- **Invariantes:** nenhum token de longa duração; release reproduzível a partir da tag; lane Linux não encerra macOS/Windows nem publica automaticamente.
+- **Qualidade:** CHANGELOG para usuários e limites de SDK, observer e sessões descritos separadamente.
+- **DoD:** revisão de riscos do lead, QA full com KPIs no alvo, hashes e artefatos completos apresentados e aprovação da publicação exata antes de publish/tag.
+- **Não fazer:** publicar sem autorização para o candidato exato, presumir autoridade npm a partir de GitHub, omitir alvos para contornar uma lacuna de evidência.
 
 ### Fases 2–3: sandbox (detalhes re-planejados depois do S4)
 

@@ -1,24 +1,33 @@
 # hugr-omni
 
-Run processes and terminals from TypeScript (Node, Bun, Deno) with the same, tested behavior on Windows, macOS and
-Linux. No shell, ever; `npm` resolves the same way everywhere; and the **whole process tree** is stopped on stop,
-timeout, cancel or scope exit. Built for AI agents and developer tools.
+Run processes and terminals from TypeScript (Node, Bun, Deno), or enable automatic Linux Bash sessions for
+ordinary commands and agents. The SDK owns the processes it starts and stops their supervised tree on stop,
+timeout, cancel or scope exit, within the documented platform limits. The standalone service needs no Orchestra
+installation or agent adapter. This version is a pre-release candidate; current qualification is documented in
+https://github.com/gustavomhss/hugr-omni/blob/main/RELEASING.md.
 
-## Standalone service preview
+## Standalone service and automatic sessions
 
-`omni install` activates a background service for the current user. `omni status`, `omni ps` and `omni doctor`
-show automatically discovered processes and actual coverage; no agent adapter or command prefix is required.
-`omni uninstall` removes the observer and leaves discovered processes running. Installing the npm package itself
-does not activate the service.
+After installing the identified candidate, run `omni install` and `omni sessions enable --shell bash` once,
+then open a new interactive Bash terminal. Commands and agents launched there inherit its managed session,
+without a per-command prefix or SDK import. `omni sessions list`, `omni ps` and `omni doctor` show the actual
+sessions, process coverage and capabilities. Installing the npm package itself activates neither feature.
 
-External processes are **observed**, with no tree containment or stdio capture. Linux supports explicit
-identity-checked pidfd signalling and systemd user installation. macOS discovery/LaunchAgent support is
-experimental; Windows service activation is unavailable. The SDK below remains independent of this service.
-The service is pre-release; use the qualified candidate rather than assuming registry availability.
+Automatic sessions require Linux, cgroup v2 and a systemd user manager version 254 or newer. Bash owns the
+session: its exit or crash cleans remaining members. Exiting a child agent while Bash stays open does not end
+that session. Observer restart preserves workloads. Existing processes and launches outside the enabled Bash
+boundary remain **observed**, with no tree containment or captured output. `omni sessions disable` removes
+onboarding for future terminals; `omni uninstall` removes the observer and preserves running workloads.
+
+Linux also supports explicit identity-checked pidfd signalling. macOS discovery/LaunchAgent support is
+experimental; Windows service activation is unavailable. The SDK below has its own supervisor and guarantees.
 
 Guide: https://github.com/gustavomhss/hugr-omni/blob/main/docs/guide/service.md
 
 ## Install
+
+Before publication, use the main and matching native tarballs identified in `RELEASING.md`. The registry
+commands below describe the intended published installation; they do not identify or qualify this candidate.
 
 ```sh
 npm install hugr-omni     # Node
@@ -29,8 +38,10 @@ deno add npm:hugr-omni    # Deno
 In a fresh Node project, run `npm pkg set type=module` (or use `.mts` files) for top-level `await`, and
 `npm i -D @types/node` if you type-check with TypeScript.
 
-Node 22+, Bun or Deno; prebuilt for Windows (x64, arm64), macOS (arm64, x64) and Linux (x64, arm64; glibc, and musl
-for Node and Bun on Alpine). Nothing is compiled or downloaded at install time.
+The distribution contract targets Node 22+, Bun and Deno on Windows (x64, arm64), macOS (arm64, x64) and Linux
+(x64, arm64; glibc, plus musl for Node and Bun on Alpine). Qualification is recorded per artifact and runtime;
+Linux receipts do not qualify the other operating systems. There is no install script that compiles code or
+downloads an executable outside the package manager.
 
 ## Quickstart
 

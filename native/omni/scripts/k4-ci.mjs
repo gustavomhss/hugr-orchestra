@@ -1,0 +1,189 @@
+#!/usr/bin/env node
+// Linux release K4: invoke the existing QA measurements, then judge their records. No benchmark lives here.
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash, randomBytes } from "node:crypto";
+import { mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
+import { availableParallelism, cpus, loadavg, release } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const SAMPLES = 1000;
+const WARM = 30;
+const BOUND_MS = 180_000;
+const CRITERION = { ratio: 1.25, additionalUs: 300, operator: "OR", metrics: ["pid_p50_us", "rt_p50_us"] };
+
+/** Reject incomplete, malformed or failed runs before applying the existing QA K4 criterion to both metrics. */
+export function judge(records) {
+  assert(Array.isArray(records) && records.length === 3, "K4 requires two measurements and one end marker");
+  for (const record of records) {
+    assert(record && typeof record === "object" && !Array.isArray(record), "a K4 record must be an object");
+    for (const key of ["hung", "unobserved"]) {
+      assert(record[key] === undefined || record[key] === false, `${key} must be absent or false`);
+    }
+    for (const key of ["orphans", "incomplete", "lost", "ms"]) {
+      assert(record[key] === undefined || record[key] === 0, `${key} must be absent or zero`);
+    }
+    for (const key of ["fail", "skip"]) assert(!(key in record), `a ${key} record cannot qualify K4`);
+  }
+  const end = records[2];
+  assert.equal(end.kind, "end", "the end marker must be last");
+  for (const key of ["workload", "name", "arm"]) {
+    assert(end[key] === undefined || end[key] === "", `the end marker cannot contain ${key}`);
+  }
+  for (const key of ["samples", ...CRITERION.metrics]) assert(!(key in end), `the end marker cannot contain ${key}`);
+  const arms = new Map();
+  for (const record of records.slice(0, 2)) {
+    assert.equal(record.kind, "k4", "only K4 measurements may precede the end marker");
+    assert.equal(record.workload, "K4");
+    assert.equal(record.name, "spawn-exit");
+    assert(["omni", "std"].includes(record.arm), "K4 requires omni and std arms");
+    assert(!arms.has(record.arm), `duplicate ${record.arm} arm`);
+    assert.equal(record.samples, SAMPLES, "K4 requires 1000 measured samples per arm");
+    for (const key of CRITERION.metrics) {
+      assert(typeof record[key] === "number" && Number.isFinite(record[key]) && record[key] >= 0, `${key} must be finite and nonnegative`);
+    }
+    assert(record.rt_p50_us >= record.pid_p50_us, "exit cannot precede the PID measurement");
+    arms.set(record.arm, record);
+  }
+  assert(arms.has("omni") && arms.has("std"), "both K4 arms must be present");
+  const metrics = Object.fromEntries(CRITERION.metrics.map((key) => {
+    const omni = arms.get("omni")[key];
+    const std = arms.get("std")[key];
+    // This is the predicate in qa/src/report/kpis.rs: <= 1.25x std OR <= +300 us. Neither target is relaxed.
+    const limit = Math.max(CRITERION.ratio * std, std + CRITERION.additionalUs);
+    return [key, { omniUs: omni, stdUs: std, limitUs: limit, additionalUs: omni - std, ratio: std > 0 ? omni / std : null, pass: omni <= limit }];
+  }));
+  return { pass: Object.values(metrics).every((metric) => metric.pass), metrics };
+}
+
+export function parseRecords(stdout) {
+  assert.equal(typeof stdout, "string", "runner stdout must be text");
+  return stdout.split(/\r?\n/).filter((line) => line.trim() !== "").map((line) => JSON.parse(line));
+}
+
+/** The benchmark must use the exact staged npm binaries built from this checkout, not a host-native substitute. */
+export function verifyArtifact(proof, source, files) {
+  assert.equal(proof.id, "linux-x64-gnu", "K4 requires the linux-x64-gnu distribution artifact");
+  assert.deepEqual(proof.host, { os: "linux", cpu: "x64" }, "artifact build host does not match this lane");
+  assert.deepEqual(proof.source, { headSHA: source.head, treeHash: source.tree, omniTreeHash: source.omniTree }, "artifact source does not match the checked-out source");
+  for (const [name, key] of [["hugr_omni.node", "addon"], ["hugr-omni-supervisor", "supervisor"]]) {
+    assert.match(proof.sha256?.[name] ?? "", /^[a-f0-9]{64}$/, `${name} has no valid artifact hash`);
+    assert.equal(files[key].sha256, proof.sha256[name], `${name} differs from the build-artifacts receipt`);
+  }
+}
+
+const hash = (path) => createHash("sha256").update(readFileSync(path)).digest("hex");
+
+function checked(command, args, cwd) {
+  const result = spawnSync(command, args, { cwd, encoding: "utf8", timeout: 10_000, maxBuffer: 1024 * 1024 });
+  assert(!result.error && result.status === 0, `${command} ${args.join(" ")}: ${result.error?.message ?? result.stderr ?? result.signal}`);
+  return result.stdout.trim();
+}
+
+function source(root) {
+  const git = (...args) => checked("git", args, root);
+  const prefix = git("rev-parse", "--show-prefix").replace(/\/$/, "");
+  const dirty = git("status", "--porcelain", "--untracked-files=no", "--", ".");
+  assert.equal(dirty, "", "K4 qualification requires an unchanged tracked Omni source tree");
+  const head = git("rev-parse", "HEAD");
+  if (process.env.HUGR_PROOF_HEAD) assert.equal(head, process.env.HUGR_PROOF_HEAD, "the requested source must be checked out");
+  return { head, tree: git("rev-parse", "HEAD^{tree}"), omniTree: git("rev-parse", prefix ? `HEAD:${prefix}` : "HEAD^{tree}"), prefix };
+}
+
+function snapshot() {
+  return { time: new Date().toISOString(), loadAverage: loadavg(), procLoadAverage: readFileSync("/proc/loadavg", "utf8").trim(),
+    procCpu: readFileSync("/proc/stat", "utf8").split("\n")[0] };
+}
+
+function identity(paths) {
+  return Object.fromEntries(Object.entries(paths).map(([name, path]) => {
+    const real = realpathSync(path);
+    const stat = statSync(real);
+    assert(stat.isFile(), `${name} must be a regular file`);
+    return [name, { path: real, bytes: stat.size, sha256: hash(real) }];
+  }));
+}
+
+function measure(name, command, args, root, env, out) {
+  const before = snapshot();
+  const started = performance.now();
+  // Synchronous and sequential: this wrapper never overlaps a runner with another benchmark, build or check.
+  const result = spawnSync(command, args, { cwd: root, env, encoding: "utf8", timeout: BOUND_MS,
+    killSignal: "SIGKILL", maxBuffer: 4 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
+  const after = snapshot();
+  const stdout = result.stdout ?? "";
+  const stderr = result.stderr ?? "";
+  writeFileSync(join(out, `${name}.stdout.jsonl`), stdout);
+  writeFileSync(join(out, `${name}.stderr.log`), stderr);
+  const run = { name, command, args, elapsedMs: performance.now() - started, before, after,
+    status: result.status, signal: result.signal, stdoutFile: `${name}.stdout.jsonl`, stderrFile: `${name}.stderr.log` };
+  try {
+    assert(!result.error, result.error?.message);
+    assert.equal(result.status, 0, `${name} runner failed: ${stderr.trim()} ${result.signal ?? ""}`);
+    run.records = parseRecords(stdout);
+    run.result = judge(run.records);
+  } catch (error) {
+    run.error = error.message;
+  }
+  return run;
+}
+
+function main() {
+  assert.equal(process.env.GITHUB_ACTIONS, "true", "K4 qualification runs only on GitHub Actions");
+  assert.equal(process.platform, "linux", "this K4 qualification lane is Linux only");
+  assert.equal(process.arch, "x64", "this K4 qualification lane measures the linux-x64-gnu artifact");
+  assert(Number(process.versions.node.split(".")[0]) >= 22, "the QA TS runner requires Node 22+");
+  assert.equal(process.argv.length, 2, "usage: node scripts/k4-ci.mjs (HUGR_K4_OUT chooses the receipt directory)");
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+  const target = resolve(root, process.env.CARGO_TARGET_DIR ?? "target");
+  const out = resolve(root, process.env.HUGR_K4_OUT ?? "qa/out/k4-ci");
+  mkdirSync(out, { recursive: true });
+  const receipt = { schema: "hugr-omni-k4-ci-v1", status: "error", started: new Date().toISOString(),
+    scope: "Linux x64 release SDK using the staged npm supervisor/addon; existing QA K4 measurement only", criterion: CRITERION,
+    hosts: { rust: "QA executable with the core statically linked; staged npm supervisor",
+      node: "staged npm addon/supervisor via the checkout JS binding; clean installation qualified separately" },
+    samplesPerArm: SAMPLES, warmupPerArm: WARM, runnerBoundMs: BOUND_MS,
+    scheduling: { sequential: true, retries: 0, quietness: "CPU/load recorded; no numerical quiet-load threshold is defined by the existing K4 contract" },
+    github: { repository: process.env.GITHUB_REPOSITORY, runId: process.env.GITHUB_RUN_ID,
+      runAttempt: process.env.GITHUB_RUN_ATTEMPT, job: process.env.GITHUB_JOB, sha: process.env.GITHUB_SHA }, runs: [] };
+  try {
+    receipt.source = source(root);
+    receipt.host = { platform: process.platform, arch: process.arch, kernel: release(), availableCpus: availableParallelism(),
+      cpus: cpus().map(({ model, speed }) => ({ model, speedMHz: speed })),
+      node: process.version, napi: process.versions.napi, rustc: checked("rustc", ["-vV"], root) };
+    const artifact = join(root, "dist/omni/linux-x64-gnu");
+    const proofPath = join(artifact, "proof.json");
+    const binaries = { qa: join(target, "release/omni-qa"), fixture: join(target, "release/omni-fixture"),
+      supervisor: join(artifact, "hugr-omni-supervisor"), addon: join(artifact, "hugr_omni.node"), node: process.execPath };
+    const measuredSources = ["scripts/k4-ci.mjs", "qa/Cargo.toml", "qa/Cargo.lock", "qa/src/rust/perf.rs", "qa/src/setup.rs",
+      "qa/src/record.rs", "qa/src/report/kpis.rs", "qa/node/perf.mjs", "qa/node/qa.mjs", "qa/node/runner.mjs", "bindings/node/index.js"];
+    const paths = { ...binaries, artifactProof: proofPath, ...Object.fromEntries(measuredSources.map((path) => [path, join(root, path)])) };
+    receipt.identityBefore = identity(paths);
+    receipt.artifact = JSON.parse(readFileSync(proofPath, "utf8"));
+    verifyArtifact(receipt.artifact, receipt.source, receipt.identityBefore);
+    const cache = join(out, "cache");
+    mkdirSync(cache, { recursive: true });
+    const runnerEnvironment = { HUGR_OMNI_SUPERVISOR: binaries.supervisor, HUGR_OMNI_ADDON: binaries.addon,
+      HUGR_QA_ROOT: root, HUGR_QA_FIXTURE: binaries.fixture, HUGR_QA_CACHE: cache, HUGR_QA_MODE: "full",
+      HUGR_QA_RUN: `k4-${randomBytes(16).toString("hex")}`, HUGR_QA_INJECT_ORPHAN: "0", HUGR_QA_TASK_ENV: "{}",
+      HUGR_QA_SIZES: JSON.stringify({ samples: SAMPLES, k4Warm: WARM }), HUGR_QA_BOUND_MS: String(BOUND_MS) };
+    const env = { ...process.env, ...runnerEnvironment };
+    receipt.runnerEnvironment = runnerEnvironment;
+    receipt.runs.push(measure("rust", binaries.qa, ["runner", "K4", "omni"], root, env, out));
+    receipt.runs.push(measure("node", binaries.node, [join(root, "qa/node/qa.mjs"), "K4", "omni"], root, env, out));
+    receipt.identityAfter = identity(paths);
+    assert.deepEqual(receipt.identityAfter, receipt.identityBefore, "a measured binary or source changed during K4");
+    assert.deepEqual(source(root), receipt.source, "the source identity changed during K4");
+    receipt.status = receipt.runs.some((run) => run.error) ? "error" : receipt.runs.every((run) => run.result.pass) ? "pass" : "fail";
+  } catch (error) {
+    receipt.error = error.message;
+  } finally {
+    receipt.finished = new Date().toISOString();
+    writeFileSync(join(out, "receipt.json"), JSON.stringify(receipt, null, 2) + "\n");
+    console.log("OMNI_K4_RECEIPT=" + JSON.stringify(receipt));
+    process.exitCode = receipt.status === "pass" ? 0 : 1;
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

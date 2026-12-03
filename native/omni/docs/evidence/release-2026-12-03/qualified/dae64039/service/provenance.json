@@ -1,0 +1,189 @@
+{
+  "schema": "hugr-omni-qualified-service-audit-v1",
+  "status": "pass",
+  "source": {
+    "headSHA": "dae640394db3a2b23fecaa3878b0d30c79687e2f",
+    "treeHash": "0d8973c7329434111dd90792e671291e6c3d6c46",
+    "omniTreeHash": "a7bc7f4cb9aa00c72d7ef8b746d1cc28100f58e8"
+  },
+  "scope": "Static audit of original Linux x64 glibc Actions receipts; no product, test, build or formatter executed locally.",
+  "artifacts": {
+    "release": {
+      "runId": 47049325812,
+      "jobId": 144056946243,
+      "artifactId": 15692541102,
+      "sha256": "e50b30f830def13054b1f53efbb322058ec97e8ef70dfb4f30e98613175fa8c1"
+    },
+    "service": {
+      "runId": 47049325700,
+      "jobId": 144056945343,
+      "artifactId": 15692561074,
+      "sha256": "f769e71f0e005f60033d4ace9619c76cfe41bd0f54453e87e12985fcad962762"
+    }
+  },
+  "files": {
+    "build.json": {
+      "artifact": "release",
+      "member": "dist/omni/linux-x64-gnu/proof.json",
+      "bytes": 1145,
+      "sha256": "4d42d85471da858efa1a2f675a8121472ebf46e8f3aa7ed4820003845e1c7e8a"
+    },
+    "docs.json": {
+      "artifact": "release",
+      "member": "dist/npm/proofs/linux-x64-gnu-docs.json",
+      "bytes": 16469,
+      "sha256": "6412bfd34311f4c5b2aba1fc35f9fe41fbf85899b3b0d1cdf6fcb084f0468255"
+    },
+    "docs-service-envelope.json": {
+      "artifact": "release",
+      "member": "dist/npm/proofs/linux-x64-gnu-service.json",
+      "bytes": 1536,
+      "sha256": "4111580e7e04d51dfebf39a0a55634ef2450583c12adf6cb923840d45fb85ce1"
+    },
+    "docs-node-k9.json": {
+      "artifact": "release",
+      "member": "dist/npm/proofs/linux-x64-gnu-node.json",
+      "bytes": 2183,
+      "sha256": "55746ec9c11cc7e0391bdf299812b2c7f624cb02e86f1d33f15fff2d27580aaf"
+    },
+    "service.json": {
+      "artifact": "service",
+      "member": "npm/proofs/linux-x64-gnu-service.json",
+      "bytes": 1065,
+      "sha256": "19b85abd519e1b933fa26f488d2547c4168fafdfbe6bee03ace6391231fbca24"
+    },
+    "service-node-k9.json": {
+      "artifact": "service",
+      "member": "npm/proofs/linux-x64-gnu-node.json",
+      "bytes": 2189,
+      "sha256": "0d1bd6dc0ab5e2c9bfdf0ccb41ac47b167ae1dcdbd17b06b6551d402e5e0105f"
+    },
+    "session.json": {
+      "artifact": "service",
+      "member": "npm/proofs/linux-x64-gnu-session.json",
+      "bytes": 48387,
+      "sha256": "4a7ab1415f58e479a54cacb1809dac1ff569f008a784192593b3894b1d6fda29"
+    }
+  },
+  "sharedIdentity": {
+    "buildReceiptBytesEqual": true,
+    "binaryBytesEqual": true,
+    "tarballBytesEqual": true,
+    "binaries": {
+      "hugr_omni.node": "a601bb832d6403840b7daabc3ae6a3753b105f705f772677d06cd486a036eaa1",
+      "hugr-omni-supervisor": "abfb9fb6e1d33a0d011e89f4089174446de2a9c4bea7705e7b3cbd5bb1c372eb",
+      "hugr-omni-service": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+    },
+    "tarballs": {
+      "hugr-omni": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f",
+      "hugr-omni-linux-x64-gnu": "c6c396fca43268a335859e52936bf188e23bb9526742bac3fcd94dd6c7bda879"
+    }
+  },
+  "serviceDocumentation": {
+    "status": "pass",
+    "blocks": 4,
+    "installedCommands": 8,
+    "sourceCommands": 3,
+    "cleanupCommands": 4,
+    "literalArgvAndBlockHashesVerified": true,
+    "installedCliMatchesPackedAndPinnedSource": true,
+    "sourceCliFilesVerified": 9,
+    "envelopeAndK9ReceiptHashesVerified": true,
+    "logReceiptMatchesArtifact": true,
+    "docsCheckSummary": "readme-check: OK, 25 blocks in 4 files; ran: ts 16, rust 1, sh 5; service blocks with verified execution receipts 4; N/A Linux/systemd Bash recipes 0; not run: text 0, toml 1 (the rust blocks' dependencies), pre-release install lines 6",
+    "prereleaseInstalls": [
+      {
+        "file": "README.md",
+        "line": 43,
+        "commands": [
+          [
+            "npm",
+            "install",
+            "hugr-omni"
+          ],
+          [
+            "bun",
+            "add",
+            "hugr-omni"
+          ],
+          [
+            "deno",
+            "add",
+            "npm:hugr-omni"
+          ]
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "file": "bindings/node/README.md",
+        "line": 32,
+        "commands": [
+          [
+            "npm",
+            "install",
+            "hugr-omni"
+          ],
+          [
+            "bun",
+            "add",
+            "hugr-omni"
+          ],
+          [
+            "deno",
+            "add",
+            "npm:hugr-omni"
+          ]
+        ],
+        "status": "NOT_RUN"
+      }
+    ],
+    "cleanup": {
+      "pass": true,
+      "startupBytesModesAndOwnershipRestored": true,
+      "unitAbsent": true,
+      "managerActive": true,
+      "restorationFallbackUsed": false
+    },
+    "sourceLocator": {
+      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/debug/hugr-omni-service",
+      "sha256": "21fcd62809a8bbad079a94a5b7ce6c51644299260d57de23424b8593ceae4d34",
+      "classification": "source locator; may prefer debug",
+      "binaryArchived": false,
+      "hashRecordedAndRecheckedInActions": true
+    }
+  },
+  "service": {
+    "phases": [
+      "daemon",
+      "systemd"
+    ],
+    "managerRestored": true,
+    "lingerRestored": true
+  },
+  "sessions": {
+    "status": "pass",
+    "cases": 14,
+    "actualSessions": 10,
+    "cleanup": "pass",
+    "allAssertionsTrue": true,
+    "harnessSourceFilesVerified": 9,
+    "correctiveCleanupSignalCount": "NOT_RECORDED"
+  },
+  "harnessSourceSha256": {
+    "scripts/service-docs-ci.mjs": "a68cf6ff7f7f042690d68fffa8d91e4998426f287b4f4c3eca34ebd60aae2d49",
+    "scripts/service-ci.mjs": "9d9add9d70db3f90664e19294394e4a2e6a0f5b610a1dd9994c68ee4282c5a4c",
+    "scripts/readme-check/service.mjs": "1517caa78bb3b5d1eadcfd0dad0f523b18c2600baeda7d69a21e82ae21da3ea8",
+    "scripts/readme-check/blocks.mjs": "851472ae6280c0a9d84b6f68d3003c749ddf5f4f91594ff20e455fbd3eeeeeb9",
+    "scripts/readme-check/check.mjs": "065275449eacf334450c50994a6f097ea759b249c9a14edce15c88da4bd36385",
+    "bindings/node/npm/verify.mjs": "6384b1d9208e08acb279a1e0eed5ec11ef9c067475240f870114b972a99453b7",
+    "bindings/node/cli/test/lifecycle.test.cjs": "acafafca867513744c1bdd65394544fb655176d34ace348d8954cd816a45937f"
+  },
+  "limits": [
+    "Service/session/docs execution is Linux x64 glibc only; no native macOS, Windows, arm64 or musl service claim.",
+    "Six literal public-registry install lines remain NOT_RUN before publication; local packed installations are separate evidence.",
+    "The source recipe ran cargo build --release but its existing locator selected target/debug; installed recipes used the shipped release service.",
+    "The source debug executable and individual documentation-command stdout/stderr are absent from the downloaded release ZIP; their hashes and successful checks are recorded in Actions.",
+    "Session receipts certify their scenario assertions and cleanup, not zero corrective harness cleanup signals.",
+    "Only seven original JSON receipts and this provenance are copied here. Binaries, tarballs and the agent trajectory remain in the original Actions archives; the job log is referenced by job ID."
+  ]
+}

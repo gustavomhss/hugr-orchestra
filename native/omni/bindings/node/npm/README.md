@@ -6,6 +6,12 @@ lifecycle scripts. Its eight `optionalDependencies` carry `hugr-omni.node`, `hug
 declare `os`/`cpu`/`libc`. Installation resolves packaged files without compiling or starting a background service;
 `omni install` explicitly activates the service. The CLI tests remain in the repository. Nothing here publishes.
 
+`0.1.0` is the current **candidate version**, not a registry reservation or a published-release claim. The current
+qualification campaign executes only in Linux GitHub Actions and keeps all eight native dependencies. The table
+below is the distribution contract; a Linux receipt does not qualify a macOS/Windows row. Follow
+[RELEASING.md](../../../RELEASING.md) for the evidence and owner publication gate, and the
+[release qualification report](../../../docs/evidence/release-2026-12-03/README.md) for observed results and remaining gates.
+
 | id | built with | `.node` from | supervisor and service from |
 |---|---|---|---|
 | `win32-x64-msvc` | Windows | `x86_64-pc-windows-msvc` | same |
@@ -25,12 +31,14 @@ glibc addon needs `libc.so.6` and no musl. Deno has no musl build, so musl is pr
 ## Build one platform as CI does
 
 ```sh
-node scripts/build-artifacts.mjs darwin-arm64     # any id of the table; --out <dir> (default dist/omni)
+node scripts/build-artifacts.mjs linux-x64-gnu    # native host/CPU for this id; --out <dir> (default dist/omni)
 ```
 
-`scripts/build-artifacts.mjs` is the one build both CI paths run: the mirror's `release.yml` (then `pack.mjs` and
+`scripts/build-artifacts.mjs` is the shared build for the mirror's `release.yml` (then `pack.mjs` and
 `verify.mjs`, below) and Orchestra's `omni-artifacts.yml`, which uploads each platform's files as the artifact
-`omni-<id>` and, with its `pack` input, also packs and proves like `release.yml` (artifact `npm-<id>`). Per id it runs
+`omni-<id>` and, with its `pack` input, also packs and proves like `release.yml` (artifact `npm-<id>`). The candidate
+lane at Orchestra `.github/workflows/omni-release-linux.yml` reuses the same build/pack/verify path
+for the authorized Linux targets. Per id the builder runs
 the build of the table's column with its check: zig with the glibc 2.17 floor read by `objdump -T`; Alpine with the
 addon's musl `DT_NEEDED` read by `readelf -d`; native, and on Windows no `vcruntime`/`msvcp` in any shipped import table.
 The Cargo outputs stay in `target/<triple>/release` for `pack.mjs`; the script also copies them to
@@ -38,6 +46,11 @@ The Cargo outputs stay in `target/<triple>/release` for `pack.mjs`; the script a
 GitHub artifact does not keep the execute bit: whoever downloads `omni-<id>` restores it on both executables. The zig
 rows need `zig` and `cargo-zigbuild` on the PATH, and the Alpine rows need Docker on a host of the target's CPU. The
 commands below are what it runs, for a build by hand.
+
+During the current campaign, execute these commands only in the authorized Linux Actions jobs. The macOS and
+Windows recipes document their build mechanics for later authorized qualification. A cross-compiled binary or an
+emulated run does not qualify a native release target. Keep the exact checkout SHA, target/ABI, runtime identity,
+binary and tarball hashes, manifests and completed assertions with each receipt.
 
 ## Build (always with an explicit `--target`, so the files land in `target/<triple>/release/`)
 
@@ -79,17 +92,34 @@ node bindings/node/npm/verify.mjs dist/npm/tarballs node|bun|deno   # K9 on the 
 
 `pack.mjs` reads `target/<triple>/release` (`CARGO_TARGET_DIR` moves it), checks that every binary is the right
 format and CPU for its package and that the Linux supervisor is static, packs, and checks each tarball (exact file
-list, supervisor executable, no scripts). Run it on a POSIX host when it packs Linux or macOS packages: a Windows
+list, supervisor/service executable, no scripts). Both Linux executables must be static. Run it on a POSIX host
+when it packs Linux or macOS packages: a Windows
 host cannot keep the execute bit. It also asserts that `package.json` lists the eight packages at its own version
-(keep them static; bump all nine together).
+(keep them static; bump all nine together only when a version change is needed). Selecting a subset of IDs is for
+qualification; it does not authorize publication of the main package with missing native dependencies.
 
 `verify.mjs` serves the tarballs from a localhost registry, installs `hugr-omni` into an empty project with npm,
-`bun install` or `deno install` (empty cache, no `HUGR_OMNI_*` variable), checks that only this platform's package was
-installed, with the supervisor next to the addon and no script anywhere, and runs
+`bun install` or `deno install` (empty cache, no `HUGR_OMNI_*` variable), checks the matching native package and its
+supervisor/service with no lifecycle scripts, and rejects incompatible OS/CPU packages. Bun and Deno may install
+the same-CPU Linux package for the other libc because they do not filter `libc`; the loader still selects the host's
+ABI. Registry-fixture metadata for other targets is not evidence for their binaries. The verifier runs
 `bindings/node/examples/quickstart.ts` as written (Node: through `tsc`, which also types it against the installed
 `index.d.ts`; Deno with `--allow-ffi --allow-env --allow-read`). Install and quickstart must each finish in 30 s.
 With `node` it also checks the loader's messages for an unsupported platform and for a missing platform package.
 `HUGR_BUN` / `HUGR_DENO` name the launcher (`npx -y bun@1`, `npx -y deno@2`) when the tool is not on the PATH.
+
+## Installed SDK acceptance (candidate Linux lane)
+
+The candidate lane sets `HUGR_SDK_PROOF=1` for `verify.mjs`, which calls `scripts/sdk-ci.mjs` with the same installed
+consumer. Its cases live in `qa/installed-sdk/{acceptance.mjs,fixture.py,identity.mjs}`. They cover a finite command,
+output, typed spawn failure, timeout, streaming and tree stop, and the documented PTY path. Common cases run in
+Node, Bun and Deno on glibc, and Node/Bun on musl. Verbatim standalone-guide blocks run in Node 22; those guide
+cases are explicitly N/A for Bun and Deno. Python 3 is used only by the QA fixture and process-identity oracle;
+it is not an installed product dependency.
+
+This is a qualification path, not a PASS declaration. Retain the SDK receipt with the existing K9 receipt and
+exact tarball hashes. A missing, incomplete or failed assertion remains open. The SDK proof does not activate the
+service or qualify managed sessions; those have separate acceptance paths below.
 
 ## Installed service acceptance (Linux only)
 
@@ -109,6 +139,24 @@ permissions. The product installer does not enable linger.
 Only completed assertions produce `dist/npm/proofs/linux-x64-gnu-service.json`. Build and K9 receipts accompany
 the tarballs; those files are CI artifacts, not published packages. The workflow provides no macOS/Windows service
 qualification. A pending or failed run is not a passing proof.
+
+## Installed automatic-session acceptance (Linux x64 glibc only)
+
+`HUGR_SESSION_PROOF=1` through `verify.mjs` calls `scripts/session-ci.mjs` after K9. This proof requires GitHub Actions,
+the existing ordinary runner user, an **already active** systemd user manager, Linux cgroup v2/systemd >=254, and
+the pinned agent fixture environment supplied by `HUGR_SESSION_AGENT_PYTHON`. Unlike the observer proof's optional
+manager setup, the session harness does not provision a missing manager.
+
+The harness copies the installed consumer into a private path containing spaces and literal `$`/`%` characters,
+checks the installed service/CLI identity against the K9 artifacts, and runs 14 scenarios from `qa/session-installed`.
+The receipt at `dist/npm/proofs/linux-x64-gnu-session.json` includes package identity, CLI/native hashes, case
+results and cleanup. The pre-existing user manager must remain active, and temporary files are removed only
+after confirmed cleanup. Failures remain failed receipts; they are never converted to skipped successes.
+
+The [session baseline receipt](../../../docs/evidence/session-2026-12-02/README.md) identifies the source and
+artifacts qualified in that run. It does not qualify a different candidate automatically, other native targets,
+the full installed SDK matrix or product K4. The candidate's K4 path is `scripts/k4-ci.mjs`, with raw measurements
+and hashes in `qa/out/k4-ci/receipt.json`; the fast gate's echo-supervisor check measures a different boundary.
 
 ## Docker (Linux run of K9; build the Linux packages first, as above, into `target/`)
 
@@ -155,5 +203,10 @@ set "HUGR_DENO=npx -y deno@2" && node bindings\node\npm\verify.mjs dist\tarballs
 
 ## Release (W21)
 
-Publish the eight platform packages first and `hugr-omni` last: Deno reads the packument of every optional dependency
-and fails on one that does not exist yet.
+Complete the [candidate runbook](../../../RELEASING.md), including public registry observations and separately
+verified publisher authority, before the owner's publication step. A registry 404 does not reserve a name or
+identify its publisher. Keep the version and eight-package contract unchanged while preparation is incomplete.
+
+After approval for the exact release, publish the eight platform packages first and `hugr-omni` last: Deno reads
+the packument of every optional dependency and fails on one that does not exist yet. Retain the qualified tarballs
+and receipts; the candidate Linux workflow does not upload to npm or create release tags.

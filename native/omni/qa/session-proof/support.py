@@ -1,5 +1,6 @@
 """Linux identity and systemd oracles for the Actions-only session mechanism proof."""
 
+import errno
 import json
 import os
 from pathlib import Path
@@ -129,27 +130,60 @@ def group_directory(group):
 
 
 def group_populated(group):
+    directory = group_directory(group)
     try:
-        text = (group_directory(group) / "cgroup.events").read_text()
-    except FileNotFoundError:
+        text = (directory / "cgroup.events").read_text()
+    except OSError as error:
+        require_group_removed(directory, error)
         return False
-    values = dict(line.split() for line in text.splitlines())
-    return values.get("populated") == "1"
+    return events_populated(text)
+
+
+def events_populated(text):
+    values = {}
+    for line in text.splitlines():
+        fields = line.split()
+        if len(fields) != 2 or fields[0] in values:
+            raise AssertionError("Malformed or duplicate cgroup.events field")
+        values[fields[0]] = fields[1]
+    if values.get("populated") not in ("0", "1"):
+        raise AssertionError("cgroup.events needs exactly one populated value of 0 or 1")
+    return values["populated"] == "1"
+
+
+def require_group_removed(directory, error):
+    # An open kernfs events file can become ENODEV when the manager removes its cgroup.
+    # Only absence of the directory itself proves removal; a missing/broken events file does not.
+    if error.errno not in (errno.ENOENT, errno.ENODEV):
+        raise error
+    try:
+        directory.stat(follow_symlinks=False)
+    except FileNotFoundError as missing:
+        if missing.errno == errno.ENOENT:
+            return
+        raise
+    raise error
 
 
 def wait_group_empty(group, timeout=10):
+    directory = group_directory(group)
     try:
-        handle = (group_directory(group) / "cgroup.events").open()
-    except FileNotFoundError:
+        handle = (directory / "cgroup.events").open()
+    except OSError as error:
+        require_group_removed(directory, error)
         return
     with handle:
         poller = select.poll()
         poller.register(handle.fileno(), select.POLLPRI | select.POLLERR | select.POLLHUP)
         deadline = time.monotonic() + timeout
         while True:
-            handle.seek(0)
-            values = dict(line.split() for line in handle.read().splitlines())
-            if values.get("populated") == "0":
+            try:
+                handle.seek(0)
+                populated = events_populated(handle.read())
+            except OSError as error:
+                require_group_removed(directory, error)
+                return
+            if not populated:
                 return
             remaining = deadline - time.monotonic()
             if remaining <= 0 or not poller.poll(max(1, int(remaining * 1000))):

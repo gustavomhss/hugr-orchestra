@@ -8,6 +8,7 @@ import { createRequire } from "node:module";
 import { userInfo } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { runServiceDocs } from "./service-docs-ci.mjs";
 
 assert.equal(process.env.GITHUB_ACTIONS, "true", "service acceptance runs only on GitHub Actions");
 assert.equal(process.platform, "linux", "the installation proof is Linux only");
@@ -48,6 +49,7 @@ let consumerReady = false;
 let startedManager = false;
 let changedLinger = false;
 let failed = false;
+let docsClean = true;
 let proof;
 
 function present(path) {
@@ -128,8 +130,17 @@ try {
     sha256: { service: hash(installedService), cli: hash(join(installedMain, "cli/main.cjs")) },
     ...evidence,
   };
+  if (process.env.HUGR_DOCS_PROOF === "1") {
+    unitAbsent();
+    const docs = runServiceDocs({ project: consumer, proofRoot, environment, node,
+      receiptPath: process.env.HUGR_SERVICE_DOCS_RECEIPT });
+    proof.docs = { status: docs.status, receipt: process.env.HUGR_SERVICE_DOCS_RECEIPT,
+      sha256: hash(process.env.HUGR_SERVICE_DOCS_RECEIPT),
+      installedContext: { cwd: realpathSync(consumer), executable: realpathSync(installedCli) } };
+  }
 } catch (error) {
   failed = true;
+  if (error.docsRestorationFailed) docsClean = false;
   if (error.stdout) process.stdout.write(error.stdout);
   if (error.stderr) process.stderr.write(error.stderr);
   try {
@@ -160,8 +171,8 @@ try {
   });
   attempt("check restored manager", () => assert.equal(managerState(), managerBefore));
   attempt("check restored linger", () => assert.equal(present(lingerFile), lingerBefore));
-  if (proofRoot && serviceClean) attempt("remove private consumer", () => rmSync(proofRoot, { recursive: true, force: true }));
-  else if (proofRoot) process.stderr.write("Preserving consumer while service cleanup needs attention: " + proofRoot + "\n");
+  if (proofRoot && serviceClean && docsClean) attempt("remove private consumer", () => rmSync(proofRoot, { recursive: true, force: true }));
+  else if (proofRoot) process.stderr.write("Preserving consumer while service/documentation cleanup needs attention: " + proofRoot + "\n");
   if (cleanup.length) {
     process.stderr.write("Proof cleanup: " + cleanup.join("\n") + "\n");
     if (!failed) throw new Error("The Actions user service state did not restore completely");

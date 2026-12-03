@@ -1,0 +1,57 @@
+{
+  "kind": "derived-reader-topology-and-bounded-experiment-decision",
+  "qualifying": false,
+  "source": {
+    "head": "bdadcdcf82b004fe5e7c70632da3453107a7e2b1",
+    "tree": "3d83ad1dd3a5b5e8df8035b4f638a85a33629698",
+    "omniTree": "99bb837f934bc3568c532af33f95fa980f5e2f7c",
+    "prefix": "native/omni"
+  },
+  "origin": {
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47045662609",
+    "jobId": 144044678911,
+    "artifactId": 15689134669,
+    "artifactSha256": "dd6172afd0a92694411a87ab8657ce401bb4186a8a1b917667c73e871dac3c41",
+    "qualificationReceiptSha256": "9088a407fb10173e3a790204229c096160fa96de616e4c30c9f38d8249de2a66",
+    "diagnosticReceiptSha256": "b3ca71e03a43b53a127863cc6db4a1dea6a9e36988dbbaefa8c2a914dbcd2b60",
+    "traceSha256": "ac0720e67fc9919ffc4c4ccec97422624c54c14c69064491ba62e1efa093bbcb",
+    "traceLineCount": 215062,
+    "peerAnalysisSha256": "df17ff9bc876ff7ab5acbc0a9be03ac87a290683eddd0b5d9cf86fae08778b89"
+  },
+  "officialStatus": "fail",
+  "diagnostic": {
+    "status": "diagnostic-only",
+    "samplesPerArm": 200,
+    "warmupPerArm": 30
+  },
+  "observations": {
+    "qaHostPid": 28231,
+    "readerCreatorTid": 28239,
+    "ipcReaderTids": [
+      28240,
+      28241
+    ],
+    "supervisorPid": 28245,
+    "omniSpawnsIncludingWarmup": 230,
+    "namedReaderThreads": 460,
+    "readerName": "hugr-omni-out",
+    "allReadersHaveCloneThread": true,
+    "readerPairs": 230,
+    "spawnsWithExactlyTwoNewReaders": 230,
+    "pairsCreatedAfterSpawnedIpcReceive": 230,
+    "allReadersReachedExitSyscall": true,
+    "transitions": 229,
+    "previousPairReachedExitBeforeNextPairFirstClone": 229
+  },
+  "method": [
+    "Reconstruct unfinished/resumed syscalls, then use line order and thread/process identity; no syscall duration is included or judged.",
+    "Identify CLONE_THREAD children of the QA benchmark thread by PR_SET_NAME hugr-omni-out; each supervisor-created fixture interval has exactly two.",
+    "For every pair, a host thread completed a positive recvmsg after the 41-byte Spawned send began and before the first reader clone. Message role follows encoder length and the K4 call path; raw contents were not decoded.",
+    "For each adjacent pair, compare both previous reader exit syscall lines with the first clone line of the next pair. This establishes arrival at exit, not a separate post-exit absence oracle."
+  ],
+  "decision": {
+    "experiment": "Private cache of at most two idle readers.",
+    "scope": "Reuses completed workers without changing active-reader concurrency, pump, queue, PTY barrier, backpressure, supervisor or public API.",
+    "limit": "Repeated creation and reuse opportunity are observed under ptrace. No native latency savings or K4 success is claimed; the next uninstrumented qualification must measure the unchanged criteria."
+  }
+}

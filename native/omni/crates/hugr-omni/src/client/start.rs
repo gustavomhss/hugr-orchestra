@@ -58,6 +58,12 @@ impl Registry {
         lock(&self.st).num > 0
     }
 
+    /// A package hint is accepted only before the first start, serialized against `get` choosing that start.
+    pub(super) fn package_default(&self, path: PathBuf) -> Result<(), Error> {
+        let reg = lock(&self.st);
+        package_default_in(&PACKAGE_DEFAULT, path, reg.num > 0)
+    }
+
     /// The live generation, or a new one from `open(number)`. `open` runs without the lock held.
     pub(super) fn get(&self, open: impl FnOnce(u64) -> Result<Arc<Gen>, Error>) -> Result<Arc<Gen>, Error> {
         let (num, attempt) = {
@@ -213,6 +219,20 @@ pub(super) fn failed(code: FailCode, errno: i32, msg: &str, program: &str) -> Er
 
 /// The supervisor a binding configured (`binding::supervisor`, WP-H): it wins over every other place.
 static CONFIGURED: Mutex<Option<PathBuf>> = Mutex::new(None);
+/// The first installed-package hint. It never overwrites explicit configuration or the environment.
+static PACKAGE_DEFAULT: Mutex<Option<PathBuf>> = Mutex::new(None);
+
+/// `Registry::package_default` on a test's slot. A later environment cannot change the initial package choice.
+pub(super) fn package_default_in(slot: &Mutex<Option<PathBuf>>, path: PathBuf, started: bool) -> Result<(), Error> {
+    if path.as_os_str().is_empty() {
+        return Err(Error::supervisor_path_empty());
+    }
+    let mut set = lock(slot);
+    if !started && set.is_none() {
+        *set = Some(path);
+    }
+    Ok(())
+}
 
 /// Sets the configured supervisor. Refused once a supervisor was started with another one.
 pub(super) fn configure(path: PathBuf, started: bool) -> Result<(), Error> {
@@ -235,15 +255,29 @@ pub(super) fn configure_in(slot: &Mutex<Option<PathBuf>>, path: PathBuf, started
     Ok(())
 }
 
-/// The configured path, then `HUGR_OMNI_SUPERVISOR`, then next to the native module (only when that directory is
-/// trusted, H2), then next to the current executable as started and as its real path (a symlinked install, H3).
+/// Explicit configuration, the C environment, the installed package hint, then the trusted module (H2) and the
+/// current executable's original and canonical directories (H3).
 pub(super) fn locate() -> Result<PathBuf, Error> {
-    if let Some(path) = lock(&CONFIGURED).clone() {
+    if let Some(path) = preferred(
+        lock(&CONFIGURED).clone(),
+        std::env::var_os("HUGR_OMNI_SUPERVISOR"),
+        lock(&PACKAGE_DEFAULT).clone(),
+    ) {
         return Ok(path);
     }
     let module = sys::module_dir().filter(|dir| trusted(dir));
     let [raw, real] = exe_dirs(std::env::current_exe().ok());
-    pick(std::env::var_os("HUGR_OMNI_SUPERVISOR"), &[module, raw, real])
+    pick(None, &[module, raw, real])
+}
+
+pub(super) fn preferred(
+    configured: Option<PathBuf>,
+    env: Option<OsString>,
+    package: Option<PathBuf>,
+) -> Option<PathBuf> {
+    configured
+        .or_else(|| env.filter(|value| !value.is_empty()).map(PathBuf::from))
+        .or(package)
 }
 
 /// The directory of `exe`, and the directory of its canonical path when that differs (a symlink, H3).
@@ -276,13 +310,12 @@ pub(super) fn trusted(dir: &Path) -> bool {
     safe(dir) && safe(&dir.join(EXE))
 }
 
-/// H2 on Windows: the module directory stays a candidate. The place a runtime extracts an embedded addon to is
-/// `%TEMP%`, which is per user (`C:\Users\<user>\AppData\Local\Temp`, writable by that user, SYSTEM and the
-/// administrators only), unlike a shared Unix `/tmp`; an ACL check would need new `windows-sys` features
-/// (Security_Authorization), which INV-12 reserves to the lead.
+/// H2 on Windows: do not infer a supervisor from an arbitrary native module directory without an ACL check.
+/// The binding supplies a low-priority hint for its installed platform package's supervisor. Configured paths, the
+/// environment and executable directories remain available; an extracted addon alone grants no sibling trust.
 #[cfg(windows)]
 pub(super) fn trusted(_dir: &Path) -> bool {
-    true
+    false
 }
 
 pub(super) fn pick(env: Option<OsString>, dirs: &[Option<PathBuf>]) -> Result<PathBuf, Error> {
