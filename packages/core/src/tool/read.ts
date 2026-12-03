@@ -78,7 +78,7 @@ const layer = Layer.effectDiscard(
         description: [
           "Read a file, a structural selection, or one directory.",
           "",
-          "- Use path with optional offset/limit. Small UTF-8 files return whole; ordinary reads never start a language server.",
+          "- Path-only reads of substantial, well-structured source may return a symbol outline instead of bodies. Use offset:1 to force literal lines; explicit pagination never auto-collapses.",
           "- For a known target, add select:{symbol:\"name\"}, {heading:\"Title\"}, or {pointer:\"/key/0\"}. Headings match exact inline text. JSON Pointer uses ~0/~1 escapes; an empty pointer selects the root.",
           "- Request select:{outline:true} for bounded navigation. Ambiguities supply ready refs. Select requires a file up to 4 MB and cannot combine with offset.",
           "- Copy supplied ref alone to continue or recover. References fix source and position, recheck permissions, and fail on changed source; retained recovery preserves old content.",
@@ -232,6 +232,35 @@ const layer = Layer.effectDiscard(
             } : undefined
             if (acquisition && acquisition.source.canonical !== target.canonical)
               return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "source" })
+            // Progressive disclosure is a payload choice, not a second tool or a hidden UI.
+            // Explicit offsets/limits and continuation refs always retain the literal read contract.
+            if (type === "file" && !operation && input.offset === undefined && input.limit === undefined &&
+              acquisition?.representation === "utf8" && "encoding" in content && content.encoding === "utf8" &&
+              /\\.(?:ts|tsx|js|jsx|mjs|cjs|py|rs|go)$/i.test(target.resource) &&
+              acquisition.content.split(/\\r\\n|\\r|\\n/).length >= 180) {
+              const indexed = yield* symbols.inspect(target.canonical, acquisition.content)
+              if (indexed.complete && indexed.candidates.filter((candidate) => candidate.depth === 0).length >= 3) {
+                const selected = yield* ReadStructure.render({
+                  path: target.resource, acquisition, select: { outline: true }, maximum,
+                  owner, references, symbols, indexed,
+                })
+                yield* reads.stage({ ...owner, path: target.canonical, digest: observed?.digest })
+                const presentation: Presentation = {
+                  body: selected.body,
+                  notice: selected.notice + " Automatic outline for a structured source file; " +
+                    "read with offset:1 for the literal full file, or use a supplied symbol ref to expand.",
+                  ...(selected.next ? { next: { ref: selected.next } } : {}),
+                }
+                const projected = project(presentation)
+                yield* ReadEvidence.stage(owner, {
+                  acquisition: selected.acquisition, projectedText: projected.text,
+                  bodyStart: projected.bodyStart, encoded: selected.encoded,
+                  view: { start: 0, end: selected.acquisition.content.length },
+                  maximum, nextOperation: selected.nextOperation, next: selected.next,
+                })
+                return presentation
+              }
+            }
             if (operation) {
               if (!acquisition || acquisition.revision.kind !== "sha256")
                 return yield* new ReadEvidence.RevisionError({ resource: target.resource, reason: "unverified" })
