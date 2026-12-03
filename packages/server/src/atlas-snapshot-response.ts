@@ -176,13 +176,14 @@ function plainData(value: unknown, budget: InputBudget, memo: InputMemo, prototy
   if (array && keys.length !== value.length + 1) return false
   parents.add(value)
   let leaf = true
-  const valid = keys.every((key) => {
-    if (array && key === "length") return true
+  const valid = keys.every((key, index) => {
+    // Array index keys precede the built-in length property in ascending order.
+    if (array && index === keys.length - 1) return key === "length"
+    if (array && key !== String(index)) return false
     const property = Object.getOwnPropertyDescriptor(value, key)
     if (property && "value" in property && typeof property.value === "object" && property.value !== null) leaf = false
     return typeof key === "string"
       && consume(budget, 16 + key.length * 2)
-      && (!array || /^(0|[1-9][0-9]*)$/.test(key) && Number(key) < value.length)
       && property?.enumerable === true
       && "value" in property
       && plainData(property.value, budget, memo, Object.prototype, parents, depth + 1)

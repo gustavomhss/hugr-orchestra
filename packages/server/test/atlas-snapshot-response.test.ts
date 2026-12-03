@@ -494,6 +494,39 @@ describe("Atlas snapshot validated HTTP response", () => {
     }
   })
 
+  test("only admits dense arrays of enumerable data properties, even for omitted input", async () => {
+    const value = snapshot()
+    const dense = [null]
+    const data = Object.assign(value.data, { extra: dense })
+    const input = source(value)
+    const server = serve(input)
+    const control = serve(input, { cached: false })
+    const variants = {
+      hole: new Array<null>(1),
+      namedProperty: Object.assign(new Array<null>(1), { "01": null }),
+      symbol: Object.assign(new Array<null>(1), { [Symbol("extra")]: null }),
+      accessor: Object.defineProperty([null], "0", { get: () => null }),
+      hiddenIndex: Object.defineProperty([null], "0", { enumerable: false }),
+    }
+    try {
+      const first = await equivalent(server, control)
+      expect(first.status).toBe(200)
+      expect(await equivalent(server, control)).toEqual(first)
+      expect(server.calls.encodes).toBe(1)
+      for (const [name, variant] of Object.entries(variants)) {
+        const before = server.calls.encodes
+        data.extra = variant
+        expect(await equivalent(server, control), name).toEqual(first)
+        expect(server.calls.encodes, name).toBe(before)
+        data.extra = dense
+        expect(await equivalent(server, control), name).toEqual(first)
+        expect(server.calls.encodes, name).toBe(before + 1)
+      }
+    } finally {
+      await Promise.all([server.dispose(), control.dispose()])
+    }
+  })
+
   test("never serves the old entry after read or encoding failure, and preserves empty and legacy fallbacks", async () => {
     const input = source()
     const server = serve(input)
