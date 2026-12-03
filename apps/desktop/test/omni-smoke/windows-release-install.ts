@@ -76,10 +76,11 @@ try {
   assert.ok(path.resolve(ready.userData).startsWith(path.resolve(temporary) + path.sep))
   const base = new URL(ready.url)
   assert.equal(base.origin, `http://127.0.0.1:${base.port}`)
-  const visible = await until(45_000, "visible native Desktop window", () => events(report).find((event) =>
-    event.name === "gui-visible" && event.pid === ready.pid
-      && event.windows?.some((window) => window.visible) && event.displays?.length))
-  Object.assign(evidence, { packaged: ready.packaged, versions: ready.versions, visibleWindow: true,
+  const renderer = "oc://renderer/index.html"
+  const visible = await until(45_000, "visible native Desktop renderer", () => events(report).find((event) =>
+    event.name === "gui-visible" && event.pid === ready.pid && event.displays?.length
+      && event.windows?.some((window) => window.visible && "url" in window && window.url === renderer)))
+  Object.assign(evidence, { packaged: ready.packaged, versions: ready.versions, visibleWindow: true, renderer,
     displays: visible.displays?.length, sidecarPID: sidecar.pid, desktopPID: desktop.pid,
     startupObservedMs: Math.round(performance.now() - launchedAt) })
 
