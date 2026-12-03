@@ -145,12 +145,20 @@ benchmark("attributes Atlas first-map and selection costs @production-channel", 
       : []
     // Keep valid and failed server samples even if a browser assertion prevented a verdict.
     // Invalid lines are counted without exporting their contents.
-    const serverRows = lines.map((line) => parseAtlasR36ServerLine(line) ?? null)
+    const serverRows = lines.map((line) => {
+      try {
+        return parseAtlasR36ServerLine(line) ?? null
+      } catch {
+        return null
+      }
+    })
     const serverComplete = rows.length === measuredNavigations + 2
       && rows.every((row) => row.state === "observed")
       && serverRows.length === rows.length + 1
       && serverRows.every((sample, sequence) =>
         sample?.sequence === sequence && sample.outcome === "success" && sample.status === 200 && sample.droppedStages === 0
+        && (["response.read", "response.eligibility", "response.cache"] as const)
+          .every((stage) => sample.stages.filter((event) => event.stage === stage).length === 1)
       )
     if (serverComplete) {
       // The first GET is the native fixture's readiness check. Every browser context makes exactly one more.
@@ -167,11 +175,14 @@ benchmark("attributes Atlas first-map and selection costs @production-channel", 
       : null
     const bodySizes = rows.map((row) => row.browser?.resources.find((resource) => resource.endpoint === "snapshot")?.decodedBodySize)
     const sameBodySize = bodySizes[0] !== undefined && bodySizes.every((size) => size === bodySizes[0])
+    const wireSizesMatch = rows.every((row) =>
+      row.server?.wireBytes == null || row.server.wireBytes === bodySizes[row.index]
+    )
     const receipt = {
       schemaVersion: 1,
       kind: "atlas-r36-diagnostic",
       qualification: "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
-      state: failure !== undefined || !serverComplete || !nativeReceipt || !sameBodySize ? "partial" : "collected",
+      state: failure !== undefined || !serverComplete || !nativeReceipt || !sameBodySize || !wireSizesMatch ? "partial" : "collected",
       revision,
       requestSha256: createHash("sha256").update(readFileSync(join(workspace, ".ci-run.json"))).digest("hex"),
       runnerSelectionSha256: createHash("sha256").update(selectionBytes).digest("hex"),
@@ -181,6 +192,7 @@ benchmark("attributes Atlas first-map and selection costs @production-channel", 
         documents: binding.indexedDocuments, indexSha256: indexSha } : null,
       nativeCleanupCompleted: nativeReceipt !== undefined,
       sameBrowserSnapshotBodySize: sameBodySize,
+      reportedWireSizesMatchBrowser: wireSizesMatch,
       nativeRecordsMatched: serverComplete,
       expectedBrowserNavigations: measuredNavigations + 2,
       rows,
@@ -212,6 +224,7 @@ benchmark("attributes Atlas first-map and selection costs @production-channel", 
       assert.ok(nativeReceipt)
       assert.equal(serverComplete, true, "Expected one ordered diagnostic per successful snapshot GET, including native readiness")
       assert.equal(sameBodySize, true, "Expected equal snapshot body sizes from the same prepared corpus")
+      assert.equal(wireSizesMatch, true, "Expected reported server wire bytes to match the correlated response")
     }
   }
   if (failure !== undefined) throw failure
