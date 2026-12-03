@@ -8,6 +8,7 @@ test("the product composes Maestro, continuity and the Claude Code engine, and t
   const host = await productHost()
   expect(host.ids()).toEqual(["maestro", "continuity", "engine-claude-code"])
   expect(host.ids(host.dock)).toEqual(["maestro", "continuity", "engine-claude-code", "app-dock"])
+  expect(host.claude).toEqual({ id: "claude-code", stateKey: "claudeCode" })
 }, 60_000)
 
 test("the composed host boots a Location with the seats and the module tools", async () => {
