@@ -56,6 +56,31 @@ def capture(name):
     return stem.name + ".png", words, rendered
 
 
+def crop_words(png, area, scale=2, psm=7):
+    left, top, right, bottom = area
+    crop = out / ".ocr-region.png"
+    command("convert", str(out / png), "-crop", f"{right-left}x{bottom-top}+{left}+{top}",
+            "+repage", "-resize", f"{scale*100}%", str(crop))
+    raw = command("tesseract", str(crop), "stdout", "--psm", str(psm), "tsv")
+    words = [row for row in csv.DictReader(io.StringIO(raw), delimiter="	", quoting=csv.QUOTE_NONE) if row["text"].strip()]
+    crop.unlink()
+    for word in words:
+        word["left"] = str(int(word["left"]) // scale + left)
+        word["top"] = str(int(word["top"]) // scale + top)
+        word["width"] = str(int(word["width"]) // scale)
+        word["height"] = str(int(word["height"]) // scale)
+    return words
+
+
+def maximize():
+    png, words, _ = capture("real-window-title")
+    if title := locate(words, "HuGR Orchestra", (365, 46, 1380, 225)):
+        command("xdotool", "mousemove", str(title[0]), str(title[1]), "click", "--repeat", "2", "--delay", "100", "1")
+        time.sleep(0.8)
+        return capture("desktop-after-native-maximize")[0]
+    return png
+
+
 def normalize(value):
     return re.sub(r"[^a-z0-9]", "", value.lower())
 

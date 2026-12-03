@@ -10,9 +10,10 @@ import gui as g
 PLAN = "IN/OUT"
 QUARANTINE = "Quarantine"
 TABLE = (285, 262, 1595, 1015)
-FILTER = (680, 134, 1595, 295)
+FILTER_ANCHORS = (285, 125, 1595, 440)
 PANEL = (285, 205, 1595, 1040)
 DIALOG = (185, 145, 1515, 995)
+FILTER_FIELDS = {}
 ACTIONS = {
     "arm": ("Arm quarantine", "Arm quarantine for these targets"),
     "apply": ("Apply quarantine", "Apply quarantine to this object"),
@@ -44,11 +45,11 @@ def _lines(words):
     )
 
 
-def _poll(name, condition, timeout=16):
+def _poll(name, condition, timeout=16, with_png=False):
     deadline = time.monotonic() + timeout
     while True:
         png, words, screen = g.capture(name)
-        outcome = condition(words, screen)
+        outcome = condition(png, words, screen) if with_png else condition(words, screen)
         if outcome:
             return png, outcome
         if time.monotonic() >= deadline:
@@ -66,24 +67,36 @@ def _marker(marker, name, timeout=16, area=None):
 
 
 def _filter(tab, query, name):
-    def field(words, _):
-        clear = g.locate(words, "Clear filter", FILTER)
-        if clear:
-            return clear, True
-        pos = g.locate(words, f"Filter {tab}", FILTER)
-        return (pos, False) if pos else None
+    def field(png, words, _):
+        anchor = g.locate(words, "Docker", FILTER_ANCHORS)
+        if not anchor:
+            return None
+        cached = FILTER_FIELDS.get(tab)
+        if cached and all(abs(old - current) <= 9 for old, current in zip(cached[0], anchor)):
+            return cached[1], False
+        area = (max(680, anchor[0] + 335), anchor[1] - 20, 1595, anchor[1] + 20)
+        # Restrict OCR to the visible search-field row with either Wayland window placement.
+        candidates = g.crop_words(png, area, scale=2, psm=7)
+        pos = g.locate(candidates, f"Filter {tab}", area) or g.locate(words, f"Filter {tab}", area)
+        if pos:
+            FILTER_FIELDS[tab] = anchor, pos
+            return pos, False
+        clear = g.locate(candidates, "Clear filter", area) or g.locate(words, "Clear filter", area)
+        return (clear, True) if clear else None
 
-    _, (pos, clearing) = _poll(name + "-control", field)
+    _, (pos, clearing) = _poll(name + "-control", field, with_png=True)
     if clearing:
         g.click_xy(*pos)
         if not query:
             return
-        _, (pos, _) = _poll(name + "-cleared", field)
+        _, (pos, _) = _poll(name + "-cleared", field, with_png=True)
+    g.click_xy(*pos)
+    g.key("ctrl+a")
     if query:
-        g.click_xy(*pos)
-        g.key("ctrl+a")
         g.type_text(query)
-        g.key("Tab")
+    else:
+        g.key("BackSpace")
+    g.key("Tab")
 
 
 def _short(path):

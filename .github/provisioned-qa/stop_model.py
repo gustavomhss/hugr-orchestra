@@ -15,7 +15,18 @@ INPUT = (350, 395, 1510, 1050)
 
 def open_project():
     g.visible("Home", "stop-project-home", area=g.sidebar, click=True)
-    g.visible("Choose folder and trust it", "stop-project-chooser", area=g.panel, click=True)
+    png, words, _ = g.capture("stop-project-chooser")
+    pick = g.locate(words, "Choose folder and trust it", g.panel)
+    if pick is None:
+        title = g.locate(words, "Pick the folder Maestro works in", g.panel)
+        if title is None:
+            raise g.Blocked(f"The first-run trust page could not be identified ({png}).")
+        button_band = (title[0] - 120, title[1] + 83, title[0] + 230, title[1] + 127)
+        pick = g.locate(g.crop_words(png, button_band), "Choose folder and trust it", button_band)
+        if pick is None:
+            # This button is aligned with the heading and two lines of explanatory text.
+            pick = (title[0], title[1] + 106)
+    g.click_xy(*pick)
     g.observe(["Open project", "Other Locations"], "stop-project-native-chooser", timeout=20)
     g.key("ctrl+l")
     g.observe(["Location"], "stop-project-location", timeout=5)

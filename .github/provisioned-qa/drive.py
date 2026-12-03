@@ -7,6 +7,7 @@ name = sys.argv[1]
 try:
     _, png, _ = gui.observe(["Extensions", "Pick the folder Maestro works in", "Project Board"],
                             "desktop-ready", timeout=120)
+    png = gui.maximize()
     gui.record("SETUP", "Open packaged Desktop on Wayland", "pass", "Stock window is visible.", png)
     start = len(gui.results)
     importlib.import_module(name).run()
