@@ -60,6 +60,7 @@ export async function productHost() {
       ApplicationTools.node,
       Database.node,
       EventV2.node,
+      ExecutionHost.node,
       LocationServiceMap.node,
       SessionV2.node,
       SessionExecution.node,
