@@ -41,17 +41,21 @@ describe("read captures through warm language servers", () => {
   test("a symbol snapshot does not discover or start a cold server", async () => {
     const tmp = await tmpdir()
     try {
+      const file = path.join(tmp.path, "sample.readsymbols")
+      await writeFile(file, "disk")
       const runtime = AppNodeBuilder.build(LSP.node, [
         [Location.node, Layer.succeed(Location.Service, Location.Service.of(location({ directory: AbsolutePath.make(tmp.path) })))],
         [Config.node, Layer.succeed(Config.Service, Config.Service.of({
           entries: () => Effect.succeed([new Config.Document({
-            type: "document", info: Schema.decodeUnknownSync(Config.Info)({ lsp: true }),
+            type: "document", info: Schema.decodeUnknownSync(Config.Info)({
+              lsp: { fixture: { command: [process.execPath, server], extensions: [".readsymbols"] } },
+            }),
           })]),
         }))],
       ])
       await Effect.runPromise(Effect.gen(function* () {
         const lsp = yield* LSP.Service
-        expect(yield* lsp.documentSymbolSnapshot({ file: path.join(tmp.path, "sample.ts"), text: "captured" })).toEqual([])
+        expect(yield* lsp.documentSymbolSnapshot({ file, text: "captured" })).toEqual([])
         expect(yield* lsp.status()).toEqual([])
       }).pipe(Effect.provide(runtime), Effect.scoped))
     } finally {
