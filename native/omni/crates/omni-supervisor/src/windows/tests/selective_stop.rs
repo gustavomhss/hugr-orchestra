@@ -1,5 +1,6 @@
 use super::{assign, pause, until};
 use crate::windows::{inventory, job, selective_stop};
+use std::time::Instant;
 
 #[test]
 fn terminates_only_selected_pinned_member() {
@@ -12,8 +13,16 @@ fn terminates_only_selected_pinned_member() {
         pid: selected.id(),
         birth: inventory::created(held.get(&selected.id()).unwrap()).unwrap(),
     };
-    let result = selective_stop::stop(&job, &[identity]).unwrap();
-    assert_eq!(result.len(), 1);
+    let mut receipt = selective_stop::Receipt::start(&job, &[identity], 0).unwrap();
+    let mut result = None;
+    assert!(until(|| {
+        result = receipt.advance(Instant::now());
+        result.is_some()
+    }));
+    assert!(matches!(
+        result.unwrap().as_slice(),
+        [omni_proto::SelectiveStopOutcome::Exited]
+    ));
     assert!(until(|| selected.try_wait().unwrap().is_some()));
     assert!(retained.try_wait().unwrap().is_none());
     retained.kill().unwrap();
@@ -73,11 +82,29 @@ fn supervisor_control_targets_only_selected_job_member() {
         id: 42,
         members: vec![member],
     });
+    assert!(owner.sup.step().is_none());
+    if !owner.sup.control_stops.is_empty() {
+        // A pending Stop receipt must not prevent the owner from servicing an unrelated request.
+        let unrelated = owner.request(|req| Msg::ControlFreeze {
+            req,
+            id: 42,
+            members: Vec::new(),
+        });
+        assert_eq!(
+            owner.until(|msg| matches!(msg, Msg::Ack { req: r, .. } if *r == unrelated)).1,
+            Msg::Ack {
+                req: unrelated,
+                id: 42,
+                result: omni_proto::Ack::Error,
+            }
+        );
+    }
     let (_, reply) = owner.until(|msg| matches!(msg, Msg::ControlResults { req: r, .. } if *r == req));
     let Msg::ControlResults { outcomes, .. } = reply else {
         unreachable!()
     };
     assert_eq!(outcomes.len(), 1);
+    assert!(matches!(outcomes.as_slice(), [omni_proto::SelectiveStopOutcome::Exited]));
     assert!(until(|| selected.try_wait().unwrap().is_some()));
     assert!(retained.try_wait().unwrap().is_none());
     retained.kill().unwrap();
