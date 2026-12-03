@@ -162,7 +162,7 @@ function coverage(status) {
 }
 
 function parseIdentity(value) {
-  const match = typeof value === "string" && /^([1-9][0-9]*):([^\s\x00-\x1f\x7f]{1,160})$/.exec(value);
+  const match = typeof value === "string" && /^([1-9][0-9]*):([^\s\x00-\x1f\x7f]{1,128})$/.exec(value);
   if (!match || Number(match[1]) > 0x7fffffff) throw invalid("omni signal requires the full pid:birth identity from omni ps, not a bare PID.");
   return { pid: Number(match[1]), birth: match[2] };
 }

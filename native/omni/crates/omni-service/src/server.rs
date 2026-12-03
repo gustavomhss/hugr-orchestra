@@ -35,19 +35,28 @@ pub(crate) fn run(path: &Path) -> Result<(), ApiError> {
     let state = Arc::new(Mutex::new(initial));
     let scanner = Arc::clone(&state);
     let source = Arc::clone(&collector);
-    std::thread::Builder::new().name("omni-inventory".into()).spawn(move || {
-        loop {
-            std::thread::sleep(Duration::from_millis(SCAN_INTERVAL_MS));
-            let result = source.scan();
-            let Ok(mut state) = scanner.lock() else { return };
-            state.update(result);
-        }
-    }).map_err(|error| ApiError::new("IO", format!("Cannot start inventory worker: {error}")))?;
-    let ready = Ready { event: "ready", socket: &endpoint.socket, pid: std::process::id() };
+    std::thread::Builder::new()
+        .name("omni-inventory".into())
+        .spawn(move || {
+            loop {
+                std::thread::sleep(Duration::from_millis(SCAN_INTERVAL_MS));
+                let result = source.scan();
+                let Ok(mut state) = scanner.lock() else { return };
+                state.update(result);
+            }
+        })
+        .map_err(|error| ApiError::new("IO", format!("Cannot start inventory worker: {error}")))?;
+    let ready = Ready {
+        event: "ready",
+        socket: &endpoint.socket,
+        pid: std::process::id(),
+    };
     let mut stdout = io::stdout().lock();
     serde_json::to_writer(&mut stdout, &ready)
         .map_err(|error| ApiError::new("IO", format!("Cannot report service readiness: {error}")))?;
-    stdout.write_all(b"\n").and_then(|_| stdout.flush())
+    stdout
+        .write_all(b"\n")
+        .and_then(|_| stdout.flush())
         .map_err(|error| ApiError::new("IO", format!("Cannot report service readiness: {error}")))?;
     drop(stdout);
     let clients = Arc::new(AtomicUsize::new(0));
@@ -57,11 +66,18 @@ pub(crate) fn run(path: &Path) -> Result<(), ApiError> {
             Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
             Err(error) => return Err(ApiError::new("IO", format!("Service accept failed: {error}"))),
         };
-        if clients.fetch_update(Ordering::AcqRel, Ordering::Acquire, |count| {
-            (count < MAX_CLIENTS).then_some(count + 1)
-        }).is_err() {
+        if clients
+            .fetch_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+                (count < MAX_CLIENTS).then_some(count + 1)
+            })
+            .is_err()
+        {
             let mut stream = stream;
-            let _ = write_response(&mut stream, Err(ApiError::new("BUSY", "All service client slots are occupied.")), Duration::from_millis(50));
+            let _ = write_response(
+                &mut stream,
+                Err(ApiError::new("BUSY", "All service client slots are occupied.")),
+                Duration::from_millis(50),
+            );
             continue;
         }
         let permit = ClientPermit(Arc::clone(&clients));
@@ -88,7 +104,10 @@ fn handle(mut stream: UnixStream, shared: Shared, collector: Arc<Collector>) {
         let peer = crate::sys::unix::peer_uid(&stream)
             .map_err(|_| ApiError::new("UNAUTHORIZED", "Cannot verify the socket peer."))?;
         if peer != crate::sys::unix::uid() {
-            return Err(ApiError::new("UNAUTHORIZED", "The socket peer must be the service user."));
+            return Err(ApiError::new(
+                "UNAUTHORIZED",
+                "The socket peer must be the service user.",
+            ));
         }
         dispatch(protocol::parse(&read_request(&mut stream)?)?, &shared, &collector)
     })();
@@ -96,7 +115,9 @@ fn handle(mut stream: UnixStream, shared: Shared, collector: Arc<Collector>) {
 }
 
 fn dispatch(operation: Operation, shared: &Shared, collector: &Collector) -> Result<Value, ApiError> {
-    let state = shared.lock().map_err(|_| ApiError::new("INTERNAL", "Inventory worker state is unavailable."))?;
+    let state = shared
+        .lock()
+        .map_err(|_| ApiError::new("INTERNAL", "Inventory worker state is unavailable."))?;
     match operation {
         Operation::Status => protocol::value(state.status()),
         Operation::List => protocol::value(state.listing()?),
@@ -109,7 +130,8 @@ fn dispatch(operation: Operation, shared: &Shared, collector: &Collector) -> Res
 }
 
 fn remaining(deadline: Instant) -> Result<Duration, ApiError> {
-    deadline.checked_duration_since(Instant::now())
+    deadline
+        .checked_duration_since(Instant::now())
         .filter(|duration| !duration.is_zero())
         .ok_or_else(|| ApiError::new("TIMEOUT", "Service request deadline expired."))
 }
@@ -132,7 +154,10 @@ fn read_request(stream: &mut UnixStream) -> Result<Vec<u8>, ApiError> {
                 return Err(ApiError::new("REQUEST_TOO_LARGE", "Request exceeds 8 KiB."));
             }
             if buffer[end + 1..count].iter().any(|byte| !byte.is_ascii_whitespace()) {
-                return Err(ApiError::new("BAD_REQUEST", "Only one request is allowed per connection."));
+                return Err(ApiError::new(
+                    "BAD_REQUEST",
+                    "Only one request is allowed per connection.",
+                ));
             }
             request.extend_from_slice(&buffer[..end]);
             return Ok(request);
@@ -149,12 +174,18 @@ fn write_response(stream: &mut UnixStream, response: Result<Value, ApiError>, bu
     let bytes = protocol::encode(response);
     let mut remaining = bytes.as_slice();
     while !remaining.is_empty() {
-        let duration = deadline.checked_duration_since(Instant::now())
+        let duration = deadline
+            .checked_duration_since(Instant::now())
             .filter(|duration| !duration.is_zero())
             .ok_or_else(|| io::Error::new(io::ErrorKind::TimedOut, "response deadline expired"))?;
         stream.set_write_timeout(Some(duration))?;
         match stream.write(remaining) {
-            Ok(0) => return Err(io::Error::new(io::ErrorKind::WriteZero, "socket closed while writing response")),
+            Ok(0) => {
+                return Err(io::Error::new(
+                    io::ErrorKind::WriteZero,
+                    "socket closed while writing response",
+                ));
+            }
             Ok(written) => remaining = &remaining[written..],
             Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
             Err(error) => return Err(error),

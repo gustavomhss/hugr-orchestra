@@ -7,7 +7,10 @@ use super::*;
 fn frames_one_request_and_rejects_oversize_and_unterminated_input() {
     let (mut reader, mut writer) = UnixStream::pair().unwrap();
     writer.write_all(b"{\"v\":1,\"op\":\"status\"}\n").unwrap();
-    assert!(matches!(protocol::parse(&read_request(&mut reader).unwrap()), Ok(Operation::Status)));
+    assert!(matches!(
+        protocol::parse(&read_request(&mut reader).unwrap()),
+        Ok(Operation::Status)
+    ));
     drop(writer);
 
     let (mut reader, mut writer) = UnixStream::pair().unwrap();

@@ -61,8 +61,8 @@ The SDK invariants about avoiding host signal handlers, host-side forking, and l
 govern the SDK. The separate executable has its own lifecycle; adding CLI commands does not add language API
 functions or amend the frozen supervisor protocol. Process semantics remain in Rust.
 
-All execution and build proofs for this change run in GitHub Actions on Linux/Azure infrastructure. The existing
-macOS/Windows matrix is not dispatched. Linux can qualify the Linux implementation and installer behavior; other
+Execution and build qualification for this change uses GitHub Actions on Linux/Azure infrastructure. Automatic
+CLI smoke tests use Linux; the full OS matrix remains available for manual qualification. Linux can qualify the Linux implementation and installer behavior; other
 platforms remain explicitly unqualified until their native proofs are run. Existing contract tests are unchanged.
 
 ## Finite delivery and remaining product work

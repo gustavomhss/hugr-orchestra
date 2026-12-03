@@ -18,7 +18,10 @@ pub(crate) struct NativeProcess {
 
 impl NativeProcess {
     pub(crate) fn identity(&self, boot: &str) -> Identity {
-        Identity { pid: self.pid, birth: format!("{boot}:{}", self.start) }
+        Identity {
+            pid: self.pid,
+            birth: format!("{boot}:{}", self.start),
+        }
     }
 
     pub(crate) fn owned(&self) -> bool {
@@ -61,7 +64,9 @@ fn parse_stat(input: &str, expected_pid: u32) -> io::Result<NativeProcess> {
 
 fn uids(pid: u32) -> io::Result<[u32; 4]> {
     let text = fs::read_to_string(format!("/proc/{pid}/status"))?;
-    let line = text.lines().find_map(|line| line.strip_prefix("Uid:"))
+    let line = text
+        .lines()
+        .find_map(|line| line.strip_prefix("Uid:"))
         .ok_or_else(|| io::Error::other("native UID is unavailable"))?;
     let fields: Vec<_> = line.split_ascii_whitespace().collect();
     let mut result = [u32::MAX; 4];
@@ -106,7 +111,11 @@ fn open_pidfd(pid: u32) -> io::Result<OwnedFd> {
 }
 
 fn live(fd: &OwnedFd) -> io::Result<bool> {
-    let mut event = libc::pollfd { fd: fd.as_raw_fd(), events: libc::POLLIN, revents: 0 };
+    let mut event = libc::pollfd {
+        fd: fd.as_raw_fd(),
+        events: libc::POLLIN,
+        revents: 0,
+    };
     // SAFETY: event is one initialized pollfd, and the zero timeout cannot block.
     let count = unsafe { libc::poll(&raw mut event, 1, 0) };
     if count < 0 {
@@ -121,7 +130,13 @@ fn live(fd: &OwnedFd) -> io::Result<bool> {
 fn send(fd: &OwnedFd, signal: i32) -> io::Result<()> {
     // SAFETY: fd remains owned for this call; no siginfo is supplied and flags are zero.
     let result = unsafe {
-        libc::syscall(libc::SYS_pidfd_send_signal, fd.as_raw_fd(), signal, std::ptr::null::<libc::siginfo_t>(), 0)
+        libc::syscall(
+            libc::SYS_pidfd_send_signal,
+            fd.as_raw_fd(),
+            signal,
+            std::ptr::null::<libc::siginfo_t>(),
+            0,
+        )
     };
     if result < 0 {
         return Err(io::Error::last_os_error());
@@ -145,26 +160,44 @@ fn failure(error: io::Error) -> ApiError {
 
 pub(crate) fn signal(identity: Identity, signal: Signal, boot: &str) -> Result<SignalResult, ApiError> {
     if identity.pid <= 1 || identity.pid == std::process::id() {
-        return Err(ApiError::new("FORBIDDEN", "The service and PID 1 cannot be signalled through this API."));
+        return Err(ApiError::new(
+            "FORBIDDEN",
+            "The service and PID 1 cannot be signalled through this API.",
+        ));
     }
     let fd = open_pidfd(identity.pid).map_err(failure)?;
     if !live(&fd).map_err(failure)? {
         return Err(ApiError::new("GONE", "The observed process has exited."));
     }
-    let native = inspect(identity.pid).map_err(failure)?
+    let native = inspect(identity.pid)
+        .map_err(failure)?
         .ok_or_else(|| ApiError::new("GONE", "The observed process has exited."))?;
     if !native.owned() {
-        return Err(ApiError::new("FORBIDDEN", "The process credentials do not belong exclusively to this user."));
+        return Err(ApiError::new(
+            "FORBIDDEN",
+            "The process credentials do not belong exclusively to this user.",
+        ));
     }
     if native.identity(boot) != identity {
-        return Err(ApiError::new("STALE_IDENTITY", "The process identity changed; list processes again."));
+        return Err(ApiError::new(
+            "STALE_IDENTITY",
+            "The process identity changed; list processes again.",
+        ));
     }
     if !live(&fd).map_err(failure)? {
         return Err(ApiError::new("GONE", "The observed process exited during validation."));
     }
-    let number = match signal { Signal::Term => libc::SIGTERM, Signal::Kill => libc::SIGKILL };
+    let number = match signal {
+        Signal::Term => libc::SIGTERM,
+        Signal::Kill => libc::SIGKILL,
+    };
     send(&fd, number).map_err(failure)?;
-    Ok(SignalResult { outcome: "signal-sent", scope: "individual", identity, signal })
+    Ok(SignalResult {
+        outcome: "signal-sent",
+        scope: "individual",
+        identity,
+        signal,
+    })
 }
 
 #[cfg(test)]
@@ -205,7 +238,10 @@ mod tests {
         let boot = boot_id().unwrap();
         let native = inspect(child.0.id()).unwrap().unwrap();
         let exact = native.identity(&boot);
-        let stale = Identity { pid: exact.pid, birth: format!("{boot}:{}", native.start + 1) };
+        let stale = Identity {
+            pid: exact.pid,
+            birth: format!("{boot}:{}", native.start + 1),
+        };
         assert_eq!(signal(stale, Signal::Kill, &boot).unwrap_err().code, "STALE_IDENTITY");
         assert!(child.0.try_wait().unwrap().is_none());
         assert!(sentinel.0.try_wait().unwrap().is_none());

@@ -58,8 +58,9 @@ try {
     "OMNI_TEST_SERVICE=" + installedService,
     "OMNI_TEST_RECEIPT=" + receipt,
   ];
+  // The original consumer is inside a runner-private mkdtemp parent. Do not inherit that cwd after changing UID.
   const output = sudo(["runuser", "-u", user, "--", "env", "-i", ...environment,
-    node, "--test", "--test-concurrency=1", join(home, "lifecycle.test.cjs")], { timeout: 120_000 });
+    node, "--test", "--test-concurrency=1", join(home, "lifecycle.test.cjs")], { cwd: "/", timeout: 120_000 });
   process.stdout.write(output);
   const evidence = JSON.parse(readFileSync(receipt, "utf8"));
   assert.deepEqual(evidence.phases.map((phase) => phase.name), ["daemon", "systemd"]);

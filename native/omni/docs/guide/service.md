@@ -110,7 +110,7 @@ must report a fresh complete sample. To try discovery without installing a login
 | --- | --- | --- |
 | Linux x64 glibc, user systemd | Discovery, private IPC, explicit pidfd signal, install/uninstall | Dedicated Linux CI covers the native daemon and installed package; use the linked run for the exact candidate. |
 | Linux without user systemd | Native daemon/foreground discovery; installation reports the missing manager | No alternate autostart is installed. |
-| macOS | Discovery and LaunchAgent installation; external signal unavailable | Experimental; no macOS runner is dispatched for this change. |
+| macOS | Discovery and LaunchAgent installation; external signal unavailable | Experimental; native runtime qualification is pending. Linux proofs do not qualify it. |
 | Windows | Service activation unavailable; existing SDK remains available | No Windows service qualification is claimed. |
 
 The existing SDK's platform matrix is independent. Shipping a native file or compiling a target does not qualify

@@ -23,14 +23,22 @@ fn identity(metadata: &fs::Metadata) -> (u64, u64) {
 
 fn private(metadata: &fs::Metadata, mode: u32) -> io::Result<()> {
     if metadata.uid() != unix::uid() || metadata.mode() & 0o7777 != mode {
-        return Err(io::Error::other(format!("state must be owned by this user with mode {mode:04o}")));
+        return Err(io::Error::other(format!(
+            "state must be owned by this user with mode {mode:04o}"
+        )));
     }
     Ok(())
 }
 
 fn directory(path: &Path) -> io::Result<File> {
-    if !path.is_absolute() || path.components().any(|part| !matches!(part, Component::RootDir | Component::Normal(_))) {
-        return Err(io::Error::other("--state-dir must be an absolute path without . or .. components"));
+    if !path.is_absolute()
+        || path
+            .components()
+            .any(|part| !matches!(part, Component::RootDir | Component::Normal(_)))
+    {
+        return Err(io::Error::other(
+            "--state-dir must be an absolute path without . or .. components",
+        ));
     }
     let mut walked = PathBuf::new();
     for part in path.components() {
@@ -43,7 +51,9 @@ fn directory(path: &Path) -> io::Result<File> {
         }
         let metadata = fs::symlink_metadata(&walked)?;
         if !metadata.is_dir() || metadata.file_type().is_symlink() {
-            return Err(io::Error::other("state path components must be real directories, not symlinks"));
+            return Err(io::Error::other(
+                "state path components must be real directories, not symlinks",
+            ));
         }
         // Other users must not be able to replace a path component. A root-owned sticky /tmp is allowed.
         let trusted_owner = metadata.uid() == unix::uid() || metadata.uid() == 0;
@@ -55,8 +65,10 @@ fn directory(path: &Path) -> io::Result<File> {
     }
     let metadata = fs::symlink_metadata(path)?;
     private(&metadata, 0o700)?;
-    let file = OpenOptions::new().read(true)
-        .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC).open(path)?;
+    let file = OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC)
+        .open(path)?;
     if identity(&file.metadata()?) != identity(&metadata) {
         return Err(io::Error::other("state directory changed while opening it"));
     }
@@ -64,14 +76,24 @@ fn directory(path: &Path) -> io::Result<File> {
 }
 
 fn lock(path: &Path) -> io::Result<File> {
-    let file = OpenOptions::new().read(true).write(true).create(true).truncate(false)
-        .mode(0o600).custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC).open(path)?;
+    let file = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .mode(0o600)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+        .open(path)?;
     let metadata = file.metadata()?;
     if !metadata.is_file() || metadata.nlink() != 1 {
         return Err(io::Error::other("service lock is not a private regular file"));
     }
     private(&metadata, 0o600)?;
-    unix::lock(&file).map_err(|error| io::Error::other(format!("service lock is unavailable (another service may be running): {error}")))?;
+    unix::lock(&file).map_err(|error| {
+        io::Error::other(format!(
+            "service lock is unavailable (another service may be running): {error}"
+        ))
+    })?;
     if identity(&fs::symlink_metadata(path)?) != identity(&metadata) {
         return Err(io::Error::other("service lock changed while opening it"));
     }
@@ -89,7 +111,9 @@ fn remove_stale(path: &Path) -> io::Result<()> {
     }
     private(&before, 0o600)?;
     if unix::socket_is_live(path)? {
-        return Err(io::Error::other("a live or pending listener already occupies the service socket"));
+        return Err(io::Error::other(
+            "a live or pending listener already occupies the service socket",
+        ));
     }
     let after = fs::symlink_metadata(path)?;
     private(&after, 0o600)?;
@@ -116,8 +140,12 @@ pub(crate) fn bind(state: &Path) -> io::Result<Endpoint> {
         return Err(io::Error::other("service path changed during binding"));
     }
     Ok(Endpoint {
-        listener, socket, _lock: lock, _directory: directory,
-        directory_identity, socket_identity: identity(&metadata),
+        listener,
+        socket,
+        _lock: lock,
+        _directory: directory,
+        directory_identity,
+        socket_identity: identity(&metadata),
     })
 }
 

@@ -1,8 +1,8 @@
 //! Wire values for the observation service, independent of the managed-child protocol.
 
-use serde::Serialize;
 #[cfg(any(target_os = "linux", target_os = "macos", test))]
 use serde::Deserialize;
+use serde::Serialize;
 
 pub(crate) const VERSION: u8 = 1;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
@@ -108,7 +108,11 @@ pub(crate) struct ApiError {
 
 impl ApiError {
     pub(crate) fn new(code: &'static str, message: impl Into<String>) -> Self {
-        Self { code, message: message.into(), status: None }
+        Self {
+            code,
+            message: message.into(),
+            status: None,
+        }
     }
 
     pub(crate) fn with_status(mut self, status: Status) -> Self {

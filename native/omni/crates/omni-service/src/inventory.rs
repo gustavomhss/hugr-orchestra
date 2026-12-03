@@ -4,12 +4,11 @@ use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, System, UpdateKind};
 
-use crate::model::{
-    ApiError, Capabilities, Counts, Coverage, Listing, MAX_RECORDS, Process, Sample,
-    Service, STALE_AFTER_MS, Status,
-};
 #[cfg(any(target_os = "linux", target_os = "macos", test))]
 use crate::model::Identity;
+use crate::model::{
+    ApiError, Capabilities, Counts, Coverage, Listing, MAX_RECORDS, Process, STALE_AFTER_MS, Sample, Service, Status,
+};
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use crate::model::{Signal, SignalResult};
 
@@ -35,11 +34,18 @@ impl Collector {
                 Ok(boot) => (Some(boot), None),
                 Err(error) => (None, Some(format!("Cannot read the kernel boot identity: {error}"))),
             };
-            Self { boot, startup_error, signal_available: crate::sys::linux::available() }
+            Self {
+                boot,
+                startup_error,
+                signal_available: crate::sys::linux::available(),
+            }
         }
         #[cfg(not(target_os = "linux"))]
         {
-            Self { startup_error: None, signal_available: false }
+            Self {
+                startup_error: None,
+                signal_available: false,
+            }
         }
     }
 
@@ -52,9 +58,12 @@ impl Collector {
         let updated = system.refresh_processes_specifics(
             ProcessesToUpdate::All,
             true,
-            ProcessRefreshKind::nothing().without_tasks().with_user(UpdateKind::Always),
+            ProcessRefreshKind::nothing()
+                .without_tasks()
+                .with_user(UpdateKind::Always),
         );
-        let own = system.process(Pid::from_u32(std::process::id()))
+        let own = system
+            .process(Pid::from_u32(std::process::id()))
             .ok_or("Process enumeration did not include the service; inventory is unavailable.")?;
         let owner = own.user_id().ok_or("Cannot identify the service's process owner.")?;
         if updated == 0 {
@@ -82,7 +91,9 @@ impl Collector {
             }
         }
         if !observed_self {
-            return Err("The service's native identity could not be observed; refusing an empty or unverifiable sample.".into());
+            return Err(
+                "The service's native identity could not be observed; refusing an empty or unverifiable sample.".into(),
+            );
         }
         Ok(snapshot)
     }
@@ -90,11 +101,16 @@ impl Collector {
     fn record(&self, process: &sysinfo::Process) -> std::io::Result<Option<Process>> {
         #[cfg(target_os = "linux")]
         {
-            let Some(native) = crate::sys::linux::inspect(process.pid().as_u32())? else { return Ok(None) };
+            let Some(native) = crate::sys::linux::inspect(process.pid().as_u32())? else {
+                return Ok(None);
+            };
             if !native.owned() {
                 return Ok(None);
             }
-            let boot = self.boot.as_deref().ok_or_else(|| std::io::Error::other("missing boot identity"))?;
+            let boot = self
+                .boot
+                .as_deref()
+                .ok_or_else(|| std::io::Error::other("missing boot identity"))?;
             let identity = native.identity(boot);
             Ok(Some(Process {
                 pid: native.pid,
@@ -121,7 +137,11 @@ impl Collector {
     fn capabilities(&self, pid: u32) -> Capabilities {
         Capabilities {
             observation: true,
-            signal: if self.signal_available && pid > 1 && pid != std::process::id() { "pidfd" } else { "none" },
+            signal: if self.signal_available && pid > 1 && pid != std::process::id() {
+                "pidfd"
+            } else {
+                "none"
+            },
             tree_stop: false,
             stdio: false,
         }
@@ -131,14 +151,19 @@ impl Collector {
     pub(crate) fn signal(&self, identity: Identity, signal: Signal) -> Result<SignalResult, ApiError> {
         #[cfg(target_os = "linux")]
         {
-            let boot = self.boot.as_deref()
+            let boot = self
+                .boot
+                .as_deref()
                 .ok_or_else(|| ApiError::new("UNSUPPORTED", "The kernel boot identity is unavailable."))?;
             crate::sys::linux::signal(identity, signal, boot)
         }
         #[cfg(not(target_os = "linux"))]
         {
             let _ = (identity, signal);
-            Err(ApiError::new("UNSUPPORTED", "Individual identity-pinned signals require Linux pidfd support."))
+            Err(ApiError::new(
+                "UNSUPPORTED",
+                "Individual identity-pinned signals require Linux pidfd support.",
+            ))
         }
     }
 }
@@ -167,7 +192,9 @@ impl State {
     }
 
     pub(crate) fn status(&self) -> Status {
-        let age_ms = self.last_success.map(|instant| u64::try_from(instant.elapsed().as_millis()).unwrap_or(u64::MAX));
+        let age_ms = self
+            .last_success
+            .map(|instant| u64::try_from(instant.elapsed().as_millis()).unwrap_or(u64::MAX));
         let omitted = self.snapshot.total.saturating_sub(self.snapshot.processes.len());
         let partial = omitted > 0 || self.snapshot.unavailable > 0;
         let error = self.failure.clone().or_else(|| partial.then(|| format!(
@@ -177,10 +204,15 @@ impl State {
         let stale = age_ms.is_none_or(|age| age > STALE_AFTER_MS);
         Status {
             service: Service {
-                pid: std::process::id(), version: env!("CARGO_PKG_VERSION"), platform: std::env::consts::OS,
+                pid: std::process::id(),
+                version: env!("CARGO_PKG_VERSION"),
+                platform: std::env::consts::OS,
             },
             coverage: Coverage {
-                mode: "observed", scope: "current-user", automatic: true, managed: 0,
+                mode: "observed",
+                scope: "current-user",
+                automatic: true,
+                managed: 0,
                 limitations: vec![
                     "Polling can miss short-lived processes.",
                     "Discovery does not acquire process ownership, exit status, standard streams or tree containment.",
@@ -197,7 +229,10 @@ impl State {
                 unavailable_count: self.snapshot.unavailable,
             },
             counts: Counts {
-                observed: self.snapshot.total, managed: 0, returned: self.snapshot.processes.len(), omitted,
+                observed: self.snapshot.total,
+                managed: 0,
+                returned: self.snapshot.processes.len(),
+                omitted,
             },
         }
     }
@@ -215,7 +250,10 @@ impl State {
 
     pub(crate) fn listing(&self) -> Result<Listing, ApiError> {
         self.require_fresh()?;
-        Ok(Listing { status: self.status(), processes: self.snapshot.processes.clone() })
+        Ok(Listing {
+            status: self.status(),
+            processes: self.snapshot.processes.clone(),
+        })
     }
 
     #[cfg(any(target_os = "linux", target_os = "macos", test))]
@@ -223,21 +261,32 @@ impl State {
         self.require_fresh()?;
         let status = self.status();
         if !status.sample.complete {
-            return Err(ApiError::new("INCOMPLETE_SNAPSHOT", "A partial inventory cannot authorize a signal.")
-                .with_status(status));
+            return Err(
+                ApiError::new("INCOMPLETE_SNAPSHOT", "A partial inventory cannot authorize a signal.")
+                    .with_status(status),
+            );
         }
-        let process = self.snapshot.processes.iter()
+        let process = self
+            .snapshot
+            .processes
+            .iter()
             .find(|process| process.pid == identity.pid && process.birth == identity.birth)
             .ok_or_else(|| ApiError::new("NOT_OBSERVED", "Copy an exact process identity from a current list."))?;
         if process.capabilities.signal != "pidfd" {
-            return Err(ApiError::new("UNSUPPORTED", "This observed process has no individual signal capability."));
+            return Err(ApiError::new(
+                "UNSUPPORTED",
+                "This observed process has no individual signal capability.",
+            ));
         }
         Ok(())
     }
 }
 
 fn wall_ms() -> Option<u64> {
-    SystemTime::now().duration_since(UNIX_EPOCH).ok().and_then(|time| u64::try_from(time.as_millis()).ok())
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .ok()
+        .and_then(|time| u64::try_from(time.as_millis()).ok())
 }
 
 #[cfg(test)]

@@ -2,12 +2,12 @@
 
 mod inventory;
 mod model;
-mod protocol;
-mod sys;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 mod paths;
+mod protocol;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 mod server;
+mod sys;
 
 use std::io::Write;
 use std::path::PathBuf;
@@ -32,7 +32,10 @@ fn parse(arguments: Vec<std::ffi::OsString>) -> Result<Command, ApiError> {
         }
         [command, flag] if command == "snapshot" && flag == "--json" => Ok(Command::Snapshot),
         [flag] if flag == "--help" || flag == "-h" => Ok(Command::Help),
-        _ => Err(ApiError::new("BAD_REQUEST", "Use serve --state-dir <absolute-path> or snapshot --json.")),
+        _ => Err(ApiError::new(
+            "BAD_REQUEST",
+            "Use serve --state-dir <absolute-path> or snapshot --json.",
+        )),
     }
 }
 
@@ -53,7 +56,13 @@ fn main() -> ExitCode {
             #[cfg(not(any(target_os = "linux", target_os = "macos")))]
             {
                 let _ = path;
-                fail(ApiError::new("UNSUPPORTED", "The per-user service currently supports Linux and macOS."), 1)
+                fail(
+                    ApiError::new(
+                        "UNSUPPORTED",
+                        "The per-user service currently supports Linux and macOS.",
+                    ),
+                    1,
+                )
             }
         }
         Command::Snapshot => {

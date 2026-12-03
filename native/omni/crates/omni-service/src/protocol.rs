@@ -2,9 +2,9 @@
 
 use std::io::{self, Write};
 
-use serde::Serialize;
 #[cfg(any(target_os = "linux", target_os = "macos", test))]
 use serde::Deserialize;
+use serde::Serialize;
 #[cfg(any(target_os = "linux", target_os = "macos", test))]
 use serde_json::Value;
 
@@ -42,23 +42,31 @@ pub(crate) fn parse(bytes: &[u8]) -> Result<Operation, ApiError> {
     let request: Request = serde_json::from_slice(bytes)
         .map_err(|_| ApiError::new("BAD_REQUEST", "Expected one versioned JSON request with known fields."))?;
     if request.v != VERSION {
-        return Err(ApiError::new("UNSUPPORTED_VERSION", "This service accepts protocol version 1."));
+        return Err(ApiError::new(
+            "UNSUPPORTED_VERSION",
+            "This service accepts protocol version 1.",
+        ));
     }
     match request.op.as_str() {
-        "status" | "list" if request.identity.is_some() || request.signal.is_some() => {
-            Err(ApiError::new("BAD_REQUEST", "Only signal accepts identity and signal fields."))
-        }
+        "status" | "list" if request.identity.is_some() || request.signal.is_some() => Err(ApiError::new(
+            "BAD_REQUEST",
+            "Only signal accepts identity and signal fields.",
+        )),
         "status" => Ok(Operation::Status),
         "list" => Ok(Operation::List),
         "signal" => {
-            let identity = request.identity
+            let identity = request
+                .identity
                 .ok_or_else(|| ApiError::new("BAD_REQUEST", "signal requires an identity copied from list."))?;
             if identity.pid <= 1 || identity.birth.is_empty() || identity.birth.len() > 128 {
                 return Err(ApiError::new("BAD_REQUEST", "Invalid process identity."));
             }
             Ok(Operation::Signal(identity, request.signal.unwrap_or_default()))
         }
-        _ => Err(ApiError::new("UNKNOWN_OPERATION", "Supported operations: status, list, signal.")),
+        _ => Err(ApiError::new(
+            "UNKNOWN_OPERATION",
+            "Supported operations: status, list, signal.",
+        )),
     }
 }
 
@@ -94,15 +102,28 @@ impl Write for BoundedBytes {
 
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 pub(crate) fn value(value: impl Serialize) -> Result<Value, ApiError> {
-    serde_json::to_value(value)
-        .map_err(|_| ApiError::new("INTERNAL", "Could not serialize the service response."))
+    serde_json::to_value(value).map_err(|_| ApiError::new("INTERNAL", "Could not serialize the service response."))
 }
 
 pub(crate) fn encode<T: Serialize>(result: Result<T, ApiError>) -> Vec<u8> {
     let mut out = BoundedBytes(Vec::new());
     let encoded = match result {
-        Ok(result) => serde_json::to_writer(&mut out, &Success { v: VERSION, ok: true, result }),
-        Err(error) => serde_json::to_writer(&mut out, &Failure { v: VERSION, ok: false, error }),
+        Ok(result) => serde_json::to_writer(
+            &mut out,
+            &Success {
+                v: VERSION,
+                ok: true,
+                result,
+            },
+        ),
+        Err(error) => serde_json::to_writer(
+            &mut out,
+            &Failure {
+                v: VERSION,
+                ok: false,
+                error,
+            },
+        ),
     };
     if encoded.is_err() {
         return b"{\"v\":1,\"ok\":false,\"error\":{\"code\":\"RESPONSE_TOO_LARGE\",\"message\":\"Response exceeds 4 MiB; no complete result was sent.\"}}\n".to_vec();

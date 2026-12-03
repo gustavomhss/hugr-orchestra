@@ -13,7 +13,11 @@ struct Temp(PathBuf);
 impl Temp {
     fn new() -> Self {
         let parent = std::env::temp_dir().canonicalize().unwrap();
-        let path = parent.join(format!("omni-service-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
+        let path = parent.join(format!(
+            "omni-service-{}-{}",
+            std::process::id(),
+            NEXT.fetch_add(1, Ordering::Relaxed)
+        ));
         DirBuilder::new().mode(0o700).create(&path).unwrap();
         Self(path)
     }
