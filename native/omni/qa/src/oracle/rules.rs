@@ -7,7 +7,7 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 
 use serde::{Deserialize, Serialize};
 
-use super::{Probe, Proc, STAMP, Victim};
+use super::{Probe, Proc, Root, STAMP, Victim};
 
 /// What one check found for one task.
 #[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
@@ -177,6 +177,8 @@ pub struct History {
     by_pid: HashMap<u32, Vec<Id>>,
     host: Option<Id>,
     anchors: HashSet<Id>,
+    private_console: Option<(Id, Id)>,
+    console_generation_changed: bool,
 }
 
 impl History {
@@ -190,6 +192,14 @@ impl History {
             self.anchors.insert(pinned);
             let sup = supervisor(snap, host).filter(|s| s.created >= pinned.created);
             self.anchors.extend(sup.map(Id::of));
+            if let Some((expected, _)) = self.private_console {
+                self.console_generation_changed |= snap.iter().any(|p| {
+                    p.ppid == host
+                        && p.created >= pinned.created
+                        && p.name.starts_with("hugr-omni-sup")
+                        && Id::of(p) != expected
+                });
+            }
         }
         let alive: HashMap<u32, &Proc> = snap.iter().map(|p| (p.pid, p)).collect();
         for p in snap.iter().filter(|p| p.created >= start) {
@@ -207,6 +217,68 @@ impl History {
                 ids.push(id);
             }
         }
+    }
+
+    /// During the pipe-only fixture handshake, identify its exact supervisor and that supervisor's sole other child.
+    pub fn console_candidate(&self, snap: &[Proc], fixture: Root) -> Result<(Id, Id), String> {
+        if self.private_console.is_some() {
+            return Err("the supervisor console handshake already ran".into());
+        }
+        let boot = || "the pipe fixture and its supervisor console could not be identified".to_owned();
+        let fixtures: Vec<_> = snap
+            .iter()
+            .filter(|p| p.created != 0 && fixture.is(p.pid, p.created))
+            .collect();
+        let [fixture] = fixtures.as_slice() else {
+            return Err(boot());
+        };
+        let pinned = self
+            .host
+            .filter(|id| snap.iter().any(|p| Id::of(p) == *id))
+            .ok_or_else(boot)?;
+        let supervisors: Vec<_> = snap
+            .iter()
+            .filter(|p| p.ppid == pinned.pid && p.name.starts_with("hugr-omni-sup") && p.created >= pinned.created)
+            .collect();
+        let [supervisor] = supervisors.as_slice() else {
+            return Err(boot());
+        };
+        let sup = Id::of(supervisor);
+        if !self.is_supervisor(sup) || self.parent(Id::of(fixture)) != Some(sup) {
+            return Err(boot());
+        }
+        let children: Vec<_> = snap
+            .iter()
+            .filter(|p| p.pid != fixture.pid && self.parent(Id::of(p)) == Some(sup))
+            .collect();
+        let [console] = children.as_slice() else {
+            return Err(boot());
+        };
+        if console.created == 0 || console.created > fixture.created || !console.name.eq_ignore_ascii_case("conhost.exe") {
+            return Err(boot());
+        }
+        Ok((sup, Id::of(console)))
+    }
+
+    /// Record only the console identity whose image was confirmed while the fixture was held.
+    pub fn pin_console(&mut self, supervisor: Id, console: Id) {
+        self.private_console = Some((supervisor, console));
+    }
+
+    /// An unobserved console or a different supervisor generation makes scoped cleanup unsafe.
+    pub fn require_console(&self, snap: &[Proc], final_check: bool) -> Result<(), String> {
+        let Some((supervisor, console)) = self.private_console else {
+            return Err("the supervisor console handshake did not complete".into());
+        };
+        let alive = |id| snap.iter().any(|p| Id::of(p) == id);
+        if self.console_generation_changed || (!final_check && (!alive(supervisor) || !alive(console))) {
+            return Err("the observed supervisor console generation ended or changed".into());
+        }
+        Ok(())
+    }
+
+    fn is_private_console(&self, p: &Proc) -> bool {
+        self.private_console.is_some_and(|(_, console)| Id::of(p) == console)
     }
 
     /// The pinned host, or a supervisor seen as its child: what a batch or a runner's leftovers are proven through.
@@ -254,7 +326,7 @@ pub fn windows(snap: &[Proc], hist: &History, probe: &Probe, last: Option<(u64, 
         .saturating_sub(STAMP);
     let own = probe.since.saturating_sub(STAMP);
     let (mut proven, mut incomplete, mut batch) = (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
-    for p in snap.iter().filter(|p| p.created >= since) {
+    for p in snap.iter().filter(|p| p.created >= since && !hist.is_private_console(p)) {
         let mut cur = Id::of(p);
         let mut owner = Owner::Nobody;
         for _ in 0..=hist.seen.len() {
@@ -295,7 +367,7 @@ pub fn windows(snap: &[Proc], hist: &History, probe: &Probe, last: Option<(u64, 
 pub fn leftovers(snap: &[Proc], hist: &History, prefix: &str, who: Who, windows: bool) -> Vec<u32> {
     let mut found = BTreeSet::new();
     if windows {
-        for p in snap {
+        for p in snap.iter().filter(|p| !hist.is_private_console(p)) {
             let mut cur = Id::of(p);
             for _ in 0..=hist.seen.len() {
                 match hist.parent(cur) {

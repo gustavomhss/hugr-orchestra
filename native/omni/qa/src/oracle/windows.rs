@@ -73,6 +73,21 @@ pub fn kill_script(victims: &[Proc]) -> String {
     )
 }
 
+/// Confirm the candidate's exact OS image while a handle pins its PID.
+pub fn verify_console(pid: u32, created: u64) -> Result<(), String> {
+    let out = powershell(&format!(
+        "$ErrorActionPreference='Stop'; $p = [Diagnostics.Process]::GetProcessById({pid}); \
+         try {{ $null = $p.Handle; \
+         if ([Math]::Abs($p.StartTime.ToFileTimeUtc() - [long]{created}) -lt 10 -and \
+             $p.MainModule.FileName -ieq (Join-Path ([Environment]::SystemDirectory) 'conhost.exe') \
+             -and !$p.HasExited) {{ 'CONSOLE' }} }} finally {{ $p.Dispose() }}"
+    ))?;
+    if out.trim() != "CONSOLE" {
+        return Err(format!("the private console image did not match pid {pid} and its creation time"));
+    }
+    Ok(())
+}
+
 /// The process's handle count and working set.
 pub fn usage(pid: u32) -> Result<Usage, String> {
     let out = powershell(&format!(

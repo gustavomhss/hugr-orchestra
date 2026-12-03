@@ -25,6 +25,8 @@ pub enum Ask {
     Arm(bool),
     /// Observe now, answering nothing but that it was done (the control).
     Sample,
+    /// Pin the supervisor console observed during the trusted pipe-only fixture handshake.
+    PinConsole { fixture: Root },
     /// The runner has ended (any way): what its tasks left (`rules::leftovers`; `prefix` starts each task's marker).
     Final { prefix: String },
 }
@@ -88,6 +90,7 @@ fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>, tr
     let mut named = BTreeSet::new();
     let mut armed = false;
     let mut trace_checks = if trace { 2 } else { 0 };
+    let pin_console = trace && std::env::var("HUGR_QA_WIN_CONSOLE_PIN").as_deref() == Ok("1");
     // Windows: the first snapshot pins the host's identity, while the orchestrator still holds its handle.
     // The time is read before the snapshot, as for every later sample: `last_seen` is when the observation began.
     if windows {
@@ -138,7 +141,30 @@ fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>, tr
                 }
                 continue;
             }
+            if pin_console
+                && matches!(&ask, Ask::Check { .. } | Ask::Final { .. })
+                && let Ok(snap) = &snap
+                && let Err(e) = hist.require_console(snap, matches!(&ask, Ask::Final { .. }))
+            {
+                if let Some(answer) = answer {
+                    answer(Err(format!("K1 not observed: {e}")));
+                }
+                continue;
+            }
             let result = match (ask, &snap) {
+                (Ask::PinConsole { fixture }, Ok(snap)) if pin_console => {
+                    hist.console_candidate(snap, fixture).and_then(|(sup, con)| {
+                        windows::verify_console(con.pid, con.created)?;
+                        if Instant::now() > until {
+                            return Err("the console identity verification exceeded its deadline".into());
+                        }
+                        hist.pin_console(sup, con);
+                        eprintln!("qa-oracle-trace: private_console={con:?} supervisor={sup:?} fixture={fixture:?}");
+                        Ok(Value::Null)
+                    })
+                }
+                (Ask::PinConsole { .. }, Err(e)) => Err(format!("console not observed: {e}")),
+                (Ask::PinConsole { .. }, _) => Err("the console handshake is disabled".into()),
                 (Ask::Check { .. } | Ask::Final { .. }, Err(e)) => Err(format!("K1 not observed: {e}")),
                 (
                     Ask::Check {

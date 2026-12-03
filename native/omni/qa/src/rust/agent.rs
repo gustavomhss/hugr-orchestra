@@ -40,7 +40,32 @@ pub async fn oracle_trace(runner: &mut Runner) -> Result<(), String> {
     {
         return Err("the Windows oracle diagnostic requires a GitHub Actions runner with tracing enabled".into());
     }
+    if std::env::var("HUGR_QA_WIN_CONSOLE_PIN").as_deref() == Ok("1") {
+        let within = Duration::from_secs(45);
+        tokio::time::timeout(within, pin_console(runner))
+            .await
+            .map_err(|_| "the supervisor console handshake timed out".to_owned())??;
+    }
     run_commands(runner, 2).await
+}
+
+async fn pin_console(runner: &mut Runner) -> Result<(), String> {
+    let ctx = runner.ctx();
+    let mut spec = ctx.fixture(&["ready", "read-line", "exit=0"]);
+    spec.stdin_pipe = true;
+    let mut proc = arm::spawn(runner.arm, spec, &ctx)?;
+    let probe = ctx.probe();
+    let [fixture] = probe.roots.as_slice() else {
+        return Err("the console handshake did not record exactly one fixture identity".into());
+    };
+    let within = Duration::from_secs(5);
+    proc.expect("READY\n", within).await?;
+    runner.oracle.pin_console(*fixture).await?;
+    proc.write("release\n").await?;
+    if proc.wait(within).await? != Some(0) {
+        return Err("the console handshake fixture did not exit successfully".into());
+    }
+    Ok(())
 }
 
 async fn run_commands(runner: &mut Runner, total: u64) -> Result<(), String> {

@@ -210,9 +210,21 @@ fn windows_oracle_control(me: &Path, release: &Path, setup: &Setup, control: Str
     let inv = invoke("rust", "QA-E", "omni", &mut cmd, &log, (Duration::from_secs(90), &prefix))?;
     let complete = matches!(inv.ended, report::Ended::Ok)
         && inv.records.iter().filter(|r| r.kind == "task").count() == 2;
+    let pin_enabled = std::env::var("HUGR_QA_WIN_CONSOLE_PIN").as_deref() == Ok("1");
+    let pin_passed = pin_enabled
+        && complete
+        && inv.leftovers.as_ref().is_ok_and(Vec::is_empty)
+        && inv.left_running.is_empty()
+        && inv
+            .records
+            .iter()
+            .filter(|r| r.kind == "task")
+            .all(|r| r.fail.is_none() && !r.hung && !r.unobserved && r.orphans == 0 && r.incomplete == 0);
     let json = serde_json::json!({
         "qualifying": false,
         "diagnostic_complete": complete,
+        "console_pin_enabled": pin_enabled,
+        "console_pin_passed": pin_passed,
         "oracle_control": control,
         "supervisor": supervisor,
         "runner_log": log,
@@ -223,7 +235,7 @@ fn windows_oracle_control(me: &Path, release: &Path, setup: &Setup, control: Str
     let path = out.join("diagnostic.json");
     std::fs::write(&path, format!("{json:#}\n")).map_err(|e| format!("{}: {e}", path.display()))?;
     println!("{json}");
-    Ok(complete)
+    Ok(complete && (!pin_enabled || pin_passed))
 }
 
 fn runner(lang: &str, me: &Path, root: &Path, workload: &str, arm: &str) -> Command {

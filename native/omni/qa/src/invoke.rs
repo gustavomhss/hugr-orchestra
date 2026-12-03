@@ -137,6 +137,9 @@ fn ask_of(line: &Value) -> Option<(Ask, Option<u64>)> {
             last: line["last"].as_bool()?,
             batch_since: line["batch_since"].as_u64()?,
         },
+        "pin-console" => Ask::PinConsole {
+            fixture: serde_json::from_value(line["fixture"].clone()).ok()?,
+        },
         "usage" => Ask::Usage,
         "arm" => Ask::Arm(line["on"].as_bool()?),
         _ => return None,
