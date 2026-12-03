@@ -22,7 +22,11 @@ const fixture = Effect.gen(function* () {
   const root = yield* fs.makeTempDirectoryScoped({ prefix: "orchestra-read-formats-" })
   const read = (name: string, select?: ReadFormats.Select, expected?: string) =>
     ReadFormats.read(fs, git, { path: path.join(root, name), resource: name, select, expected })
-  return { fs, git, root, read }
+  const readGit = (request: ReadFormats.Request) => Effect.gen(function* () {
+    const placement = yield* ReadFormats.gitPlacement(fs, git, yield* fs.realPath(request.path))
+    return yield* ReadFormats.read(fs, git, { ...request, gitPlacement: placement })
+  })
+  return { fs, git, root, read, readGit }
 })
 
 describe("read format acquisition", () => {
@@ -172,15 +176,19 @@ describe("read format acquisition", () => {
     yield* run(["add", "--", "src"])
     yield* run(["-c", "user.name=Test", "-c", "user.email=test@orchestra.test", "-c", "commit.gpgsign=false", "commit", "-qm", "fixture"])
     yield* f.fs.writeFileString(path.join(f.root, "src", "answer.txt"), "uncommitted different answer\n")
-    const tree = yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".", select: { git: { revision: "HEAD" } } })
+    const unplaced = yield* ReadFormats.read(f.fs, f.git, {
+      path: f.root, resource: ".", select: { git: { revision: "HEAD" } },
+    }).pipe(Effect.flip)
+    expect(unplaced.message).toContain("requires authorized repository storage")
+    const tree = yield* f.readGit({ path: f.root, resource: ".", select: { git: { revision: "HEAD" } } })
     expect(tree.representation).toBe("git-tree")
     expect(tree.choices?.[0]?.name).toBe("src")
-    const child = yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".", select: tree.choices![0]!.select })
+    const child = yield* f.readGit({ path: f.root, resource: ".", select: tree.choices![0]!.select })
     const ordinaryChoice = child.choices?.find((choice) => choice.name === "answer.txt")
     const bomChoice = child.choices?.find((choice) => choice.name === "\uFEFFanswer.txt")
     expect(child.content.split("\n").map((line) => JSON.parse(line).name)).toEqual(["answer.txt", "\uFEFFanswer.txt"])
-    const blob = yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".", select: ordinaryChoice!.select })
-    const bom = yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".", select: bomChoice!.select })
+    const blob = yield* f.readGit({ path: f.root, resource: ".", select: ordinaryChoice!.select })
+    const bom = yield* f.readGit({ path: f.root, resource: ".", select: bomChoice!.select })
     expect(blob.content).toBe("committed answer\n")
     expect(bom.content).toBe("distinct committed answer\n")
     expect(bom.git?.path).toBe("src/\uFEFFanswer.txt")
@@ -189,29 +197,29 @@ describe("read format acquisition", () => {
     expect(blob.git?.object).toMatch(/^[a-f0-9]{40}$/)
     if (process.platform === "win32") {
       const spelling = f.root.replaceAll("\\", "/").replace(/^[A-Z]:/, (drive) => drive.toLowerCase())
-      const same = yield* ReadFormats.read(f.fs, f.git, {
+      const same = yield* f.readGit({
         path: spelling, resource: ".", select: child.choices![0]!.select,
       })
       expect(same.content).toBe(blob.content)
       expect(same.git).toEqual(blob.git)
     }
     for (const revision of [blob.git!.object, child.git!.object]) {
-      const unbound = yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".", select: { git: { revision } } }).pipe(Effect.flip)
+      const unbound = yield* f.readGit({ path: f.root, resource: ".", select: { git: { revision } } }).pipe(Effect.flip)
       expect(unbound.message).toContain("must resolve to a commit")
     }
     expect(yield* f.fs.readFileString(path.join(f.root, "src", "answer.txt"))).toBe("uncommitted different answer\n")
     for (const nested of ["src", ".git"])
-      expect((yield* ReadFormats.read(f.fs, f.git, {
+      expect((yield* f.readGit({
         path: path.join(f.root, nested), resource: nested, select: { git: { revision: "HEAD" } },
       }).pipe(Effect.flip)).message).toContain("repository root")
     const bare = path.join(f.root, "bare.git")
     yield* run(["clone", "--bare", "--no-hardlinks", "--", f.root, bare])
-    const archived = yield* ReadFormats.read(f.fs, f.git, {
+    const archived = yield* f.readGit({
       path: bare, resource: "bare.git", select: { git: { revision: blob.git!.revision, path: "src/answer.txt" } },
     })
     expect(archived.content).toBe(blob.content)
     expect(archived.git).toEqual(blob.git)
-    expect((yield* ReadFormats.read(f.fs, f.git, {
+    expect((yield* f.readGit({
       path: path.join(bare, "objects"), resource: "bare.git/objects", select: { git: { revision: "HEAD" } },
     }).pipe(Effect.flip)).message).toContain("repository root")
     for (const item of [{ kind: "commit", object: blob.git!.revision }, { kind: "tree", object: child.git!.object }]) {
@@ -222,7 +230,7 @@ describe("read format acquisition", () => {
       if (item.kind === "tree") modified.write("100755", 0, "ascii")
       yield* f.fs.chmod(loose, 0o644)
       yield* f.fs.writeFile(loose, deflateSync(Buffer.concat([Buffer.from(item.kind + " " + modified.length + "\0"), modified])))
-      expect((yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".", select: ordinaryChoice!.select })
+      expect((yield* f.readGit({ path: f.root, resource: ".", select: ordinaryChoice!.select })
         .pipe(Effect.flip)).message).toContain("Git " + item.kind + " content does not match its immutable identity")
       yield* f.fs.writeFile(loose, original)
     }
@@ -231,7 +239,7 @@ describe("read format acquisition", () => {
     yield* f.fs.chmod(path.join(f.root, ".git", "objects", object.slice(0, 2), object.slice(2)), 0o644)
     yield* f.fs.writeFile(path.join(f.root, ".git", "objects", object.slice(0, 2), object.slice(2)),
       deflateSync(Buffer.concat([Buffer.from("blob " + forged.length + "\0"), forged])))
-    expect((yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".",
+    expect((yield* f.readGit({ path: f.root, resource: ".",
       select: ordinaryChoice!.select }).pipe(Effect.flip)).message).toContain("immutable identity")
   }), 60000)
 
@@ -246,12 +254,37 @@ describe("read format acquisition", () => {
     yield* f.fs.writeFileString(path.join(f.root, "doc", "answer.txt"), "SHA-256 committed answer\n")
     yield* run(["add", "--", "doc/answer.txt"])
     yield* run(["-c", "user.name=Test", "-c", "user.email=test@orchestra.test", "-c", "commit.gpgsign=false", "commit", "-qm", "fixture"])
-    const blob = yield* ReadFormats.read(f.fs, f.git, {
+    const blob = yield* f.readGit({
       path: f.root, resource: ".", select: { git: { revision: "HEAD", path: "doc/answer.txt" } },
     })
     expect(blob.content).toBe("SHA-256 committed answer\n")
     expect(blob.git?.revision).toMatch(/^[a-f0-9]{64}$/)
     expect(blob.git?.object).toMatch(/^[a-f0-9]{64}$/)
+  }), 60000)
+
+  it.live("Git placement preserves a registered linked worktree and refuses unapproved alternate storage", () => Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    const f = yield* fixture
+    const main = path.join(f.root, "main")
+    const linked = path.join(f.root, "linked")
+    const shared = path.join(f.root, "shared")
+    yield* f.fs.makeDirectory(main)
+    const run = (args: string[]) => f.git.run(args, { cwd: main, maxOutputBytes: 4096 }).pipe(
+      Effect.tap((result) => Effect.sync(() => expect(result.exitCode).toBe(0))),
+    )
+    yield* run(["init", "-q"])
+    yield* f.fs.writeFileString(path.join(main, "answer.txt"), "linked fixture answer\n")
+    yield* run(["add", "--", "answer.txt"])
+    yield* run(["-c", "user.name=Test", "-c", "user.email=test@orchestra.test", "-c", "commit.gpgsign=false", "commit", "-qm", "fixture"])
+    yield* run(["worktree", "add", "-qb", "linked", linked])
+    yield* run(["clone", "--shared", "--", main, shared])
+    const select = { git: { revision: "HEAD", path: "answer.txt" } }
+    const result = yield* f.readGit({ path: linked, resource: "linked", select })
+    const commonDir = yield* f.fs.realPath(path.join(main, ".git"))
+    expect(result.source.gitCommonDir).toBe(commonDir)
+    expect(result.content).toBe("linked fixture answer\n")
+    const refused = yield* f.readGit({ path: shared, resource: "shared", select }).pipe(Effect.flip)
+    expect(refused.message).toContain("Git alternate object databases")
   }), 60000)
 })
 

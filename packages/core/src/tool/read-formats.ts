@@ -9,6 +9,7 @@ import { GitCli } from "../git-cli"
 import { OutputInspector } from "../output-inspector"
 import { ToolSafety } from "../tool-safety"
 import { ReadEvidence } from "./read-evidence"
+import type { ReadFormatGit } from "./read-format-git"
 import { ReadFormatSelect } from "./read-format-select"
 
 export const MAX_SOURCE_BYTES = 4 * 1024 * 1024
@@ -42,7 +43,7 @@ export interface Content {
   }
 }
 export interface Result extends Content {
-  readonly source: { readonly canonical: string; readonly resource: string; readonly kind: "file" | "directory" }
+  readonly source: { readonly canonical: string; readonly resource: string; readonly kind: "file" | "directory"; readonly gitCommonDir?: string }
   readonly revision: { readonly kind: "sha256"; readonly digest: string }
   readonly acquired: {
     readonly unit: "bytes"
@@ -56,10 +57,21 @@ export interface Request {
   readonly resource: string
   readonly select?: Select
   readonly expected?: string
+  readonly gitPlacement?: ReadFormatGit.Placement
 }
 export type Error = FSUtil.Error | FormatError | ReadEvidence.RevisionError | ToolSafety.Denied
-export interface Interface { readonly read: (request: Request) => Effect.Effect<Result, Error> }
+export interface Interface {
+  readonly read: (request: Request) => Effect.Effect<Result, Error>
+  readonly gitPlacement: (repository: string) => Effect.Effect<ReadFormatGit.Placement, FSUtil.Error | FormatError>
+}
 export class Service extends Context.Service<Service, Interface>()("@orchestra/ReadFormats") {}
+
+export const gitPlacement = Effect.fn("ReadFormats.gitPlacement")(function* (
+  fs: FSUtil.Interface, git: GitCli.Interface, repository: string,
+) {
+  const { ReadFormatGit } = yield* Effect.promise(() => import("./read-format-git"))
+  return yield* ReadFormatGit.discover(fs, git, repository)
+})
 
 /** No permissions are inferred here. The read leaf authorizes the source and every Git child path first. */
 export const read = Effect.fn("ReadFormats.read")(function* (
@@ -70,9 +82,12 @@ export const read = Effect.fn("ReadFormats.read")(function* (
     return yield* new ReadEvidence.RevisionError({ resource: input.resource, reason: "source" })
   const selected = input.select
   if (selected && "git" in selected) {
+    const placement = input.gitPlacement
+    if (!placement || path.relative(canonical, placement.repository) !== "")
+      return yield* new FormatError({ reason: "invalid", detail: "Git reading requires authorized repository storage." })
     const { ReadFormatGit } = yield* Effect.promise(() => import("./read-format-git"))
-    const result = yield* ReadFormatGit.read(fs, git, canonical, selected.git)
-    return yield* finish(input, canonical, "directory", result.bytes, result.content)
+    const result = yield* ReadFormatGit.read(fs, git, placement, selected.git)
+    return yield* finish(input, canonical, "directory", result.bytes, result.content, placement.linked ? placement.commonDir : undefined)
   }
   const bytes = yield* capture(fs, canonical)
   // Verify the same acquisition before parsers can mask a rotation, truncation or replacement with a format error.
@@ -117,7 +132,7 @@ const capture = Effect.fn("ReadFormats.capture")(function* (fs: FSUtil.Interface
 })
 
 const finish = Effect.fn("ReadFormats.finish")(function* (
-  input: Request, canonical: string, kind: "file" | "directory", bytes: Uint8Array, content: Content,
+  input: Request, canonical: string, kind: "file" | "directory", bytes: Uint8Array, content: Content, gitCommonDir?: string,
 ): Effect.fn.Return<Result, FormatError | ReadEvidence.RevisionError | ToolSafety.Denied> {
   const digest = createHash("sha256").update(bytes).digest("hex")
   if (input.expected !== undefined && input.expected !== digest)
@@ -129,7 +144,7 @@ const finish = Effect.fn("ReadFormats.finish")(function* (
   if (reason) return yield* new ToolSafety.Denied({ reason })
   return {
     ...content,
-    source: { canonical, resource: input.resource, kind },
+    source: { canonical, resource: input.resource, kind, ...(gitCommonDir ? { gitCommonDir } : {}) },
     revision: { kind: "sha256", digest },
     acquired: { unit: "bytes", ranges: bytes.length ? [{ start: 0, end: bytes.length }] : [], complete: true },
   }
@@ -215,6 +230,6 @@ const log = Effect.fn("ReadFormats.log")(function* (bytes: Uint8Array, tail: num
 const layer = Layer.effect(Service, Effect.gen(function* () {
   const fs = yield* FSUtil.Service
   const git = yield* GitCli.Service
-  return Service.of({ read: (input) => read(fs, git, input) })
+  return Service.of({ read: (input) => read(fs, git, input), gitPlacement: (repository) => gitPlacement(fs, git, repository) })
 }))
 export const node = makeLocationNode({ service: Service, layer, deps: [FSUtil.node, GitCli.node] })

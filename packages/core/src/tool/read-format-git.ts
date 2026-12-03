@@ -2,11 +2,21 @@ export * as ReadFormatGit from "./read-format-git"
 
 import path from "node:path"
 import { createHash } from "node:crypto"
+import { constants, type BigIntStats } from "node:fs"
+import { lstat, open } from "node:fs/promises"
 import { Effect } from "effect"
 import type { FSUtil } from "../fs-util"
 import type { GitCli } from "../git-cli"
 import { ToolSafetySandbox } from "../tool-safety-sandbox"
 import { ReadFormats } from "./read-formats"
+
+export interface Placement {
+  readonly repository: string
+  readonly gitDir: string
+  readonly commonDir: string
+  readonly objectDir: string
+  readonly linked: boolean
+}
 
 /** The read leaf uses this additional resource before querying Git; it must authorize every child replay too. */
 export function permissionPath(repository: string, file = "") {
@@ -18,27 +28,16 @@ export function permissionPath(repository: string, file = "") {
   return file ? path.join(repository, file) : repository
 }
 
-export const read = Effect.fn("ReadFormatGit.read")(function* (
-  fs: FSUtil.Interface, git: GitCli.Interface, repository: string,
-  input: { readonly revision: string; readonly path?: string },
-): Effect.fn.Return<{ bytes: Uint8Array; content: ReadFormats.Content }, FSUtil.Error | ReadFormats.FormatError> {
-  yield* Effect.try({
-    try: () => permissionPath(repository, input.path),
-    catch: (error) => {
-      if (error instanceof ReadFormats.FormatError) return error
-      throw error
-    },
-  })
-  if (!input.revision || input.revision.length > 256 || /[\0\r\n]/.test(input.revision) || input.revision.startsWith("-"))
-    return yield* new ReadFormats.FormatError({ reason: "invalid", detail: "Specify a Git commit or a ref/tag that resolves to a commit; select its tree or file with a repository path." })
+function commands(git: GitCli.Interface, repository: string, placement?: Placement) {
   // No inherited Git placement/config injection or lazy fetch. These plumbing commands never check out content.
   const env = {
     ...Object.fromEntries(Object.entries(ToolSafetySandbox.environment()).filter(([key, value]) =>
       value !== undefined && !key.toUpperCase().startsWith("GIT_"))),
-    GIT_NO_REPLACE_OBJECTS: "1", GIT_NO_LAZY_FETCH: "1", GIT_TERMINAL_PROMPT: "0", GIT_OPTIONAL_LOCKS: "0",
+    GIT_ALLOW_PROTOCOL: "", GIT_NO_REPLACE_OBJECTS: "1", GIT_NO_LAZY_FETCH: "1", GIT_TERMINAL_PROMPT: "0", GIT_OPTIONAL_LOCKS: "0",
     GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: process.platform === "win32" ? "NUL" : "/dev/null",
+    ...(placement ? { GIT_DIR: placement.gitDir, GIT_COMMON_DIR: placement.commonDir, GIT_OBJECT_DIRECTORY: placement.objectDir } : {}),
   }
-  const query = (args: string[], maximum = 4096) => git.run([
+  return (args: string[], maximum = 4096) => git.run([
     "--no-pager", "--no-replace-objects", "-c", "protocol.allow=never",
     "-c", "core.fsmonitor=false", "-c", "submodule.recurse=false", ...args,
   ], { cwd: repository, env, extendEnv: false, maxOutputBytes: maximum, timeout: "5 seconds" }).pipe(
@@ -47,6 +46,14 @@ export const read = Effect.fn("ReadFormatGit.read")(function* (
         detail: "Git object unavailable or exceeds the bounded read budget. Use an existing local immutable object and a narrower path; no fetch was performed." }))
       : Effect.succeed(result.stdout)),
   )
+}
+
+const samePath = (left: string, right: string) => path.relative(left, right) === ""
+const placementError = () => new ReadFormats.FormatError({ reason: "invalid", detail: "Git repository storage is not in the authorized repository or a registered linked worktree." })
+
+/** Discover physical storage before the read leaf authorizes any separate linked repository. */
+export const discover = Effect.fn("ReadFormatGit.discover")(function* (fs: FSUtil.Interface, git: GitCli.Interface, repository: string) {
+  const query = commands(git, repository)
   const bare = (yield* query(["rev-parse", "--is-bare-repository"])).toString("utf8").trim() === "true"
   // Ask Git about this exact cwd; its Windows long path may differ from the filesystem's 8.3 spelling.
   // Bare validation checks "." itself before Git searches any ancestor repository.
@@ -57,9 +64,40 @@ export const read = Effect.fn("ReadFormatGit.read")(function* (
       Effect.catchTag("ReadTool.FormatError", (error) => error.reason === "unavailable"
         ? Effect.succeed(false) : Effect.fail(error)),
     )
-  if (!root || path.relative(repository, yield* fs.realPath(repository)) !== "")
+  if (!root || !samePath(repository, yield* fs.realPath(repository)))
     return yield* new ReadFormats.FormatError({ reason: "invalid",
       detail: "The Git path must identify the repository root, not a nested directory." })
+  const metadata = yield* query([
+    "rev-parse", "--path-format=absolute", "--absolute-git-dir", "--git-common-dir", "--git-path", "objects",
+  ], 32 * 1024)
+  const paths = (yield* ReadFormats.decode(metadata)).split(/\r?\n/)
+  if (paths.length !== 4 || paths[3] !== "" || !paths.slice(0, 3).every(path.isAbsolute))
+    return yield* placementError()
+  const [gitDir, commonDir, objectDir] = yield* Effect.all([
+    fs.realPath(paths[0]!), fs.realPath(paths[1]!), fs.realPath(paths[2]!),
+  ])
+  const linked = !samePath(gitDir, bare ? repository : path.join(repository, ".git"))
+  if (!samePath(objectDir, path.join(commonDir, "objects")) ||
+    (linked ? bare || !samePath(path.dirname(gitDir), path.join(commonDir, "worktrees")) : !samePath(gitDir, commonDir)))
+    return yield* placementError()
+  return { repository, gitDir, commonDir, objectDir, linked } satisfies Placement
+})
+
+export const read = Effect.fn("ReadFormatGit.read")(function* (
+  fs: FSUtil.Interface, git: GitCli.Interface, placement: Placement,
+  input: { readonly revision: string; readonly path?: string },
+): Effect.fn.Return<{ bytes: Uint8Array; content: ReadFormats.Content }, FSUtil.Error | ReadFormats.FormatError> {
+  yield* Effect.try({
+    try: () => permissionPath(placement.repository, input.path),
+    catch: (error) => {
+      if (error instanceof ReadFormats.FormatError) return error
+      throw error
+    },
+  })
+  if (!input.revision || input.revision.length > 256 || /[\0\r\n]/.test(input.revision) || input.revision.startsWith("-"))
+    return yield* new ReadFormats.FormatError({ reason: "invalid", detail: "Specify a Git commit or a ref/tag that resolves to a commit; select its tree or file with a repository path." })
+  yield* validatePlacement(fs, placement)
+  const query = commands(git, placement.repository, placement)
   const revision = (yield* query(["rev-parse", "--verify", "--end-of-options", input.revision + "^{}"])).toString("utf8").trim()
   if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(revision))
     return yield* new ReadFormats.FormatError({ reason: "unavailable", detail: "Git did not return a complete immutable object identity." })
@@ -139,6 +177,67 @@ export const read = Effect.fn("ReadFormatGit.read")(function* (
   duration: "15 seconds",
   orElse: () => Effect.fail(new ReadFormats.FormatError({ reason: "limit", detail: "Git path verification exceeded its time budget." })),
 }))
+
+const validatePlacement = Effect.fnUntraced(function* (placementFS: FSUtil.Interface, placement: Placement) {
+  const directories = [placement.repository, placement.gitDir, placement.commonDir, placement.objectDir]
+  const checked = yield* Effect.forEach(directories, (directory) => Effect.gen(function* () {
+    return samePath(directory, yield* placementFS.realPath(directory)) && (yield* placementFS.isDir(directory))
+  }))
+  if (checked.some((valid) => !valid)) return yield* placementError()
+  if (placement.linked) {
+    const dotGit = path.join(placement.repository, ".git")
+    const outward = /^gitdir: (.+)$/.exec(yield* marker(dotGit))?.[1]
+    const inward = yield* marker(path.join(placement.gitDir, "gitdir"))
+    if (!outward || !samePath(placement.gitDir, yield* placementFS.realPath(path.resolve(placement.repository, outward))) ||
+      !samePath(dotGit, yield* placementFS.realPath(path.resolve(placement.gitDir, inward))))
+      return yield* placementError()
+  }
+  // Git loads repository alternates even with GIT_ALTERNATE_OBJECT_DIRECTORIES cleared.
+  const alternate = yield* Effect.tryPromise({
+    try: () => lstat(path.join(placement.objectDir, "info", "alternates")).then(
+      () => true,
+      (error: NodeJS.ErrnoException) => {
+        if (error.code === "ENOENT") return false
+        throw error
+      },
+    ),
+    catch: placementError,
+  })
+  if (alternate)
+    return yield* new ReadFormats.FormatError({ reason: "unsupported", detail: "Git alternate object databases require separately authorized storage." })
+})
+
+const marker = (file: string) => Effect.tryPromise({
+  try: async () => {
+    const before = await lstat(file, { bigint: true })
+    if (!before.isFile() || before.size < 1n || before.size > 4096n) throw placementError()
+    const handle = await open(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0))
+    try {
+      const opened = await handle.stat({ bigint: true })
+      if (!sameMarker(before, opened)) throw placementError()
+      const data = Buffer.alloc(Number(opened.size) + 1)
+      let length = 0
+      while (length < data.length) {
+        const read = await handle.read(data, length, data.length - length, null)
+        if (!read.bytesRead) break
+        length += read.bytesRead
+      }
+      if (length !== Number(before.size) || !sameMarker(before, await handle.stat({ bigint: true })) ||
+        !sameMarker(before, await lstat(file, { bigint: true }))) throw placementError()
+      const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(data.subarray(0, length)).replace(/\r?\n$/, "")
+      if (!text || /[\0\r\n]/.test(text)) throw placementError()
+      return text
+    } finally {
+      await handle.close()
+    }
+  },
+  catch: placementError,
+})
+
+function sameMarker(left: BigIntStats, right: BigIntStats) {
+  return right.isFile() && left.dev === right.dev && left.ino === right.ino &&
+    left.size === right.size && left.mtimeNs === right.mtimeNs && left.ctimeNs === right.ctimeNs
+}
 
 type TreeEntry = { name: Buffer; mode: string; object: string; kind: "tree" | "blob" | "submodule" }
 
