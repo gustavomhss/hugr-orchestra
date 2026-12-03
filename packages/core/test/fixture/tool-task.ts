@@ -35,7 +35,7 @@ import { SystemContext } from "@orchestra/core/system-context"
 import { TaskTool } from "@orchestra/core/tool/task"
 import { TaskGovernance } from "@orchestra/core/tool/task-governance"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
-import { ReadReferences } from "@orchestra/core/tool/read-references"
+import { ReadReferences } from "../../src/tool/read-references"
 import { Context, DateTime, Deferred, Effect, Layer, LayerMap, Schema, Stream } from "effect"
 import { eq } from "drizzle-orm"
 

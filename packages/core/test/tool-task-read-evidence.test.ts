@@ -1,7 +1,7 @@
 import { describe, expect } from "bun:test"
 import { Effect, Exit } from "effect"
 import { ProjectV2 } from "@orchestra/core/project"
-import { ReadReferences } from "@orchestra/core/tool/read-references"
+import { ReadReferences } from "../src/tool/read-references"
 import { testEffect } from "./lib/effect"
 import { settleTool } from "./lib/tool"
 import { directory, taskLayer, setup, record, result } from "./fixture/tool-task"

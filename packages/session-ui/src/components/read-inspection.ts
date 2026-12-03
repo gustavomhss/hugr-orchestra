@@ -54,8 +54,7 @@ export function inspect(value: unknown, status?: string, error?: string): State 
     !coverage(value.acquired) || !coverage(value.delivered) || typeof value.delivered.verified !== "boolean" ||
     !range(value.fragment) || value.fragment.unit !== "utf16" || typeof value.more !== "boolean" ||
     (value.scope !== undefined && (!range(value.scope) || value.scope.unit !== "utf16")) ||
-    (value.rendering !== undefined && (!range(value.rendering) || value.rendering.unit !== "utf16" ||
-      !integer(value.rendering.total) || value.rendering.total < value.rendering.end)) ||
+    (value.rendering !== undefined && !rendering(value.rendering)) ||
     (value.visibleRendering !== undefined && (!range(value.rendering) || !Array.isArray(value.visibleRendering) ||
       value.visibleRendering.length > 4_096 || !value.visibleRendering.every((item) => range(item) &&
         item.start >= (value.rendering as Range).start && item.end <= (value.rendering as Range).end))))
@@ -124,6 +123,10 @@ function text(value: unknown): value is string {
 
 function range(value: unknown): value is Range & Record<string, unknown> {
   return record(value) && integer(value.start) && integer(value.end) && value.start <= value.end
+}
+
+function rendering(value: unknown): value is Range & { readonly unit: "utf16"; readonly total: number } {
+  return range(value) && value.unit === "utf16" && integer(value.total) && value.total >= value.end
 }
 
 function coverage(value: unknown): value is Coverage & Record<string, unknown> {

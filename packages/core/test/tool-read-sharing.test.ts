@@ -60,7 +60,7 @@ describe("explicit read evidence handoffs", () => {
       const before = f.controls.loads
       const refused = yield* settleTool(f.registry, call({ ref: replay }, "denied", child))
       expect(refused.result.type).toBe("error")
-      expect(String(refused.result.value)).toMatch(/denied|blocked/i)
+      expect(String(refused.result.value)).toMatch(/deny|blocked/i)
       expect(f.controls.loads).toBe(before)
       expect(f.requests.at(-1)).toMatchObject({ action: "read", sessionID: child, resources: ["source.txt"] })
 
