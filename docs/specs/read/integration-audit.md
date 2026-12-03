@@ -219,6 +219,19 @@ The filtered request uses the runner's existing declared control scope. Its nonc
 
 **The isolated baseline passes; the candidate shard fails twice.** This does not prove a baseline defect or establish a read regression, because the test selections and process histories differ. The original readiness failure remains unresolved. No additional candidate retry, broader protocol suite, timeout extension, or product edit was performed.
 
+### Hosted 55-file comparison after dev reconciliation
+
+The existing `test-ci` workflow ran the historical 55-file command and arguments on the original baseline and on reconciled source `61f16185c1b253f2289b392a9115dab4def14119`. Each snapshot adds only the same [.ci-run.json](https://github.com/gustavomhss/hugr-orchestra/blob/e06badd65fad009ac5c9b1ad4c9d5a1ed4597436/.ci-run.json) to its source. Both jobs used Ubuntu 24.04 image `20261129.29.1`, Bun `1.3.14`, the same Omni binary cache key and the suite-wide Omni positive control.
+
+| Source | Snapshot | Hosted result |
+| --- | --- | --- |
+| Original baseline `b2437db1424a31351863ceda6c2920119cd4ab83` | `e06badd65fad009ac5c9b1ad4c9d5a1ed4597436` | [47190448063 / 144554160321](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47190448063/job/144554160321) |
+| Reconciled Read `61f16185c1b253f2289b392a9115dab4def14119` | `b6d7fd77f7758b5a550c9954656403dd4485e7a3` | [47190449283 / 144554165620](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47190449283/job/144554165620) |
+
+Both fresh jobs passed **369 tests**, with **7 skipped, 0 failed and 2,690 assertions**. The nonce-matched Omni control passed in both jobs with **1,750 Omni spawns and four delegated spawns** each. The baseline resolved files in the original epic order, with the Cassandra file 27th. The candidate resolved the same 55 command filters with the Cassandra file 14th. The complete observed orders, hashed as newline-delimited paths relative to `packages/core` with a final newline, are `13418f76648e6f9dd2e2b3f12c6edfa5302cb914122d5fcda3a02924dc45ceb4` for the baseline and `d0d4595ce4745bbead579d049529addf21ae3fe17a4460690453242d022e8ebd` for the candidate.
+
+This qualifies the reconciled candidate's 55-file selection and leaves the original timeout's cause unclassified. A process-history comparison needs explicit `./test/…` paths in the original logged execution order. The unchanged assertions, original failure receipts and five-second startup budget remain in force.
+
 ### CLI lock-count observation
 
 The retry freshly executed the CLI task (cache miss `f39f88d7a5437433`), including `daemon password file > a startup waits for a paused rotation and then binds the newly published credential`, which passed in 95.37 ms. The CLI suite's Omni positive control passed with seven Omni spawns and zero delegated spawns. The other six successful Turbo tasks replayed cache results; their logs are not represented as newly executed runtime evidence.
@@ -263,7 +276,7 @@ These upstream changes and their focused qualification do not retroactively turn
 
 ## Remaining qualification at this revision
 
-- Preserve the unresolved Cassandra source-versus-suite distinction: the candidate shard fails twice while the exact isolated baseline case passes.
+- Preserve the unresolved cause of the historical Cassandra readiness failures. Fresh baseline and candidate runs cover the complete 55-file selection. Their differing resolved file order limits the process-history comparison.
 
 - Assess the incoming upstream fixes on the integrated source; preserve useful targeted results separately from original failures and obtain supported baseline reproduction when needed.
 - Link the final actual-model evidence from the evaluation ledger when available. Deterministic fixtures, DOM tests, and typechecks are separate forms of evidence.
