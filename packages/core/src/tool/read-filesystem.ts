@@ -102,6 +102,7 @@ export type ReadError =
   | MalformedUtf8Error
   | OffsetOutOfRangeError
   | PathKindError
+  | ReadEvidence.RevisionError
   | ToolSafety.Denied
 
 export const PageInput = Schema.Struct({
@@ -139,6 +140,7 @@ export interface Interface {
     page?: PageInput,
     limits?: OutputLimits,
     representation?: "text-lines" | "line-chunks",
+    expected?: string,
   ) => Effect.Effect<FileSystem.Content | TextPage, ReadError>
   readonly list: (path: AbsolutePath, page?: PageInput) => Effect.Effect<ListPage, FSUtil.Error>
 }
@@ -225,6 +227,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
   page: PageInput = {},
   limits: OutputLimits = { maxLines: MAX_READ_LINES, maxBytes: MAX_READ_BYTES },
   representation?: "text-lines" | "line-chunks",
+  expected?: string,
 ) {
   const real = yield* fs.realPath(input)
   return yield* Effect.scoped(
@@ -251,6 +254,13 @@ export const read = Effect.fn("ReadTool.read")(function* (
       const evidence = Object.freeze({
         digest: captured === undefined ? undefined : createHash("sha256").update(captured).digest("hex"),
       })
+      // A prepared continuation verifies this same acquisition before page or format errors can mask a changed source.
+      if (expected !== undefined) {
+        if (evidence.digest === undefined)
+          return yield* new ReadEvidence.RevisionError({ resource, reason: "unverified" })
+        if (evidence.digest !== expected)
+          return yield* new ReadEvidence.RevisionError({ resource, reason: "changed" })
+      }
       let acquiredBytes = captured?.length ?? 0
       let acquiredComplete = captured !== undefined
       const attest = <T extends FileSystem.Content | TextPage>(
@@ -589,7 +599,7 @@ const layer = Layer.effect(
     const fs = yield* FSUtil.Service
     return Service.of({
       inspect: (path) => inspect(fs, path),
-      read: (path, resource, page, limits, representation) => read(fs, path, resource, page, limits, representation),
+      read: (path, resource, page, limits, representation, expected) => read(fs, path, resource, page, limits, representation, expected),
       list: (path, page) => list(fs, path, page),
     })
   }),

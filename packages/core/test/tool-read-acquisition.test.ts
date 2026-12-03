@@ -6,6 +6,7 @@ import { LayerNodePlatform } from "@orchestra/core/effect/app-node-platform"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { ReadToolFileSystem } from "@orchestra/core/tool/read-filesystem"
+import { ReadEvidence } from "../src/tool/read-evidence"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(LayerNode.compile(LayerNode.group([FSUtil.node, LayerNodePlatform.filesystem])))
@@ -17,6 +18,22 @@ const fixture = Effect.gen(function* () {
 })
 
 describe("ReadToolFileSystem acquisition", () => {
+  it.effect("checks the expected acquisition before offset, binary and encoding errors", () =>
+    Effect.gen(function* () {
+      const { fs, files, directory } = yield* fixture
+      const input = path.join(directory, "changed-source.txt")
+      const expected = createHash("sha256").update("first\nsecond\n").digest("hex")
+      for (const current of [Buffer.from("short"), Uint8Array.of(0, 1), Uint8Array.of(0x80)]) {
+        yield* files.writeFile(input, current)
+        const error = yield* ReadToolFileSystem.read(
+          fs, input, "changed-source.txt", { offset: 2, limit: 1 }, undefined, "text-lines", expected,
+        ).pipe(Effect.flip)
+        expect(error).toBeInstanceOf(ReadEvidence.RevisionError)
+        expect(error).toMatchObject({ reason: "changed", resource: "changed-source.txt" })
+      }
+    }),
+  )
+
   it.effect("attests the complete acquired UTF-8 bytes independently from the rendered character count", () =>
     Effect.gen(function* () {
       const { fs, files, directory } = yield* fixture
