@@ -27,6 +27,11 @@ const legacyDesktopEntryFpm = `${legacyDesktopEntry}=/usr/share/applications/orc
 const omniEntitlements = path.join(packageDir, "resources", "entitlements.omni.plist")
 const omniBinaries = ["hugr-omni-supervisor", "hugr_omni.node"].map((name) => `Contents/Resources/omni/${name}`)
 
+function readMacWorkerAssets() {
+  const files: string[] = JSON.parse(readFileSync(path.join(packageDir, "out/main/mac-worker-assets.json"), "utf8"))
+  return files.map((file) => `out/main/${file}`)
+}
+
 type MacSign = Extract<NonNullable<NonNullable<Configuration["mac"]>["sign"]>, (...args: never[]) => unknown>
 
 // electron-builder signs every nested binary with entitlementsInherit, the Electron helpers' JIT entitlements. omni's
@@ -214,7 +219,11 @@ const getBase = (appId: string): Configuration => ({
   ],
   mac: {
     // Node workers load these built-in-only ESM files from the signed bundle's real filesystem.
-    asarUnpack: ["out/main/cli-digest-worker.mjs", "out/main/chunks/cli-artifact-integrity.mjs"],
+    asarUnpack: [
+      "out/main/cli-digest-worker.mjs",
+      "out/main/chunks/cli-artifact-integrity.mjs",
+      ...(process.platform === "darwin" ? readMacWorkerAssets() : []),
+    ],
     signIgnore: ["/Resources/cli/", "/Resources/claude-code/"],
     category: "public.app-category.developer-tools",
     icon: `resources/icons/icon.icns`,

@@ -261,8 +261,9 @@ const main = Effect.gen(function* () {
 
   applyDesktopEnv(app.getPath("userData"))
   const traceDesktopStartup = process.platform === "darwin" && process.env.ORCHESTRA_DESKTOP_STARTUP_TRACE === "1"
-  if (traceDesktopStartup) logger.log("desktop shell environment started")
-  const shellEnvReady = loadDesktopShellEnv(app.getPath("userData")).then((environment) => {
+  const useMacWorker = earlyMacOwned && !custodyRequired
+  if (!useMacWorker && traceDesktopStartup) logger.log("desktop shell environment started")
+  const shellEnvReady = useMacWorker ? Promise.resolve(null) : loadDesktopShellEnv(app.getPath("userData")).then((environment) => {
     if (traceDesktopStartup) logger.log("desktop shell environment ready")
     return environment
   })
@@ -375,16 +376,7 @@ const main = Effect.gen(function* () {
     const cwd = join(app.getPath("userData"), "global")
     return shutdown.startup.acquire(async (signal) => {
       mkdirSync(cwd, { recursive: true })
-      const environmentReady = earlyMacOwned
-        ? sidecarLaunchEnv(app.getPath("userData"), shellEnvReady)
-        : shellEnvReady.then(() => sidecarLaunchEnv(app.getPath("userData")))
-      const [cli, env, dock, owned] = await Promise.allSettled([
-        resolveOwnedCli(logger, () => shellEnvReady.then((shellEnv) => shellEnv?.XDG_STATE_HOME), signal),
-        environmentReady.then((environment) => {
-          if (traceDesktopStartup) logger.log("owned sidecar environment ready")
-          return environment
-        }),
-        shutdown.startup.acquire(() => startDockChannel({
+      const dockChannel = shutdown.startup.acquire(() => startDockChannel({
           onMessage: (message, reply) => {
             void dockReady.promise.then(() => {
               if (shutdown.promise) return
@@ -396,55 +388,108 @@ const main = Effect.gen(function* () {
         }), (channel) => {
           shutdown.dock = channel
           if (traceDesktopStartup) logger.log("owned Dock channel ready")
-        }, (channel) => channel.close()),
-        import("./owned-serve"),
-      ])
-      if (cli.status === "rejected") throw cli.reason
-      if (env.status === "rejected") throw env.reason
-      if (dock.status === "rejected") throw dock.reason
-      if (owned.status === "rejected") throw owned.reason
-      signal.throwIfAborted()
-      const sidecarEnv: Record<string, string | undefined> = { ...env.value, ...dock.value.env }
-      const uid = process.getuid?.()
-      const sidecar = await owned.value.startOwnedServe({
-        logger,
-        privateActivityApproval: app.isPackaged,
-        ...(app.isPackaged && process.platform === "linux" && uid && process.geteuid?.() && custody &&
-          sidecarEnv.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim() ? {
-            privateActivityHumanID: `desktop-local-uid-${uid}`,
-            privateActivityOwnerID: `desktop-local-uid-${uid}`,
-          } : {}),
-        custody,
-        custodyRequired,
-        command: [cli.value.path],
-        expectedCliVersion: cli.value.expectedVersion,
-        env: sidecarEnv,
-        cwd,
-        write: (stream, message) =>
-          writeLog("server", stream, { message }, stream === "stderr" ? "warn" : "info"),
-        onSpawn: (pid) => {
-          const epoch = {}
-          liveConnection.epoch = epoch
-          liveConnection.pid = pid
-          const live = shutdown.live
-          if (live) trackLive(live.invalidate().then(() => {
-            if (liveConnection.epoch !== epoch || !liveConnection.server) return
-            return live.setConnection({ mode: "owned", epoch, server: liveConnection.server })
-          }))
-          OmniSmoke.utilityStarted(pid)
-        },
-        onEvent: (name, data) => {
-          if (name === "utility-exit" && (liveConnection.pid === undefined || data.utilityPID === liveConnection.pid)) {
-            liveConnection.epoch = {}
-            if (shutdown.live) trackLive(shutdown.live.invalidate())
-          }
-          OmniSmoke.event(name, data)
-        },
-      })
-      const authenticated = sidecar.health.wait.then(() => logger.log("owned sidecar authenticated"))
-      // A fast failure can precede app.whenReady and the normal renderer admission wait.
-      void authenticated.catch(() => undefined)
-      return { ...sidecar, health: { ...sidecar.health, wait: authenticated } }
+        }, (channel) => channel.close())
+      void dockChannel.catch(() => undefined)
+      const worker = useMacWorker ? await import("./mac-owned-worker").then(({ startMacOwnedWorker }) => {
+        const launched = startMacOwnedWorker({
+          resourcesPath: process.resourcesPath,
+          userDataPath: app.getPath("userData"),
+          version: app.getVersion(),
+          cwd,
+        }, logger, signal)
+        logger.log("owned sidecar launch worker started")
+        return launched
+      }) : undefined
+      try {
+        const normalPreparation = async () => {
+          const environmentReady = earlyMacOwned
+            ? sidecarLaunchEnv(app.getPath("userData"), shellEnvReady)
+            : shellEnvReady.then(() => sidecarLaunchEnv(app.getPath("userData")))
+          const [cli, env] = await Promise.allSettled([
+            resolveOwnedCli(logger, () => shellEnvReady.then((shellEnv) => shellEnv?.XDG_STATE_HOME), signal),
+            environmentReady.then((environment) => {
+              if (traceDesktopStartup) logger.log("owned sidecar environment ready")
+              return environment
+            }),
+          ])
+          if (cli.status === "rejected") throw cli.reason
+          if (env.status === "rejected") throw env.reason
+          return { cli: cli.value, env: env.value }
+        }
+        const [preparation, dock, owned] = await Promise.allSettled([
+          worker ? dockChannel.then((channel) => {
+            worker.setDock(channel.env)
+            return worker.ready
+          }).then((firstLaunch) => ({
+            cli: firstLaunch.cli,
+            env: firstLaunch.env,
+            shellPath: firstLaunch.shellPath,
+            firstLaunch: {
+              child: worker.child,
+              port: firstLaunch.port,
+              password: firstLaunch.password,
+              startedAt: firstLaunch.startedAt,
+              bootstrapSecret: firstLaunch.bootstrapSecret,
+            },
+          })) : normalPreparation(),
+          dockChannel,
+          import("./owned-serve"),
+        ])
+        if (preparation.status === "rejected") throw preparation.reason
+        if (dock.status === "rejected") throw dock.reason
+        if (owned.status === "rejected") throw owned.reason
+        signal.throwIfAborted()
+        const resources = preparation.value
+        if ("shellPath" in resources && resources.shellPath) process.env.PATH = resources.shellPath
+        const sidecarEnv: Record<string, string | undefined> = { ...resources.env, ...dock.value.env }
+        const uid = process.getuid?.()
+        const sidecar = await owned.value.startOwnedServe({
+          firstLaunch: "firstLaunch" in resources ? resources.firstLaunch : undefined,
+          logger,
+          privateActivityApproval: app.isPackaged,
+          ...(app.isPackaged && process.platform === "linux" && uid && process.geteuid?.() && custody &&
+            sidecarEnv.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim() ? {
+              privateActivityHumanID: `desktop-local-uid-${uid}`,
+              privateActivityOwnerID: `desktop-local-uid-${uid}`,
+            } : {}),
+          custody,
+          custodyRequired,
+          command: [resources.cli.path],
+          expectedCliVersion: resources.cli.expectedVersion,
+          env: sidecarEnv,
+          cwd,
+          write: (stream, message) =>
+            writeLog("server", stream, { message }, stream === "stderr" ? "warn" : "info"),
+          onSpawn: (pid) => {
+            const epoch = {}
+            liveConnection.epoch = epoch
+            liveConnection.pid = pid
+            const live = shutdown.live
+            if (live) trackLive(live.invalidate().then(() => {
+              if (liveConnection.epoch !== epoch || !liveConnection.server) return
+              return live.setConnection({ mode: "owned", epoch, server: liveConnection.server })
+            }))
+            OmniSmoke.utilityStarted(pid)
+          },
+          onEvent: (name, data) => {
+            if (name === "utility-exit" && (liveConnection.pid === undefined || data.utilityPID === liveConnection.pid)) {
+              liveConnection.epoch = {}
+              if (shutdown.live) trackLive(shutdown.live.invalidate())
+            }
+            OmniSmoke.event(name, data)
+          },
+        })
+        worker?.adopt()
+        const authenticated = sidecar.health.wait.then(() => logger.log("owned sidecar authenticated"))
+        // A fast failure can precede app.whenReady and the normal renderer admission wait.
+        void authenticated.catch(() => undefined)
+        return { ...sidecar, health: { ...sidecar.health, wait: authenticated }, listener: {
+          stop: () => sidecar.listener.stop().finally(() => worker?.close()),
+        } }
+      } catch (error) {
+        await worker?.close()
+        throw error
+      }
     }, (resource) => { server = { stop: () => resource.listener.stop() } }, (resource) => {
       // A late acquisition skips the normal health await below. Observe before stop aborts that startup.
       const health = resource.health.wait.catch(() => undefined)

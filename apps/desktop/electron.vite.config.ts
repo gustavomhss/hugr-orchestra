@@ -4,6 +4,7 @@ import appPlugin from "@orchestra/app/vite"
 // Config loading externalizes package imports; bundle this TypeScript bootstrap with the config.
 import { WorkspacePaths } from "../../packages/script/src/workspace-paths.ts"
 import path from "node:path"
+import type { Plugin } from "vite"
 
 const workspace = WorkspacePaths.make(import.meta.dirname)
 
@@ -14,6 +15,8 @@ const channel = (() => {
   return "dev"
 })()
 
+const mac = process.platform === "darwin"
+const macWorker = "mac-owned-launch-worker"
 const nodePtyPkg = `@lydell/node-pty-${process.platform}-${process.arch}`
 
 const sentry =
@@ -41,11 +44,15 @@ export default defineConfig({
     },
     build: {
       rollupOptions: {
-        input: { index: "src/main/index.ts", "cli-digest-worker": "src/main/cli-digest-worker.ts" },
+        input: {
+          index: "src/main/index.ts",
+          "cli-digest-worker": "src/main/cli-digest-worker.ts",
+          ...(mac ? { [macWorker]: `src/main/${macWorker}.ts` } : {}),
+        },
         // Keep this identical to electron-vite's Node 20.11+ shim. Its regex insertion can
         // corrupt bundled TypeScript, while a Rollup banner places the shim safely.
         output: {
-          entryFileNames: (chunk) => chunk.name === "cli-digest-worker" ? "[name].mjs" : "[name].js",
+          entryFileNames: (chunk) => chunk.name === "index" ? "[name].js" : "[name].mjs",
           chunkFileNames: (chunk) => chunk.name === "cli-artifact-integrity" ? "chunks/[name].mjs" : "chunks/[name]-[hash].js",
           manualChunks: { "cli-artifact-integrity": ["src/main/cli-artifact-integrity.ts"] },
           banner: `
@@ -61,10 +68,25 @@ const require = __cjs_mod__.createRequire(import.meta.url);
       // loads only its used modules from the packaged archive.
       externalizeDeps: {
         include: [nodePtyPkg],
-        exclude: process.platform === "darwin" ? ["@orchestra/core", "effect"] : ["@orchestra/core"],
+        exclude: mac ? ["@orchestra/core", "effect", "hugr-omni"] : ["@orchestra/core"],
       },
     },
     plugins: [
+      ...(mac ? [{
+        name: "orchestra:mac-worker-assets",
+        generateBundle(_options, bundle) {
+          // The Node worker starts outside ASAR and needs real paths for its generated imports.
+          const files = new Set<string>()
+          function visit(name: string) {
+            const entry = bundle[name]
+            if (files.has(name) || entry?.type !== "chunk") return
+            files.add(name)
+            for (const dependency of [...entry.imports, ...entry.dynamicImports]) visit(dependency)
+          }
+          visit(`${macWorker}.mjs`)
+          this.emitFile({ type: "asset", fileName: "mac-worker-assets.json", source: JSON.stringify([...files]) })
+        },
+      } satisfies Plugin] : []),
       {
         name: "orchestra:node-pty-narrower",
         enforce: "pre",

@@ -1,5 +1,4 @@
 import { randomUUID } from "node:crypto"
-import { createServer } from "node:net"
 import { request } from "node:http"
 import { Option } from "effect"
 import { ActivityStopBootstrap } from "@orchestra/core/activity-stop-bootstrap"
@@ -19,9 +18,11 @@ import type { ActivityAttestationClient } from "./activity-attestation-ipc"
 import type { ActivityStopQueryConfirmationSession } from "./activity-stop-query-confirmation"
 import type { Readable } from "node:stream"
 import { ArtifactBootstrap } from "@orchestra/core/capability/artifact/bootstrap"
-import { DesktopExpectedCLIVersionEnv, DesktopOwnedListenerHint } from "@orchestra/core/installation/version"
+import { DesktopOwnedListenerHint } from "@orchestra/core/installation/version"
 import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-channel"
-import { clearActivityCustodyEnvironment, type ActivityCustody } from "./activity-custody"
+import type { ActivityCustody } from "./activity-custody"
+import type { makeMacWorkerChild } from "./mac-worker-child"
+import { freePort, HOSTNAME, ownedServeEnv, spawnOwnedServeChild } from "./owned-serve-launch"
 import { DesktopOmni } from "./omni-process"
 export { sidecarMode } from "./desktop-startup"
 
@@ -34,14 +35,10 @@ type Logger = {
   error(message: string, meta?: Record<string, unknown>): void
 }
 
-const HOSTNAME = "127.0.0.1"
 // A server that exits fails the wait at once; this cap only ends a child that stays alive without ever answering. It is
 // long because macOS scans a new unsigned executable on its first run, and that scan alone has taken about 30s.
 const READY_TIMEOUT = 120_000
 const STOP_TIMEOUT = 6_000
-// When the desktop dies, omni stops the server tree with this much grace: the server needs it to stop the shells and
-// MCP servers it started, through its own supervisor, before the forced step ends that supervisor too.
-const TREE_GRACE = 5_000
 const BACKOFF = [1_000, 2_000, 4_000, 8_000, 16_000, 30_000]
 // A child that served this long resets the backoff; a crash loop gives up after BACKOFF runs out.
 const STABLE_AFTER = 60_000
@@ -69,20 +66,18 @@ export async function startOwnedServe(options: {
   /** Lifecycle witnesses for the packaged omni smoke: the server child's pid, then its exit and how it stopped. */
   onSpawn?: (pid: number | undefined) => void
   onEvent?: (name: string, data: Record<string, unknown>) => void
-}) {
-  const port = await freePort()
-  const password = randomUUID()
-  const url = `http://${HOSTNAME}:${port}`
-  const env: Record<string, string | undefined> = {
-    ...options.env,
-    ORCHESTRA_CLIENT: "desktop",
-    ORCHESTRA_SERVER_USERNAME: "orchestra",
-    ORCHESTRA_SERVER_PASSWORD: password,
+  firstLaunch?: {
+    child: ReturnType<typeof makeMacWorkerChild>
+    port: number
+    password: string
+    bootstrapSecret: Uint8Array
+    startedAt: number
   }
-  clearActivityCustodyEnvironment(env)
-  delete env.ORCHESTRA_ACTIVITY_STOP_QUERY
-  delete env[DesktopExpectedCLIVersionEnv]
-  if (options.expectedCliVersion !== undefined) env[DesktopExpectedCLIVersionEnv] = options.expectedCliVersion
+}) {
+  const port = options.firstLaunch?.port ?? await freePort()
+  const password = options.firstLaunch?.password ?? randomUUID()
+  const url = `http://${HOSTNAME}:${port}`
+  const env = ownedServeEnv(options.env, password, options.expectedCliVersion)
   const state = {
     child: undefined as DesktopOmni.Spawned | undefined,
     generation: undefined as AbortController | undefined,
@@ -143,24 +138,25 @@ export async function startOwnedServe(options: {
     })().catch(() => undefined)
   }
 
-  const launch = () => {
+  const launch = (firstLaunch?: typeof options.firstLaunch) => {
     state.generation?.abort()
     const generation = new AbortController()
     state.generation = generation
-    const startedAt = Date.now()
-    const args = [...options.command.slice(1), "serve", "--hostname", HOSTNAME, "--port", String(port)]
-    if (options.privateActivityApproval) args.push(`--${ActivityPrivateChannel.option}`)
+    const startedAt = firstLaunch?.startedAt ?? Date.now()
     const protectedStop = Boolean(options.privateActivityApproval && options.privateActivityHumanID && options.privateActivityOwnerID &&
       options.custody && process.platform === "linux" && process.getuid?.() && process.geteuid?.() && env.ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES?.trim())
-    const child = DesktopOmni.spawn(options.command[0], args, {
-      env, cwd: options.cwd, stdin: options.privateActivityApproval ? "pipe" : "closed", graceMs: TREE_GRACE,
+    const child = firstLaunch?.child ?? spawnOwnedServeChild({
+      command: options.command, port, env, cwd: options.cwd, privateActivityApproval: options.privateActivityApproval,
     })
     state.child = child
     state.activitySession = { id: randomUUID() }
     state.activity = undefined
     state.stopCredential = undefined
     state.stopReady = false
-    if (options.privateActivityApproval) {
+    if (firstLaunch) {
+      const secret = firstLaunch.bootstrapSecret
+      state.activity = ActivityPrivateChannel.signer(secret).catch(() => undefined).finally(() => secret.fill(0))
+    } else if (options.privateActivityApproval) {
       const secret = crypto.getRandomValues(new Uint8Array(32))
       const frame = options.privateActivityHumanID
         ? ActivityPrivateChannel.frame(secret, state.activitySession.id, options.privateActivityHumanID)
@@ -325,11 +321,12 @@ export async function startOwnedServe(options: {
     })
     // Restarted generations have no renderer waiter, but their protected bootstrap owns the same readiness.
     void readiness.catch(() => undefined)
+    firstLaunch?.child.activate()
     return { child, readiness }
   }
 
-  options.logger.log("owned serve starting", { command: options.command, url })
-  const first = launch()
+  if (!options.firstLaunch) options.logger.log("owned serve starting", { command: options.command, url })
+  const first = launch(options.firstLaunch)
   const health = first.readiness.catch((error: unknown) => {
     // The renderer shows this message, so it carries what the server last said about why it did not come up.
     const reason = error instanceof Error ? error.message : String(error)
@@ -354,7 +351,8 @@ export async function startOwnedServe(options: {
       // SIGTERM goes to the server alone. Stopping its whole omni tree would also end the supervisor the server relies on
       // to reap the shells and MCP servers its tools started, and they would outlive it. Windows has no SIGTERM, and its
       // job object ends the tree.
-      if (child.pid === undefined || process.platform === "win32") child.kill("SIGTERM")
+      if (options.firstLaunch?.child === child) options.firstLaunch.child.stopRoot()
+      else if (child.pid === undefined || process.platform === "win32") child.kill("SIGTERM")
       else process.kill(child.pid, "SIGTERM")
       const outcome = await Promise.race([exited, delay(STOP_TIMEOUT).then(() => "timeout" as const)])
       if (outcome === "exited") return options.onEvent?.("utility-stopped", {})
@@ -1065,19 +1063,6 @@ function forward(stream: Readable, write: (line: string) => void, password: stri
       buffer.text = buffer.text.slice(end)
       if (line.trim()) write(line)
     }
-  })
-}
-
-function freePort() {
-  return new Promise<number>((resolve, reject) => {
-    const socket = createServer()
-    socket.on("error", reject)
-    socket.listen(0, HOSTNAME, () => {
-      const address = socket.address()
-      socket.close(() =>
-        typeof address === "object" && address ? resolve(address.port) : reject(new Error("Failed to get port")),
-      )
-    })
   })
 }
 
