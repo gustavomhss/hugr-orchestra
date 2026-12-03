@@ -2,8 +2,9 @@ import { createContext, useContext, type Accessor, type ParentProps } from "soli
 import { I18nProvider } from "@kobalte/core/i18n"
 import { dict as en } from "../i18n/en"
 import { EDIT_REVIEW_COPY } from "../i18n/edit-review"
+import { READ_INSPECTION_COPY } from "../i18n/read-inspection"
 
-export type UiI18nKey = keyof typeof en | keyof typeof EDIT_REVIEW_COPY
+export type UiI18nKey = keyof typeof en | keyof typeof EDIT_REVIEW_COPY | keyof typeof READ_INSPECTION_COPY
 
 export const UI_PLURAL_KEYS = [
   "ui.sessionTurn.diffs.changed",
@@ -25,7 +26,7 @@ export type UiI18n = {
 }
 
 const rules = new Map<string, Intl.PluralRules>()
-const source: Record<string, string> = { ...en, ...EDIT_REVIEW_COPY }
+const source: Record<string, string> = { ...en, ...EDIT_REVIEW_COPY, ...READ_INSPECTION_COPY }
 
 export function pluralCategory(locale: string, count: number): UiPluralCategory {
   const cached = rules.get(locale)

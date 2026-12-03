@@ -3,6 +3,7 @@ import { createMemo, createSignal, For, Show } from "solid-js"
 import { useData } from "../../context"
 import { useI18n } from "@orchestra/ui/context/i18n"
 import { BasicTool } from "../basic-tool"
+import { ReadInspectionCard } from "../read-inspection-card"
 import { Icon } from "@orchestra/ui/icon"
 import { Markdown } from "../markdown"
 import { getFilename } from "@orchestra/core/util/path"
@@ -41,10 +42,13 @@ ToolRegistry.register({
           icon="glasses"
           trigger={{
             title: i18n.t("ui.tool.read"),
-            subtitle: props.input.filePath ? getFilename(props.input.filePath) : "",
+            subtitle: typeof props.input.path === "string" ? getFilename(props.input.path) : typeof props.input.filePath === "string" ? getFilename(props.input.filePath) : typeof props.input.ref === "string" ? props.input.ref : "",
             args,
           }}
-        />
+          allowOpenWhilePending
+        >
+          <ReadInspectionCard value={props.metadata.read} status={props.status} output={props.output} />
+        </BasicTool>
         <For each={loaded()}>
           {(filepath) => (
             <div data-component="tool-loaded-file">
