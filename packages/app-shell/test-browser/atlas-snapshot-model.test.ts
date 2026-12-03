@@ -3,7 +3,7 @@ import type { AtlasTransport } from "@/orchestra/chapters/atlas/atlas-api"
 import type { AtlasOutput, AtlasSnapshot } from "@/orchestra/chapters/atlas/atlas-types"
 import { solidDom } from "./solid-dom"
 
-const { createRoot, createMemo, createComputed }: typeof import("solid-js") = await import("solid-js")
+const { createRoot, createMemo, createComputed, untrack }: typeof import("solid-js") = await import("solid-js")
 const { unwrap }: typeof import("solid-js/store") = await import("solid-js/store")
 const { createAtlasController, createAtlasWarm }: typeof import(
   "@/orchestra/chapters/atlas/atlas-controller"
@@ -27,6 +27,7 @@ afterEach(() => mounted.splice(0).forEach((dispose) => dispose()))
 type Catalog = NonNullable<AtlasSnapshot["catalog"]>
 type Manifest = NonNullable<AtlasSnapshot["readManifest"]>
 type Reading = AtlasSnapshot & { catalog: Catalog; readManifest: Manifest }
+type SnapshotReply = AtlasOutput<"snapshot"> | Promise<AtlasOutput<"snapshot">> | Error
 
 function reading(label: string, destination: string): Reading {
   const readManifest: Manifest = {
@@ -81,7 +82,7 @@ function reading(label: string, destination: string): Reading {
 
 function mount() {
   return createRoot((dispose) => {
-    let next: AtlasOutput<"snapshot"> | Error = { state: "empty" } as AtlasOutput<"snapshot">
+    let next: SnapshotReply = { state: "empty" } as AtlasOutput<"snapshot">
     let held: string[] = []
     // Only the two reads are exercised. Unexpected writes have no stub and fail loudly.
     const transport = {
@@ -94,11 +95,12 @@ function mount() {
         interview: { batch: [], deferred: 0 },
       } as AtlasOutput<"review">),
     } as AtlasTransport
+    const warm = createAtlasWarm()
     const controller = createAtlasController(
       (error) => error instanceof AtlasAPIError
         ? { message: "unavailable", unavailable: error.reason === "unsupported" }
         : { message: error instanceof Error ? error.message : "unknown" },
-      { warm: createAtlasWarm() },
+      { warm },
     )
     // This harness isolates AtlasPage's handoff. Controller, store and both models are real;
     // no graph, equality or projection implementation is duplicated here.
@@ -124,8 +126,8 @@ function mount() {
       dispose()
     })
     return {
-      controller, model, workspace, selection, observations,
-      reply(value: AtlasOutput<"snapshot"> | Error, nextHeld: string[] = []) {
+      controller, model, workspace, selection, observations, warm,
+      reply(value: SnapshotReply, nextHeld: string[] = []) {
         next = value
         held = nextHeld
       },
@@ -225,4 +227,45 @@ test("snapshot, paired review and empty state publish atomically to reactive con
     { label: "Second reading", held: ["second-review"], empty: false },
     { label: null, held: null, empty: true },
   ])
+})
+
+test("a loading subscriber can switch owners without publishing the completed read under the new key", async () => {
+  const view = mount()
+  const first = reading("First owner", "dep/old.ts")
+  const second = reading("Second owner", "dep/new.ts")
+  const response = Promise.withResolvers<AtlasOutput<"snapshot">>()
+  const replacement = { pending: undefined as Promise<void> | undefined }
+  const state = view.controller.state
+  createRoot((dispose) => {
+    mounted.push(dispose)
+    createComputed((wasLoading: boolean) => {
+      const firstOwner = state.key?.endsWith("/first-owner") === true
+      const loading = state.loading
+      // Look for completion of the read, not the idle state set before select starts it.
+      if (firstOwner && wasLoading && !loading) {
+        untrack(() => {
+          view.reply(response.promise, ["second-review"])
+          replacement.pending = view.select("/second-owner")
+        })
+      }
+      return firstOwner && loading
+    }, false)
+  })
+
+  view.reply(first, ["first-review"])
+  await view.select("/first-owner")
+  expect(replacement.pending).toBeDefined()
+  expect(state.key).toBe("local\0/second-owner")
+  expect(state.loading).toBe(true)
+  expect(state.snapshot).toBeUndefined()
+  expect(state.review).toBeUndefined()
+  expect(view.warm.read(state.key!)).toBeUndefined()
+  expect(view.warm.read("local\0/first-owner")?.snapshot).toBe(first)
+
+  response.resolve(second)
+  await replacement.pending
+  expect(state.loading).toBe(false)
+  expect(unwrap(state.snapshot)).toBe(second)
+  expect(state.review?.held).toEqual(["second-review"])
+  expect(view.warm.read(state.key!)?.snapshot).toBe(second)
 })
