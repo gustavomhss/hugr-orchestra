@@ -168,15 +168,22 @@ describe("read format acquisition", () => {
     yield* run(["init", "-q"])
     yield* f.fs.makeDirectory(path.join(f.root, "src"))
     yield* f.fs.writeFileString(path.join(f.root, "src", "answer.txt"), "committed answer\n")
-    yield* run(["add", "--", "src/answer.txt"])
+    yield* f.fs.writeFileString(path.join(f.root, "src", "\uFEFFanswer.txt"), "distinct committed answer\n")
+    yield* run(["add", "--", "src"])
     yield* run(["-c", "user.name=Test", "-c", "user.email=test@orchestra.test", "-c", "commit.gpgsign=false", "commit", "-qm", "fixture"])
     yield* f.fs.writeFileString(path.join(f.root, "src", "answer.txt"), "uncommitted different answer\n")
     const tree = yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".", select: { git: { revision: "HEAD" } } })
     expect(tree.representation).toBe("git-tree")
     expect(tree.choices?.[0]?.name).toBe("src")
     const child = yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".", select: tree.choices![0]!.select })
-    const blob = yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".", select: child.choices![0]!.select })
+    const ordinaryChoice = child.choices?.find((choice) => choice.name === "answer.txt")
+    const bomChoice = child.choices?.find((choice) => choice.name === "\uFEFFanswer.txt")
+    expect(child.content.split("\n").map((line) => JSON.parse(line).name)).toEqual(["answer.txt", "\uFEFFanswer.txt"])
+    const blob = yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".", select: ordinaryChoice!.select })
+    const bom = yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".", select: bomChoice!.select })
     expect(blob.content).toBe("committed answer\n")
+    expect(bom.content).toBe("distinct committed answer\n")
+    expect(bom.git?.path).toBe("src/\uFEFFanswer.txt")
     expect(blob.git?.revision).toBe(tree.git?.revision)
     expect(blob.git?.path).toBe("src/answer.txt")
     expect(blob.git?.object).toMatch(/^[a-f0-9]{40}$/)
@@ -207,13 +214,44 @@ describe("read format acquisition", () => {
     expect((yield* ReadFormats.read(f.fs, f.git, {
       path: path.join(bare, "objects"), resource: "bare.git/objects", select: { git: { revision: "HEAD" } },
     }).pipe(Effect.flip)).message).toContain("repository root")
+    for (const item of [{ kind: "commit", object: blob.git!.revision }, { kind: "tree", object: child.git!.object }]) {
+      const raw = (yield* run(["cat-file", item.kind, item.object])).stdout
+      const loose = path.join(f.root, ".git", "objects", item.object.slice(0, 2), item.object.slice(2))
+      const original = yield* f.fs.readFile(loose)
+      const modified = item.kind === "commit" ? Buffer.concat([raw, Buffer.from("\nchanged fixture note\n")]) : Buffer.from(raw)
+      if (item.kind === "tree") modified.write("100755", 0, "ascii")
+      yield* f.fs.chmod(loose, 0o644)
+      yield* f.fs.writeFile(loose, deflateSync(Buffer.concat([Buffer.from(item.kind + " " + modified.length + "\0"), modified])))
+      expect((yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".", select: ordinaryChoice!.select })
+        .pipe(Effect.flip)).message).toContain("Git " + item.kind + " content does not match its immutable identity")
+      yield* f.fs.writeFile(loose, original)
+    }
     const object = blob.git!.object
     const forged = Buffer.from("different answer\n", "utf8")
     yield* f.fs.chmod(path.join(f.root, ".git", "objects", object.slice(0, 2), object.slice(2)), 0o644)
     yield* f.fs.writeFile(path.join(f.root, ".git", "objects", object.slice(0, 2), object.slice(2)),
       deflateSync(Buffer.concat([Buffer.from("blob " + forged.length + "\0"), forged])))
     expect((yield* ReadFormats.read(f.fs, f.git, { path: f.root, resource: ".",
-      select: child.choices![0]!.select }).pipe(Effect.flip)).message).toContain("immutable identity")
+      select: ordinaryChoice!.select }).pipe(Effect.flip)).message).toContain("immutable identity")
+  }), 60000)
+
+  it.live("immutable Git path verification also supports SHA-256 repositories", () => Effect.gen(function* () {
+    expectSpawn(import.meta.path)
+    const f = yield* fixture
+    const run = (args: string[]) => f.git.run(args, { cwd: f.root, maxOutputBytes: 4096 }).pipe(
+      Effect.tap((result) => Effect.sync(() => expect(result.exitCode).toBe(0))),
+    )
+    yield* run(["init", "-q", "--object-format=sha256"])
+    yield* f.fs.makeDirectory(path.join(f.root, "doc"))
+    yield* f.fs.writeFileString(path.join(f.root, "doc", "answer.txt"), "SHA-256 committed answer\n")
+    yield* run(["add", "--", "doc/answer.txt"])
+    yield* run(["-c", "user.name=Test", "-c", "user.email=test@orchestra.test", "-c", "commit.gpgsign=false", "commit", "-qm", "fixture"])
+    const blob = yield* ReadFormats.read(f.fs, f.git, {
+      path: f.root, resource: ".", select: { git: { revision: "HEAD", path: "doc/answer.txt" } },
+    })
+    expect(blob.content).toBe("SHA-256 committed answer\n")
+    expect(blob.git?.revision).toMatch(/^[a-f0-9]{64}$/)
+    expect(blob.git?.object).toMatch(/^[a-f0-9]{64}$/)
   }), 60000)
 })
 
@@ -228,7 +266,7 @@ test("format selectors remain closed and units/ranges are explicit", () => {
 })
 
 test("Git access paths cannot escape the separately authorized repository resource", () => {
-  for (const value of ["../secret", "/absolute", "a/../secret", "a//b", ".git/config", "C:/outside", "a\\b"])
+  for (const value of ["../secret", "/absolute", "a/../secret", "a//b", ".git/config", "C:/outside", "a\\b", "broken\uD800name"])
     expect(() => ReadFormatGit.permissionPath("/repo", value)).toThrow()
   expect(ReadFormatGit.permissionPath("/repo", "src/a.ts")).toBe(path.join("/repo", "src/a.ts"))
 })

@@ -10,7 +10,8 @@ import { ReadFormats } from "./read-formats"
 
 /** The read leaf uses this additional resource before querying Git; it must authorize every child replay too. */
 export function permissionPath(repository: string, file = "") {
-  if (file.includes("\0") || file.includes("\\") || path.posix.isAbsolute(file) || /^[A-Za-z]:/.test(file) ||
+  if (file.includes("\0") || file.includes("\\") || Buffer.from(file, "utf8").toString("utf8") !== file ||
+    path.posix.isAbsolute(file) || /^[A-Za-z]:/.test(file) ||
     file.split("/").some((part) => part === ".." || part === "." || part.toLowerCase() === ".git") ||
     file !== "" && file.split("/").some((part) => part === ""))
     throw new ReadFormats.FormatError({ reason: "invalid", detail: "Git paths must be relative repository paths without dot segments, backslashes or .git." })
@@ -59,38 +60,51 @@ export const read = Effect.fn("ReadFormatGit.read")(function* (
   if (!root || path.relative(repository, yield* fs.realPath(repository)) !== "")
     return yield* new ReadFormats.FormatError({ reason: "invalid",
       detail: "The Git path must identify the repository root, not a nested directory." })
-  const oid = (bytes: Uint8Array) => {
-    const value = Buffer.from(bytes).toString("utf8").trim()
-    if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(value))
-      throw new ReadFormats.FormatError({ reason: "unavailable", detail: "Git did not return a complete immutable object identity." })
-    return value
-  }
-  const revision = yield* query(["rev-parse", "--verify", "--end-of-options", input.revision + "^{}"]).pipe(
-    Effect.flatMap((bytes) => Effect.try({ try: () => oid(bytes), catch: (error) => {
-      if (error instanceof ReadFormats.FormatError) return error
-      throw error
-    } })),
-  )
+  const revision = (yield* query(["rev-parse", "--verify", "--end-of-options", input.revision + "^{}"])).toString("utf8").trim()
+  if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(revision))
+    return yield* new ReadFormats.FormatError({ reason: "unavailable", detail: "Git did not return a complete immutable object identity." })
   const type = (yield* query(["cat-file", "-t", revision])).toString("utf8").trim()
   if (type !== "commit")
     return yield* new ReadFormats.FormatError({ reason: "unsupported",
       detail: "Git revision must resolve to a commit. Select a tree or blob by its path in that commit so file permissions remain bound to repository paths." })
-  const target = input.path ? revision + ":" + input.path : revision + "^{tree}"
-  const object = yield* query(["rev-parse", "--verify", "--end-of-options", target]).pipe(
-    Effect.flatMap((bytes) => Effect.try({ try: () => oid(bytes), catch: (error) => {
-      if (error instanceof ReadFormats.FormatError) return error
-      throw error
-    } })),
-  )
-  const kind = (yield* query(["cat-file", "-t", object])).toString("utf8").trim()
-  if (kind !== "blob" && kind !== "tree")
-    return yield* new ReadFormats.FormatError({ reason: "unsupported", detail: "Submodule commits are not traversed. Select a blob or tree in this repository." })
-  const bytes = yield* query(["cat-file", kind, object], ReadFormats.MAX_SOURCE_BYTES)
-  // cat-file does not itself attest the content address; hash the same bounded buffer used for rendering.
-  const actual = createHash(object.length === 40 ? "sha1" : "sha256")
-    .update(kind + " " + bytes.length + "\0").update(bytes).digest("hex")
-  if (actual !== object)
-    return yield* new ReadFormats.FormatError({ reason: "unavailable", detail: "Git object content does not match its immutable identity." })
+  const algorithm = revision.length === 40 ? "sha1" : "sha256"
+  const objectBytes = Effect.fnUntraced(function* (kind: "commit" | "tree" | "blob", object: string, maximum: number) {
+    if (maximum <= 0)
+      return yield* new ReadFormats.FormatError({ reason: "limit", detail: "Git path verification exceeds the bounded metadata budget." })
+    const bytes = yield* query(["cat-file", kind, object], maximum)
+    const actual = createHash(algorithm).update(kind + " " + bytes.length + "\0").update(bytes).digest("hex")
+    if (actual !== object)
+      return yield* new ReadFormats.FormatError({ reason: "unavailable", detail: "Git " + kind + " content does not match its immutable identity." })
+    return bytes
+  })
+  // Authenticate the commit and each ancestor tree before trusting the exact path or the leaf's object ID.
+  const commit = yield* objectBytes("commit", revision, ReadFormats.MAX_SOURCE_BYTES)
+  const firstLine = commit.subarray(0, revision.length + 6).toString("latin1")
+  if (!/^tree (?:[0-9a-f]{40}|[0-9a-f]{64})\n$/.test(firstLine) || firstLine.length !== revision.length + 6)
+    return yield* new ReadFormats.FormatError({ reason: "invalid", detail: "Git commit has no valid root tree." })
+  let object = firstLine.slice(5, -1)
+  let kind: "tree" | "blob" = "tree"
+  let remaining = ReadFormats.MAX_SOURCE_BYTES - commit.length
+  for (const part of input.path ? input.path.split("/") : []) {
+    if (kind !== "tree")
+      return yield* new ReadFormats.FormatError({ reason: "unavailable", detail: "Git path is absent from the pinned commit." })
+    const tree = yield* objectBytes("tree", object, remaining)
+    remaining -= tree.length
+    const entry = yield* Effect.try({
+      try: () => findEntry(tree, revision.length / 2, part),
+      catch: (error) => {
+        if (error instanceof ReadFormats.FormatError) return error
+        throw error
+      },
+    })
+    if (!entry)
+      return yield* new ReadFormats.FormatError({ reason: "unavailable", detail: "Git path is absent from the pinned commit." })
+    if (entry.kind === "submodule")
+      return yield* new ReadFormats.FormatError({ reason: "unsupported", detail: "Submodule commits are not traversed. Select a blob or tree in this repository." })
+    object = entry.object
+    kind = entry.kind
+  }
+  const bytes = yield* objectBytes(kind, object, ReadFormats.MAX_SOURCE_BYTES)
   const identity = { revision, object, kind, path: input.path ?? "" } as const
   if (kind === "blob") {
     const content = yield* ReadFormats.decode(bytes)
@@ -121,26 +135,51 @@ export const read = Effect.fn("ReadFormatGit.read")(function* (
     notice: "Immutable Git tree " + object + " at " + revision + ":" + (input.path ?? "") +
       ". Entries are navigation, not file content. Read a child with this pinned revision and its repository path; submodules are not followed.",
   } }
-})
+}, Effect.timeoutOrElse({
+  duration: "15 seconds",
+  orElse: () => Effect.fail(new ReadFormats.FormatError({ reason: "limit", detail: "Git path verification exceeded its time budget." })),
+}))
 
-function tree(bytes: Uint8Array, hashBytes: number) {
-  const entries: { name: string; object: string; mode: string; kind: "tree" | "blob" | "submodule" }[] = []
+type TreeEntry = { name: Buffer; mode: string; object: string; kind: "tree" | "blob" | "submodule" }
+
+function* treeEntries(bytes: Buffer, hashBytes: number): Generator<TreeEntry> {
   let position = 0
   while (position < bytes.length) {
     const space = bytes.indexOf(32, position)
     const zero = bytes.indexOf(0, space + 1)
     if (space <= position || zero <= space || zero + 1 + hashBytes > bytes.length)
       throw new ReadFormats.FormatError({ reason: "invalid", detail: "Git returned an incomplete tree object." })
-    const mode = Buffer.from(bytes.subarray(position, space)).toString("ascii")
-    const name = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(space + 1, zero))
-    if (!["40000", "100644", "100755", "120000", "160000"].includes(mode) || !name || name.includes("/"))
+    const mode = bytes.toString("latin1", position, space)
+    const name = bytes.subarray(space + 1, zero)
+    if (!["40000", "100644", "100755", "120000", "160000"].includes(mode) || !name.length || name.includes(47))
       throw new ReadFormats.FormatError({ reason: "invalid", detail: "Git returned an unsupported tree entry." })
-    permissionPath(".", name)
-    entries.push({ name, mode, object: Buffer.from(bytes.subarray(zero + 1, zero + 1 + hashBytes)).toString("hex"),
-      kind: mode === "40000" ? "tree" : mode === "160000" ? "submodule" : "blob" })
-    if (entries.length > 4096)
-      throw new ReadFormats.FormatError({ reason: "limit", detail: "Git tree exceeds 4,096 immediate entries. Select a known narrower path." })
+    yield { name, mode, object: bytes.toString("hex", zero + 1, zero + 1 + hashBytes),
+      kind: mode === "40000" ? "tree" : mode === "160000" ? "submodule" : "blob" }
     position = zero + 1 + hashBytes
+  }
+}
+
+function findEntry(bytes: Buffer, hashBytes: number, part: string) {
+  const name = Buffer.from(part, "utf8")
+  let found: TreeEntry | undefined
+  for (const entry of treeEntries(bytes, hashBytes)) {
+    if (!entry.name.equals(name)) continue
+    if (found)
+      throw new ReadFormats.FormatError({ reason: "invalid", detail: "Git returned multiple tree entries for the selected path." })
+    found = entry
+  }
+  return found
+}
+
+function tree(bytes: Buffer, hashBytes: number) {
+  const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
+  const entries = []
+  for (const entry of treeEntries(bytes, hashBytes)) {
+    if (entries.length === 4096)
+      throw new ReadFormats.FormatError({ reason: "limit", detail: "Git tree exceeds 4,096 immediate entries. Select a known narrower path." })
+    const name = decoder.decode(entry.name)
+    permissionPath(".", name)
+    entries.push({ ...entry, name })
   }
   return entries
 }
