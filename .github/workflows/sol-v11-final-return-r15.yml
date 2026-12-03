@@ -1,7 +1,7 @@
 name: SOL V11 Final Return R15 Qualification
 on:
   push:
-    branches: [sol-resume-7756]
+    branches: [sol-v11-operators]
     paths:
       - script/sol-v11-final-return-r15/**
       - .github/workflows/sol-v11-final-return-r15.yml
