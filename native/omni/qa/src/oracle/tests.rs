@@ -332,3 +332,38 @@ fn a_parent_newer_than_its_child_never_adopts_it() {
         "the older stranger 11 was adopted"
     );
 }
+
+#[test]
+fn only_the_pinned_supervisor_console_identity_is_exempt() {
+    let console = |pid, created| Proc {
+        name: "conhost.exe".into(),
+        ..proc(pid, 7, 0, created, None)
+    };
+    let mut hist = History::default();
+    let base = [proc(5, 4, 0, 100, None), supervisor(7, 5, 0, 150)];
+    let fixture = Root { pid: 9, from: 210, to: 240 };
+    let boot = [base.as_slice(), &[console(8, 160), proc(9, 7, 0, 220, None)]].concat();
+    let ambiguous = [boot.as_slice(), &[console(10, 190)]].concat();
+    hist.record(&ambiguous, 100, 245, WHO.host);
+    assert!(hist.console_candidate(&ambiguous, fixture).is_err());
+    hist.record(&boot, 100, 250, WHO.host);
+    let (sup, private) = hist.console_candidate(&boot, fixture).unwrap();
+    hist.pin_console(sup, private);
+
+    let task = probe("task", &[], 300);
+    let last = BTreeSet::new();
+    let snap = [base.as_slice(), &[console(8, 160), console(11, 310)]].concat();
+    hist.record(&snap, 100, 400, WHO.host);
+    assert!(hist.require_console(&snap, false).is_ok());
+    assert_eq!(rules::windows(&snap, &hist, &task, Some((300, &last)), WHO).batch, [11]);
+    assert_eq!(rules::leftovers(&snap, &hist, "run", WHO, true), [11]);
+
+    let reused = [base.as_slice(), &[console(8, 410)]].concat();
+    hist.record(&reused, 100, 420, WHO.host);
+    assert!(hist.require_console(&reused, false).is_err());
+    assert_eq!(rules::leftovers(&reused, &hist, "run", WHO, true), [8]);
+
+    let restarted = [proc(5, 4, 0, 100, None), supervisor(7, 5, 0, 500)];
+    hist.record(&restarted, 100, 600, WHO.host);
+    assert!(hist.require_console(&restarted, true).is_err());
+}

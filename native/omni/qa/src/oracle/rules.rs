@@ -9,6 +9,8 @@ use serde::{Deserialize, Serialize};
 
 use super::{Probe, Proc, STAMP, Victim};
 
+mod console;
+
 /// What one check found for one task.
 #[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Found {
@@ -177,6 +179,8 @@ pub struct History {
     by_pid: HashMap<u32, Vec<Id>>,
     host: Option<Id>,
     anchors: HashSet<Id>,
+    private_console: Option<(Id, Id)>,
+    console_generation_changed: bool,
 }
 
 impl History {
@@ -190,6 +194,14 @@ impl History {
             self.anchors.insert(pinned);
             let sup = supervisor(snap, host).filter(|s| s.created >= pinned.created);
             self.anchors.extend(sup.map(Id::of));
+            if let Some((expected, _)) = self.private_console {
+                self.console_generation_changed |= snap.iter().any(|p| {
+                    p.ppid == host
+                        && p.created >= pinned.created
+                        && p.name.starts_with("hugr-omni-sup")
+                        && Id::of(p) != expected
+                });
+            }
         }
         let alive: HashMap<u32, &Proc> = snap.iter().map(|p| (p.pid, p)).collect();
         for p in snap.iter().filter(|p| p.created >= start) {
@@ -254,7 +266,7 @@ pub fn windows(snap: &[Proc], hist: &History, probe: &Probe, last: Option<(u64, 
         .saturating_sub(STAMP);
     let own = probe.since.saturating_sub(STAMP);
     let (mut proven, mut incomplete, mut batch) = (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
-    for p in snap.iter().filter(|p| p.created >= since) {
+    for p in snap.iter().filter(|p| p.created >= since && !hist.is_private_console(p)) {
         let mut cur = Id::of(p);
         let mut owner = Owner::Nobody;
         for _ in 0..=hist.seen.len() {
@@ -295,7 +307,7 @@ pub fn windows(snap: &[Proc], hist: &History, probe: &Probe, last: Option<(u64, 
 pub fn leftovers(snap: &[Proc], hist: &History, prefix: &str, who: Who, windows: bool) -> Vec<u32> {
     let mut found = BTreeSet::new();
     if windows {
-        for p in snap {
+        for p in snap.iter().filter(|p| !hist.is_private_console(p)) {
             let mut cur = Id::of(p);
             for _ in 0..=hist.seen.len() {
                 match hist.parent(cur) {

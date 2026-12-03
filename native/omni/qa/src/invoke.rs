@@ -1,6 +1,6 @@
 //! One runner invocation (the runner protocol of `qa/README.md`): records come on its stdout, its asks to the
-//! oracle too (`check`, `usage`, `arm`); a `Watch` serves them and the answers go to its stdin. All of it within a
-//! deadline: a runner that does not finish in time is ended and counted as hung, and the records it printed are kept.
+//! oracle too (`check`, `usage`, `arm`, `pin-console`); a `Watch` serves them and sends the answers to its stdin. A
+//! runner that misses its deadline is ended and counted as hung, and the records it printed are kept.
 
 use std::io::{BufRead, BufReader, Write};
 use std::path::Path;
@@ -44,7 +44,7 @@ pub fn invoke(
         .map_err(|e| format!("{lang} runner: {e}"))?;
     let stdout = child.stdout.take().ok_or("no runner stdout")?;
     let stdin = Arc::new(Mutex::new(child.stdin.take().ok_or("no runner stdin")?));
-    let watch = Watch::start(child.id(), start);
+    let watch = Watch::start_runner(child.id(), start, oracle::prepares_console(workload, arm));
     let records = Arc::new(Mutex::new(Vec::new()));
     let (done, drained) = mpsc::channel();
     let seen = records.clone();
@@ -54,7 +54,14 @@ pub fn invoke(
         for line in BufReader::new(stdout).lines().map_while(Result::ok) {
             let value: Value = serde_json::from_str(&line).unwrap_or(Value::Null);
             match ask_of(&value) {
-                Some((ask, id)) => asks.ask(ask, ASKED, id.map(|id| answer(id, stdin.clone()))),
+                Some((ask, id)) => {
+                    let within = if matches!(&ask, Ask::PinConsole { .. }) {
+                        oracle::CONSOLE_SETUP_WITHIN
+                    } else {
+                        ASKED
+                    };
+                    asks.ask(ask, within, id.map(|id| answer(id, stdin.clone())));
+                }
                 None => match serde_json::from_value::<Record>(value) {
                     Ok(record) if !record.kind.is_empty() => seen.lock().map(|mut r| r.push(record)).unwrap_or(()),
                     _ => junk.push(line),
@@ -132,6 +139,9 @@ fn ask_of(line: &Value) -> Option<(Ask, Option<u64>)> {
             probe: serde_json::from_value(line["probe"].clone()).ok()?,
             last: line["last"].as_bool()?,
             batch_since: line["batch_since"].as_u64()?,
+        },
+        "pin-console" => Ask::PinConsole {
+            fixture: serde_json::from_value(line["fixture"].clone()).ok()?,
         },
         "usage" => Ask::Usage,
         "arm" => Ask::Arm(line["on"].as_bool()?),

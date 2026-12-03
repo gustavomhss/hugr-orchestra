@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 use serde_json::Value;
 
 use super::rules::{self, Found, History, Who};
-use super::{Probe, Proc, Victim, filetime_now, host_usage, reap, snapshot};
+use super::{Probe, Proc, Root, Victim, filetime_now, host_usage, reap, snapshot};
 
 /// While a batch runs on Windows, a snapshot at least this often (the CIM query itself takes about as long), so that
 /// parent links are seen before parents exit.
@@ -25,6 +25,8 @@ pub enum Ask {
     Arm(bool),
     /// Observe now, answering nothing but that it was done (the control).
     Sample,
+    /// Pin the exact console observed during the runner's pipe-only fixture handshake.
+    PinConsole { fixture: Root },
     /// The runner has ended (any way): what its tasks left (`rules::leftovers`; `prefix` starts each task's marker).
     Final { prefix: String },
 }
@@ -46,10 +48,15 @@ impl Watch {
     /// Windows its history keeps every process created from `start` on (`before_spawn()`, read before the host or
     /// anything observed was started).
     pub fn start(host: u32, start: u64) -> Watch {
+        Self::start_runner(host, start, false)
+    }
+
+    /// Starts a runner's oracle, optionally requiring the supervisor console handshake before cleanup.
+    pub fn start_runner(host: u32, start: u64, pin_console: bool) -> Watch {
         let (tx, rx) = mpsc::channel();
         let left = Arc::new(Mutex::new(Vec::new()));
         let shared = left.clone();
-        std::thread::spawn(move || serve(host, start, &rx, &shared));
+        std::thread::spawn(move || serve(host, start, &rx, &shared, pin_console));
         Watch { tx, left }
     }
 
@@ -77,7 +84,7 @@ impl Watch {
     }
 }
 
-fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>) {
+fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>, pin_console: bool) {
     let who = Who {
         host,
         me: std::process::id(),
@@ -137,7 +144,22 @@ fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>) {
                 }
                 continue;
             }
+            if pin_console
+                && matches!(&ask, Ask::Check { .. } | Ask::Final { .. })
+                && let Ok(snap) = &snap
+                && let Err(e) = hist.require_console(snap, matches!(&ask, Ask::Final { .. }))
+            {
+                if let Some(answer) = answer {
+                    answer(Err(format!("K1 not observed: {e}")));
+                }
+                continue;
+            }
             let result = match (ask, &snap) {
+                (Ask::PinConsole { fixture }, Ok(snap)) if pin_console => {
+                    pin(&mut hist, snap, fixture, until).map(|()| Value::Null)
+                }
+                (Ask::PinConsole { .. }, Err(e)) => Err(format!("console not observed: {e}")),
+                (Ask::PinConsole { .. }, _) => Err("the console handshake is disabled for this runner".into()),
                 (Ask::Check { .. } | Ask::Final { .. }, Err(e)) => Err(format!("K1 not observed: {e}")),
                 (
                     Ask::Check {
@@ -192,6 +214,24 @@ fn serve(host: u32, start: u64, rx: &Receiver<Asked>, left: &Mutex<Vec<u32>>) {
             }
         }
     }
+}
+
+#[cfg(windows)]
+fn pin(hist: &mut History, snap: &[Proc], fixture: Root, until: Instant) -> Result<(), String> {
+    let (supervisor, console) = hist.console_candidate(snap, fixture)?;
+    let within = until.saturating_duration_since(Instant::now());
+    super::windows::verify_console(console.pid, console.created, within)?;
+    if Instant::now() > until {
+        return Err("the console identity verification exceeded its deadline".into());
+    }
+    hist.pin_console(supervisor, console);
+    eprintln!("omni-qa: verified private_console={console:?} supervisor={supervisor:?} fixture={fixture:?}");
+    Ok(())
+}
+
+#[cfg(not(windows))]
+fn pin(_: &mut History, _: &[Proc], _: Root, _: Instant) -> Result<(), String> {
+    Err("the console handshake requires Windows".into())
 }
 
 /// Kills the `victims` that are confirmed again (`reap`); records those left running.
