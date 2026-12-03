@@ -73,7 +73,7 @@ fn a_clean_env_is_only_what_was_passed_plus_system_root_on_windows() {
     assert_eq!(windows, vars(&[("SystemRoot", "C:\\Windows"), ("X", "1")]));
     // ... unless env sets or removes it, in any case.
     assert_eq!(merge(host.clone(), &[(os("SYSTEMROOT"), None)], false, Os::Windows), []);
-    let shouted = vars(&[("PATH", "/bin"), ("SYSTEMROOT", "C:\\Windows")]);
+    let shouted = vars(&[("PATH", "/bin"), ("SYSTEMROOT", "C:\\Windows"), ("systemroot", "D:\\Other")]);
     assert_eq!(
         merge(shouted, &[], false, Os::Windows),
         vars(&[("SystemRoot", "C:\\Windows")])
@@ -91,6 +91,29 @@ fn env_names_ignore_case_on_windows_only() {
     let mut unix = merge(host, &overrides, true, Os::Unix);
     unix.sort();
     assert_eq!(unix, vars(&[("PATH", "/new"), ("Path", "/old"), ("Äpfel", "1")]));
+}
+
+#[test]
+fn windows_env_preserves_untouched_duplicates_and_orders_final_overrides() {
+    let host = vars(&[
+        ("Keep", "first"),
+        ("PATH", "/one"),
+        ("KEEP", "second"),
+        ("Path", "/two"),
+        ("Drop", "one"),
+        ("DROP", "two"),
+    ]);
+    let overrides = [
+        (os("PATH"), Some(os("temporary"))),
+        (os("path"), None),
+        (os("x"), Some(os("value"))),
+        (os("PaTh"), Some(os("last"))),
+        (os("drop"), None),
+    ];
+    assert_eq!(
+        merge(host, &overrides, true, Os::Windows),
+        vars(&[("Keep", "first"), ("KEEP", "second"), ("x", "value"), ("PaTh", "last")])
+    );
 }
 
 /// A Windows name from its UTF-16 units, unpaired surrogates included (off Windows, in the WTF-8 form Rust
